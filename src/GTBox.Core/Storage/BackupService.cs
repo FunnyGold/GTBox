@@ -33,13 +33,37 @@ public sealed class BackupService
         foreach (var rel in relativeFiles.Distinct(StringComparer.OrdinalIgnoreCase))
         {
             var src = SafeCombine(game.RootDir, rel);
-            if (src is null || !File.Exists(src)) continue;
+            if (src is null)
+            {
+                Log.Warn("备份跳过（路径不合法）：" + rel);
+                continue;
+            }
+            if (!File.Exists(src))
+            {
+                Log.Warn("备份跳过（文件不存在）：" + rel);
+                continue;
+            }
             var dst = SafeCombine(filesDir, rel);
-            if (dst is null) continue;
+            if (dst is null)
+            {
+                Log.Warn("备份跳过（目标路径不合法）：" + rel);
+                continue;
+            }
             Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
-            File.Copy(src, dst, true);
+            try
+            {
+                File.Copy(src, dst, true);
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException($"备份失败：{rel}（{ex.Message}）", ex);
+            }
             manifest.Files.Add(rel.Replace('\\', '/'));
         }
+
+        // 一个文件都没备份上，就不能假装备份成功——调用方看到异常会中止写回
+        if (manifest.Files.Count == 0)
+            throw new InvalidOperationException("备份失败：没有任何文件被复制（路径可能不在游戏目录里）");
 
         File.WriteAllText(Path.Combine(dir, "manifest.json"), JsonSerializer.Serialize(manifest, Options), new UTF8Encoding(false));
         Log.Info($"已备份 {manifest.Files.Count} 个文件 → {dir}");

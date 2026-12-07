@@ -3,6 +3,7 @@ using System.Text;
 using GTBox.Core;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
+using GTBox.Core.Storage;
 
 namespace GTBox.App;
 
@@ -88,7 +89,10 @@ public static partial class SelfTest
             var after = AsarArchive.Open(asarPath);
             var jsonNow = Encoding.UTF8.GetString(after.ReadEntry(after.Entries.First(e => e.Name == "game/levels/test.json")));
             var backupDir = Path.Combine(AppPaths.BackupsDir, game.Id);
-            var hasBackup = Directory.Exists(backupDir) && Directory.GetFiles(backupDir, "app.asar.*.bak").Length > 0;
+            // 现在备份走 BackupService（manifest + files/），能在「备份」页看到、能一键还原
+            var hasBackup = patch.BackupId is not null &&
+                            File.Exists(Path.Combine(backupDir, patch.BackupId, "manifest.json")) &&
+                            new BackupService().List(game.Id).Any(m => m.Id == patch.BackupId && m.Files.Count > 0);
             Check("asar：写回成功且游戏文件已更新",
                 patch.FilesChanged == 1 && jsonNow.Contains("灯被调得很暗") && after.Entries.Count == 5,
                 $"{patch.Summary}；含新译文={jsonNow.Contains("灯被调得很暗")}");

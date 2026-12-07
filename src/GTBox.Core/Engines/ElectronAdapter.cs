@@ -269,16 +269,19 @@ public sealed class ElectronAdapter : IEngineAdapter
         }
 
         // 备份 → 写临时包 → 校验 → 原子替换
-        string? backupPath = null;
         if (options.CreateBackup)
         {
             try
             {
-                var dir = Path.Combine(AppPaths.BackupsDir, game.Id);
-                Directory.CreateDirectory(dir);
-                backupPath = Path.Combine(dir, $"app.asar.{DateTime.Now:yyyyMMdd-HHmmss}.bak");
-                File.Copy(asarPath, backupPath, overwrite: false);
-                result.BackupId = Path.GetFileName(backupPath);
+                var relAsar = Path.GetRelativePath(game.RootDir, asarPath).Replace('\\', '/');
+                var manifest = new GTBox.Core.Storage.BackupService()
+                    .Create(game, new[] { relAsar }, "patch", "Electron 写回前备份 app.asar");
+                result.BackupId = manifest.Id;
+                if (manifest.Files.Count == 0)
+                {
+                    result.Warnings.Add("备份 app.asar 失败（没有文件被复制），已中止写回。");
+                    return result;
+                }
             }
             catch (Exception ex)
             {
@@ -323,7 +326,7 @@ public sealed class ElectronAdapter : IEngineAdapter
         }
 
         result.Warnings.Add($"已重打包 {Path.GetFileName(asarPath)}" +
-                            (backupPath is null ? "" : $"（备份：{backupPath}）"));
+                            (result.BackupId is null ? "" : $"（备份：{result.BackupId}）"));
         result.Warnings.Add("Electron 包里若有 game/i18n 语言表且游戏在用，优先显示的是 i18n 译文；" +
                             "必要时在游戏里切到默认语言。");
         return result;
