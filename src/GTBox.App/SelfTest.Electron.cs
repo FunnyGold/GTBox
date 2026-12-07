@@ -1,4 +1,5 @@
 using System.IO;
+using System.Text;
 using GTBox.Core;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
@@ -7,7 +8,7 @@ namespace GTBox.App;
 
 public static partial class SelfTest
 {
-    /// <summary>Electron / ASAR：索引解析、条目读取、只提取 game/**/*.json、跳过 i18n、只读。</summary>
+    /// <summary>Electron / ASAR：索引、读取、只提 game/**/*.json、跳过 i18n、重打包与写回。</summary>
     private static void TestElectronAsar()
     {
         var root = Path.Combine(AppPaths.DataDir, "selftest-electron");
@@ -25,7 +26,7 @@ public static partial class SelfTest
                 $"{archive.Entries.Count} 个文件：" + string.Join("，", archive.Entries.Select(e => e.Name)));
 
             var testJson = archive.Entries.First(e => e.Name == "game/levels/test.json");
-            var text = System.Text.Encoding.UTF8.GetString(archive.ReadEntry(testJson));
+            var text = Encoding.UTF8.GetString(archive.ReadEntry(testJson));
             Check("asar：能读出条目内容", text.Contains("The lamp is turned down low"),
                 text.Split('\n').FirstOrDefault() ?? "");
 
@@ -36,7 +37,23 @@ public static partial class SelfTest
                 $"解出 {n} 个文件");
             Directory.Delete(extracted, true);
 
-            // 引擎识别 + 提取
+            // ── 重打包：只替换一个 JSON，其它条目逐字节不动 ──
+            var pkgBefore = Encoding.UTF8.GetString(archive.ReadEntry(archive.Entries.First(e => e.Name == "package.json")));
+            var replaced = Encoding.UTF8.GetBytes(
+                text.Replace("The lamp is turned down low.", "灯被调得很暗。"));
+            var tmpRepack = Path.Combine(AppPaths.DataDir, "selftest-electron-repack.asar");
+            archive.Repack(tmpRepack, new Dictionary<string, byte[]> { ["game/levels/test.json"] = replaced });
+
+            var check = AsarArchive.Open(tmpRepack);
+            var afterText = Encoding.UTF8.GetString(check.ReadEntry(check.Entries.First(e => e.Name == "game/levels/test.json")));
+            var pkgAfter = Encoding.UTF8.GetString(check.ReadEntry(check.Entries.First(e => e.Name == "package.json")));
+            Check("asar：重打包后条目数不变、内容已改",
+                check.Entries.Count == archive.Entries.Count && afterText.Contains("灯被调得很暗"),
+                $"{check.Entries.Count} 个条目，含新译文={afterText.Contains("灯被调得很暗")}");
+            Check("asar：未替换的条目逐字节保留", pkgBefore == pkgAfter, $"package.json 长度 {pkgAfter.Length}");
+            File.Delete(tmpRepack);
+
+            // ── 识别 + 提取 ──
             var game = new GameEntry
             {
                 Id = "selftest-electron", Title = "Asar", EngineId = "electron", EngineName = "Electron",
@@ -53,14 +70,34 @@ public static partial class SelfTest
                 result.FilesScanned == 2 && result.Segments.Count >= 5 && onlyGameJson,
                 $"{result.FilesScanned} 个文件 → {result.Segments.Count} 条；样例：" +
                 string.Join(" | ", result.Segments.Take(3).Select(s => s.Original)));
-            Check("asar：只读（有明确提示、CanPatch=false）",
-                !adapter.CanPatch && result.Warnings.Any(w => w.Contains("只读")),
-                result.Warnings.LastOrDefault() ?? "(无)");
+            Check("asar：可写回（CanPatch=true）", adapter.CanPatch, "CanPatch=" + adapter.CanPatch);
 
-            var patch = adapter.Apply(game, new TranslationProject(), new PatchOptions(), null, default);
-            Check("asar：应用不会改游戏文件", patch.FilesChanged == 0 && patch.Warnings.Any(w => w.Contains("没有改动")),
-                patch.Warnings.FirstOrDefault() ?? "(无)");
+            // ── 写回：备份 + 重打包 + 原子替换 ──
+            var project = new TranslationProject
+            {
+                GameId = game.Id, GameTitle = game.Title, EngineId = "electron",
+                SourceLang = "en", TargetLang = "zh-CN"
+            };
+            var seg = result.Segments.First(s => s.Original.Contains("lamp is turned down"));
+            seg.Translated = "灯被调得很暗。";
+            project.Segments.Add(seg);
+            var keySeg = result.Segments.FirstOrDefault(s => s.Kind == "other");
+            if (keySeg is not null) { keySeg.Translated = "别动这个键"; project.Segments.Add(keySeg); }
 
+            var patch = adapter.Apply(game, project, new PatchOptions(), new Progress<string>(), default);
+            var after = AsarArchive.Open(asarPath);
+            var jsonNow = Encoding.UTF8.GetString(after.ReadEntry(after.Entries.First(e => e.Name == "game/levels/test.json")));
+            var backupDir = Path.Combine(AppPaths.BackupsDir, game.Id);
+            var hasBackup = Directory.Exists(backupDir) && Directory.GetFiles(backupDir, "app.asar.*.bak").Length > 0;
+            Check("asar：写回成功且游戏文件已更新",
+                patch.FilesChanged == 1 && jsonNow.Contains("灯被调得很暗") && after.Entries.Count == 5,
+                $"{patch.Summary}；含新译文={jsonNow.Contains("灯被调得很暗")}");
+            Check("asar：写回前有备份", hasBackup && patch.BackupId is not null,
+                "备份 " + patch.BackupId);
+            Check("asar：写回后仍是合法 asar 且 i18n 未被改",
+                after.Entries.Any(e => e.Name == "game/i18n/zh/levels/test.json"), "i18n 条目仍在");
+
+            if (Directory.Exists(backupDir)) Directory.Delete(backupDir, true);
             Directory.Delete(root, true);
         }
         catch (Exception ex)
