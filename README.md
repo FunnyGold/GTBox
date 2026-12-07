@@ -29,7 +29,7 @@
 | 引擎 | 识别 | 提取 | 回写 |
 |---|---|---|---|
 | RPG Maker MV / MZ | ✅ | ✅ 对白/选项/角色/道具/技能/系统用语 | ✅ |
-| Ren'Py | ✅ | ✅ 对白/选项 | ✅ |
+| Ren'Py | ✅ | ✅ 对白/选项（散装 `.rpy`；`.rpyc` 只读扫描，v1.63） | ✅ |
 | TyranoBuilder / TyranoScript | ✅ | ✅ `data/scenario/*.ks` | ✅ |
 | Kirikiri 2 / Z | ✅ | ✅ `.xp3` 内 `.ks` + 散装 `.ks` | ✅ 重打包（未修改条目字节级保留） |
 | RPG Maker XP / VX / VX Ace | ✅ | ✅ 对白/选项/角色/道具/技能/系统用语（Ruby Marshal） | ✅ 字节级回写 |
