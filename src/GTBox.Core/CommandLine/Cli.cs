@@ -46,6 +46,7 @@ public static class Cli
                 case "external": return ExternalCommand.Run(list.Skip(1).ToArray());
                 case "pck": return PckCommand.Run(list.Skip(1).ToArray());
                 case "serve": return ServeCommand.Run(list.Skip(1).ToArray());
+                case "overlay": return OverlayCommand.Run(list.Skip(1).ToArray());
                 default:
                     PrintHelp();
                     return 0;
@@ -86,6 +87,8 @@ public static class Cli
   GTBox.exe --cli export    --game <路径> --out <文件.json|.csv|.jsonl 或目录> [--lang en] [--only-untranslated] [--protect-codes] [--with-glossary] [--split-by-file]
   GTBox.exe --cli import    --game <路径> --in <文件.json|.csv|.jsonl>
   GTBox.exe --cli external  --in <文件.csv|tsv|json|jsonl|po|txt> [--out 输出] [--dump] [--field text] [--col 源列,译文列]
+  GTBox.exe --cli overlay   --game <路径> --build            （生成外挂字幕包，不改游戏文件）
+  GTBox.exe --cli overlay   --game <路径> --launch [--seconds 20] [--screenshot x.png]
 
 说明：翻译结果保存在 data\projects\<游戏ID>.project.json，回写前会自动备份到 data\backups\。");
     }

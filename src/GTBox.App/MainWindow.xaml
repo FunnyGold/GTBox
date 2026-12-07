@@ -97,7 +97,7 @@
 
                 <StackPanel Grid.Row="2" Margin="20,10,20,18">
                     <TextBlock Text="本地翻译 · 不注入进程" Style="{StaticResource MutedText}" FontSize="11"/>
-                    <TextBlock Text="v1.67.0" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
+                    <TextBlock Text="v1.68.0" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
                 </StackPanel>
             </Grid>
         </Border>
@@ -263,6 +263,8 @@
                                                     Margin="0,0,4,6"/>
                                             <Button Content="汉化翻译" Command="{Binding ExtractCommand}" Style="{StaticResource GhostButton}"
                                                     Margin="4,0,0,6"/>
+                                            <Button Content="字幕启动（不改文件）" Command="{Binding LaunchOverlayCommand}" Style="{StaticResource SubtleButton}"
+                                                    Margin="0,0,4,0" ToolTip="只对 Electron 游戏有效：用调试端口启动并注入字幕脚本，游戏文件一个字节都不改；关掉游戏即恢复原文"/>
                                             <Button Content="备份存档" Command="{Binding BackupSaveCommand}" Style="{StaticResource GhostButton}"
                                                     Margin="0,0,4,0"/>
                                             <Button Content="打开目录" Command="{Binding OpenGameFolderCommand}" Style="{StaticResource GhostButton}"

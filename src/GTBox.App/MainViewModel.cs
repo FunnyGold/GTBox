@@ -135,6 +135,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         InitDataImport();
         InitGlossaryAudit();
         InitGlossaryCleanup();
+        InitOverlay();
         InitUpdateCommands();
         InitWholePackCommand();
         RestoreLegacyPerfCommand = new RelayCommand(RestoreLegacyPerf);
