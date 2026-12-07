@@ -151,10 +151,22 @@ GTBox/
 
 ---
 
+## 运行参数默认值（安装即生效）
+
+| 参数 | 默认 |
+|---|---|
+| 并发请求 | 8 |
+| 请求超时 | 120 秒 |
+| 最大输出 tokens | 1024 |
+| 每批条数 | 1（一行一个请求，最稳；想快改成 0/自动 或 8–20） |
+| 每批字符上限 | 12000 |
+
+「整包翻译」按数据文件成批，不受「每批条数」限制。
+
 ## 下载
 
-- 安装版（推荐，支持自动更新）：[GTBox-1.48.1-Setup.exe](https://github.com/FunnyGold/GTBox/releases/latest)
-- 绿色版（解压即用，不自动升级）：[GTBox-1.48.1-win-x64.zip](https://github.com/FunnyGold/GTBox/releases/latest)
+- 安装版（推荐，支持自动更新）：[GTBox-1.49.0-Setup.exe](https://github.com/FunnyGold/GTBox/releases/latest)
+- 绿色版（解压即用，不自动升级）：[GTBox-1.49.0-win-x64.zip](https://github.com/FunnyGold/GTBox/releases/latest)
 
 安装版会自己检查更新：启动 3 秒后静默比对 `gtbox-update.json`，发现新版弹窗显示说明，
 一键下载 → SHA-256 校验 → 静默升级 → 自动重启。绿色版只会打开下载页，不会偷偷装到别处。
