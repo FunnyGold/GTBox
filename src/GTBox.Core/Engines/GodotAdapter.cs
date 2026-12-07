@@ -29,7 +29,8 @@ public sealed class GodotAdapter : IEngineAdapter
     public string Id => "godot";
     public string DisplayName => "Godot";
     public bool CanExtract => true;
-    public bool CanPatch => false;      // 只读
+    /// <summary>只对"文本条目"（json/csv/txt/tscn/tres）可写；.scn/.res 仍只读。</summary>
+    public bool CanPatch => true;
 
     private static readonly string[] BinaryExt = { ".scn", ".res" };
     private static readonly string[] TextExt = { ".tx", ".tscn", ".tres", ".csv", ".json", ".txt" };
@@ -309,14 +310,160 @@ public sealed class GodotAdapter : IEngineAdapter
         return s.Length >= 6 && char.IsUpper(s[0]) && letters >= s.Length * 0.7;
     }
 
+    /// <summary>
+    /// 写回：只改 pck 里的**文本条目**（json/csv/txt/tscn/tres）——按 JSON/行做精确替换，
+    /// 重新打包 pck 后校验再原子替换；<c>.scn/.res</c> 里的文本仍只读（要重建变体表）。
+    /// 内嵌在 exe 里的 pck 暂不支持写回（要重写整个 exe）。
+    /// </summary>
     public PatchResult Apply(GameEntry game, TranslationProject project, PatchOptions options,
         IProgress<string>? progress, CancellationToken ct)
     {
         var result = new PatchResult();
-        result.Warnings.Add("Godot 的 .pck 写回还没实现：这次没有改动任何游戏文件。" +
-                            "（改 .scn/.res 要重建变体表，风险高，后续单独做）");
+        var found = FindPack(game);
+        if (found is null)
+        {
+            result.Warnings.Add("没找到可读的 .pck，无法写回。");
+            return result;
+        }
+
+        var (pck, source) = found.Value;
+        if (pck.IsEmbedded)
+        {
+            result.Warnings.Add("这个 pck 内嵌在 exe 里（" + Path.GetFileName(source) +
+                                "），写回要重写整个 exe，暂不支持；只改了独立 .pck 的游戏。");
+            return result;
+        }
+
+        var groups = project.Segments
+            .Where(s => s.HasTranslation && s.Original != s.Translated && s.File.StartsWith("pck|"))
+            .GroupBy(s => s.File, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        if (groups.Count == 0) { result.Warnings.Add("没有需要写回的译文"); return result; }
+
+        var pending = new Dictionary<string, byte[]>(StringComparer.Ordinal);
+        var skippedBinary = 0;
+        foreach (var group in groups)
+        {
+            ct.ThrowIfCancellationRequested();
+            var entryPath = group.Key["pck|".Length..];
+            var ext = Ext(entryPath);
+            if (!TextExt.Contains(ext))
+            {
+                skippedBinary += group.Count();
+                continue;
+            }
+            var entry = pck.Find(entryPath);
+            if (entry is null) { result.Warnings.Add($"{entryPath}：pck 里没有这个文件，跳过"); continue; }
+
+            var text = Encoding.UTF8.GetString(entry.Data.Length > 0 ? entry.Data : pck.ReadData(entry));
+            var updated = text;
+            int changed = 0;
+            foreach (var seg in group)
+            {
+                if (seg.Kind == "other") continue;      // 键名不动
+                var needle = SerializeLiteral(seg.Original);
+                var replacement = SerializeLiteral(seg.Translated);
+                if (!updated.Contains(needle, StringComparison.Ordinal)) continue;
+                var before = updated.Length;
+                updated = updated.Replace(needle, replacement, StringComparison.Ordinal);
+                if (updated.Length != before) changed++;
+            }
+            if (updated == text) continue;
+
+            if (ext == ".json")
+            {
+                try { JsonNode.Parse(updated); }
+                catch (Exception ex)
+                {
+                    result.Warnings.Add($"{entryPath}：替换后 JSON 不合法，已放弃（{ex.Message}）");
+                    continue;
+                }
+            }
+
+            pending[entry.Path.TrimStart('/')] = Encoding.UTF8.GetBytes(updated);
+            result.ValuesChanged += changed;
+            result.FilesChanged++;
+            progress?.Report($"{entryPath}：{changed} 处");
+        }
+
+        if (skippedBinary > 0)
+            result.Warnings.Add($"有 {skippedBinary} 条译文在 .scn/.res 里，Godot 这些二进制资源写回暂不支持，已跳过。");
+        if (pending.Count == 0)
+        {
+            result.Warnings.Add("没有可写回的内容（文本条目里没匹配到原文，或都落在 .scn/.res 里）。");
+            return result;
+        }
+
+        // 备份 → Build → 写临时文件 → 校验 → 替换
+        string? backupPath = null;
+        if (options.CreateBackup)
+        {
+            try
+            {
+                var dir = Path.Combine(AppPaths.BackupsDir, game.Id);
+                Directory.CreateDirectory(dir);
+                backupPath = Path.Combine(dir, Path.GetFileName(source) + "." + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".bak");
+                File.Copy(source, backupPath, overwrite: false);
+                result.BackupId = Path.GetFileName(backupPath);
+            }
+            catch (Exception ex)
+            {
+                result.Warnings.Add("备份 pck 失败，已中止写回：" + ex.Message);
+                return result;
+            }
+        }
+
+        var temp = source + ".gtbox-new";
+        try
+        {
+            foreach (var (name, bytes) in pending) pck.Set(name, bytes);
+            var built = pck.Build();
+
+            // 先写临时文件并重新打开校验，通过了再替换
+            File.WriteAllBytes(temp, built);
+            var check = GodotPck.Read(temp);
+            if (check.Entries.Count != pck.Entries.Count)
+                throw new InvalidDataException($"条目数不一致（{pck.Entries.Count} → {check.Entries.Count}）");
+            foreach (var (name, bytes) in pending)
+            {
+                var e = check.Find(name);
+                if (e is null) throw new InvalidDataException($"{name} 在重打包后找不到");
+                var round = Encoding.UTF8.GetString(check.ReadData(e));
+                if (round != Encoding.UTF8.GetString(bytes))
+                    throw new InvalidDataException($"{name} 回读内容不一致");
+            }
+
+            if (options.ClearReadOnly)
+            {
+                try { File.SetAttributes(source, File.GetAttributes(source) & ~FileAttributes.ReadOnly); }
+                catch { }
+            }
+            File.Move(temp, source, overwrite: true);
+        }
+        catch (Exception ex)
+        {
+            result.Warnings.Add("重打包 pck 失败，原文件未修改：" + ex.Message);
+            try { if (File.Exists(temp)) File.Delete(temp); } catch { }
+            return result;
+        }
+        finally
+        {
+            try { if (File.Exists(temp)) File.Delete(temp); } catch { }
+        }
+
+        result.Warnings.Add($"已重打包 {Path.GetFileName(source)}，改了 {pending.Count} 个文本文件。" +
+                            (backupPath is null ? "" : $"（备份：{backupPath}）"));
         return result;
     }
+
+    private static readonly JsonSerializerOptions LiteralJson = new()
+    {
+        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+    };
+
+    /// <summary>JSON 字面量（带引号），中文保持可读。</summary>
+    private static string SerializeLiteral(string s)
+        => JsonSerializer.Serialize(s, LiteralJson);
 
     public string? FindSaveDirectory(GameEntry game) => null;
 }

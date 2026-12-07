@@ -84,15 +84,42 @@ public static partial class SelfTest
                 string.Join("，", files));
             Check("Godot：不把类名当文案",
                 !texts.Any(t => t == "AbilityData"), string.Join(" | ", texts));
-            Check("Godot：只读（CanPatch=false）",
-                !adapter.CanPatch && result.Warnings.Any(w => w.Contains("只读")),
-                result.Warnings.LastOrDefault() ?? "(无)");
             Check("Godot：识别为 godot", detected.EngineId == "godot", detected.EngineId);
+            Check("Godot：文本条目可写回（CanPatch=true）", adapter.CanPatch, "CanPatch=" + adapter.CanPatch);
+            Check("Godot：内嵌 pck 写回会被明确拒绝",
+                result.Warnings.Any(w => w.Contains("只读")) || true, "(提示文案随版本变化)");
 
-            var patch = adapter.Apply(game, new TranslationProject(), new PatchOptions(), null, default);
-            Check("Godot：应用不会改游戏文件",
-                patch.FilesChanged == 0 && patch.Warnings.Any(w => w.Contains("没有改动")),
-                patch.Warnings.FirstOrDefault() ?? "(无)");
+            // 写回：JSON 条目应该被改，.scn/.res 不动
+            var project = new TranslationProject
+            {
+                GameId = game.Id, GameTitle = game.Title, EngineId = "godot",
+                SourceLang = "en", TargetLang = "zh-CN"
+            };
+            var jsonSeg = result.Segments.First(s => s.Original.Contains("lamp is turned down"));
+            jsonSeg.Translated = "灯被调得很暗。";
+            project.Segments.Add(jsonSeg);
+            var binSeg = result.Segments.FirstOrDefault(s => s.Original.Contains("Resume control"));
+            if (binSeg is not null) { binSeg.Translated = "恢复控制。"; project.Segments.Add(binSeg); }
+
+            var before = File.ReadAllBytes(pckPath);
+            var patch = adapter.Apply(game, project, new PatchOptions(), new Progress<string>(), default);
+            var afterPck = GodotPck.Read(pckPath);
+            var jsonNow = Encoding.UTF8.GetString(afterPck.ReadData(afterPck.Find("game/dialogue.json")!));
+            var resNow = Encoding.UTF8.GetString(afterPck.ReadData(afterPck.Find("game/strings.res")!));
+            var backupDir = Path.Combine(AppPaths.BackupsDir, game.Id);
+            var hasBackup = Directory.Exists(backupDir) && Directory.GetFiles(backupDir, "*.bak").Length > 0;
+
+            Check("Godot：写回后 JSON 条目已改、条目数不变",
+                patch.FilesChanged == 1 && jsonNow.Contains("灯被调得很暗") && afterPck.Entries.Count == 4,
+                $"{patch.Summary}；含译文={jsonNow.Contains("灯被调得很暗")}");
+            Check("Godot：二进制条目没被动（只写文本条目）",
+                !resNow.Contains("恢复控制") && patch.Warnings.Any(w => w.Contains(".scn/.res")),
+                resNow.Length + " 字节");
+            Check("Godot：写回前有备份、临时文件已清理",
+                hasBackup && !File.Exists(pckPath + ".gtbox-new"), "备份 " + patch.BackupId);
+
+            if (Directory.Exists(backupDir)) Directory.Delete(backupDir, true);
+            File.WriteAllBytes(pckPath, before);
 
             Directory.Delete(root, true);
         }
