@@ -135,6 +135,9 @@ public sealed class AppSettings
     public bool AutoApplyAfterQueue { get; set; }
     /// <summary>提取文本后自动扫描术语候选。</summary>
     public bool AutoScanGlossary { get; set; }
+
+    /// <summary>扫描术语候选时，只列出现 ≥ 这个次数（默认 2；首次扫描/还没译文时用 1）。</summary>
+    public int GlossaryScanMinCount { get; set; } = 2;
     /// <summary>CSV 导入只新增，不覆盖已有译文。</summary>
     public bool GlossaryImportAddOnly { get; set; }
     /// <summary>CSV 导入范围：all / global / game。</summary>
