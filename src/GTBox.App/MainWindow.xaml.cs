@@ -54,6 +54,7 @@ public partial class MainWindow : Window, IUiService
         {
             Width = Math.Max(MinWidth, _vm.Settings.WindowWidth > 0 ? _vm.Settings.WindowWidth : Width);
             Height = Math.Max(MinHeight, _vm.Settings.WindowHeight > 0 ? _vm.Settings.WindowHeight : Height);
+            _vm.ShowStartupNotices();
         };
     }
 

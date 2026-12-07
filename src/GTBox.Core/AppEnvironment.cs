@@ -20,10 +20,18 @@ public static class AppPaths
     public static string SaveBackupsDir => Path.Combine(DataDir, "save-backups");
     public static string SaveEditsDir => Path.Combine(DataDir, "save-edits");
 
+    /// <summary>启动时如果自动导入了旧数据，这里是来源目录（没有就是 null）。</summary>
+    public static string? MigratedFrom { get; private set; }
+
+    /// <summary>自动导入的文件数（0 = 没导入）。</summary>
+    public static int MigratedFiles { get; private set; }
+
     public static void Initialize(string? overrideDir = null)
     {
         AppDir = AppContext.BaseDirectory;
         var envDir = Environment.GetEnvironmentVariable("GTBOX_DATA_DIR");
+        // GTBOX_DATA_DIR 是测试/调试用的强制指定，不参与"自动导入旧数据"（避免污染测试）
+        var isForced = overrideDir is not null || !string.IsNullOrWhiteSpace(envDir);
         var candidate = overrideDir ?? (string.IsNullOrWhiteSpace(envDir) ? Path.Combine(AppDir, "data") : envDir);
         try
         {
@@ -41,6 +49,29 @@ public static class AppPaths
 
         foreach (var d in new[] { DataDir, BackupsDir, ProjectsDir, LogsDir, SaveBackupsDir, SaveEditsDir })
             Directory.CreateDirectory(d);
+
+        // 空的 data（换了安装位置 / 首次用安装版）→ 试着把旧数据补进来，绝不动已有文件
+        if (!isForced && Storage.DataMigration.IsEmpty(DataDir))
+        {
+            foreach (var old in Storage.DataMigration.FindCandidates(DataDir, AppDir))
+            {
+                try
+                {
+                    var n = Storage.DataMigration.Import(old, DataDir, out _);
+                    if (n > 0)
+                    {
+                        MigratedFrom = old;
+                        MigratedFiles = n;
+                        Log.Info(Storage.DataMigration.Describe(n, 0, old));
+                        break;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Log.Warn($"导入旧数据失败（{old}）：{ex.Message}");
+                }
+            }
+        }
     }
 }
 
