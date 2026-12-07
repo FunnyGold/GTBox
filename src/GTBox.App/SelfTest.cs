@@ -79,6 +79,7 @@ public static partial class SelfTest
             TestRpaArchive();
             TestRenpyArchiveExtract();
             TestElectronAsar();
+            TestGodotPck();
             TestPerfAndEdges();
             TestThinkingAutoHeal();
             TestEngineDiagnostics();
