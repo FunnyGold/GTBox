@@ -1,0 +1,285 @@
+using GTBox.Core.Models;
+using GTBox.Core.Storage;
+
+namespace GTBox.Core.Engines;
+
+/// <summary>
+/// Twine / SugarCube 单文件 HTML：文本分布在
+/// <list type="bullet">
+/// <item>passage 正文（多数游戏只是宏调用，少数会写散文）</item>
+/// <item>内联的 <c>twine-javascript</c> 脚本（SugarCube 游戏的剧情通常在脚本里）</item>
+/// </list>
+/// 提取时只挑"像文案"的片段；写回时按字面量的精确位置替换（JS 字符串按转义规则重写），
+/// 音频/图片那种 <c>application/x-*</c> 的 base64 script 块完全不碰。
+/// </summary>
+public sealed class TwineAdapter : IEngineAdapter
+{
+    private readonly string _id;
+
+    public TwineAdapter(string id = "twine")
+    {
+        _id = id;
+        DisplayName = "Twine / SugarCube";
+    }
+
+    public string Id => _id;
+    public string DisplayName { get; }
+    public bool CanExtract => true;
+    public bool CanPatch => true;
+
+    /// <summary>找到游戏的那个 HTML（优先用 ExePath，否则在根目录找含 tw-storydata 的 .html）。</summary>
+    public static string? FindHtml(GameEntry game)
+    {
+        if (!string.IsNullOrWhiteSpace(game.ExePath) && game.ExePath.EndsWith(".html", StringComparison.OrdinalIgnoreCase) &&
+            File.Exists(game.ExePath))
+            return game.ExePath;
+
+        try
+        {
+            foreach (var f in Directory.EnumerateFiles(game.RootDir, "*.html", SearchOption.TopDirectoryOnly))
+                if (LooksLikeTwine(f)) return f;
+            foreach (var f in Directory.EnumerateFiles(game.RootDir, "*.htm", SearchOption.TopDirectoryOnly))
+                if (LooksLikeTwine(f)) return f;
+        }
+        catch { }
+        return null;
+    }
+
+    /// <summary>只看文件开头一段，找 &lt;tw-storydata 或 SugarCube 标记。</summary>
+    public static bool LooksLikeTwine(string path)
+    {
+        try
+        {
+            using var fs = File.OpenRead(path);
+            int take = (int)Math.Min(fs.Length, 8L * 1024 * 1024);
+            var buf = new byte[take];
+            int read = 0;
+            while (read < take)
+            {
+                int n = fs.Read(buf, read, take - read);
+                if (n <= 0) break;
+                read += n;
+            }
+            var text = System.Text.Encoding.UTF8.GetString(buf, 0, read);
+            return text.Contains("tw-storydata", StringComparison.OrdinalIgnoreCase) ||
+                   text.Contains("application-name\" content=\"SugarCube\"", StringComparison.OrdinalIgnoreCase);
+        }
+        catch { return false; }
+    }
+
+    public ExtractionResult Extract(GameEntry game, ExtractionOptions options, IProgress<string>? progress, CancellationToken ct)
+    {
+        var result = new ExtractionResult();
+        var html = FindHtml(game);
+        if (html is null)
+        {
+            result.Warnings.Add("没找到 Twine 的 .html（需要包含 <tw-storydata>）");
+            return result;
+        }
+
+        var text = File.ReadAllText(html, System.Text.Encoding.UTF8);
+        var doc = TwineDocument.Parse(text);
+        if (doc is null)
+        {
+            result.Warnings.Add("HTML 里没有 <tw-storydata>，不是 Twine 导出文件");
+            return result;
+        }
+
+        var rel = Path.GetRelativePath(game.RootDir, html).Replace('\\', '/');
+        result.FilesScanned = 1;
+        progress?.Report($"{rel}：passages {doc.Passages.Count} 个，脚本 {doc.Scripts.Count} 段");
+
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        int passages = 0, literals = 0;
+
+        // 1) passage 正文
+        foreach (var p in doc.Passages)
+        {
+            ct.ThrowIfCancellationRequested();
+            if (p.IsScriptPassage || p.IsStylesheetPassage) continue;
+            var plain = TwineDocument.DecodeBody(p.RawBody);
+            var pieces = TwineDocument.SplitProse(plain);
+            for (int i = 0; i < pieces.Count; i++)
+            {
+                var t = pieces[i].text;
+                if (!TwineDocument.LooksProse(t)) continue;
+                var key = Overlay.OverlayPackage.Normalize(t);
+                if (key.Length == 0 || !seen.Add(key)) continue;
+                result.Segments.Add(new Segment
+                {
+                    Id = $"tw-pg-{p.Pid}-{i}",
+                    File = rel,
+                    Locator = $"pg:{p.Pid}:{i}",
+                    Original = t.Trim(),
+                    Kind = "message",
+                    Speaker = p.Name
+                });
+                passages++;
+            }
+        }
+
+        // 2) twine-javascript 里的字符串字面量
+        foreach (var script in doc.Scripts)
+        {
+            ct.ThrowIfCancellationRequested();
+            if (!script.IsStoryJavaScript) continue;
+            foreach (var lit in JsLiterals.Scan(script.Content, script.ContentStart))
+            {
+                var t = lit.Value;
+                if (!TwineDocument.LooksProse(t)) continue;
+                var key = Overlay.OverlayPackage.Normalize(t);
+                if (key.Length == 0 || !seen.Add(key)) continue;
+                result.Segments.Add(new Segment
+                {
+                    Id = $"tw-js-{lit.Start}",
+                    File = rel,
+                    Locator = $"js:{lit.Start}:{lit.Length}",
+                    Original = t.Trim(),
+                    Kind = "message",
+                    Speaker = ""
+                });
+                literals++;
+            }
+        }
+
+        result.Summary = $"Twine（{doc.Format} {doc.FormatVersion}）：passage 文案 {passages} 条、脚本字符串 {literals} 条，共 {result.Segments.Count} 条";
+        progress?.Report(result.Summary);
+        return result;
+    }
+
+    public PatchResult Apply(GameEntry game, TranslationProject project, PatchOptions options, IProgress<string>? progress, CancellationToken ct)
+    {
+        var result = new PatchResult();
+        var html = FindHtml(game);
+        if (html is null)
+        {
+            result.Warnings.Add("没找到 Twine 的 .html");
+            return result;
+        }
+
+        // 原文 → 译文（归一化后匹配，和写回其它引擎一致）
+        var dict = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var s in project.Segments)
+        {
+            if (s.Excluded || !s.HasTranslation) continue;
+            var key = Overlay.OverlayPackage.Normalize(s.Original);
+            if (key.Length == 0) continue;
+            dict[key] = s.Translated;
+        }
+        if (dict.Count == 0)
+        {
+            result.Warnings.Add("项目里没有已翻译的条目");
+            return result;
+        }
+
+        var text = File.ReadAllText(html, System.Text.Encoding.UTF8);
+        var doc = TwineDocument.Parse(text);
+        if (doc is null)
+        {
+            result.Warnings.Add("HTML 里没有 <tw-storydata>");
+            return result;
+        }
+
+        // 在原文里的替换点：start / length / 新内容
+        var edits = new List<(int start, int length, string replacement)>();
+
+        // 1) passage 正文：解码 → 切片替换 → 重新编码整段 body
+        foreach (var p in doc.Passages)
+        {
+            ct.ThrowIfCancellationRequested();
+            if (p.IsScriptPassage || p.IsStylesheetPassage) continue;
+            var plain = TwineDocument.DecodeBody(p.RawBody);
+            var pieces = TwineDocument.SplitProse(plain);
+            var sb = new System.Text.StringBuilder(plain.Length + 64);
+            int pos = 0;
+            bool changed = false;
+            foreach (var (start, length, t) in pieces)
+            {
+                sb.Append(plain, pos, start - pos);
+                var key = Overlay.OverlayPackage.Normalize(t);
+                if (dict.TryGetValue(key, out var zh) && !string.IsNullOrWhiteSpace(zh))
+                {
+                    // 保留首尾空白
+                    var lead = t.Length - t.TrimStart().Length;
+                    var trail = t.Length - t.TrimEnd().Length;
+                    sb.Append(t[..lead]).Append(zh.Trim()).Append(t[(t.Length - trail)..]);
+                    changed = true;
+                }
+                else sb.Append(t);
+                pos = start + length;
+            }
+            sb.Append(plain, pos, plain.Length - pos);
+            if (!changed) continue;
+
+            var encoded = TwineDocument.EncodeBody(sb.ToString());
+            edits.Add((p.BodyStart, p.BodyLength, encoded));
+        }
+
+        // 2) 脚本字符串：重新扫描（位置是相对整个文件的）
+        foreach (var script in doc.Scripts)
+        {
+            ct.ThrowIfCancellationRequested();
+            if (!script.IsStoryJavaScript) continue;
+            foreach (var lit in JsLiterals.Scan(script.Content, script.ContentStart))
+            {
+                var key = Overlay.OverlayPackage.Normalize(lit.Value);
+                if (!dict.TryGetValue(key, out var zh) || string.IsNullOrWhiteSpace(zh)) continue;
+                var escaped = TwineDocument.EscapeJs(zh.Trim(), lit.Quote);
+                edits.Add((lit.Start, lit.Length, $"{lit.Quote}{escaped}{lit.Quote}"));
+            }
+        }
+
+        if (edits.Count == 0)
+        {
+            result.Warnings.Add("没有可替换的文本（译文和原文都对不上）");
+            return result;
+        }
+
+        // 单趟拼接（20 MB 文件 + 上万处替换，逐处 Remove/Insert 会慢到不可用）
+        edits.Sort((a, b) => a.start.CompareTo(b.start));
+        var outText = new System.Text.StringBuilder(text.Length + edits.Count * 8);
+        int cursor = 0, applied = 0;
+        foreach (var (start, length, replacement) in edits)
+        {
+            if (start < cursor || start + length > text.Length) continue;   // 重叠或越界，跳过
+            outText.Append(text, cursor, start - cursor).Append(replacement);
+            cursor = start + length;
+            applied++;
+        }
+        outText.Append(text, cursor, text.Length - cursor);
+
+        // 备份
+        string? backupId = null;
+        if (options.CreateBackup)
+        {
+            try
+            {
+                var rel = Path.GetRelativePath(game.RootDir, html).Replace('\\', '/');
+                backupId = new BackupService().Create(game, new[] { rel }, "patch", "写回 Twine HTML 前备份").Id;
+            }
+            catch (Exception ex) { result.Warnings.Add("备份失败：" + ex.Message); }
+        }
+
+        // 写回 + 自校验
+        var bytes = new System.Text.UTF8Encoding(false).GetBytes(outText.ToString());
+        File.WriteAllBytes(html, bytes);
+
+        var check = TwineDocument.Parse(File.ReadAllText(html, System.Text.Encoding.UTF8));
+        if (check is null)
+        {
+            result.Warnings.Add("写回后无法解析 <tw-storydata>，请用备份还原！");
+        }
+        else if (check.Passages.Count != doc.Passages.Count)
+        {
+            result.Warnings.Add($"passage 数变化（{doc.Passages.Count} → {check.Passages.Count}），请检查！");
+        }
+
+        result.FilesChanged = 1;
+        result.ValuesChanged = edits.Count;
+        result.BackupId = backupId;
+        progress?.Report($"Twine 写回：{edits.Count} 处（备份 {backupId ?? "无"}）");
+        return result;
+    }
+
+    public string? FindSaveDirectory(GameEntry game) => null;   // SugarCube 存在浏览器 localStorage 里
+}

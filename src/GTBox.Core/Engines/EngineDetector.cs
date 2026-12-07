@@ -36,6 +36,14 @@ public static class EngineDetector
 
     public static DetectedEngine DetectInDirectory(string root, string? exePath = null)
     {
+        // Twine 单文件 HTML：直接认，不需要 exe
+        if (!string.IsNullOrWhiteSpace(exePath) && exePath!.EndsWith(".html", StringComparison.OrdinalIgnoreCase) &&
+            TwineAdapter.LooksLikeTwine(exePath))
+            return Make("twine", 95, "检测到 Twine/SugarCube 单文件 HTML", root);
+        foreach (var html in SafeHtmlFiles(root))
+            if (TwineAdapter.LooksLikeTwine(html))
+                return Make("twine", 85, "目录里有 Twine 单文件 HTML（" + Path.GetFileName(html) + "）", root);
+
         string R(string rel) => Path.Combine(root, rel);
         bool Has(string rel) => File.Exists(R(rel)) || Directory.Exists(R(rel));
         bool HasFile(string pattern)
@@ -197,11 +205,26 @@ public static class EngineDetector
         catch { return 0; }
     }
 
+    /// <summary>根目录下的 .html/.htm（容错）。</summary>
+    private static IEnumerable<string> SafeHtmlFiles(string dir)
+    {
+        var list = new List<string>();
+        try
+        {
+            list.AddRange(Directory.EnumerateFiles(dir, "*.html", SearchOption.TopDirectoryOnly));
+            list.AddRange(Directory.EnumerateFiles(dir, "*.htm", SearchOption.TopDirectoryOnly));
+        }
+        catch { }
+        return list;
+    }
+
     /// <summary>在目录里找候选游戏主程序。</summary>
     public static List<string> FindCandidateExes(string dir)
     {
         var bad = new[] { "unins", "setup", "config", "tool", "维持", "updater", "crash", "vcredist", "dxsetup", "redist" };
         var result = new List<string>();
+        foreach (var html in SafeHtmlFiles(dir))
+            if (TwineAdapter.LooksLikeTwine(html)) result.Add(html);
         try
         {
             foreach (var f in Directory.EnumerateFiles(dir, "*.exe", SearchOption.TopDirectoryOnly))

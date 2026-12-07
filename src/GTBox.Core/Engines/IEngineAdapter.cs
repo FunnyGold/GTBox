@@ -50,6 +50,7 @@ public static class EngineCatalog
         new() { Id = "unity", Name = "Unity", Family = "其它", CanExtract = true, CanPatch = false, ReadOnly = true, Note = "*.unity3d/*.bundle/*.assets 的字符串扫描，只读" },
         new() { Id = "godot", Name = "Godot", Family = "其它", CanExtract = true, CanPatch = false, ReadOnly = true, Note = ".pck / exe 内嵌 pck 的 .scn/.res 文本，只读提取" },
         new() { Id = "electron", Name = "Electron", Family = "其它", CanExtract = true, CanPatch = true, Note = "resources/app.asar 的 game/**/*.json，提取与重打包" },
+        new() { Id = "twine", Name = "Twine / SugarCube（HTML）", Family = "视觉小说", CanExtract = true, CanPatch = true, Note = "单文件 .html：passage 文案 + story JS 字符串，读写" },
         new() { Id = "srpg", Name = "SRPG Studio", Family = "其它", CanExtract = false, CanPatch = false, ReadOnly = true, Note = "暂不支持" },
         new() { Id = "generic", Name = "通用文本", Family = "通用", CanExtract = true, CanPatch = true, Note = "扫描 JSON/CSV/TXT/KS 中的可读文本" },
     };

@@ -1,0 +1,104 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using GTBox.Core;
+using GTBox.Core.Engines;
+using GTBox.Core.Models;
+using GTBox.Core.Storage;
+
+namespace GTBox.App;
+
+public static partial class SelfTest
+{
+    /// <summary>Twine / SugarCube：词法、解析、提取、写回。</summary>
+    private static void TestTwine()
+    {
+        try
+        {
+            // 1) JS 词法：正则里的引号不能把后面的字符串带偏
+            const string js = "var a = 'hello there'; var re = /['\"]/g; var b = \"second one\"; var t = `tpl ${ x } tail`;";
+            var lits = JsLiterals.Scan(js);
+            var values = lits.Select(l => l.Value).ToList();
+            Check("Twine：JS 词法能跨过正则/模板串",
+                values.Contains("hello there") && values.Contains("second one") && values.Count == 2,
+                string.Join(" | ", values));
+
+            // 2) 转义往返
+            var escaped = TwineDocument.EscapeJs("引号\"和'斜杠\\换行\n", '"');
+            var back = JsLiterals.Scan("\"" + escaped + "\"");
+            Check("Twine：JS 字符串转义往返",
+                back.Count == 1 && back[0].Value == "引号\"和'斜杠\\换行\n", escaped);
+
+            // 3) 解析 + 提取 + 写回（合成一个 SugarCube 文件）
+            var fixture = """
+            <!DOCTYPE html><html><head><title>Fixture</title></head><body>
+            <tw-storydata name="Fixture" startnode="1" creator="Twine" creator-version="2.10.0" format="SugarCube" format-version="2.37.3" ifid="X" options="" tags="" zoom="1" hidden>
+            <style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">.a{color:red}</style>
+            <script role="script" id="twine-user-script" type="text/twine-javascript">
+            // 注释里的 '单引号' 不能算字符串
+            var greeting = "Welcome to the wastes, traveler.";
+            var re = /['"]/g;
+            var after = 'This line comes after a regex.';
+            </script>
+            <tw-passagedata pid="1" name="Start" tags="" position="100,100" size="100,100">&lt;h2&gt;The Depot&lt;/h2&gt;
+            &lt;&lt;if $alive&gt;&gt;You made it through the night.&lt;&lt;/if&gt;&gt;
+            &lt;a href="#"&gt;Go north&lt;/a&gt;</tw-passagedata>
+            <tw-passagedata pid="2" name="Code" tags="script" position="100,200" size="100,100">console.log('not prose at all');</tw-passagedata>
+            </tw-storydata></body></html>
+            """;
+            var dir = Path.Combine(AppPaths.DataDir, "selftest-twine");
+            Directory.CreateDirectory(dir);
+            var html = Path.Combine(dir, "fixture.html");
+            File.WriteAllText(html, fixture, new System.Text.UTF8Encoding(false));
+
+            var game = new GameEntry
+            {
+                Id = "selftest-twine", Title = "Fixture", EngineId = "twine",
+                ExePath = html, RootDir = dir
+            };
+
+            var extract = new TwineAdapter().Extract(game, new ExtractionOptions(), null, CancellationToken.None);
+            var originals = extract.Segments.Select(s => s.Original).ToList();
+            Check("Twine：提取 passage 文案与脚本字符串",
+                originals.Contains("Welcome to the wastes, traveler.") &&
+                originals.Contains("This line comes after a regex.") &&
+                originals.Contains("You made it through the night.") &&
+                originals.Contains("Go north") &&
+                !originals.Any(o => o.Contains("not prose at all")),
+                $"{extract.Segments.Count} 条：" + string.Join(" / ", originals.Take(6)));
+
+            // 写回
+            var project = new TranslationProject
+            {
+                GameId = game.Id, GameTitle = game.Title, EngineId = "twine",
+                Segments = extract.Segments.Select(s => new Segment
+                {
+                    Original = s.Original,
+                    Translated = "【译】" + s.Original
+                }).ToList()
+            };
+            var patch = new TwineAdapter().Apply(game, project, new PatchOptions { CreateBackup = true }, null, CancellationToken.None);
+            var after = File.ReadAllText(html);
+            var doc2 = TwineDocument.Parse(after);
+            Check("Twine：写回后结构完好、译文落盘",
+                patch.ValuesChanged > 0 &&
+                doc2 is not null && doc2.Passages.Count == 2 &&
+                after.Contains("【译】Welcome to the wastes, traveler.") &&
+                after.Contains("【译】You made it through the night.") &&
+                after.Contains("console.log('not prose at all');") &&      // script 标签的 passage 不动
+                after.Contains("var re = /['\"]/g;"),                       // 正则原样保留
+                $"{patch.ValuesChanged} 处 / {patch.Summary}");
+
+            Check("Twine：检测能认出单文件 HTML", EngineDetector.Detect(html).EngineId == "twine",
+                EngineDetector.Detect(html).Reason);
+
+            try { Directory.Delete(dir, true); } catch { }
+        }
+        catch (Exception ex)
+        {
+            Check("Twine：自测不崩", false, ex.GetType().Name + ": " + ex.Message);
+        }
+    }
+}
