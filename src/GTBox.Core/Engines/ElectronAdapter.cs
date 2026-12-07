@@ -21,7 +21,7 @@ public sealed class ElectronAdapter : IEngineAdapter
     public string Id => "electron";
     public string DisplayName => "Electron";
     public bool CanExtract => true;
-    public bool CanPatch => false;      // 只读
+    public bool CanPatch => true;
 
     /// <summary>找到归档：<c>resources/app.asar</c> 或根目录的 <c>app.asar</c>。</summary>
     public static string? FindAsar(GameEntry game)
@@ -97,14 +97,23 @@ public sealed class ElectronAdapter : IEngineAdapter
         if (i18nCount > 0)
             result.Warnings.Add($"跳过 {i18nCount} 个 game/i18n/*.json（那是已有译文，不是原文）。");
 
-        result.Warnings.Add("Electron 目前只读：译文不会写回 app.asar。可以先在 GTBox 里翻译、导出，再自己打回包里；" +
-                            "写回功能会在后续版本加。");
+        result.Warnings.Add("Electron 的写回会重打包 app.asar（写前自动备份、写后校验）；" +
+                            "游戏语言若仍显示原文，检查游戏内语言设置或 i18n 表是否优先。");
 
         result.Summary = $"扫描 {result.FilesScanned} 个 JSON（app.asar 内共 {archive.Entries.Count} 个文件），" +
                          $"提取 {result.Segments.Count} 条";
         Log.Info(result.Summary);
         return result;
     }
+
+    private static readonly System.Text.Json.JsonSerializerOptions LiteralJson = new()
+    {
+        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+    };
+
+    /// <summary>把字符串序列化成 JSON 字面量（带引号），中文保持可读而不是 \uXXXX。</summary>
+    private static string SerializeLiteral(string s)
+        => System.Text.Json.JsonSerializer.Serialize(s, LiteralJson);
 
     /// <summary>像指令/资源 ID（@cg、cg_01、q7_trust_1）而不是剧情的字符串。</summary>
     private static bool LooksLikeId(string s)
@@ -163,11 +172,160 @@ public sealed class ElectronAdapter : IEngineAdapter
         }
     }
 
+    /// <summary>
+    /// 写回：只改 <c>game/**/*.json</c> 里的字符串（按 json 转义后的整串精确替换，其余字节不动），
+    /// 重新打包 asar；先备份原 asar，再写临时文件、校验能重新读出来，最后原子替换。
+    /// </summary>
     public PatchResult Apply(GameEntry game, TranslationProject project, PatchOptions options,
         IProgress<string>? progress, CancellationToken ct)
     {
         var result = new PatchResult();
-        result.Warnings.Add("Electron 的 app.asar 写回还没实现：这次没有改动任何游戏文件。");
+        var asarPath = FindAsar(game);
+        if (asarPath is null)
+        {
+            result.Warnings.Add("没找到 resources/app.asar，无法写回。");
+            return result;
+        }
+
+        // 按文件分组：File 形如 app.asar|game/levels/x.json
+        var groups = project.Segments
+            .Where(s => s.HasTranslation && s.Original != s.Translated && s.File.Contains('|'))
+            .GroupBy(s => s.File, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        if (groups.Count == 0)
+        {
+            result.Warnings.Add("没有需要写回的译文");
+            return result;
+        }
+
+        AsarArchive archive;
+        try { archive = AsarArchive.Open(asarPath); }
+        catch (Exception ex)
+        {
+            result.Warnings.Add("读取 app.asar 失败：" + ex.Message);
+            return result;
+        }
+
+        var replacements = new Dictionary<string, byte[]>(StringComparer.Ordinal);
+        var skippedKeys = 0;
+        foreach (var group in groups)
+        {
+            ct.ThrowIfCancellationRequested();
+            var entryName = group.Key[(group.Key.IndexOf('|') + 1)..];
+            var entry = archive.Entries.FirstOrDefault(e => e.Name == entryName);
+            if (entry is null || entry.Unpacked)
+            {
+                result.Warnings.Add($"{entryName}：不在包内，跳过");
+                continue;
+            }
+
+            // 同一个原文可能有多条译文（不同位置），取第一条非空的
+            var map = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var seg in group)
+            {
+                var origin = seg.Original;
+                if (origin.Length == 0 || seg.Kind == "other") { skippedKeys++; continue; }
+                if (!map.ContainsKey(origin)) map[origin] = seg.Translated;
+            }
+            if (map.Count == 0) continue;
+
+            string text;
+            try { text = System.Text.Encoding.UTF8.GetString(archive.ReadEntry(entry)); }
+            catch (Exception ex) { result.Warnings.Add($"{entryName}：读取失败 {ex.Message}"); continue; }
+
+            var updated = text;
+            int changed = 0;
+            foreach (var (origin, translated) in map)
+            {
+                var needle = SerializeLiteral(origin);      // 带引号、已转义（中文保持原样，不转 \uXXXX）
+                var replacement = SerializeLiteral(translated);
+                if (!updated.Contains(needle, StringComparison.Ordinal)) continue;
+                var before = updated.Length;
+                updated = updated.Replace(needle, replacement, StringComparison.Ordinal);
+                if (updated.Length != before) changed++;
+            }
+            if (updated == text) continue;
+
+            // 必须还是合法 JSON，否则宁可不改这个文件
+            try { System.Text.Json.Nodes.JsonNode.Parse(updated); }
+            catch (Exception ex)
+            {
+                result.Warnings.Add($"{entryName}：替换后 JSON 不合法，已放弃（{ex.Message}）");
+                continue;
+            }
+
+            replacements[entryName] = System.Text.Encoding.UTF8.GetBytes(updated);
+            result.ValuesChanged += changed;
+            result.FilesChanged++;
+            progress?.Report($"{entryName}：{changed} 处");
+        }
+
+        if (skippedKeys > 0)
+            result.Warnings.Add($"有 {skippedKeys} 条译文对应的是 JSON 键名（不是文案），写回时不动它们。");
+        if (replacements.Count == 0)
+        {
+            result.Warnings.Add("没有内容可写（原文可能已经变了，建议重新提取）");
+            return result;
+        }
+
+        // 备份 → 写临时包 → 校验 → 原子替换
+        string? backupPath = null;
+        if (options.CreateBackup)
+        {
+            try
+            {
+                var dir = Path.Combine(AppPaths.BackupsDir, game.Id);
+                Directory.CreateDirectory(dir);
+                backupPath = Path.Combine(dir, $"app.asar.{DateTime.Now:yyyyMMdd-HHmmss}.bak");
+                File.Copy(asarPath, backupPath, overwrite: false);
+                result.BackupId = Path.GetFileName(backupPath);
+            }
+            catch (Exception ex)
+            {
+                result.Warnings.Add("备份 app.asar 失败，已中止写回：" + ex.Message);
+                return result;
+            }
+        }
+
+        var temp = asarPath + ".gtbox-new";
+        try
+        {
+            archive.Repack(temp, replacements);
+
+            // 校验：能重新打开、条目数一致、抽查写入的 JSON 里确实有新译文
+            var check = AsarArchive.Open(temp);
+            if (check.Entries.Count != archive.Entries.Count)
+                throw new InvalidDataException($"条目数不一致（{archive.Entries.Count} → {check.Entries.Count}）");
+            foreach (var (name, bytes) in replacements)
+            {
+                var e = check.Entries.First(x => x.Name == name);
+                var round = System.Text.Encoding.UTF8.GetString(check.ReadEntry(e));
+                if (round != System.Text.Encoding.UTF8.GetString(bytes))
+                    throw new InvalidDataException($"{name} 回读内容与写入不一致");
+            }
+
+            if (options.ClearReadOnly)
+            {
+                try { File.SetAttributes(asarPath, File.GetAttributes(asarPath) & ~FileAttributes.ReadOnly); }
+                catch { }
+            }
+            File.Move(temp, asarPath, overwrite: true);
+        }
+        catch (Exception ex)
+        {
+            result.Warnings.Add("重打包失败，原 app.asar 未被修改：" + ex.Message);
+            try { if (File.Exists(temp)) File.Delete(temp); } catch { }
+            return result;
+        }
+        finally
+        {
+            try { if (File.Exists(temp)) File.Delete(temp); } catch { }
+        }
+
+        result.Warnings.Add($"已重打包 {Path.GetFileName(asarPath)}" +
+                            (backupPath is null ? "" : $"（备份：{backupPath}）"));
+        result.Warnings.Add("Electron 包里若有 game/i18n 语言表且游戏在用，优先显示的是 i18n 译文；" +
+                            "必要时在游戏里切到默认语言。");
         return result;
     }
 
