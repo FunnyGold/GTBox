@@ -62,6 +62,7 @@ public partial class MainWindow : Window, IUiService
     {
         _vm.Settings.WindowWidth = Width;
         _vm.Settings.WindowHeight = Height;
+        _vm.StopOverlaySession();
         _vm.StopServer();
         _vm.OnClosing();
         base.OnClosing(e);
