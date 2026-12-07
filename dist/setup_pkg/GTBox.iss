@@ -1,7 +1,7 @@
 ; GTBox 安装包（Inno Setup 7）—— 每用户安装，不需要管理员
 #define AppName "GTBox 游戏翻译工作台"
 #define AppShortName "GTBox"
-#define AppVersion "1.60.0"
+#define AppVersion "1.61.0"
 #define AppPublisher "GTBox"
 #define AppExe "GTBox.exe"
 

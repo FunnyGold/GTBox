@@ -103,9 +103,27 @@ public static class EngineDetector
         if (File.Exists(R("RPG_RT.ldb"))) return Make("rm2k", 95, "检测到 RPG_RT.ldb", root);
 
         // —— Unity / Godot / SRPG ——
-        if (Directory.Exists(R("UnityPlayer.dll")) || Directory.Exists(R("UnityPlayer.dll")) ||
-            Directory.EnumerateDirectories(root, "*_Data", SearchOption.TopDirectoryOnly).Any(p => File.Exists(Path.Combine(p, "globalgamemanagers"))))
-            return Make("unity", 85, "检测到 Unity 数据目录/UnityPlayer.dll", root);
+        // Unity：UnityPlayer.dll / GameAssembly.dll / *_Data 里的 globalgamemanagers、*.unity3d、resources.assets
+        var unityByDll = File.Exists(R("UnityPlayer.dll")) || File.Exists(R("GameAssembly.dll"));
+        var unityByData = false;
+        try
+        {
+            foreach (var dir in Directory.EnumerateDirectories(root, "*_Data", SearchOption.TopDirectoryOnly))
+            {
+                if (File.Exists(Path.Combine(dir, "globalgamemanagers")) ||
+                    File.Exists(Path.Combine(dir, "resources.assets")) ||
+                    File.Exists(Path.Combine(dir, "data.unity3d")) ||
+                    Directory.EnumerateFiles(dir, "*.unity3d", SearchOption.TopDirectoryOnly).Any())
+                {
+                    unityByData = true;
+                    break;
+                }
+            }
+        }
+        catch { }
+
+        if (unityByDll || unityByData)
+            return Make("unity", 88, unityByDll ? "检测到 UnityPlayer/GameAssembly.dll" : "检测到 Unity 数据目录", root);
         // Electron：resources/app.asar（或根目录 app.asar）
         if (File.Exists(R(Path.Combine("resources", "app.asar"))) || Has(Path.Combine("app.asar")))
             return Make("electron", 92, "检测到 Electron 的 app.asar", root);
