@@ -207,6 +207,18 @@ public sealed class GlossaryEntry
     /// <summary>额外的原文写法，用 | 分隔（例如「勇者様|ゆうしゃ」）。</summary>
     public string Aliases { get; set; } = "";
 
+    /// <summary>分类：人名/地名/组织/技能/道具/UI/其它（空 = 未分类）。</summary>
+    public string Category { get; set; } = "";
+
+    /// <summary>备注（给自己看，不参与翻译）。</summary>
+    public string Note { get; set; } = "";
+
+    /// <summary>已校对锁定：不会被「翻译术语」覆盖，也不会被导入更新。</summary>
+    public bool Locked { get; set; }
+
+    /// <summary>来源：手填 / 导入 / 候选 / 模型（空 = 旧数据）。</summary>
+    public string Origin { get; set; } = "";
+
     [System.Text.Json.Serialization.JsonIgnore]
     public string ScopeText => string.IsNullOrEmpty(GameId) ? "全局" : "本游戏";
     /// <summary>只填了原文、没有译文：不生效，界面上要提示。</summary>
