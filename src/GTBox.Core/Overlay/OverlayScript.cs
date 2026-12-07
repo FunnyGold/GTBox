@@ -88,6 +88,52 @@ public static class OverlayScript
         return sb.ToString();
     }
 
+    /// <summary>
+    /// 路线 B：把「i18n 语言包」喂给游戏自己渲染。
+    /// 拦截 <c>i18n/index.json</c>（把我们的表登记进 zh 列表）和这张表本身的请求，
+    /// 并把语言锁到 zh。剧情文本会走游戏自己的 units 查表，字体/排版都是原生的。
+    /// </summary>
+    public static string BuildI18nHook(ElectronI18nPack pack)
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine("(() => {");
+        sb.AppendLine("  if (window.__gtboxI18n) return 'already';");
+        sb.Append("  const tableId = ").Append(JsonSerializer.Serialize(pack.TableId)).AppendLine(";");
+        sb.Append("  const table = ").Append(pack.ToTableJson()).AppendLine(";");
+        sb.AppendLine("  window.__gtboxI18n = { installed: true, tableId, units: Object.keys(table.units || {}).length, hits: 0, tableServed: 0 };");
+        sb.AppendLine("  const orig = window.fetch.bind(window);");
+        sb.AppendLine("  window.fetch = async (input, init) => {");
+        sb.AppendLine("    const url = typeof input === 'string' ? input : (input && input.url) || '';");
+        sb.AppendLine("    if (/i18n\\/index\\.json/.test(url)) {");
+        sb.AppendLine("      const res = await orig(input, init);");
+        sb.AppendLine("      try {");
+        sb.AppendLine("        const j = await res.clone().json();");
+        sb.AppendLine("        const langs = j.languages || (j.languages = {});");
+        sb.AppendLine("        const zh = langs.zh || (langs.zh = {});");
+        sb.AppendLine("        const tables = zh.tables || (zh.tables = []);");
+        sb.AppendLine("        if (!tables.includes(tableId)) tables.push(tableId);");
+        sb.AppendLine("        window.__gtboxI18n.hits++;");
+        sb.AppendLine("        return new Response(JSON.stringify(j), { status: 200, headers: { 'Content-Type': 'application/json' } });");
+        sb.AppendLine("      } catch (e) { return res; }");
+        sb.AppendLine("    }");
+        sb.AppendLine("    if (url.indexOf('i18n/zh/' + tableId + '.json') >= 0) {");
+        sb.AppendLine("      window.__gtboxI18n.tableServed++;");
+        sb.AppendLine("      return new Response(JSON.stringify(table), { status: 200, headers: { 'Content-Type': 'application/json' } });");
+        sb.AppendLine("    }");
+        sb.AppendLine("    return orig(input, init);");
+        sb.AppendLine("  };");
+        sb.AppendLine("  try { localStorage.setItem('luminati.lang', 'zh'); } catch (e) {}");
+        sb.AppendLine("  return 'ok';");
+        sb.AppendLine("})();");
+        return sb.ToString();
+    }
+
+    /// <summary>路线 B 的状态表达式（借用字段：looked=units 数、hits=index 改写次数、misses=表请求次数）。</summary>
+    public const string I18nStatsExpression =
+        "JSON.stringify(window.__gtboxI18n ? {installed:1, units:window.__gtboxI18n.units, " +
+        "hits:window.__gtboxI18n.hits, served:window.__gtboxI18n.tableServed, " +
+        "lang:document.documentElement.lang} : {installed:0})";
+
     /// <summary>读注入状态用的表达式。</summary>
     public const string StatsExpression =
         "JSON.stringify(window.__gtboxOverlay ? {installed:1, hits:window.__gtboxOverlay.hits, " +

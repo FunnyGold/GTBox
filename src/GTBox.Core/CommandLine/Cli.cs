@@ -89,6 +89,7 @@ public static class Cli
   GTBox.exe --cli external  --in <文件.csv|tsv|json|jsonl|po|txt> [--out 输出] [--dump] [--field text] [--col 源列,译文列]
   GTBox.exe --cli overlay   --game <路径> --build            （生成外挂字幕包，不改游戏文件）
   GTBox.exe --cli overlay   --game <路径> --launch [--seconds 20] [--screenshot x.png]
+  GTBox.exe --cli overlay   --game <路径> --i18n [--click 文本]        （实验性：外挂 i18n 语言包）
 
 说明：翻译结果保存在 data\projects\<游戏ID>.project.json，回写前会自动备份到 data\backups\。");
     }

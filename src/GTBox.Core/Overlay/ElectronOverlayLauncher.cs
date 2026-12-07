@@ -147,6 +147,92 @@ public static class ElectronOverlayLauncher
         return session;
     }
 
+    /// <summary>路线 B：用 i18n 语言包启动（脚本换成 index.json/表钩子，让游戏自己渲染译文）。</summary>
+    public static async Task<OverlaySession> StartI18nAsync(
+        GameEntry game, ElectronI18nPack pack, Action<string>? log = null,
+        int readyTimeoutSeconds = 30, CancellationToken ct = default)
+    {
+        var session = new OverlaySession();
+        if (string.IsNullOrWhiteSpace(game.ExePath) || !File.Exists(game.ExePath))
+        {
+            session.Error = "找不到游戏 exe";
+            return session;
+        }
+
+        var port = PickFreePort();
+        session.DebugPort = port;
+        log?.Invoke($"启动游戏（调试端口 {port}，i18n 表 {pack.TableId}，units {pack.Units.Count}）…");
+        var process = Process.Start(BuildStartInfo(game, port));
+        if (process is null) { session.Error = "启动游戏失败"; return session; }
+        session.Process = process;
+        session.Completion = Task.Run(async () =>
+        {
+            try { await process.WaitForExitAsync(CancellationToken.None); } catch { }
+            try { if (session.Client is not null) await session.Client.DisposeAsync(); } catch { }
+        });
+
+        var wsUrl = await WaitForPageTargetAsync(port, readyTimeoutSeconds, ct);
+        if (wsUrl is null) { session.Error = "游戏没有开放调试端口"; return session; }
+
+        var client = new CdpClient();
+        try { await client.ConnectAsync(wsUrl, ct); }
+        catch (Exception ex) { session.Error = "连接调试端口失败：" + ex.Message; return session; }
+        session.Client = client;
+
+        var script = OverlayScript.BuildI18nHook(pack);
+        await client.SendAsync("Page.enable", "{}", ct);
+        var added = await client.SendAsync("Page.addScriptToEvaluateOnNewDocument",
+            JsonSerializer.Serialize(new { source = script }), ct);
+        if (added is null) { session.Error = "注入 i18n 钩子失败"; return session; }
+        log?.Invoke("已注入 i18n 钩子，刷新页面应用…");
+        await client.SendAsync("Page.reload", "{}", ct);
+        await Task.Delay(3500, ct);
+
+        var raw = await client.EvaluateAsync(OverlayScript.I18nStatsExpression, ct);
+        session.Stats = ParseI18nStats(raw);
+        log?.Invoke("i18n 状态：" + session.Stats);
+        return session;
+    }
+
+    private static OverlayStats ParseI18nStats(string? json)
+    {
+        var stats = new OverlayStats { Raw = json ?? "" };
+        if (string.IsNullOrWhiteSpace(json) || !json.TrimStart().StartsWith("{")) return stats;
+        try
+        {
+            using var doc = JsonDocument.Parse(json.Trim());
+            var root = doc.RootElement;
+            if (root.TryGetProperty("installed", out var ins))
+                stats.Installed = ins.ValueKind == JsonValueKind.Number ? ins.GetInt32() == 1 : ins.GetBoolean();
+            if (root.TryGetProperty("units", out var u)) stats.Looked = u.GetInt32();
+            if (root.TryGetProperty("hits", out var h)) stats.Hits = h.GetInt32();
+            if (root.TryGetProperty("served", out var s)) stats.Misses = s.GetInt32();
+        }
+        catch { }
+        return stats;
+    }
+
+    /// <summary>按可见文字点一个按钮（用于自动化验证：关掉遮挡的弹窗）。</summary>
+    public static async Task<bool> ClickByTextAsync(OverlaySession session, string text, CancellationToken ct = default)
+    {
+        if (session.Client is null) return false;
+        var quoted = System.Text.Json.JsonSerializer.Serialize(text);
+        var expr = "(function(){const t=" + quoted + ";" +
+                   "const els=[...document.querySelectorAll('button,[role=button],a,div')];" +
+                   "const el=els.find(e=>((e.innerText||'').trim()===t));" +
+                   "if(!el) return 0; el.click(); return 1;})()";
+        var raw = await session.Client.EvaluateAsync(expr, ct);
+        return raw is not null && raw.Trim() == "1";
+    }
+
+    /// <summary>重新读 i18n 状态。</summary>
+    public static async Task<OverlayStats?> ReadI18nStatsAsync(OverlaySession session, CancellationToken ct = default)
+    {
+        if (session.Client is null) return null;
+        var raw = await session.Client.EvaluateAsync(OverlayScript.I18nStatsExpression, ct);
+        return ParseI18nStats(raw);
+    }
+
     /// <summary>重新读一次注入状态（游戏渲染变了之后调用）。</summary>
     public static async Task<OverlayStats?> ReadStatsAsync(OverlaySession session, CancellationToken ct = default)
     {
