@@ -99,7 +99,8 @@ public sealed class GodotAdapter : IEngineAdapter
         var found = FindPack(game);
         if (found is null)
         {
-            result.Warnings.Add("没找到可读的 .pck（也没有内嵌 pck 的 exe）。v4 格式（Godot 4.7）暂不支持。");
+            result.Warnings.Add("没找到可读的 .pck。常见原因：① 单 exe 游戏的 pck 嵌在末尾但读不出来 " +
+                                "② **文件表被加密**（作者导出时用了加密密钥，没有密钥谁也读不了）③ 文件损坏。");
             result.Summary = "没有可读的 Godot 数据包";
             return result;
         }
@@ -143,7 +144,7 @@ public sealed class GodotAdapter : IEngineAdapter
                             (skippedI18n > 0 ? $"，跳过 {skippedI18n} 个 i18n 译文表" : "") + "。");
         if (result.Segments.Count == 0)
             result.Warnings.Add("这个包里没找到可翻译的文案：资源里大多是类名/资源名（AbilityData、Texture2D…），" +
-                                "剧情可能在代码里生成，或使用了 v4 新格式的 pck。");
+                                "剧情可能在代码里生成，或者在加密的文件里。");
         result.Warnings.Add("Godot 目前只读：译文不会写回 .pck。可以先翻译、导出，再用打包工具自行处理。");
 
         result.Summary = $"扫描 {result.FilesScanned} 个资源（pck 内共 {pck.Entries.Count} 个文件），提取 {result.Segments.Count} 条";

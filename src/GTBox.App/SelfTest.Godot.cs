@@ -60,6 +60,22 @@ public static partial class SelfTest
                 exe.Write(BitConverter.GetBytes((ulong)pckBytes.Length));
                 exe.Write(BitConverter.GetBytes(GodotPck.Magic));
             }
+            // 加密的 pck：文件表加密，必须明确拒绝（不能读成垃圾路径）
+            var encPck = (byte[])File.ReadAllBytes(pckPath).Clone();
+            var verOffset = 4;                                   // magic(4) 之后是 version
+            var flagsOffset = encPck[verOffset] >= 2 ? 20 : -1;   // version,major,minor,patch 后续 flags
+            if (flagsOffset > 0)
+            {
+                var flags = BitConverter.ToUInt32(encPck, flagsOffset);
+                BitConverter.GetBytes(flags | 1u).CopyTo(encPck, flagsOffset);   // PACK_DIR_ENCRYPTED
+            }
+            var encPath = Path.Combine(root, "encrypted.pck");
+            File.WriteAllBytes(encPath, encPck);
+            var encMsg = "";
+            try { GodotPck.Read(encPath); }
+            catch (Exception ex) { encMsg = ex.Message; }
+            Check("Godot：文件表加密的 pck 会明确说明原因", encMsg.Contains("加密"), encMsg);
+
             var embedded = GodotPck.Read(exePath);
             Check("Godot：能认出 exe 末尾内嵌的 pck", embedded.IsEmbedded && embedded.Entries.Count >= 4,
                 $"embedded={embedded.IsEmbedded}, 条目 {embedded.Entries.Count}");

@@ -114,16 +114,21 @@ public sealed class GodotPck
         pck.GodotMajor = br.ReadUInt32();
         pck.GodotMinor = br.ReadUInt32();
         pck.GodotPatch = br.ReadUInt32();
-        if (pck.FormatVersion == 4)
-            throw new NotSupportedException("这个 pck 是 Godot 4.7 的新格式（v4 文件表布局变了），暂不支持");
-        if (pck.FormatVersion is < 1 or > 3)
-            throw new NotSupportedException($"不支持的 pck 版本 {pck.FormatVersion}（支持 1/2/3）");
+        if (pck.FormatVersion is < 1 or > 4)
+            throw new NotSupportedException($"不支持的 pck 版本 {pck.FormatVersion}（支持 1/2/3/4）");
 
         if (pck.FormatVersion >= 2)
         {
             pck.PackFlags = br.ReadUInt32();
             pck.FileBase = br.ReadUInt64();
         }
+
+        // 目录加密的包：文件表本身是密文，读下去只会得到垃圾路径。
+        // 这是导出时用 --encryption-key 做的（Godot 4.4+ 支持），没有作者密钥就打不开。
+        if ((pck.PackFlags & PackDirEncrypted) != 0)
+            throw new NotSupportedException(
+                "这个 pck 的文件表是加密的（导出时用了加密密钥）。GTBox 没有密钥，读不了里面的文件列表；" +
+                "只有游戏作者能提供。这不是格式版本问题，是作者主动加密。");
 
         long entriesPos;
         if (pck.FormatVersion >= 3)
@@ -164,8 +169,9 @@ public sealed class GodotPck
             pck.Entries.Add(entry);
         }
 
+        // 单个文件加密（PACK_FILE_ENCRYPTED）不影响列表，只是读内容会失败，这里放行
         if (pck.IsEncrypted && (pck.PackFlags & PackDirEncrypted) != 0)
-            throw new NotSupportedException("这个 pck 的目录是加密的，GTBox 暂不支持");
+            throw new NotSupportedException("这个 pck 的文件表是加密的，GTBox 读不了");
 
         return pck;
     }
