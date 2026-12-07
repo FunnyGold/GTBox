@@ -7,6 +7,8 @@ public sealed class GlossaryImportPlan
     public List<GlossaryEntry> Added { get; } = new();
     public List<GlossaryEntry> Updated { get; } = new();
     public int SkippedUpdates { get; set; }
+    /// <summary>已锁定而未被覆盖的条数。</summary>
+    public int SkippedLocked { get; set; }
     public int Unchanged { get; set; }
     public List<string> Errors { get; } = new();
 }
@@ -56,6 +58,7 @@ public static class GlossaryImport
             }
 
             if (addOnly) { plan.SkippedUpdates++; continue; }
+            if (match.Locked) { plan.SkippedLocked++; continue; }   // 已锁定：导入不覆盖
             plan.Updated.Add(e);
         }
         return plan;

@@ -368,6 +368,16 @@ public partial class MainWindow : Window, IUiService
 
     private void OnGlossaryDisableSelected(object sender, RoutedEventArgs e) => ToggleGlossaryEnabled(false);
 
+    private void OnGlossaryLockSelected(object sender, RoutedEventArgs e) => ToggleGlossaryLocked(true);
+
+    private void OnGlossaryUnlockSelected(object sender, RoutedEventArgs e) => ToggleGlossaryLocked(false);
+
+    private void ToggleGlossaryLocked(bool locked)
+    {
+        if (DataContext is not MainViewModel vm) return;
+        vm.SetGlossaryLocked(GlossaryGrid.SelectedItems.OfType<GTBox.Core.Models.GlossaryEntry>().ToList(), locked);
+    }
+
     private void ToggleGlossaryEnabled(bool enabled)
     {
         if (DataContext is not MainViewModel vm) return;

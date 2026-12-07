@@ -97,7 +97,7 @@
 
                 <StackPanel Grid.Row="2" Margin="20,10,20,18">
                     <TextBlock Text="本地翻译 · 不注入进程" Style="{StaticResource MutedText}" FontSize="11"/>
-                    <TextBlock Text="v1.65.0" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
+                    <TextBlock Text="v1.66.0" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
                 </StackPanel>
             </Grid>
         </Border>
@@ -863,6 +863,9 @@
                                 <Border Width="1" Background="{StaticResource Border}" Margin="0,4,14,10"/>
                                 <Button Content="启用选中" Click="OnGlossaryEnableSelected" Style="{StaticResource SubtleButton}" Margin="0,0,6,6"/>
                                 <Button Content="停用选中" Click="OnGlossaryDisableSelected" Style="{StaticResource SubtleButton}" Margin="0,0,6,6"/>
+                                <Button Content="锁定选中" Click="OnGlossaryLockSelected" Style="{StaticResource SubtleButton}" Margin="0,0,6,6"
+                                        ToolTip="锁定=已校对：不会被翻译术语覆盖，也不会被导入更新"/>
+                                <Button Content="解锁选中" Click="OnGlossaryUnlockSelected" Style="{StaticResource SubtleButton}" Margin="0,0,6,6"/>
                                 <Button Content="删除选中" Click="OnDeleteGlossarySelected" Style="{StaticResource SubtleButton}"
                                         Margin="0,0,14,6" Foreground="{StaticResource Danger}"/>
                                 <CheckBox Content="强制覆盖译文" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding GlossaryEnforce}"
@@ -898,8 +901,10 @@
                                             Margin="0,0,6,8" ToolTip="只读检查：重复 / 同原文多译文 / 原文=译文 / 太长 / 疑似模型输出 / 没命中过…并导出报告 CSV"/>
                                     <Button Content="检查冲突" Command="{Binding CheckGlossaryConflictsCommand}" Style="{StaticResource SubtleButton}"
                                             Margin="0,0,6,8" ToolTip="同一原文配了不同译文时列出来"/>
-                                    <Button Content="修正冲突" Command="{Binding FixConflictsCommand}" Style="{StaticResource SubtleButton}"
-                                            Margin="0,0,6,8" ToolTip="停用冲突里多余的条目（本游戏优先）"/>
+                                    <Button Content="合并清理…" Command="{Binding CleanupGlossaryCommand}" Style="{StaticResource GhostButton}"
+                                            Margin="0,0,6,8" ToolTip="停用重复/冲突/原文=译文/没有译文的条目（不删除，可撤销）"/>
+                                    <Button Content="撤销清理" Command="{Binding UndoCleanupGlossaryCommand}" Style="{StaticResource SubtleButton}"
+                                            Margin="0,0,6,8" ToolTip="把上一次合并清理停用的条目重新启用"/>
                                     <Button Content="按术语表重译…" Command="{Binding RetranslateByGlossaryCommand}" Style="{StaticResource GhostButton}"
                                             Margin="0,0,6,8" ToolTip="把原文命中术语、已经翻过的条目重新翻译一遍"/>
                                     <Button Content="巡检未落实…" Command="{Binding InspectUnfulfilledCommand}" Style="{StaticResource GhostButton}"
@@ -929,8 +934,10 @@
                                     <DataGridTextColumn Header="译文（希望显示的写法）" Width="*" Binding="{Binding Target, Mode=TwoWay}"/>
                                     <DataGridTextColumn Header="别名（用 | 分隔）" Width="150" Binding="{Binding Aliases, Mode=TwoWay}"/>
                                     <DataGridTextColumn Header="命中" Width="60" IsReadOnly="True" Binding="{Binding HitsText}"/>
+                                    <DataGridTextColumn Header="分类" Width="80" Binding="{Binding Category, Mode=TwoWay}"/>
                                     <DataGridCheckBoxColumn Header="区分大小写" Width="86" Binding="{Binding CaseSensitive, Mode=TwoWay}"/>
                                     <DataGridCheckBoxColumn Header="启用" Width="60" Binding="{Binding Enabled, Mode=TwoWay}"/>
+                                    <DataGridCheckBoxColumn Header="锁定（已校对）" Width="96" Binding="{Binding Locked, Mode=TwoWay}"/>
                                     <DataGridTemplateColumn Header="" Width="60">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
