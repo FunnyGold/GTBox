@@ -1841,7 +1841,10 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             .Select(e => e.Source)
             .Where(s => !string.IsNullOrWhiteSpace(s))
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var all = await Task.Run(() => GlossarySuggester.Suggest(segments, 40, preScan || !hasTranslation));
+        // 还没有译文（刚提取完）时允许出现 1 次；已有译文时按设置里的阈值（默认 2）过滤噪音
+        var minCount = !hasTranslation ? 1 : Math.Max(1, Settings.GlossaryScanMinCount);
+        var all = await Task.Run(() => GlossarySuggester.Suggest(segments, 40, preScan || !hasTranslation,
+            null, minCount));
         var suggestions = all.Where(s => !existing.Contains(s.Term)).ToList();
         var skipped = all.Count - suggestions.Count;
         GlossarySuggestions.Clear();
@@ -1849,7 +1852,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             GlossarySuggestions.Add(new GlossarySuggestionRow
             {
                 Term = s.Term, Count = s.Count, Kind = s.Kind, Reason = s.Reason,
-                Example = s.Example, Target = s.Term
+                Example = s.Example, Target = string.Empty
             });
         GlossaryCandidatesOpen = true;   // 扫描完直接把候选区展开，否则结果藏在折叠条里
         GlossaryCandidatesText = suggestions.Count == 0 ? "候选：0 个" : $"候选：{suggestions.Count} 个";
@@ -1875,18 +1878,51 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public void AddSuggestion(GlossarySuggestionRow? row)
     {
         if (row is null || row.Added) return;
-        if (Glossary.Entries.Any(e => e.Source == row.Term)) { row.Added = true; return; }
-        var target = string.IsNullOrWhiteSpace(row.Target) ? row.Term : row.Target;
-        Glossary.Entries.Add(new GlossaryEntry { Source = row.Term, Target = target, Enabled = true });
+        if (Glossary.Entries.Any(e => string.Equals(e.Source, row.Term, StringComparison.OrdinalIgnoreCase)))
+        { row.Added = true; return; }
+
+        var target = (row.Target ?? "").Trim();
+        // 没填译文先停用（加了也不生效，但留一条方便以后补）；填了才启用
+        var enabled = target.Length > 0;
+        var entry = new GlossaryEntry
+        {
+            Source = row.Term,
+            Target = target,
+            Enabled = enabled,
+            Origin = "候选",
+            Category = KindToCategory(row.Kind)
+        };
+        Glossary.Entries.Add(entry);
         Glossary.Save();
+        ReloadGlossary();
         row.Added = true;
-        StatusText = $"已加入术语：{row.Term} → {target}";
+        StatusText = enabled
+            ? $"已加入术语：{row.Term} → {target}"
+            : $"已加入候选「{row.Term}」（还没译文，先停用；填了译文再勾「启用」）";
     }
+
+    /// <summary>候选分类 → 术语分类。</summary>
+    public static string KindToCategory(string kind) => kind switch
+    {
+        "人名" => "人名",
+        "地名" => "地名",
+        "专有名词" => "专有",
+        _ => ""
+    };
 
     private void AddAllSuggestions()
     {
-        foreach (var row in GlossarySuggestions.Where(r => !r.Added).ToList()) AddSuggestion(row);
-        StatusText = "候选已全部加入术语表";
+        var todo = GlossarySuggestions.Where(r => !r.Added).ToList();
+        if (todo.Count == 0) { Ui.Info("没有可加入的候选。"); return; }
+        if (!Ui.Confirm($"把 {todo.Count} 个候选加入术语表？\n\n" +
+                        "· 加入时**不带译文、默认停用**（不会影响现有翻译结果）\n" +
+                        "· 你可以之后逐条填译文并勾「启用」，或点「翻译术语」批量补\n" +
+                        "· 来源会标成「候选」，方便以后筛出来清理"))
+            return;
+        foreach (var row in todo) AddSuggestion(row);
+        StatusText = $"已加入 {todo.Count} 个候选（默认停用，填完译文再启用）";
+        Ui.Info($"已加入 {todo.Count} 个候选，都是停用状态。\n\n" +
+                "填好译文后在表格里勾「启用」即可；点「翻译术语…」也能批量补译文（补完仍需启用）。");
     }
     private int _newGlossaryScopeIndex;
     public string[] GlossaryScopeOptions { get; } = { "全局", "本游戏" };
@@ -1919,7 +1955,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
         // 启用但只有原文、没译文时不会生效（ActiveFor 要求 Source+Target 都非空），
         // 所以默认启用是安全的，填完就自动生效，不用再回来勾。
-        var entry = new GlossaryEntry { Source = "", Target = "", Enabled = true, GameId = gameId };
+        var entry = new GlossaryEntry { Source = "", Target = "", Enabled = true, GameId = gameId, Origin = "手填" };
         Glossary.Entries.Add(entry);
         GlossaryEntries.Add(entry);
         ClearGlossaryStatus();

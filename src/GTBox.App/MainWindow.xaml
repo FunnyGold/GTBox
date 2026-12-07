@@ -97,7 +97,7 @@
 
                 <StackPanel Grid.Row="2" Margin="20,10,20,18">
                     <TextBlock Text="本地翻译 · 不注入进程" Style="{StaticResource MutedText}" FontSize="11"/>
-                    <TextBlock Text="v1.66.0" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
+                    <TextBlock Text="v1.67.0" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
                 </StackPanel>
             </Grid>
         </Border>
@@ -850,6 +850,9 @@
                                         ToolTip="把术语表里还没译文的条目批量发给当前引擎"/>
                                 <Button Content="扫描名词…" Command="{Binding SuggestGlossaryCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
                                         ToolTip="从游戏原文里提取人名/地名/专有名词候选"/>
+                                <CheckBox Content="只看出现≥2次" Style="{StaticResource DarkCheckBox}" Margin="8,0,0,0" VerticalAlignment="Center"
+                                          IsChecked="{Binding GlossaryScanOnlyFrequent, Mode=TwoWay}"
+                                          ToolTip="勾上：过滤只出现一次的词（噪音少）；去掉：连出现一次的词也列（第一次提取时可以打开）"/>
                                 <Button Content="保存" Command="{Binding SaveGlossaryCommand}" Style="{StaticResource SubtleButton}" Margin="8,0,0,0"/>
                             </StackPanel>
                         </Grid>
@@ -884,38 +887,55 @@
                         <Expander Grid.Row="1" Header="高级：重译 / 替换旧译法 / 巡检 / 冲突 / 导入导出" Foreground="{StaticResource Muted}"
                                   FontSize="11" Margin="0,4,0,0" VerticalAlignment="Bottom" IsExpanded="False">
                             <Border Background="#0B0E13" CornerRadius="8" Padding="12" Margin="0,6,0,0">
-                                <WrapPanel>
-                                    <TextBlock Text="新条目范围" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                    <ComboBox Width="86" ItemsSource="{Binding GlossaryScopeOptions}" SelectedIndex="{Binding NewGlossaryScopeIndex, Mode=TwoWay}"
-                                              Style="{StaticResource DarkCombo}" Margin="0,0,10,8"/>
+                                <StackPanel>
+                                    <WrapPanel>
+                                    <TextBlock Text="数据" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
                                     <Button Content="导出 CSV" Command="{Binding GlossaryExportCommand}" Style="{StaticResource SubtleButton}" Margin="0,0,6,8"/>
-                                    <CheckBox Content="只新增" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding GlossaryImportAddOnly}"
-                                              VerticalAlignment="Center" Margin="0,0,6,8" ToolTip="导入时只新增，不覆盖已有译文"/>
                                     <Button Content="导入 CSV" Command="{Binding GlossaryImportCommand}" Style="{StaticResource SubtleButton}" Margin="0,0,6,8"/>
-                                    <TextBlock Text="导入范围" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                    <ComboBox Width="96" ItemsSource="{Binding GlossaryImportScopeOptions}" SelectedIndex="{Binding GlossaryImportScopeIndex, Mode=TwoWay}"
+                                    <CheckBox Content="只新增" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding GlossaryImportAddOnly}"
+                                              VerticalAlignment="Center" Margin="0,0,6,8" ToolTip="导入时只新增，不覆盖已有译文（锁定的条目永远不覆盖）"/>
+                                    <TextBlock Text="新条目范围" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <ComboBox Width="78" ItemsSource="{Binding GlossaryScopeOptions}" SelectedIndex="{Binding NewGlossaryScopeIndex, Mode=TwoWay}"
                                               Style="{StaticResource DarkCombo}" Margin="0,0,10,8"/>
-                                    <Button Content="设为全局" Click="OnGlossarySetGlobal" Style="{StaticResource SubtleButton}" Margin="0,0,6,8"/>
-                                    <Button Content="设为本游戏" Click="OnGlossarySetGame" Style="{StaticResource SubtleButton}" Margin="0,0,6,8"/>
+                                    <TextBlock Text="导入范围" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <ComboBox Width="78" ItemsSource="{Binding GlossaryImportScopeOptions}" SelectedIndex="{Binding GlossaryImportScopeIndex, Mode=TwoWay}"
+                                              Style="{StaticResource DarkCombo}" Margin="0,0,10,8"/>
                                     <Button Content="术语表体检…" Command="{Binding AuditGlossaryCommand}" Style="{StaticResource GhostButton}"
                                             Margin="0,0,6,8" ToolTip="只读检查：重复 / 同原文多译文 / 原文=译文 / 太长 / 疑似模型输出 / 没命中过…并导出报告 CSV"/>
-                                    <Button Content="检查冲突" Command="{Binding CheckGlossaryConflictsCommand}" Style="{StaticResource SubtleButton}"
-                                            Margin="0,0,6,8" ToolTip="同一原文配了不同译文时列出来"/>
                                     <Button Content="合并清理…" Command="{Binding CleanupGlossaryCommand}" Style="{StaticResource GhostButton}"
                                             Margin="0,0,6,8" ToolTip="停用重复/冲突/原文=译文/没有译文的条目（不删除，可撤销）"/>
-                                    <Button Content="撤销清理" Command="{Binding UndoCleanupGlossaryCommand}" Style="{StaticResource SubtleButton}"
-                                            Margin="0,0,6,8" ToolTip="把上一次合并清理停用的条目重新启用"/>
+                                </WrapPanel>
+
+                                <WrapPanel Margin="0,2,0,0">
+                                    <TextBlock Text="翻译" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <Button Content="翻译术语…" Command="{Binding TranslateGlossaryCommand}" Style="{StaticResource GhostButton}" Margin="0,0,6,8"
+                                            ToolTip="把还没译文的术语批量发给当前引擎（锁定的不会被覆盖）"/>
                                     <Button Content="按术语表重译…" Command="{Binding RetranslateByGlossaryCommand}" Style="{StaticResource GhostButton}"
                                             Margin="0,0,6,8" ToolTip="把原文命中术语、已经翻过的条目重新翻译一遍"/>
-                                    <Button Content="巡检未落实…" Command="{Binding InspectUnfulfilledCommand}" Style="{StaticResource GhostButton}"
-                                            Margin="0,0,6,8" ToolTip="找出「原文命中术语、译文里却没出现术语译文」的条目"/>
                                     <Button Content="重译未落实项" Command="{Binding RetranslateUnfulfilledCommand}" Style="{StaticResource SubtleButton}"
-                                            Margin="0,0,6,8" ToolTip="只重翻巡检出来的那几条"/>
-                                    <Button Content="替换旧译法…" Command="{Binding ReplaceOldTermsCommand}" Style="{StaticResource GhostButton}"
-                                            Margin="0,0,6,8" ToolTip="改过术语译文后，把已有译文里的旧写法批量换掉（不花额度）"/>
-                                    <Button Content="撤销替换" Command="{Binding UndoReplaceOldTermsCommand}" Style="{StaticResource SubtleButton}"
-                                            Margin="0,0,6,8"/>
-                                </WrapPanel>
+                                            Margin="0,0,6,8" ToolTip="只重翻「巡检未落实」挑出来的那几条"/>
+
+                                    <TextBlock Text="工具" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="16,0,6,0"/>
+                                    <Button Content="更多工具…" Style="{StaticResource SubtleButton}" Margin="0,0,6,8"
+                                            ToolTip="巡检未落实 / 替换旧译法 / 撤销替换 / 检查冲突 / 撤销清理 / 设为全局 / 设为本游戏">
+                                        <Button.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem Header="巡检未落实…" Command="{Binding InspectUnfulfilledCommand}"
+                                                          ToolTipService.ToolTip="找出「原文命中术语、译文里却没出现术语译文」的条目"/>
+                                                <MenuItem Header="替换旧译法…" Command="{Binding ReplaceOldTermsCommand}"
+                                                          ToolTipService.ToolTip="改过术语译文后，把已有译文里的旧写法批量换掉（不花额度）"/>
+                                                <MenuItem Header="撤销替换" Command="{Binding UndoReplaceOldTermsCommand}"/>
+                                                <Separator/>
+                                                <MenuItem Header="检查冲突" Command="{Binding CheckGlossaryConflictsCommand}"/>
+                                                <MenuItem Header="撤销清理" Command="{Binding UndoCleanupGlossaryCommand}"/>
+                                                <Separator/>
+                                                <MenuItem Header="选中项设为全局" Click="OnGlossarySetGlobal"/>
+                                                <MenuItem Header="选中项设为本游戏" Click="OnGlossarySetGame"/>
+                                            </ContextMenu>
+                                        </Button.ContextMenu>
+                                    </Button>
+                                    </WrapPanel>
+                                </StackPanel>
                             </Border>
                         </Expander>
 

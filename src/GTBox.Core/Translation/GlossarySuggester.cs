@@ -57,7 +57,7 @@ public static class GlossarySuggester
 
     /// <param name="preScan">提取后预扫描：片假名专名出现 1 次也列（不用先翻译）。</param>
     public static List<GlossarySuggestion> Suggest(IEnumerable<Segment> segments, int max = 40, bool preScan = false,
-        ISet<string>? exclude = null)
+        ISet<string>? exclude = null, int minCount = 1)
     {
         var stats = new Dictionary<string, Stat>(StringComparer.Ordinal);
 
@@ -115,7 +115,9 @@ public static class GlossarySuggester
 
         // 去掉被更长候选包含、且出现次数差不多的短词（避免「魔王」和「魔王城」同时出现）
         var result = new List<GlossarySuggestion>();
-        foreach (var c in candidates)
+        // 最少出现次数：默认 1；界面在已有译文时传 2，减少噪音
+        var threshold = Math.Max(1, minCount);
+        foreach (var c in candidates.Where(c => c.Count >= threshold))
         {
             if (result.Any(r => r.Term.Contains(c.Term, StringComparison.Ordinal) && r.Count >= c.Count)) continue;
             result.Add(c);

@@ -86,6 +86,7 @@ public static partial class SelfTest
             TestDataMigration();
             TestGlossaryAudit();
             TestGlossaryStep2();
+            TestGlossaryCandidates();
             TestPerfAndEdges();
             TestThinkingAutoHeal();
             TestEngineDiagnostics();
