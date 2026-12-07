@@ -1,0 +1,467 @@
+using System.IO;
+using System.Text;
+using GTBox.Core;
+using GTBox.Core.CommandLine;
+using GTBox.Core.Engines;
+using GTBox.Core.Models;
+using GTBox.Core.Storage;
+using GTBox.Core.Translation;
+
+namespace GTBox.Core;
+
+/// <summary>命令行模式：把“提取 / 翻译 / 回写 / 导出 / 导入”串成可脚本化的流水线。</summary>
+public static class Cli
+{
+    
+
+    public static int Run(string[] args)
+    {
+        var list = args.ToList();
+        if (list.Count > 0 && list[0].Equals("--cli", StringComparison.OrdinalIgnoreCase)) list.RemoveAt(0);
+        var opts = Parse(list.Skip(1).ToArray());
+        string cmd = list.Count > 0 ? list[0].ToLowerInvariant() : "help";
+        if (cmd.StartsWith("-")) cmd = "help";
+
+        try
+        {
+            switch (cmd)
+            {
+                case "extract": return Extract(opts);
+                case "translate": return Translate(opts);
+                case "apply": return Apply(opts);
+                case "restore": return Restore(opts);
+                case "export": return Export(opts);
+                case "import": return Import(opts);
+                case "info": return Info(opts);
+        case "update": return Update(o: opts);
+        case "diag": return Diag(opts);
+        case "rpa": return Rpa(opts);
+                case "marshal": return MarshalCommand.Run(list.Skip(1).ToArray());
+                case "font": return FontCommand.Run(list.Skip(1).ToArray());
+                case "lz": return LzCommand.Run(list.Skip(1).ToArray());
+                case "save": return SaveCommand.Run(list.Skip(1).ToArray());
+                case "cheat": return CheatCommand.Run(list.Skip(1).ToArray());
+                case "scripts": return ScriptsCommand.Run(list.Skip(1).ToArray());
+                case "archive": return ArchiveCommand.Run(list.Skip(1).ToArray());
+                case "external": return ExternalCommand.Run(list.Skip(1).ToArray());
+                case "pck": return PckCommand.Run(list.Skip(1).ToArray());
+                case "serve": return ServeCommand.Run(list.Skip(1).ToArray());
+                default:
+                    PrintHelp();
+                    return 0;
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("出错：" + ex.Message);
+            Log.Error(ex.ToString());
+            return 1;
+        }
+    }
+
+    private static Dictionary<string, string> Parse(string[] args)
+    {
+        var d = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < args.Length; i++)
+        {
+            if (!args[i].StartsWith("--")) continue;
+            var key = args[i].TrimStart('-');
+            var val = i + 1 < args.Length && !args[i + 1].StartsWith("--") ? args[++i] : "true";
+            d[key] = val;
+        }
+        return d;
+    }
+
+    private static void PrintHelp()
+    {
+        Console.WriteLine(@"GTBox 命令行
+
+  GTBox.exe --cli info      --game <游戏目录或exe>
+        GTBox.exe --cli update    --check [--feed <清单地址>]   （退出码 2 = 有新版本）
+        GTBox.exe --cli diag                        （诊断本机引擎：加载了几个模型、上下文多大）
+        GTBox.exe --cli rpa --file game\archive.rpa [--list] [--extract 目录] [--only .rpy,.rpyc]
+  GTBox.exe --cli extract   --game <路径> [--engine mz]
+  GTBox.exe --cli translate --game <路径> [--provider echo|mymemory|openai|deepl] [--from ja] [--to zh-CN] [--context off|event|map|file]
+  GTBox.exe --cli apply     --game <路径> [--no-backup]
+  GTBox.exe --cli export    --game <路径> --out <文件.json|.csv|.jsonl 或目录> [--lang en] [--only-untranslated] [--protect-codes] [--with-glossary] [--split-by-file]
+  GTBox.exe --cli import    --game <路径> --in <文件.json|.csv|.jsonl>
+  GTBox.exe --cli external  --in <文件.csv|tsv|json|jsonl|po|txt> [--out 输出] [--dump] [--field text] [--col 源列,译文列]
+
+说明：翻译结果保存在 data\projects\<游戏ID>.project.json，回写前会自动备份到 data\backups\。");
+    }
+
+    private static (GameEntry game, IEngineAdapter adapter)? Resolve(Dictionary<string, string> o)
+    {
+        if (!o.TryGetValue("game", out var path)) { Console.WriteLine("缺少 --game 参数"); return null; }
+        if (Directory.Exists(path))
+        {
+            var exes = EngineDetector.FindCandidateExes(path);
+            if (exes.Count == 0) { Console.WriteLine("目录里没有找到 exe：" + path); return null; }
+            path = exes[0];
+        }
+        if (!File.Exists(path)) { Console.WriteLine("找不到文件：" + path); return null; }
+
+        var det = EngineDetector.Detect(path);
+        var engineId = o.TryGetValue("engine", out var e) ? e : det.EngineId;
+        var game = new GameEntry
+        {
+            Id = LibraryStore.ComputeId(path),
+            ExePath = det.ExePath,
+            RootDir = det.RootDir,
+            EngineId = engineId,
+            EngineName = EngineCatalog.Get(engineId).Name,
+            Title = det.Title
+        };
+        return (game, EngineRegistry.Get(engineId));
+    }
+
+    /// <summary>Ren'Py .rpa：列条目 / 解包（只读，绝不改原包）。</summary>
+    private static int Rpa(Dictionary<string, string> o)
+    {
+        if (!o.TryGetValue("file", out var file) || string.IsNullOrWhiteSpace(file))
+        {
+            Console.WriteLine("用法：rpa --file <archive.rpa> [--list] [--extract <目录>] [--only .rpy,.rpyc]");
+            return 1;
+        }
+        if (!File.Exists(file))
+        {
+            Console.WriteLine("文件不存在：" + file);
+            return 1;
+        }
+
+        GTBox.Core.Engines.RpaArchive archive;
+        try
+        {
+            archive = GTBox.Core.Engines.RpaArchive.Open(file);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("不是可读的 .rpa：" + ex.Message);
+            return 2;
+        }
+
+        var only = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (o.TryGetValue("only", out var onlyText) && !string.IsNullOrWhiteSpace(onlyText))
+            foreach (var part in onlyText.Split(',', StringSplitOptions.RemoveEmptyEntries))
+                only.Add(part.Trim().StartsWith('.') ? part.Trim() : "." + part.Trim());
+
+        var entries = archive.Entries.Where(e => only.Count == 0 || only.Contains(e.Extension)).ToList();
+        Console.WriteLine($"RPA-{archive.Version} · 共 {archive.Entries.Count} 个条目" +
+                          (only.Count > 0 ? $"，匹配 {entries.Count} 个" : ""));
+
+        if (o.ContainsKey("list"))
+        {
+            foreach (var group in entries.GroupBy(e => e.Extension).OrderByDescending(g => g.Count()))
+                Console.WriteLine($"  {group.Key,-8} {group.Count(),6} 个");
+            foreach (var e in entries.Take(20))
+                Console.WriteLine($"    {e.Name}  ({e.Length:N0} 字节)");
+            return 0;
+        }
+
+        if (o.TryGetValue("extract", out var dir) && !string.IsNullOrWhiteSpace(dir))
+        {
+            var n = archive.ExtractTo(dir, e => only.Count == 0 || only.Contains(e.Extension));
+            Console.WriteLine($"已解出 {n} 个文件 → {dir}");
+            return 0;
+        }
+
+        Console.WriteLine("（加 --list 看条目，或 --extract <目录> 解包）");
+        return 0;
+    }
+
+    /// <summary>诊断本机引擎（纹理：LM Studio 加载了几个模型、上下文、模型类型）。</summary>
+    private static int Diag(Dictionary<string, string> o)
+    {
+        var settings = SettingsStore.Load();
+        var ps = settings.GetProvider(settings.ProviderId);
+        var baseUrl = o.TryGetValue("base-url", out var b) && !string.IsNullOrWhiteSpace(b) ? b : ps.BaseUrl;
+        var model = o.TryGetValue("model", out var m) && !string.IsNullOrWhiteSpace(m) ? m : ps.Model;
+        if (string.IsNullOrWhiteSpace(baseUrl))
+        {
+            Console.WriteLine("缺少 --base-url（或先在设置里填好 BaseUrl）");
+            return 1;
+        }
+        Console.WriteLine("引擎：" + baseUrl);
+        Console.WriteLine("模型：" + (string.IsNullOrWhiteSpace(model) ? "(未填)" : model));
+        Console.WriteLine();
+        try
+        {
+            var report = GTBox.Core.Diagnostics.EngineDiagnostics
+                .DiagnoseAsync(baseUrl, model, 20, default, settings.ProviderId).GetAwaiter().GetResult();
+            Console.WriteLine(report.Text);
+            Console.WriteLine();
+            Console.WriteLine("—— " + report.Summary);
+            return report.Lines.Any(l => l.Level == GTBox.Core.Diagnostics.DiagLevel.Problem) ? 2 : 0;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("诊断失败：" + ex.Message);
+            return 1;
+        }
+    }
+
+    /// <summary>检查更新：退出码 0 = 已最新，2 = 有新版本，1 = 检查失败。</summary>
+    private static int Update(Dictionary<string, string> o)
+    {
+        if (!o.ContainsKey("check"))
+        {
+            Console.WriteLine("用法：gtbox-cli update --check [--feed <清单地址>]");
+            return 1;
+        }
+        var settings = SettingsStore.Load();
+        var feed = o.TryGetValue("feed", out var f) && !string.IsNullOrWhiteSpace(f)
+            ? f
+            : (string.IsNullOrWhiteSpace(settings.UpdateFeedUrl) ? GTBox.Core.Updates.UpdateChecker.DefaultFeedUrl : settings.UpdateFeedUrl);
+        Console.WriteLine("清单：" + feed);
+        GTBox.Core.Updates.UpdateInfo? info;
+        try
+        {
+            info = GTBox.Core.Updates.UpdateChecker.CheckAsync(feed).GetAwaiter().GetResult();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("检查失败：" + ex.Message);
+            Console.WriteLine("（还没发布过 Release 时，latest/download 会 404，这是正常的）");
+            return 1;
+        }
+        if (info is null) { Console.WriteLine("检查失败：清单格式不对或网络不通"); return 1; }
+        var current = System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version ?? new Version(1, 0, 0, 0);
+        Console.WriteLine($"当前版本：{current.ToString(3)}");
+        Console.WriteLine($"最新版本：{info.VersionText}" + (info.Size > 0 ? $"（{info.SizeMb:0.0} MB）" : ""));
+        if (!GTBox.Core.Updates.UpdateChecker.IsNewer(info.Version, current))
+        {
+            Console.WriteLine("已经是最新版本。");
+            return 0;
+        }
+        Console.WriteLine("有新版本！安装包：" + info.Url);
+        if (!string.IsNullOrWhiteSpace(info.Notes)) Console.WriteLine("更新说明：\n" + info.Notes.Trim());
+        return 2;
+    }
+
+    private static int Info(Dictionary<string, string> o)
+    {
+        var r = Resolve(o);
+        if (r is null) return 1;
+        var (game, adapter) = r.Value;
+        Console.WriteLine($"游戏：{game.Title}");
+        Console.WriteLine($"目录：{game.RootDir}");
+        Console.WriteLine($"引擎：{game.EngineName}（{game.EngineId}）  可提取={adapter.CanExtract}  可回写={adapter.CanPatch}");
+        var project = ProjectStore.Load(game.Id);
+        if (project != null)
+            Console.WriteLine($"项目：{project.Total} 条，已翻译 {project.DoneCount}，待翻译 {project.PendingCount}");
+        else
+            Console.WriteLine("项目：尚未提取");
+        var saves = adapter.FindSaveDirectory(game);
+        Console.WriteLine("存档目录：" + (saves ?? "未找到"));
+        return 0;
+    }
+
+    private static int Extract(Dictionary<string, string> o)
+    {
+        var r = Resolve(o);
+        if (r is null) return 1;
+        var (game, adapter) = r.Value;
+        if (!adapter.CanExtract) { Console.WriteLine("该引擎不支持提取。"); return 1; }
+
+        Console.WriteLine($"正在提取：{game.Title}（{game.EngineName}）");
+        var result = adapter.Extract(game, new ExtractionOptions(), new Progress<string>(m => Console.WriteLine("  " + m)), CancellationToken.None);
+        var project = ProjectStore.Load(game.Id) ?? new TranslationProject
+        {
+            GameId = game.Id, GameTitle = game.DisplayTitle, EngineId = game.EngineId,
+            CreatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
+        };
+        var previous = project.Segments.GroupBy(s => s.Original).ToDictionary(g => g.Key, g => g.First().Translated);
+        project.Segments = result.Segments;
+        foreach (var s in project.Segments)
+            if (previous.TryGetValue(s.Original, out var t) && !string.IsNullOrWhiteSpace(t)) s.Translated = t;
+        ProjectStore.Save(project);
+
+        Console.WriteLine(result.Summary);
+        foreach (var w in result.Warnings.Take(10)) Console.WriteLine("  ! " + w);
+        return 0;
+    }
+
+    private static int Translate(Dictionary<string, string> o)
+    {
+        var r = Resolve(o);
+        if (r is null) return 1;
+        var (game, _) = r.Value;
+        var project = ProjectStore.Load(game.Id);
+        if (project is null) { Console.WriteLine("还没有提取，先运行 extract。"); return 1; }
+
+        var settings = SettingsStore.Load();
+        if (o.TryGetValue("provider", out var provider)) settings.ProviderId = provider;
+        if (o.TryGetValue("from", out var from)) settings.SourceLang = from;
+        if (o.TryGetValue("to", out var to)) settings.TargetLang = to;
+        if (o.TryGetValue("context", out var ctxScope)) settings.ContextScope = ctxScope;
+        if (o.TryGetValue("base-url", out var baseUrlArg)) settings.GetProvider(settings.ProviderId).BaseUrl = baseUrlArg;
+        if (o.TryGetValue("model", out var modelArg)) settings.GetProvider(settings.ProviderId).Model = modelArg;
+        if (o.TryGetValue("api-key", out var keyArg)) settings.GetProvider(settings.ProviderId).ApiKey = keyArg;
+        if (o.TryGetValue("batch", out var batchArg) && int.TryParse(batchArg, out var batchv))
+            settings.BatchOverride = Math.Clamp(batchv, 1, 200);
+        if (o.TryGetValue("concurrency", out var ccArg) && int.TryParse(ccArg, out var ccv))
+            settings.Concurrency = Math.Clamp(ccv, 1, 32);
+        if (o.TryGetValue("max-chars", out var mchArg) && int.TryParse(mchArg, out var mchv))
+            settings.GetProvider(settings.ProviderId).MaxCharsPerRequest = Math.Clamp(mchv, 200, 48000);
+        if (o.TryGetValue("max-tokens", out var mtArg) && int.TryParse(mtArg, out var mtv))
+            settings.GetProvider(settings.ProviderId).MaxTokens = Math.Clamp(mtv, 64, 32768);
+        if (o.ContainsKey("no-think")) settings.GetProvider(settings.ProviderId).DisableThinking = true;
+        if (o.ContainsKey("no-cache")) settings.CacheEnabled = false;
+        int limit = o.TryGetValue("limit", out var l) && int.TryParse(l, out var n) ? n : int.MaxValue;
+
+        var glossary = new GlossaryStore();
+        glossary.Load();
+        var cache = new TranslationCache();
+        cache.Load();
+
+        var mapFiles = new List<string>();
+        if (o.TryGetValue("map", out var mapArg) && int.TryParse(mapArg, out var mapId))
+        {
+            int count = o.TryGetValue("next", out var nextArg) && int.TryParse(nextArg, out var nextCount) ? Math.Max(1, nextCount) : 1;
+            var maps = GTBox.Core.Maps.MapCatalog.Load(game);
+            foreach (var id in GTBox.Core.Maps.MapCatalog.Range(maps, mapId, count))
+                mapFiles.Add(GTBox.Core.Maps.MapCatalog.FileNameOf(id));
+            if (mapFiles.Count == 0) mapFiles.Add(GTBox.Core.Maps.MapCatalog.FileNameOf(mapId));
+            Console.WriteLine($"地图范围：{string.Join(", ", mapFiles)}");
+        }
+        bool InMap(GTBox.Core.Models.Segment s) =>
+            mapFiles.Count == 0 || mapFiles.Any(f => s.File.EndsWith(f, StringComparison.OrdinalIgnoreCase));
+
+        // 只翻某种源语言（多语言混排的游戏用）
+        var langCode = o.TryGetValue("lang", out var lc) ? lc : null;
+        var wantLang = string.IsNullOrWhiteSpace(langCode) ? LangKind.Unknown : LangDetect.FromCode(langCode);
+        bool InLang(Segment s) => string.IsNullOrWhiteSpace(langCode) || LangDetect.Detect(s.Original) == wantLang;
+        if (!string.IsNullOrWhiteSpace(langCode))
+            Console.WriteLine($"只翻 {LangDetect.NativeName(wantLang)}（--lang {langCode}）");
+
+        var selected = project.Segments.Where(s => !s.Excluded && !s.HasTranslation && InMap(s) && InLang(s))
+            .Take(limit).ToList();
+        var selectedIds = selected.Select(s => s.Id).ToHashSet(StringComparer.Ordinal);
+        Console.WriteLine($"使用 {TranslationProviders.NameOf(settings.ProviderId)}，源 {settings.SourceLang} → {settings.TargetLang}，本次 {selected.Count} 条");
+
+        var service = new TranslationService();
+        var last = DateTime.Now;
+        var progress = new Progress<TranslationProgress>(p =>
+        {
+            if ((DateTime.Now - last).TotalMilliseconds < 800 && p.Done < p.Total) return;
+            last = DateTime.Now;
+            Console.WriteLine($"  {p.Done}/{p.Total} 失败 {p.Failed}  {p.Message}");
+        });
+        service.RunAsync(project, settings, glossary, cache,
+                s => !s.Excluded && !s.HasTranslation && InMap(s) && InLang(s) &&
+                     (limit == int.MaxValue || selectedIds.Contains(s.Id)),
+                progress, CancellationToken.None)
+            .GetAwaiter().GetResult();
+        ProjectStore.Save(project);
+        Console.WriteLine($"完成：已翻译 {project.DoneCount}/{project.Total}，失败 {project.FailedCount}");
+        return 0;
+    }
+
+    private static int Apply(Dictionary<string, string> o)
+    {
+        var r = Resolve(o);
+        if (r is null) return 1;
+        var (game, adapter) = r.Value;
+        var project = ProjectStore.Load(game.Id);
+        if (project is null) { Console.WriteLine("没有翻译项目。"); return 1; }
+        if (o.TryGetValue("map", out var mapArg) && int.TryParse(mapArg, out var mapId))
+        {
+            var file = GTBox.Core.Maps.MapCatalog.FileNameOf(mapId);
+            var filtered = new GTBox.Core.Models.TranslationProject
+            {
+                GameId = project.GameId, GameTitle = project.GameTitle, EngineId = project.EngineId,
+                SourceLang = project.SourceLang, TargetLang = project.TargetLang, ProviderId = project.ProviderId,
+                Segments = project.Segments.Where(s => s.File.EndsWith(file, StringComparison.OrdinalIgnoreCase)).ToList()
+            };
+            Console.WriteLine("只回写：" + file);
+            project = filtered;
+        }
+        var result = adapter.Apply(game, project, new PatchOptions { CreateBackup = !o.ContainsKey("no-backup") },
+            new Progress<string>(m => Console.WriteLine("  " + m)), CancellationToken.None);
+        Console.WriteLine(result.Summary);
+        foreach (var w in result.Warnings.Take(10)) Console.WriteLine("  ! " + w);
+        return 0;
+    }
+
+    private static int Restore(Dictionary<string, string> o)
+    {
+        var r = Resolve(o);
+        if (r is null) return 1;
+        var (game, _) = r.Value;
+        var svc = new BackupService();
+        var list = svc.List(game.Id);
+        if (list.Count == 0) { Console.WriteLine("没有备份。"); return 1; }
+        var id = o.TryGetValue("backup", out var b) ? b : list[0].Id;
+        var (ok, msg) = svc.Restore(game, id);
+        Console.WriteLine(msg);
+        return ok ? 0 : 1;
+    }
+
+    private static int Export(Dictionary<string, string> o)
+    {
+        var r = Resolve(o);
+        if (r is null) return 1;
+        var (game, _) = r.Value;
+        var project = ProjectStore.Load(game.Id);
+        if (project is null) { Console.WriteLine("没有翻译项目。"); return 1; }
+        if (!o.TryGetValue("out", out var outPath)) { Console.WriteLine("缺少 --out"); return 1; }
+
+        // 只导某一种源语言 / 只导未翻译
+        IEnumerable<Segment> list = project.Segments;
+        var filters = new List<string>();
+        if (o.TryGetValue("lang", out var langCode) && !string.IsNullOrWhiteSpace(langCode))
+        {
+            var want = LangDetect.FromCode(langCode);
+            list = list.Where(s => LangDetect.Detect(s.Original) == want);
+            filters.Add("只导 " + LangDetect.NativeName(want));
+        }
+        if (o.ContainsKey("only-untranslated") || o.ContainsKey("untranslated"))
+        {
+            list = list.Where(s => !s.HasTranslation);
+            filters.Add("只导未翻译");
+        }
+        var segments = list.ToList();
+        if (segments.Count == 0) { Console.WriteLine("筛选后没有条目。"); return 1; }
+
+        var glossary = new GlossaryStore();
+        glossary.Load();
+        var opt = new ExportOptions
+        {
+            ProtectControlCodes = o.ContainsKey("protect-codes"),
+            WithGlossary = o.ContainsKey("with-glossary"),
+            Glossary = glossary.Entries,
+            GameId = game.Id,
+            Language = project.SourceLang
+        };
+        if (o.ContainsKey("split-by-file"))
+        {
+            var split = PortableText.ExportSplit(project, outPath, opt, segments);
+            Console.WriteLine($"已分片导出 {split.Files} 个文件、{split.Segments} 条到 {split.Directory}" +
+                              (filters.Count > 0 ? "（" + string.Join("，", filters) + "）" : ""));
+            Console.WriteLine("索引：" + split.IndexPath);
+            return 0;
+        }
+
+        var n = PortableText.Export(project, outPath, opt, segments);
+        Console.WriteLine($"已导出 {n} 条到 {outPath}" + (filters.Count > 0 ? "（" + string.Join("，", filters) + "）" : ""));
+        if (opt.ProtectControlCodes) Console.WriteLine("控制码已换成 ⟦G1⟧ 占位符，导入时自动还原。");
+        if (opt.WithGlossary) Console.WriteLine("术语表已随包导出：同名 .glossary.tsv（若术语表为空则不生成）");
+        return 0;
+    }
+
+    private static int Import(Dictionary<string, string> o)
+    {
+        var r = Resolve(o);
+        if (r is null) return 1;
+        var (game, _) = r.Value;
+        var project = ProjectStore.Load(game.Id);
+        if (project is null) { Console.WriteLine("没有翻译项目。"); return 1; }
+        if (!o.TryGetValue("in", out var inPath)) { Console.WriteLine("缺少 --in"); return 1; }
+        var res = PortableText.Import(project, inPath);
+        ProjectStore.Save(project);
+        Console.WriteLine("导入完成：" + res.Summary);
+        if (res.Updated == 0 && res.Matched == 0)
+            Console.WriteLine("提示：一行都没匹配到。检查文件里的 id 或原文列是否和项目一致。");
+        return 0;
+    }
+}

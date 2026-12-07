@@ -1,0 +1,232 @@
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using GTBox.Core.Models;
+
+namespace GTBox.Core;
+
+/// <summary>运行目录与数据目录。默认 portable：数据放在程序目录下的 data\。</summary>
+public static class AppPaths
+{
+    public static string AppDir { get; private set; } = AppContext.BaseDirectory;
+    public static string DataDir { get; private set; } = Path.Combine(AppContext.BaseDirectory, "data");
+    public static string BackupsDir => Path.Combine(DataDir, "backups");
+    public static string ProjectsDir => Path.Combine(DataDir, "projects");
+    public static string LogsDir => Path.Combine(DataDir, "logs");
+    public static string LibraryFile => Path.Combine(DataDir, "library.json");
+    public static string SettingsFile => Path.Combine(DataDir, "settings.json");
+    public static string GlossaryFile => Path.Combine(DataDir, "glossary.json");
+    public static string CacheFile => Path.Combine(DataDir, "translation-cache.json");
+    public static string SaveBackupsDir => Path.Combine(DataDir, "save-backups");
+    public static string SaveEditsDir => Path.Combine(DataDir, "save-edits");
+
+    public static void Initialize(string? overrideDir = null)
+    {
+        AppDir = AppContext.BaseDirectory;
+        var envDir = Environment.GetEnvironmentVariable("GTBOX_DATA_DIR");
+        var candidate = overrideDir ?? (string.IsNullOrWhiteSpace(envDir) ? Path.Combine(AppDir, "data") : envDir);
+        try
+        {
+            Directory.CreateDirectory(candidate);
+            var probe = Path.Combine(candidate, ".write-probe");
+            File.WriteAllText(probe, "ok");
+            File.Delete(probe);
+            DataDir = candidate;
+        }
+        catch
+        {
+            DataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GTBox");
+            Directory.CreateDirectory(DataDir);
+        }
+
+        foreach (var d in new[] { DataDir, BackupsDir, ProjectsDir, LogsDir, SaveBackupsDir, SaveEditsDir })
+            Directory.CreateDirectory(d);
+    }
+}
+
+public sealed class ProviderSettings
+{
+    public string Id { get; set; } = "";
+    public bool Enabled { get; set; } = true;
+    public string ApiKey { get; set; } = "";
+    public string BaseUrl { get; set; } = "";
+    public string Model { get; set; } = "";
+    public int MaxCharsPerRequest { get; set; }
+    public double RequestsPerSecond { get; set; } = 2;
+    public string Extra { get; set; } = "";
+    /// <summary>关闭思考/推理（Qwen3 等：加 /no_think 并请求关掉 thinking）。</summary>
+    public bool DisableThinking { get; set; }
+    /// <summary>单次请求最大输出 token（0=不限制）。防止思考/循环模型无限生成。</summary>
+    public int MaxTokens { get; set; } = 2048;
+}
+
+public sealed class AppSettings
+{
+    public int Version { get; set; } = 1;
+    public string SourceLang { get; set; } = "ja";
+    public string TargetLang { get; set; } = "zh-CN";
+    public string ProviderId { get; set; } = "mymemory";
+    public int Concurrency { get; set; } = 8;
+    /// <summary>每次请求最多送多少条（0 = 用引擎上限）。调小可让单个请求更快回来。</summary>
+    public int BatchOverride { get; set; } = 1;
+    public int TimeoutSeconds { get; set; } = 120;
+    /// <summary>启动游戏后自动生成封面（素材优先，没有再截图）。</summary>
+    public bool AutoCoverOnLaunch { get; set; } = true;
+    /// <summary>送翻前保护控制码（\N[1]、%1、&lt;br&gt; 之类），翻完还原。</summary>
+    public bool ProtectControlCodes { get; set; } = true;
+    /// <summary>更新清单地址（默认 GitHub Release 的 latest/download）。</summary>
+    public string UpdateFeedUrl { get; set; } = "";
+    /// <summary>启动时自动检查更新。</summary>
+    public bool UpdateAutoCheck { get; set; } = true;
+    /// <summary>用户点过"稍后再说"的版本，自动检查时不再提示。</summary>
+    public string UpdateSkippedVersion { get; set; } = "";
+    /// <summary>上次检查时间（ISO 文本，仅展示）。</summary>
+    public string UpdateLastCheck { get; set; } = "";
+    /// <summary>术语强制覆盖：译文里出现术语原文就换成术语译文。</summary>
+    public bool GlossaryEnforce { get; set; }
+
+    /// <summary>导出交换文件时只包含还没翻译的条目。</summary>
+    public bool ExportOnlyUntranslated { get; set; }
+    /// <summary>导出时把控制码换成占位符（回填时自动还原）。</summary>
+    public bool ExportProtectControlCodes { get; set; }
+    /// <summary>导出时附带一份 glossary.tsv 给外部翻译参考。</summary>
+    public bool ExportWithGlossary { get; set; } = true;
+    /// <summary>本机翻译服务端口（只监听 127.0.0.1）。</summary>
+    public int LocalServerPort { get; set; } = 8971;
+    public int RetryCount { get; set; } = 2;
+    public ExtractionOptions Extraction { get; set; } = new();
+    public bool AutoBackupBeforePatch { get; set; } = true;
+    public int BackupKeepCount { get; set; } = 20;
+    public bool InstallRuntimePlugin { get; set; } = true;
+    public string CheatHotkey { get; set; } = "F8";
+    public bool CheatPanel { get; set; } = true;
+    /// <summary>队列跑完后自动回写队列涉及的、已翻译的地图文件。</summary>
+    public bool AutoApplyAfterQueue { get; set; }
+    /// <summary>提取文本后自动扫描术语候选。</summary>
+    public bool AutoScanGlossary { get; set; }
+    /// <summary>CSV 导入只新增，不覆盖已有译文。</summary>
+    public bool GlossaryImportAddOnly { get; set; }
+    /// <summary>CSV 导入范围：all / global / game。</summary>
+    public string GlossaryImportScope { get; set; } = "all";
+    /// <summary>术语表范围筛选：all / global / game。</summary>
+    public string GlossaryScopeFilter { get; set; } = "all";
+    /// <summary>术语表状态筛选：all / enabled / disabled。</summary>
+    public string GlossaryStatusFilter { get; set; } = "all";
+    public string FontName { get; set; } = "Microsoft YaHei";
+    public string LastGameId { get; set; } = "";
+    public bool UseGlossary { get; set; } = true;
+    /// <summary>上下文范围：off / event（同一事件）/ map（整张地图）。</summary>
+    public string ContextScope { get; set; } = "event";
+    public bool CacheEnabled { get; set; } = true;
+    public double WindowWidth { get; set; } = 1200;
+    public double WindowHeight { get; set; } = 780;
+    public List<ProviderSettings> Providers { get; set; } = new();
+
+    public ProviderSettings GetProvider(string id)
+    {
+        var p = Providers.FirstOrDefault(x => x.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
+        if (p != null) return p;
+        p = new ProviderSettings { Id = id };
+        Providers.Add(p);
+        return p;
+    }
+
+    public static AppSettings CreateDefault()
+    {
+        var s = new AppSettings();
+        s.Providers.Add(new ProviderSettings { Id = "mymemory", Enabled = true, BaseUrl = "https://api.mymemory.translated.net", MaxCharsPerRequest = 450, RequestsPerSecond = 1 });
+        s.Providers.Add(new ProviderSettings
+        {
+            Id = "openai", Enabled = true, BaseUrl = "https://api.deepseek.com/v1", Model = "deepseek-chat",
+            MaxCharsPerRequest = 12000, RequestsPerSecond = 8, MaxTokens = 1024
+        });
+        s.Providers.Add(new ProviderSettings { Id = "deepl", Enabled = false, BaseUrl = "https://api-free.deepl.com", MaxCharsPerRequest = 4000, RequestsPerSecond = 2 });
+        s.Providers.Add(new ProviderSettings { Id = "libretranslate", Enabled = false, BaseUrl = "https://libretranslate.com", MaxCharsPerRequest = 2000, RequestsPerSecond = 1 });
+        s.Providers.Add(new ProviderSettings { Id = "google", Enabled = false, BaseUrl = "https://translate.googleapis.com", MaxCharsPerRequest = 1800, RequestsPerSecond = 1 });
+        s.Providers.Add(new ProviderSettings { Id = "echo", Enabled = true, MaxCharsPerRequest = 5000, RequestsPerSecond = 100 });
+        return s;
+    }
+}
+
+public static class SettingsStore
+{
+    private static readonly JsonSerializerOptions Options = new()
+    {
+        WriteIndented = true,
+        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+        PropertyNameCaseInsensitive = true
+    };
+
+    public static AppSettings Load()
+    {
+        try
+        {
+            if (File.Exists(AppPaths.SettingsFile))
+            {
+                var s = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(AppPaths.SettingsFile), Options);
+                if (s != null)
+                {
+                    if (s.Providers is null || s.Providers.Count == 0)
+                        s.Providers = AppSettings.CreateDefault().Providers;
+                    return s;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("读取设置失败：" + ex.Message);
+            // 别直接覆盖用户文件：先留一份坏的，方便事后手工救
+            try
+            {
+                if (File.Exists(AppPaths.SettingsFile))
+                {
+                    var bad = AppPaths.SettingsFile + ".corrupt-" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
+                    File.Copy(AppPaths.SettingsFile, bad, true);
+                    Log.Warn("原设置已备份为：" + bad);
+                }
+            }
+            catch { }
+        }
+        var def = AppSettings.CreateDefault();
+        Save(def);
+        return def;
+    }
+
+    public static void Save(AppSettings settings)
+    {
+        try
+        {
+            var json = JsonSerializer.Serialize(settings, Options);
+            var tmp = AppPaths.SettingsFile + ".tmp";
+            File.WriteAllText(tmp, json, new UTF8Encoding(false));
+            File.Move(tmp, AppPaths.SettingsFile, true);
+        }
+        catch (Exception ex) { Log.Warn("保存设置失败：" + ex.Message); }
+    }
+}
+
+public static class Log
+{
+    private static readonly object Gate = new();
+    public static event Action<string>? Message;
+
+    public static void Info(string msg) => Write("INFO", msg);
+    public static void Warn(string msg) => Write("WARN", msg);
+    public static void Error(string msg) => Write("ERROR", msg);
+
+    private static void Write(string level, string msg)
+    {
+        var line = $"[{DateTime.Now:HH:mm:ss}] {level,-5} {msg}";
+        lock (Gate)
+        {
+            try
+            {
+                Directory.CreateDirectory(AppPaths.LogsDir);
+                var file = Path.Combine(AppPaths.LogsDir, $"gtbox-{DateTime.Now:yyyyMMdd}.log");
+                File.AppendAllText(file, line + Environment.NewLine, new UTF8Encoding(false));
+            }
+            catch { /* 日志失败不影响主流程 */ }
+        }
+        try { Message?.Invoke(line); } catch { }
+    }
+}

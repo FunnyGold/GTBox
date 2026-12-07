@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>GTBox</AssemblyName>
+    <RootNamespace>GTBox.App</RootNamespace>
+    <Version>1.54.0</Version>
+    <FileVersion>1.54.0.0</FileVersion>
+    <ApplicationIcon>Assets\gtbox.ico</ApplicationIcon>
+    <Product>GTBox</Product>
+    <Company>GTBox</Company>
+    <Description>游戏文本翻译 / 汉化工作台</Description>
+    <StartupObject>GTBox.App.Program</StartupObject>
+    <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GTBox.Core\GTBox.Core.csproj" />
+  </ItemGroup>
+
+</Project>

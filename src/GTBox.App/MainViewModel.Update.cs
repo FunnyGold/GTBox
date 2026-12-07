@@ -1,0 +1,193 @@
+using System.IO;
+using System.Windows.Threading;
+using GTBox.Core;
+using GTBox.Core.Updates;
+
+namespace GTBox.App;
+
+/// <summary>检查更新 / 下载 / 静默升级。</summary>
+public partial class MainViewModel
+{
+    public AsyncRelayCommand CheckUpdateCommand { get; private set; } = null!;
+
+    /// <summary>最近一次检查的结论（显示在设置页）。</summary>
+    public string UpdateStatusText
+    {
+        get => _updateStatusText;
+        private set { _updateStatusText = value; OnPropertyChanged(); }
+    }
+    private string _updateStatusText = "";
+
+    public string CurrentVersionText => UpdateService.VersionText;
+
+    public bool UpdateAutoCheck
+    {
+        get => Settings.UpdateAutoCheck;
+        set
+        {
+            if (Settings.UpdateAutoCheck == value) return;
+            Settings.UpdateAutoCheck = value;
+            OnPropertyChanged();
+            SaveSettingsDebounced();
+        }
+    }
+
+    public string UpdateFeedUrl
+    {
+        get => Settings.UpdateFeedUrl;
+        set
+        {
+            Settings.UpdateFeedUrl = value ?? "";
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(EffectiveFeedUrl));
+            SaveSettingsDebounced();
+        }
+    }
+
+    public string EffectiveFeedUrl => UpdateService.FeedUrl(Settings);
+
+    public string UpdateLastCheckText =>
+        string.IsNullOrWhiteSpace(Settings.UpdateLastCheck) ? "还没检查过" : "上次检查：" + Settings.UpdateLastCheck;
+
+    private void InitUpdateCommands()
+    {
+        CheckUpdateCommand = new AsyncRelayCommand(() => CheckUpdateAsync(manual: true),
+            () => !Busy && !UpdateBusy);
+    }
+
+    private bool _updateBusy;
+    public bool UpdateBusy
+    {
+        get => _updateBusy;
+        private set { _updateBusy = value; OnPropertyChanged(); OnPropertyChanged(nameof(NotUpdateBusy)); }
+    }
+    public bool NotUpdateBusy => !_updateBusy;
+
+    /// <summary>启动后静默检查一次（3 秒后，不影响启动）。</summary>
+    public void ScheduleAutoUpdateCheck()
+    {
+        if (!Settings.UpdateAutoCheck) return;
+        var app = System.Windows.Application.Current;
+        if (app is null) return;
+        var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
+        timer.Tick += async (_, _) =>
+        {
+            timer.Stop();
+            if (Busy) return;
+            await CheckUpdateAsync(manual: false);
+        };
+        timer.Start();
+    }
+
+    private async Task CheckUpdateAsync(bool manual)
+    {
+        if (UpdateBusy) return;
+        UpdateBusy = true;
+        if (manual) UpdateStatusText = "正在检查…";
+        try
+        {
+            var feed = UpdateService.FeedUrl(Settings);
+            var info = await Task.Run(() => UpdateChecker.CheckAsync(feed));
+            Settings.UpdateLastCheck = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
+            OnPropertyChanged(nameof(UpdateLastCheckText));
+            SaveSettingsDebounced();
+
+            if (info is null)
+            {
+                UpdateStatusText = "检查失败：清单格式不对或网络不通";
+                if (manual) Ui.Error("检查更新失败。\n\n清单地址：" + feed +
+                                      "\n\n如果是内网或代理环境，可以在设置里换一个清单地址。");
+                return;
+            }
+
+            var current = UpdateService.CurrentVersion;
+            if (!UpdateChecker.IsNewer(info.Version, current))
+            {
+                UpdateStatusText = $"已是最新（{current.ToString(3)}）";
+                if (manual) Ui.Info($"已经是最新版本 {current.ToString(3)}。");
+                return;
+            }
+
+            UpdateStatusText = $"发现新版 {info.VersionText}";
+            if (!manual && Settings.UpdateSkippedVersion == info.VersionText)
+            {
+                Log.Info($"更新：{info.VersionText} 已被跳过，不再提示");
+                return;
+            }
+            await PromptUpdateAsync(info);
+        }
+        catch (Exception ex)
+        {
+            UpdateStatusText = "检查失败：" + ex.Message;
+            Log.Warn("检查更新失败：" + ex.Message);
+            if (manual) Ui.Error("检查更新失败：" + ex.Message);
+        }
+        finally
+        {
+            UpdateBusy = false;
+        }
+    }
+
+    private async Task PromptUpdateAsync(UpdateInfo info)
+    {
+        var sizeText = info.SizeMb > 0 ? $"（约 {info.SizeMb:0.0} MB）" : "";
+        var notes = string.IsNullOrWhiteSpace(info.Notes) ? "" : "\n\n" + info.Notes.Trim();
+        var mode = UpdateService.IsInstalled
+            ? "点「是」下载并静默升级，装完自动重启。"
+            : "当前是绿色版（免安装）：点「是」打开下载页，替换文件夹即可。";
+        if (!Ui.Confirm($"发现新版本 {info.VersionText}{sizeText}{notes}\n\n{mode}\n\n现在更新吗？"))
+        {
+            Settings.UpdateSkippedVersion = info.VersionText;
+            SaveSettingsDebounced();
+            UpdateStatusText = $"已跳过 {info.VersionText}";
+            return;
+        }
+
+        if (!UpdateService.IsInstalled)
+        {
+            UpdateService.OpenReleasePage(info.PageUrl);
+            return;
+        }
+
+        await DownloadAndInstallAsync(info);
+    }
+
+    private async Task DownloadAndInstallAsync(UpdateInfo info)
+    {
+        var dir = UpdateService.DownloadDirectory;
+        var file = Path.Combine(dir, $"GTBox-{info.VersionText}-Setup.exe");
+        Busy = true;
+        BusyText = $"正在下载 {info.VersionText}…";
+        try
+        {
+            var progress = new Progress<double>(p =>
+            {
+                ProgressPercent = p * 100;
+                BusyText = $"正在下载 {info.VersionText}… {p * 100:0}%";
+            });
+            var ok = await Task.Run(() => UpdateChecker.DownloadAsync(info, file, progress));
+            if (!ok)
+            {
+                UpdateStatusText = "下载的文件校验失败（SHA-256 不符）";
+                Ui.Error("下载完成但校验不通过，已删除该文件。\n\n可能是网络代理改写了内容，请稍后再试。");
+                return;
+            }
+
+            UpdateStatusText = $"已下载 {info.VersionText}，准备安装";
+            Ui.Info("下载并校验完成，程序会关闭并自动安装新版本，装完自动打开。");
+            UpdateService.RunInstaller(file);
+            System.Windows.Application.Current?.Shutdown();
+        }
+        catch (Exception ex)
+        {
+            UpdateStatusText = "更新失败：" + ex.Message;
+            Ui.Error("更新失败：" + ex.Message);
+        }
+        finally
+        {
+            Busy = false;
+            BusyText = "";
+            ProgressPercent = 0;
+        }
+    }
+}

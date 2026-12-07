@@ -1,0 +1,461 @@
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using GTBox.Core.Models;
+using GTBox.Core.Storage;
+
+namespace GTBox.Core.Engines;
+
+/// <summary>
+/// RPG Maker MV / MZ。数据是明文 JSON，可以完整地“提取 → 翻译 → 回写”。
+/// 另外提供一个运行时覆盖插件，作为不动 data 的替代方案。
+/// </summary>
+public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
+{
+    private static readonly string[] DbTextFields =
+        { "name", "nickname", "profile", "description", "message1", "message2", "message3", "message4" };
+
+    private static readonly string[] DatabaseFiles =
+    {
+        "Actors.json", "Classes.json", "Skills.json", "Items.json", "Weapons.json",
+        "Armors.json", "Enemies.json", "States.json", "Troops.json", "CommonEvents.json"
+    };
+
+    public MvMzAdapter(string id)
+    {
+        Id = id;
+    }
+
+    public string Id { get; }
+    public string DisplayName => Id == "mv" ? "RPG Maker MV" : "RPG Maker MZ";
+    public bool CanExtract => true;
+    public bool CanPatch => true;
+
+    public string DataRelative => Id == "mv" ? Path.Combine("www", "data") : "data";
+    public string JsRelative => Id == "mv" ? Path.Combine("www", "js") : "js";
+    public string RootRelative => Id == "mv" ? "www" : "";
+
+    private string DataDir(GameEntry g) => Path.Combine(g.RootDir, DataRelative);
+
+    // ───────────────────────────── 提取 ─────────────────────────────
+
+    public ExtractionResult Extract(GameEntry game, ExtractionOptions options, IProgress<string>? progress, CancellationToken ct)
+    {
+        var result = new ExtractionResult();
+        var dataDir = DataDir(game);
+        if (!Directory.Exists(dataDir))
+        {
+            result.Warnings.Add($"找不到数据目录：{dataDir}");
+            return result;
+        }
+
+        var files = new List<string>();
+        var sys = Path.Combine(dataDir, "System.json");
+        if (File.Exists(sys)) files.Add(sys);
+        files.AddRange(DatabaseFiles.Select(f => Path.Combine(dataDir, f)).Where(File.Exists));
+        var mapInfos = Path.Combine(dataDir, "MapInfos.json");
+        if (File.Exists(mapInfos)) files.Add(mapInfos);
+        files.AddRange(Directory.EnumerateFiles(dataDir, "Map*.json")
+            .Where(p => !Path.GetFileName(p).Equals("MapInfos.json", StringComparison.OrdinalIgnoreCase))
+            .OrderBy(p => p, StringComparer.OrdinalIgnoreCase));
+
+        foreach (var file in files)
+        {
+            ct.ThrowIfCancellationRequested();
+            var rel = Path.GetRelativePath(game.RootDir, file).Replace('\\', '/');
+            try
+            {
+                var text = ReadText(file);
+                var node = JsonNode.Parse(text, documentOptions: new JsonDocumentOptions { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip });
+                int before = result.Segments.Count;
+                ExtractFromFile(node, rel, options, result);
+                result.FilesScanned++;
+                progress?.Report($"{rel}：新增 {result.Segments.Count - before} 条");
+            }
+            catch (Exception ex)
+            {
+                result.Warnings.Add($"{rel} 解析失败：{ex.Message}");
+            }
+        }
+
+        // 去掉重复（同一原文多次出现时只保留一条，回写时按路径各自处理）
+        result.Summary = $"扫描 {result.FilesScanned} 个数据文件，提取 {result.Segments.Count} 条文本" +
+                         $"（对白 {result.Segments.Count(s => s.Kind == "message")}，" +
+                         $"选项 {result.Segments.Count(s => s.Kind == "choice")}，" +
+                         $"名称/说明 {result.Segments.Count(s => s.Kind is "name" or "description")}）";
+        Log.Info(result.Summary);
+        return result;
+    }
+
+    private void ExtractFromFile(JsonNode? root, string rel, ExtractionOptions options, ExtractionResult result)
+    {
+        var fileName = Path.GetFileName(rel);
+        var segments = result.Segments;
+
+        void Add(string path, string kind, string? value)
+        {
+            if (string.IsNullOrEmpty(value)) return;
+            if (!TextFilter.ShouldTranslate(value, options)) return;
+            segments.Add(new Segment
+            {
+                Id = rel + "|" + path,
+                File = rel,
+                Locator = path,
+                Original = value,
+                Kind = kind
+            });
+        }
+
+        if (fileName.Equals("System.json", StringComparison.OrdinalIgnoreCase) && root is JsonObject sys)
+        {
+            Add("gameTitle", "name", JsonPath.AsString(sys["gameTitle"]));
+            Add("currencyUnit", "name", JsonPath.AsString(sys["currencyUnit"]));
+            if (options.IncludeSystemTerms && sys["terms"] is JsonObject terms)
+            {
+                foreach (var key in new[] { "basic", "commands", "params", "messages" })
+                {
+                    if (terms[key] is not JsonArray arr) continue;
+                    for (int i = 0; i < arr.Count; i++) Add($"terms.{key}[{i}]", "name", JsonPath.AsString(arr[i]));
+                }
+            }
+            foreach (var key in new[] { "armorTypes", "weaponTypes", "elements", "skillTypes" })
+            {
+                if (sys[key] is not JsonArray arr) continue;
+                for (int i = 0; i < arr.Count; i++)
+                {
+                    // 默认是 [{name:"…"}]，但不少游戏/插件直接写成 ["…"]
+                    if (arr[i] is JsonObject o) Add($"{key}[{i}].name", "name", JsonPath.AsString(o["name"]));
+                    else Add($"{key}[{i}]", "name", JsonPath.AsString(arr[i]));
+                }
+            }
+            if (options.IncludeMenuNames)
+            {
+                foreach (var key in new[] { "switches", "variables" })
+                {
+                    if (sys[key] is not JsonArray arr) continue;
+                    for (int i = 0; i < arr.Count; i++) Add($"{key}[{i}]", "name", JsonPath.AsString(arr[i]));
+                }
+            }
+            return;
+        }
+
+        if (fileName.Equals("MapInfos.json", StringComparison.OrdinalIgnoreCase) && root is JsonArray infos)
+        {
+            for (int i = 0; i < infos.Count; i++)
+                if (infos[i] is JsonObject info) Add($"[{i}].name", "name", JsonPath.AsString(info["name"]));
+            return;
+        }
+
+        // 数据库文件：顶层是对象数组
+        if (root is JsonArray dbArray)
+        {
+            for (int i = 0; i < dbArray.Count; i++)
+            {
+                var obj = dbArray[i] as JsonObject;
+                if (obj is null) continue;
+                var kind = fileName.Equals("CommonEvents.json", StringComparison.OrdinalIgnoreCase) ||
+                           fileName.Equals("Troops.json", StringComparison.OrdinalIgnoreCase) ? "name" : "name";
+                Add($"[{i}].name", kind, JsonPath.AsString(obj["name"]));
+                Add($"[{i}].nickname", "name", JsonPath.AsString(obj["nickname"]));
+                Add($"[{i}].profile", "description", JsonPath.AsString(obj["profile"]));
+                Add($"[{i}].description", "description", JsonPath.AsString(obj["description"]));
+                for (int m = 1; m <= 4; m++) Add($"[{i}].message{m}", "description", JsonPath.AsString(obj["message" + m]));
+                if (options.IncludeNotes) Add($"[{i}].note", "description", JsonPath.AsString(obj["note"]));
+                WalkValue(obj, $"[{i}]", Add, options);
+            }
+            return;
+        }
+
+        // 地图：对象
+        if (root is JsonObject map)
+        {
+            Add("displayName", "name", JsonPath.AsString(map["displayName"]));
+            if (options.IncludeNotes) Add("note", "description", JsonPath.AsString(map["note"]));
+            WalkValue(map, "", Add, options);
+        }
+    }
+
+    /// <summary>递归找事件指令列表（Troops.pages[].list / Map.events[].pages[].list / CommonEvents.list）。</summary>
+    private static void WalkValue(JsonNode? node, string basePath, Action<string, string, string?> add, ExtractionOptions options)
+    {
+        if (node is JsonArray array)
+        {
+            for (int i = 0; i < array.Count; i++)
+                WalkValue(array[i], $"{basePath}[{i}]", add, options);
+            return;
+        }
+        if (node is not JsonObject obj) return;
+        foreach (var kv in obj)
+        {
+            var childPath = string.IsNullOrEmpty(basePath) ? kv.Key : basePath + "." + kv.Key;
+            if (kv.Key == "list" && kv.Value is JsonArray list)
+            {
+                WalkCommandList(list, childPath, add, options);
+                continue;
+            }
+            if (kv.Value is JsonObject or JsonArray) WalkValue(kv.Value, childPath, add, options);
+        }
+    }
+
+    private static void WalkCommandList(JsonArray list, string basePath, Action<string, string, string?> add, ExtractionOptions options)
+    {
+        for (int i = 0; i < list.Count; i++)
+        {
+            if (list[i] is not JsonObject cmd) continue;
+            int code = 0;
+            try { code = cmd["code"]?.GetValue<int>() ?? 0; } catch { }
+            var p = cmd["parameters"] as JsonArray;
+            if (p is null) continue;
+            var path = $"{basePath}[{i}].parameters";
+            switch (code)
+            {
+                case 401: // 显示文字
+                case 405: // 滚动文字
+                    if (p.Count > 0) add($"{path}[0]", "message", JsonPath.AsString(p[0]));
+                    break;
+                case 102: // 显示选项
+                    if (p.Count > 0 && p[0] is JsonArray choices)
+                        for (int c = 0; c < choices.Count; c++)
+                            add($"{path}[0][{c}]", "choice", JsonPath.AsString(choices[c]));
+                    break;
+                case 402: // 选项分支文本
+                    if (p.Count > 0) add($"{path}[0]", "choice", JsonPath.AsString(p[0]));
+                    break;
+                case 320: // 更改名字
+                    if (p.Count > 1) add($"{path}[1]", "name", JsonPath.AsString(p[1]));
+                    break;
+                case 324: // 更改昵称
+                    if (p.Count > 1) add($"{path}[1]", "name", JsonPath.AsString(p[1]));
+                    break;
+                case 325: // 更改简介
+                    if (p.Count > 1) add($"{path}[1]", "description", JsonPath.AsString(p[1]));
+                    break;
+            }
+        }
+    }
+
+    // ───────────────────────────── 回写 ─────────────────────────────
+
+    public PatchResult Apply(GameEntry game, TranslationProject project, PatchOptions options, IProgress<string>? progress, CancellationToken ct)
+    {
+        var result = new PatchResult();
+        var todo = project.Segments
+            .Where(s => !s.Excluded && s.HasTranslation && !string.Equals(s.Original, s.Translated, StringComparison.Ordinal))
+            .GroupBy(s => s.File, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        if (todo.Count == 0)
+        {
+            result.Warnings.Add("没有需要回写的译文");
+            return result;
+        }
+
+        var fileList = todo.Select(g => g.Key).ToList();
+        if (options.CreateBackup)
+        {
+            var backup = new BackupService().Create(game, fileList, "patch", "翻译回写前备份");
+            result.BackupId = backup.Id;
+        }
+
+        foreach (var group in todo)
+        {
+            ct.ThrowIfCancellationRequested();
+            var path = Path.Combine(game.RootDir, group.Key.Replace('/', Path.DirectorySeparatorChar));
+            if (!File.Exists(path)) { result.Warnings.Add("文件不存在：" + group.Key); continue; }
+            try
+            {
+                if (options.ClearReadOnly) ClearReadOnly(path);
+                var raw = ReadText(path);
+                var root = JsonNode.Parse(raw, documentOptions: new JsonDocumentOptions { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip });
+                int changed = 0;
+                foreach (var seg in group)
+                {
+                    var cur = JsonPath.AsString(JsonPath.Resolve(root, seg.Locator));
+                    if (cur != seg.Original)
+                    {
+                        // 原文已经变了（游戏更新或已被改过），跳过以免破坏
+                        result.Warnings.Add($"{seg.File} 的 {seg.Locator} 原文不匹配，已跳过");
+                        continue;
+                    }
+                    if (JsonPath.TrySet(root, seg.Locator, seg.Translated)) changed++;
+                    else result.Warnings.Add($"{seg.File} 写回失败：{seg.Locator}");
+                }
+                if (changed > 0)
+                {
+                    var pretty = raw.Contains('\n');
+                    var outJson = root!.ToJsonString(new JsonSerializerOptions { WriteIndented = pretty, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
+                    File.WriteAllText(path, outJson, new UTF8Encoding(false));
+                    result.FilesChanged++;
+                    result.ValuesChanged += changed;
+                    progress?.Report($"{group.Key}：写入 {changed} 处");
+                }
+            }
+            catch (Exception ex)
+            {
+                result.Warnings.Add($"{group.Key} 回写失败：{ex.Message}");
+            }
+        }
+
+        Log.Info(result.Summary);
+        return result;
+    }
+
+    // ───────────────────────── 运行时覆盖插件 ─────────────────────────
+
+    private string PluginPath(GameEntry g) => Path.Combine(g.RootDir, JsRelative, "plugins", "GTBoxTranslator.js");
+    private string PluginIndexPath(GameEntry g) => Path.Combine(g.RootDir, JsRelative, "plugins.js");
+    private string DictPath(GameEntry g) => Path.Combine(g.RootDir, RootRelative, "GTBoxTranslations.json");
+
+    public bool IsOverlayInstalled(GameEntry game) => File.Exists(PluginPath(game));
+
+    public (bool ok, string message) InstallOverlay(GameEntry game, TranslationProject project)
+    {
+        try
+        {
+            var dict = new Dictionary<string, string>();
+            foreach (var s in project.Segments.Where(x => !x.Excluded && x.HasTranslation))
+                if (!dict.ContainsKey(s.Original)) dict[s.Original] = s.Translated;
+            if (dict.Count == 0) return (false, "当前没有已翻译的条目");
+
+            var dictPath = DictPath(game);
+            File.WriteAllText(dictPath, JsonSerializer.Serialize(dict,
+                new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping, WriteIndented = true }),
+                new UTF8Encoding(false));
+
+            var pluginPath = PluginPath(game);
+            Directory.CreateDirectory(Path.GetDirectoryName(pluginPath)!);
+            File.WriteAllText(pluginPath, MvMzPluginSource, new UTF8Encoding(false));
+
+            var idx = PluginIndexPath(game);
+            if (File.Exists(idx))
+            {
+                var js = File.ReadAllText(idx);
+                if (!js.Contains("GTBoxTranslator"))
+                {
+                    var backup = new BackupService().Create(game, new[] { Path.GetRelativePath(game.RootDir, idx) }, "patch", "安装运行时插件前备份");
+                    ClearReadOnly(idx);
+                    js += Environment.NewLine +
+                          "// GTBox runtime overlay" + Environment.NewLine +
+                          "if (typeof $plugins !== 'undefined') { $plugins.push({name:'GTBoxTranslator',status:true,description:'GTBox 运行时翻译',parameters:{}}); }" +
+                          Environment.NewLine;
+                    File.WriteAllText(idx, js, new UTF8Encoding(false));
+                    Log.Info("已写入 plugins.js（备份 " + backup.Id + "）");
+                }
+            }
+            Log.Info($"运行时覆盖已安装：{dict.Count} 条");
+            return (true, $"已安装运行时覆盖：{dict.Count} 条译文，启动游戏即生效（不改 data）");
+        }
+        catch (Exception ex)
+        {
+            Log.Error("安装运行时覆盖失败：" + ex);
+            return (false, "安装失败：" + ex.Message);
+        }
+    }
+
+    public (bool ok, string message) UninstallOverlay(GameEntry game)
+    {
+        try
+        {
+            var p = PluginPath(game);
+            if (File.Exists(p)) { ClearReadOnly(p); File.Delete(p); }
+            var d = DictPath(game);
+            if (File.Exists(d)) { ClearReadOnly(d); File.Delete(d); }
+            var idx = PluginIndexPath(game);
+            if (File.Exists(idx))
+            {
+                var lines = File.ReadAllLines(idx).Where(l => !l.Contains("GTBoxTranslator")).ToArray();
+                ClearReadOnly(idx);
+                File.WriteAllLines(idx, lines, new UTF8Encoding(false));
+            }
+            return (true, "已卸载运行时覆盖");
+        }
+        catch (Exception ex) { return (false, "卸载失败：" + ex.Message); }
+    }
+
+    // ───────────────────────────── 杂项 ─────────────────────────────
+
+    public string? FindSaveDirectory(GameEntry game)
+    {
+        var candidates = Id == "mv"
+            ? new[] { Path.Combine(game.RootDir, "www", "save"), Path.Combine(game.RootDir, "save") }
+            : new[] { Path.Combine(game.RootDir, "save"), Path.Combine(game.RootDir, "www", "save") };
+        return candidates.FirstOrDefault(Directory.Exists);
+    }
+
+    internal static string ReadText(string path)
+    {
+        var bytes = File.ReadAllBytes(path);
+        if (bytes.Length >= 3 && bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF)
+            return Encoding.UTF8.GetString(bytes, 3, bytes.Length - 3);
+        return Encoding.UTF8.GetString(bytes);
+    }
+
+    internal static void ClearReadOnly(string path)
+    {
+        try
+        {
+            var attr = File.GetAttributes(path);
+            if ((attr & FileAttributes.ReadOnly) != 0) File.SetAttributes(path, attr & ~FileAttributes.ReadOnly);
+        }
+        catch { }
+    }
+
+    private const string MvMzPluginSource = @"/*:
+ * @plugindesc GTBox 运行时翻译覆盖 v1.0
+ * @author GTBox
+ */
+(function () {
+    'use strict';
+    var dict = {};
+    try {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', 'GTBoxTranslations.json', false);
+        try { xhr.overrideMimeType('application/json'); } catch (e) { }
+        xhr.send(null);
+        if (xhr.responseText) dict = JSON.parse(xhr.responseText) || {};
+    } catch (e) { return; }
+    var keys = Object.keys(dict);
+    if (!keys.length) return;
+
+    function lookup(text) {
+        if (typeof text !== 'string' || !text) return text;
+        var hit = dict[text];
+        if (hit !== undefined) return hit;
+        var trimmed = text.replace(/\s+$/, '');
+        if (trimmed !== text && dict[trimmed] !== undefined) return dict[trimmed];
+        return text;
+    }
+
+    function translateLines(text) {
+        if (typeof text !== 'string') return text;
+        return text.split('\n').map(function (line) { return lookup(line); }).join('\n');
+    }
+
+    if (typeof Window_Base !== 'undefined') {
+        var origDraw = Window_Base.prototype.drawText;
+        Window_Base.prototype.drawText = function (text, x, y, maxWidth, align) {
+            return origDraw.call(this, lookup(text), x, y, maxWidth, align);
+        };
+        var origDrawEx = Window_Base.prototype.drawTextEx;
+        if (origDrawEx) {
+            Window_Base.prototype.drawTextEx = function (text, x, y) {
+                return origDrawEx.call(this, translateLines(text), x, y);
+            };
+        }
+    }
+    if (typeof Game_Message !== 'undefined') {
+        var origAllText = Game_Message.prototype.allText;
+        Game_Message.prototype.allText = function () { return translateLines(origAllText.call(this)); };
+        var origChoices = Game_Message.prototype.choices;
+        Game_Message.prototype.choices = function () {
+            var list = origChoices.call(this);
+            return Array.isArray(list) ? list.map(function (c) { return lookup(c); }) : list;
+        };
+    }
+    if (typeof Window_Help !== 'undefined' && Window_Help.prototype.setText) {
+        var origSetText = Window_Help.prototype.setText;
+        Window_Help.prototype.setText = function (text) { return origSetText.call(this, lookup(text)); };
+    }
+})();
+";
+}

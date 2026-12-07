@@ -1,0 +1,241 @@
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using System.Text.Json.Serialization;
+
+namespace GTBox.Core.Models;
+
+/// <summary>一条可翻译文本。Key 在同一游戏内稳定，用于回写与缓存。</summary>
+public sealed class Segment : INotifyPropertyChanged
+{
+    private string _translated = "";
+    private bool _excluded;
+    private bool _failed;
+    private string _error = "";
+
+    public string Id { get; set; } = "";
+    /// <summary>相对游戏根目录的文件路径</summary>
+    public string File { get; set; } = "";
+    /// <summary>JSON 引擎的定位路径；脚本引擎为行号或标记</summary>
+    public string Locator { get; set; } = "";
+    public string Original { get; set; } = "";
+    public string Translated
+    {
+        get => _translated;
+        set
+        {
+            if (_translated == value) return;
+            _translated = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HasTranslation));
+            OnPropertyChanged(nameof(Status));
+            OnPropertyChanged(nameof(StatusBrush));
+        }
+    }
+    /// <summary>message / choice / name / description / other</summary>
+    public string Kind { get; set; } = "other";
+    /// <summary>说话人（脚本引擎可填）</summary>
+    public string Speaker { get; set; } = "";
+    public bool Excluded
+    {
+        get => _excluded;
+        set { if (_excluded == value) return; _excluded = value; OnPropertyChanged(); OnPropertyChanged(nameof(Status)); }
+    }
+    public bool Failed
+    {
+        get => _failed;
+        set { if (_failed == value) return; _failed = value; OnPropertyChanged(); OnPropertyChanged(nameof(Status)); OnPropertyChanged(nameof(StatusBrush)); }
+    }
+    public string Error
+    {
+        get => _error;
+        set { if (_error == value) return; _error = value; OnPropertyChanged(); }
+    }
+
+    [JsonIgnore] public bool HasTranslation => !string.IsNullOrWhiteSpace(Translated);
+    [JsonIgnore] public string Status => Failed ? "失败" : HasTranslation ? "已翻译" : Excluded ? "已跳过" : "待翻译";
+    [JsonIgnore] public string StatusBrush => Failed ? "#FF6B6B" : HasTranslation ? "#5BD08A" : Excluded ? "#7A8290" : "#E6B450";
+    [JsonIgnore] public string ShortFile => Path.GetFileName(File);
+
+    /// <summary>供调试/自动化显示用。</summary>
+    public override string ToString() => string.IsNullOrEmpty(Original) ? Id : Original;
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+    private void OnPropertyChanged([CallerMemberName] string? name = null)
+        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+}
+
+public sealed class GameEntry : INotifyPropertyChanged
+{
+    public string Id { get; set; } = "";
+    public string ExePath { get; set; } = "";
+    public string RootDir { get; set; } = "";
+    /// <summary>mv / mz / xp / vx / vxace / wolf / renpy / tyrano / kirikiri / unity / godot / srpg / rm2k / generic</summary>
+    public string EngineId { get; set; } = "";
+    public string EngineName { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string TitleTranslated { get; set; } = "";
+    private string _coverPath = "";
+    /// <summary>封面图片（data\covers 下的文件）。改它要通知界面，所以单独写。</summary>
+    public string CoverPath
+    {
+        get => _coverPath;
+        set
+        {
+            if (_coverPath == value) return;
+            _coverPath = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HasCover));
+        }
+    }
+
+    [JsonIgnore] public bool HasCover => !string.IsNullOrEmpty(_coverPath) && File.Exists(_coverPath);
+    public long AddedAt { get; set; }
+    public long LastLaunchAt { get; set; }
+    public string Notes { get; set; } = "";
+    public bool Favorite { get; set; }
+
+    [JsonIgnore] public string DisplayTitle => string.IsNullOrWhiteSpace(TitleTranslated) ? Title : TitleTranslated;
+    [JsonIgnore] public bool Exists => Directory.Exists(RootDir);
+    [JsonIgnore] public string LastLaunchText => LastLaunchAt <= 0 ? "尚未启动"
+        : DateTimeOffset.FromUnixTimeMilliseconds(LastLaunchAt).LocalDateTime.ToString("yyyy-MM-dd HH:mm");
+    [JsonIgnore] public string AddedText => AddedAt <= 0 ? ""
+        : DateTimeOffset.FromUnixTimeMilliseconds(AddedAt).LocalDateTime.ToString("yyyy-MM-dd");
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    private void OnPropertyChanged([CallerMemberName] string? name = null)
+        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+}
+
+public sealed class TranslationProject
+{
+    public string GameId { get; set; } = "";
+    public string GameTitle { get; set; } = "";
+    public string EngineId { get; set; } = "";
+    public string SourceLang { get; set; } = "ja";
+    public string TargetLang { get; set; } = "zh-CN";
+    public string ProviderId { get; set; } = "";
+    public long CreatedAt { get; set; }
+    public long UpdatedAt { get; set; }
+    public List<Segment> Segments { get; set; } = new();
+
+    [JsonIgnore] public int Total => Segments.Count;
+    [JsonIgnore] public int DoneCount => Segments.Count(s => s.HasTranslation);
+    [JsonIgnore] public int PendingCount => Segments.Count(s => !s.HasTranslation && !s.Excluded);
+    [JsonIgnore] public int FailedCount => Segments.Count(s => s.Failed);
+}
+
+public sealed class ExtractionOptions
+{
+    public bool IncludeNotes { get; set; }
+    public bool IncludeSystemTerms { get; set; } = true;
+    public bool IncludeMenuNames { get; set; } = true;
+    public bool IncludePluginCommands { get; set; }
+    /// <summary>只有包含这些字符类别才认为需要翻译（默认：假名/汉字/谚文/拉丁）</summary>
+    public bool SkipNonLinguistic { get; set; } = true;
+}
+
+public sealed class ExtractionResult
+{
+    public List<Segment> Segments { get; set; } = new();
+    public List<string> Warnings { get; set; } = new();
+    public int FilesScanned { get; set; }
+    public string Summary { get; set; } = "";
+}
+
+public sealed class PatchOptions
+{
+    /// <summary>保留原文件备份（默认 true）</summary>
+    public bool CreateBackup { get; set; } = true;
+    /// <summary>写入前把游戏文件设成可写</summary>
+    public bool ClearReadOnly { get; set; } = true;
+}
+
+public sealed class PatchResult
+{
+    public int FilesChanged { get; set; }
+    public int ValuesChanged { get; set; }
+    public List<string> Warnings { get; set; } = new();
+    public string? BackupId { get; set; }
+    public string Summary => $"已更新 {FilesChanged} 个文件、{ValuesChanged} 处文本" +
+                             (BackupId is null ? "" : $"（备份：{BackupId}）");
+}
+
+public sealed class BackupManifest
+{
+    public string Id { get; set; } = "";
+    public string GameId { get; set; } = "";
+    public string GameTitle { get; set; } = "";
+    public long CreatedAt { get; set; }
+    public string Kind { get; set; } = "patch"; // patch / save / manual
+    public List<string> Files { get; set; } = new();
+    public string Note { get; set; } = "";
+
+    [JsonIgnore] public string CreatedText => DateTimeOffset.FromUnixTimeMilliseconds(CreatedAt).LocalDateTime.ToString("yyyy-MM-dd HH:mm:ss");
+    [JsonIgnore] public string KindText => Kind switch { "save" => "存档备份", "manual" => "手动备份", _ => "翻译回写" };
+    [JsonIgnore] public string Display => $"{CreatedText}  {KindText}  ({Files.Count} 个文件)";
+}
+
+public sealed class GlossaryEntry
+{
+    public string Source { get; set; } = "";
+    public string Target { get; set; } = "";
+    public bool CaseSensitive { get; set; }
+    public bool Enabled { get; set; } = true;
+    /// <summary>空 = 全局；否则只对该游戏生效。</summary>
+    public string GameId { get; set; } = "";
+
+    /// <summary>译文改过的历史（最近 5 条），用来把已有译文里的旧译法批量换掉。</summary>
+    public List<GlossaryHistoryItem> History { get; set; } = new();
+
+    /// <summary>翻译时命中过多少次。</summary>
+    private int _hits;
+    public int Hits
+    {
+        get => _hits;
+        set => _hits = value;
+    }
+    public long LastHitAt { get; set; }
+
+    /// <summary>命中一次（翻译是并发的，用 Interlocked）。</summary>
+    public void RecordHit()
+    {
+        Interlocked.Increment(ref _hits);
+        LastHitAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+    }
+
+    /// <summary>额外的原文写法，用 | 分隔（例如「勇者様|ゆうしゃ」）。</summary>
+    public string Aliases { get; set; } = "";
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string ScopeText => string.IsNullOrEmpty(GameId) ? "全局" : "本游戏";
+    /// <summary>只填了原文、没有译文：不生效，界面上要提示。</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool Incomplete => string.IsNullOrWhiteSpace(Target);
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string HitsText => Hits <= 0 ? "—" : Hits.ToString("N0");
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string LatestOldTarget => History.Count > 0 ? History[^1].OldTarget : "";
+}
+
+public sealed class GlossaryHistoryItem
+{
+    public string OldTarget { get; set; } = "";
+    public long ChangedAt { get; set; }
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string ChangedText => ChangedAt <= 0 ? ""
+        : DateTimeOffset.FromUnixTimeMilliseconds(ChangedAt).LocalDateTime.ToString("yyyy-MM-dd HH:mm");
+}
+
+public sealed class SaveBackupInfo
+{
+    public string GameId { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Path { get; set; } = "";
+    public long CreatedAt { get; set; }
+    public long SizeBytes { get; set; }
+    [JsonIgnore] public string SizeText => SizeBytes < 1024 ? $"{SizeBytes} B"
+        : SizeBytes < 1024 * 1024 ? $"{SizeBytes / 1024.0:F1} KB" : $"{SizeBytes / 1024.0 / 1024.0:F1} MB";
+    [JsonIgnore] public string CreatedText => DateTimeOffset.FromUnixTimeMilliseconds(CreatedAt).LocalDateTime.ToString("yyyy-MM-dd HH:mm");
+}
