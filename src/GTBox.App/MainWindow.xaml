@@ -97,7 +97,7 @@
 
                 <StackPanel Grid.Row="2" Margin="20,10,20,18">
                     <TextBlock Text="本地翻译 · 不注入进程" Style="{StaticResource MutedText}" FontSize="11"/>
-                    <TextBlock Text="v1.64.0" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
+                    <TextBlock Text="v1.65.0" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
                 </StackPanel>
             </Grid>
         </Border>
@@ -894,6 +894,8 @@
                                               Style="{StaticResource DarkCombo}" Margin="0,0,10,8"/>
                                     <Button Content="设为全局" Click="OnGlossarySetGlobal" Style="{StaticResource SubtleButton}" Margin="0,0,6,8"/>
                                     <Button Content="设为本游戏" Click="OnGlossarySetGame" Style="{StaticResource SubtleButton}" Margin="0,0,6,8"/>
+                                    <Button Content="术语表体检…" Command="{Binding AuditGlossaryCommand}" Style="{StaticResource GhostButton}"
+                                            Margin="0,0,6,8" ToolTip="只读检查：重复 / 同原文多译文 / 原文=译文 / 太长 / 疑似模型输出 / 没命中过…并导出报告 CSV"/>
                                     <Button Content="检查冲突" Command="{Binding CheckGlossaryConflictsCommand}" Style="{StaticResource SubtleButton}"
                                             Margin="0,0,6,8" ToolTip="同一原文配了不同译文时列出来"/>
                                     <Button Content="修正冲突" Command="{Binding FixConflictsCommand}" Style="{StaticResource SubtleButton}"
