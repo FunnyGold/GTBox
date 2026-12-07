@@ -347,7 +347,8 @@ internal sealed class CdpClient : IAsyncDisposable
                 if (msg is null) return null;
                 using var doc = JsonDocument.Parse(msg);
                 if (!doc.RootElement.TryGetProperty("id", out var rid) || rid.GetInt32() != id) continue;
-                if (doc.RootElement.TryGetProperty("error", out var err)) return err.GetRawText();
+                // CDP 报错时返回 null，让调用方走"失败"分支（以前返回错误 JSON 会被当成成功）
+                if (doc.RootElement.TryGetProperty("error", out var err)) { _ = err; return null; }
                 return doc.RootElement.TryGetProperty("result", out var res) ? res.GetRawText() : "{}";
             }
             return null;

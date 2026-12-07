@@ -98,7 +98,8 @@ public static class JsLiterals
                     int k = i;
                     while (k < n && (char.IsLetterOrDigit(js[k]) || js[k] is '_' or '$')) k++;
                     var word = js[i..k];
-                    exprPos = word is "return" or "typeof" or "case" or "delete" or "void" or "in" or "of" or "new" or "instanceof";
+                    exprPos = word is "return" or "typeof" or "case" or "delete" or "void" or "in" or "of" or "new"
+                        or "instanceof" or "else" or "do" or "yield" or "await" or "throw";
                     i = k;
                     continue;
                 }

@@ -169,6 +169,9 @@ public sealed partial class TwineDocument
         if (t.EndsWith(";", StringComparison.Ordinal) && t.Contains(':')) return false;     // CSS
         // 纯标识符/路径
         if (!t.Any(c => char.IsWhiteSpace(c)) && t.Length < 40 && !t.Any(c => c >= '\u3040' && c <= '\u9FFF')) return false;
+        // JS 指令/占位符之类，不是文案
+        if (t is "use strict" or "undefined" or "null" or "true" or "false") return false;
+        if (t.StartsWith("__", StringComparison.Ordinal) || t.EndsWith("__", StringComparison.Ordinal)) return false;
 
         return true;
     }

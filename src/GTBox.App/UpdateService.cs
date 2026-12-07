@@ -116,23 +116,23 @@ setlocal
 set "LOG={logPath}"
 set "SETUP={setupPath}"
 set "APP={appDir}"
-echo [%date% %time%] 等待 GTBox 退出 >> "%LOG%"
+echo [%date% %time%] waiting for GTBox to exit >> "%LOG%"
 :waitapp
 tasklist /FI "IMAGENAME eq GTBox.exe" 2>nul | find /I "GTBox.exe" >nul
 if not errorlevel 1 (
   timeout /t 1 /nobreak >nul
   goto waitapp
 )
-echo [%date% %time%] 开始静默安装 {targetVersion} >> "%LOG%"
+echo [%date% %time%] installing {targetVersion} >> "%LOG%"
 "{setupPath}" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /FORCECLOSEAPPLICATIONS /DIR="%APP%" /LOG="%LOG%.install.log"
 set "RC=%ERRORLEVEL%"
-echo [%date% %time%] 安装退出码 %RC% >> "%LOG%"
+echo [%date% %time%] installer exit code %RC% >> "%LOG%"
 timeout /t 2 /nobreak >nul
 if exist "%APP%\GTBox.exe" (
-  echo [%date% %time%] 重新启动 GTBox >> "%LOG%"
+  echo [%date% %time%] relaunching GTBox >> "%LOG%"
   start "" "%APP%\GTBox.exe"
 ) else (
-  echo [%date% %time%] 找不到 %APP%\GTBox.exe，未重启 >> "%LOG%"
+  echo [%date% %time%] GTBox.exe not found in %APP% >> "%LOG%"
 )
 endlocal
 """;
@@ -173,17 +173,29 @@ endlocal
     /// <summary>
     /// 启动时确认上一次自动升级有没有成功：
     /// 成功 → 清掉标记；失败 → 返回一段提示（版本没变、安装日志在哪）。
+    /// 刚安排完不到 10 分钟的升级先不动它（可能安装器还在跑，别误报）。
     /// </summary>
     public static string? TakePendingResult()
     {
         var pending = ReadPending();
         if (pending is null || string.IsNullOrWhiteSpace(pending.Version)) return null;
-        ClearPending();
 
-        if (!Version.TryParse(pending.Version.TrimStart('v', 'V'), out var target)) return null;
+        if (!Version.TryParse(pending.Version.TrimStart('v', 'V'), out var target))
+        {
+            ClearPending();
+            return null;
+        }
         var current = CurrentVersion;
         if (current.CompareTo(new Version(target.Major, target.Minor, Math.Max(target.Build, 0))) >= 0)
-            return null;   // 已经是最新，静默处理
+        {
+            ClearPending();          // 已经更新到位，静默收尾
+            return null;
+        }
+
+        var age = DateTimeOffset.Now.ToUnixTimeMilliseconds() - pending.StartedAt;
+        if (age >= 0 && age < 10 * 60 * 1000) return null;   // 还在升级窗口内，下次启动再看
+
+        ClearPending();
 
         var log = Path.Combine(AppPaths.DataDir, "logs", "update.log");
         var installLog = log + ".install.log";
