@@ -1,0 +1,1470 @@
+<Window x:Class="GTBox.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:GTBox.App"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="GTBox — 游戏翻译工作台"
+        WindowStyle="None" ResizeMode="CanResize" StateChanged="OnWindowStateChanged"
+        Width="1240" Height="820" MinWidth="1060" MinHeight="700"
+        Background="{StaticResource Bg}"
+        FontFamily="{StaticResource UiFont}"
+        WindowStartupLocation="CenterScreen"
+        AllowDrop="True" Drop="OnDrop" DragOver="OnDragOver">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="6"
+                            GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <local:EmptyToVisibilityConverter x:Key="EmptyToVis"/>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="34"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 自绘标题栏 -->
+        <Grid Grid.Row="0" Background="#101318" MouseLeftButtonDown="OnTitleBarMouseDown">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" Margin="14,0,0,0" VerticalAlignment="Center">
+                <Border Width="18" Height="18" CornerRadius="5" Background="{StaticResource AccentGradient}"
+                        Margin="0,0,8,0"/>
+                <TextBlock Text="GTBox" FontSize="12" FontWeight="SemiBold"
+                           Foreground="{StaticResource Text}" VerticalAlignment="Center"/>
+                <TextBlock Text="游戏翻译工作台" FontSize="11" Foreground="{StaticResource Muted}"
+                           Margin="8,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,6,0">
+                <Button Style="{StaticResource TitleBarBtn}" Click="OnMinimize"
+                        AutomationProperties.Name="最小化" ToolTip="最小化">
+                    <Path Data="M 1 8 L 10 8" Stroke="{StaticResource Muted}" StrokeThickness="1.4"/>
+                </Button>
+                <Button x:Name="MaxButton" Style="{StaticResource TitleBarBtn}" Click="OnMaximizeRestore"
+                        AutomationProperties.Name="最大化" ToolTip="最大化">
+                    <Path x:Name="MaxGlyph" Data="M 1 1 L 10 1 L 10 10 L 1 10 Z"
+                          Stroke="{StaticResource Muted}" StrokeThickness="1.2"/>
+                </Button>
+                <Button Style="{StaticResource TitleBarCloseBtn}" Click="OnCloseClick"
+                        AutomationProperties.Name="关闭" ToolTip="关闭">
+                    <Path Data="M 1 1 L 10 10 M 10 1 L 1 10" Stroke="{StaticResource Text}" StrokeThickness="1.4"/>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+        <!-- ═══════════ 侧边栏 ═══════════ -->
+        <Border Grid.Column="0" Background="#101318" BorderBrush="{StaticResource Border}" BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Margin="18,20,18,22" Orientation="Horizontal">
+                    <Border Width="36" Height="36" CornerRadius="11" Background="{StaticResource AccentGradient}">
+                        <TextBlock Text="GT" Foreground="White" FontWeight="Bold" FontSize="14"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Margin="11,2,0,0">
+                        <TextBlock Text="GTBox" FontSize="16" FontWeight="Bold"/>
+                        <TextBlock Text="游戏翻译工作台" Style="{StaticResource MutedText}" FontSize="11"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <ListBox Grid.Row="1" x:Name="NavList" Style="{StaticResource NavList}"
+                         SelectedIndex="{Binding PageIndex, Mode=TwoWay}">
+                    <ListBoxItem Content="游戏库"/>
+                    <ListBoxItem Content="翻译中心"/>
+                    <ListBoxItem Content="修改器"/>
+                    <ListBoxItem Content="术语表"/>
+                    <ListBoxItem Content="外部文件"/>
+                    <ListBoxItem Content="设置"/>
+                    <ListBoxItem Content="关于"/>
+                </ListBox>
+
+                <StackPanel Grid.Row="2" Margin="20,10,20,18">
+                    <TextBlock Text="本地翻译 · 不注入进程" Style="{StaticResource MutedText}" FontSize="11"/>
+                    <TextBlock Text="v1.54.0" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ═══════════ 主内容 ═══════════ -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid>
+
+                <!-- ────────── 1. 游戏库 ────────── -->
+                <Grid Visibility="{Binding PageIndex, Converter={StaticResource PageVis}, ConverterParameter=0}">
+                    <Grid Margin="26,20,26,12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="游戏库" Style="{StaticResource H1}"/>
+                                <TextBlock Text="把 Game.exe 拖进窗口即可识别引擎；支持 RPG Maker MV/MZ、Ren'Py、Tyrano、Kirikiri 等"
+                                           Style="{StaticResource MutedText}" Margin="0,4,0,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <TextBox Width="190" Style="{StaticResource InputBox}" Margin="0,0,10,0"
+                                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                         ToolTip="按标题 / 引擎搜索"/>
+                                <Button Content="添加游戏" Command="{Binding AddGameCommand}" Style="{StaticResource PrimaryButton}"/>
+                                <Button Content="扫描文件夹" Command="{Binding AddFolderCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Grid.Row="1" Margin="0,18,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- 游戏卡片 -->
+                            <Grid>
+                                <ListBox ItemsSource="{Binding FilteredGames}" SelectedItem="{Binding SelectedGame, Mode=TwoWay}"
+                                         Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListBox.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel/>
+                                        </ItemsPanelTemplate>
+                                    </ListBox.ItemsPanel>
+                                    <ListBox.ItemContainerStyle>
+                                        <Style TargetType="ListBoxItem">
+                                            <Setter Property="Margin" Value="0,0,14,14"/>
+                                            <Setter Property="Cursor" Value="Hand"/>
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="ListBoxItem">
+                                                        <Border x:Name="bd" Width="186" Height="268" CornerRadius="12"
+                                                                Background="{StaticResource Card}" BorderBrush="{StaticResource Border}"
+                                                                BorderThickness="1" Padding="12">
+                                                            <ContentPresenter/>
+                                                        </Border>
+                                                        <ControlTemplate.Triggers>
+                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                <Setter TargetName="bd" Property="BorderBrush" Value="#3C4B72"/>
+                                                            </Trigger>
+                                                            <Trigger Property="IsSelected" Value="True">
+                                                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                                                                <Setter TargetName="bd" Property="Background" Value="#1B2334"/>
+                                                            </Trigger>
+                                                        </ControlTemplate.Triggers>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </ListBox.ItemContainerStyle>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="176"/>
+                                                    <RowDefinition Height="*"/>
+                                                </Grid.RowDefinitions>
+                                                <Border CornerRadius="8" Background="#0C0F14" ClipToBounds="True">
+                                                    <Grid>
+                                                        <TextBlock Text="{Binding EngineName}" Foreground="#2E3950" FontSize="15"
+                                                                   FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                                   TextWrapping="Wrap" TextAlignment="Center" Margin="8"/>
+                                                        <Image Source="{Binding CoverPath, Converter={StaticResource Cover}}" Stretch="UniformToFill"/>
+                                                    </Grid>
+                                                </Border>
+                                                <StackPanel Grid.Row="1" Margin="2,10,2,0">
+                                                    <TextBlock Text="{Binding DisplayTitle}" FontWeight="SemiBold" FontSize="13"
+                                                               TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}"/>
+                                                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                                        <Border Background="#1E2740" CornerRadius="5" Padding="6,2">
+                                                            <TextBlock Text="{Binding EngineName}" FontSize="11" Foreground="#9FB3E8"/>
+                                                        </Border>
+                                                        <TextBlock Text="{Binding LastLaunchText}" Style="{StaticResource MutedText}"
+                                                                   FontSize="10" Margin="8,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+
+                                <!-- 空状态 -->
+                                <Border Visibility="{Binding FilteredGames.Count, Converter={StaticResource EmptyToVis}}">
+                                    <Grid>
+                                        <Rectangle RadiusX="14" RadiusY="14" Stroke="#2A3346" StrokeThickness="1.5"
+                                                   StrokeDashArray="5 4" Margin="4"/>
+                                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <TextBlock Text="还没有游戏" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="把 Game.exe 或游戏文件夹拖到这里" Style="{StaticResource MutedText}"
+                                                       Margin="0,8,0,0" HorizontalAlignment="Center"/>
+                                            <StackPanel Orientation="Horizontal" Margin="0,18,0,0" HorizontalAlignment="Center">
+                                                <Button Content="添加游戏" Command="{Binding AddGameCommand}" Style="{StaticResource PrimaryButton}"/>
+                                                <Button Content="扫描文件夹" Command="{Binding AddFolderCommand}" Style="{StaticResource GhostButton}" Margin="10,0,0,0"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+
+                            <!-- 详情 -->
+                            <Border Grid.Column="1" Width="330" Margin="10,0,0,0" Style="{StaticResource CardBorder}"
+                                    Visibility="{Binding HasGame, Converter={StaticResource BoolToVis}}">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <StackPanel>
+                                        <Border Height="150" CornerRadius="8" Background="#0C0F14" ClipToBounds="True">
+                                            <Grid>
+                                                <TextBlock Text="{Binding SelectedGame.EngineName}" Foreground="#2E3950" FontSize="14"
+                                                           FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                <Image Source="{Binding CoverImagePath, Converter={StaticResource Cover}}" Stretch="UniformToFill"/>
+                                            </Grid>
+                                        </Border>
+                                        <UniformGrid Columns="2" Margin="0,10,0,0">
+                                            <Button Content="素材封面" Command="{Binding AssetCoverCommand}" Style="{StaticResource GhostButton}"
+                                                    FontSize="11.5" Margin="0,0,4,4" ToolTip="从游戏目录里找标题画面 / 包内图标"/>
+                                            <Button Content="截图当封面" Command="{Binding CaptureCoverCommand}" Style="{StaticResource GhostButton}"
+                                                    FontSize="11.5" Margin="4,0,0,4" ToolTip="游戏运行中，等画面稳定后截图"/>
+                                            <Button Content="选择图片…" Command="{Binding PickCoverCommand}" Style="{StaticResource SubtleButton}"
+                                                    FontSize="11.5" Margin="0,4,4,0"/>
+                                            <Button Content="清除封面" Command="{Binding ClearCoverCommand}" Style="{StaticResource SubtleButton}"
+                                                    FontSize="11.5" Margin="4,4,0,0"/>
+                                        </UniformGrid>
+                                        <TextBlock Text="{Binding CoverStatus}" Style="{StaticResource MutedText}" FontSize="11"
+                                                   Margin="2,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding GameTitle}" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,0"
+                                                   TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding GameEngineText}" Style="{StaticResource MutedText}" Margin="0,4,0,0"/>
+                                        <TextBlock Text="{Binding GamePath}" Style="{StaticResource MutedText}" FontSize="11"
+                                                   Margin="0,6,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding GamePath}"/>
+
+                                        <UniformGrid Columns="2" Margin="0,14,0,0">
+                                            <Button Content="启动游戏" Command="{Binding LaunchCommand}" Style="{StaticResource PrimaryButton}"
+                                                    Margin="0,0,4,6"/>
+                                            <Button Content="汉化翻译" Command="{Binding ExtractCommand}" Style="{StaticResource GhostButton}"
+                                                    Margin="4,0,0,6"/>
+                                            <Button Content="备份存档" Command="{Binding BackupSaveCommand}" Style="{StaticResource GhostButton}"
+                                                    Margin="0,0,4,0"/>
+                                            <Button Content="打开目录" Command="{Binding OpenGameFolderCommand}" Style="{StaticResource GhostButton}"
+                                                    Margin="4,0,0,0"/>
+                                        </UniformGrid>
+
+                                        <TextBlock Text="作弊插件（MV/MZ/VX Ace，单机）" Style="{StaticResource H2}" FontSize="12" Margin="0,16,0,6"/>
+                                        <WrapPanel>
+                                            <Button Content="安装/更新作弊插件" Command="{Binding ApplyCheatCommand}" Style="{StaticResource GhostButton}"
+                                                    FontSize="11" Padding="8,5"/>
+                                            <Button Content="卸载" Command="{Binding RemoveCheatCommand}" Style="{StaticResource SubtleButton}"
+                                                    FontSize="11" Margin="6,0,0,0"/>
+                                        </WrapPanel>
+                                        <TextBlock Text="{Binding CheatStatus}" Style="{StaticResource MutedText}" FontSize="11"
+                                                   Margin="0,4,0,0" TextWrapping="Wrap"/>
+
+                                        <TextBlock Text="翻译回写备份" Style="{StaticResource H2}" FontSize="12" Margin="0,18,0,6"/>
+                                        <ItemsControl ItemsSource="{Binding Backups}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Margin="0,2">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Text="{Binding Display}" Style="{StaticResource MutedText}" FontSize="11"
+                                                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                                        <Button Grid.Column="1" Content="还原" Tag="{Binding}" Click="OnRestoreBackupClick"
+                                                                Style="{StaticResource SubtleButton}" FontSize="10.5"/>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <TextBlock Text="暂无（回写译文时自动创建）" Style="{StaticResource MutedText}" FontSize="11"
+                                                   Visibility="{Binding Backups.Count, Converter={StaticResource EmptyToVis}}"/>
+
+                                        <TextBlock Text="存档备份" Style="{StaticResource H2}" FontSize="12" Margin="0,14,0,6"/>
+                                        <ItemsControl ItemsSource="{Binding SaveBackups}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Margin="0,2">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Style="{StaticResource MutedText}" FontSize="11" VerticalAlignment="Center"
+                                                                   TextTrimming="CharacterEllipsis">
+                                                            <Run Text="{Binding CreatedText}"/><Run Text="  "/><Run Text="{Binding SizeText}"/>
+                                                        </TextBlock>
+                                                        <Button Grid.Column="1" Content="恢复" Tag="{Binding}" Click="OnRestoreSaveClick"
+                                                                Style="{StaticResource SubtleButton}" FontSize="10.5"/>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <TextBlock Text="暂无存档备份" Style="{StaticResource MutedText}" FontSize="11"
+                                                   Visibility="{Binding SaveBackups.Count, Converter={StaticResource EmptyToVis}}"/>
+
+                                        <Button Content="从库中移除" Command="{Binding RemoveGameCommand}" Style="{StaticResource DangerButton}"
+                                                Margin="0,18,0,0" HorizontalAlignment="Left" FontSize="11.5" Padding="10,6"/>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Grid>
+
+                <!-- ────────── 2. 翻译中心 ────────── -->
+                <Grid Visibility="{Binding PageIndex, Converter={StaticResource PageVis}, ConverterParameter=1}">
+                    <Grid Margin="26,20,26,12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="翻译中心" Style="{StaticResource H1}"/>
+                                <TextBlock Text="{Binding GameTitle}" Style="{StaticResource MutedText}" Margin="0,4,0,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding GameEngineText}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                                <Button Content="提取文本" Command="{Binding ExtractCommand}" Style="{StaticResource GhostButton}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- 工具条 -->
+                        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Padding="14" Margin="0,14,0,0">
+                            <StackPanel>
+                                <WrapPanel>
+                                    <StackPanel Margin="0,0,14,8">
+                                        <TextBlock Text="源语言" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                        <ComboBox Width="124" Style="{StaticResource DarkCombo}" ItemsSource="{Binding SourceOptions}"
+                                                  SelectedItem="{Binding SelectedSourceLang, Mode=TwoWay}" DisplayMemberPath="Name"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,14,8">
+                                        <TextBlock Text="目标语言" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                        <ComboBox Width="124" Style="{StaticResource DarkCombo}" ItemsSource="{Binding TargetOptions}"
+                                                  SelectedItem="{Binding SelectedTargetLang, Mode=TwoWay}" DisplayMemberPath="Name"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,14,8">
+                                        <TextBlock Text="翻译引擎" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                        <ComboBox Width="220" Style="{StaticResource DarkCombo}" ItemsSource="{Binding ProviderOptions}"
+                                                  SelectedItem="{Binding SelectedProvider, Mode=TwoWay}" DisplayMemberPath="Name"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,14,8" VerticalAlignment="Bottom">
+                                        <TextBlock Text="并发" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                        <TextBox Width="64" Style="{StaticResource InputBox}" Text="{Binding Concurrency, Mode=TwoWay}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="0,0,0,8">
+                                        <Button Content="逐条翻译" Command="{Binding TranslateCommand}" Style="{StaticResource PrimaryButton}"
+                                                ToolTip="按你选的上下文范围分批翻（和以前的行为一样）"/>
+                                        <Button Content="整包翻译" Command="{Binding WholePackTranslateCommand}" Style="{StaticResource GhostButton}"
+                                                Margin="8,0,0,0" ToolTip="提取 + 按「每份数据文件一次请求」整段发给引擎，再收回来落库"/>
+                                        <Button Content="停止" Command="{Binding StopCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                                    </StackPanel>
+                                </WrapPanel>
+
+                                <Border Height="1" Background="{StaticResource Border}" Margin="0,6,0,10"/>
+
+                                <WrapPanel>
+                                    <Button Content="回写游戏文件" Command="{Binding ApplyCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
+                                    <Button Content="只回写这张地图" Command="{Binding ApplyMapCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
+                                    <Button Content="运行时覆盖" Command="{Binding InstallOverlayCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"
+                                            ToolTip="MV/MZ 专用：不改 data，只放一个只读插件"/>
+                                    <Button Content="卸载覆盖" Command="{Binding UninstallOverlayCommand}" Style="{StaticResource SubtleButton}" Margin="0,0,8,6"/>
+                                    <Button Content="还原最近备份" Command="{Binding RestoreLatestCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
+                                    <Border Width="1" Background="{StaticResource Border}" Margin="2,2,10,8"/>
+                                    <Button Content="导出 JSON" Command="{Binding ExportJsonCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
+                                    <Button Content="导出 CSV" Command="{Binding ExportCsvCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
+                                    <Button Content="导出 JSONL" Command="{Binding ExportJsonLinesCommand}" Style="{StaticResource GhostButton}"
+                                            Margin="0,0,8,6" ToolTip="每行一条、带 id，适合丢给 AI 批量翻译"/>
+                                    <Button Content="分片导出…" Command="{Binding ExportSplitCommand}" Style="{StaticResource SubtleButton}"
+                                            Margin="0,0,8,6" ToolTip="按地图/数据文件拆成多个 CSV，放到一个目录里"/>
+                                    <Button Content="导入译文" Command="{Binding ImportCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
+                                    <Border Width="1" Background="{StaticResource Border}" Margin="2,2,10,8"/>
+                                    <ComboBox Width="210" Style="{StaticResource DarkCombo}" Margin="0,0,8,6"
+                                              ItemsSource="{Binding Maps}" SelectedItem="{Binding SelectedMap, Mode=TwoWay}"
+                                              DisplayMemberPath="Display" ToolTip="默认是最近存档里的当前地图"/>
+                                    <Button Content="只翻这张地图" Command="{Binding TranslateMapCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
+                                    <ComboBox Width="76" Style="{StaticResource DarkCombo}" Margin="0,0,6,6"
+                                              ItemsSource="{Binding MapBatchOptions}" SelectedIndex="{Binding MapBatchCountIndex, Mode=TwoWay}"
+                                              ToolTip="连翻几张"/>
+                                    <Button Content="连翻后续地图" Command="{Binding TranslateMapRangeCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
+                                    <Button Content="翻到地图尾" Command="{Binding TranslateToEndCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
+                                    <Border Width="1" Background="{StaticResource Border}" Margin="2,2,10,8"/>
+                                    <ComboBox Width="110" Style="{StaticResource DarkCombo}" ItemsSource="{Binding FilterOptions}"
+                                              SelectedIndex="{Binding FilterIndex, Mode=TwoWay}" Margin="0,0,8,6"/>
+                                    <ComboBox Width="92" Style="{StaticResource DarkCombo}" ItemsSource="{Binding LangFilterOptions}"
+                                              SelectedIndex="{Binding LangFilterIndex, Mode=TwoWay}" Margin="0,0,6,6"
+                                              AutomationProperties.Name="源语言筛选"
+                                              ToolTip="按原文的字符集筛选（日语/英语/中文…），用于多语言混排的游戏"/>
+                                    <CheckBox Content="翻译限该语言" Style="{StaticResource DarkCheckBox}"
+                                              IsChecked="{Binding LangAffectsTranslate, Mode=TwoWay}"
+                                              VerticalAlignment="Center" Margin="0,0,10,8"
+                                              ToolTip="勾上：翻译时只翻该语言的条目；不勾：只筛列表"/>
+                                    <TextBox Width="180" Style="{StaticResource InputBox}" Margin="0,0,8,6"
+                                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=300}"
+                                             ToolTip="搜索原文或译文"/>
+                                    <CheckBox Content="重翻失败项" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding RetryFailed}"
+                                              VerticalAlignment="Center" Margin="4,0,0,8"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- 语言分布 / 重复原文 -->
+                        <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="14" Margin="0,0,0,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource MutedText}" FontSize="11" TextWrapping="Wrap">
+                                        <Run Text="重复原文 · 语言分布："/><Run Text="{Binding LangHistogramText, Mode=OneWay}"/><Run Text="　"/><Run Text="{Binding LangFilterHint, Mode=OneWay}"/>
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding DuplicateStatus}" Style="{StaticResource MutedText}" FontSize="11"
+                                               Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                                    <Button Content="扫描重复原文" Command="{Binding ScanDuplicatesCommand}" Style="{StaticResource GhostButton}"
+                                            FontSize="11" Padding="9,5"/>
+                                    <Button Content="把已有译文补齐" Command="{Binding FillDuplicatesCommand}" Style="{StaticResource PrimaryButton}"
+                                            FontSize="11" Padding="9,5" Margin="8,0,0,0"/>
+                                    <Button Content="回写" Command="{Binding ApplyCommand}" Style="{StaticResource SubtleButton}"
+                                            FontSize="11" Padding="9,5" Margin="8,0,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- 进度 -->
+                        <Grid Grid.Row="3" Margin="2,12,2,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <ProgressBar Style="{StaticResource FlatProgress}" Value="{Binding ProgressPercent}" Maximum="100" Height="6"
+                                                 IsIndeterminate="{Binding ProgressIndeterminate}"/>
+                                <TextBlock Text="{Binding BusyText}" Style="{StaticResource MutedText}" Margin="0,6,0,0"/>
+                                <TextBlock Text="{Binding BusyElapsedText}" Style="{StaticResource MutedText}" FontSize="10.5"
+                                           HorizontalAlignment="Right" Margin="0,2,0,0"/>
+                                <TextBlock Text="{Binding LastLogLine}" Style="{StaticResource MutedText}" FontSize="10.5"
+                                           Margin="0,2,0,0" TextTrimming="CharacterEllipsis"
+                                           ToolTip="{Binding LogText}"/>
+                                <TextBlock Text="{Binding LastTimingSummary}" Style="{StaticResource MutedText}" FontSize="10.5"
+                                           Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="1" Text="{Binding StatsText}" Style="{StaticResource MutedText}"
+                                       VerticalAlignment="Center" Margin="16,0,0,0"/>
+                        </Grid>
+
+                        <!-- 表格 -->
+                        <Border Grid.Row="4" Background="{StaticResource Card}" BorderBrush="{StaticResource Border}"
+                                BorderThickness="1" CornerRadius="10" ClipToBounds="True">
+                            <DataGrid ItemsSource="{Binding Segments}" Style="{StaticResource DarkGrid}" MinHeight="180">
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn Header="状态" Width="66" IsReadOnly="True">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Status}" FontSize="11"
+                                                           Foreground="{Binding StatusBrush, Converter={StaticResource StringToBrush}}"
+                                                           VerticalAlignment="Center"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="原文" Width="*" IsReadOnly="True" Binding="{Binding Original}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                                <Setter Property="Foreground" Value="#C9D2E3"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn Header="译文（可双击编辑）" Width="*"
+                                                        Binding="{Binding Translated, Mode=TwoWay, UpdateSourceTrigger=LostFocus}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                                <Setter Property="Foreground" Value="{StaticResource Text}"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn Header="文件" Width="150" IsReadOnly="True" Binding="{Binding ShortFile}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                                <Setter Property="FontSize" Value="11"/>
+                                                <Setter Property="Foreground" Value="#6F7C92"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn Header="位置" Width="120" IsReadOnly="True" Binding="{Binding Locator}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                                <Setter Property="FontSize" Value="10.5"/>
+                                                <Setter Property="Foreground" Value="#5C6980"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Border>
+
+                        <Expander Grid.Row="5" Header="翻译队列" Foreground="{StaticResource Muted}" FontSize="11"
+                                  Margin="4,4,4,0">
+                            <Border Background="#0B0E13" CornerRadius="8" Padding="14" Margin="0,6,0,0">
+                                <StackPanel>
+                                    <WrapPanel>
+                                        <Button Content="加入当前地图" Command="{Binding EnqueueCurrentCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5"/>
+                                        <Button Content="加入连翻 N 张" Command="{Binding EnqueueRangeCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5"/>
+                                        <Button Content="加入到地图尾" Command="{Binding EnqueueToEndCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5"/>
+                                        <Button Content="全部加入" Command="{Binding EnqueueAllCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5"/>
+                                        <Border Width="1" Background="{StaticResource Border}" Margin="6,4"/>
+                                        <Button Content="加入回写（当前）" Command="{Binding EnqueueApplyCurrentCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5"/>
+                                        <Button Content="加入回写（全部已翻）" Command="{Binding EnqueueApplyAllCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5"/>
+                                        <Border Width="1" Background="{StaticResource Border}" Margin="6,4"/>
+                                        <Button Content="开始队列" Command="{Binding StartQueueCommand}" Style="{StaticResource PrimaryButton}" Padding="10,5" FontSize="11.5"/>
+                                        <Button Content="清空" Command="{Binding ClearQueueCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5"/>
+                                        <CheckBox Content="队列结束后自动回写" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding AutoApplyAfterQueue}"
+                                                  FontSize="10.5" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                    </WrapPanel>
+                                    <ScrollViewer MaxHeight="96" VerticalScrollBarVisibility="Auto" Margin="0,6,0,0">
+                                        <ItemsControl x:Name="QueueList" ItemsSource="{Binding QueueView}" AllowDrop="True"
+                                                      PreviewMouseLeftButtonDown="OnQueueMouseDown" PreviewMouseMove="OnQueueMouseMove"
+                                                      Drop="OnQueueDrop" ToolTip="拖动可调整顺序；勾选框控制是否执行">
+                                            <ItemsControl.GroupStyle>
+                                                <GroupStyle>
+                                                    <GroupStyle.ContainerStyle>
+                                                        <Style TargetType="{x:Type GroupItem}">
+                                                            <Setter Property="Template">
+                                                                <Setter.Value>
+                                                                    <ControlTemplate TargetType="{x:Type GroupItem}">
+                                                                        <Expander IsExpanded="True" Margin="0,2,0,0">
+                                                                            <Expander.Header>
+                                                                                <TextBlock Text="{Binding Name}" FontSize="11" Foreground="#8FA0C8"
+                                                                                           FontWeight="SemiBold" Margin="0,4,0,2"/>
+                                                                            </Expander.Header>
+                                                                            <ItemsPresenter/>
+                                                                        </Expander>
+                                                                    </ControlTemplate>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                        </Style>
+                                                    </GroupStyle.ContainerStyle>
+                                                </GroupStyle>
+                                            </ItemsControl.GroupStyle>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Margin="0,1">
+                                                        <Grid.ContextMenu>
+                                                            <ContextMenu>
+                                                                <MenuItem Header="复制" Click="OnQueueDuplicate"/>
+                                                                <MenuItem Header="启用 / 停用" Click="OnQueueToggle"/>
+                                                                <MenuItem Header="置顶（组内）" Click="OnQueueTop"/>
+                                                                <MenuItem Header="置底（组内）" Click="OnQueueBottom"/>
+                                                                <MenuItem Header="删除" Click="OnQueueRemove"/>
+                                                            </ContextMenu>
+                                                        </Grid.ContextMenu>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <CheckBox IsChecked="{Binding Enabled, Mode=TwoWay}" Style="{StaticResource DarkCheckBox}"
+                                                                  VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                                        <Grid Grid.Column="1">
+                                                            <TextBlock Text="{Binding Display}" FontSize="11" Foreground="#9FB3E8"
+                                                                       TextTrimming="CharacterEllipsis" ToolTip="双击重命名"
+                                                                       MouseLeftButtonDown="OnQueueRenameStart">
+                                                                <TextBlock.Style>
+                                                                    <Style TargetType="TextBlock">
+                                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsEditing}" Value="True">
+                                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </TextBlock.Style>
+                                                            </TextBlock>
+                                                            <TextBox Text="{Binding Label, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                     FontSize="10.5" KeyDown="OnQueueRenameKey" LostFocus="OnQueueRenameLost">
+                                                                <TextBox.Style>
+                                                                    <Style TargetType="TextBox">
+                                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsEditing}" Value="True">
+                                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </TextBox.Style>
+                                                            </TextBox>
+                                                        </Grid>
+                                                        <TextBlock Grid.Column="2" Text="{Binding Status}" FontSize="11"
+                                                                   Foreground="{StaticResource Muted}" Margin="10,0,0,0"/>
+                                                        <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="6,0,0,0">
+                                                            <Button Content="↑" Tag="{Binding}" Click="OnQueueMoveUp" Style="{StaticResource SubtleButton}"
+                                                                    Padding="5,0" FontSize="10" ToolTip="组内上移"/>
+                                                            <Button Content="↓" Tag="{Binding}" Click="OnQueueMoveDown" Style="{StaticResource SubtleButton}"
+                                                                    Padding="5,0" FontSize="10" Margin="2,0,0,0" ToolTip="组内下移"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                    <Expander Header="执行历史" Foreground="{StaticResource Muted}" FontSize="10" Margin="0,6,0,0" IsExpanded="False">
+                                        <Border Background="#0B0E13" CornerRadius="8" Padding="8" Margin="0,4,0,0">
+                                            <DockPanel>
+                                                <ComboBox Width="140" ItemsSource="{Binding HistoryGameOptions}"
+                                                          SelectedIndex="{Binding HistoryFilterIndex, Mode=TwoWay}"
+                                                          Style="{StaticResource DarkCombo}" FontSize="10" HorizontalAlignment="Left" Margin="0,0,0,4"/>
+                                                <Button DockPanel.Dock="Top" Content="清空历史" Click="OnClearQueueHistory"
+                                                        Style="{StaticResource SubtleButton}" HorizontalAlignment="Right" FontSize="10"/>
+                                                <ScrollViewer MaxHeight="110" VerticalScrollBarVisibility="Auto" Margin="0,4,0,0">
+                                                    <ItemsControl ItemsSource="{Binding FilteredQueueHistory}">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <TextBlock Text="{Binding Display}" FontSize="11" Foreground="#9FB3E8"
+                                                                           TextTrimming="CharacterEllipsis" Margin="0,1" ToolTip="双击重跑该任务" MouseLeftButtonDown="OnHistoryRerun"/>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </ScrollViewer>
+                                            </DockPanel>
+                                        </Border>
+                                    </Expander>
+                                </StackPanel>
+                            </Border>
+                        </Expander>
+
+                        <Expander Grid.Row="6" Header="运行日志（每个请求一行）" Foreground="{StaticResource Muted}" FontSize="11"
+                                  Margin="4,8,4,0" IsExpanded="False">
+                            <Border Background="#0B0E13" CornerRadius="8" Padding="14" Margin="0,6,0,0" Height="110">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <TextBlock Text="{Binding LogText}" FontFamily="Consolas, Microsoft YaHei" FontSize="11"
+                                               Foreground="#7C8AA3" TextWrapping="Wrap"/>
+                                </ScrollViewer>
+                            </Border>
+                        </Expander>
+                    </Grid>
+                </Grid>
+
+                <!-- ────────── 3. 修改器 ────────── -->
+                <Grid Visibility="{Binding PageIndex, Converter={StaticResource PageVis}, ConverterParameter=2}">
+                    <Grid Margin="26,20,26,12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="修改器" Style="{StaticResource H1}"/>
+                                <TextBlock Text="{Binding GameTitle}" Style="{StaticResource MutedText}" Margin="0,4,0,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <Button Content="刷新存档" Command="{Binding RefreshSavesCommand}" Style="{StaticResource GhostButton}"/>
+                                <Button Content="选择存档文件夹" Command="{Binding PickSaveDirCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Grid.Row="1" Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="300"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Style="{StaticResource CardBorder}" Padding="14">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Top" Text="存档" Style="{StaticResource H2}" FontSize="12" Margin="4,2,4,8"/>
+                                    <TextBlock DockPanel.Dock="Bottom" Text="{Binding SaveHint}" Style="{StaticResource MutedText}"
+                                               FontSize="10.5" Margin="4,8,4,2" TextWrapping="Wrap"/>
+                                    <ListBox ItemsSource="{Binding SaveFiles}" SelectedItem="{Binding SelectedSaveFile, Mode=TwoWay}"
+                                             Background="Transparent" BorderThickness="0">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Margin="2,4">
+                                                    <TextBlock Text="{Binding Name}" FontSize="12"/>
+                                                    <TextBlock Text="{Binding ModifiedText}" Style="{StaticResource MutedText}" FontSize="11"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                        <ListBox.ItemContainerStyle>
+                                            <Style TargetType="ListBoxItem">
+                                                <Setter Property="Padding" Value="6,3"/>
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="ListBoxItem">
+                                                            <Border x:Name="bd" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                                                <ContentPresenter/>
+                                                            </Border>
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter TargetName="bd" Property="Background" Value="#1A2030"/>
+                                                                </Trigger>
+                                                                <Trigger Property="IsSelected" Value="True">
+                                                                    <Setter TargetName="bd" Property="Background" Value="#212A44"/>
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </ListBox.ItemContainerStyle>
+                                    </ListBox>
+                                </DockPanel>
+                            </Border>
+
+                            <Border Grid.Column="1" Style="{StaticResource CardBorder}" Margin="12,0,0,0" Padding="14">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Top">
+                                        <TextBlock Text="{Binding SaveFormatText}" Style="{StaticResource MutedText}" FontSize="11"/>
+                                        <TextBlock Text="{Binding SelectedSaveFile.Path}" Style="{StaticResource MutedText}"
+                                                   FontSize="10.5" TextTrimming="CharacterEllipsis" ToolTip="{Binding SelectedSaveFile.Path}"/>
+                                        <WrapPanel Margin="0,10,0,0">
+                                            <Button Content="备份并写入" Command="{Binding ApplySaveCommand}" Style="{StaticResource PrimaryButton}"/>
+                                            <Button Content="还原最近备份" Command="{Binding RestoreSaveCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                                            <Button Content="打开存档目录" Command="{Binding OpenSaveDirCommand}" Style="{StaticResource SubtleButton}" Margin="4,0,0,0"/>
+                                            <CheckBox Content="显示全部字段" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding ShowAllSaveFields}"
+                                                      VerticalAlignment="Center" Margin="10,0,0,0" ToolTip="自定义存档里的额外数值/文本也会列出来"/>
+                                        </WrapPanel>
+                                        <WrapPanel Margin="0,8,0,0">
+                                            <TextBlock Text="快捷" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                            <Button Content="满钱" Command="{Binding FillSaveGoldCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5"/>
+                                            <Button Content="满级" Command="{Binding FillSaveLevelsCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" Margin="6,0,0,0"/>
+                                            <Button Content="已有道具×99" Command="{Binding FillSaveItemsCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" Margin="6,0,0,0"/>
+                                            <TextBox Width="200" Style="{StaticResource InputBox}" Margin="14,0,0,0"
+                                                     Text="{Binding SaveFieldSearch, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                     ToolTip="按名称/路径/当前值搜索字段"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                    <Expander DockPanel.Dock="Bottom" Header="备份历史（选一条还原 / 清理旧备份）" Foreground="{StaticResource Muted}"
+                                              FontSize="10" Margin="0,8,0,0" IsExpanded="False">
+                                        <Border Background="#0B0E13" CornerRadius="8" Padding="8" Margin="0,4,0,0">
+                                            <DockPanel>
+                                                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
+                                                    <Button Content="还原选中" Command="{Binding RestoreSelectedSaveBackupCommand}" Style="{StaticResource SubtleButton}" FontSize="10"/>
+                                                    <Button Content="清理旧备份（保留 10 份）" Command="{Binding CleanupSaveBackupsCommand}" Style="{StaticResource SubtleButton}" FontSize="10" Margin="6,0,0,0"/>
+                                                </StackPanel>
+                                                <ListBox ItemsSource="{Binding SaveEditBackups}" SelectedItem="{Binding SelectedSaveBackup, Mode=TwoWay}"
+                                                         MaxHeight="90" Background="Transparent" BorderThickness="0">
+                                                    <ListBox.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock FontSize="11" Foreground="#9FB3E8">
+                                                                <Run Text="{Binding CreatedText}"/><Run Text="  "/><Run Text="{Binding Note}"/><Run Text="  "/><Run Text="{Binding Id}"/>
+                                                            </TextBlock>
+                                                        </DataTemplate>
+                                                    </ListBox.ItemTemplate>
+                                                </ListBox>
+                                            </DockPanel>
+                                        </Border>
+                                    </Expander>
+                                    <DataGrid ItemsSource="{Binding FilteredSaveFields}" Style="{StaticResource DarkGrid}" Margin="0,10,0,0">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="分组" Width="66" IsReadOnly="True" Binding="{Binding Group}"/>
+                                            <DataGridTextColumn Header="名称" Width="*" IsReadOnly="True" Binding="{Binding Label}"/>
+                                            <DataGridTextColumn Header="路径" Width="210" IsReadOnly="True" Binding="{Binding Path}"/>
+                                            <DataGridTextColumn Header="当前值" Width="110" IsReadOnly="True" Binding="{Binding Value}"/>
+                                            <DataGridTextColumn Header="新值（双击编辑）" Width="120"
+                                                                Binding="{Binding NewValue, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </DockPanel>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Grid>
+
+                <!-- ────────── 4. 术语表 ────────── -->
+                <Grid Visibility="{Binding PageIndex, Converter={StaticResource PageVis}, ConverterParameter=3}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <Grid Margin="26,20,26,12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="术语表" Style="{StaticResource H1}"/>
+                                <TextBlock Text="人名、地名、专有名词的强制译法。翻译前会替换成占位符，翻完再换回来，避免同一个名字被译成三种写法。"
+                                           Style="{StaticResource MutedText}" Margin="0,4,0,0"/>
+                                <TextBox Width="240" HorizontalAlignment="Left" Style="{StaticResource InputBox}" Margin="0,10,0,0"
+                                         Text="{Binding GlossarySearch, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         ToolTip="按原文或译文搜索（留空显示全部）"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <Button Content="新增术语" Command="{Binding AddGlossaryCommand}" Style="{StaticResource PrimaryButton}"/>
+                                <Button Content="翻译术语…" Command="{Binding TranslateGlossaryCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
+                                        ToolTip="把术语表里还没译文的条目批量发给当前引擎"/>
+                                <Button Content="扫描名词…" Command="{Binding SuggestGlossaryCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
+                                        ToolTip="从游戏原文里提取人名/地名/专有名词候选"/>
+                                <Button Content="保存" Command="{Binding SaveGlossaryCommand}" Style="{StaticResource SubtleButton}" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel Grid.Row="1" Margin="0,10,0,0">
+                            <WrapPanel>
+                                <RadioButton Content="{Binding GameTabText}" GroupName="GlossaryScope" Style="{StaticResource DarkRadio}"
+                                             IsChecked="{Binding IsGameTab, Mode=TwoWay}" Margin="0,0,16,6" VerticalAlignment="Center"/>
+                                <RadioButton Content="{Binding GlobalTabText}" GroupName="GlossaryScope" Style="{StaticResource DarkRadio}"
+                                             IsChecked="{Binding IsGlobalTab, Mode=TwoWay}" Margin="0,0,16,6" VerticalAlignment="Center"/>
+                                <Border Width="1" Background="{StaticResource Border}" Margin="0,4,14,10"/>
+                                <Button Content="启用选中" Click="OnGlossaryEnableSelected" Style="{StaticResource SubtleButton}" Margin="0,0,6,6"/>
+                                <Button Content="停用选中" Click="OnGlossaryDisableSelected" Style="{StaticResource SubtleButton}" Margin="0,0,6,6"/>
+                                <Button Content="删除选中" Click="OnDeleteGlossarySelected" Style="{StaticResource SubtleButton}"
+                                        Margin="0,0,14,6" Foreground="{StaticResource Danger}"/>
+                                <CheckBox Content="强制覆盖译文" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding GlossaryEnforce}"
+                                          VerticalAlignment="Center" Margin="0,0,14,6"
+                                          ToolTip="开启后：翻译时把译文里的术语原文强制换成术语译文，可一键套到已有译文"/>
+                                <TextBlock Text="状态" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <ComboBox Width="96" ItemsSource="{Binding GlossaryStatusFilterOptions}" SelectedIndex="{Binding GlossaryStatusFilterIndex, Mode=TwoWay}"
+                                          Style="{StaticResource DarkCombo}" Margin="0,0,6,8"/>
+                                <TextBlock Text="{Binding GlossaryCandidatesText}" Style="{StaticResource MutedText}"
+                                           VerticalAlignment="Center" Margin="8,0,0,0" FontSize="11"/>
+                            </WrapPanel>
+                            <TextBlock Text="{Binding GlossaryTabHint}" Style="{StaticResource MutedText}" FontSize="10.5"
+                                       Margin="2,0,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        
+                        <Expander Grid.Row="1" Header="高级：重译 / 替换旧译法 / 巡检 / 冲突 / 导入导出" Foreground="{StaticResource Muted}"
+                                  FontSize="11" Margin="0,4,0,0" VerticalAlignment="Bottom" IsExpanded="False">
+                            <Border Background="#0B0E13" CornerRadius="8" Padding="12" Margin="0,6,0,0">
+                                <WrapPanel>
+                                    <TextBlock Text="新条目范围" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <ComboBox Width="86" ItemsSource="{Binding GlossaryScopeOptions}" SelectedIndex="{Binding NewGlossaryScopeIndex, Mode=TwoWay}"
+                                              Style="{StaticResource DarkCombo}" Margin="0,0,10,8"/>
+                                    <Button Content="导出 CSV" Command="{Binding GlossaryExportCommand}" Style="{StaticResource SubtleButton}" Margin="0,0,6,8"/>
+                                    <CheckBox Content="只新增" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding GlossaryImportAddOnly}"
+                                              VerticalAlignment="Center" Margin="0,0,6,8" ToolTip="导入时只新增，不覆盖已有译文"/>
+                                    <Button Content="导入 CSV" Command="{Binding GlossaryImportCommand}" Style="{StaticResource SubtleButton}" Margin="0,0,6,8"/>
+                                    <TextBlock Text="导入范围" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <ComboBox Width="96" ItemsSource="{Binding GlossaryImportScopeOptions}" SelectedIndex="{Binding GlossaryImportScopeIndex, Mode=TwoWay}"
+                                              Style="{StaticResource DarkCombo}" Margin="0,0,10,8"/>
+                                    <Button Content="设为全局" Click="OnGlossarySetGlobal" Style="{StaticResource SubtleButton}" Margin="0,0,6,8"/>
+                                    <Button Content="设为本游戏" Click="OnGlossarySetGame" Style="{StaticResource SubtleButton}" Margin="0,0,6,8"/>
+                                    <Button Content="检查冲突" Command="{Binding CheckGlossaryConflictsCommand}" Style="{StaticResource SubtleButton}"
+                                            Margin="0,0,6,8" ToolTip="同一原文配了不同译文时列出来"/>
+                                    <Button Content="修正冲突" Command="{Binding FixConflictsCommand}" Style="{StaticResource SubtleButton}"
+                                            Margin="0,0,6,8" ToolTip="停用冲突里多余的条目（本游戏优先）"/>
+                                    <Button Content="按术语表重译…" Command="{Binding RetranslateByGlossaryCommand}" Style="{StaticResource GhostButton}"
+                                            Margin="0,0,6,8" ToolTip="把原文命中术语、已经翻过的条目重新翻译一遍"/>
+                                    <Button Content="巡检未落实…" Command="{Binding InspectUnfulfilledCommand}" Style="{StaticResource GhostButton}"
+                                            Margin="0,0,6,8" ToolTip="找出「原文命中术语、译文里却没出现术语译文」的条目"/>
+                                    <Button Content="重译未落实项" Command="{Binding RetranslateUnfulfilledCommand}" Style="{StaticResource SubtleButton}"
+                                            Margin="0,0,6,8" ToolTip="只重翻巡检出来的那几条"/>
+                                    <Button Content="替换旧译法…" Command="{Binding ReplaceOldTermsCommand}" Style="{StaticResource GhostButton}"
+                                            Margin="0,0,6,8" ToolTip="改过术语译文后，把已有译文里的旧写法批量换掉（不花额度）"/>
+                                    <Button Content="撤销替换" Command="{Binding UndoReplaceOldTermsCommand}" Style="{StaticResource SubtleButton}"
+                                            Margin="0,0,6,8"/>
+                                </WrapPanel>
+                            </Border>
+                        </Expander>
+
+                        <Border Grid.Row="3" Margin="0,12,0,0" Background="{StaticResource Card}" BorderBrush="{StaticResource Border}"
+                                BorderThickness="1" CornerRadius="10" ClipToBounds="True">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                            <DataGrid MinHeight="240" ItemsSource="{Binding FilteredGlossary}" Style="{StaticResource DarkGrid}" x:Name="GlossaryGrid"
+                                          SelectionMode="Extended" SelectionUnit="FullRow"
+                                          CellEditEnding="OnGlossaryCellEditEnding">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="原文（游戏里出现的写法）" Width="*" Binding="{Binding Source, Mode=TwoWay}"/>
+                                    <DataGridTextColumn Header="译文（希望显示的写法）" Width="*" Binding="{Binding Target, Mode=TwoWay}"/>
+                                    <DataGridTextColumn Header="别名（用 | 分隔）" Width="150" Binding="{Binding Aliases, Mode=TwoWay}"/>
+                                    <DataGridTextColumn Header="命中" Width="60" IsReadOnly="True" Binding="{Binding HitsText}"/>
+                                    <DataGridCheckBoxColumn Header="区分大小写" Width="86" Binding="{Binding CaseSensitive, Mode=TwoWay}"/>
+                                    <DataGridCheckBoxColumn Header="启用" Width="60" Binding="{Binding Enabled, Mode=TwoWay}"/>
+                                    <DataGridTemplateColumn Header="" Width="60">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button Content="删除" Tag="{Binding}" Click="OnDeleteGlossaryClick" Style="{StaticResource SubtleButton}"
+                                                        FontSize="10.5" Foreground="{StaticResource Danger}"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                                    <StackPanel Grid.Row="1">
+                                        <TextBlock Text="{Binding GlossaryIncompleteText}" Style="{StaticResource MutedText}"
+                                                   FontSize="11" Foreground="#E6B450" Margin="2,6,0,0"/>
+                                        <TextBlock Text="{Binding GlossaryOldTargetHint}" Style="{StaticResource MutedText}"
+                                                   FontSize="11" Foreground="{StaticResource Accent}" Margin="2,3,0,4"/>
+                                        <TextBlock Text="{Binding UnfulfilledText}" Style="{StaticResource MutedText}"
+                                                   FontSize="11" Foreground="{StaticResource Success}" Margin="2,0,0,4"/>
+                                    </StackPanel>
+                                </Grid>
+                        </Border>
+
+                        <Expander Grid.Row="4" Header="生效预览（粘一段游戏原文，看保护/还原结果）" Foreground="{StaticResource Muted}"
+                                  FontSize="11" Margin="0,12,0,0" IsExpanded="False">
+                            <Border Background="#0B0E13" CornerRadius="8" Padding="14" Margin="0,6,0,0">
+                                <StackPanel>
+                                    <TextBox Style="{StaticResource InputBox}" Height="34"
+                                             Text="{Binding GlossaryPreviewInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=250}"
+                                             ToolTip="例如：勇者が\N[1]に攻撃した"/>
+                                    <TextBlock Style="{StaticResource MutedText}" FontSize="11" Margin="2,8,0,0" TextWrapping="Wrap"
+                                               Text="{Binding GlossaryPreviewHits}"/>
+                                    <TextBlock Style="{StaticResource MutedText}" FontSize="11" Margin="2,8,0,0" TextWrapping="Wrap">
+                                        <Run Text="保护后："/><Run Text="{Binding GlossaryPreviewProtected, Mode=OneWay}"/>
+                                    </TextBlock>
+                                    <TextBlock Style="{StaticResource MutedText}" FontSize="11" Margin="2,4,0,0" TextWrapping="Wrap">
+                                        <Run Text="模型原样返回时："/><Run Text="{Binding GlossaryPreviewRestored, Mode=OneWay}"/>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Border>
+                        </Expander>
+
+                        <Expander Grid.Row="2" x:Name="CandidatesExpander"
+                                  IsExpanded="{Binding GlossaryCandidatesOpen, Mode=TwoWay}"
+                                  Expanded="OnCandidatesExpanded"
+                                  Header="人名 / 地名 / 专有名词候选（扫原文，不用先翻译）" Foreground="{StaticResource Muted}"
+                                  FontSize="11" Margin="0,12,0,0">
+                            <Border Background="#0B0E13" CornerRadius="8" Padding="14" Margin="0,6,0,0">
+                                <StackPanel>
+                                    <WrapPanel>
+                                        <Button Content="扫描当前游戏原文" Command="{Binding SuggestGlossaryCommand}" Style="{StaticResource GhostButton}" FontSize="11.5"/>
+                                        <Button Content="全部加入" Command="{Binding AddAllSuggestionsCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5"/>
+                                        <Button Content="清空候选" Command="{Binding ClearSuggestionsCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5"/>
+                                    </WrapPanel>
+                                    <DataGrid ItemsSource="{Binding GlossarySuggestions}" Height="150" Style="{StaticResource DarkGrid}" Margin="0,6,0,0">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="原文" Width="130" IsReadOnly="True" Binding="{Binding Term}"/>
+                                            <DataGridTextColumn Header="类型" Width="80" IsReadOnly="True" Binding="{Binding Kind}"/>
+                                            <DataGridTextColumn Header="次数" Width="50" IsReadOnly="True" Binding="{Binding Count}"/>
+                                            <DataGridTextColumn Header="理由" Width="180" IsReadOnly="True" Binding="{Binding Reason}"/>
+                                            <DataGridTextColumn Header="例子" Width="*" IsReadOnly="True" Binding="{Binding Example}"/>
+                                            <DataGridTextColumn Header="译文（可改）" Width="130" Binding="{Binding Target, Mode=TwoWay}"/>
+                                            <DataGridTemplateColumn Header="" Width="60">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Button Content="{Binding AddText}" Tag="{Binding}" Click="OnAddSuggestionClick"
+                                                                Style="{StaticResource SubtleButton}" FontSize="10.5"/>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </StackPanel>
+                            </Border>
+                        </Expander>
+
+                        <Border Grid.Row="5" Style="{StaticResource CardBorder}" Padding="14" Margin="0,12,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding CacheStats}" Style="{StaticResource Body}" VerticalAlignment="Center"/>
+                                <TextBlock Text="· 相同原文只翻译一次，命中缓存不消耗额度" Style="{StaticResource MutedText}"
+                                           VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                <Button Content="清空缓存" Command="{Binding ClearCacheCommand}" Style="{StaticResource SubtleButton}"
+                                        HorizontalAlignment="Right" Margin="10,0,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    </ScrollViewer>
+                </Grid>
+
+                <!-- ────────── 5. 外部文件 ────────── -->
+                <Grid Visibility="{Binding PageIndex, Converter={StaticResource PageVis}, ConverterParameter=4}">
+                    <Grid Margin="26,20,26,12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="外部文件" Style="{StaticResource H1}"/>
+                                <TextBlock Style="{StaticResource MutedText}" Margin="0,4,0,0" TextWrapping="Wrap"
+                                           Text="翻译任何引擎：用 UABEA / godotpcktool / SRPG-ToolBox / lcf2xml 把文本导出成 CSV、TSV、JSON、JSONL、PO 或 TXT，丢进来翻完再导回。不碰二进制，也不改游戏。"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <Button Content="选择文件" Command="{Binding PickExternalFileCommand}" Style="{StaticResource PrimaryButton}"/>
+                                <Button Content="重新扫描" Command="{Binding ReloadExternalCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,14,0,10" Padding="14">
+                            <StackPanel>
+                                <TextBlock Text="{Binding ExternalFileText}" Style="{StaticResource MutedText}" FontSize="11"
+                                           TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding ExternalInfoText}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="0">
+                            <DataGrid Style="{StaticResource DarkGrid}" ItemsSource="{Binding ExternalRows}"
+                                      AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="False"
+                                      HeadersVisibility="Column" GridLinesVisibility="None" RowHeight="28"
+                                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ID" Binding="{Binding Key}" Width="90" IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="位置" Binding="{Binding Locator}" Width="110" IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="原文" Binding="{Binding Source}" Width="*" IsReadOnly="True"/>
+                                    <DataGridTextColumn Header="译文（可直接改）" Binding="{Binding Target, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Border>
+
+                        <Border Grid.Row="4" Style="{StaticResource CardBorder}" Margin="0,10,0,0" Padding="14"
+                                VerticalAlignment="Bottom">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Godot pck" Style="{StaticResource H2}" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                    <Button Content="解包 pck…" Command="{Binding UnpackPckCommand}" Style="{StaticResource GhostButton}" FontSize="11.5" Padding="8,5"/>
+                                    <Button Content="目录打包成 pck…" Command="{Binding PackPckCommand}" Style="{StaticResource GhostButton}" FontSize="11.5" Padding="8,5" Margin="8,0,0,0"/>
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Text="{Binding PckStatus}" Style="{StaticResource MutedText}" FontSize="11"
+                                           Margin="14,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+                <!-- ────────── 5. 设置 ────────── -->
+                <Grid Visibility="{Binding PageIndex, Converter={StaticResource PageVis}, ConverterParameter=5}">
+                    <Grid Margin="26,20,26,12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="设置" Style="{StaticResource H1}"/>
+                            <TextBlock Text="翻译引擎与运行参数。全部保存在程序目录 data\ 下，可随文件夹一起备份。"
+                                       Style="{StaticResource MutedText}" Margin="0,4,0,0"/>
+                        </StackPanel>
+
+                        <ScrollViewer Grid.Row="1" Margin="0,16,0,0" VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Text="翻译引擎" Style="{StaticResource H2}"/>
+                                        <Grid Margin="0,12,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="260"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <ComboBox Style="{StaticResource DarkCombo}" ItemsSource="{Binding ProviderOptions}"
+                                                      SelectedItem="{Binding SelectedProvider, Mode=TwoWay}" DisplayMemberPath="Name"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding SelectedProvider.Description}" Style="{StaticResource MutedText}"
+                                                       VerticalAlignment="Center" Margin="14,0,0,0"/>
+                                        </Grid>
+
+                                        <Grid Margin="0,12,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="14"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="API Key" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                                <TextBox Style="{StaticResource InputBox}" Text="{Binding ApiKey, Mode=TwoWay}"
+                                                         ToolTip="DeepSeek / OpenAI / DeepL 的密钥"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2">
+                                                <TextBlock Text="模型（OpenAI 兼容接口用）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                                <TextBox Style="{StaticResource InputBox}" Text="{Binding ModelName, Mode=TwoWay}"/>
+                                                <ComboBox IsEditable="True" Style="{StaticResource DarkCombo}"
+                                                          ItemsSource="{Binding ModelOptions}"
+                                                          Text="{Binding ModelName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <TextBlock Text="接口地址（Base URL）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,12,0,4"/>
+                                        <TextBox Style="{StaticResource InputBox}" Text="{Binding BaseUrl, Mode=TwoWay}"/>
+
+                                        <Grid Margin="0,12,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="14"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="思考 / 推理模型" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                                <CheckBox Content="关闭思考（加 /no_think 并请求关掉 thinking）"
+                                                          Style="{StaticResource DarkCheckBox}"
+                                                          IsChecked="{Binding ProviderDisableThinking, Mode=TwoWay}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2">
+                                                <TextBlock Text="额外参数（JSON，可留空）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                                <TextBox Style="{StaticResource InputBox}" Text="{Binding ProviderExtra, Mode=TwoWay}"
+                                                         ToolTip='例如：{"chat_template_kwargs":{"enable_thinking":false}}'/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <TextBlock Style="{StaticResource MutedText}" FontSize="11" Margin="2,6,0,0" TextWrapping="Wrap"
+                                                   Text="LM Studio / Ollama 跑思考模型时首字很慢：勾上「关闭思考」，或把下面「运行参数 → 请求超时」调到 180-300 秒。"/>
+
+
+                                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                            <Button Content="测试连接" Command="{Binding TestProviderCommand}" Style="{StaticResource PrimaryButton}"/>
+                                            <Button Content="获取模型" Command="{Binding FetchModelsCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                                            <Button Content="局域网预设" Command="{Binding ApplyLanPresetCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                                        </StackPanel>
+                                        <TextBlock Style="{StaticResource MutedText}" FontSize="11" Margin="2,8,0,0" TextWrapping="Wrap"
+                                                   Text="DeepSeek：https://api.deepseek.com/v1，模型 deepseek-chat。LM Studio 局域网：在服务器那台开 Local Server + Serve on Local Network，这里填 http://其他电脑IP:1234/v1，密钥随便填，点「获取模型」选模型；连不上先在服务器上放行防火墙 1234 端口。"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Text="运行参数" Style="{StaticResource H2}"/>
+                                        <Grid Margin="0,12,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="并发请求数（1-16）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                                <TextBox Style="{StaticResource InputBox}" Text="{Binding Concurrency, Mode=TwoWay}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Margin="14,0,0,0">
+                                                <TextBlock Text="数据目录" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Button Content="打开数据目录" Command="{Binding OpenDataFolderCommand}" Style="{StaticResource GhostButton}"/>
+                                                    <Button Content="打开日志" Command="{Binding OpenLogFolderCommand}" Style="{StaticResource SubtleButton}" Margin="6,0,0,0"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <WrapPanel Margin="0,10,0,0">
+                                            <StackPanel Width="205" Margin="0,0,14,8">
+                                                <TextBlock Text="请求超时（秒，5-600）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                                <TextBox Style="{StaticResource InputBox}" Text="{Binding TimeoutSeconds, Mode=TwoWay}"/>
+                                            </StackPanel>
+                                            <StackPanel Width="205" Margin="0,0,14,8">
+                                                <TextBlock Text="最大输出 tokens（0=不限）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                                <TextBox Style="{StaticResource InputBox}" Text="{Binding MaxTokens, Mode=TwoWay}"/>
+                                            </StackPanel>
+                                            <StackPanel Width="205" Margin="0,0,14,8">
+                                                <TextBlock Text="每批条数（0=自动，越小单请求越快）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                                <TextBox Style="{StaticResource InputBox}" Text="{Binding BatchSize, Mode=TwoWay}"/>
+                                            </StackPanel>
+                                            <StackPanel Width="205" Margin="0,0,14,8">
+                                                <TextBlock Text="每批字符上限" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                                <TextBox Style="{StaticResource InputBox}" Text="{Binding MaxCharsPerRequest, Mode=TwoWay}"/>
+                                            </StackPanel>
+                                        </WrapPanel>
+                                        <WrapPanel Margin="0,2,0,0">
+                                            <Button Content="恢复旧版参数（并发3 / 12条 / 2500字符 / 512tokens）"
+                                                    Command="{Binding RestoreLegacyPerfCommand}"
+                                                    Style="{StaticResource SubtleButton}" Margin="0,0,8,6"
+                                                    ToolTip="对比用：回到 v1.43 的翻译参数"/>
+                                            <Button Content="本地显卡推荐（并发4 / 16条 / 12000字符 / 1024tokens）"
+                                                    Command="{Binding LocalGpuPresetCommand}"
+                                                    Style="{StaticResource SubtleButton}" Margin="0,0,8,6"
+                                                    ToolTip="实测最快：Tesla P4 这类卡上每批 16 条比每批 1 条快 20 倍"/>
+                                            <Button Content="云端推荐（并发10 / 16条 / 12000字符 / 2048tokens）"
+                                                    Command="{Binding CloudPerfPresetCommand}"
+                                                    Style="{StaticResource SubtleButton}" Margin="0,0,8,6"
+                                                    ToolTip="DeepSeek 等云端引擎用这套；本地小模型别用"/>
+                                            <Button Content="诊断本机引擎…" Command="{Binding DiagnoseEngineCommand}"
+                                                    Style="{StaticResource GhostButton}" Margin="0,0,8,6"
+                                                    ToolTip="看 LM Studio 里加载了几个模型、上下文多大、模型能不能用来翻译"/>
+                                        </WrapPanel>
+
+                                        <TextBlock Style="{StaticResource MutedText}" FontSize="11" Margin="2,6,0,0" TextWrapping="Wrap"
+                                                   Text="本地思考模型建议超时 180-300 秒、最大输出 1024-2048；输出疑似循环时 GTBox 会中止并提示，不会写进译文。"/>
+                                        <Border Background="#0B0E13" CornerRadius="8" Padding="12" Margin="0,10,0,0"
+                                                Visibility="{Binding HasDiag, Converter={StaticResource BoolToVis}}">
+                                            <ScrollViewer MaxHeight="180" VerticalScrollBarVisibility="Auto">
+                                                <TextBlock Text="{Binding DiagText}" FontFamily="Consolas, Microsoft YaHei"
+                                                           FontSize="11" Foreground="#8FA3BF" TextWrapping="Wrap"/>
+                                            </ScrollViewer>
+                                        </Border>
+
+                                        <WrapPanel Margin="0,14,0,0">
+                                            <CheckBox Content="启用术语表" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding UseGlossary}" Margin="0,0,22,10"/>
+                                            <CheckBox Content="保护控制码（\N[1] / %1 / &lt;br&gt;）" Style="{StaticResource DarkCheckBox}"
+                                                      IsChecked="{Binding ProtectControlCodes}" Margin="0,0,22,10"
+                                                      ToolTip="翻译前把格式控制码换成占位符，翻完还原，避免被模型改坏"/>
+                                            <CheckBox Content="启用翻译缓存" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding CacheEnabled}" Margin="0,0,22,10"/>
+                                            <CheckBox Content="提取后自动预扫描术语" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding AutoScanGlossary}" Margin="0,0,22,10"/>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,22,10">
+                                                <TextBlock Text="上下文范围" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                                <ComboBox Width="104" Style="{StaticResource DarkCombo}" ItemsSource="{Binding ContextScopeOptions}"
+                                                          SelectedIndex="{Binding ContextScopeIndex, Mode=TwoWay}"/>
+                                            </StackPanel>
+                                            <CheckBox Content="导出时只含未翻译" Style="{StaticResource DarkCheckBox}"
+                                                      IsChecked="{Binding ExportOnlyUntranslated}" Margin="0,0,22,10"
+                                                      ToolTip="勾上后，导出交换文件只包含还没翻译的条目"/>
+                                            <CheckBox Content="导出时保护控制码" Style="{StaticResource DarkCheckBox}"
+                                                      IsChecked="{Binding ExportProtectControlCodes}" Margin="0,0,22,10"
+                                                      ToolTip="把 \N[1] 之类换成 ⟦G1⟧ 再导出，导入时自动还原"/>
+                                            <CheckBox Content="导出时附带术语表" Style="{StaticResource DarkCheckBox}"
+                                                      IsChecked="{Binding ExportWithGlossary}" Margin="0,0,22,10"
+                                                      ToolTip="同目录多写一份 glossary.tsv，给外部翻译参考"/>
+                                            <CheckBox Content="回写前自动备份" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding AutoBackup}" Margin="0,0,22,10"/>
+                                            <CheckBox Content="MV/MZ 运行时覆盖（不改 data）" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding InstallRuntimePlugin}" Margin="0,0,22,10"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Text="作弊插件（MV/MZ/VX Ace，仅单机）" Style="{StaticResource H2}"/>
+                                        <TextBlock Style="{StaticResource MutedText}" Margin="0,6,0,0" TextWrapping="Wrap"
+                                                   Text="勾选后安装到当前游戏：只往 js/plugins 放一个插件，不改 data、不注入、不改内存，退出游戏可一键卸载。修改选项后点「安装/更新」生效。"/>
+                                        <WrapPanel Margin="0,10,0,0">
+                                            <CheckBox Content="无敌" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding CheatGod}" Margin="0,0,20,8"/>
+                                            <CheckBox Content="穿墙" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding CheatNoclip}" Margin="0,0,20,8"/>
+                                            <CheckBox Content="不遇敌" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding CheatNoEncounter}" Margin="0,0,20,8"/>
+                                            <CheckBox Content="始终冲刺" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding CheatAlwaysDash}" Margin="0,0,20,8"/>
+                                            <CheckBox Content="游戏内面板" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding CheatPanel}" Margin="0,0,12,8"/>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,20,8">
+                                                <TextBlock Text="热键" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                                <ComboBox Width="96" Style="{StaticResource DarkCombo}" ItemsSource="{Binding CheatHotkeyOptions}"
+                                                          SelectedItem="{Binding CheatHotkey, Mode=TwoWay}"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,20,8">
+                                                <TextBlock Text="移速" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                                <ComboBox Width="92" Style="{StaticResource DarkCombo}" ItemsSource="{Binding CheatSpeedOptions}"
+                                                          SelectedIndex="{Binding CheatSpeedIndex, Mode=TwoWay}"/>
+                                            </StackPanel>
+                                        </WrapPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button Content="安装/更新作弊插件" Command="{Binding ApplyCheatCommand}" Style="{StaticResource PrimaryButton}"/>
+                                            <Button Content="卸载" Command="{Binding RemoveCheatCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                                            <TextBlock Text="{Binding CheatStatus}" Style="{StaticResource MutedText}"
+                                                       VerticalAlignment="Center" Margin="12,0,0,0"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Text="MV/MZ 字体修复" Style="{StaticResource H2}"/>
+                                        <TextBlock Style="{StaticResource MutedText}" Margin="0,6,0,0" TextWrapping="Wrap"
+                                                   Text="游戏里出现方块/豆腐块时，换一个中文字体或调整字号。只往 js/plugins 放一个只读插件，不改 data、不改 gamefont.css，随时可还原。"/>
+                                        <TextBlock Text="{Binding FontCoverageText}" Style="{StaticResource Body}"
+                                                   Margin="0,10,0,0" TextWrapping="Wrap"/>
+                                        <Grid Margin="0,10,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox Style="{StaticResource InputBox}" IsReadOnly="True"
+                                                     Text="{Binding FontFileName, Mode=OneWay}" ToolTip="选中的字体文件"/>
+                                            <Button Grid.Column="1" Content="选择字体" Command="{Binding PickFontCommand}"
+                                                    Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                                            <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0,0,0">
+                                                <TextBlock Text="字号" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                                <TextBox Width="60" Style="{StaticResource InputBox}"
+                                                         Text="{Binding FontSizeValue, Mode=TwoWay}" ToolTip="留空 = 保持游戏原字号"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                            <Button Content="应用字体修复" Command="{Binding ApplyFontCommand}" Style="{StaticResource PrimaryButton}"/>
+                                            <Button Content="还原字体" Command="{Binding RemoveFontCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                                            <Button Content="重新检测" Command="{Binding CheckFontCommand}" Style="{StaticResource SubtleButton}" Margin="4,0,0,0"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Text="游戏库封面" Style="{StaticResource H2}"/>
+                                        <TextBlock Style="{StaticResource MutedText}" Margin="0,6,0,0" TextWrapping="Wrap"
+                                                   Text="封面优先用游戏自己的标题画面 / 包内图标；没有就等游戏画面稳定后截一张。启动游戏时会自动补，也可以在游戏详情里手动换。"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                            <CheckBox Content="启动游戏后自动生成封面" Style="{StaticResource DarkCheckBox}"
+                                                      IsChecked="{Binding AutoCoverOnLaunch, Mode=TwoWay}" VerticalAlignment="Center"/>
+                                            <Button Content="给所有缺封面的游戏批量生成" Command="{Binding AutoCoverAllCommand}"
+                                                    Style="{StaticResource GhostButton}" FontSize="11.5" Margin="16,0,0,0"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource CardBorder}">
+                                    <StackPanel>
+                                        <TextBlock Text="关于免费引擎" Style="{StaticResource H2}"/>
+                                        <TextBlock Style="{StaticResource MutedText}" Margin="0,8,0,0" TextWrapping="Wrap"
+                                                   Text="· MyMemory 免密钥、国内可直连，但每天有额度、长句质量一般，适合先看看效果。&#10;· DeepSeek / OpenAI 兼容接口质量最好，能整段上下文翻译，推荐日常使用。&#10;· Google 免费接口在国内通常连不上；DeepL 需要 Key。&#10;· 想要完全离线，可自建 LibreTranslate 后把地址填进来。"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource CardBorder}">
+                                    <StackPanel>
+                                        <TextBlock Text="本机翻译服务" Style="{StaticResource H2}"/>
+                                        <TextBlock Style="{StaticResource MutedText}" FontSize="11" Margin="0,6,0,0" TextWrapping="Wrap"
+                                                   Text="把 GTBox 变成翻译后端，只监听 127.0.0.1。适用：XUnity.AutoTranslator（Unity 游戏）、浏览器插件、自己写的脚本。复用上面的引擎 / 术语表 / 缓存。"/>
+                                        <Grid Margin="0,12,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="140"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="端口" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                                <TextBox Style="{StaticResource InputBox}" Text="{Binding LocalServerPort, Mode=TwoWay}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="12,0,0,0">
+                                                <Button Content="{Binding LocalServerButtonText}" Command="{Binding ToggleServerCommand}"
+                                                        Style="{StaticResource PrimaryButton}" MinWidth="96"/>
+                                                <Button Content="日志" Command="{Binding OpenServerLogCommand}" Style="{StaticResource SubtleButton}" Margin="8,0,0,0"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2" Margin="14,0,0,0" VerticalAlignment="Bottom">
+                                                <TextBlock Text="{Binding LocalServerUrl}" Foreground="{StaticResource Accent}" FontSize="11"/>
+                                                <TextBlock Text="{Binding LocalServerEndpointHint}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,3,0,0"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <TextBlock Text="{Binding LocalServerStatus}" Style="{StaticResource MutedText}" FontSize="11"
+                                                   Margin="2,8,0,0" TextWrapping="Wrap"/>
+                                        <TextBlock Style="{StaticResource MutedText}" FontSize="11" Margin="2,6,0,0" TextWrapping="Wrap"
+                                                   Text="XUnity 配置：[Service] Endpoint=CustomTranslate，[Custom] Url=http://127.0.0.1:8971/translate?text={0}。也可以直接用 /v1/chat/completions（OpenAI 兼容）。"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+                </Grid>
+
+                <!-- ────────── 7. 关于 ────────── -->
+                <Grid Visibility="{Binding PageIndex, Converter={StaticResource PageVis}, ConverterParameter=6}">
+                    <ScrollViewer Margin="26,20,26,12" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="关于 GTBox" Style="{StaticResource H1}"/>
+                            <TextBlock Text="一个不注入游戏进程、可一键还原的游戏文本翻译工作台。" Style="{StaticResource MutedText}" Margin="0,4,0,0"/>
+
+                            <Border Style="{StaticResource CardBorder}" Margin="0,18,0,14">
+                                <StackPanel>
+                                    <TextBlock Text="能力" Style="{StaticResource H2}"/>
+                                    <TextBlock Style="{StaticResource Body}" Margin="0,10,0,0" TextWrapping="Wrap">
+                                        <Run Text="· 引擎识别：RPG Maker MV/MZ、XP/VX/VX Ace（只读）、Ren'Py、Tyrano、Kirikiri、WOLF（只读）、通用文本"/><LineBreak/>
+                                        <Run Text="· 文本提取：对白、选项、角色名、道具/技能说明、系统用语，按 JSON 路径 / 行号精确定位"/><LineBreak/>
+                                        <Run Text="· 机器翻译：OpenAI 兼容接口、MyMemory、DeepL、LibreTranslate、Google，带缓存与术语表"/><LineBreak/>
+                                        <Run Text="· 回写：写前自动备份、原文变更自动跳过、一键还原；MV/MZ 另可只放插件不改数据"/><LineBreak/>
+                                        <Run Text="· 交换：导出 JSON / CSV 给人工或 AI，导入后继续回写"/><LineBreak/>
+                                        <Run Text="· 存档：按游戏备份与恢复"/><LineBreak/><Run Text="· 修改器：MV/MZ/RGSS 存档编辑（写前备份，可显示全部字段）+ MV/MZ 作弊插件（游戏内面板、热键可配）"/>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <TextBlock Text="与 MTool 的关系" Style="{StaticResource H2}"/>
+                                    <TextBlock Style="{StaticResource MutedText}" Margin="0,8,0,0" TextWrapping="Wrap"
+                                               Text="GTBox 是独立实现，没有复用 MTool 的任何代码。MTool 走的是“注入 DLL + 挂钩 V8 / RGSS + 云端翻译”的路线；GTBox 选择“解析游戏数据 + 回写 / 只读插件覆盖”，不注入、不改内存，杀软友好，且随时可以还原。详细解析见程序目录 _analysis\MTool-解析报告.md。"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="更新" Style="{StaticResource H2}"/>
+                                            <TextBlock Style="{StaticResource MutedText}" Margin="0,6,0,0" TextWrapping="Wrap">
+                                                <Run Text="当前版本 "/>
+                                                <Run Text="{Binding CurrentVersionText, Mode=OneWay}" FontWeight="SemiBold"/>
+                                                <Run Text="  ·  "/>
+                                                <Run Text="{Binding UpdateStatusText, Mode=OneWay}"/>
+                                                <Run Text="  ·  "/>
+                                                <Run Text="{Binding UpdateLastCheckText, Mode=OneWay}"/>
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                                            <CheckBox Content="启动时自动检查" Style="{StaticResource DarkCheckBox}"
+                                                      IsChecked="{Binding UpdateAutoCheck}" Margin="0,0,14,0"
+                                                      VerticalAlignment="Center"/>
+                                            <Button Content="检查更新" Command="{Binding CheckUpdateCommand}"
+                                                    Style="{StaticResource GhostButton}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <TextBox Style="{StaticResource InputBox}" Margin="0,10,0,0"
+                                             Text="{Binding UpdateFeedUrl, Mode=TwoWay}"
+                                             ToolTip="留空 = 用 GitHub 官方清单；内网/镜像环境可以填自己的地址"/>
+                                    <TextBlock Style="{StaticResource MutedText}" FontSize="10.5" Margin="2,4,0,0"
+                                               TextTrimming="CharacterEllipsis"
+                                               Text="{Binding EffectiveFeedUrl}"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource CardBorder}">
+                                <StackPanel>
+                                    <TextBlock Text="使用建议" Style="{StaticResource H2}"/>
+                                    <TextBlock Style="{StaticResource MutedText}" Margin="0,8,0,0" TextWrapping="Wrap"
+                                               Text="1) 先点“提取文本”看条目数；2) 用 MyMemory 试翻一小批看风格；3) 满意后换 DeepSeek 全量翻译；4) 先“回写游戏文件”到一份拷贝，确认没问题再动原目录；5) 任何时候都能用“还原最近备份”退回。"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+
+            <!-- 状态栏 -->
+            <Border Grid.Row="1" Background="#101318" BorderBrush="{StaticResource Border}" BorderThickness="0,1,0,0"
+                    Padding="18,7">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding StatusText}" Style="{StaticResource MutedText}" FontSize="11"
+                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding BusyText}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,0,10,0"/>
+                        <ProgressBar Width="120" Height="5" Style="{StaticResource FlatProgress}" Value="{Binding ProgressPercent}" Maximum="100"
+                                     Visibility="{Binding Busy, Converter={StaticResource BoolToVis}}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+    </Grid>
+</Window>

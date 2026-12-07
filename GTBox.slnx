@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GTBox.App/GTBox.App.csproj" />
+    <Project Path="src/GTBox.Cli/GTBox.Cli.csproj" />
+    <Project Path="src/GTBox.Core/GTBox.Core.csproj" />
+  </Folder>
+</Solution>

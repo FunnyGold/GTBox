@@ -1,0 +1,2664 @@
+using System.Net.Http;
+using System.Windows.Input;
+using System.IO;
+using System.Text;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Windows.Data;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using System.Windows.Threading;
+using GTBox.Core;
+using GTBox.Core.Engines;
+using GTBox.Core.Models;
+using GTBox.Core.Maps;
+using GTBox.Core.Saves;
+using GTBox.Core.Storage;
+using GTBox.Core.Translation;
+
+namespace GTBox.App;
+
+public interface IUiService
+{
+    string? PickFile(string filter, string title);
+    string? PickFolder(string title);
+    string? SaveFile(string filter, string defaultName, string title);
+    bool Confirm(string message, string title = "确认");
+    void Info(string message);
+    void Error(string message);
+    void OpenFolder(string path);
+    void OpenUrl(string url);
+}
+
+public sealed partial class MainViewModel : INotifyPropertyChanged
+{
+    private readonly DispatcherTimer _timer;
+    private CancellationTokenSource? _cts;
+    private string _statusText = "就绪";
+    private double _progressPercent;
+    private bool _busy;
+    private string _busyText = "";
+    private int _pageIndex;
+    private GameEntry? _selectedGame;
+    private TranslationProject? _project;
+    private string _searchText = "";
+    private int _filterIndex;
+    private bool _retryFailed = true;
+    private string _logText = "";
+
+    public MainViewModel(IUiService ui)
+    {
+        Ui = ui;
+        Settings = SettingsStore.Load();
+        Library.Load();
+        Glossary.Load();
+        ReloadGlossary();
+        Cache.Load();
+
+        foreach (var g in Library.Games.OrderByDescending(x => x.LastLaunchAt).ThenBy(x => x.Title))
+            Games.Add(g);
+
+        RebuildFilteredGames();
+
+        AddGameCommand = new AsyncRelayCommand(AddGameAsync);
+        AddFolderCommand = new AsyncRelayCommand(AddFolderAsync);
+        RefreshCommand = new RelayCommand(Refresh);
+        LaunchCommand = new RelayCommand(LaunchGame, () => SelectedGame != null);
+        RemoveGameCommand = new AsyncRelayCommand(RemoveGameAsync, () => SelectedGame != null);
+        OpenGameFolderCommand = new RelayCommand(() => { if (SelectedGame != null) Ui.OpenFolder(SelectedGame.RootDir); }, () => SelectedGame != null);
+        OpenDataFolderCommand = new RelayCommand(() => Ui.OpenFolder(AppPaths.DataDir));
+        ExtractCommand = new AsyncRelayCommand(ExtractAsync, () => SelectedGame != null && !Busy);
+        TranslateCommand = new AsyncRelayCommand(TranslateAsync, () => Project != null && !Busy);
+        TranslateMapCommand = new AsyncRelayCommand(TranslateMapAsync, () => Project != null && SelectedMap != null && !Busy);
+        TranslateMapRangeCommand = new AsyncRelayCommand(TranslateMapRangeAsync, () => Project != null && SelectedMap != null && !Busy);
+        ApplyMapCommand = new AsyncRelayCommand(ApplyMapAsync, () => Project != null && SelectedMap != null && !Busy);
+        TranslateToEndCommand = new AsyncRelayCommand(TranslateToEndAsync, () => Project != null && SelectedMap != null && !Busy);
+        EnqueueCurrentCommand = new RelayCommand(() => EnqueueMaps(SelectedMap == null ? new List<int>() : new List<int> { SelectedMap.Id }, "当前地图"), () => SelectedMap != null);
+        EnqueueRangeCommand = new RelayCommand(() => EnqueueRange(), () => SelectedMap != null);
+        EnqueueToEndCommand = new RelayCommand(() => EnqueueToEnd(), () => SelectedMap != null);
+        EnqueueAllCommand = new RelayCommand(() => EnqueueMaps(Maps.Select(m => m.Id), "全部地图"), () => Maps.Count > 0);
+        EnqueueApplyCurrentCommand = new RelayCommand(() => EnqueueMaps(SelectedMap == null ? new List<int>() : new List<int> { SelectedMap.Id }, "回写当前地图", "apply"), () => SelectedMap != null);
+        EnqueueApplyAllCommand = new RelayCommand(() => EnqueueMaps(Maps.Select(m => m.Id), "回写全部已翻", "apply"), () => Maps.Count > 0);
+        StartQueueCommand = new AsyncRelayCommand(StartQueueAsync, () => TranslationQueue.Any(q => q.Status is "待处理" or "失败" or "已取消") && Project != null && !Busy);
+        ClearQueueCommand = new RelayCommand(ClearQueue);
+        StopCommand = new RelayCommand(() => Stop(), () => Busy);
+        ApplyCommand = new AsyncRelayCommand(ApplyAsync, () => Project != null && !Busy);
+        RestoreLatestCommand = new AsyncRelayCommand(RestoreLatestAsync, () => SelectedGame != null && !Busy);
+        InstallOverlayCommand = new AsyncRelayCommand(InstallOverlayAsync, () => Project != null && !Busy);
+        UninstallOverlayCommand = new AsyncRelayCommand(UninstallOverlayAsync, () => SelectedGame != null && !Busy);
+        ExportJsonCommand = new AsyncRelayCommand(ExportJsonAsync, () => Project != null);
+        ExportCsvCommand = new AsyncRelayCommand(ExportCsvAsync, () => Project != null);
+    ExportJsonLinesCommand = new AsyncRelayCommand(ExportJsonLinesAsync, () => Project != null);
+    ExportSplitCommand = new AsyncRelayCommand(ExportSplitAsync, () => Project != null);
+        ImportCommand = new AsyncRelayCommand(ImportAsync, () => Project != null);
+        BackupSaveCommand = new AsyncRelayCommand(BackupSaveAsync, () => SelectedGame != null && !Busy);
+        RemoveGlossaryCommand = new RelayCommand(p => RemoveGlossary(p as GlossaryEntry));
+        AddGlossaryCommand = new RelayCommand(AddGlossary);
+        SuggestGlossaryCommand = new AsyncRelayCommand(SuggestGlossaryAsync, () => Project != null && !Busy);
+        AddAllSuggestionsCommand = new RelayCommand(AddAllSuggestions);
+        ClearSuggestionsCommand = new RelayCommand(() => { GlossarySuggestions.Clear(); GlossaryCandidatesText = "候选：0 个"; StatusText = "已清空候选"; });
+        GlossaryExportCommand = new RelayCommand(ExportGlossaryCsv);
+        ClearGlossarySearchCommand = new RelayCommand(() => GlossarySearch = "");
+        GlossaryImportCommand = new AsyncRelayCommand(ImportGlossaryCsvAsync);
+        SaveGlossaryCommand = new RelayCommand(() => { Glossary.Save(); StatusText = "术语表已保存"; });
+        ClearCacheCommand = new RelayCommand(ClearCache);
+        TestProviderCommand = new AsyncRelayCommand(TestProviderAsync);
+        FetchModelsCommand = new AsyncRelayCommand(FetchModelsAsync, () => !Busy);
+        ApplyLanPresetCommand = new RelayCommand(ApplyLanPreset);
+        CheckFontCommand = new AsyncRelayCommand(CheckFontAsync);
+        PickFontCommand = new AsyncRelayCommand(PickFontAsync);
+        ApplyFontCommand = new AsyncRelayCommand(ApplyFontAsync, () => SelectedGame != null && !Busy);
+        RefreshSavesCommand = new AsyncRelayCommand(RefreshSavesAsync, () => SelectedGame != null && !Busy);
+        ApplySaveCommand = new AsyncRelayCommand(ApplySaveAsync, () => SelectedSaveFile != null && !Busy);
+        RestoreSaveCommand = new AsyncRelayCommand(RestoreSaveAsync, () => SelectedSaveFile != null && !Busy);
+        FillSaveGoldCommand = new RelayCommand(FillSaveGold, () => SelectedSaveFile != null);
+        FillSaveLevelsCommand = new RelayCommand(FillSaveLevels, () => SelectedSaveFile != null);
+        FillSaveItemsCommand = new RelayCommand(FillSaveItems, () => SelectedSaveFile != null);
+        RestoreSelectedSaveBackupCommand = new AsyncRelayCommand(RestoreSelectedSaveBackupAsync, () => SelectedSaveBackup != null && !Busy);
+        CleanupSaveBackupsCommand = new RelayCommand(CleanupSaveBackups, () => SaveEditBackups.Count > 0);
+        OpenSaveDirCommand = new RelayCommand(() => { if (SelectedSaveFile != null) Ui.OpenFolder(Path.GetDirectoryName(SelectedSaveFile.Path)!); }, () => SelectedSaveFile != null);
+        PickSaveDirCommand = new AsyncRelayCommand(PickSaveDirAsync, () => SelectedGame != null);
+        ApplyCheatCommand = new AsyncRelayCommand(ApplyCheatAsync, () => SelectedGame is { } g0 && (g0.EngineId is "mv" or "mz" || RgssCheats.Supports(g0)) && !Busy);
+        RemoveCheatCommand = new AsyncRelayCommand(RemoveCheatAsync, () => SelectedGame is { } g1 && (g1.EngineId is "mv" or "mz" || RgssCheats.Supports(g1)) && !Busy);
+        RemoveFontCommand = new AsyncRelayCommand(RemoveFontAsync, () => SelectedGame != null && !Busy);
+        OpenProjectFolderCommand = new RelayCommand(() => Ui.OpenFolder(AppPaths.ProjectsDir));
+        OpenLogFolderCommand = new RelayCommand(() => Ui.OpenFolder(AppPaths.LogsDir));
+        InitExternalCommands();
+        InitServerCommands();
+        InitPckCommands();
+        InitDuplicateCommands();
+        InitCoverCommands();
+        InitGlossaryExtra();
+        InitGlossaryTools();
+        InitDiagnostics();
+        InitUpdateCommands();
+        InitWholePackCommand();
+        RestoreLegacyPerfCommand = new RelayCommand(RestoreLegacyPerf);
+        CloudPerfPresetCommand = new RelayCommand(ApplyCloudPreset);
+        LocalGpuPresetCommand = new RelayCommand(ApplyLocalGpuPreset);
+
+        _timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(700) };
+        _timer.Tick += (_, _) => RefreshStats();
+        _timer.Start();
+
+        Log.Message += OnLog;
+        StatusText = $"已加载 {Games.Count} 个游戏 · 数据目录 {AppPaths.DataDir}";
+
+        ScheduleAutoUpdateCheck();
+        if (!string.IsNullOrEmpty(Settings.LastGameId))
+            SelectedGame = Games.FirstOrDefault(g => g.Id == Settings.LastGameId);
+    }
+
+    public IUiService Ui { get; }
+    public AppSettings Settings { get; private set; }
+    public LibraryStore Library { get; } = new();
+    public GlossaryStore Glossary { get; } = new();
+    public TranslationCache Cache { get; } = new();
+    public BackupService Backup { get; } = new();
+
+    public ObservableCollection<GameEntry> Games { get; } = new();
+    public ObservableCollection<GameEntry> FilteredGames { get; } = new();
+    public ObservableCollection<Segment> Segments { get; } = new();
+    public ObservableCollection<string> LogLines { get; } = new();
+
+    /// <summary>候选区是否展开（扫描完自动展开）。</summary>
+    public bool GlossaryCandidatesOpen
+    {
+        get => _glossaryCandidatesOpen;
+        set { _glossaryCandidatesOpen = value; OnPropertyChanged(); }
+    }
+    private bool _glossaryCandidatesOpen;
+
+    /// <summary>候选数量文案，显示在工具栏旁边。</summary>
+    public string GlossaryCandidatesText
+    {
+        get => _glossaryCandidatesText;
+        set { _glossaryCandidatesText = value; OnPropertyChanged(); }
+    }
+    private string _glossaryCandidatesText = "候选：0 个";
+    public ObservableCollection<BackupManifest> Backups { get; } = new();
+    public ObservableCollection<SaveBackupInfo> SaveBackups { get; } = new();
+    public ObservableCollection<GlossaryEntry> GlossaryEntries { get; } = new();
+    public ObservableCollection<GlossaryEntry> FilteredGlossary { get; } = new();
+
+    private string _glossarySearch = "";
+    public string GlossarySearch
+    {
+        get => _glossarySearch;
+        set { _glossarySearch = value; OnPropertyChanged(); ApplyGlossaryFilter(); }
+    }
+
+    public string[] GlossaryScopeFilterOptions { get; } = { "全部范围", "全局", "本游戏" };
+    public string[] GlossaryStatusFilterOptions { get; } = { "全部状态", "启用", "停用" };
+
+    public int GlossaryScopeFilterIndex
+    {
+        get => Settings.GlossaryScopeFilter switch { "global" => 1, "game" => 2, _ => 0 };
+        set
+        {
+            Settings.GlossaryScopeFilter = value switch { 1 => "global", 2 => "game", _ => "all" };
+            OnPropertyChanged();
+            SaveSettingsDebounced();
+            ApplyGlossaryFilter();
+        }
+    }
+
+    public int GlossaryStatusFilterIndex
+    {
+        get => Settings.GlossaryStatusFilter switch { "enabled" => 1, "disabled" => 2, _ => 0 };
+        set
+        {
+            Settings.GlossaryStatusFilter = value switch { 1 => "enabled", 2 => "disabled", _ => "all" };
+            OnPropertyChanged();
+            SaveSettingsDebounced();
+            ApplyGlossaryFilter();
+        }
+    }
+
+    /// <summary>只填了原文的条目不生效，要明确告诉用户。</summary>
+    public string GlossaryIncompleteText
+    {
+        get
+        {
+            var n = GlossaryEntries.Count(e => e.Incomplete);
+            return n == 0 ? "" : $"{n} 条只填了原文、没有译文，这些不会生效";
+        }
+    }
+
+    /// <summary>0 = 本游戏术语；1 = 通用（手动添加、对本游戏 + 所有游戏生效）。</summary>
+    public int GlossaryTabIndex
+    {
+        get => _glossaryTabIndex;
+        private set
+        {
+            if (_glossaryTabIndex == value) return;
+            _glossaryTabIndex = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(IsGameTab));
+            OnPropertyChanged(nameof(IsGlobalTab));
+            OnPropertyChanged(nameof(GlossaryTabHint));
+            ApplyGlossaryFilter();
+        }
+    }
+    private int _glossaryTabIndex;
+
+    public bool IsGameTab
+    {
+        get => _glossaryTabIndex == 0;
+        set { if (value) GlossaryTabIndex = 0; }
+    }
+
+    public bool IsGlobalTab
+    {
+        get => _glossaryTabIndex == 1;
+        set { if (value) GlossaryTabIndex = 1; }
+    }
+
+    public string GameTabText => $"本游戏术语（{GameScopeCount}）";
+    public string GlobalTabText => $"通用术语（{GlobalScopeCount}）";
+    public int GameScopeCount => SelectedGame is null
+        ? 0
+        : Glossary.Entries.Count(e => !string.IsNullOrEmpty(e.GameId) && e.GameId == SelectedGame.Id);
+    public int GlobalScopeCount => Glossary.Entries.Count(e => string.IsNullOrEmpty(e.GameId));
+
+    public string GlossaryTabHint => _glossaryTabIndex == 0
+        ? (SelectedGame is null
+            ? "先在游戏库选一个游戏，本游戏术语才会显示"
+            : "只对当前游戏生效：这个名字在别的游戏里不用改")
+        : "手动添加的通用译法：对所有游戏都生效（本游戏里的同名术语优先）";
+
+    /// <summary>切换作用域后刷新计数。</summary>
+    private void RefreshGlossaryCounts()
+    {
+        OnPropertyChanged(nameof(GameScopeCount));
+        OnPropertyChanged(nameof(GlobalScopeCount));
+        OnPropertyChanged(nameof(GameTabText));
+        OnPropertyChanged(nameof(GlobalTabText));
+        OnPropertyChanged(nameof(GlossaryTabHint));
+    }
+
+    /// <summary>自测用：强制重算过滤器。</summary>
+    public void ApplyGlossaryFilterNow() => ApplyGlossaryFilter();
+
+    private void ApplyGlossaryFilter()
+    {
+        // 作用域由顶部两个 tab 决定："本游戏术语" 只看当前游戏，"通用术语" 只看全局
+        var scope = _glossaryTabIndex == 0 ? "game" : "global";
+        bool? enabled = GlossaryStatusFilterIndex switch { 1 => true, 2 => false, _ => null };
+        FilteredGlossary.Clear();
+        foreach (var e in GlossaryFilter.Apply(GlossaryEntries, GlossarySearch, scope, enabled, SelectedGame?.Id))
+            FilteredGlossary.Add(e);
+        OnPropertyChanged(nameof(GlossaryIncompleteText));
+        RefreshGlossaryCounts();
+    }
+    public ObservableCollection<GlossarySuggestionRow> GlossarySuggestions { get; } = new();
+
+    public RelayCommand AddGlossaryCommand { get; }
+    public AsyncRelayCommand SuggestGlossaryCommand { get; }
+    public RelayCommand AddAllSuggestionsCommand { get; }
+    public RelayCommand ClearSuggestionsCommand { get; }
+    public RelayCommand GlossaryExportCommand { get; }
+    public RelayCommand ClearGlossarySearchCommand { get; }
+    public AsyncRelayCommand GlossaryImportCommand { get; }
+    public AsyncRelayCommand AddGameCommand { get; }
+    public AsyncRelayCommand AddFolderCommand { get; }
+    public RelayCommand RefreshCommand { get; }
+    public RelayCommand LaunchCommand { get; }
+    public AsyncRelayCommand RemoveGameCommand { get; }
+    public RelayCommand OpenGameFolderCommand { get; }
+    public RelayCommand OpenDataFolderCommand { get; }
+    public RelayCommand OpenProjectFolderCommand { get; }
+    public RelayCommand OpenLogFolderCommand { get; }
+    public AsyncRelayCommand ExtractCommand { get; }
+    public AsyncRelayCommand TranslateCommand { get; }
+    public AsyncRelayCommand TranslateMapCommand { get; }
+    public AsyncRelayCommand TranslateMapRangeCommand { get; }
+    public AsyncRelayCommand ApplyMapCommand { get; }
+    public AsyncRelayCommand TranslateToEndCommand { get; }
+    public RelayCommand EnqueueCurrentCommand { get; }
+    public RelayCommand EnqueueRangeCommand { get; }
+    public RelayCommand EnqueueToEndCommand { get; }
+    public RelayCommand EnqueueAllCommand { get; }
+    public RelayCommand EnqueueApplyCurrentCommand { get; }
+    public RelayCommand EnqueueApplyAllCommand { get; }
+    public AsyncRelayCommand StartQueueCommand { get; }
+    public RelayCommand ClearQueueCommand { get; }
+    public RelayCommand StopCommand { get; }
+    public AsyncRelayCommand ApplyCommand { get; }
+    public AsyncRelayCommand RestoreLatestCommand { get; }
+    public AsyncRelayCommand InstallOverlayCommand { get; }
+    public AsyncRelayCommand UninstallOverlayCommand { get; }
+    public AsyncRelayCommand ExportJsonCommand { get; }
+    public AsyncRelayCommand ExportCsvCommand { get; }
+    public AsyncRelayCommand ExportJsonLinesCommand { get; }
+    public AsyncRelayCommand ExportSplitCommand { get; }
+    public AsyncRelayCommand ImportCommand { get; }
+    public AsyncRelayCommand BackupSaveCommand { get; }
+    public RelayCommand RemoveGlossaryCommand { get; }
+    public RelayCommand SaveGlossaryCommand { get; }
+    public RelayCommand ClearCacheCommand { get; }
+    public AsyncRelayCommand TestProviderCommand { get; }
+    public AsyncRelayCommand FetchModelsCommand { get; }
+    public RelayCommand ApplyLanPresetCommand { get; }
+    public ObservableCollection<string> ModelOptions { get; } = new();
+    public AsyncRelayCommand CheckFontCommand { get; }
+    public AsyncRelayCommand PickFontCommand { get; }
+    public AsyncRelayCommand ApplyFontCommand { get; }
+    public AsyncRelayCommand RemoveFontCommand { get; }
+    public AsyncRelayCommand RefreshSavesCommand { get; }
+    public AsyncRelayCommand ApplySaveCommand { get; }
+    public AsyncRelayCommand RestoreSaveCommand { get; }
+    public RelayCommand FillSaveGoldCommand { get; }
+    public RelayCommand FillSaveLevelsCommand { get; }
+    public RelayCommand FillSaveItemsCommand { get; }
+    public AsyncRelayCommand RestoreSelectedSaveBackupCommand { get; }
+    public RelayCommand CleanupSaveBackupsCommand { get; }
+    public RelayCommand OpenSaveDirCommand { get; }
+    public AsyncRelayCommand PickSaveDirCommand { get; }
+    public AsyncRelayCommand ApplyCheatCommand { get; }
+    public AsyncRelayCommand RemoveCheatCommand { get; }
+
+    // ───────────── 基础状态 ─────────────
+
+    public int PageIndex
+    {
+        get => _pageIndex;
+        set { if (_pageIndex == value) return; _pageIndex = value; OnPropertyChanged(); }
+    }
+
+    public string StatusText
+    {
+        get => _statusText;
+        set { _statusText = value; OnPropertyChanged(); }
+    }
+
+    public bool Busy
+    {
+        get => _busy;
+        set
+        {
+            if (_busy == value) return;
+            _busy = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(NotBusy));
+            RefreshCommands();
+            OnPropertyChanged(nameof(ProgressIndeterminate));
+            if (value) StartBusyHeartbeat(); else StopBusyHeartbeat();
+        }
+    }
+
+    private readonly System.Diagnostics.Stopwatch _busyWatch = new();
+    private System.Windows.Threading.DispatcherTimer? _busyTimer;
+
+    /// <summary>忙的时候显示"已用时 X 秒"，慢请求也不会让人以为卡死。</summary>
+    public string BusyElapsedText
+    {
+        get => _busyElapsedText;
+        private set { _busyElapsedText = value; OnPropertyChanged(); }
+    }
+    private string _busyElapsedText = "";
+
+    private void StartBusyHeartbeat()
+    {
+        _busyWatch.Restart();
+        var app = System.Windows.Application.Current;
+        if (app is null) return;      // 自测 / 命令行没有 UI 计时器
+        _busyTimer ??= new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+        _busyTimer.Tick -= OnBusyTick;
+        _busyTimer.Tick += OnBusyTick;
+        _busyTimer.Start();
+    }
+
+    private void StopBusyHeartbeat()
+    {
+        _busyWatch.Stop();
+        _busyTimer?.Stop();
+        BusyElapsedText = "";
+    }
+
+    private void OnBusyTick(object? sender, EventArgs e)
+    {
+        var s = _busyWatch.Elapsed.TotalSeconds;
+        BusyElapsedText = s < 60 ? $"已用时 {s:0} 秒" : $"已用时 {(int)s / 60} 分 {s % 60:0} 秒";
+    }
+
+    public bool NotBusy => !_busy;
+
+    public string BusyText
+    {
+        get => _busyText;
+        set { _busyText = value; OnPropertyChanged(); }
+    }
+
+    public double ProgressPercent
+    {
+        get => _progressPercent;
+        set
+        {
+            _progressPercent = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(ProgressIndeterminate));
+        }
+    }
+
+    /// <summary>进度还是 0 的时候让进度条跑动画，别让人以为卡死。</summary>
+    public bool ProgressIndeterminate => _busy && _progressPercent < 0.5;
+
+    /// <summary>最新一行运行日志：翻译过程中在进度条下面滚动显示。</summary>
+    public string LastLogLine
+    {
+        get => _lastLogLine;
+        private set { _lastLogLine = value; OnPropertyChanged(); }
+    }
+    private string _lastLogLine = "";
+
+    public string LogText
+    {
+        get => _logText;
+        set { _logText = value; OnPropertyChanged(); }
+    }
+
+    public string SearchText
+    {
+        get => _searchText;
+        set { _searchText = value; OnPropertyChanged(); RebuildFilteredGames(); }
+    }
+
+    public int FilterIndex
+    {
+        get => _filterIndex;
+        set { _filterIndex = value; OnPropertyChanged(); ApplyFilter(); }
+    }
+
+    public bool RetryFailed
+    {
+        get => _retryFailed;
+        set { _retryFailed = value; OnPropertyChanged(); }
+    }
+
+    public string GameCountText => $"共 {Games.Count} 个游戏";
+
+    public string StatsText => Project is null
+        ? "尚未提取文本"
+        : $"总计 {Project.Total} · 已翻译 {Project.DoneCount} · 待翻译 {Project.PendingCount} · 失败 {Project.FailedCount}";
+
+    // ───────────── 游戏选择 ─────────────
+
+    public GameEntry? SelectedGame
+    {
+        get => _selectedGame;
+        set
+        {
+            if (ReferenceEquals(_selectedGame, value)) return;
+            _selectedGame = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HasGame));
+            OnPropertyChanged(nameof(GameTitle));
+            OnPropertyChanged(nameof(GameEngineText));
+            OnPropertyChanged(nameof(GamePath));
+            OnPropertyChanged(nameof(CoverImagePath));
+            Settings.LastGameId = value?.Id ?? "";
+            SettingsStore.Save(Settings);
+            LoadProjectForSelected();
+            RefreshCommands();
+            _ = RefreshFontInfoAsync();
+            _ = RefreshSavesAsync();
+            _ = RefreshMapsAsync();
+            RefreshCheatStatus();
+            ApplyGlossaryFilter();
+            OnPropertyChanged(nameof(CoverStatus));
+            OnPropertyChanged(nameof(CoverSourceText));
+        }
+    }
+
+    public bool HasGame => SelectedGame != null;
+    public string GameTitle => SelectedGame?.DisplayTitle ?? "未选择游戏";
+    public string GameEngineText => SelectedGame is null ? "" :
+        $"{SelectedGame.EngineName}" + (EngineCatalog.Get(SelectedGame.EngineId).CanPatch ? " · 支持回写" : " · 只读");
+    public string GamePath => SelectedGame?.RootDir ?? "";
+    public string CoverImagePath => SelectedGame?.CoverPath ?? "";
+
+    private void LoadProjectForSelected()
+    {
+        _project = null;
+        Segments.Clear();
+        Backups.Clear();
+        SaveBackups.Clear();
+        if (SelectedGame is null) { OnPropertyChanged(nameof(Project)); RefreshStats(); return; }
+
+        _project = ProjectStore.Load(SelectedGame.Id);
+        if (_project != null)
+        {
+            if (_project.Segments.Count == 0) _project = null;
+            else
+            {
+                Settings.SourceLang = _project.SourceLang;
+                Settings.TargetLang = _project.TargetLang;
+                OnPropertyChanged(nameof(SelectedSourceLang));
+                OnPropertyChanged(nameof(SelectedTargetLang));
+            }
+        }
+        OnPropertyChanged(nameof(Project));
+        ApplyFilter();
+        foreach (var b in Backup.List(SelectedGame.Id)) Backups.Add(b);
+        foreach (var s in Backup.ListSaveBackups(SelectedGame.Id)) SaveBackups.Add(s);
+
+        QueueHistory.Clear();
+        foreach (var h in QueueHistoryStore.Load().Take(50)) QueueHistory.Add(h);
+        RebuildHistoryFilter();
+
+        TranslationQueue.Clear();
+        foreach (var e in QueueStore.Load())
+            TranslationQueue.Add(new QueueItem
+            {
+                GameId = e.GameId, GameName = e.GameName, Label = e.Label, Mode = e.Mode, MapIds = e.MapIds, Enabled = e.Enabled
+            });
+
+        RefreshStats();
+    }
+
+    public TranslationProject? Project
+    {
+        get => _project;
+        internal set
+        {
+            _project = value;
+            OnPropertyChanged();
+            ApplyFilter();
+            RefreshLanguageHistogram();
+            RefreshStats();
+        }
+    }
+
+    // ───────────── 语言 / 引擎选择 ─────────────
+
+    public List<LangOption> SourceOptions => Languages.SourceOptions();
+    public List<LangOption> TargetOptions => Languages.TargetOptions();
+
+    public LangOption? SelectedSourceLang
+    {
+        get => SourceOptions.FirstOrDefault(x => x.Code == Settings.SourceLang) ?? SourceOptions.First();
+        set
+        {
+            if (value is null) return;
+            Settings.SourceLang = value.Code;
+            OnPropertyChanged();
+            SaveSettingsDebounced();
+        }
+    }
+
+    public LangOption? SelectedTargetLang
+    {
+        get => TargetOptions.FirstOrDefault(x => x.Code == Settings.TargetLang) ?? TargetOptions[0];
+        set
+        {
+            if (value is null) return;
+            Settings.TargetLang = value.Code;
+            OnPropertyChanged();
+            SaveSettingsDebounced();
+        }
+    }
+
+    public List<ProviderItem> ProviderOptions { get; } = TranslationProviders.Catalog
+        .Select(c => new ProviderItem(c.Id, c.Name, c.Description)).ToList();
+
+    public ProviderItem? SelectedProvider
+    {
+        get => ProviderOptions.FirstOrDefault(x => x.Id == Settings.ProviderId) ?? ProviderOptions[0];
+        set
+        {
+            if (value is null) return;
+            Settings.ProviderId = value.Id;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(ApiKey));
+            OnPropertyChanged(nameof(BaseUrl));
+            OnPropertyChanged(nameof(ModelName));
+            OnPropertyChanged(nameof(ProviderDisableThinking));
+            OnPropertyChanged(nameof(ProviderExtra));
+            OnPropertyChanged(nameof(MaxTokens));
+            SaveSettingsDebounced();
+        }
+    }
+
+    public sealed record ProviderItem(string Id, string Name, string Description)
+    {
+        public override string ToString() => Name;
+    }
+
+    public string ApiKey
+    {
+        get => Settings.GetProvider(Settings.ProviderId).ApiKey;
+        set { Settings.GetProvider(Settings.ProviderId).ApiKey = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    public string BaseUrl
+    {
+        get => Settings.GetProvider(Settings.ProviderId).BaseUrl;
+        set { Settings.GetProvider(Settings.ProviderId).BaseUrl = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    public string ModelName
+    {
+        get => Settings.GetProvider(Settings.ProviderId).Model;
+        set { Settings.GetProvider(Settings.ProviderId).Model = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    public bool ProviderDisableThinking
+    {
+        get => Settings.GetProvider(Settings.ProviderId).DisableThinking;
+        set
+        {
+            Settings.GetProvider(Settings.ProviderId).DisableThinking = value;
+            OnPropertyChanged();
+            SaveSettingsDebounced();
+        }
+    }
+
+    public string ProviderExtra
+    {
+        get => Settings.GetProvider(Settings.ProviderId).Extra;
+        set
+        {
+            Settings.GetProvider(Settings.ProviderId).Extra = value;
+            OnPropertyChanged();
+            SaveSettingsDebounced();
+        }
+    }
+
+    public int TimeoutSeconds
+    {
+        get => Settings.TimeoutSeconds;
+        set
+        {
+            Settings.TimeoutSeconds = Math.Clamp(value, 5, 600);
+            OnPropertyChanged();
+            SaveSettingsDebounced();
+        }
+    }
+
+    /// <summary>每次请求最多送多少条（0 = 自动）。调小 = 单请求更快回来，请求数变多。</summary>
+    public int BatchSize
+    {
+        get => Settings.BatchOverride;
+        set
+        {
+            Settings.BatchOverride = Math.Clamp(value, 0, 200);
+            OnPropertyChanged();
+            SaveSettingsDebounced();
+        }
+    }
+
+    public RelayCommand RestoreLegacyPerfCommand { get; private set; } = null!;
+    public RelayCommand CloudPerfPresetCommand { get; private set; } = null!;
+    public RelayCommand LocalGpuPresetCommand { get; private set; } = null!;
+
+    /// <summary>一键回到 v1.43 的翻译参数，用来对比"是不是新默认值更慢"。</summary>
+    private void RestoreLegacyPerf()
+    {
+        Settings.Concurrency = 3;
+        Settings.BatchOverride = 12;
+        var p2 = Settings.GetProvider(Settings.ProviderId);
+        p2.MaxCharsPerRequest = 2500;
+        p2.MaxTokens = 512;
+        NotifyPerfChanged();
+        Ui.Info("已恢复旧版参数：并发 3、每批 12 条、2500 字符、512 tokens。\n" +
+                "如果这样仍然比旧版慢，请把日志里的「请求统计」那行发我。");
+    }
+
+    /// <summary>云端（DeepSeek 等）推荐参数：并发高、批次大。</summary>
+    private void ApplyCloudPreset()
+    {
+        Settings.Concurrency = 10;
+        Settings.BatchOverride = 16;
+        var p2 = Settings.GetProvider(Settings.ProviderId);
+        p2.MaxCharsPerRequest = 12000;
+        p2.MaxTokens = 2048;
+        NotifyPerfChanged();
+        Ui.Info("已套用云端推荐：并发 10、每批 16 条、12000 字符、2048 tokens。\n本地小模型请不要用这套。");
+    }
+
+    /// <summary>本地显卡（Tesla P4 / 小显存）实测最快的一组：并发 4、每批 16 条。</summary>
+    private void ApplyLocalGpuPreset()
+    {
+        Settings.Concurrency = 4;
+        Settings.BatchOverride = 16;
+        var p2 = Settings.GetProvider(Settings.ProviderId);
+        p2.MaxCharsPerRequest = 12000;
+        p2.MaxTokens = 1024;
+        NotifyPerfChanged();
+        Ui.Info("已套用本地显卡推荐：并发 4、每批 16 条、12000 字符、1024 tokens。\n\n" +
+                "实测（Tesla P4 + 4B 模型，30 条）：每批 1 条 340 秒 → 每批 16 条 + 并发 4 只要 16 秒。\n" +
+                "如果你用的是思考型模型（名字带 thinking / reasoner），输出容易被思考吃光，\n" +
+                "GTBox 会自动把 max_tokens 翻倍重试；也可以在设置里勾「关闭思考」。");
+    }
+
+    private void NotifyPerfChanged()
+    {
+        OnPropertyChanged(nameof(Concurrency));
+        OnPropertyChanged(nameof(BatchSize));
+        OnPropertyChanged(nameof(MaxCharsPerRequest));
+        OnPropertyChanged(nameof(MaxTokens));
+        SaveSettingsDebounced();
+    }
+
+    /// <summary>每次请求最多送多少字符（对速度影响最大：太小=请求数暴涨）。</summary>
+    public int MaxCharsPerRequest
+    {
+        get => Settings.GetProvider(Settings.ProviderId).MaxCharsPerRequest;
+        set
+        {
+            Settings.GetProvider(Settings.ProviderId).MaxCharsPerRequest = Math.Clamp(value, 200, 48000);
+            OnPropertyChanged();
+            SaveSettingsDebounced();
+        }
+    }
+
+    public int MaxTokens
+    {
+        get => Settings.GetProvider(Settings.ProviderId).MaxTokens;
+        set
+        {
+            Settings.GetProvider(Settings.ProviderId).MaxTokens = Math.Clamp(value, 0, 65536);
+            OnPropertyChanged();
+            SaveSettingsDebounced();
+        }
+    }
+
+    public int Concurrency
+    {
+        get => Settings.Concurrency;
+        set { Settings.Concurrency = Math.Clamp(value, 1, 16); OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    public bool ProtectControlCodes
+    {
+        get => Settings.ProtectControlCodes;
+        set
+        {
+            if (Settings.ProtectControlCodes == value) return;
+            Settings.ProtectControlCodes = value;
+            OnPropertyChanged();
+            SaveSettingsDebounced();
+        }
+    }
+
+    public bool UseGlossary
+    {
+        get => Settings.UseGlossary;
+        set { Settings.UseGlossary = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    public string[] ContextScopeOptions { get; } = { "关闭", "同一事件", "整张地图", "整包（每份文件一次）" };
+
+    public int ContextScopeIndex
+    {
+        get => Settings.ContextScope switch { "off" => 0, "map" => 2, "file" => 3, _ => 1 };
+        set
+        {
+            Settings.ContextScope = value switch { 0 => "off", 2 => "map", 3 => "file", _ => "event" };
+            OnPropertyChanged();
+            SaveSettingsDebounced();
+        }
+    }
+
+    public bool GlossaryImportAddOnly
+    {
+        get => Settings.GlossaryImportAddOnly;
+        set { Settings.GlossaryImportAddOnly = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    public string[] GlossaryImportScopeOptions { get; } = { "全部", "只全局", "只本游戏" };
+
+    public int GlossaryImportScopeIndex
+    {
+        get => Settings.GlossaryImportScope switch { "global" => 1, "game" => 2, _ => 0 };
+        set
+        {
+            Settings.GlossaryImportScope = value switch { 1 => "global", 2 => "game", _ => "all" };
+            OnPropertyChanged();
+            SaveSettingsDebounced();
+        }
+    }
+
+    public bool AutoScanGlossary
+    {
+        get => Settings.AutoScanGlossary;
+        set { Settings.AutoScanGlossary = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    public bool AutoApplyAfterQueue
+    {
+        get => Settings.AutoApplyAfterQueue;
+        set { Settings.AutoApplyAfterQueue = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    public bool CacheEnabled
+    {
+        get => Settings.CacheEnabled;
+        set { Settings.CacheEnabled = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    public bool AutoBackup
+    {
+        get => Settings.AutoBackupBeforePatch;
+        set { Settings.AutoBackupBeforePatch = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    public bool InstallRuntimePlugin
+    {
+        get => Settings.InstallRuntimePlugin;
+        set { Settings.InstallRuntimePlugin = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    public string CacheStats => $"缓存 {Cache.Count} 条译文";
+
+    public void SaveSettings()
+    {
+        SettingsStore.Save(Settings);
+        Glossary.Save();
+        Cache.Save(true);
+    }
+
+    private void SaveSettingsDebounced() => SettingsStore.Save(Settings);
+
+    // ───────────── 游戏库操作 ─────────────
+
+    private async Task AddGameAsync()
+    {
+        var file = Ui.PickFile("游戏主程序|*.exe|所有文件|*.*", "选择游戏主程序（如 Game.exe）");
+        if (string.IsNullOrWhiteSpace(file)) return;
+        await AddGameByPathAsync(file);
+    }
+
+    public async Task AddGameByPathAsync(string path)
+    {
+        if (Directory.Exists(path))
+        {
+            var exes = EngineDetector.FindCandidateExes(path);
+            if (exes.Count == 0) { Ui.Info("这个目录里没有找到 .exe 主程序，已改为扫描子目录。"); await AddFolderByPathAsync(path); return; }
+            path = exes[0];
+        }
+        if (!File.Exists(path)) return;
+
+        await Task.Run(() =>
+        {
+            var det = EngineDetector.Detect(path);
+            var entry = new GameEntry
+            {
+                Id = LibraryStore.ComputeId(path),
+                ExePath = det.ExePath,
+                RootDir = det.RootDir,
+                EngineId = det.EngineId,
+                EngineName = det.EngineName,
+                Title = det.Title,
+                AddedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
+            };
+            var added = Library.AddOrUpdate(entry);
+            App.Current.Dispatcher.Invoke(() =>
+            {
+                if (!Games.Any(g => g.Id == added.Id)) Games.Add(added);
+                RebuildFilteredGames();
+                SelectedGame = added;
+                PageIndex = 0;
+                OnPropertyChanged(nameof(GameCountText));
+                StatusText = $"已添加《{added.Title}》· 识别为 {added.EngineName}（{det.Reason}）";
+            });
+        });
+    }
+
+    private async Task AddFolderAsync()
+    {
+        var dir = Ui.PickFolder("选择游戏根目录（包含 Game.exe 的目录）");
+        if (string.IsNullOrWhiteSpace(dir)) return;
+        await AddFolderByPathAsync(dir);
+    }
+
+    public async Task AddFolderByPathAsync(string dir)
+    {
+        if (!Directory.Exists(dir)) return;
+        Busy = true; BusyText = "正在扫描目录…";
+        try
+        {
+            var found = await Task.Run(() => EngineDetector.ScanFolder(dir));
+            if (found.Count == 0) { Ui.Info("没有在这个目录里识别到支持的游戏。可以试试直接拖入 Game.exe。"); return; }
+            var count = 0;
+            foreach (var det in found)
+            {
+                var entry = new GameEntry
+                {
+                    Id = LibraryStore.ComputeId(det.ExePath),
+                    ExePath = det.ExePath,
+                    RootDir = det.RootDir,
+                    EngineId = det.EngineId,
+                    EngineName = det.EngineName,
+                    Title = det.Title,
+                    AddedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
+                };
+                var added = Library.AddOrUpdate(entry);
+                if (!Games.Any(g => g.Id == added.Id)) Games.Add(added);
+                count++;
+            }
+            RebuildFilteredGames();
+            OnPropertyChanged(nameof(GameCountText));
+            StatusText = $"扫描完成，新增/更新 {count} 个游戏";
+        }
+        finally { Busy = false; BusyText = ""; }
+    }
+
+    public void Refresh()
+    {
+        Library.Load();
+        Games.Clear();
+        foreach (var g in Library.Games.OrderByDescending(x => x.LastLaunchAt).ThenBy(x => x.Title)) Games.Add(g);
+        RebuildFilteredGames();
+        OnPropertyChanged(nameof(GameCountText));
+        StatusText = $"已刷新，共 {Games.Count} 个游戏";
+    }
+
+    private async Task RemoveGameAsync()
+    {
+        if (SelectedGame is null) return;
+        if (!Ui.Confirm($"从库中移除《{SelectedGame.Title}》？\n（只移除记录，不删除游戏文件，翻译记录会保留）")) return;
+        Library.Remove(SelectedGame.Id);
+        Games.Remove(SelectedGame);
+        SelectedGame = null;
+        RebuildFilteredGames();
+        OnPropertyChanged(nameof(GameCountText));
+        await Task.CompletedTask;
+    }
+
+    private void LaunchGame()
+    {
+        if (SelectedGame is null) return;
+        try
+        {
+            if (!File.Exists(SelectedGame.ExePath)) { Ui.Error("找不到游戏主程序：" + SelectedGame.ExePath); return; }
+            Process.Start(new ProcessStartInfo(SelectedGame.ExePath)
+            {
+                WorkingDirectory = SelectedGame.RootDir,
+                UseShellExecute = true
+            });
+            SelectedGame.LastLaunchAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+            Library.Save();
+            OnPropertyChanged(nameof(SelectedGame));
+            StatusText = "已启动《" + SelectedGame.Title + "》";
+        }
+        catch (Exception ex)
+        {
+            Ui.Error("启动失败：" + ex.Message);
+        }
+    }
+
+    private void RebuildFilteredGames()
+    {
+        FilteredGames.Clear();
+        var q = Games.AsEnumerable();
+        if (!string.IsNullOrWhiteSpace(SearchText))
+            q = q.Where(g => g.DisplayTitle.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
+                             g.Title.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
+                             g.EngineName.Contains(SearchText, StringComparison.OrdinalIgnoreCase));
+        foreach (var g in q) FilteredGames.Add(g);
+    }
+
+    // ───────────── 提取 ─────────────
+
+    private async Task ExtractAsync()
+    {
+        if (SelectedGame is null) return;
+        var adapter = EngineRegistry.Get(SelectedGame.EngineId);
+        if (!adapter.CanExtract)
+        {
+            Ui.Info($"{SelectedGame.EngineName} 暂不支持自动提取。\n当前支持：RPG Maker MV/MZ、Ren'Py、Tyrano、Kirikiri（散装脚本）、WOLF/RGSS（只读）、通用文本。");
+            return;
+        }
+
+        if (Project != null && Project.Segments.Count > 0)
+        {
+            if (!Ui.Confirm($"已有 {Project.Segments.Count} 条文本记录（其中 {Project.DoneCount} 条已翻译）。\n重新提取会保留已翻译内容（按原文匹配），继续吗？"))
+                return;
+        }
+
+        Busy = true; BusyText = "正在提取游戏文本…"; ProgressPercent = 0;
+        _cts = new CancellationTokenSource();
+        try
+        {
+            var progress = new Progress<string>(msg => BusyText = msg);
+            var result = await Task.Run(() => adapter.Extract(SelectedGame, Settings.Extraction, progress, _cts.Token));
+
+            var project = Project ?? new TranslationProject
+            {
+                GameId = SelectedGame.Id,
+                GameTitle = SelectedGame.DisplayTitle,
+                EngineId = SelectedGame.EngineId,
+                CreatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
+            };
+
+            // 保留已有译文：按原文匹配
+            var previous = project.Segments.GroupBy(s => s.Original).ToDictionary(g => g.Key, g => g.First().Translated);
+            project.Segments = result.Segments;
+            if (previous.Count > 0)
+            {
+                foreach (var seg in project.Segments)
+                    if (previous.TryGetValue(seg.Original, out var t) && !string.IsNullOrWhiteSpace(t))
+                        seg.Translated = t;
+            }
+            project.SourceLang = Settings.SourceLang;
+            project.TargetLang = Settings.TargetLang;
+            project.ProviderId = Settings.ProviderId;
+            ProjectStore.Save(project);
+            Project = project;
+
+            ApplyFilter();
+            PageIndex = 1;
+            ProgressPercent = 100;
+            StatusText = result.Summary + (result.Warnings.Count > 0 ? $"（{result.Warnings.Count} 个提示）" : "");
+            if (Settings.AutoScanGlossary) await ScanGlossaryAsync(preScan: true);
+            if (result.Warnings.Count > 0)
+                Ui.Info(result.Summary + "\n\n提示：\n" + string.Join("\n", result.Warnings.Take(12)));
+        }
+        catch (OperationCanceledException) { StatusText = "已取消提取"; }
+        catch (Exception ex)
+        {
+            Log.Error(ex.ToString());
+            Ui.Error("提取失败：" + ex.Message);
+        }
+        finally
+        {
+            Busy = false; BusyText = ""; RefreshStats(); _cts?.Dispose(); _cts = null;
+        }
+    }
+
+    // ───────────── 翻译 ─────────────
+
+    private bool PrepareTranslation()
+    {
+        if (Project is null) { Ui.Info("请先点击“提取文本”。"); return false; }
+        if (!PrepareProvider()) return false;
+        if (Settings.SourceLang == Settings.TargetLang)
+        {
+            Ui.Info("源语言和目标语言相同，无法翻译。");
+            return false;
+        }
+        return true;
+    }
+
+    /// <summary>只检查"引擎/Key"，不要求有翻译项目（术语翻译、测试连接都用得上）。</summary>
+    private bool PrepareProvider()
+    {
+        var provider = TranslationProviders.Create(Settings.ProviderId);
+        if (provider.RequiresApiKey && string.IsNullOrWhiteSpace(Settings.GetProvider(Settings.ProviderId).ApiKey))
+        {
+            Ui.Info($"“{provider.Name}”需要 API Key。\n请到「设置」页填写后再回来翻译。");
+            PageIndex = 4;
+            return false;
+        }
+        return true;
+    }
+
+    private bool IsPending(Segment s, bool retryFailed)
+        => !s.Excluded && (!s.HasTranslation || (retryFailed && s.Failed)) && PassLanguageForTranslate(s);
+
+    private async Task TranslateAsync()
+    {
+        if (!PrepareTranslation()) return;
+        await RunTranslationAsync(seg => IsPending(seg, RetryFailed), "全部未翻译");
+    }
+
+    private async Task TranslateMapAsync()
+    {
+        if (!PrepareTranslation() || Project is null) return;
+        if (SelectedMap is null) { Ui.Info("没有可选择的地图（缺 MapInfos.json）。"); return; }
+        var map = SelectedMap;
+        var file = map.FileName;
+        var count = Project.Segments.Count(s => IsPending(s, RetryFailed) &&
+                                                s.File.EndsWith(file, StringComparison.OrdinalIgnoreCase));
+        if (count == 0)
+        {
+            Ui.Info($"「{map.Display}」里没有待翻译的条目。\n（先点「提取文本」；或这张地图已经翻完了）");
+            return;
+        }
+        await RunTranslationAsync(
+            seg => IsPending(seg, RetryFailed) && seg.File.EndsWith(file, StringComparison.OrdinalIgnoreCase),
+            $"地图 {map.Id}：{map.Name}");
+    }
+
+    private async Task TranslateMapRangeAsync()
+    {
+        if (!PrepareTranslation() || Project is null) return;
+        if (SelectedMap is null) { Ui.Info("没有可选择的地图（缺 MapInfos.json）。"); return; }
+        var count = MapBatchOptions[MapBatchCountIndex];
+        var ids = MapCatalog.Range(Maps, SelectedMap.Id, count);
+        if (ids.Count == 0) { Ui.Info("选中地图之后没有可翻的地图。"); return; }
+        var files = ids.Select(MapCatalog.FileNameOf).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var pending = Project.Segments.Count(s => IsPending(s, RetryFailed) &&
+            files.Any(f => s.File.EndsWith(f, StringComparison.OrdinalIgnoreCase)));
+        if (pending == 0) { Ui.Info($"这 {ids.Count} 张地图都已翻完。"); return; }
+        await RunTranslationAsync(
+            seg => IsPending(seg, RetryFailed) && files.Any(f => seg.File.EndsWith(f, StringComparison.OrdinalIgnoreCase)),
+            $"地图 {ids[0]}–{ids[^1]}（{ids.Count} 张，共 {pending} 条待翻）");
+    }
+
+    /// <summary>拖拽/上下移：把第 from 项移到第 to 项。</summary>
+    public void MoveQueueItem(int from, int to)
+    {
+        if (from < 0 || from >= TranslationQueue.Count) return;
+        var list = TranslationQueue.ToList();
+        QueueOrder.Move(list, from, to);
+        TranslationQueue.Clear();
+        foreach (var item in list) TranslationQueue.Add(item);
+        SaveQueue();
+    }
+    private void SaveQueue()
+    {
+        if (SelectedGame is null) return;
+        QueueStore.Save(TranslationQueue.Select(q => new QueueEntry
+        {
+            GameId = q.GameId, GameName = q.GameName, Label = q.Label, Mode = q.Mode, MapIds = q.MapIds, Enabled = q.Enabled
+        }));
+    }
+
+    private void ClearQueue()
+    {
+        TranslationQueue.Clear();
+        QueueStore.Clear();
+        StatusText = "队列已清空";
+        RefreshCommands();
+    }
+    private void EnqueueMaps(IEnumerable<int> ids, string label, string mode = "translate")
+    {
+        var list = ids.Distinct().OrderBy(i => i).ToList();
+        if (list.Count == 0) { Ui.Info("没有可加入的地图。"); return; }
+        var gameId = SelectedGame?.Id ?? "";
+        if (TranslationQueue.Any(q => q.GameId == gameId && q.Mode == mode && q.MapIds.SequenceEqual(list)))
+        {
+            StatusText = "队列里已有相同的任务";
+            return;
+        }
+        TranslationQueue.Add(new QueueItem
+        {
+            GameId = gameId, GameName = SelectedGame?.Title ?? "", Label = label, Mode = mode,
+            MapIds = list, Status = "待处理"
+        });
+        SaveQueue();
+        StatusText = $"已加入队列：{label}（{list.Count} 张）";
+        RefreshCommands();
+    }
+
+    private void EnqueueRange()
+    {
+        if (SelectedMap is null) return;
+        var n = MapBatchOptions[MapBatchCountIndex];
+        EnqueueMaps(MapCatalog.Range(Maps, SelectedMap.Id, n), $"地图 {SelectedMap.Id} 起 {n} 张");
+    }
+
+    private void EnqueueToEnd()
+    {
+        if (SelectedMap is null) return;
+        EnqueueMaps(MapCatalog.From(Maps, SelectedMap.Id), $"地图 {SelectedMap.Id} 到末尾");
+    }
+
+    private async Task TranslateToEndAsync()
+    {
+        if (!PrepareTranslation() || Project is null || SelectedMap is null) return;
+        var ids = MapCatalog.From(Maps, SelectedMap.Id);
+        if (ids.Count == 0) { Ui.Info("选中地图之后没有地图。"); return; }
+        var files = ids.Select(MapCatalog.FileNameOf).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        await RunTranslationAsync(
+            seg => IsPending(seg, RetryFailed) && files.Any(f => seg.File.EndsWith(f, StringComparison.OrdinalIgnoreCase)),
+            $"地图 {ids[0]} 到末尾（{ids.Count} 张）");
+    }
+
+    private void RecordHistory(string gameId, string gameName, string label, string mode, string source,
+        string result, int done, int total, long elapsedMs, IEnumerable<int>? mapIds = null)
+    {
+        var entry = new QueueHistoryEntry
+        {
+            Time = DateTime.Now.ToString("MM-dd HH:mm:ss"),
+            GameId = gameId, GameName = gameName, Label = label, Mode = mode, Source = source,
+            Result = result, Done = done, Total = total, ElapsedMs = elapsedMs,
+            MapIds = mapIds?.ToList() ?? new List<int>()
+        };
+        QueueHistory.Insert(0, entry);
+        while (QueueHistory.Count > 50) QueueHistory.RemoveAt(QueueHistory.Count - 1);
+        QueueHistoryStore.Append(entry);
+        RebuildHistoryFilter();
+    }
+
+    private void RecordQueueHistory(QueueItem item, string result, System.Diagnostics.Stopwatch sw)
+        => RecordHistory(item.GameId, item.GameLabel, item.Label, item.Mode, "queue",
+            result, item.Done, item.Total, sw.ElapsedMilliseconds, item.MapIds);
+
+    private void RebuildHistoryFilter()
+    {
+        var selected = HistoryGameOptions.Count > HistoryFilterIndex && HistoryFilterIndex >= 0
+            ? HistoryGameOptions[HistoryFilterIndex] : "全部游戏";
+        HistoryGameOptions.Clear();
+        HistoryGameOptions.Add("全部游戏");
+        foreach (var g in QueueHistory.Select(h => h.GameName).Where(n => !string.IsNullOrWhiteSpace(n)).Distinct())
+            HistoryGameOptions.Add(g);
+        HistoryFilterIndex = Math.Max(0, HistoryGameOptions.IndexOf(selected));
+        ApplyHistoryFilter();
+    }
+
+    private void ApplyHistoryFilter()
+    {
+        var game = HistoryGameOptions.Count > HistoryFilterIndex && HistoryFilterIndex > 0
+            ? HistoryGameOptions[HistoryFilterIndex] : null;
+        FilteredQueueHistory.Clear();
+        foreach (var h in QueueHistory.Where(h => game is null || h.GameName == game))
+            FilteredQueueHistory.Add(h);
+    }
+
+    public void RerunHistory(QueueHistoryEntry? entry)
+    {
+        if (entry is null) return;
+        var game = Games.FirstOrDefault(g => g.Id == entry.GameId) ??
+                   Games.FirstOrDefault(g => g.Title == entry.GameName);
+        if (game is null) { Ui.Info("历史里的游戏不在游戏库中，无法重跑。"); return; }
+        var item = new QueueItem
+        {
+            GameId = game.Id, GameName = game.Title, Label = entry.Label + "（重跑）",
+            Mode = entry.Mode, MapIds = entry.MapIds.ToList(), Enabled = true, Status = "待处理"
+        };
+        TranslationQueue.Add(item);
+        SaveQueue(); RefreshCommands();
+        if (game.Id == SelectedGame?.Id && Project is not null && Ui.Confirm($"已加入队列：{item.Display}\n现在开始执行吗？"))
+            _ = StartQueueAsync();
+        else
+            StatusText = "已加入队列：" + item.Display;
+    }
+    private async Task StartQueueAsync()
+    {
+        var pending = TranslationQueue.Where(q => q.Enabled && q.Status is "待处理" or "失败" or "已取消").ToList();
+        if (pending.Count == 0) { Ui.Info("队列里没有待处理任务。"); return; }
+        var needsTranslate = pending.Any(q => q.Mode != "apply");
+        if (needsTranslate && !PrepareTranslation()) return;
+        if (!Ui.Confirm($"开始执行队列：{pending.Count} 个任务（{pending.Count(q => q.Mode != "apply")} 个翻译 / " +
+                        $"{pending.Count(q => q.Mode == "apply")} 个回写）。\n可随时点「停止」中断。")) return;
+
+        Busy = true; BusyText = "队列执行中…"; ProgressPercent = 0;
+        _cts = new CancellationTokenSource();
+        var service = new TranslationService();
+        int index = 0;
+        try
+        {
+            foreach (var item in pending)
+            {
+                _cts.Token.ThrowIfCancellationRequested();
+                index++;
+                var sw = System.Diagnostics.Stopwatch.StartNew();
+                void Record(string result) => RecordQueueHistory(item, result, sw);
+                var game = Games.FirstOrDefault(g => g.Id == item.GameId) ??
+                           (SelectedGame?.Id == item.GameId ? SelectedGame : null);
+                if (game is null) { item.Status = "游戏不在库中"; Record(item.Status); continue; }
+
+                var project = Project is not null && Project.GameId == item.GameId ? Project : ProjectStore.Load(item.GameId);
+                if (project is null) { item.Status = "还没有提取文本"; Record(item.Status); continue; }
+
+                var files = item.MapIds.Select(MapCatalog.FileNameOf).ToHashSet(StringComparer.OrdinalIgnoreCase);
+                bool InFiles(Segment s) => files.Any(f => s.File.EndsWith(f, StringComparison.OrdinalIgnoreCase));
+
+                if (item.Mode == "apply")
+                {
+                    var ready = project.Segments
+                        .Where(s => !s.Excluded && s.HasTranslation && s.Original != s.Translated && InFiles(s)).ToList();
+                    item.Total = ready.Count;
+                    if (ready.Count == 0) { item.Status = "没有可回写内容"; Record(item.Status); continue; }
+                    var adapter = EngineRegistry.Get(game.EngineId);
+                    if (!adapter.CanPatch) { item.Status = game.EngineName + " 不支持回写"; Record(item.Status); continue; }
+                    item.Status = $"回写 0/{ready.Count}";
+                    BusyText = $"[{index}/{pending.Count}] {item.Label} 回写 {ready.Count} 处";
+                    var target = new TranslationProject
+                    {
+                        GameId = project.GameId, GameTitle = project.GameTitle, EngineId = project.EngineId,
+                        SourceLang = project.SourceLang, TargetLang = project.TargetLang, ProviderId = project.ProviderId,
+                        Segments = ready
+                    };
+                    var patchOptions = new PatchOptions { CreateBackup = true, ClearReadOnly = true };
+                    var result = await Task.Run(() => adapter.Apply(game, target, patchOptions, null, _cts.Token), _cts.Token);
+                    item.Done = ready.Count;
+                    item.Status = result.Summary;
+                    Record(result.Summary);
+                    if (game.Id == SelectedGame?.Id)
+                    {
+                        Backups.Clear();
+                        foreach (var b in Backup.List(game.Id)) Backups.Add(b);
+                    }
+                    continue;
+                }
+
+                var selector = new Func<Segment, bool>(s => IsPending(s, RetryFailed) && InFiles(s));
+                var total = project.Segments.Count(selector);
+                item.Total = total; item.Done = 0;
+                if (total == 0) { item.Status = "已翻完（0 条）"; Record(item.Status); continue; }
+                item.Status = $"翻译中 0/{total}";
+                BusyText = $"[{index}/{pending.Count}] {item.GameName} {item.Label} 0/{total}";
+                var progress = new Progress<TranslationProgress>(p =>
+                {
+                    item.Done = p.Done;
+                    item.Status = $"翻译中 {p.Done}/{p.Total}" + (p.Failed > 0 ? $"（失败 {p.Failed}）" : "");
+                    ProgressPercent = p.Percent;
+                    BusyText = $"[{index}/{pending.Count}] {item.GameName} {item.Label} {p.Done}/{p.Total}";
+                });
+                await service.RunAsync(project, Settings, Glossary, Cache, selector, progress, _cts.Token);
+                item.Status = $"完成（{project.Segments.Count(s => InFiles(s) && s.HasTranslation)} 条已译）";
+                ProjectStore.Save(project);
+
+                if (item.GameId == Project?.GameId)
+                {
+                    RefreshStats();
+                    ApplyFilter();
+                }
+
+                if (Settings.AutoApplyAfterQueue)
+                {
+                    var adapter = EngineRegistry.Get(game.EngineId);
+                    var ready = project.Segments
+                        .Where(s => !s.Excluded && s.HasTranslation && s.Original != s.Translated && InFiles(s)).ToList();
+                    if (adapter.CanPatch && ready.Count > 0)
+                    {
+                        item.Status = "自动回写中…";
+                        BusyText = $"[{index}/{pending.Count}] {item.Label} 自动回写 {ready.Count} 处";
+                        var target = new TranslationProject
+                        {
+                            GameId = project.GameId, GameTitle = project.GameTitle, EngineId = project.EngineId,
+                            SourceLang = project.SourceLang, TargetLang = project.TargetLang, ProviderId = project.ProviderId,
+                            Segments = ready
+                        };
+                        var patchOptions = new PatchOptions { CreateBackup = true, ClearReadOnly = true };
+                        var result = await Task.Run(() => adapter.Apply(game, target, patchOptions, null, _cts.Token), _cts.Token);
+                        item.Status = "完成 + " + result.Summary;
+                    }
+                }
+                Record(item.Status);
+            }
+            StatusText = "队列执行完成";
+        }
+        catch (OperationCanceledException)
+        {
+            foreach (var q in pending.Where(q => q.Status.StartsWith("翻译中") || q.Status.StartsWith("回写") || q.Status == "待处理"))
+                q.Status = "已取消";
+            StatusText = "队列已停止（已完成的部分已保存）";
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex.ToString());
+            Ui.Error("队列执行失败：" + ex.Message);
+        }
+        finally
+        {
+            SaveQueue();
+            Busy = false; BusyText = ""; _cts?.Dispose(); _cts = null; ProgressPercent = 0;
+            RefreshCommands();
+        }
+    }
+
+    private async Task RunTranslationAsync(Func<Segment, bool> selector, string label)
+    {
+        var project = Project!;
+        var provider = TranslationProviders.Create(Settings.ProviderId);
+        var targets = project.Segments.Count(selector);
+        if (targets == 0) { Ui.Info("没有待翻译的条目。"); return; }
+        var chars = project.Segments.Where(selector).Sum(s => s.Original.Length);
+        if (!Ui.Confirm($"{label}：将用「{provider.Name}」翻译 {targets} 条文本（约 {chars:N0} 字符）。\n继续吗？")) return;
+
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        var failedBefore = project.FailedCount;
+        Busy = true; BusyText = "翻译中…"; ProgressPercent = 0;
+        _cts = new CancellationTokenSource();
+        project.SourceLang = Settings.SourceLang;
+        project.TargetLang = Settings.TargetLang;
+        project.ProviderId = Settings.ProviderId;
+        try
+        {
+            var service = new TranslationService();
+            var progress = new Progress<TranslationProgress>(p =>
+            {
+                ProgressPercent = p.Percent;
+                BusyText = $"{p.Message} — {p.Done}/{p.Total}" + (p.Failed > 0 ? $"（失败 {p.Failed}）" : "");
+                StatsTextRefresh();
+            });
+
+            await service.RunAsync(project, Settings, Glossary, Cache, selector, progress, _cts.Token);
+
+            ProjectStore.Save(project);
+            RefreshStats();
+            // 每个请求的耗时：慢的排前面，方便看出是哪个文件把模型卡住了
+            var timings = service.ChunkTimings;
+            var slowest = timings.OrderByDescending(x => x.Ms).FirstOrDefault();
+            var timingText = timings.Count == 0
+                ? ""
+                : $"（{timings.Count} 个请求，最慢 {slowest!.SecondsText} · {slowest.Scope}）";
+            LastTimingSummary = timings.Count == 0
+                ? ""
+                : string.Join("\n", timings.OrderByDescending(x => x.Ms).Take(6).Select(x => x.Display));
+            var elapsed = sw.Elapsed.TotalSeconds;
+            var rate = elapsed > 0.5 ? $"，{project.DoneCount / elapsed:0.0} 条/秒" : "";
+            StatusText = $"翻译完成：{project.DoneCount}/{project.Total}" + timingText + rate;
+            if (project.FailedCount > 0)
+                Ui.Info($"有 {project.FailedCount} 条翻译失败，可在列表中筛选“失败”查看原因。");
+        }
+        catch (OperationCanceledException) { StatusText = "已停止翻译（已完成的部分已保存）"; }
+        catch (Exception ex)
+        {
+            Log.Error(ex.ToString());
+            Ui.Error("翻译失败：" + ex.Message);
+        }
+        finally
+        {
+            Busy = false; BusyText = ""; _cts?.Dispose(); _cts = null;
+            ProgressPercent = 0;
+            ApplyFilter();
+            // 翻译过程会累计术语命中次数，刷新一下表格（顺手把命中次数落盘）
+            if (Settings.UseGlossary)
+            {
+                try
+                {
+                    Glossary.Save();
+                    ReloadGlossary();
+                }
+                catch { }
+            }
+        }
+    }
+
+    private void Stop()
+    {
+        _cts?.Cancel();
+        StatusText = "正在停止…";
+    }
+
+    // ───────────── 回写 / 还原 / 覆盖 ─────────────
+
+    private async Task ApplyAsync() => await ApplyCoreAsync(null, "全部已翻译条目", askConfirm: true);
+
+    private async Task ApplyMapAsync()
+    {
+        if (SelectedMap is null) { Ui.Info("没有可选择的地图（缺 MapInfos.json）。"); return; }
+        await ApplyCoreAsync(s => s.File.EndsWith(SelectedMap.FileName, StringComparison.OrdinalIgnoreCase),
+            $"{SelectedMap.Display}（只写这一张地图）", askConfirm: true);
+    }
+
+    private async Task ApplyCoreAsync(Func<Segment, bool>? filter, string scopeText, bool askConfirm)
+    {
+        if (Project is null || SelectedGame is null) return;
+        var readySegments = Project.Segments
+            .Where(s => !s.Excluded && s.HasTranslation && s.Original != s.Translated &&
+                        (filter is null || filter(s))).ToList();
+        if (readySegments.Count == 0)
+        {
+            if (askConfirm) Ui.Info($"「{scopeText}」里还没有可回写的译文。");
+            return;
+        }
+        var adapter = EngineRegistry.Get(SelectedGame.EngineId);
+        if (!adapter.CanPatch)
+        {
+            if (askConfirm)
+                Ui.Info($"{SelectedGame.EngineName} 当前只支持导出翻译文本，不支持自动回写。\n可以导出 JSON/CSV 后交给人工或外部流程。");
+            return;
+        }
+
+        if (askConfirm && !Ui.Confirm($"将把 {readySegments.Count} 条译文写回游戏文件（{scopeText}）。\n\n· 修改前会自动备份（可在「游戏库 → 备份」里一键还原）\n· 原文不匹配的条目会自动跳过\n\n继续吗？")) return;
+
+        var target = filter is null ? Project : new TranslationProject
+        {
+            GameId = Project.GameId, GameTitle = Project.GameTitle, EngineId = Project.EngineId,
+            SourceLang = Project.SourceLang, TargetLang = Project.TargetLang, ProviderId = Project.ProviderId,
+            Segments = readySegments
+        };
+
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        if (askConfirm) { Busy = true; BusyText = "正在写回…"; }
+        try
+        {
+            var progress = new Progress<string>(m => BusyText = m);
+            var result = await Task.Run(() => adapter.Apply(SelectedGame, target, new PatchOptions
+            {
+                CreateBackup = Settings.AutoBackupBeforePatch,
+                ClearReadOnly = true
+            }, progress, CancellationToken.None));
+
+            Backups.Clear();
+            foreach (var b in Backup.List(SelectedGame.Id)) Backups.Add(b);
+            RefreshStats();
+            StatusText = result.Summary;
+            if (result.Warnings.Count > 0)
+            {
+                if (askConfirm) Ui.Info(result.Summary + "\n\n" + string.Join("\n", result.Warnings.Take(10)));
+                else Log.Warn("自动回写警告：" + string.Join("；", result.Warnings.Take(10)));
+            }
+            else if (askConfirm)
+                Ui.Info(result.Summary + "\n\n现在启动游戏即可看到译文。");
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex.ToString());
+            if (askConfirm) Ui.Error("回写失败：" + ex.Message);
+        }
+        finally { if (askConfirm) { Busy = false; BusyText = ""; } }
+    }
+
+    public async Task RestoreBackupAsync(BackupManifest manifest)
+    {
+        if (SelectedGame is null) return;
+        if (!Ui.Confirm($"还原到 {manifest.CreatedText} 的备份？\n将覆盖 {manifest.Files.Count} 个游戏文件。")) return;
+        Busy = true; BusyText = "正在还原…";
+        try
+        {
+            var (ok, msg) = await Task.Run(() => Backup.Restore(SelectedGame, manifest.Id));
+            if (ok) Ui.Info(msg); else Ui.Error(msg);
+            StatusText = msg;
+        }
+        finally { Busy = false; BusyText = ""; }
+    }
+
+    private async Task RestoreLatestAsync()
+    {
+        if (SelectedGame is null) return;
+        var latest = Backups.FirstOrDefault();
+        if (latest is null) { Ui.Info("这个游戏还没有备份记录。"); return; }
+        await RestoreBackupAsync(latest);
+    }
+
+    private bool OverlaySupported => SelectedGame != null && EngineRegistry.Get(SelectedGame.EngineId) is IRuntimeOverlay;
+
+    private async Task InstallOverlayAsync()
+    {
+        if (Project is null || SelectedGame is null) return;
+        if (EngineRegistry.Get(SelectedGame.EngineId) is not IRuntimeOverlay overlay)
+        {
+            Ui.Info("运行时覆盖只支持 RPG Maker MV/MZ。");
+            return;
+        }
+        var ready = Project.Segments.Count(s => !s.Excluded && s.HasTranslation);
+        if (ready == 0) { Ui.Info("还没有已翻译的条目。"); return; }
+        if (!Ui.Confirm($"安装运行时覆盖：\n· 生成 GTBoxTranslations.json（{ready} 条）\n· 在 js/plugins 里放一个只读插件并注册\n· 不修改 data/*.json\n\n卸载时可完全还原。继续吗？")) return;
+
+        Busy = true; BusyText = "安装运行时覆盖…";
+        try
+        {
+            var (ok, msg) = await Task.Run(() => overlay.InstallOverlay(SelectedGame, Project));
+            if (ok) { Ui.Info(msg); StatusText = msg; } else { Ui.Error(msg); StatusText = msg; }
+        }
+        finally { Busy = false; BusyText = ""; }
+    }
+
+    private async Task UninstallOverlayAsync()
+    {
+        if (SelectedGame is null) return;
+        if (EngineRegistry.Get(SelectedGame.EngineId) is not IRuntimeOverlay overlay) { Ui.Info("当前引擎不支持运行时覆盖。"); return; }
+        if (!Ui.Confirm("卸载运行时覆盖并还原 plugins.js？")) return;
+        Busy = true;
+        try
+        {
+            var (ok, msg) = await Task.Run(() => overlay.UninstallOverlay(SelectedGame));
+            if (ok) Ui.Info(msg); else Ui.Error(msg);
+            StatusText = msg;
+        }
+        finally { Busy = false; BusyText = ""; }
+    }
+
+    // ───────────── 导出 / 导入 ─────────────
+
+    private async Task ImportAsync()
+    {
+        if (Project is null) return;
+        var path = Ui.PickFile("译文文件|*.json;*.csv|所有文件|*.*", "选择要导入的译文文件");
+        if (string.IsNullOrWhiteSpace(path)) return;
+        try
+        {
+            var res = await Task.Run(() => PortableText.Import(Project, path));
+            ProjectStore.Save(Project);
+            ApplyFilter();
+            RefreshStats();
+            StatusText = "导入：" + res.Summary;
+            Ui.Info(res.Updated > 0
+                ? "导入完成。" + res.Summary
+                : "没有匹配到任何条目。\n\n请检查文件里的「id」或「原文」列是否和游戏内一致（原文被改过就对不上了）。");
+        }
+        catch (Exception ex)
+        {
+            Ui.Error("导入失败：" + ex.Message);
+        }
+    }
+
+    // ───────────── 存档备份 ─────────────
+
+    private async Task BackupSaveAsync()
+    {
+        if (SelectedGame is null) return;
+        var adapter = EngineRegistry.Get(SelectedGame.EngineId);
+        var dir = adapter.FindSaveDirectory(SelectedGame);
+        if (dir is null)
+        {
+            dir = Ui.PickFolder("没有自动找到存档目录，请手动选择（通常是游戏目录下的 save / savedata）");
+            if (string.IsNullOrWhiteSpace(dir)) return;
+        }
+        Busy = true; BusyText = "正在备份存档…";
+        try
+        {
+            var info = await Task.Run(() => Backup.CreateSaveBackup(SelectedGame, dir, $"手动备份 {DateTime.Now:MM-dd HH:mm}"));
+            if (info is null) { Ui.Error("备份失败：目录不可读"); return; }
+            SaveBackups.Clear();
+            foreach (var s in Backup.ListSaveBackups(SelectedGame.Id)) SaveBackups.Add(s);
+            StatusText = $"存档已备份（{info.SizeText}）";
+        }
+        finally { Busy = false; BusyText = ""; }
+    }
+
+    public async Task RestoreSaveAsync(SaveBackupInfo info)
+    {
+        if (SelectedGame is null) return;
+        var adapter = EngineRegistry.Get(SelectedGame.EngineId);
+        var dir = adapter.FindSaveDirectory(SelectedGame);
+        if (dir is null)
+        {
+            dir = Ui.PickFolder("请选择要恢复到的存档目录");
+            if (string.IsNullOrWhiteSpace(dir)) return;
+        }
+        if (!Ui.Confirm($"把 {info.CreatedText} 的存档恢复到：\n{dir}\n\n同名文件会被覆盖。")) return;
+        Busy = true;
+        try
+        {
+            var (ok, msg) = await Task.Run(() => Backup.RestoreSaveBackup(SelectedGame, info, dir));
+            if (ok) Ui.Info(msg); else Ui.Error(msg);
+            StatusText = msg;
+        }
+        finally { Busy = false; BusyText = ""; }
+    }
+
+    // ───────────── 术语表 / 设置 ─────────────
+
+    private void ExportGlossaryCsv()
+    {
+        var path = Ui.SaveFile("CSV 文件|*.csv", "glossary.csv", "导出术语表");
+        if (string.IsNullOrWhiteSpace(path)) return;
+        try
+        {
+            File.WriteAllText(path, GlossaryCsv.Export(Glossary.Entries), new UTF8Encoding(true));
+            StatusText = $"已导出 {Glossary.Entries.Count} 条术语";
+            Ui.Info($"已导出 {Glossary.Entries.Count} 条术语到：\n{path}\n\n列：原文,译文,区分大小写,启用,作用范围");
+        }
+        catch (Exception ex) { Ui.Error("导出失败：" + ex.Message); }
+    }
+
+    private async Task ImportGlossaryCsvAsync()
+    {
+        var path = Ui.PickFile("CSV 文件|*.csv", "导入术语表");
+        if (string.IsNullOrWhiteSpace(path)) return;
+        try
+        {
+            var text = await File.ReadAllTextAsync(path);
+            var (entries, errors) = GlossaryCsv.Import(text);
+            var scoped = GlossaryImport.FilterByScope(entries, Settings.GlossaryImportScope, SelectedGame?.Id);
+            var plan = GlossaryImport.Plan(scoped, Glossary.Entries, GlossaryImportAddOnly);
+
+            var lines = new List<string>
+            {
+                $"读取 {entries.Count} 条，按范围筛选后 {scoped.Count} 条（解析问题 {errors.Count} 处）",
+                $"新增 {plan.Added.Count} 条",
+                $"更新 {plan.Updated.Count} 条" + (plan.SkippedUpdates > 0 ? $"（只新增模式跳过 {plan.SkippedUpdates} 条）" : ""),
+                $"无变化 {plan.Unchanged} 条"
+            };
+            if (errors.Count > 0) lines.Add("跳过：" + string.Join("；", errors.Take(3)) + (errors.Count > 3 ? " …" : ""));
+
+            if (plan.Added.Count + plan.Updated.Count == 0)
+            {
+                Ui.Info("没有可导入的变化。\n\n" + string.Join("\n", lines));
+                return;
+            }
+            if (!Ui.Confirm(string.Join("\n", lines) + "\n\n确认导入吗？（先看清单再落盘）")) return;
+
+            foreach (var e in plan.Added) Glossary.Entries.Add(e);
+            foreach (var e in plan.Updated)
+            {
+                var existing = Glossary.Entries.FirstOrDefault(x => x.Source == e.Source && x.GameId == e.GameId);
+                if (existing is null) continue;
+                existing.Target = e.Target;
+                existing.Enabled = e.Enabled;
+                existing.CaseSensitive = e.CaseSensitive;
+            }
+            Glossary.Save();
+            ReloadGlossary();
+            StatusText = $"导入术语：新增 {plan.Added.Count}，更新 {plan.Updated.Count}";
+            Ui.Info($"导入完成：新增 {plan.Added.Count} 条，更新 {plan.Updated.Count} 条，无变化 {plan.Unchanged} 条。");
+        }
+        catch (Exception ex) { Ui.Error("导入失败：" + ex.Message); }
+    }
+
+    public void DuplicateQueueItem(QueueItem? item)
+    {
+        if (item is null) return;
+        TranslationQueue.Add(new QueueItem
+        {
+            GameId = item.GameId, GameName = item.GameName, Label = item.Label + " 副本",
+            Mode = item.Mode, MapIds = item.MapIds.ToList(), Enabled = item.Enabled
+        });
+        SaveQueue(); RefreshCommands();
+        StatusText = "已复制队列任务";
+    }
+
+    public void ToggleQueueItem(QueueItem? item)
+    {
+        if (item is null) return;
+        item.Enabled = !item.Enabled;
+        SaveQueue(); RefreshCommands();
+        StatusText = item.Enabled ? "已启用该任务" : "已停用该任务";
+    }
+
+    public void RemoveQueueItem(QueueItem? item)
+    {
+        if (item is null) return;
+        TranslationQueue.Remove(item);
+        SaveQueue(); RefreshCommands();
+        StatusText = "已删除队列任务";
+    }
+    public void MoveQueueWithinGroup(QueueItem? item, int direction)
+    {
+        if (item is null) return;
+        var list = TranslationQueue.ToList();
+        if (!QueueOrder.MoveWithinGroup(list, item, q => q.GameLabel, direction)) return;
+        TranslationQueue.Clear();
+        foreach (var q in list) TranslationQueue.Add(q);
+        SaveQueue();
+    }
+
+    public void MoveQueueToEdge(QueueItem? item, bool toTop)
+    {
+        if (item is null) return;
+        var list = TranslationQueue.ToList();
+        if (!QueueOrder.MoveToGroupEdge(list, item, q => q.GameLabel, toTop)) return;
+        TranslationQueue.Clear();
+        foreach (var q in list) TranslationQueue.Add(q);
+        SaveQueue();
+        StatusText = toTop ? "已置顶（组内）" : "已置底（组内）";
+    }
+
+    public void SetGlossaryScope(IEnumerable<GlossaryEntry> entries, bool toCurrentGame)
+    {
+        var list = entries.ToList();
+        if (list.Count == 0) { Ui.Info("没有选中任何术语。"); return; }
+        var gameId = toCurrentGame ? SelectedGame?.Id ?? "" : "";
+        foreach (var e in list) e.GameId = gameId;
+        Glossary.Save();
+        ApplyGlossaryFilter();
+        StatusText = "已设为" + (gameId.Length == 0 ? "全局" : "本游戏") + "：" + list.Count + " 条";
+    }
+
+    public void ClearQueueHistory()
+    {
+        QueueHistory.Clear();
+        QueueHistoryStore.Clear();
+        StatusText = "队列历史已清空";
+    }
+
+    public void SetGlossaryEnabled(IEnumerable<GlossaryEntry> entries, bool enabled)
+    {
+        var list = entries.ToList();
+        if (list.Count == 0) { Ui.Info("没有选中任何术语。"); return; }
+        foreach (var e in list) e.Enabled = enabled;
+        Glossary.Save();
+        ApplyGlossaryFilter();
+        StatusText = (enabled ? "已启用 " : "已停用 ") + list.Count + " 条术语";
+    }
+    public void DeleteGlossaryRange(IEnumerable<GlossaryEntry> entries)
+    {
+        var list = entries.ToList();
+        if (list.Count == 0) { Ui.Info("没有选中任何术语。"); return; }
+        if (!Ui.Confirm($"删除选中的 {list.Count} 条术语？")) return;
+        foreach (var e in list)
+        {
+            Glossary.Entries.Remove(e);
+            GlossaryEntries.Remove(e);
+        }
+        ApplyGlossaryFilter();
+        Glossary.Save();
+        StatusText = $"已删除 {list.Count} 条术语";
+    }
+    public void SaveQueueNow() => SaveQueue();
+    private async Task SuggestGlossaryAsync()
+    {
+        if (Project is null) { Ui.Info("请先提取文本后再扫描。"); return; }
+        Busy = true; BusyText = "扫描候选术语…";
+        try
+        {
+            await ScanGlossaryAsync(preScan: false);
+        }
+        finally { Busy = false; BusyText = ""; }
+    }
+
+    private async Task ScanGlossaryAsync(bool preScan)
+    {
+        if (Project is null) return;
+        var segments = Project.Segments;
+        var hasTranslation = segments.Any(s => s.HasTranslation);
+        var existing = Glossary.Entries
+            .Where(e => string.IsNullOrWhiteSpace(e.GameId) || e.GameId == SelectedGame?.Id)
+            .Select(e => e.Source)
+            .Where(s => !string.IsNullOrWhiteSpace(s))
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var all = await Task.Run(() => GlossarySuggester.Suggest(segments, 40, preScan || !hasTranslation));
+        var suggestions = all.Where(s => !existing.Contains(s.Term)).ToList();
+        var skipped = all.Count - suggestions.Count;
+        GlossarySuggestions.Clear();
+        foreach (var s in suggestions)
+            GlossarySuggestions.Add(new GlossarySuggestionRow
+            {
+                Term = s.Term, Count = s.Count, Kind = s.Kind, Reason = s.Reason,
+                Example = s.Example, Target = s.Term
+            });
+        GlossaryCandidatesOpen = true;   // 扫描完直接把候选区展开，否则结果藏在折叠条里
+        GlossaryCandidatesText = suggestions.Count == 0 ? "候选：0 个" : $"候选：{suggestions.Count} 个";
+        if (suggestions.Count == 0)
+        {
+            StatusText = $"没有找到新候选（已跳过 {skipped} 个已在术语表的词）";
+            var why = segments.Count == 0
+                ? "这个游戏还没有提取到文本，先到「翻译中心」点提取文本。"
+                : segments.All(s => string.IsNullOrWhiteSpace(s.Original))
+                    ? "提取到的文本都是空的。"
+                    : "这段文本里没有明显的人名/地名/专有名词（纯简体中文或短句较多时会这样），" +
+                      "可以手动「新增术语」。";
+            Ui.Info("扫描完成：没有找到候选。\n\n" + why);
+        }
+        else
+        {
+            StatusText = $"找到 {suggestions.Count} 个候选" +
+                         (skipped > 0 ? $"（已跳过 {skipped} 个已在术语表）" : "") +
+                         "，已在候选表里，确认译文后点「加入」";
+        }
+    }
+
+    public void AddSuggestion(GlossarySuggestionRow? row)
+    {
+        if (row is null || row.Added) return;
+        if (Glossary.Entries.Any(e => e.Source == row.Term)) { row.Added = true; return; }
+        var target = string.IsNullOrWhiteSpace(row.Target) ? row.Term : row.Target;
+        Glossary.Entries.Add(new GlossaryEntry { Source = row.Term, Target = target, Enabled = true });
+        Glossary.Save();
+        row.Added = true;
+        StatusText = $"已加入术语：{row.Term} → {target}";
+    }
+
+    private void AddAllSuggestions()
+    {
+        foreach (var row in GlossarySuggestions.Where(r => !r.Added).ToList()) AddSuggestion(row);
+        StatusText = "候选已全部加入术语表";
+    }
+    private int _newGlossaryScopeIndex;
+    public string[] GlossaryScopeOptions { get; } = { "全局", "本游戏" };
+    public int NewGlossaryScopeIndex
+    {
+        get => _newGlossaryScopeIndex;
+        set { _newGlossaryScopeIndex = value; OnPropertyChanged(); }
+    }
+
+    /// <summary>新增术语后通知界面：滚到新行、选中、直接开始编辑原文。</summary>
+    public event Action<GlossaryEntry>? GlossaryEntryAdded;
+
+    private void AddGlossary()
+    {
+        // 在"本游戏术语"页新增 → 归属本游戏；在"通用术语"页新增 → 全局
+        // 没选游戏却停在"本游戏"页时，自动切到"通用"，不然新行会被过滤掉（看起来又像没反应）
+        if (_glossaryTabIndex == 0 && SelectedGame is null)
+        {
+            GlossaryTabIndex = 1;
+            StatusText = "还没选游戏，已切到「通用术语」：它对所有游戏生效";
+        }
+        var gameId = _glossaryTabIndex == 0 ? SelectedGame?.Id ?? "" : "";
+
+        // 之前：新行停用 + 可能被搜索过滤掉 → 点了按钮"什么都没发生"
+        if (!string.IsNullOrEmpty(GlossarySearch))
+        {
+            GlossarySearch = "";
+            OnPropertyChanged(nameof(GlossarySearch));
+        }
+
+        // 启用但只有原文、没译文时不会生效（ActiveFor 要求 Source+Target 都非空），
+        // 所以默认启用是安全的，填完就自动生效，不用再回来勾。
+        var entry = new GlossaryEntry { Source = "", Target = "", Enabled = true, GameId = gameId };
+        Glossary.Entries.Add(entry);
+        GlossaryEntries.Add(entry);
+        ClearGlossaryStatus();
+        ApplyGlossaryFilter();
+        if (gameId.Length == 0 && _glossaryTabIndex == 0)
+            StatusText = "还没有选中游戏，这条先存成「通用术语」；选好游戏后可在高级里「设为本游戏」";
+        OnPropertyChanged(nameof(GlossaryEntries));
+        GlossaryEntryAdded?.Invoke(entry);
+        StatusText = "已新增一条：直接填「原文」，再填「译文」就生效";
+    }
+
+    /// <summary>清掉上一次操作的提示（新增/冲突巡检之类）。</summary>
+    private void ClearGlossaryStatus()
+    {
+        UnfulfilledText = "";
+        OnPropertyChanged(nameof(GlossaryIncompleteText));
+        OnPropertyChanged(nameof(GlossaryOldTargetHint));
+    }
+
+    private void RemoveGlossary(GlossaryEntry? entry)
+    {
+        if (entry is null) return;
+        Glossary.Entries.Remove(entry);
+        GlossaryEntries.Remove(entry);
+        ApplyGlossaryFilter();
+        Glossary.Save();
+        StatusText = "已删除术语";
+    }
+
+    public void ReloadGlossary()
+    {
+        GlossaryEntries.Clear();
+        foreach (var e in Glossary.Entries) GlossaryEntries.Add(e);
+        ApplyGlossaryFilter();
+        OnPropertyChanged(nameof(GlossaryEntries));
+    }
+
+    private void ClearCache()
+    {
+        if (!Ui.Confirm("清空翻译缓存？之后相同文本会重新请求翻译。")) return;
+        Cache.Clear();
+        OnPropertyChanged(nameof(CacheStats));
+        StatusText = "缓存已清空";
+    }
+
+    private void ApplyLanPreset()
+    {
+        var openai = ProviderOptions.FirstOrDefault(p => p.Id == "openai");
+        if (openai != null) SelectedProvider = openai;
+        BaseUrl = "http://127.0.0.1:1234/v1";
+        if (string.IsNullOrWhiteSpace(ApiKey)) ApiKey = "lm-studio";
+        StatusText = "已填入 LM Studio 预设：把 127.0.0.1 换成局域网 IP，点「获取模型」选模型";
+        PageIndex = 4;
+    }
+
+    private async Task FetchModelsAsync()
+    {
+        Busy = true; BusyText = "获取模型列表…";
+        try
+        {
+            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
+            var models = await OpenAiCompatible.ListModelsAsync(http, BaseUrl, ApiKey);
+            ModelOptions.Clear();
+            foreach (var m in models) ModelOptions.Add(m);
+            if (models.Count == 0) { Ui.Info("接口没有返回模型。确认 Base URL 是 …/v1，且 LM Studio 已加载模型。"); return; }
+            if (string.IsNullOrWhiteSpace(ModelName) || !models.Contains(ModelName)) ModelName = models[0];
+            StatusText = $"获取到 {models.Count} 个模型：{string.Join("、", models.Take(3))}";
+        }
+        catch (Exception ex)
+        {
+            Ui.Error("获取模型失败：" + ex.Message +
+                     "\n\n检查：Base URL 是否为 http://IP:1234/v1、LM Studio 是否开启 Local Server 并允许局域网、防火墙是否放行 1234。");
+        }
+        finally { Busy = false; BusyText = ""; }
+    }
+    private async Task TestProviderAsync()
+    {
+        var provider = TranslationProviders.Create(Settings.ProviderId);
+        var ps = Settings.GetProvider(Settings.ProviderId);
+        if (provider.RequiresApiKey && string.IsNullOrWhiteSpace(ps.ApiKey))
+        {
+            Ui.Info("请先填写 API Key。");
+            return;
+        }
+        Busy = true; BusyText = "正在测试翻译引擎…";
+        try
+        {
+            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(Math.Max(10, Settings.TimeoutSeconds)) };
+            http.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", "GTBox/1.0");
+            var ctx = new ProviderContext
+            {
+                Settings = ps, Http = http, TimeoutSeconds = Settings.TimeoutSeconds,
+                GlossaryHint = UseGlossary ? Glossary.Hint(SelectedGame?.Id) : ""
+            };
+            var sample = Settings.SourceLang == "ja" ? "こんにちは、勇者よ。" : "Hello, hero.";
+            var result = await provider.TranslateBatchAsync(new[] { sample }, Settings.SourceLang == "auto" ? "ja" : Settings.SourceLang,
+                Settings.TargetLang, ctx, CancellationToken.None);
+            StatusText = "测试成功：" + result.FirstOrDefault();
+            var elapsed = ctx.LastElapsedMs is { } ms ? ms + " ms" : "?";
+            var tokens = ctx.LastTotalTokens is { } tk ? "\n总 tokens：" + tk : "";
+            var thinkWarn = ctx.LastReasoningChars > 0
+                ? $"\n思考输出：{ctx.LastReasoningChars} 字符（>0 说明思考没关掉，去勾「关闭思考」）"
+                : "\n思考输出：0 字符（已关掉或该模型不输出思考）";
+            Ui.Info($"引擎「{provider.Name}」可用。\n\n耗时：{elapsed}\nfinish：{ctx.LastFinishReason}"
+                    + $"\n正文：{ctx.LastContentChars} 字符" + thinkWarn + tokens
+                    + $"\n\n测试原文：{sample}\n返回译文：{result.FirstOrDefault()}");
+        }
+        catch (Exception ex)
+        {
+            StatusText = "测试失败";
+            Ui.Error($"引擎「{provider.Name}」测试失败：\n{ex.Message}");
+        }
+        finally { Busy = false; BusyText = ""; }
+    }
+
+    // ───────────── 字体修复（MV/MZ）─────────────
+
+    private string _fontCoverageText = "选中一个 MV/MZ 游戏后可检测字体。";
+    private string _fontFileName = "";
+    private string _fontSizeValue = "";
+
+    public string FontCoverageText
+    {
+        get => _fontCoverageText;
+        set { _fontCoverageText = value; OnPropertyChanged(); }
+    }
+
+    public string FontFileName
+    {
+        get => _fontFileName;
+        set { _fontFileName = value; OnPropertyChanged(); }
+    }
+
+    public string FontSizeValue
+    {
+        get => _fontSizeValue;
+        set { _fontSizeValue = value; OnPropertyChanged(); }
+    }
+
+    private bool FontSupported => SelectedGame is { } g && g.EngineId is "mv" or "mz";
+
+    public async Task RefreshFontInfoAsync()
+    {
+        if (SelectedGame is null)
+        {
+            FontCoverageText = "选中一个 MV/MZ 游戏后可检测字体。";
+            return;
+        }
+        if (!FontSupported)
+        {
+            FontCoverageText = $"{SelectedGame.EngineName} 不需要字体修复（目前只处理 MV/MZ 的字体）。";
+            return;
+        }
+        var game = SelectedGame;
+        var installed = MvMzFontFix.IsInstalled(game);
+        try
+        {
+            var coverage = await Task.Run(() => MvMzFontFix.Check(game, Project is null
+                ? null
+                : string.Concat(Project.Segments.Take(200).Select(s => s.Translated))));
+            FontCoverageText = (installed ? "【已安装字体修复】" : "【未安装】") + coverage.Summary;
+        }
+        catch (Exception ex)
+        {
+            FontCoverageText = "字体检测失败：" + ex.Message;
+        }
+    }
+
+    private async Task CheckFontAsync() => await RefreshFontInfoAsync();
+
+    private async Task PickFontAsync()
+    {
+        var file = Ui.PickFile("字体文件|*.ttf;*.otf;*.woff;*.woff2|所有文件|*.*", "选择一个中文字体文件");
+        if (string.IsNullOrWhiteSpace(file)) return;
+        FontFileName = file;
+        await Task.CompletedTask;
+    }
+
+    private async Task ApplyFontAsync()
+    {
+        if (SelectedGame is null) return;
+        if (!FontSupported) { Ui.Info("字体修复只支持 RPG Maker MV/MZ。"); return; }
+        if (string.IsNullOrWhiteSpace(FontFileName) && string.IsNullOrWhiteSpace(FontSizeValue))
+        {
+            Ui.Info("请先选择字体文件，或填写字号。");
+            return;
+        }
+        if (!Ui.Confirm($"给《{SelectedGame.Title}》安装字体修复？\n\n· 会在 js/plugins 放一个只读插件\n· 字体复制为 fonts/gtbox-font.<ext>\n· 不改 data、不改 gamefont.css，可随时还原"))
+            return;
+
+        Busy = true; BusyText = "安装字体修复…";
+        try
+        {
+            int? size = int.TryParse(FontSizeValue, out var s) && s > 0 ? s : null;
+            var options = new FontFixOptions
+            {
+                FontFilePath = string.IsNullOrWhiteSpace(FontFileName) ? null : FontFileName,
+                FontSize = size
+            };
+            var (ok, msg) = await Task.Run(() => MvMzFontFix.Install(SelectedGame, options));
+            if (ok) { Ui.Info(msg); StatusText = msg; } else { Ui.Error(msg); StatusText = msg; }
+            await RefreshFontInfoAsync();
+        }
+        finally { Busy = false; BusyText = ""; }
+    }
+
+    private async Task RemoveFontAsync()
+    {
+        if (SelectedGame is null) return;
+        if (!Ui.Confirm("还原字体设置（删除修复插件与字体文件）？")) return;
+        Busy = true;
+        try
+        {
+            var (ok, msg) = await Task.Run(() => MvMzFontFix.Uninstall(SelectedGame));
+            if (ok) Ui.Info(msg); else Ui.Error(msg);
+            StatusText = msg;
+            await RefreshFontInfoAsync();
+        }
+        finally { Busy = false; BusyText = ""; }
+    }
+
+    // ───────────── 修改器：存档 ─────────────
+
+    private readonly List<string> _manualSaveDirs = new();
+    private SaveFileItem? _selectedSaveFile;
+    private RpgMakerSave? _jsonSave;
+    private RgssSaveDocument? _rgssSave;
+    private string _saveHint = "选中游戏后会自动找存档目录。";
+    private string _saveFormatText = "";
+    private bool _saveBusy;
+
+    public ObservableCollection<SaveFileItem> SaveFiles { get; } = new();
+    public ObservableCollection<SaveField> FilteredSaveFields { get; } = new();
+    public ObservableCollection<SaveEditBackup> SaveEditBackups { get; } = new();
+
+    private string _saveFieldSearch = "";
+    public string SaveFieldSearch
+    {
+        get => _saveFieldSearch;
+        set { _saveFieldSearch = value; OnPropertyChanged(); ApplySaveFieldFilter(); }
+    }
+
+    private SaveEditBackup? _selectedSaveBackup;
+    public SaveEditBackup? SelectedSaveBackup
+    {
+        get => _selectedSaveBackup;
+        set { _selectedSaveBackup = value; OnPropertyChanged(); }
+    }
+
+    private void ApplySaveFieldFilter()
+    {
+        var q = (SaveFieldSearch ?? "").Trim();
+        FilteredSaveFields.Clear();
+        foreach (var f in SaveFields.Where(f => q.Length == 0 ||
+                     f.Label.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                     f.Path.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                     (f.Value ?? "").Contains(q, StringComparison.OrdinalIgnoreCase)))
+            FilteredSaveFields.Add(f);
+    }
+    public ObservableCollection<MapInfoItem> Maps { get; } = new();
+    public ObservableCollection<QueueItem> TranslationQueue { get; } = new();
+    public ObservableCollection<QueueHistoryEntry> QueueHistory { get; } = new();
+    public ObservableCollection<QueueHistoryEntry> FilteredQueueHistory { get; } = new();
+    public ObservableCollection<string> HistoryGameOptions { get; } = new() { "全部游戏" };
+
+    private int _historyFilterIndex;
+    public int HistoryFilterIndex
+    {
+        get => _historyFilterIndex;
+        set { _historyFilterIndex = value; OnPropertyChanged(); ApplyHistoryFilter(); }
+    }
+
+    private ICollectionView? _queueView;
+    public ICollectionView QueueView => _queueView ??= CreateQueueView();
+
+    private ICollectionView CreateQueueView()
+    {
+        var view = CollectionViewSource.GetDefaultView(TranslationQueue);
+        view.GroupDescriptions.Clear();
+        view.GroupDescriptions.Add(new PropertyGroupDescription(nameof(QueueItem.GameLabel)));
+        return view;
+    }
+    public ObservableCollection<SaveField> SaveFields { get; } = new();
+
+    private MapInfoItem? _selectedMap;
+    public int[] MapBatchOptions { get; } = { 2, 3, 5, 10 };
+    private int _mapBatchCountIndex = 1;
+    public int MapBatchCountIndex
+    {
+        get => _mapBatchCountIndex;
+        set { _mapBatchCountIndex = Math.Clamp(value, 0, MapBatchOptions.Length - 1); OnPropertyChanged(); }
+    }
+
+    public MapInfoItem? SelectedMap
+    {
+        get => _selectedMap;
+        set { _selectedMap = value; OnPropertyChanged(); }
+    }
+
+    public SaveFileItem? SelectedSaveFile
+    {
+        get => _selectedSaveFile;
+        set
+        {
+            if (ReferenceEquals(_selectedSaveFile, value)) return;
+            _selectedSaveFile = value;
+            OnPropertyChanged();
+            _ = LoadSaveFieldsAsync(value);
+        }
+    }
+
+    public string SaveHint
+    {
+        get => _saveHint;
+        set { _saveHint = value; OnPropertyChanged(); }
+    }
+
+    public string SaveFormatText
+    {
+        get => _saveFormatText;
+        set { _saveFormatText = value; OnPropertyChanged(); }
+    }
+
+    public async Task RefreshMapsAsync()
+    {
+        Maps.Clear();
+        if (SelectedGame is null) return;
+        var game = SelectedGame;
+        try
+        {
+            var maps = await Task.Run(() => MapCatalog.Load(game));
+            foreach (var m in maps) Maps.Add(m);
+            if (Maps.Count == 0) return;
+            var current = await Task.Run(() => MapCatalog.CurrentMapFromSaves(game));
+            SelectedMap = Maps.FirstOrDefault(m => m.Id == current) ?? Maps[0];
+        }
+        catch (Exception ex) { Log.Warn("地图列表加载失败：" + ex.Message); }
+    }
+
+    public async Task RefreshSavesAsync()
+    {
+        SaveFiles.Clear();
+        SaveFields.Clear();
+        _jsonSave = null;
+        _rgssSave = null;
+        if (SelectedGame is null)
+        {
+            SaveHint = "先在「游戏库」里选一个游戏。";
+            return;
+        }
+        var game = SelectedGame;
+        var items = await Task.Run(() => SaveLocator.List(game));
+        foreach (var i in items) SaveFiles.Add(i);
+        SaveEditBackups.Clear();
+        foreach (var b in SaveBackup.List(game.Id)) SaveEditBackups.Add(b);
+
+        SaveHint = items.Count == 0
+            ? $"没有在常见位置找到存档（{GameTitle}）。可以点「选择存档文件夹」手动指定。"
+            : $"找到 {items.Count} 个存档。改之前会自动备份。";
+        if (SaveFiles.Count > 0) SelectedSaveFile = SaveFiles[0];
+    }
+
+    private async Task LoadSaveFieldsAsync(SaveFileItem? item)
+    {
+        SaveFields.Clear();
+        _jsonSave = null;
+        _rgssSave = null;
+        if (item is null) { SaveFormatText = ""; return; }
+        var game = SelectedGame;
+        try
+        {
+            if (RgssSaveDocument.IsRgssSave(item.Path))
+            {
+                var names = game is null ? null : await Task.Run(() => RgssDataNames.Load(game.RootDir));
+                var doc = await Task.Run(() => RgssSaveDocument.Load(item.Path));
+                _rgssSave = doc;
+                var fields = doc.Scan(names);
+                foreach (var f in fields) SaveFields.Add(f);
+                SaveFormatText = $"RGSS · {doc.Raw.Length:N0} 字节 · {doc.Encoding.WebName} · {(doc.Complete ? "解析完整" : "尾部不完整，不建议修改")} · {fields.Count} 项";
+            }
+            else
+            {
+                var engine = game?.EngineId ?? RpgMakerSave.DetectEngine(item.Path);
+                var names = game is null ? null : await Task.Run(() => GameDataNames.Load(game.RootDir, engine));
+                var doc = await Task.Run(() => RpgMakerSave.Load(item.Path, engine));
+                _jsonSave = doc;
+                var fields = RpgMakerSaveScanner.Scan(doc, names, ShowAllSaveFields);
+                foreach (var f in fields) SaveFields.Add(f);
+                SaveFormatText = $"{(engine == "mv" ? "MV（LZString）" : "MZ（JSON）")} · {doc.JsonText.Length:N0} 字符 · {fields.Count} 项";
+            }
+            SaveHint = "只改你填了「新值」的项，其余字节不动。";
+            ApplySaveFieldFilter();
+        }
+        catch (Exception ex)
+        {
+            SaveHint = "读取存档失败：" + ex.Message;
+            SaveFormatText = "";
+        }
+    }
+
+    private void FillSaveGold()
+    {
+        var n = SaveQuickActions.FillGold(SaveFields);
+        StatusText = n == 0 ? "没找到金钱字段" : $"已把 {n} 个金钱字段填为 {SaveQuickActions.MaxGold}，点「备份并写入」生效";
+        ApplySaveFieldFilter();
+    }
+
+    private void FillSaveLevels()
+    {
+        var n = SaveQuickActions.FillLevels(SaveFields);
+        StatusText = n == 0 ? "没找到等级字段" : $"已把 {n} 个等级字段填为 {SaveQuickActions.MaxLevel}，点「备份并写入」生效";
+        ApplySaveFieldFilter();
+    }
+
+    private void FillSaveItems()
+    {
+        var n = SaveQuickActions.FillItemCounts(SaveFields);
+        StatusText = n == 0 ? "没有已持有的道具/武器/防具" : $"已把 {n} 个道具数量填为 {SaveQuickActions.DefaultItemCount}，点「备份并写入」生效";
+        ApplySaveFieldFilter();
+    }
+
+    private async Task RestoreSelectedSaveBackupAsync()
+    {
+        if (SelectedSaveBackup is null) { Ui.Info("先选一份备份。"); return; }
+        var target = SelectedSaveBackup.OriginalPath;
+        if (!Ui.Confirm($"还原到 {SelectedSaveBackup.CreatedText} 的备份？\n{target}")) return;
+        var (ok, msg) = SaveBackup.Restore(SelectedSaveBackup);
+        if (ok)
+        {
+            Ui.Info(msg);
+            await LoadSaveFieldsAsync(SelectedSaveFile);
+        }
+        else Ui.Error(msg);
+    }
+
+    private void CleanupSaveBackups()
+    {
+        if (SelectedGame is null) return;
+        if (!Ui.Confirm($"只保留最近 10 份存档备份，更早的会删除。\n当前 {SaveEditBackups.Count} 份，继续？")) return;
+        var (deleted, msg) = SaveBackup.Cleanup(SelectedGame.Id, 10);
+        SaveEditBackups.Clear();
+        foreach (var b in SaveBackup.List(SelectedGame.Id)) SaveEditBackups.Add(b);
+        StatusText = msg;
+        Ui.Info(msg);
+    }
+    private async Task ApplySaveAsync()
+    {
+        if (SelectedGame is null || SelectedSaveFile is null) return;
+        var changed = SaveFields.Where(f => f.Changed).ToList();
+        if (changed.Count == 0) { Ui.Info("没有改动任何值。"); return; }
+        if (!Ui.Confirm($"要修改 {changed.Count} 个值并写入：\n{SelectedSaveFile.Name}\n\n写入前会自动备份，出问题可以还原。")) return;
+
+        Busy = true; BusyText = "写入存档…";
+        try
+        {
+            var path = SelectedSaveFile.Path;
+            var backup = SaveBackup.Create(path, SelectedGame.Id, "修改器");
+            int n; List<string> errors;
+            if (_rgssSave != null)
+            {
+                (n, errors) = _rgssSave.ApplyEdits(changed);
+                if (n > 0) _rgssSave.SaveTo(path);
+            }
+            else if (_jsonSave != null)
+            {
+                (n, errors) = _jsonSave.ApplyEdits(changed);
+                if (n > 0) _jsonSave.SaveTo(path);
+            }
+            else return;
+
+            StatusText = n > 0 ? $"已写入 {n} 个值（备份：{backup.Id}）" : "没有写入";
+            if (errors.Count > 0) Ui.Info("部分失败：\n" + string.Join("\n", errors.Take(8)));
+            else Ui.Info($"已写入 {n} 个值。\n备份：{backup.BackupPath}\n\n进游戏前建议先备份一份存档目录。");
+            await LoadSaveFieldsAsync(SelectedSaveFile);
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex.ToString());
+            Ui.Error("写入失败：" + ex.Message);
+        }
+        finally { Busy = false; BusyText = ""; }
+    }
+
+    private async Task RestoreSaveAsync()
+    {
+        if (SelectedSaveFile is null || SelectedGame is null) return;
+        var backup = SaveBackup.List(SelectedGame.Id)
+            .FirstOrDefault(b => b.OriginalPath.Equals(SelectedSaveFile.Path, StringComparison.OrdinalIgnoreCase));
+        if (backup is null) { Ui.Info("这个存档还没有备份。"); return; }
+        if (!Ui.Confirm($"还原到 {backup.CreatedText} 的备份？\n{SelectedSaveFile.Name}")) return;
+        var (ok, msg) = SaveBackup.Restore(backup, SelectedSaveFile.Path);
+        if (ok) { Ui.Info(msg); await LoadSaveFieldsAsync(SelectedSaveFile); }
+        else Ui.Error(msg);
+    }
+
+    private async Task PickSaveDirAsync()
+    {
+        var dir = Ui.PickFolder("选择存档文件夹（里面的存档会列出来）");
+        if (string.IsNullOrWhiteSpace(dir)) return;
+        if (!_manualSaveDirs.Contains(dir, StringComparer.OrdinalIgnoreCase)) _manualSaveDirs.Add(dir);
+        await Task.CompletedTask;
+        var game = SelectedGame;
+        if (game is null) return;
+        foreach (var ext in SaveLocator.Extensions)
+        {
+            foreach (var f in Directory.EnumerateFiles(dir, ext, SearchOption.TopDirectoryOnly))
+            {
+                if (SaveFiles.Any(i => i.Path.Equals(f, StringComparison.OrdinalIgnoreCase))) continue;
+                var info = new FileInfo(f);
+                SaveFiles.Add(new SaveFileItem { Name = info.Name, Path = info.FullName, Size = info.Length, Modified = info.LastWriteTime });
+            }
+        }
+        SaveHint = $"已加入 {SaveFiles.Count} 个存档。";
+    }
+
+    // ───────────── 修改器：作弊插件 ─────────────
+
+    private bool _cheatGod;
+    private bool _cheatNoclip;
+    private bool _cheatNoEncounter;
+    private bool _cheatAlwaysDash;
+    private int _cheatSpeedIndex;
+    private string _cheatStatus = "选中 MV/MZ 游戏后可安装作弊插件。";
+
+    public bool CheatGod { get => _cheatGod; set { _cheatGod = value; OnPropertyChanged(); } }
+    public bool CheatNoclip { get => _cheatNoclip; set { _cheatNoclip = value; OnPropertyChanged(); } }
+    public bool CheatNoEncounter { get => _cheatNoEncounter; set { _cheatNoEncounter = value; OnPropertyChanged(); } }
+    public bool CheatAlwaysDash { get => _cheatAlwaysDash; set { _cheatAlwaysDash = value; OnPropertyChanged(); } }
+    public int CheatSpeedIndex { get => _cheatSpeedIndex; set { _cheatSpeedIndex = value; OnPropertyChanged(); } }
+
+    public string CheatStatus
+    {
+        get => _cheatStatus;
+        set { _cheatStatus = value; OnPropertyChanged(); }
+    }
+
+    public string[] CheatSpeedOptions { get; } = { "原速", "×2", "×3" };
+    public string[] CheatHotkeyOptions => MvMzCheats.HotkeyOptions;
+    public bool CheatPanel
+    {
+        get => Settings.CheatPanel;
+        set { Settings.CheatPanel = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+    public string CheatHotkey
+    {
+        get => Settings.CheatHotkey;
+        set { Settings.CheatHotkey = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+    private bool _showAllSaveFields;
+    public bool ShowAllSaveFields
+    {
+        get => _showAllSaveFields;
+        set { _showAllSaveFields = value; OnPropertyChanged(); _ = LoadSaveFieldsAsync(SelectedSaveFile); }
+    }
+
+    private CheatOptions BuildCheatOptions() => new()
+    {
+        GodMode = CheatGod,
+        Noclip = CheatNoclip,
+        NoEncounter = CheatNoEncounter,
+        AlwaysDash = CheatAlwaysDash,
+        SpeedMultiplier = CheatSpeedIndex switch { 1 => 2.0, 2 => 3.0, _ => 1.0 },
+        InGamePanel = CheatPanel,
+        Hotkey = CheatHotkey
+    };
+
+    public void RefreshCheatStatus()
+    {
+        if (SelectedGame is null) { CheatStatus = "选中 MV/MZ/VX Ace 游戏后可安装作弊插件。"; return; }
+        if (RgssCheats.Supports(SelectedGame))
+        {
+            CheatStatus = RgssCheats.IsInstalled(SelectedGame)
+                ? "已安装 RGSS 脚本（F8 面板；改选项后点「安装/更新」）"
+                : "未安装（VX Ace：改 Game.ini 指向扩展脚本，可一键卸载）";
+            return;
+        }
+        if (SelectedGame.EngineId is not ("mv" or "mz"))
+        {
+            CheatStatus = $"{SelectedGame.EngineName} 不支持作弊插件（只做 MV/MZ/XP/VX/VX Ace）。";
+            return;
+        }
+        CheatStatus = MvMzCheats.IsInstalled(SelectedGame)
+            ? $"已安装（热键 {Settings.CheatHotkey}；改选项后点「安装/更新」）"
+            : "未安装";
+    }
+
+    private async Task ApplyCheatAsync()
+    {
+        if (SelectedGame is null) return;
+        if (SelectedGame.EngineId is not ("mv" or "mz") && !RgssCheats.Supports(SelectedGame))
+        {
+            Ui.Info("作弊插件只支持 MV/MZ/VX Ace。");
+            return;
+        }
+        var options = BuildCheatOptions();
+        if (!options.Any) { Ui.Info("至少勾选一项。"); return; }
+
+        if (RgssCheats.Supports(SelectedGame))
+        {
+            if (!Ui.Confirm($"给《{SelectedGame.Title}》安装 RGSS 作弊脚本：{options.Summary()}\n\n" +
+                            "· 不改原脚本：生成 Data\\Scripts.gtbox.rvdata2 并让 Game.ini 指向它\n" +
+                            "· 游戏里按 F8 呼出面板，可一键卸载还原\n· 只对单机游戏有效")) return;
+            Busy = true; BusyText = "安装 RGSS 脚本…";
+            try
+            {
+                var (ok, msg) = await Task.Run(() => RgssCheats.Install(SelectedGame, options));
+                if (ok) { Ui.Info(msg); StatusText = msg; } else { Ui.Error(msg); StatusText = msg; }
+                RefreshCheatStatus();
+            }
+            finally { Busy = false; BusyText = ""; }
+            return;
+        }
+
+        if (!Ui.Confirm($"给《{SelectedGame.Title}》安装/更新作弊插件：{options.Summary()}\n\n" +
+                        "· 只往 js/plugins 放一个插件，可一键卸载\n" +
+                        "· 只对单机游戏有效，请勿用于联机/竞技\n· 会改动游戏体验，注意存档")) return;
+        Busy = true; BusyText = "安装作弊插件…";
+        try
+        {
+            var (ok, msg) = await Task.Run(() => MvMzCheats.Install(SelectedGame, options));
+            if (ok) { Ui.Info(msg); StatusText = msg; } else { Ui.Error(msg); StatusText = msg; }
+            RefreshCheatStatus();
+        }
+        finally { Busy = false; BusyText = ""; }
+    }
+
+    private async Task RemoveCheatAsync()
+    {
+        if (SelectedGame is null) return;
+        if (RgssCheats.Supports(SelectedGame))
+        {
+            if (!Ui.Confirm("卸载 RGSS 作弊脚本并还原 Game.ini？")) return;
+            Busy = true;
+            try
+            {
+                var (ok, msg) = await Task.Run(() => RgssCheats.Uninstall(SelectedGame));
+                if (ok) Ui.Info(msg); else Ui.Error(msg);
+                StatusText = msg;
+                RefreshCheatStatus();
+            }
+            finally { Busy = false; BusyText = ""; }
+            return;
+        }
+        if (!Ui.Confirm("卸载作弊插件并还原 plugins.js？")) return;
+        Busy = true;
+        try
+        {
+            var (ok, msg) = await Task.Run(() => MvMzCheats.Uninstall(SelectedGame));
+            if (ok) Ui.Info(msg); else Ui.Error(msg);
+            StatusText = msg;
+            RefreshCheatStatus();
+        }
+        finally { Busy = false; BusyText = ""; }
+    }
+
+    // ───────────── 过滤 / 统计 ─────────────
+
+    public string[] FilterOptions { get; } = { "全部", "待翻译", "已翻译", "失败", "已跳过" };
+
+    private void ApplyFilter()
+    {
+        Segments.Clear();
+        if (Project is null) { RefreshStats(); return; }
+        IEnumerable<Segment> q = Project.Segments;
+        q = FilterIndex switch
+        {
+            1 => q.Where(s => !s.Excluded && !s.HasTranslation),
+            2 => q.Where(s => s.HasTranslation),
+            3 => q.Where(s => s.Failed),
+            4 => q.Where(s => s.Excluded),
+            _ => q
+        };
+        if (LangFilterIndex != 0)
+            q = q.Where(PassLanguage);
+        if (!string.IsNullOrWhiteSpace(SearchText))
+            q = q.Where(s => s.Original.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
+                             s.Translated.Contains(SearchText, StringComparison.OrdinalIgnoreCase));
+        int limit = 3000;
+        foreach (var s in q.Take(limit)) Segments.Add(s);
+        if (q.Count() > limit) StatusText = $"列表只显示前 {limit} 条，请用搜索缩小范围";
+        RefreshLanguageHistogram();
+        RefreshStats();
+    }
+
+    private void RefreshStats()
+    {
+        OnPropertyChanged(nameof(StatsText));
+        OnPropertyChanged(nameof(CacheStats));
+    }
+
+    private void StatsTextRefresh() => OnPropertyChanged(nameof(StatsText));
+
+    private void RefreshCommands()
+    {
+        // 每次反射收集全部命令（不缓存：构造期部分属性还没赋值，缓存会漏掉命令）。
+        // 历史上是手写列表，新增 ApplyCheatCommand 后忘了加进去，按钮一直是灰的。
+        foreach (var c in GetType().GetProperties()
+                     .Select(p => p.GetValue(this))
+                     .Where(v => v is RelayCommand or AsyncRelayCommand))
+        {
+            switch (c)
+            {
+                case RelayCommand rc: rc.RaiseCanExecuteChanged(); break;
+                case AsyncRelayCommand ac: ac.RaiseCanExecuteChanged(); break;
+            }
+        }
+    }
+
+    private void OnLog(string line)
+    {
+        var app = System.Windows.Application.Current;
+        if (app is null)
+        {
+            // 没有 WPF 应用（自测 / 命令行）时直接更新，方便断言
+            LogLines.Add(line);
+            LastLogLine = line;
+            while (LogLines.Count > 300) LogLines.RemoveAt(0);
+            LogText = string.Join(Environment.NewLine, LogLines.TakeLast(60));
+            return;
+        }
+        app.Dispatcher.BeginInvoke(new Action(() =>
+        {
+            LogLines.Add(line);
+            LastLogLine = line;
+            while (LogLines.Count > 300) LogLines.RemoveAt(0);
+            LogText = string.Join(Environment.NewLine, LogLines.TakeLast(60));
+        }));
+    }
+
+    public void OnClosing()
+    {
+        _timer.Stop();
+        Log.Message -= OnLog;
+        SaveSettings();
+    }
+
+    private static string SafeName(string name)
+    {
+        foreach (var c in Path.GetInvalidFileNameChars()) name = name.Replace(c, '_');
+        return string.IsNullOrWhiteSpace(name) ? "game" : name;
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+    private void OnPropertyChanged([CallerMemberName] string? name = null)
+        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+}

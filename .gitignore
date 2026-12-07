@@ -1,0 +1,31 @@
+# ── 仅本地保留，不随仓库发布（含 MTool 反编译代码/解析报告）──
+_analysis/
+
+# ── 构建产物 ──
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# ── 发布产物（体积大，走 GitHub Release，不进仓库）──
+dist/GTBox-*-win-x64/
+dist/GTBox-*-Setup.exe
+dist/GTBox-*-win-x64.zip
+dist/gtbox-update.json
+dist/_*/
+dist/_*
+
+# ── 运行时数据 ──
+/data/
+selftest-work/
+**/selftest.log
+**/uidump.log
+*.corrupt-*
+
+# ── 临时文件 ──
+*.tmp
+*.bak
+__pycache__/
+*.pyc
+*.pdb

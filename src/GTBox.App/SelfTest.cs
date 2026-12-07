@@ -1,0 +1,389 @@
+using System.IO;
+using System.Text;
+using System.Text.Json.Nodes;
+using GTBox.Core;
+using GTBox.Core.Engines;
+using GTBox.Core.Models;
+using GTBox.Core.Storage;
+using GTBox.Core.Translation;
+
+namespace GTBox.App;
+
+/// <summary>无界面自测：用临时构造的假游戏跑通“识别 → 提取 → 翻译 → 回写 → 备份 → 还原”。</summary>
+public static partial class SelfTest
+{
+    private static readonly StringBuilder Report = new();
+    private static int _pass, _fail;
+
+    public static int Run(string[] args)
+    {
+        var root = Path.Combine(AppContext.BaseDirectory, "selftest-work");
+        if (Directory.Exists(root)) Directory.Delete(root, true);
+        foreach (var id in new[] { "test-mv", "test-mz", "test-renpy", "test-tyrano" })
+        {
+            var bdir = Path.Combine(AppPaths.BackupsDir, id);
+            if (Directory.Exists(bdir)) Directory.Delete(bdir, true);
+        }
+        Directory.CreateDirectory(root);
+
+        Report.AppendLine("GTBox 自测  " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+        Report.AppendLine("工作目录：" + root);
+        Report.AppendLine(new string('=', 72));
+
+        try
+        {
+            TestMv(root);
+            TestMz(root);
+            TestRenpy(root);
+            TestTyrano(root);
+            TestRgss(root);
+            TestFont(root);
+            TestXp3(root);
+            TestSave(root);
+            TestRgssSave(root);
+            TestCheat(root);
+            TestContext(root);
+            TestMapOnly(root);
+            TestGlossarySuggest(root);
+            TestCommandRefresh();
+            TestRgssCheat(root);
+            TestExternal(root);
+            TestExternalVm(root);
+            TestGodotPck(root);
+            TestLocalServer();
+            TestLangAndDuplicates();
+            TestLangVm();
+            TestAuditFixes(root);
+            TestGlossaryFixes();
+            TestGlossaryAdvanced();
+            TestGlossaryReplace();
+            TestControlCodes();
+            TestGlossaryInspect();
+            TestGlossaryTools();
+            TestGlossaryScanFlow();
+            TestGlossaryUx();
+            TestGlossaryTabs();
+            TestRpaArchive();
+            TestRenpyArchiveExtract();
+            TestPerfAndEdges();
+            TestThinkingAutoHeal();
+            TestEngineDiagnostics();
+            TestPortableExport();
+            TestAuditRound2();
+            TestWholePack();
+            TestWholePackApply(root);
+            TestProgressGranularity();
+            TestPerfKnobs();
+            TestUpdates();
+            TestCovers(root);
+            TestLan();
+            TestPortableText(root);
+            TestDetection(root);
+        }
+        catch (Exception ex)
+        {
+            _fail++;
+            Report.AppendLine("[异常] " + ex);
+            Log.Error("自测异常：" + ex);
+        }
+
+        Report.AppendLine(new string('=', 72));
+        Report.AppendLine($"结果：通过 {_pass} / {_pass + _fail}" + (_fail == 0 ? "  ✔ 全部通过" : $"  失败 {_fail}"));
+
+        var text = Report.ToString();
+        Console.WriteLine(text);
+        try
+        {
+            Directory.CreateDirectory(AppPaths.LogsDir);
+            var path = Path.Combine(AppPaths.LogsDir, $"selftest-{DateTime.Now:yyyyMMdd-HHmmss}.log");
+            File.WriteAllText(path, text, new UTF8Encoding(false));
+            Console.WriteLine("日志：" + path);
+        }
+        catch { }
+        try { File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "selftest.log"), text, new UTF8Encoding(false)); } catch { }
+        return _fail == 0 ? 0 : 1;
+    }
+
+    private static void Check(string name, bool ok, string detail = "")
+    {
+        if (ok) { _pass++; Report.AppendLine($"[PASS] {name}" + (detail.Length > 0 ? "  — " + detail : "")); }
+        else { _fail++; Report.AppendLine($"[FAIL] {name}" + (detail.Length > 0 ? "  — " + detail : "")); }
+    }
+
+    // ───────────────────────── MV ─────────────────────────
+
+    private static void TestMv(string root)
+    {
+        var g = Path.Combine(root, "MvGame");
+        var data = Path.Combine(g, "www", "data");
+        var js = Path.Combine(g, "www", "js");
+        var plugins = Path.Combine(js, "plugins");
+        Directory.CreateDirectory(data);
+        Directory.CreateDirectory(plugins);
+        File.WriteAllText(Path.Combine(g, "Game.exe"), "MZ");
+        File.WriteAllText(Path.Combine(js, "rpg_core.js"), "// rpg_core");
+        File.WriteAllText(Path.Combine(js, "plugins.js"), "var $plugins = [" + Environment.NewLine + "];");
+
+        WriteJson(Path.Combine(data, "System.json"), @"{
+  ""gameTitle"": ""勇者の冒険"",
+  ""currencyUnit"": ""ゴールド"",
+  ""terms"": { ""basic"": [""レベル"", ""HP""], ""commands"": [""戦う"", ""逃げる""], ""params"": [""攻撃力""], ""messages"": [""%1は戦った！""] },
+  ""armorTypes"": [{ ""name"": ""盾"" }],
+  ""weaponTypes"": [{ ""name"": ""剣"" }],
+  ""elements"": [{ ""name"": ""炎"" }],
+  ""skillTypes"": [{ ""name"": ""魔法"" }],
+  ""switches"": [""イベントスイッチ1""],
+  ""variables"": [""変数1""]
+}");
+        WriteJson(Path.Combine(data, "Actors.json"), @"[null,{""name"":""アリス"",""nickname"":""アリス"",""profile"":""勇者である。"",""note"":""""}]");
+        WriteJson(Path.Combine(data, "Items.json"), @"[null,{""name"":""やくそう"",""description"":""HPを50回復する。"",""note"":""""}]");
+        WriteJson(Path.Combine(data, "Map001.json"), @"{
+  ""displayName"": ""始まりの村"",
+  ""events"": [
+    { ""id"": 1, ""name"": ""村人"", ""pages"": [ { ""list"": [
+      { ""code"": 101, ""parameters"": [""なし"",0,0,2] },
+      { ""code"": 401, ""parameters"": [""こんにちは、旅の人。""] },
+      { ""code"": 401, ""parameters"": [""この村は平和だ。""] },
+      { ""code"": 102, ""parameters"": [[""はい"",""いいえ""],0,0,2,0] },
+      { ""code"": 0, ""parameters"": [] }
+    ] } ] }
+  ]
+}");
+        WriteJson(Path.Combine(data, "CommonEvents.json"), @"[{""id"":1,""name"":""共通イベント"",""list"":[{""code"":401,""parameters"":[""共通のテキスト""]},{""code"":0,""parameters"":[]}]}]");
+        WriteJson(Path.Combine(data, "MapInfos.json"), @"[null,{""id"":1,""name"":""始まりの村"",""parentId"":0}]");
+
+        var det = EngineDetector.Detect(Path.Combine(g, "Game.exe"));
+        Check("MV 引擎识别", det.EngineId == "mv", det.Reason);
+
+        var game = new GameEntry
+        {
+            Id = "test-mv", ExePath = Path.Combine(g, "Game.exe"), RootDir = g,
+            EngineId = "mv", EngineName = "RPG Maker MV", Title = "Test MV"
+        };
+        var adapter = EngineRegistry.Get("mv");
+        var result = adapter.Extract(game, new ExtractionOptions(), null, CancellationToken.None);
+        Check("MV 文本提取", result.Segments.Count >= 10, result.Summary);
+        Check("MV 对白提取", result.Segments.Any(s => s.Kind == "message" && s.Original.Contains("こんにちは")));
+        Check("MV 选项提取", result.Segments.Any(s => s.Kind == "choice" && s.Original == "はい"));
+        Check("MV 系统用语提取", result.Segments.Any(s => s.Locator == "terms.commands[0]"));
+
+        var project = new TranslationProject
+        {
+            GameId = game.Id, GameTitle = "Test MV", EngineId = "mv",
+            SourceLang = "ja", TargetLang = "zh-CN", ProviderId = "echo", Segments = result.Segments
+        };
+
+        var settings = AppSettings.CreateDefault();
+        settings.ProviderId = "echo";
+        settings.Concurrency = 4;
+        settings.CacheEnabled = false;
+        var glossary = new GlossaryStore();
+        glossary.Entries.Clear();
+        var cache = new TranslationCache();
+        var service = new TranslationService();
+        service.RunAsync(project, settings, glossary, cache, s => !s.HasTranslation, null, CancellationToken.None)
+            .GetAwaiter().GetResult();
+        Check("MV 翻译（回显引擎）", project.DoneCount > 0, $"{project.DoneCount}/{project.Total}");
+
+        var before = File.ReadAllText(Path.Combine(data, "Map001.json"));
+        var patch = adapter.Apply(game, project, new PatchOptions { CreateBackup = true }, null, CancellationToken.None);
+        Check("MV 回写", patch.FilesChanged >= 3 && patch.ValuesChanged > 5, patch.Summary);
+        var after = File.ReadAllText(Path.Combine(data, "Map001.json"));
+        Check("MV 回写内容正确", after.Contains("【译】こんにちは、旅の人。"));
+        Check("MV 回写保留结构", after.Contains("\"code\"") && after.Contains("parameters"));
+
+        Check("MV 备份已创建", patch.BackupId is not null && Directory.Exists(Path.Combine(AppPaths.BackupsDir, game.Id, patch.BackupId!)) && new BackupService().List(game.Id).Count >= 1, patch.BackupId ?? "");
+
+        var (ok, msg) = new BackupService().Restore(game, patch.BackupId!);
+        var restored = File.ReadAllText(Path.Combine(data, "Map001.json"));
+        Check("MV 还原备份", ok && restored == before, msg);
+
+        // 运行时覆盖
+        var overlay = (IRuntimeOverlay)adapter;
+        var (iok, imsg) = overlay.InstallOverlay(game, project);
+        Check("MV 运行时覆盖安装", iok &&
+              File.Exists(Path.Combine(g, "www", "js", "plugins", "GTBoxTranslator.js")) &&
+              File.Exists(Path.Combine(g, "www", "GTBoxTranslations.json")) &&
+              File.ReadAllText(Path.Combine(g, "www", "js", "plugins.js")).Contains("GTBoxTranslator"), imsg);
+        var (uok, umsg) = overlay.UninstallOverlay(game);
+        Check("MV 运行时覆盖卸载", uok &&
+              !File.Exists(Path.Combine(g, "www", "js", "plugins", "GTBoxTranslator.js")) &&
+              !File.ReadAllText(Path.Combine(g, "www", "js", "plugins.js")).Contains("GTBoxTranslator"), umsg);
+    }
+
+    // ───────────────────────── MZ ─────────────────────────
+
+    private static void TestMz(string root)
+    {
+        var g = Path.Combine(root, "MzGame");
+        var data = Path.Combine(g, "data");
+        Directory.CreateDirectory(data);
+        Directory.CreateDirectory(Path.Combine(g, "js"));
+        File.WriteAllText(Path.Combine(g, "Game.exe"), "MZ");
+        File.WriteAllText(Path.Combine(g, "js", "rmmz_core.js"), "// rmmz_core");
+        WriteJson(Path.Combine(data, "System.json"), @"{""gameTitle"":""MZのゲーム"",""terms"":{""basic"":[""レベル""]}}");
+        WriteJson(Path.Combine(data, "Map002.json"), @"{
+  ""displayName"": ""街"",
+  ""events"": [ { ""id"": 2, ""name"": ""商人"", ""pages"": [ { ""list"": [
+      { ""code"": 401, ""parameters"": [""いらっしゃいませ。""] },
+      { ""code"": 0, ""parameters"": [] } ] } ] } ]
+}");
+
+        var det = EngineDetector.Detect(Path.Combine(g, "Game.exe"));
+        Check("MZ 引擎识别", det.EngineId == "mz", det.Reason);
+
+        var game = new GameEntry { Id = "test-mz", ExePath = Path.Combine(g, "Game.exe"), RootDir = g, EngineId = "mz", EngineName = "RPG Maker MZ", Title = "Test MZ" };
+        var adapter = EngineRegistry.Get("mz");
+        var result = adapter.Extract(game, new ExtractionOptions(), null, CancellationToken.None);
+        Check("MZ 文本提取", result.Segments.Count >= 3, result.Summary);
+
+        var project = new TranslationProject { GameId = game.Id, GameTitle = "Test MZ", EngineId = "mz", Segments = result.Segments };
+        foreach (var s in project.Segments) s.Translated = "译:" + s.Original;
+        var patch = adapter.Apply(game, project, new PatchOptions { CreateBackup = false }, null, CancellationToken.None);
+        Check("MZ 回写", patch.ValuesChanged >= 3, patch.Summary);
+        var text = File.ReadAllText(Path.Combine(data, "Map002.json"));
+        Check("MZ 回写内容正确", text.Contains("译:いらっしゃいませ。"));
+    }
+
+    // ───────────────────────── Ren'Py ─────────────────────────
+
+    private static void TestRenpy(string root)
+    {
+        var g = Path.Combine(root, "RenpyGame");
+        var gameDir = Path.Combine(g, "game");
+        Directory.CreateDirectory(gameDir);
+        var script = Path.Combine(gameDir, "script.rpy");
+        var original = string.Join("\n", new[]
+        {
+            "define e = Character(\"Eileen\")",
+            "",
+            "label start:",
+            "    scene bg room",
+            "    e \"こんにちは、よく来たね。\"",
+            "    \"ここはどこ？\"",
+            "    menu:",
+            "        \"はい\":",
+            "            jump next",
+            "        \"いいえ\":",
+            "            return",
+            "",
+            "label next:",
+            "    e \"またね。\"",
+            ""
+        });
+        File.WriteAllText(script, original, new UTF8Encoding(false));
+        File.WriteAllText(Path.Combine(g, "game.exe"), "MZ");
+
+        var det = EngineDetector.DetectInDirectory(g, Path.Combine(g, "game.exe"));
+        Check("Ren'Py 引擎识别", det.EngineId == "renpy", det.Reason);
+
+        var game = new GameEntry { Id = "test-renpy", ExePath = Path.Combine(g, "game.exe"), RootDir = g, EngineId = "renpy", EngineName = "Ren'Py", Title = "Test RenPy" };
+        var adapter = EngineRegistry.Get("renpy");
+        var result = adapter.Extract(game, new ExtractionOptions(), null, CancellationToken.None);
+        Check("Ren'Py 提取", result.Segments.Count == 5, $"提取 {result.Segments.Count} 条（期望 5）");
+        Check("Ren'Py 不误抓 define", result.Segments.All(s => !s.Original.Contains("Eileen")));
+
+        var project = new TranslationProject { GameId = game.Id, GameTitle = "Test RenPy", EngineId = "renpy", Segments = result.Segments };
+        foreach (var s in project.Segments) s.Translated = "译:" + s.Original;
+        var patch = adapter.Apply(game, project, new PatchOptions { CreateBackup = true }, null, CancellationToken.None);
+        var patched = File.ReadAllText(script);
+        Check("Ren'Py 回写", patch.ValuesChanged == 5 && patched.Contains("e \"译:こんにちは、よく来たね。\""), patch.Summary);
+        Check("Ren'Py 回写保留语法", patched.Contains("\"はい\":") || patched.Contains("译:はい"), "菜单项保留");
+
+        new BackupService().Restore(game, patch.BackupId!);
+        Check("Ren'Py 还原", File.ReadAllText(script) == original);
+    }
+
+    // ───────────────────────── Tyrano ─────────────────────────
+
+    private static void TestTyrano(string root)
+    {
+        var g = Path.Combine(root, "TyranoGame");
+        var scenario = Path.Combine(g, "data", "scenario");
+        Directory.CreateDirectory(scenario);
+        var ks = Path.Combine(scenario, "first.ks");
+        var original = string.Join("\n", new[]
+        {
+            "*start",
+            "#アリス",
+            "こんにちは[p]",
+            "[l]",
+            "[cm]",
+            "さようなら[p]",
+            ""
+        });
+        File.WriteAllText(ks, original, new UTF8Encoding(false));
+        File.WriteAllText(Path.Combine(g, "game.exe"), "MZ");
+
+        var det = EngineDetector.DetectInDirectory(g, Path.Combine(g, "game.exe"));
+        Check("Tyrano 引擎识别", det.EngineId == "tyrano", det.Reason);
+
+        var game = new GameEntry { Id = "test-tyrano", ExePath = Path.Combine(g, "game.exe"), RootDir = g, EngineId = "tyrano", EngineName = "Tyrano", Title = "Test Tyrano" };
+        var adapter = EngineRegistry.Get("tyrano");
+        var result = adapter.Extract(game, new ExtractionOptions(), null, CancellationToken.None);
+        Check("Tyrano 提取", result.Segments.Count == 2, $"提取 {result.Segments.Count} 条（期望 2）");
+
+        var project = new TranslationProject { GameId = game.Id, GameTitle = "Test Tyrano", EngineId = "tyrano", Segments = result.Segments };
+        foreach (var s in project.Segments) s.Translated = "译:" + s.Original;
+        var patch = adapter.Apply(game, project, new PatchOptions { CreateBackup = false }, null, CancellationToken.None);
+        var patched = File.ReadAllText(ks);
+        Check("Tyrano 回写并保留标签", patch.ValuesChanged == 2 && patched.Contains("译:こんにちは[p]"), patch.Summary);
+    }
+
+    // ───────────────────────── 导出/导入 ─────────────────────────
+
+    private static void TestPortableText(string root)
+    {
+        var project = new TranslationProject
+        {
+            GameId = "pt", GameTitle = "Portable", EngineId = "mv",
+            Segments = new List<Segment>
+            {
+                new() { Id = "a", File = "f.json", Locator = "p", Original = "原文A", Translated = "译文A" },
+                new() { Id = "b", File = "f.json", Locator = "q", Original = "原文B", Translated = "" }
+            }
+        };
+        var jsonPath = Path.Combine(root, "manual.json");
+        var n = PortableText.ExportJson(project, jsonPath);
+        Check("导出 JSON", n == 2 && File.Exists(jsonPath), $"{n} 条");
+
+        var node = JsonNode.Parse(File.ReadAllText(jsonPath)) as JsonObject;
+        node!["原文B"] = "手工译文B";
+        File.WriteAllText(jsonPath, node.ToJsonString());
+        var changed = PortableText.Import(project, jsonPath);
+        Check("导入 JSON", changed.Updated == 1 && project.Segments[1].Translated == "手工译文B",
+            changed.Summary);
+
+        var csvPath = Path.Combine(root, "manual.csv");
+        PortableText.ExportCsv(project, csvPath);
+        var csv = File.ReadAllText(csvPath);
+        var csvBytes = File.ReadAllBytes(csvPath);
+        Check("导出 CSV（带 BOM）", csvBytes.Length > 3 && csvBytes[0] == 0xEF && csvBytes[1] == 0xBB && csvBytes[2] == 0xBF && csv.Contains("原文A"));
+    }
+
+    // ───────────────────────── 识别边界 ─────────────────────────
+
+    private static void TestDetection(string root)
+    {
+        var empty = Path.Combine(root, "Empty");
+        Directory.CreateDirectory(empty);
+        File.WriteAllText(Path.Combine(empty, "Game.exe"), "MZ");
+        var det = EngineDetector.DetectInDirectory(empty, Path.Combine(empty, "Game.exe"));
+        Check("未知引擎不误判", det.EngineId == "generic" && det.Confidence < 60, det.Reason);
+
+        var kirikiri = Path.Combine(root, "Kiri");
+        Directory.CreateDirectory(kirikiri);
+        File.WriteAllText(Path.Combine(kirikiri, "data.xp3"), "XP3");
+        var det2 = EngineDetector.DetectInDirectory(kirikiri);
+        Check("Kirikiri 识别", det2.EngineId == "kirikiri", det2.Reason);
+
+        var wolf = Path.Combine(root, "Wolf");
+        Directory.CreateDirectory(wolf);
+        File.WriteAllText(Path.Combine(wolf, "Data.wolf"), "WOLF");
+        var det3 = EngineDetector.DetectInDirectory(wolf);
+        Check("WOLF 识别", det3.EngineId == "wolf", det3.Reason);
+    }
+
+    private static void WriteJson(string path, string json)
+        => File.WriteAllText(path, json, new UTF8Encoding(false));
+}

@@ -7,11 +7,11 @@
 | 原理 | 注入 DLL，挂钩 V8 / RGSS / DirectX，运行时替换文本 | 解析游戏数据文件，静态提取 → 机器翻译 → 写回（写前备份） |
 | 改不改游戏 | 主要在内存里改 | 改文件（可一键还原），MV/MZ 另可只放一个只读插件 |
 | 杀软 | 需要注入器，容易误报 | 纯文件读写，无注入 |
-| 源码 | 闭源（业务逻辑 V8 字节码 + NWSEAL3） | 本仓库全部源码 |
+| 源码 | 闭源（业务逻辑 V8 字节码 + NWSEAL3） | 本仓库公开（MIT） |
 | 云服务 | 强制账号 / 额度 / 会员 | 自带引擎，用自己的 API Key |
 | 修改器 | 有（变量、无敌、穿墙…） | 无（只做存档备份） |
 
-MTool 的完整逆向解析见 [`_analysis/MTool-解析报告.md`](_analysis/MTool-解析报告.md)（含 REA / Ghidra 证据）。
+> MTool 的逆向分析（REA / Ghidra 证据）保存在作者本地，未随仓库发布。
 
 ---
 
@@ -128,7 +128,6 @@ GTBox/
 ├─ src/GTBox.Cli/             控制台宿主 gtbox-cli.exe
 ├─ tests/fixtures/DemoMv/     一个可用的 MV 假游戏（自测/演示）
 ├─ docs/                      使用说明、架构、自测报告
-├─ _analysis/                 MTool 解析报告与证据
 └─ publish.ps1                一键发布
 ```
 
@@ -173,5 +172,12 @@ GTBox/
 
 ## 说明
 
-本仓库目前只发布 Release（安装包 + 绿色版 + 更新清单），源码暂未公开。
+本仓库包含全部源码（MIT 协议）；Release 里另有安装包、绿色版和更新清单。
 更新清单格式见 Release 资产 `gtbox-update.json`（version / url / sha256 / size / notes / page）。
+
+## 开发者/接手必读
+
+- [交接文档](docs/交接文档.md) —— 发版流程、引擎矩阵、已踩过的坑、Godot / Electron 待办方案
+- [架构与实现](docs/架构与实现.md)
+- [自测报告](docs/自测报告.md)
+

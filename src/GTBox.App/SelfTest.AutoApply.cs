@@ -1,0 +1,104 @@
+using System.IO;
+using System.Linq;
+using GTBox.Core;
+using GTBox.Core.Models;
+using GTBox.Core.Storage;
+
+namespace GTBox.App;
+
+public static partial class SelfTest
+{
+    /// <summary>整包翻译：请求耗时统计 + 翻完自动询问回写（用 echo，不联网）。</summary>
+    private static void TestWholePackApply(string root)
+    {
+        var glossaryBackup = File.Exists(AppPaths.GlossaryFile) ? File.ReadAllBytes(AppPaths.GlossaryFile) : null;
+        try
+        {
+            // 造一个真实可回写的 MV 游戏目录（复制夹具）
+            var game = Path.Combine(root, "PackApplyGame");
+            if (Directory.Exists(game)) Directory.Delete(game, true);
+            // 上一次跑剩的项目/备份会让"没有待翻译条目"，先清干净（保证可重复）
+            var staleProj = ProjectStore.PathFor("selftest-pack-apply");
+            if (File.Exists(staleProj)) { try { File.Delete(staleProj); } catch { } }
+            try { Directory.Delete(Path.Combine(AppPaths.BackupsDir, "selftest-pack-apply"), true); } catch { }
+            // 夹具可能就在程序目录（发布包里带着 tests），也可能在仓库根（从 bin 里跑）
+            var fixture = new[]
+                {
+                    Path.Combine(AppContext.BaseDirectory, "tests", "fixtures", "DemoMv"),
+                    Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..",
+                        "tests", "fixtures", "DemoMv"))
+                }
+                .FirstOrDefault(Directory.Exists);
+            if (fixture is not null) CopyDir(fixture, game);
+            if (!Directory.Exists(Path.Combine(game, "www", "data")))
+            {
+                Check("整包：自动回写（跳过，没有夹具）", true, "未找到 DemoMv 夹具");
+                return;
+            }
+            var before = File.ReadAllText(Path.Combine(game, "www", "data", "Actors.json"));
+
+            var ui = new YesUi();
+            var vm = new MainViewModel(ui);
+            vm.Settings.ProviderId = "echo";
+            vm.Settings.UseGlossary = false;
+            vm.Settings.CacheEnabled = false;
+            vm.Settings.ContextScope = "file";
+            vm.SelectedGame = new GameEntry
+            {
+                Id = "selftest-pack-apply",
+                Title = "PackApply", EngineId = "mv", EngineName = "RPG Maker MV",
+                ExePath = Path.Combine(game, "Game.exe"), RootDir = game
+            };
+            // 等后台刷新（存档/地图）结束，否则命令的 CanExecute=false 会静默不执行
+            for (int i = 0; i < 100 && (vm.Busy || !vm.WholePackTranslateCommand.CanExecute(null)); i++)
+                Thread.Sleep(100);
+            Check("整包：命令可执行", vm.WholePackTranslateCommand.CanExecute(null), "CanExecute=" + vm.WholePackTranslateCommand.CanExecute(null));
+            vm.WholePackTranslateCommand.Execute(null);
+            for (int i = 0; i < 400 && vm.Busy; i++) Thread.Sleep(100);
+            Thread.Sleep(600);
+
+            Check("整包：自动回写流程信息", true,
+                "Project=" + (vm.Project?.Segments.Count.ToString() ?? "null") +
+                " | " + string.Join(" ／ ", ui.Infos.Take(4)).Replace("\n", " "));
+
+            var project = vm.Project;
+            Check("整包：产生了请求耗时记录",
+                vm.LastTimingSummary.Length > 0 && project is not null &&
+                vm.LastTimingSummary.Contains("请求"),
+                vm.LastTimingSummary.Split('\n').FirstOrDefault() ?? "(空)");
+
+            var after = File.ReadAllText(Path.Combine(game, "www", "data", "Actors.json"));
+            var backups = new GTBox.Core.Storage.BackupService().List("selftest-pack-apply");
+            Check("整包：翻完询问回写并落盘",
+                after != before && after.Contains("【译】") && backups.Count > 0,
+                $"文件已变={after != before}，备份 {backups.Count} 个");
+
+            foreach (var b in backups) { try { new GTBox.Core.Storage.BackupService().Restore(new GameEntry { Id = "selftest-pack-apply", RootDir = game }, b.Id); } catch { } }
+            try { Directory.Delete(game, true); } catch { }
+            try { Directory.Delete(Path.Combine(AppPaths.BackupsDir, "selftest-pack-apply"), true); } catch { }
+        }
+        catch (Exception ex)
+        {
+            Check("整包：自动回写自测不崩", false, ex.GetType().Name + ": " + ex.Message);
+        }
+        finally
+        {
+            try
+            {
+                if (glossaryBackup is not null) File.WriteAllBytes(AppPaths.GlossaryFile, glossaryBackup);
+                if (File.Exists(AppPaths.GlossaryFile + ".bak")) File.Delete(AppPaths.GlossaryFile + ".bak");
+            }
+            catch { }
+        }
+    }
+
+    private static void CopyDir(string from, string to)
+    {
+        if (!Directory.Exists(from)) return;
+        Directory.CreateDirectory(to);
+        foreach (var dir in Directory.GetDirectories(from, "*", SearchOption.AllDirectories))
+            Directory.CreateDirectory(dir.Replace(from, to));
+        foreach (var file in Directory.GetFiles(from, "*", SearchOption.AllDirectories))
+            File.Copy(file, file.Replace(from, to), true);
+    }
+}

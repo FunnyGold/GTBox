@@ -1,0 +1,1 @@
+{"displayName":"始まりの村","events":[{"id":1,"name":"村人","pages":[{"list":[{"code":101,"parameters":["村人",0,0,2]},{"code":401,"parameters":["旅の人、ようこそ。"]},{"code":401,"parameters":["この村には勇者が住んでいる。"]},{"code":102,"parameters":[["話を聞く","立ち去る"],0,0,2,0]},{"code":0,"parameters":[]}]}]}]}
