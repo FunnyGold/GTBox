@@ -80,6 +80,7 @@ public static partial class SelfTest
             TestRenpyArchiveExtract();
             TestElectronAsar();
             TestGodotPck();
+            TestPortableRestoreKit();
             TestPerfAndEdges();
             TestThinkingAutoHeal();
             TestEngineDiagnostics();
