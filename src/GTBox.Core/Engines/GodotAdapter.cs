@@ -1,0 +1,322 @@
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
+using GTBox.Core.Models;
+using GTBox.Core.Saves;
+
+namespace GTBox.Core.Engines;
+
+/// <summary>
+/// Godot 游戏（只读）：读 <c>*.pck</c> 或 exe 末尾内嵌的 pck。
+///
+/// 文本来源：
+/// <list type="bullet">
+/// <item><c>.json</c> / <c>.csv</c> / <c>.txt</c>：按结构提取（JSON 只取值，CSV/TXT 按行）</item>
+/// <item><c>.tscn</c> / <c>.tres</c>：只取引号里的字符串</item>
+/// <item><c>.scn</c> / <c>.res</c>：Godot 二进制资源，字符串是 <c>uint32 长度 + UTF-8</c>，按这个结构扫</item>
+/// </list>
+/// <c>i18n/</c> 下的条目是**已有译文表**，一律跳过（否则会把译文当原文）。
+///
+/// 写回未实现：改 <c>.scn/.res</c> 要重建变体表，风险高，先只读。
+/// </summary>
+public sealed class GodotAdapter : IEngineAdapter
+{
+    private const long MaxEntryBytes = 32L * 1024 * 1024;
+    private const int MinStringLength = 4;
+    private const int MaxStringLength = 2000;
+
+    public string Id => "godot";
+    public string DisplayName => "Godot";
+    public bool CanExtract => true;
+    public bool CanPatch => false;      // 只读
+
+    private static readonly string[] BinaryExt = { ".scn", ".res" };
+    private static readonly string[] TextExt = { ".tx", ".tscn", ".tres", ".csv", ".json", ".txt" };
+
+    /// <summary>找 pck：根目录的 *.pck，或者主 exe 里内嵌的。</summary>
+    public static (GodotPck pck, string source)? FindPack(GameEntry game)
+    {
+        var candidates = new List<string>();
+        try { candidates.AddRange(Directory.EnumerateFiles(game.RootDir, "*.pck", SearchOption.TopDirectoryOnly)); }
+        catch { }
+
+        var exeDirs = new List<string>();
+        if (!string.IsNullOrEmpty(game.ExePath))
+        {
+            if (File.Exists(game.ExePath)) candidates.Add(game.ExePath);
+            var d = Path.GetDirectoryName(game.ExePath);
+            if (!string.IsNullOrEmpty(d) && Directory.Exists(d)) exeDirs.Add(d);
+        }
+        if (exeDirs.Count == 0) exeDirs.Add(game.RootDir);
+        foreach (var d in exeDirs)
+        {
+            try
+            {
+                foreach (var exe in Directory.EnumerateFiles(d, "*.exe", SearchOption.TopDirectoryOnly))
+                    if (!candidates.Contains(exe)) candidates.Add(exe);
+            }
+            catch { }
+        }
+
+        foreach (var path in candidates)
+        {
+            try { return (GodotPck.Read(path), path); }
+            catch { }
+        }
+        return null;
+    }
+
+    private static readonly HashSet<string> LangDirs = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "i18n", "lang", "langs", "locale", "locales", "localization", "translations",
+        "de", "fr", "es", "pt", "pt_br", "pt-br", "ru", "ja", "jp", "zh", "zh_cn", "zh-cn",
+        "zh_tw", "zh-tw", "ko", "kr", "it", "pl", "tr", "nl", "cs", "uk", "vi", "th", "id", "ar"
+    };
+
+    /// <summary>路径里有没有语言目录（多语言资源目录，里面通常不是原文）。</summary>
+    private static bool InLangDir(string path)
+    {
+        var parts = path.Replace('\\', '/').Split('/');
+        // 最后一段是文件名，只看目录部分；最外层如果是 de.json 这种语言文件也跳过
+        for (int i = 0; i < parts.Length - 1; i++)
+            if (LangDirs.Contains(parts[i])) return true;
+        var name = parts[^1];
+        var stem = name.Contains('.') ? name[..name.LastIndexOf('.')] : name;
+        return LangDirs.Contains(stem);
+    }
+
+    private static bool IsI18n(string path)
+        => path.StartsWith("i18n/", StringComparison.OrdinalIgnoreCase) ||
+           path.Contains("/i18n/", StringComparison.OrdinalIgnoreCase) ||
+           path.EndsWith(".translation", StringComparison.OrdinalIgnoreCase);
+
+    public ExtractionResult Extract(GameEntry game, ExtractionOptions options,
+        IProgress<string>? progress, CancellationToken ct)
+    {
+        var result = new ExtractionResult();
+        var found = FindPack(game);
+        if (found is null)
+        {
+            result.Warnings.Add("没找到可读的 .pck（也没有内嵌 pck 的 exe）。v4 格式（Godot 4.7）暂不支持。");
+            result.Summary = "没有可读的 Godot 数据包";
+            return result;
+        }
+
+        var (pck, source) = found.Value;
+        var all = pck.Entries.ToList();
+        var targets = all
+            .Where(e => !IsI18n(e.Path) && !InLangDir(e.Path))
+            .Where(e => BinaryExt.Contains(Ext(e.Path)) || TextExt.Contains(Ext(e.Path)))
+            .ToList();
+        var skippedI18n = all.Count(e => IsI18n(e.Path) || InLangDir(e.Path));
+        var binaryCount = targets.Count(e => BinaryExt.Contains(Ext(e.Path)));
+
+        foreach (var entry in targets)
+        {
+            ct.ThrowIfCancellationRequested();
+            if (entry.Size == 0 || entry.Size > MaxEntryBytes) continue;
+            var rel = "pck|" + entry.Path.TrimStart('/');
+            try
+            {
+                var bytes = pck.ReadData(entry);
+                int before = result.Segments.Count;
+                var ext = Ext(entry.Path);
+                if (BinaryExt.Contains(ext)) ScanBinaryStrings(bytes, rel, options, result, ext == ".scn");
+                else if (ext == ".json") ScanJson(bytes, rel, options, result);
+                else if (ext is ".tscn" or ".tres") ScanQuoted(bytes, rel, options, result);
+                else ScanLines(bytes, rel, options, result);
+                result.FilesScanned++;
+                var added = result.Segments.Count - before;
+                if (added > 0) progress?.Report($"{entry.Path}：{added} 条");
+            }
+            catch (Exception ex)
+            {
+                result.Warnings.Add($"{entry.Path}：{ex.Message}");
+            }
+        }
+
+        result.Warnings.Add($"pck 来源：{Path.GetFileName(source)}" + (pck.IsEmbedded ? "（exe 内嵌）" : "") +
+                            $"，Godot {pck.GodotVersion}，pck v{pck.FormatVersion}；" +
+                            $"扫了 {binaryCount} 个二进制资源 + {targets.Count - binaryCount} 个文本文件" +
+                            (skippedI18n > 0 ? $"，跳过 {skippedI18n} 个 i18n 译文表" : "") + "。");
+        if (result.Segments.Count == 0)
+            result.Warnings.Add("这个包里没找到可翻译的文案：资源里大多是类名/资源名（AbilityData、Texture2D…），" +
+                                "剧情可能在代码里生成，或使用了 v4 新格式的 pck。");
+        result.Warnings.Add("Godot 目前只读：译文不会写回 .pck。可以先翻译、导出，再用打包工具自行处理。");
+
+        result.Summary = $"扫描 {result.FilesScanned} 个资源（pck 内共 {pck.Entries.Count} 个文件），提取 {result.Segments.Count} 条";
+        Log.Info(result.Summary);
+        return result;
+    }
+
+    private static string Ext(string path) => Path.GetExtension(path).ToLowerInvariant();
+
+    private static void Add(ExtractionResult result, string rel, string locator, string text, string kind)
+        => result.Segments.Add(new Segment
+        {
+            Id = $"{rel}#{result.Segments.Count}",
+            File = rel,
+            Locator = locator,
+            Original = text,
+            Kind = kind
+        });
+
+    /// <summary>JSON：只取字符串值（键名只在"像标题"时才收）。</summary>
+    private static void ScanJson(byte[] data, string rel, ExtractionOptions options, ExtractionResult result)
+    {
+        var text = Encoding.UTF8.GetString(data);
+        if (text.Contains('\uFFFD')) return;
+        JsonNode? root;
+        try { root = JsonNode.Parse(text); } catch { ScanLines(data, rel, options, result); return; }
+        Walk(root, rel, options, result);
+    }
+
+    private static void Walk(JsonNode? node, string rel, ExtractionOptions options, ExtractionResult result)
+    {
+        switch (node)
+        {
+            case JsonValue v:
+                if (v.GetValueKind() != JsonValueKind.String) return;
+                var s = v.GetValue<string>();
+                if (!LooksLikeProse(s) || !TextFilter.ShouldTranslate(s, options)) return;
+                Add(result, rel, result.Segments.Count.ToString(), s, "message");
+                break;
+            case JsonArray arr:
+                foreach (var item in arr) Walk(item, rel, options, result);
+                break;
+            case JsonObject obj:
+                foreach (var (key, value) in obj)
+                {
+                    if (key.Length is > 2 and < 60 && key.Contains(' ') && !key.Contains('_') &&
+                        LooksLikeProse(key) && TextFilter.ShouldTranslate(key, options))
+                        Add(result, rel, result.Segments.Count.ToString(), key, "other");
+                    Walk(value, rel, options, result);
+                }
+                break;
+        }
+    }
+
+    private static readonly Regex Quoted = new("\"((?:[^\"\\\\]|\\\\.){4,600})\"", RegexOptions.Compiled);
+
+    /// <summary>.tscn/.tres：只取引号里的字符串。</summary>
+    private static void ScanQuoted(byte[] data, string rel, ExtractionOptions options, ExtractionResult result)
+    {
+        var text = Encoding.UTF8.GetString(data);
+        if (text.Contains('\uFFFD')) return;
+        foreach (Match m in Quoted.Matches(text))
+        {
+            var s = m.Groups[1].Value;
+            if (s.Contains("://") || s.StartsWith("uid:")) continue;
+            if (!LooksLikeProse(s) || !TextFilter.ShouldTranslate(s, options)) continue;
+            Add(result, rel, result.Segments.Count.ToString(), s, "message");
+        }
+    }
+
+    /// <summary>.csv/.txt：按行。</summary>
+    private static void ScanLines(byte[] data, string rel, ExtractionOptions options, ExtractionResult result)
+    {
+        var text = Encoding.UTF8.GetString(data);
+        if (text.Contains('\uFFFD')) return;
+        var lines = text.Replace("\r\n", "\n").Split('\n');
+        for (int i = 0; i < lines.Length; i++)
+        {
+            var t = lines[i].Trim().Trim('"', ',');
+            if (!LooksLikeProse(t) || !TextFilter.ShouldTranslate(t, options)) continue;
+            Add(result, rel, (i + 1).ToString(), t, "other");
+        }
+    }
+
+    /// <summary>
+    /// 二进制资源：字符串是 <c>uint32 长度 + UTF-8 字节</c>。只收严格 UTF-8、
+    /// 且有"句子特征"的（有空格 / 有 CJK / 首字母大写且够长）。
+    /// </summary>
+    private static void ScanBinaryStrings(byte[] data, string rel, ExtractionOptions options,
+        ExtractionResult result, bool strictScene)
+    {
+        var span = data.AsSpan();
+        var strict = new UTF8Encoding(false, throwOnInvalidBytes: true);
+        for (int i = 0; i + 4 <= span.Length; i++)
+        {
+            var len = BitConverter.ToUInt32(span[i..(i + 4)]);
+            if (len < MinStringLength || len > MaxStringLength) continue;
+            if (i + 4 + (int)len > span.Length) continue;
+
+            string text;
+            try { text = strict.GetString(span.Slice(i + 4, (int)len)).TrimEnd('\0'); }
+            catch (DecoderFallbackException) { continue; }
+            if (text.Length < MinStringLength) continue;
+
+            if (!LooksLikeDialogue(text) || !TextFilter.ShouldTranslate(text, options)) continue;
+            // .scn 里大量是骨骼/节点名（"Forearm - Right"、"IK Joint"）：只认像句子的
+            if (strictScene && !LooksLikeSceneDialogue(text)) continue;
+            Add(result, rel, result.Segments.Count.ToString(), text, "message");
+            i += 3 + (int)len;
+        }
+    }
+
+    /// <summary>.scn 里只认句子：有 CJK / 以句末标点结尾 / 够长且空格多。</summary>
+    private static bool LooksLikeSceneDialogue(string s)
+    {
+        if (TextFilter.ContainsCjk(s)) return true;
+        // "Shadow - Hand - Left" 这类骨骼/节点名：每个词都大写、用 " - " 连接
+        var words = s.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                     .Where(w => w != "-").ToArray();
+        if (words.Length >= 3 && s.Contains(" - ") &&
+            words.Count(w => w.Length > 0 && char.IsUpper(w[0])) >= words.Length - 1) return false;
+        if (s.EndsWith('.') || s.EndsWith('!') || s.EndsWith('?') || s.EndsWith('…') ||
+            s.EndsWith('。') || s.EndsWith('！') || s.EndsWith('？')) return true;
+        var spaces = s.Count(char.IsWhiteSpace);
+        return s.Length >= 20 && spaces >= 3;
+    }
+
+    /// <summary>
+    /// 二进制资源里只认"明显是文案"的：有空格 / 有 CJK / 以句末标点结尾。
+    /// Godot 资源里大量是类名（AbilityData、Texture2D、Script），它们也符合"首字母大写"，
+    /// 不能算句子，否则提取结果全是噪声。
+    /// </summary>
+    private static bool LooksLikeDialogue(string s)
+    {
+        if (!LooksLikeProse(s)) return false;
+        if (s.Any(char.IsWhiteSpace)) return true;
+        if (TextFilter.ContainsCjk(s)) return true;
+        return s.Length >= 12 && (s.EndsWith('.') || s.EndsWith('!') || s.EndsWith('?') ||
+                                  s.EndsWith('。') || s.EndsWith('！') || s.EndsWith('？'));
+    }
+
+    /// <summary>像自然语言，而不是路径/ID/二进制碎片。</summary>
+    private static bool LooksLikeProse(string s)
+    {
+        if (s.Length < MinStringLength) return false;
+        if (s.Contains('\u0000') || s.Contains('\uFFFD')) return false;
+        if (s.StartsWith("res://") || s.StartsWith("user://") || s.StartsWith("uid://")) return false;
+        if (s.StartsWith('.') && s.Contains('/')) return false;
+        if (s.Contains('\\') && s.Contains('/')) return false;
+        if (s.Count(c => c == '/') > 2) return false;
+
+        var letters = s.Count(char.IsLetter);
+        if (letters < 2) return false;
+        // 标点/符号太多（二进制碎片常见 ";Fq>"、"fff?"）
+        var odd = s.Count(c => !char.IsLetterOrDigit(c) && !char.IsWhiteSpace(c) && c != '.' && c != ',' &&
+                                 c != '!' && c != '?' && c != '\'' && c != '"' && c != ':' && c != ';' &&
+                                 c != '-' && c != '(' && c != ')' && c != '…');
+        if (odd > s.Length * 0.15) return false;
+
+        var hasSpace = s.Any(char.IsWhiteSpace);
+        var hasCjk = TextFilter.ContainsCjk(s);
+        if (hasSpace || hasCjk) return true;
+        // 单个词：要够长且首字母大写（"Resource"、"Pinkie"）；全小写标识符不要
+        return s.Length >= 6 && char.IsUpper(s[0]) && letters >= s.Length * 0.7;
+    }
+
+    public PatchResult Apply(GameEntry game, TranslationProject project, PatchOptions options,
+        IProgress<string>? progress, CancellationToken ct)
+    {
+        var result = new PatchResult();
+        result.Warnings.Add("Godot 的 .pck 写回还没实现：这次没有改动任何游戏文件。" +
+                            "（改 .scn/.res 要重建变体表，风险高，后续单独做）");
+        return result;
+    }
+
+    public string? FindSaveDirectory(GameEntry game) => null;
+}

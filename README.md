@@ -34,7 +34,8 @@
 | RPG Maker XP / VX / VX Ace | ✅ | ✅ 对白/选项/角色/道具/技能/系统用语（Ruby Marshal） | ✅ 字节级回写 |
 | WOLF RPG Editor | ✅ | ✅ 只读（`Data.wolf` / `.dat`） | — |
 | **Electron**（`resources/app.asar`） | ✅ | ✅ `game/**/*.json`（跳过 i18n） | ✅ 重打包 asar（备份+校验） |
-| Unity / Godot / SRPG / RM2000-2003 | ✅ 识别 | — | — |
+| **Godot**（`.pck` / exe 内嵌） | ✅ | ✅ `.scn/.res`、`.json/.csv/.txt`（跳过 i18n） | — 只读 |
+| Unity / SRPG / RM2000-2003 | ✅ 识别 | — | — |
 | 通用文本 | ✅ 兜底 | ✅ JSON/TXT/CSV/KS | JSON/TXT |
 
 **翻译**

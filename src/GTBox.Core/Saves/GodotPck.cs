@@ -33,6 +33,12 @@ public sealed class GodotPck
     public uint PackFlags { get; set; }
     public ulong FileBase { get; set; }
     public ulong DirOffset { get; set; }
+
+    /// <summary>pck 在文件里的起点：独立 .pck 是 0，内嵌在 exe 末尾时不是 0。</summary>
+    public ulong BaseOffset { get; private set; }
+
+    /// <summary>这个 pck 是不是从 exe 末尾取出来的。</summary>
+    public bool IsEmbedded => BaseOffset > 0;
     public List<GodotPckEntry> Entries { get; } = new();
 
     private byte[] _headerTail = Array.Empty<byte>();
@@ -47,7 +53,21 @@ public sealed class GodotPck
     {
         try
         {
-            return ReadCore(path);
+            return ReadCore(path, 0);
+        }
+        catch (InvalidDataException magicError)
+        {
+            // 不是独立 pck：可能内嵌在 exe 末尾（Godot 导出单文件游戏的做法）
+            var embedded = TryFindEmbedded(path);
+            if (embedded is null) throw magicError;
+            try
+            {
+                return ReadCore(path, embedded.Value);
+            }
+            catch (EndOfStreamException)
+            {
+                throw new InvalidDataException("内嵌 pck 被截断或已损坏（读文件表时提前结束）");
+            }
         }
         catch (EndOfStreamException)
         {
@@ -55,10 +75,37 @@ public sealed class GodotPck
         }
     }
 
-    private static GodotPck ReadCore(string path)
+    /// <summary>
+    /// 内嵌 pck 的尾部：<c>[pck 数据][uint64 pck_size][uint32 "GDPC"]</c>，
+    /// 起点 = 文件长度 - 12 - pck_size。找不到返回 null。
+    /// </summary>
+    public static ulong? TryFindEmbedded(string path)
     {
-        var pck = new GodotPck { _sourcePath = path };
+        try
+        {
+            using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+            if (fs.Length < 12 + 32) return null;
+            fs.Seek(-12, SeekOrigin.End);
+            var tail = new byte[12];
+            if (fs.Read(tail, 0, 12) != 12) return null;
+            var pckSize = BitConverter.ToUInt64(tail, 0);
+            var magic = BitConverter.ToUInt32(tail, 8);
+            if (magic != Magic || pckSize == 0) return null;
+            var start = (ulong)fs.Length - 12 - pckSize;
+            if (start >= (ulong)fs.Length) return null;
+            fs.Seek((long)start, SeekOrigin.Begin);
+            var head = new byte[4];
+            if (fs.Read(head, 0, 4) != 4) return null;
+            return BitConverter.ToUInt32(head, 0) == Magic ? start : null;
+        }
+        catch { return null; }
+    }
+
+    private static GodotPck ReadCore(string path, ulong baseOffset)
+    {
+        var pck = new GodotPck { _sourcePath = path, BaseOffset = baseOffset };
         using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+        if (baseOffset > 0) fs.Seek((long)baseOffset, SeekOrigin.Begin);
         using var br = new BinaryReader(fs);
         var magic = br.ReadUInt32();
         if (magic != Magic) throw new InvalidDataException("不是 Godot 的 .pck 文件（magic 应为 GDPC）");
@@ -67,6 +114,8 @@ public sealed class GodotPck
         pck.GodotMajor = br.ReadUInt32();
         pck.GodotMinor = br.ReadUInt32();
         pck.GodotPatch = br.ReadUInt32();
+        if (pck.FormatVersion == 4)
+            throw new NotSupportedException("这个 pck 是 Godot 4.7 的新格式（v4 文件表布局变了），暂不支持");
         if (pck.FormatVersion is < 1 or > 3)
             throw new NotSupportedException($"不支持的 pck 版本 {pck.FormatVersion}（支持 1/2/3）");
 
@@ -85,8 +134,9 @@ public sealed class GodotPck
             {
                 pck._headerTail = br.ReadBytes(rest);
             }
-            fs.Position = (long)pck.DirOffset;
-            entriesPos = (long)pck.DirOffset;
+            // v3/v4 的 dir_offset 相对 pck 起点
+            fs.Position = (long)baseOffset + (long)pck.DirOffset;
+            entriesPos = fs.Position;
         }
         else
         {
@@ -152,7 +202,9 @@ public sealed class GodotPck
     }
 
     public long AbsoluteOffset(GodotPckEntry entry)
-        => (PackFlags & PackRelFilebase) != 0 ? (long)(FileBase + entry.Offset) : (long)entry.Offset;
+        => (long)BaseOffset + ((PackFlags & PackRelFilebase) != 0
+            ? (long)(FileBase + entry.Offset)
+            : (long)entry.Offset);
 
     /// <summary>读取全部条目内容（大包慎用）。</summary>
     public void LoadAllData()
