@@ -97,7 +97,7 @@
 
                 <StackPanel Grid.Row="2" Margin="20,10,20,18">
                     <TextBlock Text="本地翻译 · 不注入进程" Style="{StaticResource MutedText}" FontSize="11"/>
-                    <TextBlock Text="v1.58.0" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
+                    <TextBlock Text="v1.59.0" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
                 </StackPanel>
             </Grid>
         </Border>
@@ -279,7 +279,15 @@
                                         <TextBlock Text="{Binding CheatStatus}" Style="{StaticResource MutedText}" FontSize="11"
                                                    Margin="0,4,0,0" TextWrapping="Wrap"/>
 
-                                        <TextBlock Text="翻译回写备份" Style="{StaticResource H2}" FontSize="12" Margin="0,18,0,6"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                                    <TextBlock Text="翻译回写备份" Style="{StaticResource H2}" FontSize="12" VerticalAlignment="Center"/>
+                                    <Button Content="导出还原包…" Command="{Binding ExportRestoreKitCommand}" Style="{StaticResource SubtleButton}"
+                                            FontSize="11" Margin="12,0,0,0"
+                                            ToolTip="把写回前的原始文件打包成 zip（默认放在游戏目录旁边），换电脑时靠它复原"/>
+                                    <Button Content="从还原包复原…" Command="{Binding ImportRestoreKitCommand}" Style="{StaticResource SubtleButton}"
+                                            FontSize="11" Margin="6,0,0,0"
+                                            ToolTip="用还原包里的原始文件覆盖回游戏目录（会把译文还原成原文）"/>
+                                </StackPanel>
                                         <ItemsControl ItemsSource="{Binding Backups}">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
