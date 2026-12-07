@@ -1,4 +1,6 @@
 using System.Diagnostics;
+using System.Text;
+using System.Text.Json;
 using System.IO;
 using System.Reflection;
 using GTBox.Core;
@@ -61,16 +63,135 @@ public static class UpdateService
         }
     }
 
-    /// <summary>静默运行安装包（原地升级），调用方随后应退出程序。</summary>
-    public static void RunInstaller(string setupPath)
+    /// <summary>
+    /// 静默运行安装包：写一个"更新脚本"并把安装交给它，自己随后退出。
+    ///
+    /// 这样做是因为：直接 <c>Process.Start(setup)</c> 后立刻 Shutdown，安装器要等本进程真正退出
+    /// 才能替换 GTBox.exe；而 Inno 静默安装默认不会重新拉起程序（旧版 <c>[Run]</c> 带 skipifsilent），
+    /// 于是表现为"更新完不自动启动 / 看起来没更新"。
+    /// 现在由脚本负责：等本进程退出 → 静默安装（带日志）→ 检查退出码 → 重新启动 GTBox。
+    /// </summary>
+    public static void RunInstaller(string setupPath, string targetVersion)
     {
         BackupBeforeUpdate();
-        var dir = Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory));
-        var args = "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS";
-        if (IsInstalled && !string.IsNullOrEmpty(dir)) args += $" /DIR=\"{dir}\"";
+        var appDir = Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory))
+                     ?? AppContext.BaseDirectory;
+        var updatesDir = DownloadDirectory;
+        Directory.CreateDirectory(updatesDir);
+        Directory.CreateDirectory(Path.Combine(AppPaths.DataDir, "logs"));
 
-        var psi = new ProcessStartInfo(setupPath) { UseShellExecute = true, Arguments = args };
+        // 记下"正在升级到哪个版本"，下次启动用来确认升级是否真的成功
+        var pending = new PendingUpdate
+        {
+            Version = targetVersion,
+            SetupPath = setupPath,
+            AppDir = appDir,
+            StartedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
+        };
+        File.WriteAllText(PendingPath, JsonSerializer.Serialize(pending, JsonOptions), new UTF8Encoding(false));
+
+        var script = Path.Combine(updatesDir, "apply-update.cmd");
+        var log = Path.Combine(AppPaths.DataDir, "logs", "update.log");
+        File.WriteAllText(script, BuildUpdateScript(setupPath, targetVersion, appDir, log), new UTF8Encoding(false));
+
+        // detached 启动，避免本进程退出把子进程带走
+        var psi = new ProcessStartInfo("cmd.exe", $"/c start \"\" /min \"{script}\"")
+        {
+            UseShellExecute = true,
+            WindowStyle = ProcessWindowStyle.Minimized
+        };
         Process.Start(psi);
+        Log.Info($"已安排更新脚本：{script}（目标 {targetVersion}）");
+    }
+
+    /// <summary>
+    /// 生成更新脚本：等 GTBox 退出 → 静默安装（带日志）→ 重新启动。
+    /// 单独拆出来是为了能在自测里检查脚本内容，不用真的跑安装。
+    /// </summary>
+    public static string BuildUpdateScript(string setupPath, string targetVersion, string appDir, string logPath)
+    {
+        return $"""
+@echo off
+setlocal
+set "LOG={logPath}"
+set "SETUP={setupPath}"
+set "APP={appDir}"
+echo [%date% %time%] 等待 GTBox 退出 >> "%LOG%"
+:waitapp
+tasklist /FI "IMAGENAME eq GTBox.exe" 2>nul | find /I "GTBox.exe" >nul
+if not errorlevel 1 (
+  timeout /t 1 /nobreak >nul
+  goto waitapp
+)
+echo [%date% %time%] 开始静默安装 {targetVersion} >> "%LOG%"
+"{setupPath}" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /FORCECLOSEAPPLICATIONS /DIR="%APP%" /LOG="%LOG%.install.log"
+set "RC=%ERRORLEVEL%"
+echo [%date% %time%] 安装退出码 %RC% >> "%LOG%"
+timeout /t 2 /nobreak >nul
+if exist "%APP%\GTBox.exe" (
+  echo [%date% %time%] 重新启动 GTBox >> "%LOG%"
+  start "" "%APP%\GTBox.exe"
+) else (
+  echo [%date% %time%] 找不到 %APP%\GTBox.exe，未重启 >> "%LOG%"
+)
+endlocal
+""";
+    }
+
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        WriteIndented = true,
+        PropertyNameCaseInsensitive = true
+    };
+
+    public static string PendingPath => Path.Combine(DownloadDirectory, "pending.json");
+
+    public sealed class PendingUpdate
+    {
+        public string Version { get; set; } = "";
+        public string SetupPath { get; set; } = "";
+        public string AppDir { get; set; } = "";
+        public long StartedAt { get; set; }
+    }
+
+    public static PendingUpdate? ReadPending()
+    {
+        try
+        {
+            var path = PendingPath;
+            if (!File.Exists(path)) return null;
+            return JsonSerializer.Deserialize<PendingUpdate>(File.ReadAllText(path, Encoding.UTF8), JsonOptions);
+        }
+        catch { return null; }
+    }
+
+    public static void ClearPending()
+    {
+        try { if (File.Exists(PendingPath)) File.Delete(PendingPath); } catch { }
+    }
+
+    /// <summary>
+    /// 启动时确认上一次自动升级有没有成功：
+    /// 成功 → 清掉标记；失败 → 返回一段提示（版本没变、安装日志在哪）。
+    /// </summary>
+    public static string? TakePendingResult()
+    {
+        var pending = ReadPending();
+        if (pending is null || string.IsNullOrWhiteSpace(pending.Version)) return null;
+        ClearPending();
+
+        if (!Version.TryParse(pending.Version.TrimStart('v', 'V'), out var target)) return null;
+        var current = CurrentVersion;
+        if (current.CompareTo(new Version(target.Major, target.Minor, Math.Max(target.Build, 0))) >= 0)
+            return null;   // 已经是最新，静默处理
+
+        var log = Path.Combine(AppPaths.DataDir, "logs", "update.log");
+        var installLog = log + ".install.log";
+        return $"上次自动升级到 {pending.Version} 没有成功（当前仍是 {VersionText}）。\n\n" +
+               "可以试试：\n" +
+               "· 关闭 GTBox 后，手动运行下载好的安装包\n" +
+               $"· 或者用浏览器打开发布页重新下载\n\n" +
+               $"日志：{log}\n安装日志：{installLog}";
     }
 
     /// <summary>打开 Release 页面（绿色版让用户自己下 zip）。</summary>

@@ -150,6 +150,13 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         StatusText = $"已加载 {Games.Count} 个游戏 · 数据目录 {AppPaths.DataDir}";
 
         ScheduleAutoUpdateCheck();
+        // 上次自动升级如果没成功（版本没变），这里明确告诉用户，而不是让人以为"更新失效了"
+        var pendingResult = UpdateService.TakePendingResult();
+        if (!string.IsNullOrWhiteSpace(pendingResult))
+        {
+            StatusText = "上次自动升级没有成功";
+            Ui.Error(pendingResult);
+        }
         if (!string.IsNullOrEmpty(Settings.LastGameId))
             SelectedGame = Games.FirstOrDefault(g => g.Id == Settings.LastGameId);
     }

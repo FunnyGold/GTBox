@@ -97,7 +97,7 @@
 
                 <StackPanel Grid.Row="2" Margin="20,10,20,18">
                     <TextBlock Text="本地翻译 · 不注入进程" Style="{StaticResource MutedText}" FontSize="11"/>
-                    <TextBlock Text="v1.69.0" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
+                    <TextBlock Text="v1.69.1" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
                 </StackPanel>
             </Grid>
         </Border>
@@ -824,226 +824,236 @@
                 <!-- ────────── 4. 术语表 ────────── -->
                 <Grid Visibility="{Binding PageIndex, Converter={StaticResource PageVis}, ConverterParameter=3}">
                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <Grid Margin="26,20,26,12">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <StackPanel>
+                        <Grid Margin="26,20,26,16">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>   <!-- 0 标题 -->
+                                <RowDefinition Height="Auto"/>   <!-- 1 搜索 + 主要操作 -->
+                                <RowDefinition Height="Auto"/>   <!-- 2 范围切换 + 批量操作 -->
+                                <RowDefinition Height="Auto"/>   <!-- 3 高级 -->
+                                <RowDefinition Height="Auto"/>   <!-- 4 术语表格 -->
+                                <RowDefinition Height="Auto"/>   <!-- 5 候选 -->
+                                <RowDefinition Height="Auto"/>   <!-- 6 预览 -->
+                                <RowDefinition Height="Auto"/>   <!-- 7 缓存 -->
+                            </Grid.RowDefinitions>
+
+                            <!-- 0. 标题 -->
+                            <StackPanel Grid.Row="0">
                                 <TextBlock Text="术语表" Style="{StaticResource H1}"/>
-                                <TextBlock Text="人名、地名、专有名词的强制译法。翻译前会替换成占位符，翻完再换回来，避免同一个名字被译成三种写法。"
-                                           Style="{StaticResource MutedText}" Margin="0,4,0,0"/>
-                                <TextBox Width="240" HorizontalAlignment="Left" Style="{StaticResource InputBox}" Margin="0,10,0,0"
-                                         Text="{Binding GlossarySearch, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                         ToolTip="按原文或译文搜索（留空显示全部）"/>
+                                <TextBlock Style="{StaticResource MutedText}" Margin="0,4,0,0" TextWrapping="Wrap"
+                                           Text="人名、地名、专有名词的强制译法。翻译前会替换成占位符，翻完再换回来，避免同一个名字被译成三种写法。"/>
                             </StackPanel>
-                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                <Button Content="新增术语" Command="{Binding AddGlossaryCommand}" Style="{StaticResource PrimaryButton}"/>
-                                <Button Content="翻译术语…" Command="{Binding TranslateGlossaryCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
-                                        ToolTip="把术语表里还没译文的条目批量发给当前引擎"/>
-                                <Button Content="扫描名词…" Command="{Binding SuggestGlossaryCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
-                                        ToolTip="从游戏原文里提取人名/地名/专有名词候选"/>
-                                <CheckBox Content="只看出现≥2次" Style="{StaticResource DarkCheckBox}" Margin="8,0,0,0" VerticalAlignment="Center"
-                                          IsChecked="{Binding GlossaryScanOnlyFrequent, Mode=TwoWay}"
-                                          ToolTip="勾上：过滤只出现一次的词（噪音少）；去掉：连出现一次的词也列（第一次提取时可以打开）"/>
-                                <Button Content="保存" Command="{Binding SaveGlossaryCommand}" Style="{StaticResource SubtleButton}" Margin="8,0,0,0"/>
-                            </StackPanel>
-                        </Grid>
 
-                        <StackPanel Grid.Row="1" Margin="0,10,0,0">
-                            <WrapPanel>
-                                <RadioButton Content="{Binding GameTabText}" GroupName="GlossaryScope" Style="{StaticResource DarkRadio}"
-                                             IsChecked="{Binding IsGameTab, Mode=TwoWay}" Margin="0,0,16,6" VerticalAlignment="Center"/>
-                                <RadioButton Content="{Binding GlobalTabText}" GroupName="GlossaryScope" Style="{StaticResource DarkRadio}"
-                                             IsChecked="{Binding IsGlobalTab, Mode=TwoWay}" Margin="0,0,16,6" VerticalAlignment="Center"/>
-                                <Border Width="1" Background="{StaticResource Border}" Margin="0,4,14,10"/>
-                                <Button Content="启用选中" Click="OnGlossaryEnableSelected" Style="{StaticResource SubtleButton}" Margin="0,0,6,6"/>
-                                <Button Content="停用选中" Click="OnGlossaryDisableSelected" Style="{StaticResource SubtleButton}" Margin="0,0,6,6"/>
-                                <Button Content="锁定选中" Click="OnGlossaryLockSelected" Style="{StaticResource SubtleButton}" Margin="0,0,6,6"
-                                        ToolTip="锁定=已校对：不会被翻译术语覆盖，也不会被导入更新"/>
-                                <Button Content="解锁选中" Click="OnGlossaryUnlockSelected" Style="{StaticResource SubtleButton}" Margin="0,0,6,6"/>
-                                <Button Content="删除选中" Click="OnDeleteGlossarySelected" Style="{StaticResource SubtleButton}"
-                                        Margin="0,0,14,6" Foreground="{StaticResource Danger}"/>
-                                <CheckBox Content="强制覆盖译文" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding GlossaryEnforce}"
-                                          VerticalAlignment="Center" Margin="0,0,14,6"
-                                          ToolTip="开启后：翻译时把译文里的术语原文强制换成术语译文，可一键套到已有译文"/>
-                                <TextBlock Text="状态" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                <ComboBox Width="96" ItemsSource="{Binding GlossaryStatusFilterOptions}" SelectedIndex="{Binding GlossaryStatusFilterIndex, Mode=TwoWay}"
-                                          Style="{StaticResource DarkCombo}" Margin="0,0,6,8"/>
-                                <TextBlock Text="{Binding GlossaryCandidatesText}" Style="{StaticResource MutedText}"
-                                           VerticalAlignment="Center" Margin="8,0,0,0" FontSize="11"/>
-                            </WrapPanel>
-                            <TextBlock Text="{Binding GlossaryTabHint}" Style="{StaticResource MutedText}" FontSize="10.5"
-                                       Margin="2,0,0,0" TextWrapping="Wrap"/>
-                        </StackPanel>
-                        
-                        <Expander Grid.Row="1" Header="高级：重译 / 替换旧译法 / 巡检 / 冲突 / 导入导出" Foreground="{StaticResource Muted}"
-                                  FontSize="11" Margin="0,4,0,0" VerticalAlignment="Bottom" IsExpanded="False">
-                            <Border Background="#0B0E13" CornerRadius="8" Padding="12" Margin="0,6,0,0">
-                                <StackPanel>
-                                    <WrapPanel>
-                                    <TextBlock Text="数据" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                    <Button Content="导出 CSV" Command="{Binding GlossaryExportCommand}" Style="{StaticResource SubtleButton}" Margin="0,0,6,8"/>
-                                    <Button Content="导入 CSV" Command="{Binding GlossaryImportCommand}" Style="{StaticResource SubtleButton}" Margin="0,0,6,8"/>
-                                    <CheckBox Content="只新增" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding GlossaryImportAddOnly}"
-                                              VerticalAlignment="Center" Margin="0,0,6,8" ToolTip="导入时只新增，不覆盖已有译文（锁定的条目永远不覆盖）"/>
-                                    <TextBlock Text="新条目范围" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                    <ComboBox Width="78" ItemsSource="{Binding GlossaryScopeOptions}" SelectedIndex="{Binding NewGlossaryScopeIndex, Mode=TwoWay}"
-                                              Style="{StaticResource DarkCombo}" Margin="0,0,10,8"/>
-                                    <TextBlock Text="导入范围" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                    <ComboBox Width="78" ItemsSource="{Binding GlossaryImportScopeOptions}" SelectedIndex="{Binding GlossaryImportScopeIndex, Mode=TwoWay}"
-                                              Style="{StaticResource DarkCombo}" Margin="0,0,10,8"/>
-                                    <Button Content="术语表体检…" Command="{Binding AuditGlossaryCommand}" Style="{StaticResource GhostButton}"
-                                            Margin="0,0,6,8" ToolTip="只读检查：重复 / 同原文多译文 / 原文=译文 / 太长 / 疑似模型输出 / 没命中过…并导出报告 CSV"/>
-                                    <Button Content="合并清理…" Command="{Binding CleanupGlossaryCommand}" Style="{StaticResource GhostButton}"
-                                            Margin="0,0,6,8" ToolTip="停用重复/冲突/原文=译文/没有译文的条目（不删除，可撤销）"/>
+                            <!-- 1. 搜索 + 主要操作（自动换行，不再挤到标题右边） -->
+                            <Border Grid.Row="1" Background="{StaticResource Card}" BorderBrush="{StaticResource Border}"
+                                    BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,12,0,0">
+                                <WrapPanel>
+                                    <TextBox Width="260" Style="{StaticResource InputBox}"
+                                             Text="{Binding GlossarySearch, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                             ToolTip="按原文或译文搜索（留空显示全部）"/>
+                                    <Button Content="新增术语" Command="{Binding AddGlossaryCommand}" Style="{StaticResource PrimaryButton}" Margin="10,0,0,0"/>
+                                    <Button Content="翻译术语…" Command="{Binding TranslateGlossaryCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
+                                            ToolTip="把术语表里还没译文的条目批量发给当前引擎"/>
+                                    <Button Content="扫描名词…" Command="{Binding SuggestGlossaryCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
+                                            ToolTip="从游戏原文里提取人名/地名/专有名词候选"/>
+                                    <CheckBox Content="只看出现≥2次" Style="{StaticResource DarkCheckBox}" Margin="10,0,0,0" VerticalAlignment="Center"
+                                              IsChecked="{Binding GlossaryScanOnlyFrequent, Mode=TwoWay}"
+                                              ToolTip="勾上：过滤只出现一次的词（噪音少）；去掉：连出现一次的词也列（第一次提取时可以打开）"/>
+                                    <Button Content="保存" Command="{Binding SaveGlossaryCommand}" Style="{StaticResource SubtleButton}" Margin="10,0,0,0"/>
                                 </WrapPanel>
-
-                                <WrapPanel Margin="0,2,0,0">
-                                    <TextBlock Text="翻译" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                    <Button Content="翻译术语…" Command="{Binding TranslateGlossaryCommand}" Style="{StaticResource GhostButton}" Margin="0,0,6,8"
-                                            ToolTip="把还没译文的术语批量发给当前引擎（锁定的不会被覆盖）"/>
-                                    <Button Content="按术语表重译…" Command="{Binding RetranslateByGlossaryCommand}" Style="{StaticResource GhostButton}"
-                                            Margin="0,0,6,8" ToolTip="把原文命中术语、已经翻过的条目重新翻译一遍"/>
-                                    <Button Content="重译未落实项" Command="{Binding RetranslateUnfulfilledCommand}" Style="{StaticResource SubtleButton}"
-                                            Margin="0,0,6,8" ToolTip="只重翻「巡检未落实」挑出来的那几条"/>
-
-                                    <TextBlock Text="工具" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="16,0,6,0"/>
-                                    <Button Content="更多工具…" Style="{StaticResource SubtleButton}" Margin="0,0,6,8"
-                                            ToolTip="巡检未落实 / 替换旧译法 / 撤销替换 / 检查冲突 / 撤销清理 / 设为全局 / 设为本游戏">
-                                        <Button.ContextMenu>
-                                            <ContextMenu>
-                                                <MenuItem Header="巡检未落实…" Command="{Binding InspectUnfulfilledCommand}"
-                                                          ToolTipService.ToolTip="找出「原文命中术语、译文里却没出现术语译文」的条目"/>
-                                                <MenuItem Header="替换旧译法…" Command="{Binding ReplaceOldTermsCommand}"
-                                                          ToolTipService.ToolTip="改过术语译文后，把已有译文里的旧写法批量换掉（不花额度）"/>
-                                                <MenuItem Header="撤销替换" Command="{Binding UndoReplaceOldTermsCommand}"/>
-                                                <Separator/>
-                                                <MenuItem Header="检查冲突" Command="{Binding CheckGlossaryConflictsCommand}"/>
-                                                <MenuItem Header="撤销清理" Command="{Binding UndoCleanupGlossaryCommand}"/>
-                                                <Separator/>
-                                                <MenuItem Header="选中项设为全局" Click="OnGlossarySetGlobal"/>
-                                                <MenuItem Header="选中项设为本游戏" Click="OnGlossarySetGame"/>
-                                            </ContextMenu>
-                                        </Button.ContextMenu>
-                                    </Button>
-                                    </WrapPanel>
-                                </StackPanel>
                             </Border>
-                        </Expander>
 
-                        <Border Grid.Row="3" Margin="0,12,0,0" Background="{StaticResource Card}" BorderBrush="{StaticResource Border}"
-                                BorderThickness="1" CornerRadius="10" ClipToBounds="True">
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="*"/>
-                                    <RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
-                            <DataGrid MinHeight="240" ItemsSource="{Binding FilteredGlossary}" Style="{StaticResource DarkGrid}" x:Name="GlossaryGrid"
-                                          SelectionMode="Extended" SelectionUnit="FullRow"
-                                          CellEditEnding="OnGlossaryCellEditEnding">
-                                <DataGrid.Columns>
-                                    <DataGridTextColumn Header="原文（游戏里出现的写法）" Width="*" Binding="{Binding Source, Mode=TwoWay}"/>
-                                    <DataGridTextColumn Header="译文（希望显示的写法）" Width="*" Binding="{Binding Target, Mode=TwoWay}"/>
-                                    <DataGridTextColumn Header="别名（用 | 分隔）" Width="150" Binding="{Binding Aliases, Mode=TwoWay}"/>
-                                    <DataGridTextColumn Header="命中" Width="60" IsReadOnly="True" Binding="{Binding HitsText}"/>
-                                    <DataGridTextColumn Header="分类" Width="80" Binding="{Binding Category, Mode=TwoWay}"/>
-                                    <DataGridCheckBoxColumn Header="区分大小写" Width="86" Binding="{Binding CaseSensitive, Mode=TwoWay}"/>
-                                    <DataGridCheckBoxColumn Header="启用" Width="60" Binding="{Binding Enabled, Mode=TwoWay}"/>
-                                    <DataGridCheckBoxColumn Header="锁定（已校对）" Width="96" Binding="{Binding Locked, Mode=TwoWay}"/>
-                                    <DataGridTemplateColumn Header="" Width="60">
-                                        <DataGridTemplateColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <Button Content="删除" Tag="{Binding}" Click="OnDeleteGlossaryClick" Style="{StaticResource SubtleButton}"
-                                                        FontSize="10.5" Foreground="{StaticResource Danger}"/>
-                                            </DataTemplate>
-                                        </DataGridTemplateColumn.CellTemplate>
-                                    </DataGridTemplateColumn>
-                                </DataGrid.Columns>
-                            </DataGrid>
-                                    <StackPanel Grid.Row="1">
-                                        <TextBlock Text="{Binding GlossaryIncompleteText}" Style="{StaticResource MutedText}"
-                                                   FontSize="11" Foreground="#E6B450" Margin="2,6,0,0"/>
-                                        <TextBlock Text="{Binding GlossaryOldTargetHint}" Style="{StaticResource MutedText}"
-                                                   FontSize="11" Foreground="{StaticResource Accent}" Margin="2,3,0,4"/>
-                                        <TextBlock Text="{Binding UnfulfilledText}" Style="{StaticResource MutedText}"
-                                                   FontSize="11" Foreground="{StaticResource Success}" Margin="2,0,0,4"/>
-                                    </StackPanel>
-                                </Grid>
-                        </Border>
-
-                        <Expander Grid.Row="4" Header="生效预览（粘一段游戏原文，看保护/还原结果）" Foreground="{StaticResource Muted}"
-                                  FontSize="11" Margin="0,12,0,0" IsExpanded="False">
-                            <Border Background="#0B0E13" CornerRadius="8" Padding="14" Margin="0,6,0,0">
-                                <StackPanel>
-                                    <TextBox Style="{StaticResource InputBox}" Height="34"
-                                             Text="{Binding GlossaryPreviewInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=250}"
-                                             ToolTip="例如：勇者が\N[1]に攻撃した"/>
-                                    <TextBlock Style="{StaticResource MutedText}" FontSize="11" Margin="2,8,0,0" TextWrapping="Wrap"
-                                               Text="{Binding GlossaryPreviewHits}"/>
-                                    <TextBlock Style="{StaticResource MutedText}" FontSize="11" Margin="2,8,0,0" TextWrapping="Wrap">
-                                        <Run Text="保护后："/><Run Text="{Binding GlossaryPreviewProtected, Mode=OneWay}"/>
-                                    </TextBlock>
-                                    <TextBlock Style="{StaticResource MutedText}" FontSize="11" Margin="2,4,0,0" TextWrapping="Wrap">
-                                        <Run Text="模型原样返回时："/><Run Text="{Binding GlossaryPreviewRestored, Mode=OneWay}"/>
-                                    </TextBlock>
-                                </StackPanel>
-                            </Border>
-                        </Expander>
-
-                        <Expander Grid.Row="2" x:Name="CandidatesExpander"
-                                  IsExpanded="{Binding GlossaryCandidatesOpen, Mode=TwoWay}"
-                                  Expanded="OnCandidatesExpanded"
-                                  Header="人名 / 地名 / 专有名词候选（扫原文，不用先翻译）" Foreground="{StaticResource Muted}"
-                                  FontSize="11" Margin="0,12,0,0">
-                            <Border Background="#0B0E13" CornerRadius="8" Padding="14" Margin="0,6,0,0">
+                            <!-- 2. 范围切换 + 批量操作 -->
+                            <Border Grid.Row="2" Background="{StaticResource Card}" BorderBrush="{StaticResource Border}"
+                                    BorderThickness="1" CornerRadius="10" Padding="12,8" Margin="0,10,0,0">
                                 <StackPanel>
                                     <WrapPanel>
-                                        <Button Content="扫描当前游戏原文" Command="{Binding SuggestGlossaryCommand}" Style="{StaticResource GhostButton}" FontSize="11.5"/>
-                                        <Button Content="全部加入" Command="{Binding AddAllSuggestionsCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5"/>
-                                        <Button Content="清空候选" Command="{Binding ClearSuggestionsCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5"/>
+                                        <RadioButton Content="{Binding GameTabText}" GroupName="GlossaryScope" Style="{StaticResource DarkRadio}"
+                                                     IsChecked="{Binding IsGameTab, Mode=TwoWay}" Margin="0,0,16,6" VerticalAlignment="Center"/>
+                                        <RadioButton Content="{Binding GlobalTabText}" GroupName="GlossaryScope" Style="{StaticResource DarkRadio}"
+                                                     IsChecked="{Binding IsGlobalTab, Mode=TwoWay}" Margin="0,0,16,6" VerticalAlignment="Center"/>
+                                        <Border Width="1" Background="{StaticResource Border}" Margin="0,4,14,10"/>
+                                        <Button Content="启用选中" Click="OnGlossaryEnableSelected" Style="{StaticResource SubtleButton}" Margin="0,0,6,6"/>
+                                        <Button Content="停用选中" Click="OnGlossaryDisableSelected" Style="{StaticResource SubtleButton}" Margin="0,0,6,6"/>
+                                        <Button Content="锁定选中" Click="OnGlossaryLockSelected" Style="{StaticResource SubtleButton}" Margin="0,0,6,6"
+                                                ToolTip="锁定=已校对：不会被翻译术语覆盖，也不会被导入更新"/>
+                                        <Button Content="解锁选中" Click="OnGlossaryUnlockSelected" Style="{StaticResource SubtleButton}" Margin="0,0,6,6"/>
+                                        <Button Content="删除选中" Click="OnDeleteGlossarySelected" Style="{StaticResource SubtleButton}"
+                                                Margin="0,0,14,6" Foreground="{StaticResource Danger}"/>
+                                        <CheckBox Content="强制覆盖译文" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding GlossaryEnforce}"
+                                                  VerticalAlignment="Center" Margin="0,0,14,6"
+                                                  ToolTip="开启后：翻译时把译文里的术语原文强制换成术语译文，可一键套到已有译文"/>
+                                        <TextBlock Text="状态" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                        <ComboBox Width="96" ItemsSource="{Binding GlossaryStatusFilterOptions}" SelectedIndex="{Binding GlossaryStatusFilterIndex, Mode=TwoWay}"
+                                                  Style="{StaticResource DarkCombo}" Margin="0,0,10,8"/>
+                                        <TextBlock Text="{Binding GlossaryCandidatesText}" Style="{StaticResource MutedText}"
+                                                   VerticalAlignment="Center" FontSize="11" Margin="0,0,0,6"/>
                                     </WrapPanel>
-                                    <DataGrid ItemsSource="{Binding GlossarySuggestions}" Height="150" Style="{StaticResource DarkGrid}" Margin="0,6,0,0">
+                                    <TextBlock Text="{Binding GlossaryTabHint}" Style="{StaticResource MutedText}" FontSize="10.5"
+                                               Margin="2,2,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- 3. 高级工具（默认收起） -->
+                            <Expander Grid.Row="3" Header="高级：重译 / 替换旧译法 / 巡检 / 冲突 / 导入导出" Foreground="{StaticResource Muted}"
+                                      FontSize="11" Margin="0,10,0,0" IsExpanded="False">
+                                <Border Background="#0B0E13" CornerRadius="8" Padding="12" Margin="0,6,0,0">
+                                    <StackPanel>
+                                        <WrapPanel>
+                                            <TextBlock Text="数据" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                            <Button Content="导出 CSV" Command="{Binding GlossaryExportCommand}" Style="{StaticResource SubtleButton}" Margin="0,0,6,8"/>
+                                            <Button Content="导入 CSV" Command="{Binding GlossaryImportCommand}" Style="{StaticResource SubtleButton}" Margin="0,0,6,8"/>
+                                            <CheckBox Content="只新增" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding GlossaryImportAddOnly}"
+                                                      VerticalAlignment="Center" Margin="0,0,6,8" ToolTip="导入时只新增，不覆盖已有译文（锁定的条目永远不覆盖）"/>
+                                            <TextBlock Text="新条目范围" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                            <ComboBox Width="78" ItemsSource="{Binding GlossaryScopeOptions}" SelectedIndex="{Binding NewGlossaryScopeIndex, Mode=TwoWay}"
+                                                      Style="{StaticResource DarkCombo}" Margin="0,0,10,8"/>
+                                            <TextBlock Text="导入范围" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                            <ComboBox Width="78" ItemsSource="{Binding GlossaryImportScopeOptions}" SelectedIndex="{Binding GlossaryImportScopeIndex, Mode=TwoWay}"
+                                                      Style="{StaticResource DarkCombo}" Margin="0,0,10,8"/>
+                                            <Button Content="术语表体检…" Command="{Binding AuditGlossaryCommand}" Style="{StaticResource GhostButton}"
+                                                    Margin="0,0,6,8" ToolTip="只读检查：重复 / 同原文多译文 / 原文=译文 / 太长 / 疑似模型输出 / 没命中过…并导出报告 CSV"/>
+                                            <Button Content="合并清理…" Command="{Binding CleanupGlossaryCommand}" Style="{StaticResource GhostButton}"
+                                                    Margin="0,0,6,8" ToolTip="停用重复/冲突/原文=译文/没有译文的条目（不删除，可撤销）"/>
+                                        </WrapPanel>
+
+                                        <WrapPanel Margin="0,2,0,0">
+                                            <TextBlock Text="翻译" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                            <Button Content="按术语表重译…" Command="{Binding RetranslateByGlossaryCommand}" Style="{StaticResource GhostButton}"
+                                                    Margin="0,0,6,8" ToolTip="把原文命中术语、已经翻过的条目重新翻译一遍"/>
+                                            <Button Content="重译未落实项" Command="{Binding RetranslateUnfulfilledCommand}" Style="{StaticResource SubtleButton}"
+                                                    Margin="0,0,6,8" ToolTip="只重翻「巡检未落实」挑出来的那几条"/>
+
+                                            <TextBlock Text="工具" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="16,0,6,0"/>
+                                            <Button Content="更多工具…" Style="{StaticResource SubtleButton}" Margin="0,0,6,8"
+                                                    ToolTip="巡检未落实 / 替换旧译法 / 撤销替换 / 检查冲突 / 撤销清理 / 设为全局 / 设为本游戏">
+                                                <Button.ContextMenu>
+                                                    <ContextMenu>
+                                                        <MenuItem Header="巡检未落实…" Command="{Binding InspectUnfulfilledCommand}"
+                                                                  ToolTipService.ToolTip="找出「原文命中术语、译文里却没出现术语译文」的条目"/>
+                                                        <MenuItem Header="替换旧译法…" Command="{Binding ReplaceOldTermsCommand}"
+                                                                  ToolTipService.ToolTip="改过术语译文后，把已有译文里的旧写法批量换掉（不花额度）"/>
+                                                        <MenuItem Header="撤销替换" Command="{Binding UndoReplaceOldTermsCommand}"/>
+                                                        <Separator/>
+                                                        <MenuItem Header="检查冲突" Command="{Binding CheckGlossaryConflictsCommand}"/>
+                                                        <MenuItem Header="撤销清理" Command="{Binding UndoCleanupGlossaryCommand}"/>
+                                                        <Separator/>
+                                                        <MenuItem Header="选中项设为全局" Click="OnGlossarySetGlobal"/>
+                                                        <MenuItem Header="选中项设为本游戏" Click="OnGlossarySetGame"/>
+                                                    </ContextMenu>
+                                                </Button.ContextMenu>
+                                            </Button>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                            </Expander>
+
+                            <!-- 4. 术语表格（固定高度，内部滚动，避免撑爆页面） -->
+                            <Border Grid.Row="4" Height="360" Margin="0,10,0,0" Background="{StaticResource Card}" BorderBrush="{StaticResource Border}"
+                                    BorderThickness="1" CornerRadius="10" ClipToBounds="True">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <DataGrid ItemsSource="{Binding FilteredGlossary}" Style="{StaticResource DarkGrid}" x:Name="GlossaryGrid"
+                                              SelectionMode="Extended" SelectionUnit="FullRow"
+                                              CellEditEnding="OnGlossaryCellEditEnding">
                                         <DataGrid.Columns>
-                                            <DataGridTextColumn Header="原文" Width="130" IsReadOnly="True" Binding="{Binding Term}"/>
-                                            <DataGridTextColumn Header="类型" Width="80" IsReadOnly="True" Binding="{Binding Kind}"/>
-                                            <DataGridTextColumn Header="次数" Width="50" IsReadOnly="True" Binding="{Binding Count}"/>
-                                            <DataGridTextColumn Header="理由" Width="180" IsReadOnly="True" Binding="{Binding Reason}"/>
-                                            <DataGridTextColumn Header="例子" Width="*" IsReadOnly="True" Binding="{Binding Example}"/>
-                                            <DataGridTextColumn Header="译文（可改）" Width="130" Binding="{Binding Target, Mode=TwoWay}"/>
-                                            <DataGridTemplateColumn Header="" Width="60">
+                                            <DataGridTextColumn Header="原文（游戏里出现的写法）" Width="*" Binding="{Binding Source, Mode=TwoWay}"/>
+                                            <DataGridTextColumn Header="译文（希望显示的写法）" Width="*" Binding="{Binding Target, Mode=TwoWay}"/>
+                                            <DataGridTextColumn Header="别名（用 | 分隔）" Width="140" Binding="{Binding Aliases, Mode=TwoWay}"/>
+                                            <DataGridTextColumn Header="命中" Width="56" IsReadOnly="True" Binding="{Binding HitsText}"/>
+                                            <DataGridTextColumn Header="分类" Width="76" Binding="{Binding Category, Mode=TwoWay}"/>
+                                            <DataGridCheckBoxColumn Header="区分大小写" Width="82" Binding="{Binding CaseSensitive, Mode=TwoWay}"/>
+                                            <DataGridCheckBoxColumn Header="启用" Width="56" Binding="{Binding Enabled, Mode=TwoWay}"/>
+                                            <DataGridCheckBoxColumn Header="锁定" Width="56" Binding="{Binding Locked, Mode=TwoWay}"/>
+                                            <DataGridTemplateColumn Header="" Width="56">
                                                 <DataGridTemplateColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <Button Content="{Binding AddText}" Tag="{Binding}" Click="OnAddSuggestionClick"
-                                                                Style="{StaticResource SubtleButton}" FontSize="10.5"/>
+                                                        <Button Content="删除" Tag="{Binding}" Click="OnDeleteGlossaryClick" Style="{StaticResource SubtleButton}"
+                                                                FontSize="10.5" Foreground="{StaticResource Danger}"/>
                                                     </DataTemplate>
                                                 </DataGridTemplateColumn.CellTemplate>
                                             </DataGridTemplateColumn>
                                         </DataGrid.Columns>
                                     </DataGrid>
-                                </StackPanel>
+                                    <StackPanel Grid.Row="1" Margin="10,6,10,8">
+                                        <TextBlock Text="{Binding GlossaryIncompleteText}" Style="{StaticResource MutedText}"
+                                                   FontSize="11" Foreground="#E6B450" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding GlossaryOldTargetHint}" Style="{StaticResource MutedText}"
+                                                   FontSize="11" Foreground="{StaticResource Accent}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding UnfulfilledText}" Style="{StaticResource MutedText}"
+                                                   FontSize="11" Foreground="{StaticResource Success}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Grid>
                             </Border>
-                        </Expander>
 
-                        <Border Grid.Row="5" Style="{StaticResource CardBorder}" Padding="14" Margin="0,12,0,0">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{Binding CacheStats}" Style="{StaticResource Body}" VerticalAlignment="Center"/>
-                                <TextBlock Text="· 相同原文只翻译一次，命中缓存不消耗额度" Style="{StaticResource MutedText}"
-                                           VerticalAlignment="Center" Margin="10,0,0,0"/>
-                                <Button Content="清空缓存" Command="{Binding ClearCacheCommand}" Style="{StaticResource SubtleButton}"
-                                        HorizontalAlignment="Right" Margin="10,0,0,0"/>
-                            </StackPanel>
-                        </Border>
-                    </Grid>
+                            <!-- 5. 候选 -->
+                            <Expander Grid.Row="5" x:Name="CandidatesExpander"
+                                      IsExpanded="{Binding GlossaryCandidatesOpen, Mode=TwoWay}"
+                                      Expanded="OnCandidatesExpanded"
+                                      Header="人名 / 地名 / 专有名词候选（扫原文，不用先翻译）" Foreground="{StaticResource Muted}"
+                                      FontSize="11" Margin="0,10,0,0">
+                                <Border Background="#0B0E13" CornerRadius="8" Padding="14" Margin="0,6,0,0">
+                                    <StackPanel>
+                                        <WrapPanel>
+                                            <Button Content="扫描当前游戏原文" Command="{Binding SuggestGlossaryCommand}" Style="{StaticResource GhostButton}" FontSize="11.5"/>
+                                            <Button Content="全部加入" Command="{Binding AddAllSuggestionsCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" Margin="6,0,0,0"/>
+                                            <Button Content="清空候选" Command="{Binding ClearSuggestionsCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" Margin="6,0,0,0"/>
+                                        </WrapPanel>
+                                        <DataGrid ItemsSource="{Binding GlossarySuggestions}" Height="150" Style="{StaticResource DarkGrid}" Margin="0,6,0,0">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="原文" Width="130" IsReadOnly="True" Binding="{Binding Term}"/>
+                                                <DataGridTextColumn Header="类型" Width="80" IsReadOnly="True" Binding="{Binding Kind}"/>
+                                                <DataGridTextColumn Header="次数" Width="50" IsReadOnly="True" Binding="{Binding Count}"/>
+                                                <DataGridTextColumn Header="理由" Width="180" IsReadOnly="True" Binding="{Binding Reason}"/>
+                                                <DataGridTextColumn Header="例子" Width="*" IsReadOnly="True" Binding="{Binding Example}"/>
+                                                <DataGridTextColumn Header="译文（可改）" Width="130" Binding="{Binding Target, Mode=TwoWay}"/>
+                                                <DataGridTemplateColumn Header="" Width="60">
+                                                    <DataGridTemplateColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <Button Content="{Binding AddText}" Tag="{Binding}" Click="OnAddSuggestionClick"
+                                                                    Style="{StaticResource SubtleButton}" FontSize="10.5"/>
+                                                        </DataTemplate>
+                                                    </DataGridTemplateColumn.CellTemplate>
+                                                </DataGridTemplateColumn>
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </StackPanel>
+                                </Border>
+                            </Expander>
+
+                            <!-- 6. 生效预览 -->
+                            <Expander Grid.Row="6" Header="生效预览（粘一段游戏原文，看保护/还原结果）" Foreground="{StaticResource Muted}"
+                                      FontSize="11" Margin="0,10,0,0" IsExpanded="False">
+                                <Border Background="#0B0E13" CornerRadius="8" Padding="14" Margin="0,6,0,0">
+                                    <StackPanel>
+                                        <TextBox Style="{StaticResource InputBox}" Height="34"
+                                                 Text="{Binding GlossaryPreviewInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=250}"
+                                                 ToolTip="例如：勇者が\N[1]に攻撃した"/>
+                                        <TextBlock Style="{StaticResource MutedText}" FontSize="11" Margin="2,8,0,0" TextWrapping="Wrap"
+                                                   Text="{Binding GlossaryPreviewHits}"/>
+                                        <TextBlock Style="{StaticResource MutedText}" FontSize="11" Margin="2,8,0,0" TextWrapping="Wrap">
+                                            <Run Text="保护后："/><Run Text="{Binding GlossaryPreviewProtected, Mode=OneWay}"/>
+                                        </TextBlock>
+                                        <TextBlock Style="{StaticResource MutedText}" FontSize="11" Margin="2,4,0,0" TextWrapping="Wrap">
+                                            <Run Text="模型原样返回时："/><Run Text="{Binding GlossaryPreviewRestored, Mode=OneWay}"/>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Border>
+                            </Expander>
+
+                            <!-- 7. 缓存 -->
+                            <Border Grid.Row="7" Style="{StaticResource CardBorder}" Padding="14" Margin="0,10,0,0">
+                                <WrapPanel>
+                                    <TextBlock Text="{Binding CacheStats}" Style="{StaticResource Body}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="· 相同原文只翻译一次，命中缓存不消耗额度" Style="{StaticResource MutedText}"
+                                               VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                    <Button Content="清空缓存" Command="{Binding ClearCacheCommand}" Style="{StaticResource SubtleButton}"
+                                            Margin="10,0,0,0"/>
+                                </WrapPanel>
+                            </Border>
+                        </Grid>
                     </ScrollViewer>
                 </Grid>
 

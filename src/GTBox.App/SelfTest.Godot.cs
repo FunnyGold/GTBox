@@ -4,6 +4,7 @@ using GTBox.Core;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
 using GTBox.Core.Saves;
+using GTBox.Core.Storage;
 
 namespace GTBox.App;
 
@@ -130,7 +131,10 @@ public static partial class SelfTest
             var resEntry = afterPck.Find("game/strings.res")!;
             var resNow = afterPck.ReadData(resEntry);
             var backupDir = Path.Combine(AppPaths.BackupsDir, game.Id);
-            var hasBackup = Directory.Exists(backupDir) && Directory.GetFiles(backupDir, "*.bak").Length > 0;
+            // 现在备份走 BackupService（manifest + files/），能在「备份」页看到、能一键还原
+            var hasBackup = patch.BackupId is not null &&
+                            File.Exists(Path.Combine(backupDir, patch.BackupId, "manifest.json")) &&
+                            new BackupService().List(game.Id).Any(m => m.Id == patch.BackupId && m.Files.Count > 0);
             var resText = Encoding.UTF8.GetString(resNow);
 
             Check("Godot：JSON 条目写回成功", jsonNow.Contains("灯被调得很暗"), patch.Summary);

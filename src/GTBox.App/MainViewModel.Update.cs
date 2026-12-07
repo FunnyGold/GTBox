@@ -177,7 +177,7 @@ public partial class MainViewModel
 
             UpdateStatusText = $"已下载 {info.VersionText}，准备安装";
             Ui.Info("下载并校验完成，程序会关闭并自动安装新版本，装完自动打开。");
-            UpdateService.RunInstaller(file);
+            UpdateService.RunInstaller(file, info.VersionText);
             System.Windows.Application.Current?.Shutdown();
         }
         catch (Exception ex)

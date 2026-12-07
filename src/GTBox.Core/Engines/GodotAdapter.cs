@@ -438,16 +438,19 @@ public sealed class GodotAdapter : IEngineAdapter
         }
 
         // 备份 → Build → 写临时文件 → 校验 → 替换
-        string? backupPath = null;
         if (options.CreateBackup)
         {
             try
             {
-                var dir = Path.Combine(AppPaths.BackupsDir, game.Id);
-                Directory.CreateDirectory(dir);
-                backupPath = Path.Combine(dir, Path.GetFileName(source) + "." + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".bak");
-                File.Copy(source, backupPath, overwrite: false);
-                result.BackupId = Path.GetFileName(backupPath);
+                var relSource = Path.GetRelativePath(game.RootDir, source).Replace('\\', '/');
+                var manifest = new GTBox.Core.Storage.BackupService()
+                    .Create(game, new[] { relSource }, "patch", "Godot 写回前备份 pck/exe");
+                result.BackupId = manifest.Id;
+                if (manifest.Files.Count == 0)
+                {
+                    result.Warnings.Add("备份 pck 失败（没有文件被复制），已中止写回。");
+                    return result;
+                }
             }
             catch (Exception ex)
             {
@@ -495,7 +498,7 @@ public sealed class GodotAdapter : IEngineAdapter
         }
 
         result.Warnings.Add($"已重打包 {Path.GetFileName(source)}，改了 {pending.Count} 个文本文件。" +
-                            (backupPath is null ? "" : $"（备份：{backupPath}）"));
+                            (result.BackupId is null ? "" : $"（备份：{result.BackupId}）"));
         return result;
     }
 
