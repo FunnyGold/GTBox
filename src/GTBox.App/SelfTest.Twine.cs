@@ -69,6 +69,35 @@ public static partial class SelfTest
                 !originals.Any(o => o.Contains("not prose at all")),
                 $"{extract.Segments.Count} 条：" + string.Join(" / ", originals.Take(6)));
 
+            // 安全：正文里带内联 <script> 的段落，写回时必须跳过而不是重新编码（否则语义会变）
+            var risky = """
+            <tw-storydata name="Risky" format="SugarCube" format-version="2.37.3">
+            <tw-passagedata pid="1" name="Safe" tags="" position="0,0" size="0,0">This is safe prose to translate.</tw-passagedata>
+            <tw-passagedata pid="2" name="Inline" tags="" position="0,0" size="0,0">A line of prose
+            &lt;script&gt;alert(1)&lt;/script&gt;
+            more prose here</tw-passagedata>
+            </tw-storydata>
+            """;
+            var riskyPath = Path.Combine(dir, "risky.html");
+            File.WriteAllText(riskyPath, risky, new System.Text.UTF8Encoding(false));
+            var riskyGame = new GameEntry { Id = "selftest-twine-risky", Title = "Risky", EngineId = "twine", ExePath = riskyPath, RootDir = dir };
+            var riskyProject = new TranslationProject
+            {
+                GameId = riskyGame.Id, GameTitle = "Risky", EngineId = "twine",
+                Segments = new List<Segment>
+                {
+                    new() { Original = "This is safe prose to translate.", Translated = "这是安全的译文。" },
+                    new() { Original = "A line of prose", Translated = "一行正文" }
+                }
+            };
+            var riskyPatch = new TwineAdapter().Apply(riskyGame, riskyProject, new PatchOptions { CreateBackup = true }, null, CancellationToken.None);
+            var riskyAfter = File.ReadAllText(riskyPath);
+            Check("Twine：正文含内联 <script> 的段落会跳过并提醒",
+                riskyAfter.Contains("这是安全的译文。") &&
+                riskyAfter.Contains("A line of prose") &&          // 有内联 script 的段落保持原样
+                riskyPatch.Warnings.Any(w => w.Contains("内联 <script>")),
+                string.Join(" | ", riskyPatch.Warnings.Take(2)));
+
             // 写回
             var project = new TranslationProject
             {

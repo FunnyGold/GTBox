@@ -189,6 +189,14 @@ public sealed class TwineAdapter : IEngineAdapter
             ct.ThrowIfCancellationRequested();
             if (p.IsScriptPassage || p.IsStylesheetPassage) continue;
             var plain = TwineDocument.DecodeBody(p.RawBody);
+            // 正文里如果有"真正的" <script>/<style>，重新编码会把它们变成转义文本、语义就变了，
+            // 这类段落直接跳过（宁可少翻一段，也不把游戏改坏）
+            if (plain.Contains("<script", StringComparison.OrdinalIgnoreCase) ||
+                plain.Contains("<style", StringComparison.OrdinalIgnoreCase))
+            {
+                result.Warnings.Add($"段落 {p.Name} 里含内联 <script>/<style>，为安全起见没有改写");
+                continue;
+            }
             var pieces = TwineDocument.SplitProse(plain);
             var sb = new System.Text.StringBuilder(plain.Length + 64);
             int pos = 0;
@@ -265,13 +273,21 @@ public sealed class TwineAdapter : IEngineAdapter
         File.WriteAllBytes(html, bytes);
 
         var check = TwineDocument.Parse(File.ReadAllText(html, System.Text.Encoding.UTF8));
-        if (check is null)
+        if (check is null || check.Passages.Count != doc.Passages.Count)
         {
-            result.Warnings.Add("写回后无法解析 <tw-storydata>，请用备份还原！");
-        }
-        else if (check.Passages.Count != doc.Passages.Count)
-        {
-            result.Warnings.Add($"passage 数变化（{doc.Passages.Count} → {check.Passages.Count}），请检查！");
+            // 校验不过就用备份还原（备份一定在，前面 CreateBackup 失败会直接中止）
+            var msg = check is null
+                ? "写回后无法解析 <tw-storydata>"
+                : $"passage 数变化（{doc.Passages.Count} → {check.Passages.Count}）";
+            var restored = false;
+            if (backupId is not null)
+            {
+                try { restored = new BackupService().Restore(game, backupId).ok; } catch { }
+            }
+            result.Warnings.Add(msg + (restored ? "，已自动从备份还原" : "，请手动用备份还原！"));
+            result.FilesChanged = restored ? 0 : 1;
+            result.ValuesChanged = restored ? 0 : applied;
+            return result;
         }
 
         result.FilesChanged = 1;

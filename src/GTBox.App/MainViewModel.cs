@@ -150,12 +150,13 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         StatusText = $"已加载 {Games.Count} 个游戏 · 数据目录 {AppPaths.DataDir}";
 
         ScheduleAutoUpdateCheck();
-        // 上次自动升级如果没成功（版本没变），这里明确告诉用户，而不是让人以为"更新失效了"
+        // 上次自动升级如果没成功（版本没变），这里明确告诉用户，而不是让人以为"更新失效了"。
+        // 放到窗口显示之后再说，避免构造期弹窗抢焦点。
         var pendingResult = UpdateService.TakePendingResult();
         if (!string.IsNullOrWhiteSpace(pendingResult))
         {
             StatusText = "上次自动升级没有成功";
-            Ui.Error(pendingResult);
+            System.Windows.Application.Current?.Dispatcher.BeginInvoke(new Action(() => Ui.Error(pendingResult)));
         }
         if (!string.IsNullOrEmpty(Settings.LastGameId))
             SelectedGame = Games.FirstOrDefault(g => g.Id == Settings.LastGameId);
@@ -579,6 +580,9 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             ApplyFilter();
             RefreshLanguageHistogram();
             RefreshStats();
+            // 项目换了以后按钮可用性会变（比如「字幕启动」要求有译文），这里刷新一次，
+            // 否则要等切换游戏才解禁
+            RefreshCommands();
         }
     }
 

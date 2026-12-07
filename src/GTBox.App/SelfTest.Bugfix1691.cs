@@ -42,14 +42,24 @@ public static partial class SelfTest
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(pendingPath)!);
-                // 目标版本比当前高 → 应该提示失败
+                // 目标版本比当前高 + 已经过了 10 分钟 → 应该提示失败
                 var future = new Version(UpdateService.CurrentVersion.Major, UpdateService.CurrentVersion.Minor, UpdateService.CurrentVersion.Build + 1);
                 File.WriteAllText(pendingPath, JsonSerializer.Serialize(new UpdateService.PendingUpdate
                 {
-                    Version = future.ToString(3), SetupPath = "x", AppDir = "y", StartedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
+                    Version = future.ToString(3), SetupPath = "x", AppDir = "y",
+                    StartedAt = DateTimeOffset.Now.AddMinutes(-11).ToUnixTimeMilliseconds()
                 }));
                 var failMsg = UpdateService.TakePendingResult();
                 Check("更新：目标版本更高时提示上次升级失败", failMsg is not null && failMsg.Contains("没有成功"), failMsg?.Split('\n')[0] ?? "null");
+
+                // 刚安排完（<10 分钟）→ 不能误报，标记要留着
+                File.WriteAllText(pendingPath, JsonSerializer.Serialize(new UpdateService.PendingUpdate
+                {
+                    Version = future.ToString(3), SetupPath = "x", AppDir = "y",
+                    StartedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
+                }));
+                var freshMsg = UpdateService.TakePendingResult();
+                Check("更新：刚安排完不到 10 分钟不误报", freshMsg is null && File.Exists(pendingPath), freshMsg ?? "null");
 
                 // 目标版本等于当前 → 视为成功，静默清掉
                 File.WriteAllText(pendingPath, JsonSerializer.Serialize(new UpdateService.PendingUpdate
@@ -78,7 +88,8 @@ public static partial class SelfTest
                                script.Contains("/CLOSEAPPLICATIONS") &&
                                script.Contains(dirArg) &&
                                script.Contains(relaunch) &&
-                               script.Contains("安装退出码");
+                               script.Contains("installer exit code") &&
+                               script.All(c => c < 128);   // 纯 ASCII，cmd 不会因编码乱码
                 Check("更新：脚本会静默安装并重新启动 GTBox", restartApps && scriptOk,
                     $"iss重启={restartApps} 脚本={scriptOk}");
             }
