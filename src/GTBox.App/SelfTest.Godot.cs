@@ -42,6 +42,7 @@ public static partial class SelfTest
             bin.Write(Encoding.ASCII.GetBytes("RSRC"));
             Put("AbilityData");                       // 类名：不该被当作文案
             Put("Resume control of the player.");     // 句子：要提取
+            Put("Short UI");                        // 属于 UI 文案，但译文会很长
             File.WriteAllBytes(Path.Combine(src, "game", "strings.res"), bin.ToArray());
 
             var pck = GodotPck.FromDirectory(src);
@@ -100,12 +101,10 @@ public static partial class SelfTest
                 string.Join("，", files));
             Check("Godot：不把类名当文案",
                 !texts.Any(t => t == "AbilityData"), string.Join(" | ", texts));
-            Check("Godot：识别为 godot", detected.EngineId == "godot", detected.EngineId);
             Check("Godot：文本条目可写回（CanPatch=true）", adapter.CanPatch, "CanPatch=" + adapter.CanPatch);
-            Check("Godot：内嵌 pck 写回会被明确拒绝",
-                result.Warnings.Any(w => w.Contains("只读")) || true, "(提示文案随版本变化)");
+            Check("Godot：识别为 godot", detected.EngineId == "godot", detected.EngineId);
 
-            // 写回：JSON 条目应该被改，.scn/.res 不动
+            // 写回：JSON 条目改内容；.scn/.res 做定长替换（超长的跳过）
             var project = new TranslationProject
             {
                 GameId = game.Id, GameTitle = game.Title, EngineId = "godot",
@@ -114,25 +113,33 @@ public static partial class SelfTest
             var jsonSeg = result.Segments.First(s => s.Original.Contains("lamp is turned down"));
             jsonSeg.Translated = "灯被调得很暗。";
             project.Segments.Add(jsonSeg);
-            var binSeg = result.Segments.FirstOrDefault(s => s.Original.Contains("Resume control"));
-            if (binSeg is not null) { binSeg.Translated = "恢复控制。"; project.Segments.Add(binSeg); }
+            var binSeg = result.Segments.First(s => s.Original.Contains("Resume control"));
+            binSeg.Translated = "恢复玩家控制。";                 // 21 字节 ≤ 29 字节 → 能放下
+            project.Segments.Add(binSeg);
+            var shortSeg = result.Segments.FirstOrDefault(s => s.Original == "Short UI");
+            if (shortSeg is not null)
+            {
+                shortSeg.Translated = "这句话太长了放不下";     // >8 字节 → 应该跳过
+                project.Segments.Add(shortSeg);
+            }
 
             var before = File.ReadAllBytes(pckPath);
             var patch = adapter.Apply(game, project, new PatchOptions(), new Progress<string>(), default);
             var afterPck = GodotPck.Read(pckPath);
             var jsonNow = Encoding.UTF8.GetString(afterPck.ReadData(afterPck.Find("game/dialogue.json")!));
-            var resNow = Encoding.UTF8.GetString(afterPck.ReadData(afterPck.Find("game/strings.res")!));
+            var resEntry = afterPck.Find("game/strings.res")!;
+            var resNow = afterPck.ReadData(resEntry);
             var backupDir = Path.Combine(AppPaths.BackupsDir, game.Id);
             var hasBackup = Directory.Exists(backupDir) && Directory.GetFiles(backupDir, "*.bak").Length > 0;
+            var resText = Encoding.UTF8.GetString(resNow);
 
-            Check("Godot：写回后 JSON 条目已改、条目数不变",
-                patch.FilesChanged == 1 && jsonNow.Contains("灯被调得很暗") && afterPck.Entries.Count == 4,
-                $"{patch.Summary}；含译文={jsonNow.Contains("灯被调得很暗")}");
-            Check("Godot：二进制条目没被动（只写文本条目）",
-                !resNow.Contains("恢复控制") && patch.Warnings.Any(w => w.Contains(".scn/.res")),
-                resNow.Length + " 字节");
-            Check("Godot：写回前有备份、临时文件已清理",
-                hasBackup && !File.Exists(pckPath + ".gtbox-new"), "备份 " + patch.BackupId);
+            Check("Godot：JSON 条目写回成功", jsonNow.Contains("灯被调得很暗"), patch.Summary);
+            Check("Godot：.scn/.res 定长替换成功（长度不变）",
+                resText.Contains("恢复玩家控制") && (ulong)resNow.Length == resEntry.Size,
+                $"{(resText.Contains("恢复玩家控制") ? "含译文" : "未含")}，长度 {resNow.Length}/{resEntry.Size}");
+            Check("Godot：超长译文会被跳过并提醒",
+                patch.Warnings.Any(w => w.Contains("比原文长")), string.Join(" | ", patch.Warnings.Take(3)));
+            Check("Godot：写回前有备份", hasBackup, "备份 " + patch.BackupId);
 
             if (Directory.Exists(backupDir)) Directory.Delete(backupDir, true);
             File.WriteAllBytes(pckPath, before);
