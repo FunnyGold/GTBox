@@ -237,7 +237,7 @@ public sealed class GlossaryStore
     /// 或者模型把词连同上下文一起改写了）都能被纠回来。返回替换次数。
     /// </summary>
     public string Enforce(string text, string? gameId, out int replacements)
-        => EnforceWith(BuildEnforceIndex(gameId), text, out replacements);
+        => EnforceWith(BuildEnforceIndex(gameId), text, out replacements, gameId);
 
     /// <summary>强制覆盖用的索引（按首字符分桶）。一次批量翻译只建一次，逐段复用。</summary>
     /// <summary>
@@ -249,15 +249,30 @@ public sealed class GlossaryStore
         internal sealed class Node
         {
             public Dictionary<char, Node>? Next;
-            public string? Source;
-            public GlossaryEntry? Entry;
-            public bool CaseSensitive;
+            /// <summary>同一归一化原文可能对应多条（本游戏/全局、锁定/未锁定）：都留着，命中时按优先级挑。</summary>
+            public List<GlossaryEntry>? Entries;
         }
 
         internal readonly Node Root = new();
         public bool IsEmpty => Root.Next is null;
 
-        internal static char Key(char c) => char.ToUpperInvariant(c);
+        /// <summary>
+        /// 匹配用的字符键：大写 + 全角转半角（NFKC 的常见部分）。
+        /// 只用于"比对"，输出仍用原文/术语原样，不改用户文本。
+        /// </summary>
+        internal static char Key(char c)
+        {
+            if (c >= '\uFF01' && c <= '\uFF5E') c = (char)(c - 0xFEE0);
+            else if (c == '\u3000') c = ' ';
+            return char.ToUpperInvariant(c);
+        }
+
+        internal static string KeyOf(string s)
+        {
+            var chars = s.ToCharArray();
+            for (int i = 0; i < chars.Length; i++) chars[i] = Key(chars[i]);
+            return new string(chars);
+        }
     }
 
     public EnforceIndex BuildEnforceIndex(string? gameId)
@@ -266,7 +281,9 @@ public sealed class GlossaryStore
         foreach (var e in ActiveFor(gameId))
         {
             if (string.IsNullOrWhiteSpace(e.Source) || string.IsNullOrWhiteSpace(e.Target)) continue;
-            if (string.Equals(e.Source, e.Target, StringComparison.Ordinal)) continue;
+            if (e.Locked && string.IsNullOrWhiteSpace(e.Target)) continue;
+            if (string.Equals(GlossaryAudit.Key(e.Source), GlossaryAudit.Key(e.Target), StringComparison.Ordinal))
+                continue;   // 原文=译文：换上去也没意义（还会破坏占位符）
             foreach (var src in SourcesOf(e))
             {
                 if (string.IsNullOrWhiteSpace(src)) continue;
@@ -279,15 +296,44 @@ public sealed class GlossaryStore
                         node.Next[key] = next = new EnforceIndex.Node();
                     node = next;
                 }
-                node.Source = src;
-                node.Entry = e;
-                node.CaseSensitive = e.CaseSensitive;
+                node.Entries ??= new List<GlossaryEntry>();
+                node.Entries.Add(e);
             }
         }
         return index;
     }
 
-    public string EnforceWith(EnforceIndex index, string text, out int replacements)
+    /// <summary>
+    /// 同一条原文对应多条术语时挑哪条：
+    /// 本游戏 &gt; 全局 → 已锁定 &gt; 未锁定 → 命中多 &gt; 命中少 → 表里靠前 &gt; 靠后。
+    /// （旧实现是"后写入覆盖先写入"，实际让全局盖住了本游戏，这里修掉。）
+    /// </summary>
+    private static GlossaryEntry? Pick(IEnumerable<GlossaryEntry> entries, string? gameId)
+    {
+        GlossaryEntry? best = null;
+        int bestScore = int.MinValue;
+        foreach (var e in entries)
+        {
+            var score = (string.IsNullOrEmpty(e.GameId) ? 0 : 1000)
+                        + (e.GameId.Length > 0 && e.GameId == gameId ? 500 : 0)
+                        + (e.Locked ? 200 : 0)
+                        + Math.Min(e.Hits, 99);
+            if (score > bestScore) { bestScore = score; best = e; }
+        }
+        return best;
+    }
+
+    /// <summary>拉丁字母/数字术语要卡词边界：术语「Cat」不该命中「Category」。</summary>
+    private static bool IsLatinTerm(string source)
+    {
+        foreach (var c in source)
+            if (c >= 128 || !(char.IsLetterOrDigit(c) || c == '_' || c == '-')) return false;
+        return source.Length > 0;
+    }
+
+    private static bool IsWordChar(char c) => char.IsLetterOrDigit(c) || c == '_';
+
+    public string EnforceWith(EnforceIndex index, string text, out int replacements, string? gameId = null)
     {
         replacements = 0;
         if (string.IsNullOrEmpty(text) || index.IsEmpty) return text;
@@ -296,30 +342,47 @@ public sealed class GlossaryStore
         int i = 0;
         while (i < text.Length)
         {
-            // 从当前字符往下走前缀树，记最长的命中（含别名），命中的译文实时从 Entry 取
             var node = index.Root;
-            EnforceIndex.Node? best = null;
+            EnforceIndex.Node? bestNode = null;
+            int bestEnd = i;
             var j = i;
             while (j < text.Length && node.Next is not null &&
                    node.Next.TryGetValue(EnforceIndex.Key(text[j]), out var next))
             {
                 node = next;
                 j++;
-                if (node.Entry is not null)
+                if (node.Entries is null) continue;
+
+                var picked = Pick(node.Entries, gameId);
+                if (picked is null) continue;
+
+                // 原文写法要能在文本里对上（区分大小写的条目按原样比；其余按归一化比）
+                var length = j - i;
+                var slice = text.Substring(i, length);
+                var match = picked.CaseSensitive
+                    ? SourcesOf(picked).Any(s => string.Equals(s, slice, StringComparison.Ordinal))
+                    : SourcesOf(picked).Any(s => EnforceIndex.KeyOf(s) == EnforceIndex.KeyOf(slice));
+                if (!match) continue;
+
+                // 拉丁术语卡词边界
+                var latin = IsLatinTerm(slice);
+                if (latin)
                 {
-                    // 区分大小写的条目要真的比一遍，避免「Cat」命中「cat」
-                    if (node.CaseSensitive && string.Compare(text, j - node.Source!.Length,
-                            node.Source, 0, node.Source.Length, StringComparison.Ordinal) != 0)
-                        continue;
-                    best = node;
+                    if (i > 0 && IsWordChar(text[i - 1])) continue;
+                    if (j < text.Length && IsWordChar(text[j])) continue;
                 }
+
+                bestNode = node;
+                bestEnd = j;
             }
 
-            if (best is not null)
+            if (bestNode is not null)
             {
-                sb.Append(best.Entry!.Target);
-                i += best.Source!.Length;
+                var entry = Pick(bestNode.Entries!, gameId)!;
+                sb.Append(entry.Target);
+                i = bestEnd;
                 replacements++;
+                entry.RecordHit();
             }
             else
             {
@@ -330,8 +393,7 @@ public sealed class GlossaryStore
         return sb.ToString();
     }
 
-
-    /// <summary>同一原文（含别名）配了不同译文。</summary>
+/// <summary>同一原文（含别名）配了不同译文。</summary>
     public List<(string source, List<string> targets)> FindConflicts()
     {
         var groups = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);

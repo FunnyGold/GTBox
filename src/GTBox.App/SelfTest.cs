@@ -85,6 +85,7 @@ public static partial class SelfTest
             TestRpycScanner();
             TestDataMigration();
             TestGlossaryAudit();
+            TestGlossaryStep2();
             TestPerfAndEdges();
             TestThinkingAutoHeal();
             TestEngineDiagnostics();
