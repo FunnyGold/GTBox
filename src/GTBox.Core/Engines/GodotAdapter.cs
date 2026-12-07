@@ -252,7 +252,8 @@ public sealed class GodotAdapter : IEngineAdapter
             if (!LooksLikeDialogue(text) || !TextFilter.ShouldTranslate(text, options)) continue;
             // .scn 里大量是骨骼/节点名（"Forearm - Right"、"IK Joint"）：只认像句子的
             if (strictScene && !LooksLikeSceneDialogue(text)) continue;
-            Add(result, rel, result.Segments.Count.ToString(), text, "message");
+            // Locator 记成 "o<偏移>:<字节长度>"，写回时用它在原位定长替换
+            Add(result, rel, $"o{i + 4}:{len}", text, "message");
             i += 3 + (int)len;
         }
     }
@@ -343,11 +344,47 @@ public sealed class GodotAdapter : IEngineAdapter
 
         var pending = new Dictionary<string, byte[]>(StringComparer.Ordinal);
         var skippedBinary = 0;
+        int tooLong = 0, binaryChanged = 0;
         foreach (var group in groups)
         {
             ct.ThrowIfCancellationRequested();
             var entryPath = group.Key["pck|".Length..];
             var ext = Ext(entryPath);
+            if (BinaryExt.Contains(ext))
+            {
+                // 二进制资源：只做"定长替换"，长度不变 → 不需要重建变体表
+                var binEntry = pck.Find(entryPath);
+                if (binEntry is null) { result.Warnings.Add($"{entryPath}：pck 里没有这个文件，跳过"); continue; }
+                var bin = pck.ReadData(binEntry);
+                var mutated = (byte[])bin.Clone();
+                foreach (var seg in group)
+                {
+                    if (seg.Kind == "other") continue;
+                    if (!TryParseOffset(seg.Locator, out var offset, out var byteLen)) continue;
+                    if (offset < 0 || offset + byteLen > mutated.Length) continue;
+
+                    var field = mutated.AsSpan(offset, byteLen);
+                    // 长度前缀可能把尾部 NUL 也算进去了：把 NUL 尾巴留着，只在可见部分写译文
+                    int nulTail = 0;
+                    for (int k = byteLen - 1; k >= 0 && field[k] == 0; k--) nulTail++;
+                    var visible = field[..(byteLen - nulTail)];
+                    var origText = Encoding.UTF8.GetString(visible);
+                    if (origText != seg.Original) continue;        // 原文对不上（偏移过期/误判），绝不改
+
+                    var newBytes = Encoding.UTF8.GetBytes(seg.Translated);
+                    if (newBytes.Length > visible.Length) { tooLong++; continue; }
+                    newBytes.CopyTo(field);
+                    for (int k = newBytes.Length; k < visible.Length; k++) field[k] = (byte)' ';   // 空格补齐
+                    binaryChanged++;
+                }
+                if (!mutated.AsSpan().SequenceEqual(bin))
+                {
+                    pending[binEntry.Path.TrimStart('/')] = mutated;
+                    result.FilesChanged++;
+                    progress?.Report($"{entryPath}：{binaryChanged} 处（定长替换）");
+                }
+                continue;
+            }
             if (!TextExt.Contains(ext))
             {
                 skippedBinary += group.Count();
@@ -387,8 +424,13 @@ public sealed class GodotAdapter : IEngineAdapter
             progress?.Report($"{entryPath}：{changed} 处");
         }
 
+        if (tooLong > 0)
+            result.Warnings.Add($"有 {tooLong} 条 .scn/.res 译文比原文长（UTF-8 字节），定长替换放不下，已跳过" +
+                                "（这些只能靠重建资源，风险太高，暂不做）。");
+        if (binaryChanged > 0)
+            result.Warnings.Add($"已用定长替换改写 .scn/.res 里的 {binaryChanged} 条文本（长度不变，多余部分补空格）。");
         if (skippedBinary > 0)
-            result.Warnings.Add($"有 {skippedBinary} 条译文在 .scn/.res 里，Godot 这些二进制资源写回暂不支持，已跳过。");
+            result.Warnings.Add($"有 {skippedBinary} 条译文所在的文件类型不支持写回，已跳过。");
         if (pending.Count == 0)
         {
             result.Warnings.Add("没有可写回的内容（文本条目里没匹配到原文，或都落在 .scn/.res 里）。");
@@ -455,6 +497,18 @@ public sealed class GodotAdapter : IEngineAdapter
         result.Warnings.Add($"已重打包 {Path.GetFileName(source)}，改了 {pending.Count} 个文本文件。" +
                             (backupPath is null ? "" : $"（备份：{backupPath}）"));
         return result;
+    }
+
+    /// <summary>解析 Locator 里的 "o<偏移>:<字节长度>"。</summary>
+    private static bool TryParseOffset(string locator, out int offset, out int byteLen)
+    {
+        offset = byteLen = 0;
+        if (string.IsNullOrEmpty(locator) || locator[0] != 'o') return false;
+        var parts = locator[1..].Split(':');
+        return parts.Length == 2 &&
+               int.TryParse(parts[0], out offset) &&
+               int.TryParse(parts[1], out byteLen) &&
+               offset >= 0 && byteLen > 0;
     }
 
     private static readonly JsonSerializerOptions LiteralJson = new()
