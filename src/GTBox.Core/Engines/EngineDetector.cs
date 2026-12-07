@@ -106,6 +106,9 @@ public static class EngineDetector
         if (Directory.Exists(R("UnityPlayer.dll")) || Directory.Exists(R("UnityPlayer.dll")) ||
             Directory.EnumerateDirectories(root, "*_Data", SearchOption.TopDirectoryOnly).Any(p => File.Exists(Path.Combine(p, "globalgamemanagers"))))
             return Make("unity", 85, "检测到 Unity 数据目录/UnityPlayer.dll", root);
+        // Electron：resources/app.asar（或根目录 app.asar）
+        if (File.Exists(R(Path.Combine("resources", "app.asar"))) || Has(Path.Combine("app.asar")))
+            return Make("electron", 92, "检测到 Electron 的 app.asar", root);
         if (HasFile("*.pck")) return Make("godot", 88, "检测到 .pck 资源包", root);
         // 单独 exe 的 Godot：资源包嵌在 exe 末尾（GDPC 魔数），前面判断不到
         if (exePath is not null && File.Exists(exePath) && HasGodotMagic(exePath))

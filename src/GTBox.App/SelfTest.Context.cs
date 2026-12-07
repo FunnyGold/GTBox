@@ -33,7 +33,7 @@ public static partial class SelfTest
         Check("上下文：关闭后不分段", without.Count == 1 && without[0].Count == 4 && without[0].Hint == null,
             $"{without.Count} 批");
         Check("上下文：整张地图合并", mapMode.Count == 2 && mapMode[0].Count == 3 && mapMode[0].Hint != null &&
-              mapMode[0].Hint.Contains("Map001.json") && mapMode[1].Count == 1,
+              mapMode[0].Hint?.Contains("Map001.json") == true && mapMode[1].Count == 1,
             string.Join(" / ", mapMode.Select(c => $"{c.Count}:{c.Hint}")));
 
         // 2) 提示词确实进入 OpenAI 请求体，且能按数组解析回来

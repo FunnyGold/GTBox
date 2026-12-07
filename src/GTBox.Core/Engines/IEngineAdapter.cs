@@ -49,6 +49,7 @@ public static class EngineCatalog
         new() { Id = "kirikiri", Name = "Kirikiri 2 / Z", Family = "视觉小说", CanExtract = true, CanPatch = true, Note = "散装 .ks + .xp3 解包/重打包（加密条目除外）" },
         new() { Id = "unity", Name = "Unity", Family = "其它", CanExtract = false, CanPatch = false, ReadOnly = true, Note = "暂不支持（需要 il2cpp 元数据）" },
         new() { Id = "godot", Name = "Godot", Family = "其它", CanExtract = false, CanPatch = false, ReadOnly = true, Note = "暂不支持（.pck 需专门解包）" },
+        new() { Id = "electron", Name = "Electron", Family = "其它", CanExtract = true, CanPatch = false, ReadOnly = true, Note = "resources/app.asar 里的 game/**/*.json，只读提取" },
         new() { Id = "srpg", Name = "SRPG Studio", Family = "其它", CanExtract = false, CanPatch = false, ReadOnly = true, Note = "暂不支持" },
         new() { Id = "generic", Name = "通用文本", Family = "通用", CanExtract = true, CanPatch = true, Note = "扫描 JSON/CSV/TXT/KS 中的可读文本" },
     };

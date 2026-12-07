@@ -605,6 +605,12 @@ public sealed class TranslationService
         IProgress<TranslationProgress>? progress,
         CancellationToken ct)
     {
+        ArgumentNullException.ThrowIfNull(project);
+        ArgumentNullException.ThrowIfNull(settings);
+        ArgumentNullException.ThrowIfNull(cache);
+        // 捕获进 lambda 之后，可空分析不再认前面的断言，这里换成明确的非空局部变量
+        var gl = glossary ?? throw new ArgumentNullException(nameof(glossary));
+
         var targets = project.Segments.Where(selector).ToList();
         if (targets.Count == 0)
         {
@@ -637,7 +643,7 @@ public sealed class TranslationService
 
         var timings = new System.Collections.Concurrent.ConcurrentBag<ChunkTiming>();
         // 强制覆盖索引：一次批量只建一次（2000 条术语也不会拖慢）
-        var enforceIndex = settings.GlossaryEnforce ? glossary.BuildEnforceIndex(project.GameId) : null;
+        var enforceIndex = settings.GlossaryEnforce ? gl.BuildEnforceIndex(project.GameId) : null;
         var lastReportAt = 0L;
         void MaybeReport(int d, int tot, int f, string msg)
         {
@@ -671,7 +677,7 @@ public sealed class TranslationService
                         ? ControlCodeGuard.Protect(seg.Original)
                         : (seg.Original, new Dictionary<string, string>());
                     var (protectedText, map) = settings.UseGlossary
-                        ? glossary.Protect(step1, project.GameId)
+                        ? gl.Protect(step1, project.GameId)
                         : (step1, new Dictionary<string, string>());
                     // 签名只看"这段实际命中了哪些术语/控制码"：改无关术语不会让整局缓存失效
                     var signatureMap = new Dictionary<string, string>(map);
@@ -724,7 +730,7 @@ public sealed class TranslationService
                     else
                     {
                         var restoreResult = settings.UseGlossary
-                            ? glossary.RestoreDetailed(text, p.Map, project.GameId)
+                            ? gl.RestoreDetailed(text, p.Map, project.GameId)
                             : null;
                         var restored = restoreResult?.Text ?? text;
                         if (restoreResult is { LostTerms.Count: > 0 })
@@ -744,7 +750,7 @@ public sealed class TranslationService
                         // 术语强制覆盖：译文里还留着术语原文就换成术语译文（保护占位符管不到的情况）
                         if (settings.GlossaryEnforce)
                         {
-                            var enforced = glossary.EnforceWith(enforceIndex!, restored, out var replacedCount);
+                            var enforced = gl.EnforceWith(enforceIndex!, restored, out var replacedCount);
                             if (replacedCount > 0)
                             {
                                 restored = enforced;

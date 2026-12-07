@@ -30,14 +30,6 @@ public static partial class SelfTest
                 return p;
             }
 
-            AppSettings Settings(string providerId, int maxTokens, bool disableThinking) => new()
-            {
-                ProviderId = providerId, SourceLang = "ja", TargetLang = "zh-CN",
-                ContextScope = "off", Concurrency = 2, CacheEnabled = false, UseGlossary = false,
-                ProtectControlCodes = false, BatchOverride = 4, RetryCount = 0,
-                Providers = { }
-            };
-
             // ── 1. 截断 → 自动放大 max_tokens ──
             var p1 = Make("truncstub", 4);
             var s1 = new AppSettings

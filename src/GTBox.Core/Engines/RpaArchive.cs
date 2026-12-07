@@ -17,7 +17,18 @@ public sealed class RpaArchive
         public long Offset { get; init; }
         public int Length { get; init; }
         public byte[] Prefix { get; init; } = Array.Empty<byte>();
+
+        /// <summary>索引里这个文件分成多段存的（我们只实现了单段读取）。</summary>
+        public bool Split { get; init; }
+
         public string Extension => Path.GetExtension(Name).ToLowerInvariant();
+
+        /// <summary>能不能安全解包：不能是绝对路径、不能跳出目标目录、不能是分片。</summary>
+        public bool CanExtract =>
+            !Split &&
+            !Name.StartsWith('/') && !Name.StartsWith('\\') &&
+            (Name.Length < 2 || Name[1] != ':') &&
+            !Name.Split('/', '\\').Any(seg => seg == "..");
     }
 
     public string FilePath { get; }
@@ -89,12 +100,11 @@ public sealed class RpaArchive
                 string s => Encoding.Latin1.GetBytes(s),
                 _ => Array.Empty<byte>()
             };
-            if (chunks.Count > 1)
+            archive.Entries.Add(new Entry
             {
-                // 分片不常见（大文件），保守起见只取首段，并在 Name 里标注
-                name += "（分片，仅首段）";
-            }
-            archive.Entries.Add(new Entry { Name = name, Offset = start, Length = length, Prefix = prefix });
+                Name = name, Offset = start, Length = length, Prefix = prefix,
+                Split = chunks.Count > 1      // 分片条目只读首段会得到截断内容 → 禁止解包
+            });
         }
         return archive;
     }
@@ -102,9 +112,11 @@ public sealed class RpaArchive
     public IEnumerable<Entry> ByExtension(params string[] exts)
         => Entries.Where(e => exts.Contains(e.Extension));
 
-    /// <summary>把一个条目读成字节。</summary>
+    /// <summary>把一个条目读成字节。分片条目会抛异常（见 <see cref="Entry.Split"/>）。</summary>
     public byte[] ReadEntry(Entry entry)
     {
+        if (entry.Split)
+            throw new NotSupportedException($"「{entry.Name}」在归档里分了多段存储，当前只支持单段读取");
         using var fs = File.OpenRead(FilePath);
         fs.Seek(entry.Offset, SeekOrigin.Begin);
         var buf = new byte[entry.Length];
@@ -122,16 +134,30 @@ public sealed class RpaArchive
         return all;
     }
 
-    /// <summary>解包到目录（只写新文件，绝不碰原游戏目录之外的东西由调用方保证）。</summary>
-    public int ExtractTo(string directory, Func<Entry, bool>? filter = null)
+    /// <summary>
+    /// 解包到目录。只写普通相对路径文件：分片条目、绝对路径、含 <c>..</c> 的条目一律跳过并计入
+    /// <paramref name="skipped"/>，保证不会写到目标目录之外、也不会写出截断内容。
+    /// </summary>
+    public int ExtractTo(string directory, Func<Entry, bool>? filter = null, Action<string>? skipped = null)
     {
         var n = 0;
         foreach (var e in Entries)
         {
             if (filter is not null && !filter(e)) continue;
+            if (!e.CanExtract)
+            {
+                skipped?.Invoke(e.Name);
+                continue;
+            }
             var safe = e.Name.Replace('\\', '/');
-            if (safe.Contains("..")) continue;                 // 防路径穿越
             var dest = Path.Combine(directory, safe);
+            // 再兜一层：拼出来的绝对路径必须仍在目标目录里
+            var rootFull = Path.GetFullPath(directory);
+            if (!Path.GetFullPath(dest).StartsWith(rootFull, StringComparison.OrdinalIgnoreCase))
+            {
+                skipped?.Invoke(e.Name);
+                continue;
+            }
             Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
             File.WriteAllBytes(dest, ReadEntry(e));
             n++;

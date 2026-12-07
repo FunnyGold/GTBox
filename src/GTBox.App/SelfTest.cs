@@ -15,6 +15,19 @@ public static partial class SelfTest
     private static readonly StringBuilder Report = new();
     private static int _pass, _fail;
 
+    /// <summary>从 bin 目录往上找到仓库根，再定位 tests/fixtures/&lt;name&gt;。</summary>
+    private static string FindFixture(string name)
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        for (int i = 0; i < 8 && dir is not null; i++)
+        {
+            var candidate = Path.Combine(dir.FullName, "tests", "fixtures", name);
+            if (Directory.Exists(candidate)) return candidate;
+            dir = dir.Parent;
+        }
+        return Path.Combine(AppContext.BaseDirectory, "tests", "fixtures", name);
+    }
+
     public static int Run(string[] args)
     {
         var root = Path.Combine(AppContext.BaseDirectory, "selftest-work");
@@ -65,6 +78,7 @@ public static partial class SelfTest
             TestGlossaryTabs();
             TestRpaArchive();
             TestRenpyArchiveExtract();
+            TestElectronAsar();
             TestPerfAndEdges();
             TestThinkingAutoHeal();
             TestEngineDiagnostics();
