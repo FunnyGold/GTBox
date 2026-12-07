@@ -45,7 +45,6 @@ public sealed class JsonTextDocument
 
     public static JsonTextDocument Parse(string text)
     {
-        int pos = 0;
         var parser = new Parser(text);
         var root = parser.ParseValue("", null, null);
         var doc = new JsonTextDocument(text, root);

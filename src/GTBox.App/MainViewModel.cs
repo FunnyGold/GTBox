@@ -2145,7 +2145,6 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     private RgssSaveDocument? _rgssSave;
     private string _saveHint = "选中游戏后会自动找存档目录。";
     private string _saveFormatText = "";
-    private bool _saveBusy;
 
     public ObservableCollection<SaveFileItem> SaveFiles { get; } = new();
     public ObservableCollection<SaveField> FilteredSaveFields { get; } = new();

@@ -98,6 +98,7 @@ public sealed class RenpyAdapter : IEngineAdapter
 
         var foundScripts = 0;
         var foundCompiled = 0;
+        var splitScripts = 0;
         foreach (var archivePath in archives)
         {
             RpaArchive archive;
@@ -109,6 +110,12 @@ public sealed class RenpyAdapter : IEngineAdapter
             foundScripts += scripts.Count;
             foreach (var entry in scripts)
             {
+                // 分片存储的脚本只读首段会得到截断内容，直接跳过并记下来
+                if (entry.Split)
+                {
+                    splitScripts++;
+                    continue;
+                }
                 var rel = Path.GetFileName(archivePath) + "|" + entry.Name;   // 带 | 的路径 Apply 会跳过
                 try
                 {
@@ -150,6 +157,9 @@ public sealed class RenpyAdapter : IEngineAdapter
                 catch (Exception ex) { result.Warnings.Add($"{entry.Name}：{ex.Message}"); }
             }
         }
+
+        if (splitScripts > 0)
+            result.Warnings.Add($"有 {splitScripts} 个脚本在归档里分了多段存储，GTBox 只支持单段，已跳过（可先解包成散装 .rpy 再提取）。");
 
         if (foundScripts > 0)
         {
