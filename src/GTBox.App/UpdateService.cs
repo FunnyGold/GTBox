@@ -33,9 +33,38 @@ public static class UpdateService
     /// <summary>下载目录：放在 data\updates 里，避免临时目录被拦。</summary>
     public static string DownloadDirectory => Path.Combine(AppPaths.DataDir, "updates");
 
+    /// <summary>
+    /// 升级前把关键配置另存一份（settings.json / library.json / glossary.json）。
+    /// 返回备份目录；失败返回 null（不阻断升级）。
+    /// </summary>
+    public static string? BackupBeforeUpdate()
+    {
+        try
+        {
+            var stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
+            var dir = Path.Combine(AppPaths.DataDir, "pre-update-" + stamp);
+            Directory.CreateDirectory(dir);
+            int n = 0;
+            foreach (var name in new[] { "settings.json", "library.json", "glossary.json" })
+            {
+                var src = Path.Combine(AppPaths.DataDir, name);
+                if (File.Exists(src)) { File.Copy(src, Path.Combine(dir, name), overwrite: true); n++; }
+            }
+            if (n == 0) { Directory.Delete(dir, true); return null; }
+            Log.Info($"升级前已备份 {n} 个配置文件 → {dir}");
+            return dir;
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("升级前备份失败（不影响升级）：" + ex.Message);
+            return null;
+        }
+    }
+
     /// <summary>静默运行安装包（原地升级），调用方随后应退出程序。</summary>
     public static void RunInstaller(string setupPath)
     {
+        BackupBeforeUpdate();
         var dir = Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory));
         var args = "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS";
         if (IsInstalled && !string.IsNullOrEmpty(dir)) args += $" /DIR=\"{dir}\"";

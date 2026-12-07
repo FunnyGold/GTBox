@@ -133,8 +133,10 @@ public partial class MainViewModel
         var sizeText = info.SizeMb > 0 ? $"（约 {info.SizeMb:0.0} MB）" : "";
         var notes = string.IsNullOrWhiteSpace(info.Notes) ? "" : "\n\n" + info.Notes.Trim();
         var mode = UpdateService.IsInstalled
-            ? "点「是」下载并静默升级，装完自动重启。"
-            : "当前是绿色版（免安装）：点「是」打开下载页，替换文件夹即可。";
+            ? "点「是」下载并静默升级，装完自动重启（升级前会自动备份 settings.json 等配置）。"
+            : "当前是绿色版（免安装）：点「是」打开下载页。\n" +
+              "⚠️ 替换文件夹时【不要删 data 目录】——翻译项目、术语表、备份、API 配置全在里面。\n" +
+              "   也可以直接下 Setup.exe 安装：GTBox 启动时会自动从旧目录导入 data（不覆盖已有文件）。";
         if (!Ui.Confirm($"发现新版本 {info.VersionText}{sizeText}{notes}\n\n{mode}\n\n现在更新吗？"))
         {
             Settings.UpdateSkippedVersion = info.VersionText;

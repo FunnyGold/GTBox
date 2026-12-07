@@ -97,7 +97,7 @@
 
                 <StackPanel Grid.Row="2" Margin="20,10,20,18">
                     <TextBlock Text="本地翻译 · 不注入进程" Style="{StaticResource MutedText}" FontSize="11"/>
-                    <TextBlock Text="v1.63.0" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
+                    <TextBlock Text="v1.64.0" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
                 </StackPanel>
             </Grid>
         </Border>
@@ -1183,6 +1183,8 @@
                                                 <TextBlock Text="数据目录" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
                                                 <StackPanel Orientation="Horizontal">
                                                     <Button Content="打开数据目录" Command="{Binding OpenDataFolderCommand}" Style="{StaticResource GhostButton}"/>
+                                        <Button Content="从旧目录导入数据…" Command="{Binding ImportOldDataCommand}" Style="{StaticResource GhostButton}"
+                                                ToolTip="换了安装位置（绿色版→安装版）后配置看起来没了？选旧的 GTBox 目录或它的 data 目录，把配置/项目/备份补回来（不会覆盖现有文件）"/>
                                                     <Button Content="打开日志" Command="{Binding OpenLogFolderCommand}" Style="{StaticResource SubtleButton}" Margin="6,0,0,0"/>
                                                 </StackPanel>
                                             </StackPanel>
