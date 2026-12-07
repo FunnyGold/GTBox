@@ -134,6 +134,7 @@ public static class EngineRegistry
         ["vxace"] = new RgssAdapter("vxace"),
         ["electron"] = new ElectronAdapter(),
         ["godot"] = new GodotAdapter(),
+        ["unity"] = new UnityAdapter(),
         ["generic"] = new GenericAdapter()
     };
 
