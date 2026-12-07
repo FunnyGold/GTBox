@@ -82,6 +82,7 @@ public static partial class SelfTest
             TestGodotPck();
             TestPortableRestoreKit();
             TestUnityBundle();
+            TestRpycScanner();
             TestPerfAndEdges();
             TestThinkingAutoHeal();
             TestEngineDiagnostics();

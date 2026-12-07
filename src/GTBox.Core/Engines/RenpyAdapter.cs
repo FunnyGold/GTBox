@@ -72,13 +72,65 @@ public sealed class RenpyAdapter : IEngineAdapter
             }
             catch (Exception ex) { result.Warnings.Add($"{rel}：{ex.Message}"); }
         }
-        // 散装 .rpy 一条都没提到？那就看 game/*.rpa（Ren'Py 通常把脚本打进归档）
+        // 散装 .rpy 一条都没提到？先看散装 .rpyc，再看 game/*.rpa（Ren'Py 通常把脚本打进归档）
         if (result.Segments.Count == 0)
-            ExtractFromArchives(game, options, result, progress);
+        {
+            ScanLooseCompiled(game, options, result, progress);
+            if (result.Segments.Count == 0)
+                ExtractFromArchives(game, options, result, progress);
+            else
+                result.Warnings.Add("脚本是 .rpyc（编译产物）：只读提取，译文不会写回。");
+        }
 
-        result.Summary = $"扫描 {result.FilesScanned} 个 .rpy，提取 {result.Segments.Count} 条对白/选项";
+        result.Summary = $"扫描 {result.FilesScanned} 个脚本，提取 {result.Segments.Count} 条对白/选项";
         Log.Info(result.Summary);
         return result;
+    }
+
+    /// <summary>散装 .rpyc（game 目录下）：只读扫描文本段。</summary>
+    private static void ScanLooseCompiled(GameEntry game, ExtractionOptions options,
+        ExtractionResult result, IProgress<string>? progress)
+    {
+        foreach (var dir in new[] { Path.Combine(game.RootDir, "game"), game.RootDir })
+        {
+            if (!Directory.Exists(dir)) continue;
+            foreach (var file in Directory.EnumerateFiles(dir, "*.rpyc", SearchOption.AllDirectories))
+            {
+                var relCheck = Path.GetRelativePath(game.RootDir, file).Replace('\\', '/');
+                // 跳过 Ren'Py 引擎自带脚本（renpy/common/*）、库和缓存，以及译文目录（tl/）
+                if (relCheck.StartsWith("renpy/", StringComparison.OrdinalIgnoreCase) ||
+                    relCheck.StartsWith("lib/", StringComparison.OrdinalIgnoreCase) ||
+                    relCheck.StartsWith("cache/", StringComparison.OrdinalIgnoreCase) ||
+                    relCheck.StartsWith("game/tl/", StringComparison.OrdinalIgnoreCase) ||
+                    relCheck.StartsWith("tl/", StringComparison.OrdinalIgnoreCase)) continue;
+
+                try
+                {
+                    var texts = RpycScanner.Scan(File.ReadAllBytes(file));
+                    var rel = "rpyc|" + relCheck;
+                    int added = 0;
+                    foreach (var text in texts)
+                    {
+                        if (!TextFilter.ShouldTranslate(text, options)) continue;
+                        result.Segments.Add(new Segment
+                        {
+                            Id = $"{rel}#{result.Segments.Count}",
+                            File = rel,
+                            Locator = result.Segments.Count.ToString(),
+                            Original = text,
+                            Kind = "message"
+                        });
+                        added++;
+                    }
+                    if (added > 0)
+                    {
+                        result.FilesScanned++;
+                        progress?.Report($"{Path.GetFileName(file)}（编译脚本）：{added} 段");
+                    }
+                }
+                catch (Exception ex) { result.Warnings.Add($"{Path.GetFileName(file)}：{ex.Message}"); }
+            }
+        }
     }
 
     /// <summary>
@@ -169,11 +221,50 @@ public sealed class RenpyAdapter : IEngineAdapter
         }
         else if (foundCompiled > 0)
         {
-            result.Warnings.Add($"归档里只有 {foundCompiled} 个 .rpyc（Ren'Py 编译脚本），没有源码 .rpy。" +
-                                "GTBox 不能直接读编译脚本；可以先解包再反编译，例如：" +
-                                $"gtbox-cli rpa --file \"{Path.Combine("game", Path.GetFileName(archives[0]))}\" --extract 输出目录 --only .rpyc，" +
-                                "然后用 unrpyc 反编译成 .rpy，再用「外部文件」流程翻译。");
-            Log.Warn($"Ren'Py 归档只有 .rpyc：{foundCompiled} 个");
+            // 归档里只有编译脚本：解压后按"文本段"扫，能读的就给（只读）
+            var scanned = 0;
+            foreach (var archivePath in archives)
+            {
+                RpaArchive archive;
+                try { archive = RpaArchive.Open(archivePath); }
+                catch { continue; }
+                foreach (var entry in archive.ByExtension(".rpyc"))
+                {
+                    if (entry.Split) { splitScripts++; continue; }
+                    // Ren'Py 的 tl/ 是译文目录（放别的语言），不是原文
+                    if (entry.Name.StartsWith("tl/", StringComparison.OrdinalIgnoreCase) ||
+                        entry.Name.Contains("/tl/", StringComparison.OrdinalIgnoreCase)) continue;
+                    try
+                    {
+                        var bytes = archive.ReadEntry(entry);
+                        var texts = RpycScanner.Scan(bytes);
+                        var rel = "rpyc|" + Path.GetFileName(archivePath) + "|" + entry.Name;
+                        foreach (var text in texts)
+                        {
+                            if (!TextFilter.ShouldTranslate(text, options)) continue;
+                            result.Segments.Add(new Segment
+                            {
+                                Id = $"{rel}#{result.Segments.Count}",
+                                File = rel,
+                                Locator = result.Segments.Count.ToString(),
+                                Original = text,
+                                Kind = "message"
+                            });
+                        }
+                        scanned += texts.Count;
+                        result.FilesScanned++;
+                        progress?.Report($"{entry.Name}（编译脚本）：{texts.Count} 段");
+                    }
+                    catch (Exception ex) { result.Warnings.Add($"{entry.Name}：{ex.Message}"); }
+                }
+            }
+            if (scanned > 0)
+                result.Warnings.Add($"归档里没有源码 .rpy，但有 {foundCompiled} 个 .rpyc；已从编译脚本里扫出 {scanned} 段文本" +
+                                    "（Ren'Py 编译脚本只读：不写回归档）。");
+            else
+                result.Warnings.Add($"归档里只有 {foundCompiled} 个 .rpyc，而且没扫到文本" +
+                                    "（可能编译脚本里字符串被拆散/分片存储）。可以先解包再 unrpyc 反编译。");
+            Log.Warn($"Ren'Py 归档只有 .rpyc：{foundCompiled} 个，扫出 {scanned} 段");
         }
     }
 
