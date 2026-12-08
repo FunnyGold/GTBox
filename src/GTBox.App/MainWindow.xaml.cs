@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Runtime.InteropServices;
@@ -464,4 +464,8 @@ public partial class MainWindow : Window, IUiService
         InlineHost.Stop();
         _vm.StatusText = "已停止页签运行";
     }
+
+    private void OnGoGlossaryClick(object sender, RoutedEventArgs e) => _vm.PageIndex = 3;
+
+    private void OnGoTranslateClick(object sender, RoutedEventArgs e) => _vm.PageIndex = 1;
 }

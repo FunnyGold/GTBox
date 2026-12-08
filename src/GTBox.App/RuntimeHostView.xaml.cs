@@ -45,7 +45,9 @@ public partial class RuntimeHostView : UserControl
         _dict = project is null
             ? RuntimeDictionary.FromSegments(Array.Empty<Segment>())
             : RuntimeDictionary.FromSegments(project.Segments);
-        InfoText.Text = $"引擎：{game.EngineName}\n目录：{game.RootDir}\n{plan.Reason}";
+        var total = project?.Segments.Count ?? 0;
+        var done = project?.Segments.Count(s => s.HasTranslation) ?? 0;
+        InfoText.Text = $"引擎：{game.EngineName}\n已译：{done}/{total}\n目录：{game.RootDir}\n{plan.Reason}";
         StatsText.Text = _dict.Count == 0 ? "没有可用的译文（先提取/翻译）" : $"词典：{_dict.Count:N0} 条";
         TranslateToggle.IsEnabled = _dict.Count > 0;
         _injected = false;
