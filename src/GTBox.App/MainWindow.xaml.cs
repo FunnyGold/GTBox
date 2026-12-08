@@ -32,6 +32,7 @@ public partial class MainWindow : Window, IUiService
         InitializeComponent();
         _vm = new MainViewModel(this);
         DataContext = _vm;
+        PreviewKeyDown += OnGlobalKeyDown;
         // 「运行」页签：VM 决定要跑某个游戏时，由这里真正启动内嵌宿主
         _vm.InlineHostRequested += (game, project, plan) => Dispatcher.BeginInvoke(new Action(async () =>
         {
@@ -468,4 +469,15 @@ public partial class MainWindow : Window, IUiService
     private void OnGoGlossaryClick(object sender, RoutedEventArgs e) => _vm.PageIndex = 3;
 
     private void OnGoTranslateClick(object sender, RoutedEventArgs e) => _vm.PageIndex = 1;
+
+    private void OnGlobalKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+    {
+        if (e.Key == System.Windows.Input.Key.K &&
+            (System.Windows.Input.Keyboard.Modifiers & System.Windows.Input.ModifierKeys.Control) != 0)
+        {
+            e.Handled = true;
+            var palette = new CommandPalette(_vm) { Owner = this };
+            palette.ShowDialog();
+        }
+    }
 }

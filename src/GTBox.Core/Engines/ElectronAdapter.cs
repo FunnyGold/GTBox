@@ -94,6 +94,9 @@ public sealed class ElectronAdapter : IEngineAdapter
             }
         }
 
+        // 2) game/**/*.js 与 *.html 里的 UI 文案（只读：Kind=runtime，写回不会碰）
+        var jsAdded = ScanJsUi(archive, options, result, ct) + ScanHtmlUi(archive, options, result, ct);
+
         if (i18nCount > 0)
             result.Warnings.Add($"跳过 {i18nCount} 个 game/i18n/*.json（那是已有译文，不是原文）。");
 
@@ -101,7 +104,7 @@ public sealed class ElectronAdapter : IEngineAdapter
                             "游戏语言若仍显示原文，检查游戏内语言设置或 i18n 表是否优先。");
 
         result.Summary = $"扫描 {result.FilesScanned} 个 JSON（app.asar 内共 {archive.Entries.Count} 个文件），" +
-                         $"提取 {result.Segments.Count} 条";
+                         $"提取 {result.Segments.Count} 条" + (jsAdded > 0 ? $"（其中 JS 文案 {jsAdded} 条，只读）" : "");
         Log.Info(result.Summary);
         return result;
     }
@@ -126,6 +129,106 @@ public sealed class ElectronAdapter : IEngineAdapter
         if (s.Length <= 3) return true;                                    // 过短，多半是标记
         if (s.All(c => char.IsDigit(c) || c == '.' || c == '-' || c == ':') ) return true;
         return false;
+    }
+
+    /// <summary>扫描 game/**/*.js 里的字符串字面量，挑"像文案"的作为只读条目（给运行时注入用）。</summary>
+    private static int ScanJsUi(AsarArchive archive, ExtractionOptions options, ExtractionResult result, CancellationToken ct)
+    {
+        var added = 0;
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var entry in archive.Entries)
+        {
+            ct.ThrowIfCancellationRequested();
+            if (!entry.Name.StartsWith("game/", StringComparison.OrdinalIgnoreCase)) continue;
+            if (!entry.Name.EndsWith(".js", StringComparison.OrdinalIgnoreCase)) continue;
+            if (entry.Name.Contains("node_modules/", StringComparison.OrdinalIgnoreCase)) continue;
+            if (entry.Size > 2_000_000) continue;
+            try
+            {
+                var text = Encoding.UTF8.GetString(archive.ReadEntry(entry));
+                if (text.Contains('\uFFFD')) continue;
+                var codeValues = TwineCodeGuard.CollectCodeValues(text, 0);
+                var rel = "app.asar|" + entry.Name;
+                foreach (var lit in JsLiterals.Scan(text, 0))
+                {
+                    var s = lit.Value;
+                    if (!TwineDocument.LooksProse(s)) continue;
+                    if (!TextFilter.ShouldTranslate(s, options)) continue;
+                    if (TwineCodeGuard.WhyUnsafe(text, lit.Start, lit.Length, s, codeValues) is not null) continue;
+                    var key = Overlay.OverlayPackage.Normalize(s);
+                    if (key.Length == 0 || !seen.Add(key)) continue;
+                    result.Segments.Add(new Segment
+                    {
+                        Id = $"el-js-{entry.Name.GetHashCode():x}-{lit.Start}",
+                        File = rel,
+                        Locator = $"js:{lit.Start}:{lit.Length}",
+                        Original = s.Trim(),
+                        Kind = "runtime",
+                        Speaker = ""
+                    });
+                    added++;
+                }
+            }
+            catch { }
+        }
+        return added;
+    }
+
+    /// <summary>扫描 game/**/*.html 的文本节点与属性文案（只读）。</summary>
+    private static int ScanHtmlUi(AsarArchive archive, ExtractionOptions options, ExtractionResult result, CancellationToken ct)
+    {
+        var added = 0;
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var entry in archive.Entries)
+        {
+            ct.ThrowIfCancellationRequested();
+            if (!entry.Name.StartsWith("game/", StringComparison.OrdinalIgnoreCase)) continue;
+            if (!entry.Name.EndsWith(".html", StringComparison.OrdinalIgnoreCase)) continue;
+            if (entry.Size > 1_000_000) continue;
+            try
+            {
+                var text = Encoding.UTF8.GetString(archive.ReadEntry(entry));
+                if (text.Contains('\uFFFD')) continue;
+                var rel = "app.asar|" + entry.Name;
+                var idx = 0;
+                foreach (var pair in TwineMarkup.Candidates(text))
+                {
+                    idx++;
+                    var s = pair.Text;
+                    if (!TextFilter.ShouldTranslate(s, options)) continue;
+                    var key = Overlay.OverlayPackage.Normalize(s);
+                    if (key.Length == 0 || !seen.Add(key)) continue;
+                    result.Segments.Add(new Segment
+                    {
+                        Id = $"el-html-{idx}-{entry.Name.GetHashCode():x}",
+                        File = rel,
+                        Locator = $"html:{idx}",
+                        Original = s.Trim(),
+                        Kind = "runtime",
+                        Speaker = ""
+                    });
+                    added++;
+                }
+                foreach (var v in TwineMarkup.AttrCandidates(text))
+                {
+                    if (!TextFilter.ShouldTranslate(v, options)) continue;
+                    var key = Overlay.OverlayPackage.Normalize(v);
+                    if (key.Length == 0 || !seen.Add(key)) continue;
+                    result.Segments.Add(new Segment
+                    {
+                        Id = $"el-html-attr-{entry.Name.GetHashCode():x}-{added}",
+                        File = rel,
+                        Locator = $"html-attr:{added}",
+                        Original = v.Trim(),
+                        Kind = "runtime",
+                        Speaker = ""
+                    });
+                    added++;
+                }
+            }
+            catch { }
+        }
+        return added;
     }
 
     private static void WalkJson(JsonNode? node, string rel, ExtractionOptions options, ExtractionResult result)
