@@ -167,11 +167,30 @@ public partial class MainViewModel
                 ProgressPercent = p * 100;
                 BusyText = $"正在下载 {info.VersionText}… {p * 100:0}%";
             });
-            var ok = await Task.Run(() => UpdateChecker.DownloadAsync(info, file, progress));
+
+            // 下载失败重试一次（GitHub 下载在国内经常断一下）
+            bool ok = false;
+            Exception? lastError = null;
+            for (int attempt = 1; attempt <= 2 && !ok; attempt++)
+            {
+                try
+                {
+                    ok = await Task.Run(() => UpdateChecker.DownloadAsync(info, file, progress));
+                }
+                catch (Exception ex)
+                {
+                    lastError = ex;
+                    Log.Warn($"下载 {info.VersionText} 第 {attempt} 次失败：{ex.Message}");
+                    if (attempt == 1) await Task.Delay(1500);
+                }
+            }
             if (!ok)
             {
-                UpdateStatusText = "下载的文件校验失败（SHA-256 不符）";
-                Ui.Error("下载完成但校验不通过，已删除该文件。\n\n可能是网络代理改写了内容，请稍后再试。");
+                var reason = lastError?.Message ?? "SHA-256 校验不通过（可能下载被代理改写）";
+                UpdateStatusText = "更新失败：" + reason;
+                Log.Warn($"更新失败（{info.VersionText}）：{reason}；URL={info.Url}");
+                Ui.Error($"下载/校验 {info.VersionText} 失败：\n{reason}\n\n" +
+                         "可以稍后重试；如果一直失败，用浏览器打开下面的地址手动下载安装包：\n" + info.Url);
                 return;
             }
 
