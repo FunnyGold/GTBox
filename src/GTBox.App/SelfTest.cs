@@ -113,6 +113,7 @@ public static partial class SelfTest
             TestDetection(root);
             TestResidueScanner(root);
             TestTwineMarkup(root);
+            TestMarshalFloat();
         }
         catch (Exception ex)
         {

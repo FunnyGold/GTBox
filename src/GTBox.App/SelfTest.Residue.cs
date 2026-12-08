@@ -87,4 +87,21 @@ public static partial class SelfTest
         Check("Twine 回写：标签结构完好",
             after.Contains("&lt;span") && after.Contains("K.push('") && after.Contains("</title>"), "");
     }
+
+    /// <summary>RGSS Marshal：float 是 'f' + 长度 + ASCII，不是 \0 结尾（v1.78 修）。</summary>
+    private static void TestMarshalFloat()
+    {
+        // 04 08  [ 06  f 08 "1.5"   → 数组 [1.5]
+        var raw = new byte[] { 0x04, 0x08, (byte)'[', 0x06, (byte)'f', 0x08, (byte)'1', (byte)'.', (byte)'5' };
+        var ok = false;
+        string detail = "";
+        try
+        {
+            var doc = GTBox.Core.Rgss.MarshalDocument.Parse(raw);
+            ok = doc is not null;
+            detail = "解析成功";
+        }
+        catch (Exception ex) { detail = ex.Message; }
+        Check("RGSS Marshal：float 按长度解析（不再扫 \0）", ok, detail);
+    }
 }

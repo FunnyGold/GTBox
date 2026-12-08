@@ -216,9 +216,14 @@ public sealed class MarshalDocument
                     ParseBignum();
                     break;
                 case 'f':
-                    while (_pos < _d.Length && _d[_pos] != 0) _pos++;
-                    _pos++;
+                {
+                    // Ruby 的 float 是 'f' + 长度 + ASCII 数字（不是 \0 结尾）
+                    int flen = (int)L();
+                    if (flen < 0 || _pos + flen > _d.Length)
+                        throw new MarshalParseException("浮点长度异常", _pos);
+                    _pos += flen;
                     break;
+                }
                 case ':':
                     ParseSymbol();
                     break;
