@@ -105,6 +105,48 @@ public static class Program
             }
         }
 
+        // Electron 附加自测：--electronhosttest=<gameId>（GTBOX_HOSTTEST_SHOT 截图后退出）
+        var ehostArg = args.FirstOrDefault(a => a.StartsWith("--electronhosttest=", StringComparison.OrdinalIgnoreCase));
+        if (ehostArg != null)
+        {
+            var shot = Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_SHOT");
+            try
+            {
+                var gameId = ehostArg["--electronhosttest=".Length..];
+                var libPath = Path.Combine(AppPaths.DataDir, "library.json");
+                var games = File.Exists(libPath)
+                    ? System.Text.Json.JsonSerializer.Deserialize<List<GTBox.Core.Models.GameEntry>>(
+                        File.ReadAllText(libPath),
+                        new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+                    : null;
+                var game = games?.FirstOrDefault(g => g.Id == gameId);
+                if (game is null) { Console.WriteLine("找不到游戏：" + gameId); return 3; }
+                var project = GTBox.Core.Storage.ProjectStore.Load(gameId);
+                var dict = GTBox.Core.Runtime.RuntimeDictionary.FromSegments(project?.Segments ?? new List<GTBox.Core.Models.Segment>());
+                var port = GTBox.Core.Runtime.ElectronRuntimeSession.FreePort();
+                var session = GTBox.Core.Runtime.ElectronRuntimeSession
+                    .StartAsync(game, port, TimeSpan.FromSeconds(90)).GetAwaiter().GetResult();
+                session.InjectAsync(dict).GetAwaiter().GetResult();
+                System.Threading.Thread.Sleep(1500);
+                var stats = session.StatsAsync().GetAwaiter().GetResult();
+                if (!string.IsNullOrWhiteSpace(shot))
+                {
+                    session.ScreenshotAsync(shot).GetAwaiter().GetResult();
+                    File.WriteAllText(shot + ".log", "OK\n" + session.PageUrl + "\n" + stats, new UTF8Encoding(false));
+                }
+                Console.WriteLine("electron hosttest ok: " + session.PageUrl + " | " + stats);
+                session.StopAsync(killGame: true).GetAwaiter().GetResult();
+                session.DisposeAsync().AsTask().GetAwaiter().GetResult();
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                try { if (!string.IsNullOrWhiteSpace(shot)) File.WriteAllText(shot + ".log", "FAIL " + ex); } catch { }
+                Console.WriteLine("electron hosttest failed: " + ex.Message);
+                return 4;
+            }
+        }
+
         app.Run(new MainWindow());
         return 0;
     }

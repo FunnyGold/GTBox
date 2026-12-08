@@ -88,6 +88,20 @@ public static partial class SelfTest
             Check("宿主规划：不支持的引擎给出明确原因",
                 pRn.Mode == RuntimeHostMode.Unsupported && pRn.Reason.Contains("提取"),
                 pRn.Reason);
+
+            // 5) Electron：CDP 附加模式 + 空闲端口
+            var elDir = Path.Combine(root, "electron");
+            Directory.CreateDirectory(elDir);
+            var elExe = Path.Combine(elDir, "Game.exe");
+            File.WriteAllText(elExe, "MZ", new UTF8Encoding(false));
+            var elGame = new GameEntry { Id = "selftest-runtime-el", Title = "E", EngineId = "electron", ExePath = elExe, RootDir = elDir };
+            var pEl = RuntimeHostPlanner.Plan(elGame);
+            Check("宿主规划：Electron 走 CDP 附加（不是嵌入）",
+                pEl.Mode == RuntimeHostMode.CdPAttach && pEl.Supported,
+                pEl.Mode + " " + pEl.Reason);
+
+            var port = ElectronRuntimeSession.FreePort();
+            Check("Electron：能拿到 1024~65535 的空闲端口", port is > 1024 and < 65536, port.ToString());
         }
         catch (Exception ex)
         {
