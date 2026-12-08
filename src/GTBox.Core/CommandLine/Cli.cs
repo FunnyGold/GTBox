@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Text;
 using GTBox.Core;
 using GTBox.Core.CommandLine;
@@ -27,6 +27,7 @@ public static class Cli
             switch (cmd)
             {
                 case "extract": return Extract(opts);
+                case "audit": return Audit(opts);
                 case "translate": return Translate(opts);
                 case "apply": return Apply(opts);
                 case "restore": return Restore(opts);
@@ -82,6 +83,7 @@ public static class Cli
         GTBox.exe --cli diag                        （诊断本机引擎：加载了几个模型、上下文多大）
         GTBox.exe --cli rpa --file game\archive.rpa [--list] [--extract 目录] [--only .rpy,.rpyc]
   GTBox.exe --cli extract   --game <路径> [--engine mz]
+  GTBox.exe --cli audit     --game <路径> [--out 报告.json]   （残翻扫描：未提取/未翻译/解析失败）
   GTBox.exe --cli translate --game <路径> [--provider echo|mymemory|openai|deepl] [--from ja] [--to zh-CN] [--context off|event|map|file]
   GTBox.exe --cli apply     --game <路径> [--no-backup]
   GTBox.exe --cli export    --game <路径> --out <文件.json|.csv|.jsonl 或目录> [--lang en] [--only-untranslated] [--protect-codes] [--with-glossary] [--split-by-file]
@@ -257,6 +259,29 @@ public static class Cli
             Console.WriteLine("项目：尚未提取");
         var saves = adapter.FindSaveDirectory(game);
         Console.WriteLine("存档目录：" + (saves ?? "未找到"));
+        return 0;
+    }
+
+    /// <summary>残翻扫描：引擎重新提取 vs 项目，列出未提取/未翻译/解析失败。</summary>
+    private static int Audit(Dictionary<string, string> o)
+    {
+        var r = Resolve(o);
+        if (r is null) return 1;
+        var (game, adapter) = r.Value;
+        var project = ProjectStore.Load(game.Id);
+        var report = GTBox.Core.Audit.ResidueScanner.Scan(game, project,
+            new Progress<string>(m => Console.WriteLine("  " + m)));
+        Console.WriteLine(report.Summary());
+        if (o.TryGetValue("out", out var outPath) && !string.IsNullOrWhiteSpace(outPath))
+        {
+            var json = System.Text.Json.JsonSerializer.Serialize(report, new System.Text.Json.JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            });
+            File.WriteAllText(outPath, json, new UTF8Encoding(false));
+            Console.WriteLine("报告已写入：" + outPath);
+        }
         return 0;
     }
 

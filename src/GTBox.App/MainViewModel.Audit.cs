@@ -1,0 +1,47 @@
+using System.IO;
+using System.Windows;
+using GTBox.Core;
+using GTBox.Core.Audit;
+using GTBox.Core.Storage;
+
+namespace GTBox.App;
+
+public partial class MainViewModel
+{
+    private AsyncRelayCommand? _auditResidue;
+
+    /// <summary>残翻扫描：重新提取 + 对账，列出未提取/未翻译/解析失败。</summary>
+    public AsyncRelayCommand AuditResidueCommand =>
+        _auditResidue ??= new AsyncRelayCommand(AuditResidueAsync, () => SelectedGame is not null && !Busy);
+
+    private async Task AuditResidueAsync()
+    {
+        if (SelectedGame is null) return;
+        var game = SelectedGame;
+        Busy = true;
+        BusyText = "扫描残翻…";
+        try
+        {
+            var project = ProjectStore.Load(game.Id);
+            var report = await Task.Run(() => ResidueScanner.Scan(game, project));
+            Busy = false;
+            var win = new ResidueWindow(game, project, report) { Owner = Application.Current?.MainWindow };
+            win.ShowDialog();
+            if (project is not null)
+            {
+                var reloaded = ProjectStore.Load(game.Id);
+                if (reloaded is not null) Project = reloaded;
+            }
+            StatusText = $"残翻扫描：未提取 {report.UnExtractedCount}、未翻译 {report.UntranslatedCount}、解析失败 {report.ParseFailedCount}";
+        }
+        catch (Exception ex)
+        {
+            Ui.Error("残翻扫描失败：" + ex.Message);
+        }
+        finally
+        {
+            Busy = false;
+            BusyText = "";
+        }
+    }
+}

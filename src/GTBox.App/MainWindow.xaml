@@ -382,6 +382,7 @@
                                         Margin="0,0,8,0"
                                         ToolTip="在 GTBox 里直接运行（Twine / MV / MZ）：边玩边翻译，不改游戏文件"/>
                                 <Button Content="提取文本" Command="{Binding ExtractCommand}" Style="{StaticResource GhostButton}"/>
+                                <Button Content="残翻扫描" Command="{Binding AuditResidueCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
                             </StackPanel>
                         </Grid>
 
