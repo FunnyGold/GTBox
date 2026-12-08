@@ -147,6 +147,39 @@ public static class Program
             }
         }
 
+        // 原生嵌入自测：--embedhosttest=<gameId>（GTBOX_HOSTTEST_SHOT 截图后退出）
+        var embedArg = args.FirstOrDefault(a => a.StartsWith("--embedhosttest=", StringComparison.OrdinalIgnoreCase));
+        if (embedArg != null)
+        {
+            var shot0 = Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_SHOT");
+            void Mark(string s) { try { if (!string.IsNullOrWhiteSpace(shot0)) File.AppendAllText(shot0 + ".trace", s + Environment.NewLine); } catch { } }
+            try
+            {
+                Mark("branch start");
+                var gameId = embedArg["--embedhosttest=".Length..];
+                var libPath = Path.Combine(AppPaths.DataDir, "library.json");
+                var games = File.Exists(libPath)
+                    ? System.Text.Json.JsonSerializer.Deserialize<List<GTBox.Core.Models.GameEntry>>(
+                        File.ReadAllText(libPath),
+                        new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+                    : null;
+                var game = games?.FirstOrDefault(g => g.Id == gameId);
+                if (game is null) { Console.WriteLine("找不到游戏：" + gameId); return 3; }
+                Mark("creating window");
+                var host = new NativeHostWindow(game, null, null, autoTest: true);
+                Mark("window created, running");
+                app.Run(host);
+                Mark("app.Run returned");
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                Mark("FAIL " + ex);
+                Console.WriteLine("原生嵌入自测失败：" + ex.Message);
+                return 4;
+            }
+        }
+
         app.Run(new MainWindow());
         return 0;
     }

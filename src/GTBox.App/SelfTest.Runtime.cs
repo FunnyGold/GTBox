@@ -107,7 +107,7 @@ public static partial class SelfTest
                 pMv.Mode == RuntimeHostMode.StaticHttp && pMv.ServeRoot!.EndsWith("www", StringComparison.OrdinalIgnoreCase),
                 pMv.Mode + " " + pMv.ServeRoot);
 
-            var rnGame = new GameEntry { Id = "selftest-runtime-rn", Title = "R", EngineId = "renpy", ExePath = Path.Combine(root, "renpy.exe"), RootDir = root };
+            var rnGame = new GameEntry { Id = "selftest-runtime-unity", Title = "U", EngineId = "unity", ExePath = Path.Combine(root, "unity.exe"), RootDir = root };
             var pRn = RuntimeHostPlanner.Plan(rnGame);
             Check("宿主规划：不支持的引擎给出明确原因",
                 pRn.Mode == RuntimeHostMode.Unsupported && pRn.Reason.Contains("提取"),
@@ -126,6 +126,17 @@ public static partial class SelfTest
 
             var port = ElectronRuntimeSession.FreePort();
             Check("Electron：能拿到 1024~65535 的空闲端口", port is > 1024 and < 65536, port.ToString());
+
+            // 5.1 原生引擎：窗口嵌入模式
+            var rgssDir = Path.Combine(root, "rgss");
+            Directory.CreateDirectory(rgssDir);
+            var rgssExe = Path.Combine(rgssDir, "Game.exe");
+            File.WriteAllText(rgssExe, "RGSS", new UTF8Encoding(false));
+            var rgssGame = new GameEntry { Id = "selftest-runtime-rgss", Title = "R", EngineId = "vxace", ExePath = rgssExe, RootDir = rgssDir };
+            var pRgss = RuntimeHostPlanner.Plan(rgssGame);
+            Check("宿主规划：原生引擎走窗口嵌入（翻译走写回）",
+                pRgss.Mode == RuntimeHostMode.Embed && pRgss.Supported,
+                pRgss.Mode + " " + pRgss.Reason);
         }
         catch (Exception ex)
         {

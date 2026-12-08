@@ -1,0 +1,246 @@
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using GTBox.Core.Models;
+
+namespace GTBox.Core.Runtime;
+
+/// <summary>
+/// 原生游戏窗口嵌入：启动进程 → 等主窗口 → 去标题栏/边框 + WS_CHILD → SetParent 到宿主子窗口。
+/// 只负责 Win32 部分，宿主 HWND 由界面层提供。
+/// </summary>
+public sealed class NativeEmbedSession : IDisposable
+{
+    public GameEntry Game { get; }
+    public Process Process { get; }
+    public IntPtr GameHwnd { get; private set; }
+    public IntPtr HostHwnd { get; private set; }
+    public bool IsEmbedded { get; private set; }
+    public string? FullscreenWarning { get; private set; }
+
+    private long _styleBefore;
+    private long _exStyleBefore;
+    private bool _disposed;
+
+    private NativeEmbedSession(GameEntry game, Process process, IntPtr hwnd)
+    {
+        Game = game;
+        Process = process;
+        GameHwnd = hwnd;
+        _styleBefore = GetWindowLongPtr(hwnd, GWL_STYLE).ToInt64();
+        _exStyleBefore = GetWindowLongPtr(hwnd, GWL_EXSTYLE).ToInt64();
+    }
+
+    /// <summary>启动游戏并等主窗口出现。timeout 默认 90 秒（Ren'Py/引擎冷启动、杀软扫描都可能慢）。</summary>
+    public static async Task<NativeEmbedSession> StartAsync(GameEntry game, TimeSpan? timeout = null,
+        CancellationToken ct = default)
+    {
+        if (string.IsNullOrWhiteSpace(game.ExePath) || !File.Exists(game.ExePath))
+            throw new FileNotFoundException("找不到游戏 exe：" + game.ExePath);
+
+        var psi = new ProcessStartInfo
+        {
+            FileName = game.ExePath,
+            WorkingDirectory = Path.GetDirectoryName(game.ExePath)!,
+            UseShellExecute = true
+        };
+        // Process.Start 在杀软扫描大 exe 时可能阻塞几十秒；放后台线程，避免卡死界面
+        var startTask = Task.Run(() => Process.Start(psi));
+        var started = await Task.WhenAny(startTask, Task.Delay(TimeSpan.FromSeconds(25), ct));
+        if (started != startTask || startTask.Result is null)
+            throw new TimeoutException("启动游戏进程超时（可能被安全软件扫描），请稍后重试");
+        var proc = startTask.Result;
+        var deadline = DateTime.UtcNow + (timeout ?? TimeSpan.FromSeconds(90));
+        var gameHwnd = IntPtr.Zero;
+        while (DateTime.UtcNow < deadline)
+        {
+            ct.ThrowIfCancellationRequested();
+            if (proc.HasExited) throw new InvalidOperationException("游戏启动后退出了（exit=" + proc.ExitCode + "）");
+            proc.Refresh();
+            // RGSS / 部分引擎的 MainWindowHandle 可能指向隐藏外壳：优先枚举真实可见窗口
+            gameHwnd = PickGameWindow(proc);
+            if (gameHwnd == IntPtr.Zero) gameHwnd = proc.MainWindowHandle;
+            if (gameHwnd != IntPtr.Zero) break;
+            await Task.Delay(400, ct);
+        }
+        if (gameHwnd == IntPtr.Zero)
+        {
+            try { proc.Kill(true); } catch { }
+            throw new TimeoutException("等不到游戏主窗口（可能启动很慢或被安全软件拦截）");
+        }
+        return new NativeEmbedSession(game, proc, gameHwnd);
+    }
+
+    /// <summary>嵌到宿主的子窗口里。宿主窗口要做成 WS_CHILD 才能被正确合成。</summary>
+    public (bool ok, string message) Embed(IntPtr host)
+    {
+        if (GameHwnd == IntPtr.Zero || !IsWindow(GameHwnd))
+            return (false, "游戏窗口已不存在");
+
+        // 独占全屏/无边框全屏：嵌进来会黑屏或错位，直接提示走外部模式
+        if (IsLikelyFullScreen(GameHwnd))
+        {
+            FullscreenWarning = "游戏窗口看起来是独占全屏，嵌进来会显示异常；建议用外部窗口跑（点「脱离窗口」）。";
+            return (false, FullscreenWarning!);
+        }
+
+        HostHwnd = host;
+        long style = _styleBefore;
+        style &= ~(WS_CAPTION | WS_THICKFRAME | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_SYSMENU | WS_POPUP | WS_BORDER | WS_DLGFRAME);
+        style |= WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN | WS_CLIPSIBLINGS;
+        SetWindowLongPtr(GameHwnd, GWL_STYLE, new IntPtr(style));
+        // 让样式生效（否则标题栏/边框可能还留着）
+        SetWindowPos(GameHwnd, IntPtr.Zero, 0, 0, 0, 0,
+            SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER);
+
+        var prev = SetParent(GameHwnd, host);
+        if (prev == IntPtr.Zero && Marshal.GetLastWin32Error() != 0)
+            return (false, "SetParent 失败（错误码 " + Marshal.GetLastWin32Error() + "）");
+
+        IsEmbedded = true;
+        MoveWindow(GameHwnd, 0, 0, Math.Max(64, _lastWidth), Math.Max(64, _lastHeight), true);
+        SetForegroundWindow(GameHwnd);
+        return (true, "已嵌入游戏窗口");
+    }
+
+    private int _lastWidth = 800, _lastHeight = 600;
+
+    /// <summary>有些引擎启动后会自己把标题栏/边框加回来：重新去一次。</summary>
+    public void ReapplyChrome()
+    {
+        if (!IsEmbedded) return;
+        try
+        {
+            var style = _styleBefore & ~(WS_CAPTION | WS_THICKFRAME | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_SYSMENU | WS_POPUP | WS_BORDER | WS_DLGFRAME);
+            style |= WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN | WS_CLIPSIBLINGS;
+            SetWindowLongPtr(GameHwnd, GWL_STYLE, new IntPtr(style));
+            SetWindowPos(GameHwnd, IntPtr.Zero, 0, 0, 0, 0,
+                SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER);
+            MoveWindow(GameHwnd, 0, 0, _lastWidth, _lastHeight, true);
+        }
+        catch { }
+    }
+
+    public void Resize(int width, int height)
+    {
+        _lastWidth = Math.Max(64, width);
+        _lastHeight = Math.Max(64, height);
+        if (!IsEmbedded) return;
+        try { MoveWindow(GameHwnd, 0, 0, _lastWidth, _lastHeight, true); } catch { }
+    }
+
+    /// <summary>解除父子关系并还原窗口样式（游戏变成独立窗口继续跑）。</summary>
+    public void Detach()
+    {
+        if (!IsEmbedded) return;
+        try
+        {
+            SetParent(GameHwnd, IntPtr.Zero);
+            SetWindowLongPtr(GameHwnd, GWL_STYLE, new IntPtr(_styleBefore));
+            SetWindowLongPtr(GameHwnd, GWL_EXSTYLE, new IntPtr(_exStyleBefore));
+            ShowWindow(GameHwnd, SW_SHOW);
+            MoveWindow(GameHwnd, 80, 80, _lastWidth, _lastHeight, true);
+        }
+        catch { }
+        IsEmbedded = false;
+        HostHwnd = IntPtr.Zero;
+    }
+
+    public void Stop(bool killGame)
+    {
+        if (killGame)
+        {
+            try { if (!Process.HasExited) { Process.Kill(true); Process.WaitForExit(5000); } } catch { }
+        }
+        else
+        {
+            Detach();
+        }
+        try { Process.Dispose(); } catch { }
+    }
+
+    public void Dispose()
+    {
+        if (_disposed) return;
+        _disposed = true;
+        try { Detach(); } catch { }
+        try { if (!Process.HasExited) Process.Kill(true); } catch { }
+        try { Process.Dispose(); } catch { }
+    }
+
+    // ── Win32 ──
+
+    /// <summary>枚举该进程的可见窗口，挑面积最大的那个（有些引擎的 MainWindowHandle 指向隐藏外壳）。</summary>
+    private static IntPtr PickGameWindow(Process proc)
+    {
+        IntPtr best = IntPtr.Zero;
+        long bestArea = 0;
+        try
+        {
+            EnumWindows((h, _) =>
+            {
+                GetWindowThreadProcessId(h, out var pid);
+                if (pid != (uint)proc.Id) return true;
+                if (!IsWindowVisible(h)) return true;
+                if (!GetWindowRect(h, out var r)) return true;
+                long area = (long)(r.Right - r.Left) * (r.Bottom - r.Top);
+                if (area > bestArea) { bestArea = area; best = h; }
+                return true;
+            }, IntPtr.Zero);
+        }
+        catch { }
+        return bestArea > 10000 ? best : IntPtr.Zero;
+    }
+
+    private delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
+    [DllImport("user32.dll")] private static extern bool EnumWindows(EnumWindowsProc cb, IntPtr lParam);
+    [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid);
+    [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr hWnd);
+    private const int GWL_STYLE = -16, GWL_EXSTYLE = -20;
+    private const long WS_CAPTION = 0x00C00000, WS_THICKFRAME = 0x00040000, WS_MINIMIZEBOX = 0x00020000,
+        WS_MAXIMIZEBOX = 0x00010000, WS_SYSMENU = 0x00080000, WS_POPUP = unchecked((int)0x80000000),
+        WS_BORDER = 0x00800000, WS_DLGFRAME = 0x00400000,
+        WS_CHILD = 0x40000000, WS_VISIBLE = 0x10000000, WS_CLIPCHILDREN = 0x02000000, WS_CLIPSIBLINGS = 0x04000000;
+    private const int SW_SHOW = 5;
+    private const uint SWP_NOSIZE = 0x0001, SWP_NOMOVE = 0x0002, SWP_NOZORDER = 0x0004, SWP_FRAMECHANGED = 0x0020;
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct RECT { public int Left, Top, Right, Bottom; }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MONITORINFO
+    {
+        public int cbSize;
+        public RECT rcMonitor;
+        public RECT rcWork;
+        public int dwFlags;
+    }
+
+    [DllImport("user32.dll")] private static extern IntPtr SetParent(IntPtr child, IntPtr parent);
+    [DllImport("user32.dll")] private static extern IntPtr GetWindowLongPtr(IntPtr hWnd, int index);
+    [DllImport("user32.dll")] private static extern IntPtr SetWindowLongPtr(IntPtr hWnd, int index, IntPtr value);
+    [DllImport("user32.dll")] private static extern bool MoveWindow(IntPtr hWnd, int x, int y, int w, int h, bool repaint);
+    [DllImport("user32.dll")] private static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
+    [DllImport("user32.dll")] private static extern bool ShowWindow(IntPtr hWnd, int cmd);
+    [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr hWnd);
+    [DllImport("user32.dll")] private static extern bool IsWindow(IntPtr hWnd);
+    [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
+    [DllImport("user32.dll")] private static extern IntPtr MonitorFromWindow(IntPtr hWnd, uint flags);
+    [DllImport("user32.dll")] private static extern bool GetMonitorInfo(IntPtr monitor, ref MONITORINFO info);
+
+    /// <summary>窗口矩形≈显示器矩形 → 判定为全屏（独占或边框全屏），不适合嵌入。</summary>
+    public static bool IsLikelyFullScreen(IntPtr hwnd)
+    {
+        try
+        {
+            if (!GetWindowRect(hwnd, out var wr)) return false;
+            var mon = MonitorFromWindow(hwnd, 2 /* MONITOR_DEFAULTTONEAREST */);
+            if (mon == IntPtr.Zero) return false;
+            var mi = new MONITORINFO { cbSize = Marshal.SizeOf<MONITORINFO>() };
+            if (!GetMonitorInfo(mon, ref mi)) return false;
+            var m = mi.rcMonitor;
+            return Math.Abs(wr.Left - m.Left) <= 2 && Math.Abs(wr.Top - m.Top) <= 2 &&
+                   Math.Abs(wr.Right - m.Right) <= 2 && Math.Abs(wr.Bottom - m.Bottom) <= 2;
+        }
+        catch { return false; }
+    }
+}
