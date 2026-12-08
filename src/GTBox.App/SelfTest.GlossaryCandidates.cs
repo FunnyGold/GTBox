@@ -60,6 +60,29 @@ public static partial class SelfTest
         Check("候选：分类映射", MainViewModel.KindToCategory("地名") == "地名" &&
               MainViewModel.KindToCategory("专有名词") == "专有" &&
               MainViewModel.KindToCategory("其它") == "", "");
+
+        // 6) 回归：在「本游戏术语」页加入的候选必须归到本游戏，并且立刻能在本游戏页看到
+        //    （v1.69.6 及以前没设 GameId，全存成全局 → 本游戏页空白）
+        vm.Glossary.Entries.Clear();
+        vm.SelectedGame = new GameEntry
+        {
+            Id = "selftest-candidates-game", Title = "候选范围测试", EngineId = "generic",
+            RootDir = Path.GetTempPath(), ExePath = ""
+        };
+        vm.IsGameTab = true;
+        vm.AddSuggestion(new GlossarySuggestionRow { Term = "キャロル", Count = 2, Kind = "人名" });
+        var gameEntry = vm.Glossary.Entries.LastOrDefault();
+        var visibleInGameTab = vm.FilteredGlossary.Any(e => e.Source == "キャロル");
+        Check("候选：本游戏页加入 → 归本游戏、且立刻显示在本游戏页",
+            gameEntry is not null && gameEntry.GameId == "selftest-candidates-game" && visibleInGameTab,
+            gameEntry is null ? "没加进去" : $"GameId=「{gameEntry.GameId}」可见={visibleInGameTab}");
+
+        // 7) 在「通用术语」页加入 → 存成全局
+        vm.IsGlobalTab = true;
+        vm.AddSuggestion(new GlossarySuggestionRow { Term = "ゼフィル", Count = 1, Kind = "人名" });
+        var globalEntry = vm.Glossary.Entries.LastOrDefault();
+        Check("候选：通用页加入 → 存成全局", globalEntry is not null && globalEntry.GameId == "",
+            globalEntry is null ? "没加进去" : $"GameId=「{globalEntry.GameId}」");
         }
         finally
         {

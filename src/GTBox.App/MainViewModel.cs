@@ -1896,7 +1896,21 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         if (row is null || row.Added) return;
         if (Glossary.Entries.Any(e => string.Equals(e.Source, row.Term, StringComparison.OrdinalIgnoreCase)))
-        { row.Added = true; return; }
+        {
+            row.Added = true;
+            StatusText = $"「{row.Term}」已经在术语表里了（可能属于另一种范围，可在「全部范围」里看）";
+            return;
+        }
+
+        // 候选是从"当前选中的游戏"里扫出来的 → 默认归到「本游戏术语」；
+        // 如果用户正停在「通用术语」页加入，就存成全局。
+        // （v1.69.6 及以前这里没设 GameId，结果全存成了全局，本游戏页看不到——这就是"加了却看不到"的根因）
+        if (_glossaryTabIndex == 0 && SelectedGame is null)
+        {
+            GlossaryTabIndex = 1;
+            StatusText = "还没选游戏，已切到「通用术语」：这些词会对所有游戏生效";
+        }
+        var gameId = _glossaryTabIndex == 0 ? SelectedGame?.Id ?? "" : "";
 
         var target = (row.Target ?? "").Trim();
         // 没填译文先停用（加了也不生效，但留一条方便以后补）；填了才启用
@@ -1906,16 +1920,31 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             Source = row.Term,
             Target = target,
             Enabled = enabled,
+            GameId = gameId,
             Origin = "候选",
             Category = KindToCategory(row.Kind)
         };
         Glossary.Entries.Add(entry);
         Glossary.Save();
+
+        // 清掉会把它藏起来的筛选：搜索词；以及"只看启用"（新候选没译文时是停用的）
+        if (!string.IsNullOrEmpty(GlossarySearch))
+        {
+            GlossarySearch = "";
+            OnPropertyChanged(nameof(GlossarySearch));
+        }
+        if (!enabled && GlossaryStatusFilterIndex == 1)
+        {
+            GlossaryStatusFilterIndex = 0;
+            OnPropertyChanged(nameof(GlossaryStatusFilterIndex));
+        }
+
         ReloadGlossary();
         row.Added = true;
+        var scopeText = gameId.Length == 0 ? "通用术语" : "本游戏术语";
         StatusText = enabled
-            ? $"已加入术语：{row.Term} → {target}"
-            : $"已加入候选「{row.Term}」（还没译文，先停用；填了译文再勾「启用」）";
+            ? $"已加入{scopeText}：{row.Term} → {target}"
+            : $"已加入{scopeText}「{row.Term}」（还没译文，先停用；填了译文再勾「启用」）";
     }
 
     /// <summary>候选分类 → 术语分类。</summary>
@@ -1931,14 +1960,17 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         var todo = GlossarySuggestions.Where(r => !r.Added).ToList();
         if (todo.Count == 0) { Ui.Info("没有可加入的候选。"); return; }
-        if (!Ui.Confirm($"把 {todo.Count} 个候选加入术语表？\n\n" +
+
+        var gameId = _glossaryTabIndex == 0 ? SelectedGame?.Id ?? "" : "";
+        var scopeText = gameId.Length == 0 ? "通用术语（对所有游戏生效）" : $"「{SelectedGame?.Title}」的本游戏术语";
+        if (!Ui.Confirm($"把 {todo.Count} 个候选加入{scopeText}？\n\n" +
                         "· 加入时**不带译文、默认停用**（不会影响现有翻译结果）\n" +
                         "· 你可以之后逐条填译文并勾「启用」，或点「翻译术语」批量补\n" +
                         "· 来源会标成「候选」，方便以后筛出来清理"))
             return;
         foreach (var row in todo) AddSuggestion(row);
-        StatusText = $"已加入 {todo.Count} 个候选（默认停用，填完译文再启用）";
-        Ui.Info($"已加入 {todo.Count} 个候选，都是停用状态。\n\n" +
+        StatusText = $"已加入 {todo.Count} 个候选（{scopeText}，默认停用，填完译文再启用）";
+        Ui.Info($"已加入 {todo.Count} 个候选到{scopeText}，都是停用状态。\n\n" +
                 "填好译文后在表格里勾「启用」即可；点「翻译术语…」也能批量补译文（补完仍需启用）。");
     }
     private int _newGlossaryScopeIndex;
