@@ -170,6 +170,23 @@ public partial class RuntimeHostView : UserControl
     /// <summary>折叠切换后的右栏宽度（0=收起，170=展开）；抽出来便于自测。</summary>
     internal static double ToggleRightWidth(double current) => current > 0 ? 0 : 170;
 
+    /// <summary>左栏折叠：收起时保留 34px 的展开条，展开时 220px。</summary>
+    internal static double ToggleLeftWidth(double current) => current > 60 ? 34 : 220;
+
+    private void OnCollapseLeft(object sender, RoutedEventArgs e)
+    {
+        LeftColumn.Width = new GridLength(ToggleLeftWidth(LeftColumn.Width.Value));
+        LeftPanel.Visibility = Visibility.Collapsed;
+        CollapsedLeftBar.Visibility = Visibility.Visible;
+    }
+
+    private void OnExpandLeft(object sender, RoutedEventArgs e)
+    {
+        LeftColumn.Width = new GridLength(ToggleLeftWidth(LeftColumn.Width.Value));
+        LeftPanel.Visibility = Visibility.Visible;
+        CollapsedLeftBar.Visibility = Visibility.Collapsed;
+    }
+
     /// <summary>WebView2 不可用时的回退文案。</summary>
     internal static string FallbackTextFor(string message) =>
         "WebView2 不可用：" + message + "\n（仍可用「提取 → 翻译 → 回写」）";
