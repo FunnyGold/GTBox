@@ -1,8 +1,25 @@
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using GTBox.Core.Models;
 
 namespace GTBox.Core.Storage;
+
+/// <summary>备份占用统计。</summary>
+public sealed record BackupUsage(int Count, long UniqueBytes, long TotalBytes)
+{
+    public string SizeText => FormatBytes(UniqueBytes);
+    public string TotalSizeText => FormatBytes(TotalBytes);
+    public string Summary => $"{Count} 份 · 去重后 {SizeText}" + (TotalBytes > UniqueBytes ? $"（含清单 {FormatBytes(TotalBytes - UniqueBytes)}）" : "");
+
+    private static string FormatBytes(long b) => b switch
+    {
+        >= 1024L * 1024 * 1024 => $"{b / 1024.0 / 1024 / 1024:0.##} GB",
+        >= 1024L * 1024 => $"{b / 1024.0 / 1024:0.#} MB",
+        >= 1024 => $"{b / 1024.0:0.#} KB",
+        _ => b + " B"
+    };
+}
 
 public sealed class BackupService
 {
@@ -13,16 +30,18 @@ public sealed class BackupService
         PropertyNameCaseInsensitive = true
     };
 
+    /// <summary>每个游戏最多保留几份（0 = 不自动清理）。回写时自动裁剪最旧的。</summary>
+    public int KeepCount { get; set; } = 5;
+
+    private static string GameDir(string gameId) => Path.Combine(AppPaths.BackupsDir, gameId);
+    private static string BlobsDir(string gameId) => Path.Combine(GameDir(gameId), "blobs");
+    private static string BlobPath(string gameId, string sha) => Path.Combine(BlobsDir(gameId), sha.ToLowerInvariant());
+
     public BackupManifest Create(GameEntry game, IEnumerable<string> relativeFiles, string kind = "patch", string note = "")
     {
-        var id = DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + Random.Shared.Next(100, 999);
-        var dir = Path.Combine(AppPaths.BackupsDir, game.Id, id);
-        var filesDir = Path.Combine(dir, "files");
-        Directory.CreateDirectory(filesDir);
-
         var manifest = new BackupManifest
         {
-            Id = id,
+            Id = DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + Random.Shared.Next(100, 999),
             GameId = game.Id,
             GameTitle = game.DisplayTitle,
             CreatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
@@ -30,53 +49,90 @@ public sealed class BackupService
             Note = note
         };
 
+        // 1) 先算哈希（内容寻址的基础）
         foreach (var rel in relativeFiles.Distinct(StringComparer.OrdinalIgnoreCase))
         {
             var src = SafeCombine(game.RootDir, rel);
-            if (src is null)
-            {
-                Log.Warn("备份跳过（路径不合法）：" + rel);
-                continue;
-            }
-            if (!File.Exists(src))
-            {
-                Log.Warn("备份跳过（文件不存在）：" + rel);
-                continue;
-            }
-            var dst = SafeCombine(filesDir, rel);
-            if (dst is null)
-            {
-                Log.Warn("备份跳过（目标路径不合法）：" + rel);
-                continue;
-            }
-            Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
+            if (src is null) { Log.Warn("备份跳过（路径不合法）：" + rel); continue; }
+            if (!File.Exists(src)) { Log.Warn("备份跳过（文件不存在）：" + rel); continue; }
+
+            var info = new FileInfo(src);
+            string sha;
             try
             {
-                File.Copy(src, dst, true);
+                using var fs = File.OpenRead(src);
+                sha = Convert.ToHexString(SHA256.HashData(fs)).ToLowerInvariant();
             }
             catch (Exception ex)
             {
-                throw new InvalidOperationException($"备份失败：{rel}（{ex.Message}）", ex);
+                throw new InvalidOperationException($"备份失败：{rel}（读取失败：{ex.Message}）", ex);
             }
+            manifest.Entries.Add(new BackupFileEntry { Path = rel.Replace('\\', '/'), Sha256 = sha, Size = info.Length });
             manifest.Files.Add(rel.Replace('\\', '/'));
         }
 
         // 一个文件都没备份上，就不能假装备份成功——调用方看到异常会中止写回
-        if (manifest.Files.Count == 0)
+        if (manifest.Entries.Count == 0)
             throw new InvalidOperationException("备份失败：没有任何文件被复制（路径可能不在游戏目录里）");
 
+        // 2) 内容完全一样的备份直接复用，不重复占盘
+        var signature = Signature(manifest);
+        foreach (var existing in List(game.Id))
+        {
+            if (existing.Entries.Count > 0 && Signature(existing) == signature)
+            {
+                existing.Deduplicated = true;
+                Log.Info($"备份内容未变化，复用已有备份 {existing.Id}（{existing.Entries.Count} 个文件）");
+                return existing;
+            }
+        }
+
+        // 3) 写 blob（已存在就不复制）+ 清单
+        var dir = Path.Combine(GameDir(game.Id), manifest.Id);
+        Directory.CreateDirectory(dir);
+        var blobs = BlobsDir(game.Id);
+        Directory.CreateDirectory(blobs);
+        foreach (var e in manifest.Entries)
+        {
+            var dst = BlobPath(game.Id, e.Sha256);
+            if (File.Exists(dst)) continue;
+            var src = SafeCombine(game.RootDir, e.Path);
+            if (src is null || !File.Exists(src))
+                throw new InvalidOperationException($"备份失败：{e.Path}（文件已消失）");
+            try
+            {
+                File.Copy(src, dst, false);
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException($"备份失败：{e.Path}（{ex.Message}）", ex);
+            }
+        }
+
         File.WriteAllText(Path.Combine(dir, "manifest.json"), JsonSerializer.Serialize(manifest, Options), new UTF8Encoding(false));
-        Log.Info($"已备份 {manifest.Files.Count} 个文件 → {dir}");
+        Log.Info($"已备份 {manifest.Entries.Count} 个文件 → {dir}（去重后 {new BackupUsage(1, manifest.UniqueBytes, manifest.UniqueBytes).SizeText}）");
+
+        if (KeepCount > 0) Prune(game.Id, KeepCount);
         return manifest;
+    }
+
+    /// <summary>备份内容指纹：路径 + SHA-256 排序后拼接。</summary>
+    private static string Signature(BackupManifest m)
+    {
+        var parts = m.Entries
+            .Select(e => e.Path.ToLowerInvariant() + "|" + e.Sha256.ToLowerInvariant())
+            .OrderBy(s => s, StringComparer.Ordinal);
+        return string.Join("\n", parts);
     }
 
     public List<BackupManifest> List(string gameId)
     {
         var result = new List<BackupManifest>();
-        var dir = Path.Combine(AppPaths.BackupsDir, gameId);
+        var dir = GameDir(gameId);
         if (!Directory.Exists(dir)) return result;
         foreach (var sub in Directory.GetDirectories(dir))
         {
+            if (Path.GetFileName(sub).Equals("blobs", StringComparison.OrdinalIgnoreCase)) continue;
             var mf = Path.Combine(sub, "manifest.json");
             if (!File.Exists(mf)) continue;
             try
@@ -91,7 +147,7 @@ public sealed class BackupService
 
     public (bool ok, string message) Restore(GameEntry game, string backupId)
     {
-        var dir = Path.Combine(AppPaths.BackupsDir, game.Id, backupId);
+        var dir = Path.Combine(GameDir(game.Id), backupId);
         var mf = Path.Combine(dir, "manifest.json");
         if (!File.Exists(mf)) return (false, "找不到备份清单");
         BackupManifest? m;
@@ -101,31 +157,150 @@ public sealed class BackupService
 
         int restored = 0, missing = 0, failed = 0;
         var errors = new List<string>();
-        foreach (var rel in m.Files)
+        var legacyFiles = Path.Combine(dir, "files");
+
+        if (m.Entries.Count > 0)
         {
-            try
+            foreach (var e in m.Entries)
             {
-                var src = SafeCombine(Path.Combine(dir, "files"), rel);
-                var dst = SafeCombine(game.RootDir, rel);
-                if (src is null || dst is null || !File.Exists(src)) { missing++; continue; }
-                Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
-                if (File.Exists(dst)) File.SetAttributes(dst, FileAttributes.Normal);
-                File.Copy(src, dst, true);
-                restored++;
-            }
-            catch (Exception ex)
-            {
-                // 文件被占用 / 只读 / 磁盘满：记下来继续还原其余的，不能整个还原失败甚至崩掉
-                failed++;
-                if (errors.Count < 3) errors.Add($"{rel}：{ex.Message}");
-                Log.Warn("还原文件失败：" + rel + " → " + ex.Message);
+                try
+                {
+                    var src = BlobPath(game.Id, e.Sha256);
+                    if (!File.Exists(src)) src = SafeCombine(legacyFiles, e.Path) ?? "";
+                    var dst = SafeCombine(game.RootDir, e.Path);
+                    if (src.Length == 0 || !File.Exists(src) || dst is null) { missing++; continue; }
+                    Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
+                    if (File.Exists(dst)) File.SetAttributes(dst, FileAttributes.Normal);
+                    File.Copy(src, dst, true);
+                    restored++;
+                }
+                catch (Exception ex)
+                {
+                    failed++;
+                    if (errors.Count < 3) errors.Add($"{e.Path}：{ex.Message}");
+                    Log.Warn("还原文件失败：" + e.Path + " → " + ex.Message);
+                }
             }
         }
+        else
+        {
+            foreach (var rel in m.Files)
+            {
+                try
+                {
+                    var src = SafeCombine(legacyFiles, rel);
+                    var dst = SafeCombine(game.RootDir, rel);
+                    if (src is null || dst is null || !File.Exists(src)) { missing++; continue; }
+                    Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
+                    if (File.Exists(dst)) File.SetAttributes(dst, FileAttributes.Normal);
+                    File.Copy(src, dst, true);
+                    restored++;
+                }
+                catch (Exception ex)
+                {
+                    failed++;
+                    if (errors.Count < 3) errors.Add($"{rel}：{ex.Message}");
+                    Log.Warn("还原文件失败：" + rel + " → " + ex.Message);
+                }
+            }
+        }
+
         var msg = $"已还原 {restored} 个文件"
                   + (missing > 0 ? $"，{missing} 个备份文件缺失" : "")
                   + (failed > 0 ? $"，{failed} 个还原失败（{string.Join("；", errors)}）" : "");
         Log.Info(msg);
         return (restored > 0 || failed == 0, msg);
+    }
+
+    /// <summary>某游戏备份占用：份数、去重后字节、含清单总字节。</summary>
+    public BackupUsage Usage(string gameId)
+    {
+        var list = List(gameId);
+        long blobs = 0;
+        var bd = BlobsDir(gameId);
+        if (Directory.Exists(bd))
+        {
+            foreach (var f in Directory.EnumerateFiles(bd))
+            {
+                try { blobs += new FileInfo(f).Length; } catch { }
+            }
+        }
+        long total = blobs;
+        foreach (var m in list)
+        {
+            try { total += new FileInfo(Path.Combine(GameDir(gameId), m.Id, "manifest.json")).Length; } catch { }
+            // 旧格式（没有 Entries）的备份把 files/ 目录也算进占用
+            if (m.Entries.Count == 0)
+            {
+                var legacy = Path.Combine(GameDir(gameId), m.Id, "files");
+                if (Directory.Exists(legacy))
+                {
+                    foreach (var f in Directory.EnumerateFiles(legacy, "*", SearchOption.AllDirectories))
+                    {
+                        try { var len = new FileInfo(f).Length; blobs += len; total += len; } catch { }
+                    }
+                }
+            }
+        }
+        return new BackupUsage(list.Count, blobs, total);
+    }
+
+    /// <summary>删除一份备份（引用计数：没人引用的 blob 才删）。</summary>
+    public bool DeleteBackup(string gameId, string backupId)
+    {
+        var dir = Path.Combine(GameDir(gameId), backupId);
+        if (!Directory.Exists(dir)) return false;
+        try
+        {
+            Directory.Delete(dir, true);
+            GcBlobs(gameId);
+            Log.Info("已删除备份 " + backupId);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("删除备份失败 " + backupId + "：" + ex.Message);
+            return false;
+        }
+    }
+
+    /// <summary>清空某游戏的所有回写备份（含 blob）。</summary>
+    public bool DeleteAll(string gameId)
+    {
+        var dir = GameDir(gameId);
+        if (!Directory.Exists(dir)) return false;
+        try
+        {
+            Directory.Delete(dir, true);
+            Log.Info("已清空该游戏的全部备份");
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("清空备份失败：" + ex.Message);
+            return false;
+        }
+    }
+
+    /// <summary>删除不再被任何清单引用的 blob。</summary>
+    public void GcBlobs(string gameId)
+    {
+        var bd = BlobsDir(gameId);
+        if (!Directory.Exists(bd)) return;
+        var referenced = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var m in List(gameId))
+            foreach (var e in m.Entries)
+                referenced.Add(e.Sha256);
+        foreach (var f in Directory.EnumerateFiles(bd))
+        {
+            if (referenced.Contains(Path.GetFileName(f))) continue;
+            try { File.Delete(f); } catch { }
+        }
+        try
+        {
+            if (!Directory.EnumerateFileSystemEntries(bd).Any()) Directory.Delete(bd);
+        }
+        catch { }
     }
 
     public void Prune(string gameId, int keep)
@@ -134,9 +309,10 @@ public sealed class BackupService
         var list = List(gameId);
         foreach (var m in list.Skip(keep))
         {
-            try { Directory.Delete(Path.Combine(AppPaths.BackupsDir, gameId, m.Id), true); }
+            try { Directory.Delete(Path.Combine(GameDir(gameId), m.Id), true); }
             catch { }
         }
+        GcBlobs(gameId);
     }
 
     /// <summary>把存档目录整体复制到数据区，返回备份信息。</summary>

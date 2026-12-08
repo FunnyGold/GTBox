@@ -97,7 +97,7 @@
 
                 <StackPanel Grid.Row="2" Margin="20,10,20,18">
                     <TextBlock Text="本地翻译 · 不注入进程" Style="{StaticResource MutedText}" FontSize="11"/>
-                    <TextBlock Text="v1.69.12" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
+                    <TextBlock Text="v1.70.0" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
                 </StackPanel>
             </Grid>
         </Border>
@@ -283,12 +283,20 @@
 
                                         <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
                                     <TextBlock Text="翻译回写备份" Style="{StaticResource H2}" FontSize="12" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding BackupUsageText}" Style="{StaticResource MutedText}" FontSize="11"
+                                               Margin="10,0,0,0" VerticalAlignment="Center"/>
                                     <Button Content="导出还原包…" Command="{Binding ExportRestoreKitCommand}" Style="{StaticResource SubtleButton}"
                                             FontSize="11" Margin="12,0,0,0"
                                             ToolTip="把写回前的原始文件打包成 zip（默认放在游戏目录旁边），换电脑时靠它复原"/>
                                     <Button Content="从还原包复原…" Command="{Binding ImportRestoreKitCommand}" Style="{StaticResource SubtleButton}"
                                             FontSize="11" Margin="6,0,0,0"
                                             ToolTip="用还原包里的原始文件覆盖回游戏目录（会把译文还原成原文）"/>
+                                    <Button Content="清理旧备份" Click="OnPruneBackupsClick" Style="{StaticResource SubtleButton}"
+                                            FontSize="11" Margin="6,0,0,0"
+                                            ToolTip="按设置里的「备份保留份数」删掉最旧的备份"/>
+                                    <Button Content="清空备份" Click="OnClearBackupsClick" Style="{StaticResource DangerButton}"
+                                            FontSize="11" Margin="6,0,0,0" Padding="8,4"
+                                            ToolTip="删除当前游戏的全部回写备份（不可恢复）"/>
                                 </StackPanel>
                                         <ItemsControl ItemsSource="{Binding Backups}">
                                             <ItemsControl.ItemTemplate>
@@ -297,11 +305,15 @@
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="*"/>
                                                             <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="Auto"/>
                                                         </Grid.ColumnDefinitions>
                                                         <TextBlock Text="{Binding Display}" Style="{StaticResource MutedText}" FontSize="11"
                                                                    VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                                                         <Button Grid.Column="1" Content="还原" Tag="{Binding}" Click="OnRestoreBackupClick"
                                                                 Style="{StaticResource SubtleButton}" FontSize="10.5"/>
+                                                        <Button Grid.Column="2" Content="删除" Tag="{Binding}" Click="OnDeleteBackupClick"
+                                                                Style="{StaticResource SubtleButton}" FontSize="10.5" Margin="6,0,0,0"
+                                                                ToolTip="只删这份备份，不影响游戏文件"/>
                                                     </Grid>
                                                 </DataTemplate>
                                             </ItemsControl.ItemTemplate>
@@ -1299,6 +1311,12 @@
                                                       IsChecked="{Binding ExportWithGlossary}" Margin="0,0,22,10"
                                                       ToolTip="同目录多写一份 glossary.tsv，给外部翻译参考"/>
                                             <CheckBox Content="回写前自动备份" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding AutoBackup}" Margin="0,0,22,10"/>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,22,10" VerticalAlignment="Center">
+                                                <TextBlock Text="备份保留份数" Style="{StaticResource MutedText}" FontSize="11.5" VerticalAlignment="Center"/>
+                                                <TextBox Text="{Binding BackupKeep, UpdateSourceTrigger=PropertyChanged}" Width="56" Margin="6,0,0,0"
+                                                         Style="{StaticResource InputBox}" FontSize="11.5"
+                                                         ToolTip="每个游戏最多保留几份回写备份（0 = 不自动清理）；备份按内容去重，同样内容不会重复占盘"/>
+                                            </StackPanel>
                                             <CheckBox Content="MV/MZ 运行时覆盖（不改 data）" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding InstallRuntimePlugin}" Margin="0,0,22,10"/>
                                         </WrapPanel>
                                     </StackPanel>

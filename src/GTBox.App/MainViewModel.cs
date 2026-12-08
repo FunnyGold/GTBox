@@ -1,4 +1,4 @@
-using System.Net.Http;
+﻿using System.Net.Http;
 using System.Windows.Input;
 using System.IO;
 using System.Text;
@@ -50,6 +50,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         Ui = ui;
         Settings = SettingsStore.Load();
+        Backup.KeepCount = Math.Max(0, Settings.BackupKeepCount);
         Library.Load();
         Glossary.Load();
         ReloadGlossary();
@@ -173,6 +174,14 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public GlossaryStore Glossary { get; } = new();
     public TranslationCache Cache { get; } = new();
     public BackupService Backup { get; } = new();
+
+    /// <summary>备份占用文案（份数 · 去重后大小）。</summary>
+    public string BackupUsageText
+    {
+        get => _backupUsageText;
+        set { _backupUsageText = value; OnPropertyChanged(); }
+    }
+    private string _backupUsageText = "暂无备份";
 
     public ObservableCollection<GameEntry> Games { get; } = new();
     public ObservableCollection<GameEntry> FilteredGames { get; } = new();
@@ -558,8 +567,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
         OnPropertyChanged(nameof(Project));
         ApplyFilter();
-        foreach (var b in Backup.List(SelectedGame.Id)) Backups.Add(b);
-        foreach (var s in Backup.ListSaveBackups(SelectedGame.Id)) SaveBackups.Add(s);
+        RefreshBackupList();
 
         QueueHistory.Clear();
         foreach (var h in QueueHistoryStore.Load().Take(50)) QueueHistory.Add(h);
@@ -857,6 +865,13 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         get => Settings.CacheEnabled;
         set { Settings.CacheEnabled = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    /// <summary>每个游戏最多保留几份回写备份（0 = 不自动清理）。</summary>
+    public int BackupKeep
+    {
+        get => Settings.BackupKeepCount;
+        set { Settings.BackupKeepCount = Math.Max(0, value); OnPropertyChanged(); SaveSettingsDebounced(); }
     }
 
     public bool AutoBackup
@@ -1371,7 +1386,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                     if (game.Id == SelectedGame?.Id)
                     {
                         Backups.Clear();
-                        foreach (var b in Backup.List(game.Id)) Backups.Add(b);
+                        RefreshBackupList();
                     }
                     continue;
                 }
@@ -1568,7 +1583,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             }, progress, CancellationToken.None));
 
             Backups.Clear();
-            foreach (var b in Backup.List(SelectedGame.Id)) Backups.Add(b);
+            RefreshBackupList();
             RefreshStats();
             StatusText = result.Summary;
             if (result.Warnings.Count > 0)
@@ -1585,6 +1600,54 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             if (askConfirm) Ui.Error("回写失败：" + ex.Message);
         }
         finally { if (askConfirm) { Busy = false; BusyText = ""; } }
+    }
+
+    /// <summary>刷新回写备份列表 + 占用文案。</summary>
+    public void RefreshBackupList()
+    {
+        Backups.Clear();
+        SaveBackups.Clear();
+        if (SelectedGame is null) { BackupUsageText = "暂无备份"; return; }
+        foreach (var b in Backup.List(SelectedGame.Id)) Backups.Add(b);
+        foreach (var s in Backup.ListSaveBackups(SelectedGame.Id)) SaveBackups.Add(s);
+        Backup.KeepCount = Math.Max(0, Settings.BackupKeepCount);
+        var usage = Backup.Usage(SelectedGame.Id);
+        BackupUsageText = usage.Count == 0 ? "暂无备份" : usage.Summary;
+    }
+
+    /// <summary>删除一份回写备份（blob 按引用计数回收）。</summary>
+    public void DeleteBackup(BackupManifest manifest)
+    {
+        if (SelectedGame is null) return;
+        if (!Ui.Confirm("删除 " + manifest.CreatedText + " 的备份？（" + manifest.Files.Count + " 个文件）\n\n删了就不能用它还原了。")) return;
+        var ok = Backup.DeleteBackup(SelectedGame.Id, manifest.Id);
+        RefreshBackupList();
+        StatusText = ok ? "已删除备份 " + manifest.Id : "删除备份失败";
+        if (!ok) Ui.Error("删除失败：文件可能被占用，稍后再试。");
+    }
+
+    /// <summary>清空当前游戏的全部回写备份。</summary>
+    public void ClearBackups()
+    {
+        if (SelectedGame is null) return;
+        if (Backups.Count == 0) { Ui.Info("当前游戏没有回写备份。"); return; }
+        if (!Ui.Confirm("清空「" + SelectedGame.DisplayTitle + "」的全部 " + Backups.Count + " 份回写备份？\n\n清空后无法再用这些备份还原游戏文件。")) return;
+        var ok = Backup.DeleteAll(SelectedGame.Id);
+        RefreshBackupList();
+        StatusText = ok ? "已清空备份" : "清空备份失败";
+        if (!ok) Ui.Error("清空失败：文件可能被占用，稍后再试。");
+    }
+
+    /// <summary>手动清理旧备份（保留设置里的份数）。</summary>
+    public void PruneBackups()
+    {
+        if (SelectedGame is null) return;
+        var keep = Math.Max(1, Settings.BackupKeepCount);
+        if (Backups.Count <= keep) { Ui.Info("当前只有 " + Backups.Count + " 份，不用清理（保留 " + keep + " 份）。"); return; }
+        if (!Ui.Confirm("保留最近 " + keep + " 份，删除其余 " + (Backups.Count - keep) + " 份旧备份？")) return;
+        Backup.Prune(SelectedGame.Id, keep);
+        RefreshBackupList();
+        StatusText = "已清理旧备份（保留 " + keep + " 份）";
     }
 
     public async Task RestoreBackupAsync(BackupManifest manifest)
