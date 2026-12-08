@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using GTBox.Core;
+using GTBox.App.Controls;
 using GTBox.Core.Audit;
 using GTBox.Core.Models;
 using GTBox.Core.Storage;
@@ -63,8 +64,23 @@ public class ResidueWindow : Window
         _view = new ListCollectionView(report.Items.ToList());
         _view.GroupDescriptions.Add(new PropertyGroupDescription(nameof(ResidueItem.Kind)));
         list.ItemsSource = _view;
-        root.Children.Add(list);
-        Grid.SetRow(list, 2);
+        if (report.Items.Count == 0)
+        {
+            var empty = new EmptyState
+            {
+                Icon = "✅",
+                Title = "没有发现残翻项",
+                Body = "项目已覆盖引擎能提取的文本。如果游戏里还有英文，先在翻译中心点「提取文本」再扫一次。",
+                Margin = new Thickness(0, 24, 0, 0)
+            };
+            root.Children.Add(empty);
+            Grid.SetRow(empty, 2);
+        }
+        else
+        {
+            root.Children.Add(list);
+            Grid.SetRow(list, 2);
+        }
 
         var bar = new StackPanel
         {
@@ -140,8 +156,8 @@ public class ResidueWindow : Window
             });
             added++;
         }
-        if (added == 0) { MessageBox.Show("没有需要补充的条目。", Title); return; }
+        if (added == 0) { ThemedDialog.Info(this, "没有需要补充的条目。", Title); return; }
         ProjectStore.Save(_project);
-        MessageBox.Show($"已加入 {added} 条到项目，回到「翻译中心」翻译即可。", Title);
+        ThemedDialog.Info(this, $"已加入 {added} 条到项目，回到「翻译中心」翻译即可。", Title);
     }
 }

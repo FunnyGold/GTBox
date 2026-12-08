@@ -150,7 +150,7 @@ public partial class NativeHostWindow : Window
             Log("开始应用译文（写前自动备份）…");
             var (ok, msg) = await _apply();
             Log(msg);
-            if (!ok) MessageBox.Show(this, msg, "应用译文", MessageBoxButton.OK, MessageBoxImage.Warning);
+            if (!ok) ThemedDialog.Info(this, msg, "应用译文");
         }
         catch (Exception ex) { Log("应用失败：" + ex.Message); }
     }
@@ -162,7 +162,7 @@ public partial class NativeHostWindow : Window
         {
             var msg = await _restore();
             Log(msg);
-            MessageBox.Show(this, msg, "还原最近备份", MessageBoxButton.OK, MessageBoxImage.Information);
+            ThemedDialog.Info(this, msg, "还原最近备份");
         }
         catch (Exception ex) { Log("还原失败：" + ex.Message); }
     }
@@ -194,7 +194,7 @@ public partial class NativeHostWindow : Window
             else
                 ScreenCapture.SaveWindow(new WindowInteropHelper(this).Handle, file);
             Log("截图已保存：" + file);
-            MessageBox.Show(this, "已保存：\n" + file, "截图", MessageBoxButton.OK, MessageBoxImage.Information);
+            ThemedDialog.Info(this, "已保存：\n" + file, "截图");
         }
         catch (Exception ex) { Log("截图失败：" + ex.Message); }
     }
@@ -202,8 +202,7 @@ public partial class NativeHostWindow : Window
     private void OnStopGame(object sender, RoutedEventArgs e)
     {
         if (_session is null) return;
-        if (MessageBox.Show(this, "结束游戏进程？", "确认", MessageBoxButton.YesNo, MessageBoxImage.Question)
-            != MessageBoxResult.Yes) return;
+        if (!ThemedDialog.Confirm(this, "结束游戏进程？", "确认")) return;
         _session.Stop(true);
         _session = null;
         Log("已结束游戏");

@@ -465,7 +465,7 @@ const string posJs = """
             using (var fs = File.Create(file))
                 await _web.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png, fs);
             Log("截图已保存：" + file);
-            MessageBox.Show(this, "已保存：\n" + file, "截图", MessageBoxButton.OK, MessageBoxImage.Information);
+            ThemedDialog.Info(this, "已保存：\n" + file, "截图");
         }
         catch (Exception ex) { Log("截图失败：" + ex.Message); }
     }
@@ -473,7 +473,7 @@ const string posJs = """
     private async void OnShowStats(object sender, RoutedEventArgs e)
     {
         await RefreshStatsAsync();
-        MessageBox.Show(this, StatsText.Text, "运行时统计", MessageBoxButton.OK, MessageBoxImage.Information);
+        ThemedDialog.Info(this, StatsText.Text, "运行时统计");
     }
 
     private void OnOpenGameDir(object sender, RoutedEventArgs e)

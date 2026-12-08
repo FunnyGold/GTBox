@@ -16,7 +16,9 @@ public static class Program
         try { AppPaths.Initialize(); }
         catch (Exception ex)
         {
-            MessageBox.Show("初始化数据目录失败：" + ex.Message, "GTBox", MessageBoxButton.OK, MessageBoxImage.Error);
+            if (System.Windows.Application.Current is null)
+                    MessageBox.Show("初始化数据目录失败：" + ex.Message, "GTBox", MessageBoxButton.OK, MessageBoxImage.Error);
+                else ThemedDialog.Error(null, "初始化数据目录失败：" + ex.Message);
             return 1;
         }
 
@@ -37,8 +39,9 @@ public static class Program
         app.DispatcherUnhandledException += (_, e) =>
         {
             Log.Error("未处理异常：" + e.Exception);
-            MessageBox.Show("发生未处理的错误：\n" + e.Exception.Message + "\n\n详情已写入日志：" + AppPaths.LogsDir,
-                "GTBox", MessageBoxButton.OK, MessageBoxImage.Error);
+            if (System.Windows.Application.Current is null)
+                    MessageBox.Show("发生未处理的错误：\n" + e.Exception.Message, "GTBox");
+                else ThemedDialog.Error(null, "发生未处理的错误：\n" + e.Exception.Message + "\n\n详情已写入日志：" + AppPaths.LogsDir);
             e.Handled = true;
         };
 
