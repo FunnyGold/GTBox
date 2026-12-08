@@ -103,15 +103,29 @@ public static class UpdateService
         var log = Path.Combine(AppPaths.DataDir, "logs", "update.log");
         File.WriteAllText(script, BuildUpdateScript(setupPath, targetVersion, appDir, log), new UTF8Encoding(false));
 
-        // detached 启动，避免本进程退出把子进程带走
-        var psi = new ProcessStartInfo("cmd.exe", $"/c start \"\" /min \"{script}\"")
+        // 用 wscript 跑一个 VBS 来"无窗口"启动 cmd 脚本：
+        // 直接 Process.Start("cmd.exe") 每次更新都会闪一个黑窗口（timeout/tasklist 还会让它留在任务栏）
+        var vbs = Path.Combine(updatesDir, "apply-update.vbs");
+        File.WriteAllText(vbs, BuildUpdateLauncherVbs(script), new UTF8Encoding(false));
+
+        var psi = BuildLauncher(vbs);
+        Process.Start(psi);
+        Log.Info($"已安排更新脚本：{script}（目标 {targetVersion}，通过 wscript 隐藏窗口）");
+    }
+
+    /// <summary>生成"无窗口"启动器：wscript 用窗口样式 0 跑 cmd，用户看不到黑框。</summary>
+    public static string BuildUpdateLauncherVbs(string scriptPath)
+        => "Set sh = CreateObject(\"WScript.Shell\")\r\n" +
+           "sh.Run \"cmd /c \"\"" + scriptPath + "\"\"\", 0, False\r\n";
+
+    /// <summary>wscript.exe 是 GUI 子系统程序，启动它本身不会弹控制台窗口。</summary>
+    public static ProcessStartInfo BuildLauncher(string vbsPath)
+        => new("wscript.exe", $"//nologo \"{vbsPath}\"")
         {
             UseShellExecute = true,
-            WindowStyle = ProcessWindowStyle.Minimized
+            CreateNoWindow = true,
+            WindowStyle = ProcessWindowStyle.Hidden
         };
-        Process.Start(psi);
-        Log.Info($"已安排更新脚本：{script}（目标 {targetVersion}）");
-    }
 
     /// <summary>
     /// 生成更新脚本：等 GTBox 退出 → 静默安装（带日志）→ 重新启动。

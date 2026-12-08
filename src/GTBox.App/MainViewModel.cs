@@ -1056,6 +1056,34 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
             // 保留已有译文：按原文匹配
             var previous = project.Segments.GroupBy(s => s.Original).ToDictionary(g => g.Key, g => g.First().Translated);
+
+            // 防呆：如果这次提取到的东西和现有项目几乎不重合，多半是"在译文文件上重新提取"——
+            // 项目里的原文会变成中文，之后再导入英文译文就一条都对不上
+            if (previous.Count >= 200 && result.Segments.Count > 0)
+            {
+                var prevSet = new HashSet<string>(previous.Keys, StringComparer.Ordinal);
+                var overlap = result.Segments.Count(s => prevSet.Contains(s.Original)) / (double)result.Segments.Count;
+                if (overlap < 0.05)
+                {
+                    var go = Ui.Confirm(
+                        $"注意：这次提取到的原文和现有项目几乎没有重合（重合 {overlap:P0}）。\n\n" +
+                        "最常见原因：游戏文件**已经应用过译文**——在它上面重新提取，项目里的原文会变成中文，\n" +
+                        "之后再导入英文译文就匹配不上了。\n\n" +
+                        "建议：点「取消」→ 用「备份」页/还原包恢复原始文件 → 再提取。\n\n" +
+                        "仍然继续吗？（继续会覆盖现有项目）");
+                    if (!go) { StatusText = "已取消提取（项目没有变化）"; return; }
+                }
+            }
+
+            // 防呆：源语言不是中日韩，但提取出来的原文大多是中文 → 文件可能已经是译文
+            if (!IsCjkLanguage(Settings.SourceLang) && result.Segments.Count >= 50)
+            {
+                var cjk = result.Segments.Count(s => HasCjk(s.Original));
+                if (cjk > result.Segments.Count * 0.5)
+                    result.Warnings.Add("提取到的原文大部分是中文——这个文件可能已经应用过译文了；" +
+                                        "建议先还原原始文件再提取，否则译文/导入会匹配不上。");
+            }
+
             project.Segments = result.Segments;
             if (previous.Count > 0)
             {
@@ -1621,6 +1649,20 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
     // ───────────── 导出 / 导入 ─────────────
 
+    /// <summary>源语言本身是中日韩时，用"原文里有汉字"判断是否被翻译过没有意义。</summary>
+    internal static bool IsCjkLanguage(string code)
+        => code.StartsWith("ja", StringComparison.OrdinalIgnoreCase) ||
+           code.StartsWith("zh", StringComparison.OrdinalIgnoreCase) ||
+           code.StartsWith("ko", StringComparison.OrdinalIgnoreCase);
+
+    internal static bool HasCjk(string text)
+    {
+        foreach (var c in text)
+            if ((c >= '\u3040' && c <= '\u30FF') || (c >= '\u4E00' && c <= '\u9FFF') || (c >= '\uAC00' && c <= '\uD7AF'))
+                return true;
+        return false;
+    }
+
     private async Task ImportAsync()
     {
         if (Project is null)
@@ -1655,9 +1697,17 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 .Select(s => "· " + (s.Original.Length > 60 ? s.Original[..60] + "…" : s.Original)));
             var fileSample = sample.Count == 0 ? "（读不出条目）" :
                 string.Join("\n", sample.Select(k => "· " + (k.Length > 60 ? k[..60] + "…" : k)));
+            // 项目里的原文如果本身就是中文，几乎可以确定是"在译文文件上重新提取"了
+            var probe = Project.Segments.Take(200).ToList();
+            var looksTranslated = !IsCjkLanguage(Settings.SourceLang) && probe.Count > 0 &&
+                                  probe.Count(s => HasCjk(s.Original)) > probe.Count * 0.5;
+            var translatedHint = looksTranslated
+                ? "\n\n⚠ 当前项目里的原文看起来已经是中文——多半是在**已经应用过译文**的文件上重新提取了。\n" +
+                  "   请先还原原始文件再提取，否则英文译文一条也匹配不上。\n"
+                : "";
             Ui.Error($"没有匹配到任何条目。\n\n" +
                      $"文件里：{fileCount} 条\n当前项目：{Project.Segments.Count} 条\n\n" +
-                     $"文件前几条：\n{fileSample}\n\n项目前几条：\n{projectSample}\n\n" +
+                     $"文件前几条：\n{fileSample}\n\n项目前几条：\n{projectSample}{translatedHint}\n\n" +
                      "常见原因：\n" +
                      "· 在**已经应用过译文**的文件上重新提取了（项目里的原文已经变成中文）——先用还原包/备份恢复原始文件，再提取\n" +
                      "· 选错了游戏（导入只匹配当前选中的那个游戏）\n" +
