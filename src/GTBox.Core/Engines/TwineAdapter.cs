@@ -92,6 +92,15 @@ public sealed class TwineAdapter : IEngineAdapter
         var seen = new HashSet<string>(StringComparer.Ordinal);
         int passages = 0, literals = 0, skippedCode = 0;
 
+        // 先扫一遍"这些字符串在别处是不是被当控件用"（共享常量），后面所有出现都跳过
+        var codeValues = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var script in doc.Scripts)
+        {
+            if (!script.IsStoryJavaScript) continue;
+            foreach (var v in TwineCodeGuard.CollectCodeValues(script.Content, script.ContentStart))
+                codeValues.Add(v);
+        }
+
         // 1) passage 正文
         foreach (var p in doc.Passages)
         {
@@ -129,7 +138,7 @@ public sealed class TwineAdapter : IEngineAdapter
                 if (!TwineDocument.LooksProse(t)) continue;
                 // 控件/代码字符串不能翻：CSS 选择器、class 名、事件名、对象键、枚举比较…
                 // 翻错会直接让按钮/样式/逻辑失效
-                if (TwineCodeGuard.WhyUnsafe(text, lit.Start, lit.Length, t) is not null)
+                if (TwineCodeGuard.WhyUnsafe(text, lit.Start, lit.Length, t, codeValues) is not null)
                 {
                     skippedCode++;
                     continue;
@@ -233,6 +242,13 @@ public sealed class TwineAdapter : IEngineAdapter
         }
 
         // 2) 脚本字符串：重新扫描（位置是相对整个文件的）
+        var applyCodeValues = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var script in doc.Scripts)
+        {
+            if (!script.IsStoryJavaScript) continue;
+            foreach (var v in TwineCodeGuard.CollectCodeValues(script.Content, script.ContentStart))
+                applyCodeValues.Add(v);
+        }
         foreach (var script in doc.Scripts)
         {
             ct.ThrowIfCancellationRequested();
@@ -240,7 +256,7 @@ public sealed class TwineAdapter : IEngineAdapter
             foreach (var lit in JsLiterals.Scan(script.Content, script.ContentStart))
             {
                 // 防空：旧项目里可能还留着"控件字符串"的译文，写回时一律跳过
-                if (TwineCodeGuard.WhyUnsafe(text, lit.Start, lit.Length, lit.Value) is not null) continue;
+                if (TwineCodeGuard.WhyUnsafe(text, lit.Start, lit.Length, lit.Value, applyCodeValues) is not null) continue;
                 var key = Overlay.OverlayPackage.Normalize(lit.Value);
                 if (!dict.TryGetValue(key, out var zh) || string.IsNullOrWhiteSpace(zh)) continue;
                 var escaped = TwineDocument.EscapeJs(zh.Trim(), lit.Quote);
