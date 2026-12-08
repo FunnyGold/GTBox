@@ -129,6 +129,16 @@ public static class RuntimeInjection
     if (trimmed !== key.toLowerCase() && weakDict[trimmed] !== undefined) return t.replace(t.trim(), weakDict[trimmed]);
     const ui = uiDict[trimmed] || uiDict[key.toLowerCase().trim()];
     if (ui !== undefined) { stats.uiHits++; return t.replace(t.trim(), ui); }
+    // 动态拼接的常见样态（名字是变量，抽不出来）：按模式翻译
+    const rules = [
+      [/^created by (.+)$/i, (m) => '由 ' + m[1] + ' 制作'],
+      [/^made by (.+)$/i, (m) => '由 ' + m[1] + ' 制作'],
+      [/^written by (.+)$/i, (m) => '作者：' + m[1]]
+    ];
+    for (const [rx, fn] of rules) {
+      const m = trimmed.match(rx);
+      if (m) { stats.uiHits++; return t.replace(t.trim(), fn(m)); }
+    }
     const s = bySentences(t);
     if (s !== null) { stats.sentenceHits++; return s; }
     const sub = bySubstring(t);

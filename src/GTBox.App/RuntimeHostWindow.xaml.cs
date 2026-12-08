@@ -297,7 +297,10 @@ public partial class RuntimeHostWindow : Window
                            dict: !!(window.__gtboxDict && window.__gtboxDict[window.__gtboxNorm(t)]) });
                 if (out.length >= 25) break;
               }
-              return JSON.stringify(out);
+              const probeKey = 'Ashfall RPG';
+              return JSON.stringify({ items: out, dictCount: Object.keys(window.__gtboxDict || {}).length,
+                                      exact: !!(window.__gtboxDict && window.__gtboxDict[probeKey]),
+                                      sameLower: Object.keys(window.__gtboxDict || {}).filter(k => k.toLowerCase() === probeKey.toLowerCase()).length });
             })()");
             Trace("CREATED BY 探针：" + probe);
             var text = after.Trim('"');
