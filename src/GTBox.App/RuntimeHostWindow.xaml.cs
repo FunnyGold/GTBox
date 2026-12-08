@@ -108,7 +108,8 @@ public partial class RuntimeHostWindow : Window
         if (_injected || _dict.Count == 0 || _web is null) return;
         try
         {
-            var script = RuntimeInjection.BuildScript(_dict);
+            // MV/MZ 的文字画在 canvas 上，需要挂引擎绘制函数；Twine 走 DOM
+            var script = RuntimeInjection.BuildScript(_dict, enginePatch: _plan.Mode == RuntimeHostMode.StaticHttp);
             var r = await _web.CoreWebView2.ExecuteScriptAsync(script);
             _injected = true;
             Log("注入完成：" + r);

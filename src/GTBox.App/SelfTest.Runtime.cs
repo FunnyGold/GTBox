@@ -36,12 +36,36 @@ public static partial class SelfTest
                 d.Translate("Line one. Line two.") == "第一句。第二句。", d.Translate("Line one. Line two."));
             Check("运行时词典：没命中就保持原文", d.Translate("Nothing here") == "Nothing here", "ok");
 
+            // 1.1 v1.73：中文包含替换 + 换行分段 + 带空格的键不做包含匹配
+            var d2 = RuntimeDictionary.FromSegments(new List<Segment>
+            {
+                new() { Original = "欢迎回来，旅人。", Translated = "欢迎回来，冒险者。" },
+                new() { Original = "第一行。", Translated = "第一行（译）。" },
+                new() { Original = "Skip hint", Translated = "跳过提示" }
+            });
+            Check("运行时词典：中文句子被页面拆开时按包含替换",
+                d2.Translate("系统：欢迎回来，旅人。继续") == "系统：欢迎回来，冒险者。继续",
+                d2.Translate("系统：欢迎回来，旅人。继续"));
+            Check("运行时词典：换行分段逐行匹配",
+                d2.Translate("第一行。\n第二行。") == "第一行（译）。\n第二行。",
+                d2.Translate("第一行。\n第二行。").Replace("\n", "\\n"));
+            Check("运行时词典：带空格的键不做包含匹配（避免误伤）",
+                d2.Translate("xx Skip hint yy") == "xx Skip hint yy",
+                d2.Translate("xx Skip hint yy"));
+
             // 2) 注入脚本
             var js = RuntimeInjection.BuildScript(d);
             Check("注入脚本：包含词典、开关、MutationObserver",
                 js.Contains("你好，旅人。") && js.Contains("__gtboxSetEnabled") &&
                 js.Contains("MutationObserver") && js.Contains("__gtboxStats"),
                 "脚本 " + js.Length + " 字符");
+
+            var jsPatch = RuntimeInjection.BuildScript(d, enginePatch: true);
+            Check("注入脚本：MV/MZ 引擎补丁只在需要时挂上（drawText/drawTextEx）",
+                jsPatch.Contains("const enginePatch = true") && jsPatch.Contains("Window_Base") &&
+                jsPatch.Contains("drawTextEx") && jsPatch.Contains("enginePatched") &&
+                js.Contains("const enginePatch = false"),
+                "补丁脚本 " + jsPatch.Length + " 字符");
 
             // 3) 本地静态服务
             var web = Path.Combine(root, "www");
