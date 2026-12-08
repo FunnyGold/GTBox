@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using GTBox.Core.Models;
@@ -148,6 +148,9 @@ public sealed class AppSettings
     public string GlossaryStatusFilter { get; set; } = "all";
     public string FontName { get; set; } = "Microsoft YaHei";
     public string LastGameId { get; set; } = "";
+
+    /// <summary>上次在「运行」页签/窗口里跑过的游戏（用于「继续上次」）。</summary>
+    public string LastHostGameId { get; set; } = "";
     public bool UseGlossary { get; set; } = true;
     /// <summary>上下文范围：off / event（同一事件）/ map（整张地图）。</summary>
     public string ContextScope { get; set; } = "event";

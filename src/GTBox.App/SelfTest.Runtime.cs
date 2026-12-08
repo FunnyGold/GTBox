@@ -131,6 +131,9 @@ public static partial class SelfTest
             Check("运行页签：右栏折叠宽度切换 170 ↔ 0",
                 RuntimeHostView.ToggleRightWidth(170) == 0 && RuntimeHostView.ToggleRightWidth(0) == 170,
                 $"{RuntimeHostView.ToggleRightWidth(170)} / {RuntimeHostView.ToggleRightWidth(0)}");
+            Check("运行页签：左栏折叠宽度 220 ↔ 34",
+                RuntimeHostView.ToggleLeftWidth(220) == 34 && RuntimeHostView.ToggleLeftWidth(34) == 220,
+                $"{RuntimeHostView.ToggleLeftWidth(220)} / {RuntimeHostView.ToggleLeftWidth(34)}");
             var fallback = RuntimeHostView.FallbackTextFor("初始化失败");
             Check("运行页签：WebView2 不可用时有可读回退文案",
                 fallback.Contains("WebView2 不可用") && fallback.Contains("回写"),

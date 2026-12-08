@@ -15,10 +15,18 @@
                 <TextBlock DockPanel.Dock="Top" x:Name="InfoText" Style="{StaticResource MutedText}" FontSize="11"
                            Margin="0,6,0,0" TextWrapping="Wrap"/>
                 <TextBlock DockPanel.Dock="Top" Text="日志" Style="{StaticResource H2}" FontSize="12" Margin="0,12,0,0"/>
+                <Button x:Name="CollapseLeftButton" DockPanel.Dock="Bottom" Content="收起左侧" Click="OnCollapseLeft"
+                        Style="{StaticResource SubtleButton}" FontSize="10.5" Margin="0,6,0,0"/>
                 <ScrollViewer Margin="0,6,0,0" VerticalScrollBarVisibility="Auto">
                     <TextBlock x:Name="LogText" Style="{StaticResource MutedText}" FontSize="11" TextWrapping="Wrap"/>
                 </ScrollViewer>
             </DockPanel>
+        </Border>
+
+        <Border x:Name="CollapsedLeftBar" Grid.Column="0" Margin="0,6,6,6" Background="{StaticResource Card}"
+                CornerRadius="8" Visibility="Collapsed">
+            <Button Content="›" Click="OnExpandLeft" Style="{StaticResource SubtleButton}"
+                    FontSize="14" VerticalAlignment="Top" Margin="0,6" ToolTip="展开左侧"/>
         </Border>
 
         <Border Grid.Column="1" Margin="0,6,0,6" Background="Black" BorderBrush="#222" BorderThickness="1">

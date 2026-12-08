@@ -79,10 +79,46 @@ public sealed partial class MainViewModel
             return;
         }
 
+        Settings.LastHostGameId = game.Id;
+        SaveSettingsDebounced();
+        OnPropertyChanged(nameof(LastHostGameText));
+        OnPropertyChanged(nameof(HasLastHostGame));
+
         // 网页类（Twine / MV-MZ）默认在「运行」页签里跑；弹窗走 OpenHostWindowCommand
         PageIndex = 7;
         InlineHostRequested?.Invoke(game, project, plan);
         StatusText = $"运行时宿主（页签）：{game.DisplayTitle}（{plan.Reason}）";
+    }
+
+    public string LastHostGameText
+    {
+        get
+        {
+            var id = Settings.LastHostGameId;
+            if (string.IsNullOrEmpty(id)) return "";
+            var g = Games.FirstOrDefault(x => x.Id == id);
+            return g is null ? "上次运行：已被移出游戏库" : "上次运行：" + g.DisplayTitle;
+        }
+    }
+
+    public bool HasLastHostGame =>
+        !string.IsNullOrEmpty(Settings.LastHostGameId) && Games.Any(x => x.Id == Settings.LastHostGameId);
+
+    private AsyncRelayCommand? _continueLastHost;
+    /// <summary>继续上次在宿主里跑的游戏。</summary>
+    public AsyncRelayCommand ContinueLastHostCommand =>
+        _continueLastHost ??= new AsyncRelayCommand(ContinueLastHostAsync, () => HasLastHostGame && !Busy);
+
+    private async Task ContinueLastHostAsync()
+    {
+        var g = Games.FirstOrDefault(x => x.Id == Settings.LastHostGameId);
+        if (g is null) { Ui.Info("上次运行的游戏已经不在游戏库里。"); return; }
+        var plan = RuntimeHostPlanner.Plan(g);
+        if (!plan.Supported) { Ui.Info(plan.Reason); return; }
+        var project = ProjectStore.Load(g.Id);
+        PageIndex = 7;
+        InlineHostRequested?.Invoke(g, project, plan);
+        StatusText = $"运行时宿主（页签）：{g.DisplayTitle}";
     }
 
     /// <summary>「运行」页签请求启动（由 MainWindow 订阅并调用 RuntimeHostView）。</summary>
@@ -103,6 +139,13 @@ public sealed partial class MainViewModel
         if (plan.Mode is not (RuntimeHostMode.WebFile or RuntimeHostMode.StaticHttp))
         {
             Ui.Info("只有 Twine / MV-MZ 支持弹出窗口运行；其它引擎请用对应的入口。");
+            return;
+        }
+        var existing = RuntimeHostWindow.OpenWindows.FirstOrDefault(w => w.Game.Id == game.Id);
+        if (existing is not null)
+        {
+            existing.Activate();
+            StatusText = "这个游戏已经有独立宿主窗口了，已切过去。";
             return;
         }
         await Task.Yield();

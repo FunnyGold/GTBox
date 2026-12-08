@@ -24,6 +24,11 @@ public partial class RuntimeHostWindow : Window
     private bool _initFailed;
     private bool _ready;
 
+    /// <summary>当前打开着的独立宿主窗口（同一游戏只允许一个，避免多开抢注入）。</summary>
+    public static readonly List<RuntimeHostWindow> OpenWindows = new();
+
+    public GameEntry Game => _game;
+
     public RuntimeHostWindow(GameEntry game, TranslationProject? project, RuntimeHostPlan plan)
     {
         InitializeComponent();
@@ -49,6 +54,8 @@ public partial class RuntimeHostWindow : Window
             : $"词典：{_dict.Count:N0} 条";
         TranslateToggle.IsEnabled = _dict.Count > 0;
         _ready = true;
+        OpenWindows.Add(this);
+        Closed += (_, _) => OpenWindows.Remove(this);
         Loaded += async (_, _) => await InitAsync();
     }
 
