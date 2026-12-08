@@ -74,6 +74,37 @@ public static class Program
             return 0;
         }
 
+        // 运行时宿主自测：--hosttest=<gameId>（需要 GTBOX_DATA_DIR 里有对应游戏与项目），
+        // 窗口加载完注入翻译后，按 GTBOX_HOSTTEST_SHOT 截图并自动退出。
+        var hostArg = args.FirstOrDefault(a => a.StartsWith("--hosttest=", StringComparison.OrdinalIgnoreCase));
+        if (hostArg != null)
+        {
+            var shot = Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_SHOT");
+            try
+            {
+                var gameId = hostArg["--hosttest=".Length..];
+                var libPath = Path.Combine(AppPaths.DataDir, "library.json");
+                var games = File.Exists(libPath)
+                    ? System.Text.Json.JsonSerializer.Deserialize<List<GTBox.Core.Models.GameEntry>>(
+                        File.ReadAllText(libPath),
+                        new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+                    : null;
+                var game = games?.FirstOrDefault(g => g.Id == gameId);
+                if (game is null) { Console.WriteLine("找不到游戏：" + gameId); return 3; }
+                var plan = GTBox.Core.Runtime.RuntimeHostPlanner.Plan(game);
+                var project = GTBox.Core.Storage.ProjectStore.Load(gameId);
+                var host = new RuntimeHostWindow(game, project, plan);
+                app.Run(host);
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                try { File.WriteAllText((shot ?? "hosttest") + ".err", ex.ToString()); } catch { }
+                Console.WriteLine("宿主自测失败：" + ex.Message);
+                return 4;
+            }
+        }
+
         app.Run(new MainWindow());
         return 0;
     }
