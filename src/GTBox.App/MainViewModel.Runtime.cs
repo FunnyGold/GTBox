@@ -79,13 +79,36 @@ public sealed partial class MainViewModel
             return;
         }
 
-        await Task.Yield();
-        var win = new RuntimeHostWindow(game, project, plan)
+        // 网页类（Twine / MV-MZ）默认在「运行」页签里跑；弹窗走 OpenHostWindowCommand
+        PageIndex = 7;
+        InlineHostRequested?.Invoke(game, project, plan);
+        StatusText = $"运行时宿主（页签）：{game.DisplayTitle}（{plan.Reason}）";
+    }
+
+    /// <summary>「运行」页签请求启动（由 MainWindow 订阅并调用 RuntimeHostView）。</summary>
+    public event Action<GameEntry, GTBox.Core.Models.TranslationProject?, RuntimeHostPlan>? InlineHostRequested;
+
+    private AsyncRelayCommand? _openHostWindow;
+    /// <summary>在独立窗口里运行（与页签二选一）。</summary>
+    public AsyncRelayCommand OpenHostWindowCommand =>
+        _openHostWindow ??= new AsyncRelayCommand(OpenHostWindowAsync, () => SelectedGame is not null && CanRunInHost);
+
+    private async Task OpenHostWindowAsync()
+    {
+        if (SelectedGame is null) return;
+        var game = SelectedGame;
+        var plan = RuntimeHostPlanner.Plan(game);
+        if (!plan.Supported) { Ui.Info(plan.Reason); return; }
+        var project = Project ?? ProjectStore.Load(game.Id);
+        if (plan.Mode is not (RuntimeHostMode.WebFile or RuntimeHostMode.StaticHttp))
         {
-            Owner = Application.Current?.MainWindow
-        };
+            Ui.Info("只有 Twine / MV-MZ 支持弹出窗口运行；其它引擎请用对应的入口。");
+            return;
+        }
+        await Task.Yield();
+        var win = new RuntimeHostWindow(game, project, plan) { Owner = Application.Current?.MainWindow };
         win.Show();
-        StatusText = $"运行时宿主：{game.DisplayTitle}（{plan.Reason}）";
+        StatusText = $"运行时宿主（窗口）：{game.DisplayTitle}";
     }
 
     /// <summary>给原生嵌入宿主用：把项目译文写回游戏（写前按设置自动备份）。</summary>

@@ -1,14 +1,15 @@
-[23:24:14.433] InitAsync 开始
-[23:24:16.208] 导航完成 success=True
-[23:24:17.412] 延迟结束，准备注入
-[23:24:17.418] InjectAsync 进入，词典 3
-[23:24:17.442] 发送块 3 条 → window.__gtboxDictData
-[23:24:17.448] 词典分块发送完成：window.__gtboxDictData 3 条
-[23:24:17.450] 发送块 3 条 → window.__gtboxRawData
-[23:24:17.452] 词典分块发送完成：window.__gtboxRawData 3 条
-[23:24:17.489] AutoTest 开始
-[23:24:20.019] 进入 MV 交互
-[23:24:20.027] MV 初始状态："{\"scene\":\"Scene_Title\",\"cmdActive\":false,\"cmdOpenActive\":true,\"tiPressed\":false,\"tiX\":0,\"tiY\":0}"
-[23:24:23.989] MV 交互返回：场景 Scene_Title → Scene_Title（鼠标 3 轮 + 回车均未切场景；命中=CANVAS#UpperCanvas 画布=816x624 坐标=(245,555)；探针 {\"p\":{\"down\":3,\"up\":3,\"key\":2,\"last\":{\"x\":245,\"y\":555,\"target\":\"CANVAS\"}},\"ti\":{\"pressed\":false,\"x\":245,\"y\":499}}）
-[23:24:24.790] 准备截图
-[23:24:25.072] 截图完成，写日志
+[23:28:01.401] InitAsync 开始
+[23:28:03.140] 导航完成 success=True
+[23:28:04.342] 延迟结束，准备注入
+[23:28:04.347] InjectAsync 进入，词典 3
+[23:28:04.370] 发送块 3 条 → window.__gtboxDictData
+[23:28:04.375] 词典分块发送完成：window.__gtboxDictData 3 条
+[23:28:04.376] 发送块 3 条 → window.__gtboxRawData
+[23:28:04.380] 词典分块发送完成：window.__gtboxRawData 3 条
+[23:28:04.421] AutoTest 开始
+[23:28:06.942] 进入 MV 交互
+[23:28:06.955] MV 初始状态："{\"scene\":\"Scene_Title\",\"cmdActive\":false,\"cmdOpenActive\":true,\"tiPressed\":false,\"tiX\":0,\"tiY\":0}"
+[23:28:12.427] MV 对照："{\"idx\":0,\"act\":true,\"ok\":null,\"api\":\"commandNewGame\"}" → Scene_Map
+[23:28:12.432] MV 交互返回：场景 Scene_Title → Scene_Title（鼠标 3 轮 + 回车均未切；对照 {\"idx\":0,\"act\":true,\"ok\":null,\"api\":\"commandNewGame\"} → Scene_Map；命中=CANVAS#UpperCanvas 画布=816x624 坐标=(245,555)；探针 {\"p\":{\"down\":3,\"up\":3,\"key\":2,\"last\":{\"x\":245,\"y\":555,\"target\":\"CANVAS\"}},\"ti\":{\"pressed\":false,\"x\":245,\"y\":499}}）
+[23:28:13.234] 准备截图
+[23:28:13.373] 截图完成，写日志

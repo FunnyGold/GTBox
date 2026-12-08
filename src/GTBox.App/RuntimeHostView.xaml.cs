@@ -1,0 +1,196 @@
+using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+using GTBox.Core;
+using GTBox.Core.Models;
+using GTBox.Core.Runtime;
+using GTBox.Core.Translation;
+using Microsoft.Web.WebView2.Core;
+
+namespace GTBox.App;
+
+/// <summary>「运行」页签里的三栏宿主（与独立窗口同一套能力：左信息/日志、中游戏、右工具栏）。</summary>
+public partial class RuntimeHostView : UserControl
+{
+    private Microsoft.Web.WebView2.Wpf.WebView2? _web;
+    private LocalHttpServer? _server;
+    private RuntimeDictionary _dict = RuntimeDictionary.FromSegments(Array.Empty<Segment>());
+    private RuntimeHostPlan? _plan;
+    private bool _injected;
+
+    public RuntimeHostView()
+    {
+        InitializeComponent();
+        _web = new Microsoft.Web.WebView2.Wpf.WebView2();
+        WebHost.Children.Add(_web);
+    }
+
+    public bool IsRunning { get; private set; }
+
+    public string CurrentGameTitle { get; private set; } = "";
+
+    private void Log(string msg)
+    {
+        var line = $"[{DateTime.Now:HH:mm:ss}] {msg}\n";
+        LogText.Text += line;
+        if (LogText.Text.Length > 12000) LogText.Text = LogText.Text[^12000..];
+    }
+
+    /// <summary>在页签里启动/切换游戏。</summary>
+    public async Task StartAsync(GameEntry game, TranslationProject? project, RuntimeHostPlan plan)
+    {
+        Stop();
+        CurrentGameTitle = game.DisplayTitle;
+        _plan = plan;
+        _dict = project is null
+            ? RuntimeDictionary.FromSegments(Array.Empty<Segment>())
+            : RuntimeDictionary.FromSegments(project.Segments);
+        InfoText.Text = $"引擎：{game.EngineName}\n目录：{game.RootDir}\n{plan.Reason}";
+        StatsText.Text = _dict.Count == 0 ? "没有可用的译文（先提取/翻译）" : $"词典：{_dict.Count:N0} 条";
+        TranslateToggle.IsEnabled = _dict.Count > 0;
+        _injected = false;
+
+        if (_web is null) { _web = new Microsoft.Web.WebView2.Wpf.WebView2(); WebHost.Children.Add(_web); }
+        try
+        {
+            if (plan.Mode == RuntimeHostMode.StaticHttp)
+                _server = LocalHttpServer.Start(plan.ServeRoot!);
+            var udf = Path.Combine(AppPaths.DataDir, "webview2");
+            Directory.CreateDirectory(udf);
+            var env = await CoreWebView2Environment.CreateAsync(null, udf);
+            await _web.EnsureCoreWebView2Async(env);
+            Log("WebView2 " + env.BrowserVersionString);
+            _web.CoreWebView2.Settings.AreDefaultContextMenusEnabled = false;
+            _web.CoreWebView2.NavigationCompleted += async (_, e) =>
+            {
+                Log("导航完成 success=" + e.IsSuccess);
+                if (!e.IsSuccess) return;
+                await Task.Delay(1200);
+                await InjectAsync();
+            };
+            var url = plan.Mode == RuntimeHostMode.StaticHttp ? _server!.Url : plan.Url!;
+            Log("加载 " + url);
+            _web.CoreWebView2.Navigate(url);
+            IsRunning = true;
+        }
+        catch (Exception ex)
+        {
+            Log("启动失败：" + ex.Message);
+            StatsText.Text = "WebView2 不可用：" + ex.Message;
+            try { _server?.Dispose(); } catch { }
+            _server = null;
+        }
+    }
+
+    private async Task InjectAsync()
+    {
+        if (_injected || _web is null || _plan is null) return;
+        if (_dict.Count == 0) { Log("没有译文，跳过注入"); return; }
+        try
+        {
+            await _web.CoreWebView2.ExecuteScriptAsync("window.__gtboxDictData = {}; window.__gtboxRawData = {};");
+            await SendChunksAsync("window.__gtboxDictData", _dict.Entries);
+            await SendChunksAsync("window.__gtboxRawData", _dict.RawEntries);
+            var script = RuntimeInjection.BuildScript("window.__gtboxDictData", "window.__gtboxRawData",
+                enginePatch: _plan.Mode == RuntimeHostMode.StaticHttp);
+            var r = await _web.CoreWebView2.ExecuteScriptAsync(script);
+            _injected = true;
+            Log("注入完成：" + r);
+            await RefreshStatsAsync();
+        }
+        catch (Exception ex) { Log("注入失败：" + ex.Message); }
+    }
+
+    private async Task SendChunksAsync(string name, IReadOnlyDictionary<string, string> map)
+    {
+        if (_web is null || map.Count == 0) return;
+        var buffer = new Dictionary<string, string>(1500, StringComparer.Ordinal);
+        foreach (var kv in map)
+        {
+            buffer[kv.Key] = kv.Value;
+            if (buffer.Count < 1500) continue;
+            await FlushAsync(name, buffer);
+            buffer.Clear();
+        }
+        if (buffer.Count > 0) await FlushAsync(name, buffer);
+    }
+
+    private async Task FlushAsync(string name, Dictionary<string, string> buffer)
+    {
+        var json = System.Text.Json.JsonSerializer.Serialize(buffer, new System.Text.Json.JsonSerializerOptions
+        {
+            Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+        });
+        await _web!.CoreWebView2.ExecuteScriptAsync($"Object.assign({name}, {json});");
+    }
+
+    private async Task RefreshStatsAsync()
+    {
+        if (_web is null) return;
+        try
+        {
+            var json = await _web.CoreWebView2.ExecuteScriptAsync("window.__gtboxStats ? window.__gtboxStats() : ''");
+            if (!string.IsNullOrWhiteSpace(json) && json != "\"\"")
+                StatsText.Text = json.Trim('"').Replace("\\\"", "\"").Length > 80
+                    ? json.Trim('"').Replace("\\\"", "\"")[..80] + "…"
+                    : json.Trim('"').Replace("\\\"", "\"");
+        }
+        catch { }
+    }
+
+    private async void OnTranslateToggle(object sender, RoutedEventArgs e)
+    {
+        if (_web is null || _dict.Count == 0) return;
+        try
+        {
+            var on = TranslateToggle.IsChecked == true;
+            await _web.CoreWebView2.ExecuteScriptAsync($"window.__gtboxSetEnabled && window.__gtboxSetEnabled({(on ? "true" : "false")})");
+            Log(on ? "翻译：开" : "翻译：关（恢复原文）");
+            await RefreshStatsAsync();
+        }
+        catch (Exception ex) { Log("切换失败：" + ex.Message); }
+    }
+
+    private async void OnScreenshot(object sender, RoutedEventArgs e)
+    {
+        if (_web is null) return;
+        try
+        {
+            var dir = Path.Combine(AppPaths.DataDir, "screenshots");
+            Directory.CreateDirectory(dir);
+            var file = Path.Combine(dir, $"inline-{DateTime.Now:yyyyMMdd-HHmmss}.png");
+            using (var fs = File.Create(file))
+                await _web.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png, fs);
+            Log("截图已保存：" + file);
+            MessageBox.Show("已保存：\n" + file, "截图", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception ex) { Log("截图失败：" + ex.Message); }
+    }
+
+    private void OnCollapseRight(object sender, RoutedEventArgs e)
+    {
+        var hide = RightColumn.Width.Value > 0;
+        RightColumn.Width = hide ? new GridLength(0) : new GridLength(170);
+        RightPanel.Visibility = hide ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    /// <summary>停止并释放（切走页签/关闭时调用）。</summary>
+    public void Stop()
+    {
+        IsRunning = false;
+        try { _server?.Dispose(); } catch { }
+        _server = null;
+        try
+        {
+            if (_web is not null)
+            {
+                _web.CoreWebView2?.Navigate("about:blank");
+                _web.Dispose();
+                _web = null;
+            }
+        }
+        catch { }
+        WebHost.Children.Clear();
+        LogText.Text = "";
+    }
+}

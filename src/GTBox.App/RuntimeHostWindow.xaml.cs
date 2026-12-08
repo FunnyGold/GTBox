@@ -301,6 +301,18 @@ public partial class RuntimeHostWindow : Window
   document.addEventListener('mouseup', () => { p.up++; }, true);
   document.addEventListener('keydown', () => { p.key++; }, true);
   p.ti = () => { const t = window.TouchInput || {}; return { pressed: !!t._mousePressed, x: t.x, y: t.y }; };
+  // 包一层 TouchInput 的鼠标处理，确认 MV 到底有没有收到「按下」
+  const ti = window.TouchInput;
+  if (ti) {
+    ['_onMouseDown', '_onMouseUp'].forEach((k) => {
+      const f = ti[k];
+      if (typeof f === 'function' && !f.__gtboxWrapped) {
+        const w = function (e) { p[k] = (p[k] || 0) + 1; return f.call(ti, e); };
+        w.__gtboxWrapped = true;
+        ti[k] = w;
+      }
+    });
+  }
 })()");
 
             var state0 = await _web.CoreWebView2.ExecuteScriptAsync(
@@ -383,7 +395,15 @@ const string posJs = """
                 "(window.SceneManager && SceneManager._scene) ? SceneManager._scene.constructor.name : ''");
             after = after.Trim('"');
             var probe2 = await _web.CoreWebView2.ExecuteScriptAsync("JSON.stringify({p:window.__gtboxProbe||{}, ti:(window.__gtboxProbe&&window.__gtboxProbe.ti)?window.__gtboxProbe.ti():null})");
-            return $"场景 {before} → {after}（鼠标 3 轮 + 回车均未切场景；{geo}；探针 {probe2.Trim('"')}）";
+            // 对照实验：直接调游戏的 commandNewGame()，看场景切换本身是否正常
+            var api = await _web.CoreWebView2.ExecuteScriptAsync(
+                "(() => { const sc=window.SceneManager&&SceneManager._scene; const w=sc&&sc._commandWindow; let idx=null, act=null, ok=null; try { idx = w&&w.index?w.index():null; } catch(e){} try { act = w?!!w.active:null; } catch(e){} try { ok = (window.TouchInput&&TouchInput.isOkTriggered)?TouchInput.isOkTriggered():null; } catch(e){} if (sc&&sc.commandNewGame) { try { sc.commandNewGame(); return JSON.stringify({idx:idx,act:act,ok:ok,api:'commandNewGame'}); } catch(e) { return JSON.stringify({idx:idx,act:act,ok:ok,api:'err:'+e.message}); } } return JSON.stringify({idx:idx,act:act,ok:ok,api:'none'}); })()");
+            await Task.Delay(1500);
+            var afterApi = await _web.CoreWebView2.ExecuteScriptAsync(
+                "(window.SceneManager && SceneManager._scene) ? SceneManager._scene.constructor.name : ''");
+            afterApi = afterApi.Trim('"');
+            Trace("MV 对照：" + api + " → " + afterApi);
+            return $"场景 {before} → {after}（鼠标 3 轮 + 回车均未切；对照 {api.Trim('"')} → {afterApi}；{geo}；探针 {probe2.Trim('"')}）";
         }
         catch (Exception ex) { return "点击失败：" + ex.Message; }
     }
