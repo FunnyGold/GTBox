@@ -64,6 +64,16 @@ public static class UpdateService
     }
 
     /// <summary>
+    /// 当前程序所在目录（更新时要装回这里）。
+    /// 注意：不能对 AppContext.BaseDirectory 再取 GetDirectoryName —— 那会得到**上一级**目录。
+    /// v1.69.4 及以前就是这么错的：装到 H:\Game\Other\GTBox 的更新会跑到 H:\Game\Other。
+    /// </summary>
+    public static string ResolveAppDir(string baseDirectory)
+        => Path.TrimEndingDirectorySeparator(baseDirectory);
+
+    public static string AppDirectory => ResolveAppDir(AppContext.BaseDirectory);
+
+    /// <summary>
     /// 静默运行安装包：写一个"更新脚本"并把安装交给它，自己随后退出。
     ///
     /// 这样做是因为：直接 <c>Process.Start(setup)</c> 后立刻 Shutdown，安装器要等本进程真正退出
@@ -74,8 +84,7 @@ public static class UpdateService
     public static void RunInstaller(string setupPath, string targetVersion)
     {
         BackupBeforeUpdate();
-        var appDir = Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory))
-                     ?? AppContext.BaseDirectory;
+        var appDir = AppDirectory;
         var updatesDir = DownloadDirectory;
         Directory.CreateDirectory(updatesDir);
         Directory.CreateDirectory(Path.Combine(AppPaths.DataDir, "logs"));
@@ -170,40 +179,47 @@ endlocal
         try { if (File.Exists(PendingPath)) File.Delete(PendingPath); } catch { }
     }
 
+    /// <summary>一次升级的结果：失败原因 / 成功后的新版本（二者最多一个非空）。</summary>
+    public sealed record PendingReport(string? Failure, string? Success);
+
+    /// <summary>兼容旧调用：只关心失败。</summary>
+    public static string? TakePendingResult() => TakePendingReport().Failure;
+
     /// <summary>
-    /// 启动时确认上一次自动升级有没有成功：
-    /// 成功 → 清掉标记；失败 → 返回一段提示（版本没变、安装日志在哪）。
+    /// 启动时确认上一次自动升级的结果：
+    /// 成功 → 返回"已升级到 x.y.z"（同时清掉标记）；失败 → 返回失败说明。
     /// 刚安排完不到 10 分钟的升级先不动它（可能安装器还在跑，别误报）。
     /// </summary>
-    public static string? TakePendingResult()
+    public static PendingReport TakePendingReport()
     {
         var pending = ReadPending();
-        if (pending is null || string.IsNullOrWhiteSpace(pending.Version)) return null;
+        if (pending is null || string.IsNullOrWhiteSpace(pending.Version)) return new PendingReport(null, null);
 
         if (!Version.TryParse(pending.Version.TrimStart('v', 'V'), out var target))
         {
             ClearPending();
-            return null;
+            return new PendingReport(null, null);
         }
         var current = CurrentVersion;
         if (current.CompareTo(new Version(target.Major, target.Minor, Math.Max(target.Build, 0))) >= 0)
         {
-            ClearPending();          // 已经更新到位，静默收尾
-            return null;
+            ClearPending();          // 已经更新到位
+            return new PendingReport(null, pending.Version);
         }
 
         var age = DateTimeOffset.Now.ToUnixTimeMilliseconds() - pending.StartedAt;
-        if (age >= 0 && age < 10 * 60 * 1000) return null;   // 还在升级窗口内，下次启动再看
+        if (age >= 0 && age < 10 * 60 * 1000) return new PendingReport(null, null);   // 还在升级窗口内
 
         ClearPending();
 
         var log = Path.Combine(AppPaths.DataDir, "logs", "update.log");
         var installLog = log + ".install.log";
-        return $"上次自动升级到 {pending.Version} 没有成功（当前仍是 {VersionText}）。\n\n" +
-               "可以试试：\n" +
-               "· 关闭 GTBox 后，手动运行下载好的安装包\n" +
-               $"· 或者用浏览器打开发布页重新下载\n\n" +
-               $"日志：{log}\n安装日志：{installLog}";
+        var failure = $"上次自动升级到 {pending.Version} 没有成功（当前仍是 {VersionText}）。\n\n" +
+                      "可以试试：\n" +
+                      "· 关闭 GTBox 后，手动运行下载好的安装包\n" +
+                      $"· 或者用浏览器打开发布页重新下载\n\n" +
+                      $"日志：{log}\n安装日志：{installLog}";
+        return new PendingReport(failure, null);
     }
 
     /// <summary>打开 Release 页面（绿色版让用户自己下 zip）。</summary>
