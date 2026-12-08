@@ -1,0 +1,8 @@
+OK
+交互：点击后页面已变化：ASHFALL RPG The world ended quietly. Everything since has been loud. CREATED BY KALE 新游戏 加载游戏 SETTINGS SUPPORT ON PATREO
+统计：{"hits":3,"sentenceHits":1,"subHits":0,"looked":220,"misses":217,"enabled":true,"nodes":676,"enginePatched":false}
+[23:21:38] WebView2 158.0.4370.61
+[23:21:38] 加载 file:///E:/LinShi/DSH/%E8%BD%AF%E4%BB%B6/GTBox/dist/_twhost/game/ashfall.html
+[23:21:39] 导航完成 success=True
+[23:21:53] 注入完成："ok"
+[23:21:59] 交互回归：点击后页面已变化：ASHFALL RPG The world ended quietly. Everything since has been loud. CREATED BY KALE 新游戏 加载游戏 SETTINGS SUPPORT ON PATREO

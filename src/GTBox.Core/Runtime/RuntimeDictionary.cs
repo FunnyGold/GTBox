@@ -21,6 +21,12 @@ public sealed class RuntimeDictionary
 
     public int Count => _map.Count;
 
+    /// <summary>归一化键表（只读）；注入时按块传给页面，避免超大脚本。</summary>
+    public IReadOnlyDictionary<string, string> Entries => _map;
+
+    /// <summary>原始键表（只读）。</summary>
+    public IReadOnlyDictionary<string, string> RawEntries => _rawMap;
+
     public static RuntimeDictionary FromSegments(IEnumerable<Segment> segments)
     {
         var d = new RuntimeDictionary();
