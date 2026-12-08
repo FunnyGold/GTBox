@@ -1,4 +1,5 @@
 using System.Windows;
+using GTBox.Core.Models;
 using GTBox.Core.Runtime;
 using GTBox.Core.Storage;
 
@@ -38,6 +39,38 @@ public sealed partial class MainViewModel
             if (!go) return;
         }
 
+        if (plan.Mode == RuntimeHostMode.Embed)
+        {
+            if (translated > 0)
+            {
+                var applyFirst = Ui.Confirm(
+                    $"「{game.DisplayTitle}」有 {translated:N0} 条已翻译。\n\n" +
+                    "原生引擎的翻译靠「启动前写回」生效（写前自动备份，可一键还原）。\n\n" +
+                    "现在先在游戏文件里应用译文，再启动并嵌入窗口？\n（选“否”就直接启动，游戏文件保持原样）");
+                if (applyFirst)
+                {
+                    Busy = true; BusyText = "正在应用译文…";
+                    try
+                    {
+                        var (ok, msg) = await ApplyForHostAsync(game, project!);
+                        StatusText = msg;
+                        if (!ok) Ui.Error("写回失败：" + msg);
+                        else Ui.Info("已应用译文：" + msg);
+                    }
+                    finally { Busy = false; BusyText = ""; }
+                }
+            }
+
+            var native = new NativeHostWindow(
+                game,
+                () => ApplyForHostAsync(game, project ?? ProjectStore.Load(game.Id) ?? new TranslationProject { GameId = game.Id, GameTitle = game.DisplayTitle, EngineId = game.EngineId }),
+                () => RestoreLatestForHostAsync(game))
+            { Owner = Application.Current?.MainWindow };
+            native.Show();
+            StatusText = $"原生嵌入宿主：{game.DisplayTitle}";
+            return;
+        }
+
         if (plan.Mode == RuntimeHostMode.CdPAttach)
         {
             var toolbar = new ElectronToolbarWindow(game, project) { Owner = Application.Current?.MainWindow };
@@ -53,5 +86,28 @@ public sealed partial class MainViewModel
         };
         win.Show();
         StatusText = $"运行时宿主：{game.DisplayTitle}（{plan.Reason}）";
+    }
+
+    /// <summary>给原生嵌入宿主用：把项目译文写回游戏（写前按设置自动备份）。</summary>
+    private async Task<(bool ok, string message)> ApplyForHostAsync(GameEntry game, GTBox.Core.Models.TranslationProject project)
+    {
+        var adapter = GTBox.Core.Engines.EngineRegistry.Get(game.EngineId);
+        var result = await Task.Run(() => adapter.Apply(game, project, new GTBox.Core.Models.PatchOptions
+        {
+            CreateBackup = Settings.AutoBackupBeforePatch,
+            ClearReadOnly = true
+        }, null, CancellationToken.None));
+        RefreshBackupList();
+        return (result.FilesChanged > 0 || result.ValuesChanged > 0, result.Summary);
+    }
+
+    /// <summary>给原生嵌入宿主用：还原最近一份回写备份。</summary>
+    private async Task<string> RestoreLatestForHostAsync(GameEntry game)
+    {
+        var latest = Backup.List(game.Id).FirstOrDefault();
+        if (latest is null) return "这个游戏还没有回写备份";
+        var (_, msg) = await Task.Run(() => Backup.Restore(game, latest.Id));
+        RefreshBackupList();
+        return msg;
     }
 }

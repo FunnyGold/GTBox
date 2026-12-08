@@ -11,6 +11,8 @@ public enum RuntimeHostMode
     StaticHttp,
     /// <summary>Electron：由 GTBox 带调试端口启动，CDP 附加注入。</summary>
     CdPAttach,
+    /// <summary>原生引擎：SetParent 把游戏窗口嵌进宿主；翻译仍用"启动前写回"。</summary>
+    Embed,
     /// <summary>引擎不支持运行时宿主，只能走提取→翻译→回写。</summary>
     Unsupported
 }
@@ -49,6 +51,19 @@ public static class RuntimeHostPlanner
                     return new(RuntimeHostMode.Unsupported, null, null, "找不到游戏 exe（Electron 需要可执行文件）");
                 return new(RuntimeHostMode.CdPAttach, null, null,
                     "Electron：由 GTBox 启动后 CDP 附加注入（游戏窗口独立）");
+            }
+            case "renpy":
+            case "kirikiri":
+            case "tyrano":
+            case "xp":
+            case "vx":
+            case "vxace":
+            case "wolf":
+            {
+                if (string.IsNullOrWhiteSpace(game.ExePath) || !File.Exists(game.ExePath))
+                    return new(RuntimeHostMode.Unsupported, null, null, "找不到游戏 exe，无法启动与嵌入");
+                return new(RuntimeHostMode.Embed, null, null,
+                    "原生引擎：窗口嵌进 GTBox（翻译仍用启动前写回）");
             }
             default:
                 return new(RuntimeHostMode.Unsupported, null, null,
