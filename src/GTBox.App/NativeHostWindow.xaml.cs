@@ -38,7 +38,7 @@ public partial class NativeHostWindow : Window
             ticks++;
             if (_session is { IsEmbedded: true })
             {
-                _session.Resize((int)HostArea.ActualWidth, (int)HostArea.ActualHeight);
+                ResizeSessionToHost();
                 _session.ReapplyChrome();
             }
             if (ticks >= 8) FitTimer.Stop();
@@ -72,7 +72,7 @@ public partial class NativeHostWindow : Window
             await TryEmbedAsync();
             if (_session.IsEmbedded)
             {
-                _session.Resize((int)HostArea.ActualWidth, (int)HostArea.ActualHeight);
+                ResizeSessionToHost();
             }
             Log("父窗口=0x" + GetParentOf(_session.GameHwnd).ToString("X") +
                 "（宿主子窗口=0x" + _host!.Hwnd.ToString("X") + "）");
@@ -124,18 +124,23 @@ public partial class NativeHostWindow : Window
         ModeText.Text = ok
             ? "已嵌入（父窗口 0x" + _host.Hwnd.ToString("X") + "）"
             : "未能嵌入：" + msg;
-        if (ok) _session.Resize((int)HostArea.ActualWidth, (int)HostArea.ActualHeight);
+        if (ok) ResizeSessionToHost();
         return ok;
     }
 
     [DllImport("user32.dll")] private static extern IntPtr GetParent(IntPtr hWnd);
     private static IntPtr GetParentOf(IntPtr h) => GetParent(h);
 
-    private void OnWindowSizeChanged(object sender, SizeChangedEventArgs e)
+    /// <summary>按 DPI 换算：WPF 的 ActualWidth 是 DIP，子窗口 MoveWindow 要物理像素。</summary>
+    private void ResizeSessionToHost()
     {
-        if (_session is { IsEmbedded: true })
-            _session.Resize((int)HostArea.ActualWidth, (int)HostArea.ActualHeight);
+        if (_session is not { IsEmbedded: true }) return;
+        var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(this);
+        _session.Resize((int)(HostArea.ActualWidth * dpi.DpiScaleX),
+                        (int)(HostArea.ActualHeight * dpi.DpiScaleY));
     }
+
+    private void OnWindowSizeChanged(object sender, SizeChangedEventArgs e) => ResizeSessionToHost();
 
     private async void OnApplyClick(object sender, RoutedEventArgs e)
     {
@@ -165,7 +170,7 @@ public partial class NativeHostWindow : Window
     private async void OnReEmbedClick(object sender, RoutedEventArgs e)
     {
         if (_session is null) return;
-        _session.Resize((int)HostArea.ActualWidth, (int)HostArea.ActualHeight);
+        ResizeSessionToHost();
         await TryEmbedAsync();
     }
 
