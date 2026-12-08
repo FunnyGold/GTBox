@@ -90,7 +90,7 @@ public sealed class TwineAdapter : IEngineAdapter
         progress?.Report($"{rel}：passages {doc.Passages.Count} 个，脚本 {doc.Scripts.Count} 段");
 
         var seen = new HashSet<string>(StringComparer.Ordinal);
-        int passages = 0, literals = 0;
+        int passages = 0, literals = 0, skippedCode = 0;
 
         // 1) passage 正文
         foreach (var p in doc.Passages)
@@ -127,6 +127,13 @@ public sealed class TwineAdapter : IEngineAdapter
             {
                 var t = lit.Value;
                 if (!TwineDocument.LooksProse(t)) continue;
+                // 控件/代码字符串不能翻：CSS 选择器、class 名、事件名、对象键、枚举比较…
+                // 翻错会直接让按钮/样式/逻辑失效
+                if (TwineCodeGuard.WhyUnsafe(text, lit.Start, lit.Length, t) is not null)
+                {
+                    skippedCode++;
+                    continue;
+                }
                 var key = Overlay.OverlayPackage.Normalize(t);
                 if (key.Length == 0 || !seen.Add(key)) continue;
                 result.Segments.Add(new Segment
@@ -142,7 +149,9 @@ public sealed class TwineAdapter : IEngineAdapter
             }
         }
 
-        result.Summary = $"Twine（{doc.Format} {doc.FormatVersion}）：passage 文案 {passages} 条、脚本字符串 {literals} 条，共 {result.Segments.Count} 条";
+        result.Summary = $"Twine（{doc.Format} {doc.FormatVersion}）：passage 文案 {passages} 条、脚本字符串 {literals} 条" +
+                         (skippedCode > 0 ? $"，跳过 {skippedCode} 条控件/代码字符串（选择器/class/事件/键名）" : "") +
+                         $"，共 {result.Segments.Count} 条";
         progress?.Report(result.Summary);
         return result;
     }
@@ -230,6 +239,8 @@ public sealed class TwineAdapter : IEngineAdapter
             if (!script.IsStoryJavaScript) continue;
             foreach (var lit in JsLiterals.Scan(script.Content, script.ContentStart))
             {
+                // 防空：旧项目里可能还留着"控件字符串"的译文，写回时一律跳过
+                if (TwineCodeGuard.WhyUnsafe(text, lit.Start, lit.Length, lit.Value) is not null) continue;
                 var key = Overlay.OverlayPackage.Normalize(lit.Value);
                 if (!dict.TryGetValue(key, out var zh) || string.IsNullOrWhiteSpace(zh)) continue;
                 var escaped = TwineDocument.EscapeJs(zh.Trim(), lit.Quote);
