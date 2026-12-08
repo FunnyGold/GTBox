@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Runtime.InteropServices;
@@ -32,6 +32,16 @@ public partial class MainWindow : Window, IUiService
         InitializeComponent();
         _vm = new MainViewModel(this);
         DataContext = _vm;
+        // 「运行」页签：VM 决定要跑某个游戏时，由这里真正启动内嵌宿主
+        _vm.InlineHostRequested += (game, project, plan) => Dispatcher.BeginInvoke(new Action(async () =>
+        {
+            try { await InlineHost.StartAsync(game, project, plan); }
+            catch (Exception ex) { _vm.Ui.Error("页签运行失败：" + ex.Message); }
+        }));
+        _vm.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(MainViewModel.PageIndex) && _vm.PageIndex != 7) InlineHost.Stop();
+        };
         // 新增术语后：滚到新行、选中、直接进入编辑（每个单元格都是双击编辑，这里替用户双击一次）
         _vm.GlossaryEntryAdded += entry => Dispatcher.BeginInvoke(new Action(() =>
         {
@@ -447,5 +457,11 @@ public partial class MainWindow : Window, IUiService
     {
         try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); }
         catch (Exception ex) { Error("打开链接失败：" + ex.Message); }
+    }
+
+    private void OnStopInlineHostClick(object sender, RoutedEventArgs e)
+    {
+        InlineHost.Stop();
+        _vm.StatusText = "已停止页签运行";
     }
 }

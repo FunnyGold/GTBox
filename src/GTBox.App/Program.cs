@@ -129,12 +129,48 @@ public static class Program
                 session.InjectAsync(dict).GetAwaiter().GetResult();
                 System.Threading.Thread.Sleep(1500);
                 var stats = session.StatsAsync().GetAwaiter().GetResult();
+
+                // 输入回归：点第一个可点元素，看 DOM 文本是否有可观测变化
+                var clickInfo = "未点击";
+                try
+                {
+                    var before = (session.Cdp.EvaluateStringAsync(
+                        "(document.body.innerText||'').replace(/\\s+/g,' ').slice(0,80)").GetAwaiter().GetResult() ?? "").Trim();
+                    var rectJson = session.Cdp.EvaluateStringAsync(
+                        "(() => { const el=document.querySelector('button, a, [role=button]'); if(!el) return ''; const r=el.getBoundingClientRect(); return JSON.stringify({x:r.left+r.width/2,y:r.top+r.height/2,t:(el.innerText||'').trim().slice(0,20)}); })()")
+                        .GetAwaiter().GetResult() ?? "";
+                    if (string.IsNullOrWhiteSpace(rectJson))
+                    {
+                        clickInfo = "没找到可点元素";
+                    }
+                    else
+                    {
+                        var rj = System.Text.Json.Nodes.JsonNode.Parse(rectJson)!.AsObject();
+                        var x = rj["x"]!.GetValue<double>();
+                        var y = rj["y"]!.GetValue<double>();
+                        var label = rj["t"]?.GetValue<string>() ?? "";
+                        foreach (var type in new[] { "mouseMoved", "mousePressed", "mouseReleased" })
+                        {
+                            var p = new System.Text.Json.Nodes.JsonObject
+                            {
+                                ["type"] = type, ["x"] = x, ["y"] = y, ["button"] = "left", ["clickCount"] = 1
+                            };
+                            session.Cdp.SendAsync("Input.dispatchMouseEvent", p).GetAwaiter().GetResult();
+                        }
+                        System.Threading.Thread.Sleep(1500);
+                        var after = (session.Cdp.EvaluateStringAsync(
+                            "(document.body.innerText||'').replace(/\\s+/g,' ').slice(0,80)").GetAwaiter().GetResult() ?? "").Trim();
+                        clickInfo = (after != before ? "有变化" : "无变化") + $"（点「{label}」）before=«{before}» after=«{after}」";
+                    }
+                }
+                catch (Exception ex) { clickInfo = "点击失败：" + ex.Message; }
+
                 if (!string.IsNullOrWhiteSpace(shot))
                 {
                     session.ScreenshotAsync(shot).GetAwaiter().GetResult();
-                    File.WriteAllText(shot + ".log", "OK\n" + session.PageUrl + "\n" + stats, new UTF8Encoding(false));
+                    File.WriteAllText(shot + ".log", "OK\n" + session.PageUrl + "\n交互：" + clickInfo + "\n" + stats, new UTF8Encoding(false));
                 }
-                Console.WriteLine("electron hosttest ok: " + session.PageUrl + " | " + stats);
+                Console.WriteLine("electron hosttest ok: " + session.PageUrl + " | " + clickInfo + " | " + stats);
                 session.StopAsync(killGame: true).GetAwaiter().GetResult();
                 session.DisposeAsync().AsTask().GetAwaiter().GetResult();
                 return 0;
@@ -176,6 +212,57 @@ public static class Program
             {
                 Mark("FAIL " + ex);
                 Console.WriteLine("原生嵌入自测失败：" + ex.Message);
+                return 4;
+            }
+        }
+
+        // 「运行」页签自测：--inlinetest=<gameId>（GTBOX_HOSTTEST_SHOT 截图后退出）
+        var inlineArg = args.FirstOrDefault(a => a.StartsWith("--inlinetest=", StringComparison.OrdinalIgnoreCase));
+        if (inlineArg != null)
+        {
+            var shot = Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_SHOT");
+            try
+            {
+                var gameId = inlineArg["--inlinetest=".Length..];
+                var libPath = Path.Combine(AppPaths.DataDir, "library.json");
+                var games = File.Exists(libPath)
+                    ? System.Text.Json.JsonSerializer.Deserialize<List<GTBox.Core.Models.GameEntry>>(
+                        File.ReadAllText(libPath),
+                        new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+                    : null;
+                var game = games?.FirstOrDefault(g => g.Id == gameId);
+                if (game is null) { Console.WriteLine("找不到游戏：" + gameId); return 3; }
+                var project = GTBox.Core.Storage.ProjectStore.Load(gameId);
+                var plan = GTBox.Core.Runtime.RuntimeHostPlanner.Plan(game);
+                var win = new MainWindow();
+                win.Show();
+                app.Dispatcher.InvokeAsync(async () =>
+                {
+                    try
+                    {
+                        if (win.DataContext is MainViewModel vm) vm.PageIndex = 7;
+                        await win.InlineHost.StartAsync(game, project, plan);
+                        await Task.Delay(7000);
+                        if (!string.IsNullOrWhiteSpace(shot))
+                        {
+                            GTBox.App.ScreenCapture.SaveWindow(
+                                new System.Windows.Interop.WindowInteropHelper(win).Handle, shot);
+                            File.WriteAllText(shot + ".log", "OK\ngame=" + win.InlineHost.CurrentGameTitle +
+                                                             "\nrunning=" + win.InlineHost.IsRunning, new UTF8Encoding(false));
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        try { if (!string.IsNullOrWhiteSpace(shot)) File.WriteAllText(shot + ".log", "FAIL " + ex); } catch { }
+                    }
+                    finally { app.Shutdown(); }
+                });
+                app.Run(win);
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("页签自测失败：" + ex.Message);
                 return 4;
             }
         }
