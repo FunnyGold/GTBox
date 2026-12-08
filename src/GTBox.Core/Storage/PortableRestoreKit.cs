@@ -40,9 +40,11 @@ public static class PortableRestoreKit
     /// <summary>从一条备份导出 zip。返回导出的文件数。</summary>
     public static int Export(GameEntry game, BackupManifest backup, string destZip)
     {
-        var backupDir = Path.Combine(AppPaths.BackupsDir, backup.GameId, backup.Id, "files");
+        var backupDir = Path.Combine(AppPaths.BackupsDir, backup.GameId, backup.Id);
+        var legacyDir = Path.Combine(backupDir, "files");
+        var blobsDir = Path.Combine(AppPaths.BackupsDir, backup.GameId, "blobs");
         if (!Directory.Exists(backupDir))
-            throw new DirectoryNotFoundException("找不到这条备份的原始文件：" + backupDir);
+            throw new DirectoryNotFoundException("找不到这条备份目录：" + backupDir);
 
         var dir = Path.GetDirectoryName(Path.GetFullPath(destZip));
         if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
@@ -59,6 +61,11 @@ public static class PortableRestoreKit
             Files = backup.Files.ToList()
         };
 
+        // v1.70 起备份是内容寻址（blobs/<sha>）；旧备份仍是 files/<相对路径>，两种都要能导出
+        var entries = backup.Entries.Count > 0
+            ? backup.Entries
+            : backup.Files.Select(f => new BackupFileEntry { Path = f }).ToList();
+
         var count = 0;
         using (var zip = ZipFile.Open(destZip, ZipArchiveMode.Create))
         {
@@ -66,14 +73,22 @@ public static class PortableRestoreKit
             AddEntry(zip, KitManifestName, infoBytes);
             AddEntry(zip, ReadmeName, Encoding.UTF8.GetBytes(ReadmeText(info)));
 
-            foreach (var rel in backup.Files.Distinct(StringComparer.OrdinalIgnoreCase))
+            foreach (var e in entries)
             {
-                var src = SafeCombine(backupDir, rel);
+                string? src = null;
+                if (!string.IsNullOrWhiteSpace(e.Sha256))
+                {
+                    var blob = Path.Combine(blobsDir, e.Sha256.ToLowerInvariant());
+                    if (File.Exists(blob)) src = blob;
+                }
+                src ??= SafeCombine(legacyDir, e.Path);
                 if (src is null || !File.Exists(src)) continue;
-                AddEntry(zip, FilesDir + "/" + rel.Replace('\\', '/'), File.ReadAllBytes(src));
+                AddEntry(zip, FilesDir + "/" + e.Path.Replace('\\', '/'), File.ReadAllBytes(src));
                 count++;
             }
         }
+        if (count == 0)
+            throw new DirectoryNotFoundException("这条备份里没有任何可用文件（blob 可能已被清理）：" + backupDir);
         Log.Info($"已导出还原包：{destZip}（{count} 个文件）");
         return count;
     }

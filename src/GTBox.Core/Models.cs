@@ -169,12 +169,34 @@ public sealed class BackupManifest
     public long CreatedAt { get; set; }
     public string Kind { get; set; } = "patch"; // patch / save / manual
     public List<string> Files { get; set; } = new();
+
+    /// <summary>内容寻址条目（v1.70 起）：路径 + SHA-256 + 大小；旧的 Files 字段继续保留做兼容。</summary>
+    public List<BackupFileEntry> Entries { get; set; } = new();
+
     public string Note { get; set; } = "";
 
     [JsonIgnore] public string CreatedText => DateTimeOffset.FromUnixTimeMilliseconds(CreatedAt).LocalDateTime.ToString("yyyy-MM-dd HH:mm:ss");
     [JsonIgnore] public string KindText => Kind switch { "save" => "存档备份", "manual" => "手动备份", _ => "翻译回写" };
     [JsonIgnore] public string Display => $"{CreatedText}  {KindText}  ({Files.Count} 个文件)";
+
+    /// <summary>这条备份是不是"内容没变、复用了旧备份"（不写盘，只用于提示）。</summary>
+    [JsonIgnore] public bool Deduplicated { get; set; }
+
+    /// <summary>去重后这组文件占用的字节数（按不重复的 SHA 算）。</summary>
+    [JsonIgnore]
+    public long UniqueBytes => Entries.Count == 0
+        ? 0
+        : Entries.Select(e => e.Sha256).Distinct(StringComparer.OrdinalIgnoreCase)
+                 .Sum(sha => Entries.First(e => string.Equals(e.Sha256, sha, StringComparison.OrdinalIgnoreCase)).Size);
 }
+
+public sealed class BackupFileEntry
+{
+    public string Path { get; set; } = "";
+    public string Sha256 { get; set; } = "";
+    public long Size { get; set; }
+}
+
 
 public sealed class GlossaryEntry
 {

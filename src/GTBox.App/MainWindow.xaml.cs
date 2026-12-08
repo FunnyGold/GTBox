@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Runtime.InteropServices;
@@ -212,6 +212,15 @@ public partial class MainWindow : Window, IUiService
             Error("还原失败：" + ex.Message);
         }
     }
+
+    private void OnDeleteBackupClick(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is BackupManifest m) _vm.DeleteBackup(m);
+    }
+
+    private void OnClearBackupsClick(object sender, RoutedEventArgs e) => _vm.ClearBackups();
+
+    private void OnPruneBackupsClick(object sender, RoutedEventArgs e) => _vm.PruneBackups();
 
     private async void OnRestoreSaveClick(object sender, RoutedEventArgs e)
     {
