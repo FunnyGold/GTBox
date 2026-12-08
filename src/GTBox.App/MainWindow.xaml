@@ -97,7 +97,7 @@
 
                 <StackPanel Grid.Row="2" Margin="20,10,20,18">
                     <TextBlock Text="本地翻译 · 不注入进程" Style="{StaticResource MutedText}" FontSize="11"/>
-                    <TextBlock Text="v1.69.11" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
+                    <TextBlock Text="v1.69.12" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
                 </StackPanel>
             </Grid>
         </Border>

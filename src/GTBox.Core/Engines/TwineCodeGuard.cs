@@ -77,9 +77,29 @@ public static class TwineCodeGuard
         if (SelectorStart.IsMatch(value)) return "选择器形态";
         if (EventName.IsMatch(value)) return "事件名";
         if (value.Length < 200 && value.Contains("::", StringComparison.Ordinal)) return "伪类";
-        if (value.Contains('<') && value.Contains('>')) return "HTML 片段";
+        if (LooksLikeMarkup(value)) return "HTML 片段";
         if (IsTagList(value)) return "标签列表";
         return null;
+    }
+
+    /// <summary>
+    /// 含标记特征字符串（哪怕被拆成多段）：
+    /// <c>&lt;button</c>、<c>&lt;/div&gt;</c>、<c>class="…"</c>、<c>data-k="…"</c>、<c>aria-</c>、<c>style=</c> 之类。
+    /// 这种字符串里同时有标签/属性，整条翻译必然破坏 DOM（真机踩过：&lt;button 被翻成 &lt;按钮）。
+    /// </summary>
+    private static bool LooksLikeMarkup(string value)
+    {
+        // 有 "<" 后面紧跟字母 / "/" / "!" → 标签开头（不要求同段里有 ">"，因为常见拼接是 '"<button ... data-k="' + key + '">'）
+        for (int i = 0; i < value.Length - 1; i++)
+        {
+            if (value[i] == '<' && (char.IsLetter(value[i + 1]) || value[i + 1] == '/' || value[i + 1] == '!'))
+                return true;
+        }
+        if (value.Contains('>') && value.Contains("</", StringComparison.Ordinal)) return true;
+        if (value.Contains("=\"", StringComparison.Ordinal) || value.Contains("='", StringComparison.Ordinal)) return true;
+        foreach (var attr in new[] { "class=", "data-", "aria-", "style=", "type=", "href=", "src=", "&lt;", "&gt;" })
+            if (value.Contains(attr, StringComparison.OrdinalIgnoreCase)) return true;
+        return false;
     }
 
     /// <summary>逗号分隔、且每一段都是 HTML 标签名/选择器片段 → 选择器。</summary>
