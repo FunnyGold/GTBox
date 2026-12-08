@@ -29,3 +29,8 @@ selftest-work/
 __pycache__/
 *.pyc
 *.pdb
+# POC 工程：离线 nuget 包与 WebView2 用户数据不入库
+tools/**/nuget-local/
+tools/**/webview2-userdata/
+tools/**/*.log
+tools/**/poc*.png
