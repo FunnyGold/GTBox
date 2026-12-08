@@ -68,6 +68,17 @@ public static partial class SelfTest
                 }));
                 var okMsg = UpdateService.TakePendingResult();
                 Check("更新：目标版本等于当前时静默清掉标记", okMsg is null && !File.Exists(pendingPath), okMsg ?? "null");
+
+                // 成功路径：报告"已升级到 x.y.z"（状态栏提示用）
+                File.WriteAllText(pendingPath, JsonSerializer.Serialize(new UpdateService.PendingUpdate
+                {
+                    Version = UpdateService.CurrentVersion.ToString(3), SetupPath = "x", AppDir = "y",
+                    StartedAt = DateTimeOffset.Now.AddMinutes(-11).ToUnixTimeMilliseconds()
+                }));
+                var successReport = UpdateService.TakePendingReport();
+                Check("更新：升级成功后报告新版本号",
+                    successReport.Success == UpdateService.CurrentVersion.ToString(3) && successReport.Failure is null,
+                    successReport.Success ?? "null");
             }
             finally
             {
@@ -92,6 +103,10 @@ public static partial class SelfTest
                                script.All(c => c < 128);   // 纯 ASCII，cmd 不会因编码乱码
                 Check("更新：脚本会静默安装并重新启动 GTBox", restartApps && scriptOk,
                     $"iss重启={restartApps} 脚本={scriptOk}");
+
+                // 回归：安装目录必须是"程序所在目录"，不能是它的上级
+                var resolved = UpdateService.ResolveAppDir(@"H:\Game\Other\GTBox\");
+                Check("更新：安装目录取程序所在目录（不是上一级）", resolved == @"H:\Game\Other\GTBox", resolved);
             }
             else
             {
