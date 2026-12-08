@@ -9,8 +9,8 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>GTBox</AssemblyName>
     <RootNamespace>GTBox.App</RootNamespace>
-    <Version>1.70.0</Version>
-    <FileVersion>1.70.0.0</FileVersion>
+    <Version>1.71.0</Version>
+    <FileVersion>1.71.0.0</FileVersion>
     <ApplicationIcon>Assets\gtbox.ico</ApplicationIcon>
     <Product>GTBox</Product>
     <Company>GTBox</Company>
@@ -21,6 +21,19 @@
 
   <ItemGroup>
     <ProjectReference Include="..\GTBox.Core\GTBox.Core.csproj" />
+  </ItemGroup>
+
+  <!-- WebView2：离线引用（third_party\webview2，来自 microsoft.web.webview2 1.0.4314.35；包只有 net462 资产，直接引 dll） -->
+  <ItemGroup>
+    <Reference Include="Microsoft.Web.WebView2.Core">
+      <HintPath>..\..\third_party\webview2\Microsoft.Web.WebView2.Core.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.Wpf">
+      <HintPath>..\..\third_party\webview2\Microsoft.Web.WebView2.Wpf.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <None Include="..\..\third_party\webview2\WebView2Loader.dll" Link="WebView2Loader.dll" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

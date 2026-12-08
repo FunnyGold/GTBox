@@ -93,6 +93,7 @@ public static partial class SelfTest
             TestTwineGuardV2();
             TestTwineMarkupGuard();
             TestBackupDedupe();
+            TestRuntimeHost();
             TestImportDiagnostics();
             TestHiddenUpdateAndExtractGuard();
             TestBugfix1691();
