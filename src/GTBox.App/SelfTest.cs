@@ -112,6 +112,7 @@ public static partial class SelfTest
             TestPortableText(root);
             TestDetection(root);
             TestResidueScanner(root);
+            TestTwineMarkup(root);
         }
         catch (Exception ex)
         {

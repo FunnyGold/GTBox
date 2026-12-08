@@ -32,10 +32,11 @@ public static partial class SelfTest
             var extract = new TwineAdapter().Extract(game, new ExtractionOptions(), null, CancellationToken.None);
             var originals = extract.Segments.Select(s => s.Original).ToList();
 
-            Check("Twine标记守卫：拼接式 HTML 片段不进提取",
-                !originals.Any(o => o.Contains("data-k=") || o.Contains("<button") || o.Contains("</") || o.Contains("Got it")),
+            Check("Twine 片段：文本节点进提取，但不含标记",
+                !originals.Any(o => o.Contains("<") || o.Contains("data-k=")) &&
+                originals.Contains("Got it") && originals.Contains("A real sentence to translate."),
                 string.Join(" / ", originals));
-            Check("Twine标记守卫：真文案仍然提取",
+            Check("Twine 片段：真文案仍然提取",
                 originals.Contains("A real sentence to translate.") && originals.Contains("Safe prose."),
                 string.Join(" / ", originals));
 
@@ -50,8 +51,9 @@ public static partial class SelfTest
             };
             var patch = new TwineAdapter().Apply(game, project, new PatchOptions { CreateBackup = false }, null, CancellationToken.None);
             var after = File.ReadAllText(html);
-            Check("Twine标记守卫：写回跳过 HTML 片段，不做标记级替换",
-                after.Contains("class=\"mini hint-x\"") && after.Contains("Got it") && patch.ValuesChanged == 0,
+            Check("Twine 片段：只替换文本，标记与属性不动",
+                after.Contains("class=\"mini hint-x\"") && after.Contains("data-k=") &&
+                after.Contains(">知道了</button>") && patch.ValuesChanged >= 1,
                 $"替换 {patch.ValuesChanged} 处");
 
             try { Directory.Delete(dir, true); } catch { }

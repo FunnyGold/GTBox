@@ -90,7 +90,7 @@ public sealed class TwineAdapter : IEngineAdapter
         progress?.Report($"{rel}：passages {doc.Passages.Count} 个，脚本 {doc.Scripts.Count} 段");
 
         var seen = new HashSet<string>(StringComparer.Ordinal);
-        int passages = 0, literals = 0, skippedCode = 0;
+        int passages = 0, literals = 0, skippedCode = 0, attrs = 0, fragments = 0;
 
         // 先扫一遍"这些字符串在别处是不是被当控件用"（共享常量），后面所有出现都跳过
         var codeValues = new HashSet<string>(StringComparer.Ordinal);
@@ -127,6 +127,58 @@ public sealed class TwineAdapter : IEngineAdapter
             }
         }
 
+        // 1b) passage 里的属性文案（title / aria-label / placeholder / alt）
+        foreach (var p in doc.Passages)
+        {
+            if (p.IsScriptPassage || p.IsStylesheetPassage) continue;
+            var plain = TwineDocument.DecodeBody(p.RawBody);
+            int ai = 0;
+            foreach (var t in TwineMarkup.AttrCandidates(plain))
+            {
+                var key = Overlay.OverlayPackage.Normalize(t);
+                if (key.Length == 0 || !seen.Add(key)) continue;
+                result.Segments.Add(new Segment
+                {
+                    Id = $"tw-pga-{p.Pid}-{ai}",
+                    File = rel,
+                    Locator = $"pga:{p.Pid}:{ai}",
+                    Original = t,
+                    Kind = "ui",
+                    Speaker = p.Name
+                });
+                attrs++;
+                ai++;
+            }
+        }
+
+        // 1c) JS 里拼接的 HTML 片段：只取标签间文本与属性值
+        foreach (var script in doc.Scripts)
+        {
+            ct.ThrowIfCancellationRequested();
+            if (!script.IsStoryJavaScript) continue;
+            foreach (var lit in JsLiterals.Scan(script.Content, script.ContentStart))
+            {
+                if (!TwineMarkup.LooksLikeMarkup(lit.Value)) continue;
+                int fi = 0;
+                foreach (var (_, candidate) in TwineMarkup.Candidates(lit.Value))
+                {
+                    var key = Overlay.OverlayPackage.Normalize(candidate);
+                    if (key.Length == 0 || !seen.Add(key)) continue;
+                    result.Segments.Add(new Segment
+                    {
+                        Id = $"tw-frag-{lit.Start}-{fi}",
+                        File = rel,
+                        Locator = $"jsf:{lit.Start}:{fi}",
+                        Original = candidate,
+                        Kind = "ui",
+                        Speaker = ""
+                    });
+                    fragments++;
+                    fi++;
+                }
+            }
+        }
+
         // 2) twine-javascript 里的字符串字面量
         foreach (var script in doc.Scripts)
         {
@@ -158,7 +210,8 @@ public sealed class TwineAdapter : IEngineAdapter
             }
         }
 
-        result.Summary = $"Twine（{doc.Format} {doc.FormatVersion}）：passage 文案 {passages} 条、脚本字符串 {literals} 条" +
+        result.Summary = $"Twine（{doc.Format} {doc.FormatVersion}）：passage 文案 {passages} 条、脚本字符串 {literals} 条、" +
+                         $"属性 {attrs} 条、片段文本 {fragments} 条" +
                          (skippedCode > 0 ? $"，跳过 {skippedCode} 条控件/代码字符串（选择器/class/事件/键名）" : "") +
                          $"，共 {result.Segments.Count} 条";
         progress?.Report(result.Summary);
@@ -235,9 +288,11 @@ public sealed class TwineAdapter : IEngineAdapter
                 pos = start + length;
             }
             sb.Append(plain, pos, plain.Length - pos);
+            var withAttrs = TwineMarkup.Translate(sb.ToString(), dict, out var attrChanged);
+            if (attrChanged > 0) changed = true;
             if (!changed) continue;
 
-            var encoded = TwineDocument.EncodeBody(sb.ToString());
+            var encoded = TwineDocument.EncodeBody(withAttrs);
             edits.Add((p.BodyStart, p.BodyLength, encoded));
         }
 
@@ -260,6 +315,21 @@ public sealed class TwineAdapter : IEngineAdapter
                 var key = Overlay.OverlayPackage.Normalize(lit.Value);
                 if (!dict.TryGetValue(key, out var zh) || string.IsNullOrWhiteSpace(zh)) continue;
                 var escaped = TwineDocument.EscapeJs(zh.Trim(), lit.Quote);
+                edits.Add((lit.Start, lit.Length, $"{lit.Quote}{escaped}{lit.Quote}"));
+            }
+        }
+
+        // 2b) JS 里拼接的 HTML 片段：只替换标签间文本与属性值，标签/属性名/引号不动
+        foreach (var script in doc.Scripts)
+        {
+            ct.ThrowIfCancellationRequested();
+            if (!script.IsStoryJavaScript) continue;
+            foreach (var lit in JsLiterals.Scan(script.Content, script.ContentStart))
+            {
+                if (!TwineMarkup.LooksLikeMarkup(lit.Value)) continue;
+                var translated = TwineMarkup.Translate(lit.Value, dict, out var fragChanged);
+                if (fragChanged == 0) continue;
+                var escaped = TwineDocument.EscapeJs(translated, lit.Quote);
                 edits.Add((lit.Start, lit.Length, $"{lit.Quote}{escaped}{lit.Quote}"));
             }
         }
