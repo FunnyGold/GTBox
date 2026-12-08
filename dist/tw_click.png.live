@@ -1,0 +1,33 @@
+[23:21:37.871] InitAsync 开始
+[23:21:39.223] 导航完成 success=True
+[23:21:40.433] 延迟结束，准备注入
+[23:21:40.436] InjectAsync 进入，词典 15790
+[23:21:40.464] 发送块 1500 条 → window.__gtboxDictData
+[23:21:40.521] 发送块 1500 条 → window.__gtboxDictData
+[23:21:40.612] 发送块 1500 条 → window.__gtboxDictData
+[23:21:40.744] 发送块 1500 条 → window.__gtboxDictData
+[23:21:40.918] 发送块 1500 条 → window.__gtboxDictData
+[23:21:41.155] 发送块 1500 条 → window.__gtboxDictData
+[23:21:41.460] 发送块 1500 条 → window.__gtboxDictData
+[23:21:41.855] 发送块 1500 条 → window.__gtboxDictData
+[23:21:42.332] 发送块 1500 条 → window.__gtboxDictData
+[23:21:43.022] 发送块 1500 条 → window.__gtboxDictData
+[23:21:43.707] 发送块 790 条 → window.__gtboxDictData
+[23:21:44.454] 词典分块发送完成：window.__gtboxDictData 15790 条
+[23:21:44.457] 发送块 1500 条 → window.__gtboxRawData
+[23:21:44.976] 发送块 1500 条 → window.__gtboxRawData
+[23:21:45.056] 发送块 1500 条 → window.__gtboxRawData
+[23:21:45.176] 发送块 1500 条 → window.__gtboxRawData
+[23:21:45.352] 发送块 1500 条 → window.__gtboxRawData
+[23:21:45.582] 发送块 1500 条 → window.__gtboxRawData
+[23:21:45.886] 发送块 1500 条 → window.__gtboxRawData
+[23:21:46.284] 发送块 1500 条 → window.__gtboxRawData
+[23:21:46.767] 发送块 1500 条 → window.__gtboxRawData
+[23:21:47.341] 发送块 1500 条 → window.__gtboxRawData
+[23:21:48.019] 发送块 790 条 → window.__gtboxRawData
+[23:21:48.753] 词典分块发送完成：window.__gtboxRawData 15790 条
+[23:21:53.566] AutoTest 开始
+[23:21:56.096] 进入 Twine 交互
+[23:21:59.192] Twine 交互返回：点击后页面已变化：ASHFALL RPG The world ended quietly. Everything since has been loud. CREATED BY KALE 新游戏 加载游戏 SETTINGS SUPPORT ON PATREO
+[23:21:59.994] 准备截图
+[23:22:00.309] 截图完成，写日志

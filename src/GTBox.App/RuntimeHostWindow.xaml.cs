@@ -52,6 +52,18 @@ public partial class RuntimeHostWindow : Window
         Loaded += async (_, _) => await InitAsync();
     }
 
+    private void Trace(string msg)
+    {
+        try
+        {
+            var shot = Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_SHOT");
+            if (!string.IsNullOrWhiteSpace(shot))
+                File.AppendAllText(shot + ".live",
+                    "[" + DateTime.Now.ToString("HH:mm:ss.fff") + "] " + msg + Environment.NewLine);
+        }
+        catch { }
+    }
+
     private void Log(string msg)
     {
         var line = $"[{DateTime.Now:HH:mm:ss}] {msg}\n";
@@ -62,6 +74,7 @@ public partial class RuntimeHostWindow : Window
     private async Task InitAsync()
     {
         if (_web is null) return;
+        Trace("InitAsync 开始");
         try
         {
             if (_plan.Mode == RuntimeHostMode.StaticHttp)
@@ -80,10 +93,13 @@ public partial class RuntimeHostWindow : Window
             _web.CoreWebView2.Settings.AreDefaultContextMenusEnabled = false;
             _web.CoreWebView2.NavigationCompleted += async (_, e) =>
             {
+                Trace("导航完成 success=" + e.IsSuccess);
                 Log($"导航完成 success={e.IsSuccess}");
                 if (!e.IsSuccess) return;
                 await Task.Delay(1200);
+                Trace("延迟结束，准备注入");
                 await InjectAsync();
+                Trace("注入调用返回");
             };
 
             var url = _plan.Mode == RuntimeHostMode.StaticHttp ? _server!.Url : _plan.Url!;
@@ -105,11 +121,23 @@ public partial class RuntimeHostWindow : Window
 
     private async Task InjectAsync()
     {
-        if (_injected || _dict.Count == 0 || _web is null) return;
+        if (_injected || _web is null) return;
+        Trace("InjectAsync 进入，词典 " + _dict.Count);
+        if (_dict.Count == 0)
+        {
+            Log("没有可用译文（项目为空或未翻译），跳过注入");
+            await AutoTestAsync();
+            return;
+        }
         try
         {
-            // MV/MZ 的文字画在 canvas 上，需要挂引擎绘制函数；Twine 走 DOM
-            var script = RuntimeInjection.BuildScript(_dict, enginePatch: _plan.Mode == RuntimeHostMode.StaticHttp);
+            // 词典可能有上万条（几 MB JSON）：直接拼进一个大脚本会让 WebView2 卡住，
+            // 所以先按块 Object.assign 到全局对象，再跑"从全局取词典"的注入脚本。
+            await _web.CoreWebView2.ExecuteScriptAsync("window.__gtboxDictData = {}; window.__gtboxRawData = {};");
+            await SendChunksAsync("window.__gtboxDictData", _dict.Entries);
+            await SendChunksAsync("window.__gtboxRawData", _dict.RawEntries);
+            var script = RuntimeInjection.BuildScript("window.__gtboxDictData", "window.__gtboxRawData",
+                enginePatch: _plan.Mode == RuntimeHostMode.StaticHttp);
             var r = await _web.CoreWebView2.ExecuteScriptAsync(script);
             _injected = true;
             Log("注入完成：" + r);
@@ -129,6 +157,7 @@ public partial class RuntimeHostWindow : Window
         if (string.IsNullOrWhiteSpace(shot) || _web is null) return;
         try
         {
+            Trace("AutoTest 开始");
             // 前台化：让 WebView2 真正可见、有焦点（合成输入在后台窗口里可能被忽略）
             Topmost = true;
             Activate();
@@ -137,18 +166,24 @@ public partial class RuntimeHostWindow : Window
             var clickInfo = "";
             if (_plan.Mode == RuntimeHostMode.StaticHttp)
             {
+                Trace("进入 MV 交互");
                 clickInfo = await ClickTitleCommandAsync();
+                Trace("MV 交互返回：" + clickInfo);
                 Log("交互回归：" + clickInfo);
                 await Task.Delay(800);
             }
             else if (_plan.Mode == RuntimeHostMode.WebFile)
             {
+                Trace("进入 Twine 交互");
                 clickInfo = await ClickTwineStartAsync();
+                Trace("Twine 交互返回：" + clickInfo);
                 Log("交互回归：" + clickInfo);
                 await Task.Delay(800);
             }
+            Trace("准备截图");
             using (var fs = File.Create(shot))
                 await _web.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png, fs);
+            Trace("截图完成，写日志");
             var log = shot + ".log";
             File.WriteAllText(log, "OK\n" + (clickInfo.Length > 0 ? "交互：" + clickInfo + "\n" : "") +
                                    StatsText.Text + "\n" + LogText.Text, new System.Text.UTF8Encoding(false));
@@ -166,6 +201,35 @@ public partial class RuntimeHostWindow : Window
                 System.Windows.Application.Current?.Shutdown();
             });
         }
+    }
+
+    /// <summary>把词典按 ~1500 条一块 Object.assign 到页面全局对象（避免单条超大脚本）。</summary>
+    private async Task SendChunksAsync(string globalName, IReadOnlyDictionary<string, string> map)
+    {
+        if (_web is null || map.Count == 0) return;
+        const int chunkSize = 1500;
+        var buffer = new Dictionary<string, string>(chunkSize, StringComparer.Ordinal);
+        var sent = 0;
+        foreach (var kv in map)
+        {
+            buffer[kv.Key] = kv.Value;
+            if (buffer.Count < chunkSize) continue;
+            await FlushChunkAsync(globalName, buffer);
+            sent += buffer.Count;
+            buffer.Clear();
+        }
+        if (buffer.Count > 0) { await FlushChunkAsync(globalName, buffer); sent += buffer.Count; }
+        Trace($"词典分块发送完成：{globalName} {sent} 条");
+    }
+
+    private async Task FlushChunkAsync(string globalName, Dictionary<string, string> buffer)
+    {
+        var json = System.Text.Json.JsonSerializer.Serialize(buffer, new System.Text.Json.JsonSerializerOptions
+        {
+            Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+        });
+        Trace("发送块 " + buffer.Count + " 条 → " + globalName);
+        await _web!.CoreWebView2.ExecuteScriptAsync($"Object.assign({globalName}, {json});");
     }
 
     private async Task RefreshStatsAsync()
@@ -236,7 +300,12 @@ public partial class RuntimeHostWindow : Window
   document.addEventListener('mousedown', (e) => { p.down++; p.last = { x: e.clientX, y: e.clientY, target: (e.target && e.target.tagName) || '' }; }, true);
   document.addEventListener('mouseup', () => { p.up++; }, true);
   document.addEventListener('keydown', () => { p.key++; }, true);
+  p.ti = () => { const t = window.TouchInput || {}; return { pressed: !!t._mousePressed, x: t.x, y: t.y }; };
 })()");
+
+            var state0 = await _web.CoreWebView2.ExecuteScriptAsync(
+                "(() => { const sc=window.SceneManager&&SceneManager._scene; const w=sc&&sc._commandWindow; const ti=window.TouchInput||{}; if(w&&w.activate){try{w.activate();}catch(e){}} return JSON.stringify({scene: sc?sc.constructor.name:'', cmdActive: !!(w&&w.isActive&&w.isActive()), cmdOpenActive: !!(w&&w.isOpenAndActive&&w.isOpenAndActive()), tiPressed: !!ti._mousePressed, tiX: ti.x, tiY: ti.y}); })()");
+            Trace("MV 初始状态：" + state0);
 
             var before = await _web.CoreWebView2.ExecuteScriptAsync(
                 "(window.SceneManager && SceneManager._scene) ? SceneManager._scene.constructor.name : ''");
@@ -251,8 +320,9 @@ const string posJs = """
   let x = r.left + r.width / 2, y = r.top + r.height / 2;
   if (w) {
     const sx = r.width / c.width, sy = r.height / c.height;
+    const lineH = (w.lineHeight ? w.lineHeight() : 36);
     x = r.left + (w.x + w.width / 2) * sx;
-    y = r.top + (w.y + w.height / 2) * sy;
+    y = r.top + (w.y + lineH / 2) * sy;   // 点第一个指令（New Game），不是窗口正中（正中是 Continue，没存档时点了没反应）
   }
   let el = document.elementFromPoint(x, y);
   if (!el || el.tagName !== 'CANVAS') {
@@ -293,7 +363,7 @@ const string posJs = """
                     "(window.SceneManager && SceneManager._scene) ? SceneManager._scene.constructor.name : ''");
                 if (scene.Trim('"') != before)
                 {
-                    var probe = await _web.CoreWebView2.ExecuteScriptAsync("JSON.stringify(window.__gtboxProbe||{})");
+                    var probe = await _web.CoreWebView2.ExecuteScriptAsync("JSON.stringify({p:window.__gtboxProbe||{}, ti:(window.__gtboxProbe&&window.__gtboxProbe.ti)?window.__gtboxProbe.ti():null})");
                     return $"场景 {before} → {scene.Trim('"')}（CDP 点击第 {attempt} 轮，{geo}，探针 {probe.Trim('"')}）";
                 }
             }
@@ -312,7 +382,7 @@ const string posJs = """
             var after = await _web.CoreWebView2.ExecuteScriptAsync(
                 "(window.SceneManager && SceneManager._scene) ? SceneManager._scene.constructor.name : ''");
             after = after.Trim('"');
-            var probe2 = await _web.CoreWebView2.ExecuteScriptAsync("JSON.stringify(window.__gtboxProbe||{})");
+            var probe2 = await _web.CoreWebView2.ExecuteScriptAsync("JSON.stringify({p:window.__gtboxProbe||{}, ti:(window.__gtboxProbe&&window.__gtboxProbe.ti)?window.__gtboxProbe.ti():null})");
             return $"场景 {before} → {after}（鼠标 3 轮 + 回车均未切场景；{geo}；探针 {probe2.Trim('"')}）";
         }
         catch (Exception ex) { return "点击失败：" + ex.Message; }
