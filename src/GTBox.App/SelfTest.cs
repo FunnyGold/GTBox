@@ -91,6 +91,7 @@ public static partial class SelfTest
             TestOverlayI18n();
             TestTwine();
             TestImportDiagnostics();
+            TestHiddenUpdateAndExtractGuard();
             TestBugfix1691();
             TestPerfAndEdges();
             TestThinkingAutoHeal();
