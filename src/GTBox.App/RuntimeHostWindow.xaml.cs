@@ -278,6 +278,7 @@ public partial class RuntimeHostWindow : Window
             }
             await Task.Delay(2500);
             var after = await _web.CoreWebView2.ExecuteScriptAsync("(document.body.innerText||'').replace(/\\s+/g,' ').slice(0,120)");
+            // 只列真正可见的英文文本节点（排除 tw-passagedata/script/style）
             var probe = await _web.CoreWebView2.ExecuteScriptAsync(@"(() => {
               const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
               let n; const out = [];
@@ -285,11 +286,16 @@ public partial class RuntimeHostWindow : Window
                 const t = (n.nodeValue || '').trim();
                 if (!t || !/[A-Za-z]{3,}/.test(t)) continue;
                 const p = n.parentElement;
-                const r = p ? p.getBoundingClientRect() : null;
-                out.push({ text: t.slice(0, 40), tag: p ? p.tagName : '', cls: p ? (p.className || '').toString().slice(0, 30) : '',
-                           w: r ? Math.round(r.width) : 0, h: r ? Math.round(r.height) : 0,
+                if (!p) continue;
+                const tag = p.tagName.toUpperCase();
+                if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TW-PASSAGEDATA') continue;
+                const r = p.getBoundingClientRect();
+                const cs = getComputedStyle(p);
+                if (!(r.width > 0 && r.height > 0) || cs.display === 'none' || cs.visibility === 'hidden') continue;
+                out.push({ text: t.slice(0, 45), tag: tag, cls: (p.className || '').toString().slice(0, 30),
+                           rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)],
                            dict: !!(window.__gtboxDict && window.__gtboxDict[window.__gtboxNorm(t)]) });
-                if (out.length >= 12) break;
+                if (out.length >= 25) break;
               }
               return JSON.stringify(out);
             })()");
