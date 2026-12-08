@@ -278,6 +278,22 @@ public partial class RuntimeHostWindow : Window
             }
             await Task.Delay(2500);
             var after = await _web.CoreWebView2.ExecuteScriptAsync("(document.body.innerText||'').replace(/\\s+/g,' ').slice(0,120)");
+            var probe = await _web.CoreWebView2.ExecuteScriptAsync(@"(() => {
+              const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+              let n; const out = [];
+              while ((n = w.nextNode())) {
+                const t = (n.nodeValue || '').trim();
+                if (!t || !/[A-Za-z]{3,}/.test(t)) continue;
+                const p = n.parentElement;
+                const r = p ? p.getBoundingClientRect() : null;
+                out.push({ text: t.slice(0, 40), tag: p ? p.tagName : '', cls: p ? (p.className || '').toString().slice(0, 30) : '',
+                           w: r ? Math.round(r.width) : 0, h: r ? Math.round(r.height) : 0,
+                           dict: !!(window.__gtboxDict && window.__gtboxDict[window.__gtboxNorm(t)]) });
+                if (out.length >= 12) break;
+              }
+              return JSON.stringify(out);
+            })()");
+            Trace("CREATED BY 探针：" + probe);
             var text = after.Trim('"');
             var changed = text.Contains("新游戏") || text != before.Trim('"');
             return (changed ? "点击后页面已变化：" : "点击后页面未变化：") + text;

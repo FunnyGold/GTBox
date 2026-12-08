@@ -30,9 +30,22 @@ public static class RuntimeInjection
   }
 
   const stats = window.__gtbox = {
-    hits: 0, sentenceHits: 0, subHits: 0, attrHits: 0, looked: 0, misses: 0, enNodes: 0, enHits: 0, enabled: true, nodes: 0, enginePatched: false
+    hits: 0, sentenceHits: 0, subHits: 0, attrHits: 0, uiHits: 0, looked: 0, misses: 0, enNodes: 0, enHits: 0, enabled: true, nodes: 0, enginePatched: false
   };
   const orig = new WeakMap();
+
+  // —— 引擎自带 UI 标签（SugarCube 等），词典里没有时兜底 ——
+  const uiDict = {
+    'story': '故事', 'saves': '存档', 'settings': '设置', 'restart': '重新开始', 'share': '分享', 'menu': '菜单',
+    'save': '保存', 'load': '读取', 'delete': '删除', 'yes': '是', 'no': '否', 'ok': '确定', 'cancel': '取消',
+    'close': '关闭', 'back': '返回', 'next': '下一页', 'previous': '上一页', 'history': '历史', 'jump': '跳转',
+    'autosave': '自动存档', 'quick save': '快速存档', 'quick load': '快速读取', 'save to disk': '保存到磁盘',
+    'delete all': '全部删除', 'yes, delete': '是，删除', 'volume': '音量', 'mute': '静音', 'autoplay': '自动播放',
+    'speed': '速度', 'text speed': '文字速度', 'transition': '转场', 'language': '语言', 'about': '关于',
+    'credits': '制作名单', 'new game': '新游戏', 'load game': '读取游戏', 'continue': '继续', 'quit': '退出',
+    'exit': '退出', 'apply': '应用', 'reset': '重置', 'default': '默认', 'export': '导出', 'import': '导入',
+    'fullscreen': '全屏', 'windowed': '窗口', 'overwrite': '覆盖', 'untitled': '未命名'
+  };
 
   // 大小写/尾部标点不同也能命中（弱匹配）
   const weakDict = Object.create(null);
@@ -114,6 +127,8 @@ public static class RuntimeInjection
     if (wk !== undefined) return t.replace(t.trim(), wk);
     const trimmed = key.toLowerCase().replace(/[\s:：!！?？.。,，]+$/, '');
     if (trimmed !== key.toLowerCase() && weakDict[trimmed] !== undefined) return t.replace(t.trim(), weakDict[trimmed]);
+    const ui = uiDict[trimmed] || uiDict[key.toLowerCase().trim()];
+    if (ui !== undefined) { stats.uiHits++; return t.replace(t.trim(), ui); }
     const s = bySentences(t);
     if (s !== null) { stats.sentenceHits++; return s; }
     const sub = bySubstring(t);
@@ -135,7 +150,17 @@ public static class RuntimeInjection
       return;
     }
     if (!stats.enabled) return;
-    const isEn = /[A-Za-z]{2,}/.test(t);
+    // 只统计用户看得见的文本（隐藏面板不计入覆盖率；position:fixed 的元素 offsetParent 为 null，要用矩形判断）
+    let visible = false;
+    try {
+      const el = n.parentElement;
+      if (el) {
+        const r = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        visible = r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden';
+      }
+    } catch (e) { visible = true; }
+    const isEn = visible && /[A-Za-z]{2,}/.test(t);
     const hit = translateText(t);
     if (hit === null) { stats.misses++; if (isEn) stats.enNodes++; return; }
     if (isEn) { stats.enNodes++; stats.enHits++; }
@@ -163,8 +188,9 @@ public static class RuntimeInjection
       if (map[name] === undefined) map[name] = v;
       if (!stats.enabled) { el.setAttribute(name, map[name]); continue; }
       const hit = translateText(v);
-      if (/[A-Za-z]{2,}/.test(v)) stats.enNodes++;
-      if (hit !== null) { el.setAttribute(name, hit); stats.attrHits++; if (/[A-Za-z]{2,}/.test(v)) stats.enHits++; }
+      const elVis = !!el.offsetParent;
+      if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enNodes++;
+      if (hit !== null) { el.setAttribute(name, hit); stats.attrHits++; if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enHits++; }
     }
   };
   const walkAttrs = (root) => {
@@ -259,7 +285,7 @@ public static class RuntimeInjection
   };
   window.__gtboxStats = () => JSON.stringify({
     hits: stats.hits, sentenceHits: stats.sentenceHits, subHits: stats.subHits, attrHits: stats.attrHits,
-    enNodes: stats.enNodes, enHits: stats.enHits,
+    enNodes: stats.enNodes, enHits: stats.enHits, uiHits: stats.uiHits,
     looked: stats.looked, misses: stats.misses,
     enabled: stats.enabled, nodes: document.querySelectorAll('*').length,
     enginePatched: stats.enginePatched
