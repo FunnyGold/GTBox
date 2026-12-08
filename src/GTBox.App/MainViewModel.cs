@@ -1623,7 +1623,17 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
     private async Task ImportAsync()
     {
-        if (Project is null) return;
+        if (Project is null)
+        {
+            Ui.Info("还没有选中游戏的翻译项目。\n\n先在游戏库选中游戏、点「提取」把原文读出来，再导入译文。");
+            return;
+        }
+        if (Project.Segments.Count == 0)
+        {
+            Ui.Info("当前游戏还没有提取到任何原文（0 条），所以没有东西可以匹配。\n\n先点「提取」，再导入译文。");
+            return;
+        }
+
         var path = Ui.PickFile("译文文件|*.json;*.csv|所有文件|*.*", "选择要导入的译文文件");
         if (string.IsNullOrWhiteSpace(path)) return;
         try
@@ -1633,9 +1643,25 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             ApplyFilter();
             RefreshStats();
             StatusText = "导入：" + res.Summary;
-            Ui.Info(res.Updated > 0
-                ? "导入完成。" + res.Summary
-                : "没有匹配到任何条目。\n\n请检查文件里的「id」或「原文」列是否和游戏内一致（原文被改过就对不上了）。");
+            if (res.Updated > 0 || res.Matched > 0)
+            {
+                Ui.Info("导入完成。" + res.Summary);
+                return;
+            }
+
+            // 一条都没匹配上：把"文件里有什么、项目里有什么"摆出来，不用用户猜
+            var (fileCount, sample) = PortableText.PeekKeys(path);
+            var projectSample = string.Join("\n", Project.Segments.Take(3)
+                .Select(s => "· " + (s.Original.Length > 60 ? s.Original[..60] + "…" : s.Original)));
+            var fileSample = sample.Count == 0 ? "（读不出条目）" :
+                string.Join("\n", sample.Select(k => "· " + (k.Length > 60 ? k[..60] + "…" : k)));
+            Ui.Error($"没有匹配到任何条目。\n\n" +
+                     $"文件里：{fileCount} 条\n当前项目：{Project.Segments.Count} 条\n\n" +
+                     $"文件前几条：\n{fileSample}\n\n项目前几条：\n{projectSample}\n\n" +
+                     "常见原因：\n" +
+                     "· 在**已经应用过译文**的文件上重新提取了（项目里的原文已经变成中文）——先用还原包/备份恢复原始文件，再提取\n" +
+                     "· 选错了游戏（导入只匹配当前选中的那个游戏）\n" +
+                     "· 文件是从另一个游戏导出的");
         }
         catch (Exception ex)
         {

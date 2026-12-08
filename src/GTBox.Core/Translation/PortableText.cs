@@ -270,6 +270,59 @@ public static class PortableText
         };
     }
 
+    /// <summary>只读预览：文件里有多少条、前几个 key（用于"没匹配到"时给用户可诊断的信息）。</summary>
+    public static (int entries, List<string> sample) PeekKeys(string path, int sampleCount = 3)
+    {
+        var sample = new List<string>();
+        var ext = Path.GetExtension(path).ToLowerInvariant();
+        try
+        {
+            if (ext is ".jsonl" or ".ndjson")
+            {
+                int n = 0;
+                foreach (var line in File.ReadLines(path))
+                {
+                    if (string.IsNullOrWhiteSpace(line)) continue;
+                    var node = JsonNode.Parse(line) as JsonObject;
+                    if (node is null) continue;
+                    foreach (var kv in node)
+                    {
+                        if (kv.Key is "id" or MetaKey) continue;
+                        n++;
+                        if (sample.Count < sampleCount) sample.Add(kv.Key);
+                        break;
+                    }
+                }
+                return (n, sample);
+            }
+            if (ext == ".csv")
+            {
+                var (text, _) = Engines.EncodingHelper.ReadText(path);
+                var rows = ParseCsv(text);
+                if (rows.Count <= 1) return (0, sample);
+                var header = rows[0];
+                int srcCol = IndexOf(header, "原文");
+                if (srcCol < 0) srcCol = 0;
+                for (int i = 1; i < rows.Count && sample.Count < sampleCount; i++)
+                    if (rows[i].Count > srcCol) sample.Add(rows[i][srcCol]);
+                return (rows.Count - 1, sample);
+            }
+
+            var obj = JsonNode.Parse(File.ReadAllText(path)) as JsonObject;
+            if (obj is null) return (0, sample);
+            int count = 0;
+            foreach (var kv in obj)
+            {
+                if (kv.Key == MetaKey || kv.Key.StartsWith('_')) continue;
+                if (kv.Value is not JsonValue jv || !jv.TryGetValue<string>(out _)) continue;
+                count++;
+                if (sample.Count < sampleCount) sample.Add(kv.Key);
+            }
+            return (count, sample);
+        }
+        catch { return (0, sample); }
+    }
+
     private static void Apply(TranslationProject project, Segment seg, string target, ImportResult result)
     {
         if (string.IsNullOrWhiteSpace(target)) return;
@@ -382,12 +435,25 @@ public static class PortableText
 
         var bySource = project.Segments.GroupBy(s => s.Original, StringComparer.Ordinal)
             .ToDictionary(g => g.Key, g => g.ToList(), StringComparer.Ordinal);
+        // 兜底：忽略空白/全半角差异后匹配（译文文件可能被别的工具重新保存过）
+        var byNormalized = new Dictionary<string, List<Segment>>(StringComparer.Ordinal);
+        foreach (var s in project.Segments)
+        {
+            var key = GTBox.Core.Overlay.OverlayPackage.Normalize(s.Original);
+            if (key.Length == 0) continue;
+            if (!byNormalized.TryGetValue(key, out var list)) byNormalized[key] = list = new List<Segment>();
+            list.Add(s);
+        }
         foreach (var kv in pairs)
         {
             if (string.IsNullOrWhiteSpace(kv.Value)) continue;
             if (bySource.TryGetValue(kv.Key, out var list))
             {
                 foreach (var s in list) Apply(project, s, RestoreCodes(s, kv.Value, result), result);
+            }
+            else if (byNormalized.TryGetValue(GTBox.Core.Overlay.OverlayPackage.Normalize(kv.Key), out var loose))
+            {
+                foreach (var s in loose) Apply(project, s, RestoreCodes(s, kv.Value, result), result);
             }
             else result.Unmatched++;
         }
