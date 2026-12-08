@@ -46,4 +46,45 @@ public static partial class SelfTest
         Check("残翻：报告能生成摘要",
             report.Summary().Contains("残翻报告"), report.Summary().Split('\n')[0]);
     }
+
+    /// <summary>Twine 片段/属性：提取 → 回写，标签与选择器不能被改坏。</summary>
+    private static void TestTwineMarkup(string root)
+    {
+        var dir = Path.Combine(root, "twine-markup");
+        Directory.CreateDirectory(dir);
+        var html = Path.Combine(dir, "demo.html");
+        var body = System.Net.WebUtility.HtmlEncode(
+            "<span title=\"Dog tags are the only money left\">Hello friend</span>");
+        File.WriteAllText(html,
+            "<tw-storydata name=\"m\" ifid=\"x\" format=\"SugarCube\" format-version=\"2.0\">" +
+            "<tw-passagedata pid=\"1\" name=\"Start\" tags=\"\">" + body + "</tw-passagedata>" +
+            "<script type=\"twine-javascript\" role=\"script\">K.push('<title>Bathroom</title>');</script>" +
+            "</tw-storydata>", new UTF8Encoding(false));
+
+        var game = new GameEntry
+        {
+            Id = "twine-markup", Title = "Markup", EngineId = "twine", EngineName = "Twine",
+            ExePath = html, RootDir = dir
+        };
+        var adapter = GTBox.Core.Engines.EngineRegistry.Get("twine");
+        var ex = adapter.Extract(game, new ExtractionOptions(), null, CancellationToken.None);
+        Check("Twine 提取：属性文案进项目",
+            ex.Segments.Any(s => s.Original.Contains("Dog tags")), $"共 {ex.Segments.Count} 条");
+        Check("Twine 提取：片段文本进项目",
+            ex.Segments.Any(s => s.Original.Contains("Bathroom")), "");
+
+        var project = new TranslationProject { GameId = game.Id, Segments = ex.Segments };
+        foreach (var s in project.Segments)
+        {
+            if (s.Original.Contains("Dog tags")) s.Translated = "狗牌是仅剩的钱";
+            else if (s.Original.Contains("Bathroom")) s.Translated = "浴室";
+            else if (s.Original.Contains("Hello friend")) s.Translated = "你好，朋友";
+        }
+        adapter.Apply(game, project, new PatchOptions { CreateBackup = false }, null, CancellationToken.None);
+        var after = File.ReadAllText(html);
+        Check("Twine 回写：属性值被替换", after.Contains("狗牌是仅剩的钱"), "");
+        Check("Twine 回写：片段标题被替换", after.Contains("<title>浴室</title>"), "");
+        Check("Twine 回写：标签结构完好",
+            after.Contains("&lt;span") && after.Contains("K.push('") && after.Contains("</title>"), "");
+    }
 }

@@ -30,9 +30,16 @@ public static class RuntimeInjection
   }
 
   const stats = window.__gtbox = {
-    hits: 0, sentenceHits: 0, subHits: 0, looked: 0, misses: 0, enabled: true, nodes: 0, enginePatched: false
+    hits: 0, sentenceHits: 0, subHits: 0, attrHits: 0, looked: 0, misses: 0, enNodes: 0, enHits: 0, enabled: true, nodes: 0, enginePatched: false
   };
   const orig = new WeakMap();
+
+  // 大小写/尾部标点不同也能命中（弱匹配）
+  const weakDict = Object.create(null);
+  for (const k of Object.keys(dict)) {
+    const w = k.toLowerCase().replace(/[\s:：!！?？.。,，]+$/, '');
+    if (w && weakDict[w] === undefined) weakDict[w] = dict[k];
+  }
 
   // —— 中文键索引（首字 → 键，长键优先），用于"页面把一句话拆成多个节点"时的包含替换 ——
   const hasCjk = (s) => /[\u3400-\u9fff]/.test(s);
@@ -103,6 +110,10 @@ public static class RuntimeInjection
     const key = norm(t);
     const hit = dict[key];
     if (hit !== undefined) return t.replace(t.trim(), hit);
+    const wk = weakDict[key.toLowerCase()];
+    if (wk !== undefined) return t.replace(t.trim(), wk);
+    const trimmed = key.toLowerCase().replace(/[\s:：!！?？.。,，]+$/, '');
+    if (trimmed !== key.toLowerCase() && weakDict[trimmed] !== undefined) return t.replace(t.trim(), weakDict[trimmed]);
     const s = bySentences(t);
     if (s !== null) { stats.sentenceHits++; return s; }
     const sub = bySubstring(t);
@@ -124,8 +135,10 @@ public static class RuntimeInjection
       return;
     }
     if (!stats.enabled) return;
+    const isEn = /[A-Za-z]{2,}/.test(t);
     const hit = translateText(t);
-    if (hit === null) { stats.misses++; return; }
+    if (hit === null) { stats.misses++; if (isEn) stats.enNodes++; return; }
+    if (isEn) { stats.enNodes++; stats.enHits++; }
     orig.set(n, t);
     n.nodeValue = hit;
     stats.hits++;
@@ -137,12 +150,36 @@ public static class RuntimeInjection
     let n; while ((n = walker.nextNode())) applyNode(n);
   };
 
+  // —— 属性文案：title / aria-label / placeholder / alt ——
+  const attrOrig = new WeakMap();
+  const ATTRS = ['title', 'aria-label', 'placeholder', 'alt'];
+  const applyAttr = (el) => {
+    if (!el || el.nodeType !== 1) return;
+    for (const name of ATTRS) {
+      const v = el.getAttribute && el.getAttribute(name);
+      if (!v || !v.trim()) continue;
+      let map = attrOrig.get(el);
+      if (!map) { map = Object.create(null); attrOrig.set(el, map); }
+      if (map[name] === undefined) map[name] = v;
+      if (!stats.enabled) { el.setAttribute(name, map[name]); continue; }
+      const hit = translateText(v);
+      if (/[A-Za-z]{2,}/.test(v)) stats.enNodes++;
+      if (hit !== null) { el.setAttribute(name, hit); stats.attrHits++; if (/[A-Za-z]{2,}/.test(v)) stats.enHits++; }
+    }
+  };
+  const walkAttrs = (root) => {
+    if (!root) return;
+    if (root.nodeType === 1) applyAttr(root);
+    if (root.querySelectorAll) root.querySelectorAll('[title],[aria-label],[placeholder],[alt]').forEach(applyAttr);
+  };
+
   walk(document.body);
+  walkAttrs(document.body);
   const obs = new MutationObserver((muts) => {
     if (!stats.enabled) return;
     for (const m of muts) {
       for (const a of m.addedNodes) {
-        if (a.nodeType === 1) walk(a);
+        if (a.nodeType === 1) { walk(a); walkAttrs(a); }
         else if (a.nodeType === 3) applyNode(a);
       }
     }
@@ -214,13 +251,15 @@ public static class RuntimeInjection
   window.__gtboxSetEnabled = (on) => {
     stats.enabled = !!on;
     walk(document.body);
+    walkAttrs(document.body);
     if (stats.enginePatched) {
       if (stats.enabled) patchEngine(); else unpatchEngine();
     }
     return stats.enabled;
   };
   window.__gtboxStats = () => JSON.stringify({
-    hits: stats.hits, sentenceHits: stats.sentenceHits, subHits: stats.subHits,
+    hits: stats.hits, sentenceHits: stats.sentenceHits, subHits: stats.subHits, attrHits: stats.attrHits,
+    enNodes: stats.enNodes, enHits: stats.enHits,
     looked: stats.looked, misses: stats.misses,
     enabled: stats.enabled, nodes: document.querySelectorAll('*').length,
     enginePatched: stats.enginePatched
