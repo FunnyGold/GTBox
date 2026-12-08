@@ -211,6 +211,15 @@ public static class RuntimeInjection
     }
   });
   obs.observe(document.body, { childList: true, subtree: true });
+
+  // 有些引擎会延迟渲染（先占位、后填字），再补扫几轮
+  let catchUp = 0;
+  const catchTimer = setInterval(() => {
+    if (!stats.enabled) { if (++catchUp > 40) clearInterval(catchTimer); return; }
+    walk(document.body);
+    walkAttrs(document.body);
+    if (++catchUp > 40) clearInterval(catchTimer);
+  }, 1200);
   stats.nodes = document.querySelectorAll('*').length;
 
   // —— MV/MZ：文字画在 canvas 上，DOM 替换无效，挂引擎的绘制函数 ——
