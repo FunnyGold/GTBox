@@ -38,6 +38,14 @@ public sealed partial class MainViewModel
             if (!go) return;
         }
 
+        if (plan.Mode == RuntimeHostMode.CdPAttach)
+        {
+            var toolbar = new ElectronToolbarWindow(game, project) { Owner = Application.Current?.MainWindow };
+            toolbar.Show();
+            StatusText = $"Electron 工具栏：{game.DisplayTitle}（CDP 附加注入）";
+            return;
+        }
+
         await Task.Yield();
         var win = new RuntimeHostWindow(game, project, plan)
         {

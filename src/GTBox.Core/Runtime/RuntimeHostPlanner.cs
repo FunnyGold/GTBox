@@ -9,6 +9,8 @@ public enum RuntimeHostMode
     WebFile,
     /// <summary>起本地静态服务后加载（MV/MZ）：http://127.0.0.1:port/。</summary>
     StaticHttp,
+    /// <summary>Electron：由 GTBox 带调试端口启动，CDP 附加注入。</summary>
+    CdPAttach,
     /// <summary>引擎不支持运行时宿主，只能走提取→翻译→回写。</summary>
     Unsupported
 }
@@ -40,6 +42,13 @@ public static class RuntimeHostPlanner
                 if (root is null)
                     return new(RuntimeHostMode.Unsupported, null, null, "没找到 index.html（MV 一般在 www\\，MZ 在根目录）");
                 return new(RuntimeHostMode.StaticHttp, null, root, "MV/MZ 用本地静态服务加载");
+            }
+            case "electron":
+            {
+                if (string.IsNullOrWhiteSpace(game.ExePath) || !File.Exists(game.ExePath))
+                    return new(RuntimeHostMode.Unsupported, null, null, "找不到游戏 exe（Electron 需要可执行文件）");
+                return new(RuntimeHostMode.CdPAttach, null, null,
+                    "Electron：由 GTBox 启动后 CDP 附加注入（游戏窗口独立）");
             }
             default:
                 return new(RuntimeHostMode.Unsupported, null, null,
