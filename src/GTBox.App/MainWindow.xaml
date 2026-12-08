@@ -1,4 +1,4 @@
-﻿<Window x:Class="GTBox.App.MainWindow"
+<Window x:Class="GTBox.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:GTBox.App"
@@ -99,7 +99,7 @@
 
                 <StackPanel Grid.Row="2" Margin="20,10,20,18">
                     <TextBlock Text="本地翻译 · 不注入进程" Style="{StaticResource MutedText}" FontSize="11"/>
-                    <TextBlock Text="v1.78.0" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
+                    <TextBlock Text="v1.79.0" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
                 </StackPanel>
             </Grid>
         </Border>
@@ -260,6 +260,23 @@
                                         <TextBlock Text="{Binding GamePath}" Style="{StaticResource MutedText}" FontSize="11"
                                                    Margin="0,6,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding GamePath}"/>
 
+                                        <Border Margin="0,12,0,0" Padding="10" Background="#151922" CornerRadius="8"
+                                                BorderBrush="{StaticResource Border}" BorderThickness="1">
+                                            <StackPanel>
+                                                <TextBlock Text="汉化流水线" Style="{StaticResource H2}" FontSize="12"/>
+                                                <TextBlock Text="{Binding StatsText}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,6,0,0"/>
+                                                <TextBlock Text="{Binding BackupUsageText}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,2,0,0"/>
+                                                <WrapPanel Margin="0,8,0,0">
+                                                    <Button Content="① 提取" Command="{Binding ExtractCommand}" Style="{StaticResource GhostButton}" FontSize="11" Padding="8,4" Margin="0,0,6,6"/>
+                                                    <Button Content="② 翻译" Command="{Binding TranslateCommand}" Style="{StaticResource GhostButton}" FontSize="11" Padding="8,4" Margin="0,0,6,6"/>
+                                                    <Button Content="③ 回写" Command="{Binding ApplyCommand}" Style="{StaticResource GhostButton}" FontSize="11" Padding="8,4" Margin="0,0,6,6"/>
+                                                    <Button Content="④ 运行" Command="{Binding RunInHostCommand}" Style="{StaticResource SubtleButton}" FontSize="11" Padding="8,4" Margin="0,0,6,6"/>
+                                                    <Button Content="还原最近备份" Command="{Binding RestoreLatestCommand}" Style="{StaticResource SubtleButton}" FontSize="11" Padding="8,4" Margin="0,0,6,6"/>
+                                                    <Button Content="残翻扫描" Command="{Binding AuditResidueCommand}" Style="{StaticResource SubtleButton}" FontSize="11" Padding="8,4"/>
+                                                </WrapPanel>
+                                            </StackPanel>
+                                        </Border>
+
                                         <UniformGrid Columns="2" Margin="0,14,0,0">
                                             <Button Content="启动游戏" Command="{Binding LaunchCommand}" Style="{StaticResource PrimaryButton}"
                                                     Margin="0,0,4,6"/>
@@ -376,6 +393,7 @@
                                 ToolTip="在 GTBox 里直接运行（Twine / MV / MZ）：边玩边翻译，不改游戏文件"/>
                         <Button Content="提取文本" Command="{Binding ExtractCommand}" Style="{StaticResource GhostButton}"/>
                         <Button Content="残翻扫描" Command="{Binding AuditResidueCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                        <Button Content="术语表" Click="OnGoGlossaryClick" Style="{StaticResource SubtleButton}" Margin="8,0,0,0"/>
                     </StackPanel>
                 </ctl:PageHeader.Actions>
             </ctl:PageHeader>
@@ -848,11 +866,12 @@
                             </Grid.RowDefinitions>
 
                             <!-- 0. 标题 -->
-                            <StackPanel Grid.Row="0">
-                                <TextBlock Text="术语表" Style="{StaticResource H1}"/>
-                                <TextBlock Style="{StaticResource MutedText}" Margin="0,4,0,0" TextWrapping="Wrap"
-                                           Text="人名、地名、专有名词的强制译法。翻译前会替换成占位符，翻完再换回来，避免同一个名字被译成三种写法。"/>
-                            </StackPanel>
+                            <ctl:PageHeader Title="术语表" Grid.Row="0"
+                                            Subtitle="人名、地名、专有名词的强制译法。翻译前会替换成占位符，翻完再换回来，避免同一个名字被译成三种写法。">
+                                <ctl:PageHeader.Actions>
+                                    <Button Content="去翻译中心" Click="OnGoTranslateClick" Style="{StaticResource SubtleButton}"/>
+                                </ctl:PageHeader.Actions>
+                            </ctl:PageHeader>
 
                             <!-- 1. 搜索 + 主要操作（自动换行，不再挤到标题右边） -->
                             <Border Grid.Row="1" Background="{StaticResource Card}" BorderBrush="{StaticResource Border}"
@@ -1544,7 +1563,10 @@
                     <TextBlock Text="{Binding StatusText}" Style="{StaticResource MutedText}" FontSize="11"
                                VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding BusyText}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,0,10,0"/>
+                                        <Button Content="{Binding NextStepText}" Command="{Binding NextStepCommand}"
+                        Style="{StaticResource SubtleButton}" FontSize="11" Margin="0,0,12,0"
+                        Visibility="{Binding HasNextStep, Converter={StaticResource BoolToVis}}"/>
+<TextBlock Text="{Binding BusyText}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,0,10,0"/>
                         <ProgressBar Width="120" Height="5" Style="{StaticResource FlatProgress}" Value="{Binding ProgressPercent}" Maximum="100"
                                      Visibility="{Binding Busy, Converter={StaticResource BoolToVis}}"/>
                     </StackPanel>

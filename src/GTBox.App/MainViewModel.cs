@@ -589,6 +589,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         internal set
         {
             _project = value;
+            _justApplied = false;
+            RefreshNextStep();
             OnPropertyChanged();
             ApplyFilter();
             RefreshLanguageHistogram();
@@ -1586,6 +1588,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             RefreshBackupList();
             RefreshStats();
             StatusText = result.Summary;
+            _justApplied = true;
+            RefreshNextStep();
             if (result.Warnings.Count > 0)
             {
                 if (askConfirm) Ui.Info(result.Summary + "\n\n" + string.Join("\n", result.Warnings.Take(10)));
