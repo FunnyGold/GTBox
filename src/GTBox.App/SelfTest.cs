@@ -111,6 +111,7 @@ public static partial class SelfTest
             TestLan();
             TestPortableText(root);
             TestDetection(root);
+            TestResidueScanner(root);
         }
         catch (Exception ex)
         {
