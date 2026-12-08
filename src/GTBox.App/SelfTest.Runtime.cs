@@ -127,6 +127,15 @@ public static partial class SelfTest
             var port = ElectronRuntimeSession.FreePort();
             Check("Electron：能拿到 1024~65535 的空闲端口", port is > 1024 and < 65536, port.ToString());
 
+            // 5.0 页签逻辑（不实例化 UI，只测抽出来的纯函数）
+            Check("运行页签：右栏折叠宽度切换 170 ↔ 0",
+                RuntimeHostView.ToggleRightWidth(170) == 0 && RuntimeHostView.ToggleRightWidth(0) == 170,
+                $"{RuntimeHostView.ToggleRightWidth(170)} / {RuntimeHostView.ToggleRightWidth(0)}");
+            var fallback = RuntimeHostView.FallbackTextFor("初始化失败");
+            Check("运行页签：WebView2 不可用时有可读回退文案",
+                fallback.Contains("WebView2 不可用") && fallback.Contains("回写"),
+                fallback.Replace("\n", " "));
+
             // 5.1 原生引擎：窗口嵌入模式
             var rgssDir = Path.Combine(root, "rgss");
             Directory.CreateDirectory(rgssDir);
