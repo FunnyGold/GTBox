@@ -92,8 +92,7 @@ public partial class ElectronToolbarWindow : Window
     private async void OnShowStats(object sender, RoutedEventArgs e)
     {
         await RefreshStatsAsync();
-        MessageBox.Show(this, string.IsNullOrWhiteSpace(StatsText.Text) ? "还没有统计" : StatsText.Text, "运行时统计",
-            MessageBoxButton.OK, MessageBoxImage.Information);
+        ThemedDialog.Info(this, string.IsNullOrWhiteSpace(StatsText.Text) ? "还没有统计" : StatsText.Text, "运行时统计");
     }
 
     private async void OnScreenshot(object sender, RoutedEventArgs e)
@@ -106,7 +105,7 @@ public partial class ElectronToolbarWindow : Window
             var file = Path.Combine(dir, $"{_game.Id}-electron-{DateTime.Now:yyyyMMdd-HHmmss}.png");
             await _session.ScreenshotAsync(file);
             Log("截图已保存：" + file);
-            MessageBox.Show(this, "已保存：\n" + file, "截图", MessageBoxButton.OK, MessageBoxImage.Information);
+            ThemedDialog.Info(this, "已保存：\n" + file, "截图");
         }
         catch (Exception ex) { Log("截图失败：" + ex.Message); }
     }
@@ -114,8 +113,7 @@ public partial class ElectronToolbarWindow : Window
     private async void OnStopGame(object sender, RoutedEventArgs e)
     {
         if (_session is null) return;
-        if (!MessageBox.Show(this, "结束游戏进程？", "确认", MessageBoxButton.YesNo, MessageBoxImage.Question)
-            .Equals(MessageBoxResult.Yes)) return;
+        if (!ThemedDialog.Confirm(this, "结束游戏进程？", "确认")) return;
         try { await _session.StopAsync(killGame: true); Log("已结束游戏"); }
         catch (Exception ex) { Log("结束失败：" + ex.Message); }
         _session = null;

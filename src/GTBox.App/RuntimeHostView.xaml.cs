@@ -162,7 +162,7 @@ public partial class RuntimeHostView : UserControl
             using (var fs = File.Create(file))
                 await _web.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png, fs);
             Log("截图已保存：" + file);
-            MessageBox.Show("已保存：\n" + file, "截图", MessageBoxButton.OK, MessageBoxImage.Information);
+            ThemedDialog.Info(Window.GetWindow(this), "已保存：\n" + file, "截图");
         }
         catch (Exception ex) { Log("截图失败：" + ex.Message); }
     }

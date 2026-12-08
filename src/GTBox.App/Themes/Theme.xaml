@@ -1,4 +1,5 @@
-<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:local="clr-namespace:GTBox.App">
 
@@ -564,4 +565,17 @@
         </Setter>
     </Style>
 
+
+    <!-- ================= 设计令牌（v1.79） ================= -->
+    <sys:Double x:Key="FontCaption">11</sys:Double>
+    <sys:Double x:Key="FontBody">12</sys:Double>
+    <sys:Double x:Key="FontBodyStrong">13</sys:Double>
+    <sys:Double x:Key="FontH2">16</sys:Double>
+    <sys:Double x:Key="FontH1">22</sys:Double>
+    <Thickness x:Key="Space4">0,4,0,0</Thickness>
+    <Thickness x:Key="Space8">0,8,0,0</Thickness>
+    <Thickness x:Key="Space12">0,12,0,0</Thickness>
+    <Thickness x:Key="Space16">0,16,0,0</Thickness>
+    <Thickness x:Key="Space24">0,24,0,0</Thickness>
+    <CornerRadius x:Key="RadiusCard">8</CornerRadius>
 </ResourceDictionary>
