@@ -76,7 +76,7 @@ public partial class RuntimeHostView : UserControl
         catch (Exception ex)
         {
             Log("启动失败：" + ex.Message);
-            StatsText.Text = "WebView2 不可用：" + ex.Message;
+            StatsText.Text = FallbackTextFor(ex.Message);
             try { _server?.Dispose(); } catch { }
             _server = null;
         }
@@ -167,11 +167,18 @@ public partial class RuntimeHostView : UserControl
         catch (Exception ex) { Log("截图失败：" + ex.Message); }
     }
 
+    /// <summary>折叠切换后的右栏宽度（0=收起，170=展开）；抽出来便于自测。</summary>
+    internal static double ToggleRightWidth(double current) => current > 0 ? 0 : 170;
+
+    /// <summary>WebView2 不可用时的回退文案。</summary>
+    internal static string FallbackTextFor(string message) =>
+        "WebView2 不可用：" + message + "\n（仍可用「提取 → 翻译 → 回写」）";
+
     private void OnCollapseRight(object sender, RoutedEventArgs e)
     {
-        var hide = RightColumn.Width.Value > 0;
-        RightColumn.Width = hide ? new GridLength(0) : new GridLength(170);
-        RightPanel.Visibility = hide ? Visibility.Collapsed : Visibility.Visible;
+        var width = ToggleRightWidth(RightColumn.Width.Value);
+        RightColumn.Width = new GridLength(width);
+        RightPanel.Visibility = width > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
     /// <summary>停止并释放（切走页签/关闭时调用）。</summary>
