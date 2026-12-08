@@ -4,61 +4,122 @@ namespace GTBox.Core.Engines;
 
 /// <summary>
 /// Twine 游戏的 JS 里有很多"看起来像文案、其实是控件"的字符串：
-/// CSS 选择器（<c>'button, a, select, input'</c>）、class 名（<c>'sc-tip up'</c>）、
-/// 事件名、对象键、相等比较里的枚举值。翻译它们会让按钮/样式/逻辑失效。
+/// CSS 选择器、class 名、事件名、对象键、枚举比较值、HTML 片段。
+/// 翻译它们会让按钮绑不上事件、样式失效、逻辑走错分支。
 ///
-/// 这个守卫按"字面量在源码里的位置 + 形态"判断它是不是代码，提取和写回都要过一遍。
+/// 两层守卫：
+/// ① 位置：这个字面量在源码里是不是被当成选择器/class/键/枚举用
+/// ② 值：这个字符串在**别处**是否也被当成控件用过（共享常量），是的话所有出现都别翻
 /// </summary>
 public static class TwineCodeGuard
 {
+    // ── 位置判定（看字面量前面紧挨着什么） ──
     private static readonly Regex SelectorBefore = new(
-        @"(?:querySelector(?:All)?|getElementById|closest|matches)\(\s*$", RegexOptions.Compiled);
+        @"(?:\$q|\$qa|\$qs|\$qsa|\$\$|\$|querySelector(?:All)?|getElementById|getElementsByClassName|" +
+        @"getElementsByTagName|closest|matches|find|children|parents|filter|not)\(\s*$", RegexOptions.Compiled);
 
     private static readonly Regex ClassBefore = new(
-        @"(?:classList\.(?:add|remove|toggle)|className\s*\+?=|setAttribute\(\s*['""](?:class|id|style|type|name)['""]\s*,\s*)[^;]{0,40}$",
+        @"(?:classList\.(?:add|remove|toggle)|className\s*\+?=|setAttribute\(\s*['""](?:class|id|style|type|name|role)['""]\s*,\s*)[^;]{0,40}$",
         RegexOptions.Compiled);
 
     private static readonly Regex EventBefore = new(
-        @"(?:addEventListener|removeEventListener|dispatchEvent|new CustomEvent|new Event)\(\s*$",
+        @"(?:addEventListener|removeEventListener|dispatchEvent|new CustomEvent|new Event|\.on|\.once|\.trigger)\(\s*$",
         RegexOptions.Compiled);
 
     private static readonly Regex CaseBefore = new(@"\bcase\s*$", RegexOptions.Compiled);
-    private static readonly Regex EqualityBefore = new(@"(?:===|!==|==|!=)\s*$", RegexOptions.Compiled);
+    private static readonly Regex EqualityBefore = new(@"(?:===|!==|==|!=|\.includes\(|\.startsWith\(|\.endsWith\()\s*$", RegexOptions.Compiled);
     private static readonly Regex EqualityAfter = new(@"^(?:===|!==|==|!=)", RegexOptions.Compiled);
     private static readonly Regex ObjectKeyBefore = new(@"[{,]\s*$", RegexOptions.Compiled);
+    private static readonly Regex ComputedKeyBefore = new(@"[\w)\]]\s*\[\s*$", RegexOptions.Compiled);
 
+    // ── 形态判定 ──
     private static readonly Regex SelectorStart = new(@"^[.#\[:]", RegexOptions.Compiled);
-    private static readonly Regex TagList = new(@"^[a-z][a-z0-9-]*(?:,[a-z][a-z0-9-]*)+$", RegexOptions.Compiled);
+    private static readonly Regex CommaTags = new(@"^[a-z][a-z0-9-]*(?:\s*,\s*[a-z][a-z0-9-]*)+$", RegexOptions.Compiled);
     private static readonly Regex EventName = new(
         @"^(?:on)?(?:click|dblclick|change|input|keydown|keyup|keypress|submit|focus|blur|" +
         @"mouse\w*|touch\w*|pointer\w*|drag\w*|scroll|wheel|resize|load|error)$", RegexOptions.Compiled);
 
-    /// <summary>
-    /// 判断这个字面量是不是代码/控件；是的话返回原因（中文，用于日志），否则 null。
-    /// <paramref name="source"/> 是整段 JS，<paramref name="start"/>/<paramref name="length"/> 是字面量（含引号）的位置。
-    /// </summary>
-    public static string? WhyUnsafe(string source, int start, int length, string value)
+    /// <summary>HTML 标签名/伪元素这种"选择器专用词"白名单，用来判断逗号分隔串是不是选择器。</summary>
+    private static readonly HashSet<string> HtmlTags = new(StringComparer.OrdinalIgnoreCase)
     {
-        var beforeStart = Math.Max(0, start - 120);
+        "a", "abbr", "audio", "b", "body", "br", "button", "canvas", "code", "div", "em", "fieldset", "form",
+        "h1", "h2", "h3", "h4", "h5", "h6", "hr", "i", "iframe", "img", "input", "label", "li", "link", "main",
+        "nav", "ol", "option", "p", "pre", "section", "select", "small", "source", "span", "strong", "style",
+        "svg", "table", "tbody", "td", "textarea", "tfoot", "th", "thead", "tr", "ul", "video", "script", "head",
+        "html", "template", "dialog", "details", "summary", "figure", "figcaption", "article", "aside", "header",
+        "footer", "title", "meta", "base", "noscript", "picture", "track", "progress", "meter", "output"
+    };
+
+    /// <summary>判断这个字面量在当前位置是不是代码；是的话返回原因。</summary>
+    public static string? WhyUnsafeAt(string source, int start, int length, string value)
+    {
+        var beforeStart = Math.Max(0, start - 140);
         var before = source.Substring(beforeStart, start - beforeStart);
-        var afterLen = Math.Min(30, source.Length - Math.Min(source.Length, start + length));
+        var afterLen = Math.Min(40, source.Length - Math.Min(source.Length, start + length));
         var after = afterLen > 0 ? source.Substring(start + length, afterLen) : "";
+        var afterTrim = after.TrimStart();
 
         if (SelectorBefore.IsMatch(before)) return "CSS 选择器";
         if (ClassBefore.IsMatch(before)) return "class/id";
         if (EventBefore.IsMatch(before)) return "事件名";
         if (CaseBefore.IsMatch(before)) return "case 分支";
-        if (EqualityBefore.IsMatch(before) || EqualityAfter.IsMatch(after.TrimStart())) return "相等比较";
-        if (after.TrimStart().StartsWith(':') && ObjectKeyBefore.IsMatch(before)) return "对象键";
+        if (EqualityBefore.IsMatch(before) || EqualityAfter.IsMatch(afterTrim)) return "相等比较";
+        if (ComputedKeyBefore.IsMatch(before)) return "计算键";
+        if (afterTrim.StartsWith(':') && ObjectKeyBefore.IsMatch(before)) return "对象键";
 
-        // 只看形态的兜底
+        return WhyUnsafeByShape(value);
+    }
+
+    /// <summary>只看形态：像选择器 / 标签列表 / 事件名 / IPv6 伪类 / HTML 片段。</summary>
+    public static string? WhyUnsafeByShape(string value)
+    {
+        if (string.IsNullOrEmpty(value)) return null;
         if (SelectorStart.IsMatch(value)) return "选择器形态";
-        if (TagList.IsMatch(value)) return "标签列表";
         if (EventName.IsMatch(value)) return "事件名";
         if (value.Length < 200 && value.Contains("::", StringComparison.Ordinal)) return "伪类";
-        // HTML 片段（里面带标签/属性）不是可翻文案
         if (value.Contains('<') && value.Contains('>')) return "HTML 片段";
+        if (IsTagList(value)) return "标签列表";
+        return null;
+    }
 
+    /// <summary>逗号分隔、且每一段都是 HTML 标签名/选择器片段 → 选择器。</summary>
+    private static bool IsTagList(string value)
+    {
+        if (!CommaTags.IsMatch(value)) return false;
+        foreach (var part in value.Split(','))
+        {
+            var token = part.Trim().ToLowerInvariant();
+            if (token.Length == 0) return false;
+            if (token[0] is '.' or '#' or '[' or ':') continue;
+            // 允许 "button.btn"、"input[type=text]" 之类
+            var name = new string(token.TakeWhile(c => char.IsLetterOrDigit(c) || c == '-').ToArray());
+            if (name.Length == 0 || !HtmlTags.Contains(name)) return false;
+        }
+        return true;
+    }
+
+    /// <summary>
+    /// 扫一遍 JS，收集"被当成控件用过"的字符串值（选择器/class/键/枚举/事件/HTML 片段）。
+    /// 这类值是共享常量，任何位置都不该翻译。
+    /// </summary>
+    public static HashSet<string> CollectCodeValues(string source, int baseOffset = 0)
+    {
+        var values = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var lit in JsLiterals.Scan(source, baseOffset))
+        {
+            if (lit.Value.Length == 0) continue;
+            if (WhyUnsafeAt(source, lit.Start - baseOffset, lit.Length, lit.Value) is not null)
+                values.Add(lit.Value);
+        }
+        return values;
+    }
+
+    /// <summary>提取/写回统一的判断：先看位置，再看"这个值在别处是不是控件"。</summary>
+    public static string? WhyUnsafe(string source, int start, int length, string value, HashSet<string>? codeValues = null)
+    {
+        var why = WhyUnsafeAt(source, start, length, value);
+        if (why is not null) return why;
+        if (codeValues is not null && codeValues.Contains(value)) return "同值被当作控件使用";
         return null;
     }
 }

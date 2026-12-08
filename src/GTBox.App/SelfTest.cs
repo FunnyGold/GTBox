@@ -90,6 +90,7 @@ public static partial class SelfTest
             TestOverlay();
             TestOverlayI18n();
             TestTwine();
+            TestTwineGuardV2();
             TestImportDiagnostics();
             TestHiddenUpdateAndExtractGuard();
             TestBugfix1691();
