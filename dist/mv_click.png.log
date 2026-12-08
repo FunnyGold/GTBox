@@ -1,0 +1,9 @@
+OK
+交互：场景 Scene_Title → Scene_Title（鼠标 3 轮 + 回车均未切场景；命中=CANVAS#UpperCanvas 画布=816x624 坐标=(245,555)；探针 {\"down\":3,\"up\":3,\"key\":2,\"last\":{\"x\":245,\"y\":555,\"target\":\"CANVAS\"}}）
+统计：{"hits":0,"sentenceHits":0,"subHits":0,"looked":4,"misses":4,"enabled":true,"nodes":71,"enginePatched":true}
+[23:03:26] 静态服务已启动：http://127.0.0.1:60874/
+[23:03:27] WebView2 158.0.4370.61
+[23:03:27] 加载 http://127.0.0.1:60874/
+[23:03:28] 导航完成 success=True
+[23:03:29] 注入完成："ok"
+[23:03:36] 交互回归：场景 Scene_Title → Scene_Title（鼠标 3 轮 + 回车均未切场景；命中=CANVAS#UpperCanvas 画布=816x624 坐标=(245,555)；探针 {\"down\":3,\"up\":3,\"key\":2,\"last\":{\"x\":245,\"y\":555,\"target\":\"CANVAS\"}}）
