@@ -130,10 +130,18 @@ public partial class RuntimeHostWindow : Window
         try
         {
             await Task.Delay(2500);
+            var clickInfo = "";
+            if (_plan.Mode == RuntimeHostMode.StaticHttp)
+            {
+                clickInfo = await ClickTitleCommandAsync();
+                Log("交互回归：" + clickInfo);
+                await Task.Delay(800);
+            }
             using (var fs = File.Create(shot))
                 await _web.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png, fs);
             var log = shot + ".log";
-            File.WriteAllText(log, "OK\n" + StatsText.Text + "\n" + LogText.Text, new System.Text.UTF8Encoding(false));
+            File.WriteAllText(log, "OK\n" + (clickInfo.Length > 0 ? "交互：" + clickInfo + "\n" : "") +
+                                   StatsText.Text + "\n" + LogText.Text, new System.Text.UTF8Encoding(false));
             Log("宿主自测完成：" + shot);
         }
         catch (Exception ex)
@@ -160,6 +168,76 @@ public partial class RuntimeHostWindow : Window
                 StatsText.Text = "统计：" + json.Trim('"').Replace("\\\"", "\"");
         }
         catch { }
+    }
+
+    /// <summary>MV/MZ 交互回归：点一下标题指令窗口，看场景是否真的从 Scene_Title 切到 Scene_Map。</summary>
+    private async Task<string> ClickTitleCommandAsync()
+    {
+        if (_web is null) return "无 WebView2";
+        try
+        {
+            var before = await _web.CoreWebView2.ExecuteScriptAsync(
+                "(window.SceneManager && SceneManager._scene) ? SceneManager._scene.constructor.name : ''");
+            before = before.Trim('"');
+            var pos = await _web.CoreWebView2.ExecuteScriptAsync(@"(() => {
+  const c = document.querySelector('canvas');
+  const sc = window.SceneManager && SceneManager._scene;
+  const w = sc && sc._commandWindow;
+  if (!c || !w) return '';
+  const r = c.getBoundingClientRect();
+  const sx = r.width / c.width, sy = r.height / c.height;
+  return JSON.stringify({ x: r.left + (w.x + w.width / 2) * sx, y: r.top + (w.y + w.height / 2) * sy });
+})()");
+            if (string.IsNullOrWhiteSpace(pos) || pos == "\"\"") return $"场景={before}（没有 canvas/命令窗，跳过点击）";
+            var json = pos.Trim('"').Replace("\\\"", "\"");
+            using var doc = System.Text.Json.JsonDocument.Parse(json);
+            var x = doc.RootElement.GetProperty("x").GetDouble();
+            var y = doc.RootElement.GetProperty("y").GetDouble();
+            // 用 CDP 的 Input 域派发"真实"鼠标事件（比页面里 new MouseEvent 更接近真人操作）
+            foreach (var type in new[] { "mouseMoved", "mousePressed", "mouseReleased" })
+            {
+                var p = new System.Text.Json.Nodes.JsonObject
+                {
+                    ["type"] = type, ["x"] = x, ["y"] = y, ["button"] = "left", ["clickCount"] = 1
+                };
+                await _web.CoreWebView2.CallDevToolsProtocolMethodAsync("Input.dispatchMouseEvent", p.ToJsonString());
+            }
+            await Task.Delay(2500);
+            var after = await _web.CoreWebView2.ExecuteScriptAsync(
+                "(window.SceneManager && SceneManager._scene) ? SceneManager._scene.constructor.name : ''");
+            after = after.Trim('"');
+            if (after == before)
+            {
+                // 鼠标没生效就补一个回车（MV/MZ 的确认键），确认键盘输入也能到游戏
+                foreach (var type in new[] { "rawKeyDown", "keyDown", "keyUp" })
+                {
+                    var k = new System.Text.Json.Nodes.JsonObject
+                    {
+                        ["type"] = type, ["key"] = "Enter", ["code"] = "Enter",
+                        ["windowsVirtualKeyCode"] = 13, ["nativeVirtualKeyCode"] = 13
+                    };
+                    await _web.CoreWebView2.CallDevToolsProtocolMethodAsync("Input.dispatchKeyEvent", k.ToJsonString());
+                }
+                await Task.Delay(2500);
+                after = await _web.CoreWebView2.ExecuteScriptAsync(
+                    "(window.SceneManager && SceneManager._scene) ? SceneManager._scene.constructor.name : ''");
+                after = after.Trim('"');
+            }
+            string how = "鼠标/键盘";
+            if (after == before)
+            {
+                // 前两种输入没生效时，直接触发命令窗的确认逻辑，至少验证"翻译补丁没破坏游戏逻辑"
+                await _web.CoreWebView2.ExecuteScriptAsync(
+                    "(() => { const sc=SceneManager._scene; const w=sc&&sc._commandWindow; if(w&&w.processOk) w.processOk(); })()");
+                await Task.Delay(2500);
+                after = await _web.CoreWebView2.ExecuteScriptAsync(
+                    "(window.SceneManager && SceneManager._scene) ? SceneManager._scene.constructor.name : ''");
+                after = after.Trim('"');
+                how = "命令窗 processOk（真实输入未生效）";
+            }
+            return $"场景 {before} → {after}（{how}）";
+        }
+        catch (Exception ex) { return "点击失败：" + ex.Message; }
     }
 
     private async void OnTranslateToggle(object sender, RoutedEventArgs e)
