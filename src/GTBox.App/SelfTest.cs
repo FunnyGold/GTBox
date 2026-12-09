@@ -94,6 +94,7 @@ public static partial class SelfTest
             TestTwineMarkupGuard();
             TestBackupDedupe();
             TestBackupSafety();
+            TestMzSpeakerAndScroll();
             TestRuntimeHost();
             TestImportDiagnostics();
             TestHiddenUpdateAndExtractGuard();

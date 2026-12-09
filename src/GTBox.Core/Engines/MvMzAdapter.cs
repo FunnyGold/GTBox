@@ -209,9 +209,17 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
             var path = $"{basePath}[{i}].parameters";
             switch (code)
             {
+                case 101: // 显示文字：MZ 的 parameters[4] 是说话人名（MV 只有 4 个参数，不会命中）
+                    if (p.Count > 4 && p[4]?.GetValueKind() == JsonValueKind.String)
+                        add($"{path}[4]", "name", JsonPath.AsString(p[4]));
+                    break;
                 case 401: // 显示文字
-                case 405: // 滚动文字
                     if (p.Count > 0) add($"{path}[0]", "message", JsonPath.AsString(p[0]));
+                    break;
+                case 405: // 滚动文字头指令：parameters[0] 是速度（数字），不是文案
+                case 406: // 滚动文字行
+                    if (p.Count > 0 && p[0]?.GetValueKind() == JsonValueKind.String)
+                        add($"{path}[0]", "message", JsonPath.AsString(p[0]));
                     break;
                 case 102: // 显示选项
                     if (p.Count > 0 && p[0] is JsonArray choices)
