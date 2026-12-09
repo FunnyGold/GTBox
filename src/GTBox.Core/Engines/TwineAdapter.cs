@@ -362,7 +362,12 @@ public sealed class TwineAdapter : IEngineAdapter
                 var rel = Path.GetRelativePath(game.RootDir, html).Replace('\\', '/');
                 backupId = new BackupService().Create(game, new[] { rel }, "patch", "写回 Twine HTML 前备份").Id;
             }
-            catch (Exception ex) { result.Warnings.Add("备份失败：" + ex.Message); }
+            catch (Exception ex)
+            {
+                // 备份失败就绝不能覆盖游戏文件：写下去就没有可还原的原版了
+                result.Warnings.Add("备份失败，已中止写回（游戏文件未被修改）：" + ex.Message);
+                return result;
+            }
         }
 
         // 写回 + 自校验
@@ -372,7 +377,7 @@ public sealed class TwineAdapter : IEngineAdapter
         var check = TwineDocument.Parse(File.ReadAllText(html, System.Text.Encoding.UTF8));
         if (check is null || check.Passages.Count != doc.Passages.Count)
         {
-            // 校验不过就用备份还原（备份一定在，前面 CreateBackup 失败会直接中止）
+            // 校验不过就用备份还原（备份失败时上面已经中止写回，走不到这里）
             var msg = check is null
                 ? "写回后无法解析 <tw-storydata>"
                 : $"passage 数变化（{doc.Passages.Count} → {check.Passages.Count}）";

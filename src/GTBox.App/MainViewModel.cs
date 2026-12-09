@@ -1622,7 +1622,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     /// <summary>删除一份回写备份（blob 按引用计数回收）。</summary>
     public void DeleteBackup(BackupManifest manifest)
     {
-        if (SelectedGame is null) return;
+        if (SelectedGame is null || Busy) return;
         if (!Ui.Confirm("删除 " + manifest.CreatedText + " 的备份？（" + manifest.Files.Count + " 个文件）\n\n删了就不能用它还原了。")) return;
         var ok = Backup.DeleteBackup(SelectedGame.Id, manifest.Id);
         RefreshBackupList();
@@ -1633,7 +1633,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     /// <summary>清空当前游戏的全部回写备份。</summary>
     public void ClearBackups()
     {
-        if (SelectedGame is null) return;
+        if (SelectedGame is null || Busy) return;
         if (Backups.Count == 0) { Ui.Info("当前游戏没有回写备份。"); return; }
         if (!Ui.Confirm("清空「" + SelectedGame.DisplayTitle + "」的全部 " + Backups.Count + " 份回写备份？\n\n清空后无法再用这些备份还原游戏文件。")) return;
         var ok = Backup.DeleteAll(SelectedGame.Id);
@@ -1645,7 +1645,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     /// <summary>手动清理旧备份（保留设置里的份数）。</summary>
     public void PruneBackups()
     {
-        if (SelectedGame is null) return;
+        if (SelectedGame is null || Busy) return;
         var keep = Math.Max(1, Settings.BackupKeepCount);
         if (Backups.Count <= keep) { Ui.Info("当前只有 " + Backups.Count + " 份，不用清理（保留 " + keep + " 份）。"); return; }
         if (!Ui.Confirm("保留最近 " + keep + " 份，删除其余 " + (Backups.Count - keep) + " 份旧备份？")) return;
@@ -1656,7 +1656,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
     public async Task RestoreBackupAsync(BackupManifest manifest)
     {
-        if (SelectedGame is null) return;
+        if (SelectedGame is null || Busy) return;
         if (!Ui.Confirm($"还原到 {manifest.CreatedText} 的备份？\n将覆盖 {manifest.Files.Count} 个游戏文件。")) return;
         Busy = true; BusyText = "正在还原…";
         try

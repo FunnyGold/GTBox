@@ -348,10 +348,10 @@
                                             FontSize="11" Margin="6,0,0,0"
                                             ToolTip="用还原包里的原始文件覆盖回游戏目录（会把译文还原成原文）"/>
                                     <Button Content="清理旧备份" Click="OnPruneBackupsClick" Style="{StaticResource SubtleButton}"
-                                            FontSize="11" Margin="6,0,0,0"
+                                            FontSize="11" Margin="6,0,0,0" IsEnabled="{Binding NotBusy}"
                                             ToolTip="按设置里的「备份保留份数」删掉最旧的备份"/>
                                     <Button Content="清空备份" Click="OnClearBackupsClick" Style="{StaticResource DangerButton}"
-                                            FontSize="11" Margin="6,0,0,0" Padding="8,4"
+                                            FontSize="11" Margin="6,0,0,0" Padding="8,4" IsEnabled="{Binding NotBusy}"
                                             ToolTip="删除当前游戏的全部回写备份（不可恢复）"/>
                                 </StackPanel>
                                         <ItemsControl ItemsSource="{Binding Backups}">
@@ -366,9 +366,11 @@
                                                         <TextBlock Text="{Binding Display}" Style="{StaticResource MutedText}" FontSize="11"
                                                                    VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                                                         <Button Grid.Column="1" Content="还原" Tag="{Binding}" Click="OnRestoreBackupClick"
-                                                                Style="{StaticResource SubtleButton}" FontSize="10.5"/>
+                                                                Style="{StaticResource SubtleButton}" FontSize="10.5"
+                                                                IsEnabled="{Binding DataContext.NotBusy, RelativeSource={RelativeSource AncestorType=Window}}"/>
                                                         <Button Grid.Column="2" Content="删除" Tag="{Binding}" Click="OnDeleteBackupClick"
                                                                 Style="{StaticResource SubtleButton}" FontSize="10.5" Margin="6,0,0,0"
+                                                                IsEnabled="{Binding DataContext.NotBusy, RelativeSource={RelativeSource AncestorType=Window}}"
                                                                 ToolTip="只删这份备份，不影响游戏文件"/>
                                                     </Grid>
                                                 </DataTemplate>

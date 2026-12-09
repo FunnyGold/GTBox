@@ -81,13 +81,18 @@ public sealed class BackupService
         {
             if (existing.Entries.Count > 0 && Signature(existing) == signature)
             {
-                existing.Deduplicated = true;
-                Log.Info($"备份内容未变化，复用已有备份 {existing.Id}（{existing.Entries.Count} 个文件）");
-                return existing;
+                // 复用前必须确认 blob 还在且长度对得上，否则等于"备份成功但还原不了"
+                if (BlobsIntact(game.Id, existing))
+                {
+                    existing.Deduplicated = true;
+                    Log.Info($"备份内容未变化，复用已有备份 {existing.Id}（{existing.Entries.Count} 个文件）");
+                    return existing;
+                }
+                Log.Warn($"备份 {existing.Id} 清单与本次相同，但 blob 缺失或长度不符，重新写入");
             }
         }
 
-        // 3) 写 blob（已存在就不复制）+ 清单
+        // 3) 写 blob（已存在且长度正确就不复制）+ 清单
         var dir = Path.Combine(GameDir(game.Id), manifest.Id);
         Directory.CreateDirectory(dir);
         var blobs = BlobsDir(game.Id);
@@ -95,25 +100,57 @@ public sealed class BackupService
         foreach (var e in manifest.Entries)
         {
             var dst = BlobPath(game.Id, e.Sha256);
-            if (File.Exists(dst)) continue;
             var src = SafeCombine(game.RootDir, e.Path);
             if (src is null || !File.Exists(src))
                 throw new InvalidOperationException($"备份失败：{e.Path}（文件已消失）");
+
+            if (File.Exists(dst))
+            {
+                try
+                {
+                    if (new FileInfo(dst).Length == e.Size) continue;
+                    Log.Warn($"备份 blob 长度与清单不符，重新写入：{e.Sha256}");
+                }
+                catch { }
+            }
+
+            // 先写临时文件再原子替换：中途被杀不会留下半截 blob
+            var tmp = dst + ".tmp";
             try
             {
-                File.Copy(src, dst, false);
+                File.Copy(src, tmp, true);
+                File.Move(tmp, dst, true);
             }
             catch (Exception ex)
             {
+                try { if (File.Exists(tmp)) File.Delete(tmp); } catch { }
                 throw new InvalidOperationException($"备份失败：{e.Path}（{ex.Message}）", ex);
             }
         }
 
-        File.WriteAllText(Path.Combine(dir, "manifest.json"), JsonSerializer.Serialize(manifest, Options), new UTF8Encoding(false));
+        var manifestPath = Path.Combine(dir, "manifest.json");
+        var manifestTmp = manifestPath + ".tmp";
+        File.WriteAllText(manifestTmp, JsonSerializer.Serialize(manifest, Options), new UTF8Encoding(false));
+        File.Move(manifestTmp, manifestPath, true);
         Log.Info($"已备份 {manifest.Entries.Count} 个文件 → {dir}（去重后 {new BackupUsage(1, manifest.UniqueBytes, manifest.UniqueBytes).SizeText}）");
 
         if (KeepCount > 0) Prune(game.Id, KeepCount);
         return manifest;
+    }
+
+    /// <summary>清单引用的 blob 是否都还在、长度是否与清单一致。</summary>
+    private static bool BlobsIntact(string gameId, BackupManifest m)
+    {
+        foreach (var e in m.Entries)
+        {
+            try
+            {
+                var fi = new FileInfo(BlobPath(gameId, e.Sha256));
+                if (!fi.Exists || fi.Length != e.Size) return false;
+            }
+            catch { return false; }
+        }
+        return true;
     }
 
     /// <summary>备份内容指纹：路径 + SHA-256 排序后拼接。</summary>
@@ -125,8 +162,12 @@ public sealed class BackupService
         return string.Join("\n", parts);
     }
 
-    public List<BackupManifest> List(string gameId)
+    public List<BackupManifest> List(string gameId) => ListCore(gameId, out _);
+
+    /// <summary>列清单；<paramref name="parseFailed"/> 为 true 表示有清单损坏（调用方据此避免误删 blob）。</summary>
+    private static List<BackupManifest> ListCore(string gameId, out bool parseFailed)
     {
+        parseFailed = false;
         var result = new List<BackupManifest>();
         var dir = GameDir(gameId);
         if (!Directory.Exists(dir)) return result;
@@ -140,7 +181,11 @@ public sealed class BackupService
                 var m = JsonSerializer.Deserialize<BackupManifest>(File.ReadAllText(mf), Options);
                 if (m != null) result.Add(m);
             }
-            catch { }
+            catch
+            {
+                parseFailed = true;
+                Log.Warn("备份清单解析失败：" + mf);
+            }
         }
         return result.OrderByDescending(m => m.CreatedAt).ToList();
     }
@@ -155,7 +200,7 @@ public sealed class BackupService
         catch (Exception ex) { return (false, "备份清单损坏：" + ex.Message); }
         if (m is null) return (false, "备份清单为空");
 
-        int restored = 0, missing = 0, failed = 0;
+        int restored = 0, missing = 0, failed = 0, total = 0;
         var errors = new List<string>();
         var legacyFiles = Path.Combine(dir, "files");
 
@@ -163,6 +208,7 @@ public sealed class BackupService
         {
             foreach (var e in m.Entries)
             {
+                total++;
                 try
                 {
                     var src = BlobPath(game.Id, e.Sha256);
@@ -171,7 +217,7 @@ public sealed class BackupService
                     if (src.Length == 0 || !File.Exists(src) || dst is null) { missing++; continue; }
                     Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
                     if (File.Exists(dst)) File.SetAttributes(dst, FileAttributes.Normal);
-                    File.Copy(src, dst, true);
+                    CopyAtomically(src, dst);
                     restored++;
                 }
                 catch (Exception ex)
@@ -186,6 +232,7 @@ public sealed class BackupService
         {
             foreach (var rel in m.Files)
             {
+                total++;
                 try
                 {
                     var src = SafeCombine(legacyFiles, rel);
@@ -193,7 +240,7 @@ public sealed class BackupService
                     if (src is null || dst is null || !File.Exists(src)) { missing++; continue; }
                     Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
                     if (File.Exists(dst)) File.SetAttributes(dst, FileAttributes.Normal);
-                    File.Copy(src, dst, true);
+                    CopyAtomically(src, dst);
                     restored++;
                 }
                 catch (Exception ex)
@@ -209,7 +256,23 @@ public sealed class BackupService
                   + (missing > 0 ? $"，{missing} 个备份文件缺失" : "")
                   + (failed > 0 ? $"，{failed} 个还原失败（{string.Join("；", errors)}）" : "");
         Log.Info(msg);
-        return (restored > 0 || failed == 0, msg);
+        // 只有"一个不漏、全部成功"才算还原成功；部分还原/零还原都按失败处理
+        return (total > 0 && failed == 0 && missing == 0, msg);
+    }
+
+    /// <summary>先写临时文件再原子替换，避免中途失败把目标文件截断。</summary>
+    private static void CopyAtomically(string src, string dst)
+    {
+        var tmp = dst + ".gtbox-restore";
+        try
+        {
+            File.Copy(src, tmp, true);
+            File.Move(tmp, dst, true);
+        }
+        finally
+        {
+            try { if (File.Exists(tmp)) File.Delete(tmp); } catch { }
+        }
     }
 
     /// <summary>某游戏备份占用：份数、去重后字节、含清单总字节。</summary>
@@ -287,8 +350,15 @@ public sealed class BackupService
     {
         var bd = BlobsDir(gameId);
         if (!Directory.Exists(bd)) return;
+        var list = ListCore(gameId, out var parseFailed);
+        if (parseFailed)
+        {
+            // 清单读不出来就不知道哪些 blob 还有用，宁可不删
+            Log.Warn("有备份清单解析失败，跳过本次 blob 回收（避免误删仍被引用的文件）");
+            return;
+        }
         var referenced = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var m in List(gameId))
+        foreach (var m in list)
             foreach (var e in m.Entries)
                 referenced.Add(e.Sha256);
         foreach (var f in Directory.EnumerateFiles(bd))
@@ -306,7 +376,12 @@ public sealed class BackupService
     public void Prune(string gameId, int keep)
     {
         if (keep <= 0) return;
-        var list = List(gameId);
+        var list = ListCore(gameId, out var parseFailed);
+        if (parseFailed)
+        {
+            Log.Warn("有备份清单解析失败，跳过本次备份裁剪");
+            return;
+        }
         foreach (var m in list.Skip(keep))
         {
             try { Directory.Delete(Path.Combine(GameDir(gameId), m.Id), true); }
