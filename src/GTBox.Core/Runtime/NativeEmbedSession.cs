@@ -47,7 +47,20 @@ public sealed class NativeEmbedSession : IDisposable
         var startTask = Task.Run(() => Process.Start(psi));
         var started = await Task.WhenAny(startTask, Task.Delay(TimeSpan.FromSeconds(25), ct));
         if (started != startTask || startTask.Result is null)
+        {
+            // 超时/取消只是不等了，启动任务可能稍后成功：那时候游戏进程已经没人管，
+            // 会一直留在后台变成孤儿，这里补一个清理
+            _ = startTask.ContinueWith(t =>
+            {
+                try
+                {
+                    if (t.Status == TaskStatus.RanToCompletion && t.Result is { } late && !late.HasExited)
+                        late.Kill(true);
+                }
+                catch { }
+            }, TaskScheduler.Default);
             throw new TimeoutException("启动游戏进程超时（可能被安全软件扫描），请稍后重试");
+        }
         var proc = startTask.Result;
         var deadline = DateTime.UtcNow + (timeout ?? TimeSpan.FromSeconds(90));
         var gameHwnd = IntPtr.Zero;

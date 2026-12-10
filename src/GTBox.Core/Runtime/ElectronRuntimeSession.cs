@@ -85,9 +85,19 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
             throw new TimeoutException("等不到游戏的调试端口（可能游戏不支持 --remote-debugging-port，或被安全软件拦截）");
         }
 
-        var cdp = await CdpClient.ConnectAsync(new Uri(wsUrl), ct);
-        await cdp.SendAsync("Runtime.enable");
-        try { await cdp.SendAsync("Page.enable"); } catch { }
+        // 连不上或握手失败时游戏进程已经起来了，不杀掉就会变成没人管的孤儿
+        CdpClient cdp;
+        try
+        {
+            cdp = await CdpClient.ConnectAsync(new Uri(wsUrl), ct);
+            await cdp.SendAsync("Runtime.enable");
+            try { await cdp.SendAsync("Page.enable"); } catch { }
+        }
+        catch
+        {
+            try { proc.Kill(true); } catch { }
+            throw;
+        }
         return new ElectronRuntimeSession(game, proc, port, cdp, pageUrl ?? "");
     }
 
