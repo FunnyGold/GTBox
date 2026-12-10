@@ -139,6 +139,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         InitOverlay();
         InitUpdateCommands();
         InitWholePackCommand();
+        BuildPipeline();
         RestoreLegacyPerfCommand = new RelayCommand(RestoreLegacyPerf);
         CloudPerfPresetCommand = new RelayCommand(ApplyCloudPreset);
         LocalGpuPresetCommand = new RelayCommand(ApplyLocalGpuPreset);
@@ -548,6 +549,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     private void LoadProjectForSelected()
     {
         _project = null;
+        _justApplied = false;
         Segments.Clear();
         Backups.Clear();
         SaveBackups.Clear();
@@ -590,7 +592,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         {
             _project = value;
             _justApplied = false;
-            RefreshNextStep();
+            RefreshPipeline();
             OnPropertyChanged();
             ApplyFilter();
             RefreshLanguageHistogram();
@@ -1574,7 +1576,10 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         };
 
         var sw = System.Diagnostics.Stopwatch.StartNew();
-        if (askConfirm) { Busy = true; BusyText = "正在写回…"; }
+        // 自动回写（整包翻译）也要置 Busy：否则回写期间备份页的还原/删除/清空备份仍然可点，
+        // 会把这次回写刚建的备份删掉
+        var wasBusy = Busy;
+        Busy = true; BusyText = "正在写回…";
         try
         {
             var progress = new Progress<string>(m => BusyText = m);
@@ -1589,7 +1594,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             RefreshStats();
             StatusText = result.Summary;
             _justApplied = true;
-            RefreshNextStep();
+            RefreshPipeline();
             if (result.Warnings.Count > 0)
             {
                 if (askConfirm) Ui.Info(result.Summary + "\n\n" + string.Join("\n", result.Warnings.Take(10)));
@@ -1603,7 +1608,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             Log.Error(ex.ToString());
             if (askConfirm) Ui.Error("回写失败：" + ex.Message);
         }
-        finally { if (askConfirm) { Busy = false; BusyText = ""; } }
+        finally { if (!wasBusy) { Busy = false; BusyText = ""; } }
     }
 
     /// <summary>刷新回写备份列表 + 占用文案。</summary>
@@ -2835,6 +2840,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         OnPropertyChanged(nameof(StatsText));
         OnPropertyChanged(nameof(CacheStats));
+        RefreshPipeline();
     }
 
     private void StatsTextRefresh() => OnPropertyChanged(nameof(StatsText));

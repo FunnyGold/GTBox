@@ -136,7 +136,7 @@
 
                 <StackPanel Grid.Row="2" Margin="20,10,20,18">
                     <TextBlock Text="本地翻译 · 不注入进程" Style="{StaticResource MutedText}" FontSize="11"/>
-                    <TextBlock Text="v1.80.0" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
+                    <TextBlock Text="v1.81.0" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
                 </StackPanel>
             </Grid>
         </Border>
@@ -154,6 +154,7 @@
                 <Grid Visibility="{Binding PageIndex, Converter={StaticResource PageVis}, ConverterParameter=0}">
                     <Grid Margin="26,20,26,12">
                         <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
@@ -177,7 +178,43 @@
                             </StackPanel>
                         </Grid>
 
-                        <Grid Grid.Row="1" Margin="0,18,0,0">
+                        <ctl:PipelineBar Grid.Row="1" Margin="0,14,0,0" Steps="{Binding PipelineSteps}">
+                            <ctl:PipelineBar.Primary>
+                                <ctl:SplitButton Label="▶ 运行游戏" Command="{Binding LaunchCommand}" MenuWidth="250">
+                                    <ctl:SplitButton.Menu>
+                                        <StackPanel>
+                                            <TextBlock Text="运行方式" Style="{StaticResource MenuGroupLabel}"/>
+                                            <Button Style="{StaticResource MenuItemButton}" Command="{Binding LaunchCommand}">
+                                                <Grid>
+                                                    <TextBlock Text="直接启动游戏"/>
+                                                    <TextBlock Text="最快" Style="{StaticResource MenuHintText}"/>
+                                                </Grid>
+                                            </Button>
+                                            <Button Style="{StaticResource MenuItemButton}" Command="{Binding LaunchOverlayCommand}"
+                                                    ToolTip="只对 Electron 游戏有效：用调试端口启动并注入字幕脚本，游戏文件一个字节都不改；关掉游戏即恢复原文">
+                                                <Grid>
+                                                    <TextBlock Text="字幕外挂"/>
+                                                    <TextBlock Text="不改游戏文件" Style="{StaticResource MenuHintText}"/>
+                                                </Grid>
+                                            </Button>
+                                            <Button Style="{StaticResource MenuItemButton}" Command="{Binding RunInHostCommand}">
+                                                <Grid>
+                                                    <TextBlock Text="在 GTBox 里运行"/>
+                                                    <TextBlock Text="内置宿主" Style="{StaticResource MenuHintText}"/>
+                                                </Grid>
+                                            </Button>
+                                        </StackPanel>
+                                    </ctl:SplitButton.Menu>
+                                </ctl:SplitButton>
+                            </ctl:PipelineBar.Primary>
+                            <ctl:PipelineBar.Secondary>
+                                <Button Content="还原最近备份" Command="{Binding RestoreLatestCommand}" Style="{StaticResource GhostButton}"
+                                        Visibility="{Binding JustApplied, Converter={StaticResource BoolToVis}}"
+                                        ToolTip="把最近一次回写前的原始文件还原回去"/>
+                            </ctl:PipelineBar.Secondary>
+                        </ctl:PipelineBar>
+
+                        <Grid Grid.Row="2" Margin="0,18,0,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
@@ -304,23 +341,12 @@
                                                 <TextBlock Text="{Binding StatsText}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,6,0,0"/>
                                                 <TextBlock Text="{Binding BackupUsageText}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,2,0,0"/>
                                                 <WrapPanel Margin="0,8,0,0">
-                                                    <Button Content="① 提取" Command="{Binding ExtractCommand}" Style="{StaticResource GhostButton}" FontSize="11" Padding="8,4" Margin="0,0,6,6"/>
-                                                    <Button Content="② 翻译" Command="{Binding TranslateCommand}" Style="{StaticResource GhostButton}" FontSize="11" Padding="8,4" Margin="0,0,6,6"/>
-                                                    <Button Content="③ 回写" Command="{Binding ApplyCommand}" Style="{StaticResource GhostButton}" FontSize="11" Padding="8,4" Margin="0,0,6,6"/>
-                                                    <Button Content="④ 运行" Command="{Binding RunInHostCommand}" Style="{StaticResource SubtleButton}" FontSize="11" Padding="8,4" Margin="0,0,6,6"/>
-                                                    <Button Content="还原最近备份" Command="{Binding RestoreLatestCommand}" Style="{StaticResource SubtleButton}" FontSize="11" Padding="8,4" Margin="0,0,6,6"/>
                                                     <Button Content="残翻扫描" Command="{Binding AuditResidueCommand}" Style="{StaticResource SubtleButton}" FontSize="11" Padding="8,4"/>
                                                 </WrapPanel>
                                             </StackPanel>
                                         </Border>
 
                                         <UniformGrid Columns="2" Margin="0,14,0,0">
-                                            <Button Content="启动游戏" Command="{Binding LaunchCommand}" Style="{StaticResource PrimaryButton}"
-                                                    Margin="0,0,4,6"/>
-                                            <Button Content="汉化翻译" Command="{Binding ExtractCommand}" Style="{StaticResource GhostButton}"
-                                                    Margin="4,0,0,6"/>
-                                            <Button Content="字幕启动（不改文件）" Command="{Binding LaunchOverlayCommand}" Style="{StaticResource SubtleButton}"
-                                                    Margin="0,0,4,0" ToolTip="只对 Electron 游戏有效：用调试端口启动并注入字幕脚本，游戏文件一个字节都不改；关掉游戏即恢复原文"/>
                                             <Button Content="备份存档" Command="{Binding BackupSaveCommand}" Style="{StaticResource GhostButton}"
                                                     Margin="0,0,4,0"/>
                                             <Button Content="打开目录" Command="{Binding OpenGameFolderCommand}" Style="{StaticResource GhostButton}"
@@ -424,18 +450,67 @@
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
 
+            <StackPanel>
             <ctl:PageHeader Title="翻译中心" Subtitle="{Binding GameTitle}">
                 <ctl:PageHeader.Actions>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock Text="{Binding GameEngineText}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,14,0"/>
-                        <Button Content="▶ 运行" Command="{Binding RunInHostCommand}" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"
-                                ToolTip="在 GTBox 里直接运行（Twine / MV / MZ）：边玩边翻译，不改游戏文件"/>
-                        <Button Content="提取文本" Command="{Binding ExtractCommand}" Style="{StaticResource GhostButton}"/>
-                        <Button Content="残翻扫描" Command="{Binding AuditResidueCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                        <Button Content="残翻扫描" Command="{Binding AuditResidueCommand}" Style="{StaticResource GhostButton}"/>
                         <Button Content="术语表" Click="OnGoGlossaryClick" Style="{StaticResource SubtleButton}" Margin="8,0,0,0"/>
                     </StackPanel>
                 </ctl:PageHeader.Actions>
             </ctl:PageHeader>
+
+            <ctl:PipelineBar Margin="0,10,0,0" Steps="{Binding PipelineSteps}">
+                <ctl:PipelineBar.Primary>
+                    <StackPanel Orientation="Horizontal">
+                        <ctl:SplitButton Label="{Binding TranslateButtonText}" Command="{Binding TranslateCommand}" MenuWidth="250">
+                            <ctl:SplitButton.Menu>
+                                <StackPanel>
+                                    <TextBlock Text="翻译范围" Style="{StaticResource MenuGroupLabel}"/>
+                                    <Button Style="{StaticResource MenuItemButton}" Command="{Binding TranslateCommand}"
+                                            ToolTip="按你选的上下文范围分批翻（和以前的行为一样）">
+                                        <Grid>
+                                            <TextBlock Text="全部未翻译"/>
+                                            <TextBlock Text="{Binding PendingCountText}" Style="{StaticResource MenuHintText}"/>
+                                        </Grid>
+                                    </Button>
+                                    <Button Style="{StaticResource MenuItemButton}" Command="{Binding TranslateMapCommand}"
+                                            ToolTip="只翻下面工具条里选中的那张地图">
+                                        <Grid>
+                                            <TextBlock Text="只翻当前地图"/>
+                                            <TextBlock Text="{Binding SelectedMapText}" Style="{StaticResource MenuHintText}"/>
+                                        </Grid>
+                                    </Button>
+                                    <Button Style="{StaticResource MenuItemButton}" Command="{Binding TranslateMapRangeCommand}"
+                                            ToolTip="从当前地图起，按工具条里选的「连翻几张」继续翻">
+                                        <Grid>
+                                            <TextBlock Text="连翻后续地图…"/>
+                                            <TextBlock Text="{Binding MapBatchCountText}" Style="{StaticResource MenuHintText}"/>
+                                        </Grid>
+                                    </Button>
+                                    <Button Style="{StaticResource MenuItemButton}" Command="{Binding TranslateToEndCommand}"
+                                            ToolTip="从当前地图一直翻到最后一张">
+                                        <TextBlock Text="翻到地图尾"/>
+                                    </Button>
+                                    <Border Style="{StaticResource MenuSeparator}"/>
+                                    <TextBlock Text="方式" Style="{StaticResource MenuGroupLabel}"/>
+                                    <Button Style="{StaticResource MenuItemButton}" Command="{Binding WholePackTranslateCommand}"
+                                            ToolTip="提取 + 按「每份数据文件一次请求」整段发给引擎，再收回来落库">
+                                        <Grid>
+                                            <TextBlock Text="整包翻译"/>
+                                            <TextBlock Text="整份文件一次请求" Style="{StaticResource MenuHintText}"/>
+                                        </Grid>
+                                    </Button>
+                                </StackPanel>
+                            </ctl:SplitButton.Menu>
+                        </ctl:SplitButton>
+                        <Button Content="停止" Command="{Binding StopCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
+                                Visibility="{Binding Busy, Converter={StaticResource BoolToVis}}"/>
+                    </StackPanel>
+                </ctl:PipelineBar.Primary>
+            </ctl:PipelineBar>
+            </StackPanel>
 
                         <!-- 工具条 -->
                         <Border Grid.Row="1" Style="{StaticResource CardBorder}" Padding="14" Margin="0,14,0,0">
@@ -460,19 +535,11 @@
                                         <TextBlock Text="并发" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
                                         <TextBox Width="64" Style="{StaticResource InputBox}" Text="{Binding Concurrency, Mode=TwoWay}"/>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="0,0,0,8">
-                                        <Button Content="逐条翻译" Command="{Binding TranslateCommand}" Style="{StaticResource PrimaryButton}"
-                                                ToolTip="按你选的上下文范围分批翻（和以前的行为一样）"/>
-                                        <Button Content="整包翻译" Command="{Binding WholePackTranslateCommand}" Style="{StaticResource GhostButton}"
-                                                Margin="8,0,0,0" ToolTip="提取 + 按「每份数据文件一次请求」整段发给引擎，再收回来落库"/>
-                                        <Button Content="停止" Command="{Binding StopCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
-                                    </StackPanel>
                                 </WrapPanel>
 
                                 <Border Height="1" Background="{StaticResource Border}" Margin="0,6,0,10"/>
 
                                 <WrapPanel>
-                                    <Button Content="回写游戏文件" Command="{Binding ApplyCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
                                     <Button Content="只回写这张地图" Command="{Binding ApplyMapCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
                                     <Button Content="运行时覆盖" Command="{Binding InstallOverlayCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"
                                             ToolTip="MV/MZ 专用：不改 data，只放一个只读插件"/>
@@ -489,13 +556,16 @@
                                     <Border Width="1" Background="{StaticResource Border}" Margin="2,2,10,8"/>
                                     <ComboBox Width="210" Style="{StaticResource DarkCombo}" Margin="0,0,8,6"
                                               ItemsSource="{Binding Maps}" SelectedItem="{Binding SelectedMap, Mode=TwoWay}"
-                                              DisplayMemberPath="Display" ToolTip="默认是最近存档里的当前地图"/>
-                                    <Button Content="只翻这张地图" Command="{Binding TranslateMapCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
+                                              ToolTip="默认是最近存档里的当前地图；「翻译 N 条 ▾」里的地图范围以它为准">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Display}"/>
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
                                     <ComboBox Width="76" Style="{StaticResource DarkCombo}" Margin="0,0,6,6"
                                               ItemsSource="{Binding MapBatchOptions}" SelectedIndex="{Binding MapBatchCountIndex, Mode=TwoWay}"
                                               ToolTip="连翻几张"/>
-                                    <Button Content="连翻后续地图" Command="{Binding TranslateMapRangeCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
-                                    <Button Content="翻到地图尾" Command="{Binding TranslateToEndCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
                                     <Border Width="1" Background="{StaticResource Border}" Margin="2,2,10,8"/>
                                     <ComboBox Width="110" Style="{StaticResource DarkCombo}" ItemsSource="{Binding FilterOptions}"
                                               SelectedIndex="{Binding FilterIndex, Mode=TwoWay}" Margin="0,0,8,6"/>
@@ -1608,9 +1678,6 @@
                     <TextBlock Text="{Binding StatusText}" Style="{StaticResource MutedText}" FontSize="11"
                                VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Button Content="{Binding NextStepText}" Command="{Binding NextStepCommand}"
-                        Style="{StaticResource SubtleButton}" FontSize="11" Margin="0,0,12,0"
-                        Visibility="{Binding HasNextStep, Converter={StaticResource BoolToVis}}"/>
 <TextBlock Text="{Binding BusyText}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,0,10,0"/>
                         <ProgressBar Width="120" Height="5" Style="{StaticResource FlatProgress}" Value="{Binding ProgressPercent}" Maximum="100"
                                      Visibility="{Binding Busy, Converter={StaticResource BoolToVis}}"/>

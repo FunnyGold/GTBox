@@ -5,9 +5,9 @@ $ErrorActionPreference = 'Stop'
 $here  = Split-Path -Parent $MyInvocation.MyCommand.Path
 $dist  = Split-Path -Parent $here
 $root  = Split-Path -Parent $dist
-$version = '1.80.0'
+$version = '1.81.0'
 $appDir = Join-Path $dist "GTBox-$version-win-x64"
-$iscc   = 'E:\LinShi\DSH\软件\DMaster\.tools\toolsinno\tools\ISCC.exe'
+$iscc   = 'E:\LinShi\AI\DSH\软件\DMaster\.tools\toolsinno\tools\ISCC.exe'
 $payload = Join-Path $here 'payload'
 
 if (-not (Test-Path $appDir)) { throw "找不到发布目录：$appDir（先跑 publish.ps1）" }

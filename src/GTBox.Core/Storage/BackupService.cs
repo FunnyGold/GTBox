@@ -31,7 +31,29 @@ public sealed class BackupService
     };
 
     /// <summary>每个游戏最多保留几份（0 = 不自动清理）。回写时自动裁剪最旧的。</summary>
-    public int KeepCount { get; set; } = 5;
+    public int KeepCount { get; set; } = DefaultKeepCount;
+
+    private static int? _defaultKeepCount;
+
+    /// <summary>
+    /// 新建实例时的默认保留份数。适配器回写时直接 new BackupService()，不跟界面那个实例共享设置，
+    /// 所以默认值必须自己去读设置，否则「备份保留份数」只对界面手动备份生效、回写备份仍按 5 份裁剪。
+    /// </summary>
+    public static int DefaultKeepCount
+    {
+        get => _defaultKeepCount ??= ReadSettingsKeepCount();
+        set => _defaultKeepCount = value;
+    }
+
+    private static int ReadSettingsKeepCount()
+    {
+        try { return Math.Max(0, SettingsStore.Load().BackupKeepCount); }
+        catch (Exception ex)
+        {
+            Log.Warn("读取备份保留份数失败，改用 5：" + ex.Message);
+            return 5;
+        }
+    }
 
     private static string GameDir(string gameId) => Path.Combine(AppPaths.BackupsDir, gameId);
     private static string BlobsDir(string gameId) => Path.Combine(GameDir(gameId), "blobs");
@@ -215,6 +237,21 @@ public sealed class BackupService
                     if (!File.Exists(src)) src = SafeCombine(legacyFiles, e.Path) ?? "";
                     var dst = SafeCombine(game.RootDir, e.Path);
                     if (src.Length == 0 || !File.Exists(src) || dst is null) { missing++; continue; }
+
+                    // 长度对不上清单就不能盖到游戏文件上：多半是写备份时被杀或磁盘满留下的半截文件
+                    if (e.Size > 0)
+                    {
+                        var actual = new FileInfo(src).Length;
+                        if (actual != e.Size)
+                        {
+                            missing++;
+                            var bad = $"{e.Path}：备份文件不完整（{actual} / {e.Size} 字节），已跳过";
+                            if (errors.Count < 3) errors.Add(bad);
+                            Log.Warn("还原跳过：" + bad);
+                            continue;
+                        }
+                    }
+
                     Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
                     if (File.Exists(dst)) File.SetAttributes(dst, FileAttributes.Normal);
                     CopyAtomically(src, dst);

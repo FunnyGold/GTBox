@@ -1,0 +1,141 @@
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using System.Windows;
+using System.Windows.Input;
+
+namespace GTBox.App;
+
+/// <summary>流程条上的一步：标签 + 状态（待办 / 当前 / 已完成）+ 点击后执行的命令。</summary>
+public sealed class PipelineStep : INotifyPropertyChanged
+{
+    public const string Todo = "todo";
+    public const string Now = "now";
+    public const string Done = "done";
+
+    private string _meta = "";
+    private string _state = Todo;
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    public int Index { get; init; }
+    public string Label { get; init; } = "";
+    public ICommand? Command { get; init; }
+    public string? ToolTip { get; init; }
+    public bool IsLast { get; init; }
+
+    public string Meta
+    {
+        get => _meta;
+        set { if (_meta == value) return; _meta = value; OnPropertyChanged(); }
+    }
+
+    public string State
+    {
+        get => _state;
+        set
+        {
+            if (_state == value) return;
+            _state = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(DotText));
+            OnPropertyChanged(nameof(DotBackground));
+            OnPropertyChanged(nameof(DotBorder));
+            OnPropertyChanged(nameof(DotForeground));
+            OnPropertyChanged(nameof(LabelForeground));
+            OnPropertyChanged(nameof(LabelWeight));
+            OnPropertyChanged(nameof(MetaForeground));
+            OnPropertyChanged(nameof(StepBackground));
+        }
+    }
+
+    public string DotText => State == Done ? "✓" : Index.ToString();
+    public string DotBackground => State switch { Done => "#1E3330", Now => "#6C8CFF", _ => "Transparent" };
+    public string DotBorder => State switch { Done => "#3F7A5C", Now => "#6C8CFF", _ => "#3A4252" };
+    public string DotForeground => State switch { Done => "#5BD08A", Now => "#FFFFFF", _ => "#6B7488" };
+    public string LabelForeground => State == Now ? "#E9EDF5" : "#96A0B2";
+    public FontWeight LabelWeight => State == Now ? FontWeights.SemiBold : FontWeights.Normal;
+    public string MetaForeground => State == Now ? "#6C8CFF" : "#6B7488";
+    public string StepBackground => State == Now ? "#242C44" : "Transparent";
+
+    private void OnPropertyChanged([CallerMemberName] string? name = null)
+        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+}
+
+public partial class MainViewModel
+{
+    private bool _justApplied;
+
+    public ObservableCollection<PipelineStep> PipelineSteps { get; } = new();
+
+    /// <summary>翻译中心主按钮文案：还剩多少条没翻。</summary>
+    public string TranslateButtonText =>
+        Project is null || Project.Total == 0 ? "翻译" : $"翻译 {Project.PendingCount} 条";
+
+    public string PendingCountText =>
+        Project is null || Project.Total == 0 ? "" : $"{Project.PendingCount} 条";
+
+    public string SelectedMapText => SelectedMap?.Display ?? "";
+
+    public string MapBatchCountText => $"连翻 {MapBatchOptions[MapBatchCountIndex]} 张";
+
+    /// <summary>刚回写完：流程条右侧露出「还原最近备份」。</summary>
+    public bool JustApplied => _justApplied;
+
+    private void BuildPipeline()
+    {
+        PipelineSteps.Clear();
+        PipelineSteps.Add(new PipelineStep
+        {
+            Index = 1, Label = "提取", Command = ExtractCommand,
+            ToolTip = "从游戏数据文件里提取全部文本（只读游戏目录，不改任何文件）"
+        });
+        PipelineSteps.Add(new PipelineStep
+        {
+            Index = 2, Label = "翻译", Command = TranslateCommand,
+            ToolTip = "翻译还没译的条目"
+        });
+        PipelineSteps.Add(new PipelineStep
+        {
+            Index = 3, Label = "回写", Command = ApplyCommand,
+            ToolTip = "把译文写回游戏文件（写前自动备份，可一键还原）"
+        });
+        PipelineSteps.Add(new PipelineStep
+        {
+            Index = 4, Label = "运行", Command = RunInHostCommand, IsLast = true,
+            ToolTip = "在 GTBox 里直接运行（Twine / MV / MZ）：边玩边翻译，不改游戏文件"
+        });
+        RefreshPipeline();
+    }
+
+    /// <summary>按项目状态刷新四步的状态与右侧数字。</summary>
+    public void RefreshPipeline()
+    {
+        if (PipelineSteps.Count < 4) return;
+
+        var total = Project?.Total ?? 0;
+        var pending = Project?.PendingCount ?? 0;
+        var extracted = total > 0;
+        var translated = extracted && pending == 0;
+        var applied = translated && _justApplied;
+
+        Set(0, extracted ? PipelineStep.Done : PipelineStep.Now, extracted ? $"{total} 条" : "");
+        Set(1, translated ? PipelineStep.Done : extracted ? PipelineStep.Now : PipelineStep.Todo,
+            extracted ? $"{Project!.DoneCount} / {total}" : "");
+        Set(2, applied ? PipelineStep.Done : translated ? PipelineStep.Now : PipelineStep.Todo,
+            applied ? "已写入" : "");
+        Set(3, applied ? PipelineStep.Now : PipelineStep.Todo, "");
+
+        OnPropertyChanged(nameof(TranslateButtonText));
+        OnPropertyChanged(nameof(PendingCountText));
+        OnPropertyChanged(nameof(SelectedMapText));
+        OnPropertyChanged(nameof(MapBatchCountText));
+        OnPropertyChanged(nameof(JustApplied));
+
+        void Set(int index, string state, string meta)
+        {
+            PipelineSteps[index].State = state;
+            PipelineSteps[index].Meta = meta;
+        }
+    }
+}
