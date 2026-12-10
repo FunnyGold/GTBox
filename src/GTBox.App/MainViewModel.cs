@@ -2398,7 +2398,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public SaveEditBackup? SelectedSaveBackup
     {
         get => _selectedSaveBackup;
-        set { _selectedSaveBackup = value; OnPropertyChanged(); }
+        set { _selectedSaveBackup = value; OnPropertyChanged(); RefreshCommands(); }
     }
 
     private void ApplySaveFieldFilter()
@@ -2442,13 +2442,20 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public int MapBatchCountIndex
     {
         get => _mapBatchCountIndex;
-        set { _mapBatchCountIndex = Math.Clamp(value, 0, MapBatchOptions.Length - 1); OnPropertyChanged(); }
+        set { _mapBatchCountIndex = Math.Clamp(value, 0, MapBatchOptions.Length - 1); OnPropertyChanged(); OnPropertyChanged(nameof(MapBatchCountText)); }
     }
 
     public MapInfoItem? SelectedMap
     {
         get => _selectedMap;
-        set { _selectedMap = value; OnPropertyChanged(); }
+        set
+        {
+            if (ReferenceEquals(_selectedMap, value)) return;
+            _selectedMap = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(SelectedMapText));
+            RefreshCommands();
+        }
     }
 
     public SaveFileItem? SelectedSaveFile
@@ -2460,6 +2467,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             _selectedSaveFile = value;
             OnPropertyChanged();
             _ = LoadSaveFieldsAsync(value);
+            RefreshCommands();
         }
     }
 

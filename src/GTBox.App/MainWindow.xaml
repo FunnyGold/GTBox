@@ -363,23 +363,27 @@
                                         <TextBlock Text="{Binding CheatStatus}" Style="{StaticResource MutedText}" FontSize="11"
                                                    Margin="0,4,0,0" TextWrapping="Wrap"/>
 
-                                        <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
-                                    <TextBlock Text="翻译回写备份" Style="{StaticResource H2}" FontSize="12" VerticalAlignment="Center"/>
-                                    <TextBlock Text="{Binding BackupUsageText}" Style="{StaticResource MutedText}" FontSize="11"
-                                               Margin="10,0,0,0" VerticalAlignment="Center"/>
-                                    <Button Content="导出还原包…" Command="{Binding ExportRestoreKitCommand}" Style="{StaticResource SubtleButton}"
-                                            FontSize="11" Margin="12,0,0,0"
-                                            ToolTip="把写回前的原始文件打包成 zip（默认放在游戏目录旁边），换电脑时靠它复原"/>
-                                    <Button Content="从还原包复原…" Command="{Binding ImportRestoreKitCommand}" Style="{StaticResource SubtleButton}"
-                                            FontSize="11" Margin="6,0,0,0"
-                                            ToolTip="用还原包里的原始文件覆盖回游戏目录（会把译文还原成原文）"/>
-                                    <Button Content="清理旧备份" Click="OnPruneBackupsClick" Style="{StaticResource SubtleButton}"
-                                            FontSize="11" Margin="6,0,0,0" IsEnabled="{Binding NotBusy}"
-                                            ToolTip="按设置里的「备份保留份数」删掉最旧的备份"/>
-                                    <Button Content="清空备份" Click="OnClearBackupsClick" Style="{StaticResource DangerButton}"
-                                            FontSize="11" Margin="6,0,0,0" Padding="8,4" IsEnabled="{Binding NotBusy}"
-                                            ToolTip="删除当前游戏的全部回写备份（不可恢复）"/>
-                                </StackPanel>
+                                        <StackPanel Margin="0,18,0,0">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="翻译回写备份" Style="{StaticResource H2}" FontSize="12" VerticalAlignment="Center"/>
+                                                <TextBlock Text="{Binding BackupUsageText}" Style="{StaticResource MutedText}" FontSize="11"
+                                                           Margin="10,0,0,0" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                            <WrapPanel Margin="0,8,0,0">
+                                                <Button Content="导出还原包…" Command="{Binding ExportRestoreKitCommand}" Style="{StaticResource SubtleButton}"
+                                                        FontSize="11" Margin="0,0,6,6"
+                                                        ToolTip="把写回前的原始文件打包成 zip（默认放在游戏目录旁边），换电脑时靠它复原"/>
+                                                <Button Content="从还原包复原…" Command="{Binding ImportRestoreKitCommand}" Style="{StaticResource SubtleButton}"
+                                                        FontSize="11" Margin="0,0,6,6"
+                                                        ToolTip="用还原包里的原始文件覆盖回游戏目录（会把译文还原成原文）"/>
+                                                <Button Content="清理旧备份" Click="OnPruneBackupsClick" Style="{StaticResource SubtleButton}"
+                                                        FontSize="11" Margin="0,0,6,6" IsEnabled="{Binding NotBusy}"
+                                                        ToolTip="按设置里的「备份保留份数」删掉最旧的备份"/>
+                                                <Button Content="清空备份" Click="OnClearBackupsClick" Style="{StaticResource DangerButton}"
+                                                        FontSize="11" Margin="0,0,6,6" Padding="8,4" IsEnabled="{Binding NotBusy}"
+                                                        ToolTip="删除当前游戏的全部回写备份（不可恢复）"/>
+                                            </WrapPanel>
+                                        </StackPanel>
                                         <ItemsControl ItemsSource="{Binding Backups}">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
