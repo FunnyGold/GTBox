@@ -1597,8 +1597,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             RefreshPipeline();
             if (result.Warnings.Count > 0)
             {
-                if (askConfirm) Ui.Info(result.Summary + "\n\n" + string.Join("\n", result.Warnings.Take(10)));
-                else Log.Warn("自动回写警告：" + string.Join("；", result.Warnings.Take(10)));
+                // 自动回写（整包翻译后）也要弹：游戏文件被动过，用户不能只从日志里得知
+                Ui.Info(result.Summary + "\n\n" + string.Join("\n", result.Warnings.Take(10)));
             }
             else if (askConfirm)
                 Ui.Info(result.Summary + "\n\n现在启动游戏即可看到译文。");
@@ -1606,7 +1606,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         catch (Exception ex)
         {
             Log.Error(ex.ToString());
-            if (askConfirm) Ui.Error("回写失败：" + ex.Message);
+            Ui.Error("回写失败：" + ex.Message);
         }
         finally { if (!wasBusy) { Busy = false; BusyText = ""; } }
     }

@@ -102,11 +102,9 @@ public static class RgssCheats
             if (!File.Exists(IniBackupPath(g))) File.Copy(IniPath(g), IniBackupPath(g), true);
 
             var outPath = ScriptsOut(g);
-            File.WriteAllBytes(outPath, appended);
+            EncodingHelper.WriteBytes(outPath, appended);
 
             var newIni = SetScriptsValue(iniText, "Data\\" + ScriptsOutNameFor(g));
-            File.WriteAllBytes(IniPath(g), Encoding.UTF8.GetBytes(newIni));
-
             var marker = new RgssCheatMarker
             {
                 GameId = g.Id,
@@ -116,8 +114,22 @@ public static class RgssCheats
                 OriginalScripts = originalPath,
                 InstalledAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
             };
-            File.WriteAllText(MarkerPath(g), System.Text.Json.JsonSerializer.Serialize(marker,
-                new System.Text.Json.JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
+            var markerJson = System.Text.Json.JsonSerializer.Serialize(marker,
+                new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
+
+            // 先落标记再切 ini：任何一步失败都把新增的脚本和标记清掉，
+            // 不留「ini 指向不存在的脚本」或「装了却没标记、卸载时还原不回去」的状态
+            try
+            {
+                EncodingHelper.WriteText(MarkerPath(g), markerJson, new UTF8Encoding(false));
+                EncodingHelper.WriteBytes(IniPath(g), Encoding.UTF8.GetBytes(newIni));
+            }
+            catch
+            {
+                try { File.Delete(outPath); } catch { }
+                try { File.Delete(MarkerPath(g)); } catch { }
+                throw;
+            }
 
             var msg = $"已安装 RGSS 作弊脚本：{ScriptName}（F8 呼出面板）";
             Log.Info(msg + " → " + outPath);
@@ -134,33 +146,41 @@ public static class RgssCheats
     {
         try
         {
-            var restored = false;
+            var notes = new List<string>();
             var marker = TryReadMarker(g);
 
+            // 归档：优先用备份还原；备份丢了才从包里摘掉自己加的那一节
             if (marker is not null && !string.IsNullOrEmpty(marker.ArchiveBackupPath) &&
                 File.Exists(marker.ArchiveBackupPath) && File.Exists(marker.ArchivePath))
             {
-                File.Copy(marker.ArchiveBackupPath, marker.ArchivePath, true);
-                restored = true;
+                try
+                {
+                    EncodingHelper.WriteBytes(marker.ArchivePath, File.ReadAllBytes(marker.ArchiveBackupPath));
+                    notes.Add("加密包已从备份还原");
+                }
+                catch (Exception ex) { notes.Add("加密包还原失败：" + ex.Message); }
             }
             else if (marker is not null && !string.IsNullOrEmpty(marker.ArchiveEntry) &&
                      File.Exists(marker.ArchivePath))
             {
-                // 备份丢了：尽力从包里移除自己加的那一节
                 try
                 {
                     var archive = RgssArchive.Read(marker.ArchivePath);
                     archive.Entries.RemoveAll(e => e.Name.Equals(marker.ArchiveEntry, StringComparison.OrdinalIgnoreCase));
-                    File.WriteAllBytes(marker.ArchivePath, archive.Build());
-                    restored = true;
+                    EncodingHelper.WriteBytes(marker.ArchivePath, archive.Build());
+                    notes.Add("已从加密包移除作弊脚本");
                 }
-                catch { }
+                catch (Exception ex) { notes.Add("加密包处理失败：" + ex.Message); }
             }
 
             if (File.Exists(IniBackupPath(g)))
             {
-                File.Copy(IniBackupPath(g), IniPath(g), true);
-                restored = true;
+                try
+                {
+                    EncodingHelper.WriteBytes(IniPath(g), File.ReadAllBytes(IniBackupPath(g)));
+                    notes.Add("Game.ini 已从备份还原");
+                }
+                catch (Exception ex) { notes.Add("Game.ini 还原失败：" + ex.Message); }
             }
 
             // 兜底：不管备份是否还原，只要 ini 还指向扩展脚本就改回标准脚本，
@@ -169,12 +189,23 @@ public static class RgssCheats
                 File.ReadAllText(IniPath(g), Encoding.UTF8).Contains(ScriptsOutNameFor(g), StringComparison.OrdinalIgnoreCase))
             {
                 var ini = File.ReadAllText(IniPath(g), Encoding.UTF8);
-                File.WriteAllText(IniPath(g), SetScriptsValue(ini, "Data\\" + ScriptsFileName(g)), Encoding.UTF8);
-                restored = true;
+                EncodingHelper.WriteText(IniPath(g), SetScriptsValue(ini, "Data\\" + ScriptsFileName(g)), Encoding.UTF8);
+                notes.Add("Game.ini 已改回标准脚本");
             }
-            if (File.Exists(ScriptsOut(g))) File.Delete(ScriptsOut(g));
-            if (Directory.Exists(MarkerDir(g))) Directory.Delete(MarkerDir(g), true);
-            return (true, restored ? "已卸载 RGSS 作弊脚本并还原游戏文件" : "已清理 RGSS 作弊脚本（未找到备份）");
+
+            // 有任何一步失败就保留备份和标记，让用户能再点一次「卸载」重试
+            var failed = notes.Any(n => n.Contains("失败"));
+            if (failed)
+            {
+                notes.Add("备份已保留，可再点一次「卸载」重试");
+            }
+            else
+            {
+                if (File.Exists(ScriptsOut(g))) File.Delete(ScriptsOut(g));
+                if (Directory.Exists(MarkerDir(g))) Directory.Delete(MarkerDir(g), true);
+            }
+
+            return (!failed, notes.Count == 0 ? "未找到备份，没有可还原的文件" : string.Join("；", notes));
         }
         catch (Exception ex)
         {
@@ -218,9 +249,6 @@ public static class RgssCheats
         var archiveBackup = Path.Combine(MarkerDir(g), ArchiveNameFor(g) + ".bak");
         // 同理：只有第一次才备份原包，重复安装不能用已改过的包覆盖备份
         if (!File.Exists(archiveBackup)) File.Copy(archivePath, archiveBackup, true);
-        File.WriteAllBytes(archivePath, built);
-
-        File.WriteAllBytes(IniPath(g), Encoding.UTF8.GetBytes(SetScriptsValue(iniText, entryName)));
 
         var marker = new RgssCheatMarker
         {
@@ -234,8 +262,23 @@ public static class RgssCheats
             ArchiveEntry = entryName,
             InstalledAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
         };
-        File.WriteAllText(MarkerPath(g), System.Text.Json.JsonSerializer.Serialize(marker,
-            new System.Text.Json.JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
+        var markerJson = System.Text.Json.JsonSerializer.Serialize(marker,
+            new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
+
+        // 先落标记再改游戏文件：标记写不进去就直接中止，别把游戏改成一个卸不回去的状态
+        EncodingHelper.WriteText(MarkerPath(g), markerJson, new UTF8Encoding(false));
+
+        // 归档和 ini 要一起改：ini 写失败就用归档备份回滚，不能留下「归档已改、ini 未改」的半装状态
+        EncodingHelper.WriteBytes(archivePath, built);
+        try
+        {
+            EncodingHelper.WriteBytes(IniPath(g), Encoding.UTF8.GetBytes(SetScriptsValue(iniText, entryName)));
+        }
+        catch
+        {
+            try { File.Copy(archiveBackup, archivePath, true); } catch { }
+            throw;
+        }
 
         var msg = $"已安装 RGSS 作弊脚本（加密包 v{archive.Version}）：{entryName}（F8 呼出面板）";
         Log.Info(msg + " → " + archivePath);

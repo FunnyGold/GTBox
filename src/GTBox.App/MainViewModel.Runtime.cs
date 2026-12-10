@@ -168,12 +168,12 @@ public sealed partial class MainViewModel
     }
 
     /// <summary>给原生嵌入宿主用：还原最近一份回写备份。</summary>
-    private async Task<string> RestoreLatestForHostAsync(GameEntry game)
+    private async Task<(bool ok, string message)> RestoreLatestForHostAsync(GameEntry game)
     {
         var latest = Backup.List(game.Id).FirstOrDefault();
-        if (latest is null) return "这个游戏还没有回写备份";
-        var (_, msg) = await Task.Run(() => Backup.Restore(game, latest.Id));
+        if (latest is null) return (false, "这个游戏还没有回写备份");
+        var (ok, msg) = await Task.Run(() => Backup.Restore(game, latest.Id));
         RefreshBackupList();
-        return msg;
+        return (ok, msg);
     }
 }

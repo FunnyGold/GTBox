@@ -372,7 +372,7 @@ public sealed class TwineAdapter : IEngineAdapter
 
         // 写回 + 自校验
         var bytes = new System.Text.UTF8Encoding(false).GetBytes(outText.ToString());
-        File.WriteAllBytes(html, bytes);
+        EncodingHelper.WriteBytes(html, bytes);
 
         var check = TwineDocument.Parse(File.ReadAllText(html, System.Text.Encoding.UTF8));
         if (check is null || check.Passages.Count != doc.Passages.Count)
@@ -386,9 +386,11 @@ public sealed class TwineAdapter : IEngineAdapter
             {
                 try { restored = new BackupService().Restore(game, backupId).ok; } catch { }
             }
-            result.Warnings.Add(msg + (restored ? "，已自动从备份还原" : "，请手动用备份还原！"));
-            result.FilesChanged = restored ? 0 : 1;
-            result.ValuesChanged = restored ? 0 : applied;
+            if (!restored)
+                throw new InvalidOperationException(msg + "，自动还原失败，游戏文件当前处于已改写状态，请手动用备份还原");
+            result.Warnings.Add(msg + "，已自动从备份还原");
+            result.FilesChanged = 0;
+            result.ValuesChanged = 0;
             return result;
         }
 

@@ -17,15 +17,16 @@ public partial class NativeHostWindow : Window
 {
     private readonly GameEntry _game;
     private readonly Func<Task<(bool ok, string message)>>? _apply;
-    private readonly Func<Task<string>>? _restore;
+    private readonly Func<Task<(bool ok, string message)>>? _restore;
     private readonly bool _autoTest;
     private readonly string? _autoShot;
     private NativeEmbedSession? _session;
+    private bool _actionBusy;
     private readonly System.Windows.Threading.DispatcherTimer FitTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private HostChild? _host;
 
     public NativeHostWindow(GameEntry game, Func<Task<(bool ok, string message)>>? apply,
-        Func<Task<string>>? restore, bool autoTest = false)
+        Func<Task<(bool ok, string message)>>? restore, bool autoTest = false)
     {
         InitializeComponent();
         _game = game;
@@ -144,27 +145,56 @@ public partial class NativeHostWindow : Window
 
     private async void OnApplyClick(object sender, RoutedEventArgs e)
     {
+        if (_actionBusy) return;
         if (_apply is null) { Log("当前没有可用的回写入口"); return; }
+        if (_session is not null && !ThemedDialog.Confirm(this,
+                "游戏正在运行，文件可能被占用，回写可能只写进一部分。\n\n建议先「结束游戏」再回写。仍要继续吗？", "应用译文"))
+            return;
+
+        _actionBusy = true;
+        SetActionButtons(false);
         try
         {
             Log("开始应用译文（写前自动备份）…");
             var (ok, msg) = await _apply();
             Log(msg);
-            if (!ok) ThemedDialog.Info(this, msg, "应用译文");
+            if (ok) ThemedDialog.Info(this, msg, "应用译文");
+            else ThemedDialog.Error(this, msg, "应用译文");
         }
-        catch (Exception ex) { Log("应用失败：" + ex.Message); }
+        catch (Exception ex)
+        {
+            Log("应用失败：" + ex.Message);
+            ThemedDialog.Error(this, "应用失败：" + ex.Message, "应用译文");
+        }
+        finally { _actionBusy = false; SetActionButtons(true); }
     }
 
     private async void OnRestoreClick(object sender, RoutedEventArgs e)
     {
+        if (_actionBusy) return;
         if (_restore is null) { Log("没有备份入口"); return; }
+
+        _actionBusy = true;
+        SetActionButtons(false);
         try
         {
-            var msg = await _restore();
+            var (ok, msg) = await _restore();
             Log(msg);
-            ThemedDialog.Info(this, msg, "还原最近备份");
+            if (ok) ThemedDialog.Info(this, msg, "还原最近备份");
+            else ThemedDialog.Error(this, "还原没有完全成功：\n" + msg, "还原最近备份");
         }
-        catch (Exception ex) { Log("还原失败：" + ex.Message); }
+        catch (Exception ex)
+        {
+            Log("还原失败：" + ex.Message);
+            ThemedDialog.Error(this, "还原失败：" + ex.Message, "还原最近备份");
+        }
+        finally { _actionBusy = false; SetActionButtons(true); }
+    }
+
+    private void SetActionButtons(bool enabled)
+    {
+        ApplyButton.IsEnabled = enabled;
+        RestoreButton.IsEnabled = enabled;
     }
 
     private async void OnReEmbedClick(object sender, RoutedEventArgs e)
