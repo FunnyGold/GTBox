@@ -91,6 +91,20 @@
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="Background" Value="Transparent"/>
+        <!-- 深色主题下系统默认的黑色虚线焦点框几乎看不见，键盘导航时用强调色描一圈 -->
+        <Setter Property="FocusVisualStyle">
+            <Setter.Value>
+                <Style>
+                    <Setter Property="Control.Template">
+                        <Setter.Value>
+                            <ControlTemplate>
+                                <Rectangle Stroke="{StaticResource Accent}" StrokeThickness="1.5" RadiusX="8" RadiusY="8" Margin="-2"/>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Setter.Value>
+        </Setter>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -280,7 +294,7 @@
         </Setter>
     </Style>
 
-    <Style x:Key="SplitCaretButton" TargetType="ToggleButton">
+    <Style x:Key="SplitCaretButton" TargetType="Button">
         <Setter Property="Width" Value="30"/>
         <Setter Property="Height" Value="34"/>
         <Setter Property="Cursor" Value="Hand"/>
@@ -288,7 +302,7 @@
         <Setter Property="Foreground" Value="White"/>
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="ToggleButton">
+                <ControlTemplate TargetType="Button">
                     <Border x:Name="bd" CornerRadius="0,8,8,0" Background="{TemplateBinding Background}"
                             BorderThickness="1,0,0,0" SnapsToDevicePixels="True">
                         <Border.BorderBrush>
@@ -300,9 +314,6 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="bd" Property="Opacity" Value="0.86"/>
-                        </Trigger>
-                        <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="bd" Property="Background" Value="#6A69E0"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

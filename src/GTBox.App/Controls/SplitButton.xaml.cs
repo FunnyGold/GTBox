@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Media;
 
 namespace GTBox.App.Controls;
 
@@ -28,10 +29,54 @@ public partial class SplitButton : UserControl
         nameof(ButtonToolTip), typeof(string), typeof(SplitButton),
         new PropertyMetadata("", (d, e) => ((SplitButton)d).MainButton.ToolTip = e.NewValue));
 
+    private Window? _hostWindow;
+
     public SplitButton()
     {
         InitializeComponent();
         MenuBorder.Width = MenuWidth;
+        MenuPopup.Opened += (_, _) => CaretButton.Opacity = 0.8;
+        MenuPopup.Closed += (_, _) => CaretButton.Opacity = 1;
+        Loaded += OnLoaded;
+        Unloaded += OnUnloaded;
+    }
+
+    private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        _hostWindow = Window.GetWindow(this);
+        if (_hostWindow is not null) _hostWindow.PreviewMouseDown += OnHostPreviewMouseDown;
+    }
+
+    private void OnUnloaded(object sender, RoutedEventArgs e)
+    {
+        if (_hostWindow is not null) _hostWindow.PreviewMouseDown -= OnHostPreviewMouseDown;
+        _hostWindow = null;
+    }
+
+    /// <summary>Popup 是 StaysOpen=True（否则点 ▾ 关菜单时，MouseDown 先被 Popup 关掉、Click 又把它打开），
+    /// 所以外部点击要自己收：点在按钮区之外一律关菜单。</summary>
+    private void OnHostPreviewMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        if (!MenuPopup.IsOpen) return;
+        if (e.OriginalSource is DependencyObject src && IsInside(src, this)) return;
+        MenuPopup.IsOpen = false;
+    }
+
+    private void OnPreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (!MenuPopup.IsOpen) return;
+        if (e.OriginalSource is not DependencyObject src || !IsInside(src, this)) return;
+
+        MenuPopup.IsOpen = false;
+        // ▾ 的这次点击只用来关菜单，不能再把菜单打开
+        if (IsInside(src, CaretButton)) e.Handled = true;
+    }
+
+    private static bool IsInside(DependencyObject node, DependencyObject ancestor)
+    {
+        for (var cur = node; cur is not null; cur = VisualTreeHelper.GetParent(cur))
+            if (ReferenceEquals(cur, ancestor)) return true;
+        return false;
     }
 
     public string Label
@@ -62,6 +107,12 @@ public partial class SplitButton : UserControl
     {
         get => (string)GetValue(ButtonToolTipProperty);
         set => SetValue(ButtonToolTipProperty, value);
+    }
+
+    private void OnCaretClick(object sender, RoutedEventArgs e)
+    {
+        if (MenuPopup.IsOpen) return;
+        MenuPopup.IsOpen = true;
     }
 
     private void OnMenuItemClick(object sender, RoutedEventArgs e) => MenuPopup.IsOpen = false;
