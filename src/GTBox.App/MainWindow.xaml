@@ -19,6 +19,56 @@
 
     <Window.Resources>
         <local:EmptyToVisibilityConverter x:Key="EmptyToVis"/>
+
+        <!-- 工具箱页签：顶部一条下划线标签 + 下方内容区 -->
+        <Style x:Key="ToolboxTabItem" TargetType="TabItem">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+            <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="bd" Padding="14,8" Margin="0,0,18,0"
+                                BorderBrush="Transparent" BorderThickness="0,0,0,2">
+                            <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="{StaticResource Text}"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                                <Setter Property="Foreground" Value="{StaticResource Text}"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ToolboxTabs" TargetType="TabControl">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="ItemContainerStyle" Value="{StaticResource ToolboxTabItem}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabControl">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <Border BorderBrush="{StaticResource Border}" BorderThickness="0,0,0,1">
+                                <TabPanel IsItemsHost="True" HorizontalAlignment="Left" Margin="0,0,0,-1"/>
+                            </Border>
+                            <ContentPresenter Grid.Row="1" ContentSource="SelectedContent"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
 
     <Grid>
@@ -196,6 +246,17 @@
                                                 <Grid>
                                                     <TextBlock Text="在 GTBox 里运行"/>
                                                     <TextBlock Text="内置宿主" Style="{StaticResource MenuHintText}"/>
+                                                </Grid>
+                                            </Button>
+                                            <Border Style="{StaticResource MenuSeparator}"/>
+                                            <TextBlock Text="{Binding LastHostGameText}" Style="{StaticResource MenuGroupLabel}"
+                                                       Visibility="{Binding HasLastHostGame, Converter={StaticResource BoolToVis}}"/>
+                                            <Button Style="{StaticResource MenuItemButton}" Command="{Binding ContinueLastHostCommand}"
+                                                    Visibility="{Binding HasLastHostGame, Converter={StaticResource BoolToVis}}"
+                                                    ToolTip="用上次的游戏继续在 GTBox 里运行（独立窗口）">
+                                                <Grid>
+                                                    <TextBlock Text="继续上次"/>
+                                                    <TextBlock Text="独立窗口" Style="{StaticResource MenuHintText}"/>
                                                 </Grid>
                                             </Button>
                                         </StackPanel>
@@ -861,27 +922,84 @@
                     </Grid>
                 </Grid>
 
-                <!-- ────────── 3. 修改器 ────────── -->
-                <Grid Visibility="{Binding PageIndex, Converter={StaticResource PageVis}, ConverterParameter=2}">
+                <!-- ────────── 3. 工具箱（外部文件 / 存档修改 / pck 工具） ────────── -->
+                <Grid Visibility="{Binding PageIndex, Converter={StaticResource PageVis}, ConverterParameter=3}">
                     <Grid Margin="26,20,26,12">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <StackPanel>
-                                <TextBlock Text="修改器" Style="{StaticResource H1}"/>
-                                <TextBlock Text="{Binding GameTitle}" Style="{StaticResource MutedText}" Margin="0,4,0,0"/>
-                            </StackPanel>
-                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                <Button Content="刷新存档" Command="{Binding RefreshSavesCommand}" Style="{StaticResource GhostButton}"/>
-                                <Button Content="选择存档文件夹" Command="{Binding PickSaveDirCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
-                            </StackPanel>
-                        </Grid>
+
+                        <ctl:PageHeader Title="工具箱"
+                                        Subtitle="主流程之外的三件事：别的工具导出的文本、存档修改、Godot pck。"/>
+
+                        <TabControl Grid.Row="1" Margin="0,12,0,0" Style="{StaticResource ToolboxTabs}">
+
+                            <!-- 页签 1：外部文件 -->
+                            <TabItem Header="外部文件">
+                                <Grid Margin="0,14,0,0">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Style="{StaticResource MutedText}" Margin="0,0,14,0" TextWrapping="Wrap"
+                                                   VerticalAlignment="Center"
+                                                   Text="翻译任何引擎：用 UABEA / godotpcktool / SRPG-ToolBox / lcf2xml 把文本导出成 CSV、TSV、JSON、JSONL、PO 或 TXT，丢进来翻完再导回。不碰二进制，也不改游戏。"/>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <Button Content="选择文件" Command="{Binding PickExternalFileCommand}" Style="{StaticResource PrimaryButton}"/>
+                                            <Button Content="重新扫描" Command="{Binding ReloadExternalCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,14,0,10" Padding="14">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding ExternalFileText}" Style="{StaticResource MutedTextNoWrap}" FontSize="11"
+                                                       TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding ExternalInfoText}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="0">
+                                        <DataGrid Style="{StaticResource DarkGrid}" ItemsSource="{Binding ExternalRows}"
+                                                  IsReadOnly="False" RowHeight="28" GridLinesVisibility="None"
+                                                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="ID" Binding="{Binding Key}" Width="90" IsReadOnly="True"/>
+                                                <DataGridTextColumn Header="位置" Binding="{Binding Locator}" Width="110" IsReadOnly="True"/>
+                                                <DataGridTextColumn Header="原文" Binding="{Binding Source}" Width="*" IsReadOnly="True"/>
+                                                <DataGridTextColumn Header="译文（可直接改）" Binding="{Binding Target, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Width="*"/>
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </Border>
+                                </Grid>
+                            </TabItem>
+
+                            <!-- 页签 2：存档修改（默认选中） -->
+                            <TabItem Header="存档修改" IsSelected="True">
+                                <Grid Margin="0,14,0,0">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding GameTitle}" Style="{StaticResource MutedText}" VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis"/>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <Button Content="刷新存档" Command="{Binding RefreshSavesCommand}" Style="{StaticResource GhostButton}"/>
+                                            <Button Content="选择存档文件夹" Command="{Binding PickSaveDirCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
 
                         <Grid Grid.Row="1" Margin="0,16,0,0">
                             <Grid.ColumnDefinitions>
@@ -987,11 +1105,37 @@
                                 </DockPanel>
                             </Border>
                         </Grid>
+                                </Grid>
+                            </TabItem>
+
+                            <!-- 页签 3：pck 工具 -->
+                            <TabItem Header="pck 工具">
+                                <StackPanel Margin="0,14,0,0" VerticalAlignment="Top">
+                                    <Border Style="{StaticResource CardBorder}" Padding="14">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="Godot pck" Style="{StaticResource H2}" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                                <Button Content="解包 pck…" Command="{Binding UnpackPckCommand}" Style="{StaticResource GhostButton}" FontSize="11.5" Padding="8,5" ToolTip="把 Godot 的 .pck 解包成文件目录（只读游戏文件）" />
+                                                <Button Content="目录打包成 pck…" Command="{Binding PackPckCommand}" Style="{StaticResource GhostButton}" FontSize="11.5" Padding="8,5" Margin="8,0,0,0" ToolTip="把一个目录打包成 Godot .pck（会覆盖选定的 pck 文件，注意备份）" />
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1" Text="{Binding PckStatus}" Style="{StaticResource MutedTextNoWrap}" FontSize="11"
+                                                       Margin="14,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                        </Grid>
+                                    </Border>
+                                    <TextBlock Style="{StaticResource MutedText}" FontSize="11" Margin="2,10,0,0" TextWrapping="Wrap"
+                                               Text="解包出来的 *.po / *.csv 到「外部文件」页签里选文件翻译，翻完保存回原文件，再用「目录打包成 pck…」重新打包。"/>
+                                </StackPanel>
+                            </TabItem>
+                        </TabControl>
                     </Grid>
                 </Grid>
 
                 <!-- ────────── 4. 术语表 ────────── -->
-                <Grid Visibility="{Binding PageIndex, Converter={StaticResource PageVis}, ConverterParameter=3}">
+                <Grid Visibility="{Binding PageIndex, Converter={StaticResource PageVis}, ConverterParameter=2}">
                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         <Grid Margin="26,20,26,16">
                             <Grid.RowDefinitions>
@@ -1227,74 +1371,10 @@
                     </ScrollViewer>
                 </Grid>
 
-                <!-- ────────── 5. 外部文件 ────────── -->
+                <!-- （原「5. 外部文件」页已并入工具箱 · 页签 1；原「7. 关于」页已并入设置页末尾） -->
+
+                <!-- ────────── 5. 设置（末尾含「更新与关于」） ────────── -->
                 <Grid Visibility="{Binding PageIndex, Converter={StaticResource PageVis}, ConverterParameter=4}">
-                    <Grid Margin="26,20,26,12">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <StackPanel>
-                                <TextBlock Text="外部文件" Style="{StaticResource H1}"/>
-                                <TextBlock Style="{StaticResource MutedText}" Margin="0,4,0,0" TextWrapping="Wrap"
-                                           Text="翻译任何引擎：用 UABEA / godotpcktool / SRPG-ToolBox / lcf2xml 把文本导出成 CSV、TSV、JSON、JSONL、PO 或 TXT，丢进来翻完再导回。不碰二进制，也不改游戏。"/>
-                            </StackPanel>
-                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                <Button Content="选择文件" Command="{Binding PickExternalFileCommand}" Style="{StaticResource PrimaryButton}"/>
-                                <Button Content="重新扫描" Command="{Binding ReloadExternalCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
-                            </StackPanel>
-                        </Grid>
-
-                        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,14,0,10" Padding="14">
-                            <StackPanel>
-                                <TextBlock Text="{Binding ExternalFileText}" Style="{StaticResource MutedTextNoWrap}" FontSize="11"
-                                           TextTrimming="CharacterEllipsis"/>
-                                <TextBlock Text="{Binding ExternalInfoText}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
-                            </StackPanel>
-                        </Border>
-
-                        <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="0">
-                            <DataGrid Style="{StaticResource DarkGrid}" ItemsSource="{Binding ExternalRows}"
-                                      IsReadOnly="False" RowHeight="28" GridLinesVisibility="None"
-                                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                                <DataGrid.Columns>
-                                    <DataGridTextColumn Header="ID" Binding="{Binding Key}" Width="90" IsReadOnly="True"/>
-                                    <DataGridTextColumn Header="位置" Binding="{Binding Locator}" Width="110" IsReadOnly="True"/>
-                                    <DataGridTextColumn Header="原文" Binding="{Binding Source}" Width="*" IsReadOnly="True"/>
-                                    <DataGridTextColumn Header="译文（可直接改）" Binding="{Binding Target, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Width="*"/>
-                                </DataGrid.Columns>
-                            </DataGrid>
-                        </Border>
-
-                        <Border Grid.Row="4" Style="{StaticResource CardBorder}" Margin="0,10,0,0" Padding="14"
-                                VerticalAlignment="Bottom">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="Godot pck" Style="{StaticResource H2}" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                                    <Button Content="解包 pck…" Command="{Binding UnpackPckCommand}" Style="{StaticResource GhostButton}" FontSize="11.5" Padding="8,5" ToolTip="把 Godot 的 .pck 解包成文件目录（只读游戏文件）" />
-                                    <Button Content="目录打包成 pck…" Command="{Binding PackPckCommand}" Style="{StaticResource GhostButton}" FontSize="11.5" Padding="8,5" Margin="8,0,0,0" ToolTip="把一个目录打包成 Godot .pck（会覆盖选定的 pck 文件，注意备份）" />
-                                </StackPanel>
-                                <TextBlock Grid.Column="1" Text="{Binding PckStatus}" Style="{StaticResource MutedTextNoWrap}" FontSize="11"
-                                           Margin="14,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-                            </Grid>
-                        </Border>
-                    </Grid>
-                </Grid>
-                <!-- ────────── 5. 设置 ────────── -->
-                <Grid Visibility="{Binding PageIndex, Converter={StaticResource PageVis}, ConverterParameter=5}">
                     <Grid Margin="26,20,26,12">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -1592,109 +1672,80 @@
                                                    Text="XUnity 配置：[Service] Endpoint=CustomTranslate，[Custom] Url=http://127.0.0.1:8971/translate?text={0}。也可以直接用 /v1/chat/completions（OpenAI 兼容）。"/>
                                     </StackPanel>
                                 </Border>
+
+                                <!-- ── 更新与关于（原「关于」页整段并入） ── -->
+                                <Border Style="{StaticResource CardBorder}" Margin="0,14,0,14">
+                                    <StackPanel>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="更新" Style="{StaticResource H2}"/>
+                                                <TextBlock Style="{StaticResource MutedText}" Margin="0,6,0,0" TextWrapping="Wrap">
+                                                    <Run Text="当前版本 "/>
+                                                    <Run Text="{Binding CurrentVersionText, Mode=OneWay}" FontWeight="SemiBold"/>
+                                                    <Run Text="  ·  "/>
+                                                    <Run Text="{Binding UpdateStatusText, Mode=OneWay}"/>
+                                                    <Run Text="  ·  "/>
+                                                    <Run Text="{Binding UpdateLastCheckText, Mode=OneWay}"/>
+                                                </TextBlock>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                                                <CheckBox Content="启动时自动检查" Style="{StaticResource DarkCheckBox}"
+                                                          IsChecked="{Binding UpdateAutoCheck}" Margin="0,0,14,0"
+                                                          VerticalAlignment="Center"/>
+                                                <Button Content="检查更新" Command="{Binding CheckUpdateCommand}"
+                                                        Style="{StaticResource GhostButton}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <TextBox Style="{StaticResource InputBox}" Margin="0,10,0,0"
+                                                 Text="{Binding UpdateFeedUrl, Mode=TwoWay}"
+                                                 ToolTip="留空 = 用 GitHub 官方清单；内网/镜像环境可以填自己的地址" Tag="留空 = 用 GitHub 官方清单"/>
+                                        <TextBlock Style="{StaticResource MutedTextNoWrap}" FontSize="10.5" Margin="2,4,0,0"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Text="{Binding EffectiveFeedUrl}"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Text="关于 GTBox" Style="{StaticResource H2}"/>
+                                        <TextBlock Text="一个不注入游戏进程、可一键还原的游戏文本翻译工作台。" Style="{StaticResource MutedText}" Margin="0,8,0,0"/>
+                                        <TextBlock Text="能力" Style="{StaticResource H2}" FontSize="12" Margin="0,12,0,0"/>
+                                        <TextBlock Style="{StaticResource Body}" Margin="0,8,0,0" TextWrapping="Wrap">
+                                            <Run Text="· 引擎识别：RPG Maker MV/MZ、XP/VX/VX Ace（只读）、Ren'Py、Tyrano、Kirikiri、WOLF（只读）、通用文本"/><LineBreak/>
+                                            <Run Text="· 文本提取：对白、选项、角色名、道具/技能说明、系统用语，按 JSON 路径 / 行号精确定位"/><LineBreak/>
+                                            <Run Text="· 机器翻译：OpenAI 兼容接口、MyMemory、DeepL、LibreTranslate、Google，带缓存与术语表"/><LineBreak/>
+                                            <Run Text="· 回写：写前自动备份、原文变更自动跳过、一键还原；MV/MZ 另可只放插件不改数据"/><LineBreak/>
+                                            <Run Text="· 交换：导出 JSON / CSV 给人工或 AI，导入后继续回写"/><LineBreak/>
+                                            <Run Text="· 存档：按游戏备份与恢复"/><LineBreak/><Run Text="· 修改器：MV/MZ/RGSS 存档编辑（写前备份，可显示全部字段）+ MV/MZ 作弊插件（游戏内面板、热键可配）"/>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Text="与 MTool 的关系" Style="{StaticResource H2}"/>
+                                        <TextBlock Style="{StaticResource MutedText}" Margin="0,8,0,0" TextWrapping="Wrap"
+                                                   Text="GTBox 是独立实现，没有复用 MTool 的任何代码。MTool 走的是“注入 DLL + 挂钩 V8 / RGSS + 云端翻译”的路线；GTBox 选择“解析游戏数据 + 回写 / 只读插件覆盖”，不注入、不改内存，杀软友好，且随时可以还原。详细解析见程序目录 _analysis\MTool-解析报告.md。"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource CardBorder}">
+                                    <StackPanel>
+                                        <TextBlock Text="使用建议" Style="{StaticResource H2}"/>
+                                        <TextBlock Style="{StaticResource MutedText}" Margin="0,8,0,0" TextWrapping="Wrap"
+                                                   Text="1) 先点流程条第 1 步「提取」看条目数；2) 用 MyMemory 试翻一小批看风格；3) 满意后换 DeepSeek 全量翻译；4) 先点「回写」到一份拷贝，确认没问题再动原目录；5) 任何时候都能用「还原最近备份」退回。"/>
+                                    </StackPanel>
+                                </Border>
                             </StackPanel>
                         </ScrollViewer>
                     </Grid>
                 </Grid>
 
-                <!-- ────────── 7. 关于 ────────── -->
-                <Grid Visibility="{Binding PageIndex, Converter={StaticResource PageVis}, ConverterParameter=6}">
-                    <ScrollViewer Margin="26,20,26,12" VerticalScrollBarVisibility="Auto">
-                        <StackPanel>
-                            <TextBlock Text="关于 GTBox" Style="{StaticResource H1}"/>
-                            <TextBlock Text="一个不注入游戏进程、可一键还原的游戏文本翻译工作台。" Style="{StaticResource MutedText}" Margin="0,4,0,0"/>
-
-                            <Border Style="{StaticResource CardBorder}" Margin="0,18,0,14">
-                                <StackPanel>
-                                    <TextBlock Text="能力" Style="{StaticResource H2}"/>
-                                    <TextBlock Style="{StaticResource Body}" Margin="0,10,0,0" TextWrapping="Wrap">
-                                        <Run Text="· 引擎识别：RPG Maker MV/MZ、XP/VX/VX Ace（只读）、Ren'Py、Tyrano、Kirikiri、WOLF（只读）、通用文本"/><LineBreak/>
-                                        <Run Text="· 文本提取：对白、选项、角色名、道具/技能说明、系统用语，按 JSON 路径 / 行号精确定位"/><LineBreak/>
-                                        <Run Text="· 机器翻译：OpenAI 兼容接口、MyMemory、DeepL、LibreTranslate、Google，带缓存与术语表"/><LineBreak/>
-                                        <Run Text="· 回写：写前自动备份、原文变更自动跳过、一键还原；MV/MZ 另可只放插件不改数据"/><LineBreak/>
-                                        <Run Text="· 交换：导出 JSON / CSV 给人工或 AI，导入后继续回写"/><LineBreak/>
-                                        <Run Text="· 存档：按游戏备份与恢复"/><LineBreak/><Run Text="· 修改器：MV/MZ/RGSS 存档编辑（写前备份，可显示全部字段）+ MV/MZ 作弊插件（游戏内面板、热键可配）"/>
-                                    </TextBlock>
-                                </StackPanel>
-                            </Border>
-
-                            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
-                                <StackPanel>
-                                    <TextBlock Text="与 MTool 的关系" Style="{StaticResource H2}"/>
-                                    <TextBlock Style="{StaticResource MutedText}" Margin="0,8,0,0" TextWrapping="Wrap"
-                                               Text="GTBox 是独立实现，没有复用 MTool 的任何代码。MTool 走的是“注入 DLL + 挂钩 V8 / RGSS + 云端翻译”的路线；GTBox 选择“解析游戏数据 + 回写 / 只读插件覆盖”，不注入、不改内存，杀软友好，且随时可以还原。详细解析见程序目录 _analysis\MTool-解析报告.md。"/>
-                                </StackPanel>
-                            </Border>
-
-                            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
-                                <StackPanel>
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel>
-                                            <TextBlock Text="更新" Style="{StaticResource H2}"/>
-                                            <TextBlock Style="{StaticResource MutedText}" Margin="0,6,0,0" TextWrapping="Wrap">
-                                                <Run Text="当前版本 "/>
-                                                <Run Text="{Binding CurrentVersionText, Mode=OneWay}" FontWeight="SemiBold"/>
-                                                <Run Text="  ·  "/>
-                                                <Run Text="{Binding UpdateStatusText, Mode=OneWay}"/>
-                                                <Run Text="  ·  "/>
-                                                <Run Text="{Binding UpdateLastCheckText, Mode=OneWay}"/>
-                                            </TextBlock>
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
-                                            <CheckBox Content="启动时自动检查" Style="{StaticResource DarkCheckBox}"
-                                                      IsChecked="{Binding UpdateAutoCheck}" Margin="0,0,14,0"
-                                                      VerticalAlignment="Center"/>
-                                            <Button Content="检查更新" Command="{Binding CheckUpdateCommand}"
-                                                    Style="{StaticResource GhostButton}"/>
-                                        </StackPanel>
-                                    </Grid>
-                                    <TextBox Style="{StaticResource InputBox}" Margin="0,10,0,0"
-                                             Text="{Binding UpdateFeedUrl, Mode=TwoWay}"
-                                             ToolTip="留空 = 用 GitHub 官方清单；内网/镜像环境可以填自己的地址" Tag="留空 = 用 GitHub 官方清单"/>
-                                    <TextBlock Style="{StaticResource MutedTextNoWrap}" FontSize="10.5" Margin="2,4,0,0"
-                                               TextTrimming="CharacterEllipsis"
-                                               Text="{Binding EffectiveFeedUrl}"/>
-                                </StackPanel>
-                            </Border>
-
-                            <Border Style="{StaticResource CardBorder}">
-                                <StackPanel>
-                                    <TextBlock Text="使用建议" Style="{StaticResource H2}"/>
-                                    <TextBlock Style="{StaticResource MutedText}" Margin="0,8,0,0" TextWrapping="Wrap"
-                                               Text="1) 先点流程条第 1 步「提取」看条目数；2) 用 MyMemory 试翻一小批看风格；3) 满意后换 DeepSeek 全量翻译；4) 先点「回写」到一份拷贝，确认没问题再动原目录；5) 任何时候都能用「还原最近备份」退回。"/>
-                                </StackPanel>
-                            </Border>
-                        </StackPanel>
-                    </ScrollViewer>
-                </Grid>
-                        <Grid Visibility="{Binding PageIndex, Converter={StaticResource PageVis}, ConverterParameter=7}">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="*"/>
-                            </Grid.RowDefinitions>
-                            <ctl:PageHeader Title="运行" Subtitle="{Binding StatusText}" Grid.Row="0">
-                                <ctl:PageHeader.Actions>
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{Binding LastHostGameText}" Style="{StaticResource MutedText}" FontSize="11"
-                                                   VerticalAlignment="Center" Margin="0,0,10,0"/>
-                                        <Button Content="继续上次" Command="{Binding ContinueLastHostCommand}" Style="{StaticResource SubtleButton}" Margin="0,0,8,0" ToolTip="用上次的游戏继续在 GTBox 里运行" />
-                                        <Button Content="打开独立窗口" Command="{Binding OpenHostWindowCommand}" Style="{StaticResource SubtleButton}" Margin="0,0,8,0" ToolTip="把运行页里的游戏改用独立窗口打开" />
-                                        <Button Content="停止并清空" Click="OnStopInlineHostClick" Style="{StaticResource SubtleButton}" ToolTip="停掉宿主里的游戏并清空运行页" />
-                                    </StackPanel>
-                                </ctl:PageHeader.Actions>
-                            </ctl:PageHeader>
-                            <StackPanel Grid.Row="1" Margin="0,10,0,0">
-                                <TextBlock Text="{Binding ProjectProgressText}" Style="{StaticResource MutedText}" FontSize="11"/>
-                                <ProgressBar Height="6" Margin="0,4,0,0" Maximum="100"
-                                             Value="{Binding ProjectProgressPercent, Mode=OneWay}" Style="{StaticResource FlatProgress}"/>
-                            </StackPanel>
-<local:RuntimeHostView x:Name="InlineHost" Grid.Row="2"/>
-                        </Grid>
+                <!-- （原「关于」页已并入设置页末尾；原「运行」页已删除，网页类宿主改走独立窗口） -->
             </Grid>
 
             <!-- 状态栏 -->

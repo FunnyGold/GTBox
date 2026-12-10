@@ -219,7 +219,7 @@ public static class Program
             }
         }
 
-        // 「运行」页签自测：--inlinetest=<gameId>（GTBOX_HOSTTEST_SHOT 截图后退出）
+        // 运行时宿主自测（独立窗口）：--inlinetest=<gameId>（GTBOX_HOSTTEST_SHOT 截图后退出）
         var inlineArg = args.FirstOrDefault(a => a.StartsWith("--inlinetest=", StringComparison.OrdinalIgnoreCase));
         if (inlineArg != null)
         {
@@ -237,21 +237,17 @@ public static class Program
                 if (game is null) { Console.WriteLine("找不到游戏：" + gameId); return 3; }
                 var project = GTBox.Core.Storage.ProjectStore.Load(gameId);
                 var plan = GTBox.Core.Runtime.RuntimeHostPlanner.Plan(game);
-                var win = new MainWindow();
-                win.Show();
+                var win = new RuntimeHostWindow(game, project, plan);
                 app.Dispatcher.InvokeAsync(async () =>
                 {
                     try
                     {
-                        if (win.DataContext is MainViewModel vm) vm.PageIndex = 7;
-                        await win.InlineHost.StartAsync(game, project, plan);
                         await Task.Delay(7000);
                         if (!string.IsNullOrWhiteSpace(shot))
                         {
                             GTBox.App.ScreenCapture.SaveWindow(
                                 new System.Windows.Interop.WindowInteropHelper(win).Handle, shot);
-                            File.WriteAllText(shot + ".log", "OK\ngame=" + win.InlineHost.CurrentGameTitle +
-                                                             "\nrunning=" + win.InlineHost.IsRunning, new UTF8Encoding(false));
+                            File.WriteAllText(shot + ".log", "OK\ngame=" + game.DisplayTitle, new UTF8Encoding(false));
                         }
                     }
                     catch (Exception ex)
@@ -265,7 +261,7 @@ public static class Program
             }
             catch (Exception ex)
             {
-                Console.WriteLine("页签自测失败：" + ex.Message);
+                Console.WriteLine("独立窗口自测失败：" + ex.Message);
                 return 4;
             }
         }

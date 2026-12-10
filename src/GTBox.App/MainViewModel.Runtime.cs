@@ -84,10 +84,8 @@ public sealed partial class MainViewModel
         OnPropertyChanged(nameof(LastHostGameText));
         OnPropertyChanged(nameof(HasLastHostGame));
 
-        // 网页类（Twine / MV-MZ）默认在「运行」页签里跑；弹窗走 OpenHostWindowCommand
-        PageIndex = 7;
-        InlineHostRequested?.Invoke(game, project, plan);
-        StatusText = $"运行时宿主（页签）：{game.DisplayTitle}（{plan.Reason}）";
+        // 网页类（Twine / MV-MZ）走独立宿主窗口（运行页已并入导航瘦身，独立窗口自管生命周期）
+        await OpenHostWindowAsync();
     }
 
     public string LastHostGameText
@@ -116,26 +114,12 @@ public sealed partial class MainViewModel
         var plan = RuntimeHostPlanner.Plan(g);
         if (!plan.Supported) { Ui.Info(plan.Reason); return; }
         var project = ProjectStore.Load(g.Id);
-        PageIndex = 7;
-        InlineHostRequested?.Invoke(g, project, plan);
-        StatusText = $"运行时宿主（页签）：{g.DisplayTitle}";
+        await ShowHostWindowAsync(g, project, plan);
     }
 
-    /// <summary>「运行」页签请求启动（由 MainWindow 订阅并调用 RuntimeHostView）。</summary>
-    public event Action<GameEntry, GTBox.Core.Models.TranslationProject?, RuntimeHostPlan>? InlineHostRequested;
-
-    private AsyncRelayCommand? _openHostWindow;
-    /// <summary>在独立窗口里运行（与页签二选一）。</summary>
-    public AsyncRelayCommand OpenHostWindowCommand =>
-        _openHostWindow ??= new AsyncRelayCommand(OpenHostWindowAsync, () => SelectedGame is not null && CanRunInHost);
-
-    private async Task OpenHostWindowAsync()
+    /// <summary>用独立窗口打开宿主（同一游戏只会开一个，再点只把已有窗口切到前面）。</summary>
+    private async Task ShowHostWindowAsync(GameEntry game, GTBox.Core.Models.TranslationProject? project, RuntimeHostPlan plan)
     {
-        if (SelectedGame is null) return;
-        var game = SelectedGame;
-        var plan = RuntimeHostPlanner.Plan(game);
-        if (!plan.Supported) { Ui.Info(plan.Reason); return; }
-        var project = Project ?? ProjectStore.Load(game.Id);
         if (plan.Mode is not (RuntimeHostMode.WebFile or RuntimeHostMode.StaticHttp))
         {
             Ui.Info("只有 Twine / MV-MZ 支持弹出窗口运行；其它引擎请用对应的入口。");
@@ -152,6 +136,16 @@ public sealed partial class MainViewModel
         var win = new RuntimeHostWindow(game, project, plan) { Owner = Application.Current?.MainWindow };
         win.Show();
         StatusText = $"运行时宿主（窗口）：{game.DisplayTitle}";
+    }
+
+    private async Task OpenHostWindowAsync()
+    {
+        if (SelectedGame is null) return;
+        var game = SelectedGame;
+        var plan = RuntimeHostPlanner.Plan(game);
+        if (!plan.Supported) { Ui.Info(plan.Reason); return; }
+        var project = Project ?? ProjectStore.Load(game.Id);
+        await ShowHostWindowAsync(game, project, plan);
     }
 
     /// <summary>给原生嵌入宿主用：把项目译文写回游戏（写前按设置自动备份）。</summary>

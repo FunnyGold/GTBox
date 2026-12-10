@@ -17,15 +17,12 @@ public partial class MainViewModel
     {
         new() { Title = "游戏", IsGroup = true, PageIndex = -1 },
         new() { Title = "游戏库", PageIndex = 0 },
-        new() { Title = "运行", PageIndex = 7 },
         new() { Title = "翻译", IsGroup = true, PageIndex = -1 },
         new() { Title = "翻译中心", PageIndex = 1 },
-        new() { Title = "术语表", PageIndex = 3 },
-        new() { Title = "外部文件", PageIndex = 4 },
+        new() { Title = "术语表", PageIndex = 2 },
         new() { Title = "工具", IsGroup = true, PageIndex = -1 },
-        new() { Title = "修改器", PageIndex = 2 },
-        new() { Title = "设置", PageIndex = 5 },
-        new() { Title = "关于", PageIndex = 6 },
+        new() { Title = "工具箱", PageIndex = 3 },
+        new() { Title = "设置", PageIndex = 4 },
     };
 
     public double ProjectProgressPercent =>
@@ -59,8 +56,8 @@ public partial class MainViewModel
             Hint = "页面",
             Invoke = () => PageIndex = index
         });
-        Page("游戏库", 0); Page("翻译中心", 1); Page("修改器", 2); Page("术语表", 3);
-        Page("外部文件", 4); Page("设置", 5); Page("运行", 7); Page("关于", 6);
+        Page("游戏库", 0); Page("翻译中心", 1); Page("术语表", 2);
+        Page("工具箱", 3); Page("设置", 4);
 
         void Cmd(string title, string hint, ICommand? cmd, Func<bool>? ok = null) => items.Add(new PaletteItem
         {
