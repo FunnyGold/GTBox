@@ -256,14 +256,14 @@ public partial class NativeHostWindow : Window
 
     private void OnCloseClick(object sender, RoutedEventArgs e) => Close();
 
-    private async void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
+    private void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
     {
         var s = _session;
         _session = null;
-        if (s is not null)
-        {
-            try { await Task.Run(() => s.Stop(false)).WaitAsync(TimeSpan.FromSeconds(5)); } catch { }
-        }
+        if (s is null) return;
+        // 同步等清理做完再让窗口销毁：async void 的话窗口会先没，清理在后台跑，
+        // 停不掉游戏进程时用户已经看不到任何提示
+        try { Task.Run(() => s.Stop(false)).Wait(TimeSpan.FromSeconds(5)); } catch { }
     }
 
     /// <summary>HwndHost：一个普通子窗口，作为 SetParent 的目标。</summary>

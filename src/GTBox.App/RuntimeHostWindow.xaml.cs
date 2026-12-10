@@ -90,7 +90,8 @@ public partial class RuntimeHostWindow : Window
                 Log("静态服务已启动：" + _server.Url);
             }
 
-            var udf = Path.Combine(AppPaths.DataDir, "webview2");
+            // 按游戏分目录：两个宿主同时开着时共用一个 UDF 会互相抢缓存、词典注入也会串
+            var udf = Path.Combine(AppPaths.DataDir, "webview2", _game.Id);
             Directory.CreateDirectory(udf);
             var env = await CoreWebView2Environment.CreateAsync(null, udf);
             await _web.EnsureCoreWebView2Async(env);
@@ -146,6 +147,12 @@ public partial class RuntimeHostWindow : Window
             var script = RuntimeInjection.BuildScript("window.__gtboxDictData", "window.__gtboxRawData",
                 enginePatch: _plan.Mode == RuntimeHostMode.StaticHttp);
             var r = await _web.CoreWebView2.ExecuteScriptAsync(script);
+            // ExecuteScriptAsync 遇到脚本异常不抛，只在返回值里带错误信息；这时候不能算注入成功
+            if (r.Contains("\"exceptionDetails\"") || r.Contains("\"isError\":true"))
+            {
+                Log("注入脚本返回错误：" + r);
+                return;
+            }
             _injected = true;
             Log("注入完成：" + r);
             await RefreshStatsAsync();

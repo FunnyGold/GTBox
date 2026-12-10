@@ -214,22 +214,25 @@ public static class RuntimeInjection
   const obs = new MutationObserver((muts) => {
     if (!stats.enabled) return;
     for (const m of muts) {
+      // 引擎直接改写已有文本节点的内容（characterData）：childList 观察不到，要单独处理
+      if (m.type === 'characterData') { applyNode(m.target); continue; }
       for (const a of m.addedNodes) {
         if (a.nodeType === 1) { walk(a); walkAttrs(a); }
         else if (a.nodeType === 3) applyNode(a);
       }
     }
   });
-  obs.observe(document.body, { childList: true, subtree: true });
+  obs.observe(document.body, { childList: true, subtree: true, characterData: true });
 
-  // 有些引擎会延迟渲染（先占位、后填字），再补扫几轮
+  // 兜底补扫：MutationObserver 覆盖不到的情况（比如引擎整块换掉再塞回来）。
+  // 有 characterData 观察之后不需要再扫 40 轮全量 DOM（每轮都很贵），降到 8 轮。
   let catchUp = 0;
   const catchTimer = setInterval(() => {
-    if (!stats.enabled) { if (++catchUp > 40) clearInterval(catchTimer); return; }
+    if (!stats.enabled) { clearInterval(catchTimer); return; }
     walk(document.body);
     walkAttrs(document.body);
-    if (++catchUp > 40) clearInterval(catchTimer);
-  }, 1200);
+    if (++catchUp > 8) clearInterval(catchTimer);
+  }, 1500);
   stats.nodes = document.querySelectorAll('*').length;
 
   // —— MV/MZ：文字画在 canvas 上，DOM 替换无效，挂引擎的绘制函数 ——

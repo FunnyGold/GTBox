@@ -33,19 +33,26 @@ public sealed class CdpClient : IAsyncDisposable
         var sb = new StringBuilder();
         try
         {
+            using var ms = new MemoryStream();
             while (!_cts.IsCancellationRequested && _ws.State == WebSocketState.Open)
             {
-                sb.Clear();
+                // 按字节攒完整条消息再解码：逐帧 GetString 会把跨帧的多字节字符切成乱码
+                ms.SetLength(0);
                 WebSocketReceiveResult r;
                 do
                 {
                     r = await _ws.ReceiveAsync(buf, _cts.Token);
                     if (r.MessageType == WebSocketMessageType.Close) return;
-                    sb.Append(Encoding.UTF8.GetString(buf, 0, r.Count));
+                    ms.Write(buf, 0, r.Count);
                 } while (!r.EndOfMessage);
 
                 JsonObject? msg;
-                try { msg = JsonNode.Parse(sb.ToString()) as JsonObject; } catch { continue; }
+                try { msg = JsonNode.Parse(ms.ToArray()) as JsonObject; }
+                catch (Exception ex)
+                {
+                    Log.Warn("CDP 消息解析失败，已丢弃：" + ex.Message);
+                    continue;
+                }
                 if (msg is null) continue;
                 if (msg["id"] is JsonNode idNode && idNode.GetValueKind() == System.Text.Json.JsonValueKind.Number)
                 {

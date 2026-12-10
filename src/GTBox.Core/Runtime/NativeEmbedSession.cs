@@ -107,7 +107,11 @@ public sealed class NativeEmbedSession : IDisposable
 
         var prev = SetParent(GameHwnd, host);
         if (prev == IntPtr.Zero && Marshal.GetLastWin32Error() != 0)
+        {
+            // 样式已经改成 WS_CHILD 了，不还原的话游戏窗口会变成没有标题栏、挪不动的残废窗口
+            RestoreStyle();
             return (false, "SetParent 失败（错误码 " + Marshal.GetLastWin32Error() + "）");
+        }
 
         IsEmbedded = true;
         MoveWindow(GameHwnd, 0, 0, Math.Max(64, _lastWidth), Math.Max(64, _lastHeight), true);
@@ -116,6 +120,18 @@ public sealed class NativeEmbedSession : IDisposable
     }
 
     private int _lastWidth = 800, _lastHeight = 600;
+
+    /// <summary>把窗口样式还原成嵌入前的样子（嵌入失败时用）。</summary>
+    private void RestoreStyle()
+    {
+        try
+        {
+            SetWindowLongPtr(GameHwnd, GWL_STYLE, new IntPtr(_styleBefore));
+            SetWindowPos(GameHwnd, IntPtr.Zero, 0, 0, 0, 0,
+                SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER);
+        }
+        catch { }
+    }
 
     /// <summary>有些引擎启动后会自己把标题栏/边框加回来：重新去一次。</summary>
     public void ReapplyChrome()
