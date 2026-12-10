@@ -21,20 +21,20 @@
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Button Style="{StaticResource PipelineStepButton}"
                                     Command="{Binding Command}" ToolTip="{Binding ToolTip}"
-                                    Background="{Binding StepBackground, Converter={StaticResource StringToBrush}}">
+                                    Background="{Binding StepBackground}">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <Border Width="22" Height="22" CornerRadius="11" BorderThickness="1"
-                                            Background="{Binding DotBackground, Converter={StaticResource StringToBrush}}"
-                                            BorderBrush="{Binding DotBorder, Converter={StaticResource StringToBrush}}">
+                                            Background="{Binding DotBackground}"
+                                            BorderBrush="{Binding DotBorder}">
                                         <TextBlock Text="{Binding DotText}" FontSize="11" FontWeight="Bold"
-                                                   Foreground="{Binding DotForeground, Converter={StaticResource StringToBrush}}"
+                                                   Foreground="{Binding DotForeground}"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
                                     <TextBlock Text="{Binding Label}" FontSize="13" Margin="8,0,0,0" VerticalAlignment="Center"
                                                FontWeight="{Binding LabelWeight}"
-                                               Foreground="{Binding LabelForeground, Converter={StaticResource StringToBrush}}"/>
+                                               Foreground="{Binding LabelForeground}"/>
                                     <TextBlock Text="{Binding Meta}" FontSize="11" Margin="8,0,0,0" VerticalAlignment="Center"
-                                               Foreground="{Binding MetaForeground, Converter={StaticResource StringToBrush}}"
+                                               Foreground="{Binding MetaForeground}"
                                                Visibility="{Binding Meta, Converter={StaticResource NotEmptyToVis}}"/>
                                 </StackPanel>
                             </Button>

@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Media;
 
 namespace GTBox.App;
 
@@ -50,13 +51,18 @@ public sealed class PipelineStep : INotifyPropertyChanged
     }
 
     public string DotText => State == Done ? "✓" : Index.ToString();
-    public string DotBackground => State switch { Done => "#1E3330", Now => "#6C8CFF", _ => "Transparent" };
-    public string DotBorder => State switch { Done => "#3F7A5C", Now => "#6C8CFF", _ => "#3A4252" };
-    public string DotForeground => State switch { Done => "#5BD08A", Now => "#FFFFFF", _ => "#96A0B2" };
-    public string LabelForeground => State == Now ? "#E9EDF5" : "#96A0B2";
+
+    private static Brush Res(string key, string fallback) =>
+        Application.Current?.TryFindResource(key) as Brush
+        ?? new SolidColorBrush((Color)ColorConverter.ConvertFromString(fallback));
+
+    public Brush DotBackground => State switch { Done => Res("PipeDoneDot", "#1E3330"), Now => Res("PipeNowDot", "#6C8CFF"), _ => Res("PipeTodoDot", "Transparent") };
+    public Brush DotBorder => State switch { Done => Res("PipeDoneBorder", "#3F7A5C"), Now => Res("PipeNowDot", "#6C8CFF"), _ => Res("PipeTodoBorder", "#3A4252") };
+    public Brush DotForeground => State switch { Done => Res("PipeDoneText", "#5BD08A"), Now => Res("PipeNowText", "#FFFFFF"), _ => Res("PipeTodoText", "#96A0B2") };
+    public Brush LabelForeground => State == Now ? Res("PipeNowLabel", "#E9EDF5") : Res("PipeTodoText", "#96A0B2");
     public FontWeight LabelWeight => State == Now ? FontWeights.SemiBold : FontWeights.Normal;
-    public string MetaForeground => State == Now ? "#6C8CFF" : "#96A0B2";
-    public string StepBackground => State == Now ? "#242C44" : "Transparent";
+    public Brush MetaForeground => State == Now ? Res("PipeNowMeta", "#6C8CFF") : Res("PipeTodoText", "#96A0B2");
+    public Brush StepBackground => State == Now ? Res("PipeNowStep", "#242C44") : Res("PipeTodoDot", "Transparent");
 
     private void OnPropertyChanged([CallerMemberName] string? name = null)
         => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));

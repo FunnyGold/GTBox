@@ -28,6 +28,19 @@
     <SolidColorBrush x:Key="Warn" Color="{StaticResource WarnColor}"/>
     <SolidColorBrush x:Key="Danger" Color="{StaticResource DangerColor}"/>
 
+    <!-- 流程条四步配色：待办 / 当前 / 已完成 -->
+    <SolidColorBrush x:Key="PipeTodoDot" Color="Transparent"/>
+    <SolidColorBrush x:Key="PipeTodoBorder" Color="#3A4252"/>
+    <SolidColorBrush x:Key="PipeTodoText" Color="#96A0B2"/>
+    <SolidColorBrush x:Key="PipeNowDot" Color="#6C8CFF"/>
+    <SolidColorBrush x:Key="PipeNowText" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="PipeNowLabel" Color="#E9EDF5"/>
+    <SolidColorBrush x:Key="PipeNowMeta" Color="#6C8CFF"/>
+    <SolidColorBrush x:Key="PipeNowStep" Color="#242C44"/>
+    <SolidColorBrush x:Key="PipeDoneDot" Color="#1E3330"/>
+    <SolidColorBrush x:Key="PipeDoneBorder" Color="#3F7A5C"/>
+    <SolidColorBrush x:Key="PipeDoneText" Color="#5BD08A"/>
+
     <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,1">
         <GradientStop Color="{StaticResource AccentColor}" Offset="0"/>
         <GradientStop Color="{StaticResource Accent2Color}" Offset="1"/>
