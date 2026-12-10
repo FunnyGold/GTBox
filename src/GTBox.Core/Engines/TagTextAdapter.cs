@@ -101,6 +101,11 @@ public sealed class TagTextAdapter : IEngineAdapter
                     var trimmed = raw.Trim();
                     var body = TrailingTags.Replace(trimmed, "");
                     if (body != seg.Original) { result.Warnings.Add($"{seg.File}:{ln} 原文不匹配，跳过"); continue; }
+                    if (!EncodingHelper.CanEncode(enc, seg.Translated))
+                    {
+                        result.Warnings.Add($"{seg.File}:{ln} 译文里有 {enc.WebName} 表示不了的字，已跳过");
+                        continue;
+                    }
                     var tags = trimmed[body.Length..];
                     lines[ln - 1] = leading + seg.Translated + tags;
                     changed++;

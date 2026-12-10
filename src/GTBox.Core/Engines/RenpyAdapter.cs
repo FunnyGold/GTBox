@@ -298,6 +298,11 @@ public sealed class RenpyAdapter : IEngineAdapter
                     var line = lines[ln - 1];
                     var m = SayLine.Match(line);
                     if (!m.Success || m.Groups["text"].Value != seg.Original) { result.Warnings.Add($"{seg.File}:{ln} 原文不匹配，跳过"); continue; }
+                    if (!EncodingHelper.CanEncode(enc, seg.Translated))
+                    {
+                        result.Warnings.Add($"{seg.File}:{ln} 译文里有 {enc.WebName} 表示不了的字，已跳过");
+                        continue;
+                    }
                     var g = m.Groups["text"];
                     var replaced = line[..g.Index] + Escape(seg.Translated) + line[(g.Index + g.Length)..];
                     lines[ln - 1] = replaced;

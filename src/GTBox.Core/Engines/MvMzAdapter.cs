@@ -274,7 +274,7 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
             try
             {
                 if (options.ClearReadOnly) ClearReadOnly(path);
-                var raw = ReadText(path);
+                var (raw, enc) = EncodingHelper.ReadText(path);
                 var root = JsonNode.Parse(raw, documentOptions: new JsonDocumentOptions { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip });
                 int changed = 0;
                 foreach (var seg in group)
@@ -286,6 +286,11 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
                         result.Warnings.Add($"{seg.File} 的 {seg.Locator} 原文不匹配，已跳过");
                         continue;
                     }
+                    if (!EncodingHelper.CanEncode(enc, seg.Translated))
+                    {
+                        result.Warnings.Add($"{seg.File} 的 {seg.Locator} 译文里有 {enc.WebName} 表示不了的字，已跳过");
+                        continue;
+                    }
                     if (JsonPath.TrySet(root, seg.Locator, seg.Translated)) changed++;
                     else result.Warnings.Add($"{seg.File} 写回失败：{seg.Locator}");
                 }
@@ -293,7 +298,7 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
                 {
                     var pretty = raw.Contains('\n');
                     var outJson = root!.ToJsonString(new JsonSerializerOptions { WriteIndented = pretty, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
-                    EncodingHelper.WriteText(path, outJson, new UTF8Encoding(false));
+                    EncodingHelper.WriteText(path, outJson, enc);
                     result.FilesChanged++;
                     result.ValuesChanged += changed;
                     progress?.Report($"{group.Key}：写入 {changed} 处");

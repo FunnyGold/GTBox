@@ -105,6 +105,14 @@ public sealed class AsarArchive
             catch (FormatException) { return; }
         }
 
+        // 条目大小超过 int 会被截断成负数，后面读取时只会报「大小不合法」；
+        // 这里直接跳过并记日志，别让一个超大资源文件（通常是图片/音频）把整个 asar 拖垮
+        if (size < 0 || size > int.MaxValue)
+        {
+            Log.Warn($"跳过大小异常的 asar 条目（{size} 字节）：{prefix}");
+            return;
+        }
+
         archive.Entries.Add(new Entry
         {
             Name = prefix,

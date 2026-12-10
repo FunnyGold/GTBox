@@ -132,17 +132,22 @@ public sealed class GenericAdapter : IEngineAdapter
                 int changed = 0;
                 if (ext == ".json")
                 {
-                    var (text, _) = EncodingHelper.ReadText(path);
+                    var (text, enc) = EncodingHelper.ReadText(path);
                     var root = JsonNode.Parse(text);
                     foreach (var seg in group)
                     {
                         var cur = JsonPath.AsString(JsonPath.Resolve(root, seg.Locator));
                         if (cur != seg.Original) { result.Warnings.Add($"{seg.File}::{seg.Locator} 原文不匹配，跳过"); continue; }
+                        if (!EncodingHelper.CanEncode(enc, seg.Translated))
+                        {
+                            result.Warnings.Add($"{seg.File}::{seg.Locator} 译文里有 {enc.WebName} 表示不了的字，已跳过");
+                            continue;
+                        }
                         if (JsonPath.TrySet(root, seg.Locator, seg.Translated)) changed++;
                     }
                     if (changed > 0)
                         EncodingHelper.WriteText(path, root!.ToJsonString(new JsonSerializerOptions { WriteIndented = text.Contains('\n'), Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }),
-                            new System.Text.UTF8Encoding(false));
+                            enc);
                 }
                 else
                 {
@@ -153,6 +158,11 @@ public sealed class GenericAdapter : IEngineAdapter
                     {
                         if (!int.TryParse(seg.Locator, out var ln) || ln < 1 || ln > lines.Length) continue;
                         if (lines[ln - 1] != seg.Original) { result.Warnings.Add($"{seg.File}:{ln} 原文不匹配，跳过"); continue; }
+                        if (!EncodingHelper.CanEncode(enc, seg.Translated))
+                        {
+                            result.Warnings.Add($"{seg.File}:{ln} 译文里有 {enc.WebName} 表示不了的字，已跳过");
+                            continue;
+                        }
                         lines[ln - 1] = seg.Translated;
                         changed++;
                     }
