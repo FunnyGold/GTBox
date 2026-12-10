@@ -192,7 +192,7 @@
                                                     <TextBlock Text="不改游戏文件" Style="{StaticResource MenuHintText}"/>
                                                 </Grid>
                                             </Button>
-                                            <Button Style="{StaticResource MenuItemButton}" Command="{Binding RunInHostCommand}">
+                                            <Button Style="{StaticResource MenuItemButton}" Command="{Binding RunInHostCommand}" ToolTip="在 GTBox 里直接运行游戏，边玩边翻译（不改游戏文件）">
                                                 <Grid>
                                                     <TextBlock Text="在 GTBox 里运行"/>
                                                     <TextBlock Text="内置宿主" Style="{StaticResource MenuHintText}"/>
@@ -336,7 +336,7 @@
                                                 <TextBlock Text="{Binding StatsText}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,6,0,0"/>
                                                 <TextBlock Text="{Binding BackupUsageText}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,2,0,0"/>
                                                 <WrapPanel Margin="0,8,0,0">
-                                                    <Button Content="残翻扫描" Command="{Binding AuditResidueCommand}" Style="{StaticResource SubtleButton}" FontSize="11" Padding="8,4"/>
+                                                    <Button Content="残翻扫描" Command="{Binding AuditResidueCommand}" Style="{StaticResource SubtleButton}" FontSize="11" Padding="8,4" ToolTip="找出引擎能提取但项目里没有、或翻漏了的文本" />
                                                 </WrapPanel>
                                             </StackPanel>
                                         </Border>
@@ -351,9 +351,9 @@
                                         <TextBlock Text="作弊插件（MV/MZ/VX Ace，单机）" Style="{StaticResource H2}" FontSize="12" Margin="0,16,0,6"/>
                                         <WrapPanel>
                                             <Button Content="安装/更新作弊插件" Command="{Binding ApplyCheatCommand}" Style="{StaticResource GhostButton}"
-                                                    FontSize="11" Padding="8,5"/>
+                                                    FontSize="11" Padding="8,5" ToolTip="往游戏目录写一个只读插件/脚本（写前自动备份，可一键卸载）" />
                                             <Button Content="卸载" Command="{Binding RemoveCheatCommand}" Style="{StaticResource SubtleButton}"
-                                                    FontSize="11" Margin="6,0,0,0"/>
+                                                    FontSize="11" Margin="6,0,0,0" ToolTip="卸载作弊插件并把游戏文件还原回去" />
                                         </WrapPanel>
                                         <TextBlock Text="{Binding CheatStatus}" Style="{StaticResource MutedText}" FontSize="11"
                                                    Margin="0,4,0,0" TextWrapping="Wrap"/>
@@ -427,7 +427,7 @@
                                                    Visibility="{Binding SaveBackups.Count, Converter={StaticResource EmptyToVis}}"/>
 
                                         <Button Content="从库中移除" Command="{Binding RemoveGameCommand}" Style="{StaticResource DangerButton}"
-                                                Margin="0,18,0,0" HorizontalAlignment="Left" FontSize="11.5" Padding="10,6"/>
+                                                Margin="0,18,0,0" HorizontalAlignment="Left" FontSize="11.5" Padding="10,6" ToolTip="把这个游戏从库里去掉（不会删游戏文件，项目和备份都保留）" />
                                     </StackPanel>
                                 </ScrollViewer>
                             </Border>
@@ -454,7 +454,7 @@
                 <ctl:PageHeader.Actions>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock Text="{Binding GameEngineText}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,14,0"/>
-                        <Button Content="残翻扫描" Command="{Binding AuditResidueCommand}" Style="{StaticResource GhostButton}"/>
+                        <Button Content="残翻扫描" Command="{Binding AuditResidueCommand}" Style="{StaticResource GhostButton}" ToolTip="找出引擎能提取但项目里没有、或翻漏了的文本" />
                         <Button Content="术语表" Click="OnGoGlossaryClick" Style="{StaticResource SubtleButton}" Margin="8,0,0,0"/>
                     </StackPanel>
                 </ctl:PageHeader.Actions>
@@ -533,11 +533,11 @@
                                 <Border Height="1" Background="{StaticResource Border}" Margin="0,6,0,10"/>
 
                                 <WrapPanel>
-                                    <Button Content="只回写这张地图" Command="{Binding ApplyMapCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
+                                    <Button Content="只回写这张地图" Command="{Binding ApplyMapCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6" ToolTip="只把选中地图的译文写回游戏文件（写前自动备份）" />
                                     <Button Content="运行时覆盖" Command="{Binding InstallOverlayCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"
                                             ToolTip="MV/MZ 专用：不改 data，只放一个只读插件"/>
-                                    <Button Content="卸载覆盖" Command="{Binding UninstallOverlayCommand}" Style="{StaticResource SubtleButton}" Margin="0,0,8,6"/>
-                                    <Button Content="还原最近备份" Command="{Binding RestoreLatestCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
+                                    <Button Content="卸载覆盖" Command="{Binding UninstallOverlayCommand}" Style="{StaticResource SubtleButton}" Margin="0,0,8,6" ToolTip="删掉运行时覆盖插件，游戏恢复用原版 data" />
+                                    <Button Content="还原最近备份" Command="{Binding RestoreLatestCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6" ToolTip="把最近一次回写前的原始文件还原回游戏目录" />
                                     <Border Width="1" Background="{StaticResource Border}" Margin="2,2,10,8"/>
                                     <Button Content="导出 JSON" Command="{Binding ExportJsonCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
                                     <Button Content="导出 CSV" Command="{Binding ExportCsvCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
@@ -595,11 +595,11 @@
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
                                     <Button Content="扫描重复原文" Command="{Binding ScanDuplicatesCommand}" Style="{StaticResource GhostButton}"
-                                            FontSize="11" Padding="9,5"/>
+                                            FontSize="11" Padding="9,5" ToolTip="找出原文相同但译文不一致或缺失的条目" />
                                     <Button Content="把已有译文补齐" Command="{Binding FillDuplicatesCommand}" Style="{StaticResource PrimaryButton}"
-                                            FontSize="11" Padding="9,5" Margin="8,0,0,0"/>
+                                            FontSize="11" Padding="9,5" Margin="8,0,0,0" ToolTip="把相同原文的已有译文复制到缺译的条目上（不花额度）" />
                                     <Button Content="回写" Command="{Binding ApplyCommand}" Style="{StaticResource SubtleButton}"
-                                            FontSize="11" Padding="9,5" Margin="8,0,0,0"/>
+                                            FontSize="11" Padding="9,5" Margin="8,0,0,0" ToolTip="把译文写回游戏文件（写前自动备份）" />
                                 </StackPanel>
                             </Grid>
                         </Border>
@@ -686,16 +686,16 @@
                             <Border Background="#0B0E13" CornerRadius="8" Padding="14" Margin="0,6,0,0">
                                 <StackPanel>
                                     <WrapPanel>
-                                        <Button Content="加入当前地图" Command="{Binding EnqueueCurrentCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5"/>
-                                        <Button Content="加入连翻 N 张" Command="{Binding EnqueueRangeCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5"/>
-                                        <Button Content="加入到地图尾" Command="{Binding EnqueueToEndCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5"/>
-                                        <Button Content="全部加入" Command="{Binding EnqueueAllCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5"/>
+                                        <Button Content="加入当前地图" Command="{Binding EnqueueCurrentCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" ToolTip="把当前地图加入翻译队列" />
+                                        <Button Content="加入连翻 N 张" Command="{Binding EnqueueRangeCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" ToolTip="把从当前地图起的 N 张加入队列" />
+                                        <Button Content="加入到地图尾" Command="{Binding EnqueueToEndCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" ToolTip="把当前地图到末尾的全部地图加入队列" />
+                                        <Button Content="全部加入" Command="{Binding EnqueueAllCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" ToolTip="把这个游戏所有有未译条目的地图加入队列" />
                                         <Border Width="1" Background="{StaticResource Border}" Margin="6,4"/>
-                                        <Button Content="加入回写（当前）" Command="{Binding EnqueueApplyCurrentCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5"/>
-                                        <Button Content="加入回写（全部已翻）" Command="{Binding EnqueueApplyAllCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5"/>
+                                        <Button Content="加入回写（当前）" Command="{Binding EnqueueApplyCurrentCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" ToolTip="把当前地图的回写任务加入队列" />
+                                        <Button Content="加入回写（全部已翻）" Command="{Binding EnqueueApplyAllCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" ToolTip="把所有已翻译地图的回写任务加入队列" />
                                         <Border Width="1" Background="{StaticResource Border}" Margin="6,4"/>
-                                        <Button Content="开始队列" Command="{Binding StartQueueCommand}" Style="{StaticResource PrimaryButton}" Padding="10,5" FontSize="11.5"/>
-                                        <Button Content="清空" Command="{Binding ClearQueueCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5"/>
+                                        <Button Content="开始队列" Command="{Binding StartQueueCommand}" Style="{StaticResource PrimaryButton}" Padding="10,5" FontSize="11.5" ToolTip="按顺序执行队列里的任务（翻译 / 回写）" />
+                                        <Button Content="清空" Command="{Binding ClearQueueCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" ToolTip="清空翻译队列（不影响已经翻好的内容）" />
                                         <CheckBox Content="队列结束后自动回写" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding AutoApplyAfterQueue}"
                                                   FontSize="10.5" VerticalAlignment="Center" Margin="10,0,0,0"/>
                                     </WrapPanel>
@@ -793,7 +793,7 @@
                                                           SelectedIndex="{Binding HistoryFilterIndex, Mode=TwoWay}"
                                                           Style="{StaticResource DarkCombo}" FontSize="10" HorizontalAlignment="Left" Margin="0,0,0,4"/>
                                                 <Button DockPanel.Dock="Top" Content="清空历史" Click="OnClearQueueHistory"
-                                                        Style="{StaticResource SubtleButton}" HorizontalAlignment="Right" FontSize="10"/>
+                                                        Style="{StaticResource SubtleButton}" HorizontalAlignment="Right" FontSize="10" ToolTip="清空队列的执行历史" />
                                                 <ScrollViewer MaxHeight="110" VerticalScrollBarVisibility="Auto" Margin="0,4,0,0">
                                                     <ItemsControl ItemsSource="{Binding FilteredQueueHistory}">
                                                         <ItemsControl.ItemTemplate>
@@ -899,17 +899,17 @@
                                         <TextBlock Text="{Binding SelectedSaveFile.Path}" Style="{StaticResource MutedTextNoWrap}"
                                                    FontSize="10.5" TextTrimming="CharacterEllipsis" ToolTip="{Binding SelectedSaveFile.Path}"/>
                                         <WrapPanel Margin="0,10,0,0">
-                                            <Button Content="备份并写入" Command="{Binding ApplySaveCommand}" Style="{StaticResource PrimaryButton}"/>
-                                            <Button Content="还原最近备份" Command="{Binding RestoreSaveCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                                            <Button Content="备份并写入" Command="{Binding ApplySaveCommand}" Style="{StaticResource PrimaryButton}" ToolTip="先备份当前存档再写入修改（可随时还原）" />
+                                            <Button Content="还原最近备份" Command="{Binding RestoreSaveCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0" ToolTip="把最近一次存档修改前的备份还原回去" />
                                             <Button Content="打开存档目录" Command="{Binding OpenSaveDirCommand}" Style="{StaticResource SubtleButton}" Margin="4,0,0,0"/>
                                             <CheckBox Content="显示全部字段" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding ShowAllSaveFields}"
                                                       VerticalAlignment="Center" Margin="10,0,0,0" ToolTip="自定义存档里的额外数值/文本也会列出来"/>
                                         </WrapPanel>
                                         <WrapPanel Margin="0,8,0,0">
                                             <TextBlock Text="快捷" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                            <Button Content="满钱" Command="{Binding FillSaveGoldCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5"/>
-                                            <Button Content="满级" Command="{Binding FillSaveLevelsCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" Margin="6,0,0,0"/>
-                                            <Button Content="已有道具×99" Command="{Binding FillSaveItemsCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" Margin="6,0,0,0"/>
+                                            <Button Content="满钱" Command="{Binding FillSaveGoldCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" ToolTip="把存档里的金钱改成最大值" />
+                                            <Button Content="满级" Command="{Binding FillSaveLevelsCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" Margin="6,0,0,0" ToolTip="把队伍里所有角色的等级改成满级" />
+                                            <Button Content="已有道具×99" Command="{Binding FillSaveItemsCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" Margin="6,0,0,0" ToolTip="把已有道具的数量改成 99" />
                                             <TextBox Width="200" Style="{StaticResource InputBox}" Margin="14,0,0,0"
                                                      Text="{Binding SaveFieldSearch, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                      ToolTip="按名称/路径/当前值搜索字段"/>
@@ -920,8 +920,8 @@
                                         <Border Background="#0B0E13" CornerRadius="8" Padding="8" Margin="0,4,0,0">
                                             <DockPanel>
                                                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
-                                                    <Button Content="还原选中" Command="{Binding RestoreSelectedSaveBackupCommand}" Style="{StaticResource SubtleButton}" FontSize="10"/>
-                                                    <Button Content="清理旧备份（保留 10 份）" Command="{Binding CleanupSaveBackupsCommand}" Style="{StaticResource SubtleButton}" FontSize="10" Margin="6,0,0,0"/>
+                                                    <Button Content="还原选中" Command="{Binding RestoreSelectedSaveBackupCommand}" Style="{StaticResource SubtleButton}" FontSize="10" ToolTip="用选中的这份存档备份覆盖当前存档" />
+                                                    <Button Content="清理旧备份（保留 10 份）" Command="{Binding CleanupSaveBackupsCommand}" Style="{StaticResource SubtleButton}" FontSize="10" Margin="6,0,0,0" ToolTip="删掉最旧的存档备份，只留最近 10 份" />
                                                 </StackPanel>
                                                 <ListBox ItemsSource="{Binding SaveEditBackups}" SelectedItem="{Binding SelectedSaveBackup, Mode=TwoWay}"
                                                          MaxHeight="90" Background="Transparent" BorderThickness="0">
@@ -1008,9 +1008,9 @@
                                         <Button Content="停用选中" Click="OnGlossaryDisableSelected" Style="{StaticResource SubtleButton}" Margin="0,0,6,6"/>
                                         <Button Content="锁定选中" Click="OnGlossaryLockSelected" Style="{StaticResource SubtleButton}" Margin="0,0,6,6"
                                                 ToolTip="锁定=已校对：不会被翻译术语覆盖，也不会被导入更新"/>
-                                        <Button Content="解锁选中" Click="OnGlossaryUnlockSelected" Style="{StaticResource SubtleButton}" Margin="0,0,6,6"/>
+                                        <Button Content="解锁选中" Click="OnGlossaryUnlockSelected" Style="{StaticResource SubtleButton}" Margin="0,0,6,6" ToolTip="解锁选中的术语：解锁后才会被合并清理改动" />
                                         <Button Content="删除选中" Click="OnDeleteGlossarySelected" Style="{StaticResource SubtleButton}"
-                                                Margin="0,0,14,6" Foreground="{StaticResource Danger}"/>
+                                                Margin="0,0,14,6" Foreground="{StaticResource Danger}" ToolTip="删除选中的术语（不可恢复，建议先导出 CSV 备份）" />
                                         <CheckBox Content="强制覆盖译文" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding GlossaryEnforce}"
                                                   VerticalAlignment="Center" Margin="0,0,14,6"
                                                   ToolTip="开启后：翻译时把译文里的术语原文强制换成术语译文，可一键套到已有译文"/>
@@ -1103,7 +1103,7 @@
                                                 <DataGridTemplateColumn.CellTemplate>
                                                     <DataTemplate>
                                                         <Button Content="删除" Tag="{Binding}" Click="OnDeleteGlossaryClick" Style="{StaticResource SubtleButton}"
-                                                                FontSize="10.5" Foreground="{StaticResource Danger}"/>
+                                                                FontSize="10.5" Foreground="{StaticResource Danger}" ToolTip="删除这一条术语（不可恢复）" />
                                                     </DataTemplate>
                                                 </DataGridTemplateColumn.CellTemplate>
                                             </DataGridTemplateColumn>
@@ -1129,9 +1129,9 @@
                                 <Border Background="#0B0E13" CornerRadius="8" Padding="14" Margin="0,6,0,0">
                                     <StackPanel>
                                         <WrapPanel>
-                                            <Button Content="扫描当前游戏原文" Command="{Binding SuggestGlossaryCommand}" Style="{StaticResource GhostButton}" FontSize="11.5"/>
-                                            <Button Content="全部加入" Command="{Binding AddAllSuggestionsCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" Margin="6,0,0,0"/>
-                                            <Button Content="清空候选" Command="{Binding ClearSuggestionsCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" Margin="6,0,0,0"/>
+                                            <Button Content="扫描当前游戏原文" Command="{Binding SuggestGlossaryCommand}" Style="{StaticResource GhostButton}" FontSize="11.5" ToolTip="从当前游戏的文本里找出反复出现的人名/地名候选" />
+                                            <Button Content="全部加入" Command="{Binding AddAllSuggestionsCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" Margin="6,0,0,0" ToolTip="把扫描出的候选全部加入术语表" />
+                                            <Button Content="清空候选" Command="{Binding ClearSuggestionsCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" Margin="6,0,0,0" ToolTip="清空扫描出来的候选术语" />
                                         </WrapPanel>
                                         <DataGrid ItemsSource="{Binding GlossarySuggestions}" Height="150" Style="{StaticResource DarkGrid}" Margin="0,6,0,0">
                                             <DataGrid.Columns>
@@ -1182,7 +1182,7 @@
                                     <TextBlock Text="· 相同原文只翻译一次，命中缓存不消耗额度" Style="{StaticResource MutedText}"
                                                VerticalAlignment="Center" Margin="10,0,0,0"/>
                                     <Button Content="清空缓存" Command="{Binding ClearCacheCommand}" Style="{StaticResource SubtleButton}"
-                                            Margin="10,0,0,0"/>
+                                            Margin="10,0,0,0" ToolTip="清掉译文缓存：相同原文下次会重新翻译（会再花额度）" />
                                 </WrapPanel>
                             </Border>
                         </Grid>
@@ -1246,8 +1246,8 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="Godot pck" Style="{StaticResource H2}" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                                    <Button Content="解包 pck…" Command="{Binding UnpackPckCommand}" Style="{StaticResource GhostButton}" FontSize="11.5" Padding="8,5"/>
-                                    <Button Content="目录打包成 pck…" Command="{Binding PackPckCommand}" Style="{StaticResource GhostButton}" FontSize="11.5" Padding="8,5" Margin="8,0,0,0"/>
+                                    <Button Content="解包 pck…" Command="{Binding UnpackPckCommand}" Style="{StaticResource GhostButton}" FontSize="11.5" Padding="8,5" ToolTip="把 Godot 的 .pck 解包成文件目录（只读游戏文件）" />
+                                    <Button Content="目录打包成 pck…" Command="{Binding PackPckCommand}" Style="{StaticResource GhostButton}" FontSize="11.5" Padding="8,5" Margin="8,0,0,0" ToolTip="把一个目录打包成 Godot .pck（会覆盖选定的 pck 文件，注意备份）" />
                                 </StackPanel>
                                 <TextBlock Grid.Column="1" Text="{Binding PckStatus}" Style="{StaticResource MutedTextNoWrap}" FontSize="11"
                                            Margin="14,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
@@ -1332,7 +1332,7 @@
                                         <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
                                             <Button Content="测试连接" Command="{Binding TestProviderCommand}" Style="{StaticResource PrimaryButton}"/>
                                             <Button Content="获取模型" Command="{Binding FetchModelsCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
-                                            <Button Content="局域网预设" Command="{Binding ApplyLanPresetCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                                            <Button Content="局域网预设" Command="{Binding ApplyLanPresetCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0" ToolTip="把翻译参数改成局域网/内网模型适用的预设" />
                                         </StackPanel>
                                         <TextBlock Style="{StaticResource MutedText}" FontSize="11" Margin="2,8,0,0" TextWrapping="Wrap"
                                                    Text="DeepSeek：https://api.deepseek.com/v1，模型 deepseek-chat。LM Studio 局域网：在服务器那台开 Local Server + Serve on Local Network，这里填 http://其他电脑IP:1234/v1，密钥随便填，点「获取模型」选模型；连不上先在服务器上放行防火墙 1234 端口。"/>
@@ -1464,8 +1464,8 @@
                                             </StackPanel>
                                         </WrapPanel>
                                         <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                                            <Button Content="安装/更新作弊插件" Command="{Binding ApplyCheatCommand}" Style="{StaticResource PrimaryButton}"/>
-                                            <Button Content="卸载" Command="{Binding RemoveCheatCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                                            <Button Content="安装/更新作弊插件" Command="{Binding ApplyCheatCommand}" Style="{StaticResource PrimaryButton}" ToolTip="往游戏目录写一个只读插件/脚本（写前自动备份，可一键卸载）" />
+                                            <Button Content="卸载" Command="{Binding RemoveCheatCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0" ToolTip="卸载作弊插件并把游戏文件还原回去" />
                                             <TextBlock Text="{Binding CheatStatus}" Style="{StaticResource MutedText}"
                                                        VerticalAlignment="Center" Margin="12,0,0,0"/>
                                         </StackPanel>
@@ -1495,8 +1495,8 @@
                                             </StackPanel>
                                         </Grid>
                                         <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                            <Button Content="应用字体修复" Command="{Binding ApplyFontCommand}" Style="{StaticResource PrimaryButton}"/>
-                                            <Button Content="还原字体" Command="{Binding RemoveFontCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                                            <Button Content="应用字体修复" Command="{Binding ApplyFontCommand}" Style="{StaticResource PrimaryButton}" ToolTip="往游戏里放一个只读字体插件（写前自动备份，可一键还原）" />
+                                            <Button Content="还原字体" Command="{Binding RemoveFontCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0" ToolTip="删掉字体修复插件并还原 plugins.js" />
                                             <Button Content="重新检测" Command="{Binding CheckFontCommand}" Style="{StaticResource SubtleButton}" Margin="4,0,0,0"/>
                                         </StackPanel>
                                     </StackPanel>
@@ -1511,7 +1511,7 @@
                                             <CheckBox Content="启动游戏后自动生成封面" Style="{StaticResource DarkCheckBox}"
                                                       IsChecked="{Binding AutoCoverOnLaunch, Mode=TwoWay}" VerticalAlignment="Center"/>
                                             <Button Content="给所有缺封面的游戏批量生成" Command="{Binding AutoCoverAllCommand}"
-                                                    Style="{StaticResource GhostButton}" FontSize="11.5" Margin="16,0,0,0"/>
+                                                    Style="{StaticResource GhostButton}" FontSize="11.5" Margin="16,0,0,0" ToolTip="给库里所有没有封面的游戏自动生成封面（会逐个启动游戏截图）" />
                                         </StackPanel>
                                     </StackPanel>
                                 </Border>
@@ -1644,9 +1644,9 @@
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="{Binding LastHostGameText}" Style="{StaticResource MutedText}" FontSize="11"
                                                    VerticalAlignment="Center" Margin="0,0,10,0"/>
-                                        <Button Content="继续上次" Command="{Binding ContinueLastHostCommand}" Style="{StaticResource SubtleButton}" Margin="0,0,8,0"/>
-                                        <Button Content="打开独立窗口" Command="{Binding OpenHostWindowCommand}" Style="{StaticResource SubtleButton}" Margin="0,0,8,0"/>
-                                        <Button Content="停止并清空" Click="OnStopInlineHostClick" Style="{StaticResource SubtleButton}"/>
+                                        <Button Content="继续上次" Command="{Binding ContinueLastHostCommand}" Style="{StaticResource SubtleButton}" Margin="0,0,8,0" ToolTip="用上次的游戏继续在 GTBox 里运行" />
+                                        <Button Content="打开独立窗口" Command="{Binding OpenHostWindowCommand}" Style="{StaticResource SubtleButton}" Margin="0,0,8,0" ToolTip="把运行页里的游戏改用独立窗口打开" />
+                                        <Button Content="停止并清空" Click="OnStopInlineHostClick" Style="{StaticResource SubtleButton}" ToolTip="停掉宿主里的游戏并清空运行页" />
                                     </StackPanel>
                                 </ctl:PageHeader.Actions>
                             </ctl:PageHeader>
