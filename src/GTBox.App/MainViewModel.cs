@@ -1013,11 +1013,19 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         try
         {
             if (!File.Exists(SelectedGame.ExePath)) { Ui.Error("找不到游戏主程序：" + SelectedGame.ExePath); return; }
-            Process.Start(new ProcessStartInfo(SelectedGame.ExePath)
+            var psi = new ProcessStartInfo(SelectedGame.ExePath)
             {
                 WorkingDirectory = SelectedGame.RootDir,
                 UseShellExecute = true
-            });
+            };
+            if (SelectedGame.EngineId == "electron")
+            {
+                // 从宿主继承来的 ELECTRON_RUN_AS_NODE=1 会让 Electron 游戏以 Node 模式启动后直接退出；
+                // UseShellExecute=true 时改不了环境变量，所以这类游戏走直接启动
+                psi.UseShellExecute = false;
+                psi.Environment.Remove("ELECTRON_RUN_AS_NODE");
+            }
+            Process.Start(psi);
             SelectedGame.LastLaunchAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
             Library.Save();
             OnPropertyChanged(nameof(SelectedGame));
