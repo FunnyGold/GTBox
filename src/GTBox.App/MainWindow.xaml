@@ -172,7 +172,7 @@
                             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                                 <TextBox Width="190" Style="{StaticResource InputBox}" Margin="0,0,10,0"
                                          Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
-                                         ToolTip="按标题 / 引擎搜索"/>
+                                         ToolTip="按标题 / 引擎搜索" Tag="搜索游戏名或路径"/>
                                 <Button Content="添加游戏" Command="{Binding AddGameCommand}" Style="{StaticResource PrimaryButton}"/>
                                 <Button Content="扫描文件夹" Command="{Binding AddFolderCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
                             </StackPanel>
@@ -617,7 +617,7 @@
                                               ToolTip="勾上：翻译时只翻该语言的条目；不勾：只筛列表"/>
                                     <TextBox Width="180" Style="{StaticResource InputBox}" Margin="0,0,8,6"
                                              Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=300}"
-                                             ToolTip="搜索原文或译文"/>
+                                             ToolTip="搜索原文或译文" Tag="搜索原文或译文"/>
                                     <CheckBox Content="重翻失败项" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding RetryFailed}"
                                               VerticalAlignment="Center" Margin="4,0,0,8"/>
                                 </WrapPanel>
@@ -950,7 +950,7 @@
                                             <Button Content="已有道具×99" Command="{Binding FillSaveItemsCommand}" Style="{StaticResource SubtleButton}" FontSize="11.5" Margin="6,0,0,0" ToolTip="把已有道具的数量改成 99" />
                                             <TextBox Width="200" Style="{StaticResource InputBox}" Margin="14,0,0,0"
                                                      Text="{Binding SaveFieldSearch, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                     ToolTip="按名称/路径/当前值搜索字段"/>
+                                                     ToolTip="按名称/路径/当前值搜索字段" Tag="搜索字段名或路径"/>
                                         </WrapPanel>
                                     </StackPanel>
                                     <Expander DockPanel.Dock="Bottom" Header="备份历史（选一条还原 / 清理旧备份）" Foreground="{StaticResource Muted}"
@@ -1019,7 +1019,7 @@
                                 <WrapPanel>
                                     <TextBox Width="260" Style="{StaticResource InputBox}"
                                              Text="{Binding GlossarySearch, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                             ToolTip="按原文或译文搜索（留空显示全部）"/>
+                                             ToolTip="按原文或译文搜索（留空显示全部）" Tag="搜索术语原文或译文"/>
                                     <Button Content="新增术语" Command="{Binding AddGlossaryCommand}" Style="{StaticResource PrimaryButton}" Margin="10,0,0,0"/>
                                     <Button Content="翻译术语…" Command="{Binding TranslateGlossaryCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
                                             ToolTip="把术语表里还没译文的条目批量发给当前引擎"/>
@@ -1654,7 +1654,7 @@
                                     </Grid>
                                     <TextBox Style="{StaticResource InputBox}" Margin="0,10,0,0"
                                              Text="{Binding UpdateFeedUrl, Mode=TwoWay}"
-                                             ToolTip="留空 = 用 GitHub 官方清单；内网/镜像环境可以填自己的地址"/>
+                                             ToolTip="留空 = 用 GitHub 官方清单；内网/镜像环境可以填自己的地址" Tag="留空 = 用 GitHub 官方清单"/>
                                     <TextBlock Style="{StaticResource MutedTextNoWrap}" FontSize="10.5" Margin="2,4,0,0"
                                                TextTrimming="CharacterEllipsis"
                                                Text="{Binding EffectiveFeedUrl}"/>
