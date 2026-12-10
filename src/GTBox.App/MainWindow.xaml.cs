@@ -382,8 +382,14 @@ public partial class MainWindow : Window, IUiService
     {
         if (DataContext is MainViewModel vm) vm.ClearQueueHistory();
     }
-    private void OnGlossaryEnableSelected(object sender, RoutedEventArgs e) => ToggleGlossaryEnabled(true);
+    /// <summary>表格选中行数变化 → 通知 VM（批量操作条据此显示/隐藏）。</summary>
+    private void OnGlossarySelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (DataContext is not MainViewModel vm) return;
+        try { vm.SetGlossarySelectionCount(GlossaryGrid.SelectedItems.Count); } catch { }
+    }
 
+    private void OnGlossaryEnableSelected(object sender, RoutedEventArgs e) => ToggleGlossaryEnabled(true);
     private void OnGlossaryDisableSelected(object sender, RoutedEventArgs e) => ToggleGlossaryEnabled(false);
 
     private void OnGlossaryLockSelected(object sender, RoutedEventArgs e) => ToggleGlossaryLocked(true);

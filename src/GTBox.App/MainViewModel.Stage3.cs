@@ -1,4 +1,5 @@
 using System.Windows.Input;
+using GTBox.Core;
 
 namespace GTBox.App;
 
@@ -24,6 +25,17 @@ public partial class MainViewModel
         new() { Title = "工具箱", PageIndex = 3 },
         new() { Title = "设置", PageIndex = 4 },
     };
+
+    /// <summary>设置页左侧子导航：0 翻译引擎 / 1 运行参数 / 2 数据与备份 / 3 外观与字体 / 4 本地服务 / 5 更新与关于。</summary>
+    public int SettingsSectionIndex
+    {
+        get => _settingsSectionIndex;
+        set { if (_settingsSectionIndex == value) return; _settingsSectionIndex = value; OnPropertyChanged(); }
+    }
+    private int _settingsSectionIndex;
+
+    /// <summary>数据目录的实际路径（设置 · 数据与备份里显示）。</summary>
+    public string DataDirText => AppPaths.DataDir;
 
     public double ProjectProgressPercent =>
         Project is null || Project.Total == 0 ? 0 : Math.Round(Project.DoneCount * 100.0 / Project.Total, 1);

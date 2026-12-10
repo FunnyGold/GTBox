@@ -209,6 +209,30 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public ObservableCollection<GlossaryEntry> GlossaryEntries { get; } = new();
     public ObservableCollection<GlossaryEntry> FilteredGlossary { get; } = new();
 
+    /// <summary>当前筛选下表格里的行数（术语表空态用；只有它变化时界面才需要重算可见性）。</summary>
+    public int GlossaryRowCount => FilteredGlossary.Count;
+
+    private int _glossarySelectedCount;
+
+    /// <summary>术语表表格当前选中了多少行（纯界面状态，由表格 SelectionChanged 回调）。</summary>
+    public int GlossarySelectedCount
+    {
+        get => _glossarySelectedCount;
+        private set
+        {
+            if (_glossarySelectedCount == value) return;
+            _glossarySelectedCount = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HasGlossarySelection));
+        }
+    }
+
+    /// <summary>选中行后批量操作条才出现；没选中任何行时隐藏。</summary>
+    public bool HasGlossarySelection => _glossarySelectedCount > 0;
+
+    /// <summary>表格选中行数变化时由界面回调（只维护界面状态，不碰任何业务逻辑）。</summary>
+    public void SetGlossarySelectionCount(int count) => GlossarySelectedCount = Math.Max(0, count);
+
     private string _glossarySearch = "";
     public string GlossarySearch
     {
@@ -317,6 +341,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         foreach (var e in GlossaryFilter.Apply(GlossaryEntries, GlossarySearch, scope, enabled, SelectedGame?.Id))
             FilteredGlossary.Add(e);
         OnPropertyChanged(nameof(GlossaryIncompleteText));
+        OnPropertyChanged(nameof(GlossaryRowCount));
         RefreshGlossaryCounts();
     }
     public ObservableCollection<GlossarySuggestionRow> GlossarySuggestions { get; } = new();
