@@ -256,6 +256,13 @@ public partial class MainWindow : Window, IUiService
         if (DataContext is MainViewModel vm) vm.SaveGlossaryDebounced();
     }
 
+    private void OnTranslationCellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
+    {
+        if (e.EditAction != DataGridEditAction.Commit) return;
+        // 手改过译文就等于还没回写：流程条上的「已写入」要撤掉
+        if (DataContext is MainViewModel vm) vm.MarkTranslationsEdited();
+    }
+
     private void OnQueueMouseDown(object sender, MouseButtonEventArgs e)
     {
         if (sender is FrameworkElement { DataContext: QueueItem item })

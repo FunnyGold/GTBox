@@ -123,6 +123,8 @@ public partial class MainViewModel
         var pending = Project?.PendingCount ?? 0;
         var extracted = total > 0;
         var translated = extracted && pending == 0;
+        // 又有没翻的条目了：之前那次回写的「已写入」就不作数了
+        if (pending > 0) _justApplied = false;
         var applied = translated && _justApplied;
 
         Set(0, extracted ? PipelineStep.Done : PipelineStep.Now, extracted ? $"{total} 条" : "");
@@ -143,5 +145,13 @@ public partial class MainViewModel
             PipelineSteps[index].State = state;
             PipelineSteps[index].Meta = meta;
         }
+    }
+
+    /// <summary>手改过译文：还没回写，流程条回到「回写」待办。</summary>
+    public void MarkTranslationsEdited()
+    {
+        if (!_justApplied) return;
+        _justApplied = false;
+        RefreshPipeline();
     }
 }

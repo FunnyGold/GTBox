@@ -629,7 +629,8 @@
                         <!-- 表格 -->
                         <Border Grid.Row="4" Background="{StaticResource Card}" BorderBrush="{StaticResource Border}"
                                 BorderThickness="1" CornerRadius="10" ClipToBounds="True">
-                            <DataGrid ItemsSource="{Binding Segments}" Style="{StaticResource DarkGrid}" MinHeight="180">
+                            <DataGrid ItemsSource="{Binding Segments}" Style="{StaticResource DarkGrid}" MinHeight="180"
+                                      CellEditEnding="OnTranslationCellEditEnding">
                                 <DataGrid.Columns>
                                     <DataGridTemplateColumn Header="状态" Width="66" IsReadOnly="True">
                                         <DataGridTemplateColumn.CellTemplate>
