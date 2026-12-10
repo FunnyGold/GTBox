@@ -52,10 +52,10 @@ public sealed class PipelineStep : INotifyPropertyChanged
     public string DotText => State == Done ? "✓" : Index.ToString();
     public string DotBackground => State switch { Done => "#1E3330", Now => "#6C8CFF", _ => "Transparent" };
     public string DotBorder => State switch { Done => "#3F7A5C", Now => "#6C8CFF", _ => "#3A4252" };
-    public string DotForeground => State switch { Done => "#5BD08A", Now => "#FFFFFF", _ => "#6B7488" };
+    public string DotForeground => State switch { Done => "#5BD08A", Now => "#FFFFFF", _ => "#96A0B2" };
     public string LabelForeground => State == Now ? "#E9EDF5" : "#96A0B2";
     public FontWeight LabelWeight => State == Now ? FontWeights.SemiBold : FontWeights.Normal;
-    public string MetaForeground => State == Now ? "#6C8CFF" : "#6B7488";
+    public string MetaForeground => State == Now ? "#6C8CFF" : "#96A0B2";
     public string StepBackground => State == Now ? "#242C44" : "Transparent";
 
     private void OnPropertyChanged([CallerMemberName] string? name = null)

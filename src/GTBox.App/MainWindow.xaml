@@ -180,7 +180,8 @@
 
                         <ctl:PipelineBar Grid.Row="1" Margin="0,14,0,0" Steps="{Binding PipelineSteps}">
                             <ctl:PipelineBar.Primary>
-                                <ctl:SplitButton Label="▶ 运行游戏" Command="{Binding LaunchCommand}" MenuWidth="250">
+                                <ctl:SplitButton Label="▶ 运行游戏" Command="{Binding LaunchCommand}" MenuWidth="250"
+                                                 ButtonToolTip="直接启动游戏（最快）；点 ▾ 选字幕外挂或在 GTBox 里运行">
                                     <ctl:SplitButton.Menu>
                                         <StackPanel>
                                             <TextBlock Text="运行方式" Style="{StaticResource MenuGroupLabel}"/>
@@ -462,7 +463,8 @@
             <ctl:PipelineBar Margin="0,10,0,0" Steps="{Binding PipelineSteps}">
                 <ctl:PipelineBar.Primary>
                     <StackPanel Orientation="Horizontal">
-                        <ctl:SplitButton Label="{Binding TranslateButtonText}" Command="{Binding TranslateCommand}" MenuWidth="250">
+                        <ctl:SplitButton Label="{Binding TranslateButtonText}" Command="{Binding TranslateCommand}" MenuWidth="250"
+                                         ButtonToolTip="翻译全部未翻译的条目；点 ▾ 可只翻当前地图、连翻多张或整包翻译">
                             <ctl:SplitButton.Menu>
                                 <StackPanel>
                                     <TextBlock Text="翻译范围" Style="{StaticResource MenuGroupLabel}"/>
@@ -662,7 +664,7 @@
                                             <Style TargetType="TextBlock">
                                                 <Setter Property="VerticalAlignment" Value="Center"/>
                                                 <Setter Property="FontSize" Value="11"/>
-                                                <Setter Property="Foreground" Value="#6F7C92"/>
+                                                <Setter Property="Foreground" Value="{StaticResource Muted}"/>
                                             </Style>
                                         </DataGridTextColumn.ElementStyle>
                                     </DataGridTextColumn>
@@ -671,7 +673,7 @@
                                             <Style TargetType="TextBlock">
                                                 <Setter Property="VerticalAlignment" Value="Center"/>
                                                 <Setter Property="FontSize" Value="10.5"/>
-                                                <Setter Property="Foreground" Value="#5C6980"/>
+                                                <Setter Property="Foreground" Value="{StaticResource Muted}"/>
                                             </Style>
                                         </DataGridTextColumn.ElementStyle>
                                     </DataGridTextColumn>
@@ -1224,8 +1226,7 @@
 
                         <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="0">
                             <DataGrid Style="{StaticResource DarkGrid}" ItemsSource="{Binding ExternalRows}"
-                                      AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="False"
-                                      HeadersVisibility="Column" GridLinesVisibility="None" RowHeight="28"
+                                      IsReadOnly="False" RowHeight="28" GridLinesVisibility="None"
                                       VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="ID" Binding="{Binding Key}" Width="90" IsReadOnly="True"/>

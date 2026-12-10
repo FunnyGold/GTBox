@@ -325,7 +325,7 @@
     </Style>
 
     <Style x:Key="MenuGroupLabel" TargetType="TextBlock">
-        <Setter Property="Foreground" Value="#6B7488"/>
+        <Setter Property="Foreground" Value="{StaticResource Muted}"/>
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
         <Setter Property="Padding" Value="8,6,8,3"/>
@@ -360,7 +360,7 @@
     </Style>
 
     <Style x:Key="MenuHintText" TargetType="TextBlock">
-        <Setter Property="Foreground" Value="#6B7488"/>
+        <Setter Property="Foreground" Value="{StaticResource Muted}"/>
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
         <Setter Property="HorizontalAlignment" Value="Right"/>

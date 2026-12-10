@@ -3,10 +3,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Grid>
         <StackPanel Orientation="Horizontal">
-            <Button x:Name="MainButton" Style="{StaticResource SplitMainButton}"/>
+            <Button x:Name="MainButton" Style="{StaticResource SplitMainButton}"
+                    ToolTip="{Binding ButtonToolTip, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
             <ToggleButton x:Name="CaretButton" Style="{StaticResource SplitCaretButton}"
                           IsChecked="{Binding IsOpen, ElementName=MenuPopup, Mode=TwoWay}"
-                          ToolTip="更多选项"/>
+                          ToolTip="更多选项" AutomationProperties.Name="更多选项"/>
         </StackPanel>
         <Popup x:Name="MenuPopup" StaysOpen="False" AllowsTransparency="True" Placement="Bottom"
                VerticalOffset="4" PopupAnimation="Fade">

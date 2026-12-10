@@ -24,6 +24,10 @@ public partial class SplitButton : UserControl
         nameof(MenuWidth), typeof(double), typeof(SplitButton),
         new PropertyMetadata(240.0, (d, e) => ((SplitButton)d).MenuBorder.Width = (double)e.NewValue));
 
+    public static readonly DependencyProperty ButtonToolTipProperty = DependencyProperty.Register(
+        nameof(ButtonToolTip), typeof(string), typeof(SplitButton),
+        new PropertyMetadata("", (d, e) => ((SplitButton)d).MainButton.ToolTip = e.NewValue));
+
     public SplitButton()
     {
         InitializeComponent();
@@ -52,6 +56,12 @@ public partial class SplitButton : UserControl
     {
         get => (double)GetValue(MenuWidthProperty);
         set => SetValue(MenuWidthProperty, value);
+    }
+
+    public string ButtonToolTip
+    {
+        get => (string)GetValue(ButtonToolTipProperty);
+        set => SetValue(ButtonToolTipProperty, value);
     }
 
     private void OnMenuItemClick(object sender, RoutedEventArgs e) => MenuPopup.IsOpen = false;
