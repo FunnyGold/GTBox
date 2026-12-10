@@ -126,7 +126,8 @@ public sealed class Xp3Adapter : IEngineAdapter
             var parts = group.Key.Split("::", 2);
             var xp3Rel = parts[0];
             var entryName = parts[1];
-            var xp3Path = Path.Combine(game.RootDir, xp3Rel.Replace('/', Path.DirectorySeparatorChar));
+            var xp3Path = BackupService.SafeCombine(game.RootDir, xp3Rel);
+            if (xp3Path is null) { result.Warnings.Add("路径不在游戏目录内，已跳过：" + xp3Rel); continue; }
             if (!File.Exists(xp3Path)) { result.Warnings.Add("归档不存在：" + xp3Rel); continue; }
             try
             {

@@ -163,7 +163,8 @@ public sealed class RgssAdapter : IEngineAdapter
         foreach (var group in groups)
         {
             ct.ThrowIfCancellationRequested();
-            var path = Path.Combine(game.RootDir, group.Key.Replace('/', Path.DirectorySeparatorChar));
+            var path = BackupService.SafeCombine(game.RootDir, group.Key);
+            if (path is null) { result.Warnings.Add("路径不在游戏目录内，已跳过：" + group.Key); continue; }
             if (!File.Exists(path)) { result.Warnings.Add("文件不存在：" + group.Key); continue; }
             try
             {
@@ -193,7 +194,7 @@ public sealed class RgssAdapter : IEngineAdapter
                 }
                 if (replacements.Count == 0) continue;
                 var output = doc.Splice(replacements);
-                File.WriteAllBytes(path, output);
+                EncodingHelper.WriteBytes(path, output);
                 result.FilesChanged++;
                 result.ValuesChanged += replacements.Count;
                 progress?.Report($"{group.Key}：写入 {replacements.Count} 条");

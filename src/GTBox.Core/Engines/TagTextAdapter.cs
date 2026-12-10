@@ -83,7 +83,8 @@ public sealed class TagTextAdapter : IEngineAdapter
         foreach (var group in groups)
         {
             ct.ThrowIfCancellationRequested();
-            var path = Path.Combine(game.RootDir, group.Key.Replace('/', Path.DirectorySeparatorChar));
+            var path = BackupService.SafeCombine(game.RootDir, group.Key);
+            if (path is null) { result.Warnings.Add("路径不在游戏目录内，已跳过：" + group.Key); continue; }
             if (!File.Exists(path)) { result.Warnings.Add("文件不存在：" + group.Key); continue; }
             try
             {

@@ -268,7 +268,8 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
         foreach (var group in todo)
         {
             ct.ThrowIfCancellationRequested();
-            var path = Path.Combine(game.RootDir, group.Key.Replace('/', Path.DirectorySeparatorChar));
+            var path = BackupService.SafeCombine(game.RootDir, group.Key);
+            if (path is null) { result.Warnings.Add("路径不在游戏目录内，已跳过：" + group.Key); continue; }
             if (!File.Exists(path)) { result.Warnings.Add("文件不存在：" + group.Key); continue; }
             try
             {
@@ -292,7 +293,7 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
                 {
                     var pretty = raw.Contains('\n');
                     var outJson = root!.ToJsonString(new JsonSerializerOptions { WriteIndented = pretty, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
-                    File.WriteAllText(path, outJson, new UTF8Encoding(false));
+                    EncodingHelper.WriteText(path, outJson, new UTF8Encoding(false));
                     result.FilesChanged++;
                     result.ValuesChanged += changed;
                     progress?.Report($"{group.Key}：写入 {changed} 处");

@@ -63,6 +63,24 @@ public static class EncodingHelper
     public static void WriteText(string path, string text, Encoding encoding)
     {
         var enc = encoding is UTF8Encoding ? new UTF8Encoding(false) : encoding;
-        File.WriteAllText(path, text, enc);
+        WriteAtomically(path, tmp => File.WriteAllText(tmp, text, enc));
+    }
+
+    public static void WriteBytes(string path, byte[] bytes)
+        => WriteAtomically(path, tmp => File.WriteAllBytes(tmp, bytes));
+
+    /// <summary>先写临时文件再原子替换：写到一半崩溃或磁盘满只会留下临时文件，不会把游戏文件截断。</summary>
+    private static void WriteAtomically(string path, Action<string> write)
+    {
+        var tmp = path + ".gtbox-tmp";
+        try
+        {
+            write(tmp);
+            File.Move(tmp, path, true);
+        }
+        finally
+        {
+            try { if (File.Exists(tmp)) File.Delete(tmp); } catch { }
+        }
     }
 }

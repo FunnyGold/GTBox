@@ -93,20 +93,35 @@ public static class PortableRestoreKit
         return count;
     }
 
-    /// <summary>把 zip 里的原始文件覆盖回游戏目录。返回恢复的文件数。</summary>
-    public static (int count, KitInfo info) Import(string zipPath, string gameRootDir)
+    /// <summary>只读还原包信息，导入前用来核对是不是当前游戏的包。</summary>
+    public static KitInfo ReadInfo(string zipPath)
     {
         using var zip = ZipFile.OpenRead(zipPath);
+        return ReadInfo(zip);
+    }
 
+    private static KitInfo ReadInfo(ZipArchive zip)
+    {
         var infoEntry = zip.GetEntry(KitManifestName)
             ?? throw new InvalidDataException("这不是 GTBox 的还原包（缺少 " + KitManifestName + "）");
-        KitInfo info;
-        using (var s = infoEntry.Open())
-            info = JsonSerializer.Deserialize<KitInfo>(s, Options)
-                   ?? throw new InvalidDataException("还原包信息读取失败");
+        using var s = infoEntry.Open();
+        return JsonSerializer.Deserialize<KitInfo>(s, Options)
+               ?? throw new InvalidDataException("还原包信息读取失败");
+    }
 
-        var rootFull = Path.GetFullPath(gameRootDir);
-        var count = 0;
+    /// <summary>
+    /// 把 zip 里的原始文件覆盖回游戏目录。覆盖前先把现有文件备份一份，中途失败用这份备份回滚。
+    /// 返回恢复的文件数、还原包信息、导入前建的备份 ID（没有现有文件可备份时为 null）。
+    /// </summary>
+    public static (int count, KitInfo info, string? backupId) Import(string zipPath, GameEntry game)
+    {
+        using var zip = ZipFile.OpenRead(zipPath);
+        var info = ReadInfo(zip);
+
+        var rootFull = Path.GetFullPath(game.RootDir).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+
+        // 先把要覆盖的目标全部算出来，再动手：路径不合法的条目直接跳过，不参与备份
+        var targets = new List<(ZipArchiveEntry entry, string rel, string dest)>();
         foreach (var entry in zip.Entries)
         {
             if (!entry.FullName.StartsWith(FilesDir + "/", StringComparison.Ordinal)) continue;
@@ -114,13 +129,37 @@ public static class PortableRestoreKit
             if (rel.Contains("..")) continue;                       // 防路径穿越
             var dest = Path.GetFullPath(Path.Combine(rootFull, rel));
             if (!dest.StartsWith(rootFull, StringComparison.OrdinalIgnoreCase)) continue;
-
-            Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
-            entry.ExtractToFile(dest, overwrite: true);
-            count++;
+            targets.Add((entry, rel, dest));
         }
-        Log.Info($"已从还原包恢复 {count} 个文件 → {gameRootDir}");
-        return (count, info);
+        if (targets.Count == 0) throw new InvalidDataException("还原包里没有可恢复的文件");
+
+        // 覆盖前备份现有文件：选错包或中途失败时还能退回去
+        string? backupId = null;
+        var existing = targets.Where(t => File.Exists(t.dest)).Select(t => t.rel).ToList();
+        if (existing.Count > 0)
+            backupId = new BackupService().Create(game, existing, "restore-kit", "导入还原包前备份").Id;
+
+        var count = 0;
+        try
+        {
+            foreach (var (entry, _, dest) in targets)
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
+                entry.ExtractToFile(dest, overwrite: true);
+                count++;
+            }
+        }
+        catch
+        {
+            if (backupId is not null)
+            {
+                try { new BackupService().Restore(game, backupId); } catch { }
+            }
+            throw;
+        }
+
+        Log.Info($"已从还原包恢复 {count} 个文件 → {game.RootDir}");
+        return (count, info, backupId);
     }
 
     private static string ReadmeText(KitInfo info) =>

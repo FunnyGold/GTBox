@@ -121,7 +121,8 @@ public sealed class GenericAdapter : IEngineAdapter
         foreach (var group in groups)
         {
             ct.ThrowIfCancellationRequested();
-            var path = Path.Combine(game.RootDir, group.Key.Replace('/', Path.DirectorySeparatorChar));
+            var path = BackupService.SafeCombine(game.RootDir, group.Key);
+            if (path is null) { result.Warnings.Add("路径不在游戏目录内，已跳过：" + group.Key); continue; }
             if (!File.Exists(path)) { result.Warnings.Add("文件不存在：" + group.Key); continue; }
             var ext = Path.GetExtension(path).ToLowerInvariant();
             if (ext == ".csv") { result.Warnings.Add($"{group.Key}：CSV 仅支持导出，不回写"); continue; }
@@ -140,7 +141,7 @@ public sealed class GenericAdapter : IEngineAdapter
                         if (JsonPath.TrySet(root, seg.Locator, seg.Translated)) changed++;
                     }
                     if (changed > 0)
-                        File.WriteAllText(path, root!.ToJsonString(new JsonSerializerOptions { WriteIndented = text.Contains('\n'), Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }),
+                        EncodingHelper.WriteText(path, root!.ToJsonString(new JsonSerializerOptions { WriteIndented = text.Contains('\n'), Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }),
                             new System.Text.UTF8Encoding(false));
                 }
                 else

@@ -40,9 +40,11 @@ public partial class MainViewModel
         try
         {
             var count = await Task.Run(() => PortableRestoreKit.Export(SelectedGame, backup, path));
-            StatusText = $"已导出还原包（{count} 个原始文件）";
+            StatusText = $"已导出还原包（{count} 个文件，备份于 {backup.CreatedText}）";
             Log.Info($"导出还原包 → {path}（{count} 个文件）");
-            Ui.Info($"已导出便携还原包：\n{path}\n\n包含 {count} 个原始文件 + 还原说明。\n\n" +
+            Ui.Info($"已导出便携还原包：\n{path}\n\n包含 {count} 个文件 + 还原说明。\n" +
+                    $"内容是 {backup.CreatedText} 那次回写**之前**的文件状态" +
+                    "（只有当这份是最早那次回写的备份时，它才是未汉化的原版）。\n\n" +
                     "换电脑时把这个 zip 和游戏一起带过去：\n" +
                     "· 装了 GTBox：选「从还原包复原…」\n" +
                     "· 没装 GTBox：直接解压，把 files 里的内容覆盖回游戏目录");
@@ -61,21 +63,30 @@ public partial class MainViewModel
         var path = Ui.PickFile("还原包 (*.zip)|*.zip", "选择 GTBox 还原包");
         if (string.IsNullOrWhiteSpace(path)) return;
 
-        if (!Ui.Confirm($"会用还原包里的原始文件覆盖当前游戏目录：\n{SelectedGame.RootDir}\n\n" +
-                        "改过的译文会被还原成原文。继续吗？", "从还原包复原"))
-            return;
+        PortableRestoreKit.KitInfo info;
+        try { info = await Task.Run(() => PortableRestoreKit.ReadInfo(path)); }
+        catch (Exception ex) { Ui.Error("读取还原包失败：" + ex.Message); return; }
+
+        var mismatch = !string.Equals(info.GameId, SelectedGame.Id, StringComparison.OrdinalIgnoreCase);
+        var msg = $"会用还原包里的原始文件覆盖当前游戏目录：\n{SelectedGame.RootDir}\n\n" +
+                  "改过的译文会被还原成原文。覆盖前会自动备份，随时可以还原。\n\n";
+        if (mismatch)
+            msg += $"⚠ 这个还原包来自另一个游戏：{info.GameTitle}\n当前游戏：{SelectedGame.DisplayTitle}\n\n";
+        msg += "继续吗？";
+        if (!Ui.Confirm(msg, "从还原包复原")) return;
 
         Busy = true;
         BusyText = "正在从还原包复原…";
         try
         {
-            var (count, info) = await Task.Run(() => PortableRestoreKit.Import(path, SelectedGame.RootDir));
+            var (count, _, backupId) = await Task.Run(() => PortableRestoreKit.Import(path, SelectedGame));
             StatusText = $"已从还原包恢复 {count} 个文件";
             Log.Info($"从还原包恢复 {count} 个文件（{info.GameTitle}，备份于 " +
                      $"{DateTimeOffset.FromUnixTimeMilliseconds(info.CreatedAt):yyyy-MM-dd HH:mm}）");
             Ui.Info($"已恢复 {count} 个文件。\n\n" +
                     $"还原包来自：{info.GameTitle}\n" +
                     $"备份时间：{DateTimeOffset.FromUnixTimeMilliseconds(info.CreatedAt):yyyy-MM-dd HH:mm}\n\n" +
+                    (backupId is not null ? "覆盖前的文件已备份，可在「游戏库 → 备份」里还原。\n\n" : "") +
                     "提示：项目里已经翻好的译文还在，重新点「应用」就能再写回去。");
         }
         catch (Exception ex)

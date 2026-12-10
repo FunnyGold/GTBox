@@ -181,6 +181,8 @@ public static class MvMzFontFix
                 return (false, "找不到 js/plugins.js，这个目录可能不是 MV/MZ 游戏。");
 
             string fontRel = "";
+            string? fontTarget = null;
+            var fontsDir = FontsDir(g);
             if (!string.IsNullOrWhiteSpace(options.FontFilePath))
             {
                 if (!File.Exists(options.FontFilePath)) return (false, "字体文件不存在：" + options.FontFilePath);
@@ -188,37 +190,41 @@ public static class MvMzFontFix
                 if (ext is not (".ttf" or ".otf" or ".woff" or ".woff2"))
                     return (false, "只支持 ttf / otf / woff / woff2：" + ext);
 
-                var fontsDir = FontsDir(g);
+                fontTarget = Path.Combine(fontsDir, FontBaseName + ext);
+                fontRel = "fonts/" + FontBaseName + ext;
+            }
+
+            // 先备份要动到的现有文件：备份失败就中止，不能先删旧字体、先写插件再发现备份不了
+            var toBackup = new List<string> { Path.GetRelativePath(g.RootDir, pluginsIndex).Replace('\\', '/') };
+            if (fontTarget is not null && Directory.Exists(fontsDir))
+                foreach (var old in Directory.EnumerateFiles(fontsDir, FontBaseName + ".*"))
+                    toBackup.Add(Path.GetRelativePath(g.RootDir, old).Replace('\\', '/'));
+            var backup = new BackupService().Create(g, toBackup, "patch", "安装字体修复前备份");
+            Log.Info($"安装字体修复前已备份 {backup.Id}（{backup.Files.Count} 个文件）");
+
+            if (fontTarget is not null)
+            {
                 Directory.CreateDirectory(fontsDir);
-                var target = Path.Combine(fontsDir, FontBaseName + ext);
                 foreach (var old in Directory.EnumerateFiles(fontsDir, FontBaseName + ".*"))
                 {
                     try { File.Delete(old); } catch { }
                 }
-                File.Copy(options.FontFilePath, target, true);
-                fontRel = "fonts/" + FontBaseName + ext;
+                File.Copy(options.FontFilePath!, fontTarget, true);
             }
-
-            // 备份 plugins.js
-            BackupService? backup = null;
-            var relIndex = Path.GetRelativePath(g.RootDir, pluginsIndex).Replace('\\', '/');
-            if (File.Exists(pluginsIndex))
-                backup = new BackupService();
 
             var pluginDir = Path.Combine(JsDir(g), "plugins");
             Directory.CreateDirectory(pluginDir);
-            File.WriteAllText(PluginPath(g), BuildPlugin(fontRel, options), new UTF8Encoding(false));
+            EncodingHelper.WriteText(PluginPath(g), BuildPlugin(fontRel, options), new UTF8Encoding(false));
 
             var js = File.ReadAllText(pluginsIndex);
             if (!js.Contains(PluginName, StringComparison.Ordinal))
             {
-                backup?.Create(g, new[] { relIndex }, "patch", "安装字体修复前备份");
                 File.SetAttributes(pluginsIndex, File.GetAttributes(pluginsIndex) & ~FileAttributes.ReadOnly);
                 js += Environment.NewLine +
                       "// GTBox font fix" + Environment.NewLine +
                       "if (typeof $plugins !== 'undefined') { $plugins.push({name:'" + PluginName + "',status:true,description:'GTBox 字体修复',parameters:{}}); }" +
                       Environment.NewLine;
-                File.WriteAllText(pluginsIndex, js, new UTF8Encoding(false));
+                EncodingHelper.WriteText(pluginsIndex, js, new UTF8Encoding(false));
             }
 
             var parts = new List<string> { "已安装字体修复" };

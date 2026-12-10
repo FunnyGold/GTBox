@@ -61,14 +61,14 @@ public static class MvMzCheats
         var body = enc.GetBytes(text);
         if (!bom)
         {
-            File.WriteAllBytes(path, body);
+            EncodingHelper.WriteBytes(path, body);
             return;
         }
         var preamble = new UTF8Encoding(true).GetPreamble();
         var result = new byte[preamble.Length + body.Length];
         preamble.CopyTo(result, 0);
         body.CopyTo(result, preamble.Length);
-        File.WriteAllBytes(path, result);
+        EncodingHelper.WriteBytes(path, result);
     }
 
     public static (bool ok, string message) Install(GameEntry g, CheatOptions options)
@@ -79,17 +79,22 @@ public static class MvMzCheats
             if (!File.Exists(index)) return (false, "找不到 js/plugins.js，这个目录可能不是 MV/MZ 游戏。");
             if (!options.Any) return (false, "没有勾选任何作弊项");
 
+            // 先备份要动到的现有文件：备份失败就中止，不能先写插件再发现备份不了
+            var pluginPath = PluginPath(g);
+            var toBackup = new List<string> { Path.GetRelativePath(g.RootDir, index).Replace('\\', '/') };
+            if (File.Exists(pluginPath))
+                toBackup.Add(Path.GetRelativePath(g.RootDir, pluginPath).Replace('\\', '/'));
+            var backup = new BackupService().Create(g, toBackup, "patch", "安装作弊插件前备份");
+
             var dir = Path.Combine(JsDir(g), "plugins");
             Directory.CreateDirectory(dir);
-            File.WriteAllText(PluginPath(g), BuildPlugin(options), new UTF8Encoding(false));
+            EncodingHelper.WriteText(pluginPath, BuildPlugin(options), new UTF8Encoding(false));
 
             var rawBytes = File.ReadAllBytes(index);
             var hadBom = rawBytes.Length >= 3 && rawBytes[0] == 0xEF && rawBytes[1] == 0xBB && rawBytes[2] == 0xBF;
             var js = hadBom ? Encoding.UTF8.GetString(rawBytes, 3, rawBytes.Length - 3) : Encoding.UTF8.GetString(rawBytes);
             if (!js.Contains(PluginName, StringComparison.Ordinal))
             {
-                var backup = new BackupService().Create(g,
-                    new[] { Path.GetRelativePath(g.RootDir, index).Replace('\\', '/') }, "patch", "安装作弊插件前备份");
                 File.SetAttributes(index, File.GetAttributes(index) & ~FileAttributes.ReadOnly);
                 js += Environment.NewLine +
                       "// GTBox cheats" + Environment.NewLine +
