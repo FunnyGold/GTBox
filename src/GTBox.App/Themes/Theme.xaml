@@ -70,6 +70,10 @@
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="TextWrapping" Value="Wrap"/>
     </Style>
+    <!-- 单行截断用：MutedText 自带换行，叠上 TextTrimming 会变成换行而不是省略号 -->
+    <Style x:Key="MutedTextNoWrap" TargetType="TextBlock" BasedOn="{StaticResource MutedText}">
+        <Setter Property="TextWrapping" Value="NoWrap"/>
+    </Style>
     <Style TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource Text}"/>
         <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>

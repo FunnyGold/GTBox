@@ -38,7 +38,7 @@
                                                Visibility="{Binding Meta, Converter={StaticResource NotEmptyToVis}}"/>
                                 </StackPanel>
                             </Button>
-                            <TextBlock Text="→" FontSize="13" Foreground="#3A4252" Margin="6,0" VerticalAlignment="Center"
+                            <TextBlock Text="→" FontSize="13" Foreground="{StaticResource Border}" Margin="6,0" VerticalAlignment="Center"
                                        Visibility="{Binding IsLast, Converter={StaticResource InverseBoolToVis}}"/>
                         </StackPanel>
                     </DataTemplate>

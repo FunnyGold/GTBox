@@ -271,7 +271,7 @@
                                                         <Border Background="#1E2740" CornerRadius="5" Padding="6,2">
                                                             <TextBlock Text="{Binding EngineName}" FontSize="11" Foreground="#9FB3E8"/>
                                                         </Border>
-                                                        <TextBlock Text="{Binding LastLaunchText}" Style="{StaticResource MutedText}"
+                                                        <TextBlock Text="{Binding LastLaunchText}" Style="{StaticResource MutedTextNoWrap}"
                                                                    FontSize="10" Margin="8,2,0,0" TextTrimming="CharacterEllipsis"/>
                                                     </StackPanel>
                                                 </StackPanel>
@@ -320,12 +320,12 @@
                                             <Button Content="清除封面" Command="{Binding ClearCoverCommand}" Style="{StaticResource SubtleButton}"
                                                     FontSize="11.5" Margin="4,4,0,0"/>
                                         </UniformGrid>
-                                        <TextBlock Text="{Binding CoverStatus}" Style="{StaticResource MutedText}" FontSize="11"
+                                        <TextBlock Text="{Binding CoverStatus}" Style="{StaticResource MutedTextNoWrap}" FontSize="11"
                                                    Margin="2,2,0,0" TextTrimming="CharacterEllipsis"/>
                                         <TextBlock Text="{Binding GameTitle}" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,0"
                                                    TextWrapping="Wrap"/>
                                         <TextBlock Text="{Binding GameEngineText}" Style="{StaticResource MutedText}" Margin="0,4,0,0"/>
-                                        <TextBlock Text="{Binding GamePath}" Style="{StaticResource MutedText}" FontSize="11"
+                                        <TextBlock Text="{Binding GamePath}" Style="{StaticResource MutedTextNoWrap}" FontSize="11"
                                                    Margin="0,6,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding GamePath}"/>
 
                                         <Border Margin="0,12,0,0" Padding="10" Background="#151922" CornerRadius="8"
@@ -387,7 +387,7 @@
                                                             <ColumnDefinition Width="Auto"/>
                                                             <ColumnDefinition Width="Auto"/>
                                                         </Grid.ColumnDefinitions>
-                                                        <TextBlock Text="{Binding Display}" Style="{StaticResource MutedText}" FontSize="11"
+                                                        <TextBlock Text="{Binding Display}" Style="{StaticResource MutedTextNoWrap}" FontSize="11"
                                                                    VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                                                         <Button Grid.Column="1" Content="还原" Tag="{Binding}" Click="OnRestoreBackupClick"
                                                                 Style="{StaticResource SubtleButton}" FontSize="10.5"
@@ -412,7 +412,7 @@
                                                             <ColumnDefinition Width="*"/>
                                                             <ColumnDefinition Width="Auto"/>
                                                         </Grid.ColumnDefinitions>
-                                                        <TextBlock Style="{StaticResource MutedText}" FontSize="11" VerticalAlignment="Center"
+                                                        <TextBlock Style="{StaticResource MutedTextNoWrap}" FontSize="11" VerticalAlignment="Center"
                                                                    TextTrimming="CharacterEllipsis">
                                                             <Run Text="{Binding CreatedText}"/><Run Text="  "/><Run Text="{Binding SizeText}"/>
                                                         </TextBlock>
@@ -588,7 +588,7 @@
                                     <TextBlock Style="{StaticResource MutedText}" FontSize="11" TextWrapping="Wrap">
                                         <Run Text="重复原文 · 语言分布："/><Run Text="{Binding LangHistogramText, Mode=OneWay}"/><Run Text="　"/><Run Text="{Binding LangFilterHint, Mode=OneWay}"/>
                                     </TextBlock>
-                                    <TextBlock Text="{Binding DuplicateStatus}" Style="{StaticResource MutedText}" FontSize="11"
+                                    <TextBlock Text="{Binding DuplicateStatus}" Style="{StaticResource MutedTextNoWrap}" FontSize="11"
                                                Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
@@ -614,10 +614,10 @@
                                 <TextBlock Text="{Binding BusyText}" Style="{StaticResource MutedText}" Margin="0,6,0,0"/>
                                 <TextBlock Text="{Binding BusyElapsedText}" Style="{StaticResource MutedText}" FontSize="10.5"
                                            HorizontalAlignment="Right" Margin="0,2,0,0"/>
-                                <TextBlock Text="{Binding LastLogLine}" Style="{StaticResource MutedText}" FontSize="10.5"
+                                <TextBlock Text="{Binding LastLogLine}" Style="{StaticResource MutedTextNoWrap}" FontSize="10.5"
                                            Margin="0,2,0,0" TextTrimming="CharacterEllipsis"
                                            ToolTip="{Binding LogText}"/>
-                                <TextBlock Text="{Binding LastTimingSummary}" Style="{StaticResource MutedText}" FontSize="10.5"
+                                <TextBlock Text="{Binding LastTimingSummary}" Style="{StaticResource MutedTextNoWrap}" FontSize="10.5"
                                            Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
                             <TextBlock Grid.Column="1" Text="{Binding StatsText}" Style="{StaticResource MutedText}"
@@ -894,7 +894,7 @@
                                 <DockPanel>
                                     <StackPanel DockPanel.Dock="Top">
                                         <TextBlock Text="{Binding SaveFormatText}" Style="{StaticResource MutedText}" FontSize="11"/>
-                                        <TextBlock Text="{Binding SelectedSaveFile.Path}" Style="{StaticResource MutedText}"
+                                        <TextBlock Text="{Binding SelectedSaveFile.Path}" Style="{StaticResource MutedTextNoWrap}"
                                                    FontSize="10.5" TextTrimming="CharacterEllipsis" ToolTip="{Binding SelectedSaveFile.Path}"/>
                                         <WrapPanel Margin="0,10,0,0">
                                             <Button Content="备份并写入" Command="{Binding ApplySaveCommand}" Style="{StaticResource PrimaryButton}"/>
@@ -1216,7 +1216,7 @@
 
                         <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,14,0,10" Padding="14">
                             <StackPanel>
-                                <TextBlock Text="{Binding ExternalFileText}" Style="{StaticResource MutedText}" FontSize="11"
+                                <TextBlock Text="{Binding ExternalFileText}" Style="{StaticResource MutedTextNoWrap}" FontSize="11"
                                            TextTrimming="CharacterEllipsis"/>
                                 <TextBlock Text="{Binding ExternalInfoText}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
                             </StackPanel>
@@ -1248,7 +1248,7 @@
                                     <Button Content="解包 pck…" Command="{Binding UnpackPckCommand}" Style="{StaticResource GhostButton}" FontSize="11.5" Padding="8,5"/>
                                     <Button Content="目录打包成 pck…" Command="{Binding PackPckCommand}" Style="{StaticResource GhostButton}" FontSize="11.5" Padding="8,5" Margin="8,0,0,0"/>
                                 </StackPanel>
-                                <TextBlock Grid.Column="1" Text="{Binding PckStatus}" Style="{StaticResource MutedText}" FontSize="11"
+                                <TextBlock Grid.Column="1" Text="{Binding PckStatus}" Style="{StaticResource MutedTextNoWrap}" FontSize="11"
                                            Margin="14,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                             </Grid>
                         </Border>
@@ -1616,7 +1616,7 @@
                                     <TextBox Style="{StaticResource InputBox}" Margin="0,10,0,0"
                                              Text="{Binding UpdateFeedUrl, Mode=TwoWay}"
                                              ToolTip="留空 = 用 GitHub 官方清单；内网/镜像环境可以填自己的地址"/>
-                                    <TextBlock Style="{StaticResource MutedText}" FontSize="10.5" Margin="2,4,0,0"
+                                    <TextBlock Style="{StaticResource MutedTextNoWrap}" FontSize="10.5" Margin="2,4,0,0"
                                                TextTrimming="CharacterEllipsis"
                                                Text="{Binding EffectiveFeedUrl}"/>
                                 </StackPanel>
@@ -1666,7 +1666,7 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="{Binding StatusText}" Style="{StaticResource MutedText}" FontSize="11"
+                    <TextBlock Text="{Binding StatusText}" Style="{StaticResource MutedTextNoWrap}" FontSize="11"
                                VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
 <TextBlock Text="{Binding BusyText}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,0,10,0"/>
