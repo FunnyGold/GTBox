@@ -4,7 +4,7 @@
              PreviewMouseLeftButtonDown="OnPreviewMouseLeftButtonDown">
     <Grid>
         <StackPanel Orientation="Horizontal">
-            <Button x:Name="MainButton" Style="{StaticResource SplitMainButton}"
+            <Button x:Name="MainButton" Style="{StaticResource SplitMainButton}" Click="OnMainButtonClick"
                     ToolTip="{Binding ButtonToolTip, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
             <Button x:Name="CaretButton" Style="{StaticResource SplitCaretButton}" Click="OnCaretClick"
                     ToolTip="更多选项" AutomationProperties.Name="更多选项"/>

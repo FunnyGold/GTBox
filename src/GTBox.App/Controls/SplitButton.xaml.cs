@@ -29,6 +29,10 @@ public partial class SplitButton : UserControl
         nameof(ButtonToolTip), typeof(string), typeof(SplitButton),
         new PropertyMetadata("", (d, e) => ((SplitButton)d).MainButton.ToolTip = e.NewValue));
 
+    /// <summary>主按钮点击也开关菜单（「更多 ▾」这种没有默认动作的按钮用）。</summary>
+    public static readonly DependencyProperty OpenMenuOnClickProperty = DependencyProperty.Register(
+        nameof(OpenMenuOnClick), typeof(bool), typeof(SplitButton), new PropertyMetadata(false));
+
     private Window? _hostWindow;
 
     public SplitButton()
@@ -69,7 +73,7 @@ public partial class SplitButton : UserControl
 
         MenuPopup.IsOpen = false;
         // ▾ 的这次点击只用来关菜单，不能再把菜单打开
-        if (IsInside(src, CaretButton)) e.Handled = true;
+        if (OpenMenuOnClick || IsInside(src, CaretButton)) e.Handled = true;
     }
 
     private static bool IsInside(DependencyObject node, DependencyObject ancestor)
@@ -107,6 +111,18 @@ public partial class SplitButton : UserControl
     {
         get => (string)GetValue(ButtonToolTipProperty);
         set => SetValue(ButtonToolTipProperty, value);
+    }
+
+    public bool OpenMenuOnClick
+    {
+        get => (bool)GetValue(OpenMenuOnClickProperty);
+        set => SetValue(OpenMenuOnClickProperty, value);
+    }
+
+    private void OnMainButtonClick(object sender, RoutedEventArgs e)
+    {
+        if (!OpenMenuOnClick) return;
+        MenuPopup.IsOpen = true;
     }
 
     private void OnCaretClick(object sender, RoutedEventArgs e)

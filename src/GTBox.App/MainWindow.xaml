@@ -498,6 +498,65 @@
                                 </StackPanel>
                             </ctl:SplitButton.Menu>
                         </ctl:SplitButton>
+                            <ctl:SplitButton Label="更多" MenuWidth="250" OpenMenuOnClick="True"
+                                             ButtonToolTip="导出导入、覆盖与备份、批量处理">
+                                <ctl:SplitButton.Menu>
+                                    <StackPanel>
+                                        <TextBlock Text="导出与导入" Style="{StaticResource MenuGroupLabel}"/>
+                                        <Button Style="{StaticResource MenuItemButton}" Command="{Binding ExportJsonCommand}">
+                                            <Grid><TextBlock Text="导出 JSON"/></Grid>
+                                        </Button>
+                                        <Button Style="{StaticResource MenuItemButton}" Command="{Binding ExportCsvCommand}">
+                                            <Grid><TextBlock Text="导出 CSV"/></Grid>
+                                        </Button>
+                                        <Button Style="{StaticResource MenuItemButton}" Command="{Binding ExportJsonLinesCommand}"
+                                                ToolTip="每行一条、带 id，适合丢给 AI 批量翻译">
+                                            <Grid><TextBlock Text="导出 JSONL"/></Grid>
+                                        </Button>
+                                        <Button Style="{StaticResource MenuItemButton}" Command="{Binding ExportSplitCommand}"
+                                                ToolTip="按地图/数据文件拆成多个 CSV，放到一个目录里">
+                                            <Grid>
+                                                <TextBlock Text="分片导出…"/>
+                                                <TextBlock Text="按地图拆" Style="{StaticResource MenuHintText}"/>
+                                            </Grid>
+                                        </Button>
+                                        <Button Style="{StaticResource MenuItemButton}" Command="{Binding ImportCommand}">
+                                            <Grid><TextBlock Text="导入译文…"/></Grid>
+                                        </Button>
+                                        <Border Style="{StaticResource MenuSeparator}"/>
+                                        <TextBlock Text="覆盖与备份" Style="{StaticResource MenuGroupLabel}"/>
+                                        <Button Style="{StaticResource MenuItemButton}" Command="{Binding ApplyMapCommand}"
+                                                ToolTip="只把选中地图的译文写回游戏文件（写前自动备份）">
+                                            <Grid><TextBlock Text="只回写这张地图"/></Grid>
+                                        </Button>
+                                        <Button Style="{StaticResource MenuItemButton}" Command="{Binding InstallOverlayCommand}"
+                                                ToolTip="MV/MZ 专用：不改 data，只放一个只读插件">
+                                            <Grid>
+                                                <TextBlock Text="运行时覆盖"/>
+                                                <TextBlock Text="外挂字幕" Style="{StaticResource MenuHintText}"/>
+                                            </Grid>
+                                        </Button>
+                                        <Button Style="{StaticResource MenuItemButton}" Command="{Binding UninstallOverlayCommand}"
+                                                ToolTip="删掉运行时覆盖插件，游戏恢复用原版 data">
+                                            <Grid><TextBlock Text="卸载覆盖"/></Grid>
+                                        </Button>
+                                        <Button Style="{StaticResource MenuItemButton}" Command="{Binding RestoreLatestCommand}"
+                                                ToolTip="把最近一次回写前的原始文件还原回游戏目录">
+                                            <Grid><TextBlock Text="还原最近备份"/></Grid>
+                                        </Button>
+                                        <Border Style="{StaticResource MenuSeparator}"/>
+                                        <TextBlock Text="批量处理" Style="{StaticResource MenuGroupLabel}"/>
+                                        <Button Style="{StaticResource MenuItemButton}" Command="{Binding ScanDuplicatesCommand}"
+                                                ToolTip="找出原文相同但译文不一致或缺失的条目">
+                                            <Grid><TextBlock Text="扫描重复原文"/></Grid>
+                                        </Button>
+                                        <Button Style="{StaticResource MenuItemButton}" Command="{Binding FillDuplicatesCommand}"
+                                                ToolTip="把相同原文的已有译文复制到缺译的条目上（不花额度）">
+                                            <Grid><TextBlock Text="把已有译文补齐"/></Grid>
+                                        </Button>
+                                    </StackPanel>
+                                </ctl:SplitButton.Menu>
+                            </ctl:SplitButton>
                         <Button Content="停止" Command="{Binding StopCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
                                 Visibility="{Binding Busy, Converter={StaticResource BoolToVis}}"/>
                     </StackPanel>
@@ -533,20 +592,6 @@
                                 <Border Height="1" Background="{StaticResource Border}" Margin="0,6,0,10"/>
 
                                 <WrapPanel>
-                                    <Button Content="只回写这张地图" Command="{Binding ApplyMapCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6" ToolTip="只把选中地图的译文写回游戏文件（写前自动备份）" />
-                                    <Button Content="运行时覆盖" Command="{Binding InstallOverlayCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"
-                                            ToolTip="MV/MZ 专用：不改 data，只放一个只读插件"/>
-                                    <Button Content="卸载覆盖" Command="{Binding UninstallOverlayCommand}" Style="{StaticResource SubtleButton}" Margin="0,0,8,6" ToolTip="删掉运行时覆盖插件，游戏恢复用原版 data" />
-                                    <Button Content="还原最近备份" Command="{Binding RestoreLatestCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6" ToolTip="把最近一次回写前的原始文件还原回游戏目录" />
-                                    <Border Width="1" Background="{StaticResource Border}" Margin="2,2,10,8"/>
-                                    <Button Content="导出 JSON" Command="{Binding ExportJsonCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
-                                    <Button Content="导出 CSV" Command="{Binding ExportCsvCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
-                                    <Button Content="导出 JSONL" Command="{Binding ExportJsonLinesCommand}" Style="{StaticResource GhostButton}"
-                                            Margin="0,0,8,6" ToolTip="每行一条、带 id，适合丢给 AI 批量翻译"/>
-                                    <Button Content="分片导出…" Command="{Binding ExportSplitCommand}" Style="{StaticResource SubtleButton}"
-                                            Margin="0,0,8,6" ToolTip="按地图/数据文件拆成多个 CSV，放到一个目录里"/>
-                                    <Button Content="导入译文" Command="{Binding ImportCommand}" Style="{StaticResource GhostButton}" Margin="0,0,8,6"/>
-                                    <Border Width="1" Background="{StaticResource Border}" Margin="2,2,10,8"/>
                                     <ComboBox Width="210" Style="{StaticResource DarkCombo}" Margin="0,0,8,6"
                                               ItemsSource="{Binding Maps}" SelectedItem="{Binding SelectedMap, Mode=TwoWay}"
                                               ToolTip="默认是最近存档里的当前地图；「翻译 N 条 ▾」里的地图范围以它为准">
@@ -592,14 +637,6 @@
                                     </TextBlock>
                                     <TextBlock Text="{Binding DuplicateStatus}" Style="{StaticResource MutedTextNoWrap}" FontSize="11"
                                                Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
-                                </StackPanel>
-                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
-                                    <Button Content="扫描重复原文" Command="{Binding ScanDuplicatesCommand}" Style="{StaticResource GhostButton}"
-                                            FontSize="11" Padding="9,5" ToolTip="找出原文相同但译文不一致或缺失的条目" />
-                                    <Button Content="把已有译文补齐" Command="{Binding FillDuplicatesCommand}" Style="{StaticResource PrimaryButton}"
-                                            FontSize="11" Padding="9,5" Margin="8,0,0,0" ToolTip="把相同原文的已有译文复制到缺译的条目上（不花额度）" />
-                                    <Button Content="回写" Command="{Binding ApplyCommand}" Style="{StaticResource SubtleButton}"
-                                            FontSize="11" Padding="9,5" Margin="8,0,0,0" ToolTip="把译文写回游戏文件（写前自动备份）" />
                                 </StackPanel>
                             </Grid>
                         </Border>
