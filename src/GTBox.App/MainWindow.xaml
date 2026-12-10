@@ -184,12 +184,6 @@
                                     <ctl:SplitButton.Menu>
                                         <StackPanel>
                                             <TextBlock Text="运行方式" Style="{StaticResource MenuGroupLabel}"/>
-                                            <Button Style="{StaticResource MenuItemButton}" Command="{Binding LaunchCommand}">
-                                                <Grid>
-                                                    <TextBlock Text="直接启动游戏"/>
-                                                    <TextBlock Text="最快" Style="{StaticResource MenuHintText}"/>
-                                                </Grid>
-                                            </Button>
                                             <Button Style="{StaticResource MenuItemButton}" Command="{Binding LaunchOverlayCommand}"
                                                     ToolTip="只对 Electron 游戏有效：用调试端口启动并注入字幕脚本，游戏文件一个字节都不改；关掉游戏即恢复原文">
                                                 <Grid>
@@ -472,13 +466,6 @@
                             <ctl:SplitButton.Menu>
                                 <StackPanel>
                                     <TextBlock Text="翻译范围" Style="{StaticResource MenuGroupLabel}"/>
-                                    <Button Style="{StaticResource MenuItemButton}" Command="{Binding TranslateCommand}"
-                                            ToolTip="按你选的上下文范围分批翻（和以前的行为一样）">
-                                        <Grid>
-                                            <TextBlock Text="全部未翻译"/>
-                                            <TextBlock Text="{Binding PendingCountText}" Style="{StaticResource MenuHintText}"/>
-                                        </Grid>
-                                    </Button>
                                     <Button Style="{StaticResource MenuItemButton}" Command="{Binding TranslateMapCommand}"
                                             ToolTip="只翻下面工具条里选中的那张地图">
                                         <Grid>
@@ -1639,7 +1626,7 @@
                                 <StackPanel>
                                     <TextBlock Text="使用建议" Style="{StaticResource H2}"/>
                                     <TextBlock Style="{StaticResource MutedText}" Margin="0,8,0,0" TextWrapping="Wrap"
-                                               Text="1) 先点“提取文本”看条目数；2) 用 MyMemory 试翻一小批看风格；3) 满意后换 DeepSeek 全量翻译；4) 先“回写游戏文件”到一份拷贝，确认没问题再动原目录；5) 任何时候都能用“还原最近备份”退回。"/>
+                                               Text="1) 先点流程条第 1 步「提取」看条目数；2) 用 MyMemory 试翻一小批看风格；3) 满意后换 DeepSeek 全量翻译；4) 先点「回写」到一份拷贝，确认没问题再动原目录；5) 任何时候都能用「还原最近备份」退回。"/>
                                 </StackPanel>
                             </Border>
                         </StackPanel>

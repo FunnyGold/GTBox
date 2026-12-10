@@ -225,6 +225,7 @@
                         <ContentPresenter Margin="10,0,28,0" VerticalAlignment="Center"
                                           Content="{TemplateBinding SelectedItem}"
                                           ContentTemplate="{TemplateBinding ItemTemplate}"
+                                          ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
                                           TextBlock.Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False"/>
                         <TextBlock Text="▾" Foreground="{StaticResource Muted}" FontSize="12"
                                    HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,11,0" IsHitTestVisible="False"/>
@@ -454,8 +455,10 @@
 
     <!-- ================= 滚动条 ================= -->
     <Style x:Key="ThinScrollBar" TargetType="ScrollBar">
-        <Setter Property="Width" Value="8"/>
         <Setter Property="Background" Value="Transparent"/>
+        <!-- 系统主题样式给的最小尺寸会把滚动条撑回 17px，必须显式清掉 -->
+        <Setter Property="MinWidth" Value="0"/>
+        <Setter Property="MinHeight" Value="0"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ScrollBar">
@@ -465,22 +468,45 @@
                                 <Thumb>
                                     <Thumb.Template>
                                         <ControlTemplate TargetType="Thumb">
-                                            <Border CornerRadius="4" Background="#2C3546" Margin="1,0"/>
+                                            <Border CornerRadius="4" Background="#2C3546" Margin="1"/>
                                         </ControlTemplate>
                                     </Thumb.Template>
                                 </Thumb>
                             </Track.Thumb>
                             <Track.IncreaseRepeatButton>
-                                <RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/>
+                                <RepeatButton Command="ScrollBar.PageDownCommand" Focusable="False">
+                                    <RepeatButton.Template>
+                                        <ControlTemplate TargetType="RepeatButton">
+                                            <Border Background="Transparent"/>
+                                        </ControlTemplate>
+                                    </RepeatButton.Template>
+                                </RepeatButton>
                             </Track.IncreaseRepeatButton>
                             <Track.DecreaseRepeatButton>
-                                <RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/>
+                                <RepeatButton Command="ScrollBar.PageUpCommand" Focusable="False">
+                                    <RepeatButton.Template>
+                                        <ControlTemplate TargetType="RepeatButton">
+                                            <Border Background="Transparent"/>
+                                        </ControlTemplate>
+                                    </RepeatButton.Template>
+                                </RepeatButton>
                             </Track.DecreaseRepeatButton>
                         </Track>
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <!-- 粗细要按方向给：只设 Width 会让横向滚动条被压成 8px 宽，几乎拖不动 -->
+        <Style.Triggers>
+            <Trigger Property="Orientation" Value="Vertical">
+                <Setter Property="Width" Value="8"/>
+                <Setter Property="Height" Value="Auto"/>
+            </Trigger>
+            <Trigger Property="Orientation" Value="Horizontal">
+                <Setter Property="Width" Value="Auto"/>
+                <Setter Property="Height" Value="8"/>
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style TargetType="ScrollBar" BasedOn="{StaticResource ThinScrollBar}"/>
@@ -712,17 +738,4 @@
         </Setter>
     </Style>
 
-
-    <!-- ================= 设计令牌（v1.79） ================= -->
-    <sys:Double x:Key="FontCaption">11</sys:Double>
-    <sys:Double x:Key="FontBody">12</sys:Double>
-    <sys:Double x:Key="FontBodyStrong">13</sys:Double>
-    <sys:Double x:Key="FontH2">16</sys:Double>
-    <sys:Double x:Key="FontH1">22</sys:Double>
-    <Thickness x:Key="Space4">0,4,0,0</Thickness>
-    <Thickness x:Key="Space8">0,8,0,0</Thickness>
-    <Thickness x:Key="Space12">0,12,0,0</Thickness>
-    <Thickness x:Key="Space16">0,16,0,0</Thickness>
-    <Thickness x:Key="Space24">0,24,0,0</Thickness>
-    <CornerRadius x:Key="RadiusCard">8</CornerRadius>
 </ResourceDictionary>
