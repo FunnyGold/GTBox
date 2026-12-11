@@ -32,5 +32,24 @@ public static partial class SelfTest
 
         Check("注入脚本：两套脚本都带统计出口",
             withEngine.Contains("__gtboxStats") && mvmz.Contains("__gtboxStats"), "");
+
+        // —— 作弊模块（同一条注入通道）——
+        var cheat = GTBox.Core.Engines.MvMzCheats.BuildInlineScript();
+        Check("作弊注入：幂等守卫（重复注入不会二次包裹原型）",
+            cheat.Contains("__gtboxCheatInstalled") && cheat.Contains("if (window.__gtboxCheatInstalled) return;"),
+            $"{cheat.Length} 字符");
+        Check("作弊注入：带游戏内面板与热键",
+            cheat.Contains("gtb-panel") && cheat.Contains("hotkey"), "");
+        Check("作弊注入：核心功能都在（无敌/穿墙/不遇敌/移速/金钱/传送/开关/变量）",
+            new[] { "gtb-god", "gtb-noclip", "gtb-noEncounter", "gtb-speed", "gtb-setgold", "gtb-tp", "gtb-swset", "gtb-varset" }
+                .All(k => cheat.Contains(k)),
+            "");
+        Check("作弊注入：默认所有作弊项关闭、只带面板（不擅改游戏行为）",
+            cheat.Contains("god: false") && cheat.Contains("noclip: false") &&
+            cheat.Contains("noEncounter: false") && cheat.Contains("alwaysDash: false") &&
+            cheat.Contains("speed: 1") && cheat.Contains("panel: true"),
+            "");
+        Check("作弊注入：面板默认收起，按热键呼出",
+            cheat.Contains("panel.style.display = 'none'") && cheat.Contains("__gtboxCheatPanelOpen"), "");
     }
 }

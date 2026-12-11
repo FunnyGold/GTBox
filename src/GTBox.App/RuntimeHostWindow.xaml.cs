@@ -155,6 +155,22 @@ public partial class RuntimeHostWindow : Window
             }
             _injected = true;
             Log("注入完成：" + r);
+
+            // MV/MZ：同一条注入通道顺带装作弊面板（不写游戏文件）。
+            // 默认所有作弊项关闭、只带面板，游戏内按热键（F8）呼出再勾选。
+            if (_plan.Mode == RuntimeHostMode.StaticHttp)
+            {
+                try
+                {
+                    var cheatResult = await _web.CoreWebView2.ExecuteScriptAsync(
+                        GTBox.Core.Engines.MvMzCheats.BuildInlineScript());
+                    Log("作弊面板注入：" + cheatResult);
+                }
+                catch (Exception ex)
+                {
+                    Log("作弊面板注入失败：" + ex.Message);
+                }
+            }
             await RefreshStatsAsync();
             await AutoTestAsync();
         }
@@ -185,6 +201,40 @@ public partial class RuntimeHostWindow : Window
                 Trace("MV 交互返回：" + clickInfo);
                 Log("交互回归：" + clickInfo);
                 await Task.Delay(800);
+                // 顺带探一下作弊面板与钩子：面板 DOM 在不在、原型有没有被包上
+                try
+                {
+                    var probe = await _web.CoreWebView2.ExecuteScriptAsync(@"(() => {
+  try {
+    const p = document.getElementById('gtb-panel');
+    const cp = (window.Game_Player && window.Game_Player.prototype && window.Game_Player.prototype.canPass)
+      ? String(window.Game_Player.prototype.canPass) : '';
+    const ba = (window.Bitmap && window.Bitmap.prototype && window.Bitmap.prototype.drawText)
+      ? String(window.Bitmap.prototype.drawText) : '';
+    let gold = null;
+    try { if (window.$gameParty) gold = window.$gameParty.gold(); } catch (e) { }
+    // 作弊钩子挂在 Game_Player.isCollided / updateEncounterCount / isDashButtonPressed 上
+    const wrap = (proto, name) => {
+      try { return !!(proto && proto[name] && /__gtboxOrig|live\.|gtb/.test(String(proto[name]))); }
+      catch (e) { return null; }
+    };
+    return JSON.stringify({
+      panelInDom: !!p,
+      panelOpen: !!window.__gtboxCheatPanelOpen,
+      cheatInstalled: !!window.__gtboxCheatInstalled,
+      noclipHook: wrap(window.Game_Player && window.Game_Player.prototype, 'isCollided'),
+      noEncounterHook: wrap(window.Game_Player && window.Game_Player.prototype, 'updateEncounterCount'),
+      dashHook: wrap(window.Game_Player && window.Game_Player.prototype, 'isDashButtonPressed'),
+      godHook: wrap(window.Game_Battler && window.Game_Battler.prototype, 'gainHp'),
+      speedHook: wrap(window.Game_CharacterBase && window.Game_CharacterBase.prototype, 'distancePerFrame'),
+      bitmapWrapped: /__gtboxOrig/.test(ba),
+      gold: gold
+    });
+  } catch (e) { return 'PROBE_ERR: ' + e.message; }
+})()");
+                    Log("作弊探针：" + probe);
+                }
+                catch (Exception ex) { Log("作弊探针失败：" + ex.Message); }
             }
             else if (_plan.Mode == RuntimeHostMode.WebFile)
             {

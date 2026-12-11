@@ -336,7 +336,10 @@ public static class RuntimeInjection
     // 分别暴露两层补丁，便于确认"对话文本（Bitmap）"是否真的挂上了，而不只是菜单（Window_Base）
     windowBasePatched: !!(window.Window_Base && window.Window_Base.__gtboxPatched),
     bitmapPatched: !!(window.Bitmap && window.Bitmap.__gtboxPatched),
-    engineHits: stats.engineHits || 0
+    engineHits: stats.engineHits || 0,
+    // 作弊面板是否已随注入挂上（MV/MZ 才有；面板本身默认不显示，热键呼出）
+    cheatInstalled: !!window.__gtboxCheatInstalled,
+    cheatPanelOpened: !!(window.__gtboxCheatPanelOpen)
   });
   window.__gtboxDict = dict;
   window.__gtboxNorm = norm;

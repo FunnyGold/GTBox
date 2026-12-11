@@ -145,12 +145,27 @@ public static class MvMzCheats
 
     internal static string BuildPlugin(CheatOptions o)
     {
+        return Template.Replace("__CFG__", BuildCfg(o));
+    }
+
+    /// <summary>
+    /// 注入模式用的同一份脚本：不写任何文件，直接在游戏页面里执行。
+    /// 默认所有作弊项**关闭**、只带面板（游戏内按热键呼出再勾选），避免未经确认就改游戏行为。
+    /// </summary>
+    public static string BuildInlineScript(CheatOptions? o = null)
+    {
+        o ??= new CheatOptions { InGamePanel = true, Hotkey = "F8" };
+        return Template.Replace("__CFG__", BuildCfg(o));
+    }
+
+    private static string BuildCfg(CheatOptions o)
+    {
         var cfg = "{ god: " + B(o.GodMode) + ", noclip: " + B(o.Noclip) +
                   ", noEncounter: " + B(o.NoEncounter) + ", alwaysDash: " + B(o.AlwaysDash) +
                   ", speed: " + o.SpeedMultiplier.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) +
                   ", panel: " + B(o.InGamePanel) +
                   ", hotkey: '" + (o.Hotkey ?? "F8").Replace("'", "") + "' }";
-        return Template.Replace("__CFG__", cfg);
+        return cfg;
     }
 
     private static string B(bool v) => v ? "true" : "false";
@@ -162,6 +177,9 @@ public static class MvMzCheats
  */
 (function () {
     'use strict';
+    // 幂等守卫：插件模式只会执行一次；注入模式下可能被重复注入（刷新/切场景），这里防重
+    if (window.__gtboxCheatInstalled) return;
+    window.__gtboxCheatInstalled = true;
     var cfg = __CFG__;
     var live = {
         god: cfg.god, noclip: cfg.noclip, noEncounter: cfg.noEncounter,
@@ -351,6 +369,7 @@ public static class MvMzCheats
 
         panel = el('div', '', '');
         panel.id = 'gtb-panel';
+        window.__gtboxCheatPanelOpen = false;
         panel.innerHTML = [
             '<header><span>GTBox 修改器</span><span style="cursor:pointer" id="gtb-close">✕</span></header>',
             '<div class="gtb-body">',
@@ -374,7 +393,7 @@ public static class MvMzCheats
         document.body.appendChild(panel);
         statusEl = document.getElementById('gtb-status');
 
-        document.getElementById('gtb-close').onclick = function () { panel.style.display = 'none'; };
+        document.getElementById('gtb-close').onclick = function () { panel.style.display = 'none'; window.__gtboxCheatPanelOpen = false; };
         document.getElementById('gtb-setgold').onclick = function () {
             var v = num('gtb-gold', 0), d = v - $gameParty.gold();
             if (d > 0) $gameParty.gainGold(d); else if (d < 0) $gameParty.loseGold(-d);
@@ -481,6 +500,7 @@ public static class MvMzCheats
         if (!panel) return;
         var show = panel.style.display === 'none' || !panel.style.display;
         panel.style.display = show ? 'block' : 'none';
+        window.__gtboxCheatPanelOpen = !!show;
         if (show) { refresh(); persist(); }
     }
 
