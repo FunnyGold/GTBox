@@ -35,7 +35,9 @@ Copy-Item "docs\*" (Join-Path $outDir "docs") -Recurse -Force
 New-Item -ItemType Directory -Force -Path (Join-Path $outDir "_analysis") | Out-Null
 Copy-Item "_analysis\MTool-解析报告.md" (Join-Path $outDir "_analysis") -Force
 New-Item -ItemType Directory -Force -Path (Join-Path $outDir "tests\fixtures") | Out-Null
-Copy-Item "tests\fixtures\DemoMv" (Join-Path $outDir "tests\fixtures") -Recurse -Force
+Get-ChildItem "tests\fixtures" -Directory | ForEach-Object {
+    Copy-Item $_.FullName (Join-Path $outDir "tests\fixtures") -Recurse -Force
+}
 
 Write-Host "== 生成校验信息 ==" -ForegroundColor Cyan
 $files = Get-ChildItem $outDir -Recurse -File | Where-Object { $_.Name -ne "checksums.txt" }
