@@ -83,6 +83,10 @@ public static class EngineDetector
         if (HasFile("*.xp3"))
             return Make("kirikiri", 85, "检测到 .xp3 封包", root);
 
+        // —— BISHOP 的 BSScript（bsx.dat）：正文是 NUL 结尾的 SJIS/GBK 字符串，可提取可回写 ——
+        if (File.Exists(R("bsx.dat")) || HasFile("*.bsx"))
+            return Make("bsscript", 92, "检测到 bsx.dat（BISHOP BSScript 脚本）", root);
+
         // —— WOLF RPG ——
         if (File.Exists(R("Data.wolf")) || Directory.Exists(R("BasicData")) || Directory.Exists(R("Data")))
         {
@@ -145,8 +149,9 @@ public static class EngineDetector
         // —— 能认出来、但 GTBox 暂不支持的引擎 ——
         // 以前这些会静默落进「通用文本」，用户看到"提取 0 条/很少几条"以为是提取坏了。
         // 这里明确报出引擎名与原因，避免误解成"提取不全"。
-        if (HasFile("*.bsa") || File.Exists(R("bsx.ini")) || File.Exists(R("scene.dat")) ||
-            HasFile("*.bsx") || Directory.Exists(R(Path.Combine("GameData"))))
+        if ((HasFile("*.bsa") || File.Exists(R("bsx.ini")) || File.Exists(R("scene.dat")) ||
+             HasFile("*.bsx") || Directory.Exists(R(Path.Combine("GameData"))))
+            && !File.Exists(R("bsx.dat")) && !HasFile("*.bsx"))
             return new DetectedEngine
             {
                 EngineId = "generic", EngineName = "BISHOP 引擎（暂不支持）", Confidence = 20,

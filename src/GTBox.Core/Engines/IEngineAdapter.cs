@@ -51,6 +51,7 @@ public static class EngineCatalog
         new() { Id = "godot", Name = "Godot", Family = "其它", CanExtract = true, CanPatch = true, Note = ".pck / exe 内嵌 pck：文本条目可重打包，.scn/.res 仅在不超长时原位替换" },
         new() { Id = "electron", Name = "Electron", Family = "其它", CanExtract = true, CanPatch = true, Note = "resources/app.asar 的 game/**/*.json，提取与重打包" },
         new() { Id = "twine", Name = "Twine / SugarCube（HTML）", Family = "视觉小说", CanExtract = true, CanPatch = true, Note = "单文件 .html：passage 文案 + story JS 字符串，读写" },
+        new() { Id = "bsscript", Name = "BISHOP（BSScript）", Family = "视觉小说", CanExtract = true, CanPatch = true, Note = "bsx.dat：NUL 结尾的 SJIS/GBK 字符串，回写只允许等长或更短" },
         new() { Id = "srpg", Name = "SRPG Studio", Family = "其它", CanExtract = false, CanPatch = false, ReadOnly = true, Note = "暂不支持" },
         new() { Id = "generic", Name = "通用文本", Family = "通用", CanExtract = true, CanPatch = true, Note = "扫描 JSON/CSV/TXT/KS 中的可读文本" },
     };
