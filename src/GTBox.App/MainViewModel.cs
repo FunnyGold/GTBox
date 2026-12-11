@@ -24,6 +24,8 @@ public interface IUiService
     string? PickFolder(string title);
     string? SaveFile(string filter, string defaultName, string title);
     bool Confirm(string message, string title = "确认");
+    bool ConfirmPatch(string scope, PatchResult preview, IReadOnlyList<string> skipped) =>
+        Confirm(string.Join("\n", preview.ChangedPaths.Concat(preview.Warnings).Concat(skipped)), scope);
     void Info(string message);
     void Error(string message);
     void OpenFolder(string path);
@@ -69,6 +71,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         OpenGameFolderCommand = new RelayCommand(() => { if (SelectedGame != null) Ui.OpenFolder(SelectedGame.RootDir); }, () => SelectedGame != null);
         OpenDataFolderCommand = new RelayCommand(() => Ui.OpenFolder(AppPaths.DataDir));
         ExtractCommand = new AsyncRelayCommand(ExtractAsync, () => SelectedGame != null && !Busy);
+        TrialCommand = new AsyncRelayCommand(TrialAsync, () => SelectedGame != null && !Busy);
         TranslateCommand = new AsyncRelayCommand(TranslateAsync, () => Project != null && !Busy);
         TranslateMapCommand = new AsyncRelayCommand(TranslateMapAsync, () => Project != null && SelectedMap != null && !Busy);
         TranslateMapRangeCommand = new AsyncRelayCommand(TranslateMapRangeAsync, () => Project != null && SelectedMap != null && !Busy);
@@ -84,6 +87,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         ClearQueueCommand = new RelayCommand(ClearQueue);
         StopCommand = new RelayCommand(() => Stop(), () => Busy);
         ApplyCommand = new AsyncRelayCommand(ApplyAsync, () => Project != null && !Busy);
+        UndoPatchCommand = new AsyncRelayCommand(UndoPatchAsync, () => HasPatchBackup && !Busy);
         RestoreLatestCommand = new AsyncRelayCommand(RestoreLatestAsync, () => SelectedGame != null && !Busy);
         InstallOverlayCommand = new AsyncRelayCommand(InstallOverlayAsync, () => Project != null && !Busy);
         UninstallOverlayCommand = new AsyncRelayCommand(UninstallOverlayAsync, () => SelectedGame != null && !Busy);
@@ -364,6 +368,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public RelayCommand OpenProjectFolderCommand { get; }
     public RelayCommand OpenLogFolderCommand { get; }
     public AsyncRelayCommand ExtractCommand { get; }
+    public AsyncRelayCommand TrialCommand { get; }
     public AsyncRelayCommand TranslateCommand { get; }
     public AsyncRelayCommand TranslateMapCommand { get; }
     public AsyncRelayCommand TranslateMapRangeCommand { get; }
@@ -379,6 +384,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public RelayCommand ClearQueueCommand { get; }
     public RelayCommand StopCommand { get; }
     public AsyncRelayCommand ApplyCommand { get; }
+    public bool HasPatchBackup => Project?.LastPatchBackupId is string id && Backups.Any(b => b.Id == id);
+    public AsyncRelayCommand UndoPatchCommand { get; }
     public AsyncRelayCommand RestoreLatestCommand { get; }
     public AsyncRelayCommand InstallOverlayCommand { get; }
     public AsyncRelayCommand UninstallOverlayCommand { get; }
@@ -579,6 +586,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         Segments.Clear();
         Backups.Clear();
         SaveBackups.Clear();
+        OnPropertyChanged(nameof(HasPatchBackup));
         if (SelectedGame is null) { OnPropertyChanged(nameof(Project)); RefreshStats(); return; }
 
         _project = ProjectStore.Load(SelectedGame.Id);
@@ -1099,11 +1107,12 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
     private async Task ExtractAsync()
     {
-        if (SelectedGame is null) return;
-        var adapter = EngineRegistry.Get(SelectedGame.EngineId);
+        var game = SelectedGame;
+        if (game is null) return;
+        var adapter = EngineRegistry.Get(game.EngineId);
         if (!adapter.CanExtract)
         {
-            Ui.Info($"{SelectedGame.EngineName} 暂不支持自动提取。\n当前支持：RPG Maker MV/MZ、Ren'Py、Tyrano、Kirikiri（散装脚本）、WOLF/RGSS（只读）、通用文本。");
+            Ui.Info($"{game.EngineName} 暂不支持自动提取。\n当前支持：RPG Maker MV/MZ、Ren'Py、Tyrano、Kirikiri（散装脚本）、WOLF/RGSS（只读）、通用文本。");
             return;
         }
 
@@ -1118,13 +1127,14 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         try
         {
             var progress = new Progress<string>(msg => BusyText = msg);
-            var result = await Task.Run(() => adapter.Extract(SelectedGame, Settings.Extraction, progress, _cts.Token));
+            var result = await Task.Run(() => adapter.Extract(game, Settings.Extraction, progress, _cts.Token));
 
+            if (game != SelectedGame) return;
             var project = Project ?? new TranslationProject
             {
-                GameId = SelectedGame.Id,
-                GameTitle = SelectedGame.DisplayTitle,
-                EngineId = SelectedGame.EngineId,
+                GameId = game.Id,
+                GameTitle = game.DisplayTitle,
+                EngineId = game.EngineId,
                 CreatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
             };
 
@@ -1220,6 +1230,62 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
     private bool IsPending(Segment s, bool retryFailed)
         => !s.Excluded && (!s.HasTranslation || (retryFailed && s.Failed)) && PassLanguageForTranslate(s);
+
+    internal async Task TrialAsync()
+    {
+        var game = SelectedGame;
+        if (game is null || Busy) return;
+        PageIndex = 1;
+        if (Project is null || Project.Total == 0) await ExtractAsync();
+        var project = Project;
+        if (SelectedGame != game || project is null || !PrepareTranslation()) return;
+
+        var eligible = project.Segments.Where(s => !s.Excluded && !string.IsNullOrWhiteSpace(s.Original)
+            && PassLanguageForTranslate(s));
+        var first = eligible.FirstOrDefault(s => s.Kind == "message" && s.ShortFile.StartsWith("Map", StringComparison.OrdinalIgnoreCase))
+            ?? eligible.FirstOrDefault(s => s.Kind == "message") ?? eligible.FirstOrDefault();
+        if (first is null) { Ui.Info("当前范围没有可试翻的文本。"); return; }
+        var eventEnd = first.Locator.IndexOf(".list[", StringComparison.Ordinal);
+        var prefix = eventEnd < 0 ? "" : first.Locator[..(eventEnd + 6)];
+        var originals = eligible.SkipWhile(s => s != first).Where(s => s.File == first.File
+            && s.Locator.StartsWith(prefix, StringComparison.Ordinal)
+            && (first.Kind != "message" || s.Kind is "message" or "choice")).Take(5).ToList();
+        var sample = new TranslationProject
+        {
+            GameId = project.GameId, SourceLang = Settings.SourceLang, TargetLang = Settings.TargetLang,
+            Segments = originals.Select(s => new Segment { Id = s.Id, Original = s.Original,
+                File = s.File, Locator = s.Locator, Kind = s.Kind, Speaker = s.Speaker }).ToList()
+        };
+        Busy = true;
+        BusyText = $"正在试翻 {sample.Total} 条文本…";
+        _cts = new CancellationTokenSource();
+        try
+        {
+            await new TranslationService().RunAsync(sample, Settings, Glossary, Cache, _ => true, null, _cts.Token, preview: true);
+            if (_cts.IsCancellationRequested || Project != project) return;
+            var pairs = string.Join("\n\n", sample.Segments.Select(s => s.Original + "\n" +
+                (s.Failed ? "失败 · " + s.Error : s.Translated)));
+            var title = $"试翻一段 · {first.ShortFile} · {sample.DoneCount}/{sample.Total}";
+            if (sample.DoneCount == 0 || originals.All(s => s.HasTranslation))
+                Ui.Info(title + "\n\n" + pairs);
+            else if (Ui.Confirm(pairs + "\n\n将成功的译文填入项目中的空白项？", title))
+            {
+                foreach (var (original, trial) in originals.Zip(sample.Segments))
+                    if (!original.HasTranslation && trial.HasTranslation && !trial.Failed)
+                    {
+                        original.Translated = trial.Translated;
+                        original.Failed = false;
+                        original.Error = "";
+                    }
+                ProjectStore.Save(project);
+                ApplyFilter();
+                RefreshStats();
+            }
+            StatusText = title;
+        }
+        catch (OperationCanceledException) { StatusText = "已停止试翻"; }
+        finally { Busy = false; BusyText = ""; _cts.Dispose(); _cts = null; }
+    }
 
     private async Task TranslateAsync()
     {
@@ -1433,15 +1499,9 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                     if (!adapter.CanPatch) { item.Status = game.EngineName + " 不支持回写"; Record(item.Status); continue; }
                     item.Status = $"回写 0/{ready.Count}";
                     BusyText = $"[{index}/{pending.Count}] {item.Label} 回写 {ready.Count} 处";
-                    var target = new TranslationProject
-                    {
-                        GameId = project.GameId, GameTitle = project.GameTitle, EngineId = project.EngineId,
-                        SourceLang = project.SourceLang, TargetLang = project.TargetLang, ProviderId = project.ProviderId,
-                        Segments = ready
-                    };
-                    var patchOptions = new PatchOptions { CreateBackup = true, ClearReadOnly = true };
-                    var result = await Task.Run(() => adapter.Apply(game, target, patchOptions, null, _cts.Token), _cts.Token);
-                    item.Done = ready.Count;
+                    var result = await PreviewAndApplyAsync(game, project, InFiles, item.Label, false, _cts.Token);
+                    if (result is null) { item.Status = "未写回"; Record(item.Status); continue; }
+                    item.Done = result.ValuesChanged;
                     item.Status = result.Summary;
                     Record(result.Summary);
                     if (game.Id == SelectedGame?.Id)
@@ -1484,15 +1544,10 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                     {
                         item.Status = "自动回写中…";
                         BusyText = $"[{index}/{pending.Count}] {item.Label} 自动回写 {ready.Count} 处";
-                        var target = new TranslationProject
-                        {
-                            GameId = project.GameId, GameTitle = project.GameTitle, EngineId = project.EngineId,
-                            SourceLang = project.SourceLang, TargetLang = project.TargetLang, ProviderId = project.ProviderId,
-                            Segments = ready
-                        };
-                        var patchOptions = new PatchOptions { CreateBackup = true, ClearReadOnly = true };
-                        var result = await Task.Run(() => adapter.Apply(game, target, patchOptions, null, _cts.Token), _cts.Token);
+                        var result = await PreviewAndApplyAsync(game, project, InFiles, item.Label, false, _cts.Token);
+                        if (result is null) { item.Status = "未写回"; Record(item.Status); continue; }
                         item.Status = "完成 + " + result.Summary;
+                        if (game.Id == SelectedGame?.Id) RefreshBackupList();
                     }
                 }
                 Record(item.Status);
@@ -1604,61 +1659,33 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             $"{SelectedMap.Display}（只写这一张地图）", askConfirm: true);
     }
 
-    private async Task ApplyCoreAsync(Func<Segment, bool>? filter, string scopeText, bool askConfirm)
+    internal async Task ApplyCoreAsync(Func<Segment, bool>? filter, string scopeText, bool askConfirm)
     {
-        if (Project is null || SelectedGame is null) return;
-        var readySegments = Project.Segments
-            .Where(s => !s.Excluded && s.HasTranslation && s.Original != s.Translated &&
-                        (filter is null || filter(s))).ToList();
-        if (readySegments.Count == 0)
-        {
-            if (askConfirm) Ui.Info($"「{scopeText}」里还没有可回写的译文。");
-            return;
-        }
-        var adapter = EngineRegistry.Get(SelectedGame.EngineId);
+        var project = Project;
+        var game = SelectedGame;
+        if (project is null || game is null) return;
+        var adapter = EngineRegistry.Get(game.EngineId);
         if (!adapter.CanPatch)
         {
-            if (askConfirm)
-                Ui.Info($"{SelectedGame.EngineName} 当前只支持导出翻译文本，不支持自动回写。\n可以导出 JSON/CSV 后交给人工或外部流程。");
+            if (askConfirm) Ui.Info($"{game.EngineName} 当前只支持导出译文。");
             return;
         }
 
-        if (askConfirm && !Ui.Confirm($"将把 {readySegments.Count} 条译文写回游戏文件（{scopeText}）。\n\n· 修改前会自动备份（可在「游戏库 → 备份」里一键还原）\n· 原文不匹配的条目会自动跳过\n\n继续吗？")) return;
-
-        var target = filter is null ? Project : new TranslationProject
-        {
-            GameId = Project.GameId, GameTitle = Project.GameTitle, EngineId = Project.EngineId,
-            SourceLang = Project.SourceLang, TargetLang = Project.TargetLang, ProviderId = Project.ProviderId,
-            Segments = readySegments
-        };
-
-        var sw = System.Diagnostics.Stopwatch.StartNew();
-        // 自动回写（整包翻译）也要置 Busy：否则回写期间备份页的还原/删除/清空备份仍然可点，
-        // 会把这次回写刚建的备份删掉
         var wasBusy = Busy;
-        Busy = true; BusyText = "正在写回…";
+        Busy = true;
+        BusyText = "正在检查游戏文件…";
         try
         {
-            var progress = new Progress<string>(m => BusyText = m);
-            var result = await Task.Run(() => adapter.Apply(SelectedGame, target, new PatchOptions
-            {
-                CreateBackup = Settings.AutoBackupBeforePatch,
-                ClearReadOnly = true
-            }, progress, CancellationToken.None));
-
-            Backups.Clear();
+            var result = await PreviewAndApplyAsync(game, project, filter, scopeText, true, CancellationToken.None);
+            if (result is null) return;
+            if (SelectedGame != game) return;
             RefreshBackupList();
             RefreshStats();
             StatusText = result.Summary;
-            _justApplied = true;
+            _justApplied = result.FilesChanged > 0;
             RefreshPipeline();
             if (result.Warnings.Count > 0)
-            {
-                // 自动回写（整包翻译后）也要弹：游戏文件被动过，用户不能只从日志里得知
                 Ui.Info(result.Summary + "\n\n" + string.Join("\n", result.Warnings.Take(10)));
-            }
-            else if (askConfirm)
-                Ui.Info(result.Summary + "\n\n现在启动游戏即可看到译文。");
         }
         catch (Exception ex)
         {
@@ -1666,6 +1693,47 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             Ui.Error("回写失败：" + ex.Message);
         }
         finally { if (!wasBusy) { Busy = false; BusyText = ""; } }
+    }
+
+    private async Task<PatchResult?> PreviewAndApplyAsync(GameEntry game, TranslationProject project,
+        Func<Segment, bool>? filter, string scopeText, bool requireSelection, CancellationToken ct)
+    {
+        var adapter = EngineRegistry.Get(game.EngineId);
+        var target = new TranslationProject { GameId = game.Id, EngineId = game.EngineId };
+        var skipped = new List<string>();
+        foreach (var seg in project.Segments.Where(s => filter is null || filter(s)))
+        {
+            var reason = seg.Excluded ? "已排除" : !seg.HasTranslation ? "缺少译文" :
+                seg.Translated == seg.Original ? "译文与原文相同" : null;
+            if (reason is null) target.Segments.Add(seg);
+            else skipped.Add($"{reason}　{seg.File} · {seg.Locator}　{seg.Original}");
+        }
+
+        var preview = await Task.Run(() => adapter.Apply(game, target,
+            new PatchOptions { PreviewOnly = true }, null, ct));
+        ct.ThrowIfCancellationRequested();
+        if (requireSelection && (SelectedGame != game || Project != project)) return null;
+        if (!Ui.ConfirmPatch(game.DisplayTitle + " · " + scopeText, preview, skipped)) return null;
+        if (preview.ChangedPaths.Count == 0) return null;
+        ct.ThrowIfCancellationRequested();
+
+        BusyText = "正在备份并写回…";
+        // 文件夹内的无效条目可能属于完全不会修改的文件，只备份预演确认的物理文件。
+        var manifest = await Task.Run(() => Backup.Create(game, preview.ChangedPaths, "patch", "翻译回写前备份"));
+        if (manifest.Files.Count != preview.ChangedPaths.Count)
+            throw new IOException("预览后部分文件已消失，请重新预览。");
+        project.LastPatchBackupId = manifest.Id;
+        ProjectStore.Save(project);
+        if (SelectedGame == game) RefreshBackupList();
+        var result = await Task.Run(() => adapter.Apply(game, target, new PatchOptions
+        {
+            CreateBackup = false, PreparedBackupId = manifest.Id, ApprovedPaths = preview.ChangedPaths
+        }, null, CancellationToken.None));
+        if (result.FilesChanged > 0)
+        {
+            result.BackupId = manifest.Id;
+        }
+        return result;
     }
 
     /// <summary>刷新回写备份列表 + 占用文案。</summary>
@@ -1677,6 +1745,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         foreach (var b in Backup.List(SelectedGame.Id)) Backups.Add(b);
         foreach (var s in Backup.ListSaveBackups(SelectedGame.Id)) SaveBackups.Add(s);
         Backup.KeepCount = Math.Max(0, Settings.BackupKeepCount);
+        OnPropertyChanged(nameof(HasPatchBackup));
+        UndoPatchCommand.RaiseCanExecuteChanged();
         var usage = Backup.Usage(SelectedGame.Id);
         BackupUsageText = usage.Count == 0 ? "暂无备份" : usage.Summary;
     }
@@ -1719,15 +1789,32 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public async Task RestoreBackupAsync(BackupManifest manifest)
     {
         if (SelectedGame is null || Busy) return;
+        var game = SelectedGame;
+        var project = Project;
         if (!Ui.Confirm($"还原到 {manifest.CreatedText} 的备份？\n将覆盖 {manifest.Files.Count} 个游戏文件。")) return;
         Busy = true; BusyText = "正在还原…";
         try
         {
-            var (ok, msg) = await Task.Run(() => Backup.Restore(SelectedGame, manifest.Id));
+            var (ok, msg) = await Task.Run(() => Backup.Restore(game, manifest.Id));
+            if (ok && project?.LastPatchBackupId != null)
+            {
+                project.LastPatchBackupId = null;
+                ProjectStore.Save(project);
+                _justApplied = false;
+                RefreshBackupList();
+                RefreshPipeline();
+            }
             if (ok) Ui.Info(msg); else Ui.Error(msg);
             StatusText = msg;
         }
         finally { Busy = false; BusyText = ""; }
+    }
+
+    internal async Task UndoPatchAsync()
+    {
+        var id = Project?.LastPatchBackupId;
+        var manifest = Backups.FirstOrDefault(b => b.Id == id);
+        if (manifest != null) await RestoreBackupAsync(manifest);
     }
 
     private async Task RestoreLatestAsync()

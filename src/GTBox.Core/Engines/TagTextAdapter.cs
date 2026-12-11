@@ -77,25 +77,26 @@ public sealed class TagTextAdapter : IEngineAdapter
             .GroupBy(s => s.File, StringComparer.OrdinalIgnoreCase).ToList();
         if (groups.Count == 0) { result.Warnings.Add("没有需要回写的译文"); return result; }
 
-        if (options.CreateBackup)
+        if (!options.PreviewOnly && options.CreateBackup)
             result.BackupId = new BackupService().Create(game, groups.Select(g => g.Key), "patch", "脚本回写前备份").Id;
 
         foreach (var group in groups)
         {
+            if (!options.Allows(group.Key)) continue;
             ct.ThrowIfCancellationRequested();
             var path = BackupService.SafeCombine(game.RootDir, group.Key);
             if (path is null) { result.Warnings.Add("路径不在游戏目录内，已跳过：" + group.Key); continue; }
             if (!File.Exists(path)) { result.Warnings.Add("文件不存在：" + group.Key); continue; }
             try
             {
-                if (options.ClearReadOnly) File.SetAttributes(path, File.GetAttributes(path) & ~FileAttributes.ReadOnly);
+                if (!options.PreviewOnly && options.ClearReadOnly) File.SetAttributes(path, File.GetAttributes(path) & ~FileAttributes.ReadOnly);
                 var (text, enc) = EncodingHelper.ReadText(path);
                 var newline = text.Contains("\r\n") ? "\r\n" : "\n";
                 var lines = text.Replace("\r\n", "\n").Split('\n');
                 int changed = 0;
                 foreach (var seg in group)
                 {
-                    if (!int.TryParse(seg.Locator, out var ln) || ln < 1 || ln > lines.Length) continue;
+                    if (!int.TryParse(seg.Locator, out var ln) || ln < 1 || ln > lines.Length) { result.Warnings.Add($"{seg.File} · {seg.Locator} 定位无效，已跳过"); continue; }
                     var raw = lines[ln - 1];
                     var leading = raw[..(raw.Length - raw.TrimStart().Length)];
                     var trimmed = raw.Trim();
@@ -112,7 +113,8 @@ public sealed class TagTextAdapter : IEngineAdapter
                 }
                 if (changed > 0)
                 {
-                    EncodingHelper.WriteText(path, string.Join(newline, lines), enc);
+                    if (!options.PreviewOnly) EncodingHelper.WriteText(path, string.Join(newline, lines), enc);
+                    result.ChangedPaths.Add(group.Key);
                     result.FilesChanged++;
                     result.ValuesChanged += changed;
                     progress?.Report($"{group.Key}：{changed} 条");

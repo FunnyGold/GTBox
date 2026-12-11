@@ -59,6 +59,8 @@ public static partial class SelfTest
             TestMapOnly(root);
             TestGlossarySuggest(root);
             TestCommandRefresh();
+            TestTrialDemo();
+            TestPatchPreview(root);
             TestRgssCheat(root);
             TestExternal(root);
             TestExternalVm(root);

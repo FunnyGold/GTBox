@@ -229,6 +229,7 @@ public sealed class TwineAdapter : IEngineAdapter
         }
 
         // 原文 → 译文（归一化后匹配，和写回其它引擎一致）
+        var matched = options.PreviewOnly ? new HashSet<string>(StringComparer.Ordinal) : null;
         var dict = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var s in project.Segments)
         {
@@ -278,6 +279,7 @@ public sealed class TwineAdapter : IEngineAdapter
                 var key = Overlay.OverlayPackage.Normalize(t);
                 if (dict.TryGetValue(key, out var zh) && !string.IsNullOrWhiteSpace(zh))
                 {
+                    matched?.Add(key);
                     // 保留首尾空白
                     var lead = t.Length - t.TrimStart().Length;
                     var trail = t.Length - t.TrimEnd().Length;
@@ -288,7 +290,7 @@ public sealed class TwineAdapter : IEngineAdapter
                 pos = start + length;
             }
             sb.Append(plain, pos, plain.Length - pos);
-            var withAttrs = TwineMarkup.Translate(sb.ToString(), dict, out var attrChanged);
+            var withAttrs = TwineMarkup.Translate(sb.ToString(), dict, out var attrChanged, matched);
             if (attrChanged > 0) changed = true;
             if (!changed) continue;
 
@@ -314,6 +316,7 @@ public sealed class TwineAdapter : IEngineAdapter
                 if (TwineCodeGuard.WhyUnsafe(text, lit.Start, lit.Length, lit.Value, applyCodeValues) is not null) continue;
                 var key = Overlay.OverlayPackage.Normalize(lit.Value);
                 if (!dict.TryGetValue(key, out var zh) || string.IsNullOrWhiteSpace(zh)) continue;
+                matched?.Add(key);
                 var escaped = TwineDocument.EscapeJs(zh.Trim(), lit.Quote);
                 edits.Add((lit.Start, lit.Length, $"{lit.Quote}{escaped}{lit.Quote}"));
             }
@@ -327,12 +330,16 @@ public sealed class TwineAdapter : IEngineAdapter
             foreach (var lit in JsLiterals.Scan(script.Content, script.ContentStart))
             {
                 if (!TwineMarkup.LooksLikeMarkup(lit.Value)) continue;
-                var translated = TwineMarkup.Translate(lit.Value, dict, out var fragChanged);
+                var translated = TwineMarkup.Translate(lit.Value, dict, out var fragChanged, matched);
                 if (fragChanged == 0) continue;
                 var escaped = TwineDocument.EscapeJs(translated, lit.Quote);
                 edits.Add((lit.Start, lit.Length, $"{lit.Quote}{escaped}{lit.Quote}"));
             }
         }
+
+        if (matched != null)
+            foreach (var seg in project.Segments.Where(s => !matched.Contains(Overlay.OverlayPackage.Normalize(s.Original))))
+                result.Warnings.Add($"{seg.File} · {seg.Locator} 没有可替换的原文：{seg.Original}");
 
         if (edits.Count == 0)
         {
@@ -354,7 +361,16 @@ public sealed class TwineAdapter : IEngineAdapter
         outText.Append(text, cursor, text.Length - cursor);
 
         // 备份
-        string? backupId = null;
+        string? backupId = options.PreparedBackupId;
+        var physicalFile = Path.GetRelativePath(game.RootDir, html);
+        if (!options.Allows(physicalFile)) throw new IOException("目标文件在预览后发生变化，请重新预览。");
+        result.ChangedPaths.Add(physicalFile);
+        if (options.PreviewOnly)
+        {
+            result.ValuesChanged = applied;
+            result.FilesChanged = 1;
+            return result;
+        }
         if (options.CreateBackup)
         {
             try

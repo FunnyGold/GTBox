@@ -115,11 +115,12 @@ public sealed class GenericAdapter : IEngineAdapter
             .GroupBy(s => s.File, StringComparer.OrdinalIgnoreCase).ToList();
         if (groups.Count == 0) { result.Warnings.Add("没有需要回写的译文"); return result; }
 
-        if (options.CreateBackup)
+        if (!options.PreviewOnly && options.CreateBackup)
             result.BackupId = new BackupService().Create(game, groups.Select(g => g.Key), "patch", "通用文本回写前备份").Id;
 
         foreach (var group in groups)
         {
+            if (!options.Allows(group.Key)) continue;
             ct.ThrowIfCancellationRequested();
             var path = BackupService.SafeCombine(game.RootDir, group.Key);
             if (path is null) { result.Warnings.Add("路径不在游戏目录内，已跳过：" + group.Key); continue; }
@@ -128,7 +129,7 @@ public sealed class GenericAdapter : IEngineAdapter
             if (ext == ".csv") { result.Warnings.Add($"{group.Key}：CSV 仅支持导出，不回写"); continue; }
             try
             {
-                if (options.ClearReadOnly) File.SetAttributes(path, File.GetAttributes(path) & ~FileAttributes.ReadOnly);
+                if (!options.PreviewOnly && options.ClearReadOnly) File.SetAttributes(path, File.GetAttributes(path) & ~FileAttributes.ReadOnly);
                 int changed = 0;
                 if (ext == ".json")
                 {
@@ -146,7 +147,7 @@ public sealed class GenericAdapter : IEngineAdapter
                         if (JsonPath.TrySet(root, seg.Locator, seg.Translated)) changed++;
                     }
                     if (changed > 0)
-                        EncodingHelper.WriteText(path, root!.ToJsonString(new JsonSerializerOptions { WriteIndented = text.Contains('\n'), Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }),
+                        if (!options.PreviewOnly) EncodingHelper.WriteText(path, root!.ToJsonString(new JsonSerializerOptions { WriteIndented = text.Contains('\n'), Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }),
                             enc);
                 }
                 else
@@ -156,7 +157,7 @@ public sealed class GenericAdapter : IEngineAdapter
                     var lines = text.Replace("\r\n", "\n").Split('\n');
                     foreach (var seg in group)
                     {
-                        if (!int.TryParse(seg.Locator, out var ln) || ln < 1 || ln > lines.Length) continue;
+                        if (!int.TryParse(seg.Locator, out var ln) || ln < 1 || ln > lines.Length) { result.Warnings.Add($"{seg.File} · {seg.Locator} 定位无效，已跳过"); continue; }
                         if (lines[ln - 1] != seg.Original) { result.Warnings.Add($"{seg.File}:{ln} 原文不匹配，跳过"); continue; }
                         if (!EncodingHelper.CanEncode(enc, seg.Translated))
                         {
@@ -166,10 +167,11 @@ public sealed class GenericAdapter : IEngineAdapter
                         lines[ln - 1] = seg.Translated;
                         changed++;
                     }
-                    if (changed > 0) EncodingHelper.WriteText(path, string.Join(newline, lines), enc);
+                    if (changed > 0 && !options.PreviewOnly) EncodingHelper.WriteText(path, string.Join(newline, lines), enc);
                 }
                 if (changed > 0)
                 {
+                    result.ChangedPaths.Add(group.Key);
                     result.FilesChanged++;
                     result.ValuesChanged += changed;
                     progress?.Report($"{group.Key}：{changed} 条");

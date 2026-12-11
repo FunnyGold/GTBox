@@ -109,6 +109,7 @@ public sealed class GameEntry : INotifyPropertyChanged
 
 public sealed class TranslationProject
 {
+    public string? LastPatchBackupId { get; set; }
     public string GameId { get; set; } = "";
     public string GameTitle { get; set; } = "";
     public string EngineId { get; set; } = "";
@@ -145,6 +146,10 @@ public sealed class ExtractionResult
 
 public sealed class PatchOptions
 {
+    public HashSet<string>? ApprovedPaths { get; set; }
+    public bool Allows(string relativePath) => ApprovedPaths is null || ApprovedPaths.Contains(relativePath);
+    public string? PreparedBackupId { get; set; }
+    public bool PreviewOnly { get; set; }
     /// <summary>保留原文件备份（默认 true）</summary>
     public bool CreateBackup { get; set; } = true;
     /// <summary>写入前把游戏文件设成可写</summary>
@@ -153,6 +158,7 @@ public sealed class PatchOptions
 
 public sealed class PatchResult
 {
+    public HashSet<string> ChangedPaths { get; } = new(StringComparer.OrdinalIgnoreCase);
     public int FilesChanged { get; set; }
     public int ValuesChanged { get; set; }
     public List<string> Warnings { get; set; } = new();

@@ -117,7 +117,7 @@ public sealed class Xp3Adapter : IEngineAdapter
         var backupFiles = archiveGroups.Select(g => g.Key.Split("::")[0])
             .Concat(looseGroups.Select(g => g.Key)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
 
-        if (options.CreateBackup)
+        if (!options.PreviewOnly && options.CreateBackup)
             result.BackupId = new BackupService().Create(game, backupFiles, "patch", "XP3 回写前备份").Id;
 
         foreach (var group in archiveGroups)
@@ -125,6 +125,7 @@ public sealed class Xp3Adapter : IEngineAdapter
             ct.ThrowIfCancellationRequested();
             var parts = group.Key.Split("::", 2);
             var xp3Rel = parts[0];
+            if (!options.Allows(xp3Rel)) continue;
             var entryName = parts[1];
             var xp3Path = BackupService.SafeCombine(game.RootDir, xp3Rel);
             if (xp3Path is null) { result.Warnings.Add("路径不在游戏目录内，已跳过：" + xp3Rel); continue; }
@@ -142,7 +143,7 @@ public sealed class Xp3Adapter : IEngineAdapter
                 int changed = 0;
                 foreach (var seg in group)
                 {
-                    if (!int.TryParse(seg.Locator, out var ln) || ln < 1 || ln > lines.Length) continue;
+                    if (!int.TryParse(seg.Locator, out var ln) || ln < 1 || ln > lines.Length) { result.Warnings.Add($"{seg.File} · {seg.Locator} 定位无效，已跳过"); continue; }
                     var raw = lines[ln - 1];
                     var leading = raw[..(raw.Length - raw.TrimStart().Length)];
                     var trimmed = raw.Trim();
@@ -165,7 +166,9 @@ public sealed class Xp3Adapter : IEngineAdapter
                     if (e.Name == entryName) newEntries.Add(Xp3NewEntry.FromData(e.Name, newBytes, compress));
                     else newEntries.Add(Xp3NewEntry.FromRaw(e, arc.ReadPackedSegments(e)));
                 }
-                Xp3Builder.Build(xp3Path, newEntries);
+                if (!options.PreviewOnly) Xp3Builder.Build(xp3Path, newEntries);
+
+                result.ChangedPaths.Add(xp3Rel);
 
                 result.FilesChanged++;
                 result.ValuesChanged += changed;
@@ -180,19 +183,20 @@ public sealed class Xp3Adapter : IEngineAdapter
         // 散装脚本
         foreach (var group in looseGroups)
         {
+            if (!options.Allows(group.Key)) continue;
             ct.ThrowIfCancellationRequested();
-            var path = Path.Combine(game.RootDir, group.Key.Replace('/', Path.DirectorySeparatorChar));
+            var path = BackupService.SafeCombine(game.RootDir, group.Key);
             if (!File.Exists(path)) { result.Warnings.Add("文件不存在：" + group.Key); continue; }
             try
             {
-                if (options.ClearReadOnly) File.SetAttributes(path, File.GetAttributes(path) & ~FileAttributes.ReadOnly);
+                if (!options.PreviewOnly && options.ClearReadOnly) File.SetAttributes(path, File.GetAttributes(path) & ~FileAttributes.ReadOnly);
                 var (text, enc) = DecodeScript(File.ReadAllBytes(path));
                 var newline = text.Contains("\r\n") ? "\r\n" : "\n";
                 var lines = text.Replace("\r\n", "\n").Split('\n');
                 int changed = 0;
                 foreach (var seg in group)
                 {
-                    if (!int.TryParse(seg.Locator, out var ln) || ln < 1 || ln > lines.Length) continue;
+                    if (!int.TryParse(seg.Locator, out var ln) || ln < 1 || ln > lines.Length) { result.Warnings.Add($"{seg.File} · {seg.Locator} 定位无效，已跳过"); continue; }
                     var raw = lines[ln - 1];
                     var leading = raw[..(raw.Length - raw.TrimStart().Length)];
                     var trimmed = raw.Trim();
@@ -203,7 +207,8 @@ public sealed class Xp3Adapter : IEngineAdapter
                 }
                 if (changed > 0)
                 {
-                    File.WriteAllBytes(path, enc.GetBytes(string.Join(newline, lines)));
+                    if (!options.PreviewOnly) File.WriteAllBytes(path, enc.GetBytes(string.Join(newline, lines)));
+                    result.ChangedPaths.Add(group.Key);
                     result.FilesChanged++;
                     result.ValuesChanged += changed;
                 }

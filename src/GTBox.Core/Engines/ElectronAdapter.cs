@@ -327,7 +327,12 @@ public sealed class ElectronAdapter : IEngineAdapter
             foreach (var seg in group)
             {
                 var origin = seg.Original;
-                if (origin.Length == 0 || seg.Kind == "other") { skippedKeys++; continue; }
+                if (origin.Length == 0 || seg.Kind == "other")
+                {
+                    if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 键名或空原文，已跳过");
+                    skippedKeys++;
+                    continue;
+                }
                 if (!map.ContainsKey(origin)) map[origin] = seg.Translated;
             }
             if (map.Count == 0) continue;
@@ -342,10 +347,13 @@ public sealed class ElectronAdapter : IEngineAdapter
             {
                 var needle = SerializeLiteral(origin);      // 带引号、已转义（中文保持原样，不转 \uXXXX）
                 var replacement = SerializeLiteral(translated);
-                if (!updated.Contains(needle, StringComparison.Ordinal)) continue;
-                var before = updated.Length;
+                if (!updated.Contains(needle, StringComparison.Ordinal))
+                {
+                    if (options.PreviewOnly) result.Warnings.Add($"{entryName} 找不到原文：{origin}");
+                    continue;
+                }
                 updated = updated.Replace(needle, replacement, StringComparison.Ordinal);
-                if (updated.Length != before) changed++;
+                changed++;
             }
             if (updated == text) continue;
 
@@ -372,6 +380,13 @@ public sealed class ElectronAdapter : IEngineAdapter
         }
 
         // 备份 → 写临时包 → 校验 → 原子替换
+        var physicalFile = Path.GetRelativePath(game.RootDir, asarPath);
+        if (!options.Allows(physicalFile)) throw new IOException("目标文件在预览后发生变化，请重新预览。");
+        result.ChangedPaths.Add(physicalFile);
+        if (options.PreviewOnly)
+        {
+            return result;
+        }
         if (options.CreateBackup)
         {
             try

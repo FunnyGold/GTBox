@@ -259,7 +259,7 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
         }
 
         var fileList = todo.Select(g => g.Key).ToList();
-        if (options.CreateBackup)
+        if (!options.PreviewOnly && options.CreateBackup)
         {
             var backup = new BackupService().Create(game, fileList, "patch", "翻译回写前备份");
             result.BackupId = backup.Id;
@@ -267,13 +267,14 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
 
         foreach (var group in todo)
         {
+            if (!options.Allows(group.Key)) continue;
             ct.ThrowIfCancellationRequested();
             var path = BackupService.SafeCombine(game.RootDir, group.Key);
             if (path is null) { result.Warnings.Add("路径不在游戏目录内，已跳过：" + group.Key); continue; }
             if (!File.Exists(path)) { result.Warnings.Add("文件不存在：" + group.Key); continue; }
             try
             {
-                if (options.ClearReadOnly) ClearReadOnly(path);
+                if (!options.PreviewOnly && options.ClearReadOnly) ClearReadOnly(path);
                 var (raw, enc) = EncodingHelper.ReadText(path);
                 var root = JsonNode.Parse(raw, documentOptions: new JsonDocumentOptions { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip });
                 int changed = 0;
@@ -298,7 +299,8 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
                 {
                     var pretty = raw.Contains('\n');
                     var outJson = root!.ToJsonString(new JsonSerializerOptions { WriteIndented = pretty, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
-                    EncodingHelper.WriteText(path, outJson, enc);
+                    if (!options.PreviewOnly) EncodingHelper.WriteText(path, outJson, enc);
+                    result.ChangedPaths.Add(group.Key);
                     result.FilesChanged++;
                     result.ValuesChanged += changed;
                     progress?.Report($"{group.Key}：写入 {changed} 处");

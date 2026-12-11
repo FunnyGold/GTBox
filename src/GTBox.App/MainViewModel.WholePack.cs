@@ -78,11 +78,9 @@ public partial class MainViewModel
         // 翻完直接问要不要回写（写前照样会自动备份，可一键还原）
         var done = Project?.Segments.Count(s => s.HasTranslation && s.Original != s.Translated) ?? 0;
         var engine = EngineRegistry.Get(SelectedGame.EngineId);
-        if (done > 0 && engine.CanPatch &&
-            Ui.Confirm($"整包翻译完成：{chunks.Count} 个请求 / {pending} 条，已译 {done} 条。\n\n" +
-                       $"要现在回写游戏文件吗？（写前自动备份，可一键还原）"))
+        if (done > 0 && engine.CanPatch)
         {
-            await ApplyCoreAsync(null, "整包翻译结果", askConfirm: false);
+            await ApplyCoreAsync(null, "整包翻译结果", askConfirm: true);
         }
     }
 }

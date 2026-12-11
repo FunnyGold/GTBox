@@ -113,7 +113,7 @@
 
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="200"/>
+                <ColumnDefinition x:Name="NavigationColumn" Width="168"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
@@ -218,7 +218,7 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel>
                                 <TextBlock Text="游戏库" Style="{StaticResource H1}"/>
-                                <TextBlock Text="把 Game.exe 拖进窗口即可识别引擎；支持 RPG Maker MV/MZ、Ren'Py、Tyrano、Kirikiri 等"
+                                <TextBlock Text="拖入游戏文件夹或 Game.exe"
                                            Style="{StaticResource MutedText}" Margin="0,4,0,0"/>
                             </StackPanel>
                             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
@@ -266,9 +266,10 @@
                                 </ctl:SplitButton>
                             </ctl:PipelineBar.Primary>
                             <ctl:PipelineBar.Secondary>
-                                <Button Content="还原最近备份" Command="{Binding RestoreLatestCommand}" Style="{StaticResource GhostButton}"
-                                        Visibility="{Binding JustApplied, Converter={StaticResource BoolToVis}}"
-                                        ToolTip="把最近一次回写前的原始文件还原回去"/>
+                                <StackPanel Orientation="Horizontal" Visibility="{Binding HasPatchBackup, Converter={StaticResource BoolToVis}}" Margin="0,6">
+                    <Button Content="启动游戏验证" Command="{Binding LaunchCommand}" Style="{StaticResource PrimaryButton}"/>
+                    <Button Content="撤销本次写回" Command="{Binding UndoPatchCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                </StackPanel>
                             </ctl:PipelineBar.Secondary>
                         </ctl:PipelineBar>
 
@@ -363,7 +364,7 @@
                             </Grid>
 
                             <!-- 详情 -->
-                            <Border Grid.Column="1" Width="330" Margin="10,0,0,0" Style="{StaticResource CardBorder}"
+                            <Border x:Name="GameDetails" Grid.Column="1" Width="290" Margin="10,0,0,0" Style="{StaticResource CardBorder}"
                                     Visibility="{Binding HasGame, Converter={StaticResource BoolToVis}}">
                                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                                     <StackPanel>
@@ -374,6 +375,13 @@
                                                 <Image Source="{Binding CoverImagePath, Converter={StaticResource Cover}}" Stretch="UniformToFill"/>
                                             </Grid>
                                         </Border>
+                                        <TextBlock Text="{Binding GameTitle}" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,0"
+                                                   TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding GameEngineText}" Style="{StaticResource MutedText}" Margin="0,4,0,0"/>
+                                        <TextBlock Text="{Binding GamePath}" Style="{StaticResource MutedTextNoWrap}" FontSize="11"
+                                                   Margin="0,6,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding GamePath}"/>
+                                        <Button Content="试翻一段" Margin="0,10,0,0" Command="{Binding TrialCommand}" Style="{StaticResource PrimaryButton}" ToolTip="使用当前引擎试翻最多五条，查看对照后可采用译文"/>
+                                        <Expander Header="封面设置" Foreground="{StaticResource Text}" Margin="0,10,0,0"><StackPanel>
                                         <UniformGrid Columns="2" Margin="0,10,0,0">
                                             <Button Content="素材封面" Command="{Binding AssetCoverCommand}" Style="{StaticResource GhostButton}"
                                                     FontSize="11.5" Margin="0,0,4,4" ToolTip="从游戏目录里找标题画面 / 包内图标"/>
@@ -386,11 +394,7 @@
                                         </UniformGrid>
                                         <TextBlock Text="{Binding CoverStatus}" Style="{StaticResource MutedTextNoWrap}" FontSize="11"
                                                    Margin="2,2,0,0" TextTrimming="CharacterEllipsis"/>
-                                        <TextBlock Text="{Binding GameTitle}" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,0"
-                                                   TextWrapping="Wrap"/>
-                                        <TextBlock Text="{Binding GameEngineText}" Style="{StaticResource MutedText}" Margin="0,4,0,0"/>
-                                        <TextBlock Text="{Binding GamePath}" Style="{StaticResource MutedTextNoWrap}" FontSize="11"
-                                                   Margin="0,6,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding GamePath}"/>
+                                        </StackPanel></Expander>
 
                                         <Border Margin="0,12,0,0" Padding="10" Background="#151922" CornerRadius="8"
                                                 BorderBrush="{StaticResource Border}" BorderThickness="1">
@@ -404,6 +408,7 @@
                                             </StackPanel>
                                         </Border>
 
+                                        <Expander Header="游戏工具与备份" Foreground="{StaticResource Text}" Margin="0,12,0,0"><StackPanel>
                                         <UniformGrid Columns="2" Margin="0,14,0,0">
                                             <Button Content="备份存档" Command="{Binding BackupSaveCommand}" Style="{StaticResource GhostButton}"
                                                     Margin="0,0,4,0"/>
@@ -491,6 +496,7 @@
 
                                         <Button Content="从库中移除" Command="{Binding RemoveGameCommand}" Style="{StaticResource DangerButton}"
                                                 Margin="0,18,0,0" HorizontalAlignment="Left" FontSize="11.5" Padding="10,6" ToolTip="把这个游戏从库里去掉（不会删游戏文件，项目和备份都保留）" />
+                                        </StackPanel></Expander>
                                     </StackPanel>
                                 </ScrollViewer>
                             </Border>
@@ -517,7 +523,8 @@
                 <ctl:PageHeader.Actions>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock Text="{Binding GameEngineText}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,14,0"/>
-                        <Button Content="残翻扫描" Command="{Binding AuditResidueCommand}" Style="{StaticResource GhostButton}" ToolTip="找出引擎能提取但项目里没有、或翻漏了的文本" />
+                        <Button Content="试翻一段" Command="{Binding TrialCommand}" Style="{StaticResource PrimaryButton}" ToolTip="使用当前引擎试翻最多五条，查看对照后可采用译文"/>
+                        <Button Margin="8,0,0,0" Content="残翻扫描" Command="{Binding AuditResidueCommand}" Style="{StaticResource GhostButton}" ToolTip="找出引擎能提取但项目里没有、或翻漏了的文本" />
                     </StackPanel>
                 </ctl:PageHeader.Actions>
             </ctl:PageHeader>
@@ -640,6 +647,10 @@
                             </ctl:SplitButton>
                 </ctl:PipelineBar.Secondary>
             </ctl:PipelineBar>
+                <StackPanel Orientation="Horizontal" Visibility="{Binding HasPatchBackup, Converter={StaticResource BoolToVis}}" Margin="0,6">
+                    <Button Content="启动游戏验证" Command="{Binding LaunchCommand}" Style="{StaticResource PrimaryButton}"/>
+                    <Button Content="撤销本次写回" Command="{Binding UndoPatchCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                </StackPanel>
             </StackPanel>
 
                         <!-- 工具条 -->
@@ -663,7 +674,7 @@
                                         </StackPanel>
                                         <StackPanel Margin="0,0,14,8">
                                             <TextBlock Text="翻译引擎" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
-                                            <ComboBox Width="220" Style="{StaticResource DarkCombo}" ItemsSource="{Binding ProviderOptions}"
+                                            <ComboBox Width="175" Style="{StaticResource DarkCombo}" ItemsSource="{Binding ProviderOptions}"
                                                       SelectedItem="{Binding SelectedProvider, Mode=TwoWay}" DisplayMemberPath="Name"/>
                                         </StackPanel>
                                         <StackPanel Margin="0,0,14,8" VerticalAlignment="Bottom">
@@ -673,13 +684,13 @@
                                     </WrapPanel>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Bottom" Margin="0,0,0,8">
                                         <TextBlock Text=" " Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
-                                        <TextBox Width="230" Style="{StaticResource InputBox}"
+                                        <TextBox Width="178" Style="{StaticResource InputBox}"
                                                  Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=300}"
                                                  ToolTip="搜索原文或译文" Tag="搜索原文或译文"/>
                                     </StackPanel>
                                 </Grid>
 
-                                <Grid>
+                                <Expander Header="筛选与统计" Foreground="{StaticResource Text}"><Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
@@ -701,7 +712,7 @@
                                     </WrapPanel>
                                     <TextBlock Grid.Column="1" Text="{Binding StatsText}" Style="{StaticResource MutedText}"
                                                VerticalAlignment="Center" Margin="16,0,0,0"/>
-                                </Grid>
+                                </Grid></Expander>
                             </StackPanel>
                         </Border>
 
@@ -765,7 +776,7 @@
                                             </Style>
                                         </DataGridTextColumn.ElementStyle>
                                     </DataGridTextColumn>
-                                    <DataGridTemplateColumn Header="位置" Width="210" IsReadOnly="True">
+                                    <DataGridTemplateColumn Header="位置" Width="145" IsReadOnly="True">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -1714,8 +1725,7 @@
                                         <Border Height="1" Background="{StaticResource Border}" Margin="0,14,0,12"/>
 
                                         <WrapPanel>
-                                            <CheckBox Content="回写前自动备份" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding AutoBackup}"
-                                                      Margin="0,0,22,10" VerticalAlignment="Center"/>
+                                            <TextBlock Text="写回时自动备份，可撤销本次写回" Style="{StaticResource MutedText}"/>
                                             <StackPanel Orientation="Horizontal" Margin="0,0,22,10" VerticalAlignment="Center">
                                                 <TextBlock Text="备份保留份数" Style="{StaticResource MutedText}" FontSize="11.5" VerticalAlignment="Center"/>
                                                 <TextBox Text="{Binding BackupKeep, UpdateSourceTrigger=PropertyChanged}" Width="56" Margin="6,0,0,0"

@@ -27,11 +27,20 @@ public partial class MainWindow : Window, IUiService
         }), System.Windows.Threading.DispatcherPriority.Loaded);
     }
 
+    public bool ConfirmPatch(string scope, PatchResult preview, IReadOnlyList<string> skipped)
+        => new PatchPreviewWindow(scope, preview, skipped) { Owner = this }.ShowDialog() == true;
+
     public MainWindow()
     {
         InitializeComponent();
         _vm = new MainViewModel(this);
         DataContext = _vm;
+        SizeChanged += (_, _) =>
+        {
+            var compact = ActualWidth < 1160;
+            NavigationColumn.Width = new GridLength(compact ? 145 : 168);
+            GameDetails.Width = compact ? 246 : 290;
+        };
         PreviewKeyDown += OnGlobalKeyDown;
         // 新增术语后：滚到新行、选中、直接进入编辑（每个单元格都是双击编辑，这里替用户双击一次）
         _vm.GlossaryEntryAdded += entry => Dispatcher.BeginInvoke(new Action(() =>

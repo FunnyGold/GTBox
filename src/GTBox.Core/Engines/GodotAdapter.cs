@@ -359,9 +359,9 @@ public sealed class GodotAdapter : IEngineAdapter
                 var mutated = (byte[])bin.Clone();
                 foreach (var seg in group)
                 {
-                    if (seg.Kind == "other") continue;
-                    if (!TryParseOffset(seg.Locator, out var offset, out var byteLen)) continue;
-                    if (offset < 0 || offset + byteLen > mutated.Length) continue;
+                    if (seg.Kind == "other") { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 键名，跳过"); continue; }
+                    if (!TryParseOffset(seg.Locator, out var offset, out var byteLen)) { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 偏移无效，跳过"); continue; }
+                    if (offset < 0 || offset + byteLen > mutated.Length) { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 偏移越界，跳过"); continue; }
 
                     var field = mutated.AsSpan(offset, byteLen);
                     // 长度前缀可能把尾部 NUL 也算进去了：把 NUL 尾巴留着，只在可见部分写译文
@@ -369,10 +369,10 @@ public sealed class GodotAdapter : IEngineAdapter
                     for (int k = byteLen - 1; k >= 0 && field[k] == 0; k--) nulTail++;
                     var visible = field[..(byteLen - nulTail)];
                     var origText = Encoding.UTF8.GetString(visible);
-                    if (origText != seg.Original) continue;        // 原文对不上（偏移过期/误判），绝不改
+                    if (origText != seg.Original) { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 原文不匹配，跳过"); continue; }        // 原文对不上（偏移过期/误判），绝不改
 
                     var newBytes = Encoding.UTF8.GetBytes(seg.Translated);
-                    if (newBytes.Length > visible.Length) { tooLong++; continue; }
+                    if (newBytes.Length > visible.Length) { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 译文超出定长字段"); tooLong++; continue; }
                     newBytes.CopyTo(field);
                     for (int k = newBytes.Length; k < visible.Length; k++) field[k] = (byte)' ';   // 空格补齐
                     binaryChanged++;
@@ -398,13 +398,12 @@ public sealed class GodotAdapter : IEngineAdapter
             int changed = 0;
             foreach (var seg in group)
             {
-                if (seg.Kind == "other") continue;      // 键名不动
+                if (seg.Kind == "other") { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 键名，跳过"); continue; }      // 键名不动
                 var needle = SerializeLiteral(seg.Original);
                 var replacement = SerializeLiteral(seg.Translated);
-                if (!updated.Contains(needle, StringComparison.Ordinal)) continue;
-                var before = updated.Length;
+                if (!updated.Contains(needle, StringComparison.Ordinal)) { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 找不到原文，跳过"); continue; }
                 updated = updated.Replace(needle, replacement, StringComparison.Ordinal);
-                if (updated.Length != before) changed++;
+                changed++;
             }
             if (updated == text) continue;
 
@@ -424,6 +423,7 @@ public sealed class GodotAdapter : IEngineAdapter
             progress?.Report($"{entryPath}：{changed} 处");
         }
 
+        result.ValuesChanged += binaryChanged;
         if (tooLong > 0)
             result.Warnings.Add($"有 {tooLong} 条 .scn/.res 译文比原文长（UTF-8 字节），定长替换放不下，已跳过" +
                                 "（这些只能靠重建资源，风险太高，暂不做）。");
@@ -438,6 +438,13 @@ public sealed class GodotAdapter : IEngineAdapter
         }
 
         // 备份 → Build → 写临时文件 → 校验 → 替换
+        var physicalFile = Path.GetRelativePath(game.RootDir, source);
+        if (!options.Allows(physicalFile)) throw new IOException("目标文件在预览后发生变化，请重新预览。");
+        result.ChangedPaths.Add(physicalFile);
+        if (options.PreviewOnly)
+        {
+            return result;
+        }
         if (options.CreateBackup)
         {
             try

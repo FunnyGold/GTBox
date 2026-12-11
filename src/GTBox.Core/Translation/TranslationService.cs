@@ -665,7 +665,7 @@ public sealed class TranslationService
         TranslationCache cache,
         Func<Segment, bool> selector,
         IProgress<TranslationProgress>? progress,
-        CancellationToken ct)
+        CancellationToken ct, bool preview = false)
     {
         ArgumentNullException.ThrowIfNull(project);
         ArgumentNullException.ThrowIfNull(settings);
@@ -739,7 +739,7 @@ public sealed class TranslationService
                         ? ControlCodeGuard.Protect(seg.Original)
                         : (seg.Original, new Dictionary<string, string>());
                     var (protectedText, map) = settings.UseGlossary
-                        ? gl.Protect(step1, project.GameId)
+                        ? gl.Protect(step1, project.GameId, countHits: !preview)
                         : (step1, new Dictionary<string, string>());
                     // 签名只看"这段实际命中了哪些术语/控制码"：改无关术语不会让整局缓存失效
                     var signatureMap = new Dictionary<string, string>(map);
@@ -748,7 +748,7 @@ public sealed class TranslationService
                         ? GlossaryStore.Signature(protectedText, signatureMap)
                         : "none";
                     var key = TranslationCache.Key(settings.ProviderId, project.SourceLang, project.TargetLang, variant, seg.Original);
-                    if (settings.CacheEnabled && cache.TryGet(key, out var hit) && !string.IsNullOrWhiteSpace(hit))
+                    if (!preview && settings.CacheEnabled && cache.TryGet(key, out var hit) && !string.IsNullOrWhiteSpace(hit))
                     {
                         seg.Translated = hit;
                         seg.Failed = false;
@@ -822,7 +822,7 @@ public sealed class TranslationService
                         p.Seg.Translated = restored;
                         p.Seg.Failed = false;
                         p.Seg.Error = "";
-                        if (settings.CacheEnabled) cache.Set(p.CacheKey, restored);
+                        if (!preview && settings.CacheEnabled) cache.Set(p.CacheKey, restored);
                     }
                     done++;
                     MaybeReport(done, total, failed, provider.Name);
@@ -855,7 +855,7 @@ public sealed class TranslationService
                 gate.Release();
                 lock (saveLock)
                 {
-                    if (++sinceSave >= 20)
+                    if (!preview && ++sinceSave >= 20)
                     {
                         sinceSave = 0;
                         project.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
@@ -867,8 +867,11 @@ public sealed class TranslationService
         });
 
         await Task.WhenAll(tasks);
-        Storage.ProjectStore.Save(project);
-        cache.Save(true);
+        if (!preview)
+        {
+            Storage.ProjectStore.Save(project);
+            cache.Save(true);
+        }
         // 每个请求的耗时按顺序收好，慢的排前面方便定位
         ChunkTimings.Clear();
         ChunkTimings.AddRange(timings.OrderBy(t => t.Index));
