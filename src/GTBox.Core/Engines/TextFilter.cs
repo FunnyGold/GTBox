@@ -7,7 +7,9 @@ public static class TextFilter
 {
     private static readonly Regex OnlySymbols = new(@"^[\s\d\p{P}\p{S}]+$", RegexOptions.Compiled);
     private static readonly Regex EscapeOnly = new(@"^(\\([A-Za-z]+(\[[^\]]*\])?)|<[^<>]{0,40}>|\{[^{}]{0,40}\})+$", RegexOptions.Compiled);
-    private static readonly Regex UrlLike = new(@"^(https?://|\\\\|www\.)", RegexOptions.Compiled);
+    // UNC 路径才算"像路径"：\\服务器\共享\文件。后面必须还有一层分隔符，
+    // 否则会把游戏文本里以 \\ 开头的转义（\\fi*正文）也当成路径丢掉。
+    private static readonly Regex UrlLike = new(@"^(https?://|www\.|\\\\[^\\/]+[\\/])", RegexOptions.Compiled);
     private static readonly Regex Cjk = new(@"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af]", RegexOptions.Compiled);
     private static readonly Regex LatinWord = new(@"[A-Za-z]{2,}", RegexOptions.Compiled);
 
@@ -19,8 +21,11 @@ public static class TextFilter
         if (t.Length > 4000) return false;
         if (t.StartsWith("//") || t.StartsWith("/*")) return false;
         if (UrlLike.IsMatch(t)) return false;
-        if (t.StartsWith('<') && t.EndsWith('>') && !t.Contains(' ')) return false;
-        if (EscapeOnly.IsMatch(t)) return false;
+        // <br> / <b> 这类纯标签丢掉；但 <小标识：啊～～> 这种是插件标签里带着要翻译的文案，不能丢
+        if (t.StartsWith('<') && t.EndsWith('>') && !t.Contains(' ') && !ContainsCjk(t)) return false;
+        // 只有"纯控制码"才算没有正文。\n<\c[4]男人> 的「男人」、<Mini Label: 温室> 的「温室」
+        // 都是要翻译的文案（插件会把标签值显示出来），一并丢掉就是"提取不全"。
+        if (!ContainsCjk(t) && EscapeOnly.IsMatch(t)) return false;
         if (!options.SkipNonLinguistic) return true;
         if (OnlySymbols.IsMatch(t)) return false;
         if (Cjk.IsMatch(t)) return true;

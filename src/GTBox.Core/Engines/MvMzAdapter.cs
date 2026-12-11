@@ -221,6 +221,18 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
                     if (p.Count > 0 && p[0]?.GetValueKind() == JsonValueKind.String)
                         add($"{path}[0]", "message", JsonPath.AsString(p[0]));
                     break;
+                // 注释/注释续行：插件普遍用 <标签: 值> 这种注释传配置，而很多标签的值就是
+                // 显示在界面上的文案（<Mini Label: 温室>）。以前整条跳过，表现为"提取不全"。
+                // 只收含中日韩文字的，避免把 <Sprite Offset Y: +5> 这类纯技术标签也当成文案。
+                case 108:
+                case 408:
+                    if (p.Count > 0 && p[0]?.GetValueKind() == JsonValueKind.String)
+                    {
+                        var comment = JsonPath.AsString(p[0]);
+                        if (comment is not null && TextFilter.ContainsCjk(comment))
+                            add($"{path}[0]", "description", comment);
+                    }
+                    break;
                 case 102: // 显示选项
                     if (p.Count > 0 && p[0] is JsonArray choices)
                         for (int c = 0; c < choices.Count; c++)
