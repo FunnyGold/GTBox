@@ -47,5 +47,71 @@ public static partial class SelfTest
         Check("Godot i18n 的 Locator 是哈希键",
             i18n.Count > 0 && i18n.All(s => s.Locator.Length > 0 && !s.Locator.Contains('/')),
             i18n.FirstOrDefault()?.Locator ?? "(无)");
+
+        // ── 写回：生成 i18n/zh_CN.json ──
+        var project = new TranslationProject
+        {
+            GameId = game.Id, GameTitle = "Test Godot i18n", EngineId = "godot",
+            SourceLang = "en", TargetLang = "zh-CN", Segments = res.Segments
+        };
+        foreach (var s in project.Segments)
+            if (s.Original == "Start New Game") s.Translated = "开始新游戏";
+            else if (s.Original.StartsWith("Would you like", StringComparison.Ordinal)) s.Translated = "要读取存档吗？";
+
+        var patch = adapter.Apply(game, project, new PatchOptions { CreateBackup = false }, null, CancellationToken.None);
+        Check("Godot i18n 写回成功", patch.ChangedPaths.Count == 1 && patch.ValuesChanged >= 2, patch.Summary);
+
+        var after = GodotPck.Read(Path.Combine(g, "game.pck"));
+        var zhEntry = after.Find("i18n/zh_CN.json");
+        Check("Godot i18n 生成了目标语言表", zhEntry is not null, zhEntry?.Path ?? "(没有 zh_CN.json)");
+        if (zhEntry is not null)
+        {
+            var text = System.Text.Encoding.UTF8.GetString(after.ReadData(zhEntry));
+            Check("Godot i18n 表内容是译文",
+                text.Contains("开始新游戏") && text.Contains("要读取存档吗？"), text[..Math.Min(80, text.Length)]);
+            Check("Godot i18n 表保留原键", text.Contains("\"a1\"") && text.Contains("\"a2\""), "");
+        }
+
+        // ── 内嵌 pck：造一个 exe（512 字节前缀 + pck + trailer），验证重写 ──
+        var g2 = Path.Combine(root, "GodotEmbedded");
+        if (Directory.Exists(g2)) Directory.Delete(g2, true);
+        Directory.CreateDirectory(g2);
+        var pckBytes = made.Build();
+        var exePath = Path.Combine(g2, "Embedded.exe");
+        using (var fs = File.Create(exePath))
+        {
+            var prefix = new byte[512];
+            for (int i = 0; i < prefix.Length; i++) prefix[i] = (byte)(i & 0xFF);
+            fs.Write(prefix);
+            fs.Write(pckBytes);
+            var trailer = new byte[12];
+            BitConverter.GetBytes((ulong)pckBytes.Length).CopyTo(trailer, 0);
+            BitConverter.GetBytes(0x43504447u).CopyTo(trailer, 8);
+            fs.Write(trailer);
+        }
+        var beforePrefix = File.ReadAllBytes(exePath)[..512];
+
+        var game2 = new GameEntry
+        {
+            Id = "test-godot-embedded", ExePath = exePath, RootDir = g2,
+            EngineId = "godot", EngineName = "Godot", Title = "Test Godot embedded"
+        };
+        var res2 = adapter.Extract(game2, new ExtractionOptions(), null, CancellationToken.None);
+        var proj2 = new TranslationProject
+        {
+            GameId = game2.Id, GameTitle = "Test Godot embedded", EngineId = "godot",
+            SourceLang = "en", TargetLang = "zh-CN", Segments = res2.Segments
+        };
+        foreach (var s in proj2.Segments)
+            if (s.Original == "Start New Game") s.Translated = "开始新游戏";
+
+        var patch2 = adapter.Apply(game2, proj2, new PatchOptions { CreateBackup = false }, null, CancellationToken.None);
+        Check("Godot 内嵌 pck 的 exe 可写回", patch2.ChangedPaths.Count == 1, patch2.Summary);
+
+        var afterExe = GodotPck.Read(exePath);
+        Check("Godot 内嵌 exe 重写后仍能解析", afterExe.IsEmbedded && afterExe.Find("i18n/zh_CN.json") is not null,
+            $"内嵌={afterExe.IsEmbedded}，条目 {afterExe.Entries.Count}");
+        var afterPrefix = File.ReadAllBytes(exePath)[..512];
+        Check("Godot 内嵌 exe 的前缀字节未被改动", afterPrefix.AsSpan().SequenceEqual(beforePrefix), "");
     }
 }

@@ -149,7 +149,8 @@ public sealed class GodotAdapter : IEngineAdapter
         if (result.Segments.Count == 0)
             result.Warnings.Add("这个包里没找到可翻译的文案：资源里大多是类名/资源名（AbilityData、Texture2D…），" +
                                 "剧情可能在代码里生成，或者在加密的文件里。");
-        result.Warnings.Add("Godot 目前只读：译文不会写回 .pck。可以先翻译、导出，再用打包工具自行处理。");
+        result.Warnings.Add("Godot 写回：文本条目（.json/.csv/.txt/PO）与 i18n 语言表可重打包；" +
+                            ".scn/.res 只能定长替换（译文不能比原文长）；内嵌在 exe 里的 pck 会整体重写 exe（写前自动备份）。");
 
         result.Summary = $"扫描 {result.FilesScanned} 个资源（pck 内共 {pck.Entries.Count} 个文件），提取 {result.Segments.Count} 条";
         Log.Info(result.Summary);
@@ -404,20 +405,46 @@ public sealed class GodotAdapter : IEngineAdapter
         }
 
         var (pck, source) = found.Value;
-        if (pck.IsEmbedded)
-        {
-            result.Warnings.Add("这个 pck 内嵌在 exe 里（" + Path.GetFileName(source) +
-                                "），写回要重写整个 exe，暂不支持；只改了独立 .pck 的游戏。");
-            return result;
-        }
+        // 内嵌 pck 也能写：重写时保留 exe 前缀，追加新 pck 和尾部 12 字节 trailer
+        // （[u64 pckSize][u32 "GDPC"]）。见下方写盘段。
+        var embedded = pck.IsEmbedded;
 
         var groups = project.Segments
             .Where(s => s.HasTranslation && s.Original != s.Translated && s.File.StartsWith("pck|"))
             .GroupBy(s => s.File, StringComparer.OrdinalIgnoreCase)
             .ToList();
-        if (groups.Count == 0) { result.Warnings.Add("没有需要写回的译文"); return result; }
+
+        // i18n 表：不做字符串替换，而是生成目标语言的整张表（键 = 原文哈希）
+        var i18nSegs = project.Segments
+            .Where(s => s.HasTranslation && s.Original != s.Translated &&
+                        s.File.StartsWith("i18n/", StringComparison.OrdinalIgnoreCase))
+            .ToList();
+        var targetLocale = (project.TargetLang ?? "zh_CN").Replace('-', '_');
+        if (string.IsNullOrWhiteSpace(targetLocale)) targetLocale = "zh_CN";
+        var i18nTarget = $"i18n/{targetLocale}.json";
 
         var pending = new Dictionary<string, byte[]>(StringComparer.Ordinal);
+        if (i18nSegs.Count > 0)
+        {
+            var obj = new JsonObject();
+            foreach (var seg in i18nSegs.OrderBy(s => s.Locator, StringComparer.Ordinal))
+                obj[seg.Locator] = seg.Translated;
+            var json = obj.ToJsonString(new JsonSerializerOptions
+            {
+                WriteIndented = false,
+                Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            });
+            pending[i18nTarget] = Encoding.UTF8.GetBytes(json);
+            result.FilesChanged++;
+            result.ValuesChanged += i18nSegs.Count;
+            progress?.Report($"{i18nTarget}：写入 {i18nSegs.Count} 条译文（新建/更新语言表）");
+        }
+
+        if (groups.Count == 0 && pending.Count == 0)
+        {
+            result.Warnings.Add("没有需要写回的译文");
+            return result;
+        }
         var skippedBinary = 0;
         int tooLong = 0, binaryChanged = 0;
         foreach (var group in groups)
@@ -547,8 +574,29 @@ public sealed class GodotAdapter : IEngineAdapter
             foreach (var (name, bytes) in pending) pck.Set(name, bytes);
             var built = pck.Build();
 
+            // 内嵌 pck：新文件 = 原 exe 前缀 + 新 pck + 尾部 [u64 pckSize][u32 "GDPC"]
+            byte[] output;
+            if (embedded)
+            {
+                var original = File.ReadAllBytes(source);
+                var prefixLen = (long)pck.BaseOffset;
+                if (prefixLen <= 0 || prefixLen > original.LongLength)
+                    throw new InvalidDataException("内嵌 pck 的起始偏移异常，已中止（原文件未改）");
+                var trailer = new byte[12];
+                BitConverter.GetBytes((ulong)built.Length).CopyTo(trailer, 0);
+                BitConverter.GetBytes(0x43504447u).CopyTo(trailer, 8);      // "GDPC"
+                output = new byte[prefixLen + built.Length + 12];
+                Array.Copy(original, 0, output, 0, prefixLen);
+                Array.Copy(built, 0, output, prefixLen, built.Length);
+                Array.Copy(trailer, 0, output, prefixLen + built.Length, 12);
+            }
+            else
+            {
+                output = built;
+            }
+
             // 先写临时文件并重新打开校验，通过了再替换
-            File.WriteAllBytes(temp, built);
+            File.WriteAllBytes(temp, output);
             var check = GodotPck.Read(temp);
             if (check.Entries.Count != pck.Entries.Count)
                 throw new InvalidDataException($"条目数不一致（{pck.Entries.Count} → {check.Entries.Count}）");
