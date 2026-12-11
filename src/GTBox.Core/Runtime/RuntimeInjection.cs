@@ -239,29 +239,45 @@ public static class RuntimeInjection
   const trEngine = (t) => {
     if (typeof t !== 'string' || !t) return t;
     const hit = dict[norm(t)];
-    return hit !== undefined ? hit : t;
+    if (hit === undefined) return t;
+    stats.engineHits = (stats.engineHits || 0) + 1;
+    return hit;
   };
   const patchEngine = () => {
+    let touched = false;
     const WB = window.Window_Base;
-    if (!WB) return false;
-    if (WB.__gtboxPatched) return true;
-    const proto = WB.prototype;
-    if (typeof proto.drawText === 'function') {
-      proto.__gtboxOrigDraw = proto.drawText;
-      proto.drawText = function (text, x, y, maxWidth, align) {
-        return proto.__gtboxOrigDraw.call(this, stats.enabled ? trEngine(text) : text, x, y, maxWidth, align);
-      };
+    if (WB && !WB.__gtboxPatched) {
+      const proto = WB.prototype;
+      if (typeof proto.drawText === 'function') {
+        proto.__gtboxOrigDraw = proto.drawText;
+        proto.drawText = function (text, x, y, maxWidth, align) {
+          return proto.__gtboxOrigDraw.call(this, stats.enabled ? trEngine(text) : text, x, y, maxWidth, align);
+        };
+      }
+      if (typeof proto.drawTextEx === 'function') {
+        proto.__gtboxOrigEx = proto.drawTextEx;
+        proto.drawTextEx = function (text, x, y) {
+          return proto.__gtboxOrigEx.call(this, stats.enabled ? trEngine(text) : text, x, y);
+        };
+      }
+      WB.__gtboxPatched = true;
+      touched = true;
     }
-    if (typeof proto.drawTextEx === 'function') {
-      proto.__gtboxOrigEx = proto.drawTextEx;
-      proto.drawTextEx = function (text, x, y) {
-        return proto.__gtboxOrigEx.call(this, stats.enabled ? trEngine(text) : text, x, y);
+    // MV/MZ 的**消息窗、选项窗**是自己往 Bitmap 上画字（Window_Message.processNormalCharacter
+    // → this.contents.drawText），根本不走 Window_Base.drawText。
+    // 只挂 Window_Base 会漏掉最关键的对话文本，所以必须再挂 Bitmap 这一层。
+    const BM = window.Bitmap;
+    if (BM && BM.prototype && typeof BM.prototype.drawText === 'function' && !BM.__gtboxPatched) {
+      const bp = BM.prototype;
+      bp.__gtboxOrigDraw = bp.drawText;
+      bp.drawText = function (text, x, y, maxWidth, align) {
+        return bp.__gtboxOrigDraw.call(this, stats.enabled ? trEngine(text) : text, x, y, maxWidth, align);
       };
+      BM.__gtboxPatched = true;
+      touched = true;
     }
-    WB.__gtboxPatched = true;
-    stats.enginePatched = true;
-    refreshScene();
-    return true;
+    if (touched) { stats.enginePatched = true; refreshScene(); }
+    return (WB && WB.__gtboxPatched) || (BM && BM.__gtboxPatched);
   };
 
   // 补丁打上时界面早就画好了：强制把当前场景的窗口重画一遍
@@ -279,11 +295,17 @@ public static class RuntimeInjection
   };
   const unpatchEngine = () => {
     const WB = window.Window_Base;
-    if (!WB || !WB.__gtboxPatched) return;
-    const proto = WB.prototype;
-    if (proto.__gtboxOrigDraw) proto.drawText = proto.__gtboxOrigDraw;
-    if (proto.__gtboxOrigEx) proto.drawTextEx = proto.__gtboxOrigEx;
-    WB.__gtboxPatched = false;
+    if (WB && WB.__gtboxPatched) {
+      const proto = WB.prototype;
+      if (proto.__gtboxOrigDraw) proto.drawText = proto.__gtboxOrigDraw;
+      if (proto.__gtboxOrigEx) proto.drawTextEx = proto.__gtboxOrigEx;
+      WB.__gtboxPatched = false;
+    }
+    const BM = window.Bitmap;
+    if (BM && BM.__gtboxPatched) {
+      if (BM.prototype.__gtboxOrigDraw) BM.prototype.drawText = BM.prototype.__gtboxOrigDraw;
+      BM.__gtboxPatched = false;
+    }
     stats.enginePatched = false;
   };
   if (enginePatch) {
@@ -310,7 +332,11 @@ public static class RuntimeInjection
     enNodes: stats.enNodes, enHits: stats.enHits, uiHits: stats.uiHits,
     looked: stats.looked, misses: stats.misses,
     enabled: stats.enabled, nodes: document.querySelectorAll('*').length,
-    enginePatched: stats.enginePatched
+    enginePatched: stats.enginePatched,
+    // 分别暴露两层补丁，便于确认"对话文本（Bitmap）"是否真的挂上了，而不只是菜单（Window_Base）
+    windowBasePatched: !!(window.Window_Base && window.Window_Base.__gtboxPatched),
+    bitmapPatched: !!(window.Bitmap && window.Bitmap.__gtboxPatched),
+    engineHits: stats.engineHits || 0
   });
   window.__gtboxDict = dict;
   window.__gtboxNorm = norm;

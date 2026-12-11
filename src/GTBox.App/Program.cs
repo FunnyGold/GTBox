@@ -247,7 +247,12 @@ public static class Program
                         {
                             GTBox.App.ScreenCapture.SaveWindow(
                                 new System.Windows.Interop.WindowInteropHelper(win).Handle, shot);
-                            File.WriteAllText(shot + ".log", "OK\ngame=" + game.DisplayTitle, new UTF8Encoding(false));
+                            // 窗口自己的自测钩子（RuntimeHostWindow.AutoTestAsync）会写一份带统计的 .log；
+                            // 这里只在它没写出来时才补一份最简的，绝不覆盖——否则注入结果（bitmapPatched/hits）就丢了。
+                            var richLog = shot + ".log";
+                            for (int i = 0; i < 60 && !File.Exists(richLog); i++) await Task.Delay(1000);
+                            if (!File.Exists(richLog))
+                                File.WriteAllText(richLog, "OK(no window log)\ngame=" + game.DisplayTitle, new UTF8Encoding(false));
                         }
                     }
                     catch (Exception ex)

@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Text;
 using System.Text.Json.Nodes;
 using GTBox.Core;
@@ -121,6 +121,7 @@ public static partial class SelfTest
             TestXUnity(root);
             TestUnityLiterals(root);
             TestGodotI18n(root);
+            TestInjectionScripts(root);
             TestMarshalFloat();
         }
         catch (Exception ex)
