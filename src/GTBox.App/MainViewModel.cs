@@ -141,6 +141,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         InitWholePackCommand();
         BuildPipeline();
         RestoreLegacyPerfCommand = new RelayCommand(RestoreLegacyPerf);
+        RestoreDefaultParamsCommand = new RelayCommand(RestoreDefaultParams);
         CloudPerfPresetCommand = new RelayCommand(ApplyCloudPreset);
         LocalGpuPresetCommand = new RelayCommand(ApplyLocalGpuPreset);
 
@@ -747,6 +748,27 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     }
 
     public RelayCommand RestoreLegacyPerfCommand { get; private set; } = null!;
+
+    /// <summary>恢复默认翻译参数（不动 API Key / 接口地址 / 模型 / 引擎选择）。</summary>
+    public RelayCommand RestoreDefaultParamsCommand { get; private set; } = null!;
+
+    private void RestoreDefaultParams()
+    {
+        if (!Ui.Confirm("把翻译参数恢复成默认值？\n\n" +
+                        "会重置：并发、每批条数、每批字符、请求超时、最大输出 tokens、关闭思考、额外参数。\n" +
+                        "不会动：API Key、接口地址、模型、引擎选择。")) return;
+        Settings.Concurrency = 8;
+        Settings.BatchOverride = 1;
+        Settings.TimeoutSeconds = 120;
+        var p = Settings.GetProvider(Settings.ProviderId);
+        p.MaxCharsPerRequest = 12000;
+        p.MaxTokens = 2048;
+        p.DisableThinking = false;
+        p.Extra = "";
+        NotifyPerfChanged();
+        OnPropertyChanged(string.Empty);
+        StatusText = "已恢复默认翻译参数（API Key / 接口地址 / 模型未改动）";
+    }
     public RelayCommand CloudPerfPresetCommand { get; private set; } = null!;
     public RelayCommand LocalGpuPresetCommand { get; private set; } = null!;
 
