@@ -32,7 +32,7 @@ public sealed class GodotAdapter : IEngineAdapter
     /// <summary>只对"文本条目"（json/csv/txt/tscn/tres）可写；.scn/.res 仍只读。</summary>
     public bool CanPatch => true;
 
-    private static readonly string[] BinaryExt = { ".scn", ".res" };
+    private static readonly string[] BinaryExt = { ".scn", ".res", ".gdc" };
     private static readonly string[] TextExt = { ".tx", ".tscn", ".tres", ".csv", ".json", ".txt" };
 
     /// <summary>找 pck：根目录的 *.pck，或者主 exe 里内嵌的。</summary>
@@ -138,10 +138,14 @@ public sealed class GodotAdapter : IEngineAdapter
             }
         }
 
+        // i18n/<locale>.json 是 Godot 官方的译文覆盖层（扁平 {"<原文哈希>": "译文"}）。
+        // 以前一律跳过（怕把译文当原文），但对这类游戏它**就是**文案本体，所以单独按"源语言"提取。
+        var i18nCount = ExtractI18nTables(pck, options, result, progress, ct);
+
         result.Warnings.Add($"pck 来源：{Path.GetFileName(source)}" + (pck.IsEmbedded ? "（exe 内嵌）" : "") +
                             $"，Godot {pck.GodotVersion}，pck v{pck.FormatVersion}；" +
                             $"扫了 {binaryCount} 个二进制资源 + {targets.Count - binaryCount} 个文本文件" +
-                            (skippedI18n > 0 ? $"，跳过 {skippedI18n} 个 i18n 译文表" : "") + "。");
+                            (skippedI18n > 0 ? $"，其中 i18n 译文表单独处理（收下 {i18nCount} 条）" : "") + "。");
         if (result.Segments.Count == 0)
             result.Warnings.Add("这个包里没找到可翻译的文案：资源里大多是类名/资源名（AbilityData、Texture2D…），" +
                                 "剧情可能在代码里生成，或者在加密的文件里。");
@@ -153,6 +157,77 @@ public sealed class GodotAdapter : IEngineAdapter
     }
 
     private static string Ext(string path) => Path.GetExtension(path).ToLowerInvariant();
+
+    /// <summary>
+    /// 从 <c>i18n/&lt;locale&gt;.json</c> 提取"源语言"文本。
+    ///
+    /// Godot 官方 i18n 是扁平字典 <c>{"&lt;原文哈希&gt;": "译文"}</c>，各语言同键。
+    /// 以前这些表被整体跳过（怕把译文当原文）；但对这类游戏**表就是文案本体**，
+    /// 所以挑一个源语言表（优先 en / ja），把它的 value 当原文收进来。
+    /// 回写时按同样的键生成目标语言的表即可（见 Apply）。
+    /// </summary>
+    private static int ExtractI18nTables(GodotPck pck, ExtractionOptions options,
+        ExtractionResult result, IProgress<string>? progress, CancellationToken ct)
+    {
+        var files = pck.Entries.Where(e =>
+        {
+            var p = e.Path.Replace('\\', '/').TrimStart('/');
+            return p.StartsWith("i18n/", StringComparison.OrdinalIgnoreCase) &&
+                   p.EndsWith(".json", StringComparison.OrdinalIgnoreCase);
+        }).ToList();
+        if (files.Count == 0) return 0;
+
+        var dicts = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
+        foreach (var f in files)
+        {
+            ct.ThrowIfCancellationRequested();
+            try
+            {
+                var name = Path.GetFileNameWithoutExtension(f.Path.Replace('\\', '/'));
+                var bytes = pck.ReadData(f);
+                if (JsonNode.Parse(bytes) is not JsonObject obj) continue;
+                var map = new Dictionary<string, string>(StringComparer.Ordinal);
+                foreach (var kv in obj)
+                    if (kv.Value is JsonValue v && v.TryGetValue<string>(out var s) && !string.IsNullOrEmpty(s))
+                        map[kv.Key] = s;
+                if (map.Count > 0) dicts[name] = map;
+            }
+            catch { }
+        }
+        if (dicts.Count == 0) return 0;
+
+        // 源语言只认"像原文语言"的那几个：en / ja / jp / ru / ko…
+        // 绝不退化成"键最多的那个"——只有 zh 表时那是译文，当原文提会翻出二次翻译。
+        var src = dicts.Keys.FirstOrDefault(k => k.Equals("en", StringComparison.OrdinalIgnoreCase))
+                  ?? dicts.Keys.FirstOrDefault(k => k.StartsWith("ja", StringComparison.OrdinalIgnoreCase))
+                  ?? dicts.Keys.FirstOrDefault(k => k.StartsWith("jp", StringComparison.OrdinalIgnoreCase))
+                  ?? dicts.Keys.FirstOrDefault(k => k.StartsWith("ru", StringComparison.OrdinalIgnoreCase))
+                  ?? dicts.Keys.FirstOrDefault(k => k.StartsWith("ko", StringComparison.OrdinalIgnoreCase));
+        if (src is null)
+        {
+            progress?.Report($"i18n 里没有可当原文的语言表（只有 {string.Join(", ", dicts.Keys)}），已跳过");
+            return 0;
+        }
+
+        var rel = $"i18n/{src}.json";
+        int added = 0;
+        foreach (var kv in dicts[src])
+        {
+            if (!TextFilter.ShouldTranslate(kv.Value, options)) continue;
+            result.Segments.Add(new Segment
+            {
+                Id = $"{rel}#{kv.Key}",
+                File = rel,
+                Locator = kv.Key,
+                Original = kv.Value,
+                Kind = "message"
+            });
+            added++;
+        }
+        result.FilesScanned++;
+        progress?.Report($"{rel}：收下 {added} 条（源语言 {src}，包内共 {dicts.Count} 个语言表）");
+        return added;
+    }
 
     private static void Add(ExtractionResult result, string rel, string locator, string text, string kind)
         => result.Segments.Add(new Segment

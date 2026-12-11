@@ -120,6 +120,7 @@ public static partial class SelfTest
             TestBsscript(root);
             TestXUnity(root);
             TestUnityLiterals(root);
+            TestGodotI18n(root);
             TestMarshalFloat();
         }
         catch (Exception ex)
