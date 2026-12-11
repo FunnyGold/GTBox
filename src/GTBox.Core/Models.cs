@@ -134,6 +134,12 @@ public sealed class ExtractionOptions
     public bool IncludePluginCommands { get; set; }
     /// <summary>只有包含这些字符类别才认为需要翻译（默认：假名/汉字/谚文/拉丁）</summary>
     public bool SkipNonLinguistic { get; set; } = true;
+    /// <summary>
+    /// Unity：是否把 IL2CPP <c>global-metadata.dat</c> 里的字符串字面量也算进来。
+    /// 默认关闭——字面量里混着大量引擎/.NET 框架的内部报错串，真正的剧情在 assets 的
+    /// MonoBehaviour 字段里，字面量只能捞到一部分 UI 文案，开之前请知情。
+    /// </summary>
+    public bool IncludeUnityLiterals { get; set; }
 }
 
 public sealed class ExtractionResult

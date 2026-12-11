@@ -118,6 +118,8 @@ public static partial class SelfTest
             TestResidueScanner(root);
             TestTwineMarkup(root);
             TestBsscript(root);
+            TestXUnity(root);
+            TestUnityLiterals(root);
             TestMarshalFloat();
         }
         catch (Exception ex)

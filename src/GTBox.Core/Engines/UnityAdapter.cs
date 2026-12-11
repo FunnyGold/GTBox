@@ -30,7 +30,10 @@ public sealed class UnityAdapter : IEngineAdapter
         if (sources.Count == 0)
         {
             result.Warnings.Add("没找到 Unity 的资源包（*.unity3d / *.bundle / *_Data/*.assets）。");
-            result.Summary = "没有可读的 Unity 资源";
+            // 仍然允许扫 IL2CPP 字面量：有些游戏资源全在 exe/Data 里，只有元数据可读
+            if (options.IncludeUnityLiterals)
+                ScanIl2CppLiterals(game, options, result, progress, ct);
+            if (result.Segments.Count == 0) result.Summary = "没有可读的 Unity 资源";
             return result;
         }
 
@@ -96,6 +99,14 @@ public sealed class UnityAdapter : IEngineAdapter
                 result.Warnings.Add($"{name}：{ex.GetType().Name} {ex.Message}");
             }
         }
+
+        // IL2CPP：字符串字面量都在 *_Data/il2cpp_data/Metadata/global-metadata.dat 里。
+        // 默认不开：字面量混着大量引擎/.NET 内部报错串，真正的剧情在 assets 的 MonoBehaviour 字段里。
+        if (options.IncludeUnityLiterals)
+            ScanIl2CppLiterals(game, options, result, progress, ct);
+        else
+            result.Warnings.Add("提示：Unity 的字符串字面量（IL2CPP 元数据）默认不扫——里面混着大量引擎内部报错串。" +
+                                "需要时用命令行 extract --literals 打开。");
 
         if (result.Segments.Count == 0)
             result.Warnings.Add("资源包里没扫到像剧情的文本：可能是 IL2CPP 把文案编进代码、或文本用了自定义序列化。");
@@ -257,4 +268,130 @@ public sealed class UnityAdapter : IEngineAdapter
     }
 
     public string? FindSaveDirectory(GameEntry game) => null;
+
+    // ───────────────────── IL2CPP 字符串字面量 ─────────────────────
+
+    private const uint Il2CppMagic = 0xFAB11BAF;
+
+    /// <summary>代码模板/调试串的特征，用来把 IL2CPP 字面量里的噪音挡掉。</summary>
+    private static readonly string[] CodeMarkers =
+    {
+        "ToString(", "override ", "string[]", "data[\"", "public ", "private ", "protected ",
+        "override", "#define", "UnityEngine.", "System.", "get_", "set_", "=>", "::",
+        "static ", "virtual ", "class ", "struct ", "var ", "\t\t",
+        // Unity 引擎/框架自己的报错和内部提示（实测占 IL2CPP 字面量的大头，不是游戏文案）
+        "was not found", "cannot be", "not valid", "is not valid", "Corrupt ", "Invalid ",
+        "invalid ", "Failed to", "failed to", "Unsupported ", "must be", "Unable to",
+        "doesn't match", "does not match", "TryAdd", "not supported", "not registered",
+        "is already", "was called", "IndexOutOfRange", "NullReference", "OutOfMemory"
+    };
+
+    /// <summary>
+    /// 扫 IL2CPP 的 <c>global-metadata.dat</c>：所有字符串字面量都在这里
+    /// （头 24 字节给出 stringLiteral 表偏移/条数与字面量数据区的偏移/大小，
+    /// 每条是 <c>uint32 长度 + int32 数据索引</c>，长度包含结尾 NUL）。
+    /// </summary>
+    private static void ScanIl2CppLiterals(GameEntry game, ExtractionOptions options,
+        ExtractionResult result, IProgress<string>? progress, CancellationToken ct)
+    {
+        foreach (var meta in FindMetadataFiles(game))
+        {
+            ct.ThrowIfCancellationRequested();
+            var rel = Path.GetRelativePath(game.RootDir, meta).Replace('\\', '/');
+            byte[] data;
+            try { data = File.ReadAllBytes(meta); }
+            catch (Exception ex) { result.Warnings.Add($"{rel}：{ex.Message}"); continue; }
+
+            if (data.Length < 32 || BitConverter.ToUInt32(data, 0) != Il2CppMagic)
+            {
+                result.Warnings.Add($"{rel}：不是 IL2CPP 元数据（magic 不匹配），跳过。");
+                continue;
+            }
+
+            int version = BitConverter.ToInt32(data, 4);
+            int litOffset = BitConverter.ToInt32(data, 8);
+            int litCount = BitConverter.ToInt32(data, 12);
+            int dataOffset = BitConverter.ToInt32(data, 16);
+            int dataSize = BitConverter.ToInt32(data, 20);
+            if (litOffset <= 0 || litCount <= 0 || dataOffset <= 0 ||
+                litOffset + (long)litCount * 8 > data.Length || dataOffset + (long)dataSize > data.Length)
+            {
+                result.Warnings.Add($"{rel}：元数据版本 v{version} 的字符串表越界，跳过。");
+                continue;
+            }
+
+            int added = 0;
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            for (int i = 0; i < litCount; i++)
+            {
+                if ((i & 0xFFF) == 0) ct.ThrowIfCancellationRequested();
+                int baseIdx = litOffset + i * 8;
+                int length = BitConverter.ToInt32(data, baseIdx);
+                int dataIndex = BitConverter.ToInt32(data, baseIdx + 4);
+                if (length <= 2 || length > MaxStringLength) continue;
+
+                long start = (long)dataOffset + dataIndex;
+                if (start < 0 || start + length - 1 > data.Length) continue;
+
+                string text;
+                try { text = Encoding.UTF8.GetString(data, (int)start, length - 1); }
+                catch { continue; }
+
+                if (!LooksLikeLiteral(text, options)) continue;
+                if (!seen.Add(text)) continue;
+
+                result.Segments.Add(new Segment
+                {
+                    Id = $"{rel}|lit{i}",
+                    File = rel,
+                    Locator = i.ToString(),
+                    Original = text,
+                    Kind = "runtime"      // 运行时字面量：只读，配合 XUnity 外挂生效
+                });
+                added++;
+            }
+            result.FilesScanned++;
+            var msg = $"{rel}：IL2CPP 元数据 v{version}，{litCount:N0} 条字面量，收下 {added:N0} 条";
+            result.Warnings.Add(msg);
+            if (added > 0) progress?.Report(msg);
+        }
+    }
+
+    /// <summary>要不要收这条字面量：过滤代码模板、符号、路径、以及不是"给人看"的串。</summary>
+    private static bool LooksLikeLiteral(string text, ExtractionOptions options)
+    {
+        if (text.Length < 3) return false;
+        if (text[0] == '\t') return false;                       // 缩进 = 代码片段
+        if (text.StartsWith("//") || text.StartsWith("/*")) return false;
+        if (text.Contains("{0}") && text.Contains(" = ")) return false;
+        foreach (var marker in CodeMarkers)
+            if (text.Contains(marker, StringComparison.Ordinal)) return false;
+
+        foreach (var ch in text)
+            if (ch < 0x20 && ch != '\n' && ch != '\r') return false;
+
+        if (!TextFilter.ShouldTranslate(text, options)) return false;
+
+        // 「一个词」的碎片（Famil / AnyUr / BufferLis）几乎都是被截断的类型名，不是文案：
+        // 要么是带空格的短语，要么像完整句子（以标点结尾），要么含 CJK。
+        var trimmed = text.Trim();
+        if (TextFilter.ContainsCjk(trimmed)) return trimmed.Length >= 2;
+        if (trimmed.Length < 8) return false;
+        var hasSpace = trimmed.Contains(' ');
+        var endsLikeSentence = trimmed[^1] is '.' or '!' or '?' or ':' or '…' or '。' or '！' or '？';
+        return hasSpace || endsLikeSentence;
+    }
+
+    private static IEnumerable<string> FindMetadataFiles(GameEntry game)
+    {
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        IEnumerable<string> found = Array.Empty<string>();
+        try
+        {
+            found = Directory.EnumerateFiles(game.RootDir, "global-metadata.dat", SearchOption.AllDirectories);
+        }
+        catch { }
+        foreach (var f in found)
+            if (seen.Add(f)) yield return f;
+    }
 }

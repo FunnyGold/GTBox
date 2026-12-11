@@ -1,4 +1,4 @@
-﻿using System.Net.Http;
+using System.Net.Http;
 using System.Windows.Input;
 using System.IO;
 using System.Text;
@@ -137,6 +137,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         InitGlossaryTools();
         InitDiagnostics();
         InitPortableRestore();
+        InitXUnity();
         InitDataImport();
         InitGlossaryAudit();
         InitGlossaryCleanup();

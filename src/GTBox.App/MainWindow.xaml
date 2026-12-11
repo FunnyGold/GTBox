@@ -1189,6 +1189,29 @@
                                                Text="解包出来的 *.po / *.csv 到「外部文件」页签里选文件翻译，翻完保存回原文件，再用「目录打包成 pck…」重新打包。"/>
                                 </StackPanel>
                             </TabItem>
+
+                            <!-- 页签 4：Unity 运行时汉化包（XUnity.AutoTranslator） -->
+                            <TabItem Header="Unity 汉化包">
+                                <StackPanel Margin="0,14,0,0" VerticalAlignment="Top">
+                                    <Border Style="{StaticResource CardBorder}" Padding="14">
+                                        <StackPanel>
+                                            <TextBlock Text="Unity 运行时汉化包（XUnity.AutoTranslator）" Style="{StaticResource H2}"/>
+                                            <TextBlock Style="{StaticResource MutedText}" Margin="0,8,0,0" TextWrapping="Wrap"
+                                                       Text="{Binding XUnityHintText}"/>
+                                            <WrapPanel Margin="0,12,0,0">
+                                                <Button Content="导出译文表 →" Command="{Binding ExportXUnityCommand}"
+                                                        Style="{StaticResource PrimaryButton}"
+                                                        ToolTip="把当前项目里已翻译的条目导出成 XUnity 的 Translation/&lt;语言&gt;/Text/GTBox.txt"/>
+                                                <Button Content="导入 XUnity 译文…" Command="{Binding ImportXUnityCommand}"
+                                                        Style="{StaticResource GhostButton}" Margin="8,0,0,0"
+                                                        ToolTip="递归读 Translation 目录里的 .txt（原文=译文），把已有的运行时译文收进项目"/>
+                                            </WrapPanel>
+                                            <TextBlock Style="{StaticResource MutedText}" FontSize="11" Margin="2,10,0,0" TextWrapping="Wrap"
+                                                       Text="步骤：① 给游戏装 BepInEx + XUnity.AutoTranslator ② 在 GTBox 里提取并翻译这个游戏 ③ 点「导出译文表 →」④ 把 Translation 目录放到 BepInEx\Translation\ 下，重启游戏。"/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </TabItem>
                         </TabControl>
                     </Grid>
                 </Grid>

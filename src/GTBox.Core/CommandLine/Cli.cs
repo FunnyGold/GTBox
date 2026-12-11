@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Text;
 using GTBox.Core;
 using GTBox.Core.CommandLine;
@@ -48,6 +48,7 @@ public static class Cli
                 case "pck": return PckCommand.Run(list.Skip(1).ToArray());
                 case "serve": return ServeCommand.Run(list.Skip(1).ToArray());
                 case "overlay": return OverlayCommand.Run(list.Skip(1).ToArray());
+                case "xunity": return XUnityCommand.Run(list.Skip(1).ToArray());
                 default:
                     PrintHelp();
                     return 0;
@@ -293,7 +294,8 @@ public static class Cli
         if (!adapter.CanExtract) { Console.WriteLine("该引擎不支持提取。"); return 1; }
 
         Console.WriteLine($"正在提取：{game.Title}（{game.EngineName}）");
-        var result = adapter.Extract(game, new ExtractionOptions(), new Progress<string>(m => Console.WriteLine("  " + m)), CancellationToken.None);
+        var extractOptions = new ExtractionOptions { IncludeUnityLiterals = o.ContainsKey("literals") };
+        var result = adapter.Extract(game, extractOptions, new Progress<string>(m => Console.WriteLine("  " + m)), CancellationToken.None);
         var project = ProjectStore.Load(game.Id) ?? new TranslationProject
         {
             GameId = game.Id, GameTitle = game.DisplayTitle, EngineId = game.EngineId,
