@@ -45,7 +45,15 @@ public sealed class AsyncRelayCommand : ICommand
         RaiseCanExecuteChanged();
         try { await _execute(); }
         catch (OperationCanceledException) { /* 用户取消 */ }
-        catch (Exception ex) { GTBox.Core.Log.Error(ex.ToString()); }
+        catch (Exception ex)
+        {
+            GTBox.Core.Log.Error(ex.ToString());
+            // 只写日志的话用户点了按钮没反应，会以为界面卡住了
+            if (System.Windows.Application.Current is not null)
+            {
+                try { ThemedDialog.Error(null, "操作失败：" + ex.Message, "GTBox"); } catch { }
+            }
+        }
         finally
         {
             _running = false;
