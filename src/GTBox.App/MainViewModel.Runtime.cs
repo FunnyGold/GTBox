@@ -26,7 +26,25 @@ public sealed partial class MainViewModel
         var plan = RuntimeHostPlanner.Plan(game);
         if (!plan.Supported)
         {
-            Ui.Info(plan.Reason + "\n\n其它引擎仍可用「提取 → 翻译 → 回写」，或用「备份」页还原。");
+            // 注入走不通（引擎不支持宿主）：明确告诉用户，并提供一键回退到「写回」
+            var doApply = Ui.Confirm($"「{game.DisplayTitle}」不能注入运行：\n{plan.Reason}\n\n" +
+                                     "要改用「写回游戏文件」吗？（会把译文写进游戏文件；写前自动备份，可一键还原）");
+            if (!doApply) return;
+            var fallback = Project ?? ProjectStore.Load(game.Id);
+            if (fallback is null || fallback.Segments.Count(s => !string.IsNullOrWhiteSpace(s.Translated)) == 0)
+            {
+                Ui.Info("这个游戏还没有译文。先「提取 → 翻译/导入」，再回来写回。");
+                return;
+            }
+            Busy = true; BusyText = "正在写回…";
+            try
+            {
+                var (fallbackOk, fallbackMsg) = await ApplyForHostAsync(game, fallback);
+                StatusText = fallbackMsg;
+                if (!fallbackOk) Ui.Error("写回失败：" + fallbackMsg);
+                else Ui.Info("已写回译文：" + fallbackMsg);
+            }
+            finally { Busy = false; BusyText = ""; }
             return;
         }
 

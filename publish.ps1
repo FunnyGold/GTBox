@@ -1,5 +1,5 @@
 ﻿param(
-    [string]$Version = "1.82.8",
+    [string]$Version = "1.82.9",
     [switch]$SkipZip
 )
 
