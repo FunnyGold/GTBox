@@ -33,16 +33,30 @@ public partial class SplitButton : UserControl
     public static readonly DependencyProperty OpenMenuOnClickProperty = DependencyProperty.Register(
         nameof(OpenMenuOnClick), typeof(bool), typeof(SplitButton), new PropertyMetadata(false));
 
+    /// <summary>次要样式（透明底 + 描边），让「更多 ▾」这类入口不抢主按钮的焦点。</summary>
+    public static readonly DependencyProperty GhostProperty = DependencyProperty.Register(
+        nameof(Ghost), typeof(bool), typeof(SplitButton),
+        new PropertyMetadata(false, (d, e) => ((SplitButton)d).ApplyVariant()));
+
     private Window? _hostWindow;
 
     public SplitButton()
     {
         InitializeComponent();
         MenuBorder.Width = MenuWidth;
+        ApplyVariant();
         MenuPopup.Opened += (_, _) => CaretButton.Opacity = 0.8;
         MenuPopup.Closed += (_, _) => CaretButton.Opacity = 1;
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
+    }
+
+    private void ApplyVariant()
+    {
+        var mainKey = Ghost ? "SplitGhostMainButton" : "SplitMainButton";
+        var caretKey = Ghost ? "SplitGhostCaretButton" : "SplitCaretButton";
+        if (FindResource(mainKey) is Style main) MainButton.Style = main;
+        if (FindResource(caretKey) is Style caret) CaretButton.Style = caret;
     }
 
     private void OnLoaded(object sender, RoutedEventArgs e)
@@ -117,6 +131,12 @@ public partial class SplitButton : UserControl
     {
         get => (bool)GetValue(OpenMenuOnClickProperty);
         set => SetValue(OpenMenuOnClickProperty, value);
+    }
+
+    public bool Ghost
+    {
+        get => (bool)GetValue(GhostProperty);
+        set => SetValue(GhostProperty, value);
     }
 
     private void OnMainButtonClick(object sender, RoutedEventArgs e)

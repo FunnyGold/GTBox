@@ -1256,12 +1256,14 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         {
             GameId = q.GameId, GameName = q.GameName, Label = q.Label, Mode = q.Mode, MapIds = q.MapIds, Enabled = q.Enabled
         }));
+        OnPropertyChanged(nameof(QueueSummaryText));
     }
 
     private void ClearQueue()
     {
         TranslationQueue.Clear();
         QueueStore.Clear();
+        OnPropertyChanged(nameof(QueueSummaryText));
         StatusText = "队列已清空";
         RefreshCommands();
     }
@@ -2446,6 +2448,18 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     }
     public ObservableCollection<MapInfoItem> Maps { get; } = new();
     public ObservableCollection<QueueItem> TranslationQueue { get; } = new();
+
+    /// <summary>表格底部队列状态栏的摘要（队列为空时给一句引导）。</summary>
+    public string QueueSummaryText
+    {
+        get
+        {
+            var total = TranslationQueue.Count;
+            if (total == 0) return "空 · 在下方「翻译队列」里加入地图后再执行";
+            var pending = TranslationQueue.Count(q => q.Enabled && q.Status is "待处理" or "失败" or "已取消");
+            return $"{pending} 项待执行（共 {total} 项）";
+        }
+    }
     public ObservableCollection<QueueHistoryEntry> QueueHistory { get; } = new();
     public ObservableCollection<QueueHistoryEntry> FilteredQueueHistory { get; } = new();
     public ObservableCollection<string> HistoryGameOptions { get; } = new() { "全部游戏" };

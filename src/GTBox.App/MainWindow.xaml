@@ -224,7 +224,7 @@
                             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                                 <TextBox Width="190" Style="{StaticResource InputBox}" Margin="0,0,10,0"
                                          Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
-                                         ToolTip="按标题 / 引擎搜索" Tag="搜索游戏名或路径"/>
+                                         ToolTip="按标题 / 引擎搜索" Tag="搜索游戏名或引擎"/>
                                 <Button Content="添加游戏" Command="{Binding AddGameCommand}" Style="{StaticResource PrimaryButton}"/>
                                 <Button Content="扫描文件夹" Command="{Binding AddFolderCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
                             </StackPanel>
@@ -518,7 +518,6 @@
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock Text="{Binding GameEngineText}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,14,0"/>
                         <Button Content="残翻扫描" Command="{Binding AuditResidueCommand}" Style="{StaticResource GhostButton}" ToolTip="找出引擎能提取但项目里没有、或翻漏了的文本" />
-                        <Button Content="术语表" Click="OnGoGlossaryClick" Style="{StaticResource SubtleButton}" Margin="8,0,0,0"/>
                     </StackPanel>
                 </ctl:PageHeader.Actions>
             </ctl:PageHeader>
@@ -530,6 +529,20 @@
                                          ButtonToolTip="翻译全部未翻译的条目；点 ▾ 可只翻当前地图、连翻多张或整包翻译">
                             <ctl:SplitButton.Menu>
                                 <StackPanel>
+                                    <TextBlock Text="当前地图" Style="{StaticResource MenuGroupLabel}"/>
+                                    <ComboBox Width="210" Style="{StaticResource DarkCombo}" Margin="8,2,8,6"
+                                              ItemsSource="{Binding Maps}" SelectedItem="{Binding SelectedMap, Mode=TwoWay}"
+                                              ToolTip="默认是最近存档里的当前地图；下面的地图范围以它为准">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Display}"/>
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                    <ComboBox Width="76" Style="{StaticResource DarkCombo}" Margin="8,0,8,6"
+                                              ItemsSource="{Binding MapBatchOptions}" SelectedIndex="{Binding MapBatchCountIndex, Mode=TwoWay}"
+                                              ToolTip="连翻几张"/>
+                                    <Border Style="{StaticResource MenuSeparator}"/>
                                     <TextBlock Text="翻译范围" Style="{StaticResource MenuGroupLabel}"/>
                                     <Button Style="{StaticResource MenuItemButton}" Command="{Binding TranslateMapCommand}"
                                             ToolTip="只翻下面工具条里选中的那张地图">
@@ -561,7 +574,12 @@
                                 </StackPanel>
                             </ctl:SplitButton.Menu>
                         </ctl:SplitButton>
-                            <ctl:SplitButton Label="更多" MenuWidth="250" OpenMenuOnClick="True"
+                        <Button Content="停止" Command="{Binding StopCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
+                                Visibility="{Binding Busy, Converter={StaticResource BoolToVis}}"/>
+                    </StackPanel>
+                </ctl:PipelineBar.Primary>
+                <ctl:PipelineBar.Secondary>
+                            <ctl:SplitButton Label="更多" Ghost="True" MenuWidth="250" OpenMenuOnClick="True"
                                              ButtonToolTip="导出导入、覆盖与备份、批量处理">
                                 <ctl:SplitButton.Menu>
                                     <StackPanel>
@@ -620,92 +638,76 @@
                                     </StackPanel>
                                 </ctl:SplitButton.Menu>
                             </ctl:SplitButton>
-                        <Button Content="停止" Command="{Binding StopCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
-                                Visibility="{Binding Busy, Converter={StaticResource BoolToVis}}"/>
-                    </StackPanel>
-                </ctl:PipelineBar.Primary>
+                </ctl:PipelineBar.Secondary>
             </ctl:PipelineBar>
             </StackPanel>
 
                         <!-- 工具条 -->
                         <Border Grid.Row="1" Style="{StaticResource CardBorder}" Padding="14" Margin="0,14,0,0">
                             <StackPanel>
-                                <WrapPanel>
-                                    <StackPanel Margin="0,0,14,8">
-                                        <TextBlock Text="源语言" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
-                                        <ComboBox Width="124" Style="{StaticResource DarkCombo}" ItemsSource="{Binding SourceOptions}"
-                                                  SelectedItem="{Binding SelectedSourceLang, Mode=TwoWay}" DisplayMemberPath="Name"/>
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <WrapPanel>
+                                        <StackPanel Margin="0,0,14,8">
+                                            <TextBlock Text="源语言" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                            <ComboBox Width="124" Style="{StaticResource DarkCombo}" ItemsSource="{Binding SourceOptions}"
+                                                      SelectedItem="{Binding SelectedSourceLang, Mode=TwoWay}" DisplayMemberPath="Name"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,14,8">
+                                            <TextBlock Text="目标语言" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                            <ComboBox Width="124" Style="{StaticResource DarkCombo}" ItemsSource="{Binding TargetOptions}"
+                                                      SelectedItem="{Binding SelectedTargetLang, Mode=TwoWay}" DisplayMemberPath="Name"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,14,8">
+                                            <TextBlock Text="翻译引擎" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                            <ComboBox Width="220" Style="{StaticResource DarkCombo}" ItemsSource="{Binding ProviderOptions}"
+                                                      SelectedItem="{Binding SelectedProvider, Mode=TwoWay}" DisplayMemberPath="Name"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,14,8" VerticalAlignment="Bottom">
+                                            <TextBlock Text="并发" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                            <TextBox Width="64" Style="{StaticResource InputBox}" Text="{Binding Concurrency, Mode=TwoWay}"/>
+                                        </StackPanel>
+                                    </WrapPanel>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Bottom" Margin="0,0,0,8">
+                                        <TextBlock Text=" " Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                        <TextBox Width="230" Style="{StaticResource InputBox}"
+                                                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=300}"
+                                                 ToolTip="搜索原文或译文" Tag="搜索原文或译文"/>
                                     </StackPanel>
-                                    <StackPanel Margin="0,0,14,8">
-                                        <TextBlock Text="目标语言" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
-                                        <ComboBox Width="124" Style="{StaticResource DarkCombo}" ItemsSource="{Binding TargetOptions}"
-                                                  SelectedItem="{Binding SelectedTargetLang, Mode=TwoWay}" DisplayMemberPath="Name"/>
-                                    </StackPanel>
-                                    <StackPanel Margin="0,0,14,8">
-                                        <TextBlock Text="翻译引擎" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
-                                        <ComboBox Width="220" Style="{StaticResource DarkCombo}" ItemsSource="{Binding ProviderOptions}"
-                                                  SelectedItem="{Binding SelectedProvider, Mode=TwoWay}" DisplayMemberPath="Name"/>
-                                    </StackPanel>
-                                    <StackPanel Margin="0,0,14,8" VerticalAlignment="Bottom">
-                                        <TextBlock Text="并发" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
-                                        <TextBox Width="64" Style="{StaticResource InputBox}" Text="{Binding Concurrency, Mode=TwoWay}"/>
-                                    </StackPanel>
-                                </WrapPanel>
+                                </Grid>
 
-                                <Border Height="1" Background="{StaticResource Border}" Margin="0,6,0,10"/>
-
-                                <WrapPanel>
-                                    <ComboBox Width="210" Style="{StaticResource DarkCombo}" Margin="0,0,8,6"
-                                              ItemsSource="{Binding Maps}" SelectedItem="{Binding SelectedMap, Mode=TwoWay}"
-                                              ToolTip="默认是最近存档里的当前地图；「翻译 N 条 ▾」里的地图范围以它为准">
-                                        <ComboBox.ItemTemplate>
-                                            <DataTemplate>
-                                                <TextBlock Text="{Binding Display}"/>
-                                            </DataTemplate>
-                                        </ComboBox.ItemTemplate>
-                                    </ComboBox>
-                                    <ComboBox Width="76" Style="{StaticResource DarkCombo}" Margin="0,0,6,6"
-                                              ItemsSource="{Binding MapBatchOptions}" SelectedIndex="{Binding MapBatchCountIndex, Mode=TwoWay}"
-                                              ToolTip="连翻几张"/>
-                                    <Border Width="1" Background="{StaticResource Border}" Margin="2,2,10,8"/>
-                                    <ComboBox Width="110" Style="{StaticResource DarkCombo}" ItemsSource="{Binding FilterOptions}"
-                                              SelectedIndex="{Binding FilterIndex, Mode=TwoWay}" Margin="0,0,8,6"/>
-                                    <ComboBox Width="92" Style="{StaticResource DarkCombo}" ItemsSource="{Binding LangFilterOptions}"
-                                              SelectedIndex="{Binding LangFilterIndex, Mode=TwoWay}" Margin="0,0,6,6"
-                                              AutomationProperties.Name="源语言筛选"
-                                              ToolTip="按原文的字符集筛选（日语/英语/中文…），用于多语言混排的游戏"/>
-                                    <CheckBox Content="翻译限该语言" Style="{StaticResource DarkCheckBox}"
-                                              IsChecked="{Binding LangAffectsTranslate, Mode=TwoWay}"
-                                              VerticalAlignment="Center" Margin="0,0,10,8"
-                                              ToolTip="勾上：翻译时只翻该语言的条目；不勾：只筛列表"/>
-                                    <TextBox Width="180" Style="{StaticResource InputBox}" Margin="0,0,8,6"
-                                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=300}"
-                                             ToolTip="搜索原文或译文" Tag="搜索原文或译文"/>
-                                    <CheckBox Content="重翻失败项" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding RetryFailed}"
-                                              VerticalAlignment="Center" Margin="4,0,0,8"/>
-                                </WrapPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <WrapPanel VerticalAlignment="Center">
+                                        <TextBlock Text="筛选" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <ComboBox Width="110" Height="28" FontSize="12" Style="{StaticResource DarkCombo}" ItemsSource="{Binding FilterOptions}"
+                                                  SelectedIndex="{Binding FilterIndex, Mode=TwoWay}" Margin="0,0,8,0"/>
+                                        <ComboBox Width="92" Height="28" FontSize="12" Style="{StaticResource DarkCombo}" ItemsSource="{Binding LangFilterOptions}"
+                                                  SelectedIndex="{Binding LangFilterIndex, Mode=TwoWay}" Margin="0,0,8,0"
+                                                  AutomationProperties.Name="源语言筛选"
+                                                  ToolTip="按原文的字符集筛选（日语/英语/中文…），用于多语言混排的游戏"/>
+                                        <CheckBox Content="翻译限该语言" Style="{StaticResource DarkCheckBox}"
+                                                  IsChecked="{Binding LangAffectsTranslate, Mode=TwoWay}"
+                                                  VerticalAlignment="Center" Margin="0,0,10,0"
+                                                  ToolTip="勾上：翻译时只翻该语言的条目；不勾：只筛列表"/>
+                                        <CheckBox Content="重翻失败项" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding RetryFailed}"
+                                                  VerticalAlignment="Center"/>
+                                    </WrapPanel>
+                                    <TextBlock Grid.Column="1" Text="{Binding StatsText}" Style="{StaticResource MutedText}"
+                                               VerticalAlignment="Center" Margin="16,0,0,0"/>
+                                </Grid>
                             </StackPanel>
                         </Border>
 
-                        <!-- 语言分布 / 重复原文 -->
-                        <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="14" Margin="0,0,0,8">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource MutedText}" FontSize="11" TextWrapping="Wrap">
-                                        <Run Text="重复原文 · 语言分布："/><Run Text="{Binding LangHistogramText, Mode=OneWay}"/><Run Text="　"/><Run Text="{Binding LangFilterHint, Mode=OneWay}"/>
-                                    </TextBlock>
-                                    <TextBlock Text="{Binding DuplicateStatus}" Style="{StaticResource MutedTextNoWrap}" FontSize="11"
-                                               Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
-                                </StackPanel>
-                            </Grid>
-                        </Border>
-
-                        <!-- 进度 -->
-                        <Grid Grid.Row="3" Margin="2,12,2,10">
+                        <!-- 进度（空闲时隐藏，保持页面干净） -->
+                        <Grid Grid.Row="3" Margin="2,12,2,10"
+                              Visibility="{Binding Busy, Converter={StaticResource BoolToVis}}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
@@ -722,13 +724,16 @@
                                 <TextBlock Text="{Binding LastTimingSummary}" Style="{StaticResource MutedTextNoWrap}" FontSize="10.5"
                                            Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
-                            <TextBlock Grid.Column="1" Text="{Binding StatsText}" Style="{StaticResource MutedText}"
-                                       VerticalAlignment="Center" Margin="16,0,0,0"/>
                         </Grid>
 
                         <!-- 表格 -->
                         <Border Grid.Row="4" Background="{StaticResource Card}" BorderBrush="{StaticResource Border}"
                                 BorderThickness="1" CornerRadius="10" ClipToBounds="True">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
                             <DataGrid ItemsSource="{Binding Segments}" Style="{StaticResource DarkGrid}" MinHeight="180"
                                       CellEditEnding="OnTranslationCellEditEnding">
                                 <DataGrid.Columns>
@@ -760,26 +765,36 @@
                                             </Style>
                                         </DataGridTextColumn.ElementStyle>
                                     </DataGridTextColumn>
-                                    <DataGridTextColumn Header="文件" Width="150" IsReadOnly="True" Binding="{Binding ShortFile}">
-                                        <DataGridTextColumn.ElementStyle>
-                                            <Style TargetType="TextBlock">
-                                                <Setter Property="VerticalAlignment" Value="Center"/>
-                                                <Setter Property="FontSize" Value="11"/>
-                                                <Setter Property="Foreground" Value="{StaticResource Muted}"/>
-                                            </Style>
-                                        </DataGridTextColumn.ElementStyle>
-                                    </DataGridTextColumn>
-                                    <DataGridTextColumn Header="位置" Width="120" IsReadOnly="True" Binding="{Binding Locator}">
-                                        <DataGridTextColumn.ElementStyle>
-                                            <Style TargetType="TextBlock">
-                                                <Setter Property="VerticalAlignment" Value="Center"/>
-                                                <Setter Property="FontSize" Value="10.5"/>
-                                                <Setter Property="Foreground" Value="{StaticResource Muted}"/>
-                                            </Style>
-                                        </DataGridTextColumn.ElementStyle>
-                                    </DataGridTextColumn>
+                                    <DataGridTemplateColumn Header="位置" Width="210" IsReadOnly="True">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding ShortFile}" FontSize="11" VerticalAlignment="Center"
+                                                               Foreground="{StaticResource Muted}"/>
+                                                    <TextBlock Text=" · " FontSize="10.5" VerticalAlignment="Center" Foreground="#6B7488"/>
+                                                    <TextBlock Text="{Binding Locator}" FontSize="10.5" VerticalAlignment="Center"
+                                                               Foreground="#6B7488" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
                                 </DataGrid.Columns>
                             </DataGrid>
+
+                            <!-- 队列状态栏（设计稿：表格卡片底部一条，不占整块面板） -->
+                            <Border Grid.Row="1" BorderBrush="{StaticResource Border}" BorderThickness="0,1,0,0" Padding="14,8">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="队列" Style="{StaticResource MutedText}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding QueueSummaryText}" Style="{StaticResource MutedTextNoWrap}" FontSize="11"
+                                               Margin="8,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                    <Border Width="1" Background="{StaticResource Border}" Margin="12,2"/>
+                                    <Button Content="开始队列" Command="{Binding StartQueueCommand}" Style="{StaticResource GhostButton}"
+                                            Padding="10,4" FontSize="11.5" ToolTip="按顺序执行队列里的任务（翻译 / 回写）"/>
+                                    <Button Content="清空" Command="{Binding ClearQueueCommand}" Style="{StaticResource SubtleButton}"
+                                            FontSize="11.5" Margin="6,0,0,0" ToolTip="清空翻译队列（不影响已经翻好的内容）"/>
+                                </StackPanel>
+                            </Border>
+                            </Grid>
                         </Border>
 
                         <Expander Grid.Row="5" Header="翻译队列" Foreground="{StaticResource Muted}" FontSize="11"
@@ -1186,11 +1201,7 @@
 
                             <!-- 0. 标题 -->
                             <ctl:PageHeader Title="术语表" Grid.Row="0"
-                                            Subtitle="人名、地名、专有名词的强制译法。翻译前会替换成占位符，翻完再换回来，避免同一个名字被译成三种写法。">
-                                <ctl:PageHeader.Actions>
-                                    <Button Content="去翻译中心" Click="OnGoTranslateClick" Style="{StaticResource SubtleButton}"/>
-                                </ctl:PageHeader.Actions>
-                            </ctl:PageHeader>
+                                            Subtitle="人名、地名、专有名词的强制译法。翻译前会替换成占位符，翻完再换回来，避免同一个名字被译成三种写法。"/>
 
                             <!-- 1. 搜索 + 主要操作（自动换行，不再挤到标题右边） -->
                             <Border Grid.Row="1" Background="{StaticResource Card}" BorderBrush="{StaticResource Border}"
@@ -1208,7 +1219,7 @@
                                               IsChecked="{Binding GlossaryScanOnlyFrequent, Mode=TwoWay}"
                                               ToolTip="勾上：过滤只出现一次的词（噪音少）；去掉：连出现一次的词也列（第一次提取时可以打开）"/>
                                     <Button Content="保存" Command="{Binding SaveGlossaryCommand}" Style="{StaticResource SubtleButton}" Margin="10,0,0,0"/>
-                                    <ctl:SplitButton Label="更多" MenuWidth="300" OpenMenuOnClick="True" Margin="10,0,0,0"
+                                    <ctl:SplitButton Label="更多" Ghost="True" MenuWidth="300" OpenMenuOnClick="True" Margin="10,0,0,0"
                                                      ButtonToolTip="导入导出 / 体检清理 / 按术语表重译 / 更多工具">
                                         <ctl:SplitButton.Menu>
                                             <StackPanel>
