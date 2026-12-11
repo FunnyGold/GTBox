@@ -1567,7 +1567,6 @@
                                             </StackPanel>
                                             <StackPanel Grid.Column="2">
                                                 <TextBlock Text="模型（OpenAI 兼容接口用）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
-                                                <TextBox Style="{StaticResource InputBox}" Text="{Binding ModelName, Mode=TwoWay}"/>
                                                 <ComboBox IsEditable="True" Style="{StaticResource DarkCombo}"
                                                           ItemsSource="{Binding ModelOptions}"
                                                           Text="{Binding ModelName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
