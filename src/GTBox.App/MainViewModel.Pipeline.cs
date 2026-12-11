@@ -47,6 +47,7 @@ public sealed class PipelineStep : INotifyPropertyChanged
             OnPropertyChanged(nameof(LabelWeight));
             OnPropertyChanged(nameof(MetaForeground));
             OnPropertyChanged(nameof(StepBackground));
+            OnPropertyChanged(nameof(StepBorderBrush));
         }
     }
 
@@ -63,6 +64,9 @@ public sealed class PipelineStep : INotifyPropertyChanged
     public FontWeight LabelWeight => State == Now ? FontWeights.SemiBold : FontWeights.Normal;
     public Brush MetaForeground => State == Now ? Res("PipeNowMeta", "#6C8CFF") : Res("PipeTodoText", "#96A0B2");
     public Brush StepBackground => State == Now ? Res("PipeNowStep", "#242C44") : Res("PipeTodoDot", "Transparent");
+
+    /// <summary>当前一步用强调色描边，让「下一步该点什么」一眼可见。</summary>
+    public Brush StepBorderBrush => State == Now ? Res("Accent", "#6C8CFF") : Res("Border", "#262D3A");
 
     private void OnPropertyChanged([CallerMemberName] string? name = null)
         => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));

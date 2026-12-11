@@ -21,7 +21,7 @@
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Button Style="{StaticResource PipelineStepButton}"
                                     Command="{Binding Command}" ToolTip="{Binding ToolTip}"
-                                    Background="{Binding StepBackground}">
+                                    Background="{Binding StepBackground}" BorderBrush="{Binding StepBorderBrush}">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <Border Width="22" Height="22" CornerRadius="11" BorderThickness="1"
                                             Background="{Binding DotBackground}"
