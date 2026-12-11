@@ -75,14 +75,22 @@ SHA-256：`667838bf97a8e566246806db8d3d7e240c851a4199171f71291cf7bc657b5bef`
 
 → KiriKiri 的 `TXP3Archive` 类没被剥离，**这是继续分析的正确入口**。
 
-### 2.2 已定位的函数
+### 2.2 已定位的函数（第二轮修正：两个都是"异常消息管理器"，不是解析器）
 
-- `TVPCannotFindXP3Mark` 的 xref：`0x677757`、`0x677768`
-- 所在函数：**`FUN_00676988`**，`0x676988`–`0x678b5f`，8,664 字节
-  - 1,838 条汇编指令、伪代码 36,307 字符、**CFG 只有 1 个基本块**（大量内联/未结构化，说明它是宏展开很重的大函数）
-  - 引用 249 个字符串、1,494 个名字，调用 2 个被调函数
-  - 判断：这就是 `tTVPXP3Archive` 的打开/装载流程（含魔数校验与索引读取）
-- `0x6776d0` 起的一段是**异常对象构造**（`lea ecx,[ebx+0x2d00]` 之类加载消息串），不是魔数比较。
+**教训：不要跟着字符串 xref 直接当解析器。**
+
+- `TVPCannotFindXP3Mark` @ `0x730606` 的 xref 是 `0x677757`/`0x677768`，落在 `FUN_00676988`
+  （`0x676988`–`0x678b5f`，8,664 B）——它是 **TVP 异常消息的批量注册函数**：
+  每块都是 `lea ecx,[ebx+偏移]` 取消息串 → `mov [DAT_007e76xx], ecx` → `call 注册`。
+  读前 7,000 字符伪代码可见它在注册 `TVPScriptExceptionRaised`、`TVPCannotLoadPlugin`… 一整串。
+- 通过指令解码拿到该消息的全局槽位：`0x677757` 处是
+  `lea ecx,[ebx+0x2de2]`(=0x730606) → `mov [0x7e7698], ecx`，即 **`DAT_007e7698` 存这条消息**。
+- `xrefs 0x7e7698` → `0x677741`（本函数内）、`0x679d33`/`0x679d3c`。
+  后者落在 `FUN_00678b60`（`0x678b60`–`0x67ab0b`，8,108 B，577 个基本块）——
+  但它同样是**消息清理函数**（伪代码是一长串 `if (DAT_007e76xx) FUN_0050b824(...)` 逐个释放）。
+- 结论：`TXP3Archive` 的解析代码**还没定位到**。消息是"注册-释放"两处引用的，
+  真正的抛错点用的是这些 DAT_ 全局，**需要找 `throw` 路径而不是字符串 xref**。
+
 
 ### 2.3 已排除
 
@@ -103,17 +111,33 @@ SHA-256：`667838bf97a8e566246806db8d3d7e240c851a4199171f71291cf7bc657b5bef`
 
 ## 3. 下一步（继续 C 时从这里接）
 
-1. `open_binary` 打开 `oni_after.exe`（等 ~13 分钟）。
-2. 取 `FUN_00676988` 的伪代码，**分页读**：
-   `analyze_function 0x676988` → 用返回的 `parent_evidence_id` 调
-   `inspect_analysis_view` `{kind:"native", facet:"pseudocode", offset:N, limit:M}`。
-   重点找：读 `+11` 处 int64、比较 11 字节魔数、以及**在读取索引前对缓冲区做的变换**（XOR/ROL/自定义表）。
-3. 若伪代码不可读（CFG 未结构化），改用 `procedure_assembly` 分页看，围绕 `0x677757` 前后找魔数比较的立即数：
-   预期形如 `mov dword [ebp-x], 0x0D335058`（"XP3\r"）、`0x1A0A200A`（" \n\x1a\x8b"）等。
-4. 找到变换后，用 Python 在**副本**上验证：取 `data.xp3` 的索引区做该变换，看能否解出 `File` 标签。
-5. 验证通过再改 `Xp3Archive.Parse` 支持该分支；**回写必须先在副本上验证往返一致**。
+### 3.0 已试过、别再重复的两条路
+
+- ❌ 跟 `TVPCannotFindXP3Mark` 的 xref → 只会落到消息注册/清理函数（见 §2.2）。
+- ❌ 跟 `data.xp3` 字符串的 xref → 落到启动时拼路径的逻辑。
+
+### 3.1 推荐的下一步（RTTI 虚表法）
+
+`tTVPXP3Archive` 的 RTTI 串在 `0x603fb4`。Delphi/C++ 的 RTTI 结构里，
+字符串前 4 字节是 `vftable` 偏移/typeinfo 指针。做法：
+
+1. `read_bytes 0x603f90`（RTTI 串前 0x24 字节）找到指向 `??_R4`/vftable 的引用。
+2. 用 `xrefs` 找该 vftable 地址的引用 —— **构造函数**会把 vftable 写进对象，通常就是
+   `tTVPXP3Archive::tTVPXP3Archive` 或 `::Open`。
+3. 拿到构造函数后再 `analyze_function` + 分页伪代码，重点找：
+   - 读 `+11` 处的 int64（indexOffset）
+   - 对索引缓冲区的逐字节变换（XOR / ROL / 自定义表）
+4. 若 vftable 法不通，退而求其次：搜 `search_bytes` 找形如
+   `C7 45 ?? 58 50 33 0D`（`mov dword [ebp-x], 0D335058h`）的魔数立即数写栈指令。
+
+### 3.2 验证与实现
+
+1. 找到变换后，用 Python 在**副本**上验证：对 `data.xp3` 的索引区做该变换，
+   看能否解出 `File` 标签（这是唯一的成功判据）。
+2. 验证通过再改 `Xp3Archive.Parse` 支持该分支；**回写必须先在副本上验证往返一致**。
 
 ## 4. 参考（KiriKiri 源码线索）
+
 
 上游 KiriKiri2/TVP 的 `xp3.cpp` 里有 `tTVPXP3Archive::Open`、
 `tTVPXP3Archive::ReadIndex`，加密索引分支用 `eliF` chunk + 可插拔 filter
