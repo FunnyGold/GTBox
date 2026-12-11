@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using System.Text.RegularExpressions;
 using GTBox.Core.Kirikiri;
 using GTBox.Core.Models;
@@ -31,7 +31,16 @@ public sealed class Xp3Adapter : IEngineAdapter
             var rel = Path.GetRelativePath(game.RootDir, path).Replace('\\', '/');
             Xp3Archive arc;
             try { arc = Xp3Archive.Open(path); }
-            catch (Exception ex) { result.Warnings.Add($"{rel} 打不开：{ex.Message}"); continue; }
+            catch (Exception ex)
+            {
+                // 实测：这类包是"文件表加密 + 条目压缩"。原始字节扫描试过多种判据，
+                // 要么全是压缩数据解出来的垃圾，要么把真实文本一起滤掉——不可用，所以不做。
+                // 唯一可靠的路是先解密索引（见交接文档的 C 项）。
+                result.Warnings.Add($"{rel} 打不开：{ex.Message}" +
+                                    "（这类包通常是**文件表加密**；整包内容也大多压缩，硬扫原始字节拿不到可用文本，" +
+                                    "需要先解密索引才能提取。）");
+                continue;
+            }
 
             int before = result.Segments.Count;
             int encrypted = 0, read = 0;
@@ -107,9 +116,17 @@ public sealed class Xp3Adapter : IEngineAdapter
     public PatchResult Apply(GameEntry game, TranslationProject project, PatchOptions options, IProgress<string>? progress, CancellationToken ct)
     {
         var result = new PatchResult();
-        var groups = project.Segments
+        var candidates = project.Segments
             .Where(s => !s.Excluded && s.HasTranslation && s.Original != s.Translated)
-            .GroupBy(s => s.File, StringComparer.OrdinalIgnoreCase).ToList();
+            .ToList();
+        // 「索引加密的 xp3」里扫出来的片段定位是 raw:偏移，没有条目边界，写不了
+        var rawCount = candidates.Count(s => s.Locator.StartsWith("raw:", StringComparison.Ordinal));
+        if (rawCount > 0)
+        {
+            result.Warnings.Add($"有 {rawCount} 条来自「索引加密的 xp3」的原始扫描，无法回写（要先解密索引）。已跳过。");
+            candidates = candidates.Where(s => !s.Locator.StartsWith("raw:", StringComparison.Ordinal)).ToList();
+        }
+        var groups = candidates.GroupBy(s => s.File, StringComparer.OrdinalIgnoreCase).ToList();
         if (groups.Count == 0) { result.Warnings.Add("没有需要回写的译文"); return result; }
 
         var archiveGroups = groups.Where(g => g.Key.Contains("::")).ToList();
