@@ -586,33 +586,38 @@
                     </StackPanel>
                 </ctl:PipelineBar.Primary>
                 <ctl:PipelineBar.Secondary>
-                            <ctl:SplitButton Label="更多" Ghost="True" MenuWidth="250" OpenMenuOnClick="True"
-                                             ButtonToolTip="导出导入、覆盖与备份、批量处理">
-                                <ctl:SplitButton.Menu>
-                                    <StackPanel>
-                                        <TextBlock Text="导出与导入" Style="{StaticResource MenuGroupLabel}"/>
-                                        <Button Style="{StaticResource MenuItemButton}" Command="{Binding ExportJsonCommand}">
-                                            <Grid><TextBlock Text="导出 JSON"/></Grid>
-                                        </Button>
-                                        <Button Style="{StaticResource MenuItemButton}" Command="{Binding ExportCsvCommand}">
-                                            <Grid><TextBlock Text="导出 CSV"/></Grid>
-                                        </Button>
-                                        <Button Style="{StaticResource MenuItemButton}" Command="{Binding ExportJsonLinesCommand}"
-                                                ToolTip="每行一条、带 id，适合丢给 AI 批量翻译">
-                                            <Grid><TextBlock Text="导出 JSONL"/></Grid>
-                                        </Button>
-                                        <Button Style="{StaticResource MenuItemButton}" Command="{Binding ExportSplitCommand}"
-                                                ToolTip="按地图/数据文件拆成多个 CSV，放到一个目录里">
-                                            <Grid>
-                                                <TextBlock Text="分片导出…"/>
-                                                <TextBlock Text="按地图拆" Style="{StaticResource MenuHintText}"/>
-                                            </Grid>
-                                        </Button>
-                                        <Button Style="{StaticResource MenuItemButton}" Command="{Binding ImportCommand}">
-                                            <Grid><TextBlock Text="导入译文…"/></Grid>
-                                        </Button>
-                                        <Border Style="{StaticResource MenuSeparator}"/>
-                                        <TextBlock Text="覆盖与备份" Style="{StaticResource MenuGroupLabel}"/>
+                            <StackPanel Orientation="Horizontal">
+                                <ctl:SplitButton Label="导出" Ghost="True" MenuWidth="220" OpenMenuOnClick="True"
+                                                 ButtonToolTip="导出译文（JSON / CSV / JSONL / 分片）">
+                                    <ctl:SplitButton.Menu>
+                                        <StackPanel>
+                                            <Button Style="{StaticResource MenuItemButton}" Command="{Binding ExportJsonCommand}">
+                                                <Grid><TextBlock Text="导出 JSON"/></Grid>
+                                            </Button>
+                                            <Button Style="{StaticResource MenuItemButton}" Command="{Binding ExportCsvCommand}">
+                                                <Grid><TextBlock Text="导出 CSV"/></Grid>
+                                            </Button>
+                                            <Button Style="{StaticResource MenuItemButton}" Command="{Binding ExportJsonLinesCommand}"
+                                                    ToolTip="每行一条、带 id，适合丢给 AI 批量翻译">
+                                                <Grid><TextBlock Text="导出 JSONL"/></Grid>
+                                            </Button>
+                                            <Button Style="{StaticResource MenuItemButton}" Command="{Binding ExportSplitCommand}"
+                                                    ToolTip="按地图/数据文件拆成多个 CSV，放到一个目录里">
+                                                <Grid>
+                                                    <TextBlock Text="分片导出…"/>
+                                                    <TextBlock Text="按地图拆" Style="{StaticResource MenuHintText}"/>
+                                                </Grid>
+                                            </Button>
+                                        </StackPanel>
+                                    </ctl:SplitButton.Menu>
+                                </ctl:SplitButton>
+                                <Button Content="导入" Command="{Binding ImportCommand}" Style="{StaticResource GhostButton}"
+                                        Margin="8,0,0,0" ToolTip="导入译文（JSON / CSV / JSONL）"/>
+                                <ctl:SplitButton Label="更多" Ghost="True" MenuWidth="250" OpenMenuOnClick="True" Margin="8,0,0,0"
+                                                 ButtonToolTip="覆盖与备份、批量处理">
+                                    <ctl:SplitButton.Menu>
+                                        <StackPanel>
+                                            <TextBlock Text="覆盖与备份" Style="{StaticResource MenuGroupLabel}"/>
                                         <Button Style="{StaticResource MenuItemButton}" Command="{Binding ApplyMapCommand}"
                                                 ToolTip="只把选中地图的译文写回游戏文件（写前自动备份）">
                                             <Grid><TextBlock Text="只回写这张地图"/></Grid>
@@ -645,6 +650,7 @@
                                     </StackPanel>
                                 </ctl:SplitButton.Menu>
                             </ctl:SplitButton>
+                            </StackPanel>
                 </ctl:PipelineBar.Secondary>
             </ctl:PipelineBar>
                 <StackPanel Orientation="Horizontal" Visibility="{Binding HasPatchBackup, Converter={StaticResource BoolToVis}}" Margin="0,6">
