@@ -197,6 +197,27 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
         }
     }
 
+    /// <summary>整串就是一个 JS 双引号字符串字面量时取内文（"台词" → 台词）；形态复杂就不动。</summary>
+    private static bool TryUnquoteJsString(string? expr, out string inner)
+    {
+        inner = "";
+        if (expr is null) return false;
+        var t = expr.Trim();
+        if (t.Length < 2 || t[0] != '"' || t[^1] != '"') return false;
+        var body = t[1..^1];
+        if (body.Contains('"') || body.Contains('\\')) return false;   // 有转义/拼接，形态复杂，不碰
+        inner = body;
+        return inner.Length > 0;
+    }
+
+    private static string QuoteJsString(string text)
+        => "\"" + text.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"";
+
+    private static int IntOf(JsonNode? node)
+    {
+        try { return node?.GetValue<int>() ?? 0; } catch { return 0; }
+    }
+
     private static void WalkCommandList(JsonArray list, string basePath, Action<string, string, string?> add, ExtractionOptions options)
     {
         for (int i = 0; i < list.Count; i++)
@@ -243,6 +264,17 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
                     break;
                 case 320: // 更改名字
                     if (p.Count > 1) add($"{path}[1]", "name", JsonPath.AsString(p[1]));
+                    break;
+                // 控制变量：operandType==4（脚本）时 parameters[4] 是一个 JS 表达式。
+                // 不少日系游戏把整句台词塞进变量（$gameVariables.setValue(N, "台词")），
+                // 后面靠 \V[N] 显示出来。这些是正文，不提就是"提取不全"。
+                case 122:
+                    if (p.Count > 4 && IntOf(p[3]) == 4)
+                    {
+                        var expr = JsonPath.AsString(p[4]);
+                        if (expr is not null && TryUnquoteJsString(expr, out var inner))
+                            add($"{path}[4]", "message", inner);
+                    }
                     break;
                 case 324: // 更改昵称
                     if (p.Count > 1) add($"{path}[1]", "name", JsonPath.AsString(p[1]));
@@ -293,7 +325,10 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
                 foreach (var seg in group)
                 {
                     var cur = JsonPath.AsString(JsonPath.Resolve(root, seg.Locator));
-                    if (cur != seg.Original)
+                    // 变量里的台词：原值带 JS 引号（"台词"），提取时只留了内文，回写要重新加引号。
+                    // 必须在下面的"原文不匹配"判断之前处理，否则带引号的值永远对不上。
+                    var isQuotedLiteral = TryUnquoteJsString(cur, out var innerText) && innerText == seg.Original;
+                    if (!isQuotedLiteral && cur != seg.Original)
                     {
                         // 原文已经变了（游戏更新或已被改过），跳过以免破坏
                         result.Warnings.Add($"{seg.File} 的 {seg.Locator} 原文不匹配，已跳过");
@@ -302,6 +337,12 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
                     if (!EncodingHelper.CanEncode(enc, seg.Translated))
                     {
                         result.Warnings.Add($"{seg.File} 的 {seg.Locator} 译文里有 {enc.WebName} 表示不了的字，已跳过");
+                        continue;
+                    }
+                    if (isQuotedLiteral)
+                    {
+                        if (JsonPath.TrySet(root, seg.Locator, QuoteJsString(seg.Translated))) changed++;
+                        else result.Warnings.Add($"{seg.File} 写回失败：{seg.Locator}");
                         continue;
                     }
                     if (JsonPath.TrySet(root, seg.Locator, seg.Translated)) changed++;

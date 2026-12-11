@@ -183,7 +183,10 @@ public static partial class SelfTest
       { ""code"": 101, ""parameters"": [""なし"",0,0,2] },
       { ""code"": 401, ""parameters"": [""こんにちは、旅の人。""] },
       { ""code"": 401, ""parameters"": [""この村は平和だ。""] },
+      { ""code"": 401, ""parameters"": [""\\n<\\c[4]男>""] },
       { ""code"": 102, ""parameters"": [[""はい"",""いいえ""],0,0,2,0] },
+      { ""code"": 108, ""parameters"": [""<Mini Label: 温室>""] },
+      { ""code"": 122, ""parameters"": [5,5,0,4,""\""勇者の叫び\""""] },
       { ""code"": 0, ""parameters"": [] }
     ] } ] }
   ]
@@ -205,6 +208,15 @@ public static partial class SelfTest
         Check("MV 对白提取", result.Segments.Any(s => s.Kind == "message" && s.Original.Contains("こんにちは")));
         Check("MV 选项提取", result.Segments.Any(s => s.Kind == "choice" && s.Original == "はい"));
         Check("MV 系统用语提取", result.Segments.Any(s => s.Locator == "terms.commands[0]"));
+        // 提取完整性（1.82.1）：插件注释标签里的文案、变量里存的台词、控制码包着的正文都不能丢
+        Check("MV 插件注释标签提取", result.Segments.Any(s => s.Original.Contains("温室")),
+            result.Segments.FirstOrDefault(s => s.Original.Contains("温室"))?.Original ?? "未提取");
+        Check("MV 变量台词提取（去掉 JS 引号）",
+            result.Segments.Any(s => s.Original == "勇者の叫び" && s.Kind == "message"),
+            result.Segments.FirstOrDefault(s => s.Original.Contains("勇者の叫び"))?.Original ?? "未提取");
+        Check("MV 控制码包着的正文不被当纯控制码丢弃",
+            result.Segments.Any(s => s.Original.Contains("\\c[4]") && s.Original.Contains("男")),
+            result.Segments.FirstOrDefault(s => s.Original.Contains("\\c[4]"))?.Original ?? "未提取");
 
         var project = new TranslationProject
         {
@@ -230,6 +242,11 @@ public static partial class SelfTest
         var after = File.ReadAllText(Path.Combine(data, "Map001.json"));
         Check("MV 回写内容正确", after.Contains("【译】こんにちは、旅の人。"));
         Check("MV 回写保留结构", after.Contains("\"code\"") && after.Contains("parameters"));
+        // 变量里的台词写回后必须重新变成带引号的 JS 字符串字面量，否则游戏里 \V[N] 显示会出问题
+        var quotedOk = after.Contains("\\\"【译】勇者の叫び\\\"");
+        Check("MV 变量台词回写仍带 JS 引号", quotedOk, quotedOk ? "已写成 \"台词\" 形态" : "引号形态不对");
+        Check("MV 插件注释标签回写", after.Contains("【译】<Mini Label: 温室>") || after.Contains("<Mini Label: 【译】温室>"),
+            "标签值已随整串翻译");
 
         Check("MV 备份已创建", patch.BackupId is not null && Directory.Exists(Path.Combine(AppPaths.BackupsDir, game.Id, patch.BackupId!)) && new BackupService().List(game.Id).Count >= 1, patch.BackupId ?? "");
 
