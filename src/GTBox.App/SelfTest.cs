@@ -438,6 +438,22 @@ public static partial class SelfTest
         File.WriteAllText(Path.Combine(wolf, "Data.wolf"), "WOLF");
         var det3 = EngineDetector.DetectInDirectory(wolf);
         Check("WOLF 识别", det3.EngineId == "wolf", det3.Reason);
+
+        // 认得出但暂不支持的引擎：要明确报名字，别静默落进「通用文本」让用户以为提取坏了
+        var bishop = Path.Combine(root, "Bishop");
+        Directory.CreateDirectory(Path.Combine(bishop, "GameData"));
+        File.WriteAllText(Path.Combine(bishop, "Game.exe"), "EXE");
+        File.WriteAllText(Path.Combine(bishop, "GameData", "data0.pack"), "PACK");
+        var det4 = EngineDetector.DetectInDirectory(bishop);
+        Check("BISHOP 引擎被点名（不再静默当通用文本）",
+            det4.EngineName.Contains("BISHOP") && det4.Reason.Contains("不支持"), det4.EngineName + "｜" + det4.Reason);
+
+        var pg = Path.Combine(root, "Pygame");
+        Directory.CreateDirectory(Path.Combine(pg, "pygame"));
+        File.WriteAllText(Path.Combine(pg, "Game.exe"), "EXE");
+        File.WriteAllText(Path.Combine(pg, "python313.dll"), "DLL");
+        var det5 = EngineDetector.DetectInDirectory(pg);
+        Check("pygame 引擎被点名", det5.EngineName.Contains("pygame"), det5.EngineName);
     }
 
     private static void WriteJson(string path, string json)

@@ -142,6 +142,41 @@ public static class EngineDetector
         if (Directory.Exists(R(Path.Combine("Data", "V2"))) || HasFile("*.dts"))
             return Make("srpg", 70, "检测到 SRPG Studio 数据", root);
 
+        // —— 能认出来、但 GTBox 暂不支持的引擎 ——
+        // 以前这些会静默落进「通用文本」，用户看到"提取 0 条/很少几条"以为是提取坏了。
+        // 这里明确报出引擎名与原因，避免误解成"提取不全"。
+        if (HasFile("*.bsa") || File.Exists(R("bsx.ini")) || File.Exists(R("scene.dat")) ||
+            HasFile("*.bsx") || Directory.Exists(R(Path.Combine("GameData"))))
+            return new DetectedEngine
+            {
+                EngineId = "generic", EngineName = "BISHOP 引擎（暂不支持）", Confidence = 20,
+                Reason = "检测到 BISHOP 引擎的特征文件（.bsa/.bsx/scene.dat 或 GameData/）。" +
+                         "GTBox 还没有这个引擎的解析器，只能扫到零散的 txt/json，所以提取会很少——不是提取坏了，是引擎不支持。",
+                RootDir = root, ExePath = exePath ?? ""
+            };
+        if (Directory.Exists(R("pygame")) && HasFile("python3*.dll"))
+            return new DetectedEngine
+            {
+                EngineId = "generic", EngineName = "pygame / Python（暂不支持）", Confidence = 20,
+                Reason = "检测到 pygame + python3 dll：这是 Python 写的游戏，剧情在 .pyc / 自定义资源里。GTBox 暂不支持。",
+                RootDir = root, ExePath = exePath ?? ""
+            };
+        if (File.Exists(R("nscript.dat")) || HasFile("*.nsa") || HasFile("*.ns2") || HasFile("*.ns3"))
+            return new DetectedEngine
+            {
+                EngineId = "generic", EngineName = "NScripter（暂不支持）", Confidence = 20,
+                Reason = "检测到 NScripter 的封包（nscript.dat / .nsa / .ns2）。GTBox 暂不支持该引擎。",
+                RootDir = root, ExePath = exePath ?? ""
+            };
+        // MV 的数据被塞进 exe（www 在但没有 www/data）：解包不了，提取只能扫到零散文件
+        if (Directory.Exists(R("www")) && !Directory.Exists(mvData))
+            return new DetectedEngine
+            {
+                EngineId = "generic", EngineName = "资料打进 exe 的游戏（暂不支持）", Confidence = 20,
+                Reason = "有 www/ 目录但没有 www/data/：数据被打包进 exe 里了，GTBox 解不开。提取会很少。",
+                RootDir = root, ExePath = exePath ?? ""
+            };
+
         // —— 兜底 ——
         var scannable = CountScannable(root);
         if (scannable > 0)
