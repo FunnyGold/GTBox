@@ -114,6 +114,7 @@ public static partial class SelfTest
         // manifest 与 blob 会一直堆着，甚至让"数个数"的用例计数断言出错（v1.84.0 就是这么挂的）。
         SweepStaleTestDirs();
         var projectSnapshot = SnapshotProjectFiles();
+        var backupSnapshot = SnapshotBackupDirs();
         Report.AppendLine(new string('=', 72));
 
         try
@@ -203,6 +204,7 @@ public static partial class SelfTest
             TestElectronI18nRule();
             TestGodotI18nSource();
             TestTextFilterCoverage();
+            TestResidueLangCoverage(root);
             TestRpycPickle(root);
             TestRenpyOverlay(root);
             TestMvMzDedupe(root);
@@ -219,6 +221,7 @@ public static partial class SelfTest
         Report.AppendLine($"结果：通过 {_pass} / {_pass + _fail}" + (_fail == 0 ? "  ✔ 全部通过" : $"  失败 {_fail}"));
 
         CleanupNewProjectFiles(projectSnapshot);
+        CleanupNewBackupDirs(backupSnapshot);
 
         var text = Report.ToString();
         Console.WriteLine(text);
@@ -235,6 +238,38 @@ public static partial class SelfTest
         try { File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "selftest.log"), text, new UTF8Encoding(false)); } catch { }
         return _fail == 0 ? 0 : 1;
     }
+
+    private static HashSet<string> SnapshotBackupDirs()
+    {
+        var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        try
+        {
+            if (Directory.Exists(AppPaths.BackupsDir))
+                foreach (var d in Directory.EnumerateDirectories(AppPaths.BackupsDir))
+                    set.Add(Path.GetFileName(d));
+        }
+        catch { }
+        return set;
+    }
+
+    /// <summary>删掉自测期间新产生的备份目录（夹具游戏 DemoMv 等不该在用户 data\backups 里留垃圾）。</summary>
+    private static void CleanupNewBackupDirs(HashSet<string> before)
+    {
+        int removed = 0;
+        try
+        {
+            if (!Directory.Exists(AppPaths.BackupsDir)) return;
+            foreach (var d in Directory.EnumerateDirectories(AppPaths.BackupsDir))
+            {
+                var name = Path.GetFileName(d);
+                if (before.Contains(name)) continue;
+                try { Directory.Delete(d, true); removed++; } catch { }
+            }
+        }
+        catch { }
+        if (removed > 0) Log.Info($"自测清理：删除了 {removed} 个自测新建的备份目录");
+    }
+
 
     private static void Check(string name, bool ok, string detail = "")
     {
