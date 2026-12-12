@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Text;
 using System.Text.Json.Nodes;
 using GTBox.Core;
@@ -67,6 +67,40 @@ public static partial class SelfTest
                               string.Join("、", names.Take(8)) + (names.Count > 8 ? " …" : ""));
     }
 
+    /// <summary>
+    /// 自测会创建大量临时游戏的翻译项目（data\projects\*.project.json），
+    /// 以前每跑一次就留下几十个（实测攒了 137 个 DemoMv）。这里用"跑前快照 → 跑后删新增"来收口。
+    /// </summary>
+    private static HashSet<string> SnapshotProjectFiles()
+    {
+        var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        try
+        {
+            var dir = Path.Combine(AppPaths.DataDir, "projects");
+            if (Directory.Exists(dir))
+                foreach (var f in Directory.EnumerateFiles(dir, "*.project.json")) set.Add(Path.GetFileName(f));
+        }
+        catch { }
+        return set;
+    }
+
+    private static void CleanupNewProjectFiles(HashSet<string> before)
+    {
+        int removed = 0;
+        try
+        {
+            var dir = Path.Combine(AppPaths.DataDir, "projects");
+            if (!Directory.Exists(dir)) return;
+            foreach (var f in Directory.EnumerateFiles(dir, "*.project.json"))
+            {
+                if (before.Contains(Path.GetFileName(f))) continue;
+                try { File.Delete(f); removed++; } catch { }
+            }
+        }
+        catch { }
+        if (removed > 0) Report.AppendLine($"· 已清理本次自测新建的 {removed} 个项目文件");
+    }
+
     public static int Run(string[] args)
     {
         var root = Path.Combine(AppContext.BaseDirectory, "selftest-work");
@@ -79,6 +113,7 @@ public static partial class SelfTest
         // 以前这里写死只清 test-mv/mz/renpy/tyrano，别的用例（twine/wholepack/backup-*）留下的
         // manifest 与 blob 会一直堆着，甚至让"数个数"的用例计数断言出错（v1.84.0 就是这么挂的）。
         SweepStaleTestDirs();
+        var projectSnapshot = SnapshotProjectFiles();
         Report.AppendLine(new string('=', 72));
 
         try
@@ -177,6 +212,8 @@ public static partial class SelfTest
 
         Report.AppendLine(new string('=', 72));
         Report.AppendLine($"结果：通过 {_pass} / {_pass + _fail}" + (_fail == 0 ? "  ✔ 全部通过" : $"  失败 {_fail}"));
+
+        CleanupNewProjectFiles(projectSnapshot);
 
         var text = Report.ToString();
         Console.WriteLine(text);
