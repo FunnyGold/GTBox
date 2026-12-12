@@ -63,6 +63,18 @@ public static class InjectCommand
             try { res.Client.ScreenshotAsync(shot).GetAwaiter().GetResult(); Console.WriteLine("截图：" + shot); }
             catch (Exception ex) { Console.WriteLine("截图失败：" + ex.Message); }
         }
+        // 评测钩子：--eval <js 文件> 在页面里跑一段 JS 并打印结果（验"实际效果"用）
+        if (o.TryGetValue("eval", out var evalPath) && System.IO.File.Exists(evalPath) && res.Client is not null)
+        {
+            try
+            {
+                var js = System.IO.File.ReadAllText(evalPath);
+                var ev = res.Client.EvaluateStringAsync(js, 20000).GetAwaiter().GetResult();
+                Console.WriteLine("评测结果：" + ev);
+            }
+            catch (Exception ex) { Console.WriteLine("评测失败：" + ex.Message); }
+        }
+
         Console.WriteLine($"保持 {seconds} 秒…");
         Thread.Sleep(seconds * 1000);
 

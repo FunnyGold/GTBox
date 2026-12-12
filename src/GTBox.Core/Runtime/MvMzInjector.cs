@@ -117,10 +117,28 @@ public static class MvMzInjector
         await client.SendAsync("Page.reload");
         await Task.Delay(3000, ct);
 
-        // 注意：这里**不注入作弊面板**。
-        // 实测在 MZ 上用单独的 Runtime.evaluate 发送 16.7 KB 作弊脚本会让 CDP WebSocket 直接 Aborted
-        // （会话崩掉，连统计都读不到），得不偿失。作弊面板只在「在 GTBox 里运行」(WebView2) 通道注入；
-        // CDP 附加通道要作弊，得改成把脚本并进 addScriptToEvaluateOnNewDocument（待做，受引擎类就绪时机限制）。
+        // 作弊面板：与宿主通道同一份脚本，但要绕开 CDP 的消息体积限制
+        // （实测单条 16.7 KB 的 Runtime.evaluate 会让 WebSocket 直接 Aborted）。
+        // 做法：源码切成 3 KB 小块累积到页面变量，最后 eval 整段 —— 消息都小，体积问题就没了。
+        try
+        {
+            var cheatSrc = GTBox.Core.Engines.MvMzCheats.BuildInlineScript();
+            await client.EvaluateStringAsync("window.__gtboxCheatSrc = ''; ''", 8000);
+            const int chunkSize = 3000;
+            var sentChars = 0;
+            for (int i = 0; i < cheatSrc.Length; i += chunkSize)
+            {
+                var piece = cheatSrc.Substring(i, Math.Min(chunkSize, cheatSrc.Length - i));
+                var literal = System.Text.Json.JsonSerializer.Serialize(piece);
+                await client.EvaluateStringAsync("window.__gtboxCheatSrc += " + literal + "; ''", 8000);
+                sentChars += piece.Length;
+            }
+            var applied = await client.EvaluateStringAsync(
+                "try { eval(window.__gtboxCheatSrc); window.__gtboxCheatSrc = null; 'ok' } " +
+                "catch (e) { window.__gtboxCheatSrc = null; 'ERR: ' + e.message }", 20000);
+            log?.Invoke($"作弊面板已注入（{sentChars} 字符）：{applied}");
+        }
+        catch (Exception ex) { log?.Invoke("作弊面板注入失败（不影响翻译）：" + ex.Message); }
 
         try
         {
