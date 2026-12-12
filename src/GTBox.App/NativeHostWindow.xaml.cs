@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
 using GTBox.Core;
+using GTBox.Core.Engines;
 using GTBox.Core.Models;
 using GTBox.Core.Runtime;
 
@@ -49,6 +50,7 @@ public partial class NativeHostWindow : Window
         TitleText.Text = game.DisplayTitle;
         ModeText.Text = "原生窗口嵌入（翻译走启动前写回）";
         InfoText.Text = $"引擎：{game.EngineName}\n目录：{game.RootDir}\n{game.ExePath}";
+        SetupCheatPanel();
         _host = new HostChild();
         HostArea.Children.Add(_host);
         Loaded += async (_, _) => await StartAsync();
@@ -68,8 +70,7 @@ public partial class NativeHostWindow : Window
         try
         {
             Log("启动游戏并等待主窗口…");
-            _session = await NativeEmbedSession.StartAsync(_game, TimeSpan.FromSeconds(90));
-            Log("游戏主窗口 HWND=0x" + _session.GameHwnd.ToString("X"));
+            _session = await NativeEmbedSession.StartAsync(_game, TimeSpan.FromSeconds(90));            Log("游戏主窗口 HWND=0x" + _session.GameHwnd.ToString("X"));
             await TryEmbedAsync();
             if (_session.IsEmbedded)
             {
@@ -256,14 +257,92 @@ public partial class NativeHostWindow : Window
 
     private void OnCloseClick(object sender, RoutedEventArgs e) => Close();
 
+    // ───────────── 作弊栏（原生嵌进宿主时也能改游戏） ─────────────
+    // 原生引擎没有 JS 注入点，能做的是「引擎自带 API + 脚本」这条路：
+    // RGSS（XP/VX/Ace）生成 Data\Scripts.gtbox.* 让 Game.ini 指向它，面板 F8 呼出。
+    // MV/MZ 不在这里——它们走 WebView2 注入通道，作弊面板直接在游戏画面里。
+    private void SetupCheatPanel()
+    {
+        try
+        {
+            if (RgssCheats.Supports(_game))
+            {
+                var installed = RgssCheats.IsInstalled(_game);
+                CheatHintText.Text = installed
+                    ? "已安装 RGSS 作弊脚本：游戏内按 F8 呼出（金钱/物品/技能/无敌/穿墙/移速…）。\n改的是脚本文件，所以每次改完要重启游戏才生效。"
+                    : "RGSS 引擎可装作弊脚本：生成 Data\\Scripts.gtbox.* 并让 Game.ini 指向它，游戏内 F8 呼出面板。";
+                CheatInstallButton.Visibility = Visibility.Visible;
+                CheatUninstallButton.Visibility = Visibility.Visible;
+                CheatInstallButton.IsEnabled = !installed;
+                CheatUninstallButton.IsEnabled = installed;
+            }
+            else
+            {
+                CheatHintText.Text = $"「{_game.EngineName}」暂无作弊支持。\n" +
+                                     "原生引擎需要引擎内注入/API：现在只有 RGSS（脚本方式）和 " +
+                                     "RPG Maker MV/MZ（注入运行通道里的游戏内面板）。";
+                CheatInstallButton.Visibility = Visibility.Collapsed;
+                CheatUninstallButton.Visibility = Visibility.Collapsed;
+            }
+        }
+        catch (Exception ex) { CheatHintText.Text = "作弊栏初始化失败：" + ex.Message; }
+    }
+
+    private async void OnCheatInstall(object sender, RoutedEventArgs e)
+    {
+        if (_actionBusy) return;
+        _actionBusy = true;
+        try
+        {
+            var opts = new CheatOptions { InGamePanel = true, Hotkey = "F8" };
+            var (ok, msg) = await Task.Run(() => RgssCheats.Install(_game, opts));
+            Log((ok ? "作弊脚本已安装：" : "作弊脚本安装失败：") + msg);
+            SetupCheatPanel();
+            if (ok) await RestartGameAsync("作弊已装好，正在重启游戏让它生效…");
+        }
+        catch (Exception ex) { Log("安装作弊出错：" + ex.Message); }
+        finally { _actionBusy = false; }
+    }
+
+    private async void OnCheatUninstall(object sender, RoutedEventArgs e)
+    {
+        if (_actionBusy) return;
+        _actionBusy = true;
+        try
+        {
+            var (ok, msg) = await Task.Run(() => RgssCheats.Uninstall(_game));
+            Log((ok ? "作弊脚本已卸载：" : "卸载失败：") + msg);
+            SetupCheatPanel();
+            if (ok) await RestartGameAsync("作弊已移除，正在重启游戏…");
+        }
+        catch (Exception ex) { Log("卸载作弊出错：" + ex.Message); }
+        finally { _actionBusy = false; }
+    }
+
+    /// <summary>装/卸作弊脚本后要重启游戏才生效：结束当前进程，再重新启动并嵌入。</summary>
+    private async Task RestartGameAsync(string why)
+    {
+        Log(why);
+        var s = _session;
+        _session = null;
+        if (s is not null)
+        {
+            try { await Task.Run(() => s.Stop(true)); } catch { }
+        }
+        await StartAsync();
+    }
+
     private void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
     {
         var s = _session;
         _session = null;
         if (s is null) return;
+        // 关掉宿主窗口就该把游戏一起关掉；但用户先点过「脱离窗口」的话，那是他有意让游戏独立继续跑，
+        // 这时只做清理、不杀进程。
+        var killGame = s.IsEmbedded;
         // 同步等清理做完再让窗口销毁：async void 的话窗口会先没，清理在后台跑，
         // 停不掉游戏进程时用户已经看不到任何提示
-        try { Task.Run(() => s.Stop(false)).Wait(TimeSpan.FromSeconds(5)); } catch { }
+        try { Task.Run(() => s.Stop(killGame)).Wait(TimeSpan.FromSeconds(8)); } catch { }
     }
 
     /// <summary>HwndHost：一个普通子窗口，作为 SetParent 的目标。</summary>

@@ -105,20 +105,23 @@ public partial class MainViewModel
             Index = 2, Label = "翻译", Command = TranslateCommand,
             ToolTip = "翻译还没译的条目"
         });
+        // 默认路线是「注入运行」：翻完就能直接玩，不写游戏文件
         PipelineSteps.Add(new PipelineStep
         {
-            Index = 3, Label = "回写", Command = ApplyCommand,
-            ToolTip = "把译文写回游戏文件（写前自动备份，可一键还原）"
+            Index = 3, Label = "运行（注入）", Command = RunInHostCommand,
+            ToolTip = "在 GTBox 里运行并注入译文/修改器，游戏文件一个字节都不改（默认路线）"
         });
+        // 回写降为备选：有些游戏注入跑不起来（原生引擎、依赖 nw.* API 的 MV、WebView2 不兼容），
+        // 这些必须先把译文写进文件，再直接启动游戏 exe
         PipelineSteps.Add(new PipelineStep
         {
-            Index = 4, Label = "运行", Command = RunInHostCommand, IsLast = true,
-            ToolTip = "在 GTBox 里直接运行（Twine / MV / MZ）：边玩边翻译，不改游戏文件"
+            Index = 4, Label = "回写（备选）", Command = ApplyCommand, IsLast = true,
+            ToolTip = "只有当「运行（注入）」不适用时才用：把译文写进游戏文件（写前自动备份，可一键还原），之后直接启动游戏"
         });
         RefreshPipeline();
     }
 
-    /// <summary>按项目状态刷新四步的状态与右侧数字。</summary>
+    /// <summary>按项目状态刷新流程条：提取 → 翻译 → 运行（注入），回写是备选分支。</summary>
     public void RefreshPipeline()
     {
         if (PipelineSteps.Count < 4) return;
@@ -134,9 +137,10 @@ public partial class MainViewModel
         Set(0, extracted ? PipelineStep.Done : PipelineStep.Now, extracted ? $"{total} 条" : "");
         Set(1, translated ? PipelineStep.Done : extracted ? PipelineStep.Now : PipelineStep.Todo,
             extracted ? $"{Project!.DoneCount} / {total}" : "");
-        Set(2, applied ? PipelineStep.Done : translated ? PipelineStep.Now : PipelineStep.Todo,
-            applied ? "已写入" : "");
-        Set(3, applied ? PipelineStep.Now : PipelineStep.Todo, "");
+        // 主路线：翻完就能运行（注入）
+        Set(2, translated ? PipelineStep.Now : PipelineStep.Todo, translated ? "可玩" : "");
+        // 备选路线：回写过就标「已写入」，否则保持待办（不催）
+        Set(3, applied ? PipelineStep.Done : PipelineStep.Todo, applied ? "已写入" : "备用");
 
         OnPropertyChanged(nameof(TranslateButtonText));
         OnPropertyChanged(nameof(PendingCountText));
