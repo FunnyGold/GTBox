@@ -1,11 +1,11 @@
-using System.IO;
+﻿using System.IO;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
 using GTBox.Core.Storage;
 
 namespace GTBox.Core.CommandLine;
 
-/// <summary>作弊插件/脚本：MV/MZ 插件与 RGSS3 脚本的查看、安装、卸载。</summary>
+/// <summary>作弊插件/脚本：MV/MZ 插件、RGSS 脚本、Ren'Py 脚本的查看、安装、卸载。</summary>
 public static class CheatCommand
 {
     public static int Run(string[] args)
@@ -38,9 +38,28 @@ public static class CheatCommand
 
         if (RgssCheats.Supports(game)) return RunRgss(game, opts);
 
+        // Ren'Py：不注入 DLL，只往 game\ 里放一个 gtbox_cheats.rpy（卸 = 删掉它）
+        if (RenpyCheats.Supports(game))
+        {
+            if (opts.ContainsKey("remove"))
+            {
+                var (rok, rmsg) = RenpyCheats.Uninstall(game);
+                Console.WriteLine(rmsg);
+                return rok ? 0 : 2;
+            }
+            if (opts.ContainsKey("check"))
+            {
+                Console.WriteLine(RenpyCheats.IsInstalled(game) ? "已安装" : "未安装");
+                return 0;
+            }
+            var (iok, imsg) = RenpyCheats.Install(game);
+            Console.WriteLine(imsg);
+            return iok ? 0 : 2;
+        }
+
         if (game.EngineId is not ("mv" or "mz"))
         {
-            Console.WriteLine($"作弊插件只支持 MV/MZ/XP/VX/VX Ace（当前识别为 {game.EngineName}）。");
+            Console.WriteLine($"作弊只支持 MV/MZ/XP/VX/VX Ace/Ren'Py（当前识别为 {game.EngineName}）。");
             return 1;
         }
 

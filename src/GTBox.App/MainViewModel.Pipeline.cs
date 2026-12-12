@@ -16,14 +16,27 @@ public sealed class PipelineStep : INotifyPropertyChanged
 
     private string _meta = "";
     private string _state = Todo;
+    private string _label = "";
+    private string? _toolTip;
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
     public int Index { get; init; }
-    public string Label { get; init; } = "";
     public ICommand? Command { get; init; }
-    public string? ToolTip { get; init; }
     public bool IsLast { get; init; }
+
+    /// <summary>可动态改：同一格在 MV/MZ 显示「运行（注入）」，在原生引擎显示「运行（嵌入）」。</summary>
+    public string Label
+    {
+        get => _label;
+        set { if (_label == value) return; _label = value; OnPropertyChanged(); }
+    }
+
+    public string? ToolTip
+    {
+        get => _toolTip;
+        set { if (_toolTip == value) return; _toolTip = value; OnPropertyChanged(); }
+    }
 
     public string Meta
     {
@@ -133,6 +146,28 @@ public partial class MainViewModel
         // 又有没翻的条目了：之前那次回写的「已写入」就不作数了
         if (pending > 0) _justApplied = false;
         var applied = translated && _justApplied;
+
+        // 第 3 步按引擎改名：能真正注入的（MV/MZ/Twine/Electron）显示「运行（注入）」；
+        // 原生引擎（Ren'Py/Kirikiri/RGSS/WOLF/Tyrano）其实是"嵌窗口运行 + 启动前写回"，显示「运行（嵌入）」。
+        var step3 = PipelineSteps[2];
+        if (SelectedGame is null)
+        {
+            step3.Label = "运行";
+            step3.ToolTip = "选中游戏后会显示对应的运行方式（注入 / 嵌入 / 不支持）";
+        }
+        else
+        {
+            var plan = GTBox.Core.Runtime.RuntimeHostPlanner.Plan(SelectedGame);
+            var inject = plan.Mode is GTBox.Core.Runtime.RuntimeHostMode.StaticHttp
+                or GTBox.Core.Runtime.RuntimeHostMode.WebFile
+                or GTBox.Core.Runtime.RuntimeHostMode.CdPAttach;
+            step3.Label = !plan.Supported ? "运行" : inject ? "运行（注入）" : "运行（嵌入）";
+            step3.ToolTip = !plan.Supported
+                ? plan.Reason + "——这类游戏只能「提取 → 翻译 → 回写（备选）」，再直接启动游戏"
+                : inject
+                    ? "在 GTBox 里运行并注入译文与修改器，游戏文件一个字节都不改（默认路线）"
+                    : "把游戏窗口嵌进 GTBox 运行；原生引擎的译文仍靠「启动前写回」，点它时会先问要不要先应用译文";
+        }
 
         Set(0, extracted ? PipelineStep.Done : PipelineStep.Now, extracted ? $"{total} 条" : "");
         Set(1, translated ? PipelineStep.Done : extracted ? PipelineStep.Now : PipelineStep.Todo,

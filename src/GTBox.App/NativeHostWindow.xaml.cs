@@ -271,18 +271,29 @@ public partial class NativeHostWindow : Window
                 CheatHintText.Text = installed
                     ? "已安装 RGSS 作弊脚本：游戏内按 F8 呼出（金钱/物品/技能/无敌/穿墙/移速…）。\n改的是脚本文件，所以每次改完要重启游戏才生效。"
                     : "RGSS 引擎可装作弊脚本：生成 Data\\Scripts.gtbox.* 并让 Game.ini 指向它，游戏内 F8 呼出面板。";
-                CheatInstallButton.Visibility = Visibility.Visible;
-                CheatUninstallButton.Visibility = Visibility.Visible;
+                Show(installed, visible: true);
+                return;
+            }
+            if (RenpyCheats.Supports(_game))
+            {
+                var installed = RenpyCheats.IsInstalled(_game);
+                CheatHintText.Text = installed
+                    ? "已安装 Ren'Py 作弊脚本 game\\gtbox_cheats.rpy：\n· F8 呼出面板（快进 / 变量一览）\n· Shift+O 开控制台，写 store.变量名 = 值 直接改\n· 改的是脚本文件，装/卸后要重启游戏"
+                    : "Ren'Py 可装作弊脚本（只新增 game\\gtbox_cheats.rpy，不动游戏原有脚本）：\n· F8 面板 + 内置控制台（Shift+O）改 store 变量";
+                Show(installed, visible: true);
+                return;
+            }
+            CheatHintText.Text = $"「{_game.EngineName}」暂无作弊支持。\n" +
+                                 "原生引擎需要引擎内注入/API：现在支持 RGSS（脚本方式）、Ren'Py（脚本方式），" +
+                                 "以及 RPG Maker MV/MZ（注入运行通道里的游戏内面板）。";
+            Show(false, visible: false);
+
+            void Show(bool installed, bool visible)
+            {
+                CheatInstallButton.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+                CheatUninstallButton.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
                 CheatInstallButton.IsEnabled = !installed;
                 CheatUninstallButton.IsEnabled = installed;
-            }
-            else
-            {
-                CheatHintText.Text = $"「{_game.EngineName}」暂无作弊支持。\n" +
-                                     "原生引擎需要引擎内注入/API：现在只有 RGSS（脚本方式）和 " +
-                                     "RPG Maker MV/MZ（注入运行通道里的游戏内面板）。";
-                CheatInstallButton.Visibility = Visibility.Collapsed;
-                CheatUninstallButton.Visibility = Visibility.Collapsed;
             }
         }
         catch (Exception ex) { CheatHintText.Text = "作弊栏初始化失败：" + ex.Message; }
@@ -294,11 +305,21 @@ public partial class NativeHostWindow : Window
         _actionBusy = true;
         try
         {
-            var opts = new CheatOptions { InGamePanel = true, Hotkey = "F8" };
-            var (ok, msg) = await Task.Run(() => RgssCheats.Install(_game, opts));
-            Log((ok ? "作弊脚本已安装：" : "作弊脚本安装失败：") + msg);
+            (bool ok, string msg) r;
+            if (RgssCheats.Supports(_game))
+            {
+                var opts = new CheatOptions { InGamePanel = true, Hotkey = "F8" };
+                r = await Task.Run(() => RgssCheats.Install(_game, opts));
+            }
+            else if (RenpyCheats.Supports(_game))
+            {
+                r = await Task.Run(() => RenpyCheats.Install(_game));
+            }
+            else { Log("这个引擎暂不支持作弊"); return; }
+
+            Log((r.ok ? "作弊脚本已安装：" : "作弊脚本安装失败：") + r.msg);
             SetupCheatPanel();
-            if (ok) await RestartGameAsync("作弊已装好，正在重启游戏让它生效…");
+            if (r.ok) await RestartGameAsync("作弊已装好，正在重启游戏让它生效…");
         }
         catch (Exception ex) { Log("安装作弊出错：" + ex.Message); }
         finally { _actionBusy = false; }
@@ -310,10 +331,14 @@ public partial class NativeHostWindow : Window
         _actionBusy = true;
         try
         {
-            var (ok, msg) = await Task.Run(() => RgssCheats.Uninstall(_game));
-            Log((ok ? "作弊脚本已卸载：" : "卸载失败：") + msg);
+            (bool ok, string msg) r;
+            if (RgssCheats.Supports(_game)) r = await Task.Run(() => RgssCheats.Uninstall(_game));
+            else if (RenpyCheats.Supports(_game)) r = await Task.Run(() => RenpyCheats.Uninstall(_game));
+            else { Log("这个引擎暂不支持作弊"); return; }
+
+            Log((r.ok ? "作弊脚本已卸载：" : "卸载失败：") + r.msg);
             SetupCheatPanel();
-            if (ok) await RestartGameAsync("作弊已移除，正在重启游戏…");
+            if (r.ok) await RestartGameAsync("作弊已移除，正在重启游戏…");
         }
         catch (Exception ex) { Log("卸载作弊出错：" + ex.Message); }
         finally { _actionBusy = false; }
