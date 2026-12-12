@@ -1,4 +1,4 @@
-<Window x:Class="GTBox.App.MainWindow"
+﻿<Window x:Class="GTBox.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:GTBox.App"
@@ -633,15 +633,15 @@
                                             <Grid><TextBlock Text="只回写这张地图"/></Grid>
                                         </Button>
                                         <Button Style="{StaticResource MenuItemButton}" Command="{Binding InstallOverlayCommand}"
-                                                ToolTip="MV/MZ 专用：不改 data，只放一个只读插件">
+                                                ToolTip="旧方式（会往 js/plugins 写插件文件）。现在推荐直接用「▶ 运行（注入）」——同样不碰 data，而且一个文件都不用写">
                                             <Grid>
-                                                <TextBlock Text="运行时覆盖"/>
-                                                <TextBlock Text="外挂字幕" Style="{StaticResource MenuHintText}"/>
+                                                <TextBlock Text="写插件（旧方式）"/>
+                                                <TextBlock Text="会写文件 · 建议用注入" Style="{StaticResource MenuHintText}"/>
                                             </Grid>
                                         </Button>
                                         <Button Style="{StaticResource MenuItemButton}" Command="{Binding UninstallOverlayCommand}"
-                                                ToolTip="删掉运行时覆盖插件，游戏恢复用原版 data">
-                                            <Grid><TextBlock Text="卸载覆盖"/></Grid>
+                                                ToolTip="删掉之前写的运行时覆盖插件，游戏恢复用原版 data">
+                                            <Grid><TextBlock Text="卸掉旧插件"/></Grid>
                                         </Button>
                                         <Button Style="{StaticResource MenuItemButton}" Command="{Binding RestoreLatestCommand}"
                                                 ToolTip="把最近一次回写前的原始文件还原回游戏目录">
@@ -1739,7 +1739,7 @@
                                             <CheckBox Content="导出时附带术语表" Style="{StaticResource DarkCheckBox}"
                                                       IsChecked="{Binding ExportWithGlossary}" Margin="0,0,22,10"
                                                       ToolTip="同目录多写一份 glossary.tsv，给外部翻译参考"/>
-                                            <CheckBox Content="MV/MZ 运行时覆盖（不改 data）" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding InstallRuntimePlugin}" Margin="0,0,22,10"/>
+                                            <CheckBox Content="MV/MZ 写插件（旧方式·不改 data，但会写文件）" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding InstallRuntimePlugin}" Margin="0,0,22,10"/>
                                         </WrapPanel>
                                     </StackPanel>
                                 </Border>

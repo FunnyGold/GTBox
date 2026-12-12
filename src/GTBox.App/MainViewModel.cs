@@ -1,4 +1,4 @@
-using System.Net.Http;
+﻿using System.Net.Http;
 using System.Windows.Input;
 using System.IO;
 using System.Text;
@@ -10,6 +10,7 @@ using System.Runtime.CompilerServices;
 using System.Windows.Threading;
 using GTBox.Core;
 using GTBox.Core.Engines;
+using GTBox.Core.Runtime;
 using GTBox.Core.Models;
 using GTBox.Core.Maps;
 using GTBox.Core.Saves;
@@ -1833,12 +1834,28 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         if (Project is null || SelectedGame is null) return;
         if (EngineRegistry.Get(SelectedGame.EngineId) is not IRuntimeOverlay overlay)
         {
-            Ui.Info("运行时覆盖只支持 RPG Maker MV/MZ。");
+            Ui.Info("写插件只有 RPG Maker MV/MZ 支持。其它引擎请用「提取 → 翻译 → 回写」。");
             return;
         }
         var ready = Project.Segments.Count(s => !s.Excluded && s.HasTranslation);
         if (ready == 0) { Ui.Info("还没有已翻译的条目。"); return; }
-        if (!Ui.Confirm($"安装运行时覆盖：\n· 生成 GTBoxTranslations.json（{ready} 条）\n· 在 js/plugins 里放一个只读插件并注册\n· 不修改 data/*.json\n\n卸载时可完全还原。继续吗？")) return;
+
+        // D：注入已经是默认路径，写插件降级为「旧方式」——先劝一次，用户坚持才写文件
+        var canInject = RuntimeHostPlanner.Plan(SelectedGame).Supported;
+        if (canInject)
+        {
+            var stillWrite = Ui.Confirm(
+                $"「{SelectedGame.DisplayTitle}」现在可以直接用「▶ 运行（注入）」：\n" +
+                "· 边玩边翻，游戏文件一个字节都不改\n" +
+                "· 不用每次卸载，关掉就恢复原样\n\n" +
+                $"而「写插件」会往游戏目录写文件：\n" +
+                $"· 生成 js/plugins 里的插件并改 plugins.js（{ready} 条译文）\n" +
+                "· 下次还得记得卸载\n\n" +
+                "仍然要写插件吗？（选“否”就用注入运行）");
+            if (!stillWrite) return;
+        }
+
+        if (!Ui.Confirm($"安装运行时覆盖（旧方式）：\n· 生成 GTBoxTranslations.json（{ready} 条）\n· 在 js/plugins 里放一个只读插件并注册\n· 不修改 data/*.json\n\n卸载时可完全还原。继续吗？")) return;
 
         Busy = true; BusyText = "安装运行时覆盖…";
         try

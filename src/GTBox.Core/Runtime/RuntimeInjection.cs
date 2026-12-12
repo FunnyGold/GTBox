@@ -1,4 +1,4 @@
-namespace GTBox.Core.Runtime;
+﻿namespace GTBox.Core.Runtime;
 
 /// <summary>
 /// 运行时翻译注入脚本：把词典塞进页面，替换文本节点（保留原始文本，可随时关掉翻译）。
@@ -209,30 +209,44 @@ public static class RuntimeInjection
     if (root.querySelectorAll) root.querySelectorAll('[title],[aria-label],[placeholder],[alt]').forEach(applyAttr);
   };
 
-  walk(document.body);
-  walkAttrs(document.body);
-  const obs = new MutationObserver((muts) => {
-    if (!stats.enabled) return;
-    for (const m of muts) {
-      // 引擎直接改写已有文本节点的内容（characterData）：childList 观察不到，要单独处理
-      if (m.type === 'characterData') { applyNode(m.target); continue; }
-      for (const a of m.addedNodes) {
-        if (a.nodeType === 1) { walk(a); walkAttrs(a); }
-        else if (a.nodeType === 3) applyNode(a);
-      }
-    }
-  });
-  obs.observe(document.body, { childList: true, subtree: true, characterData: true });
-
-  // 兜底补扫：MutationObserver 覆盖不到的情况（比如引擎整块换掉再塞回来）。
-  // 有 characterData 观察之后不需要再扫 40 轮全量 DOM（每轮都很贵），降到 8 轮。
-  let catchUp = 0;
-  const catchTimer = setInterval(() => {
-    if (!stats.enabled) { clearInterval(catchTimer); return; }
+  // document-start 注入（CDP 的 addScriptToEvaluateOnNewDocument）时 document.body 还是 null，
+  // 直接 observe 会抛 TypeError 让整个脚本中断（__gtboxStats 就挂不上了）。
+  // 所以 DOM 这部分延后到 body 出现再启动；MV/MZ 的 canvas 本来也不依赖它。
+  const startDom = () => {
     walk(document.body);
     walkAttrs(document.body);
-    if (++catchUp > 8) clearInterval(catchTimer);
-  }, 1500);
+    const obs = new MutationObserver((muts) => {
+      if (!stats.enabled) return;
+      for (const m of muts) {
+        // 引擎直接改写已有文本节点的内容（characterData）：childList 观察不到，要单独处理
+        if (m.type === 'characterData') { applyNode(m.target); continue; }
+        for (const a of m.addedNodes) {
+          if (a.nodeType === 1) { walk(a); walkAttrs(a); }
+          else if (a.nodeType === 3) applyNode(a);
+        }
+      }
+    });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+
+    // 兜底补扫：MutationObserver 覆盖不到的情况（比如引擎整块换掉再塞回来）。
+    // 有 characterData 观察之后不需要再扫 40 轮全量 DOM（每轮都很贵），降到 8 轮。
+    let catchUp = 0;
+    const catchTimer = setInterval(() => {
+      if (!stats.enabled) { clearInterval(catchTimer); return; }
+      walk(document.body);
+      walkAttrs(document.body);
+      if (++catchUp > 8) clearInterval(catchTimer);
+    }, 1500);
+  };
+  if (document.body) {
+    startDom();
+  } else {
+    let domTries = 0;
+    const domTimer = setInterval(() => {
+      if (document.body) { clearInterval(domTimer); try { startDom(); } catch (e) { } }
+      else if (++domTries > 600) clearInterval(domTimer);   // 最多等 60 秒
+    }, 100);
+  }
   stats.nodes = document.querySelectorAll('*').length;
 
   // —— MV/MZ：文字画在 canvas 上，DOM 替换无效，挂引擎的绘制函数 ——
@@ -320,8 +334,7 @@ public static class RuntimeInjection
 
   window.__gtboxSetEnabled = (on) => {
     stats.enabled = !!on;
-    walk(document.body);
-    walkAttrs(document.body);
+    if (document.body) { walk(document.body); walkAttrs(document.body); }
     if (stats.enginePatched) {
       if (stats.enabled) patchEngine(); else unpatchEngine();
     }

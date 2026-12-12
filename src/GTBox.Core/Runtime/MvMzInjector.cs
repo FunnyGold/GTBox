@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
@@ -17,51 +17,15 @@ namespace GTBox.Core.Runtime;
 /// </summary>
 public static class MvMzInjector
 {
-    /// <summary>注入脚本：等引擎就绪后包住 Bitmap.drawText，并按词典替换。</summary>
-    public static string BuildScript(RuntimeDictionary dict)
-    {
-        var json = dict.ToJson();
-        return $$"""
-(() => {
-  if (window.__gtboxInstalled) return;
-  window.__gtboxInstalled = true;
-  const dict = {{json}};
-  const norm = (s) => String(s).replace(/\r\n?/g, '\n').trim();
-  const map = new Map();
-  for (const k of Object.keys(dict)) map.set(norm(k), dict[k]);
-  const stats = window.__gtboxStats = { hits: 0, misses: 0, patched: false, entries: map.size };
-  const tr = (t) => {
-    if (typeof t !== 'string' || !t) return t;
-    const v = map.get(norm(t));
-    if (v === undefined) { stats.misses++; return t; }
-    stats.hits++; return v;
-  };
-  const patch = () => {
-    const B = window.Bitmap;
-    if (!B || !B.prototype || typeof B.prototype.drawText !== 'function') return false;
-    if (B.prototype.__gtboxWrapped) return true;
-    const orig = B.prototype.drawText;
-    B.prototype.drawText = function (text, x, y, maxWidth, align) {
-      try { text = tr(text); } catch (e) { }
-      return orig.call(this, text, x, y, maxWidth, align);
-    };
-    B.prototype.__gtboxWrapped = true;
-    stats.patched = true;
-    return true;
-  };
-  if (!patch()) {
-    let n = 0;
-    const timer = setInterval(() => {
-      if (patch() || ++n > 600) clearInterval(timer);   // 最多等 2 分钟
-    }, 200);
-  }
-})();
-""";
-    }
-
-    /// <summary>读注入状态（CDP evaluate 用的表达式）。</summary>
+    /// <summary>
+    /// 注入脚本：**直接复用 RuntimeInjection**（同一份脚本两处用）。
+    /// enginePatch=true 会同时挂 Window_Base 与 Bitmap.prototype.drawText，
+    /// 后者才是 MV/MZ 消息窗/选项窗真正画字的地方。
+    /// </summary>
+    public static string BuildScript(RuntimeDictionary dict) => RuntimeInjection.BuildScript(dict, enginePatch: true);
+    /// <summary>读注入状态（CDP evaluate 用的表达式）。带 try/catch，出错时返回可读原因。</summary>
     public const string StatsExpression =
-        "JSON.stringify(window.__gtboxStats || {hits:0,misses:0,patched:false,entries:0})";
+        "(() => { try { return window.__gtboxStats ? window.__gtboxStats() : '(no stats)'; } catch (e) { return 'STATS_ERR: ' + e.message; } })()";
 
     public static int PickFreePort()
     {
@@ -153,14 +117,35 @@ public static class MvMzInjector
         await client.SendAsync("Page.reload");
         await Task.Delay(3000, ct);
 
+        // 注意：这里**不注入作弊面板**。
+        // 实测在 MZ 上用单独的 Runtime.evaluate 发送 16.7 KB 作弊脚本会让 CDP WebSocket 直接 Aborted
+        // （会话崩掉，连统计都读不到），得不偿失。作弊面板只在「在 GTBox 里运行」(WebView2) 通道注入；
+        // CDP 附加通道要作弊，得改成把脚本并进 addScriptToEvaluateOnNewDocument（待做，受引擎类就绪时机限制）。
+
         try
         {
+            // 统一脚本的统计字段：bitmapPatched / enginePatched / engineHits / hits / misses
             var statsJson = await client.EvaluateStringAsync(StatsExpression);
+            if (string.IsNullOrEmpty(statsJson))
+            {
+                // 诊断：脚本到底有没有跑起来、卡在哪
+                var diag = await client.EvaluateStringAsync(
+                    "JSON.stringify({t:typeof window.__gtbox, s:typeof window.__gtboxStats, " +
+                    "body:!!document.body, ready:document.readyState, " +
+                    "hasBitmap:typeof window.Bitmap, hasWB:typeof window.Window_Base})");
+                result.Error = "统计为空（脚本可能没执行）诊断：" + diag;
+                return result;
+            }
             result.Entries = dict.Entries.Count;
-            var m = Regex.Match(statsJson ?? "", "\"patched\"\\s*:\\s*(true|false)");
-            result.Patched = m.Success && m.Groups[1].Value == "true";
+            var bm = Regex.Match(statsJson ?? "", "\"bitmapPatched\"\\s*:\\s*(true|false)");
+            var ep = Regex.Match(statsJson ?? "", "\"enginePatched\"\\s*:\\s*(true|false)");
+            result.Patched = (bm.Success && bm.Groups[1].Value == "true") ||
+                             (ep.Success && ep.Groups[1].Value == "true");
+            var eh = Regex.Match(statsJson ?? "", "\"engineHits\"\\s*:\\s*(\\d+)");
             var h = Regex.Match(statsJson ?? "", "\"hits\"\\s*:\\s*(\\d+)");
-            if (h.Success) result.Hits = long.Parse(h.Groups[1].Value);
+            long ehits = eh.Success ? long.Parse(eh.Groups[1].Value) : 0;
+            long dhits = h.Success ? long.Parse(h.Groups[1].Value) : 0;
+            result.Hits = ehits > 0 ? ehits : dhits;   // 引擎层命中更能说明"画到屏幕上的字被换了"
             var mi = Regex.Match(statsJson ?? "", "\"misses\"\\s*:\\s*(\\d+)");
             if (mi.Success) result.Misses = long.Parse(mi.Groups[1].Value);
             result.Ok = true;

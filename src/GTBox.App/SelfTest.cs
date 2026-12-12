@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Text;
 using System.Text.Json.Nodes;
 using GTBox.Core;
@@ -270,6 +270,14 @@ public static partial class SelfTest
         Check("MV 运行时覆盖卸载", uok &&
               !File.Exists(Path.Combine(g, "www", "js", "plugins", "GTBoxTranslator.js")) &&
               !File.ReadAllText(Path.Combine(g, "www", "js", "plugins.js")).Contains("GTBoxTranslator"), umsg);
+
+        // D：注入可用时「写插件」降级为备选——界面上会先劝一次，用户坚持才写文件
+        var webRoot = Path.Combine(g, "www");
+        var idxPath = Path.Combine(webRoot, "index.html");
+        if (!File.Exists(idxPath)) File.WriteAllText(idxPath, "<!doctype html><html><body></body></html>");
+        var hostPlan = GTBox.Core.Runtime.RuntimeHostPlanner.Plan(game);
+        Check("D：MV 上「写插件」是备选（注入可用，写前先劝）",
+            hostPlan.Supported, hostPlan.Reason);
     }
 
     // ───────────────────────── MZ ─────────────────────────
