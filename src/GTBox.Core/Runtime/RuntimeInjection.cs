@@ -151,13 +151,27 @@ public static class RuntimeInjection
     if (!t || !t.trim()) return;
     stats.looked++;
     if (orig.has(n)) {
+
       if (stats.enabled) {
+
         const hit = translateText(orig.get(n));
-        if (hit !== null) n.nodeValue = hit;
+
+        // 关键：值相同就不要赋值。给 nodeValue 赋同样的值也会触发 characterData 变异，
+
+        // MutationObserver 再调 applyNode → 无限循环 → 主线程打满（实测宿主注入后所有脚本超时）。
+
+        if (hit !== null && n.nodeValue !== hit) n.nodeValue = hit;
+
       } else {
-        n.nodeValue = orig.get(n);
+
+        const back = orig.get(n);
+
+        if (n.nodeValue !== back) n.nodeValue = back;
+
       }
+
       return;
+
     }
     if (!stats.enabled) return;
     // 只统计用户看得见的文本（隐藏面板不计入覆盖率；position:fixed 的元素 offsetParent 为 null，要用矩形判断）
@@ -175,7 +189,7 @@ public static class RuntimeInjection
     if (hit === null) { stats.misses++; if (isEn) stats.enNodes++; return; }
     if (isEn) { stats.enNodes++; stats.enHits++; }
     orig.set(n, t);
-    n.nodeValue = hit;
+      if (n.nodeValue !== hit) n.nodeValue = hit;
     stats.hits++;
   };
 
@@ -200,7 +214,10 @@ public static class RuntimeInjection
       const hit = translateText(v);
       const elVis = !!el.offsetParent;
       if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enNodes++;
-      if (hit !== null) { el.setAttribute(name, hit); stats.attrHits++; if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enHits++; }
+      if (hit !== null) {
+        if (el.getAttribute(name) !== hit) el.setAttribute(name, hit);
+        stats.attrHits++; if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enHits++;
+      }
     }
   };
   const walkAttrs = (root) => {

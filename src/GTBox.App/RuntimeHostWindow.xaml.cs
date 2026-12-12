@@ -90,10 +90,20 @@ public partial class RuntimeHostWindow : Window
                 // 词典走本地服务下发：78k 条用分块 Object.assign 要好几分钟，页面 fetch 一次只要 1~2 秒
                 try
                 {
+                    // 调试开关：GTBOX_DICT_CAP=N 只下发前 N 条（用于定位"宿主卡死"是否与词典规模有关）
+                    var cap = int.TryParse(Environment.GetEnvironmentVariable("GTBOX_DICT_CAP"), out var capN) && capN > 0
+                        ? capN : int.MaxValue;
+                    var dictForSend = cap == int.MaxValue
+                        ? (IReadOnlyDictionary<string, string>)_dict.Entries
+                        : _dict.Entries.Take(cap).ToDictionary(kv => kv.Key, kv => kv.Value, StringComparer.Ordinal);
+                    var rawForSend = cap == int.MaxValue
+                        ? (IReadOnlyDictionary<string, string>)_dict.RawEntries
+                        : _dict.RawEntries.Take(cap).ToDictionary(kv => kv.Key, kv => kv.Value, StringComparer.Ordinal);
+                    if (cap != int.MaxValue) Log($"调试：词典被限制为 {cap} 条");
                     var payload = System.Text.Json.JsonSerializer.Serialize(new
                     {
-                        dict = _dict.Entries,
-                        raw = _dict.RawEntries
+                        dict = dictForSend,
+                        raw = rawForSend
                     }, new System.Text.Json.JsonSerializerOptions
                     {
                         Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
@@ -112,6 +122,36 @@ public partial class RuntimeHostWindow : Window
             await _web.EnsureCoreWebView2Async(env);
             _web.Visibility = Visibility.Visible;
             Log("WebView2 " + env.BrowserVersionString);
+
+            // 页面控制台进 Trace：注入后若每帧抛错会立刻暴露（这是"宿主页面失去响应"最常见的原因）。
+            // 注意：WebView2 的 net 程序集没有 ConsoleMessageReceived，要用 CDP 事件接收器。
+            try
+            {
+                int consoleCount = 0;
+                var recv = _web.CoreWebView2.GetDevToolsProtocolEventReceiver("Runtime.consoleAPICalled");
+                recv.DevToolsProtocolEventReceived += (s, e) =>
+                {
+                    try
+                    {
+                        if (consoleCount++ > 300) return;
+                        Trace("[console] " + e.ParameterObjectAsJson);
+                    }
+                    catch { }
+                };
+                var logRecv = _web.CoreWebView2.GetDevToolsProtocolEventReceiver("Log.entryAdded");
+                logRecv.DevToolsProtocolEventReceived += (s, e) =>
+                {
+                    try
+                    {
+                        if (consoleCount++ > 300) return;
+                        Trace("[log] " + e.ParameterObjectAsJson);
+                    }
+                    catch { }
+                };
+                _ = _web.CoreWebView2.CallDevToolsProtocolMethodAsync("Runtime.enable", "{}");
+                _ = _web.CoreWebView2.CallDevToolsProtocolMethodAsync("Log.enable", "{}");
+            }
+            catch (Exception ex) { Trace("控制台捕获挂载失败：" + ex.Message); }
 
             _web.CoreWebView2.Settings.AreDefaultContextMenusEnabled = false;
             _web.CoreWebView2.NavigationCompleted += async (_, e) =>
