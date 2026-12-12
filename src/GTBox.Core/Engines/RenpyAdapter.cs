@@ -91,11 +91,14 @@ public sealed class RenpyAdapter : IEngineAdapter
     private static void ScanLooseCompiled(GameEntry game, ExtractionOptions options,
         ExtractionResult result, IProgress<string>? progress)
     {
+        // 根目录用 AllDirectories 会把 game\ 再扫一遍，所以先按完整路径去重
+        var seenPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var dir in new[] { Path.Combine(game.RootDir, "game"), game.RootDir })
         {
             if (!Directory.Exists(dir)) continue;
             foreach (var file in Directory.EnumerateFiles(dir, "*.rpyc", SearchOption.AllDirectories))
             {
+                if (!seenPaths.Add(Path.GetFullPath(file))) continue;
                 var relCheck = Path.GetRelativePath(game.RootDir, file).Replace('\\', '/');
                 // 跳过 Ren'Py 引擎自带脚本（renpy/common/*）、库和缓存，以及译文目录（tl/）
                 if (relCheck.StartsWith("renpy/", StringComparison.OrdinalIgnoreCase) ||
