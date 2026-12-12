@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
 using GTBox.Core.Storage;
@@ -47,9 +47,12 @@ public static class CheatCommand
                 Console.WriteLine(rmsg);
                 return rok ? 0 : 2;
             }
-            if (opts.ContainsKey("check"))
+            if (opts.ContainsKey("check") || !opts.ContainsKey("apply"))
             {
-                Console.WriteLine(RenpyCheats.IsInstalled(game) ? "已安装" : "未安装");
+                Console.WriteLine($"游戏：{game.Title}（{game.EngineName}）");
+                Console.WriteLine(RenpyCheats.IsInstalled(game)
+                    ? "当前：已安装 Ren'Py 作弊脚本（F8 面板 + Shift+O 控制台）"
+                    : "当前：未安装");
                 return 0;
             }
             var (iok, imsg) = RenpyCheats.Install(game);
