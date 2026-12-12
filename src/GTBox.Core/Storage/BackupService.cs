@@ -212,7 +212,8 @@ public sealed class BackupService
         return result.OrderByDescending(m => m.CreatedAt).ToList();
     }
 
-    public (bool ok, string message) Restore(GameEntry game, string backupId)
+    /// <param name="onlyPaths">只还原这些相对路径（大小写/分隔符不敏感）；null = 整份还原。</param>
+    public (bool ok, string message) Restore(GameEntry game, string backupId, IReadOnlyCollection<string>? onlyPaths = null)
     {
         var dir = Path.Combine(GameDir(game.Id), backupId);
         var mf = Path.Combine(dir, "manifest.json");
@@ -225,12 +226,15 @@ public sealed class BackupService
         int restored = 0, missing = 0, failed = 0, total = 0;
         var errors = new List<string>();
         var legacyFiles = Path.Combine(dir, "files");
+        var only = onlyPaths is null || onlyPaths.Count == 0 ? null
+            : new HashSet<string>(onlyPaths.Select(NormalizeRel), StringComparer.OrdinalIgnoreCase);
 
         if (m.Entries.Count > 0)
         {
             foreach (var e in m.Entries)
             {
-                total++;
+                // 只还原指定文件时跳过其余（total 只统计本次真正要还原的）
+                if (only is not null && !only.Contains(NormalizeRel(e.Path))) continue;
                 try
                 {
                     var src = BlobPath(game.Id, e.Sha256);
@@ -252,6 +256,24 @@ public sealed class BackupService
                         }
                     }
 
+                    // 内容校验：blob 文件名就是 sha，但磁盘损坏可能造成「长度一样内容不同」，
+                    // 只有哈希对得上才允许覆盖游戏文件（这一步很便宜，游戏 JSON 都不大）。
+                    if (!string.IsNullOrEmpty(e.Sha256))
+                    {
+                        string actualHash;
+                        using (var fs = new FileStream(src, FileMode.Open, FileAccess.Read, FileShare.Read))
+                            actualHash = Convert.ToHexString(SHA256.HashData(fs)).ToLowerInvariant();
+                        if (!string.Equals(actualHash, e.Sha256.ToLowerInvariant(), StringComparison.Ordinal))
+                        {
+                            missing++;
+                            var bad = $"{e.Path}：备份内容校验失败（SHA-256 不符），已跳过";
+                            if (errors.Count < 3) errors.Add(bad);
+                            Log.Warn("还原跳过：" + bad);
+                            continue;
+                        }
+                    }
+
+                    total++;
                     Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
                     if (File.Exists(dst)) File.SetAttributes(dst, FileAttributes.Normal);
                     CopyAtomically(src, dst);
@@ -289,9 +311,11 @@ public sealed class BackupService
             }
         }
 
+        // 缺失/失败都要带出"是哪个文件、为什么"，否则用户只看到「1 个缺失」没法处理
+        var detail = errors.Count > 0 ? "（" + string.Join("；", errors.Take(3)) + "）" : "";
         var msg = $"已还原 {restored} 个文件"
-                  + (missing > 0 ? $"，{missing} 个备份文件缺失" : "")
-                  + (failed > 0 ? $"，{failed} 个还原失败（{string.Join("；", errors)}）" : "");
+                  + (missing > 0 ? $"，{missing} 个备份文件缺失{detail}" : "")
+                  + (failed > 0 ? $"，{failed} 个还原失败" + (missing > 0 ? "" : detail) : "");
         Log.Info(msg);
         // 只有"一个不漏、全部成功"才算还原成功；部分还原/零还原都按失败处理
         return (total > 0 && failed == 0 && missing == 0, msg);
@@ -500,6 +524,9 @@ public sealed class BackupService
     }
 
     /// <summary>把相对路径安全地拼到根目录下，阻止 ../ 越界。</summary>
+    /// <summary>相对路径归一化：斜杠统一、去首尾斜杠，用于 onlyPaths 比较。</summary>
+    private static string NormalizeRel(string p) => (p ?? "").Replace('\\', '/').Trim().TrimStart('/');
+
     public static string? SafeCombine(string root, string relative)
     {
         try
