@@ -344,6 +344,21 @@ public partial class RuntimeHostWindow : Window
                 Log("交互回归：" + clickInfo);
                 await Task.Delay(800);
             }
+            // 通用评测钩子：GTBOX_HOSTTEST_EVAL 指定一个 JS 文件，在页面里跑并记录结果。
+            // 用来验证"作弊真的改了游戏状态"这类效果问题（只查钩子存在是不够的）。
+            var evalPath = Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_EVAL");
+            if (!string.IsNullOrWhiteSpace(evalPath) && File.Exists(evalPath))
+            {
+                try
+                {
+                    var js = File.ReadAllText(evalPath);
+                    var ev = await EvalAsync(js, 15000, "\"eval-timeout\"");
+                    Log("评测结果：" + ev);
+                    Trace("评测结果：" + ev);
+                }
+                catch (Exception ex) { Log("评测失败：" + ex.Message); }
+            }
+
             Trace("准备截图");
             try
             {
