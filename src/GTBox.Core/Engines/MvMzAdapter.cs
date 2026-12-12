@@ -78,7 +78,23 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
             }
         }
 
-        // 去掉重复（同一原文多次出现时只保留一条，回写时按路径各自处理）
+        // 合并重复句：同一句在多个地图/事件里反复出现，翻一次就够。
+        // 回写时 Apply 会按**原文**在所有位置展开写入（见 ExpandByText），所以不会漏。
+        var seenText = new HashSet<string>(StringComparer.Ordinal);
+        var keptSegs = new List<Segment>(result.Segments.Count);
+        int mergedDup = 0;
+        foreach (var seg in result.Segments)
+        {
+            var key = (seg.Original ?? "").Trim();
+            if (key.Length > 0 && !seenText.Add(key)) { mergedDup++; continue; }
+            keptSegs.Add(seg);
+        }
+        if (mergedDup > 0)
+        {
+            result.Segments.Clear();
+            result.Segments.AddRange(keptSegs);
+            result.Warnings.Add($"已合并 {mergedDup:N0} 条重复句（同一句只翻一次；回写时会按原文匹配写入所有出现位置）");
+        }
         result.Summary = $"扫描 {result.FilesScanned} 个数据文件，提取 {result.Segments.Count} 条文本" +
                          $"（对白 {result.Segments.Count(s => s.Kind == "message")}，" +
                          $"选项 {result.Segments.Count(s => s.Kind == "choice")}，" +
@@ -197,6 +213,57 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
         }
     }
 
+    /// <summary>
+    /// 按原文把译文写到该文件里所有出现位置。
+    /// 提取时同一句只保留一条（合并重复），所以这里必须展开，否则其余位置仍会保留原文。
+    /// </summary>
+    private static int ExpandByText(JsonNode? root, Dictionary<string, string> byText, Encoding enc, PatchResult result)
+    {
+        if (byText.Count == 0) return 0;
+        var pairs = new List<(string Locator, string Text)>();
+        EnumerateStrings(root, "", (loc, txt) => pairs.Add((loc, txt)));
+        int changed = 0;
+        foreach (var (locator, text) in pairs)
+        {
+            var key = text.Trim();
+            if (byText.TryGetValue(key, out var tr))
+            {
+                if (JsonPath.AsString(JsonPath.Resolve(root, locator)) != text) continue;   // 已被按路径写过
+                if (EncodingHelper.CanEncode(enc, tr) && JsonPath.TrySet(root, locator, tr)) changed++;
+                continue;
+            }
+            if (TryUnquoteJsString(text, out var inner) && byText.TryGetValue(inner.Trim(), out var tr2))
+            {
+                if (JsonPath.AsString(JsonPath.Resolve(root, locator)) != text) continue;
+                if (EncodingHelper.CanEncode(enc, tr2) && JsonPath.TrySet(root, locator, QuoteJsString(tr2))) changed++;
+            }
+        }
+        return changed;
+    }
+
+    /// <summary>枚举 JSON 里所有字符串值与其路径（路径语法与 JsonPath 一致）。</summary>
+    private static void EnumerateStrings(JsonNode? node, string basePath, Action<string, string> visit)
+    {
+        // 数组元素也可能直接就是字符串（RPG Maker 的 parameters[0] 就是），必须先处理
+        if (node is JsonValue scalar && scalar.TryGetValue<string>(out var sv) && sv.Length > 0)
+        {
+            visit(basePath, sv);
+            return;
+        }
+        if (node is JsonArray arr)
+        {
+            for (int i = 0; i < arr.Count; i++)
+                EnumerateStrings(arr[i], $"{basePath}[{i}]", visit);
+            return;
+        }
+        if (node is not JsonObject obj) return;
+        foreach (var kv in obj)
+        {
+            var child = string.IsNullOrEmpty(basePath) ? kv.Key : basePath + "." + kv.Key;
+            EnumerateStrings(kv.Value, child, visit);
+        }
+    }
+
     /// <summary>整串就是一个 JS 双引号字符串字面量时取内文（"台词" → 台词）；形态复杂就不动。</summary>
     private static bool TryUnquoteJsString(string? expr, out string inner)
     {
@@ -309,6 +376,16 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
             result.BackupId = backup.Id;
         }
 
+        // 全局"原文 → 译文"表：提取时同一句只保留一条（合并重复），回写必须按原文把所有出现位置补齐
+        var byText = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var seg in project.Segments)
+        {
+            if (seg.Excluded || !seg.HasTranslation) continue;
+            if (string.Equals(seg.Original, seg.Translated, StringComparison.Ordinal)) continue;
+            var k = (seg.Original ?? "").Trim();
+            if (k.Length > 0) byText[k] = seg.Translated;
+        }
+
         foreach (var group in todo)
         {
             if (!options.Allows(group.Key)) continue;
@@ -348,6 +425,7 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
                     if (JsonPath.TrySet(root, seg.Locator, seg.Translated)) changed++;
                     else result.Warnings.Add($"{seg.File} 写回失败：{seg.Locator}");
                 }
+                changed += ExpandByText(root, byText, enc, result);
                 if (changed > 0)
                 {
                     var pretty = raw.Contains('\n');

@@ -126,6 +126,7 @@ public static partial class SelfTest
             TestPackedDataWarning(root);
             TestRpycPickle(root);
             TestRenpyOverlay(root);
+            TestMvMzDedupe(root);
             TestMarshalFloat();
         }
         catch (Exception ex)
