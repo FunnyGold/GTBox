@@ -202,6 +202,7 @@ public static partial class SelfTest
             TestGodotOverlay(root);
             TestElectronI18nRule();
             TestGodotI18nSource();
+            TestTextFilterCoverage();
             TestRpycPickle(root);
             TestRenpyOverlay(root);
             TestMvMzDedupe(root);
