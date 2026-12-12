@@ -75,12 +75,55 @@ public sealed class GenericAdapter : IEngineAdapter
         }
         result.Summary = $"扫描 {result.FilesScanned} 个文本文件，提取 {result.Segments.Count} 条" +
                          (SkippedNoise > 0 ? $"（已跳过 {SkippedNoise} 个说明/存档类文件）" : "");
+        // 打包文件检查要放在"0 条"提示之前：即使提到了散装文本，也可能 99% 内容还在包里
+        WarnAboutPackedData(game, result);
         if (result.Segments.Count == 0 && SkippedNoise > 0)
             result.Warnings.Add("这个引擎的正文可能在打包文件里（Unity 的 assets、Godot 的 .pck、Ren'Py 的 .rpa），" +
                                 "GTBox 目前只认 MV/MZ、Ren'Py 散装 .rpy、Tyrano、Kirikiri、RGSS 和通用文本/JSON。" +
                                 "可以用「外部文件」功能：先用对应工具导出文本，再用 GTBox 翻译。");
         Log.Info(result.Summary);
         return result;
+    }
+
+    /// <summary>
+    /// 提示"主要内容在打包文件里"。
+    /// 典型例子：鬼父2 的 GameData\data0..4.pack 合计 462 MB，散装文本只有 145 条——
+    /// 不解释的话用户会以为提取成功了。
+    /// </summary>
+    private static void WarnAboutPackedData(GameEntry game, ExtractionResult result)
+    {
+        long total = 0;
+        var names = new List<string>();
+        var dirs = new List<string> { game.RootDir };
+        dirs.Add(Path.Combine(game.RootDir, "GameData"));
+        if (!string.IsNullOrWhiteSpace(game.ExePath))
+        {
+            var exeDir = Path.GetDirectoryName(game.ExePath);
+            if (!string.IsNullOrEmpty(exeDir)) dirs.Add(exeDir);
+        }
+        foreach (var dir in dirs.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            if (!Directory.Exists(dir)) continue;
+            try
+            {
+                foreach (var f in Directory.EnumerateFiles(dir, "*", SearchOption.TopDirectoryOnly))
+                {
+                    var ext = Path.GetExtension(f).ToLowerInvariant();
+                    if (ext is not (".pack" or ".xp3" or ".ipack" or ".arc" or ".pak" or ".rvdata2a")) continue;
+                    var len = new FileInfo(f).Length;
+                    if (len < 1L << 20) continue;                 // 小于 1 MB 的当配置/资源，忽略
+                    total += len;
+                    names.Add($"{Path.GetFileName(f)}（{len / 1048576.0:0.#} MB）");
+                }
+            }
+            catch { }
+        }
+        if (total == 0) return;
+        var list = string.Join("、", names.Take(5)) + (names.Count > 5 ? $" 等 {names.Count} 个" : "");
+        result.Warnings.Add(
+            $"⚠ 这个游戏的主要内容在**打包文件**里：{list}，合计 {total / 1048576.0:0} MB。" +
+            $"GTBox 读不了这种格式，所以现在这些条目（{result.Segments.Count} 条）几乎肯定不是全部正文。" +
+            "如果这类包能解密/解开（例如 Kirikiri 的 additional.xp3 覆盖机制），才好继续。");
     }
 
     private static void WalkJson(JsonNode? node, string path, string rel, ExtractionOptions options, ExtractionResult result)

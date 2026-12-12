@@ -123,6 +123,7 @@ public static partial class SelfTest
             TestGodotI18n(root);
             TestInjectionScripts(root);
             TestRenpyCheats(root);
+            TestPackedDataWarning(root);
             TestMarshalFloat();
         }
         catch (Exception ex)
