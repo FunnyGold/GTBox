@@ -162,6 +162,7 @@ public static partial class SelfTest
             TestInjectionScripts(root);
             TestRenpyCheats(root);
             TestPackedDataWarning(root);
+            TestFilePackProbe(root);
             TestRpycPickle(root);
             TestRenpyOverlay(root);
             TestMvMzDedupe(root);

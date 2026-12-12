@@ -120,6 +120,15 @@ public sealed class GenericAdapter : IEngineAdapter
         }
         if (total == 0) return;
         var list = string.Join("、", names.Take(5)) + (names.Count > 5 ? $" 等 {names.Count} 个" : "");
+        // 能认出具体归档格式就说得更准（如鬼父2 的 BISHOP/BLUE GALE FilePackVer3.0 + KeyFile）
+        var specific = FilePackProbe.DescribeDirectory(Path.Combine(game.RootDir, "GameData"))
+                       ?? FilePackProbe.DescribeDirectory(game.RootDir);
+        if (specific is not null)
+        {
+            result.Warnings.Add($"⚠ {specific}\n（文件：{list}，合计 {total / 1048576.0:0} MB；" +
+                                $"当前这些条目（{result.Segments.Count} 条）几乎肯定不是全部正文。）");
+            return;
+        }
         result.Warnings.Add(
             $"⚠ 这个游戏的主要内容在**打包文件**里：{list}，合计 {total / 1048576.0:0} MB。" +
             $"GTBox 读不了这种格式，所以现在这些条目（{result.Segments.Count} 条）几乎肯定不是全部正文。" +
