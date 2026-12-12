@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Text;
 using System.Text.Json.Nodes;
 using GTBox.Core;
@@ -198,6 +198,7 @@ public static partial class SelfTest
             TestRenpyCheats(root);
             TestPackedDataWarning(root);
             TestFilePackProbe(root);
+            TestGodotEncryptedPack(root);
             TestRpycPickle(root);
             TestRenpyOverlay(root);
             TestMvMzDedupe(root);

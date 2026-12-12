@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
@@ -36,8 +36,9 @@ public sealed class GodotAdapter : IEngineAdapter
     private static readonly string[] TextExt = { ".tx", ".tscn", ".tres", ".csv", ".json", ".txt" };
 
     /// <summary>找 pck：根目录的 *.pck，或者主 exe 里内嵌的。</summary>
-    public static (GodotPck pck, string source)? FindPack(GameEntry game)
+    public static (GodotPck pck, string source)? FindPack(GameEntry game, out string? error)
     {
+        error = null;
         var candidates = new List<string>();
         try { candidates.AddRange(Directory.EnumerateFiles(game.RootDir, "*.pck", SearchOption.TopDirectoryOnly)); }
         catch { }
@@ -63,7 +64,12 @@ public sealed class GodotAdapter : IEngineAdapter
         foreach (var path in candidates)
         {
             try { return (GodotPck.Read(path), path); }
-            catch { }
+            catch (Exception ex)
+            {
+                // 记住第一个"有意义"的原因（比如文件表加密），别只吞掉
+                if (string.IsNullOrWhiteSpace(error) || error!.Contains("没找到", StringComparison.Ordinal))
+                    error = $"{Path.GetFileName(path)}：{ex.Message}";
+            }
         }
         return null;
     }
@@ -96,11 +102,14 @@ public sealed class GodotAdapter : IEngineAdapter
         IProgress<string>? progress, CancellationToken ct)
     {
         var result = new ExtractionResult();
-        var found = FindPack(game);
+        var found = FindPack(game, out var packError);
         if (found is null)
         {
-            result.Warnings.Add("没找到可读的 .pck。常见原因：① 单 exe 游戏的 pck 嵌在末尾但读不出来 " +
-                                "② **文件表被加密**（作者导出时用了加密密钥，没有密钥谁也读不了）③ 文件损坏。");
+            if (!string.IsNullOrWhiteSpace(packError))
+                result.Warnings.Add("⚠ 找到了 Godot 数据包，但读不了：" + packError);
+            else
+                result.Warnings.Add("没找到可读的 .pck。常见原因：① 单 exe 游戏的 pck 嵌在末尾但读不出来 " +
+                                    "② **文件表被加密**（作者导出时用了加密密钥，没有密钥谁也读不了）③ 文件损坏。");
             result.Summary = "没有可读的 Godot 数据包";
             return result;
         }
@@ -397,7 +406,7 @@ public sealed class GodotAdapter : IEngineAdapter
         IProgress<string>? progress, CancellationToken ct)
     {
         var result = new PatchResult();
-        var found = FindPack(game);
+        var found = FindPack(game, out var packError);
         if (found is null)
         {
             result.Warnings.Add("没找到可读的 .pck，无法写回。");
