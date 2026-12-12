@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using System.Text.RegularExpressions;
 using GTBox.Core.Models;
 using GTBox.Core.Storage;
@@ -82,9 +82,37 @@ public sealed class RenpyAdapter : IEngineAdapter
                 result.Warnings.Add("脚本是 .rpyc（编译产物）：只读提取，译文不会写回。");
         }
 
+        DedupeCompiled(result);
+
         result.Summary = $"扫描 {result.FilesScanned} 个脚本，提取 {result.Segments.Count} 条对白/选项";
         Log.Info(result.Summary);
         return result;
+    }
+
+    /// <summary>
+    /// 合并重复句：Ren'Py 的译文覆盖层是**按字符串**匹配的，同一句只需要一条译文，
+    /// 写一次就覆盖全部出现位置。实测 seeds-of-chaos 重复率 37%（158,273 → 99,699），
+    /// 合并后翻译量直接少三分之一。
+    /// 只对 rpyc| 片段去重：散装 .rpy 是按行定位的，去重会破坏行号映射。
+    /// </summary>
+    private static void DedupeCompiled(ExtractionResult result)
+    {
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        var kept = new List<Segment>(result.Segments.Count);
+        int removed = 0;
+        foreach (var seg in result.Segments)
+        {
+            if (seg.File.StartsWith("rpyc|", StringComparison.OrdinalIgnoreCase))
+            {
+                var key = (seg.Original ?? "").Trim();
+                if (key.Length > 0 && !seen.Add(key)) { removed++; continue; }
+            }
+            kept.Add(seg);
+        }
+        if (removed == 0) return;
+        result.Segments.Clear();
+        result.Segments.AddRange(kept);
+        result.Warnings.Add($"已合并 {removed:N0} 条重复句（Ren'Py 覆盖层按字符串匹配，同一句只翻一次就能覆盖所有出现位置）");
     }
 
     /// <summary>散装 .rpyc（game 目录下）：只读扫描文本段。</summary>

@@ -134,6 +134,11 @@ public static class RpycScanner
         // Ren'Py 语句关键字（image/sound 定义、with/play/stop 之类会以字符串形式出现在 AST 里）
         foreach (var kw in StatementKeywords)
             if (t.StartsWith(kw, StringComparison.Ordinal)) return false;
+        // 条件/表达式（Ren'Py 的 if 条件会以字符串形式存进 AST，如 "avatar.corruption < 31"）
+        if (t.Contains('<') || t.Contains('>') || t.Contains("&&") || t.Contains("||") ||
+            t.Contains("==") || t.Contains("!=") || t.Contains('+') || t.Contains('%')) return false;
+        // 点号连接、且没有空格的标识符（avatar.corruption / store.foo）
+        if (!t.Contains(' ') && t.Contains('.') && t.All(ch => ch < 128)) return false;
         return true;
     }
 

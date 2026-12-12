@@ -34,6 +34,48 @@ public static partial class SelfTest
         PickleStrings.Extract(bad, out var badCompleted);
         Check("rpyc：未知 opcode 时不谎报完成", !badCompleted, "");
 
+        // ── 2.5 过滤规则：代码表达式/语句关键字要剔除，正文保留、重复句合并 ──
+        using (var ms2 = new MemoryStream())
+        {
+            ms2.WriteByte(0x80); ms2.WriteByte(5);
+            ms2.WriteByte(0x95); ms2.Write(new byte[8], 0, 8);
+            ms2.WriteByte(0x28);
+            foreach (var s in new[]
+            {
+                "It was a dark and stormy night.",
+                "avatar.corruption < 31",           // 条件表达式
+                "stop music fadeout 2.0",           // 语句关键字
+                "It was a dark and stormy night.",  // 重复句
+            })
+            {
+                var b = System.Text.Encoding.UTF8.GetBytes(s);
+                ms2.WriteByte(0x8c); ms2.WriteByte((byte)b.Length); ms2.Write(b, 0, b.Length);
+            }
+            ms2.WriteByte(0x74); ms2.WriteByte(0x2e);
+
+            // 包成 RPC2 容器：magic + 槽位表 + zlib(槽1)
+            var body = ms2.ToArray();
+            using var slot = new MemoryStream();
+            using (var z = new System.IO.Compression.ZLibStream(slot, System.IO.Compression.CompressionLevel.Optimal, true))
+                z.Write(body, 0, body.Length);
+            var zbytes = slot.ToArray();
+            using var file = new MemoryStream();
+            var magic = System.Text.Encoding.ASCII.GetBytes("RENPY RPC2");
+            file.Write(magic, 0, magic.Length);
+            var head = new byte[12];
+            BitConverter.GetBytes(1u).CopyTo(head, 0);
+            BitConverter.GetBytes((uint)(10 + 12)).CopyTo(head, 4);
+            BitConverter.GetBytes((uint)zbytes.Length).CopyTo(head, 8);
+            file.Write(head, 0, head.Length);
+            file.Write(zbytes, 0, zbytes.Length);
+            var rpycBytes = file.ToArray();
+
+            var texts = RpycScanner.Scan(rpycBytes);
+            Check("rpyc：过滤掉条件表达式与语句关键字、保留正文",
+                texts.Count == 1 && texts[0] == "It was a dark and stormy night.",
+                string.Join(" | ", texts));
+        }
+
         // ── 3. 实样诊断（本机有真实 Ren'Py 游戏时才跑）──
         // 注意：对白通常不在 script.rpyc（那个文件多半只是 image/label 定义），
         // seeds-of-chaos 的对白主要在 gallery_replays.rpyc。
