@@ -90,6 +90,7 @@ def probe(path: str) -> dict:
         "signature": sig,
         "version": None,
         "entries": None,
+        "index_header": None,
     }
 
     # 尾部 32 字节里的明文版本表（u32 magic + 16B 版本 + u32 条目数 + u64 偏移）
@@ -103,6 +104,22 @@ def probe(path: str) -> dict:
         head = data.rfind(b"KeyFile ver", 0, 64)
         if head >= 0:
             result["version"] = "KeyFile ver1.0（密钥文件）"
+
+    # 索引区头部是**明文**：16 字节 "HashVer1.x" + u32 256 + u32 条目数 + u32 条目数*2 + u32 剩余长度
+    start = result["index_start"]
+    if 0 <= start and start + 0x20 <= n:
+        hdr = data[start:start + 0x20]
+        tag = hdr[:16].rstrip(b"\0").decode("latin1", "replace")
+        if tag.lower().startswith("hashver"):
+            table_size, count, doubled, rest = struct.unpack_from("<4I", hdr, 0x10)
+            result["index_header"] = {
+                "tag": tag,
+                "table_size": table_size,
+                "entries": count,
+                "doubled": doubled,
+                "rest": rest,
+                "consistent": (doubled == count * 2) and (rest == index_len - 0x20),
+            }
     return result
 
 
@@ -125,6 +142,13 @@ def main(argv):
             print(f"  索引        : 长度 {r['index_len']:,}，起点 {r['index_start']:,}")
             state = "✓ 正确" if r["signature_ok"] else "✗ 不符"
             print(f"  签名        : {state}  {r['signature'][:32]!r}")
+            ih = r["index_header"]
+            if ih:
+                mark = "✓ 自洽" if ih["consistent"] else "✗ 不自洽"
+                same = ih["entries"] == r["entries"]
+                print(f"  索引头      : 明文 {ih['tag']!r}  表大小 {ih['table_size']}  "
+                      f"条目 {ih['entries']:,}{'' if same else '（与尾部不符）'}  "
+                      f"剩余 {ih['rest']:,}  {mark}")
         else:
             print("  索引/签名   : （非 v3 格式，尾部布局不同，不做该校验）")
     return 0
