@@ -96,6 +96,22 @@ public static class GodotOverlay
         if (found is null) return (false, "没找到可读的 pck：" + (packError ?? "未知原因"));
         var (pck, source) = found.Value;
 
+        // 空间预检：覆盖包是整份数据副本，先估算再决定要不要动手（避免写到一半把盘写满）
+        var estimate = EstimateSize(game) ?? 0;
+        if (estimate > 0)
+        {
+            try
+            {
+                var targetDir = Path.GetDirectoryName(overlay)!;
+                var drive = new DriveInfo(Path.GetPathRoot(targetDir) ?? targetDir);
+                var need = (long)(estimate * 1.15);          // 15% 余量
+                if (drive.AvailableFreeSpace < need)
+                    return (false, $"磁盘空间不够：覆盖包约需 {need / 1048576.0:0} MB（原数据 {estimate / 1048576.0:0} MB + 15% 余量），" +
+                                   $"目标盘只剩 {drive.AvailableFreeSpace / 1048576.0:0} MB。请清理空间或换到更大的盘。");
+            }
+            catch { /* 拿不到磁盘信息就不拦，继续 */ }
+        }
+
         var tmp = Path.Combine(Path.GetTempPath(), "gtbox-godot-overlay-" + Guid.NewGuid().ToString("N")[..8]);
         try
         {
@@ -131,6 +147,37 @@ public static class GodotOverlay
         {
             try { Directory.Delete(tmp, true); } catch { }
         }
+    }
+
+    /// <summary>
+    /// 预估覆盖包体积：覆盖包 = 原 pck 全量副本（文本条目被替换，体积基本不变）。
+    /// 找不到 pck 时返回 null。
+    /// </summary>
+    public static long? EstimateSize(GameEntry game)
+    {
+        var found = GodotAdapter.FindPack(game, out _);
+        if (found is null) return null;
+        var (pck, source) = found.Value;
+        try
+        {
+            // 内嵌 pck 的体积 = exe 末尾记录的大小；外部 pck 就是文件大小
+            if (pck.IsEmbedded)
+            {
+                // 内嵌 pck：文件末尾 12 字节 = [u64 pck大小][u32 "GDPC"]
+                using var fs = new FileStream(source, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+                var total = fs.Length;
+                if (total > 16)
+                {
+                    fs.Seek(-12, SeekOrigin.End);
+                    var buf = new byte[8];
+                    fs.ReadExactly(buf, 0, 8);
+                    var pckSize = BitConverter.ToUInt64(buf, 0);
+                    if (pckSize > 0 && (long)pckSize < total) return (long)pckSize;
+                }
+            }
+            return new FileInfo(source).Length;
+        }
+        catch { return null; }
     }
 
     /// <summary>用覆盖包启动游戏（不改原 pck/exe）。</summary>

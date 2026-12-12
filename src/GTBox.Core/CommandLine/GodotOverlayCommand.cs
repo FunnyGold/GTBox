@@ -64,6 +64,19 @@ public static class GodotOverlayCommand
         if (o.ContainsKey("check"))
         {
             Console.WriteLine("这个构建支持 --main-pack 覆盖：" + (GodotOverlay.SupportsPathOverrides(game) ? "是" : "否（导出时禁用了路径覆盖）"));
+            var est = GodotOverlay.EstimateSize(game);
+            if (est is > 0)
+            {
+                long free = 0;
+                try
+                {
+                    var d = new DriveInfo(Path.GetPathRoot(game.RootDir) ?? game.RootDir);
+                    free = d.AvailableFreeSpace;
+                }
+                catch { }
+                Console.WriteLine($"覆盖包体积：约 {est / 1048576.0:0} MB（原数据副本）" +
+                                  (free > 0 ? $"，游戏所在盘剩余 {free / 1048576.0:0} MB" : ""));
+            }
             Console.WriteLine(GodotOverlay.IsInstalled(game)
                 ? "覆盖包状态：已生成 → " + overlay
                 : "覆盖包状态：未生成");
