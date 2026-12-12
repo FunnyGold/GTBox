@@ -33,6 +33,13 @@ public static partial class SelfTest
             text.Contains("K_F8") && text.Contains("screen gtbox_cheats"), $"{text.Length} 字符");
         Check("Ren'Py 作弊：脚本没被 C# 三引号截断", !text.Contains("\"\"\""), "");
         Check("Ren'Py 作弊：脚本开了控制台", text.Contains("config.console = True"), "");
+        Check("Ren'Py 作弊：面板能改写数值（变量名 + 值 + 写入）",
+            text.Contains("VariableInputValue(") && text.Contains("_gtbox_apply_var"), "");
+        Check("Ren'Py 作弊：改写按原类型转换、名字不存在就不动",
+            text.Contains("isinstance(cur, bool)") && text.Contains("isinstance(cur, int)")
+            && text.Contains("isinstance(cur, float)") && text.Contains("no-such-var"), "");
+        Check("Ren'Py 作弊：带环境变量触发的自检钩子",
+            text.Contains("GTBOX_CHEAT_SELFTEST") && text.Contains("gtbox_cheat_selftest.json"), "");
 
         var before = File.ReadAllText(Path.Combine(dir, "game", "script.rpyc"));
         // Ren'Py 会把 .rpy 编译成 .rpyc：卸载必须两个都删，否则作弊等于没卸掉

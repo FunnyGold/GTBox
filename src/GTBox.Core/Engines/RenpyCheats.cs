@@ -84,17 +84,20 @@ public static class RenpyCheats
 init -1000 python:
     config.console = True
 
+default gtbox_var_name = ""
+default gtbox_var_value = ""
+
 init python:
     config.keymap['toggle_gtbox_cheats'] = ['K_F8']
     config.underlay.append(renpy.Keymap(toggle_gtbox_cheats=ToggleScreen("gtbox_cheats")))
 
 init python:
     def _gtbox_simple_vars(limit=400):
-        # 列出 store 里的基础类型变量，只读，用来找要改哪个变量名
+        # 列出 store 里的基础类型变量，用来找要改哪个变量名
         out = []
         try:
             for k, v in vars(store).items():
-                if k.startswith('_'):
+                if k.startswith('_') or k.startswith('gtbox_'):
                     continue
                 if isinstance(v, bool) or isinstance(v, str):
                     out.append((k, repr(v)[:40]))
@@ -106,6 +109,50 @@ init python:
             pass
         out.sort()
         return out
+
+    def _gtbox_apply_var():
+        # 把 store 里**已有**的变量按原类型改写；名字不存在就不动，避免手滑新建变量
+        name = (getattr(store, 'gtbox_var_name', '') or '').strip()
+        raw = (getattr(store, 'gtbox_var_value', '') or '').strip()
+        if not name:
+            return 'empty'
+        if not hasattr(store, name):
+            return 'no-such-var'
+        cur = getattr(store, name)
+        try:
+            if isinstance(cur, bool):
+                v = raw.lower() in ('1', 'true', 'yes', 'on')
+            elif isinstance(cur, int):
+                v = int(float(raw))
+            elif isinstance(cur, float):
+                v = float(raw)
+            else:
+                v = raw
+            setattr(store, name, v)
+            return 'ok'
+        except Exception:
+            return 'convert-failed'
+
+    def _gtbox_selftest():
+        # 环境变量 GTBOX_CHEAT_SELFTEST 触发：验证"改写真的生效"，结果写进存档目录 json
+        try:
+            import os, json
+            if not os.environ.get('GTBOX_CHEAT_SELFTEST'):
+                return
+            store.gtbox_selftest_var = 7
+            store.gtbox_var_name = 'gtbox_selftest_var'
+            store.gtbox_var_value = '42'
+            r = _gtbox_apply_var()
+            ok = (getattr(store, 'gtbox_selftest_var', None) == 42)
+            out = os.path.join(config.savedir, 'gtbox_cheat_selftest.json')
+            with open(out, 'w', encoding='utf-8') as f:
+                json.dump({'ok': ok, 'result': r,
+                           'value': getattr(store, 'gtbox_selftest_var', None)}, f)
+        except Exception:
+            pass
+
+init 999 python:
+    _gtbox_selftest()
 
 screen gtbox_cheats():
     zorder 200
@@ -120,13 +167,21 @@ screen gtbox_cheats():
                 textbutton "快进 ON" action SetField(config, "skipping", "fast")
                 textbutton "快进 OFF" action SetField(config, "skipping", None)
                 textbutton "关闭 (F8)" action Hide("gtbox_cheats")
-            text "控制台：Shift + O 打开，在里面写 store.变量名 = 值 即可修改" size 16
+            hbox:
+                spacing 6
+                text "变量" size 16
+                input value VariableInputValue("gtbox_var_name") length 40
+                text "值" size 16
+                input value VariableInputValue("gtbox_var_value") length 24
+                textbutton "写入" action Function(_gtbox_apply_var)
+            text "只能改 store 里已存在的变量（按原类型转换）；名字写错不会新建" size 16
+            text "控制台：Shift + O 打开，也可在里面写 store.变量名 = 值" size 16
             text "下面是 store 变量（只读，用来查名字）" size 16
             viewport:
                 scrollbars "vertical"
                 mousewheel True
                 xsize 620
-                ysize 320
+                ysize 300
                 vbox:
                     spacing 2
                     for _gtbox_k, _gtbox_v in _gtbox_simple_vars():
