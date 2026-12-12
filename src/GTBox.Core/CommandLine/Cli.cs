@@ -296,7 +296,7 @@ public static class Cli
         if (!adapter.CanExtract) { Console.WriteLine("该引擎不支持提取。"); return 1; }
 
         Console.WriteLine($"正在提取：{game.Title}（{game.EngineName}）");
-        var extractOptions = new ExtractionOptions { IncludeUnityLiterals = o.ContainsKey("literals") };
+        var extractOptions = new ExtractionOptions { IncludeUnityLiterals = o.ContainsKey("literals"), SourceLang = o.TryGetValue("from", out var fromLang) ? fromLang : "en" };
         var result = adapter.Extract(game, extractOptions, new Progress<string>(m => Console.WriteLine("  " + m)), CancellationToken.None);
         var project = ProjectStore.Load(game.Id) ?? new TranslationProject
         {

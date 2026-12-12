@@ -140,6 +140,8 @@ public sealed class ExtractionOptions
     /// MonoBehaviour 字段里，字面量只能捞到一部分 UI 文案，开之前请知情。
     /// </summary>
     public bool IncludeUnityLiterals { get; set; }
+    /// <summary>源语言（默认 en）。Electron 用它判断 game/i18n/&lt;语言&gt;/ 是原文还是译文表。</summary>
+    public string SourceLang { get; set; } = "en";
 }
 
 public sealed class ExtractionResult
