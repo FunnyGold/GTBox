@@ -292,3 +292,61 @@ Hadal 影视模式 40 帧，OCR 读不到任何文字（首屏可能是加载动
 | 卸载 | 只删 `gtbox_overlay.pck`，原 pck 保留 |
 
 自测总数 707 → **712**。
+---
+
+## 10. 第三次尝试像素证据：**证明覆盖包确实被采用**，但改 en.json 不影响画面（v1.84.11 轮次）
+
+这一轮换了完全不同的路子，并且拿到了一个**真正有价值的结论**。
+
+### 10.1 先证明"覆盖包到底有没有被游戏采用"
+
+把 pck 全量解包（`--cli pck --file <exe> --unpack dir`，25 秒、11,663 个文件 / 558 MB），
+再用 `--cli pck --pack dir --godot-format 2 --godot 4.4.1 --out x.pck` 重打包
+（584,767,600 字节，与原内嵌 pck 只差 4 字节 —— 说明重打包逻辑与官方一致）。
+
+然后做**迷你包对照实验**：只把 `project.binary` 打进一个 1,488 字节的 pck，
+用 `--main-pack` 启动：
+
+```
+ERROR: Could not load global script cache.
+ERROR: Attempt to open script 'res://core/loc.gd' resulted in error 'File not found'.
+ERROR: Failed to instantiate an autoload, can't load from path: res://core/loc.gd.
+```
+
+→ **游戏真的在用我们的包**（否则它会从内嵌 pck 找到 core/loc.gd）。
+顺带也用非法 pck 验证过：`ERROR: Cannot open resource pack ...`。
+**至此 `--main-pack` 机制在这个游戏上确认可用，不再有疑问。**
+
+### 10.2 但改 `i18n/en.json` 依然不影响画面
+
+- 定位到文案的唯一出处：`i18n/en.json` 里 **键是哈希、值是英文**：
+  `"ef067d2bdf75": "Are you 18 or older?"`
+- 把这几条的**值**改成中文（`"ef067d2bdf75": "你年满18岁了吗？【GTBox】"` 等 4 条）→ 重打包 → 影视模式录 20 帧 → OCR：
+  **画面仍是英文**（"Are you 18 or older?" / "Yes, I'm 18 or older" / "NO"）。
+
+### 10.3 为什么？——游戏有自己的本地化层，且自带中文
+
+解包里发现：
+
+| 证据 | 含义 |
+|---|---|
+| `i18n/` 下有 `en/zh_CN/ja/ru/de/fr/es/ar/tr/pt_BR.json` | 游戏**官方多语言**，`zh_CN.json` 里就是 `"ef067d2bdf75": "你年满18岁了吗？"` |
+| `core/loc.gdc`（4,989 字节，字节码，字符串混淆/压缩） | 游戏有**自己的本地化加载器**，不是直接用 Godot 的 TranslationServer |
+| 同目录还有 `loc.gd.remap`、`browser_packs.gdc`、`patch_packs.gdc` | 它甚至支持**语言包/补丁包**机制 |
+| 首屏显示英文 | 说明它当前的 locale 是 en（不是系统中文），或者 loc.gd 走的是自己的表 |
+
+所以：改 `en.json` 的值不生效，是因为 **loc.gd 读取/使用翻译的方式与"直接查表"不同**
+（可能按哈希查自己构建的字典、或读的是别的 `*_packs` 资源）。要真正命中，需要读懂 `loc.gdc` 的字节码
+（字符串被压缩/混淆，不是明文）。
+
+### 10.4 结论（本目标的 ② 项仍未达成）
+
+| 项 | 状态 |
+|---|---|
+| `--main-pack` 覆盖包被游戏采用 | ✅ **已证实**（迷你包缺文件报错） |
+| 重打包结果与原 pck 等价 | ✅ 体积只差 4 字节 |
+| 改 i18n 表能改变画面 | ❌ 该游戏的本地化层不走直查表 |
+| 画面出现中文 | ❌ 仍未拿到（需要读 `loc.gdc`，或换一个"直查表"的游戏） |
+
+**下一步要拿到像素证据**，正路是：找一个**直接用 Godot 原生 TranslationServer**（`tr()` + `i18n/*.json` 直查）的游戏；
+或者啃 `loc.gdc` 的字节码格式。两条都不便宜，先记在这。
