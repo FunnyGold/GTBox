@@ -199,6 +199,7 @@ public static partial class SelfTest
             TestPackedDataWarning(root);
             TestFilePackProbe(root);
             TestGodotEncryptedPack(root);
+            TestGodotOverlay(root);
             TestRpycPickle(root);
             TestRenpyOverlay(root);
             TestMvMzDedupe(root);
