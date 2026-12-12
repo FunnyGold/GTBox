@@ -1,4 +1,4 @@
-using System.IO.Compression;
+﻿using System.IO.Compression;
 using System.Text;
 
 namespace GTBox.Core.Engines;
@@ -92,8 +92,7 @@ public static class RpycScanner
             {
                 foreach (var raw in viaPickle)
                 {
-                    var t = raw.Trim();
-                    if (!IsDialogueLike(t)) continue;
+                    if (!TryClean(raw, out var t)) continue;
                     if (seen.Add(t)) found.Add(t);
                 }
                 if (completed) continue;      // 整个 pickle 走完了，不需要回退
@@ -111,11 +110,13 @@ public static class RpycScanner
     /// 这里只做"明显不是人话"的剔除，真正的取舍交给 TextFilter（它才是项目的过滤器）。
     /// 注意：**不能把"含引号"当代码**——Ren'Py 里很多字面量本身就是带引号存的（如 "images/CG/x.png"）。
     /// </summary>
-    private static bool IsDialogueLike(string s)
+    private static bool TryClean(string s, out string cleaned)
     {
         var t = s.Trim();
-        // 去掉源码里自带的外层引号
+        // 去掉源码里自带的外层引号：Ren'Py 的字面量常把引号一起存进来，
+        // 保留会让译文覆盖层的 old "..." 对不上原句
         if (t.Length >= 2 && (t[0] == '"' || t[0] == '\'') && t[^1] == t[0]) t = t[1..^1].Trim();
+        cleaned = t;
         if (t.Length < 8 || t.Length > 2000) return false;
         if (t.Contains('/') || t.Contains('\\')) return false;                 // 资源路径
         var lower = t.ToLowerInvariant();
@@ -130,8 +131,18 @@ public static class RpycScanner
         if (t.Count(char.IsLetter) < t.Length / 2) return false;
         // 纯标识符：全 ASCII 且带下划线
         if (t.All(c => c < 128) && t.Contains('_')) return false;
+        // Ren'Py 语句关键字（image/sound 定义、with/play/stop 之类会以字符串形式出现在 AST 里）
+        foreach (var kw in StatementKeywords)
+            if (t.StartsWith(kw, StringComparison.Ordinal)) return false;
         return true;
     }
+
+    private static readonly string[] StatementKeywords =
+    {
+        "stop ", "play ", "queue ", "show ", "scene ", "hide ", "with ", "jump ", "call ",
+        "label ", "image ", "define ", "default ", "transform ", "style ", "screen ",
+        "music ", "sound ", "voice ", "window ", "pause ", "return"
+    };
 
     private static readonly string[] AssetExtensions =
     {

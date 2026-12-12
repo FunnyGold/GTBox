@@ -274,10 +274,55 @@ public sealed class RenpyAdapter : IEngineAdapter
     public PatchResult Apply(GameEntry game, TranslationProject project, PatchOptions options, IProgress<string>? progress, CancellationToken ct)
     {
         var result = new PatchResult();
+        // 只有"真正的散装 .rpy"才走按行替换；rpyc|（编译脚本）与 归档|（rpa 内）走覆盖层或跳过
         var groups = project.Segments
-            .Where(s => !s.Excluded && s.HasTranslation && s.Original != s.Translated)
+            .Where(s => !s.Excluded && s.HasTranslation && s.Original != s.Translated &&
+                        !s.File.StartsWith("rpyc|", StringComparison.OrdinalIgnoreCase) &&
+                        !s.File.Contains('|'))
             .GroupBy(s => s.File, StringComparer.OrdinalIgnoreCase).ToList();
-        if (groups.Count == 0) { result.Warnings.Add("没有需要回写的译文"); return result; }
+
+        // 来自 .rpyc（编译产物）的译文：不改编译产物，按官方机制生成 translate strings 覆盖层
+        var compiledPairs = project.Segments
+            .Where(s => !s.Excluded && s.HasTranslation && s.Original != s.Translated &&
+                        s.File.StartsWith("rpyc|", StringComparison.OrdinalIgnoreCase))
+            .Select(s => (Original: s.Original, Translated: s.Translated))
+            .ToList();
+        if (compiledPairs.Count > 0)
+        {
+            var preview = RenpyTranslationOverlay.Build(compiledPairs);
+            var entries = preview.Split('\n').Count(l => l.TrimStart().StartsWith("old \"", StringComparison.Ordinal));
+            if (options.PreviewOnly)
+            {
+                if (entries > 0)
+                {
+                    result.Warnings.Add($"预览：将生成 game\\{RenpyTranslationOverlay.FileName}（{entries} 条译文，重启游戏生效；删掉该文件即可卸载）");
+                    result.ValuesChanged += entries;
+                }
+            }
+            else if (entries > 0 && options.Allows("game/" + RenpyTranslationOverlay.FileName))
+            {
+                var (ok, msg, written) = RenpyTranslationOverlay.Write(game, compiledPairs);
+                if (ok)
+                {
+                    result.ChangedPaths.Add("game/" + RenpyTranslationOverlay.FileName);
+                    result.FilesChanged++;
+                    result.ValuesChanged += written;
+                    progress?.Report(msg);
+                }
+                else result.Warnings.Add(msg);
+            }
+        }
+
+        if (groups.Count == 0 && compiledPairs.Count == 0)
+        {
+            result.Warnings.Add("没有需要回写的译文");
+            return result;
+        }
+        if (groups.Count == 0)
+        {
+            Log.Info(result.Summary);
+            return result;      // 纯 .rpyc 项目：覆盖层已处理完
+        }
 
         if (!options.PreviewOnly && options.CreateBackup)
             result.BackupId = new BackupService().Create(game, groups.Select(g => g.Key), "patch", "Ren'Py 回写前备份").Id;
