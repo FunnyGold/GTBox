@@ -11,13 +11,16 @@ public static partial class SelfTest
     /// <summary>P0 数据安全修复的回归：blob 校验、清单损坏保护、还原成功判定。</summary>
     private static void TestBackupSafety()
     {
-        var root = Path.Combine(AppPaths.DataDir, "selftest-backup-safety");
+        // 同 BackupDedupe：唯一 id + 开局清两处目录，避免被中断的上次自测留下残留影响计数
+        var runId = "selftest-backup-safety-" + Environment.ProcessId + "-" + DateTime.UtcNow.Ticks;
+        var root = Path.Combine(AppPaths.DataDir, runId);
         try { Directory.Delete(root, true); } catch { }
+        try { Directory.Delete(Path.Combine(AppPaths.BackupsDir, runId), true); } catch { }
         var gameDir = Path.Combine(root, "game");
         Directory.CreateDirectory(gameDir);
         var game = new GameEntry
         {
-            Id = "selftest-backup-safety", Title = "BS", EngineId = "generic",
+            Id = runId, Title = "BS", EngineId = "generic",
             RootDir = gameDir, ExePath = Path.Combine(gameDir, "a.txt")
         };
         var file = Path.Combine(gameDir, "a.txt");
