@@ -477,7 +477,15 @@ public static class Cli
 
         var n = PortableText.Export(project, outPath, opt, segments);
         Console.WriteLine($"已导出 {n} 条到 {outPath}" + (filters.Count > 0 ? "（" + string.Join("，", filters) + "）" : ""));
-        if (opt.ProtectControlCodes) Console.WriteLine("控制码已换成 ⟦G1⟧ 占位符，导入时自动还原。");
+        if (opt.ProtectControlCodes)
+        {
+            var ext = Path.GetExtension(outPath).ToLowerInvariant();
+            if (ext is ".json")
+                Console.WriteLine("提示：.json 是「原文 → 译文」对照表、不带 id，所以**不做控制码保护**" +
+                                  "（回填按原文匹配）。要保护控制码请用 .csv 或 .jsonl。");
+            else
+                Console.WriteLine("控制码已换成 ⟦G1⟧ 占位符，导入时自动还原。");
+        }
         if (opt.WithGlossary) Console.WriteLine("术语表已随包导出：同名 .glossary.tsv（若术语表为空则不生成）");
         return 0;
     }
