@@ -114,4 +114,37 @@ public static partial class SelfTest
         var afterPrefix = File.ReadAllBytes(exePath)[..512];
         Check("Godot 内嵌 exe 的前缀字节未被改动", afterPrefix.AsSpan().SequenceEqual(beforePrefix), "");
     }
+
+    /// <summary>
+    /// Godot 的 i18n 源语言选择：优先 --from（SourceLang），再按 en/ja/jp/ru/ko 兜底。
+    /// 原来写死 en→ja→jp→ru→ko，导致 zh/es/fr/de 做原文的游戏整表跳过。
+    /// 方法在 Core 里是 internal，这里用反射测。
+    /// </summary>
+    private static void TestGodotI18nSource()
+    {
+        var method = typeof(GTBox.Core.Engines.GodotAdapter).GetMethod("PickI18nSource",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+        if (method is null)
+        {
+            Check("Godot i18n：找到源语言选择方法", false, "找不到 PickI18nSource");
+            return;
+        }
+        string? Pick(string[] keys, string? src)
+            => (string?)method.Invoke(null, new object?[] { keys, src });
+
+        Check("Godot i18n：显式 --from ja 时选 ja 表",
+            Pick(new[] { "en", "ja", "zh_CN" }, "ja") == "ja", "");
+        Check("Godot i18n：--from es 这类非默认语言也能选（以前直接整表跳过）",
+            Pick(new[] { "es", "fr", "de" }, "es") == "es", "");
+        Check("Godot i18n：--from 支持带地区（pt-BR → pt_BR 表）",
+            Pick(new[] { "pt_BR", "en" }, "pt-BR") == "pt_BR", "");
+        Check("Godot i18n：没给 --from 时按 en 兜底",
+            Pick(new[] { "ja", "en" }, null) == "en", "");
+        Check("Godot i18n：en 缺失时按 ja/jp/ru/ko 兜底",
+            Pick(new[] { "fr", "ja" }, null) == "ja", "");
+        Check("Godot i18n：只有 zh 表时宁可不提（不把译文当原文）",
+            Pick(new[] { "zh_CN" }, "en") is null, "");
+        Check("Godot i18n：全是未知语言时也不瞎猜",
+            Pick(new[] { "xx", "yy" }, null) is null, "");
+    }
 }

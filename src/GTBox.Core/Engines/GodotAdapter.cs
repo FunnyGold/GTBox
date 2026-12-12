@@ -176,6 +176,35 @@ public sealed class GodotAdapter : IEngineAdapter
     /// 所以挑一个源语言表（优先 en / ja），把它的 value 当原文收进来。
     /// 回写时按同样的键生成目标语言的表即可（见 Apply）。
     /// </summary>
+    /// <summary>
+    /// 从一堆语言表里挑"原文那张"：优先 sourceLang（来自 --from），再按常见原文语言兜底。
+    /// 都不匹配就返回 null（宁可不提，也不把译文当原文翻二次）。
+    /// </summary>
+    internal static string? PickI18nSource(IEnumerable<string> keys, string? sourceLang)
+    {
+        var list = keys.ToList();
+        static string Primary(string s)
+        {
+            var norm = s.Replace('-', '_');
+            var cut = norm.IndexOf('_');
+            return (cut < 0 ? norm : norm[..cut]).ToLowerInvariant();
+        }
+        if (!string.IsNullOrWhiteSpace(sourceLang))
+        {
+            var want = Primary(sourceLang!);
+            var exact = list.FirstOrDefault(k => string.Equals(k, sourceLang, StringComparison.OrdinalIgnoreCase))
+                        ?? list.FirstOrDefault(k => string.Equals(Primary(k), want, StringComparison.Ordinal));
+            if (exact is not null) return exact;
+        }
+        foreach (var lang in new[] { "en", "ja", "jp", "ru", "ko" })
+        {
+            var hit = list.FirstOrDefault(k => Primary(k) == lang);
+            if (hit is not null) return hit;
+        }
+        return null;
+    }
+
+
     private static int ExtractI18nTables(GodotPck pck, ExtractionOptions options,
         ExtractionResult result, IProgress<string>? progress, CancellationToken ct)
     {
@@ -206,16 +235,13 @@ public sealed class GodotAdapter : IEngineAdapter
         }
         if (dicts.Count == 0) return 0;
 
-        // 源语言只认"像原文语言"的那几个：en / ja / jp / ru / ko…
+        // 源语言：先认 --from（options.SourceLang），再退回"像原文语言"的常见顺序。
         // 绝不退化成"键最多的那个"——只有 zh 表时那是译文，当原文提会翻出二次翻译。
-        var src = dicts.Keys.FirstOrDefault(k => k.Equals("en", StringComparison.OrdinalIgnoreCase))
-                  ?? dicts.Keys.FirstOrDefault(k => k.StartsWith("ja", StringComparison.OrdinalIgnoreCase))
-                  ?? dicts.Keys.FirstOrDefault(k => k.StartsWith("jp", StringComparison.OrdinalIgnoreCase))
-                  ?? dicts.Keys.FirstOrDefault(k => k.StartsWith("ru", StringComparison.OrdinalIgnoreCase))
-                  ?? dicts.Keys.FirstOrDefault(k => k.StartsWith("ko", StringComparison.OrdinalIgnoreCase));
+        var src = PickI18nSource(dicts.Keys, options.SourceLang);
         if (src is null)
         {
-            progress?.Report($"i18n 里没有可当原文的语言表（只有 {string.Join(", ", dicts.Keys)}），已跳过");
+            progress?.Report($"i18n 里没有可当原文的语言表（只有 {string.Join(", ", dicts.Keys)}）；" +
+                             $"可用 --from <语言> 指定，例如 --from {string.Join(" / ", dicts.Keys.Take(3))}");
             return 0;
         }
 
