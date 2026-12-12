@@ -28,19 +28,57 @@ public static partial class SelfTest
         return Path.Combine(AppContext.BaseDirectory, "tests", "fixtures", name);
     }
 
+    /// <summary>
+    /// 清掉上一次自测遗留的目录，避免"被中断过一次 → 之后每次自测都红"。
+    /// 只清 data\ 与 backups\ 下名字以 <c>selftest-</c> / <c>test-</c> 开头的目录。
+    ///
+    /// **无条件清**（不加时间保护）：清扫发生在任何用例跑之前，此刻存在的
+    /// selftest-* / test-* 目录只可能来自上一次自测（或被中断的那次），
+    /// 所以清掉是安全的 —— 这样每次运行都从干净状态开始，计数类断言不会再被残留干扰。
+    /// </summary>
+    private static void SweepStaleTestDirs(bool quiet = false)
+    {
+        int removed = 0;
+        var names = new List<string>();
+        foreach (var dir in new[] { AppPaths.DataDir, AppPaths.BackupsDir })
+        {
+            if (!Directory.Exists(dir)) continue;
+            try
+            {
+                foreach (var sub in Directory.EnumerateDirectories(dir))
+                {
+                    var name = Path.GetFileName(sub);
+                    if (!name.StartsWith("selftest-", StringComparison.OrdinalIgnoreCase) &&
+                        !name.StartsWith("test-", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (name.Equals("selftest-work", StringComparison.OrdinalIgnoreCase)) continue;
+                    try
+                    {
+                        Directory.Delete(sub, true);
+                        removed++;
+                        names.Add(name);
+                    }
+                    catch { }
+                }
+            }
+            catch { }
+        }
+        if (removed > 0)
+            Report.AppendLine($"· 已清理 {removed} 个上次自测遗留的目录：" +
+                              string.Join("、", names.Take(8)) + (names.Count > 8 ? " …" : ""));
+    }
+
     public static int Run(string[] args)
     {
         var root = Path.Combine(AppContext.BaseDirectory, "selftest-work");
         if (Directory.Exists(root)) Directory.Delete(root, true);
-        foreach (var id in new[] { "test-mv", "test-mz", "test-renpy", "test-tyrano" })
-        {
-            var bdir = Path.Combine(AppPaths.BackupsDir, id);
-            if (Directory.Exists(bdir)) Directory.Delete(bdir, true);
-        }
         Directory.CreateDirectory(root);
 
         Report.AppendLine("GTBox 自测  " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
         Report.AppendLine("工作目录：" + root);
+        // 一次性卫生：清掉上次自测遗留的 selftest-* / test-* 目录（data 与 backups 两处）。
+        // 以前这里写死只清 test-mv/mz/renpy/tyrano，别的用例（twine/wholepack/backup-*）留下的
+        // manifest 与 blob 会一直堆着，甚至让"数个数"的用例计数断言出错（v1.84.0 就是这么挂的）。
+        SweepStaleTestDirs();
         Report.AppendLine(new string('=', 72));
 
         try
@@ -141,6 +179,8 @@ public static partial class SelfTest
 
         var text = Report.ToString();
         Console.WriteLine(text);
+        // 跑完也清一遍：让磁盘上不留测试残渣（开头那遍保证"从干净状态开始"，这遍保证"不留垃圾"）
+        SweepStaleTestDirs(quiet: true);
         try
         {
             Directory.CreateDirectory(AppPaths.LogsDir);
