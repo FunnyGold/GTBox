@@ -46,6 +46,7 @@ public static class Cli
                 case "archive": return ArchiveCommand.Run(list.Skip(1).ToArray());
                 case "external": return ExternalCommand.Run(list.Skip(1).ToArray());
                 case "pck": return PckCommand.Run(list.Skip(1).ToArray());
+                case "godotoverlay": return GodotOverlayCommand.Run(list.Skip(1).ToArray());
                 case "serve": return ServeCommand.Run(list.Skip(1).ToArray());
                 case "overlay": return OverlayCommand.Run(list.Skip(1).ToArray());
                 case "xunity": return XUnityCommand.Run(list.Skip(1).ToArray());

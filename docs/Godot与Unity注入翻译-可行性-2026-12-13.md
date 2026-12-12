@@ -133,3 +133,66 @@ Unity **不适合**现在做注入。若要推进，性价比排序是：
 & "...\Project Hadal V0.2.5.exe" --main-pack "<任意 pck>" --verbose
 #   → ERROR: Cannot open resource pack '...'  ← 证明参数生效
 ```
+
+---
+
+## 6. 落地实现：`--cli godotoverlay`（v1.84.7）
+
+### 6.1 命令
+
+```powershell
+GTBox.exe --cli godotoverlay --game "<Godot 游戏>" --check     # 这个构建支持覆盖吗 + 覆盖包状态
+GTBox.exe --cli godotoverlay --game "<Godot 游戏>" --build     # 生成 gtbox_overlay.pck（原文件不动）
+GTBox.exe --cli godotoverlay --game "<Godot 游戏>" --launch    # 用 --main-pack 启动
+GTBox.exe --cli godotoverlay --game "<Godot 游戏>" --remove    # 卸载（只删覆盖包）
+```
+
+实现：`Core\Engines\GodotOverlay.cs` + `Core\CommandLine\GodotOverlayCommand.cs`。
+生成方式复用现有回写逻辑（临时目录里对 pck 副本跑 `GodotAdapter.Apply`），
+所以 `.json/.csv/.txt/PO` 与 i18n 表的替换规则只有一份。
+
+### 6.2 关键限制：**取决于游戏导出时的构建选项**
+
+实测两个真实游戏，结果相反：
+
+| 游戏 | Godot 版本 | `--main-pack` | 结果 |
+|---|---|---|---|
+| **Project Hadal V0.2.5** | 4.5.1 | ✅ 接受 | 覆盖包 146.6 MB，**18 秒正常运行、日志 2826 行无错误** |
+| **ponedec-pinkie** | 4.6.0 | ❌ 拒绝 | 运行直接报错并退出 |
+
+pone 的确切错误：
+
+```
+ERROR: `--main-pack` was specified on the command line, but this Godot binary was compiled
+with support for path overrides disabled. Aborting.
+To be able to use it, use the `disable_path_overrides=no` SCons option when compiling Godot.
+```
+
+→ 导出时设置了 `disable_path_overrides=yes` 的游戏，**运行时不允许任何路径覆盖**。
+
+### 6.3 静态探测（不用启动游戏就能判断）
+
+那句错误文本编在 exe 里，所以扫一遍 exe 即可：
+
+- `pone.exe` **含** `without support for path overrides` → 不支持
+- `Project Hadal.exe` **不含** → 支持
+
+已实现为 `GodotOverlay.SupportsPathOverrides()`；`--check` 会直接告诉你结果，
+`--build` 在不支持的构建上**会拒绝并说明原因**（不会白折腾用户）。
+
+### 6.4 已验证 / 未验证
+
+| 项 | 状态 |
+|---|---|
+| 覆盖包结构合法（Godot 能加载） | ✅ Hadal 实测启动成功 |
+| 译文确实写进覆盖包 | ✅ 读回 `json/aj_lines.json` 含 `【译】Aw heck…` |
+| 原文件一个字节不动 | ✅ 原 pck/exe 的大小与时间戳均未变 |
+| 覆盖包卸载即还原 | ✅ 只删 `gtbox_overlay.pck` |
+| **游戏画面里看到中文** | ⚠️ 未做像素级验证（Hadal 的 38 处译文在 `Save Data/*.json`，不在初始画面） |
+| 支持路径覆盖的游戏占比 | ⚠️ 样本只有 4 个（支持 2 / 不支持 2），比例未知 |
+
+### 6.5 结论
+
+Godot 的"注入式翻译"**可以做，但不是所有游戏都能用**：
+命中"允许路径覆盖"的构建时体验最好（不改文件、可一键卸载）；
+不支持的构建只能走常规「提取 → 翻译 → 回写」。

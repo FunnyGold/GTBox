@@ -1,0 +1,172 @@
+using System.Diagnostics;
+using System.IO;
+using System.Text;
+using GTBox.Core.Models;
+using GTBox.Core.Saves;
+
+namespace GTBox.Core.Engines;
+
+/// <summary>
+/// Godot 的"注入式"翻译：**不改游戏文件**，而是生成一份 <c>gtbox_overlay.pck</c>，
+/// 启动时加 <c>--main-pack gtbox_overlay.pck</c> 让 Godot 用我们的包当主数据包。
+///
+/// 依据（2026-12-13 实测）：
+///  - 在内嵌 pck 的 exe 旁放同名 &lt;exe&gt;.pck **不会**被加载（--verbose 日志里没有任何记录）；
+///  - 但 <c>--main-pack</c> **会**被采纳（给非法文件时 Godot 直接报 "Cannot open resource pack"）。
+///
+/// 代价：覆盖包是**完整一份游戏数据**（原 pck 全量复制 + 文本条目替换），
+/// 所以 25 MB 的游戏约 25 MB、650 MB 的游戏约 650 MB；换来的是原文件一个字节都不动。
+/// </summary>
+public static class GodotOverlay
+{
+    public const string FileName = "gtbox_overlay.pck";
+
+    /// <summary>
+    /// 这个 Godot 构建是否允许 <c>--main-pack</c> 覆盖路径。
+    ///
+    /// 实测：导出时可以关掉 `disable_path_overrides`，此时运行会直接报
+    /// "compiled without support for path overrides" 并退出。
+    /// 该字符串就编在 exe 里，所以扫一遍 exe 即可静态判断，**不用启动游戏**。
+    /// （验证：pone.exe 含该串 → 不支持；Project Hadal 不含 → 支持。）
+    /// </summary>
+    public static bool SupportsPathOverrides(GameEntry game)
+    {
+        var exe = game.ExePath;
+        if (string.IsNullOrWhiteSpace(exe) || !File.Exists(exe)) return false;
+        const string needle = "without support for path overrides";
+        var pat = Encoding.ASCII.GetBytes(needle);
+        try
+        {
+            using var fs = new FileStream(exe, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            var buf = new byte[1 << 20];
+            var carry = Array.Empty<byte>();
+            int n;
+            while ((n = fs.Read(buf, 0, buf.Length)) > 0)
+            {
+                var chunk = new byte[carry.Length + n];
+                Buffer.BlockCopy(carry, 0, chunk, 0, carry.Length);
+                Buffer.BlockCopy(buf, 0, chunk, carry.Length, n);
+                if (IndexOf(chunk, pat) >= 0) return false;      // 含该串 → 禁用覆盖
+                var keep = Math.Min(pat.Length + 8, chunk.Length);
+                carry = new byte[keep];
+                Buffer.BlockCopy(chunk, chunk.Length - keep, carry, 0, keep);
+            }
+            return true;
+        }
+        catch { return false; }
+    }
+
+    private static int IndexOf(byte[] hay, byte[] pat)
+    {
+        for (int i = 0; i + pat.Length <= hay.Length; i++)
+        {
+            int k = 0;
+            while (k < pat.Length && hay[i + k] == pat[k]) k++;
+            if (k == pat.Length) return i;
+        }
+        return -1;
+    }
+
+    public static string? OverlayPath(GameEntry game)
+        => string.IsNullOrWhiteSpace(game.RootDir) ? null : Path.Combine(game.RootDir, FileName);
+
+    public static bool IsInstalled(GameEntry game)
+    {
+        var p = OverlayPath(game);
+        return p is not null && File.Exists(p);
+    }
+
+    /// <summary>
+    /// 生成覆盖包：读原 pck（内嵌/外部都行）→ 套用现有译文回写逻辑 → 另存为覆盖包。
+    /// 实现上复用 <see cref="GodotAdapter.Apply"/>：在临时目录里放一份 pck 副本，
+    /// 对"临时游戏"跑回写，再把结果复制成覆盖包 —— 这样文本替换规则只有一份。
+    /// </summary>
+    public static (bool ok, string message) Build(GameEntry game, TranslationProject project,
+        IProgress<string>? progress = null, CancellationToken ct = default)
+    {
+        var overlay = OverlayPath(game);
+        if (overlay is null) return (false, "游戏目录为空");
+
+        if (!SupportsPathOverrides(game))
+            return (false, "这个游戏的导出构建/**禁用了路径覆盖**（disable_path_overrides=yes），" +
+                           "`--main-pack` 会被 Godot 直接拒绝。换用常规「提取 → 翻译 → 回写」；" +
+                           "或者用支持覆盖的构建/自己重打包 exe。");
+
+        var found = GodotAdapter.FindPack(game, out var packError);
+        if (found is null) return (false, "没找到可读的 pck：" + (packError ?? "未知原因"));
+        var (pck, source) = found.Value;
+
+        var tmp = Path.Combine(Path.GetTempPath(), "gtbox-godot-overlay-" + Guid.NewGuid().ToString("N")[..8]);
+        try
+        {
+            Directory.CreateDirectory(tmp);
+            // 1) 把原 pck 落成一份普通 pck 文件（内嵌的也转成独立文件）
+            pck.LoadAllData();
+            var originalPck = pck.Build();
+            var tmpPck = Path.Combine(tmp, "overlay.pck");
+            File.WriteAllBytes(tmpPck, originalPck);
+
+            // 2) 对"临时游戏"跑现有回写：它会把译文写进 tmpPck
+            var tmpGame = new GameEntry
+            {
+                Id = game.Id + "-overlay", RootDir = tmp, ExePath = game.ExePath,
+                EngineId = "godot", EngineName = game.EngineName, Title = game.Title
+            };
+            var patch = new GodotAdapter().Apply(tmpGame, project, new PatchOptions { CreateBackup = false },
+                                                progress, ct);
+            if (patch.ValuesChanged == 0)
+                return (false, "没有可写入的译文（项目里没有已翻译的 Godot 文本）");
+
+            // 3) 复制成覆盖包
+            File.Copy(tmpPck, overlay, overwrite: true);
+            var size = new FileInfo(overlay).Length;
+            return (true, $"已生成 {FileName}（{size / 1048576.0:0.#} MB，改了 {patch.ValuesChanged} 处文本；" +
+                          $"启动时加 --main-pack 使用，删掉该文件即卸载）");
+        }
+        catch (Exception ex)
+        {
+            return (false, "生成覆盖包失败：" + ex.Message);
+        }
+        finally
+        {
+            try { Directory.Delete(tmp, true); } catch { }
+        }
+    }
+
+    /// <summary>用覆盖包启动游戏（不改原 pck/exe）。</summary>
+    public static (bool ok, string message) Launch(GameEntry game)
+    {
+        var overlay = OverlayPath(game);
+        if (overlay is null || !File.Exists(overlay)) return (false, "还没生成覆盖包");
+        var exe = game.ExePath;
+        if (string.IsNullOrWhiteSpace(exe) || !File.Exists(exe)) return (false, "找不到游戏 exe");
+
+        try
+        {
+            var psi = new ProcessStartInfo(exe)
+            {
+                WorkingDirectory = Path.GetDirectoryName(exe)!,
+                UseShellExecute = false
+            };
+            psi.ArgumentList.Add("--main-pack");
+            psi.ArgumentList.Add(overlay);
+            Process.Start(psi);
+            return (true, "已用覆盖包启动：" + Path.GetFileName(overlay));
+        }
+        catch (Exception ex) { return (false, "启动失败：" + ex.Message); }
+    }
+
+    /// <summary>卸载：删掉覆盖包（原文件从未被改过）。</summary>
+    public static (bool ok, string message) Remove(GameEntry game)
+    {
+        var overlay = OverlayPath(game);
+        if (overlay is null) return (false, "游戏目录为空");
+        try
+        {
+            if (!File.Exists(overlay)) return (true, "本来就没生成");
+            File.Delete(overlay);
+            return (true, "已删除 " + FileName);
+        }
+        catch (Exception ex) { return (false, "删除失败：" + ex.Message); }
+    }
+}

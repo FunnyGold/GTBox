@@ -1,0 +1,111 @@
+﻿using System.IO;
+using GTBox.Core.Engines;
+using GTBox.Core.Models;
+using GTBox.Core.Storage;
+
+namespace GTBox.Core.CommandLine;
+
+/// <summary>
+/// Godot 覆盖包（注入式翻译，不改原文件）：生成 / 启动 / 卸载 / 查看。
+///
+/// 原理：把原 pck 全量复制一份，文本条目换成译文，启动时加 <c>--main-pack</c>。
+/// 实测依据见 docs\Godot与Unity注入翻译-可行性-2026-12-13.md。
+/// </summary>
+public static class GodotOverlayCommand
+{
+    public static int Run(string[] args)
+    {
+        var o = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < args.Length; i++)
+        {
+            if (!args[i].StartsWith("--")) continue;
+            var key = args[i].TrimStart('-');
+            o[key] = i + 1 < args.Length && !args[i + 1].StartsWith("--") ? args[++i] : "true";
+        }
+
+        if (!o.TryGetValue("game", out var path) || string.IsNullOrWhiteSpace(path))
+        {
+            Console.WriteLine("用法：godotoverlay --game <游戏目录或exe> [--build] [--launch] [--remove] [--check]");
+            Console.WriteLine("      生成 gtbox_overlay.pck（全量副本，原文件不动），启动时加 --main-pack 生效。");
+            return 1;
+        }
+
+        // 解析游戏（与 Cli.Resolve 一致：目录 → 首选 exe → 探测引擎 → 构造 GameEntry）
+        if (Directory.Exists(path))
+        {
+            var exes = EngineDetector.FindCandidateExes(path);
+            if (exes.Count == 0) { Console.WriteLine("目录里没有找到 exe：" + path); return 1; }
+            path = exes[0];
+        }
+        if (!File.Exists(path)) { Console.WriteLine("找不到文件：" + path); return 1; }
+        var det = EngineDetector.Detect(path);
+        var game = new GameEntry
+        {
+            Id = LibraryStore.ComputeId(path),
+            ExePath = det.ExePath,
+            RootDir = det.RootDir,
+            EngineId = o.TryGetValue("engine", out var eng) ? eng : det.EngineId,
+            EngineName = EngineCatalog.Get(o.TryGetValue("engine", out var eng2) ? eng2 : det.EngineId).Name,
+            Title = det.Title
+        };
+        if (!string.Equals(game.EngineId, "godot", StringComparison.OrdinalIgnoreCase))
+        {
+            Console.WriteLine($"这个游戏是 {game.EngineName}（{game.EngineId}），覆盖包只适用于 Godot。");
+            return 1;
+        }
+        if (string.IsNullOrWhiteSpace(game.ExePath) || !File.Exists(game.ExePath))
+        {
+            Console.WriteLine("找不到 Godot 主程序 exe：" + game.ExePath);
+            return 1;
+        }
+
+        var overlay = GodotOverlay.OverlayPath(game);
+
+        if (o.ContainsKey("check"))
+        {
+            Console.WriteLine("这个构建支持 --main-pack 覆盖：" + (GodotOverlay.SupportsPathOverrides(game) ? "是" : "否（导出时禁用了路径覆盖）"));
+            Console.WriteLine(GodotOverlay.IsInstalled(game)
+                ? "覆盖包状态：已生成 → " + overlay
+                : "覆盖包状态：未生成");
+            return 0;
+        }
+
+        if (o.ContainsKey("remove"))
+        {
+            var (ok, msg) = GodotOverlay.Remove(game);
+            Console.WriteLine(msg);
+            return ok ? 0 : 1;
+        }
+
+        if (o.ContainsKey("build"))
+        {
+            var project = ProjectStore.Load(game.Id);
+            if (project is null || project.DoneCount == 0)
+            {
+                Console.WriteLine("还没有译文：先跑 extract + translate。");
+                return 2;
+            }
+            Console.WriteLine($"项目 {project.Total} 条，已翻译 {project.DoneCount}；开始生成覆盖包…");
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            var (ok, msg) = GodotOverlay.Build(game, project, new Progress<string>(m => Console.WriteLine("  " + m)));
+            Console.WriteLine(msg + $"（{sw.Elapsed.TotalSeconds:0.#}s）");
+            if (!ok) return 1;
+            if (!o.ContainsKey("launch")) return 0;
+        }
+
+        if (o.ContainsKey("launch"))
+        {
+            if (!GodotOverlay.IsInstalled(game))
+            {
+                Console.WriteLine("还没生成覆盖包，先加 --build。");
+                return 2;
+            }
+            var (ok, msg) = GodotOverlay.Launch(game);
+            Console.WriteLine(msg);
+            return ok ? 0 : 1;
+        }
+
+        Console.WriteLine("没指定动作：用 --build / --launch / --remove / --check。");
+        return 1;
+    }
+}
