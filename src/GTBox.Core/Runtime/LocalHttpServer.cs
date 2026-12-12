@@ -15,6 +15,7 @@ public sealed class LocalHttpServer : IDisposable
     private readonly CancellationTokenSource _cts = new();
     private readonly string _root;
     private readonly Task _loop;
+    private readonly Dictionary<string, byte[]> _virtualFiles = new(StringComparer.OrdinalIgnoreCase);
     private bool _disposed;
 
     public int Port { get; }
@@ -28,6 +29,16 @@ public sealed class LocalHttpServer : IDisposable
         _listener.Start();
         Port = ((IPEndPoint)_listener.LocalEndpoint).Port;
         _loop = Task.Run(LoopAsync);
+    }
+
+    /// <summary>
+    /// 注册一个"虚拟文件"（不落盘）：例如注入用的词典 /__gtbox_dict.json。
+    /// 78k 条词典用分块 Object.assign 注入要好几分钟，页面一次 fetch 拿完只要 1~2 秒。
+    /// </summary>
+    public void AddVirtualFile(string urlPath, byte[] content)
+    {
+        var key = urlPath.StartsWith('/') ? urlPath : "/" + urlPath;
+        _virtualFiles[key] = content;
     }
 
     /// <summary>启动；port=0 表示随机可用端口。</summary>
@@ -67,6 +78,17 @@ public sealed class LocalHttpServer : IDisposable
                 var target = parts[1];
                 var q = target.IndexOf('?');
                 if (q >= 0) target = target[..q];
+
+                if (_virtualFiles.TryGetValue(target, out var virtualBytes))
+                {
+                    var vHead = $"HTTP/1.1 200 OK\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: {virtualBytes.Length}\r\n" +
+                                "Cache-Control: no-store\r\nAccess-Control-Allow-Origin: *\r\nConnection: close\r\n\r\n";
+                    var vHeadBytes = Encoding.ASCII.GetBytes(vHead);
+                    await stream.WriteAsync(vHeadBytes);
+                    if (!method.Equals("HEAD", StringComparison.Ordinal)) await stream.WriteAsync(virtualBytes);
+                    await stream.FlushAsync();
+                    return;
+                }
 
                 var rel = Uri.UnescapeDataString(target).TrimStart('/').Replace('/', Path.DirectorySeparatorChar);
                 if (rel.Contains("..", StringComparison.Ordinal)) { await WriteStatusAsync(stream, 403, "Forbidden"); return; }

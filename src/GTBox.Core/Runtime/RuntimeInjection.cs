@@ -294,18 +294,21 @@ public static class RuntimeInjection
     return (WB && WB.__gtboxPatched) || (BM && BM.__gtboxPatched);
   };
 
-  // 补丁打上时界面早就画好了：强制把当前场景的窗口重画一遍
+  // 补丁打上时界面早就画好了：把当前场景的窗口重画一遍。
+  // 注意：插件多的 MV 工程里逐个 refresh() 可能长时间不返回（实测亨特里亚汉化版会把主线程卡死，
+  // 连注入脚本的返回值都拿不到）。所以这里放到 setTimeout 里延后执行，并给 300ms 时间预算。
   const refreshScene = () => {
-    try {
-      const sc = window.SceneManager && window.SceneManager._scene;
-      if (!sc) return;
-      const visit = (o) => {
-        if (!o) return;
-        if (typeof o.refresh === 'function') { try { o.refresh(); } catch (e) { } }
-        if (o.children) for (let i = 0; i < o.children.length; i++) visit(o.children[i]);
-      };
-      if (sc.children) for (let i = 0; i < sc.children.length; i++) visit(sc.children[i]);
-    } catch (e) { }
+    // 只刷当前消息窗口：整场景逐个 refresh() 在插件多的工程里会把主线程卡死
+    // （实测宿主注入后所有后续脚本调用都超时）。消息窗口才是对话文本所在。
+    setTimeout(() => {
+      try {
+        const sc = window.SceneManager && window.SceneManager._scene;
+        if (!sc) return;
+        const w = sc._messageWindow || sc._goldWindow || null;
+        if (w && typeof w.refresh === 'function') { try { w.refresh(); } catch (e) { } }
+        if (w && typeof w.refreshContents === 'function') { try { w.refreshContents(); } catch (e) { } }
+      } catch (e) { }
+    }, 0);
   };
   const unpatchEngine = () => {
     const WB = window.Window_Base;

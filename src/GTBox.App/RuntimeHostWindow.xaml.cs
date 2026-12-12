@@ -87,6 +87,21 @@ public partial class RuntimeHostWindow : Window
             if (_plan.Mode == RuntimeHostMode.StaticHttp)
             {
                 _server = LocalHttpServer.Start(_plan.ServeRoot!);
+                // 词典走本地服务下发：78k 条用分块 Object.assign 要好几分钟，页面 fetch 一次只要 1~2 秒
+                try
+                {
+                    var payload = System.Text.Json.JsonSerializer.Serialize(new
+                    {
+                        dict = _dict.Entries,
+                        raw = _dict.RawEntries
+                    }, new System.Text.Json.JsonSerializerOptions
+                    {
+                        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+                    });
+                    _server.AddVirtualFile("/__gtbox_dict.json", System.Text.Encoding.UTF8.GetBytes(payload));
+                    Log($"词典已下发：/__gtbox_dict.json（{payload.Length / 1024} KB）");
+                }
+                catch (Exception ex) { Log("词典下发失败，退回分块注入：" + ex.Message); }
                 Log("静态服务已启动：" + _server.Url);
             }
 
@@ -141,12 +156,50 @@ public partial class RuntimeHostWindow : Window
         {
             // 词典可能有上万条（几 MB JSON）：直接拼进一个大脚本会让 WebView2 卡住，
             // 所以先按块 Object.assign 到全局对象，再跑"从全局取词典"的注入脚本。
-            await _web.CoreWebView2.ExecuteScriptAsync("window.__gtboxDictData = {}; window.__gtboxRawData = {};");
-            await SendChunksAsync("window.__gtboxDictData", _dict.Entries);
-            await SendChunksAsync("window.__gtboxRawData", _dict.RawEntries);
+            var fetched = false;
+            if (_server is not null)
+            {
+                // 注意：WebView2 的 ExecuteScriptAsync **不会等 Promise**（返回 "{}"），
+                // 所以这里先发起 fetch，再轮询就绪标志，最后才跑注入脚本。
+                await _web.CoreWebView2.ExecuteScriptAsync(
+                    "window.__gtboxDictReady = null;" +
+                    "fetch('/__gtbox_dict.json',{cache:'no-store'})" +
+                    ".then(r=>r.json()).then(d=>{" +
+                    "  window.__gtboxDictData=d.dict||{};window.__gtboxRawData=d.raw||{};" +
+                    "  window.__gtboxDictReady=Object.keys(window.__gtboxDictData).length;})" +
+                    ".catch(e=>{window.__gtboxDictReady=-1;});");
+                var ready = "null";
+                for (int i = 0; i < 400; i++)   // 最多等 20 秒
+                {
+                    ready = (await _web.CoreWebView2.ExecuteScriptAsync("window.__gtboxDictReady"))?.Trim('"') ?? "null";
+                    if (ready != "null") break;
+                    await Task.Delay(50);
+                }
+                fetched = ready != "null" && ready != "-1" && ready != "0";
+                Trace("fetch 词典：" + ready + " 条");
+                Log("fetch 词典：" + ready + " 条");
+            }
+            if (!fetched)
+            {
+                await _web.CoreWebView2.ExecuteScriptAsync("window.__gtboxDictData = {}; window.__gtboxRawData = {};");
+                await SendChunksAsync("window.__gtboxDictData", _dict.Entries);
+                await SendChunksAsync("window.__gtboxRawData", _dict.RawEntries);
+            }
             var script = RuntimeInjection.BuildScript("window.__gtboxDictData", "window.__gtboxRawData",
                 enginePatch: _plan.Mode == RuntimeHostMode.StaticHttp);
-            var r = await _web.CoreWebView2.ExecuteScriptAsync(script);
+            Trace("准备执行注入脚本，长度 " + script.Length);
+            var scriptTask = _web.CoreWebView2.ExecuteScriptAsync(script);
+            string r;
+            if (await Task.WhenAny(scriptTask, Task.Delay(20000)) != scriptTask)
+            {
+                Log("注入脚本执行超时（页面主线程可能被卡住），继续后续流程");
+                r = "\"timeout\"";
+            }
+            else
+            {
+                r = await scriptTask;
+                Trace("注入脚本返回：" + r);
+            }
             // ExecuteScriptAsync 遇到脚本异常不抛，只在返回值里带错误信息；这时候不能算注入成功
             if (r.Contains("\"exceptionDetails\"") || r.Contains("\"isError\":true"))
             {
@@ -162,8 +215,11 @@ public partial class RuntimeHostWindow : Window
             {
                 try
                 {
-                    var cheatResult = await _web.CoreWebView2.ExecuteScriptAsync(
-                        GTBox.Core.Engines.MvMzCheats.BuildInlineScript());
+                    var cheatTask = _web.CoreWebView2.ExecuteScriptAsync(GTBox.Core.Engines.MvMzCheats.BuildInlineScript());
+                      Trace("作弊脚本开始");
+                      string cheatResult = "";
+                      if (await Task.WhenAny(cheatTask, Task.Delay(15000)) == cheatTask) { cheatResult = await cheatTask; Trace("作弊脚本返回：" + cheatResult); }
+                      else { Trace("作弊脚本超时（页面卡住）"); }
                     Log("作弊面板注入：" + cheatResult);
                 }
                 catch (Exception ex)
@@ -171,8 +227,12 @@ public partial class RuntimeHostWindow : Window
                     Log("作弊面板注入失败：" + ex.Message);
                 }
             }
-            await RefreshStatsAsync();
-            await AutoTestAsync();
+            Trace("开始刷统计");
+              var statsTask = RefreshStatsAsync();
+              if (await Task.WhenAny(statsTask, Task.Delay(8000)) == statsTask) { await statsTask; Trace("统计完成"); }
+              else { Trace("统计超时（页面卡住）"); }
+              Trace("进入 AutoTest");
+              await AutoTestAsync();
         }
         catch (Exception ex)
         {
@@ -245,9 +305,21 @@ public partial class RuntimeHostWindow : Window
                 await Task.Delay(800);
             }
             Trace("准备截图");
-            using (var fs = File.Create(shot))
-                await _web.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png, fs);
-            Trace("截图完成，写日志");
+            try
+            {
+                async Task CapAsync()
+                {
+                    using var fs = File.Create(shot);
+                    await _web.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png, fs);
+                }
+                var cap = CapAsync();
+                if (await Task.WhenAny(cap, Task.Delay(8000)) != cap)
+                    Trace("截图超时（页面可能卡住），继续写日志");
+                else
+                    await cap;
+            }
+            catch (Exception ex) { Trace("截图失败：" + ex.Message); }
+            Trace("截图阶段结束，写日志");
             var log = shot + ".log";
             File.WriteAllText(log, "OK\n" + (clickInfo.Length > 0 ? "交互：" + clickInfo + "\n" : "") +
                                    StatsText.Text + "\n" + LogText.Text, new System.Text.UTF8Encoding(false));
@@ -309,18 +381,32 @@ public partial class RuntimeHostWindow : Window
     }
 
     /// <summary>Twine 交互回归：点「I am 18 or older」按钮，断言页面切换（出现新游戏/菜单）。</summary>
-    private async Task<string> ClickTwineStartAsync()
+    /// <summary>带超时的脚本求值：Twine 样本实测页面卡住会让自测无限等待，必须有兜底。</summary>
+    private async Task<string> EvalAsync(string js, int timeoutMs, string fallback)
+    {
+        if (_web is null) return fallback;
+        try
+        {
+            var task = _web.CoreWebView2.ExecuteScriptAsync(js);
+            var done = await Task.WhenAny(task, Task.Delay(timeoutMs));
+            if (done != task) { Trace("脚本求值超时，用兜底值"); return fallback; }
+            return await task;
+        }
+        catch (Exception ex) { Trace("脚本求值失败：" + ex.Message); return fallback; }
+    }
+
+        private async Task<string> ClickTwineStartAsync()
     {
         if (_web is null) return "无 WebView2";
         try
         {
-            var before = await _web.CoreWebView2.ExecuteScriptAsync("(document.body.innerText||'').slice(0,60)");
-            var rect = await _web.CoreWebView2.ExecuteScriptAsync(@"(() => {
+            var before = await EvalAsync("(document.body.innerText||'').slice(0,60)", 8000, "\"\"");
+            var rect = await EvalAsync(@"(() => {
   const el = [...document.querySelectorAll('button, a, [role=button]')].find(e => /18 or older|i understand|我18|岁或以上/i.test((e.innerText||'').trim()));
   if (!el) return '';
   const r = el.getBoundingClientRect();
   return Math.round(r.left + r.width / 2) + '|' + Math.round(r.top + r.height / 2);
-})()");
+})()", 8000, "\"\"");
             if (string.IsNullOrWhiteSpace(rect) || rect == "\"\"") return "场景=" + before.Trim('"') + "（没找到年龄按钮）";
             var p = rect.Trim('"').Split('|');
             var x = double.Parse(p[0]);
@@ -331,12 +417,12 @@ public partial class RuntimeHostWindow : Window
                 {
                     ["type"] = type, ["x"] = x, ["y"] = y, ["button"] = "left", ["clickCount"] = 1
                 };
-                await _web.CoreWebView2.CallDevToolsProtocolMethodAsync("Input.dispatchMouseEvent", e.ToJsonString());
+                await Task.WhenAny(_web.CoreWebView2.CallDevToolsProtocolMethodAsync("Input.dispatchMouseEvent", e.ToJsonString()), Task.Delay(5000));
             }
             await Task.Delay(2500);
-            var after = await _web.CoreWebView2.ExecuteScriptAsync("(document.body.innerText||'').replace(/\\s+/g,' ').slice(0,120)");
+            var after = await EvalAsync("(document.body.innerText||'').replace(/\\s+/g,' ').slice(0,120)", 8000, "\"\"");
             // 只列真正可见的英文文本节点（排除 tw-passagedata/script/style）
-            var probe = await _web.CoreWebView2.ExecuteScriptAsync(@"(() => {
+            var probe = await EvalAsync(@"(() => {
               const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
               let n; const out = [];
               while ((n = w.nextNode())) {
@@ -358,7 +444,7 @@ public partial class RuntimeHostWindow : Window
               return JSON.stringify({ items: out, dictCount: Object.keys(window.__gtboxDict || {}).length,
                                       exact: !!(window.__gtboxDict && window.__gtboxDict[probeKey]),
                                       sameLower: Object.keys(window.__gtboxDict || {}).filter(k => k.toLowerCase() === probeKey.toLowerCase()).length });
-            })()");
+            })()", 8000, "\"\"");
             Trace("CREATED BY 探针：" + probe);
             var text = after.Trim('"');
             var changed = text.Contains("新游戏") || text != before.Trim('"');
@@ -575,3 +661,4 @@ const string posJs = """
         _web = null;
     }
 }
+
