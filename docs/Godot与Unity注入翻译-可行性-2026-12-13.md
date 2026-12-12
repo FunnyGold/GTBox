@@ -196,3 +196,57 @@ To be able to use it, use the `disable_path_overrides=no` SCons option when comp
 Godot 的"注入式翻译"**可以做，但不是所有游戏都能用**：
 命中"允许路径覆盖"的构建时体验最好（不改文件、可一键卸载）；
 不支持的构建只能走常规「提取 → 翻译 → 回写」。
+---
+
+## 7. 像素级验证尝试（v1.84.8）——拿到了工具，但没拿到"画面变中文"
+
+### 7.1 打通了"看画面"的能力：Godot 影视模式 + Windows OCR
+
+抓窗口截图行不通（Vulkan 窗口用 `CopyFromScreen`/`PrintWindow` 抓到的是冻结帧，OCR 读不出字）。
+换成 **Godot 自带的影视模式**，直接让引擎把每一帧渲染成 PNG：
+
+```powershell
+GoingFlat.exe --main-pack <覆盖包> --write-movie f.png --fixed-fps 2 --quit-after 22
+# → f00000000.png … f00000021.png（引擎真实渲染帧，与窗口捕获无关）
+```
+
+再用 **Windows 自带 OCR**（WinRT `Windows.Media.Ocr`，本机已装 en-US / ja / zh-Hans-CN）读帧：
+
+```
+BEFORE WE START
+Are you 18 or older?
+Going Flat is an adult story with explicit content.
+Yes, I'm 18 or older
+No
+```
+
+→ **"读画面文字"这条链打通了**，以后任何 Godot 验证都能用。
+
+### 7.2 但"画面变中文"没验出来，原因是目标选错了
+
+尝试 1（GTBox 原逻辑）：生成 `i18n/zh_CN.json` → 画面仍英文。
+原因：游戏只加载自己配置的语言（en），不会因为包里多了 zh_CN 就切过去。
+
+尝试 2（新加的就地替换）：把 `i18n/en.json` 里 4 条可见文案改成中文 → 重新生成覆盖包 → 画面**仍英文**。
+
+决定性测试：把覆盖包里的 `i18n/en.json` 整个换成**非法 JSON** → 游戏**照常启动、正常出帧、无报错**
+→ 说明**首屏那几行字根本不来自 i18n 表**（写死在场景 `.scn`/脚本里），
+所以改 i18n 不可能改变首屏文字。这也解释了尝试 2 为什么没效果。
+
+### 7.3 本轮实际落地的代码改进
+
+`GodotAdapter.ApplyCore(..., mergeI18nInPlace)`：覆盖包模式把译文**就地写进游戏实际加载的语言表**
+（如 `i18n/en.json`），而不是新建 `zh_CN.json`。对"真的用 i18n 表"的游戏这才能生效。
+（接口方法 `Apply` 保持不变，内部转调 `ApplyCore`。）
+
+### 7.4 当前结论（诚实版）
+
+| 项 | 状态 |
+|---|---|
+| 覆盖包被游戏加载 | ✅ Hadal 18 秒正常运行；Going Flat 影视模式正常出帧 |
+| 覆盖包里的改动生效到"数据层" | ✅ 读回 pck 内 `i18n/en.json` 已是中文 |
+| 覆盖包改动生效到"画面层" | ❌ 未验证成功：选中游戏的可见文案不来自可改的数据表 |
+| 看画面的能力（影视模式 + OCR） | ✅ 已具备，可复用 |
+
+**下一步要拿到像素级证据，需要一个"首屏文字确实来自 i18n/场景文本"的样本**，
+或者给游戏加自动点击（进入对白界面后再截帧）。

@@ -404,6 +404,14 @@ public sealed class GodotAdapter : IEngineAdapter
     /// </summary>
     public PatchResult Apply(GameEntry game, TranslationProject project, PatchOptions options,
         IProgress<string>? progress, CancellationToken ct)
+        => ApplyCore(game, project, options, progress, ct, mergeI18nInPlace: false);
+
+    /// <summary>
+    /// 写回主体。<paramref name="mergeI18nInPlace"/> = true 时，i18n 译文**就地替换游戏实际加载的语言表**
+    /// （覆盖包用：很多游戏只加载自己配置的 en.json，生成 zh_CN.json 不会生效）。
+    /// </summary>
+    public PatchResult ApplyCore(GameEntry game, TranslationProject project, PatchOptions options,
+        IProgress<string>? progress, CancellationToken ct, bool mergeI18nInPlace)
     {
         var result = new PatchResult();
         var found = FindPack(game, out var packError);
@@ -433,7 +441,49 @@ public sealed class GodotAdapter : IEngineAdapter
         var i18nTarget = $"i18n/{targetLocale}.json";
 
         var pending = new Dictionary<string, byte[]>(StringComparer.Ordinal);
-        if (i18nSegs.Count > 0)
+        if (i18nSegs.Count > 0 && mergeI18nInPlace)
+        {
+            // 覆盖包模式：把译文直接写进**游戏实际加载的那张表**（如 i18n/en.json）。
+            // 生成 zh_CN.json 对很多游戏没用 —— 它们只加载自己配置的语言，不会自动切换。
+            foreach (var byFile in i18nSegs.GroupBy(s => s.File, StringComparer.OrdinalIgnoreCase))
+            {
+                var rel = byFile.Key.Replace('\\', '/');
+                var entry = pck.Find(rel);
+                if (entry is null)
+                {
+                    result.Warnings.Add($"{rel}：pck 里没有这张语言表，已跳过");
+                    continue;
+                }
+                JsonObject table;
+                try
+                {
+                    var raw = entry.Data.Length > 0 ? entry.Data : pck.ReadData(entry);
+                    table = JsonNode.Parse(raw) as JsonObject ?? new JsonObject();
+                }
+                catch (Exception ex)
+                {
+                    result.Warnings.Add($"{rel}：语言表解析失败（{ex.Message}），已跳过");
+                    continue;
+                }
+                int n = 0;
+                foreach (var seg in byFile)
+                {
+                    if (table[seg.Locator] is null) continue;
+                    table[seg.Locator] = seg.Translated;
+                    n++;
+                }
+                var json = table.ToJsonString(new JsonSerializerOptions
+                {
+                    WriteIndented = false,
+                    Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+                });
+                pending[rel] = Encoding.UTF8.GetBytes(json);
+                result.FilesChanged++;
+                result.ValuesChanged += n;
+                progress?.Report($"{rel}：就地替换 {n} 条译文（游戏实际加载的语言表）");
+            }
+        }
+        else if (i18nSegs.Count > 0)
         {
             var obj = new JsonObject();
             foreach (var seg in i18nSegs.OrderBy(s => s.Locator, StringComparer.Ordinal))

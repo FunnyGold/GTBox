@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO;
 using System.Text;
 using GTBox.Core.Models;
@@ -112,8 +112,8 @@ public static class GodotOverlay
                 Id = game.Id + "-overlay", RootDir = tmp, ExePath = game.ExePath,
                 EngineId = "godot", EngineName = game.EngineName, Title = game.Title
             };
-            var patch = new GodotAdapter().Apply(tmpGame, project, new PatchOptions { CreateBackup = false },
-                                                progress, ct);
+            var patch = new GodotAdapter().ApplyCore(tmpGame, project, new PatchOptions { CreateBackup = false },
+                                                progress, ct, mergeI18nInPlace: true);
             if (patch.ValuesChanged == 0)
                 return (false, "没有可写入的译文（项目里没有已翻译的 Godot 文本）");
 
