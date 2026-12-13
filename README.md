@@ -65,7 +65,7 @@
 - 存档备份与恢复（按游戏、带时间戳）
 - 字体修复（MV/MZ）：检查游戏字体缺不缺中文字形，可换成指定字体并调字号，只放一个只读插件、随时还原
 - **修改器**：MV/MZ/RGSS 存档编辑（金钱/等级/道具/开关/变量/坐标，带搜索/快捷填充、备份历史、写前备份可还原）+ MV/MZ 作弊插件 + VX Ace 作弊脚本（无敌/穿墙/不遇敌/加速 + 游戏内面板：金钱/恢复/传送/开关变量/道具技能；MV/MZ 用 js/plugins；XP/VX/VX Ace 用 Game.ini 指向扩展脚本（支持 Game.rgssad / Game.rgss2a / Game.rgss3a 加密包），均可一键卸载；已在真实 MV 与 VX Ace 游戏里验证）
-- 命令行：`gtbox-cli` 支持 22 个子命令（extract / audit / translate / apply / restore / export / import / info / update / diag / rpa / marshal / font / lz / save / cheat / scripts / archive / external / pck / serve / overlay），可脚本化批量处理
+- 命令行：`gtbox-cli` 支持 29 个子命令（extract / audit / translate / apply / restore / export / import / info / assess / library / update / diag / rpa / marshal / font / lz / save / cheat / scripts / archive / external / pck / serve / overlay），可脚本化批量处理
 
 **实测**：在真实商业游戏 *Fox Girls Never Play Dirty!*（RPG Maker MV）上提取 **85 441 条**文本（406 个 JSON，4.6 秒），
 全量回写 85 441 处到 363 个文件（6.8 秒），回写后 JSON 仍合法、一键还原 0 残留。细节见 [`docs/自测报告.md`](docs/自测报告.md)。
