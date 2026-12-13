@@ -77,6 +77,52 @@ public static class GodotOverlay
     }
 
     /// <summary>
+    /// 构建前安全闸：把实测会"生成成功但启动崩溃"的构建提前拦住并说明原因。
+    /// 实测：魅魔庄园（Godot 3.3.2 / pck v1）报 Cannot get class；
+    /// Project Hadal（4.5.1 / v3）报 p_buffer[0] != 'G'；Going Flat（4.4.1 / v2）通过。
+    /// </summary>
+    public static (bool ok, string reason) CheckBuildable(GameEntry game, TranslationProject? project)
+    {
+        if (!SupportsPathOverrides(game))
+            return (false, "这个游戏的导出构建禁用了路径覆盖（disable_path_overrides=yes），" +
+                           "`--main-pack` 会被 Godot 直接拒绝。请改用常规「提取 → 翻译 → 回写」。");
+
+        var found = GodotAdapter.FindPack(game, out var packError);
+        if (found is null)
+            return (false, "没找到可读的 pck：" + (packError ?? "未知原因"));
+
+        var (pck, _) = found.Value;
+
+        // Godot 3（pck v1）：.gdc 是另一套字节码，定长替换会把它改坏
+        if (pck.FormatVersion == 1)
+            return (false, $"这是 Godot {pck.GodotVersion}（pck v1）的构建：`.gdc` 是 Godot 3 的字节码格式，" +
+                           "GTBox 的定长替换会把它改坏（实测启动报 `Cannot get class`）。" +
+                           "建议改用常规回写，或等 Godot 3 专用方案。");
+
+        // 4.5+ 的 .gdc 压缩/头格式与 4.4 不同
+        if (pck.GodotMajor >= 4 && pck.GodotMinor >= 5 && PatchesBinary(project))
+            return (false, $"这是 Godot {pck.GodotVersion}：`.gdc/.scn/.res` 的格式与 4.4 不同，" +
+                           "覆盖包重新压缩后 Godot 会报 `p_buffer[0] != 'G'`（实测 4.5.1）。" +
+                           "建议改用常规回写，或只翻译不含这些二进制的条目。");
+
+        return (true, "");
+    }
+
+    /// <summary>项目里是否有"会被写进 .gdc/.scn/.res"的已译条目（这类条目触发二进制重压缩）。</summary>
+    private static bool PatchesBinary(TranslationProject? project)
+    {
+        if (project is null) return false;
+        foreach (var seg in project.Segments)
+        {
+            if (string.IsNullOrWhiteSpace(seg.Translated) || seg.Excluded) continue;
+            var f = (seg.File ?? "").ToLowerInvariant();
+            if (f.EndsWith(".gdc") || f.EndsWith(".scn") || f.EndsWith(".res")) return true;
+        }
+        return false;
+    }
+
+
+    /// <summary>
     /// 生成覆盖包：读原 pck（内嵌/外部都行）→ 套用现有译文回写逻辑 → 另存为覆盖包。
     /// 实现上复用 <see cref="GodotAdapter.Apply"/>：在临时目录里放一份 pck 副本，
     /// 对"临时游戏"跑回写，再把结果复制成覆盖包 —— 这样文本替换规则只有一份。
@@ -87,10 +133,9 @@ public static class GodotOverlay
         var overlay = OverlayPath(game);
         if (overlay is null) return (false, "游戏目录为空");
 
-        if (!SupportsPathOverrides(game))
-            return (false, "这个游戏的导出构建/**禁用了路径覆盖**（disable_path_overrides=yes），" +
-                           "`--main-pack` 会被 Godot 直接拒绝。换用常规「提取 → 翻译 → 回写」；" +
-                           "或者用支持覆盖的构建/自己重打包 exe。");
+        // 构建前安全闸：Godot 3（v1）/ 4.5+ 改二进制 / 禁用路径覆盖，都会生成成功但启动崩溃
+        var gate = CheckBuildable(game, project);
+        if (!gate.ok) return (false, gate.reason);
 
         var found = GodotAdapter.FindPack(game, out var packError);
         if (found is null) return (false, "没找到可读的 pck：" + (packError ?? "未知原因"));
