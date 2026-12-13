@@ -480,3 +480,77 @@ GTBox.exe --cli pck --pack .\_px\unpack --godot-format 3 --godot 4.5.1 --out .\_
 "Project Hadal V0.2.5.exe" --main-pack .\_px\overlay.pck --write-movie ov\f.png --fixed-fps 2 --quit-after 16
 # 5) 逐像素比（numpy）：差异像素 80.6%
 ```
+---
+
+## 14. 像素级证据（文字层）：中文真的出现在画面上了 ✅
+
+§13 证明了"覆盖包数据到达渲染层"，但那是换贴图。这一轮把**中文文字**也拿到了，方法是先搞清
+Going Flat 的 `.gdc` 到底怎么存的。
+
+### 关键发现：Godot 4.4 的 `.gdc` 是 **zstd 压缩**，不是加密
+
+之前一直以为 Going Flat 的首屏文案"改不了"，因为 grep 全文找不到英文原句。这轮解包后看 `.gdc` 的文件头：
+
+```
+47 44 53 43  64 00 00 00  80 ad 03 00  28 b5 2f fd ...
+G  D  S  C   version=100  size=241024  ^^^^^^^^^^ zstd 帧魔数
+```
+
+- `GDSC` + version(100) + **解压后大小**(u32) + **zstd 帧**（从偏移 12 开始）；
+- `pip install zstandard` 一装就能解压 → 明文里就有 `Are you 18 or older?`；
+- 所以不是加密，是压缩，**可以改、可以重新压缩回去**。
+
+### 字符串表格式（改的时候必须遵守）
+
+解压后的字节流里，字符串是：`04 00 00 00` + `长度(u32)` + `UTF-8 字节` + 4 字节对齐填充。
+因此替换**必须保持字节长度完全一致**，否则长度字段/对齐错位，脚本直接坏掉。
+
+### 做法
+
+1. `--cli pck --file GoingFlat.exe --unpack` → 11,663 个文件（含 123 个 `.gdc`）；
+2. 用 `zstandard` 解压 `ui/shell/shell.gdc`，找 5 条首屏文案；
+3. **等长**替换成中文（不够长用半角空格补齐）：
+   - `Are you 18 or older?`(20B) → `你满18岁了吗？`(20B)
+   - `This story is intended for adults.`(34B) → `本作含成人内容请确认年 `(34B)
+   - `Yes, I am 18 or older`(21B) → `是的我已满18岁 `(21B)
+   - `No, exit`(8B) → `退出  `(8B)
+   - `A NOTE BEFORE YOU START`(23B) → `开始前的注意事  `(23B)
+   （另在 `ui_alt/alt_menus.gdc` 换了 1 条）
+4. 用 `zstd level=3` 重新压缩，前面 12 字节头原样保留（解压后大小没变）→ 写回；
+5. `--cli pck --pack --godot-format 2 --godot 4.4.1` 重打包成 **558 MB 覆盖包**（13 秒）；
+6. `GoingFlat.exe --main-pack gf_overlay.pck --write-movie f.png --fixed-fps 2 --quit-after 20` 拍帧；
+7. WinRT `Windows.Media.Ocr` 读帧，**同一时间点**与基线对照。
+
+### A/B 结果（同一画面、同一帧号）
+
+| 基线（无覆盖包） | 覆盖包（改 shell.gdc） |
+|---|---|
+| `13:18` | `13：16` |
+| `BEFORE WE START` | `BEFORE WE START` |
+| **`Are you 18 or older?`** | **`亻 尔 满 18 岁 了 吗 ？`** ← 中文 |
+| `Going Flat is an adult story with explicit` | 同左（这句不在这两个脚本里，未替换） |
+| `Yes, I'm 18 or older` | 同左 |
+| `No` | `NO` |
+
+截图与 OCR 原文存在 `docs\evidence\`：
+- `godot-overlay-baseline.png`（基线，英文）
+- `godot-overlay-chinese.png`（覆盖包，中文）
+- `godot-overlay-ocr.txt`（两个引擎的 OCR 原文）
+
+### 结论
+
+| 结论 | 状态 |
+|---|---|
+| 覆盖包被 Godot 加载为主数据包 | ✅ |
+| 覆盖包数据到达渲染层（贴图实验，80.6% 像素变化） | ✅ |
+| **覆盖包里的中文文本真的渲染在画面上** | ✅ **本轮证明（OCR A/B）** |
+| GTBox 自动流水线能产出这种覆盖包吗 | ❌ **还不能** —— `.gdc` 是 zstd 压缩，GTBox 的扩展名扫描（`.scn/.res/.gdc`）只按"uint32 长度+UTF-8"读明文，压过的读不出；要支持需先加 zstd 解压/重压缩 |
+
+### 下一步（产品化）
+
+给 Godot 适配器加 **zstd 压缩脚本支持**：
+1. 识别 `GDSC` + zstd 帧 → 内存解压 → 按既有规则扫字符串（`Kind=binary`）；
+2. 写回时解压 → 等长替换 → 重新压缩 → 保留 12 字节头（解压后大小不变）；
+3. 需要 .NET 侧的 zstd 实现（NuGet `ZstdSharp.Port` 或 P/Invoke libzstd）。
+
+这样 Going Flat 这类"4.4 压缩脚本导出"的游戏就能走**自动流程**，而不用手工 Python 替换。

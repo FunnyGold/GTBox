@@ -1,0 +1,19 @@
+基线（无覆盖包）· en-US OCR：
+  [OCR en-US] 琛屾暟 System.Object[]
+    13:18
+    BEFORE WE START
+    Are you 18 or older?
+    Going Flat is an adult story with explicit
+    content.
+    Yes, I'm 18 or older
+    No
+
+覆盖包（替换 shell.gdc 里的 Are you 18 or older? → 你满18岁了吗？）· zh-Hans-CN OCR：
+  [OCR zh-Hans-CN] 琛屾暟 System.Object[]
+    13 ： 16
+    BEFORE WE START
+    亻 尔 满 18 岁 了 吗 ？
+    Going Flat is a n adult stO ry with explicit
+    content.
+    Yes, l'm 18 or older
+    NO
