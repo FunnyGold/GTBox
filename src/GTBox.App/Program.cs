@@ -29,6 +29,9 @@ public static class Program
         {
             if (!string.IsNullOrEmpty(AppPaths.InitializeWarning))
                 Console.Error.WriteLine("[警告] " + AppPaths.InitializeWarning);
+            // OCR 兜底通道要用 WinRT + 截图，实现在 App 项目里，所以在这里先分发
+            if (args.Length > 1 && args[1].Equals("ocr", StringComparison.OrdinalIgnoreCase))
+                return CommandLine.OcrCommand.Run(args);
             return Cli.Run(args);
         }
 
