@@ -40,6 +40,30 @@ public static partial class SelfTest
                 report.Packaging.Contains("json") && report.Capabilities.Count >= 2,
                 report.Packaging);
 
+            // 批量扫描：两个子目录各一个 MV，深度 1 应扫到 2 个
+            for (var i = 1; i <= 2; i++)
+            {
+                var sub = Path.Combine(root, $"Batch{i}");
+                var subData = Path.Combine(sub, "www", "data");
+                Directory.CreateDirectory(subData);
+                File.WriteAllBytes(Path.Combine(sub, "Game.exe"), [0x4D, 0x5A, 0x90, 0x00]);
+                File.WriteAllText(Path.Combine(subData, "System.json"),
+                    $$"""{"gameTitle":"Batch {{i}}","currencyUnit":"Gold"}""", new UTF8Encoding(false));
+                File.WriteAllText(Path.Combine(subData, "Map001.json"),
+                    """{"events":[{"pages":[{"list":[{"code":401,"parameters":["A quiet road."]}]}]}]}""",
+                    new UTF8Encoding(false));
+            }
+            var scanned = AssessCommand.Scan(root, 1, 30, true);
+            var scannedIds = scanned.Select(r => r.EngineId).ToList();
+            Check("体检：批量扫描能扫到多个游戏且识别引擎",
+                scanned.Count >= 2 && scannedIds.Count(id => id == "mv") >= 2,
+                $"{scanned.Count} 个：{string.Join(",", scannedIds)}");
+            var scannedNoExtract = AssessCommand.Scan(root, 1, 30, false);
+            Check("体检：--no-extract 不跑提取（条数为 0 且有说明）",
+                scannedNoExtract.Count > 0 && scannedNoExtract.All(r => r.Segments == 0) &&
+                scannedNoExtract[0].Notes.Any(n => n.Contains("未实测")),
+                scannedNoExtract.FirstOrDefault()?.Notes.FirstOrDefault() ?? "");
+
             // 不存在的路径要抛错（而不是静默返回空报告）
             var threw = false;
             try { _ = AssessCommand.Probe(Path.Combine(root, "nope"), 10); }

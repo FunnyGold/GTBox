@@ -62,18 +62,61 @@ public static class AssessCommand
             o[key] = i + 1 < args.Length && !args[i + 1].StartsWith("--") ? args[++i] : "true";
         }
 
+        var timeoutSec = int.TryParse(o.GetValueOrDefault("timeout", "180"), out var t) && t > 0 ? t : 180;
+        var wantJson = o.ContainsKey("json");
+        var extract = !o.ContainsKey("no-extract");
+
+        // ── 批量：--scan <目录> ──
+        if (o.TryGetValue("scan", out var scanDir))
+        {
+            if (!Directory.Exists(scanDir)) { Console.WriteLine("目录不存在：" + scanDir); return 1; }
+            var depth = int.TryParse(o.GetValueOrDefault("depth", "2"), out var d) && d > 0 ? d : 2;
+            var list = Scan(scanDir, depth, timeoutSec, extract);
+            if (wantJson)
+            {
+                Console.WriteLine(JsonSerializer.Serialize(list, JsonOpts));
+                return list.Any(r => r.Error is not null) ? 2 : 0;
+            }
+            Console.WriteLine($"目录：{scanDir}（深度 {depth}，找到 {list.Count} 个游戏）");
+            if (!extract) Console.WriteLine("  注：--no-extract 只读包头，「能力」是引擎声明值（加密包可能实际提不出）");
+            if (list.Count == 0) { Console.WriteLine("  没识别出游戏（可试 --depth 3，或直接 --game 指定具体目录）"); return 0; }
+            var rows = new List<string[]>
+            {
+                new[] { "游戏", "引擎", "能力", "实测提取", "耗时" }
+            };
+            foreach (var r in list)
+            {
+                var caps = r.Capabilities;
+                rows.Add(new[]
+                {
+                    r.Title,
+                    r.EngineName.Length > 0 ? r.EngineName : r.EngineId,
+                    caps.Count == 0 ? "只读/未支持" : string.Join("·", caps),
+                    r.Error is not null ? "失败" : (extract ? $"{r.Segments:N0} 条" : "未测"),
+                    extract ? $"{r.Seconds:F1}s" : ""
+                });
+            }
+            PrintTable(rows);
+            var okCount = list.Count(r => r.Error is null);
+            Console.WriteLine($"汇总：{okCount} 个可处理 / {list.Count - okCount} 个有问题");
+            foreach (var r in list.Where(x => x.Error is not null))
+                Console.WriteLine($"  ! {r.Title}：{r.Error}");
+            return list.Any(r => r.Error is not null) ? 2 : 0;
+        }
+
+        // ── 单个：--game <目录或 exe> ──
         if (!o.TryGetValue("game", out var path) || string.IsNullOrWhiteSpace(path))
         {
-            Console.WriteLine("用法：assess --game <游戏目录或exe> [--json] [--timeout 180]");
+            Console.WriteLine("用法：assess --game <游戏目录或exe> [--json] [--timeout 180] [--no-extract]");
+            Console.WriteLine("      assess --scan <目录> [--depth 2] [--json] [--timeout 60] [--no-extract]");
             Console.WriteLine("  只读：识别引擎/打包格式/能力，并试提取一次统计条数（不建项目、不改文件）");
             return 1;
         }
 
-        var timeoutSec = int.TryParse(o.GetValueOrDefault("timeout", "180"), out var t) && t > 0 ? t : 180;
         AssessReport report;
         try
         {
-            report = Probe(path, timeoutSec);
+            report = Probe(path, timeoutSec, extract);
         }
         catch (Exception ex)
         {
@@ -81,13 +124,9 @@ public static class AssessCommand
             return 1;
         }
 
-        if (o.ContainsKey("json"))
+        if (wantJson)
         {
-            Console.WriteLine(JsonSerializer.Serialize(report, new JsonSerializerOptions
-            {
-                WriteIndented = true,
-                Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-            }));
+            Console.WriteLine(JsonSerializer.Serialize(report, JsonOpts));
             return report.Error is null ? 0 : 2;
         }
 
@@ -95,19 +134,54 @@ public static class AssessCommand
         Console.WriteLine($"  引擎：{report.EngineName}（{report.EngineId}，置信度 {report.Confidence}）");
         Console.WriteLine($"  主程序：{report.ExePath}");
         Console.WriteLine($"  打包：{report.Packaging}");
-        var caps = report.Capabilities;
-        Console.WriteLine($"  能力：{(caps.Count == 0 ? "只读/未支持" : string.Join(" · ", caps))}");
+        var capsOne = report.Capabilities;
+        Console.WriteLine($"  能力：{(capsOne.Count == 0 ? "只读/未支持" : string.Join(" · ", capsOne))}");
         if (report.Cheats.Count > 0) Console.WriteLine($"  作弊方式：{string.Join("、", report.Cheats)}");
-        Console.WriteLine(report.Error is null
-            ? $"  实测提取：{report.Segments:N0} 条 / {report.Files:N0} 个文件（{report.Seconds:F1} 秒）"
-            : $"  实测提取：失败（{report.Error}）");
+        Console.WriteLine(report.Error is not null ? $"  实测提取：失败（{report.Error}）"
+            : extract ? $"  实测提取：{report.Segments:N0} 条 / {report.Files:N0} 个文件（{report.Seconds:F1} 秒）"
+            : "  实测提取：未测（--no-extract）");
         if (report.Warnings > 0) Console.WriteLine($"  提取警告：{report.Warnings} 条");
         foreach (var n in report.Notes) Console.WriteLine($"  备注：{n}");
         return report.Error is null ? 0 : 2;
     }
 
+    private static readonly JsonSerializerOptions JsonOpts = new()
+    {
+        WriteIndented = true,
+        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+    };
+
+    /// <summary>等宽表格（中文按 2 列算）。</summary>
+    private static void PrintTable(List<string[]> rows)
+    {
+        if (rows.Count == 0) return;
+        var cols = rows.Max(r => r.Length);
+        var widths = new int[cols];
+        foreach (var row in rows)
+            for (var c = 0; c < row.Length; c++)
+                widths[c] = Math.Max(widths[c], DisplayWidth(row[c]));
+        foreach (var row in rows)
+        {
+            var sb = new System.Text.StringBuilder("  ");
+            for (var c = 0; c < cols; c++)
+            {
+                var cell = c < row.Length ? row[c] : "";
+                sb.Append(cell);
+                sb.Append(' ', Math.Max(0, widths[c] - DisplayWidth(cell)) + 2);
+            }
+            Console.WriteLine(sb.ToString().TrimEnd());
+        }
+    }
+
+    private static int DisplayWidth(string s)
+    {
+        var w = 0;
+        foreach (var ch in s) w += ch >= 0x1100 && (ch <= 0x115F || (ch >= 0x2E80 && ch <= 0xA4CF) || (ch >= 0xAC00 && ch <= 0xD7A3) || (ch >= 0xF900 && ch <= 0xFAFF) || (ch >= 0xFE30 && ch <= 0xFE6F) || (ch >= 0xFF00 && ch <= 0xFF60) || (ch >= 0xFFE0 && ch <= 0xFFE6)) ? 2 : 1;
+        return w;
+    }
+
     /// <summary>体检（不打印）。失败只体现在 <see cref="AssessReport.Error"/>。</summary>
-    public static AssessReport Probe(string path, int timeoutSec = 180)
+    public static AssessReport Probe(string path, int timeoutSec = 180, bool extract = true)
     {
         string exe;
         if (Directory.Exists(path))
@@ -149,6 +223,12 @@ public static class AssessCommand
 
         var sw = Stopwatch.StartNew();
         var lastMessage = "";
+        if (!extract)
+        {
+            report.Notes.Add("未实测提取（--no-extract）");
+            report.Notes.AddRange(PackagingNotes(report.Packaging));
+            return report;
+        }
         try
         {
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(timeoutSec));
@@ -175,6 +255,39 @@ public static class AssessCommand
             report.Notes.Add("没提取到文案：可能是加密/压缩格式，或文案不在可读位置（可先跑 --cli pck / archive 看包内结构）");
         report.Notes.AddRange(PackagingNotes(report.Packaging));
         return report;
+    }
+
+    /// <summary>批量体检：扫一个目录（默认 2 层）里的所有游戏。</summary>
+    public static List<AssessReport> Scan(string dir, int depth = 2, int timeoutSec = 60, bool extract = true)
+    {
+        var list = new List<AssessReport>();
+        foreach (var det in EngineDetector.ScanFolder(dir, depth))
+        {
+            // ScanFolder 只保证 RootDir/EngineId：ExePath 可能为空，这里补找主程序
+            var exe = !string.IsNullOrEmpty(det.ExePath) && File.Exists(det.ExePath)
+                ? det.ExePath
+                : EngineDetector.FindCandidateExes(det.RootDir).FirstOrDefault();
+            if (exe is null || !File.Exists(exe))
+            {
+                list.Add(new AssessReport
+                {
+                    Title = Path.GetFileName(det.RootDir), EngineId = det.EngineId,
+                    EngineName = det.EngineName, RootDir = det.RootDir,
+                    Error = "目录里没找到可执行主程序"
+                });
+                continue;
+            }
+            try { list.Add(Probe(exe, timeoutSec, extract)); }
+            catch (Exception ex)
+            {
+                list.Add(new AssessReport
+                {
+                    Title = det.Title, EngineId = det.EngineId, EngineName = det.EngineName,
+                    ExePath = exe, RootDir = det.RootDir, Error = ex.GetType().Name + "：" + ex.Message
+                });
+            }
+        }
+        return list;
     }
 
     /// <summary>按引擎探测打包格式（只读 header，不解包）。</summary>
