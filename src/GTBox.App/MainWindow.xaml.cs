@@ -223,6 +223,35 @@ public partial class MainWindow : Window, IUiService
         }
     }
 
+    /// <summary>点「按文件…」：把这一行的 ContextMenu 弹出来（左键也能开，不必右键）。</summary>
+    private void OnBackupFileMenuClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button b && b.ContextMenu is ContextMenu cm)
+        {
+            cm.PlacementTarget = b;
+            cm.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+            cm.IsOpen = true;
+        }
+    }
+
+    /// <summary>菜单里点了某个文件：只还原它。</summary>
+    private async void OnRestoreBackupFileClick(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            if (sender is not MenuItem mi || mi.Tag is not BackupFileEntry entry) return;
+            // ContextMenu 的 PlacementTarget 是那一行的按钮，它的 DataContext 才是这份备份
+            if (mi.Parent is ContextMenu cm && cm.PlacementTarget is FrameworkElement fe &&
+                fe.DataContext is BackupManifest mf)
+                await _vm.RestoreBackupFileAsync(mf, entry.Path);
+        }
+        catch (Exception ex)
+        {
+            Error("还原单个文件失败：" + ex.Message);
+        }
+    }
+
+
     private void OnDeleteBackupClick(object sender, RoutedEventArgs e)
     {
         if ((sender as FrameworkElement)?.Tag is BackupManifest m) _vm.DeleteBackup(m);

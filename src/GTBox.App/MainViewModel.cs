@@ -1812,6 +1812,24 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         finally { Busy = false; BusyText = ""; }
     }
 
+    /// <summary>只还原备份里的一个文件（其它文件不动）。</summary>
+    public async Task RestoreBackupFileAsync(BackupManifest manifest, string relativePath)
+    {
+        if (SelectedGame is null || Busy) return;
+        if (string.IsNullOrWhiteSpace(relativePath)) return;
+        var game = SelectedGame;
+        if (!Ui.Confirm($"只还原这一个文件？\n\n{relativePath}\n\n这份备份里其它文件不会动。")) return;
+        Busy = true; BusyText = "正在还原单个文件…";
+        try
+        {
+            var (ok, msg) = await Task.Run(() => Backup.Restore(game, manifest.Id, new[] { relativePath }));
+            if (ok) Ui.Info(msg); else Ui.Error(msg);
+            StatusText = msg;
+        }
+        finally { Busy = false; BusyText = ""; }
+    }
+
+
     internal async Task UndoPatchAsync()
     {
         var id = Project?.LastPatchBackupId;

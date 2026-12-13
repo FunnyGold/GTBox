@@ -465,13 +465,28 @@
                                                             <ColumnDefinition Width="*"/>
                                                             <ColumnDefinition Width="Auto"/>
                                                             <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="Auto"/>
                                                         </Grid.ColumnDefinitions>
                                                         <TextBlock Text="{Binding Display}" Style="{StaticResource MutedTextNoWrap}" FontSize="11"
                                                                    VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                                                         <Button Grid.Column="1" Content="还原" Tag="{Binding}" Click="OnRestoreBackupClick"
                                                                 Style="{StaticResource SubtleButton}" FontSize="10.5"
                                                                 IsEnabled="{Binding DataContext.NotBusy, RelativeSource={RelativeSource AncestorType=Window}}"/>
-                                                        <Button Grid.Column="2" Content="删除" Tag="{Binding}" Click="OnDeleteBackupClick"
+                                                        <Button Grid.Column="2" Content="按文件…" Click="OnBackupFileMenuClick"
+                                                                Style="{StaticResource SubtleButton}" FontSize="10.5" Margin="6,0,0,0"
+                                                                IsEnabled="{Binding DataContext.NotBusy, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                ToolTip="只还原这一份备份里的某个文件（其它文件不动）">
+                                                            <Button.ContextMenu>
+                                                                <ContextMenu ItemsSource="{Binding Entries}">
+                                                                    <ContextMenu.ItemTemplate>
+                                                                        <DataTemplate>
+                                                                            <MenuItem Header="{Binding Path}" Tag="{Binding}" Click="OnRestoreBackupFileClick" FontSize="11"/>
+                                                                        </DataTemplate>
+                                                                    </ContextMenu.ItemTemplate>
+                                                                </ContextMenu>
+                                                            </Button.ContextMenu>
+                                                        </Button>
+                                                        <Button Grid.Column="3" Content="删除" Tag="{Binding}" Click="OnDeleteBackupClick"
                                                                 Style="{StaticResource SubtleButton}" FontSize="10.5" Margin="6,0,0,0"
                                                                 IsEnabled="{Binding DataContext.NotBusy, RelativeSource={RelativeSource AncestorType=Window}}"
                                                                 ToolTip="只删这份备份，不影响游戏文件"/>
