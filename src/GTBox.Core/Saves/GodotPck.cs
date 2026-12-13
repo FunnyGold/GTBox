@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+﻿using System.Security.Cryptography;
 using System.Text;
 
 namespace GTBox.Core.Saves;
@@ -237,7 +237,18 @@ public sealed class GodotPck
         return Entries.FirstOrDefault(e => Normalize(e.Path).Equals(p, StringComparison.OrdinalIgnoreCase));
     }
 
-    private static string Normalize(string p) => p.Replace('\\', '/').TrimStart('/').TrimEnd('\0');
+    /// <summary>
+    /// 条目路径 → 文件系统相对路径。
+    /// Godot 3 的 pck 条目带 <c>res://</c> 前缀，直接当目录名在 Windows 上会因冒号失败，
+    /// 所以要剥掉 scheme；原始路径由清单保存，重打包时再还原。
+    /// </summary>
+    private static string Normalize(string p)
+    {
+        var s = p.Replace('\\', '/').TrimStart('/').TrimEnd('\0');
+        if (s.StartsWith("res://", StringComparison.OrdinalIgnoreCase)) s = s[6..];
+        else if (s.StartsWith("user://", StringComparison.OrdinalIgnoreCase)) s = s[7..];
+        return s.TrimStart('/');
+    }
 
     /// <summary>把条目内容解包到目录。</summary>
     public int ExtractTo(string dir, IProgress<string>? progress = null, CancellationToken ct = default)
@@ -298,7 +309,7 @@ public sealed class GodotPck
                 PackFlags = PackFlags,
                 FileBase = FileBase,
                 DirOffset = DirOffset,
-                Order = Entries.Select(e => Normalize(e.Path)).ToList(),
+                Order = Entries.Select(e => e.Path).ToList(),   // 原始路径（含 res://）
                 Offsets = Entries.Select(e => e.Offset).ToList(),
                 Sizes = Entries.Select(e => e.Size).ToList()
             };
@@ -344,11 +355,16 @@ public sealed class GodotPck
             .Where(x => !x.Rel.EndsWith(ManifestName, StringComparison.OrdinalIgnoreCase))
             .ToList();
 
+        // 文件系统相对路径 → 原始条目路径（含 res:// 前缀）；重打包要靠它还原前缀
+        var rawByRel = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         if (manifest is not null && manifest.Order.Count > 0)
         {
             var rank = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
             for (int i = 0; i < manifest.Order.Count; i++)
+            {
+                rawByRel.TryAdd(Normalize(manifest.Order[i]), manifest.Order[i]);
                 rank.TryAdd(Normalize(manifest.Order[i]), i);
+            }
             files = files
                 .OrderBy(x => rank.TryGetValue(x.Rel, out var r) ? r : int.MaxValue)
                 .ThenBy(x => x.Rel, StringComparer.Ordinal)
@@ -364,7 +380,7 @@ public sealed class GodotPck
             var data = File.ReadAllBytes(file.Full);
             pck.Entries.Add(new GodotPckEntry
             {
-                Path = file.Rel,
+                Path = rawByRel.TryGetValue(file.Rel, out var rawPath) ? rawPath : file.Rel,
                 Data = data,
                 Md5 = MD5.HashData(data)
             });
@@ -377,7 +393,7 @@ public sealed class GodotPck
         {
             var sameOrder = manifest.Order.Count == pck.Entries.Count;
             for (int i = 0; sameOrder && i < pck.Entries.Count; i++)
-                if (!Normalize(manifest.Order[i]).Equals(pck.Entries[i].Path, StringComparison.OrdinalIgnoreCase))
+                if (!Normalize(manifest.Order[i]).Equals(Normalize(pck.Entries[i].Path), StringComparison.OrdinalIgnoreCase))
                     sameOrder = false;
             if (sameOrder)
             {

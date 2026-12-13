@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using GTBox.Core;
@@ -300,7 +300,8 @@ public partial class RuntimeHostWindow : Window
                 clickInfo = await ClickTitleCommandAsync();
                 Trace("MV 交互返回：" + clickInfo);
                 Log("交互回归：" + clickInfo);
-                await Task.Delay(800);
+                // MV 点「新游戏」后有淡出 + 地图载入过渡，800ms 截到的是黑屏；多等一会儿再截
+                await Task.Delay(3500);
                 // 顺带探一下作弊面板与钩子：面板 DOM 在不在、原型有没有被包上
                 try
                 {

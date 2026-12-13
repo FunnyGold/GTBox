@@ -1,0 +1,9 @@
+MZ 宿主注入翻译测试（GTBox v1.84.36 + LM Studio 译文 8875/8875）
+游戏：Mogitate Bearing Fruit v1.01（RPG Maker MZ）
+方式：运行时宿主 WebView2 注入（不写游戏文件）
+日志：词典下发 518 KB / 7223 条；注入完成 OK；
+      统计 hits=48, subHits=127, looked=476, enginePatched=true, bitmapPatched=true；
+      交互回归：Scene_Title → Scene_Map；作弊探针 5 钩子全 true, gold=500
+截图 OCR（zh-Hans-CN）：
+  请 输 入 主 人 公 的 名 字
+结论：注入翻译生效，画面显示中文。

@@ -26,9 +26,11 @@ public static class Program
             return SelfTest.Run(args);
 
         if (args.Length > 1 && args[0].Equals("--cli", StringComparison.OrdinalIgnoreCase))
+        {
             if (!string.IsNullOrEmpty(AppPaths.InitializeWarning))
                 Console.Error.WriteLine("[警告] " + AppPaths.InitializeWarning);
             return Cli.Run(args);
+        }
 
         if (args.Any(a => a.Equals("--version", StringComparison.OrdinalIgnoreCase)))
         {

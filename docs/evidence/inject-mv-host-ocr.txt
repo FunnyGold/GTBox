@@ -1,0 +1,10 @@
+MV 宿主注入翻译测试（GTBox + LM Studio 译文 3401/3401）
+游戏：A Nursery Tale Story（RPG Maker MV）
+方式：运行时宿主 WebView2 注入（不写游戏文件）
+日志：词典 191 KB / 2138 条；注入完成 OK；统计 hits=131, subHits=374, looked=2467；Scene_Title → Scene_Map
+截图 OCR（zh-Hans-CN）：
+  [OCR zh-Hans-CN] 行数 System.Object[]
+    0
+    请 输 入 主 角 的 名 字 。
+
+附带修复：MV 点「新游戏」后有淡出+地图载入，原来 800ms 就截图会抓到黑屏；已改为 3500ms。
