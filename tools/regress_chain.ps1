@@ -15,7 +15,8 @@ param(
     [string]$Provider = "echo",
     [int]$LaunchSeconds = 12,
     [switch]$KeepCopy,
-    [switch]$Slim
+    [switch]$Slim,
+    [switch]$SkipLaunch
 )
 
 $ErrorActionPreference = 'Stop'
@@ -152,10 +153,11 @@ try {
     Say ("   实际被改写的文件：{0}" -f $shown)
 
     Say "== 4/6 启动 $LaunchSeconds 秒 =="
-    $exe = Get-ChildItem -LiteralPath $copy -File -Filter *.exe |
+    if ($SkipLaunch) { Say "   （-SkipLaunch：跳过启动检查，夹具没有可运行的主程序）" }
+    $exe = if ($SkipLaunch) { $null } else { Get-ChildItem -LiteralPath $copy -File -Filter *.exe |
         Where-Object { $_.Name -notlike '*汉化*' -and $_.Name -notlike '*console*' } |
-        Sort-Object Length -Descending | Select-Object -First 1
-    if (-not $exe) { Say "   （副本里没有 exe，跳过）" }
+        Sort-Object Length -Descending | Select-Object -First 1 }
+    if (-not $exe) { Say "   （没有可运行的主程序，跳过）" }
     else {
         $psi = New-Object System.Diagnostics.ProcessStartInfo
         $psi.FileName = $exe.FullName; $psi.WorkingDirectory = $copy

@@ -35,13 +35,15 @@ $all = @(
     @{ Name = 'Godot(pck)';   Engine = 'godot'; Game = 'E:\Other\Game\F95Zon\未玩\ponedec-pinkie';                                          Extra = @();                     Seconds = 8;  Quick = $true  },
     @{ Name = 'Twine(HTML)';  Engine = 'twine'; Game = 'E:\Other\Game\F95Zon\未玩\Ashfall RPG v0.6.4';                                    Extra = @();                     Seconds = 6;  Quick = $true  },
     @{ Name = 'MV(json)';     Engine = 'mv';    Game = 'E:\Other\Game\RPG\[RPG.AI汉化.NTR] 亨特里亚编年史3 v20 part 1 Henteria Chronicles 3'; Extra = @('-Slim');              Seconds = 8;  Quick = $false },
+    @{ Name = 'RenPy(rpy)';   Engine = 'renpy'; Game = (Join-Path $PSScriptRoot 'fixtures\renpy-sample');                                    Extra = @('-SkipLaunch');        Seconds = 0;  Quick = $false },
     @{ Name = 'MZ(json)';     Engine = 'mz';    Game = 'E:\Other\Game\RPG\[RPG.AI汉化.NTR] 樱子被夺走的故事 - 桜子寝取られ譚 Ver2.0';        Extra = @('-Slim');              Seconds = 8;  Quick = $false }
 )
 
-$picked = $all | Where-Object {
+# 用 @() 包起来：只筛出一个时它会是单个 hashtable，.Count 会返回"键的个数"而不是 1
+$picked = @($all | Where-Object {
     (($Samples.Count -eq 0) -or ($Samples -contains $_.Name)) -and
     ((-not $Quick) -or $_.Quick)
-}
+})
 
 $results = @()
 $failed = 0
