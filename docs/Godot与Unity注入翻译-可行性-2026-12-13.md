@@ -426,3 +426,57 @@ NO
 - 编译产物里能找到 `生成覆盖包` / `用覆盖包启动` / `删除覆盖包` / `BuildGodotOverlayCommand` 等字符串 → XAML 确实编进去了；
 - `--uidump --page=3` 能正常起窗口、工具箱页签齐全（336 行）；
 - 底层逻辑本身早就有自测（覆盖包 5 条用例），GUI 只是薄封装。
+---
+
+## 13. 像素级证据（机制层）：覆盖包的数据确实到达渲染层（v1.84.30 轮次）
+
+前面 §10–§12 卡在"首屏文字来自压缩 .gdc / 样本不支持路径覆盖"，所以一直没拿到像素证据。
+这一轮换了个思路：**不追文字，先证明"覆盖包里的数据真的被渲染出来了"**。
+
+### 做法（Project Hadal，Godot 4.5.1，pck v3，4892 文件 / 250 MB）
+
+1. `--cli pck --file <exe> --unpack` 解包出 4892 个文件（5 秒）；
+2. 在解包目录里找到 **`TitleBG.png-….ctex`**（标题背景，242 KB）；
+3. 用另一张贴图（`howtheturntables1b….ctex`，382 KB）**覆盖**它 —— 只动这一个条目；
+4. `--cli pck --pack --godot-format 3 --godot 4.5.1` 重打包成 `overlay.pck`（147 MB）；
+5. **两组各拍 16 帧**（`--write-movie`，2 FPS）：
+   - 基线：不带参数直接跑；
+   - 覆盖：`--main-pack overlay.pck`。
+
+### 结果：画面真的变了
+
+用 numpy 逐像素比对同一时间点的帧（1920×1080）：
+
+| 指标 | 数值 |
+|---|---|
+| 平均通道差 | **86.0** |
+| 差异像素占比 | **80.6%** |
+| 上 1/3 / 中 1/3 / 下 1/3 | 92.6% / 84.3% / 64.9% |
+| 基线组内（第 1 帧 vs 第 16 帧） | **0.00%** |
+| 覆盖组内（第 1 帧 vs 第 16 帧） | **0.00%** |
+
+两组内部完全静止，说明 80.6% 的差异**不是时间/动画造成的**，只能是覆盖包换掉的那张标题背景。
+
+### 这条证据证明了什么、没证明什么
+
+| 结论 | 状态 |
+|---|---|
+| 覆盖包被 Godot 当作主数据包加载 | ✅ 早已证明（迷你包缺文件报错 + 本次换图生效） |
+| 覆盖包里的**资源数据**确实到达渲染层 | ✅ **本轮证明**（80.6% 像素变化、组内零变化） |
+| 覆盖包里的**文本条目**能正常回写/重打包 | ✅ 读回 pck 校验过（§6） |
+| **画面出现中文文字** | ❌ 仍未证明 —— 卡在样本：Going Flat 首屏文字在压缩 `.gdc`（改不了），Hadal 首屏无文字，ponedec / ITFRW 禁用了路径覆盖 |
+
+### 复现命令
+
+```powershell
+# 1) 解包
+GTBox.exe --cli pck --file "Project Hadal V0.2.5.exe" --unpack .\_px\unpack
+# 2) 换掉标题背景（用任意另一张 .ctex 覆盖 TitleBG*.ctex）
+Copy-Item ...\howtheturntables1b*.ctex ...\TitleBG*.ctex -Force
+# 3) 重打包
+GTBox.exe --cli pck --pack .\_px\unpack --godot-format 3 --godot 4.5.1 --out .\_px\overlay.pck
+# 4) 两组各拍 16 帧
+"Project Hadal V0.2.5.exe" --write-movie base\f.png  --fixed-fps 2 --quit-after 16
+"Project Hadal V0.2.5.exe" --main-pack .\_px\overlay.pck --write-movie ov\f.png --fixed-fps 2 --quit-after 16
+# 5) 逐像素比（numpy）：差异像素 80.6%
+```
