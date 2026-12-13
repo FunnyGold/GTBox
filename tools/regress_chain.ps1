@@ -67,7 +67,8 @@ try {
         # 只拷"引擎跑起来需要 + 回写会碰到"的文件：exe/数据/脚本，跳过图片音频视频
         Say "   模式：Slim（只复制关键文件）"
         $keepExt = @('.exe', '.json', '.js', '.rpy', '.rpyc', '.rpa', '.pck', '.html', '.ini',
-                     '.txt', '.dat', '.rvdata2', '.rxdata', '.dll', '.xnb', '.xml', '.csv')
+                     '.txt', '.dat', '.rvdata2', '.rxdata', '.dll', '.xnb', '.xml', '.csv',
+                     '.asar', '.pak', '.bin')   # Electron: app.asar / *.pak / *.bin 少一个都起不来
         New-Item -ItemType Directory -Path $copy -Force | Out-Null
         $copied = 0
         $srcLen = $src.TrimEnd('\').Length
@@ -95,7 +96,7 @@ catch {
 
 # 候选"数据文件"：优先 pck/html（Godot/Twine），退到 www\data（MV/MZ）或 game（Ren'Py）
 $dataFiles = @()
-$dataFiles += Get-ChildItem -LiteralPath $copy -Recurse -File -Include *.pck, *.html -ErrorAction SilentlyContinue
+$dataFiles += Get-ChildItem -LiteralPath $copy -Recurse -File -Include *.pck, *.html, *.asar -ErrorAction SilentlyContinue
 if ($dataFiles.Count -eq 0) {
     foreach ($sub in @('www\data', 'game')) {
         $p = Join-Path $copy $sub
@@ -170,8 +171,12 @@ try {
             else { Say ("   ! 进程 {0} 秒内退出（退出码 {1}）——可能本来如此，也可能被写回弄坏" -f $LaunchSeconds, $p.ExitCode) }
         }
         else { Say "   进程存活 ✓" }
+        # 结束游戏进程：它可能在我们判断"存活"之后自己退出了 —— taskkill 报"找不到进程"
+        # 属于正常竞态，不能让它把脚本打断（以前会 abort，导致后面的备份/还原步骤都跑不到）。
         foreach ($pr in (Get-CimInstance Win32_Process -Filter ("Name = '" + $exe.Name + "'") -ErrorAction SilentlyContinue)) {
-            if ($pr.ExecutablePath -ieq $exe.FullName) { & taskkill /PID $pr.ProcessId /T /F 2>&1 | Out-Null }
+            if ($pr.ExecutablePath -ieq $exe.FullName) {
+                try { & taskkill /PID $pr.ProcessId /T /F 2>$null | Out-Null } catch { }
+            }
         }
     }
 

@@ -1,18 +1,20 @@
-using System.Text;
+﻿using System.Text;
 using System.Text.Json.Nodes;
 using GTBox.Core.Models;
 
 namespace GTBox.Core.Engines;
 
 /// <summary>
-/// Electron 游戏：读 <c>resources/app.asar</c> 里的 JSON 文本（只读）。
+/// Electron 游戏：读 <c>resources/app.asar</c> 里的文本，**可写回**（重打包 asar，写前自动备份）。
 ///
-/// 只处理 <c>game/**/*.json</c>，跳过：
-/// - <c>game/i18n/**</c>（那是译文表，不是原文）
-/// - <c>package.json</c> / <c>*.js</c> / 字体 / 图片 / 视频
+/// 提取范围：
+/// - <c>game/**/*.json</c>：按结构取字符串（主要文案在这里）
+/// - <c>game/i18n/&lt;语言&gt;/**</c>：**源语言**的表当原文收下，非源语言的表跳过（v1.84.15 起）
+/// - <c>game/**/*.js</c> / <c>*.html</c>：只取 UI 文案，<c>Kind=runtime</c>，**只读不回写**
+///   （打包后的运行时代码，改它风险高；界面文案以 JSON 里的为准）
 ///
-/// 回写尚未实现：Electron 包的完整性校验虽然默认关闭，但重打包要自己重建 asar 头，
-/// 先只做"能提取 + 能翻译 + 能导出"，写回留给后续版本。
+/// 回写：把译文按「带引号的 JSON 字面量」精确替换回包内 JSON，改完必须仍是合法 JSON，
+/// 否则放弃该文件；随后重建 asar 头并原子替换，写前备份 app.asar。
 /// </summary>
 public sealed class ElectronAdapter : IEngineAdapter
 {
@@ -344,6 +346,7 @@ public sealed class ElectronAdapter : IEngineAdapter
 
         var replacements = new Dictionary<string, byte[]>(StringComparer.Ordinal);
         var skippedKeys = 0;
+        var jsSkipped = 0;
         foreach (var group in groups)
         {
             ct.ThrowIfCancellationRequested();
@@ -390,11 +393,22 @@ public sealed class ElectronAdapter : IEngineAdapter
             }
             if (updated == text) continue;
 
-            // 必须还是合法 JSON，否则宁可不改这个文件
-            try { System.Text.Json.Nodes.JsonNode.Parse(updated); }
-            catch (Exception ex)
+            // .json 必须还是合法 JSON，否则宁可不改这个文件。
+            // .js 是打包后的运行时代码（提取时那些 UI 文案是 Kind=runtime、只读），
+            // 不能拿 JsonNode.Parse 去校验它 —— 以前对 .js 也解析，导致每个 js 都报
+            // 「替换后 JSON 不合法」，既误导用户又白干活。改成明确跳过，并只提示一次。
+            if (entryName.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
             {
-                result.Warnings.Add($"{entryName}：替换后 JSON 不合法，已放弃（{ex.Message}）");
+                try { System.Text.Json.Nodes.JsonNode.Parse(updated); }
+                catch (Exception ex)
+                {
+                    result.Warnings.Add($"{entryName}：替换后 JSON 不合法，已放弃（{ex.Message}）");
+                    continue;
+                }
+            }
+            else
+            {
+                jsSkipped++;
                 continue;
             }
 
@@ -406,6 +420,8 @@ public sealed class ElectronAdapter : IEngineAdapter
 
         if (skippedKeys > 0)
             result.Warnings.Add($"有 {skippedKeys} 条译文对应的是 JSON 键名（不是文案），写回时不动它们。");
+        if (jsSkipped > 0)
+            result.Warnings.Add($"有 {jsSkipped} 个 .js 里的文案没有回写（打包后的运行时代码，只读；界面文案以 JSON 里的为准）。");
         if (replacements.Count == 0)
         {
             result.Warnings.Add("没有内容可写（原文可能已经变了，建议重新提取）");

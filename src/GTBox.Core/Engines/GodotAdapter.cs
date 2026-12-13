@@ -8,17 +8,22 @@ using GTBox.Core.Saves;
 namespace GTBox.Core.Engines;
 
 /// <summary>
-/// Godot 游戏（只读）：读 <c>*.pck</c> 或 exe 末尾内嵌的 pck。
+/// Godot 游戏：读 <c>*.pck</c> 或 exe 末尾内嵌的 pck，**可写回**（重打包 pck；内嵌 pck 会整体重写 exe，写前备份）。
 ///
 /// 文本来源：
 /// <list type="bullet">
 /// <item><c>.json</c> / <c>.csv</c> / <c>.txt</c>：按结构提取（JSON 只取值，CSV/TXT 按行）</item>
 /// <item><c>.tscn</c> / <c>.tres</c>：只取引号里的字符串</item>
-/// <item><c>.scn</c> / <c>.res</c>：Godot 二进制资源，字符串是 <c>uint32 长度 + UTF-8</c>，按这个结构扫</item>
+/// <item><c>.scn</c> / <c>.res</c> / <c>.gdc</c>：二进制资源，字符串是 <c>uint32 长度 + UTF-8</c>，按这个结构扫</item>
+/// <item><c>i18n/&lt;语言&gt;.json</c>：挑**源语言**那张表当原文（v1.84.16 起按 --from 选；
+///       旧行为是硬编码 en→ja→jp→ru→ko）；非源语言的表跳过，避免把译文当原文</item>
 /// </list>
-/// <c>i18n/</c> 下的条目是**已有译文表**，一律跳过（否则会把译文当原文）。
 ///
-/// 写回未实现：改 <c>.scn/.res</c> 要重建变体表，风险高，先只读。
+/// 写回：
+/// - 文本条目（.json/.csv/.txt/PO 与 i18n 表）可重打包；
+/// - <c>.scn/.res/.gdc</c> 只能**定长替换**（译文不能比原文长，超长会跳过并提示）；
+/// - 另有「覆盖包」注入路线（<see cref="GodotOverlay"/>）：生成 <c>gtbox_overlay.pck</c> 用
+///   <c>--main-pack</c> 启动，不改原文件；仅适用于导出时允许路径覆盖的构建。
 /// </summary>
 public sealed class GodotAdapter : IEngineAdapter
 {
