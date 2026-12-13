@@ -5,6 +5,7 @@ using GTBox.Core.Engines;
 using GTBox.Core.Models;
 using GTBox.Core.Saves;
 using GTBox.Core.Storage;
+using GTBox.Core.Translation;
 
 namespace GTBox.Core.CommandLine;
 
@@ -27,6 +28,9 @@ public sealed class AssessReport
     public int Segments { get; set; }
     public int Files { get; set; }
     public int Warnings { get; set; }
+    /// <summary>抽样原文里"已经是中文"的比例（0~1）。用来判断这个游戏是不是已经汉化过。</summary>
+    public double ChineseShare { get; set; }
+    public int Sampled { get; set; }
     public double Seconds { get; set; }
     public string? Error { get; set; }
     public List<string> Notes { get; set; } = new();
@@ -82,7 +86,7 @@ public static class AssessCommand
             if (list.Count == 0) { Console.WriteLine("  没识别出游戏（可试 --depth 3，或直接 --game 指定具体目录）"); return 0; }
             var rows = new List<string[]>
             {
-                new[] { "游戏", "引擎", "能力", "实测提取", "耗时" }
+                new[] { "游戏", "引擎", "能力", "实测提取", "已汉化", "耗时" }
             };
             foreach (var r in list)
             {
@@ -93,6 +97,7 @@ public static class AssessCommand
                     r.EngineName.Length > 0 ? r.EngineName : r.EngineId,
                     caps.Count == 0 ? "只读/未支持" : string.Join("·", caps),
                     r.Error is not null ? "失败" : (extract ? $"{r.Segments:N0} 条" : "未测"),
+                    !extract || r.Sampled == 0 ? "-" : r.ChineseShare >= 0.8 ? "是" : r.ChineseShare >= 0.3 ? "部分" : "否",
                     extract ? $"{r.Seconds:F1}s" : ""
                 });
             }
@@ -140,6 +145,7 @@ public static class AssessCommand
         Console.WriteLine(report.Error is not null ? $"  实测提取：失败（{report.Error}）"
             : extract ? $"  实测提取：{report.Segments:N0} 条 / {report.Files:N0} 个文件（{report.Seconds:F1} 秒）"
             : "  实测提取：未测（--no-extract）");
+        if (report.Sampled > 0) Console.WriteLine($"  原文中文：{report.ChineseShare:P0}（抽样 {report.Sampled} 段）");
         if (report.Warnings > 0) Console.WriteLine($"  提取警告：{report.Warnings} 条");
         foreach (var n in report.Notes) Console.WriteLine($"  备注：{n}");
         return report.Error is null ? 0 : 2;
@@ -226,7 +232,14 @@ public static class AssessCommand
         if (!extract)
         {
             report.Notes.Add("未实测提取（--no-extract）");
-            report.Notes.AddRange(PackagingNotes(report.Packaging));
+            if (report.Sampled >= 30)
+        {
+            if (report.ChineseShare >= 0.8)
+                report.Notes.Add($"原文 {report.ChineseShare:P0} 是中文：**这个游戏看起来已经汉化过了**，重做前先确认");
+            else if (report.ChineseShare >= 0.3)
+                report.Notes.Add($"原文 {report.ChineseShare:P0} 是中文：部分已汉化（可能只汉化了一部分）");
+        }
+        report.Notes.AddRange(PackagingNotes(report.Packaging));
             return report;
         }
         try
@@ -237,6 +250,14 @@ public static class AssessCommand
             report.Segments = res.Segments.Count;
             report.Files = res.FilesScanned;
             report.Warnings = res.Warnings.Count;
+            // 抽样看原文是不是已经是中文（判断"这游戏已经汉化过"）
+            var sample = res.Segments.Where(sg => !string.IsNullOrWhiteSpace(sg.Original)).Take(400).ToList();
+            if (sample.Count > 0)
+            {
+                var zh = sample.Count(sg => LangDetect.Detect(sg.Original) == LangKind.Chinese);
+                report.Sampled = sample.Count;
+                report.ChineseShare = Math.Round((double)zh / sample.Count, 3);
+            }
         }
         catch (OperationCanceledException)
         {
@@ -253,6 +274,13 @@ public static class AssessCommand
         if (!string.IsNullOrEmpty(lastMessage)) report.Notes.Add("最后进度：" + lastMessage);
         if (report.Segments == 0 && report.Error is null)
             report.Notes.Add("没提取到文案：可能是加密/压缩格式，或文案不在可读位置（可先跑 --cli pck / archive 看包内结构）");
+        if (report.Sampled >= 30)
+        {
+            if (report.ChineseShare >= 0.8)
+                report.Notes.Add($"原文 {report.ChineseShare:P0} 是中文：**这个游戏看起来已经汉化过了**，重做前先确认");
+            else if (report.ChineseShare >= 0.3)
+                report.Notes.Add($"原文 {report.ChineseShare:P0} 是中文：部分已汉化（可能只汉化了一部分）");
+        }
         report.Notes.AddRange(PackagingNotes(report.Packaging));
         return report;
     }

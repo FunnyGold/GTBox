@@ -203,6 +203,7 @@ public static partial class SelfTest
             TestGodotOverlay(root);
             TestGodotGdcZstd();
             TestAssess();
+            TestLibraryOps();
             TestElectronI18nRule();
             TestGodotI18nSource();
             TestTextFilterCoverage();
