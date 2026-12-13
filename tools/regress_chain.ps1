@@ -14,7 +14,8 @@ param(
     [string]$Engine = "",
     [string]$Provider = "echo",
     [int]$LaunchSeconds = 12,
-    [switch]$KeepCopy
+    [switch]$KeepCopy,
+    [switch]$Slim
 )
 
 $ErrorActionPreference = 'Stop'
@@ -60,7 +61,36 @@ Say "== 复制副本 =="
 Say "   源：$src"
 Say "   副本：$copy"
 New-Item -ItemType Directory -Path $work | Out-Null
-Copy-Item -LiteralPath $src -Destination $copy -Recurse -Force
+try {
+    if ($Slim) {
+        # 只拷"引擎跑起来需要 + 回写会碰到"的文件：exe/数据/脚本，跳过图片音频视频
+        Say "   模式：Slim（只复制关键文件）"
+        $keepExt = @('.exe', '.json', '.js', '.rpy', '.rpyc', '.rpa', '.pck', '.html', '.ini',
+                     '.txt', '.dat', '.rvdata2', '.rxdata', '.dll', '.xnb', '.xml', '.csv')
+        New-Item -ItemType Directory -Path $copy -Force | Out-Null
+        $copied = 0
+        $srcLen = $src.TrimEnd('\').Length
+        foreach ($f in Get-ChildItem -LiteralPath $src -Recurse -File -ErrorAction SilentlyContinue) {
+            if (-not ($keepExt -contains $f.Extension.ToLowerInvariant())) { continue }
+            if ($f.Length -gt 300MB) { continue }      # 单个超大文件跳过
+            # PS 5.1 没有 Path.GetRelativePath，用 Substring 手工算
+            $rel = $f.FullName.Substring($srcLen).TrimStart('\')
+            $dstPath = Join-Path $copy $rel
+            $dstDir = Split-Path $dstPath -Parent
+            if (-not (Test-Path $dstDir)) { New-Item -ItemType Directory -Path $dstDir -Force | Out-Null }
+            Copy-Item -LiteralPath $f.FullName -Destination $dstPath -Force
+            $copied++
+        }
+        Say ("   复制了 {0} 个关键文件" -f $copied)
+    }
+    else {
+        Copy-Item -LiteralPath $src -Destination $copy -Recurse -Force
+    }
+}
+catch {
+    try { Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue } catch { }
+    Fail ("复制副本失败：" + $_.Exception.Message)
+}
 
 # 候选"数据文件"：优先 pck/html（Godot/Twine），退到 www\data（MV/MZ）或 game（Ren'Py）
 $dataFiles = @()
@@ -91,9 +121,10 @@ try {
     $a1 = @('--cli', 'extract', '--game', $copy)
     if ($Engine) { $a1 += @('--engine', $Engine) }
     $r = Run-GT $a1
-    $line = $r | Select-String -Pattern '提取 \d+ 条' | Select-Object -Last 1
+    # 不同引擎的摘要措辞不同：MV/Godot 是「提取 N 条」，Twine 是「…共 N 条」
+    $line = $r | Select-String -Pattern '(提取|共) \d+ 条' | Select-Object -Last 1
     if (-not $line) { $r | ForEach-Object { "   " + $_ }; Fail "提取失败" }
-    $segCount = [int]([regex]::Match($line.Line, '提取 (\d+) 条').Groups[1].Value)
+    $segCount = [int]([regex]::Match($line.Line, '(?:提取|共) (\d+) 条').Groups[1].Value)
     Say ("   提取 {0} 条" -f $segCount)
     if ($segCount -eq 0) { Fail "提取 0 条" }
 
@@ -115,7 +146,10 @@ try {
     $changed = @()
     foreach ($f in $dataFiles) { if ((Sha $f.FullName) -ne $before[$f.FullName]) { $changed += $f } }
     if ($changed.Count -eq 0) { Fail "回写后没有任何数据文件变化（等于没写进去）" }
-    Say ("   实际被改写的文件：{0}" -f (($changed | ForEach-Object { $_.Name }) -join ', '))
+    $names = @($changed | ForEach-Object { $_.Name })
+    $shown = ($names | Select-Object -First 8) -join ', '
+    if ($names.Count -gt 8) { $shown += (" 等 {0} 个" -f $names.Count) }
+    Say ("   实际被改写的文件：{0}" -f $shown)
 
     Say "== 4/6 启动 $LaunchSeconds 秒 =="
     $exe = Get-ChildItem -LiteralPath $copy -File -Filter *.exe |
@@ -129,7 +163,10 @@ try {
         $psi.CreateNoWindow = $true
         $p = [System.Diagnostics.Process]::Start($psi)
         Start-Sleep -Seconds $LaunchSeconds
-        if ($p.HasExited) { Say ("   ! 进程 {0} 秒内退出（退出码 {1}）——可能本来如此，也可能被写回弄坏" -f $LaunchSeconds, $p.ExitCode) }
+        if ($p.HasExited) {
+            if ($Slim) { Say ("   - 进程 {0} 秒内退出（退出码 {1}）：Slim 没复制图片/音频，属预期，只作参考" -f $LaunchSeconds, $p.ExitCode) }
+            else { Say ("   ! 进程 {0} 秒内退出（退出码 {1}）——可能本来如此，也可能被写回弄坏" -f $LaunchSeconds, $p.ExitCode) }
+        }
         else { Say "   进程存活 ✓" }
         foreach ($pr in (Get-CimInstance Win32_Process -Filter ("Name = '" + $exe.Name + "'") -ErrorAction SilentlyContinue)) {
             if ($pr.ExecutablePath -ieq $exe.FullName) { & taskkill /PID $pr.ProcessId /T /F 2>&1 | Out-Null }
