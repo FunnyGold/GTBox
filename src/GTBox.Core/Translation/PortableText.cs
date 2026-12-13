@@ -487,13 +487,14 @@ public static class PortableText
     }
 
     /// <summary>还原后仍有占位符形状 → 记一笔（不阻断导入）。</summary>
-    private static string KeepStray(string text, ImportResult result)
+    private static string KeepStray(string? text, ImportResult result)
     {
-        var m = StrayToken.Match(text ?? "");
-        if (!m.Success) return text;
+        var value = text ?? "";
+        var m = StrayToken.Match(value);
+        if (!m.Success) return value;
         result.StrayTokens++;
         if (result.StraySamples.Count < 5) result.StraySamples.Add(m.Value);
-        return text;
+        return value;
     }
 
     private static int IndexOf(List<string> header, string name)
