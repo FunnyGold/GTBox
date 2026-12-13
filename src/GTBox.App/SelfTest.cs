@@ -202,6 +202,7 @@ public static partial class SelfTest
             TestGodotEncryptedPack(root);
             TestGodotOverlay(root);
             TestGodotGdcZstd();
+            TestAssess();
             TestElectronI18nRule();
             TestGodotI18nSource();
             TestTextFilterCoverage();

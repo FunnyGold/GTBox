@@ -49,6 +49,7 @@ public static class Cli
                 case "godotoverlay": return GodotOverlayCommand.Run(list.Skip(1).ToArray());
                 case "backup": return BackupCommand.Run(list.Skip(1).ToArray());
                 case "project": return ProjectCommand.Run(list.Skip(1).ToArray());
+                case "assess": return AssessCommand.Run(list.Skip(1).ToArray());
                 case "serve": return ServeCommand.Run(list.Skip(1).ToArray());
                 case "overlay": return OverlayCommand.Run(list.Skip(1).ToArray());
                 case "xunity": return XUnityCommand.Run(list.Skip(1).ToArray());
