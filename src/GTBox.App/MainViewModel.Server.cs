@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO;
 using GTBox.Core;
 using GTBox.Core.Engines;
@@ -138,6 +138,7 @@ public partial class MainViewModel
         UnpackPckCommand = new AsyncRelayCommand(UnpackPckAsync, () => !Busy);
         PackPckCommand = new AsyncRelayCommand(PackPckAsync, () => !Busy);
         BuildGodotOverlayCommand = new AsyncRelayCommand(BuildGodotOverlayAsync, () => !Busy);
+        AssessGameCommand = new AsyncRelayCommand(AssessGameAsync, () => !Busy && SelectedGame != null);
         LaunchGodotOverlayCommand = new AsyncRelayCommand(LaunchGodotOverlayAsync, () => !Busy);
         RemoveGodotOverlayCommand = new AsyncRelayCommand(RemoveGodotOverlayAsync, () => !Busy);
     }
@@ -152,6 +153,7 @@ public partial class MainViewModel
     }
 
     public AsyncRelayCommand BuildGodotOverlayCommand { get; private set; } = null!;
+    public AsyncRelayCommand AssessGameCommand { get; private set; } = null!;
     public AsyncRelayCommand LaunchGodotOverlayCommand { get; private set; } = null!;
     public AsyncRelayCommand RemoveGodotOverlayCommand { get; private set; } = null!;
 
@@ -175,6 +177,40 @@ public partial class MainViewModel
             EngineName = det.EngineName,
             Title = det.Title
         };
+    }
+
+    /// <summary>体检当前游戏：引擎/打包/能力/实测提取条数，只读，不建项目。</summary>
+    private async Task AssessGameAsync()
+    {
+        var game = SelectedGame;
+        if (game is null) return;
+        Busy = true; BusyText = "正在体检…";
+        try
+        {
+            var report = await Task.Run(() => GTBox.Core.CommandLine.AssessCommand.Probe(game.ExePath, 180));
+            var caps = report.Capabilities;
+            var lines = new List<string>
+            {
+                $"引擎：{report.EngineName}（{report.EngineId}，置信度 {report.Confidence}）",
+                $"打包：{report.Packaging}",
+                $"能力：{(caps.Count == 0 ? "只读/未支持" : string.Join(" · ", caps))}"
+            };
+            if (report.Cheats.Count > 0) lines.Add("作弊方式：" + string.Join("、", report.Cheats));
+            lines.Add(report.Error is null
+                ? $"实测提取：{report.Segments:N0} 条 / {report.Files:N0} 个文件（{report.Seconds:F1} 秒）"
+                : $"实测提取：失败（{report.Error}）");
+            foreach (var n in report.Notes) lines.Add("备注：" + n);
+            Ui.Info($"【{report.Title}】\n\n" + string.Join("\n", lines));
+            StatusText = report.Error is null
+                ? $"体检完成：{report.Title} → {report.Segments:N0} 条（{string.Join("、", caps)}）"
+                : $"体检完成（有问题）：{report.Error}";
+        }
+        catch (Exception ex)
+        {
+            Ui.Error("体检失败：" + ex.Message);
+            StatusText = "体检失败：" + ex.Message;
+        }
+        finally { Busy = false; BusyText = ""; }
     }
 
     private async Task BuildGodotOverlayAsync()
