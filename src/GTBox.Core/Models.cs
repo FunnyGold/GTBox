@@ -276,6 +276,14 @@ public sealed class GlossaryHistoryItem
         : DateTimeOffset.FromUnixTimeMilliseconds(ChangedAt).LocalDateTime.ToString("yyyy-MM-dd HH:mm");
 }
 
+  /// <summary>存档备份里的单个文件（相对路径 + 哈希 + 大小），用于还原前校验。</summary>
+  public sealed class SaveBackupFileEntry
+  {
+      public string Path { get; set; } = "";
+      public string Sha256 { get; set; } = "";
+      public long Size { get; set; }
+  }
+
 public sealed class SaveBackupInfo
 {
     public string GameId { get; set; } = "";
@@ -283,6 +291,8 @@ public sealed class SaveBackupInfo
     public string Path { get; set; } = "";
     public long CreatedAt { get; set; }
     public long SizeBytes { get; set; }
+      /// <summary>逐文件清单（v1.84.22 起）；旧备份没有这个字段，回退到只校验大小。</summary>
+      public List<SaveBackupFileEntry> Entries { get; set; } = new();
     [JsonIgnore] public string SizeText => SizeBytes < 1024 ? $"{SizeBytes} B"
         : SizeBytes < 1024 * 1024 ? $"{SizeBytes / 1024.0:F1} KB" : $"{SizeBytes / 1024.0 / 1024.0:F1} MB";
     [JsonIgnore] public string CreatedText => DateTimeOffset.FromUnixTimeMilliseconds(CreatedAt).LocalDateTime.ToString("yyyy-MM-dd HH:mm");

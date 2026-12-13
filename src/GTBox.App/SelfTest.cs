@@ -207,6 +207,7 @@ public static partial class SelfTest
             TestResidueLangCoverage(root);
             TestPatchFailure(root);
             TestBackupRestore2();
+            TestSaveBackup2();
             TestRpycPickle(root);
             TestRenpyOverlay(root);
             TestMvMzDedupe(root);
