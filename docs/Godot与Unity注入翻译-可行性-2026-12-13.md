@@ -554,3 +554,48 @@ G  D  S  C   version=100  size=241024  ^^^^^^^^^^ zstd 帧魔数
 3. 需要 .NET 侧的 zstd 实现（NuGet `ZstdSharp.Port` 或 P/Invoke libzstd）。
 
 这样 Going Flat 这类"4.4 压缩脚本导出"的游戏就能走**自动流程**，而不用手工 Python 替换。
+---
+
+## 15. 产品化：GTBox 自己就能处理 zstd 压缩的 `.gdc`（v1.84.31）✅
+
+§14 是手工 Python 改出来的证据。这一轮把它变成了**产品能力**。
+
+### 代码改动
+
+| 位置 | 改动 |
+|---|---|
+| 新文件 `GodotScriptBin.cs` | `IsGdScript` / `FindFrame` / `TryUnwrap`（头 12 字节 + zstd 帧 → 明文）/ `Wrap`（明文 → 头 + 重新压缩，level 3）；依赖 NuGet **ZstdSharp.Port 0.9.1** |
+| `GodotAdapter.ScanBinaryStrings` | 新增 `prefix` 参数：压缩脚本用 **`z<偏移>:<长度>`** 定位符（偏移是**明文**里的），普通二进制仍用 `o…` |
+| `GodotAdapter.Extract` | `.gdc` 先 `TryUnwrap` 再扫；解不开就按普通二进制扫 |
+| `GodotAdapter.TryParseOffset` | 接受 `o` 与 `z` 两种前缀 |
+| `GodotAdapter.Apply` | 压缩脚本：解压 → 现有"定长替换"逻辑改明文 → `Wrap` 重压缩；头原样保留（解压后大小不变）；pck 重打包照旧 |
+| 自测 `SelfTest.GodotGdc.cs` | 造一个 GDSC+zstd 的 mini pck，验证：解压/回包往返、能扫出文案（z 前缀）、写回后仍是合法 zstd 且明文长度不变、译文已写入。4 条 |
+| 自测总数 | 765 → **769** |
+
+### 真机验证：Going Flat（Godot 4.4.1 / pck v2 / 内嵌 exe 682 MB）
+
+| 步骤 | 结果 |
+|---|---|
+| 提取（改动前） | 22,204 条（`.gdc` 一条都没有） |
+| 提取（改动后） | **23,451 条（+1,247 条来自 `.gdc`）** |
+| 首屏那句 | `pck|ui/shell/shell.gdc  z38052:20  'Are you 18 or older?'`（偏移与手工实验完全一致） |
+| 填 3 条等长中文 → `--cli apply` | `已更新 2 个文件、3 处文本`，**20 秒重写 682 MB exe** 并自动备份（650.7 MB） |
+| 启动拍帧 + OCR | **`亻尔满18岁了吗，？`**（= 你满18岁了吗？）← 中文出现在画面上 |
+| `--cli backup --restore` | `已还原 1 个文件`；**还原后 exe SHA-256 与原始逐字符一致**（`6E1B3B97…A23A`，682,295,936 字节） |
+
+证据：`docs\evidence\godot-gtbox-pipeline-chinese.png`、`godot-gtbox-pipeline-ocr.txt`。
+
+### ⚠ 定长约束仍然存在
+
+`.gdc` 是二进制字节码，字符串表带长度字段，所以译文**不能比原文长**（超出会被跳过并提示）。
+中文比英文省字节，通常放得下；放不下的只能靠换行/缩写，或将来做"重建脚本"（风险高，暂不做）。
+
+### 现在 Godot 覆盖包路线能覆盖哪些样本
+
+| 样本 | 覆盖包可用 | 文案可提取 | 说明 |
+|---|---|---|---|
+| Project Hadal | ✅ | ✅ | `.scn` 明文，常规路径 |
+| Going Flat | ✅ | ✅ **（本轮）** | `.gdc` 是 zstd 压缩，现已能扫能写 |
+| ponedec-pinkie | ❌（禁用路径覆盖） | 部分 | 只能用常规回写 |
+| InterdimensionalTFRogueWIN | ❌（禁用路径覆盖） | 部分 | 同上 |
+| ZombieSurvivalGame | ❌ | 加密 pck 未破 | — |

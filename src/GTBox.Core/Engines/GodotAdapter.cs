@@ -138,7 +138,14 @@ public sealed class GodotAdapter : IEngineAdapter
                 var bytes = pck.ReadData(entry);
                 int before = result.Segments.Count;
                 var ext = Ext(entry.Path);
-                if (BinaryExt.Contains(ext)) ScanBinaryStrings(bytes, rel, options, result, ext == ".scn");
+                if (BinaryExt.Contains(ext))
+                {
+                    // Godot 4.4+ 的 .gdc 可能是 zstd 压缩：解压后再扫，定位符用 z 前缀区分
+                    if (ext == ".gdc" && GodotScriptBin.TryUnwrap(bytes, out var plainGdc, out _))
+                        ScanBinaryStrings(plainGdc, rel, options, result, false, "z");
+                    else
+                        ScanBinaryStrings(bytes, rel, options, result, ext == ".scn");
+                }
                 else if (ext == ".json") ScanJson(bytes, rel, options, result);
                 else if (ext is ".tscn" or ".tres") ScanQuoted(bytes, rel, options, result);
                 else ScanLines(bytes, rel, options, result);
@@ -350,7 +357,7 @@ public sealed class GodotAdapter : IEngineAdapter
     /// 且有"句子特征"的（有空格 / 有 CJK / 首字母大写且够长）。
     /// </summary>
     private static void ScanBinaryStrings(byte[] data, string rel, ExtractionOptions options,
-        ExtractionResult result, bool strictScene)
+        ExtractionResult result, bool strictScene, string prefix = "o")
     {
         var span = data.AsSpan();
         var strict = new UTF8Encoding(false, throwOnInvalidBytes: true);
@@ -369,7 +376,7 @@ public sealed class GodotAdapter : IEngineAdapter
             // .scn 里大量是骨骼/节点名（"Forearm - Right"、"IK Joint"）：只认像句子的
             if (strictScene && !LooksLikeSceneDialogue(text)) continue;
             // Locator 记成 "o<偏移>:<字节长度>"，写回时用它在原位定长替换
-            Add(result, rel, $"o{i + 4}:{len}", text, "message");
+            Add(result, rel, $"{prefix}{i + 4}:{len}", text, "message");
             i += 3 + (int)len;
         }
     }
@@ -547,7 +554,11 @@ public sealed class GodotAdapter : IEngineAdapter
                 // 二进制资源：只做"定长替换"，长度不变 → 不需要重建变体表
                 var binEntry = pck.Find(entryPath);
                 if (binEntry is null) { result.Warnings.Add($"{entryPath}：pck 里没有这个文件，跳过"); continue; }
-                var bin = pck.ReadData(binEntry);
+                var binRaw = pck.ReadData(binEntry);
+                // 压缩脚本：解压后改明文，改完再压回去（头 12 字节原样，解压后大小不变）
+                byte[]? gdcHeader = null;
+                var bin = binRaw;
+                if (ext == ".gdc" && GodotScriptBin.TryUnwrap(binRaw, out var plainBin, out gdcHeader)) bin = plainBin;
                 var mutated = (byte[])bin.Clone();
                 foreach (var seg in group)
                 {
@@ -571,7 +582,8 @@ public sealed class GodotAdapter : IEngineAdapter
                 }
                 if (!mutated.AsSpan().SequenceEqual(bin))
                 {
-                    pending[binEntry.Path.TrimStart('/')] = mutated;
+                    pending[binEntry.Path.TrimStart('/')] =
+                                gdcHeader is null ? mutated : GodotScriptBin.Wrap(gdcHeader, mutated);
                     result.FilesChanged++;
                     progress?.Report($"{entryPath}：{binaryChanged} 处（定长替换）");
                 }
@@ -726,7 +738,7 @@ public sealed class GodotAdapter : IEngineAdapter
     private static bool TryParseOffset(string locator, out int offset, out int byteLen)
     {
         offset = byteLen = 0;
-        if (string.IsNullOrEmpty(locator) || locator[0] != 'o') return false;
+        if (string.IsNullOrEmpty(locator) || locator[0] != 'o' && locator[0] != 'z') return false;
         var parts = locator[1..].Split(':');
         return parts.Length == 2 &&
                int.TryParse(parts[0], out offset) &&
