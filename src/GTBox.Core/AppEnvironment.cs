@@ -26,6 +26,36 @@ public static class AppPaths
     /// <summary>自动导入的文件数（0 = 没导入）。</summary>
     public static int MigratedFiles { get; private set; }
 
+    /// <summary>数据目录初始化时的警告（可写性检测失败等）。</summary>
+    public static string? InitializeWarning { get; private set; }
+
+    /// <summary>
+    /// 试着在目录里写一个探针文件。**带超时**：某些环境（受限沙箱、坏掉的重定向盘）
+    /// 写入会一直挂住而不是抛异常，没有超时进程就静默卡死。
+    /// </summary>
+    private static (bool ok, string why) ProbeWritable(string dir, int timeoutMs = 3000)
+    {
+        try
+        {
+            var task = Task.Run(() =>
+            {
+                Directory.CreateDirectory(dir);
+                var probe = Path.Combine(dir, ".write-probe");
+                File.WriteAllText(probe, "ok");
+                File.Delete(probe);
+                return true;
+            });
+            if (!task.Wait(timeoutMs))
+                return (false, $"写入 {timeoutMs / 1000} 秒无响应（目录可能被沙箱或磁盘重定向挡住）");
+            return task.Result ? (true, "") : (false, "写入被拒绝");
+        }
+        catch (Exception ex)
+        {
+            var inner = ex is AggregateException ag && ag.InnerException is not null ? ag.InnerException : ex;
+            return (false, inner.GetType().Name + "：" + inner.Message);
+        }
+    }
+
     public static void Initialize(string? overrideDir = null)
     {
         AppDir = AppContext.BaseDirectory;
@@ -33,18 +63,16 @@ public static class AppPaths
         // GTBOX_DATA_DIR 是测试/调试用的强制指定，不参与"自动导入旧数据"（避免污染测试）
         var isForced = overrideDir is not null || !string.IsNullOrWhiteSpace(envDir);
         var candidate = overrideDir ?? (string.IsNullOrWhiteSpace(envDir) ? Path.Combine(AppDir, "data") : envDir);
-        try
+        var (ok, why) = ProbeWritable(candidate);
+        if (ok)
         {
-            Directory.CreateDirectory(candidate);
-            var probe = Path.Combine(candidate, ".write-probe");
-            File.WriteAllText(probe, "ok");
-            File.Delete(probe);
             DataDir = candidate;
         }
-        catch
+        else
         {
             DataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GTBox");
             Directory.CreateDirectory(DataDir);
+            InitializeWarning = $"数据目录不可用（{candidate}：{why}），已临时改用 {DataDir}";
         }
 
         foreach (var d in new[] { DataDir, BackupsDir, ProjectsDir, LogsDir, SaveBackupsDir, SaveEditsDir })

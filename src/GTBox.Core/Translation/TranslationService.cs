@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+﻿using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using GTBox.Core.Models;
@@ -658,6 +658,11 @@ public sealed class TranslationService
         return _http;
     }
 
+    /// <summary>每完成这么多个请求就落一次盘（失败/取消时靠 finally 兜底）。</summary>
+    private const int SaveEveryChunks = 200;
+    /// <summary>两次落盘至少间隔这么久（大项目一次落盘几十 MB，别刷盘）。</summary>
+    private static readonly TimeSpan SaveEvery = TimeSpan.FromSeconds(15);
+
     public async Task<int> RunAsync(
         TranslationProject project,
         AppSettings settings,
@@ -698,6 +703,7 @@ public sealed class TranslationService
         var gate = new SemaphoreSlim(Math.Max(1, settings.Concurrency));
         var saveLock = new object();
         int sinceSave = 0;
+        var lastSaveAt = DateTime.UtcNow;
 
         progress?.Report(new TranslationProgress { Done = 0, Total = total, Message = $"使用 {provider.Name} 开始翻译" });
 
@@ -855,9 +861,11 @@ public sealed class TranslationService
                 gate.Release();
                 lock (saveLock)
                 {
-                    if (!preview && ++sinceSave >= 20)
+                    var nowSave = DateTime.UtcNow;
+                    if (!preview && (++sinceSave >= SaveEveryChunks || nowSave - lastSaveAt >= SaveEvery))
                     {
                         sinceSave = 0;
+                        lastSaveAt = nowSave;
                         project.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
                         Storage.ProjectStore.Save(project);
                         cache.Save();
@@ -866,11 +874,30 @@ public sealed class TranslationService
             }
         });
 
-        await Task.WhenAll(tasks);
-        if (!preview)
+        try
         {
-            Storage.ProjectStore.Save(project);
-            cache.Save(true);
+            await Task.WhenAll(tasks);
+        }
+        catch (Exception ex)
+        {
+            // 任何请求级异常都不能让已翻好的成果丢掉：先落盘再抛给上层
+            Log.Warn($"翻译中断（{ex.GetType().Name}：{ex.Message}），已保存当前进度");
+            if (!preview)
+            {
+                project.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+                Storage.ProjectStore.Save(project);
+                try { cache.Save(); } catch { }
+            }
+            throw;
+        }
+        finally
+        {
+            if (!preview)
+            {
+                project.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+                Storage.ProjectStore.Save(project);
+                try { cache.Save(true); } catch { }
+            }
         }
         // 每个请求的耗时按顺序收好，慢的排前面方便定位
         ChunkTimings.Clear();

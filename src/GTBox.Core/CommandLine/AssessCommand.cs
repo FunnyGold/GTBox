@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
 using GTBox.Core.Engines;
@@ -212,7 +212,7 @@ public static class AssessCommand
 
         var report = new AssessReport
         {
-            Title = det.Title,
+            Title = BetterTitle(det),
             EngineId = det.EngineId,
             EngineName = det.EngineName,
             Confidence = det.Confidence,
@@ -316,6 +316,22 @@ public static class AssessCommand
             }
         }
         return list;
+    }
+
+    /// <summary>「完结」「未玩」「PC」这类分类夹被当成游戏时，用 exe 名当标题更清楚。</summary>
+    private static readonly HashSet<string> CategoryDirs = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "完结", "未玩", "玩一半", "合集", "New", "老画风", "PC", "ACT", "RPG", "SLG",
+        "ADV", "其他", "其它", "游戏", "Games", "games", "bin", "win32", "win64"
+    };
+
+    private static string BetterTitle(DetectedEngine det)
+    {
+        var dirName = Path.GetFileName(det.RootDir.TrimEnd('\\', '/'));
+        var exeStem = Path.GetFileNameWithoutExtension(det.ExePath);
+        if (string.IsNullOrWhiteSpace(dirName)) return det.Title;
+        if (CategoryDirs.Contains(dirName) && !string.IsNullOrWhiteSpace(exeStem)) return exeStem;
+        return string.IsNullOrWhiteSpace(det.Title) ? dirName : det.Title;
     }
 
     /// <summary>按引擎探测打包格式（只读 header，不解包）。</summary>

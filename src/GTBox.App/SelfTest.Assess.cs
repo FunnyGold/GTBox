@@ -64,6 +64,15 @@ public static partial class SelfTest
                 scannedNoExtract[0].Notes.Any(n => n.Contains("未实测")),
                 scannedNoExtract.FirstOrDefault()?.Notes.FirstOrDefault() ?? "");
 
+            // 分类目录（「完结」这类）被当成游戏时，标题要用 exe 名
+            var catDir = Path.Combine(root, "完结");
+            var catData = Path.Combine(catDir, "www", "data");
+            Directory.CreateDirectory(catData);
+            File.WriteAllBytes(Path.Combine(catDir, "SomeGame.exe"), [0x4D, 0x5A, 0x90, 0x00]);
+            File.WriteAllText(Path.Combine(catData, "System.json"), """{"gameTitle":"X","currencyUnit":"Y"}""", new UTF8Encoding(false));
+            var catReport = AssessCommand.Probe(catDir, 30);
+            Check("体检：分类目录用 exe 名当标题", catReport.Title == "SomeGame", catReport.Title);
+
             // 不存在的路径要抛错（而不是静默返回空报告）
             var threw = false;
             try { _ = AssessCommand.Probe(Path.Combine(root, "nope"), 10); }
