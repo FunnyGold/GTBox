@@ -82,136 +82,44 @@ public static class XunityServeCommand
         Console.WriteLine($"项目：{project.GameTitle}（{project.Segments.Count} 条，可用译文 {map.Count} 条）");
         Console.WriteLine($"引擎：{det.EngineName}（{gameId[..8]}）");
 
-        // 不用 HttpListener：它依赖 http.sys，实测本机 Start() 会抛「句柄无效」。
-        // 直接 TcpListener + 手写最小 HTTP，零系统依赖。
-        var listener = new System.Net.Sockets.TcpListener(IPAddress.Loopback, port);
-        try
+        // 复用 GUI 同一个后端实现（TcpListener，零系统依赖）
+        using var server = new GTBox.Core.Runtime.XUnityBackendServer { MissStatus = missStatus };
+        server.Load(project);
+        if (!server.Start(port))
         {
-            listener.Start();
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"端口 {port} 起不来：{ex.Message}");
-            Console.WriteLine($"换一个端口：xunity-serve --game \"{gamePath}\" --port {port + 1}");
+            Console.WriteLine($"端口 {port} 起不来，换一个：--port {port + 1}");
             return 1;
         }
 
-        var prefix = $"http://127.0.0.1:{port}/";
         Console.WriteLine();
-        Console.WriteLine("XUnity 后端已启动：" + prefix);
-        Console.WriteLine("  AutoTranslatorConfig.ini 里设：[Service] Endpoint=Custom  [Custom] Url=" + prefix);
+        Console.WriteLine("XUnity 后端已启动：" + server.Url);
+        Console.WriteLine("  AutoTranslatorConfig.ini 里设：[Service] Endpoint=GoogleTranslateCompat  [Google] ServiceUrl=" + server.Url);
         Console.WriteLine(missStatus == 200
-            ? "  命中返回译文；未命中返回原文（注意：XUnity 会把「原文=原文」缓存下来，补译后建议改用 --miss-status 503）"
-            : $"  命中返回译文；未命中回 HTTP {missStatus}（XUnity 不缓存，补译后重启游戏即生效）");
+            ? "  命中返回译文；未命中返回原文（XUnity 会把「原文=原文」缓存，补译后建议 --miss-status 503）"
+            : $"  命中返回译文；未命中回 HTTP {missStatus}（XUnity 不缓存，补译后重启即生效）");
         Console.WriteLine("  Ctrl+C 结束。");
         Console.WriteLine();
 
-        long hits = 0, misses = 0;
-        var stop = false;
-        Console.CancelKeyPress += (_, e) => { e.Cancel = true; stop = true; try { listener.Stop(); } catch { } };
-
-        while (!stop)
+        var once = o.ContainsKey("once");
+        var lastHits = 0L;
+        var lastMisses = 0L;
+        while (true)
         {
-            System.Net.Sockets.TcpClient client;
-            try { client = listener.AcceptTcpClient(); }
-            catch { break; }
-
-            Task.Run(() =>
+            Thread.Sleep(500);
+            if (server.Hits != lastHits || server.Misses != lastMisses)
             {
-                try
-                {
-                    using var stream = client.GetStream();
-                    using var reader = new StreamReader(stream, Encoding.UTF8, false, 4096, leaveOpen: true);
-                    var requestLine = reader.ReadLine() ?? "";
-                    // 读掉请求头
-                    while (true)
-                    {
-                        var line = reader.ReadLine();
-                        if (string.IsNullOrEmpty(line)) break;
-                    }
-
-                    var text = "";
-                    var isGoogle = false;
-                    var parts = requestLine.Split(' ');
-                    if (parts.Length >= 2)
-                    {
-                        var target = parts[1];
-                        isGoogle = target.StartsWith("/translate_a/", StringComparison.OrdinalIgnoreCase);
-                        var q = target.IndexOf('?');
-                        var query = q >= 0 ? target[(q + 1)..] : "";
-                        foreach (var kv in query.Split('&', StringSplitOptions.RemoveEmptyEntries))
-                        {
-                            var eq = kv.IndexOf('=');
-                            if (eq <= 0) continue;
-                            var key = kv[..eq];
-                            // Custom 用 text=，GoogleTranslateCompat 用 q=
-                            if (!key.Equals("text", StringComparison.OrdinalIgnoreCase) &&
-                                !(isGoogle && key.Equals("q", StringComparison.OrdinalIgnoreCase)))
-                                continue;
-                            text = Uri.UnescapeDataString(kv[(eq + 1)..].Replace('+', ' '));
-                        }
-                    }
-
-                    var k2 = text.Trim();
-                    string translated;
-                    var status = 200;
-                    if (k2.Length > 0 && map.TryGetValue(k2, out var found))
-                    {
-                        translated = found;
-                        hits++;
-                        Console.WriteLine($"  命中 {Shorten(k2, 44)}  →  {Shorten(translated, 28)}   [{hits}/{misses}]");
-                    }
-                    else
-                    {
-                        translated = text;
-                        misses++;
-                        if (missStatus != 200) { status = missStatus; translated = ""; }
-                        if (k2.Length > 0 && misses <= 60)
-                            Console.WriteLine($"  未命中{(missStatus != 200 ? $"（回 {missStatus}，让 XUnity 别缓存）" : "")}：{Shorten(k2, 60)}");
-                    }
-
-                    string bodyText;
-                    string contentType;
-                    if (isGoogle)
-                    {
-                        // Google Translate 兼容格式：[[["译文","原文",null,null,1]],null,"en"]
-                        var json = new System.Text.Json.Nodes.JsonArray
-                        {
-                            new System.Text.Json.Nodes.JsonArray
-                            {
-                                new System.Text.Json.Nodes.JsonArray
-                                {
-                                    translated, text, null, null, 1
-                                }
-                            },
-                            null, "en"
-                        };
-                        bodyText = json.ToJsonString();
-                        contentType = "application/json; charset=utf-8";
-                    }
-                    else
-                    {
-                        bodyText = translated;
-                        contentType = "text/plain; charset=utf-8";
-                    }
-                    var payload = Encoding.UTF8.GetBytes(bodyText);
-                    var head = Encoding.ASCII.GetBytes(
-                        $"HTTP/1.1 {status} {(status == 200 ? "OK" : "No Translation")}\r\nContent-Type: " + contentType + "\r\n" +
-                        $"Content-Length: {payload.Length}\r\nConnection: close\r\n\r\n");
-                    stream.Write(head, 0, head.Length);
-                    stream.Write(payload, 0, payload.Length);
-                    stream.Flush();
-                }
-                catch { }
-                finally
-                {
-                    try { client.Close(); } catch { }
-                }
-            });
+                var hit = server.LastHit;
+                if (server.Hits != lastHits && hit is { } h)
+                    Console.WriteLine($"  命中 {Shorten(h.source, 44)}  →  {Shorten(h.translated, 28)}   [{server.Hits}/{server.Misses}]");
+                else if (server.Misses != lastMisses)
+                    Console.WriteLine($"  未命中累计 {server.Misses}");
+                lastHits = server.Hits;
+                lastMisses = server.Misses;
+            }
+            if (once) break;
         }
-
-        try { listener.Stop(); } catch { }
-        Console.WriteLine($"结束：命中 {hits} 次，未命中 {misses} 次。");
+        server.Dispose();
+        Console.WriteLine($"结束：命中 {lastHits} 次，未命中 {lastMisses} 次。");
         return 0;
     }
 

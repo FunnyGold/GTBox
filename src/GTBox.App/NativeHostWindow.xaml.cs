@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
@@ -25,6 +25,7 @@ public partial class NativeHostWindow : Window
     private bool _actionBusy;
     private readonly System.Windows.Threading.DispatcherTimer FitTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private HostChild? _host;
+    private GTBox.Core.Runtime.RuntimeTranslationPrep.Result? _prep;
 
     public NativeHostWindow(GameEntry game, Func<Task<(bool ok, string message)>>? apply,
         Func<Task<(bool ok, string message)>>? restore, bool autoTest = false)
@@ -65,12 +66,32 @@ public partial class NativeHostWindow : Window
         if (LogText.Text.Length > 20000) LogText.Text = LogText.Text[^20000..];
     }
 
+    protected override void OnClosed(EventArgs e)
+    {
+        try { _prep?.Dispose(); } catch { }
+        _prep = null;
+        base.OnClosed(e);
+    }
+
     private async Task StartAsync()
     {
         try
         {
             Log("启动游戏并等待主窗口…");
-            _session = await NativeEmbedSession.StartAsync(_game, TimeSpan.FromSeconds(90));            Log("游戏主窗口 HWND=0x" + _session.GameHwnd.ToString("X"));
+            // 按引擎准备翻译：Unity 导出 + 本地后端；Godot 生成覆盖包（不改原文件）
+        _prep?.Dispose();
+        _prep = null;
+        var project = GTBox.Core.Storage.ProjectStore.Load(_game.Id);
+        try
+        {
+            _prep = GTBox.Core.Runtime.RuntimeTranslationPrep.Prepare(_game, project);
+            Log("翻译准备：" + _prep.Summary);
+        }
+        catch (Exception ex) { Log("翻译准备失败（照常启动）：" + ex.Message); }
+
+        _session = await NativeEmbedSession.StartAsync(_game, TimeSpan.FromSeconds(90), default,
+            _prep?.ExtraArgs ?? "");
+        Log("游戏主窗口 HWND=0x" + _session.GameHwnd.ToString("X"));
             await TryEmbedAsync();
             if (_session.IsEmbedded)
             {

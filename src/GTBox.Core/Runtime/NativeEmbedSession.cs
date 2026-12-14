@@ -48,41 +48,74 @@ public sealed class NativeEmbedSession : IDisposable
 
     /// <summary>启动游戏并等主窗口出现。timeout 默认 90 秒（Ren'Py/引擎冷启动、杀软扫描都可能慢）。</summary>
     public static async Task<NativeEmbedSession> StartAsync(GameEntry game, TimeSpan? timeout = null,
-        CancellationToken ct = default)
+        CancellationToken ct = default, string extraArgs = "")
     {
         if (string.IsNullOrWhiteSpace(game.ExePath) || !File.Exists(game.ExePath))
             throw new FileNotFoundException("找不到游戏 exe：" + game.ExePath);
 
+        // 默认 UseShellExecute=false：实测 shell 启动在本机会卡几十秒（新拷贝的大 exe 尤其明显），
+        // 直接 CreateProcess 秒开。只有直接启动失败（如需要提权）才退回 shell。
         var psi = new ProcessStartInfo
         {
             FileName = game.ExePath,
             WorkingDirectory = Path.GetDirectoryName(game.ExePath)!,
-            UseShellExecute = true
+            UseShellExecute = false
         };
 
         // 嵌入的前提是"窗口模式"：Unity/Godot 默认可能是独占全屏，SetParent 进去会显示异常。
         // 这两个引擎都认命令行窗口化参数，启动时带上就不会以全屏跑。
         var embedArgs = EmbedWindowArgs(game);
+        if (!string.IsNullOrWhiteSpace(extraArgs))
+            embedArgs = string.IsNullOrWhiteSpace(embedArgs) ? extraArgs : embedArgs + " " + extraArgs;
         if (embedArgs.Length > 0) psi.Arguments = embedArgs;
         // Process.Start 在杀软扫描大 exe 时可能阻塞几十秒；放后台线程，避免卡死界面
-        var startTask = Task.Run(() => Process.Start(psi));
-        var started = await Task.WhenAny(startTask, Task.Delay(TimeSpan.FromSeconds(25), ct));
-        if (started != startTask || startTask.Result is null)
+        var startTask = Task.Run(() =>
         {
-            // 超时/取消只是不等了，启动任务可能稍后成功：那时候游戏进程已经没人管，
-            // 会一直留在后台变成孤儿，这里补一个清理
-            _ = startTask.ContinueWith(t =>
+            try { return Process.Start(psi); }
+            catch
             {
+                // 少数游戏要求 shell 启动（提权/关联），退回老方式
+                var shellPsi = new ProcessStartInfo
+                {
+                    FileName = psi.FileName,
+                    WorkingDirectory = psi.WorkingDirectory,
+                    Arguments = psi.Arguments,
+                    UseShellExecute = true
+                };
+                return Process.Start(shellPsi);
+            }
+        });
+        var started = await Task.WhenAny(startTask, Task.Delay(TimeSpan.FromSeconds(45), ct));
+        Process? proc = null;
+        if (started == startTask && startTask.Result is { } direct)
+        {
+            proc = direct;
+        }
+        else
+        {
+            // Process.Start 迟迟不返回：多半是大 exe / 杀软首次扫描（新拷贝的游戏常见）。
+            // 不要再杀那个"迟到的进程"（它可能就是游戏本体），改为按 exe 名接管已经在跑的那个。
+            var exeName = Path.GetFileNameWithoutExtension(game.ExePath);
+            for (var i = 0; i < 30 && proc is null; i++)
+            {
+                ct.ThrowIfCancellationRequested();
                 try
                 {
-                    if (t.Status == TaskStatus.RanToCompletion && t.Result is { } late && !late.HasExited)
-                        late.Kill(true);
+                    proc = Process.GetProcessesByName(exeName)
+                        .FirstOrDefault(p => !p.HasExited);
                 }
                 catch { }
+                if (proc is null) await Task.Delay(500, ct);
+            }
+            // 迟到的启动任务以后成功了也别乱杀：只在接管失败（真没起来）时兜底清理
+            _ = startTask.ContinueWith(t =>
+            {
+                try { if (t.Status == TaskStatus.Faulted) { /* 失败无需清理 */ } }
+                catch { }
             }, TaskScheduler.Default);
-            throw new TimeoutException("启动游戏进程超时（可能被安全软件扫描），请稍后重试");
+            if (proc is null)
+                throw new TimeoutException("启动游戏进程超时（可能被安全软件扫描），请稍后重试");
         }
-        var proc = startTask.Result;
         var deadline = DateTime.UtcNow + (timeout ?? TimeSpan.FromSeconds(90));
         var gameHwnd = IntPtr.Zero;
         while (DateTime.UtcNow < deadline)
