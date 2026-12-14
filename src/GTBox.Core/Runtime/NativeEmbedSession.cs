@@ -164,10 +164,10 @@ public sealed class NativeEmbedSession : IDisposable
         if (GameHwnd == IntPtr.Zero || !IsWindow(GameHwnd))
             return (false, "游戏窗口已不存在");
 
-        // 独占全屏/无边框全屏：嵌进来会黑屏或错位，直接提示走外部模式
-        if (IsLikelyFullScreen(GameHwnd))
+        // 全屏窗口嵌进来会黑屏/错位；先尝试把它"降级成窗口"（无边框全屏大多数能救），救不了才拒绝
+        if (IsLikelyFullScreen(GameHwnd) && !TryDerestrictFullscreen(GameHwnd) && IsLikelyFullScreen(GameHwnd))
         {
-            FullscreenWarning = "游戏窗口看起来是独占全屏，嵌进来会显示异常；建议用外部窗口跑（点「脱离窗口」）。";
+            FullscreenWarning = "游戏是独占全屏（D3D 独占，改不了窗口样式）。请先在游戏里按 Alt+Enter 切成窗口模式，再点「重新嵌入」。";
             return (false, FullscreenWarning!);
         }
 
@@ -453,6 +453,10 @@ public sealed class NativeEmbedSession : IDisposable
         WS_CHILD = 0x40000000, WS_VISIBLE = 0x10000000, WS_CLIPCHILDREN = 0x02000000, WS_CLIPSIBLINGS = 0x04000000;
     private const int SW_SHOW = 5;
     private const uint SWP_NOSIZE = 0x0001, SWP_NOMOVE = 0x0002, SWP_NOZORDER = 0x0004, SWP_FRAMECHANGED = 0x0020;
+    /// <summary>ShowWindow：还原被最大化的窗口。</summary>
+    private const int SW_RESTORE = 9;
+    /// <summary>标准带边框窗口样式（去掉 WS_POPUP 后用它恢复边框）。</summary>
+    private const long WS_OVERLAPPEDWINDOW = 0x00CF0000;
 
     [StructLayout(LayoutKind.Sequential)]
     private struct RECT { public int Left, Top, Right, Bottom; }
@@ -477,6 +481,46 @@ public sealed class NativeEmbedSession : IDisposable
     [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
     [DllImport("user32.dll")] private static extern IntPtr MonitorFromWindow(IntPtr hWnd, uint flags);
     [DllImport("user32.dll")] private static extern bool GetMonitorInfo(IntPtr monitor, ref MONITORINFO info);
+
+    /// <summary>
+    /// 把"无边框全屏"降级成普通窗口：还原窗口、去掉 WS_POPUP、恢复边框，再摆成 80% 屏幕大小。
+    /// 返回是否动过样式（真正的独占全屏通常无效——那种只能游戏内切窗口）。
+    /// </summary>
+    public static bool TryDerestrictFullscreen(IntPtr hwnd)
+    {
+        try
+        {
+            long style = GetWindowLongPtr(hwnd, GWL_STYLE).ToInt64();
+            if ((style & WS_POPUP) == 0 && IsLikelyFullScreen(hwnd) is false) return false;
+            ShowWindow(hwnd, SW_RESTORE);
+            var fixedStyle = (style & ~(long)WS_POPUP) | WS_OVERLAPPEDWINDOW;
+            SetWindowLongPtr(hwnd, GWL_STYLE, new IntPtr(fixedStyle));
+            SetWindowPos(hwnd, IntPtr.Zero, 0, 0, 0, 0,
+                SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER);
+            // 摆成屏幕 80%（够让引擎重建渲染目标，也不需要用户手动拖）
+            var mon = MonitorFromWindow(hwnd, 2);
+            if (mon != IntPtr.Zero)
+            {
+                var mi = new MONITORINFO { cbSize = Marshal.SizeOf<MONITORINFO>() };
+                if (GetMonitorInfo(mon, ref mi))
+                {
+                    var m = mi.rcWork;
+                    var w = Math.Max(640, (int)((m.Right - m.Left) * 0.8));
+                    var h = Math.Max(480, (int)((m.Bottom - m.Top) * 0.8));
+                    var x = m.Left + ((m.Right - m.Left) - w) / 2;
+                    var y = m.Top + ((m.Bottom - m.Top) - h) / 2;
+                    MoveWindow(hwnd, x, y, w, h, true);
+                    Log.Info($"已把全屏窗口降级为窗口：{w}×{h} @({x},{y})");
+                }
+            }
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("解除全屏失败：" + ex.Message);
+            return false;
+        }
+    }
 
     /// <summary>窗口矩形≈显示器矩形 → 判定为全屏（独占或边框全屏），不适合嵌入。</summary>
     public static bool IsLikelyFullScreen(IntPtr hwnd)
