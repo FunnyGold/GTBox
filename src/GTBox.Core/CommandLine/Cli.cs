@@ -54,6 +54,7 @@ public static class Cli
                 case "serve": return ServeCommand.Run(list.Skip(1).ToArray());
                 case "overlay": return OverlayCommand.Run(list.Skip(1).ToArray());
                 case "xunity": return XUnityCommand.Run(list.Skip(1).ToArray());
+                case "xunity-serve": return XunityServeCommand.Run(list.Skip(1).ToArray());
                 case "inject": return InjectCommand.Run(list.Skip(1).ToArray());
                 default:
                     PrintHelp();
