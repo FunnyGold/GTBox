@@ -206,6 +206,7 @@ public static partial class SelfTest
             TestXUnityExport();
             TestUnitySettings();
             TestRuntimePrep();
+            TestPerGameCalibration();
             TestEmbedDisplay();
             TestGodotGdcZstd();
             TestAssess();
@@ -219,6 +220,7 @@ public static partial class SelfTest
             TestSaveBackup2();
             TestRpycPickle(root);
             TestRenpyOverlay(root);
+            TestRenpyLanguageBlock(root);
             TestMvMzDedupe(root);
             TestMarshalFloat();
         }

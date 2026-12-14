@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
 using GTBox.Core.Storage;
@@ -27,7 +27,7 @@ public static class RenpyOverlayCommand
 
         if (!o.TryGetValue("game", out var path) || string.IsNullOrWhiteSpace(path))
         {
-            Console.WriteLine("用法：renpyoverlay --game <游戏目录> [--build] [--remove] [--check] [--json]");
+            Console.WriteLine("用法：renpyoverlay --game <游戏目录> [--build] [--remove] [--check] [--lang <语言块|auto>]");
             Console.WriteLine();
             Console.WriteLine("  往 game\\" + RenpyTranslationOverlay.FileName + " 写官方 translate None strings 覆盖层：");
             Console.WriteLine("  不改游戏原有脚本，重启游戏生效；--remove 卸载（连它编译出的 .rpyc 一起删）。");
@@ -64,6 +64,8 @@ public static class RenpyOverlayCommand
             var project0 = ProjectStore.Load(game.Id);
             var done0 = project0?.Segments.Count(s => !string.IsNullOrWhiteSpace(s.Translated)) ?? 0;
             Console.WriteLine($"项目：{(project0 is null ? "还没提取" : $"{done0}/{project0.Segments.Count} 条已译")}");
+            var langs0 = RenpyTranslationOverlay.DetectLanguages(game);
+            Console.WriteLine("语言块：" + (langs0.Count == 0 ? "（game\\tl 下没有子目录，用默认 None）" : string.Join("、", langs0)));
             return 0;
         }
 
@@ -92,7 +94,23 @@ public static class RenpyOverlayCommand
             .ToList();
         if (pairs.Count == 0) { Console.WriteLine("项目里还没有已翻译的条目。"); return 1; }
 
-        var (ok, message, entries) = RenpyTranslationOverlay.Write(game, pairs);
+        // --lang：None（默认语言）/ auto（按目标语言猜）/ 具体语言块名
+        var langArg = o.GetValueOrDefault("lang");
+        string? lang = null;
+        if (!string.IsNullOrWhiteSpace(langArg) && !langArg.Equals("None", StringComparison.OrdinalIgnoreCase))
+        {
+            if (langArg.Equals("auto", StringComparison.OrdinalIgnoreCase))
+            {
+                lang = RenpyTranslationOverlay.MatchLanguage(
+                    RenpyTranslationOverlay.DetectLanguages(game), project.TargetLang ?? "zh");
+                Console.WriteLine(lang is null
+                    ? "  auto：没在 game\\tl 里找到中文语言块，用默认 None"
+                    : "  auto：匹配到语言块 " + lang);
+            }
+            else lang = langArg;
+        }
+
+        var (ok, message, entries) = RenpyTranslationOverlay.Write(game, pairs, lang);
         Console.WriteLine((ok ? "✓ " : "✗ ") + message);
         if (ok)
             Console.WriteLine("  卸载：renpyoverlay --game \"" + game.RootDir + "\" --remove");

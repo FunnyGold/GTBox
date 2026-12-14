@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Text;
 using GTBox.Core.Models;
 
@@ -50,11 +50,28 @@ public static class RenpyTranslationOverlay
     /// 原文 == 译文的跳过。
     /// </summary>
     public static string Build(IEnumerable<(string Original, string Translated)> pairs, int maxEntries = 200000)
+        => Build(pairs, null, maxEntries);
+
+    /// <summary>
+    /// 生成覆盖层。<paramref name="language"/> 为空或 "None" 时写 <c>translate None strings</c>
+    /// （= 默认语言）；给具体语言名时写 <c>translate &lt;language&gt; strings</c>，
+    /// 并加一段 <c>init -999 python: config.language = ...</c> 把游戏切到该语言
+    /// （自建语言块不切语言的话，Ren'Py 不会用它）。
+    /// </summary>
+    public static string Build(IEnumerable<(string Original, string Translated)> pairs,
+        string? language, int maxEntries = 200000)
     {
         var seen = new HashSet<string>(StringComparer.Ordinal);
         var sb = new StringBuilder();
         sb.Append(Header).Append('\n');
-        sb.Append("translate None strings:\n");
+        var lang = string.IsNullOrWhiteSpace(language) ? "None" : language.Trim();
+        if (!lang.Equals("None", StringComparison.OrdinalIgnoreCase))
+        {
+            // 自建语言块必须同时把游戏切过去，否则 Ren'Py 不会选它
+            sb.Append("init -999 python:\n");
+            sb.Append("    config.language = \"").Append(lang.Replace("\"", "")).Append("\"\n\n");
+        }
+        sb.Append("translate ").Append(lang).Append(" strings:\n");
         int n = 0;
         foreach (var (original, translated) in pairs)
         {
@@ -69,13 +86,58 @@ public static class RenpyTranslationOverlay
         return sb.ToString();
     }
 
+    /// <summary>
+    /// 猜这个游戏有哪些语言块：看 <c>game\tl\</c> 下的子目录。
+    /// 返回目录名列表（Ren'Py 的语言块名就是目录名）。没有 tl 目录时返回空。
+    /// </summary>
+    public static List<string> DetectLanguages(GameEntry game)
+    {
+        var list = new List<string>();
+        var dir = GameDir(game);
+        if (dir is null) return list;
+        try
+        {
+            var tl = Path.Combine(dir, "tl");
+            if (!Directory.Exists(tl)) return list;
+            foreach (var d in Directory.GetDirectories(tl))
+            {
+                var name = Path.GetFileName(d);
+                if (!string.IsNullOrWhiteSpace(name)) list.Add(name);
+            }
+        }
+        catch { }
+        return list;
+    }
+
+    /// <summary>目标语言（zh/zh-CN 之类）→ 游戏里可能叫的语言块名。</summary>
+    public static string? MatchLanguage(IEnumerable<string> gameLanguages, string? targetLang)
+    {
+        if (string.IsNullOrWhiteSpace(targetLang)) return null;
+        var t = targetLang.Trim().ToLowerInvariant();
+        var zh = t.StartsWith("zh");
+        foreach (var name in gameLanguages)
+        {
+            var n = name.ToLowerInvariant();
+            if (zh && (n.Contains("schinese") || n.Contains("simp") || n == "zh" || n.StartsWith("zh_") ||
+                       n == "chinese" || n.Contains("cn")))
+                return name;
+            if (!zh && (n == t || n.StartsWith(t + "_") || n.StartsWith(t + "-"))) return name;
+        }
+        return null;
+    }
+
     /// <summary>写入覆盖层（先删旧的编译产物，让 Ren'Py 重新编译新内容）。</summary>
     public static (bool ok, string message, int entries) Write(GameEntry game,
         IReadOnlyList<(string Original, string Translated)> pairs)
+        => Write(game, pairs, null);
+
+    /// <summary>带语言块写入（language 为空 = 默认语言 None）。</summary>
+    public static (bool ok, string message, int entries) Write(GameEntry game,
+        IReadOnlyList<(string Original, string Translated)> pairs, string? language)
     {
         var dir = GameDir(game);
         if (dir is null) return (false, "没找到 Ren'Py 的 game 文件夹", 0);
-        var content = Build(pairs);
+        var content = Build(pairs, language);
         if (content.Length == 0) return (false, "没有可写入的译文对", 0);
         var path = Path.Combine(dir, FileName);
         try

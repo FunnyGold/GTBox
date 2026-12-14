@@ -230,8 +230,9 @@ public partial class NativeHostWindow : Window
             panelW = fixedSize.width;
             panelH = fixedSize.height;
         }
-        _session.Resize(panelW, panelH, stretch,
-            st.EmbedCalibrationOffsetX, st.EmbedCalibrationOffsetY, st.EmbedCalibrationScalePercent);
+        // 校准优先用"这个游戏"的；没存过就用全局默认
+        var calib = st.GetEmbedCalibration(_game.Id);
+        _session.Resize(panelW, panelH, stretch, calib.OffsetX, calib.OffsetY, calib.ScalePercent);
     }
 
     private void OnWindowSizeChanged(object sender, SizeChangedEventArgs e) => ResizeSessionToHost();

@@ -119,7 +119,11 @@ public static class RuntimeTranslationPrep
             .Where(s => !s.Excluded && !string.IsNullOrWhiteSpace(s.Translated))
             .Select(s => (Original: s.Original ?? "", Translated: s.Translated!))
             .ToList();
-        var (ok, message, entries) = GTBox.Core.Engines.RenpyTranslationOverlay.Write(game, pairs);
+        // 多语言游戏：按目标语言猜语言块；猜不到就用默认 None
+        var langBlock = GTBox.Core.Engines.RenpyTranslationOverlay.MatchLanguage(
+            GTBox.Core.Engines.RenpyTranslationOverlay.DetectLanguages(game),
+            project.TargetLang ?? "zh");
+        var (ok, message, entries) = GTBox.Core.Engines.RenpyTranslationOverlay.Write(game, pairs, langBlock);
         if (!ok)
             return new Result
             {

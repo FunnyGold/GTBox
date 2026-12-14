@@ -119,6 +119,17 @@ public sealed class ProviderSettings
     public int MaxTokens { get; set; } = 2048;
 }
 
+/// <summary>内嵌窗口的人工校准（按游戏可单独存一份）。</summary>
+public sealed class EmbedCalibration
+{
+    /// <summary>水平偏移（像素，正数往右）。</summary>
+    public int OffsetX { get; set; }
+    /// <summary>垂直偏移（像素，正数往下）。</summary>
+    public int OffsetY { get; set; }
+    /// <summary>缩放百分比（100=不缩放，50-200）。</summary>
+    public int ScalePercent { get; set; } = 100;
+}
+
 public sealed class AppSettings
 {
     public int Version { get; set; } = 1;
@@ -205,6 +216,33 @@ public sealed class AppSettings
     public int EmbedCalibrationOffsetY { get; set; }
     /// <summary>人工校准：窗口缩放百分比（100=不缩放，范围 50-200）。</summary>
     public int EmbedCalibrationScalePercent { get; set; } = 100;
+    /// <summary>
+    /// 按游戏存的人工校准（key = gameId）。有就用它，没有就用上面三个全局默认值。
+    /// 这样给某个游戏调过偏移不会影响别的游戏。
+    /// </summary>
+    public Dictionary<string, EmbedCalibration> EmbedCalibrationPerGame { get; set; } = new();
+
+    /// <summary>取某个游戏生效的校准：优先按游戏，其次全局默认。</summary>
+    public EmbedCalibration GetEmbedCalibration(string? gameId)
+    {
+        if (!string.IsNullOrWhiteSpace(gameId) &&
+            EmbedCalibrationPerGame.TryGetValue(gameId, out var perGame))
+            return perGame;
+        return new EmbedCalibration
+        {
+            OffsetX = EmbedCalibrationOffsetX,
+            OffsetY = EmbedCalibrationOffsetY,
+            ScalePercent = EmbedCalibrationScalePercent
+        };
+    }
+
+    /// <summary>给某个游戏钉一份校准（传 null 表示清除）。</summary>
+    public void SetEmbedCalibration(string gameId, EmbedCalibration? value)
+    {
+        if (string.IsNullOrWhiteSpace(gameId)) return;
+        if (value is null) EmbedCalibrationPerGame.Remove(gameId);
+        else EmbedCalibrationPerGame[gameId] = value;
+    }
     public string FontName { get; set; } = "Microsoft YaHei";
     public string LastGameId { get; set; } = "";
 
