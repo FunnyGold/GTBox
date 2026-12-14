@@ -1,4 +1,4 @@
-<Window x:Class="GTBox.App.NativeHostWindow"
+﻿<Window x:Class="GTBox.App.NativeHostWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="GTBox · 原生嵌入宿主" Width="1280" Height="860" MinWidth="940" MinHeight="600"
@@ -55,6 +55,8 @@
                     <Button Content="重新嵌入" Click="OnReEmbedClick" Style="{StaticResource SubtleButton}" Margin="0,12,0,0"/>
                     <Button Content="脱离窗口" Click="OnDetachClick" Style="{StaticResource SubtleButton}" Margin="0,6,0,0"
                             ToolTip="解除父子关系，游戏变成独立窗口继续跑"/>
+                    <Button Content="强制重排" Click="OnForceRelayout" Style="{StaticResource SubtleButton}" Margin="0,6,0,0"
+                            ToolTip="对游戏窗口连发几次尺寸变化，逼引擎按当前面板尺寸重建渲染目标。画面模糊/尺寸不对时点一下"/>
                     <Button Content="截图" Click="OnScreenshot" Style="{StaticResource SubtleButton}" Margin="0,6,0,0"/>
                     <Button Content="结束游戏" Click="OnStopGame" Style="{StaticResource DangerButton}" Margin="0,6,0,0"/>
 

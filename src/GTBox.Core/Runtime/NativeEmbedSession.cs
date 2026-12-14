@@ -221,6 +221,50 @@ public sealed class NativeEmbedSession : IDisposable
         try { MoveWindow(GameHwnd, box.x, box.y, box.width, box.height, true); } catch { }
     }
 
+    /// <summary>
+    /// 强制重排：把游戏窗口按「缩小一点 → 回目标尺寸」来回抖几次。
+    /// 多数引擎（Unity/Godot）在收到 <c>WM_SIZE</c> 后会重建渲染目标/交换链，
+    /// 用来解决"游戏自己存了分辨率偏好、嵌入后仍按旧尺寸渲染"的情况。
+    /// 返回实际发出的尺寸序列（方便测试与日志）。
+    /// </summary>
+    public IReadOnlyList<(int width, int height)> ForceRelayout(int rounds = 3)
+    {
+        var sent = new List<(int, int)>();
+        if (!IsEmbedded) return sent;
+        var targetW = Math.Max(64, _lastWidth);
+        var targetH = Math.Max(64, _lastHeight);
+        foreach (var (w, h) in RelayoutPlan(targetW, targetH, rounds))
+        {
+            try
+            {
+                MoveWindow(GameHwnd, 0, 0, w, h, true);
+                sent.Add((w, h));
+                Thread.Sleep(70);   // Core 不是 WPF，别用 Dispatcher；70ms 足够消息泵处理 WM_SIZE
+            }
+            catch { break; }
+        }
+        // 最后一定落回目标尺寸
+        try { MoveWindow(GameHwnd, 0, 0, targetW, targetH, true); } catch { }
+        return sent;
+    }
+
+    /// <summary>
+    /// 重排用的尺寸序列：以目标尺寸为基准，每次先减 2 像素再回到目标，重复 rounds 轮。
+    /// 抽出纯函数是为了能确定性自测（不依赖真实窗口）。
+    /// </summary>
+    public static IReadOnlyList<(int width, int height)> RelayoutPlan(int targetW, int targetH, int rounds = 3)
+    {
+        var w = Math.Max(64, targetW);
+        var h = Math.Max(64, targetH);
+        var list = new List<(int, int)>();
+        for (var i = 0; i < Math.Clamp(rounds, 1, 6); i++)
+        {
+            list.Add((Math.Max(64, w - 2), Math.Max(64, h - 2)));
+            list.Add((w, h));
+        }
+        return list;
+    }
+
     /// <summary>解除父子关系并还原窗口样式（游戏变成独立窗口继续跑）。</summary>
     public void Detach()
     {

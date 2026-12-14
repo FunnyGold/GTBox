@@ -1,4 +1,4 @@
-using GTBox.Core.Runtime;
+﻿using GTBox.Core.Runtime;
 
 namespace GTBox.App;
 
@@ -43,7 +43,19 @@ public static partial class SelfTest
             filled.width == 1000 && filled.height == 1000 && filled.x == 0 && filled.y == 0,
             $"{filled.width}×{filled.height}");
 
-        // ⑤ 极窄面板不会算出 0 宽高
+        // ⑤ 强制重排的尺寸序列：抖动后必须回到目标尺寸
+        var plan = GTBox.Core.Runtime.NativeEmbedSession.RelayoutPlan(802, 749, 3);
+        Check("内嵌尺寸：重排序列 6 次，抖动后回到目标尺寸",
+            plan.Count == 6 &&
+            plan.Where((_, i) => i % 2 == 1).All(p => p.width == 802 && p.height == 749) &&
+            plan.Where((_, i) => i % 2 == 0).All(p => p.width == 800 && p.height == 747),
+            $"{plan.Count} 次，末次 {plan[^1].width}×{plan[^1].height}");
+        var plan1 = GTBox.Core.Runtime.NativeEmbedSession.RelayoutPlan(64, 64, 1);
+        Check("内嵌尺寸：极小窗口重排不会算出 <64",
+            plan1.All(p => p.width >= 64 && p.height >= 64),
+            string.Join(",", plan1.Select(p => $"{p.width}x{p.height}")));
+
+        // ⑥ 极窄面板不会算出 0 宽高
         var tiny = EmbedDisplay.Fit(1920, 1080, 500, 100, false);
         Check("内嵌尺寸：极端比例下宽高不为 0", tiny.width > 0 && tiny.height > 0,
             $"{tiny.width}×{tiny.height}");

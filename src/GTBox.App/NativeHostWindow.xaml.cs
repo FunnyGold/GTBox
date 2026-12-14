@@ -1,4 +1,5 @@
 ﻿using System.IO;
+using System.Threading;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
@@ -116,6 +117,18 @@ public partial class NativeHostWindow : Window
             Log("父窗口=0x" + GetParentOf(_session.GameHwnd).ToString("X") +
                 "（宿主子窗口=0x" + _host!.Hwnd.ToString("X") + "）");
 
+            // 自测钩子：GTBOX_HOSTTEST_RELAYOUT=1 时嵌入后自动点一次「强制重排」，
+            // 让自动化测试也能验证这条路（按钮本身要人工点）。
+            if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_RELAYOUT")))
+            {
+                try
+                {
+                    await Task.Delay(700);
+                    OnForceRelayout(this, new RoutedEventArgs());
+                }
+                catch (Exception ex) { Log("自测重排失败：" + ex.Message); }
+            }
+
             if (_autoTest)
             {
                 await Task.Delay(9000);
@@ -183,6 +196,26 @@ public partial class NativeHostWindow : Window
     }
 
     private void OnWindowSizeChanged(object sender, SizeChangedEventArgs e) => ResizeSessionToHost();
+
+    /// <summary>强制重排：游戏自己存了分辨率偏好、嵌入后画面尺寸/清晰度不对时用。</summary>
+    private void OnForceRelayout(object sender, RoutedEventArgs e)
+    {
+        if (_session is not { IsEmbedded: true })
+        {
+            Log("还没嵌入，无法重排。");
+            return;
+        }
+        try
+        {
+            // 先按面板重新摆一次，再抖几下去逼引擎重建
+            ResizeSessionToHost();
+            Thread.Sleep(120);
+            var sent = _session.ForceRelayout(3);
+            ResizeSessionToHost();
+            Log($"强制重排完成：发了 {sent.Count} 次尺寸变化，最后按面板 {(_session.LastLaunchSize.width)}×{(_session.LastLaunchSize.height)} 摆正。");
+        }
+        catch (Exception ex) { Log("强制重排失败：" + ex.Message); }
+    }
 
     private async void OnApplyClick(object sender, RoutedEventArgs e)
     {
