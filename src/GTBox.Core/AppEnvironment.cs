@@ -190,6 +190,8 @@ public sealed class AppSettings
     public int EmbedFixedHeight { get; set; } = 720;
     /// <summary>嵌入后的缩放方式：fit=等比+居中黑边（默认）/ stretch=拉伸铺满。</summary>
     public string EmbedAspect { get; set; } = "fit";
+    /// <summary>嵌入成功后自动做一次尺寸重排（逼引擎按面板尺寸重建渲染目标）。默认开。</summary>
+    public bool EmbedAutoRelayout { get; set; } = true;
     public string FontName { get; set; } = "Microsoft YaHei";
     public string LastGameId { get; set; } = "";
 

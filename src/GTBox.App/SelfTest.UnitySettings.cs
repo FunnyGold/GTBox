@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Text;
 using GTBox.Core;
 
@@ -24,6 +24,15 @@ public static partial class SelfTest
 
             // ① 默认是"关"（不允许自动装 IL2CPP）
             Check("Unity 设置：IL2CPP 自动安装默认关闭", oldAllow == false, "AllowIl2CppAutoInstall=" + oldAllow);
+
+            // ①b 内嵌自动重排默认开、且能落盘
+            var oldAuto = s.EmbedAutoRelayout;
+            Check("Unity 设置：内嵌自动重排默认开启", oldAuto, "EmbedAutoRelayout=" + oldAuto);
+            s.EmbedAutoRelayout = false;
+            SettingsStore.Save(s);
+            Check("Unity 设置：内嵌自动重排能落盘", !SettingsStore.Load().EmbedAutoRelayout, "重读为 false");
+            s.EmbedAutoRelayout = oldAuto;
+            SettingsStore.Save(s);
 
             // ② 改完能存、读回来还在
             s.AllowIl2CppAutoInstall = true;

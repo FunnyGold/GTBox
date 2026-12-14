@@ -117,7 +117,21 @@ public partial class NativeHostWindow : Window
             Log("父窗口=0x" + GetParentOf(_session.GameHwnd).ToString("X") +
                 "（宿主子窗口=0x" + _host!.Hwnd.ToString("X") + "）");
 
-            // 自测钩子：GTBOX_HOSTTEST_RELAYOUT=1 时嵌入后自动点一次「强制重排」，
+            // 自动重排：引擎建交换链有延迟，等一小会儿再抖（设置里可关）。
+        if (GTBox.Core.SettingsStore.Load().EmbedAutoRelayout)
+        {
+            try
+            {
+                await Task.Delay(1200);
+                ResizeSessionToHost();
+                var sentAuto = _session.ForceRelayout(2);
+                ResizeSessionToHost();
+                Log($"自动重排完成：发了 {sentAuto.Count} 次尺寸变化。");
+            }
+            catch (Exception ex) { Log("自动重排失败（可手动点「强制重排」）：" + ex.Message); }
+        }
+
+        // 自测钩子：GTBOX_HOSTTEST_RELAYOUT=1 时嵌入后自动点一次「强制重排」，
             // 让自动化测试也能验证这条路（按钮本身要人工点）。
             if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_RELAYOUT")))
             {

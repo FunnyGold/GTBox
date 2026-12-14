@@ -1778,6 +1778,9 @@
                                                 <CheckBox Content="跟随 GTBox 面板大小" Style="{StaticResource DarkCheckBox}"
                                                           IsChecked="{Binding EmbedFollowPanel}" Margin="0,0,22,10"
                                                           ToolTip="启动时按宿主面板的真实像素尺寸启动游戏，避免先渲染 1600×900 再被缩放（文字会糊）"/>
+                                                <CheckBox Content="嵌入后自动重排一次" Style="{StaticResource DarkCheckBox}"
+                                                          IsChecked="{Binding EmbedAutoRelayout}" Margin="0,0,22,10"
+                                                          ToolTip="嵌入成功后自动抖一次尺寸，逼引擎按面板尺寸重建渲染目标（画面糊时不用手动点「强制重排」）"/>
                                                 <CheckBox Content="保持宽高比（留黑边）" Style="{StaticResource DarkCheckBox}"
                                                           IsChecked="{Binding EmbedKeepAspect}" Margin="0,0,22,10"
                                                           ToolTip="勾上=等比缩放并居中；不勾=拉伸铺满（可能变形）"/>

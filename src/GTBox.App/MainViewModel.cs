@@ -921,6 +921,13 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         set { Settings.EmbedFixedHeight = Math.Clamp(value, 200, 4320); OnPropertyChanged(); SaveSettingsDebounced(); }
     }
 
+    /// <summary>嵌入成功后自动做一次尺寸重排（默认开）。</summary>
+    public bool EmbedAutoRelayout
+    {
+        get => Settings.EmbedAutoRelayout;
+        set { Settings.EmbedAutoRelayout = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
     /// <summary>嵌入后是否等比缩放（true=等比+黑边，false=拉伸铺满）。</summary>
     public bool EmbedKeepAspect
     {
