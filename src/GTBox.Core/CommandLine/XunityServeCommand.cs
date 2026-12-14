@@ -32,7 +32,7 @@ public static class XunityServeCommand
 
         if (!o.TryGetValue("game", out var gamePath) || string.IsNullOrWhiteSpace(gamePath))
         {
-            Console.WriteLine("用法：xunity-serve --game <游戏> [--port 8731] [--once]");
+            Console.WriteLine("用法：xunity-serve --game <游戏> [--port 8731] [--miss-status 200|503] [--once]");
             Console.WriteLine();
             Console.WriteLine("给 XUnity.AutoTranslator 当翻译后端（Unity 唯一不改包的中文化方式）：");
             Console.WriteLine("  1) 游戏里装 BepInEx + XUnity.AutoTranslator（dll 自备，GTBox 不分发）");
@@ -64,6 +64,10 @@ public static class XunityServeCommand
         }
 
         var port = int.TryParse(o.GetValueOrDefault("port", "8731"), out var pt) && pt > 0 && pt < 65536 ? pt : 8731;
+        // 未命中怎么回：默认 200 + 原文（界面不会空白，但 XUnity 会把"原文=原文"缓存下来，
+        // 以后补译了也不会再生效）。要避免这个坑就 --miss-status 503：XUnity 会当成失败，
+        // 不缓存、下次再问，补译后重启游戏就生效。
+        var missStatus = int.TryParse(o.GetValueOrDefault("miss-status", "200"), out var ms) && ms >= 200 && ms <= 599 ? ms : 200;
 
         // 精确匹配表（原文 → 译文）；XUnity 传来的 text 已 URL 解码
         var map = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -96,7 +100,10 @@ public static class XunityServeCommand
         Console.WriteLine();
         Console.WriteLine("XUnity 后端已启动：" + prefix);
         Console.WriteLine("  AutoTranslatorConfig.ini 里设：[Service] Endpoint=Custom  [Custom] Url=" + prefix);
-        Console.WriteLine("  命中返回译文，未命中返回原文（XUnity 自己会缓存）。Ctrl+C 结束。");
+        Console.WriteLine(missStatus == 200
+            ? "  命中返回译文；未命中返回原文（注意：XUnity 会把「原文=原文」缓存下来，补译后建议改用 --miss-status 503）"
+            : $"  命中返回译文；未命中回 HTTP {missStatus}（XUnity 不缓存，补译后重启游戏即生效）");
+        Console.WriteLine("  Ctrl+C 结束。");
         Console.WriteLine();
 
         long hits = 0, misses = 0;
@@ -147,6 +154,7 @@ public static class XunityServeCommand
 
                     var k2 = text.Trim();
                     string translated;
+                    var status = 200;
                     if (k2.Length > 0 && map.TryGetValue(k2, out var found))
                     {
                         translated = found;
@@ -157,7 +165,9 @@ public static class XunityServeCommand
                     {
                         translated = text;
                         misses++;
-                        if (k2.Length > 0 && misses <= 60) Console.WriteLine("  未命中：" + Shorten(k2, 66));
+                        if (missStatus != 200) { status = missStatus; translated = ""; }
+                        if (k2.Length > 0 && misses <= 60)
+                            Console.WriteLine($"  未命中{(missStatus != 200 ? $"（回 {missStatus}，让 XUnity 别缓存）" : "")}：{Shorten(k2, 60)}");
                     }
 
                     string bodyText;
@@ -186,7 +196,7 @@ public static class XunityServeCommand
                     }
                     var payload = Encoding.UTF8.GetBytes(bodyText);
                     var head = Encoding.ASCII.GetBytes(
-                        "HTTP/1.1 200 OK\r\nContent-Type: " + contentType + "\r\n" +
+                        $"HTTP/1.1 {status} {(status == 200 ? "OK" : "No Translation")}\r\nContent-Type: " + contentType + "\r\n" +
                         $"Content-Length: {payload.Length}\r\nConnection: close\r\n\r\n");
                     stream.Write(head, 0, head.Length);
                     stream.Write(payload, 0, payload.Length);

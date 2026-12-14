@@ -435,7 +435,13 @@ public static class AssessCommand
     {
         if (packaging.Contains("加密或损坏")) yield return "这个包打不开：可能是加密 pck（目前未破）";
         if (packaging.Contains("回写不支持归档")) yield return "Ren'Py 的脚本在 .rpa 里：只能先解包成散装 .rpy 再改";
-        if (packaging.Contains("IL2CPP")) yield return "Unity IL2CPP：只能提取，回写未实现";
+        if (packaging.Contains("IL2CPP")) yield return "Unity IL2CPP：只能提取，回写未实现（中文走下面的运行时路线）";
+        // Unity 的正确中文路线是运行时替换（XUnity）。看到"只读"容易以为没救，这里直接给出下一步。
+        if (packaging.StartsWith("Unity", StringComparison.OrdinalIgnoreCase))
+        {
+            yield return "中文路线：xunity --install（装 BepInEx+XUnity）→ extract/translate → xunity --export auto";
+            yield return "（IL2CPP 需要 BepInEx 6 BE，GTBox 只给手动步骤，不自动装）";
+        }
     }
 
     /// <summary>各引擎支持的作弊方式。</summary>
