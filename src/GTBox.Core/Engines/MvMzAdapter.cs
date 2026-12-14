@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using GTBox.Core.Models;
@@ -70,7 +70,9 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
                 int before = result.Segments.Count;
                 ExtractFromFile(node, rel, options, result);
                 result.FilesScanned++;
-                progress?.Report($"{rel}：新增 {result.Segments.Count - before} 条");
+                // 说"扫到 N 条"而不是"新增 N 条"：体检（audit）也会走这里，
+                // "新增"会被读成"项目里新增了 N 条"，其实只是本次扫描到这么多文本。
+                progress?.Report($"{rel}：扫到 {result.Segments.Count - before} 条文本");
             }
             catch (Exception ex)
             {

@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using System.Text.RegularExpressions;
 using GTBox.Core.Kirikiri;
 using GTBox.Core.Models;
@@ -58,7 +58,8 @@ public sealed class Xp3Adapter : IEngineAdapter
                 catch (Exception ex) { result.Warnings.Add($"{rel}::{entry.Name} 读取失败：{ex.Message}"); }
             }
             result.FilesScanned++;
-            progress?.Report($"{rel}：{read} 个脚本，新增 {result.Segments.Count - before} 条");
+                // 同 MV/MZ：说"扫到 N 条文本"，避免被读成"项目里新增了 N 条"
+                progress?.Report($"{rel}：{read} 个脚本，扫到 {result.Segments.Count - before} 条文本");
             if (encrypted > 0)
                 result.Warnings.Add($"{rel} 有 {encrypted} 个加密 .ks 条目，无法读取（需要该游戏的 XP3 解密方案）。");
         }

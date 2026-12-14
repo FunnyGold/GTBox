@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Threading;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -117,8 +117,21 @@ public partial class NativeHostWindow : Window
         Log($"启动分辨率：{launchW}×{launchH}" +
             (string.Equals(settings.EmbedLaunchMode, "fixed", StringComparison.OrdinalIgnoreCase) ? "（固定）" : "（跟随面板）"));
 
-        _session = await NativeEmbedSession.StartAsync(_game, TimeSpan.FromSeconds(90), default,
-            _prep?.ExtraArgs ?? "", launchW, launchH);
+        // 等窗口期间每 10 秒报一次进度：Godot 大包首启动实测能到 80 秒，不打字用户以为卡死了
+        var waited = 0;
+        var waitingTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(10) };
+        waitingTimer.Tick += (_, _) =>
+        {
+            waited += 10;
+            if (_session is not { IsEmbedded: true }) Log($"仍在等待游戏窗口…（已 {waited} 秒，大引擎首启动可能较慢）");
+        };
+        waitingTimer.Start();
+        try
+        {
+            _session = await NativeEmbedSession.StartAsync(_game, TimeSpan.FromSeconds(120), default,
+                _prep?.ExtraArgs ?? "", launchW, launchH);
+        }
+        finally { waitingTimer.Stop(); }
         Log("游戏主窗口 HWND=0x" + _session.GameHwnd.ToString("X"));
             await TryEmbedAsync();
             if (_session.IsEmbedded)
