@@ -52,6 +52,7 @@ public static class OcrCommand
             Console.WriteLine("用法：ocr --image <图片> [--lang zh-Hans-CN] [--json]");
             Console.WriteLine("      ocr --langs                                      （列出本机可用的 OCR 语言）");
             Console.WriteLine("      ocr --game <游戏> [--seconds 8] [--lang ...] [--json]");
+            Console.WriteLine("      ocr --game <游戏> --click \"I AGREE\" [--after 3]   在画面上找到文字并点它（过启动门）");
             return 1;
         }
 
@@ -68,19 +69,33 @@ public static class OcrCommand
         var project = ProjectStore.Load(gameId);
 
         var seconds = int.TryParse(o.GetValueOrDefault("seconds", "8"), out var s) && s > 0 ? s : 8;
-        Console.WriteLine($"启动 {det.Title}（{det.EngineName}），等 {seconds} 秒后截图…");
-
-        using var proc = Process.Start(new ProcessStartInfo
+        var attach = o.ContainsKey("attach");
+        Process? proc = null;
+        if (attach)
         {
-            FileName = det.ExePath,
-            WorkingDirectory = det.RootDir,
-            UseShellExecute = false
-        });
-        if (proc is null) { Console.WriteLine("启动失败"); return 1; }
+            // --attach：复用已经在跑的游戏窗口（反复交互时别每次都新开一个）
+            var exeName = Path.GetFileNameWithoutExtension(det.ExePath);
+            proc = Process.GetProcessesByName(exeName).FirstOrDefault();
+            if (proc is null) { Console.WriteLine($"没有正在运行的 {exeName}，请先启动游戏（或去掉 --attach）。"); return 1; }
+            Console.WriteLine($"附加到已在运行的游戏（PID {proc.Id}），不新开进程…");
+            Thread.Sleep(800);
+        }
+        else
+        {
+            Console.WriteLine($"启动 {det.Title}（{det.EngineName}），等 {seconds} 秒后截图…");
+            proc = Process.Start(new ProcessStartInfo
+            {
+                FileName = det.ExePath,
+                WorkingDirectory = det.RootDir,
+                UseShellExecute = false
+            });
+            if (proc is null) { Console.WriteLine("启动失败"); return 1; }
+        }
 
         // 等到出现主窗口（最多 seconds 秒），再等 2 秒让画面稳定
         var sw = Stopwatch.StartNew();
-        while (sw.Elapsed.TotalSeconds < seconds && !proc.HasExited)
+        var waitBudget = attach ? 5 : seconds;
+        while (sw.Elapsed.TotalSeconds < waitBudget && !proc.HasExited)
         {
             proc.Refresh();
             if (proc.MainWindowHandle != IntPtr.Zero) break;
@@ -98,7 +113,60 @@ public static class OcrCommand
         try { File.WriteAllBytes(shotPath, png); Console.WriteLine("截图：" + shotPath); } catch { }
 
         var ocrLines = OcrService.RecognizePngAsync(png, lang).GetAwaiter().GetResult();
-        try { if (!proc.HasExited) proc.Kill(true); } catch { }
+
+        // --click <文字>：在画面上找到这段文字并点它（用来过 18+ 警告页之类的启动门）
+        if (o.TryGetValue("click", out var clickText) && !string.IsNullOrWhiteSpace(clickText))
+        {
+          var want = clickText.Trim();
+          var times = int.TryParse(o.GetValueOrDefault("click-times", "1"), out var ct) && ct > 0 ? ct : 1;
+          var wait = int.TryParse(o.GetValueOrDefault("after", "3"), out var aw) && aw >= 0 ? aw : 3;
+          var rect = default(OcrService.NativeRect);
+          var okRect = OcrService.TryGetWindowRect(hwnd, out rect);
+
+          // click=center：点窗口正中间（很多 Unity 启动门是"任意点击继续"）
+          if (want.Equals("center", StringComparison.OrdinalIgnoreCase))
+          {
+              if (!okRect) { Console.WriteLine("拿不到窗口矩形，没法点中心"); }
+              else
+              {
+                  var ccx = (rect.Left + rect.Right) / 2;
+                  var ccy = (rect.Top + rect.Bottom) / 2;
+                  for (var i = 0; i < times; i++)
+                  {
+                      OcrService.ClickAt(hwnd, ccx, ccy);
+                      Console.WriteLine($"点击窗口中心 @({ccx},{ccy})  第 {i + 1}/{times} 次");
+                      Thread.Sleep(900);
+                  }
+              }
+          }
+          else
+          {
+              for (var round = 0; round < times; round++)
+              {
+                  var hitLine = ocrLines.FirstOrDefault(l => l.Text.Contains(want, StringComparison.OrdinalIgnoreCase));
+                  if (hitLine is null)
+                  {
+                      Console.WriteLine(round == 0 ? $"画面里没有找到「{want}」，不点。" : $"第 {round + 1} 轮没找到「{want}」，停止。");
+                      break;
+                  }
+                  var cx = (int)(hitLine.Left + hitLine.Width / 2) + (okRect ? rect.Left : 0);
+                  var cy = (int)(hitLine.Top + hitLine.Height / 2) + (okRect ? rect.Top : 0);
+                  Console.WriteLine($"点击「{hitLine.Text.Trim()}」@({cx},{cy})  第 {round + 1}/{times} 次");
+                  OcrService.ClickAt(hwnd, cx, cy);
+                  Thread.Sleep(1200);
+                  var pngN = OcrService.CaptureWindow(hwnd);
+                  if (pngN is not null)
+                      ocrLines = OcrService.RecognizePngAsync(pngN, lang).GetAwaiter().GetResult();
+              }
+          }
+
+          Thread.Sleep(wait * 1000);
+          var png2 = OcrService.CaptureWindow(hwnd);
+          if (png2 is not null)
+              ocrLines = OcrService.RecognizePngAsync(png2, lang).GetAwaiter().GetResult();
+        }
+
+        if (!attach) { try { if (!proc.HasExited) proc.Kill(true); } catch { } }
 
         return Report(ocrLines, project, wantJson, det.Title);
     }

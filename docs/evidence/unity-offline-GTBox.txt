@@ -1,0 +1,18 @@
+// GTBox 导出的 XUnity.AutoTranslator 译文表
+// 游戏：ASmallVillage    目标语言：zh-CN    导出：2026-12-14 16:04
+// 用法：把这一整个 Translation 目录放到  BepInEx\Translation\  下（或游戏根目录\Translation\），
+//       游戏里 XUnity 的语言设置选对应的 zh-CN，重启游戏即生效。
+// 注意：游戏里第一次运行需要 XUnity 已完成初始化；同一条原文只写一次。
+CG GALLERY=CG 鉴赏
+CLOSE=关闭
+CONTINUE=GT继续
+CREDITS=GT制作
+Confirmation message.=确认消息。
+EXIT=GT退出
+NEW GAME=GT开头的新游戏
+NO=否
+RETURN=返回
+SCENE GALLERY=GT场景鉴赏
+SCRIPT NAVIGATOR=剧本导航
+SETTINGS=GT设置
+YES=是

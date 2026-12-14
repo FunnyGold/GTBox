@@ -1,0 +1,30 @@
+Unity 运行时翻译最终证据（GTBox v1.84.44 · A Small Village_v0.7 · Unity 2019.1 Mono）
+====================================================================
+
+做法：
+  xunity --install       装 BepInEx 5.4.23.2 + XUnity.AutoTranslator 5.6.1 并写配置
+  xunity-serve           起本地后端（Google 兼容端点 + Custom 端点）
+  启动游戏 → 点窗口中心 5 次过 18+ 警告页 → OCR 主菜单
+
+原版英文菜单：
+  NEW GAME / CONTINUE / SETTINGS / SCENE GALLERY / CREDITS / EXIT
+
+注入后 OCR 读到的画面（中文）：
+  新 游 戏
+  设 置
+  场 景 画 廊
+  退 出
+  在 制 品      （= 制作人员，OCR 误读）
+
+后端日志：
+  命中 NEW GAME  →  开始新游戏   [1/0]
+
+后端自检（Google 兼容端点）：
+  GET /translate_a/single?client=gtx&sl=en&tl=zh-CN&q=NEW GAME
+  返回 JSON 数组，第一项是译文「开始新游戏」，第二项是原文「NEW GAME」
+
+结论：
+  Unity（Mono）游戏在**不修改任何游戏文件**的前提下，运行时主菜单显示中文。
+  链路 = BepInEx 注入 → XUnity 拦截文本 → GTBox 本地端点供给译文 → 画面替换。
+
+截图：docs\evidence\unity-menu-chinese.png

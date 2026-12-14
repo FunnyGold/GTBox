@@ -274,6 +274,38 @@ public static class OcrService
         catch { return 0; }
     }
 
+    /// <summary>窗口矩形（屏幕坐标，公开给命令行用来换算点击位置）。</summary>
+    public struct NativeRect { public int Left, Top, Right, Bottom; }
+
+    public static bool TryGetWindowRect(IntPtr hwnd, out NativeRect rect)
+    {
+        rect = default;
+        if (!GetWindowRect(hwnd, out var r)) return false;
+        rect = new NativeRect { Left = r.Left, Top = r.Top, Right = r.Right, Bottom = r.Bottom };
+        return true;
+    }
+
+    [DllImport("user32.dll")] private static extern bool ClientToScreen(IntPtr hWnd, ref POINT pt);
+    [StructLayout(LayoutKind.Sequential)] private struct POINT { public int X, Y; }
+    [DllImport("user32.dll")] private static extern void mouse_event(uint flags, uint dx, uint dy, uint data, IntPtr extra);
+    [DllImport("user32.dll")] private static extern bool SetCursorPos(int x, int y);
+
+    /// <summary>把窗口切到前台并在屏幕坐标 (x,y) 点一下。</summary>
+    public static void ClickAt(IntPtr hwnd, int screenX, int screenY)
+    {
+        try
+        {
+            SetForegroundWindow(hwnd);
+            Thread.Sleep(300);
+            SetCursorPos(screenX, screenY);
+            Thread.Sleep(150);
+            mouse_event(0x0002, 0, 0, 0, IntPtr.Zero);   // LEFT DOWN
+            Thread.Sleep(80);
+            mouse_event(0x0004, 0, 0, 0, IntPtr.Zero);   // LEFT UP
+        }
+        catch { }
+    }
+
     /// <summary>截一个窗口的图像（PrintWindow，后台窗口也能截到，不会抢焦点）。</summary>
     public static byte[]? CaptureWindow(IntPtr hwnd)
     {

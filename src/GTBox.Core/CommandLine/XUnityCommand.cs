@@ -25,7 +25,8 @@ public static class XUnityCommand
             Console.WriteLine("用法：");
             Console.WriteLine("  xunity --install --game <游戏目录> [--port 8731]     一键装 BepInEx + XUnity 并写好配置");
             Console.WriteLine("  xunity --check   --game <游戏目录>                    看环境（装没装、译文该放哪）");
-            Console.WriteLine("  xunity --export  --game <游戏目录> --export <目录>    导出译文表（给 XUnity 用）");
+            Console.WriteLine("  xunity --export  --game <游戏目录> --export auto      导出译文表到游戏内 BepInEx\\Translation\\<语言>");
+            Console.WriteLine("                   --export <目录>                       或导出到指定目录");
             Console.WriteLine("  xunity --import  --game <游戏目录> --import <目录>    导入 XUnity 已有的译文");
             Console.WriteLine();
             Console.WriteLine("运行时翻译还要起后端：GTBox.exe --cli xunity-serve --game <游戏> [--port 8731]");
@@ -64,6 +65,17 @@ public static class XUnityCommand
 
         if (o.TryGetValue("export", out var exportDir))
         {
+            // export=auto / default：直接写进游戏的 BepInEx\Translation\<语言>（XUnity 就读这里）
+            if (exportDir.Equals("auto", StringComparison.OrdinalIgnoreCase) ||
+                exportDir.Equals("default", StringComparison.OrdinalIgnoreCase))
+            {
+                // 目录名必须和 AutoTranslatorConfig.ini 里的 [General] Language 一致，
+                // 否则 XUnity 读不到（它按 Language 去找 Translation\<Language>\Text）。
+                var lang = ReadConfiguredLanguage(game.RootDir)
+                           ?? (string.IsNullOrWhiteSpace(project.TargetLang) ? "zh" : project.TargetLang!);
+                exportDir = Path.Combine(game.RootDir, "BepInEx", "Translation", lang);
+                Console.WriteLine("导出到游戏内的 XUnity 译文目录：" + exportDir);
+            }
             var (count, path) = UnityXUnity.Export(project, exportDir);
             Console.WriteLine($"已导出 {count} 条译文 → {path}");
             Console.WriteLine("把 Translation 目录放到 BepInEx\\Translation\\ 下（或游戏根目录\\Translation\\），重启游戏即可。");
@@ -81,6 +93,29 @@ public static class XUnityCommand
         Console.WriteLine("需要 --export <目录> 或 --import <目录>");
         return 1;
     }
+    /// <summary>读游戏里 AutoTranslatorConfig.ini 的 [General] Language；没有就返回 null。</summary>
+    private static string? ReadConfiguredLanguage(string gameRoot)
+    {
+        try
+        {
+            var cfg = Path.Combine(gameRoot, "BepInEx", "config", "AutoTranslatorConfig.ini");
+            if (!File.Exists(cfg)) return null;
+            var section = "";
+            foreach (var line in File.ReadAllLines(cfg))
+            {
+                var t = line.Trim();
+                if (t.StartsWith('[') && t.EndsWith(']')) { section = t[1..^1].Trim(); continue; }
+                if (section.Equals("General", StringComparison.OrdinalIgnoreCase) && t.StartsWith("Language="))
+                {
+                    var v = t["Language=".Length..].Trim();
+                    return string.IsNullOrWhiteSpace(v) ? null : v;
+                }
+            }
+        }
+        catch { }
+        return null;
+    }
+
     /// <summary>
     /// 检查 Unity 游戏能不能走 XUnity.AutoTranslator 路线（Unity 唯一不改包的中文化方式）。
     /// 只读：不动游戏任何文件。

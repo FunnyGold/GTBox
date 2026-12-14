@@ -203,6 +203,7 @@ public static partial class SelfTest
             TestGodotOverlay(root);
             TestGodotOverlayGate();
             TestOcr();
+            TestXUnityExport();
             TestGodotGdcZstd();
             TestAssess();
             TestLibraryOps();
