@@ -179,6 +179,8 @@ public sealed class AppSettings
     public bool AllowIl2CppAutoInstall { get; set; }
     /// <summary>Unity 中文字体替换：给 XUnity 用的 TTF（解决方块字），留空=不替换。</summary>
     public string UnityCjkFontPath { get; set; } = "";
+    /// <summary>TMP 字体 asset bundle（TextMeshPro 不认 ttf，只认 bundle）。留空=不替换。</summary>
+    public string UnityTmpFontPath { get; set; } = "";
     public string FontName { get; set; } = "Microsoft YaHei";
     public string LastGameId { get; set; } = "";
 

@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Runtime.InteropServices;
 using GTBox.Core.Models;
 
@@ -30,6 +30,22 @@ public sealed class NativeEmbedSession : IDisposable
         _exStyleBefore = GetWindowLongPtr(hwnd, GWL_EXSTYLE).ToInt64();
     }
 
+    /// <summary>
+    /// 嵌入用的窗口化参数：
+    /// Unity 认 `-screen-fullscreen 0 -screen-width/-screen-height`；
+    /// Godot 认 `--resolution WxH --windowed`（3.x 是 `--resolution`，4.x 同）。
+    /// 其它引擎返回空串（它们本来就有窗口，或参数未知）。
+    /// </summary>
+    private static string EmbedWindowArgs(GameEntry game)
+    {
+        return game.EngineId?.ToLowerInvariant() switch
+        {
+            "unity" => "-screen-fullscreen 0 -screen-width 1600 -screen-height 900",
+            "godot" => "--resolution 1600x900 --windowed",
+            _ => ""
+        };
+    }
+
     /// <summary>启动游戏并等主窗口出现。timeout 默认 90 秒（Ren'Py/引擎冷启动、杀软扫描都可能慢）。</summary>
     public static async Task<NativeEmbedSession> StartAsync(GameEntry game, TimeSpan? timeout = null,
         CancellationToken ct = default)
@@ -43,6 +59,11 @@ public sealed class NativeEmbedSession : IDisposable
             WorkingDirectory = Path.GetDirectoryName(game.ExePath)!,
             UseShellExecute = true
         };
+
+        // 嵌入的前提是"窗口模式"：Unity/Godot 默认可能是独占全屏，SetParent 进去会显示异常。
+        // 这两个引擎都认命令行窗口化参数，启动时带上就不会以全屏跑。
+        var embedArgs = EmbedWindowArgs(game);
+        if (embedArgs.Length > 0) psi.Arguments = embedArgs;
         // Process.Start 在杀软扫描大 exe 时可能阻塞几十秒；放后台线程，避免卡死界面
         var startTask = Task.Run(() => Process.Start(psi));
         var started = await Task.WhenAny(startTask, Task.Delay(TimeSpan.FromSeconds(25), ct));

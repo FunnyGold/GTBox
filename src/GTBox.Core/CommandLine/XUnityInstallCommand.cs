@@ -44,7 +44,7 @@ public static class XUnityInstallCommand
 
         if (!o.TryGetValue("game", out var path) || string.IsNullOrWhiteSpace(path))
         {
-            Console.WriteLine("用法：xunity --install --game <游戏目录> [--port 8731] [--from <BepInEx目录>] [--font <字体族或ttf>] [--il2cpp-auto] [--force]");
+            Console.WriteLine("用法：xunity --install --game <游戏目录> [--port 8731] [--from <BepInEx目录>] [--font <字体族或ttf>] [--tmp-font <TMP bundle>] [--il2cpp-auto] [--force]");
             Console.WriteLine("  字体：XUnity 只认**系统已装的字体族名**（如 Microsoft YaHei），GTBox 会自动挑一个中文字体");
             Console.WriteLine();
             Console.WriteLine("  装什么：BepInEx（注入框架）+ XUnity.AutoTranslator（运行时替换文本）");
@@ -148,9 +148,16 @@ public static class XUnityInstallCommand
         var fontResult = ResolveCjkFont(fontName);
         Console.WriteLine("  字体：" + fontResult.note);
 
+        // TMP 字体（可选）：TextMeshPro 不认 OverrideFont，只认 asset bundle。
+        // GTBox 不生成 bundle，只把用户提供的 bundle 复制进游戏并写路径。
+        var tmpSrc = o.GetValueOrDefault("tmp-font");
+        if (string.IsNullOrWhiteSpace(tmpSrc)) tmpSrc = SettingsStore.Load().UnityTmpFontPath;
+        var tmpResult = CopyTmpFont(path, tmpSrc);
+        if (!string.IsNullOrEmpty(tmpResult.note)) Console.WriteLine("  TMP 字体：" + tmpResult.note);
+
         // ④ 写配置
         var cfgPath = Path.Combine(path, "BepInEx", "config", "AutoTranslatorConfig.ini");
-        var cfgResult = WriteConfig(cfgPath, port, force, fontResult.family);
+        var cfgResult = WriteConfig(cfgPath, port, force, fontResult.family, tmpResult.relative);
         Console.WriteLine("  配置：" + cfgResult);
 
         Console.WriteLine();
@@ -226,6 +233,29 @@ public static class XUnityInstallCommand
         catch { }
         // 常见别名：注册表里可能写 "Microsoft YaHei & Microsoft YaHei UI"
         return set;
+    }
+
+    /// <summary>
+    /// 复制用户提供的 TMP 字体 bundle（XUnity 只认 asset bundle，不认 ttf）。
+    /// 返回相对游戏根目录的路径，写进 OverrideFontTextMeshPro。
+    /// </summary>
+    private static (string? relative, string note) CopyTmpFont(string gameRoot, string? bundlePath)
+    {
+        if (string.IsNullOrWhiteSpace(bundlePath)) return (null, "");
+        if (!File.Exists(bundlePath)) return (null, "指定的 bundle 不存在：" + bundlePath);
+        try
+        {
+            var dir = Path.Combine(gameRoot, "BepInEx", "fonts");
+            Directory.CreateDirectory(dir);
+            var name = Path.GetFileName(bundlePath);
+            File.Copy(bundlePath, Path.Combine(dir, name), true);
+            var relative = "BepInEx/fonts/" + name;
+            return (relative, $"已复制 {name} → BepInEx/fonts/，写入 OverrideFontTextMeshPro={relative}");
+        }
+        catch (Exception ex)
+        {
+            return (null, "复制失败：" + ex.Message);
+        }
     }
 
     /// <summary>把本地已有的 BepInEx 目录（含 winhttp.dll / doorstop_config.ini）拷进去。</summary>
@@ -330,7 +360,7 @@ public static class XUnityInstallCommand
     }
 
     /// <summary>写 AutoTranslator 配置：Endpoint=Custom、Language=zh、Url 指向 xunity-serve。</summary>
-    private static string WriteConfig(string cfgPath, int port, bool force, string? fontFile)
+    private static string WriteConfig(string cfgPath, int port, bool force, string? fontFile, string? tmpFont)
     {
         try
         {
@@ -360,6 +390,8 @@ public static class XUnityInstallCommand
                     "[Behaviour]",
                     "OverrideFont=" + (fontFile ?? ""),
                     "FallbackFont=" + (fontFile ?? ""),
+                    "OverrideFontTextMeshPro=" + (tmpFont ?? ""),
+                    "FallbackFontTextMeshPro=" + (tmpFont ?? ""),
                     ""
                 });
                 File.WriteAllText(cfgPath, minimal, new System.Text.UTF8Encoding(false));
@@ -391,6 +423,10 @@ public static class XUnityInstallCommand
                     lines[i] = "OverrideFont=" + (fontFile ?? "");
                 else if (t.StartsWith("FallbackFont=") && section.Equals("Behaviour", StringComparison.OrdinalIgnoreCase))
                     lines[i] = "FallbackFont=" + (fontFile ?? "");
+                else if (t.StartsWith("OverrideFontTextMeshPro=") && section.Equals("Behaviour", StringComparison.OrdinalIgnoreCase))
+                    lines[i] = "OverrideFontTextMeshPro=" + (tmpFont ?? "");
+                else if (t.StartsWith("FallbackFontTextMeshPro=") && section.Equals("Behaviour", StringComparison.OrdinalIgnoreCase))
+                    lines[i] = "FallbackFontTextMeshPro=" + (tmpFont ?? "");
             }
             if (!setUrl)
             {

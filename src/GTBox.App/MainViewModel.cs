@@ -86,6 +86,21 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             }
         });
         ClearUnityFontCommand = new RelayCommand(() => UnityCjkFontPath = "");
+        PickUnityTmpFontCommand = new RelayCommand(() =>
+        {
+            var dlg = new Microsoft.Win32.OpenFileDialog
+            {
+                Title = "选择 TMP 字体 bundle",
+                Filter = "字体 bundle|*.bundle;*.unity3d;*|所有文件|*.*",
+                CheckFileExists = true
+            };
+            if (dlg.ShowDialog() == true)
+            {
+                UnityTmpFontPath = dlg.FileName;
+                Ui.Info("已选择 TMP 字体 bundle：" + dlg.FileName + "\n\n下次 xunity --install 会把它复制到 BepInEx\\fonts 并写进 OverrideFontTextMeshPro。");
+            }
+        });
+        ClearUnityTmpFontCommand = new RelayCommand(() => UnityTmpFontPath = "");
         ExtractCommand = new AsyncRelayCommand(ExtractAsync, () => SelectedGame != null && !Busy);
         TrialCommand = new AsyncRelayCommand(TrialAsync, () => SelectedGame != null && !Busy);
         TranslateCommand = new AsyncRelayCommand(TranslateAsync, () => Project != null && !Busy);
@@ -387,6 +402,10 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public RelayCommand PickUnityFontCommand { get; }
     /// <summary>清除 Unity 中文字体设置。</summary>
     public RelayCommand ClearUnityFontCommand { get; }
+    /// <summary>选 TMP 字体 bundle（TextMeshPro 游戏用）。</summary>
+    public RelayCommand PickUnityTmpFontCommand { get; }
+    /// <summary>清除 TMP 字体设置。</summary>
+    public RelayCommand ClearUnityTmpFontCommand { get; }
     public RelayCommand OpenProjectFolderCommand { get; }
     public RelayCommand OpenLogFolderCommand { get; }
     public AsyncRelayCommand ExtractCommand { get; }
@@ -879,6 +898,13 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         get => Settings.AllowIl2CppAutoInstall;
         set { Settings.AllowIl2CppAutoInstall = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    /// <summary>TMP 字体 bundle 路径（TextMeshPro 游戏用）。</summary>
+    public string UnityTmpFontPath
+    {
+        get => Settings.UnityTmpFontPath;
+        set { Settings.UnityTmpFontPath = value ?? ""; OnPropertyChanged(); SaveSettingsDebounced(); }
     }
 
     /// <summary>Unity 中文字体（TTF/OTF）。装 XUnity 时复制进游戏并写 OverrideFont。</summary>

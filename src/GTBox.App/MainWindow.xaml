@@ -1783,6 +1783,13 @@
                                                 <Button Content="选择字体…" Command="{Binding PickUnityFontCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
                                                 <Button Content="清除" Command="{Binding ClearUnityFontCommand}" Style="{StaticResource SubtleButton}" Margin="8,0,0,0"/>
                                             </StackPanel>
+                                            <TextBlock Text="TMP 字体 bundle（TextMeshPro 游戏用，解决方块字；可留空）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,12,0,4"/>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBox Style="{StaticResource InputBox}" Width="420" IsReadOnly="True"
+                                                         Text="{Binding UnityTmpFontPath, Mode=OneWay}" ToolTip="TextMeshPro 只认 asset bundle（社区有 arialuni 等现成包），不认 ttf"/>
+                                                <Button Content="选择 bundle…" Command="{Binding PickUnityTmpFontCommand}" Style="{StaticResource GhostButton}" Margin="8,0,0,0"/>
+                                                <Button Content="清除" Command="{Binding ClearUnityTmpFontCommand}" Style="{StaticResource SubtleButton}" Margin="8,0,0,0"/>
+                                            </StackPanel>
                                         </WrapPanel>
                                     </StackPanel>
                                 </Border>
