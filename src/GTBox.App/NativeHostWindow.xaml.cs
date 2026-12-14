@@ -89,8 +89,24 @@ public partial class NativeHostWindow : Window
         }
         catch (Exception ex) { Log("翻译准备失败（照常启动）：" + ex.Message); }
 
+        // 启动分辨率：默认跟随宿主面板（物理像素），也可在设置里钉死。
+        var settings = GTBox.Core.SettingsStore.Load();
+        var panelW = 0;
+        var panelH = 0;
+        try
+        {
+            var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(this);
+            panelW = (int)Math.Round(HostArea.ActualWidth * dpi.DpiScaleX);
+            panelH = (int)Math.Round(HostArea.ActualHeight * dpi.DpiScaleY);
+        }
+        catch { }
+        var (launchW, launchH) = GTBox.Core.Runtime.EmbedDisplay.PickLaunchSize(panelW, panelH,
+            settings.EmbedLaunchMode, settings.EmbedFixedWidth, settings.EmbedFixedHeight);
+        Log($"启动分辨率：{launchW}×{launchH}" +
+            (string.Equals(settings.EmbedLaunchMode, "fixed", StringComparison.OrdinalIgnoreCase) ? "（固定）" : "（跟随面板）"));
+
         _session = await NativeEmbedSession.StartAsync(_game, TimeSpan.FromSeconds(90), default,
-            _prep?.ExtraArgs ?? "");
+            _prep?.ExtraArgs ?? "", launchW, launchH);
         Log("游戏主窗口 HWND=0x" + _session.GameHwnd.ToString("X"));
             await TryEmbedAsync();
             if (_session.IsEmbedded)
@@ -157,10 +173,13 @@ public partial class NativeHostWindow : Window
     /// <summary>按 DPI 换算：WPF 的 ActualWidth 是 DIP，子窗口 MoveWindow 要物理像素。</summary>
     private void ResizeSessionToHost()
     {
+        // 缩放方式跟随设置：fit=等比+黑边，stretch=铺满
         if (_session is not { IsEmbedded: true }) return;
         var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(this);
+        var stretch = !string.Equals(GTBox.Core.SettingsStore.Load().EmbedAspect, "fit",
+            StringComparison.OrdinalIgnoreCase);
         _session.Resize((int)(HostArea.ActualWidth * dpi.DpiScaleX),
-                        (int)(HostArea.ActualHeight * dpi.DpiScaleY));
+                        (int)(HostArea.ActualHeight * dpi.DpiScaleY), stretch);
     }
 
     private void OnWindowSizeChanged(object sender, SizeChangedEventArgs e) => ResizeSessionToHost();

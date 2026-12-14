@@ -17,6 +17,12 @@ public sealed class NativeEmbedSession : IDisposable
     public bool IsEmbedded { get; private set; }
     public string? FullscreenWarning { get; private set; }
 
+    /// <summary>本次启动时传给游戏的分辨率（物理像素），界面用来显示/排查。</summary>
+    public (int width, int height) LastLaunchSize { get; init; }
+
+    /// <summary>嵌入时刻游戏窗口的宽高比（用于等比缩放）；0 表示未知。</summary>
+    public double GameAspect { get; private set; }
+
     private long _styleBefore;
     private long _exStyleBefore;
     private bool _disposed;
@@ -30,25 +36,11 @@ public sealed class NativeEmbedSession : IDisposable
         _exStyleBefore = GetWindowLongPtr(hwnd, GWL_EXSTYLE).ToInt64();
     }
 
-    /// <summary>
-    /// 嵌入用的窗口化参数：
-    /// Unity 认 `-screen-fullscreen 0 -screen-width/-screen-height`；
-    /// Godot 认 `--resolution WxH --windowed`（3.x 是 `--resolution`，4.x 同）。
-    /// 其它引擎返回空串（它们本来就有窗口，或参数未知）。
-    /// </summary>
-    private static string EmbedWindowArgs(GameEntry game)
-    {
-        return game.EngineId?.ToLowerInvariant() switch
-        {
-            "unity" => "-screen-fullscreen 0 -screen-width 1600 -screen-height 900",
-            "godot" => "--resolution 1600x900 --windowed",
-            _ => ""
-        };
-    }
 
     /// <summary>启动游戏并等主窗口出现。timeout 默认 90 秒（Ren'Py/引擎冷启动、杀软扫描都可能慢）。</summary>
     public static async Task<NativeEmbedSession> StartAsync(GameEntry game, TimeSpan? timeout = null,
-        CancellationToken ct = default, string extraArgs = "")
+        CancellationToken ct = default, string extraArgs = "",
+        int launchWidth = 0, int launchHeight = 0)
     {
         if (string.IsNullOrWhiteSpace(game.ExePath) || !File.Exists(game.ExePath))
             throw new FileNotFoundException("找不到游戏 exe：" + game.ExePath);
@@ -64,7 +56,10 @@ public sealed class NativeEmbedSession : IDisposable
 
         // 嵌入的前提是"窗口模式"：Unity/Godot 默认可能是独占全屏，SetParent 进去会显示异常。
         // 这两个引擎都认命令行窗口化参数，启动时带上就不会以全屏跑。
-        var embedArgs = EmbedWindowArgs(game);
+        var embedArgs = EmbedDisplay.UnitArgs(game.EngineId,
+            launchWidth > 0 ? launchWidth : 1280,
+            launchHeight > 0 ? launchHeight : 720);
+        var launchSize = (launchWidth > 0 ? launchWidth : 1280, launchHeight > 0 ? launchHeight : 720);
         if (!string.IsNullOrWhiteSpace(extraArgs))
             embedArgs = string.IsNullOrWhiteSpace(embedArgs) ? extraArgs : embedArgs + " " + extraArgs;
         if (embedArgs.Length > 0) psi.Arguments = embedArgs;
@@ -134,7 +129,7 @@ public sealed class NativeEmbedSession : IDisposable
             try { proc.Kill(true); } catch { }
             throw new TimeoutException("等不到游戏主窗口（可能启动很慢或被安全软件拦截）");
         }
-        return new NativeEmbedSession(game, proc, gameHwnd);
+        return new NativeEmbedSession(game, proc, gameHwnd) { LastLaunchSize = launchSize };
     }
 
     /// <summary>嵌到宿主的子窗口里。宿主窗口要做成 WS_CHILD 才能被正确合成。</summary>
@@ -149,6 +144,14 @@ public sealed class NativeEmbedSession : IDisposable
             FullscreenWarning = "游戏窗口看起来是独占全屏，嵌进来会显示异常；建议用外部窗口跑（点「脱离窗口」）。";
             return (false, FullscreenWarning!);
         }
+
+        // 记下游戏原始宽高比（等比缩放时用），并清掉残留的“无客户区”样式
+        try
+        {
+            if (GetWindowRect(GameHwnd, out var wr) && wr.Right > wr.Left && wr.Bottom > wr.Top)
+                GameAspect = (double)(wr.Right - wr.Left) / (wr.Bottom - wr.Top);
+        }
+        catch { }
 
         HostHwnd = host;
         long style = _styleBefore;
@@ -203,12 +206,19 @@ public sealed class NativeEmbedSession : IDisposable
         catch { }
     }
 
-    public void Resize(int width, int height)
+    /// <summary>
+    /// 把游戏窗口放进 width×height 的面板。
+    /// stretch=false 时按嵌入时的宽高比等比缩放并居中（留黑边），避免画面变形/裁切。
+    /// </summary>
+    public void Resize(int width, int height, bool stretch = true)
     {
-        _lastWidth = Math.Max(64, width);
-        _lastHeight = Math.Max(64, height);
+        var srcW = GameAspect > 0 ? (int)Math.Round(GameAspect * 1000) : 0;
+        var srcH = srcW > 0 ? 1000 : 0;
+        var box = EmbedDisplay.Fit(srcW, srcH, width, height, stretch);
+        _lastWidth = box.width;
+        _lastHeight = box.height;
         if (!IsEmbedded) return;
-        try { MoveWindow(GameHwnd, 0, 0, _lastWidth, _lastHeight, true); } catch { }
+        try { MoveWindow(GameHwnd, box.x, box.y, box.width, box.height, true); } catch { }
     }
 
     /// <summary>解除父子关系并还原窗口样式（游戏变成独立窗口继续跑）。</summary>

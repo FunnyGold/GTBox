@@ -1773,6 +1773,19 @@
                                                       IsChecked="{Binding ExportWithGlossary}" Margin="0,0,22,10"
                                                       ToolTip="同目录多写一份 glossary.tsv，给外部翻译参考"/>
                                             <CheckBox Content="MV/MZ 写插件（旧方式·不改 data，但会写文件）" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding InstallRuntimePlugin}" Margin="0,0,22,10"/>
+                                            <TextBlock Text="内嵌运行的窗口分辨率" Style="{StaticResource MutedText}" FontSize="11" Margin="2,12,0,4"/>
+                                            <WrapPanel>
+                                                <CheckBox Content="跟随 GTBox 面板大小" Style="{StaticResource DarkCheckBox}"
+                                                          IsChecked="{Binding EmbedFollowPanel}" Margin="0,0,22,10"
+                                                          ToolTip="启动时按宿主面板的真实像素尺寸启动游戏，避免先渲染 1600×900 再被缩放（文字会糊）"/>
+                                                <CheckBox Content="保持宽高比（留黑边）" Style="{StaticResource DarkCheckBox}"
+                                                          IsChecked="{Binding EmbedKeepAspect}" Margin="0,0,22,10"
+                                                          ToolTip="勾上=等比缩放并居中；不勾=拉伸铺满（可能变形）"/>
+                                                <TextBlock Text="固定宽" Style="{StaticResource MutedText}" FontSize="11" Margin="0,0,4,10" VerticalAlignment="Center"/>
+                                                <TextBox Style="{StaticResource InputBox}" Width="70" Text="{Binding EmbedFixedWidth, UpdateSourceTrigger=LostFocus}" Margin="0,0,10,10"/>
+                                                <TextBlock Text="高" Style="{StaticResource MutedText}" FontSize="11" Margin="0,0,4,10" VerticalAlignment="Center"/>
+                                                <TextBox Style="{StaticResource InputBox}" Width="70" Text="{Binding EmbedFixedHeight, UpdateSourceTrigger=LostFocus}" Margin="0,0,22,10"/>
+                                            </WrapPanel>
                                             <CheckBox Content="允许自动安装 IL2CPP 修改器（BepInEx 6）" Style="{StaticResource DarkCheckBox}"
                                                       IsChecked="{Binding AllowIl2CppAutoInstall}" Margin="0,0,22,10"
                                                       ToolTip="Unity IL2CPP 游戏的中文化要用 BepInEx 6（官方 nightly，约 33MB）。勾上后 xunity --install 会自动下载安装；不勾只打印手动步骤。"/>

@@ -1,0 +1,51 @@
+using GTBox.Core.Runtime;
+
+namespace GTBox.App;
+
+/// <summary>
+/// 内嵌运行的显示尺寸计算（EmbedDisplay）：启动参数、启动分辨率策略、等比/铺满的摆放。
+/// 都是纯函数，可以确定性验证 ---- 不用依赖真实游戏窗口。
+/// </summary>
+public static partial class SelfTest
+{
+    private static void TestEmbedDisplay()
+    {
+        // ① 各引擎的启动参数
+        Check("内嵌尺寸：Unity 参数带窗口模式与分辨率",
+            EmbedDisplay.UnitArgs("unity", 1600, 900) == "-screen-fullscreen 0 -screen-width 1600 -screen-height 900",
+            EmbedDisplay.UnitArgs("unity", 1600, 900));
+        Check("内嵌尺寸：Godot 参数带 --resolution 与 --windowed",
+            EmbedDisplay.UnitArgs("godot", 1600, 900) == "--resolution 1600x900 --windowed",
+            EmbedDisplay.UnitArgs("godot", 1600, 900));
+        Check("内嵌尺寸：其它引擎不加参数", EmbedDisplay.UnitArgs("renpy", 1600, 900) == "",
+            "空串");
+
+        // ② 启动分辨率策略
+        var follow = EmbedDisplay.PickLaunchSize(1366, 768, "follow", 1280, 720);
+        Check("内嵌尺寸：跟随面板时用面板尺寸", follow.width == 1366 && follow.height == 768,
+            $"{follow.width}×{follow.height}");
+        var fixedMode = EmbedDisplay.PickLaunchSize(1366, 768, "fixed", 1280, 720);
+        Check("内嵌尺寸：固定策略时用钉死的尺寸",
+            fixedMode.width == 1280 && fixedMode.height == 720, $"{fixedMode.width}×{fixedMode.height}");
+        var noPanel = EmbedDisplay.PickLaunchSize(0, 0, "follow", 1280, 720);
+        Check("内嵌尺寸：面板还没布局时退回固定值",
+            noPanel.width == 1280 && noPanel.height == 720, $"{noPanel.width}×{noPanel.height}");
+
+        // ③ 等比摆放：16:9 画面放进 1000×1000 的方形面板 → 上下留黑边，居中
+        var box = EmbedDisplay.Fit(16, 9, 1000, 1000, false);
+        Check("内嵌尺寸：等比时保持宽高比并居中",
+            box.width == 1000 && box.height == 562 && box.x == 0 && box.y == 219,
+            $"({box.x},{box.y}) {box.width}×{box.height}");
+
+        // ④ 铺满：直接填满
+        var filled = EmbedDisplay.Fit(16, 9, 1000, 1000, true);
+        Check("内嵌尺寸：铺满时填满面板",
+            filled.width == 1000 && filled.height == 1000 && filled.x == 0 && filled.y == 0,
+            $"{filled.width}×{filled.height}");
+
+        // ⑤ 极窄面板不会算出 0 宽高
+        var tiny = EmbedDisplay.Fit(1920, 1080, 500, 100, false);
+        Check("内嵌尺寸：极端比例下宽高不为 0", tiny.width > 0 && tiny.height > 0,
+            $"{tiny.width}×{tiny.height}");
+    }
+}

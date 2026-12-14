@@ -181,6 +181,15 @@ public sealed class AppSettings
     public string UnityCjkFontPath { get; set; } = "";
     /// <summary>TMP 字体 asset bundle（TextMeshPro 不认 ttf，只认 bundle）。留空=不替换。</summary>
     public string UnityTmpFontPath { get; set; } = "";
+
+    /// <summary>内嵌运行的分辨率策略：follow=跟随宿主面板（默认）/ fixed=固定宽高。</summary>
+    public string EmbedLaunchMode { get; set; } = "follow";
+    /// <summary>fixed 策略下的宽度（物理像素）。</summary>
+    public int EmbedFixedWidth { get; set; } = 1280;
+    /// <summary>fixed 策略下的高度（物理像素）。</summary>
+    public int EmbedFixedHeight { get; set; } = 720;
+    /// <summary>嵌入后的缩放方式：fit=等比+居中黑边（默认）/ stretch=拉伸铺满。</summary>
+    public string EmbedAspect { get; set; } = "fit";
     public string FontName { get; set; } = "Microsoft YaHei";
     public string LastGameId { get; set; } = "";
 

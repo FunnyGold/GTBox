@@ -900,6 +900,34 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         set { Settings.AllowIl2CppAutoInstall = value; OnPropertyChanged(); SaveSettingsDebounced(); }
     }
 
+    /// <summary>内嵌分辨率策略：follow=跟随宿主面板 / fixed=固定宽高。</summary>
+    public bool EmbedFollowPanel
+    {
+        get => !string.Equals(Settings.EmbedLaunchMode, "fixed", StringComparison.OrdinalIgnoreCase);
+        set { Settings.EmbedLaunchMode = value ? "follow" : "fixed"; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    /// <summary>内嵌固定宽度（物理像素）。</summary>
+    public int EmbedFixedWidth
+    {
+        get => Settings.EmbedFixedWidth;
+        set { Settings.EmbedFixedWidth = Math.Clamp(value, 320, 7680); OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    /// <summary>内嵌固定高度（物理像素）。</summary>
+    public int EmbedFixedHeight
+    {
+        get => Settings.EmbedFixedHeight;
+        set { Settings.EmbedFixedHeight = Math.Clamp(value, 200, 4320); OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    /// <summary>嵌入后是否等比缩放（true=等比+黑边，false=拉伸铺满）。</summary>
+    public bool EmbedKeepAspect
+    {
+        get => !string.Equals(Settings.EmbedAspect, "stretch", StringComparison.OrdinalIgnoreCase);
+        set { Settings.EmbedAspect = value ? "fit" : "stretch"; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
     /// <summary>TMP 字体 bundle 路径（TextMeshPro 游戏用）。</summary>
     public string UnityTmpFontPath
     {
