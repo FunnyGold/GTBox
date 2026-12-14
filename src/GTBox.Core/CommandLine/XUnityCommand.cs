@@ -17,10 +17,18 @@ public static class XUnityCommand
             o[key] = i + 1 < args.Length && !args[i + 1].StartsWith("--") ? args[++i] : "true";
         }
 
+        // --install 不要求 --game 之外的东西，且要在参数检查之前处理（否则只显示旧帮助）
+        if (o.ContainsKey("install")) return XUnityInstallCommand.Run(args);
+
         if (!o.TryGetValue("game", out var gamePath) || string.IsNullOrWhiteSpace(gamePath))
         {
-            Console.WriteLine("用法：xunity --game <游戏目录> --export <Translation 目录>   导出译文表（给 XUnity.AutoTranslator 用）");
-            Console.WriteLine("      xunity --game <游戏目录> --import <Translation 目录>   导入 XUnity 已有的译文");
+            Console.WriteLine("用法：");
+            Console.WriteLine("  xunity --install --game <游戏目录> [--port 8731]     一键装 BepInEx + XUnity 并写好配置");
+            Console.WriteLine("  xunity --check   --game <游戏目录>                    看环境（装没装、译文该放哪）");
+            Console.WriteLine("  xunity --export  --game <游戏目录> --export <目录>    导出译文表（给 XUnity 用）");
+            Console.WriteLine("  xunity --import  --game <游戏目录> --import <目录>    导入 XUnity 已有的译文");
+            Console.WriteLine();
+            Console.WriteLine("运行时翻译还要起后端：GTBox.exe --cli xunity-serve --game <游戏> [--port 8731]");
             return 1;
         }
 
@@ -45,7 +53,6 @@ public static class XUnityCommand
             Console.WriteLine($"提示：这个游戏识别为 {game.EngineName}，XUnity 只对 Unity 游戏有意义；仍按你的要求继续。");
 
         // --install / --check 要在"项目是否存在"之前处理：没提取过也要能装/看环境
-        if (o.ContainsKey("install")) return XUnityInstallCommand.Run(args);
         if (o.ContainsKey("check")) return Check(game);
 
         var project = ProjectStore.Load(game.Id);

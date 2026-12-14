@@ -39,7 +39,7 @@ public static class XUnityInstallCommand
             Console.WriteLine();
             Console.WriteLine("  装什么：BepInEx（注入框架）+ XUnity.AutoTranslator（运行时替换文本）");
             Console.WriteLine("  第三方 dll 不在 GTBox 内分发：默认从官方 Release 下载，或 --from 指定本地目录");
-            Console.WriteLine("  安装后会自动写好 AutoTranslatorConfig.ini（Endpoint=Custom，指向 xunity-serve）");
+            Console.WriteLine("  安装后会自动写好 AutoTranslatorConfig.ini（Endpoint=GoogleTranslateCompat，指向 xunity-serve）");
             return 1;
         }
 
@@ -70,7 +70,7 @@ public static class XUnityInstallCommand
             Console.WriteLine("手动步骤：");
             Console.WriteLine("  1) 下载 BepInEx 6 bleeding-edge（win-x64）解压到游戏根目录");
             Console.WriteLine("  2) 下载 XUnity.AutoTranslator 的 BepInEx-IL2CPP 版本，解压到游戏根目录");
-            Console.WriteLine("  3) 回来跑：xunity --configure --game \"" + path + "\" --port " + port);
+            Console.WriteLine("  3) 回来跑：xunity --install --game \"" + path + "\" --force  （只补配置）");
             return 3;
         }
 
