@@ -75,6 +75,15 @@ public static partial class SelfTest
             half.width == 500 && half.height == 250 && half.x == 250 && half.y == 125,
             $"({half.x},{half.y}) {half.width}×{half.height}");
 
+        // ⑦b 宽高比可信度：不可信时要按"铺满"处理，否则会留下大片黑边
+        Check("内嵌尺寸：16:9 窗口的比例可信", EmbedDisplay.IsTrustworthyAspect(16.0 / 9, 802.0 / 749), "ok");
+        Check("内嵌尺寸：等于启动比例时不可信（那是我们摆的）",
+            !EmbedDisplay.IsTrustworthyAspect(802.0 / 749, 802.0 / 749), "ok");
+        Check("内嵌尺寸：接近方形的窗口比例不可信",
+            !EmbedDisplay.IsTrustworthyAspect(1.038, 1.0), "ok");
+        Check("内嵌尺寸：离谱比例不可信",
+            !EmbedDisplay.IsTrustworthyAspect(5.0, 1.0) && !EmbedDisplay.IsTrustworthyAspect(0, 1.0), "ok");
+
         // ⑧ 极窄面板不会算出 0 宽高
         var tiny = EmbedDisplay.Fit(1920, 1080, 500, 100, false);
         Check("内嵌尺寸：极端比例下宽高不为 0", tiny.width > 0 && tiny.height > 0,

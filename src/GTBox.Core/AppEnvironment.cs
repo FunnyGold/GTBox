@@ -199,8 +199,12 @@ public sealed class AppSettings
     public int EmbedFixedWidth { get; set; } = 1280;
     /// <summary>fixed 策略下的高度（物理像素）。</summary>
     public int EmbedFixedHeight { get; set; } = 720;
-    /// <summary>嵌入后的缩放方式：fit=等比+居中黑边（默认）/ stretch=拉伸铺满。</summary>
-    public string EmbedAspect { get; set; } = "fit";
+    /// <summary>
+    /// 嵌入后的缩放方式：stretch=铺满面板（默认，嵌入的意义就是填满）/ fit=等比+居中黑边。
+    /// 默认从 fit 改成 stretch 的原因：启动时就是按面板尺寸给的，引擎会自己适配；
+    /// 用"当前窗口宽高比"算等比，很容易被启动器窗口/接近方形的比例骗到，留下大片黑边。
+    /// </summary>
+    public string EmbedAspect { get; set; } = "stretch";
     /// <summary>嵌入成功后自动做一次尺寸重排（逼引擎按面板尺寸重建渲染目标）。默认开。</summary>
     public bool EmbedAutoRelayout { get; set; } = true;
     /// <summary>

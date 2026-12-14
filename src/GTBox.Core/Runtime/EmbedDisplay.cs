@@ -100,4 +100,17 @@ public static class EmbedDisplay
         var ny = cy - h / 2;
         return (nx, ny, w, h);
     }
+
+    /// <summary>
+    /// 游戏窗口的宽高比能不能拿来算"等比黑边"。
+    /// 有三种情况不可信：①等于我们自己给的启动比例（那是我们摆的）②比 1.1 还"方"（多半是启动器/占位窗口）
+    /// ③离谱到 &gt;4 或者 ≤0。不可信时返回 false，调用方应按"铺满面板"处理。
+    /// </summary>
+    public static bool IsTrustworthyAspect(double windowAspect, double launchAspect)
+    {
+        if (windowAspect <= 0) return false;
+        if (windowAspect < 1.1 || windowAspect > 4.0) return false;
+        if (launchAspect > 0 && Math.Abs(windowAspect - launchAspect) < 0.02) return false;
+        return true;
+    }
 }

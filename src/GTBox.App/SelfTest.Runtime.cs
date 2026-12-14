@@ -107,10 +107,12 @@ public static partial class SelfTest
                 pMv.Mode == RuntimeHostMode.StaticHttp && pMv.ServeRoot!.EndsWith("www", StringComparison.OrdinalIgnoreCase),
                 pMv.Mode + " " + pMv.ServeRoot);
 
+            // 注意：Unity/Godot 现在**支持嵌入**（v1.84.60 起 planner 补了分支）；
+            // 只有"exe 不存在"才是真的启动不了。这条改为验证"缺 exe 时明确报缺 exe"。
             var rnGame = new GameEntry { Id = "selftest-runtime-unity", Title = "U", EngineId = "unity", ExePath = Path.Combine(root, "unity.exe"), RootDir = root };
             var pRn = RuntimeHostPlanner.Plan(rnGame);
-            Check("宿主规划：不支持的引擎给出明确原因",
-                pRn.Mode == RuntimeHostMode.Unsupported && pRn.Reason.Contains("提取"),
+            Check("宿主规划：Unity 缺 exe 时明确报缺 exe（而不是说不支持引擎）",
+                pRn.Mode == RuntimeHostMode.Unsupported && pRn.Reason.Contains("exe"),
                 pRn.Reason);
 
             // 5) Electron：CDP 附加模式 + 空闲端口

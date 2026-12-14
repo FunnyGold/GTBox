@@ -55,6 +55,9 @@ public partial class NativeHostWindow : Window
         SetupCheatPanel();
         _host = new HostChild();
         HostArea.Children.Add(_host);
+        // 面板尺寸会变（收起侧栏、窗口缩放），但窗口的 SizeChanged 管不到它 ——
+        // 不监听这里，收起侧栏后游戏窗口会停在旧位置，看起来"不居中"。
+        HostArea.SizeChanged += OnHostAreaSizeChanged;
         Loaded += async (_, _) => await StartAsync();
         // 有些引擎启动后会自己改窗口尺寸/样式：前几秒持续顶到宿主大小
         FitTimer.Start();
@@ -149,7 +152,36 @@ public partial class NativeHostWindow : Window
 
         // 自测钩子：GTBOX_HOSTTEST_RELAYOUT=1 时嵌入后自动点一次「强制重排」，
             // 让自动化测试也能验证这条路（按钮本身要人工点）。
-            if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_RELAYOUT")))
+            // 自测钩子：GTBOX_HOSTTEST_COLLAPSE=1 → 收起左右侧栏，然后记录面板/游戏窗口几何，
+        // 用来验证"收起侧栏后游戏是否跟随居中"。
+        if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_COLLAPSE")))
+        {
+            try
+            {
+                await Task.Delay(800);
+                OnCollapseLeft(this, new RoutedEventArgs());
+                OnCollapseRight(this, new RoutedEventArgs());
+                await Task.Delay(1200);
+                ResizeSessionToHost();
+                await Task.Delay(400);
+                var dpiC = System.Windows.Media.VisualTreeHelper.GetDpi(this);
+                var colPanelW = (int)(HostArea.ActualWidth * dpiC.DpiScaleX);
+                var colPanelH = (int)(HostArea.ActualHeight * dpiC.DpiScaleY);
+                var parentHwnd = GetParentOf(_session.GameHwnd);
+                var gw = GetWindowRectOfHwnd(_session.GameHwnd);
+                var origin = HostArea.PointToScreen(new Point(0, 0));
+                var left = gw.x - (int)origin.X;
+                var top = gw.y - (int)origin.Y;
+                var right = colPanelW - left - gw.w;
+                var bottom = colPanelH - top - gw.h;
+                Log($"收起侧栏后：面板 {colPanelW}×{colPanelH}（DIP {HostArea.ActualWidth:0}×{HostArea.ActualHeight:0}），" +
+                    $"游戏 {gw.w}×{gw.h} 宽高比 {_session.GameAspect:0.000}");
+                Log($"  边距：左 {left} 上 {top} 右 {right} 下 {bottom}（居中时应左右相等、上下相等）");
+            }
+            catch (Exception ex) { Log("自测收起侧栏失败：" + ex.Message); }
+        }
+
+        if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_RELAYOUT")))
             {
                 try
                 {
@@ -213,6 +245,23 @@ public partial class NativeHostWindow : Window
     [DllImport("user32.dll")] private static extern IntPtr GetParent(IntPtr hWnd);
     private static IntPtr GetParentOf(IntPtr h) => GetParent(h);
 
+    [StructLayout(LayoutKind.Sequential)]
+    private struct RECT32 { public int Left, Top, Right, Bottom; }
+
+    [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hWnd, out RECT32 rect);
+
+    /// <summary>取窗口屏幕矩形（自测日志用）。</summary>
+    private static (int x, int y, int w, int h) GetWindowRectOfHwnd(IntPtr hwnd)
+    {
+        try
+        {
+            if (GetWindowRect(hwnd, out var r))
+                return (r.Left, r.Top, r.Right - r.Left, r.Bottom - r.Top);
+        }
+        catch { }
+        return (0, 0, 0, 0);
+    }
+
     /// <summary>按 DPI 换算：WPF 的 ActualWidth 是 DIP，子窗口 MoveWindow 要物理像素。</summary>
     private void ResizeSessionToHost()
     {
@@ -236,6 +285,14 @@ public partial class NativeHostWindow : Window
     }
 
     private void OnWindowSizeChanged(object sender, SizeChangedEventArgs e) => ResizeSessionToHost();
+
+    /// <summary>面板尺寸变化（含收起/展开侧栏）：等布局算完再摆放游戏窗口。</summary>
+    private void OnHostAreaSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        // 布局还在跑，ActualWidth 可能还是旧值：排到布局之后再做
+        Dispatcher.BeginInvoke(new Action(() => ResizeSessionToHost()),
+            System.Windows.Threading.DispatcherPriority.Loaded);
+    }
 
     /// <summary>鼠标是否在游戏面板上（用来决定要不要藏光标）。</summary>
     private bool _cursorHidden;
@@ -404,6 +461,9 @@ public partial class NativeHostWindow : Window
         var hide = LeftColumn.Width.Value > 0;
         LeftColumn.Width = hide ? new GridLength(0) : new GridLength(250);
         LeftPanel.Visibility = hide ? Visibility.Collapsed : Visibility.Visible;
+        // 列宽变了：布局跑完再按新面板尺寸摆放游戏窗口（否则停在旧位置）
+        Dispatcher.BeginInvoke(new Action(() => ResizeSessionToHost()),
+            System.Windows.Threading.DispatcherPriority.Loaded);
         CollapseLeftButton.Content = hide ? "展开左侧" : "收起左侧";
     }
 
@@ -412,6 +472,8 @@ public partial class NativeHostWindow : Window
         var hide = RightColumn.Width.Value > 0;
         RightColumn.Width = hide ? new GridLength(0) : new GridLength(210);
         RightPanel.Visibility = hide ? Visibility.Collapsed : Visibility.Visible;
+        Dispatcher.BeginInvoke(new Action(() => ResizeSessionToHost()),
+            System.Windows.Threading.DispatcherPriority.Loaded);
     }
 
     private void OnCloseClick(object sender, RoutedEventArgs e) => Close();

@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using GTBox.Core.Models;
 using GTBox.Core.Runtime;
 using GTBox.Core.Storage;
@@ -26,8 +26,9 @@ public sealed partial class MainViewModel
         var plan = RuntimeHostPlanner.Plan(game);
         if (!plan.Supported)
         {
-            // 注入走不通（引擎不支持宿主）：明确告诉用户，并提供一键回退到「写回」
-            var doApply = Ui.Confirm($"「{game.DisplayTitle}」不能注入运行：\n{plan.Reason}\n\n" +
+            // 到这里的含义是"连窗口都启动不了"（没有 exe）。仍然给两条路：
+            // ①写回游戏文件 ②如果真的能启动，也可以手动指定（这里只提供写回，避免瞎启动）。
+            var doApply = Ui.Confirm($"「{game.DisplayTitle}」不能运行宿主：\n{plan.Reason}\n\n" +
                                      "要改用「写回游戏文件」吗？（会把译文写进游戏文件；写前自动备份，可一键还原）");
             if (!doApply) return;
             var fallback = Project ?? ProjectStore.Load(game.Id);

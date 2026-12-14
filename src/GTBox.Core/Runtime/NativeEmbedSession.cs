@@ -151,11 +151,22 @@ public sealed class NativeEmbedSession : IDisposable
             return (false, FullscreenWarning!);
         }
 
-        // 记下游戏原始宽高比（等比缩放时用），并清掉残留的“无客户区”样式
+        // 记下游戏窗口的宽高比（等比缩放时用）。
+        // 注意：如果这个比例**恰好等于我们启动时给的分辨率**，说明它就是"我们摆的"，
+        // 不是游戏原生比例；这种时候按"填满面板"处理（游戏自己会适配），否则会被莫名加上黑边。
         try
         {
             if (GetWindowRect(GameHwnd, out var wr) && wr.Right > wr.Left && wr.Bottom > wr.Top)
-                GameAspect = (double)(wr.Right - wr.Left) / (wr.Bottom - wr.Top);
+            {
+                var aspect = (double)(wr.Right - wr.Left) / (wr.Bottom - wr.Top);
+                var launchAspect = LastLaunchSize.height > 0
+                    ? (double)LastLaunchSize.width / LastLaunchSize.height
+                    : 0;
+                var trustworthy = EmbedDisplay.IsTrustworthyAspect(aspect, launchAspect);
+                GameAspect = trustworthy ? aspect : 0;   // 0 = 没有可信的原生比例 → 填满面板
+                Log.Info($"嵌入宽高比：窗口 {aspect:0.000}，启动 {launchAspect:0.000} → " +
+                         (trustworthy ? "按原生比例等比" : "按填满面板处理"));
+            }
         }
         catch { }
 
