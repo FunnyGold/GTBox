@@ -1778,6 +1778,9 @@
                                                 <CheckBox Content="跟随 GTBox 面板大小" Style="{StaticResource DarkCheckBox}"
                                                           IsChecked="{Binding EmbedFollowPanel}" Margin="0,0,22,10"
                                                           ToolTip="启动时按宿主面板的真实像素尺寸启动游戏，避免先渲染 1600×900 再被缩放（文字会糊）"/>
+                                                <CheckBox Content="鼠标进面板时隐藏系统箭头" Style="{StaticResource DarkCheckBox}"
+                                                          IsChecked="{Binding EmbedHideSystemCursor}" Margin="0,0,22,10"
+                                                          ToolTip="默认隐藏，避免「系统箭头+游戏自绘光标」重影；如果某个游戏自己不画光标、面板里找不到指针，就把它关掉"/>
                                                 <CheckBox Content="嵌入后自动重排一次" Style="{StaticResource DarkCheckBox}"
                                                           IsChecked="{Binding EmbedAutoRelayout}" Margin="0,0,22,10"
                                                           ToolTip="嵌入成功后自动抖一次尺寸，逼引擎按面板尺寸重建渲染目标（画面糊时不用手动点「强制重排」）"/>

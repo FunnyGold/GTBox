@@ -192,6 +192,11 @@ public sealed class AppSettings
     public string EmbedAspect { get; set; } = "fit";
     /// <summary>嵌入成功后自动做一次尺寸重排（逼引擎按面板尺寸重建渲染目标）。默认开。</summary>
     public bool EmbedAutoRelayout { get; set; } = true;
+    /// <summary>
+    /// 鼠标进游戏面板时是否藏掉 GTBox 这侧的系统箭头。
+    /// 默认藏（避免"系统箭头 + 游戏自绘光标"重影）；个别游戏自己不画光标时关掉。
+    /// </summary>
+    public bool EmbedHideSystemCursor { get; set; } = true;
     public string FontName { get; set; } = "Microsoft YaHei";
     public string LastGameId { get; set; } = "";
 

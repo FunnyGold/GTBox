@@ -232,8 +232,12 @@ public partial class NativeHostWindow : Window
         if (_session is not { IsEmbedded: true }) return;
         try
         {
-            System.Windows.Input.Mouse.OverrideCursor = System.Windows.Input.Cursors.None;
-            _cursorHidden = true;
+            // 默认藏系统箭头（避免和游戏自绘光标重影）；设置里关掉就保持系统箭头。
+            if (GTBox.Core.SettingsStore.Load().EmbedHideSystemCursor)
+            {
+                System.Windows.Input.Mouse.OverrideCursor = System.Windows.Input.Cursors.None;
+                _cursorHidden = true;
+            }
             // 把键盘焦点交回游戏窗口，否则按键还在 GTBox 上（游戏收不到）
             _session.FocusGame();
         }

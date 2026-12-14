@@ -921,6 +921,13 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         set { Settings.EmbedFixedHeight = Math.Clamp(value, 200, 4320); OnPropertyChanged(); SaveSettingsDebounced(); }
     }
 
+    /// <summary>鼠标进面板时是否藏系统箭头（默认藏）。</summary>
+    public bool EmbedHideSystemCursor
+    {
+        get => Settings.EmbedHideSystemCursor;
+        set { Settings.EmbedHideSystemCursor = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
     /// <summary>嵌入成功后自动做一次尺寸重排（默认开）。</summary>
     public bool EmbedAutoRelayout
     {

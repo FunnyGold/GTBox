@@ -34,6 +34,15 @@ public static partial class SelfTest
             s.EmbedAutoRelayout = oldAuto;
             SettingsStore.Save(s);
 
+            // ①c 内嵌隐藏系统箭头：默认开、能落盘
+            var oldHide = s.EmbedHideSystemCursor;
+            Check("Unity 设置：内嵌默认隐藏系统箭头", oldHide, "EmbedHideSystemCursor=" + oldHide);
+            s.EmbedHideSystemCursor = false;
+            SettingsStore.Save(s);
+            Check("Unity 设置：内嵌隐藏系统箭头能落盘", !SettingsStore.Load().EmbedHideSystemCursor, "重读为 false");
+            s.EmbedHideSystemCursor = oldHide;
+            SettingsStore.Save(s);
+
             // ② 改完能存、读回来还在
             s.AllowIl2CppAutoInstall = true;
             s.UnityCjkFontPath = @"C:\Windows\Fonts\msyh.ttc";
