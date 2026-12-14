@@ -49,6 +49,7 @@ public static class Cli
                 case "godotoverlay": return GodotOverlayCommand.Run(list.Skip(1).ToArray());
                 case "renpyoverlay": return RenpyOverlayCommand.Run(list.Skip(1).ToArray());
                 case "embedcalib": return EmbedCalibCommand.Run(list.Skip(1).ToArray());
+                case "clean": return CleanCommand.Run(list.Skip(1).ToArray());
                 case "backup": return BackupCommand.Run(list.Skip(1).ToArray());
                 case "project": return ProjectCommand.Run(list.Skip(1).ToArray());
                 case "assess": return AssessCommand.Run(list.Skip(1).ToArray());

@@ -207,6 +207,7 @@ public static partial class SelfTest
             TestUnitySettings();
             TestRuntimePrep();
             TestPerGameCalibration();
+            TestTranslationSanitizer();
             TestEmbedDisplay();
             TestGodotGdcZstd();
             TestAssess();

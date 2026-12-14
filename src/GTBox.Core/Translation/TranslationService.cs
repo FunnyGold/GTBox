@@ -696,7 +696,7 @@ public sealed class TranslationService
             GlossaryHint = settings.UseGlossary && glossary is not null ? glossary.Hint(project.GameId) : ""
         };
 
-        int done = 0, failed = 0, lostTerms = 0, lostCodes = 0, refilledCodes = 0, enforcedTerms = 0;
+        int done = 0, failed = 0, lostTerms = 0, lostCodes = 0, refilledCodes = 0, enforcedTerms = 0, cleanedCount = 0;
         int total = targets.Count;
         var perRequestCap = settings.BatchOverride > 0 ? settings.BatchOverride : provider.MaxBatchSize;
         int batchSize = Math.Max(1, Math.Min(perRequestCap, 20));
@@ -824,6 +824,14 @@ public sealed class TranslationService
                                 restored = enforced;
                                 Interlocked.Add(ref enforcedTerms, replacedCount);
                             }
+                        }
+                        // 小模型常把格式垃圾（引号/方括号包裹、/no_think 尾巴、残缺控制码）抄进译文，
+                        // 落库前统一剥掉；清空或清成原文时放弃清洗（宁可留脏也不丢内容）。
+                        var (cleanText, cleanChanges) = TranslationSanitizer.Sanitize(restored, p.Seg.Original);
+                        if (cleanChanges.Count > 0)
+                        {
+                            restored = cleanText;
+                            Interlocked.Increment(ref cleanedCount);
                         }
                         p.Seg.Translated = restored;
                         p.Seg.Failed = false;
