@@ -61,6 +61,7 @@ public static class RuntimeTranslationPrep
         {
             "unity" => PrepareUnity(game, project),
             "godot" => PrepareGodot(game, project),
+            "renpy" => PrepareRenpy(game, project),
             _ => new Result { NeedsFileWriteback = true, Summary = "传统引擎：翻译靠启动前写回" }
         };
     }
@@ -98,6 +99,40 @@ public static class RuntimeTranslationPrep
             ? $"；后端已起 {server.Url}（没翻的串会现查，不缓存）"
             : "；后端端口没起来（只用文件里的译文）";
         return new Result { Summary = summary, Server = started ? server : null };
+    }
+
+    /// <summary>
+    /// Ren'Py：不动游戏原有脚本，往 game\ 写一个官方 <c>translate None strings</c> 覆盖层，
+    /// 启动时自动加载（所以不需要"启动前写回"整套流程）。卸载 = 删这个文件。
+    /// </summary>
+    private static Result PrepareRenpy(GameEntry game, TranslationProject? project)
+    {
+        if (project is null || project.Segments.All(s => string.IsNullOrWhiteSpace(s.Translated)))
+            return new Result
+            {
+                NeedsFileWriteback = true,
+                Summary = "Ren'Py：还没有译文，本次只是启动（先 extract → translate）",
+                Hint = "先跑 extract + translate，再回来运行会自动写覆盖层"
+            };
+
+        var pairs = project.Segments
+            .Where(s => !s.Excluded && !string.IsNullOrWhiteSpace(s.Translated))
+            .Select(s => (Original: s.Original ?? "", Translated: s.Translated!))
+            .ToList();
+        var (ok, message, entries) = GTBox.Core.Engines.RenpyTranslationOverlay.Write(game, pairs);
+        if (!ok)
+            return new Result
+            {
+                NeedsFileWriteback = true,
+                Summary = "Ren'Py：覆盖层写入失败 —— " + message,
+                Hint = "改用完整写回（把译文写进游戏文件）"
+            };
+
+        return new Result
+        {
+            Summary = $"Ren'Py：已写覆盖层 game\\{GTBox.Core.Engines.RenpyTranslationOverlay.FileName}（{entries} 条，重启游戏生效）",
+            Hint = "卸载：删 game\\" + GTBox.Core.Engines.RenpyTranslationOverlay.FileName + "，或 renpyoverlay --game <游戏> --remove"
+        };
     }
 
     private static Result PrepareGodot(GameEntry game, TranslationProject? project)

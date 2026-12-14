@@ -124,6 +124,33 @@ public static partial class SelfTest
                 disPrep.Failure + " / " + disPrep.Summary);
             disPrep.Dispose();
 
+            // ①d Ren'Py：有译文时应该写覆盖层而不是要求整套写回
+            var rpDir = Path.Combine(root, "renpy-game");
+            Directory.CreateDirectory(Path.Combine(rpDir, "game"));
+            File.WriteAllText(Path.Combine(rpDir, "game", "script.rpyc"), "dummy");
+            var rpGame = new GameEntry
+            {
+                Id = "renpytest", Title = "RenpyTest", EngineId = "renpy", EngineName = "Ren'Py",
+                RootDir = rpDir, ExePath = Path.Combine(rpDir, "g.exe")
+            };
+            var rpPrep = RuntimeTranslationPrep.Prepare(rpGame, new TranslationProject
+            {
+                GameId = "renpytest", GameTitle = "RenpyTest", EngineId = "renpy",
+                SourceLang = "en", TargetLang = "zh-CN", ProviderId = "echo",
+                Segments = new List<Segment>
+                {
+                    new() { Id = "1", File = "game|script.rpyc", Locator = "1", Original = "Start Game", Translated = "开始游戏", Kind = "message" }
+                }
+            });
+            var rpOverlay = Path.Combine(rpDir, "game", "gtbox_translations.rpy");
+            Check("运行时准备：Ren'Py 有译文时写覆盖层、不要求整套写回",
+                !rpPrep.NeedsFileWriteback && File.Exists(rpOverlay) &&
+                File.ReadAllText(rpOverlay).Contains("开始游戏"),
+                rpPrep.Summary);
+            Check("运行时准备：Ren'Py 覆盖层的说明里给出卸载方式",
+                rpPrep.Hint.Contains("remove") || rpPrep.Hint.Contains("删"), rpPrep.Hint);
+            rpPrep.Dispose();
+
             // Unity 没装 BepInEx：要给提示、不崩、不写回
             var unityDir = Path.Combine(root, "unity-game");
             Directory.CreateDirectory(unityDir);

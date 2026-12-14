@@ -1,0 +1,26 @@
+Ren'Py 译文覆盖层 实测（GTBox v1.84.56）
+===========================================
+游戏：TheHeroine-0.1.6.5-pc（Ren'Py 8，game 下 16 个 .rpyc，无源码 .rpy）
+做法：renpyoverlay --build → 写 game\gtbox_translations.rpy
+      （官方 translate None strings 块；不改游戏原有文件，卸载=删该文件）
+
+验证方式：把标题上必然出现的三句映射成带标记的译文
+  开始游戏 → 【GT测试】开始游戏
+  设置     → 【GT测试】设置
+  退出     → 【GT测试】退出
+
+启动后 OCR（窗口 1755x1017）：
+  The Heroine s Vendetta
+  （GT 测 试 〕 开 始 游 戏
+  读 取 游 戏
+  画 廊
+  （GT 测 试 〕 设 置
+  关 于
+  帮 助
+  （GT 氵 则 试 〕 退 出
+
+→ 标记全部出现，说明覆盖层在运行时真的替换了文本。
+→ 同时 errors.txt / traceback.txt 均不存在：Ren'Py 正常解析该 .rpy。
+
+截图：docs\evidence\renpy-overlay-marked.png
+覆盖层样例：docs\evidence\renpy-overlay-sample.rpy
