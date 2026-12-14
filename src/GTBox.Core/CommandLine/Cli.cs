@@ -50,6 +50,7 @@ public static class Cli
                 case "renpyoverlay": return RenpyOverlayCommand.Run(list.Skip(1).ToArray());
                 case "embedcalib": return EmbedCalibCommand.Run(list.Skip(1).ToArray());
                 case "clean": return CleanCommand.Run(list.Skip(1).ToArray());
+                case "procscan": return ProcScanCommand.Run(list.Skip(1).ToArray());
                 case "backup": return BackupCommand.Run(list.Skip(1).ToArray());
                 case "project": return ProjectCommand.Run(list.Skip(1).ToArray());
                 case "assess": return AssessCommand.Run(list.Skip(1).ToArray());
@@ -311,14 +312,24 @@ public static class Cli
             GameId = game.Id, GameTitle = game.DisplayTitle, EngineId = game.EngineId,
             CreatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
         };
+        Console.WriteLine(result.Summary);
+        foreach (var w in result.Warnings.Take(10)) Console.WriteLine("  ! " + w);
+
+        // 0 段时**绝不能保存**：否则会把已有项目的译文整个覆盖成空
+        // （实测 ZombieSurvivalGame 的 pck 是加密的、读不出条目，一次 extract 就可能清空旧项目）。
+        if (result.Segments.Count == 0)
+        {
+            Console.WriteLine(project.Segments.Count > 0
+                ? $"没有提取到文本：保留原有项目（{project.Segments.Count} 段）不动。"
+                : "没有提取到文本：未写入项目文件。");
+            return 2;
+        }
+
         var previous = project.Segments.GroupBy(s => s.Original).ToDictionary(g => g.Key, g => g.First().Translated);
         project.Segments = result.Segments;
         foreach (var s in project.Segments)
             if (previous.TryGetValue(s.Original, out var t) && !string.IsNullOrWhiteSpace(t)) s.Translated = t;
         ProjectStore.Save(project);
-
-        Console.WriteLine(result.Summary);
-        foreach (var w in result.Warnings.Take(10)) Console.WriteLine("  ! " + w);
         return 0;
     }
 

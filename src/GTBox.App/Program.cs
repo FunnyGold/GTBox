@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Text;
 using System.Windows;
 using System.Windows.Threading;
@@ -61,8 +61,19 @@ public static class Program
             win.Show();
             var pageArg = args.FirstOrDefault(a => a.StartsWith("--page=", StringComparison.OrdinalIgnoreCase));
             if (pageArg != null && int.TryParse(pageArg[7..], out var pageNo))
-                win.Dispatcher.BeginInvoke(new Action(() => { if (win.DataContext is MainViewModel vm) vm.PageIndex = pageNo; }),
-                    DispatcherPriority.Background);
+                win.Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    if (win.DataContext is not MainViewModel vm) return;
+                    var pages = vm.NavItems.Where(n => !n.IsGroup).Select(n => n.PageIndex).OrderBy(x => x).ToList();
+                    if (!pages.Contains(pageNo))
+                    {
+                        // 越界时以前会静默导出"空壳"（只有窗口边框），看着像页面坏了；明确报出来
+                        Console.WriteLine($"⚠ --page={pageNo} 不存在。可用页面：" +
+                            string.Join("、", vm.NavItems.Where(n => !n.IsGroup).Select(n => $"{n.PageIndex}={n.Title}")));
+                        return;
+                    }
+                    vm.PageIndex = pageNo;
+                }), DispatcherPriority.Background);
             var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(1500) };
             timer.Tick += (_, _) =>
             {

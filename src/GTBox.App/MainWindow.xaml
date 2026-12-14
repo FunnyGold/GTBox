@@ -232,7 +232,7 @@
 
                         <ctl:PipelineBar Grid.Row="1" Margin="0,14,0,0" Steps="{Binding PipelineSteps}">
                             <ctl:PipelineBar.Primary>
-                                <ctl:SplitButton Label="▶ 运行（注入）" Command="{Binding RunInHostCommand}" MenuWidth="270"
+                                <ctl:SplitButton Label="{Binding RunHostLabel}" Command="{Binding RunInHostCommand}" MenuWidth="270"
                                                  ButtonToolTip="在 GTBox 内置宿主里运行并注入译文，游戏文件一个字节都不改（推荐）；点 ▾ 选其它运行方式">
                                     <ctl:SplitButton.Menu>
                                         <StackPanel>

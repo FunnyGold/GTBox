@@ -51,7 +51,26 @@ public static class XUnityCommand
             EngineId = det.EngineId, EngineName = det.EngineName, Title = det.Title
         };
         if (game.EngineId != "unity")
+        {
+            // --check 是只读体检，给别的引擎跑只会输出一堆"没找到 *_Data / 没装 BepInEx"的噪音，
+            // 还会把 Godot 游戏显示成"Unity 游戏"（实测踩到）。这里直接说清该用哪个工具。
+            if (o.ContainsKey("check"))
+            {
+                Console.WriteLine($"✗ 这个游戏是 {game.EngineName}（{game.EngineId}），XUnity 只适用于 Unity。");
+                var engine = (game.EngineId ?? "").ToLowerInvariant();
+                Console.WriteLine(engine switch
+                {
+                    "godot" => "  Godot 请用：godotoverlay --game <游戏> --check（覆盖包）",
+                    "renpy" => "  Ren'Py 请用：renpyoverlay --game <游戏> --check（官方 translate 覆盖层）",
+                    "mv" or "mz" => "  该引擎直接用宿主注入：GTBox 里点「运行」，不需要 XUnity",
+                    "kirikiri" or "vxace" or "vx" or "xp" or "wolf" or "bsscript" or "tyrano"
+                        => "  该引擎走「提取 → 翻译 → 写回」，不需要 XUnity",
+                    _ => "  其它引擎请用「提取 → 翻译 → 写回/宿主注入」"
+                });
+                return 1;
+            }
             Console.WriteLine($"提示：这个游戏识别为 {game.EngineName}，XUnity 只对 Unity 游戏有意义；仍按你的要求继续。");
+        }
 
         // --install / --check 要在"项目是否存在"之前处理：没提取过也要能装/看环境
         if (o.ContainsKey("check")) return Check(game);

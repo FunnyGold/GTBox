@@ -1,4 +1,4 @@
-﻿using System.Security.Cryptography;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using GTBox.Core.Models;
@@ -26,6 +26,17 @@ public sealed class LibraryStore
         catch (Exception ex)
         {
             Log.Warn("读取游戏库失败：" + ex.Message);
+            // 和设置一样：先把坏文件留一份再走默认值，别让下一次 Save 把用户 45 个游戏直接覆盖掉
+            try
+            {
+                if (File.Exists(AppPaths.LibraryFile))
+                {
+                    var bad = AppPaths.LibraryFile + ".corrupt-" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
+                    File.Copy(AppPaths.LibraryFile, bad, true);
+                    Log.Warn("损坏的游戏库已备份到：" + bad);
+                }
+            }
+            catch { }
             Games = new();
         }
     }

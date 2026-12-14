@@ -19,6 +19,26 @@ public sealed partial class MainViewModel
     public string RunInHostTip =>
         SelectedGame is null ? "先选中游戏" : RuntimeHostPlanner.Plan(SelectedGame).Reason;
 
+    /// <summary>
+    /// 「运行」按钮的文案：按这个游戏的运行方式显示。
+    /// 以前写死「运行（注入）」，可 Unity/Godot/原生引擎其实是"嵌入"，看着像走错了路。
+    /// </summary>
+    public string RunHostLabel
+    {
+        get
+        {
+            if (SelectedGame is null) return "▶ 运行";
+            var mode = RuntimeHostPlanner.Plan(SelectedGame).Mode;
+            return mode switch
+            {
+                RuntimeHostMode.WebFile or RuntimeHostMode.StaticHttp => "▶ 运行（注入）",
+                RuntimeHostMode.CdPAttach => "▶ 运行（CDP）",
+                RuntimeHostMode.Embed => "▶ 运行（嵌入）",
+                _ => "▶ 运行"
+            };
+        }
+    }
+
     private async Task RunInHostAsync()
     {
         if (SelectedGame is null) return;

@@ -1,4 +1,4 @@
-﻿using System.Net.Http;
+using System.Net.Http;
 using System.Windows.Input;
 using System.IO;
 using System.Text;
@@ -610,6 +610,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             ApplyGlossaryFilter();
             OnPropertyChanged(nameof(CoverStatus));
             OnPropertyChanged(nameof(CoverSourceText));
+            // 运行按钮文案跟运行方式有关（注入/嵌入/CDP），换游戏要刷新
+            OnPropertyChanged(nameof(RunHostLabel));
         }
     }
 

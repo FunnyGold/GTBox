@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using GTBox.Core.Models;
 
@@ -22,6 +22,9 @@ public sealed class NativeEmbedSession : IDisposable
     /// 这种时候窗口要按逻辑像素设，否则内容比面板大、点击会偏。
     /// </summary>
     public bool GameIsDpiUnaware { get; private set; }
+
+    /// <summary>这次是接管了已经在跑的游戏窗口（而不是新启动的）。</summary>
+    public bool AdoptedExisting { get; init; }
 
     /// <summary>本次启动时传给游戏的分辨率（物理像素），界面用来显示/排查。</summary>
     public (int width, int height) LastLaunchSize { get; init; }
@@ -69,6 +72,19 @@ public sealed class NativeEmbedSession : IDisposable
         if (!string.IsNullOrWhiteSpace(extraArgs))
             embedArgs = string.IsNullOrWhiteSpace(embedArgs) ? extraArgs : embedArgs + " " + extraArgs;
         if (embedArgs.Length > 0) psi.Arguments = embedArgs;
+        // 已经在跑？直接接管，别再起第二个。
+        // 实测：A Small Village 这类单实例 Unity 游戏，第二次启动会立刻 exit=0，
+        // 宿主只会报"游戏启动后退出了（exit=0）"，看着像 GTBox 坏了。
+        if (TryAdoptRunning(game, out var adopted) && adopted is not null)
+        {
+            Log.Info($"检测到 {Path.GetFileName(game.ExePath)} 已在运行，直接接管现有窗口");
+            return new NativeEmbedSession(game, adopted, adopted.MainWindowHandle)
+            {
+                LastLaunchSize = launchSize,
+                AdoptedExisting = true
+            };
+        }
+
         // Process.Start 在杀软扫描大 exe 时可能阻塞几十秒；放后台线程，避免卡死界面
         var startTask = Task.Run(() =>
         {
@@ -122,7 +138,11 @@ public sealed class NativeEmbedSession : IDisposable
         while (DateTime.UtcNow < deadline)
         {
             ct.ThrowIfCancellationRequested();
-            if (proc.HasExited) throw new InvalidOperationException("游戏启动后退出了（exit=" + proc.ExitCode + "）");
+        if (proc.HasExited)
+            throw new InvalidOperationException(proc.ExitCode == 0
+                ? "游戏启动后自己退出了（exit=0）：常见原因是它已经在跑（单实例游戏会直接退出），" +
+                  "或需要先在本机正常跑通一次（缺运行库/要过登入器）"
+                : "游戏启动后退出了（exit=" + proc.ExitCode + "），可能缺运行库或被安全软件拦下");
             proc.Refresh();
             // RGSS / 部分引擎的 MainWindowHandle 可能指向隐藏外壳：优先枚举真实可见窗口
             gameHwnd = PickGameWindow(proc);
@@ -206,6 +226,52 @@ public sealed class NativeEmbedSession : IDisposable
                 SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER);
         }
         catch { }
+    }
+
+    /// <summary>
+    /// 找"同一个 exe 且已经有窗口"的进程。找到就接管（复用它的窗口），避免单实例游戏被二次启动后自己退出。
+    /// 路径能读到时必须一致，防止把别的目录里的同名游戏认成这个。
+    /// </summary>
+    private static bool TryAdoptRunning(GameEntry game, out Process? proc)
+    {
+        proc = null;
+        var scanned = 0;
+        var readable = 0;
+        var sameName = 0;
+        try
+        {
+            var full = Path.GetFullPath(game.ExePath);
+            var nameNoExt = Path.GetFileNameWithoutExtension(game.ExePath);
+            // 不依赖 GetProcessesByName：实测在宿主进程里它返回 0 个（同名进程明明在跑）。
+            // 这里枚举所有进程、按可执行文件完整路径匹配，最可靠。
+            foreach (var p in Process.GetProcesses())
+            {
+                scanned++;
+                try
+                {
+                    if (p.Id == Environment.ProcessId) continue;
+                    string? path = null;
+                    try { path = p.MainModule?.FileName; if (path is not null) readable++; } catch { }
+                    try { if (string.Equals(p.ProcessName, nameNoExt, StringComparison.OrdinalIgnoreCase)) sameName++; } catch { }
+                    if (path is null || !string.Equals(Path.GetFullPath(path), full, StringComparison.OrdinalIgnoreCase))
+                        continue;
+                    var hwnd = p.MainWindowHandle;
+                    Log.Info($"[接管检查] 命中 pid={p.Id} hwnd=0x{hwnd.ToInt64():X}");
+                    if (hwnd == IntPtr.Zero) continue;   // 还在启动、还没有主窗口
+                    proc = p;
+                    return true;
+                }
+                catch { }
+            }
+            Log.Info($"[接管检查] 扫描 {scanned} 个进程，可读路径 {readable}，同名 {sameName}，未命中 {Path.GetFileName(game.ExePath)}");
+            // 正常桌面会话有几百个进程；只看到很少说明当前环境限制了进程枚举（沙箱/受限令牌），
+            // 这时"检测已在运行"必然失效，但功能本身没错 —— 记一条便于排查。
+            if (scanned < 50)
+                Log.Warn($"当前环境只可见 {scanned} 个进程：进程枚举被限制，「检测已在运行」的接管功能在此环境无效");
+
+        }
+        catch (Exception ex) { Log.Warn("接管检查失败：" + ex.Message); }
+        return false;
     }
 
     /// <summary>
