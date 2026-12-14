@@ -210,6 +210,7 @@ public static partial class SelfTest
             TestTranslationSanitizer();
             TestProjectBackup();
             TestRuntimeHostPlanner(root);
+            TestLzGuard(root);
             TestEmbedDisplay();
             TestGodotGdcZstd();
             TestAssess();
