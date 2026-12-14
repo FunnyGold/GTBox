@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Text;
 using GTBox.Core;
 using GTBox.Core.CommandLine;
@@ -196,7 +196,14 @@ public static class Cli
         var model = o.TryGetValue("model", out var m) && !string.IsNullOrWhiteSpace(m) ? m : ps.Model;
         if (string.IsNullOrWhiteSpace(baseUrl))
         {
-            Console.WriteLine("缺少 --base-url（或先在设置里填好 BaseUrl）");
+            // 以前只丢一句"缺少 --base-url"，用户不知道该怎么填；这里给出可直接抄的用法
+            Console.WriteLine("还没配置翻译引擎地址，无法体检。");
+            Console.WriteLine();
+            Console.WriteLine("用法：diag [--base-url <地址>] [--model <模型>] [--provider <引擎>]");
+            Console.WriteLine("  例：diag --base-url http://127.0.0.1:1234/v1 --model qwen3-8b");
+            Console.WriteLine("  也可以先在「设置 → 翻译引擎」里填好 BaseUrl / 模型，再直接跑 diag。");
+            Console.WriteLine();
+            Console.WriteLine($"当前引擎：{TranslationProviders.NameOf(settings.ProviderId)}（{settings.ProviderId}）");
             return 1;
         }
         Console.WriteLine("引擎：" + baseUrl);

@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Threading;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -341,7 +341,7 @@ public partial class NativeHostWindow : Window
     }
 
     /// <summary>强制重排：游戏自己存了分辨率偏好、嵌入后画面尺寸/清晰度不对时用。</summary>
-    private void OnForceRelayout(object sender, RoutedEventArgs e)
+    private async void OnForceRelayout(object sender, RoutedEventArgs e)
     {
         if (_session is not { IsEmbedded: true })
         {
@@ -350,12 +350,20 @@ public partial class NativeHostWindow : Window
         }
         try
         {
-            // 先按面板重新摆一次，再抖几下去逼引擎重建
+            // 先按面板重新摆一次，再抖几下去逼引擎重建。
+            // 用 await 而不是 Thread.Sleep：原来点一下要卡界面约半秒。
             ResizeSessionToHost();
-            Thread.Sleep(120);
-            var sent = _session.ForceRelayout(3);
+            await Task.Delay(120);
+            var target = _session.TargetSize;
+            var sent = 0;
+            foreach (var (w, h) in GTBox.Core.Runtime.NativeEmbedSession.RelayoutPlan(target.width, target.height, 3))
+            {
+                _session.ApplyRelayoutStep(w, h);
+                sent++;
+                await Task.Delay(70);
+            }
             ResizeSessionToHost();
-            Log($"强制重排完成：发了 {sent.Count} 次尺寸变化，最后按面板 {(_session.LastLaunchSize.width)}×{(_session.LastLaunchSize.height)} 摆正。");
+            Log($"强制重排完成：发了 {sent} 次尺寸变化，最后按面板 {target.width}×{target.height} 摆正。");
         }
         catch (Exception ex) { Log("强制重排失败：" + ex.Message); }
     }

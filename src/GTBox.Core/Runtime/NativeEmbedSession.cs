@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Runtime.InteropServices;
 using GTBox.Core.Models;
 
@@ -362,6 +362,19 @@ public sealed class NativeEmbedSession : IDisposable
         try { MoveWindow(GameHwnd, 0, 0, targetW, targetH, true); } catch { }
         return sent;
     }
+
+    /// <summary>
+    /// 单步重排：把窗口摆成 width×height（只发一次 WM_SIZE）。
+    /// 给界面的"异步节奏"用——界面上不能在 UI 线程 Thread.Sleep，要 Await 间隔。
+    /// </summary>
+    public void ApplyRelayoutStep(int width, int height)
+    {
+        if (!IsEmbedded) return;
+        try { MoveWindow(GameHwnd, 0, 0, Math.Max(64, width), Math.Max(64, height), true); } catch { }
+    }
+
+    /// <summary>这次嵌入的目标尺寸（给异步重排收尾用）。</summary>
+    public (int width, int height) TargetSize => (_lastWidth, _lastHeight);
 
     /// <summary>
     /// 重排用的尺寸序列：以目标尺寸为基准，每次先减 2 像素再回到目标，重复 rounds 轮。
