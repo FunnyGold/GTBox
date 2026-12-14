@@ -17,6 +17,12 @@ public sealed class NativeEmbedSession : IDisposable
     public bool IsEmbedded { get; private set; }
     public string? FullscreenWarning { get; private set; }
 
+    /// <summary>
+    /// 游戏进程是否**不是** DPI 感知的（Windows 会替它按系统缩放虚拟化）。
+    /// 这种时候窗口要按逻辑像素设，否则内容比面板大、点击会偏。
+    /// </summary>
+    public bool GameIsDpiUnaware { get; private set; }
+
     /// <summary>本次启动时传给游戏的分辨率（物理像素），界面用来显示/排查。</summary>
     public (int width, int height) LastLaunchSize { get; init; }
 
@@ -171,6 +177,7 @@ public sealed class NativeEmbedSession : IDisposable
         }
 
         IsEmbedded = true;
+        GameIsDpiUnaware = GetProcessDpiAwareness(GameHwnd) == 0;
         MoveWindow(GameHwnd, 0, 0, Math.Max(64, _lastWidth), Math.Max(64, _lastHeight), true);
         SetForegroundWindow(GameHwnd);
         return (true, "已嵌入游戏窗口");
@@ -189,6 +196,27 @@ public sealed class NativeEmbedSession : IDisposable
         }
         catch { }
     }
+
+    /// <summary>
+    /// 读游戏进程的 DPI 感知级别（Win10 1703+ 的 GetProcessDpiAwareness）。
+    /// 返回 0=Unaware（会被系统虚拟化）、1=System aware、2=PerMonitor aware；拿不到时返回 -1。
+    /// </summary>
+    public static int GetProcessDpiAwareness(IntPtr hwnd)
+    {
+        try
+        {
+            GetWindowThreadProcessId(hwnd, out var pid);
+            if (pid == 0) return -1;
+            var proc = System.Diagnostics.Process.GetProcessById((int)pid);
+            var handle = proc.Handle;
+            var hr = SHCoreGetProcessDpiAwareness(handle, out var awareness);
+            return hr == 0 ? awareness : -1;
+        }
+        catch { return -1; }
+    }
+
+    [DllImport("shcore.dll")] private static extern int SHCoreGetProcessDpiAwareness(IntPtr hProcess, out int awareness);
+    [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid);
 
     /// <summary>把键盘焦点交给游戏窗口（嵌入后 GTBox 会抢焦点，游戏可能收不到按键）。</summary>
     public void FocusGame()
@@ -217,11 +245,14 @@ public sealed class NativeEmbedSession : IDisposable
     /// 把游戏窗口放进 width×height 的面板。
     /// stretch=false 时按嵌入时的宽高比等比缩放并居中（留黑边），避免画面变形/裁切。
     /// </summary>
-    public void Resize(int width, int height, bool stretch = true)
+    public void Resize(int width, int height, bool stretch = true,
+        int calibrationOffsetX = 0, int calibrationOffsetY = 0, int calibrationScalePercent = 100)
     {
         var srcW = GameAspect > 0 ? (int)Math.Round(GameAspect * 1000) : 0;
         var srcH = srcW > 0 ? 1000 : 0;
         var box = EmbedDisplay.Fit(srcW, srcH, width, height, stretch);
+        box = EmbedDisplay.ApplyCalibration(box.x, box.y, box.width, box.height, width, height,
+            calibrationOffsetX, calibrationOffsetY, calibrationScalePercent);
         _lastWidth = box.width;
         _lastHeight = box.height;
         if (!IsEmbedded) return;
@@ -337,7 +368,6 @@ public sealed class NativeEmbedSession : IDisposable
 
     private delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
     [DllImport("user32.dll")] private static extern bool EnumWindows(EnumWindowsProc cb, IntPtr lParam);
-    [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid);
     [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr hWnd);
     private const int GWL_STYLE = -16, GWL_EXSTYLE = -20;
     private const long WS_CAPTION = 0x00C00000, WS_THICKFRAME = 0x00040000, WS_MINIMIZEBOX = 0x00020000,

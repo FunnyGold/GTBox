@@ -197,6 +197,14 @@ public sealed class AppSettings
     /// 默认藏（避免"系统箭头 + 游戏自绘光标"重影）；个别游戏自己不画光标时关掉。
     /// </summary>
     public bool EmbedHideSystemCursor { get; set; } = true;
+    /// <summary>嵌入时若游戏不是 DPI 感知进程，按逻辑像素设置窗口（修正点击偏移/画面裁切）。默认开。</summary>
+    public bool EmbedFixDpiScaling { get; set; } = true;
+    /// <summary>人工校准：窗口水平偏移（像素，正数往右）。</summary>
+    public int EmbedCalibrationOffsetX { get; set; }
+    /// <summary>人工校准：窗口垂直偏移（像素，正数往下）。</summary>
+    public int EmbedCalibrationOffsetY { get; set; }
+    /// <summary>人工校准：窗口缩放百分比（100=不缩放，范围 50-200）。</summary>
+    public int EmbedCalibrationScalePercent { get; set; } = 100;
     public string FontName { get; set; } = "Microsoft YaHei";
     public string LastGameId { get; set; } = "";
 

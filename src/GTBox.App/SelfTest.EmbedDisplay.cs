@@ -55,7 +55,27 @@ public static partial class SelfTest
             plan1.All(p => p.width >= 64 && p.height >= 64),
             string.Join(",", plan1.Select(p => $"{p.width}x{p.height}")));
 
-        // ⑥ 极窄面板不会算出 0 宽高
+        // ⑥ DPI 修正：非 DPI 感知的游戏按逻辑像素设窗口
+        var aware = EmbedDisplay.DpiAwareSize(1334, 1000, 1.5, false);
+        Check("内嵌尺寸：DPI 感知进程保持物理像素", aware.width == 1334 && aware.height == 1000,
+            $"{aware.width}×{aware.height}");
+        var unaware = EmbedDisplay.DpiAwareSize(1334, 1000, 1.5, true);
+        Check("内嵌尺寸：非 DPI 感知进程按 1/dpi 换算", unaware.width == 889 && unaware.height == 667,
+            $"{unaware.width}×{unaware.height}");
+        var dpi100 = EmbedDisplay.DpiAwareSize(1334, 1000, 1.0, true);
+        Check("内嵌尺寸：100% 缩放时不做换算", dpi100.width == 1334 && dpi100.height == 1000,
+            $"{dpi100.width}×{dpi100.height}");
+
+        // ⑦ 人工校准：偏移与缩放围绕中心
+        var cal = EmbedDisplay.ApplyCalibration(0, 200, 1000, 500, 1000, 1000, 10, -20, 100);
+        Check("内嵌尺寸：校准偏移作用在中心", cal.x == 10 && cal.y == 180 && cal.width == 1000,
+            $"({cal.x},{cal.y}) {cal.width}×{cal.height}");
+        var half = EmbedDisplay.ApplyCalibration(0, 0, 1000, 500, 1000, 1000, 0, 0, 50);
+        Check("内嵌尺寸：校准缩放围绕中心（50% → 500×250 居中）",
+            half.width == 500 && half.height == 250 && half.x == 250 && half.y == 125,
+            $"({half.x},{half.y}) {half.width}×{half.height}");
+
+        // ⑧ 极窄面板不会算出 0 宽高
         var tiny = EmbedDisplay.Fit(1920, 1080, 500, 100, false);
         Check("内嵌尺寸：极端比例下宽高不为 0", tiny.width > 0 && tiny.height > 0,
             $"{tiny.width}×{tiny.height}");

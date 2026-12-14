@@ -921,6 +921,34 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         set { Settings.EmbedFixedHeight = Math.Clamp(value, 200, 4320); OnPropertyChanged(); SaveSettingsDebounced(); }
     }
 
+    /// <summary>嵌入时若游戏不是 DPI 感知进程，按逻辑像素设窗口（默认开）。</summary>
+    public bool EmbedFixDpiScaling
+    {
+        get => Settings.EmbedFixDpiScaling;
+        set { Settings.EmbedFixDpiScaling = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    /// <summary>人工校准：水平偏移（像素）。</summary>
+    public int EmbedCalibrationOffsetX
+    {
+        get => Settings.EmbedCalibrationOffsetX;
+        set { Settings.EmbedCalibrationOffsetX = Math.Clamp(value, -400, 400); OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    /// <summary>人工校准：垂直偏移（像素）。</summary>
+    public int EmbedCalibrationOffsetY
+    {
+        get => Settings.EmbedCalibrationOffsetY;
+        set { Settings.EmbedCalibrationOffsetY = Math.Clamp(value, -400, 400); OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    /// <summary>人工校准：缩放百分比（100=不缩放）。</summary>
+    public int EmbedCalibrationScalePercent
+    {
+        get => Settings.EmbedCalibrationScalePercent;
+        set { Settings.EmbedCalibrationScalePercent = Math.Clamp(value, 50, 200); OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
     /// <summary>鼠标进面板时是否藏系统箭头（默认藏）。</summary>
     public bool EmbedHideSystemCursor
     {

@@ -122,6 +122,14 @@ public partial class NativeHostWindow : Window
             {
                 ResizeSessionToHost();
             }
+            try
+            {
+                var dpiNow = System.Windows.Media.VisualTreeHelper.GetDpi(this);
+                Log($"显式诊断：游戏{( _session.GameIsDpiUnaware ? "**不是** DPI 感知进程（会按系统缩放虚拟化）" : "是 DPI 感知进程")}，" +
+                    $"本期 DPI 缩放 {dpiNow.DpiScaleX * 100:0}%");
+            }
+            catch { }
+
             Log("父窗口=0x" + GetParentOf(_session.GameHwnd).ToString("X") +
                 "（宿主子窗口=0x" + _host!.Hwnd.ToString("X") + "）");
 
@@ -211,10 +219,19 @@ public partial class NativeHostWindow : Window
         // 缩放方式跟随设置：fit=等比+黑边，stretch=铺满
         if (_session is not { IsEmbedded: true }) return;
         var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(this);
-        var stretch = !string.Equals(GTBox.Core.SettingsStore.Load().EmbedAspect, "fit",
-            StringComparison.OrdinalIgnoreCase);
-        _session.Resize((int)(HostArea.ActualWidth * dpi.DpiScaleX),
-                        (int)(HostArea.ActualHeight * dpi.DpiScaleY), stretch);
+        var st = GTBox.Core.SettingsStore.Load();
+        var stretch = !string.Equals(st.EmbedAspect, "fit", StringComparison.OrdinalIgnoreCase);
+        var panelW = (int)(HostArea.ActualWidth * dpi.DpiScaleX);
+        var panelH = (int)(HostArea.ActualHeight * dpi.DpiScaleY);
+        // DPI 修正：游戏不是 DPI 感知进程时，按逻辑像素设窗口（否则内容比面板大、点击偏）
+        if (st.EmbedFixDpiScaling && _session.GameIsDpiUnaware)
+        {
+            var fixedSize = GTBox.Core.Runtime.EmbedDisplay.DpiAwareSize(panelW, panelH, dpi.DpiScaleX, true);
+            panelW = fixedSize.width;
+            panelH = fixedSize.height;
+        }
+        _session.Resize(panelW, panelH, stretch,
+            st.EmbedCalibrationOffsetX, st.EmbedCalibrationOffsetY, st.EmbedCalibrationScalePercent);
     }
 
     private void OnWindowSizeChanged(object sender, SizeChangedEventArgs e) => ResizeSessionToHost();

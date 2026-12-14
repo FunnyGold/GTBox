@@ -1778,6 +1778,13 @@
                                                 <CheckBox Content="跟随 GTBox 面板大小" Style="{StaticResource DarkCheckBox}"
                                                           IsChecked="{Binding EmbedFollowPanel}" Margin="0,0,22,10"
                                                           ToolTip="启动时按宿主面板的真实像素尺寸启动游戏，避免先渲染 1600×900 再被缩放（文字会糊）"/>
+                                                <CheckBox Content="自动修正 DPI 缩放（点击偏/画面裁切时用）" Style="{StaticResource DarkCheckBox}"
+                                                          IsChecked="{Binding EmbedFixDpiScaling}" Margin="0,0,22,10"
+                                                          ToolTip="游戏不是 DPI 感知进程时，按逻辑像素设置窗口，避免内容比面板大一圈"/>
+                                                <TextBlock Text="人工校准（偏移 px / 缩放 %）" Style="{StaticResource MutedText}" FontSize="11" Margin="0,0,6,10" VerticalAlignment="Center"/>
+                                                <TextBox Style="{StaticResource InputBox}" Width="56" Text="{Binding EmbedCalibrationOffsetX, UpdateSourceTrigger=LostFocus}" Margin="0,0,6,10" ToolTip="水平偏移，正数往右"/>
+                                                <TextBox Style="{StaticResource InputBox}" Width="56" Text="{Binding EmbedCalibrationOffsetY, UpdateSourceTrigger=LostFocus}" Margin="0,0,6,10" ToolTip="垂直偏移，正数往下"/>
+                                                <TextBox Style="{StaticResource InputBox}" Width="56" Text="{Binding EmbedCalibrationScalePercent, UpdateSourceTrigger=LostFocus}" Margin="0,0,22,10" ToolTip="缩放百分比，100=不缩放（50-200）"/>
                                                 <CheckBox Content="鼠标进面板时隐藏系统箭头" Style="{StaticResource DarkCheckBox}"
                                                           IsChecked="{Binding EmbedHideSystemCursor}" Margin="0,0,22,10"
                                                           ToolTip="默认隐藏，避免「系统箭头+游戏自绘光标」重影；如果某个游戏自己不画光标、面板里找不到指针，就把它关掉"/>

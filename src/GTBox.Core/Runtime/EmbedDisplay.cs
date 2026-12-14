@@ -1,4 +1,4 @@
-namespace GTBox.Core.Runtime;
+﻿namespace GTBox.Core.Runtime;
 
 /// <summary>
 /// 内嵌运行的显示尺寸计算。
@@ -64,5 +64,40 @@ public static class EmbedDisplay
         var w = Math.Max(1, (int)Math.Round(srcW * scale));
         var h = Math.Max(1, (int)Math.Round(srcH * scale));
         return ((hostW - w) / 2, (hostH - h) / 2, w, h);
+    }
+
+    /// <summary>
+    /// DPI 修正：游戏进程若**不是 DPI 感知**的，Windows 会把它按系统缩放虚拟化，
+    /// 这时给它物理像素尺寸会让内容比面板大一圈（表现为点击偏、画面被裁）。
+    /// 这种情况下应该按**逻辑像素**（物理/dpi）设置窗口。
+    /// </summary>
+    public static (int width, int height) DpiAwareSize(int panelWidth, int panelHeight, double dpiScale, bool gameIsDpiUnaware)
+    {
+        panelWidth = Math.Max(64, panelWidth);
+        panelHeight = Math.Max(64, panelHeight);
+        if (!gameIsDpiUnaware || dpiScale <= 1.001) return (panelWidth, panelHeight);
+        var w = Math.Max(64, (int)Math.Round(panelWidth / dpiScale));
+        var h = Math.Max(64, (int)Math.Round(panelHeight / dpiScale));
+        return (w, h);
+    }
+
+    /// <summary>
+    /// 人工校准：把窗口矩形绕中心缩放 scalePercent%，再加水平/垂直偏移。
+    /// 用于"画面/点击整体偏了一点"的游戏（DPI 自动修正救不了的那种）。
+    /// </summary>
+    public static (int x, int y, int width, int height) ApplyCalibration(
+        int x, int y, int width, int height, int panelWidth, int panelHeight,
+        int offsetX, int offsetY, int scalePercent)
+    {
+        width = Math.Max(1, width);
+        height = Math.Max(1, height);
+        var scale = Math.Clamp(scalePercent <= 0 ? 100 : scalePercent, 50, 200) / 100.0;
+        var w = Math.Max(1, (int)Math.Round(width * scale));
+        var h = Math.Max(1, (int)Math.Round(height * scale));
+        var cx = x + width / 2 + offsetX;
+        var cy = y + height / 2 + offsetY;
+        var nx = cx - w / 2;
+        var ny = cy - h / 2;
+        return (nx, ny, w, h);
     }
 }
