@@ -174,6 +174,11 @@ public sealed class AppSettings
     public string GlossaryScopeFilter { get; set; } = "all";
     /// <summary>术语表状态筛选：all / enabled / disabled。</summary>
     public string GlossaryStatusFilter { get; set; } = "all";
+    
+    /// <summary>允许 xunity --install 自动下载安装 BepInEx 6（IL2CPP 构建需要）。默认关。</summary>
+    public bool AllowIl2CppAutoInstall { get; set; }
+    /// <summary>Unity 中文字体替换：给 XUnity 用的 TTF（解决方块字），留空=不替换。</summary>
+    public string UnityCjkFontPath { get; set; } = "";
     public string FontName { get; set; } = "Microsoft YaHei";
     public string LastGameId { get; set; } = "";
 

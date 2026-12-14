@@ -71,6 +71,21 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         RemoveGameCommand = new AsyncRelayCommand(RemoveGameAsync, () => SelectedGame != null);
         OpenGameFolderCommand = new RelayCommand(() => { if (SelectedGame != null) Ui.OpenFolder(SelectedGame.RootDir); }, () => SelectedGame != null);
         OpenDataFolderCommand = new RelayCommand(() => Ui.OpenFolder(AppPaths.DataDir));
+        PickUnityFontCommand = new RelayCommand(() =>
+        {
+            var dlg = new Microsoft.Win32.OpenFileDialog
+            {
+                Title = "选择含中文的字体文件",
+                Filter = "字体文件|*.ttf;*.otf|所有文件|*.*",
+                CheckFileExists = true
+            };
+            if (dlg.ShowDialog() == true)
+            {
+                UnityCjkFontPath = dlg.FileName;
+                Ui.Info("已选择字体：" + dlg.FileName + "\n\n下次 xunity --install 会把它复制进游戏并写进 XUnity 配置。");
+            }
+        });
+        ClearUnityFontCommand = new RelayCommand(() => UnityCjkFontPath = "");
         ExtractCommand = new AsyncRelayCommand(ExtractAsync, () => SelectedGame != null && !Busy);
         TrialCommand = new AsyncRelayCommand(TrialAsync, () => SelectedGame != null && !Busy);
         TranslateCommand = new AsyncRelayCommand(TranslateAsync, () => Project != null && !Busy);
@@ -367,6 +382,11 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public AsyncRelayCommand RemoveGameCommand { get; }
     public RelayCommand OpenGameFolderCommand { get; }
     public RelayCommand OpenDataFolderCommand { get; }
+
+    /// <summary>选 Unity 中文字体（TTF/OTF）。</summary>
+    public RelayCommand PickUnityFontCommand { get; }
+    /// <summary>清除 Unity 中文字体设置。</summary>
+    public RelayCommand ClearUnityFontCommand { get; }
     public RelayCommand OpenProjectFolderCommand { get; }
     public RelayCommand OpenLogFolderCommand { get; }
     public AsyncRelayCommand ExtractCommand { get; }
@@ -852,6 +872,20 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             OnPropertyChanged();
             SaveSettingsDebounced();
         }
+    }
+
+    /// <summary>允许 xunity --install 自动装 BepInEx 6（IL2CPP 需要）。</summary>
+    public bool AllowIl2CppAutoInstall
+    {
+        get => Settings.AllowIl2CppAutoInstall;
+        set { Settings.AllowIl2CppAutoInstall = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    /// <summary>Unity 中文字体（TTF/OTF）。装 XUnity 时复制进游戏并写 OverrideFont。</summary>
+    public string UnityCjkFontPath
+    {
+        get => Settings.UnityCjkFontPath;
+        set { Settings.UnityCjkFontPath = value ?? ""; OnPropertyChanged(); SaveSettingsDebounced(); }
     }
 
     public int Concurrency

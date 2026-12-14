@@ -204,6 +204,7 @@ public static partial class SelfTest
             TestGodotOverlayGate();
             TestOcr();
             TestXUnityExport();
+            TestUnitySettings();
             TestGodotGdcZstd();
             TestAssess();
             TestLibraryOps();

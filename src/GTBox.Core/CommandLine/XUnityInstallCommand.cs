@@ -23,6 +23,15 @@ public static class XUnityInstallCommand
     private const string XUnityBepInExUrl =
         "https://github.com/bbepis/XUnity.AutoTranslator/releases/download/v5.6.1/XUnity.AutoTranslator-BepInEx-5.6.1.zip";
 
+    // IL2CPP 构建：BepInEx 6（BepInEx-Unity.IL2CPP-win-x64）+ XUnity 的 BepInEx-IL2CPP 版
+    // 注意：GitHub Release 的 v6.0.0-pre.2 太旧——它带的 Cpp2IL 只认 IL2CPP 元数据 23-29，
+    // 而 Unity 6 的元数据是 v31，会报 "Unsupported metadata version found! We support 23-29, got 31"。
+    // 所以用官方 nightly 构建站（builds.bepinex.dev）最新的 BE。
+    private const string BepInEx6Il2CppUrl =
+        "https://builds.bepinex.dev/projects/bepinex_be/793/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.793%2Bdbc82f0.zip";
+    private const string XUnityIl2CppUrl =
+        "https://github.com/bbepis/XUnity.AutoTranslator/releases/download/v5.6.1/XUnity.AutoTranslator-BepInEx-IL2CPP-5.6.1.zip";
+
     public static int Run(string[] args)
     {
         var o = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -35,7 +44,8 @@ public static class XUnityInstallCommand
 
         if (!o.TryGetValue("game", out var path) || string.IsNullOrWhiteSpace(path))
         {
-            Console.WriteLine("用法：xunity --install --game <游戏目录> [--port 8731] [--from <BepInEx目录>] [--force]");
+            Console.WriteLine("用法：xunity --install --game <游戏目录> [--port 8731] [--from <BepInEx目录>] [--font <字体族或ttf>] [--il2cpp-auto] [--force]");
+            Console.WriteLine("  字体：XUnity 只认**系统已装的字体族名**（如 Microsoft YaHei），GTBox 会自动挑一个中文字体");
             Console.WriteLine();
             Console.WriteLine("  装什么：BepInEx（注入框架）+ XUnity.AutoTranslator（运行时替换文本）");
             Console.WriteLine("  第三方 dll 不在 GTBox 内分发：默认从官方 Release 下载，或 --from 指定本地目录");
@@ -63,14 +73,20 @@ public static class XUnityInstallCommand
         Console.WriteLine($"游戏：{path}");
         Console.WriteLine($"构建：{(il2cpp ? "IL2CPP" : mono ? "Mono" : "未知")}");
 
-        if (il2cpp)
+        // IL2CPP 是否允许自动装：设置页的开关（默认关）。命令行 --il2cpp-auto / --no-il2cpp-auto 可临时覆盖。
+        var allowIl2Cpp = o.ContainsKey("il2cpp-auto")
+                           || (!o.ContainsKey("no-il2cpp-auto") && SettingsStore.Load().AllowIl2CppAutoInstall);
+
+        if (il2cpp && !allowIl2Cpp)
         {
             Console.WriteLine();
-            Console.WriteLine("IL2CPP 构建需要 **BepInEx 6（BE）**，它的安装器还在快速变动，GTBox 不做自动安装。");
-            Console.WriteLine("手动步骤：");
-            Console.WriteLine("  1) 下载 BepInEx 6 bleeding-edge（win-x64）解压到游戏根目录");
-            Console.WriteLine("  2) 下载 XUnity.AutoTranslator 的 BepInEx-IL2CPP 版本，解压到游戏根目录");
-            Console.WriteLine("  3) 回来跑：xunity --install --game \"" + path + "\" --force  （只补配置）");
+            Console.WriteLine("IL2CPP 构建需要 BepInEx 6（Unity.IL2CPP）——GTBox 的「IL2CPP 自动安装」开关是**关闭**的。");
+            Console.WriteLine("两种做法：");
+            Console.WriteLine("  A) 在 GTBox 设置里打开「允许自动安装 IL2CPP 修改器」（或本次加 --il2cpp-auto），重跑本命令；");
+            Console.WriteLine("  B) 手动装：");
+            Console.WriteLine("     1) 下载 BepInEx 6 的 BepInEx-Unity.IL2CPP-win-x64-*.zip 解压到游戏根目录");
+            Console.WriteLine("     2) 下载 XUnity.AutoTranslator-BepInEx-IL2CPP-*.zip 解压到游戏根目录");
+            Console.WriteLine("     3) 回来跑：xunity --install --game \"" + path + "\" --force  （只补配置）");
             return 3;
         }
 
@@ -87,7 +103,7 @@ public static class XUnityInstallCommand
             }
             else
             {
-                ok &= InstallZip(BepInEx5Url, path, "BepInEx");
+                ok &= InstallZip(il2cpp ? BepInEx6Il2CppUrl : BepInEx5Url, path, il2cpp ? "BepInEx 6 (IL2CPP)" : "BepInEx 5");
             }
         }
         else
@@ -108,7 +124,8 @@ public static class XUnityInstallCommand
             }
             else
             {
-                ok &= InstallZip(XUnityBepInExUrl, path, "XUnity.AutoTranslator");
+                ok &= InstallZip(il2cpp ? XUnityIl2CppUrl : XUnityBepInExUrl, path,
+                    il2cpp ? "XUnity (IL2CPP)" : "XUnity.AutoTranslator");
             }
         }
         else
@@ -124,9 +141,16 @@ public static class XUnityInstallCommand
             return 2;
         }
 
-        // ③ 写配置
+        // ③ 中文字体（可选）：复制进游戏并写进 XUnity 配置，解决"中文显示方块"
+        var fontName = o.GetValueOrDefault("font");
+        if (string.IsNullOrWhiteSpace(fontName))
+            fontName = SettingsStore.Load().UnityCjkFontPath;
+        var fontResult = ResolveCjkFont(fontName);
+        Console.WriteLine("  字体：" + fontResult.note);
+
+        // ④ 写配置
         var cfgPath = Path.Combine(path, "BepInEx", "config", "AutoTranslatorConfig.ini");
-        var cfgResult = WriteConfig(cfgPath, port, force);
+        var cfgResult = WriteConfig(cfgPath, port, force, fontResult.family);
         Console.WriteLine("  配置：" + cfgResult);
 
         Console.WriteLine();
@@ -136,6 +160,72 @@ public static class XUnityInstallCommand
         Console.WriteLine("  3) 从 GTBox 启动游戏（或直接双击），画面就会显示中文");
         Console.WriteLine("  卸载：删掉 winhttp.dll / doorstop_config.ini / BepInEx 目录 即可");
         return 0;
+    }
+
+    /// <summary>
+    /// 选一个系统里已装的**中文字体族名**写进 XUnity 的 OverrideFont。
+    /// 为什么不是复制字体文件：实测 XUnity 会报
+    /// "The specified override font is not available. Available fonts: Arial, ..."，
+    /// 它只认系统字体族名（Unity 的 Font.CreateDynamicFontFromOSFont 也走系统字体）。
+    /// </summary>
+    private static (string? family, string note) ResolveCjkFont(string? prefer)
+    {
+        // 常见中文字体族（按显示效果排序）
+        var candidates = new List<string>();
+        if (!string.IsNullOrWhiteSpace(prefer))
+        {
+            // 允许直接写族名，或给字体文件名（msyh.ttc → Microsoft YaHei）
+            var p = prefer.Trim();
+            if (p.EndsWith(".ttf", StringComparison.OrdinalIgnoreCase) || p.EndsWith(".ttc", StringComparison.OrdinalIgnoreCase) ||
+                p.EndsWith(".otf", StringComparison.OrdinalIgnoreCase))
+            {
+                var fn = Path.GetFileNameWithoutExtension(p).ToLowerInvariant();
+                if (fn.StartsWith("msyh")) candidates.Add("Microsoft YaHei");
+                else if (fn.StartsWith("simhei")) candidates.Add("SimHei");
+                else if (fn.StartsWith("simsun")) candidates.Add("SimSun");
+                else if (fn.Contains("noto")) candidates.Add("Noto Sans SC");
+                else if (fn.StartsWith("dengxian")) candidates.Add("DengXian");
+            }
+            else candidates.Add(p);
+        }
+        candidates.AddRange(new[] { "Microsoft YaHei", "SimHei", "SimSun", "DengXian", "Noto Sans SC", "Microsoft JhengHei" });
+
+        var installed = InstalledFontFamilies();
+        foreach (var name in candidates)
+        {
+            if (installed.Any(x => x.Equals(name, StringComparison.OrdinalIgnoreCase)))
+                return (name, "使用系统字体族 " + name + "（OverrideFont/FallbackFont）");
+        }
+        return (null, "系统里没找到可用的中文字体族（中文可能显示方块）；可安装 Noto Sans SC / 微软雅黑后再试");
+    }
+
+    /// <summary>读注册表里的已装字体族（不引 System.Drawing 的重依赖）。</summary>
+    private static HashSet<string> InstalledFontFamilies()
+    {
+        var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        try
+        {
+            using var key = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(
+                @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts");
+            if (key is not null)
+            {
+                foreach (var valueName in key.GetValueNames())
+                {
+                    // 形如 "Microsoft YaHei & Microsoft YaHei UI (TrueType)"
+                    var name = valueName;
+                    var paren = name.IndexOf('(');
+                    if (paren > 0) name = name[..paren];
+                    foreach (var part in name.Split('&'))
+                    {
+                        var t = part.Trim();
+                        if (t.Length > 0) set.Add(t);
+                    }
+                }
+            }
+        }
+        catch { }
+        // 常见别名：注册表里可能写 "Microsoft YaHei & Microsoft YaHei UI"
+        return set;
     }
 
     /// <summary>把本地已有的 BepInEx 目录（含 winhttp.dll / doorstop_config.ini）拷进去。</summary>
@@ -240,7 +330,7 @@ public static class XUnityInstallCommand
     }
 
     /// <summary>写 AutoTranslator 配置：Endpoint=Custom、Language=zh、Url 指向 xunity-serve。</summary>
-    private static string WriteConfig(string cfgPath, int port, bool force)
+    private static string WriteConfig(string cfgPath, int port, bool force, string? fontFile)
     {
         try
         {
@@ -266,6 +356,10 @@ public static class XUnityInstallCommand
                     "",
                     "[Custom]",
                     "Url=http://127.0.0.1:" + port + "/",
+                    "",
+                    "[Behaviour]",
+                    "OverrideFont=" + (fontFile ?? ""),
+                    "FallbackFont=" + (fontFile ?? ""),
                     ""
                 });
                 File.WriteAllText(cfgPath, minimal, new System.Text.UTF8Encoding(false));
@@ -293,6 +387,10 @@ public static class XUnityInstallCommand
                 }
                 else if (t.StartsWith("Url=") && section.Equals("Custom", StringComparison.OrdinalIgnoreCase))
                     lines[i] = "Url=http://127.0.0.1:" + port + "/";
+                else if (t.StartsWith("OverrideFont=") && section.Equals("Behaviour", StringComparison.OrdinalIgnoreCase))
+                    lines[i] = "OverrideFont=" + (fontFile ?? "");
+                else if (t.StartsWith("FallbackFont=") && section.Equals("Behaviour", StringComparison.OrdinalIgnoreCase))
+                    lines[i] = "FallbackFont=" + (fontFile ?? "");
             }
             if (!setUrl)
             {
