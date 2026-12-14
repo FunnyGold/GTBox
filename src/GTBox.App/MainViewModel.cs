@@ -1,4 +1,4 @@
-using System.Net.Http;
+﻿using System.Net.Http;
 using System.Windows.Input;
 using System.IO;
 using System.Text;
@@ -950,6 +950,35 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         get => Settings.EmbedCalibrationScalePercent;
         set { Settings.EmbedCalibrationScalePercent = Math.Clamp(value, 50, 200); OnPropertyChanged(); SaveSettingsDebounced(); }
     }
+
+    /// <summary>把设置页上的校准值存成"当前选中游戏专用"（不影响别的游戏）。</summary>
+    public RelayCommand SaveCalibrationToGameCommand => _saveCalib ??= new RelayCommand(() =>
+    {
+        if (SelectedGame is null) { Ui.Info("先在左栏选一个游戏。"); return; }
+        Settings.SetEmbedCalibration(SelectedGame.Id, new EmbedCalibration
+        {
+            OffsetX = EmbedCalibrationOffsetX,
+            OffsetY = EmbedCalibrationOffsetY,
+            ScalePercent = EmbedCalibrationScalePercent
+        });
+        SettingsStore.Save(Settings);
+        Ui.Info($"已把当前校准存给「{SelectedGame.DisplayTitle}」：\n" +
+                $"偏移 {EmbedCalibrationOffsetX},{EmbedCalibrationOffsetY}  缩放 {EmbedCalibrationScalePercent}%\n\n" +
+                "只对这个游戏生效；其它游戏仍用全局默认。");
+        StatusText = "已保存本游戏校准";
+    }, () => SelectedGame is not null);
+    private RelayCommand? _saveCalib;
+
+    /// <summary>清除当前选中游戏的专用校准（回落全局默认）。</summary>
+    public RelayCommand ClearCalibrationForGameCommand => _clearCalib ??= new RelayCommand(() =>
+    {
+        if (SelectedGame is null) return;
+        Settings.SetEmbedCalibration(SelectedGame.Id, null);
+        SettingsStore.Save(Settings);
+        Ui.Info($"已清除「{SelectedGame.DisplayTitle}」的专用校准，改回全局默认。");
+    }, () => SelectedGame is not null);
+    private RelayCommand? _clearCalib;
+
 
     /// <summary>鼠标进面板时是否藏系统箭头（默认藏）。</summary>
     public bool EmbedHideSystemCursor

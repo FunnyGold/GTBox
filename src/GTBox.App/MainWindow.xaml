@@ -1785,6 +1785,12 @@
                                                 <TextBox Style="{StaticResource InputBox}" Width="56" Text="{Binding EmbedCalibrationOffsetX, UpdateSourceTrigger=LostFocus}" Margin="0,0,6,10" ToolTip="水平偏移，正数往右"/>
                                                 <TextBox Style="{StaticResource InputBox}" Width="56" Text="{Binding EmbedCalibrationOffsetY, UpdateSourceTrigger=LostFocus}" Margin="0,0,6,10" ToolTip="垂直偏移，正数往下"/>
                                                 <TextBox Style="{StaticResource InputBox}" Width="56" Text="{Binding EmbedCalibrationScalePercent, UpdateSourceTrigger=LostFocus}" Margin="0,0,22,10" ToolTip="缩放百分比，100=不缩放（50-200）"/>
+                                                <Button Content="存到当前游戏" Style="{StaticResource SubtleButton}" Margin="0,0,8,10"
+                                                        Command="{Binding SaveCalibrationToGameCommand}"
+                                                        ToolTip="把上面的偏移/缩放存成当前选中游戏专用（别的游戏不受影响）"/>
+                                                <Button Content="清除本游戏校准" Style="{StaticResource SubtleButton}" Margin="0,0,22,10"
+                                                        Command="{Binding ClearCalibrationForGameCommand}"
+                                                        ToolTip="删掉当前游戏的专用校准，改回全局默认"/>
                                                 <CheckBox Content="鼠标进面板时隐藏系统箭头" Style="{StaticResource DarkCheckBox}"
                                                           IsChecked="{Binding EmbedHideSystemCursor}" Margin="0,0,22,10"
                                                           ToolTip="默认隐藏，避免「系统箭头+游戏自绘光标」重影；如果某个游戏自己不画光标、面板里找不到指针，就把它关掉"/>

@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Text;
 using System.Windows;
 using System.Windows.Threading;
@@ -59,6 +59,14 @@ public static class Program
             UiDump.AttachBindingTrace(sb);
             var win = new MainWindow { ShowActivated = true };
             win.Show();
+            // 设置页有子分区（翻译引擎/运行参数/…），自测时用 --section=N 直接切过去
+            var sectionArg = args.FirstOrDefault(a => a.StartsWith("--section=", StringComparison.OrdinalIgnoreCase));
+            if (sectionArg != null && int.TryParse(sectionArg["--section=".Length..], out var sectionNo))
+                win.Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    if (win.DataContext is MainViewModel vm2) vm2.SettingsSectionIndex = sectionNo;
+                }), DispatcherPriority.Background);
+
             var pageArg = args.FirstOrDefault(a => a.StartsWith("--page=", StringComparison.OrdinalIgnoreCase));
             if (pageArg != null && int.TryParse(pageArg[7..], out var pageNo))
                 win.Dispatcher.BeginInvoke(new Action(() =>
