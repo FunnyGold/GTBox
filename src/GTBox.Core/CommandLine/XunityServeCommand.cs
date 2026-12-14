@@ -124,10 +124,12 @@ public static class XunityServeCommand
                     }
 
                     var text = "";
+                    var isGoogle = false;
                     var parts = requestLine.Split(' ');
                     if (parts.Length >= 2)
                     {
                         var target = parts[1];
+                        isGoogle = target.StartsWith("/translate_a/", StringComparison.OrdinalIgnoreCase);
                         var q = target.IndexOf('?');
                         var query = q >= 0 ? target[(q + 1)..] : "";
                         foreach (var kv in query.Split('&', StringSplitOptions.RemoveEmptyEntries))
@@ -135,7 +137,10 @@ public static class XunityServeCommand
                             var eq = kv.IndexOf('=');
                             if (eq <= 0) continue;
                             var key = kv[..eq];
-                            if (!key.Equals("text", StringComparison.OrdinalIgnoreCase)) continue;
+                            // Custom 用 text=，GoogleTranslateCompat 用 q=
+                            if (!key.Equals("text", StringComparison.OrdinalIgnoreCase) &&
+                                !(isGoogle && key.Equals("q", StringComparison.OrdinalIgnoreCase)))
+                                continue;
                             text = Uri.UnescapeDataString(kv[(eq + 1)..].Replace('+', ' '));
                         }
                     }
@@ -155,9 +160,33 @@ public static class XunityServeCommand
                         if (k2.Length > 0 && misses <= 60) Console.WriteLine("  未命中：" + Shorten(k2, 66));
                     }
 
-                    var payload = Encoding.UTF8.GetBytes(translated);
+                    string bodyText;
+                    string contentType;
+                    if (isGoogle)
+                    {
+                        // Google Translate 兼容格式：[[["译文","原文",null,null,1]],null,"en"]
+                        var json = new System.Text.Json.Nodes.JsonArray
+                        {
+                            new System.Text.Json.Nodes.JsonArray
+                            {
+                                new System.Text.Json.Nodes.JsonArray
+                                {
+                                    translated, text, null, null, 1
+                                }
+                            },
+                            null, "en"
+                        };
+                        bodyText = json.ToJsonString();
+                        contentType = "application/json; charset=utf-8";
+                    }
+                    else
+                    {
+                        bodyText = translated;
+                        contentType = "text/plain; charset=utf-8";
+                    }
+                    var payload = Encoding.UTF8.GetBytes(bodyText);
                     var head = Encoding.ASCII.GetBytes(
-                        "HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\n" +
+                        "HTTP/1.1 200 OK\r\nContent-Type: " + contentType + "\r\n" +
                         $"Content-Length: {payload.Length}\r\nConnection: close\r\n\r\n");
                     stream.Write(head, 0, head.Length);
                     stream.Write(payload, 0, payload.Length);

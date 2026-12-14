@@ -44,7 +44,8 @@ public static class XUnityCommand
         if (game.EngineId != "unity")
             Console.WriteLine($"提示：这个游戏识别为 {game.EngineName}，XUnity 只对 Unity 游戏有意义；仍按你的要求继续。");
 
-        // --check 要在"项目是否存在"之前处理：没提取过也要能看环境
+        // --install / --check 要在"项目是否存在"之前处理：没提取过也要能装/看环境
+        if (o.ContainsKey("install")) return XUnityInstallCommand.Run(args);
         if (o.ContainsKey("check")) return Check(game);
 
         var project = ProjectStore.Load(game.Id);
