@@ -9,8 +9,8 @@
     <AssemblyName>gtbox-cli</AssemblyName>
     <RootNamespace>GTBox.CliHost</RootNamespace>
     <InvariantGlobalization>false</InvariantGlobalization>
-    <Version>1.84.46</Version>
-    <FileVersion>1.84.46.0</FileVersion>
+    <Version>1.84.47</Version>
+    <FileVersion>1.84.47.0</FileVersion>
   </PropertyGroup>
 
   <ItemGroup>
