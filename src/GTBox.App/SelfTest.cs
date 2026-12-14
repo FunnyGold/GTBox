@@ -205,6 +205,7 @@ public static partial class SelfTest
             TestOcr();
             TestXUnityExport();
             TestUnitySettings();
+            TestRuntimePrep();
             TestGodotGdcZstd();
             TestAssess();
             TestLibraryOps();

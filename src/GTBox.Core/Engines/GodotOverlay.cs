@@ -157,7 +157,11 @@ public static class GodotOverlay
             catch { /* 拿不到磁盘信息就不拦，继续 */ }
         }
 
-        var tmp = Path.Combine(Path.GetTempPath(), "gtbox-godot-overlay-" + Guid.NewGuid().ToString("N")[..8]);
+        // 不用 Path.GetTempPath()：本机沙箱/权限会挡住 %TEMP%（实测 "Access to ... Temp is denied"），
+        // 统一放 GTBox 的 data\tmp 下，可写且便于清理。
+        var tmpRoot = Path.Combine(AppPaths.DataDir, "tmp");
+        Directory.CreateDirectory(tmpRoot);
+        var tmp = Path.Combine(tmpRoot, "godot-overlay-" + Guid.NewGuid().ToString("N")[..8]);
         try
         {
             Directory.CreateDirectory(tmp);
