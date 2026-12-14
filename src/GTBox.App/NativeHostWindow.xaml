@@ -46,7 +46,9 @@
             </Border>
 
             <Border Grid.Column="1" Margin="0,8,0,8" Background="Black" BorderBrush="#222" BorderThickness="1">
-                <Grid x:Name="HostArea"/>
+                <Grid x:Name="HostArea" Background="Black"
+                      MouseEnter="OnHostAreaMouseEnter" MouseLeave="OnHostAreaMouseLeave"
+                      MouseDown="OnHostAreaMouseDown"/>
             </Border>
 
             <Border x:Name="RightPanel" Grid.Column="2" Background="{StaticResource Card}" Padding="12,10" Margin="8,8,0,8" CornerRadius="8">

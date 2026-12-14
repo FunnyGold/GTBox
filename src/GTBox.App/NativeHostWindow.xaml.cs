@@ -69,6 +69,11 @@ public partial class NativeHostWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
+        try
+        {
+            if (_cursorHidden) { System.Windows.Input.Mouse.OverrideCursor = null; _cursorHidden = false; }
+        }
+        catch { }
         try { _prep?.Dispose(); } catch { }
         _prep = null;
         base.OnClosed(e);
@@ -87,6 +92,9 @@ public partial class NativeHostWindow : Window
         {
             _prep = GTBox.Core.Runtime.RuntimeTranslationPrep.Prepare(_game, project);
             Log("翻译准备：" + _prep.Summary);
+            if (!string.IsNullOrWhiteSpace(_prep.Hint)) Log("  → " + _prep.Hint);
+            if (_prep.Failure != GTBox.Core.Runtime.RuntimeTranslationPrep.GodotFailure.None)
+                Log($"  （失败原因：{_prep.Failure}）");
         }
         catch (Exception ex) { Log("翻译准备失败（照常启动）：" + ex.Message); }
 
@@ -210,6 +218,48 @@ public partial class NativeHostWindow : Window
     }
 
     private void OnWindowSizeChanged(object sender, SizeChangedEventArgs e) => ResizeSessionToHost();
+
+    /// <summary>鼠标是否在游戏面板上（用来决定要不要藏光标）。</summary>
+    private bool _cursorHidden;
+
+    /// <summary>
+    /// 进入游戏面板：藏掉 GTBox 自己的箭头。
+    /// 嵌入的游戏窗口是子窗口，鼠标指针由**游戏**画（很多游戏自己画光标），
+    /// 不藏就会出现"系统箭头 + 游戏光标"两个，看着像位置偏了。
+    /// </summary>
+    private void OnHostAreaMouseEnter(object sender, System.Windows.Input.MouseEventArgs e)
+    {
+        if (_session is not { IsEmbedded: true }) return;
+        try
+        {
+            System.Windows.Input.Mouse.OverrideCursor = System.Windows.Input.Cursors.None;
+            _cursorHidden = true;
+            // 把键盘焦点交回游戏窗口，否则按键还在 GTBox 上（游戏收不到）
+            _session.FocusGame();
+        }
+        catch { }
+    }
+
+    /// <summary>离开游戏面板：恢复 GTBox 的箭头。</summary>
+    private void OnHostAreaMouseLeave(object sender, System.Windows.Input.MouseEventArgs e)
+    {
+        try
+        {
+            if (_cursorHidden)
+            {
+                System.Windows.Input.Mouse.OverrideCursor = null;
+                _cursorHidden = false;
+            }
+        }
+        catch { }
+    }
+
+    /// <summary>点面板时把焦点交给游戏（有些引擎失焦后会暂停/不响应输入）。</summary>
+    private void OnHostAreaMouseDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    {
+        if (_session is not { IsEmbedded: true }) return;
+        try { _session.FocusGame(); } catch { }
+    }
 
     /// <summary>强制重排：游戏自己存了分辨率偏好、嵌入后画面尺寸/清晰度不对时用。</summary>
     private void OnForceRelayout(object sender, RoutedEventArgs e)

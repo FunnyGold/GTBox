@@ -190,6 +190,13 @@ public sealed class NativeEmbedSession : IDisposable
         catch { }
     }
 
+    /// <summary>把键盘焦点交给游戏窗口（嵌入后 GTBox 会抢焦点，游戏可能收不到按键）。</summary>
+    public void FocusGame()
+    {
+        if (!IsEmbedded || GameHwnd == IntPtr.Zero) return;
+        try { SetForegroundWindow(GameHwnd); } catch { }
+    }
+
     /// <summary>有些引擎启动后会自己把标题栏/边框加回来：重新去一次。</summary>
     public void ReapplyChrome()
     {

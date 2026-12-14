@@ -70,6 +70,60 @@ public static partial class SelfTest
             Check("运行时准备：没有译文时退回写回", empty.NeedsFileWriteback, empty.Summary);
             empty.Dispose();
 
+            // ①b 覆盖包被安全闸拦：要能区分「被拦」和「构建失败」
+            var serDir = Path.Combine(root, "godot3-game");
+            var serSrc = Path.Combine(root, "godot3-src");
+            Directory.CreateDirectory(serSrc);
+            File.WriteAllText(Path.Combine(serSrc, "a.json"), """{"a":"Hi"}""", new UTF8Encoding(false));
+            var serPck = GodotPck.FromDirectory(serSrc, 1, "3.3.2");   // v1 = Godot 3 → 被闸拦
+            Directory.CreateDirectory(serDir);
+            File.WriteAllBytes(Path.Combine(serDir, "g.exe"), Encoding.ASCII.GetBytes("fake exe no marker"));
+            File.WriteAllBytes(Path.Combine(serDir, "g.pck"), serPck.Build());
+            var serGame = new GameEntry
+            {
+                Id = "godot3", Title = "Godot3", EngineId = "godot", EngineName = "Godot",
+                RootDir = serDir, ExePath = Path.Combine(serDir, "g.exe")
+            };
+            var serPrep = RuntimeTranslationPrep.Prepare(serGame, new TranslationProject
+            {
+                GameId = "godot3", GameTitle = "Godot3", EngineId = "godot",
+                SourceLang = "en", TargetLang = "zh-CN", ProviderId = "echo",
+                Segments = new List<Segment>
+                {
+                    new() { Id = "1", File = "pck|a.json", Locator = "a", Original = "Hi", Translated = "嗨", Kind = "message" }
+                }
+            });
+            Check("运行时准备：Godot3 被安全闸拦下时原因是 GateBlocked",
+                serPrep.Failure == RuntimeTranslationPrep.GodotFailure.GateBlocked &&
+                serPrep.NeedsFileWriteback && serPrep.Hint.Contains("写回"),
+                serPrep.Failure + " / " + serPrep.Summary);
+            serPrep.Dispose();
+
+            // ①c 禁用了路径覆盖：原因应是 PathOverridesDisabled
+            var disDir = Path.Combine(root, "godot-disabled");
+            Directory.CreateDirectory(disDir);
+            File.WriteAllText(Path.Combine(disDir, "g.exe"),
+                "fake exe without support for path overrides", new UTF8Encoding(false));
+            File.WriteAllBytes(Path.Combine(disDir, "g.pck"), serPck.Build());
+            var disGame = new GameEntry
+            {
+                Id = "godotdis", Title = "GodotDis", EngineId = "godot", EngineName = "Godot",
+                RootDir = disDir, ExePath = Path.Combine(disDir, "g.exe")
+            };
+            var disPrep = RuntimeTranslationPrep.Prepare(disGame, new TranslationProject
+            {
+                GameId = "godotdis", GameTitle = "GodotDis", EngineId = "godot",
+                SourceLang = "en", TargetLang = "zh-CN", ProviderId = "echo",
+                Segments = new List<Segment>
+                {
+                    new() { Id = "1", File = "pck|a.json", Locator = "a", Original = "Hi", Translated = "嗨", Kind = "message" }
+                }
+            });
+            Check("运行时准备：禁用路径覆盖时原因是 PathOverridesDisabled",
+                disPrep.Failure == RuntimeTranslationPrep.GodotFailure.PathOverridesDisabled,
+                disPrep.Failure + " / " + disPrep.Summary);
+            disPrep.Dispose();
+
             // Unity 没装 BepInEx：要给提示、不崩、不写回
             var unityDir = Path.Combine(root, "unity-game");
             Directory.CreateDirectory(unityDir);
