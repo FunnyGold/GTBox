@@ -54,7 +54,9 @@ public static partial class SelfTest
                 Thread.Sleep(100);
             Check("整包：命令可执行", vm.WholePackTranslateCommand.CanExecute(null), "CanExecute=" + vm.WholePackTranslateCommand.CanExecute(null));
             vm.WholePackTranslateCommand.Execute(null);
-            for (int i = 0; i < 400 && vm.Busy; i++) Thread.Sleep(100);
+            // 等整包命令本身结束（AsyncRelayCommand.IsRunning 在 Execute 内同步置位），
+            // 不只等 Busy：低配/高负载机器上整包翻译+回写询问可能超过 40 秒，且 Busy 可能短暂为 false。
+            for (int i = 0; i < 1800 && (vm.WholePackTranslateCommand.IsRunning || vm.Busy); i++) Thread.Sleep(100);
             Thread.Sleep(600);
 
             Check("整包：自动回写流程信息", true,
