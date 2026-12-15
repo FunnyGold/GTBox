@@ -706,11 +706,43 @@
                                     </StackPanel>
                                 </StackPanel>
                             </Border>
+                            <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="20,16">
+                                <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="3"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Border.Style>
+                                <StackPanel>
+                                    <TextBlock Text="外观与字体" Foreground="#17140F" FontWeight="Bold" FontSize="15"/>
+                                    <TextBlock Text="MV/MZ 字体修复" Foreground="#17140F" FontWeight="Bold" FontSize="12.5" Margin="0,12,0,0"/>
+                                    <TextBlock Text="游戏里出现方块/豆腐块时，换一个中文字体或调整字号。只往 js/plugins 放一个只读插件，不改 data、不改 gamefont.css，随时可还原。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding FontCoverageText}" Foreground="#17140F" FontSize="11.5" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                                    <Grid Margin="0,8,0,0">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <TextBox Style="{StaticResource CSearchBox}" IsReadOnly="True" Text="{Binding FontFileName, Mode=OneWay}" ToolTip="选中的字体文件"/>
+                                        <Button Grid.Column="1" Content="选择字体" Command="{Binding PickFontCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="8,0,0,0"/>
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0,0,0">
+                                            <TextBlock Text="字号" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                            <TextBox Width="60" Style="{StaticResource CSearchBox}" Text="{Binding FontSizeValue, Mode=TwoWay}" ToolTip="留空 = 保持游戏原字号"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                        <Button Content="应用字体修复" Command="{Binding ApplyFontCommand}" Style="{StaticResource CButtonSignal}" Margin="0,0,8,0" ToolTip="往游戏里放一个只读字体插件（写前自动备份，可一键还原）"/>
+                                        <Button Content="还原字体" Command="{Binding RemoveFontCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0" ToolTip="删掉字体修复插件并还原 plugins.js"/>
+                                        <Button Content="重新检测" Command="{Binding CheckFontCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F"/>
+                                    </StackPanel>
+                                    <Border Height="2" Background="#17140F" Margin="0,14,0,12"/>
+                                    <TextBlock Text="游戏库封面" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
+                                    <TextBlock Text="封面优先用游戏自己的标题画面 / 包内图标；没有就等游戏画面稳定后截一张。启动游戏时会自动补，也可以在游戏详情里手动换。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding AutoCoverOnLaunch, Mode=TwoWay}" VerticalAlignment="Center">
+                                            <TextBlock Text="启动游戏后自动生成封面" Foreground="#17140F"/>
+                                        </CheckBox>
+                                        <Button Content="给所有缺封面的游戏批量生成" Command="{Binding AutoCoverAllCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="16,0,0,0" ToolTip="给库里所有没有封面的游戏自动生成封面（会逐个启动游戏截图）"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
                             <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="24">
-                                <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Visible"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="0"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="1"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="2"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Border.Style>
+                                <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Visible"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="0"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="1"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="2"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="3"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Border.Style>
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <TextBlock Text="该设置分区施工中" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="20"/>
-                                    <TextBlock Text="外观与字体 / 本地服务 / 更新与关于 将在后续批次按设计从零接入。" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0" TextWrapping="Wrap" MaxWidth="430" TextAlignment="Center"/>
+                                    <TextBlock Text="本地服务 / 更新与关于 将在后续批次按设计从零接入。" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0" TextWrapping="Wrap" MaxWidth="430" TextAlignment="Center"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
