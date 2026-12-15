@@ -57,6 +57,8 @@ public partial class ConstructivistShellWindow : Window, IUiService
         _vm.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(MainViewModel.SearchText)) RefreshLibraryCards(); };
         _vm.FilteredGames.CollectionChanged += (_, _) => RefreshLibraryCards();
         RefreshLibraryCards();
+        if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_PAGE"), out var startPage))
+            _vm.PageIndex = Math.Clamp(startPage, 0, 4);
     }
 
     private void RefreshLibraryCards()

@@ -285,7 +285,169 @@
                     <TextBlock Grid.Row="5" Text="拖入游戏文件夹或 Game.exe 即添加 · Ctrl+K 命令面板" Foreground="#6E6758" FontSize="10.5" Margin="0,6,0,0"/>
                 </Grid>
 
-                <!-- 其余画板待后续批次从零实现（当前先保留新 Shell + 02 游戏库骨架） -->
+                <!-- 03 翻译中心（从零按 03 画板搭建；数据接现有 MainViewModel/Project/Segments 只读） -->
+                <Grid x:Name="TranslatePage" Margin="30,26,30,14">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding PageIndex}" Value="1">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="TRANSLATION · 翻译" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
+                            <TextBlock Text="翻译中心" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei" FontWeight="Bold" FontSize="44" Margin="0,4,0,0"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                <TextBlock Text="{Binding GameTitle}" Foreground="#6E6758" FontSize="12"/>
+                                <TextBlock Text=" · " Foreground="#6E6758" FontSize="12"/>
+                                <TextBlock Text="{Binding ProjectProgressText}" Foreground="#6E6758" FontSize="12"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,30,0,0">
+                            <Button Content="漏翻检查" Command="{Binding AuditResidueCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0"/>
+                            <Button Content="试翻一段" Command="{Binding TrialCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0"/>
+                            <Button Command="{Binding TranslateCommand}" Style="{StaticResource CButtonSignal}">
+                                <TextBlock Text="翻译" Foreground="#FFFFFF" FontWeight="Bold"/>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                    <Border Grid.Row="1" Height="2" Background="#17140F" Margin="0,16,0,0"/>
+
+                    <!-- 4 步流水线（01 提取黑 / 02 翻译红 / 03 回写 / 04 运行） -->
+                    <UniformGrid Grid.Row="2" Columns="4" Margin="0,14,0,0">
+                        <Border Background="#17140F" Height="72" Margin="0,0,8,0" Padding="14,10">
+                            <StackPanel>
+                                <TextBlock Text="01 提取" Foreground="#F5EEE0" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="18"/>
+                                <TextBlock Text="项目文本已提取" Foreground="#B9AD96" FontSize="10" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="#C8251C" Height="72" Margin="0,0,8,0" Padding="14,10">
+                            <StackPanel>
+                                <TextBlock Text="02 翻译" Foreground="#FFFFFF" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="18"/>
+                                <TextBlock Text="{Binding ProjectProgressText}" Foreground="#FFE6E2" FontSize="10" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Height="72" Margin="0,0,8,0" Padding="14,10">
+                            <StackPanel>
+                                <TextBlock Text="03 回写" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="18"/>
+                                <TextBlock Text="写出译文到游戏（自动备份）" Foreground="#6E6758" FontSize="10" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Height="72" Padding="14,10">
+                            <StackPanel>
+                                <TextBlock Text="04 运行" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="18"/>
+                                <TextBlock Text="注入运行或启动验证" Foreground="#6E6758" FontSize="10" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <Grid Grid.Row="3" Margin="0,18,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="290"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0" Margin="0,0,22,0">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <!-- 指标 -->
+                            <UniformGrid Columns="5">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Project.Total}" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="26"/>
+                                    <TextBlock Text="总条目" Foreground="#6E6758" FontSize="10.5"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Project.DoneCount}" Foreground="#C8251C" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="26"/>
+                                    <TextBlock Text="已译" Foreground="#6E6758" FontSize="10.5"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding ProjectProgressPercent, StringFormat={}{0:0}%}" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="26"/>
+                                    <TextBlock Text="进度" Foreground="#6E6758" FontSize="10.5"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="—" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="26"/>
+                                    <TextBlock Text="待译（见项目进度）" Foreground="#6E6758" FontSize="10.5"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="—" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="26"/>
+                                    <TextBlock Text="失败" Foreground="#6E6758" FontSize="10.5"/>
+                                </StackPanel>
+                            </UniformGrid>
+                            <!-- 原文/译文表格 -->
+                            <Grid Grid.Row="1" Margin="0,12,0,0">
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                                <Grid Margin="0,8,0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="42"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="70"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="#" Foreground="#6E6758" FontFamily="Consolas" FontSize="10"/>
+                                    <TextBlock Grid.Column="1" Text="原文 · ORIGINAL" Foreground="#17140F" FontWeight="Bold" FontSize="11"/>
+                                    <TextBlock Grid.Column="2" Text="译文 · TRANSLATION" Foreground="#17140F" FontWeight="Bold" FontSize="11"/>
+                                    <TextBlock Grid.Column="3" Text="状态" Foreground="#17140F" FontWeight="Bold" FontSize="11"/>
+                                </Grid>
+                                <Border Grid.Row="0" Height="2" Background="#17140F" VerticalAlignment="Bottom" Margin="0,0,0,-4"/>
+                                <ListBox Grid.Row="1" ItemsSource="{Binding Segments}" Background="Transparent" BorderThickness="0"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" AlternationCount="100000" Padding="0">
+                                    <ListBox.ItemContainerStyle>
+                                        <Style TargetType="ListBoxItem">
+                                            <Setter Property="Template">
+                                                <Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border x:Name="row" Padding="0,6" Background="Transparent"><ContentPresenter/></Border>
+                                                    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="row" Property="Background" Value="#E4D8BF"/></Trigger></ControlTemplate.Triggers>
+                                                </ControlTemplate></Setter.Value>
+                                            </Setter>
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                        </Style>
+                                    </ListBox.ItemContainerStyle>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="42"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="70"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock FontFamily="Consolas" FontSize="10" Foreground="#6E6758" VerticalAlignment="Center"
+                                                           Text="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}, Path=(ItemsControl.AlternationIndex), StringFormat={}{0:000}}"/>
+                                                <TextBlock Grid.Column="1" Text="{Binding Original}" Foreground="#17140F" FontSize="11.5" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
+                                                <TextBlock Grid.Column="2" Text="{Binding Translated}" Foreground="#17140F" FontSize="11.5" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
+                                                <TextBlock Grid.Column="3" Text="{Binding Status}" Foreground="#35583F" FontSize="10.5" FontWeight="Bold"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Grid>
+                        </Grid>
+                        <!-- 右侧进度卡 -->
+                        <Border Grid.Column="1" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="18,16">
+                            <StackPanel>
+                                <TextBlock Text="PROGRESS · 进度" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="10.5"/>
+                                <TextBlock Text="{Binding ProjectProgressPercent, StringFormat={}{0:0}%}" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="48" HorizontalAlignment="Center" Margin="0,20,0,0"/>
+                                <ProgressBar Value="{Binding ProjectProgressPercent, Mode=OneWay}" Minimum="0" Maximum="100" Height="8" Margin="0,16,0,0" Foreground="#C8251C" Background="#E4D8BF" BorderThickness="0"/>
+                                <TextBlock Text="{Binding ProjectProgressText}" Foreground="#6E6758" FontSize="11" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                                <Border Height="2" Background="#17140F" Margin="0,18,0,14"/>
+                                <TextBlock Text="下一步" Foreground="#17140F" FontWeight="Bold" FontSize="12"/>
+                                <TextBlock Text="· 在「设置 → 翻译引擎」配置并测试模型" Foreground="#6E6758" FontSize="10.5" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                                <TextBlock Text="· 已配置后点击下方按钮开始批量翻译" Foreground="#6E6758" FontSize="10.5" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                                <Button Content="继续翻译" Command="{Binding TranslateCommand}" Style="{StaticResource CButtonSignal}" Margin="0,18,0,0"/>
+                                <TextBlock Text="仅本地模型 · 文本不离开本机" Foreground="#6E6758" FontSize="10" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+
+                <!-- 其余画板待后续批次从零实现（当前先保留新 Shell + 02 游戏库 + 03 翻译中心骨架） -->
                 <Border Margin="40" BorderBrush="#17140F" BorderThickness="2" Background="#F5EEE0" Padding="30">
                     <Border.Style>
                         <Style TargetType="Border">
@@ -294,12 +456,15 @@
                                 <DataTrigger Binding="{Binding PageIndex}" Value="0">
                                     <Setter Property="Visibility" Value="Collapsed"/>
                                 </DataTrigger>
+                                <DataTrigger Binding="{Binding PageIndex}" Value="1">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Border.Style>
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                         <TextBlock Text="新前端页面施工中" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="24"/>
-                        <TextBlock Text="当前已完成：新 Shell + 02 游戏库骨架；翻译中心 / 工具箱 / 术语表 / 设置将在后续批次按画板从零重建。" Foreground="#6E6758" FontSize="12" Margin="0,12,0,0" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="560"/>
+                        <TextBlock Text="当前已完成：新 Shell + 02 游戏库 + 03 翻译中心首版；工具箱 / 术语表 / 设置将在后续批次按画板从零重建。" Foreground="#6E6758" FontSize="12" Margin="0,12,0,0" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="560"/>
                     </StackPanel>
                 </Border>
             </Grid>
