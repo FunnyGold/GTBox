@@ -623,6 +623,7 @@
                         </StackPanel>
                         <Grid Grid.Column="1">
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
                                 <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="20,16">
                                     <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="0"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Border.Style>
                                     <StackPanel>
@@ -654,12 +655,36 @@
                                         </StackPanel>
                                     </StackPanel>
                                 </Border>
+                                <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="20,16">
+                                    <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="1"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Border.Style>
+                                    <StackPanel>
+                                        <TextBlock Text="运行参数" Foreground="#17140F" FontWeight="Bold" FontSize="15"/>
+                                        <TextBlock Text="控制翻译并发、请求超时、单次输出与每批负载；不确定时优先使用下方推荐预设。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,10"/>
+                                        <UniformGrid Columns="2">
+                                            <StackPanel Margin="0,0,10,8"><TextBlock Text="并发请求数（1-16，超出自动取最近有效值）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding Concurrency, Mode=TwoWay}" Margin="0,4,0,0"/></StackPanel>
+                                            <StackPanel Margin="10,0,0,8"><TextBlock Text="请求超时（秒，5-600）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding TimeoutSeconds, Mode=TwoWay}" Margin="0,4,0,0"/></StackPanel>
+                                        </UniformGrid>
+                                        <UniformGrid Columns="3">
+                                            <StackPanel Margin="0,0,10,8"><TextBlock Text="最大输出 tokens（0=不限）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding MaxTokens, Mode=TwoWay}" Margin="0,4,0,0"/></StackPanel>
+                                            <StackPanel Margin="0,0,10,8"><TextBlock Text="每批条数（0=自动）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding BatchSize, Mode=TwoWay}" Margin="0,4,0,0"/></StackPanel>
+                                            <StackPanel Margin="0,0,0,8"><TextBlock Text="每批字符上限" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding MaxCharsPerRequest, Mode=TwoWay}" Margin="0,4,0,0"/></StackPanel>
+                                        </UniformGrid>
+                                        <TextBlock Text="预设（会修改上方的并发/每批/输出等参数）" Foreground="#6E6758" FontSize="11" Margin="0,8,0,4"/>
+                                        <WrapPanel>
+                                            <Button Content="恢复旧版参数（并发3 / 12条 / 2500字符 / 512tokens）" Command="{Binding RestoreLegacyPerfCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,6"/>
+                                            <Button Content="本地显卡推荐（并发4 / 16条 / 12000字符 / 1024tokens）" Command="{Binding LocalGpuPresetCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,6"/>
+                                            <Button Content="云端推荐（并发10 / 16条 / 12000字符 / 2048tokens）" Command="{Binding CloudPerfPresetCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,6"/>
+                                            <Button Content="诊断本机引擎…" Command="{Binding DiagnoseEngineCommand}" Style="{StaticResource CButtonInk}" Margin="0,0,8,6"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                                </StackPanel>
                             </ScrollViewer>
                             <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="24">
-                                <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Visible"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="0"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Border.Style>
+                                <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Visible"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="0"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="1"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Border.Style>
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <TextBlock Text="该设置分区施工中" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="20"/>
-                                    <TextBlock Text="运行参数 / 数据与备份 / 外观与字体 / 本地服务 / 更新与关于 将在后续批次按设计从零接入。" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0" TextWrapping="Wrap" MaxWidth="430" TextAlignment="Center"/>
+                                    <TextBlock Text="数据与备份 / 外观与字体 / 本地服务 / 更新与关于 将在后续批次按设计从零接入。" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0" TextWrapping="Wrap" MaxWidth="430" TextAlignment="Center"/>
                                 </StackPanel>
                             </Border>
                         </Grid>

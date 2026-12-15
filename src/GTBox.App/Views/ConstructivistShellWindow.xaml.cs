@@ -70,6 +70,8 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         UpdateTranslateMetrics();
         if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_PAGE"), out var startPage))
             _vm.PageIndex = Math.Clamp(startPage, 0, 4);
+        if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_SETTINGS_SECTION"), out var settingsSection))
+            _vm.SettingsSectionIndex = Math.Clamp(settingsSection, 0, 5);
     }
 
     private void RefreshLibraryCards()
