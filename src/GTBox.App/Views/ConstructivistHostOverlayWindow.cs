@@ -9,6 +9,7 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Threading;
+using GTBox.Core;
 using GTBox.Core.Engines;
 using GTBox.Core.Runtime;
 
@@ -68,11 +69,21 @@ public sealed class ConstructivistHostOverlayWindow : Window
     private bool _buttonDragMoved;
     private Point _buttonDragCursorStart;
     private Point _buttonDragWindowStart;
+    private readonly Grid _root;
+    private readonly AppSettings _settings = new();
+    private readonly DispatcherTimer _fadeTimer = new() { Interval = TimeSpan.FromMilliseconds(1500) };
+    private double _buttonOpacity = 0.75;
+    private bool _autoFade = true;
+    private bool _hideButton;
+    private double _buttonWidth = 64;
+    private double _buttonHeight = 44;
+    private uint _hotkeyMods;
+    private uint _hotkeyVk;
+    private string _hotkeyLabel = "";
+    private bool _hotkeyRegistered;
     private HwndSource? _hwndSource;
     private const int OverlayHotkeyId = 0x4755;
     private const int WmHotkey = 0x0312;
-    private const int ModAlt = 0x0001;
-    private const int VkG = 0x47;
 
     [DllImport("user32.dll")]
     private static extern bool RegisterHotKey(IntPtr hWnd, int id, int fsModifiers, int vk);
@@ -149,6 +160,22 @@ public sealed class ConstructivistHostOverlayWindow : Window
         _floatButton.MouseLeftButtonDown += OnFloatButtonMouseDown;
         _floatButton.MouseMove += OnFloatButtonMouseMove;
         _floatButton.MouseLeftButtonUp += OnFloatButtonMouseUp;
+        _floatButton.MouseEnter += (_, _) => { _fadeTimer.Stop(); _floatButton.BeginAnimation(OpacityProperty, null); _floatButton.Opacity = 1.0; };
+        _floatButton.MouseLeave += (_, _) =>
+        {
+            if (_panelOpen || _buttonDragging) return;
+            if (_autoFade) _fadeTimer.Start();
+            else { _floatButton.BeginAnimation(OpacityProperty, null); _floatButton.Opacity = _buttonOpacity; }
+        };
+        _fadeTimer.Tick += (_, _) =>
+        {
+            _fadeTimer.Stop();
+            if (!_panelOpen && !_buttonDragging && !_floatButton.IsMouseOver)
+            {
+                _floatButton.BeginAnimation(OpacityProperty, null);
+                _floatButton.Opacity = 0.45;
+            }
+        };
 
         _panel = BuildPanel();
         _toastText = new TextBlock { Foreground = Brushes.White, FontSize = 11, TextWrapping = TextWrapping.Wrap };
@@ -159,11 +186,32 @@ public sealed class ConstructivistHostOverlayWindow : Window
             Child = _toastText
         };
 
-        var root = new Grid { Background = Brushes.Transparent };
-        root.Children.Add(_floatButton);
-        root.Children.Add(_panel);
-        root.Children.Add(_toast);
-        Content = root;
+        _root = new Grid { Background = Brushes.Transparent };
+        _root.Children.Add(_floatButton);
+        _root.Children.Add(_panel);
+        _root.Children.Add(_toast);
+        Content = _root;
+
+        try
+        {
+            _settings = SettingsStore.Load();
+            _buttonOpacity = Math.Clamp(_settings.HostOverlayButtonOpacity, 0.2, 1.0);
+            _autoFade = _settings.HostOverlayAutoFade;
+            _hideButton = _settings.HostOverlayHideButtonKeepHotkey;
+            _buttonWidth = _settings.HostOverlayButtonSize?.ToLowerInvariant() switch { "small" => 48, "large" => 78, _ => 64 };
+            _buttonHeight = _settings.HostOverlayButtonSize?.ToLowerInvariant() switch { "small" => 36, "large" => 54, _ => 44 };
+            _floatButton.Width = _buttonWidth;
+            _floatButton.Height = _buttonHeight;
+            if (_floatButton.Child is TextBlock ft)
+                ft.FontSize = _settings.HostOverlayButtonSize?.ToLowerInvariant() switch { "small" => 13, "large" => 21, _ => 17 };
+            _floatButton.Opacity = _buttonOpacity;
+            if (_hideButton && !_panelOpen)
+            {
+                _floatButton.Visibility = Visibility.Collapsed;
+                _root.IsHitTestVisible = false;
+            }
+        }
+        catch { }
 
         if (anchor.OwnerWindow is { } owner && !ReferenceEquals(owner, this))
         {
@@ -226,7 +274,25 @@ public sealed class ConstructivistHostOverlayWindow : Window
         if (!_buttonDragging) return;
         _buttonDragging = false;
         Mouse.Capture(null);
-        if (!_buttonDragMoved) TogglePanel();
+        if (!_buttonDragMoved)
+        {
+            TogglePanel();
+        }
+        else if (_settings.HostOverlaySnapEdge)
+        {
+            try
+            {
+                var area = _anchor.GetAreaRectDip();
+                if (area.Width > Width + 8)
+                {
+                    Left = (Left + Width / 2 < area.Left + area.Width / 2)
+                        ? area.Left + 6
+                        : area.Right - Width - 14;
+                    Top = Math.Max(area.Top + 4, Math.Min(Top, area.Bottom - Height - 4));
+                }
+            }
+            catch { }
+        }
         e.Handled = true;
     }
 
@@ -234,13 +300,38 @@ public sealed class ConstructivistHostOverlayWindow : Window
     {
         try
         {
+            _hotkeyRegistered = false;
+            var hk = (_settings.HostOverlayHotkey ?? "").Trim();
+            _hotkeyLabel = hk;
+            if (hk.Length == 0 || hk == "无") return;
+            if (string.Equals(hk, _settings.CheatHotkey, StringComparison.OrdinalIgnoreCase)) return;
+            if (!TryParseOverlayHotkey(hk, out _hotkeyMods, out _hotkeyVk)) return;
             var hwnd = new WindowInteropHelper(this).Handle;
             if (hwnd == IntPtr.Zero) return;
             _hwndSource = HwndSource.FromHwnd(hwnd);
             _hwndSource?.AddHook(OverlayWndProc);
-            RegisterHotKey(hwnd, OverlayHotkeyId, ModAlt, VkG);
+            _hotkeyRegistered = RegisterHotKey(hwnd, OverlayHotkeyId, (int)(_hotkeyMods | 0x400), (int)_hotkeyVk);
         }
         catch { }
+    }
+
+    private static bool TryParseOverlayHotkey(string hk, out uint mods, out uint vk)
+    {
+        mods = 0; vk = 0;
+        var parts = hk.Split('+', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        if (parts.Length == 0) return false;
+        foreach (var part in parts.Take(parts.Length - 1))
+        {
+            if (part.Equals("Alt", StringComparison.OrdinalIgnoreCase)) mods |= 1;
+            else if (part.Equals("Ctrl", StringComparison.OrdinalIgnoreCase) || part.Equals("Control", StringComparison.OrdinalIgnoreCase)) mods |= 2;
+            else if (part.Equals("Shift", StringComparison.OrdinalIgnoreCase)) mods |= 4;
+            else return false;
+        }
+        var last = parts[^1].ToUpperInvariant();
+        if (last.Length == 1 && char.IsLetterOrDigit(last[0])) vk = last[0];
+        else if (last.StartsWith("F") && int.TryParse(last[1..], out var fn) && fn is >= 1 and <= 12) vk = (uint)(0x70 + fn - 1);
+        else return false;
+        return true;
     }
 
     private void UnregisterOverlayHotkey()
@@ -372,10 +463,23 @@ public sealed class ConstructivistHostOverlayWindow : Window
     {
         _panelOpen = open;
         _panel.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
-        _floatButton.Visibility = open ? Visibility.Collapsed : Visibility.Visible;
-        Width = open ? 430 : 66;
-        Height = open ? 560 : 46;
-        if (open) RefreshOverlay();
+        if (open)
+        {
+            _fadeTimer.Stop();
+            _floatButton.BeginAnimation(OpacityProperty, null);
+            _floatButton.Opacity = 1.0;
+            _floatButton.Visibility = Visibility.Collapsed;
+            _root.IsHitTestVisible = true;
+            RefreshOverlay();
+        }
+        else
+        {
+            _floatButton.Visibility = _hideButton ? Visibility.Collapsed : Visibility.Visible;
+            _root.IsHitTestVisible = !_hideButton;
+            _floatButton.Opacity = _buttonOpacity;
+        }
+        Width = open ? 430 : (_hideButton ? 1 : _buttonWidth);
+        Height = open ? 560 : (_hideButton ? 1 : _buttonHeight);
         FollowHost();
     }
 
@@ -385,8 +489,8 @@ public sealed class ConstructivistHostOverlayWindow : Window
         {
             var area = _anchor.GetAreaRectDip();
             if (area.Width < 10 || area.Height < 10) return;
-            var width = _panelOpen ? 430 : 66;
-            var height = _panelOpen ? Math.Min(560, Math.Max(300, area.Height - 32)) : 46;
+            var width = _panelOpen ? 430 : (_hideButton ? 1 : _buttonWidth);
+            var height = _panelOpen ? Math.Min(560, Math.Max(300, area.Height - 32)) : (_hideButton ? 1 : _buttonHeight);
             Width = width;
             Height = height;
             var left = Math.Max(area.Left + 6, area.Right - width - 14);
