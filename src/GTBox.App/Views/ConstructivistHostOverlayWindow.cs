@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Threading;
 using GTBox.Core.Engines;
@@ -62,6 +64,21 @@ public sealed class ConstructivistHostOverlayWindow : Window
     private readonly DispatcherTimer _toastTimer = new() { Interval = TimeSpan.FromSeconds(3) };
     private bool _panelOpen;
     private string _activeTab = "run";
+    private bool _buttonDragging;
+    private bool _buttonDragMoved;
+    private Point _buttonDragCursorStart;
+    private Point _buttonDragWindowStart;
+    private HwndSource? _hwndSource;
+    private const int OverlayHotkeyId = 0x4755;
+    private const int WmHotkey = 0x0312;
+    private const int ModAlt = 0x0001;
+    private const int VkG = 0x47;
+
+    [DllImport("user32.dll")]
+    private static extern bool RegisterHotKey(IntPtr hWnd, int id, int fsModifiers, int vk);
+
+    [DllImport("user32.dll")]
+    private static extern bool UnregisterHotKey(IntPtr hWnd, int id);
 
     public bool IsPanelOpen => _panelOpen;
     public string GameTitle => _gameTitle;
@@ -129,7 +146,9 @@ public sealed class ConstructivistHostOverlayWindow : Window
             Cursor = Cursors.Hand, ToolTip = "GTBox 覆盖层 · 点击打开",
             Child = new TextBlock { Text = "GT", Foreground = Brushes.White, FontFamily = HeadingFont, FontWeight = FontWeights.Bold, FontSize = 17, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }
         };
-        _floatButton.MouseLeftButtonUp += (_, _) => TogglePanel();
+        _floatButton.MouseLeftButtonDown += OnFloatButtonMouseDown;
+        _floatButton.MouseMove += OnFloatButtonMouseMove;
+        _floatButton.MouseLeftButtonUp += OnFloatButtonMouseUp;
 
         _panel = BuildPanel();
         _toastText = new TextBlock { Foreground = Brushes.White, FontSize = 11, TextWrapping = TextWrapping.Wrap };
@@ -160,10 +179,12 @@ public sealed class ConstructivistHostOverlayWindow : Window
             _refreshTimer.Start();
             if (Environment.GetEnvironmentVariable("GTBOX_NEW_OVERLAY_OPEN") == "1") Dispatcher.BeginInvoke(new Action(() => SetPanel(true)), DispatcherPriority.ApplicationIdle);
         };
+        SourceInitialized += (_, _) => RegisterOverlayHotkey();
         Closed += (_, _) =>
         {
             _refreshTimer.Stop();
             _toastTimer.Stop();
+            UnregisterOverlayHotkey();
             try { _anchor.Dispose(); } catch { }
         };
         try
@@ -173,6 +194,75 @@ public sealed class ConstructivistHostOverlayWindow : Window
         }
         catch { }
         UpdateTabs();
+    }
+
+    private void OnFloatButtonMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        _buttonDragging = true;
+        _buttonDragMoved = false;
+        _buttonDragCursorStart = PointToScreen(e.GetPosition(this));
+        _buttonDragWindowStart = new Point(Left, Top);
+        Mouse.Capture(_floatButton);
+        e.Handled = true;
+    }
+
+    private void OnFloatButtonMouseMove(object sender, MouseEventArgs e)
+    {
+        if (!_buttonDragging || e.LeftButton != MouseButtonState.Pressed) return;
+        var p = PointToScreen(e.GetPosition(this));
+        var dpi = VisualTreeHelper.GetDpi(this);
+        var dx = (p.X - _buttonDragCursorStart.X) / dpi.DpiScaleX;
+        var dy = (p.Y - _buttonDragCursorStart.Y) / dpi.DpiScaleY;
+        if (Math.Abs(dx) > 3 || Math.Abs(dy) > 3) _buttonDragMoved = true;
+        if (_buttonDragMoved)
+        {
+            Left = _buttonDragWindowStart.X + dx;
+            Top = _buttonDragWindowStart.Y + dy;
+        }
+    }
+
+    private void OnFloatButtonMouseUp(object sender, MouseButtonEventArgs e)
+    {
+        if (!_buttonDragging) return;
+        _buttonDragging = false;
+        Mouse.Capture(null);
+        if (!_buttonDragMoved) TogglePanel();
+        e.Handled = true;
+    }
+
+    private void RegisterOverlayHotkey()
+    {
+        try
+        {
+            var hwnd = new WindowInteropHelper(this).Handle;
+            if (hwnd == IntPtr.Zero) return;
+            _hwndSource = HwndSource.FromHwnd(hwnd);
+            _hwndSource?.AddHook(OverlayWndProc);
+            RegisterHotKey(hwnd, OverlayHotkeyId, ModAlt, VkG);
+        }
+        catch { }
+    }
+
+    private void UnregisterOverlayHotkey()
+    {
+        try
+        {
+            var hwnd = new WindowInteropHelper(this).Handle;
+            if (hwnd != IntPtr.Zero) UnregisterHotKey(hwnd, OverlayHotkeyId);
+            _hwndSource?.RemoveHook(OverlayWndProc);
+            _hwndSource = null;
+        }
+        catch { }
+    }
+
+    private IntPtr OverlayWndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+    {
+        if (msg == WmHotkey && wParam.ToInt32() == OverlayHotkeyId)
+        {
+            handled = true;
+            Dispatcher.BeginInvoke(new Action(TogglePanel), DispatcherPriority.Input);
+        }
+        return IntPtr.Zero;
     }
 
     private static TextBlock MakeReadOnlyText() => new()
