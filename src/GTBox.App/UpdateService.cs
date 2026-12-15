@@ -109,7 +109,14 @@ public static class UpdateService
         File.WriteAllText(vbs, BuildUpdateLauncherVbs(script), new UTF8Encoding(false));
 
         var psi = BuildLauncher(vbs);
-        Process.Start(psi);
+        var launcher = Process.Start(psi);
+        if (launcher is null)
+        {
+            // 启动器没起来就说明这次升级不会发生，pending 留在磁盘上只会误导下次启动的"升级成功"判断
+            Log.Error("更新脚本启动失败（wscript 没有启动），已取消本次升级");
+            ClearPending();
+            throw new InvalidOperationException("更新脚本启动失败");
+        }
         Log.Info($"已安排更新脚本：{script}（目标 {targetVersion}，通过 wscript 隐藏窗口）");
     }
 
@@ -135,14 +142,20 @@ public static class UpdateService
     {
         return $"""
 @echo off
-setlocal
+setlocal enabledelayedexpansion
 set "LOG={logPath}"
 set "SETUP={setupPath}"
 set "APP={appDir}"
+set TRIES=0
 echo [%date% %time%] waiting for GTBox to exit >> "%LOG%"
 :waitapp
 tasklist /FI "IMAGENAME eq GTBox.exe" 2>nul | find /I "GTBox.exe" >nul
 if not errorlevel 1 (
+  set /a TRIES+=1
+  if !TRIES! GEQ 300 (
+    echo [%date% %time%] waited 5 minutes, GTBox still running, abort update >> "%LOG%"
+    exit /b 1
+  )
   timeout /t 1 /nobreak >nul
   goto waitapp
 )

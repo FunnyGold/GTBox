@@ -593,6 +593,46 @@ public sealed class TranslationService
     /// <summary>本次运行是否自动放大过 max_tokens（思考模型把额度吃光时）。</summary>
     public int EscalatedTokens { get; private set; }
 
+    // P1-6：本轮 token 用量（仅在 provider 返回 usage 时累计；每次 RunAsync 重置）。
+    private long _runPromptTokens, _runCompletionTokens, _runTotalTokens;
+    private int _runUsageResponses;
+    public long RunPromptTokens => Interlocked.Read(ref _runPromptTokens);
+    public long RunCompletionTokens => Interlocked.Read(ref _runCompletionTokens);
+    public long RunTotalTokens => Interlocked.Read(ref _runTotalTokens);
+    public int RunUsageResponses => Volatile.Read(ref _runUsageResponses);
+    public bool RunHasTokenUsage => RunTotalTokens > 0;
+
+    private void AccumulateUsage(ProviderContext c)
+    {
+        if (c.AccumulatedTotalTokens <= 0) return;
+        Interlocked.Add(ref _runPromptTokens, c.AccumulatedPromptTokens);
+        Interlocked.Add(ref _runCompletionTokens, c.AccumulatedCompletionTokens);
+        Interlocked.Add(ref _runTotalTokens, c.AccumulatedTotalTokens);
+        Interlocked.Add(ref _runUsageResponses, c.UsageResponseCount);
+    }
+
+    /// <summary>本轮用量文本；配置了该 provider 的 PromptPricePerMillion/CompletionPricePerMillion 时附估算费用。</summary>
+    public string BuildUsageSummary(ProviderSettings ps)
+        => FormatUsage(RunPromptTokens, RunCompletionTokens, RunTotalTokens, RunUsageResponses, ps);
+
+    public static string FormatUsage(long prompt, long completion, long total, int responses, ProviderSettings ps)
+    {
+        if (total <= 0) return "";
+        var s = $"Token 本轮 {total:N0}（输入 {prompt:N0} / 输出 {completion:N0}，{responses} 次带 usage）";
+        if (ps.PromptPricePerMillion > 0 || ps.CompletionPricePerMillion > 0)
+        {
+            var cost = (prompt * ps.PromptPricePerMillion + completion * ps.CompletionPricePerMillion) / 1_000_000.0;
+            s += $" · 估算费用 {cost:0.####}";
+        }
+        return s;
+    }
+
+    /// <summary>P1-6：累计 token 达到预算时返回提醒后缀；预算 0 或未达到返回空串。</summary>
+    public static string FormatBudgetWarning(long cumulativeTokens, long budgetTokens)
+        => budgetTokens > 0 && cumulativeTokens >= budgetTokens
+            ? $" · ⚠ 已达 token 预算 {budgetTokens:N0}"
+            : "";
+
     /// <summary>模型名看起来是思考型（qwen3-thinking / deepseek-reasoner / r1 / qwq…）。</summary>
     public static bool LooksLikeThinkingModel(string? model)
     {
@@ -603,11 +643,13 @@ public sealed class TranslationService
     }
 
     private static bool IsThinkingOnlyError(Exception ex)
-        => ex.Message.Contains("只输出了思考内容", StringComparison.Ordinal);
+        => ex is TranslationException { FailureKind: "thinking_only" } ||
+           ex.Message.Contains("只输出了思考内容", StringComparison.Ordinal);
 
-    /// <summary>输出被截断（finish=length）或条数不匹配——加大 max_tokens 往往就好了。</summary>
+    /// <summary>输出被截断（finish_reason=length）或条数不匹配——加大 max_tokens 往往就好了。</summary>
     private static bool LooksTruncated(Exception ex)
-        => ex.Message.Contains("finish=length", StringComparison.Ordinal) ||
+        => ex is TranslationException { FinishReason: "length" } ||
+           ex.Message.Contains("finish=length", StringComparison.Ordinal) ||
            ex.Message.Contains("条数不匹配", StringComparison.Ordinal);
 
     /// <summary>复制一份把 max_tokens 放大的引擎设置（0 视为 1024 起步）。</summary>
@@ -620,11 +662,13 @@ public sealed class TranslationService
             MaxCharsPerRequest = s.MaxCharsPerRequest, RequestsPerSecond = s.RequestsPerSecond,
             Extra = s.Extra, DisableThinking = s.DisableThinking, MaxTokens = tokens
         };
-        return new ProviderContext
+        var clonedCtx = new ProviderContext
         {
             Settings = clone, Http = ctx.Http, TimeoutSeconds = ctx.TimeoutSeconds,
             GlossaryHint = ctx.GlossaryHint
         };
+        clonedCtx.CopyAccumulatedFrom(ctx);
+        return clonedCtx;
     }
 
     /// <summary>复制一份关掉思考的引擎设置（ProviderContext 是 init-only，只能重建）。</summary>
@@ -637,11 +681,13 @@ public sealed class TranslationService
             MaxCharsPerRequest = s.MaxCharsPerRequest, RequestsPerSecond = s.RequestsPerSecond,
             Extra = s.Extra, DisableThinking = true, MaxTokens = s.MaxTokens
         };
-        return new ProviderContext
+        var clonedCtx = new ProviderContext
         {
             Settings = clone, Http = ctx.Http, TimeoutSeconds = ctx.TimeoutSeconds,
             GlossaryHint = ctx.GlossaryHint
         };
+        clonedCtx.CopyAccumulatedFrom(ctx);
+        return clonedCtx;
     }
 
     private HttpClient Http(int timeoutSeconds)
@@ -658,6 +704,11 @@ public sealed class TranslationService
         return _http;
     }
 
+    /// <summary>每完成这么多个请求就落一次盘（失败/取消时靠 finally 兜底）。</summary>
+    private const int SaveEveryChunks = 200;
+    /// <summary>两次落盘至少间隔这么久（大项目一次落盘几十 MB，别刷盘）。</summary>
+    private static readonly TimeSpan SaveEvery = TimeSpan.FromSeconds(15);
+
     public async Task<int> RunAsync(
         TranslationProject project,
         AppSettings settings,
@@ -665,13 +716,17 @@ public sealed class TranslationService
         TranslationCache cache,
         Func<Segment, bool> selector,
         IProgress<TranslationProgress>? progress,
-        CancellationToken ct)
+        CancellationToken ct, bool preview = false)
     {
         ArgumentNullException.ThrowIfNull(project);
         ArgumentNullException.ThrowIfNull(settings);
         ArgumentNullException.ThrowIfNull(cache);
         // 捕获进 lambda 之后，可空分析不再认前面的断言，这里换成明确的非空局部变量
         var gl = glossary ?? throw new ArgumentNullException(nameof(glossary));
+        Interlocked.Exchange(ref _runPromptTokens, 0);
+        Interlocked.Exchange(ref _runCompletionTokens, 0);
+        Interlocked.Exchange(ref _runTotalTokens, 0);
+        Interlocked.Exchange(ref _runUsageResponses, 0);
 
         var targets = project.Segments.Where(selector).ToList();
         if (targets.Count == 0)
@@ -691,13 +746,14 @@ public sealed class TranslationService
             GlossaryHint = settings.UseGlossary && glossary is not null ? glossary.Hint(project.GameId) : ""
         };
 
-        int done = 0, failed = 0, lostTerms = 0, lostCodes = 0, refilledCodes = 0, enforcedTerms = 0;
+        int done = 0, failed = 0, lostTerms = 0, lostCodes = 0, refilledCodes = 0, enforcedTerms = 0, cleanedCount = 0;
         int total = targets.Count;
         var perRequestCap = settings.BatchOverride > 0 ? settings.BatchOverride : provider.MaxBatchSize;
         int batchSize = Math.Max(1, Math.Min(perRequestCap, 20));
         var gate = new SemaphoreSlim(Math.Max(1, settings.Concurrency));
         var saveLock = new object();
         int sinceSave = 0;
+        var lastSaveAt = DateTime.UtcNow;
 
         progress?.Report(new TranslationProgress { Done = 0, Total = total, Message = $"使用 {provider.Name} 开始翻译" });
 
@@ -739,7 +795,7 @@ public sealed class TranslationService
                         ? ControlCodeGuard.Protect(seg.Original)
                         : (seg.Original, new Dictionary<string, string>());
                     var (protectedText, map) = settings.UseGlossary
-                        ? gl.Protect(step1, project.GameId)
+                        ? gl.Protect(step1, project.GameId, countHits: !preview)
                         : (step1, new Dictionary<string, string>());
                     // 签名只看"这段实际命中了哪些术语/控制码"：改无关术语不会让整局缓存失效
                     var signatureMap = new Dictionary<string, string>(map);
@@ -748,7 +804,7 @@ public sealed class TranslationService
                         ? GlossaryStore.Signature(protectedText, signatureMap)
                         : "none";
                     var key = TranslationCache.Key(settings.ProviderId, project.SourceLang, project.TargetLang, variant, seg.Original);
-                    if (settings.CacheEnabled && cache.TryGet(key, out var hit) && !string.IsNullOrWhiteSpace(hit))
+                    if (!preview && settings.CacheEnabled && cache.TryGet(key, out var hit) && !string.IsNullOrWhiteSpace(hit))
                     {
                         seg.Translated = hit;
                         seg.Failed = false;
@@ -765,8 +821,19 @@ public sealed class TranslationService
                     return;
                 }
 
-                var (results, lastError) = await TranslatePendingAsync(provider, pending,
-                    project.SourceLang, project.TargetLang, ctx, chunk.Hint, settings.RetryCount, ct);
+                var chunkCtx = new ProviderContext
+                {
+                    Settings = ctx.Settings, Http = ctx.Http, TimeoutSeconds = ctx.TimeoutSeconds,
+                    GlossaryHint = ctx.GlossaryHint
+                };
+                IReadOnlyList<string>? results;
+                Exception? lastError;
+                try
+                {
+                    (results, lastError) = await TranslatePendingAsync(provider, pending,
+                        project.SourceLang, project.TargetLang, chunkCtx, chunk.Hint, settings.RetryCount, ct);
+                }
+                finally { AccumulateUsage(chunkCtx); }
 
                 if (results is null || results.Count != pending.Count)
                 {
@@ -819,10 +886,18 @@ public sealed class TranslationService
                                 Interlocked.Add(ref enforcedTerms, replacedCount);
                             }
                         }
+                        // 小模型常把格式垃圾（引号/方括号包裹、/no_think 尾巴、残缺控制码）抄进译文，
+                        // 落库前统一剥掉；清空或清成原文时放弃清洗（宁可留脏也不丢内容）。
+                        var (cleanText, cleanChanges) = TranslationSanitizer.Sanitize(restored, p.Seg.Original);
+                        if (cleanChanges.Count > 0)
+                        {
+                            restored = cleanText;
+                            Interlocked.Increment(ref cleanedCount);
+                        }
                         p.Seg.Translated = restored;
                         p.Seg.Failed = false;
                         p.Seg.Error = "";
-                        if (settings.CacheEnabled) cache.Set(p.CacheKey, restored);
+                        if (!preview && settings.CacheEnabled) cache.Set(p.CacheKey, restored);
                     }
                     done++;
                     MaybeReport(done, total, failed, provider.Name);
@@ -855,9 +930,11 @@ public sealed class TranslationService
                 gate.Release();
                 lock (saveLock)
                 {
-                    if (++sinceSave >= 20)
+                    var nowSave = DateTime.UtcNow;
+                    if (!preview && (++sinceSave >= SaveEveryChunks || nowSave - lastSaveAt >= SaveEvery))
                     {
                         sinceSave = 0;
+                        lastSaveAt = nowSave;
                         project.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
                         Storage.ProjectStore.Save(project);
                         cache.Save();
@@ -866,9 +943,31 @@ public sealed class TranslationService
             }
         });
 
-        await Task.WhenAll(tasks);
-        Storage.ProjectStore.Save(project);
-        cache.Save(true);
+        try
+        {
+            await Task.WhenAll(tasks);
+        }
+        catch (Exception ex)
+        {
+            // 任何请求级异常都不能让已翻好的成果丢掉：先落盘再抛给上层
+            Log.Warn($"翻译中断（{ex.GetType().Name}：{ex.Message}），已保存当前进度");
+            if (!preview)
+            {
+                project.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+                Storage.ProjectStore.Save(project);
+                try { cache.Save(); } catch { }
+            }
+            throw;
+        }
+        finally
+        {
+            if (!preview)
+            {
+                project.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+                Storage.ProjectStore.Save(project);
+                try { cache.Save(true); } catch { }
+            }
+        }
         // 每个请求的耗时按顺序收好，慢的排前面方便定位
         ChunkTimings.Clear();
         ChunkTimings.AddRange(timings.OrderBy(t => t.Index));

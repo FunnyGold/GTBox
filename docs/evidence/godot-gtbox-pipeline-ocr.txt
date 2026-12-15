@@ -1,0 +1,11 @@
+GTBox 自己回写后的画面（GTBox 提取→填等长中文→apply→重打包 682MB exe）
+OCR（zh-Hans-CN）：
+  [OCR zh-Hans-CN] 琛屾暟 System.Object[]
+    BEFORE WE START
+    亻 尔 满 18 岁 了 吗 ， ， ？
+    Going Flat is a n adult stO ry with explicit
+    content.
+    Yes, l'm 18 or older
+    NO
+
+对照：原始画面该行为 'Are you 18 or older?'（见 godot-overlay-baseline.png / -ocr.txt）

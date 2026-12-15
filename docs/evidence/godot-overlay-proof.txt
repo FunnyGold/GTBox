@@ -1,0 +1,26 @@
+Godot 覆盖包（--main-pack）中文实测证据
+======================================
+游戏：Going Flat（Godot 4.4.1 / pck v2，exe 内嵌 650MB pck）
+做法：extract → 给标题/门槛串打【GT测】标记 → godotoverlay --build → 生成 gtbox_overlay.pck（557.6 MB，改了 14 处）
+      启动：GoingFlat.exe --windowed --resolution 1024x576 --main-pack gtbox_overlay.pck
+
+覆盖包构建输出：
+  项目 23451 条，已翻译 18；开始生成覆盖包…
+    i18n/en.json：就地替换 13 条译文（游戏实际加载的语言表）
+    ui_alt/alt_menus.gdc：1 处（定长替换）
+  已生成 gtbox_overlay.pck（557.6 MB，改了 14 处文本；启动时加 --main-pack 使用，删掉该文件即卸载）
+
+启动后门槛页 OCR（1024x576 窗口截图）：
+  Going Flat
+  13:56
+  BEFORE WE START
+  Are you 18 or older?
+  〔 GT 氵 则 〕 这 是 一 部 成 人 向 作 品 。      ← 【GT测】这是一部成人向作品。
+
+→ 原本是英文 'Going Flat is an adult story with explicit content.'，覆盖包把它替换成了中文。
+→ 说明：i18n 语言表可以在覆盖包里**就地替换**，游戏按 --main-pack 加载后立刻生效。
+
+注意：'Are you 18 or older?' 本身在 ui/shell/shell.gdc（二进制脚本）里，定长替换放不下更长的中文，
+      所以这一句仍是英文；文本类的 i18n 条目全部替换成功。
+
+截图：docs\evidence\godot-overlay-zh.png

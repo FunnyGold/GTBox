@@ -1,4 +1,5 @@
 using System.Windows.Input;
+using GTBox.Core;
 
 namespace GTBox.App;
 
@@ -17,16 +18,24 @@ public partial class MainViewModel
     {
         new() { Title = "游戏", IsGroup = true, PageIndex = -1 },
         new() { Title = "游戏库", PageIndex = 0 },
-        new() { Title = "运行", PageIndex = 7 },
         new() { Title = "翻译", IsGroup = true, PageIndex = -1 },
         new() { Title = "翻译中心", PageIndex = 1 },
-        new() { Title = "术语表", PageIndex = 3 },
-        new() { Title = "外部文件", PageIndex = 4 },
+        new() { Title = "术语表", PageIndex = 2 },
         new() { Title = "工具", IsGroup = true, PageIndex = -1 },
-        new() { Title = "修改器", PageIndex = 2 },
-        new() { Title = "设置", PageIndex = 5 },
-        new() { Title = "关于", PageIndex = 6 },
+        new() { Title = "工具箱", PageIndex = 3 },
+        new() { Title = "设置", PageIndex = 4 },
     };
+
+    /// <summary>设置页左侧子导航：0 翻译引擎 / 1 运行参数 / 2 数据与备份 / 3 外观与字体 / 4 本地服务 / 5 更新与关于。</summary>
+    public int SettingsSectionIndex
+    {
+        get => _settingsSectionIndex;
+        set { if (_settingsSectionIndex == value) return; _settingsSectionIndex = value; OnPropertyChanged(); }
+    }
+    private int _settingsSectionIndex;
+
+    /// <summary>数据目录的实际路径（设置 · 数据与备份里显示）。</summary>
+    public string DataDirText => AppPaths.DataDir;
 
     public double ProjectProgressPercent =>
         Project is null || Project.Total == 0 ? 0 : Math.Round(Project.DoneCount * 100.0 / Project.Total, 1);
@@ -59,8 +68,8 @@ public partial class MainViewModel
             Hint = "页面",
             Invoke = () => PageIndex = index
         });
-        Page("游戏库", 0); Page("翻译中心", 1); Page("修改器", 2); Page("术语表", 3);
-        Page("外部文件", 4); Page("设置", 5); Page("运行", 7); Page("关于", 6);
+        Page("游戏库", 0); Page("翻译中心", 1); Page("术语表", 2);
+        Page("工具箱", 3); Page("设置", 4);
 
         void Cmd(string title, string hint, ICommand? cmd, Func<bool>? ok = null) => items.Add(new PaletteItem
         {
@@ -78,7 +87,7 @@ public partial class MainViewModel
         Cmd("开始翻译", "动作", TranslateCommand, () => Project is not null);
         Cmd("回写游戏文件", "动作", ApplyCommand, () => Project is not null);
         Cmd("还原最近备份", "动作", RestoreLatestCommand, () => SelectedGame is not null);
-        Cmd("残翻扫描", "动作", AuditResidueCommand, () => SelectedGame is not null);
+        Cmd("漏翻检查", "动作", AuditResidueCommand, () => SelectedGame is not null);
         Cmd("在 GTBox 里运行", "动作", RunInHostCommand, () => SelectedGame is not null);
         items.Add(new PaletteItem
         {

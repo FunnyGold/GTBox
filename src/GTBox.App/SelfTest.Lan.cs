@@ -106,9 +106,13 @@ public static partial class SelfTest
             }
             catch (TranslationException ex)
             {
-                loopCaught = ex.Message.Contains("死循环", StringComparison.Ordinal);
+                loopCaught = ex.Message.Contains("重复", StringComparison.Ordinal) &&
+                             ex.FailureKind == "repetition" && ex.FinishReason == "length" &&
+                             !ex.Message.Contains("finish=", StringComparison.Ordinal) &&
+                             !ex.Message.Contains("max_tokens=", StringComparison.Ordinal) &&
+                             !ex.Message.Contains("/no_think", StringComparison.Ordinal);
             }
-            Check("局域网：死循环检测", loopCaught);
+            Check("局域网：重复输出检测（提示不含接口字段）", loopCaught);
             Check("局域网：max_tokens 已发送", lastBody is not null &&
                   lastBody.Contains("\"max_tokens\":1024", StringComparison.Ordinal));
 
@@ -120,9 +124,14 @@ public static partial class SelfTest
             }
             catch (TranslationException ex)
             {
-                emptyCaught = ex.Message.Contains("只输出了思考", StringComparison.Ordinal);
+                emptyCaught = ex.Message.Contains("只输出了思考过程", StringComparison.Ordinal) &&
+                              ex.FailureKind == "thinking_only" && ex.FinishReason == "length" &&
+                              !ex.Message.Contains("finish=", StringComparison.Ordinal) &&
+                              !ex.Message.Contains("max_tokens=", StringComparison.Ordinal) &&
+                              !ex.Message.Contains("/no_think", StringComparison.Ordinal) &&
+                              !ex.Message.Contains("LM Studio", StringComparison.Ordinal);
             }
-            Check("局域网：思考吃光 token 明确报错", emptyCaught);
+            Check("局域网：思考吃光输出额度时明确报错且保留截断标记", emptyCaught);
 
             var objResult = provider.TranslateBatchAsync(new[] { "OBJ_TEST" }, "ja", "zh-CN", ctxLoop,
                 CancellationToken.None).GetAwaiter().GetResult();

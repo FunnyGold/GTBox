@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using GTBox.Core.Models;
@@ -70,7 +70,9 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
                 int before = result.Segments.Count;
                 ExtractFromFile(node, rel, options, result);
                 result.FilesScanned++;
-                progress?.Report($"{rel}：新增 {result.Segments.Count - before} 条");
+                // 说"扫到 N 条"而不是"新增 N 条"：体检（audit）也会走这里，
+                // "新增"会被读成"项目里新增了 N 条"，其实只是本次扫描到这么多文本。
+                progress?.Report($"{rel}：扫到 {result.Segments.Count - before} 条文本");
             }
             catch (Exception ex)
             {
@@ -78,7 +80,23 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
             }
         }
 
-        // 去掉重复（同一原文多次出现时只保留一条，回写时按路径各自处理）
+        // 合并重复句：同一句在多个地图/事件里反复出现，翻一次就够。
+        // 回写时 Apply 会按**原文**在所有位置展开写入（见 ExpandByText），所以不会漏。
+        var seenText = new HashSet<string>(StringComparer.Ordinal);
+        var keptSegs = new List<Segment>(result.Segments.Count);
+        int mergedDup = 0;
+        foreach (var seg in result.Segments)
+        {
+            var key = (seg.Original ?? "").Trim();
+            if (key.Length > 0 && !seenText.Add(key)) { mergedDup++; continue; }
+            keptSegs.Add(seg);
+        }
+        if (mergedDup > 0)
+        {
+            result.Segments.Clear();
+            result.Segments.AddRange(keptSegs);
+            result.Warnings.Add($"已合并 {mergedDup:N0} 条重复句（同一句只翻一次；回写时会按原文匹配写入所有出现位置）");
+        }
         result.Summary = $"扫描 {result.FilesScanned} 个数据文件，提取 {result.Segments.Count} 条文本" +
                          $"（对白 {result.Segments.Count(s => s.Kind == "message")}，" +
                          $"选项 {result.Segments.Count(s => s.Kind == "choice")}，" +
@@ -197,6 +215,78 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
         }
     }
 
+    /// <summary>
+    /// 按原文把译文写到该文件里所有出现位置。
+    /// 提取时同一句只保留一条（合并重复），所以这里必须展开，否则其余位置仍会保留原文。
+    /// </summary>
+    private static int ExpandByText(JsonNode? root, Dictionary<string, string> byText, Encoding enc, PatchResult result)
+    {
+        if (byText.Count == 0) return 0;
+        var pairs = new List<(string Locator, string Text)>();
+        EnumerateStrings(root, "", (loc, txt) => pairs.Add((loc, txt)));
+        int changed = 0;
+        foreach (var (locator, text) in pairs)
+        {
+            var key = text.Trim();
+            if (byText.TryGetValue(key, out var tr))
+            {
+                if (JsonPath.AsString(JsonPath.Resolve(root, locator)) != text) continue;   // 已被按路径写过
+                if (EncodingHelper.CanEncode(enc, tr) && JsonPath.TrySet(root, locator, tr)) changed++;
+                continue;
+            }
+            if (TryUnquoteJsString(text, out var inner) && byText.TryGetValue(inner.Trim(), out var tr2))
+            {
+                if (JsonPath.AsString(JsonPath.Resolve(root, locator)) != text) continue;
+                if (EncodingHelper.CanEncode(enc, tr2) && JsonPath.TrySet(root, locator, QuoteJsString(tr2))) changed++;
+            }
+        }
+        return changed;
+    }
+
+    /// <summary>枚举 JSON 里所有字符串值与其路径（路径语法与 JsonPath 一致）。</summary>
+    private static void EnumerateStrings(JsonNode? node, string basePath, Action<string, string> visit)
+    {
+        // 数组元素也可能直接就是字符串（RPG Maker 的 parameters[0] 就是），必须先处理
+        if (node is JsonValue scalar && scalar.TryGetValue<string>(out var sv) && sv.Length > 0)
+        {
+            visit(basePath, sv);
+            return;
+        }
+        if (node is JsonArray arr)
+        {
+            for (int i = 0; i < arr.Count; i++)
+                EnumerateStrings(arr[i], $"{basePath}[{i}]", visit);
+            return;
+        }
+        if (node is not JsonObject obj) return;
+        foreach (var kv in obj)
+        {
+            var child = string.IsNullOrEmpty(basePath) ? kv.Key : basePath + "." + kv.Key;
+            EnumerateStrings(kv.Value, child, visit);
+        }
+    }
+
+    /// <summary>整串就是一个 JS 双引号字符串字面量时取内文（"台词" → 台词）；形态复杂就不动。</summary>
+    private static bool TryUnquoteJsString(string? expr, out string inner)
+    {
+        inner = "";
+        if (expr is null) return false;
+        var t = expr.Trim();
+        if (t.Length < 2 || t[0] != '"' || t[^1] != '"') return false;
+        var body = t[1..^1];
+        if (body.Contains('"') || body.Contains('\\')) return false;   // 有转义/拼接，形态复杂，不碰
+        inner = body;
+        return inner.Length > 0;
+    }
+
+    private static string QuoteJsString(string text)
+        => "\"" + text.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"";
+
+    private static int IntOf(JsonNode? node)
+    {
+        try { return node?.GetValue<int>() ?? 0; } catch { return 0; }
+    }
+
     private static void WalkCommandList(JsonArray list, string basePath, Action<string, string, string?> add, ExtractionOptions options)
     {
         for (int i = 0; i < list.Count; i++)
@@ -209,9 +299,29 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
             var path = $"{basePath}[{i}].parameters";
             switch (code)
             {
+                case 101: // 显示文字：MZ 的 parameters[4] 是说话人名（MV 只有 4 个参数，不会命中）
+                    if (p.Count > 4 && p[4]?.GetValueKind() == JsonValueKind.String)
+                        add($"{path}[4]", "name", JsonPath.AsString(p[4]));
+                    break;
                 case 401: // 显示文字
-                case 405: // 滚动文字
                     if (p.Count > 0) add($"{path}[0]", "message", JsonPath.AsString(p[0]));
+                    break;
+                case 405: // 滚动文字头指令：parameters[0] 是速度（数字），不是文案
+                case 406: // 滚动文字行
+                    if (p.Count > 0 && p[0]?.GetValueKind() == JsonValueKind.String)
+                        add($"{path}[0]", "message", JsonPath.AsString(p[0]));
+                    break;
+                // 注释/注释续行：插件普遍用 <标签: 值> 这种注释传配置，而很多标签的值就是
+                // 显示在界面上的文案（<Mini Label: 温室>）。以前整条跳过，表现为"提取不全"。
+                // 只收含中日韩文字的，避免把 <Sprite Offset Y: +5> 这类纯技术标签也当成文案。
+                case 108:
+                case 408:
+                    if (p.Count > 0 && p[0]?.GetValueKind() == JsonValueKind.String)
+                    {
+                        var comment = JsonPath.AsString(p[0]);
+                        if (comment is not null && TextFilter.ContainsCjk(comment))
+                            add($"{path}[0]", "description", comment);
+                    }
                     break;
                 case 102: // 显示选项
                     if (p.Count > 0 && p[0] is JsonArray choices)
@@ -223,6 +333,17 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
                     break;
                 case 320: // 更改名字
                     if (p.Count > 1) add($"{path}[1]", "name", JsonPath.AsString(p[1]));
+                    break;
+                // 控制变量：operandType==4（脚本）时 parameters[4] 是一个 JS 表达式。
+                // 不少日系游戏把整句台词塞进变量（$gameVariables.setValue(N, "台词")），
+                // 后面靠 \V[N] 显示出来。这些是正文，不提就是"提取不全"。
+                case 122:
+                    if (p.Count > 4 && IntOf(p[3]) == 4)
+                    {
+                        var expr = JsonPath.AsString(p[4]);
+                        if (expr is not null && TryUnquoteJsString(expr, out var inner))
+                            add($"{path}[4]", "message", inner);
+                    }
                     break;
                 case 324: // 更改昵称
                     if (p.Count > 1) add($"{path}[1]", "name", JsonPath.AsString(p[1]));
@@ -251,40 +372,68 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
         }
 
         var fileList = todo.Select(g => g.Key).ToList();
-        if (options.CreateBackup)
+        if (!options.PreviewOnly && options.CreateBackup)
         {
             var backup = new BackupService().Create(game, fileList, "patch", "翻译回写前备份");
             result.BackupId = backup.Id;
         }
 
+        // 全局"原文 → 译文"表：提取时同一句只保留一条（合并重复），回写必须按原文把所有出现位置补齐
+        var byText = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var seg in project.Segments)
+        {
+            if (seg.Excluded || !seg.HasTranslation) continue;
+            if (string.Equals(seg.Original, seg.Translated, StringComparison.Ordinal)) continue;
+            var k = (seg.Original ?? "").Trim();
+            if (k.Length > 0) byText[k] = seg.Translated;
+        }
+
         foreach (var group in todo)
         {
+            if (!options.Allows(group.Key)) continue;
             ct.ThrowIfCancellationRequested();
-            var path = Path.Combine(game.RootDir, group.Key.Replace('/', Path.DirectorySeparatorChar));
+            var path = BackupService.SafeCombine(game.RootDir, group.Key);
+            if (path is null) { result.Warnings.Add("路径不在游戏目录内，已跳过：" + group.Key); continue; }
             if (!File.Exists(path)) { result.Warnings.Add("文件不存在：" + group.Key); continue; }
             try
             {
-                if (options.ClearReadOnly) ClearReadOnly(path);
-                var raw = ReadText(path);
+                if (!options.PreviewOnly && options.ClearReadOnly) ClearReadOnly(path);
+                var (raw, enc) = EncodingHelper.ReadText(path);
                 var root = JsonNode.Parse(raw, documentOptions: new JsonDocumentOptions { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip });
                 int changed = 0;
                 foreach (var seg in group)
                 {
                     var cur = JsonPath.AsString(JsonPath.Resolve(root, seg.Locator));
-                    if (cur != seg.Original)
+                    // 变量里的台词：原值带 JS 引号（"台词"），提取时只留了内文，回写要重新加引号。
+                    // 必须在下面的"原文不匹配"判断之前处理，否则带引号的值永远对不上。
+                    var isQuotedLiteral = TryUnquoteJsString(cur, out var innerText) && innerText == seg.Original;
+                    if (!isQuotedLiteral && cur != seg.Original)
                     {
                         // 原文已经变了（游戏更新或已被改过），跳过以免破坏
                         result.Warnings.Add($"{seg.File} 的 {seg.Locator} 原文不匹配，已跳过");
                         continue;
                     }
+                    if (!EncodingHelper.CanEncode(enc, seg.Translated))
+                    {
+                        result.Warnings.Add($"{seg.File} 的 {seg.Locator} 译文里有 {enc.WebName} 表示不了的字，已跳过");
+                        continue;
+                    }
+                    if (isQuotedLiteral)
+                    {
+                        if (JsonPath.TrySet(root, seg.Locator, QuoteJsString(seg.Translated))) changed++;
+                        else result.Warnings.Add($"{seg.File} 写回失败：{seg.Locator}");
+                        continue;
+                    }
                     if (JsonPath.TrySet(root, seg.Locator, seg.Translated)) changed++;
                     else result.Warnings.Add($"{seg.File} 写回失败：{seg.Locator}");
                 }
+                changed += ExpandByText(root, byText, enc, result);
                 if (changed > 0)
                 {
                     var pretty = raw.Contains('\n');
                     var outJson = root!.ToJsonString(new JsonSerializerOptions { WriteIndented = pretty, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
-                    File.WriteAllText(path, outJson, new UTF8Encoding(false));
+                    if (!options.PreviewOnly) EncodingHelper.WriteText(path, outJson, enc);
+                    result.ChangedPaths.Add(group.Key);
                     result.FilesChanged++;
                     result.ValuesChanged += changed;
                     progress?.Report($"{group.Key}：写入 {changed} 处");

@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using GTBox.Core.Models;
@@ -26,6 +26,36 @@ public static class AppPaths
     /// <summary>自动导入的文件数（0 = 没导入）。</summary>
     public static int MigratedFiles { get; private set; }
 
+    /// <summary>数据目录初始化时的警告（可写性检测失败等）。</summary>
+    public static string? InitializeWarning { get; private set; }
+
+    /// <summary>
+    /// 试着在目录里写一个探针文件。**带超时**：某些环境（受限沙箱、坏掉的重定向盘）
+    /// 写入会一直挂住而不是抛异常，没有超时进程就静默卡死。
+    /// </summary>
+    private static (bool ok, string why) ProbeWritable(string dir, int timeoutMs = 3000)
+    {
+        try
+        {
+            var task = Task.Run(() =>
+            {
+                Directory.CreateDirectory(dir);
+                var probe = Path.Combine(dir, ".write-probe");
+                File.WriteAllText(probe, "ok");
+                File.Delete(probe);
+                return true;
+            });
+            if (!task.Wait(timeoutMs))
+                return (false, $"写入 {timeoutMs / 1000} 秒无响应（目录可能被沙箱或磁盘重定向挡住）");
+            return task.Result ? (true, "") : (false, "写入被拒绝");
+        }
+        catch (Exception ex)
+        {
+            var inner = ex is AggregateException ag && ag.InnerException is not null ? ag.InnerException : ex;
+            return (false, inner.GetType().Name + "：" + inner.Message);
+        }
+    }
+
     public static void Initialize(string? overrideDir = null)
     {
         AppDir = AppContext.BaseDirectory;
@@ -33,18 +63,16 @@ public static class AppPaths
         // GTBOX_DATA_DIR 是测试/调试用的强制指定，不参与"自动导入旧数据"（避免污染测试）
         var isForced = overrideDir is not null || !string.IsNullOrWhiteSpace(envDir);
         var candidate = overrideDir ?? (string.IsNullOrWhiteSpace(envDir) ? Path.Combine(AppDir, "data") : envDir);
-        try
+        var (ok, why) = ProbeWritable(candidate);
+        if (ok)
         {
-            Directory.CreateDirectory(candidate);
-            var probe = Path.Combine(candidate, ".write-probe");
-            File.WriteAllText(probe, "ok");
-            File.Delete(probe);
             DataDir = candidate;
         }
-        catch
+        else
         {
             DataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GTBox");
             Directory.CreateDirectory(DataDir);
+            InitializeWarning = $"数据目录不可用（{candidate}：{why}），已临时改用 {DataDir}";
         }
 
         foreach (var d in new[] { DataDir, BackupsDir, ProjectsDir, LogsDir, SaveBackupsDir, SaveEditsDir })
@@ -89,6 +117,20 @@ public sealed class ProviderSettings
     public bool DisableThinking { get; set; }
     /// <summary>单次请求最大输出 token（0=不限制）。防止思考/循环模型无限生成。</summary>
     public int MaxTokens { get; set; } = 2048;
+    /// <summary>P1-6：可选单价（每 1M prompt tokens，美元/自定义货币）；0=未配置则只显示 token 不算费用。</summary>
+    public double PromptPricePerMillion { get; set; }
+    public double CompletionPricePerMillion { get; set; }
+}
+
+/// <summary>内嵌窗口的人工校准（按游戏可单独存一份）。</summary>
+public sealed class EmbedCalibration
+{
+    /// <summary>水平偏移（像素，正数往右）。</summary>
+    public int OffsetX { get; set; }
+    /// <summary>垂直偏移（像素，正数往下）。</summary>
+    public int OffsetY { get; set; }
+    /// <summary>缩放百分比（100=不缩放，50-200）。</summary>
+    public int ScalePercent { get; set; } = 100;
 }
 
 public sealed class AppSettings
@@ -146,6 +188,101 @@ public sealed class AppSettings
     public string GlossaryScopeFilter { get; set; } = "all";
     /// <summary>术语表状态筛选：all / enabled / disabled。</summary>
     public string GlossaryStatusFilter { get; set; } = "all";
+    
+    /// <summary>允许 xunity --install 自动下载安装 BepInEx 6（IL2CPP 构建需要）。默认关。</summary>
+    public bool AllowIl2CppAutoInstall { get; set; }
+    /// <summary>Unity 中文字体替换：给 XUnity 用的 TTF（解决方块字），留空=不替换。</summary>
+    public string UnityCjkFontPath { get; set; } = "";
+    /// <summary>TMP 字体 asset bundle（TextMeshPro 不认 ttf，只认 bundle）。留空=不替换。</summary>
+    public string UnityTmpFontPath { get; set; } = "";
+
+    /// <summary>内嵌运行的分辨率策略：follow=跟随宿主面板（默认）/ fixed=固定宽高。</summary>
+    public string EmbedLaunchMode { get; set; } = "follow";
+    /// <summary>fixed 策略下的宽度（物理像素）。</summary>
+    public int EmbedFixedWidth { get; set; } = 1280;
+    /// <summary>fixed 策略下的高度（物理像素）。</summary>
+    public int EmbedFixedHeight { get; set; } = 720;
+    /// <summary>
+    /// 启动游戏时用的比例：auto=按游戏原生比例（默认，MV/MZ 读 package.json、Unity 读注册表，拿不到用 16:9）/
+    /// panel=跟随面板（游戏会被面板的接近方形比例压扁）/ 16:9、4:3、16:10、21:9 等固定值。
+    /// </summary>
+    public string EmbedDesignAspect { get; set; } = "auto";
+
+    /// <summary>设置结构版本：用于一次性迁移（0 = 老版本，还没迁移过）。</summary>
+    public int SettingsSchema { get; set; }
+
+    /// <summary>
+    /// 嵌入后的缩放方式：stretch=铺满面板（可能变形）/ fit=等比+居中黑边。
+    /// 默认从 fit 改成 stretch 的原因：启动时就是按面板尺寸给的，引擎会自己适配；
+    /// 用"当前窗口宽高比"算等比，很容易被启动器窗口/接近方形的比例骗到，留下大片黑边。
+    /// </summary>
+    public string EmbedAspect { get; set; } = "fit";
+    /// <summary>嵌入成功后自动做一次尺寸重排（逼引擎按面板尺寸重建渲染目标）。默认开。</summary>
+    public bool EmbedAutoRelayout { get; set; } = true;
+    /// <summary>悬浮面板全局快捷键；与游戏内作弊热键（CheatHotkey）分开。空/「无」= 不注册。</summary>
+    public string HostOverlayHotkey { get; set; } = "Alt+G";
+    /// <summary>悬浮按钮常态不透明度（0.2–1.0；悬停时固定 100%）。</summary>
+    public double HostOverlayButtonOpacity { get; set; } = 0.75;
+    /// <summary>悬浮按钮大小：small / medium / large。</summary>
+    public string HostOverlayButtonSize { get; set; } = "medium";
+    /// <summary>无操作 1.5 秒后按钮淡到 45%（悬停恢复 100%）。</summary>
+    public bool HostOverlayAutoFade { get; set; } = true;
+    /// <summary>松手后吸附最近屏幕边缘。</summary>
+    public bool HostOverlaySnapEdge { get; set; } = true;
+    /// <summary>只隐藏红色按钮，保留全局快捷键开合面板。</summary>
+    public bool HostOverlayHideButtonKeepHotkey { get; set; }
+    /// <summary>P2-1 / 04K：用户点过“不再显示”后，不再自动弹首用引导。</summary>
+    public bool HostOverlayGuideNeverShow { get; set; }
+    /// <summary>每个游戏各记一次按钮位置（相对宿主游戏区左上角的 DIP，格式 "x,y"）。</summary>
+    public Dictionary<string, string> HostOverlayButtonPositions { get; set; } = new();
+    /// <summary>每个游戏各记一次悬浮面板 UI 偏好（上次 tab、地图缩放、跟随、不可通行、隐藏路径开关）。</summary>
+    public Dictionary<string, HostOverlayPrefs> HostOverlayPrefsByGame { get; set; } = new();
+    /// <summary>P1-6：累计 token 用量（仅在接口返回 usage 时累计；用于“本轮/累计”显示）。</summary>
+    public long UsagePromptTokensTotal { get; set; }
+    public long UsageCompletionTokensTotal { get; set; }
+    public long UsageRequestsTotal { get; set; }
+    /// <summary>P1-6：累计 token 预算提醒阈值；0=不提醒。</summary>
+    public long UsageBudgetTokens { get; set; }
+    /// <summary>
+    /// 鼠标进游戏面板时是否藏掉 GTBox 这侧的系统箭头。
+    /// 默认藏（避免"系统箭头 + 游戏自绘光标"重影）；个别游戏自己不画光标时关掉。
+    /// </summary>
+    public bool EmbedHideSystemCursor { get; set; } = true;
+    /// <summary>嵌入时若游戏不是 DPI 感知进程，按逻辑像素设置窗口（修正点击偏移/画面裁切）。默认开。</summary>
+    public bool EmbedFixDpiScaling { get; set; } = true;
+    /// <summary>人工校准：窗口水平偏移（像素，正数往右）。</summary>
+    public int EmbedCalibrationOffsetX { get; set; }
+    /// <summary>人工校准：窗口垂直偏移（像素，正数往下）。</summary>
+    public int EmbedCalibrationOffsetY { get; set; }
+    /// <summary>人工校准：窗口缩放百分比（100=不缩放，范围 50-200）。</summary>
+    public int EmbedCalibrationScalePercent { get; set; } = 100;
+    /// <summary>
+    /// 按游戏存的人工校准（key = gameId）。有就用它，没有就用上面三个全局默认值。
+    /// 这样给某个游戏调过偏移不会影响别的游戏。
+    /// </summary>
+    public Dictionary<string, EmbedCalibration> EmbedCalibrationPerGame { get; set; } = new();
+
+    /// <summary>取某个游戏生效的校准：优先按游戏，其次全局默认。</summary>
+    public EmbedCalibration GetEmbedCalibration(string? gameId)
+    {
+        if (!string.IsNullOrWhiteSpace(gameId) &&
+            EmbedCalibrationPerGame.TryGetValue(gameId, out var perGame))
+            return perGame;
+        return new EmbedCalibration
+        {
+            OffsetX = EmbedCalibrationOffsetX,
+            OffsetY = EmbedCalibrationOffsetY,
+            ScalePercent = EmbedCalibrationScalePercent
+        };
+    }
+
+    /// <summary>给某个游戏钉一份校准（传 null 表示清除）。</summary>
+    public void SetEmbedCalibration(string gameId, EmbedCalibration? value)
+    {
+        if (string.IsNullOrWhiteSpace(gameId)) return;
+        if (value is null) EmbedCalibrationPerGame.Remove(gameId);
+        else EmbedCalibrationPerGame[gameId] = value;
+    }
     public string FontName { get; set; } = "Microsoft YaHei";
     public string LastGameId { get; set; } = "";
 
@@ -203,6 +340,15 @@ public static class SettingsStore
                 var s = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(AppPaths.SettingsFile), Options);
                 if (s != null)
                 {
+                    // 一次性迁移（v1.84.68）：以前默认"铺满面板"，会把游戏按面板的近方形比例压扁；
+                    // 现在改成"按原生比例启动 + 等比黑边"，所以把老的 stretch 迁到 fit。
+                    if (s.SettingsSchema < 1)
+                    {
+                        if (string.Equals(s.EmbedAspect, "stretch", StringComparison.OrdinalIgnoreCase))
+                            s.EmbedAspect = "fit";
+                        s.SettingsSchema = 1;
+                        Log.Info("设置已迁移到 schema 1：内嵌改为按游戏原生比例 + 等比黑边");
+                    }
                     if (s.Providers is null || s.Providers.Count == 0)
                         s.Providers = AppSettings.CreateDefault().Providers;
                     return s;

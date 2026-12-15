@@ -92,6 +92,40 @@ public static partial class SelfTest
         }
     }
 
+    private static void TestPatchPreview(string root)
+    {
+        var folder = Path.Combine(root, "DemoPatchPreview");
+        CopyDir(FindFixture("DemoMv"), folder);
+        var ui = new TrialUi();
+        var vm = new MainViewModel(ui);
+        vm.SelectedGame = new GameEntry { Id = Guid.NewGuid().ToString("N"), Title = "DemoMv",
+            EngineId = "mv", RootDir = folder, ExePath = Path.Combine(folder, "Game.exe") };
+        vm.Settings.ProviderId = "echo";
+        vm.Settings.AutoScanGlossary = false;
+        ui.Adopt = true;
+        vm.TrialAsync().GetAwaiter().GetResult();
+        var segments = vm.Project!.Segments.Where(s => s.HasTranslation).ToList();
+        segments[0].Original += "（旧原文）";
+        var before = Directory.GetFiles(folder, "*", SearchOption.AllDirectories)
+            .ToDictionary(f => f, File.ReadAllBytes);
+        ui.Adopt = false;
+        vm.ApplyCoreAsync(null, "DemoMv", true).GetAwaiter().GetResult();
+        Check("DemoMv 预览与取消", ui.Comparison.Contains("Map001.json") && ui.Comparison.Contains("原文不匹配")
+            && ui.Comparison.Contains("缺少译文") && before.All(f => File.ReadAllBytes(f.Key).SequenceEqual(f.Value))
+            && vm.Backups.Count == 0);
+        ui.Adopt = true;
+        vm.ApplyCoreAsync(null, "DemoMv", true).GetAwaiter().GetResult();
+        var changed = before.Keys.Where(f => !File.ReadAllBytes(f).SequenceEqual(before[f])).ToList();
+        Check("DemoMv 本次备份与写回", changed.Count == 1 && changed[0].EndsWith("Map001.json") && vm.HasPatchBackup,
+            vm.StatusText);
+        var unrelated = new BackupService().Create(vm.SelectedGame!, new[] { "www/data/Actors.json" }, "manual");
+        vm.RefreshBackupList();
+        Check("DemoMv 撤销绑定本次备份", unrelated.Id != vm.Project.LastPatchBackupId && vm.HasPatchBackup);
+        vm.UndoPatchAsync().GetAwaiter().GetResult();
+        Check("DemoMv 撤销后逐文件比对", !vm.HasPatchBackup && before.All(f => File.ReadAllBytes(f.Key).SequenceEqual(f.Value)),
+            $"{before.Count} 个文件");
+    }
+
     private static void CopyDir(string from, string to)
     {
         if (!Directory.Exists(from)) return;

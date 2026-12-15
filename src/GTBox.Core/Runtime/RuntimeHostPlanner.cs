@@ -59,15 +59,33 @@ public static class RuntimeHostPlanner
             case "vx":
             case "vxace":
             case "wolf":
+            case "bishop":
             {
                 if (string.IsNullOrWhiteSpace(game.ExePath) || !File.Exists(game.ExePath))
                     return new(RuntimeHostMode.Unsupported, null, null, "找不到游戏 exe，无法启动与嵌入");
                 return new(RuntimeHostMode.Embed, null, null,
-                    "原生引擎：窗口嵌进 GTBox（翻译仍用启动前写回）");
+                    "原生引擎：窗口嵌进 GTBox（Ren'Py 走官方覆盖层，其它走启动前写回）");
+            }
+            case "unity":
+            case "godot":
+            {
+                if (string.IsNullOrWhiteSpace(game.ExePath) || !File.Exists(game.ExePath))
+                    return new(RuntimeHostMode.Unsupported, null, null, "找不到游戏 exe，无法启动与嵌入");
+                return new(RuntimeHostMode.Embed, null, null,
+                    engine == "unity"
+                        ? "Unity：窗口嵌进 GTBox，翻译由 XUnity 在运行时生效（需先 xunity --install）"
+                        : "Godot：窗口嵌进 GTBox，翻译走覆盖包（构建受限时退回写回）");
             }
             default:
+            {
+                // 关键认知：**"不能注入翻译" ≠ "不能嵌入运行"**。
+                // 窗口嵌入是通用的（SetParent），只要有 exe 就能嵌进来跑，只是翻译要靠写回/覆盖层。
+                if (!string.IsNullOrWhiteSpace(game.ExePath) && File.Exists(game.ExePath))
+                    return new(RuntimeHostMode.Embed, null, null,
+                        $"{game.EngineName}：窗口嵌入（兼容模式，翻译走写回）");
                 return new(RuntimeHostMode.Unsupported, null, null,
-                    $"{game.EngineName} 暂不支持运行时宿主；请用「提取 → 翻译 → 回写」");
+                    $"{game.EngineName} 找不到可执行文件，无法启动；请用「提取 → 翻译 → 回写」");
+            }
         }
     }
 

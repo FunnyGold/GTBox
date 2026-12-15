@@ -11,6 +11,7 @@ public class CommandPalette : Window
     private readonly ListBox _list;
     private readonly TextBox _search;
     private readonly List<MainViewModel.PaletteItem> _all;
+    private readonly MainViewModel _vm;
 
     public CommandPalette(MainViewModel vm)
     {
@@ -19,6 +20,7 @@ public class CommandPalette : Window
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         WindowStyle = WindowStyle.ToolWindow;
         Background = (Brush)FindResource("Bg");
+        _vm = vm;
         _all = vm.BuildPaletteItems();
 
         var root = new Grid { Margin = new Thickness(14) };
@@ -68,11 +70,7 @@ public class CommandPalette : Window
 
     private void Refresh()
     {
-        var q = _search.Text.Trim();
-        var shown = string.IsNullOrEmpty(q)
-            ? _all
-            : _all.Where(i => i.Title.Contains(q, StringComparison.OrdinalIgnoreCase) ||
-                              i.Hint.Contains(q, StringComparison.OrdinalIgnoreCase)).ToList();
+        var shown = CommandPaletteLogic.Filter(_all, _search.Text, i => i.Title, i => i.Hint);
         _list.ItemsSource = shown;
         if (shown.Count > 0) _list.SelectedIndex = 0;
     }
@@ -87,7 +85,7 @@ public class CommandPalette : Window
     private void Move(int delta)
     {
         if (_list.Items.Count == 0) return;
-        _list.SelectedIndex = Math.Clamp(_list.SelectedIndex + delta, 0, _list.Items.Count - 1);
+        _list.SelectedIndex = CommandPaletteLogic.MoveIndex(_list.SelectedIndex, _list.Items.Count, delta);
         _list.ScrollIntoView(_list.SelectedItem);
     }
 
@@ -96,5 +94,18 @@ public class CommandPalette : Window
         if (_list.SelectedItem is not MainViewModel.PaletteItem item) return;
         Close();
         try { item.Invoke(); } catch (Exception ex) { ThemedDialog.Error(Owner, "执行失败：" + ex.Message); }
+    }
+
+    /// <summary>P2-3 CLI 自动化：真实命令面板窗口内设置过滤词并执行首个结果（--palette-test）。</summary>
+    internal (bool ok, string detail) RunAutomationCheck()
+    {
+        var total = _all.Count;
+        var initial = _list.Items.Count;
+        _search.Text = "设置";
+        var filtered = _list.Items.Count;
+        var first = (_list.SelectedItem as MainViewModel.PaletteItem)?.Title ?? "";
+        InvokeSelected();
+        var ok = initial == total && filtered == 1 && first == "跳到 设置" && _vm.PageIndex == 4;
+        return (ok, $"total={total} initial={initial} filtered={filtered} first={first} pageIndex={_vm.PageIndex}");
     }
 }

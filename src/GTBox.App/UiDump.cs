@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Windows;
@@ -30,7 +30,7 @@ public static class UiDump
         if (vis == Visibility.Visible) visible++;
         if (vis == Visibility.Visible && (w <= 0.01 || h <= 0.01)) zero++;
 
-        if (vis == Visibility.Visible && depth < 40)
+        if (vis == Visibility.Visible && depth < DepthLimit)
         {
             var type = node.GetType().Name;
             var name = fe?.Name ?? "";
@@ -71,6 +71,40 @@ public static class UiDump
     };
 
     private static string Cut(string s) => s.Length > 40 ? s[..40] + "…" : s.Replace("\n", " ");
+
+    /// <summary>
+    /// 树的遍历深度上限。默认 40，可用 --depth=N 放宽——
+    /// 实测工具箱第 5 个页签的内容嵌套超过 40 层，被截断后"看不见"（不是没创建）。
+    /// </summary>
+    public static int DepthLimit { get; set; } = 40;
+
+    /// <summary>可视子树节点数（调试用）。</summary>
+    public static int CountVisual(DependencyObject root)
+    {
+        var n = 1;
+        var c = VisualTreeHelper.GetChildrenCount(root);
+        for (var i = 0; i < c; i++) n += CountVisual(VisualTreeHelper.GetChild(root, i));
+        return n;
+    }
+
+    /// <summary>按视觉树顺序列出所有 TabControl（--tab=N 用它定位）。</summary>
+    public static List<TabControl> FindTabControls(DependencyObject root)
+    {
+        var list = new List<TabControl>();
+        Walk(root);
+        return list;
+
+        void Walk(DependencyObject d)
+        {
+            if (d is TabControl tc) list.Add(tc);
+            var n = VisualTreeHelper.GetChildrenCount(d);
+            for (var i = 0; i < n; i++)
+            {
+                var c = VisualTreeHelper.GetChild(d, i);
+                if (c is not null) Walk(c);
+            }
+        }
+    }
 
     public static void AttachBindingTrace(StringBuilder sink)
     {

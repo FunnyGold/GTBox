@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Text;
 using GTBox.Core;
 using GTBox.Core.CommandLine;
@@ -46,8 +46,20 @@ public static class Cli
                 case "archive": return ArchiveCommand.Run(list.Skip(1).ToArray());
                 case "external": return ExternalCommand.Run(list.Skip(1).ToArray());
                 case "pck": return PckCommand.Run(list.Skip(1).ToArray());
+                case "godotoverlay": return GodotOverlayCommand.Run(list.Skip(1).ToArray());
+                case "renpyoverlay": return RenpyOverlayCommand.Run(list.Skip(1).ToArray());
+                case "embedcalib": return EmbedCalibCommand.Run(list.Skip(1).ToArray());
+                case "clean": return CleanCommand.Run(list.Skip(1).ToArray());
+                case "procscan": return ProcScanCommand.Run(list.Skip(1).ToArray());
+                case "backup": return BackupCommand.Run(list.Skip(1).ToArray());
+                case "project": return ProjectCommand.Run(list.Skip(1).ToArray());
+                case "assess": return AssessCommand.Run(list.Skip(1).ToArray());
+                case "library": return LibraryCommand.Run(list.Skip(1).ToArray());
                 case "serve": return ServeCommand.Run(list.Skip(1).ToArray());
                 case "overlay": return OverlayCommand.Run(list.Skip(1).ToArray());
+                case "xunity": return XUnityCommand.Run(list.Skip(1).ToArray());
+                case "xunity-serve": return XunityServeCommand.Run(list.Skip(1).ToArray());
+                case "inject": return InjectCommand.Run(list.Skip(1).ToArray());
                 default:
                     PrintHelp();
                     return 0;
@@ -83,16 +95,23 @@ public static class Cli
         GTBox.exe --cli diag                        （诊断本机引擎：加载了几个模型、上下文多大）
         GTBox.exe --cli rpa --file game\archive.rpa [--list] [--extract 目录] [--only .rpy,.rpyc]
   GTBox.exe --cli extract   --game <路径> [--engine mz]
-  GTBox.exe --cli audit     --game <路径> [--out 报告.json]   （残翻扫描：未提取/未翻译/解析失败）
+  GTBox.exe --cli audit     --game <路径> [--out 报告.json]   （漏翻检查：未提取/未翻译/解析失败）
   GTBox.exe --cli translate --game <路径> [--provider echo|mymemory|openai|deepl] [--from ja] [--to zh-CN] [--context off|event|map|file]
   GTBox.exe --cli apply     --game <路径> [--no-backup]
   GTBox.exe --cli export    --game <路径> --out <文件.json|.csv|.jsonl 或目录> [--lang en] [--only-untranslated] [--protect-codes] [--with-glossary] [--split-by-file]
   GTBox.exe --cli import    --game <路径> --in <文件.json|.csv|.jsonl>
-  GTBox.exe --cli external  --in <文件.csv|tsv|json|jsonl|po|txt> [--out 输出] [--dump] [--field text] [--col 源列,译文列]
+  GTBox.exe --cli external  --in <文件.csv|tsv|json|jsonl|po|txt> [--out 输出] [--dump] [--field text] [--source-col 0] [--target-col 1]
   GTBox.exe --cli overlay   --game <路径> --build            （生成外挂字幕包，不改游戏文件）
   GTBox.exe --cli overlay   --game <路径> --launch [--seconds 20] [--screenshot x.png]
   GTBox.exe --cli overlay   --game <路径> --i18n [--click 文本]        （实验性：外挂 i18n 语言包）
 
+全部 34 个子命令（与 Cli.cs 的 switch 实际支持一致）：
+  主流程：extract audit translate apply restore export import info
+  格式工具：rpa marshal font lz save scripts archive pck
+  作弊与运行时：cheat godotoverlay renpyoverlay embedcalib overlay xunity xunity-serve inject
+  维护与库：update diag clean procscan backup project assess library serve external
+
+每个子命令不带参数运行也会打印自己的“用法：”提示；external 的列参数是 --source-col / --target-col。
 说明：翻译结果保存在 data\projects\<游戏ID>.project.json，回写前会自动备份到 data\backups\。");
     }
 
@@ -184,7 +203,14 @@ public static class Cli
         var model = o.TryGetValue("model", out var m) && !string.IsNullOrWhiteSpace(m) ? m : ps.Model;
         if (string.IsNullOrWhiteSpace(baseUrl))
         {
-            Console.WriteLine("缺少 --base-url（或先在设置里填好 BaseUrl）");
+            // 以前只丢一句"缺少 --base-url"，用户不知道该怎么填；这里给出可直接抄的用法
+            Console.WriteLine("还没配置翻译引擎地址，无法体检。");
+            Console.WriteLine();
+            Console.WriteLine("用法：diag [--base-url <地址>] [--model <模型>] [--provider <引擎>]");
+            Console.WriteLine("  例：diag --base-url http://127.0.0.1:1234/v1 --model qwen3-8b");
+            Console.WriteLine("  也可以先在「设置 → 翻译引擎」里填好 BaseUrl / 模型，再直接跑 diag。");
+            Console.WriteLine();
+            Console.WriteLine($"当前引擎：{TranslationProviders.NameOf(settings.ProviderId)}（{settings.ProviderId}）");
             return 1;
         }
         Console.WriteLine("引擎：" + baseUrl);
@@ -293,20 +319,31 @@ public static class Cli
         if (!adapter.CanExtract) { Console.WriteLine("该引擎不支持提取。"); return 1; }
 
         Console.WriteLine($"正在提取：{game.Title}（{game.EngineName}）");
-        var result = adapter.Extract(game, new ExtractionOptions(), new Progress<string>(m => Console.WriteLine("  " + m)), CancellationToken.None);
+        var extractOptions = new ExtractionOptions { IncludeUnityLiterals = o.ContainsKey("literals"), SourceLang = o.TryGetValue("from", out var fromLang) ? fromLang : "en" };
+        var result = adapter.Extract(game, extractOptions, new Progress<string>(m => Console.WriteLine("  " + m)), CancellationToken.None);
         var project = ProjectStore.Load(game.Id) ?? new TranslationProject
         {
             GameId = game.Id, GameTitle = game.DisplayTitle, EngineId = game.EngineId,
             CreatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
         };
+        Console.WriteLine(result.Summary);
+        foreach (var w in result.Warnings.Take(10)) Console.WriteLine("  ! " + w);
+
+        // 0 段时**绝不能保存**：否则会把已有项目的译文整个覆盖成空
+        // （实测 ZombieSurvivalGame 的 pck 是加密的、读不出条目，一次 extract 就可能清空旧项目）。
+        if (result.Segments.Count == 0)
+        {
+            Console.WriteLine(project.Segments.Count > 0
+                ? $"没有提取到文本：保留原有项目（{project.Segments.Count} 段）不动。"
+                : "没有提取到文本：未写入项目文件。");
+            return 2;
+        }
+
         var previous = project.Segments.GroupBy(s => s.Original).ToDictionary(g => g.Key, g => g.First().Translated);
         project.Segments = result.Segments;
         foreach (var s in project.Segments)
             if (previous.TryGetValue(s.Original, out var t) && !string.IsNullOrWhiteSpace(t)) s.Translated = t;
         ProjectStore.Save(project);
-
-        Console.WriteLine(result.Summary);
-        foreach (var w in result.Warnings.Take(10)) Console.WriteLine("  ! " + w);
         return 0;
     }
 
@@ -473,7 +510,15 @@ public static class Cli
 
         var n = PortableText.Export(project, outPath, opt, segments);
         Console.WriteLine($"已导出 {n} 条到 {outPath}" + (filters.Count > 0 ? "（" + string.Join("，", filters) + "）" : ""));
-        if (opt.ProtectControlCodes) Console.WriteLine("控制码已换成 ⟦G1⟧ 占位符，导入时自动还原。");
+        if (opt.ProtectControlCodes)
+        {
+            var ext = Path.GetExtension(outPath).ToLowerInvariant();
+            if (ext is ".json")
+                Console.WriteLine("提示：.json 是「原文 → 译文」对照表、不带 id，所以**不做控制码保护**" +
+                                  "（回填按原文匹配）。要保护控制码请用 .csv 或 .jsonl。");
+            else
+                Console.WriteLine("控制码已换成 ⟦G1⟧ 占位符，导入时自动还原。");
+        }
         if (opt.WithGlossary) Console.WriteLine("术语表已随包导出：同名 .glossary.tsv（若术语表为空则不生成）");
         return 0;
     }

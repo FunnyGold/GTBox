@@ -27,22 +27,21 @@ public partial class MainWindow : Window, IUiService
         }), System.Windows.Threading.DispatcherPriority.Loaded);
     }
 
+    public bool ConfirmPatch(string scope, PatchResult preview, IReadOnlyList<string> skipped)
+        => new PatchPreviewWindow(scope, preview, skipped) { Owner = this }.ShowDialog() == true;
+
     public MainWindow()
     {
         InitializeComponent();
         _vm = new MainViewModel(this);
         DataContext = _vm;
-        PreviewKeyDown += OnGlobalKeyDown;
-        // 「运行」页签：VM 决定要跑某个游戏时，由这里真正启动内嵌宿主
-        _vm.InlineHostRequested += (game, project, plan) => Dispatcher.BeginInvoke(new Action(async () =>
+        SizeChanged += (_, _) =>
         {
-            try { await InlineHost.StartAsync(game, project, plan); }
-            catch (Exception ex) { _vm.Ui.Error("页签运行失败：" + ex.Message); }
-        }));
-        _vm.PropertyChanged += (_, e) =>
-        {
-            if (e.PropertyName == nameof(MainViewModel.PageIndex) && _vm.PageIndex != 7) InlineHost.Stop();
+            var compact = ActualWidth < 1160;
+            NavigationColumn.Width = new GridLength(compact ? 145 : 168);
+            GameDetails.Width = compact ? 246 : 290;
         };
+        PreviewKeyDown += OnGlobalKeyDown;
         // 新增术语后：滚到新行、选中、直接进入编辑（每个单元格都是双击编辑，这里替用户双击一次）
         _vm.GlossaryEntryAdded += entry => Dispatcher.BeginInvoke(new Action(() =>
         {
@@ -224,6 +223,35 @@ public partial class MainWindow : Window, IUiService
         }
     }
 
+    /// <summary>点「按文件…」：把这一行的 ContextMenu 弹出来（左键也能开，不必右键）。</summary>
+    private void OnBackupFileMenuClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button b && b.ContextMenu is ContextMenu cm)
+        {
+            cm.PlacementTarget = b;
+            cm.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+            cm.IsOpen = true;
+        }
+    }
+
+    /// <summary>菜单里点了某个文件：只还原它。</summary>
+    private async void OnRestoreBackupFileClick(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            if (sender is not MenuItem mi || mi.Tag is not BackupFileEntry entry) return;
+            // ContextMenu 的 PlacementTarget 是那一行的按钮，它的 DataContext 才是这份备份
+            if (mi.Parent is ContextMenu cm && cm.PlacementTarget is FrameworkElement fe &&
+                fe.DataContext is BackupManifest mf)
+                await _vm.RestoreBackupFileAsync(mf, entry.Path);
+        }
+        catch (Exception ex)
+        {
+            Error("还原单个文件失败：" + ex.Message);
+        }
+    }
+
+
     private void OnDeleteBackupClick(object sender, RoutedEventArgs e)
     {
         if ((sender as FrameworkElement)?.Tag is BackupManifest m) _vm.DeleteBackup(m);
@@ -254,6 +282,13 @@ public partial class MainWindow : Window, IUiService
     {
         if (e.EditAction != DataGridEditAction.Commit) return;
         if (DataContext is MainViewModel vm) vm.SaveGlossaryDebounced();
+    }
+
+    private void OnTranslationCellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
+    {
+        if (e.EditAction != DataGridEditAction.Commit) return;
+        // 手改过译文就等于还没回写：流程条上的「已写入」要撤掉
+        if (DataContext is MainViewModel vm) vm.MarkTranslationsEdited();
     }
 
     private void OnQueueMouseDown(object sender, MouseButtonEventArgs e)
@@ -385,8 +420,14 @@ public partial class MainWindow : Window, IUiService
     {
         if (DataContext is MainViewModel vm) vm.ClearQueueHistory();
     }
-    private void OnGlossaryEnableSelected(object sender, RoutedEventArgs e) => ToggleGlossaryEnabled(true);
+    /// <summary>表格选中行数变化 → 通知 VM（批量操作条据此显示/隐藏）。</summary>
+    private void OnGlossarySelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (DataContext is not MainViewModel vm) return;
+        try { vm.SetGlossarySelectionCount(GlossaryGrid.SelectedItems.Count); } catch { }
+    }
 
+    private void OnGlossaryEnableSelected(object sender, RoutedEventArgs e) => ToggleGlossaryEnabled(true);
     private void OnGlossaryDisableSelected(object sender, RoutedEventArgs e) => ToggleGlossaryEnabled(false);
 
     private void OnGlossaryLockSelected(object sender, RoutedEventArgs e) => ToggleGlossaryLocked(true);
@@ -460,13 +501,7 @@ public partial class MainWindow : Window, IUiService
         catch (Exception ex) { Error("打开链接失败：" + ex.Message); }
     }
 
-    private void OnStopInlineHostClick(object sender, RoutedEventArgs e)
-    {
-        InlineHost.Stop();
-        _vm.StatusText = "已停止页签运行";
-    }
-
-    private void OnGoGlossaryClick(object sender, RoutedEventArgs e) => _vm.PageIndex = 3;
+    private void OnGoGlossaryClick(object sender, RoutedEventArgs e) => _vm.PageIndex = 2;
 
     private void OnGoTranslateClick(object sender, RoutedEventArgs e) => _vm.PageIndex = 1;
 

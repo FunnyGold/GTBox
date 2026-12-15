@@ -19,6 +19,26 @@ public sealed partial class MainViewModel
     public string RunInHostTip =>
         SelectedGame is null ? "先选中游戏" : RuntimeHostPlanner.Plan(SelectedGame).Reason;
 
+    /// <summary>
+    /// 「运行」按钮的文案：按这个游戏的运行方式显示。
+    /// 以前写死「运行（注入）」，可 Unity/Godot/原生引擎其实是"嵌入"，看着像走错了路。
+    /// </summary>
+    public string RunHostLabel
+    {
+        get
+        {
+            if (SelectedGame is null) return "▶ 运行";
+            var mode = RuntimeHostPlanner.Plan(SelectedGame).Mode;
+            return mode switch
+            {
+                RuntimeHostMode.WebFile or RuntimeHostMode.StaticHttp => "▶ 运行（注入）",
+                RuntimeHostMode.CdPAttach => "▶ 运行（CDP）",
+                RuntimeHostMode.Embed => "▶ 运行（嵌入）",
+                _ => "▶ 运行"
+            };
+        }
+    }
+
     private async Task RunInHostAsync()
     {
         if (SelectedGame is null) return;
@@ -26,7 +46,26 @@ public sealed partial class MainViewModel
         var plan = RuntimeHostPlanner.Plan(game);
         if (!plan.Supported)
         {
-            Ui.Info(plan.Reason + "\n\n其它引擎仍可用「提取 → 翻译 → 回写」，或用「备份」页还原。");
+            // 到这里的含义是"连窗口都启动不了"（没有 exe）。仍然给两条路：
+            // ①写回游戏文件 ②如果真的能启动，也可以手动指定（这里只提供写回，避免瞎启动）。
+            var doApply = Ui.Confirm($"「{game.DisplayTitle}」不能运行宿主：\n{plan.Reason}\n\n" +
+                                     "要改用「写回游戏文件」吗？（会把译文写进游戏文件；写前自动备份，可一键还原）");
+            if (!doApply) return;
+            var fallback = Project ?? ProjectStore.Load(game.Id);
+            if (fallback is null || fallback.Segments.Count(s => !string.IsNullOrWhiteSpace(s.Translated)) == 0)
+            {
+                Ui.Info("这个游戏还没有译文。先「提取 → 翻译/导入」，再回来写回。");
+                return;
+            }
+            Busy = true; BusyText = "正在写回…";
+            try
+            {
+                var (fallbackOk, fallbackMsg) = await ApplyForHostAsync(game, fallback);
+                StatusText = fallbackMsg;
+                if (!fallbackOk) Ui.Error("写回失败：" + fallbackMsg);
+                else Ui.Info("已写回译文：" + fallbackMsg);
+            }
+            finally { Busy = false; BusyText = ""; }
             return;
         }
 
@@ -73,9 +112,16 @@ public sealed partial class MainViewModel
 
         if (plan.Mode == RuntimeHostMode.CdPAttach)
         {
-            var toolbar = new ElectronToolbarWindow(game, project) { Owner = Application.Current?.MainWindow };
-            toolbar.Show();
-            StatusText = $"Electron 工具栏：{game.DisplayTitle}（CDP 附加注入）";
+            var existing = ElectronHostController.OpenHosts.FirstOrDefault(h => h.Game.Id == game.Id && !h.IsClosed);
+            if (existing is not null)
+            {
+                existing.Activate();
+                StatusText = $"Electron 悬浮工具栏：{game.DisplayTitle}（已打开）";
+                return;
+            }
+            var electron = new ElectronHostController(game, project);
+            electron.Start();
+            StatusText = $"Electron 悬浮工具栏：{game.DisplayTitle}（CDP 附加注入）";
             return;
         }
 
@@ -84,10 +130,8 @@ public sealed partial class MainViewModel
         OnPropertyChanged(nameof(LastHostGameText));
         OnPropertyChanged(nameof(HasLastHostGame));
 
-        // 网页类（Twine / MV-MZ）默认在「运行」页签里跑；弹窗走 OpenHostWindowCommand
-        PageIndex = 7;
-        InlineHostRequested?.Invoke(game, project, plan);
-        StatusText = $"运行时宿主（页签）：{game.DisplayTitle}（{plan.Reason}）";
+        // 网页类（Twine / MV-MZ）走独立宿主窗口（运行页已并入导航瘦身，独立窗口自管生命周期）
+        await OpenHostWindowAsync();
     }
 
     public string LastHostGameText
@@ -116,26 +160,12 @@ public sealed partial class MainViewModel
         var plan = RuntimeHostPlanner.Plan(g);
         if (!plan.Supported) { Ui.Info(plan.Reason); return; }
         var project = ProjectStore.Load(g.Id);
-        PageIndex = 7;
-        InlineHostRequested?.Invoke(g, project, plan);
-        StatusText = $"运行时宿主（页签）：{g.DisplayTitle}";
+        await ShowHostWindowAsync(g, project, plan);
     }
 
-    /// <summary>「运行」页签请求启动（由 MainWindow 订阅并调用 RuntimeHostView）。</summary>
-    public event Action<GameEntry, GTBox.Core.Models.TranslationProject?, RuntimeHostPlan>? InlineHostRequested;
-
-    private AsyncRelayCommand? _openHostWindow;
-    /// <summary>在独立窗口里运行（与页签二选一）。</summary>
-    public AsyncRelayCommand OpenHostWindowCommand =>
-        _openHostWindow ??= new AsyncRelayCommand(OpenHostWindowAsync, () => SelectedGame is not null && CanRunInHost);
-
-    private async Task OpenHostWindowAsync()
+    /// <summary>用独立窗口打开宿主（同一游戏只会开一个，再点只把已有窗口切到前面）。</summary>
+    private async Task ShowHostWindowAsync(GameEntry game, GTBox.Core.Models.TranslationProject? project, RuntimeHostPlan plan)
     {
-        if (SelectedGame is null) return;
-        var game = SelectedGame;
-        var plan = RuntimeHostPlanner.Plan(game);
-        if (!plan.Supported) { Ui.Info(plan.Reason); return; }
-        var project = Project ?? ProjectStore.Load(game.Id);
         if (plan.Mode is not (RuntimeHostMode.WebFile or RuntimeHostMode.StaticHttp))
         {
             Ui.Info("只有 Twine / MV-MZ 支持弹出窗口运行；其它引擎请用对应的入口。");
@@ -154,6 +184,16 @@ public sealed partial class MainViewModel
         StatusText = $"运行时宿主（窗口）：{game.DisplayTitle}";
     }
 
+    private async Task OpenHostWindowAsync()
+    {
+        if (SelectedGame is null) return;
+        var game = SelectedGame;
+        var plan = RuntimeHostPlanner.Plan(game);
+        if (!plan.Supported) { Ui.Info(plan.Reason); return; }
+        var project = Project ?? ProjectStore.Load(game.Id);
+        await ShowHostWindowAsync(game, project, plan);
+    }
+
     /// <summary>给原生嵌入宿主用：把项目译文写回游戏（写前按设置自动备份）。</summary>
     private async Task<(bool ok, string message)> ApplyForHostAsync(GameEntry game, GTBox.Core.Models.TranslationProject project)
     {
@@ -168,12 +208,12 @@ public sealed partial class MainViewModel
     }
 
     /// <summary>给原生嵌入宿主用：还原最近一份回写备份。</summary>
-    private async Task<string> RestoreLatestForHostAsync(GameEntry game)
+    private async Task<(bool ok, string message)> RestoreLatestForHostAsync(GameEntry game)
     {
         var latest = Backup.List(game.Id).FirstOrDefault();
-        if (latest is null) return "这个游戏还没有回写备份";
-        var (_, msg) = await Task.Run(() => Backup.Restore(game, latest.Id));
+        if (latest is null) return (false, "这个游戏还没有回写备份");
+        var (ok, msg) = await Task.Run(() => Backup.Restore(game, latest.Id));
         RefreshBackupList();
-        return msg;
+        return (ok, msg);
     }
 }

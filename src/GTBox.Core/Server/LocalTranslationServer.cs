@@ -33,6 +33,18 @@ public sealed class LocalTranslationServer : IDisposable
 
     private long _requests, _cacheHits, _errors;
 
+    /// <summary>请求体上限：一批翻译文本远小于这个数，超了就是异常客户端。</summary>
+    private const int MaxBodyBytes = 8 * 1024 * 1024;
+
+    /// <summary>只认本机来源：从 127.0.0.1 / localhost 打开的页面可以调，外部网站不行。</summary>
+    private static bool IsLocalOrigin(string origin)
+    {
+        if (!Uri.TryCreate(origin, UriKind.Absolute, out var uri)) return false;
+        if (uri.Scheme is not ("http" or "https")) return false;
+        if (uri.Host.Equals("localhost", StringComparison.OrdinalIgnoreCase)) return true;
+        return IPAddress.TryParse(uri.Host.Trim('[', ']'), out var ip) && IPAddress.IsLoopback(ip);
+    }
+
     public string Url => $"http://127.0.0.1:{Port}";
 
     public LocalTranslationServer(int port, AppSettings settings, GlossaryStore glossary, TranslationCache cache)
@@ -102,6 +114,15 @@ public sealed class LocalTranslationServer : IDisposable
 
                 var (method, target, headers, body) = await ReadRequestAsync(stream, ct);
                 if (method is null) return;
+
+                // 浏览器发来的跨站请求一律拒绝：服务只给本机工具（XUnity 等）用，
+                // 不该让任意网页白嫖翻译额度
+                if (headers.TryGetValue("Origin", out var origin) && !IsLocalOrigin(origin))
+                {
+                    Log.Warn("翻译服务拒绝跨站请求：" + origin);
+                    await WriteTextAsync(stream, 403, "拒绝跨站请求", "text/plain; charset=utf-8");
+                    return;
+                }
 
                 Interlocked.Increment(ref _requests);
                 var path = target.Split('?')[0];
@@ -386,6 +407,12 @@ public sealed class LocalTranslationServer : IDisposable
         }
 
         var contentLength = headers.TryGetValue("Content-Length", out var cl) && int.TryParse(cl, out var len) ? len : 0;
+        // 请求体大小由客户端的 Content-Length 决定，不设上限的话一个超大数字就能让服务一直读下去
+        if (contentLength > MaxBodyBytes)
+        {
+            Log.Warn($"翻译服务拒绝过大的请求体（{contentLength} 字节，上限 {MaxBodyBytes}）");
+            return (null, "", new(), "");
+        }
         var bodyStart = headerEnd + 4;
         var have = total - bodyStart;
         while (have < contentLength)
@@ -423,6 +450,7 @@ public sealed class LocalTranslationServer : IDisposable
         {
             200 => "OK",
             400 => "Bad Request",
+            403 => "Forbidden",
             404 => "Not Found",
             502 => "Bad Gateway",
             _ => "OK"
@@ -430,7 +458,6 @@ public sealed class LocalTranslationServer : IDisposable
         var head = $"HTTP/1.1 {status} {reason}\r\n"
                    + $"Content-Type: {contentType}\r\n"
                    + $"Content-Length: {bodyBytes.Length}\r\n"
-                   + "Access-Control-Allow-Origin: *\r\n"
                    + "Connection: close\r\n\r\n";
         var headBytes = Encoding.ASCII.GetBytes(head);
         await stream.WriteAsync(headBytes);

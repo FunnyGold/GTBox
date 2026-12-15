@@ -109,6 +109,7 @@ public sealed class GameEntry : INotifyPropertyChanged
 
 public sealed class TranslationProject
 {
+    public string? LastPatchBackupId { get; set; }
     public string GameId { get; set; } = "";
     public string GameTitle { get; set; } = "";
     public string EngineId { get; set; } = "";
@@ -133,6 +134,14 @@ public sealed class ExtractionOptions
     public bool IncludePluginCommands { get; set; }
     /// <summary>只有包含这些字符类别才认为需要翻译（默认：假名/汉字/谚文/拉丁）</summary>
     public bool SkipNonLinguistic { get; set; } = true;
+    /// <summary>
+    /// Unity：是否把 IL2CPP <c>global-metadata.dat</c> 里的字符串字面量也算进来。
+    /// 默认关闭——字面量里混着大量引擎/.NET 框架的内部报错串，真正的剧情在 assets 的
+    /// MonoBehaviour 字段里，字面量只能捞到一部分 UI 文案，开之前请知情。
+    /// </summary>
+    public bool IncludeUnityLiterals { get; set; }
+    /// <summary>源语言（默认 en）。Electron 用它判断 game/i18n/&lt;语言&gt;/ 是原文还是译文表。</summary>
+    public string SourceLang { get; set; } = "en";
 }
 
 public sealed class ExtractionResult
@@ -145,6 +154,10 @@ public sealed class ExtractionResult
 
 public sealed class PatchOptions
 {
+    public HashSet<string>? ApprovedPaths { get; set; }
+    public bool Allows(string relativePath) => ApprovedPaths is null || ApprovedPaths.Contains(relativePath);
+    public string? PreparedBackupId { get; set; }
+    public bool PreviewOnly { get; set; }
     /// <summary>保留原文件备份（默认 true）</summary>
     public bool CreateBackup { get; set; } = true;
     /// <summary>写入前把游戏文件设成可写</summary>
@@ -153,6 +166,7 @@ public sealed class PatchOptions
 
 public sealed class PatchResult
 {
+    public HashSet<string> ChangedPaths { get; } = new(StringComparer.OrdinalIgnoreCase);
     public int FilesChanged { get; set; }
     public int ValuesChanged { get; set; }
     public List<string> Warnings { get; set; } = new();
@@ -262,6 +276,14 @@ public sealed class GlossaryHistoryItem
         : DateTimeOffset.FromUnixTimeMilliseconds(ChangedAt).LocalDateTime.ToString("yyyy-MM-dd HH:mm");
 }
 
+  /// <summary>存档备份里的单个文件（相对路径 + 哈希 + 大小），用于还原前校验。</summary>
+  public sealed class SaveBackupFileEntry
+  {
+      public string Path { get; set; } = "";
+      public string Sha256 { get; set; } = "";
+      public long Size { get; set; }
+  }
+
 public sealed class SaveBackupInfo
 {
     public string GameId { get; set; } = "";
@@ -269,6 +291,8 @@ public sealed class SaveBackupInfo
     public string Path { get; set; } = "";
     public long CreatedAt { get; set; }
     public long SizeBytes { get; set; }
+      /// <summary>逐文件清单（v1.84.22 起）；旧备份没有这个字段，回退到只校验大小。</summary>
+      public List<SaveBackupFileEntry> Entries { get; set; } = new();
     [JsonIgnore] public string SizeText => SizeBytes < 1024 ? $"{SizeBytes} B"
         : SizeBytes < 1024 * 1024 ? $"{SizeBytes / 1024.0:F1} KB" : $"{SizeBytes / 1024.0 / 1024.0:F1} MB";
     [JsonIgnore] public string CreatedText => DateTimeOffset.FromUnixTimeMilliseconds(CreatedAt).LocalDateTime.ToString("yyyy-MM-dd HH:mm");

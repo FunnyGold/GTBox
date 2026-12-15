@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Text;
 using GTBox.Core;
 using GTBox.Core.Models;
@@ -121,6 +121,25 @@ public static partial class SelfTest
             var pendingPath = Path.Combine(dir, "pending.jsonl");
             var n5 = PortableText.ExportJsonLines(project, pendingPath, null, onlyPending);
             Check("导出：只导未翻译", n5 == onlyPending.Count && n5 <= 3, $"{n5} 条");
+            // 导入时译文里出现"越界占位符"（该段原文没有 G9 这个码）：不阻断导入，但要计入 StrayTokens
+            var strayCsv = Path.Combine(dir, "stray.csv");
+            File.WriteAllText(strayCsv,
+                "id,原文,译文,文件,定位,类型\n" +
+                "a|b,\\\\N[1]说话,【残留】⟦G9⟧测试,fileA,0,message\n",
+                new UTF8Encoding(true));
+            var strayProject = new TranslationProject
+            {
+                GameId = "stray", GameTitle = "stray", EngineId = "generic",
+                Segments = new List<Segment>
+                {
+                    new() { Id = "a|b", File = "fileA", Locator = "0", Original = "\\\\N[1]说话", Kind = "message" },
+                }
+            };
+            var strayRes = PortableText.Import(strayProject, strayCsv);
+            Check("导入：越界占位符要计入残留提示（不阻断导入）",
+                strayRes.StrayTokens == 1 && strayRes.Updated == 1 &&
+                strayProject.Segments[0].Translated!.Contains("⟦G9⟧"),
+                strayRes.Summary);
 
             // ── 8. 分片导出：每个数据文件一份 CSV + _index.csv ──
             var splitProject = new TranslationProject

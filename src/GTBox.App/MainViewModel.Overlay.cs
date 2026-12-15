@@ -79,7 +79,7 @@ public partial class MainViewModel
                 : "外挂字幕已注入（暂时没替换到文本）";
             if (stats.Hits > 0)
             {
-                Ui.Info($"字幕模式已启动：替换了 {stats.Hits} 处文本（看过 {stats.Looked} 个节点）。\n\n" +
+        Ui.Info($"字幕模式已启动：替换了 {stats.Hits} 处文本（检查了 {stats.Looked} 个界面文字位置）。\n\n" +
                         "· 游戏文件没有被修改\n" +
                         "· 关掉游戏就恢复原文\n" +
                         "· 界面/对话里没翻的句子，是因为外挂包里还没有对应译文");
@@ -88,9 +88,9 @@ public partial class MainViewModel
             {
                 Ui.Info("字幕脚本装上了，但这次没替换到文本。\n\n" +
                         "可能原因：\n" +
-                        "· 文字是 canvas/图片渲染的（外挂改不了，只能回写）\n" +
+            "· 文字是图片/画布绘制的（外挂字幕改不到，需要回写游戏文件）\n" +
                         "· 游戏还在加载画面\n\n" +
-                        $"元素 {stats.Nodes} 个、看过 {stats.Looked} 个文本节点。");
+            $"检查了 {stats.Nodes} 个界面元素，其中 {stats.Looked} 个文字位置。");
             }
         }
         catch (Exception ex)

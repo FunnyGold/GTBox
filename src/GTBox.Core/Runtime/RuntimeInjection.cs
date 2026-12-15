@@ -1,4 +1,4 @@
-namespace GTBox.Core.Runtime;
+﻿namespace GTBox.Core.Runtime;
 
 /// <summary>
 /// 运行时翻译注入脚本：把词典塞进页面，替换文本节点（保留原始文本，可随时关掉翻译）。
@@ -151,13 +151,27 @@ public static class RuntimeInjection
     if (!t || !t.trim()) return;
     stats.looked++;
     if (orig.has(n)) {
+
       if (stats.enabled) {
+
         const hit = translateText(orig.get(n));
-        if (hit !== null) n.nodeValue = hit;
+
+        // 关键：值相同就不要赋值。给 nodeValue 赋同样的值也会触发 characterData 变异，
+
+        // MutationObserver 再调 applyNode → 无限循环 → 主线程打满（实测宿主注入后所有脚本超时）。
+
+        if (hit !== null && n.nodeValue !== hit) n.nodeValue = hit;
+
       } else {
-        n.nodeValue = orig.get(n);
+
+        const back = orig.get(n);
+
+        if (n.nodeValue !== back) n.nodeValue = back;
+
       }
+
       return;
+
     }
     if (!stats.enabled) return;
     // 只统计用户看得见的文本（隐藏面板不计入覆盖率；position:fixed 的元素 offsetParent 为 null，要用矩形判断）
@@ -175,7 +189,7 @@ public static class RuntimeInjection
     if (hit === null) { stats.misses++; if (isEn) stats.enNodes++; return; }
     if (isEn) { stats.enNodes++; stats.enHits++; }
     orig.set(n, t);
-    n.nodeValue = hit;
+      if (n.nodeValue !== hit) n.nodeValue = hit;
     stats.hits++;
   };
 
@@ -200,7 +214,10 @@ public static class RuntimeInjection
       const hit = translateText(v);
       const elVis = !!el.offsetParent;
       if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enNodes++;
-      if (hit !== null) { el.setAttribute(name, hit); stats.attrHits++; if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enHits++; }
+      if (hit !== null) {
+        if (el.getAttribute(name) !== hit) el.setAttribute(name, hit);
+        stats.attrHits++; if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enHits++;
+      }
     }
   };
   const walkAttrs = (root) => {
@@ -209,78 +226,120 @@ public static class RuntimeInjection
     if (root.querySelectorAll) root.querySelectorAll('[title],[aria-label],[placeholder],[alt]').forEach(applyAttr);
   };
 
-  walk(document.body);
-  walkAttrs(document.body);
-  const obs = new MutationObserver((muts) => {
-    if (!stats.enabled) return;
-    for (const m of muts) {
-      for (const a of m.addedNodes) {
-        if (a.nodeType === 1) { walk(a); walkAttrs(a); }
-        else if (a.nodeType === 3) applyNode(a);
-      }
-    }
-  });
-  obs.observe(document.body, { childList: true, subtree: true });
-
-  // 有些引擎会延迟渲染（先占位、后填字），再补扫几轮
-  let catchUp = 0;
-  const catchTimer = setInterval(() => {
-    if (!stats.enabled) { if (++catchUp > 40) clearInterval(catchTimer); return; }
+  // document-start 注入（CDP 的 addScriptToEvaluateOnNewDocument）时 document.body 还是 null，
+  // 直接 observe 会抛 TypeError 让整个脚本中断（__gtboxStats 就挂不上了）。
+  // 所以 DOM 这部分延后到 body 出现再启动；MV/MZ 的 canvas 本来也不依赖它。
+  const startDom = () => {
     walk(document.body);
     walkAttrs(document.body);
-    if (++catchUp > 40) clearInterval(catchTimer);
-  }, 1200);
+    const obs = new MutationObserver((muts) => {
+      if (!stats.enabled) return;
+      for (const m of muts) {
+        // 引擎直接改写已有文本节点的内容（characterData）：childList 观察不到，要单独处理
+        if (m.type === 'characterData') { applyNode(m.target); continue; }
+        for (const a of m.addedNodes) {
+          if (a.nodeType === 1) { walk(a); walkAttrs(a); }
+          else if (a.nodeType === 3) applyNode(a);
+        }
+      }
+    });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+
+    // 兜底补扫：MutationObserver 覆盖不到的情况（比如引擎整块换掉再塞回来）。
+    // 有 characterData 观察之后不需要再扫 40 轮全量 DOM（每轮都很贵），降到 8 轮。
+    let catchUp = 0;
+    const catchTimer = setInterval(() => {
+      if (!stats.enabled) { clearInterval(catchTimer); return; }
+      walk(document.body);
+      walkAttrs(document.body);
+      if (++catchUp > 8) clearInterval(catchTimer);
+    }, 1500);
+  };
+  if (document.body) {
+    startDom();
+  } else {
+    let domTries = 0;
+    const domTimer = setInterval(() => {
+      if (document.body) { clearInterval(domTimer); try { startDom(); } catch (e) { } }
+      else if (++domTries > 600) clearInterval(domTimer);   // 最多等 60 秒
+    }, 100);
+  }
   stats.nodes = document.querySelectorAll('*').length;
 
   // —— MV/MZ：文字画在 canvas 上，DOM 替换无效，挂引擎的绘制函数 ——
   const trEngine = (t) => {
     if (typeof t !== 'string' || !t) return t;
     const hit = dict[norm(t)];
-    return hit !== undefined ? hit : t;
+    if (hit === undefined) return t;
+    stats.engineHits = (stats.engineHits || 0) + 1;
+    return hit;
   };
   const patchEngine = () => {
+    let touched = false;
     const WB = window.Window_Base;
-    if (!WB) return false;
-    if (WB.__gtboxPatched) return true;
-    const proto = WB.prototype;
-    if (typeof proto.drawText === 'function') {
-      proto.__gtboxOrigDraw = proto.drawText;
-      proto.drawText = function (text, x, y, maxWidth, align) {
-        return proto.__gtboxOrigDraw.call(this, stats.enabled ? trEngine(text) : text, x, y, maxWidth, align);
-      };
+    if (WB && !WB.__gtboxPatched) {
+      const proto = WB.prototype;
+      if (typeof proto.drawText === 'function') {
+        proto.__gtboxOrigDraw = proto.drawText;
+        proto.drawText = function (text, x, y, maxWidth, align) {
+          return proto.__gtboxOrigDraw.call(this, stats.enabled ? trEngine(text) : text, x, y, maxWidth, align);
+        };
+      }
+      if (typeof proto.drawTextEx === 'function') {
+        proto.__gtboxOrigEx = proto.drawTextEx;
+        proto.drawTextEx = function (text, x, y) {
+          return proto.__gtboxOrigEx.call(this, stats.enabled ? trEngine(text) : text, x, y);
+        };
+      }
+      WB.__gtboxPatched = true;
+      touched = true;
     }
-    if (typeof proto.drawTextEx === 'function') {
-      proto.__gtboxOrigEx = proto.drawTextEx;
-      proto.drawTextEx = function (text, x, y) {
-        return proto.__gtboxOrigEx.call(this, stats.enabled ? trEngine(text) : text, x, y);
+    // MV/MZ 的**消息窗、选项窗**是自己往 Bitmap 上画字（Window_Message.processNormalCharacter
+    // → this.contents.drawText），根本不走 Window_Base.drawText。
+    // 只挂 Window_Base 会漏掉最关键的对话文本，所以必须再挂 Bitmap 这一层。
+    const BM = window.Bitmap;
+    if (BM && BM.prototype && typeof BM.prototype.drawText === 'function' && !BM.__gtboxPatched) {
+      const bp = BM.prototype;
+      bp.__gtboxOrigDraw = bp.drawText;
+      bp.drawText = function (text, x, y, maxWidth, align) {
+        return bp.__gtboxOrigDraw.call(this, stats.enabled ? trEngine(text) : text, x, y, maxWidth, align);
       };
+      BM.__gtboxPatched = true;
+      touched = true;
     }
-    WB.__gtboxPatched = true;
-    stats.enginePatched = true;
-    refreshScene();
-    return true;
+    if (touched) { stats.enginePatched = true; refreshScene(); }
+    return (WB && WB.__gtboxPatched) || (BM && BM.__gtboxPatched);
   };
 
-  // 补丁打上时界面早就画好了：强制把当前场景的窗口重画一遍
+  // 补丁打上时界面早就画好了：把当前场景的窗口重画一遍。
+  // 注意：插件多的 MV 工程里逐个 refresh() 可能长时间不返回（实测亨特里亚汉化版会把主线程卡死，
+  // 连注入脚本的返回值都拿不到）。所以这里放到 setTimeout 里延后执行，并给 300ms 时间预算。
   const refreshScene = () => {
-    try {
-      const sc = window.SceneManager && window.SceneManager._scene;
-      if (!sc) return;
-      const visit = (o) => {
-        if (!o) return;
-        if (typeof o.refresh === 'function') { try { o.refresh(); } catch (e) { } }
-        if (o.children) for (let i = 0; i < o.children.length; i++) visit(o.children[i]);
-      };
-      if (sc.children) for (let i = 0; i < sc.children.length; i++) visit(sc.children[i]);
-    } catch (e) { }
+    // 只刷当前消息窗口：整场景逐个 refresh() 在插件多的工程里会把主线程卡死
+    // （实测宿主注入后所有后续脚本调用都超时）。消息窗口才是对话文本所在。
+    setTimeout(() => {
+      try {
+        const sc = window.SceneManager && window.SceneManager._scene;
+        if (!sc) return;
+        const w = sc._messageWindow || sc._goldWindow || null;
+        if (w && typeof w.refresh === 'function') { try { w.refresh(); } catch (e) { } }
+        if (w && typeof w.refreshContents === 'function') { try { w.refreshContents(); } catch (e) { } }
+      } catch (e) { }
+    }, 0);
   };
   const unpatchEngine = () => {
     const WB = window.Window_Base;
-    if (!WB || !WB.__gtboxPatched) return;
-    const proto = WB.prototype;
-    if (proto.__gtboxOrigDraw) proto.drawText = proto.__gtboxOrigDraw;
-    if (proto.__gtboxOrigEx) proto.drawTextEx = proto.__gtboxOrigEx;
-    WB.__gtboxPatched = false;
+    if (WB && WB.__gtboxPatched) {
+      const proto = WB.prototype;
+      if (proto.__gtboxOrigDraw) proto.drawText = proto.__gtboxOrigDraw;
+      if (proto.__gtboxOrigEx) proto.drawTextEx = proto.__gtboxOrigEx;
+      WB.__gtboxPatched = false;
+    }
+    const BM = window.Bitmap;
+    if (BM && BM.__gtboxPatched) {
+      if (BM.prototype.__gtboxOrigDraw) BM.prototype.drawText = BM.prototype.__gtboxOrigDraw;
+      BM.__gtboxPatched = false;
+    }
     stats.enginePatched = false;
   };
   if (enginePatch) {
@@ -295,8 +354,7 @@ public static class RuntimeInjection
 
   window.__gtboxSetEnabled = (on) => {
     stats.enabled = !!on;
-    walk(document.body);
-    walkAttrs(document.body);
+    if (document.body) { walk(document.body); walkAttrs(document.body); }
     if (stats.enginePatched) {
       if (stats.enabled) patchEngine(); else unpatchEngine();
     }
@@ -307,7 +365,14 @@ public static class RuntimeInjection
     enNodes: stats.enNodes, enHits: stats.enHits, uiHits: stats.uiHits,
     looked: stats.looked, misses: stats.misses,
     enabled: stats.enabled, nodes: document.querySelectorAll('*').length,
-    enginePatched: stats.enginePatched
+    enginePatched: stats.enginePatched,
+    // 分别暴露两层补丁，便于确认"对话文本（Bitmap）"是否真的挂上了，而不只是菜单（Window_Base）
+    windowBasePatched: !!(window.Window_Base && window.Window_Base.__gtboxPatched),
+    bitmapPatched: !!(window.Bitmap && window.Bitmap.__gtboxPatched),
+    engineHits: stats.engineHits || 0,
+    // 作弊面板是否已随注入挂上（MV/MZ 才有；面板本身默认不显示，热键呼出）
+    cheatInstalled: !!window.__gtboxCheatInstalled,
+    cheatPanelOpened: !!(window.__gtboxCheatPanelOpen)
   });
   window.__gtboxDict = dict;
   window.__gtboxNorm = norm;

@@ -61,14 +61,14 @@ public static class MvMzCheats
         var body = enc.GetBytes(text);
         if (!bom)
         {
-            File.WriteAllBytes(path, body);
+            EncodingHelper.WriteBytes(path, body);
             return;
         }
         var preamble = new UTF8Encoding(true).GetPreamble();
         var result = new byte[preamble.Length + body.Length];
         preamble.CopyTo(result, 0);
         body.CopyTo(result, preamble.Length);
-        File.WriteAllBytes(path, result);
+        EncodingHelper.WriteBytes(path, result);
     }
 
     public static (bool ok, string message) Install(GameEntry g, CheatOptions options)
@@ -79,17 +79,22 @@ public static class MvMzCheats
             if (!File.Exists(index)) return (false, "找不到 js/plugins.js，这个目录可能不是 MV/MZ 游戏。");
             if (!options.Any) return (false, "没有勾选任何作弊项");
 
+            // 先备份要动到的现有文件：备份失败就中止，不能先写插件再发现备份不了
+            var pluginPath = PluginPath(g);
+            var toBackup = new List<string> { Path.GetRelativePath(g.RootDir, index).Replace('\\', '/') };
+            if (File.Exists(pluginPath))
+                toBackup.Add(Path.GetRelativePath(g.RootDir, pluginPath).Replace('\\', '/'));
+            var backup = new BackupService().Create(g, toBackup, "patch", "安装作弊插件前备份");
+
             var dir = Path.Combine(JsDir(g), "plugins");
             Directory.CreateDirectory(dir);
-            File.WriteAllText(PluginPath(g), BuildPlugin(options), new UTF8Encoding(false));
+            EncodingHelper.WriteText(pluginPath, BuildPlugin(options), new UTF8Encoding(false));
 
             var rawBytes = File.ReadAllBytes(index);
             var hadBom = rawBytes.Length >= 3 && rawBytes[0] == 0xEF && rawBytes[1] == 0xBB && rawBytes[2] == 0xBF;
             var js = hadBom ? Encoding.UTF8.GetString(rawBytes, 3, rawBytes.Length - 3) : Encoding.UTF8.GetString(rawBytes);
             if (!js.Contains(PluginName, StringComparison.Ordinal))
             {
-                var backup = new BackupService().Create(g,
-                    new[] { Path.GetRelativePath(g.RootDir, index).Replace('\\', '/') }, "patch", "安装作弊插件前备份");
                 File.SetAttributes(index, File.GetAttributes(index) & ~FileAttributes.ReadOnly);
                 js += Environment.NewLine +
                       "// GTBox cheats" + Environment.NewLine +
@@ -140,12 +145,27 @@ public static class MvMzCheats
 
     internal static string BuildPlugin(CheatOptions o)
     {
+        return Template.Replace("__CFG__", BuildCfg(o));
+    }
+
+    /// <summary>
+    /// 注入模式用的同一份脚本：不写任何文件，直接在游戏页面里执行。
+    /// 默认所有作弊项**关闭**、只带面板（游戏内按热键呼出再勾选），避免未经确认就改游戏行为。
+    /// </summary>
+    public static string BuildInlineScript(CheatOptions? o = null)
+    {
+        o ??= new CheatOptions { InGamePanel = true, Hotkey = "F8" };
+        return Template.Replace("__CFG__", BuildCfg(o));
+    }
+
+    private static string BuildCfg(CheatOptions o)
+    {
         var cfg = "{ god: " + B(o.GodMode) + ", noclip: " + B(o.Noclip) +
                   ", noEncounter: " + B(o.NoEncounter) + ", alwaysDash: " + B(o.AlwaysDash) +
                   ", speed: " + o.SpeedMultiplier.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) +
                   ", panel: " + B(o.InGamePanel) +
                   ", hotkey: '" + (o.Hotkey ?? "F8").Replace("'", "") + "' }";
-        return Template.Replace("__CFG__", cfg);
+        return cfg;
     }
 
     private static string B(bool v) => v ? "true" : "false";
@@ -157,6 +177,9 @@ public static class MvMzCheats
  */
 (function () {
     'use strict';
+    // 幂等守卫：插件模式只会执行一次；注入模式下可能被重复注入（刷新/切场景），这里防重
+    if (window.__gtboxCheatInstalled) return;
+    window.__gtboxCheatInstalled = true;
     var cfg = __CFG__;
     var live = {
         god: cfg.god, noclip: cfg.noclip, noEncounter: cfg.noEncounter,
@@ -346,6 +369,7 @@ public static class MvMzCheats
 
         panel = el('div', '', '');
         panel.id = 'gtb-panel';
+        window.__gtboxCheatPanelOpen = false;
         panel.innerHTML = [
             '<header><span>GTBox 修改器</span><span style="cursor:pointer" id="gtb-close">✕</span></header>',
             '<div class="gtb-body">',
@@ -369,7 +393,7 @@ public static class MvMzCheats
         document.body.appendChild(panel);
         statusEl = document.getElementById('gtb-status');
 
-        document.getElementById('gtb-close').onclick = function () { panel.style.display = 'none'; };
+        document.getElementById('gtb-close').onclick = function () { panel.style.display = 'none'; window.__gtboxCheatPanelOpen = false; };
         document.getElementById('gtb-setgold').onclick = function () {
             var v = num('gtb-gold', 0), d = v - $gameParty.gold();
             if (d > 0) $gameParty.gainGold(d); else if (d < 0) $gameParty.loseGold(-d);
@@ -476,6 +500,7 @@ public static class MvMzCheats
         if (!panel) return;
         var show = panel.style.display === 'none' || !panel.style.display;
         panel.style.display = show ? 'block' : 'none';
+        window.__gtboxCheatPanelOpen = !!show;
         if (show) { refresh(); persist(); }
     }
 

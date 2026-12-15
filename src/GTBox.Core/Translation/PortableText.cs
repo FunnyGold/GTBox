@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -25,11 +25,15 @@ public sealed class ImportResult
     public int Matched { get; set; }
     public int Unmatched { get; set; }
     public int RestoredCodes { get; set; }
+    /// <summary>译文里残留了没被还原的占位符（⟦G1⟧ 之类）的条数。</summary>
+    public int StrayTokens { get; set; }
+    public List<string> StraySamples { get; } = new();
     public int Total => Updated + Unmatched;
     public string Summary => $"更新 {Updated} 条" +
         (Matched > Updated ? $"，{Matched - Updated} 条内容没变" : "") +
         (Unmatched > 0 ? $"，{Unmatched} 行没匹配到（原文被改过？）" : "") +
-        (RestoredCodes > 0 ? $"，还原控制码 {RestoredCodes} 处" : "");
+        (RestoredCodes > 0 ? $"，还原控制码 {RestoredCodes} 处" : "") +
+        (StrayTokens > 0 ? $"，{StrayTokens} 条残留占位符（⟦G1⟧ 之类没被还原，会原样进游戏；检查是否手写了占位符，示例：{string.Join(" / ", StraySamples.Take(2))}）" : "");
 }
 
 /// <summary>
@@ -460,20 +464,37 @@ public static class PortableText
         return result;
     }
 
+    private static readonly System.Text.RegularExpressions.Regex StrayToken = new(
+        @"[⟦〖⟪〔]\s*G\d+\s*[⟧〗⟫〕]|\[\[\s*G\d+\s*\]\]",
+        System.Text.RegularExpressions.RegexOptions.Compiled);
+
     /// <summary>
     /// 导出的原文可能被保护过（⟦G1⟧），译文里的占位符要按该段原文重建映射再还原。
     /// 用段落自己的 Original 重建，所以不需要在文件里存映射表。
+    /// 还原后仍残留占位符形状的东西（手写/编造的 ⟦G9⟧）会记一笔提醒——它会原样进游戏文字。
     /// </summary>
     private static string RestoreCodes(Segment seg, string target, ImportResult result)
     {
-        if (!ControlCodeGuard.HasControlCode(seg.Original)) return target;
-        if (!target.Contains('⟦') && !target.Contains('〖') && !target.Contains('⟪')) return target;
+        if (!ControlCodeGuard.HasControlCode(seg.Original)) return KeepStray(target, result);
+        if (!target.Contains('⟦') && !target.Contains('〖') && !target.Contains('⟪')
+            && !target.Contains("[[") && !target.Contains("〔")) return target;
         var (_, map) = ControlCodeGuard.Protect(seg.Original);
-        if (map.Count == 0) return target;
+        if (map.Count == 0) return KeepStray(target, result);
         var (restored, lost) = ControlCodeGuard.Restore(target, map);
         if (restored != target)
             result.RestoredCodes += map.Count - lost.Count;
-        return restored;
+        return KeepStray(restored, result);
+    }
+
+    /// <summary>还原后仍有占位符形状 → 记一笔（不阻断导入）。</summary>
+    private static string KeepStray(string? text, ImportResult result)
+    {
+        var value = text ?? "";
+        var m = StrayToken.Match(value);
+        if (!m.Success) return value;
+        result.StrayTokens++;
+        if (result.StraySamples.Count < 5) result.StraySamples.Add(m.Value);
+        return value;
     }
 
     private static int IndexOf(List<string> header, string name)

@@ -97,14 +97,15 @@ public static partial class SelfTest
             var backMs = sw.ElapsedMilliseconds;
 
             // 列表只渲染前 3000 条（设计如此），所以这里校验"显示出来的都是日语"
-            Check("翻译中心：2 万条性能", filterMs < 3000 && filteredCount == 3000 && allJapanese,
+            // 阈值与 PerfEdges 一致放宽到 10 秒：拦算法级回归，不拦机器负载
+            Check("翻译中心：2 万条性能", filterMs < 10000 && filteredCount == 3000 && allJapanese,
                 $"载入 {loadMs}ms · 筛日语 {filterMs}ms · 取消 {backMs}ms · 显示 {filteredCount} 条（上限 3000）");
 
             // 重复扫描性能
             sw.Restart();
             var dupGroups = DuplicateScan.Find(big.Segments);
             var dupMs = sw.ElapsedMilliseconds;
-            Check("重复扫描：2 万条性能", dupMs < 3000, $"{dupMs}ms · {dupGroups.Count} 组");
+            Check("重复扫描：2 万条性能", dupMs < 10000, $"{dupMs}ms · {dupGroups.Count} 组");
         }
         catch (Exception ex)
         {

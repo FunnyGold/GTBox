@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using GTBox.Core.Saves;
 
 namespace GTBox.Core.CommandLine;
@@ -25,7 +25,9 @@ public static class PckCommand
             var data = made.Build();
             var outPath = o.GetValueOrDefault("out", packDir.TrimEnd('\\', '/') + ".pck");
             File.WriteAllBytes(outPath, data);
-            Console.WriteLine($"已打包 {made.Entries.Count} 个文件 → {outPath}（{data.Length:N0} 字节，格式 v{ver}，Godot {godot}）");
+            // 打印**实际**格式：目录里有解包清单时会沿用原包版本，别再显示"请求的"格式骗人
+            Console.WriteLine($"已打包 {made.Entries.Count} 个文件 → {outPath}（{data.Length:N0} 字节，" +
+                              $"格式 v{made.FormatVersion}，Godot {made.GodotVersion}）");
             return 0;
         }
 

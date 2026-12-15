@@ -26,7 +26,14 @@ public static class Program
             return SelfTest.Run(args);
 
         if (args.Length > 1 && args[0].Equals("--cli", StringComparison.OrdinalIgnoreCase))
+        {
+            if (!string.IsNullOrEmpty(AppPaths.InitializeWarning))
+                Console.Error.WriteLine("[警告] " + AppPaths.InitializeWarning);
+            // OCR 兜底通道要用 WinRT + 截图，实现在 App 项目里，所以在这里先分发
+            if (args.Length > 1 && args[1].Equals("ocr", StringComparison.OrdinalIgnoreCase))
+                return CommandLine.OcrCommand.Run(args);
             return Cli.Run(args);
+        }
 
         if (args.Any(a => a.Equals("--version", StringComparison.OrdinalIgnoreCase)))
         {
@@ -45,6 +52,40 @@ public static class Program
             e.Handled = true;
         };
 
+        // P2-3：真实命令面板窗口自动化（打开 → 输入过滤 → 回车执行页面跳转 → 退出）
+        if (args.Any(a => a.Equals("--palette-test", StringComparison.OrdinalIgnoreCase)))
+        {
+            var win = new MainWindow { ShowActivated = true };
+            win.Show();
+            var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+            timer.Tick += (_, _) =>
+            {
+                timer.Stop();
+                try
+                {
+                    var vm = (MainViewModel)win.DataContext;
+                    var palette = new CommandPalette(vm) { Owner = win };
+                    palette.Show();
+                    var result = palette.RunAutomationCheck();
+                    var text = (result.ok ? "PASS " : "FAIL ") + result.detail;
+                    Console.WriteLine(text);
+                    try { File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "palette-test.log"), text, new UTF8Encoding(false)); } catch { }
+                    if (!palette.IsVisible) { } else palette.Close();
+                }
+                catch (Exception ex)
+                {
+                    var text = "FAIL " + ex.Message;
+                    Console.WriteLine(text);
+                    try { File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "palette-test.log"), text, new UTF8Encoding(false)); } catch { }
+                }
+                win.Close();
+                app.Shutdown();
+            };
+            timer.Start();
+            app.Run(win);
+            return 0;
+        }
+
         // 界面自检：显示窗口 → 等布局完成 → 导出可视化树 → 退出
         if (args.Any(a => a.Equals("--uidump", StringComparison.OrdinalIgnoreCase)))
         {
@@ -52,10 +93,80 @@ public static class Program
             UiDump.AttachBindingTrace(sb);
             var win = new MainWindow { ShowActivated = true };
             win.Show();
+            // P2-3：自动化 ui 检查可指定窗口宽高（Load 后再设，避免被恢复的 WindowWidth/Height 覆盖）。
+            var widthArg = args.FirstOrDefault(a => a.StartsWith("--width=", StringComparison.OrdinalIgnoreCase));
+            var heightArg = args.FirstOrDefault(a => a.StartsWith("--height=", StringComparison.OrdinalIgnoreCase));
+            int testW = 0, testH = 0;
+            if (widthArg != null) int.TryParse(widthArg["--width=".Length..], out testW);
+            if (heightArg != null) int.TryParse(heightArg["--height=".Length..], out testH);
+            if (testW > 0 || testH > 0)
+                win.Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    if (testW > 0) win.Width = Math.Max(win.MinWidth, Math.Min(4000, testW));
+                    if (testH > 0) win.Height = Math.Max(win.MinHeight, Math.Min(3000, testH));
+                    win.UpdateLayout();
+                }), DispatcherPriority.ApplicationIdle);
+            // 设置页有子分区（翻译引擎/运行参数/…），自测时用 --section=N 直接切过去
+            var sectionArg = args.FirstOrDefault(a => a.StartsWith("--section=", StringComparison.OrdinalIgnoreCase));
+            if (sectionArg != null && int.TryParse(sectionArg["--section=".Length..], out var sectionNo))
+                win.Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    if (win.DataContext is MainViewModel vm2) vm2.SettingsSectionIndex = sectionNo;
+                }), DispatcherPriority.Background);
+
+            // 工具箱是 TabControl：未选中的页签**不进可视树**，所以没法验证它里面的绑定。
+            // 加 --tab=N 直接切过去，让目标页签被真实创建出来（否则 --uidump 只会显示当前页签）。
+            var tabArg = args.FirstOrDefault(a => a.StartsWith("--tab=", StringComparison.OrdinalIgnoreCase));
+            if (tabArg != null && int.TryParse(tabArg["--tab=".Length..], out var tabNo))
+                win.Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    var tabs = UiDump.FindTabControls(win);
+                    if (tabs.Count == 0)
+                    {
+                        Console.WriteLine("⚠ 窗口里没有 TabControl，--tab 无效");
+                        return;
+                    }
+                    var t = tabs[0];
+                    if (tabNo < 0 || tabNo >= t.Items.Count)
+                    {
+                        Console.WriteLine($"⚠ --tab={tabNo} 不存在。可用页签：" +
+                            string.Join("、", Enumerable.Range(0, t.Items.Count)
+                                .Select(i => $"{i}={(t.Items[i] as System.Windows.Controls.TabItem)?.Header}")));
+                        return;
+                    }
+                    t.SelectedIndex = tabNo;
+                    // 页签内容只有在**可见**之后才会被创建；--page 的切换是 Background 优先级、
+                    // 排在本回调之后，所以这里再排一次（ApplicationIdle 更晚）补设 + 强制布局。
+                    win.Dispatcher.BeginInvoke(new Action(() =>
+                    {
+                        try
+                        {
+                            t.SelectedIndex = tabNo;
+                            t.UpdateLayout();
+                        }
+                        catch (Exception ex) { Console.WriteLine("[tab] 补设失败：" + ex.Message); }
+                    }), DispatcherPriority.ApplicationIdle);
+                }), DispatcherPriority.Background);
+
+            var depthArg = args.FirstOrDefault(a => a.StartsWith("--depth=", StringComparison.OrdinalIgnoreCase));
+            if (depthArg != null && int.TryParse(depthArg["--depth=".Length..], out var depthNo))
+                UiDump.DepthLimit = Math.Clamp(depthNo, 5, 200);
+
             var pageArg = args.FirstOrDefault(a => a.StartsWith("--page=", StringComparison.OrdinalIgnoreCase));
             if (pageArg != null && int.TryParse(pageArg[7..], out var pageNo))
-                win.Dispatcher.BeginInvoke(new Action(() => { if (win.DataContext is MainViewModel vm) vm.PageIndex = pageNo; }),
-                    DispatcherPriority.Background);
+                win.Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    if (win.DataContext is not MainViewModel vm) return;
+                    var pages = vm.NavItems.Where(n => !n.IsGroup).Select(n => n.PageIndex).OrderBy(x => x).ToList();
+                    if (!pages.Contains(pageNo))
+                    {
+                        // 越界时以前会静默导出"空壳"（只有窗口边框），看着像页面坏了；明确报出来
+                        Console.WriteLine($"⚠ --page={pageNo} 不存在。可用页面：" +
+                            string.Join("、", vm.NavItems.Where(n => !n.IsGroup).Select(n => $"{n.PageIndex}={n.Title}")));
+                        return;
+                    }
+                    vm.PageIndex = pageNo;
+                }), DispatcherPriority.Background);
             var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(1500) };
             timer.Tick += (_, _) =>
             {
@@ -219,7 +330,7 @@ public static class Program
             }
         }
 
-        // 「运行」页签自测：--inlinetest=<gameId>（GTBOX_HOSTTEST_SHOT 截图后退出）
+        // 运行时宿主自测（独立窗口）：--inlinetest=<gameId>（GTBOX_HOSTTEST_SHOT 截图后退出）
         var inlineArg = args.FirstOrDefault(a => a.StartsWith("--inlinetest=", StringComparison.OrdinalIgnoreCase));
         if (inlineArg != null)
         {
@@ -237,21 +348,22 @@ public static class Program
                 if (game is null) { Console.WriteLine("找不到游戏：" + gameId); return 3; }
                 var project = GTBox.Core.Storage.ProjectStore.Load(gameId);
                 var plan = GTBox.Core.Runtime.RuntimeHostPlanner.Plan(game);
-                var win = new MainWindow();
-                win.Show();
+                var win = new RuntimeHostWindow(game, project, plan);
                 app.Dispatcher.InvokeAsync(async () =>
                 {
                     try
                     {
-                        if (win.DataContext is MainViewModel vm) vm.PageIndex = 7;
-                        await win.InlineHost.StartAsync(game, project, plan);
                         await Task.Delay(7000);
                         if (!string.IsNullOrWhiteSpace(shot))
                         {
                             GTBox.App.ScreenCapture.SaveWindow(
                                 new System.Windows.Interop.WindowInteropHelper(win).Handle, shot);
-                            File.WriteAllText(shot + ".log", "OK\ngame=" + win.InlineHost.CurrentGameTitle +
-                                                             "\nrunning=" + win.InlineHost.IsRunning, new UTF8Encoding(false));
+                            // 窗口自己的自测钩子（RuntimeHostWindow.AutoTestAsync）会写一份带统计的 .log；
+                            // 这里只在它没写出来时才补一份最简的，绝不覆盖——否则注入结果（bitmapPatched/hits）就丢了。
+                            var richLog = shot + ".log";
+                            for (int i = 0; i < 60 && !File.Exists(richLog); i++) await Task.Delay(1000);
+                            if (!File.Exists(richLog))
+                                File.WriteAllText(richLog, "OK(no window log)\ngame=" + game.DisplayTitle, new UTF8Encoding(false));
                         }
                     }
                     catch (Exception ex)
@@ -265,7 +377,7 @@ public static class Program
             }
             catch (Exception ex)
             {
-                Console.WriteLine("页签自测失败：" + ex.Message);
+                Console.WriteLine("独立窗口自测失败：" + ex.Message);
                 return 4;
             }
         }

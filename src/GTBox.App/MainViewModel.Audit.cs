@@ -19,7 +19,7 @@ public partial class MainViewModel
         if (SelectedGame is null) return;
         var game = SelectedGame;
         Busy = true;
-        BusyText = "扫描残翻…";
+        BusyText = "检查漏翻与未提取文本…";
         try
         {
             var project = ProjectStore.Load(game.Id);
@@ -32,11 +32,11 @@ public partial class MainViewModel
                 var reloaded = ProjectStore.Load(game.Id);
                 if (reloaded is not null) Project = reloaded;
             }
-            StatusText = $"残翻扫描：未提取 {report.UnExtractedCount}、未翻译 {report.UntranslatedCount}、解析失败 {report.ParseFailedCount}";
+            StatusText = $"漏翻检查：未提取 {report.UnExtractedCount}、未翻译 {report.UntranslatedCount}、解析失败 {report.ParseFailedCount}";
         }
         catch (Exception ex)
         {
-            Ui.Error("残翻扫描失败：" + ex.Message);
+            Ui.Error("漏翻检查失败：" + ex.Message);
         }
         finally
         {

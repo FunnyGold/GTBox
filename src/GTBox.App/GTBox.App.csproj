@@ -2,16 +2,17 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <AssemblyName>GTBox</AssemblyName>
     <RootNamespace>GTBox.App</RootNamespace>
-    <Version>1.80.0</Version>
-    <FileVersion>1.80.0.0</FileVersion>
+    <Version>1.84.72</Version>
+    <FileVersion>1.84.72.0</FileVersion>
     <ApplicationIcon>Assets\gtbox.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
     <Product>GTBox</Product>
     <Company>GTBox</Company>
     <Description>游戏文本翻译 / 汉化工作台</Description>
@@ -34,6 +35,9 @@
       <Private>true</Private>
     </Reference>
     <None Include="..\..\third_party\webview2\WebView2Loader.dll" Link="WebView2Loader.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Drawing.Common" Version="11.0.1" />
   </ItemGroup>
 
 </Project>

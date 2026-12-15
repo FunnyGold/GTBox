@@ -1,0 +1,19 @@
+<UserControl x:Class="GTBox.App.Controls.SplitButton"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             PreviewMouseLeftButtonDown="OnPreviewMouseLeftButtonDown">
+    <Grid>
+        <StackPanel Orientation="Horizontal">
+            <Button x:Name="MainButton" Style="{StaticResource SplitMainButton}" Click="OnMainButtonClick"
+                    ToolTip="{Binding ButtonToolTip, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+            <Button x:Name="CaretButton" Style="{StaticResource SplitCaretButton}" Click="OnCaretClick"
+                    ToolTip="更多选项" AutomationProperties.Name="更多选项"/>
+        </StackPanel>
+        <Popup x:Name="MenuPopup" StaysOpen="True" AllowsTransparency="True" Placement="Bottom"
+               VerticalOffset="4" PopupAnimation="Fade">
+            <Border x:Name="MenuBorder" Style="{StaticResource MenuPopup}">
+                <ContentControl x:Name="MenuHost" ButtonBase.Click="OnMenuItemClick"/>
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>

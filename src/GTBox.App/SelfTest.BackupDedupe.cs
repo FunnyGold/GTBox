@@ -12,13 +12,17 @@ public static partial class SelfTest
     /// <summary>v1.70.0：回写备份内容寻址去重 + 删除 + 还原 + 旧格式兼容。</summary>
     private static void TestBackupDedupe()
     {
-        var root = Path.Combine(AppPaths.DataDir, "selftest-backup-dedupe");
+        // 每次用唯一 id：上一次自测若被中断（进程被杀/安装覆盖），残留备份会让本用例的
+        // "份数/blob 数"计数断言失败 —— 装机后首跑曾因此挂掉 3~5 条。唯一 id + 开局清目录 = 免疫。
+        var runId = "selftest-backup-dedupe-" + Environment.ProcessId + "-" + DateTime.UtcNow.Ticks;
+        var root = Path.Combine(AppPaths.DataDir, runId);
         try { Directory.Delete(root, true); } catch { }
+        try { Directory.Delete(Path.Combine(AppPaths.BackupsDir, runId), true); } catch { }
         var gameDir = Path.Combine(root, "game");
         Directory.CreateDirectory(gameDir);
         var game = new GameEntry
         {
-            Id = "selftest-backup-dedupe", Title = "BD", EngineId = "generic",
+            Id = runId, Title = "BD", EngineId = "generic",
             RootDir = gameDir, ExePath = Path.Combine(gameDir, "a.txt")
         };
         var file = Path.Combine(gameDir, "a.txt");

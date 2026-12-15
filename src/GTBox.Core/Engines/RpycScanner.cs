@@ -1,4 +1,4 @@
-using System.IO.Compression;
+﻿using System.IO.Compression;
 using System.Text;
 
 namespace GTBox.Core.Engines;
@@ -76,19 +76,85 @@ public static class RpycScanner
         return slots;
     }
 
-    /// <summary>从 .rpyc 字节里扫文本。</summary>
+    /// <summary>
+    /// 从 .rpyc 字节里取文本。
+    /// 优先走**正规解析**（解压 slot → 按 pickle 操作码取真实字符串对象，边界准确）；
+    /// 解析没走完（未知 opcode/损坏）时，对那个 slot 回退到原来的"字节流连续段"启发式。
+    /// </summary>
     public static List<string> Scan(byte[] file, int minCjk = 4, int minWords = 3)
     {
         var found = new List<string>();
         var seen = new HashSet<string>(StringComparer.Ordinal);
         foreach (var slot in ReadSlots(file))
         {
+            var viaPickle = PickleStrings.Extract(slot.Data, out var completed);
+            if (viaPickle.Count > 0)
+            {
+                foreach (var raw in viaPickle)
+                {
+                    if (!TryClean(raw, out var t)) continue;
+                    if (seen.Add(t)) found.Add(t);
+                }
+                if (completed) continue;      // 整个 pickle 走完了，不需要回退
+            }
+
             var text = Encoding.UTF8.GetString(slot.Data);
             ExtractCjk(text, minCjk, found, seen);
             ExtractLatin(text, minWords, found, seen);
         }
         return found;
     }
+
+    /// <summary>
+    /// pickle 里的字符串混杂着：标签名、资源路径、`init python` 的整段源码、Character(...) 构造文本。
+    /// 这里只做"明显不是人话"的剔除，真正的取舍交给 TextFilter（它才是项目的过滤器）。
+    /// 注意：**不能把"含引号"当代码**——Ren'Py 里很多字面量本身就是带引号存的（如 "images/CG/x.png"）。
+    /// </summary>
+    private static bool TryClean(string s, out string cleaned)
+    {
+        var t = s.Trim();
+        // 去掉源码里自带的外层引号：Ren'Py 的字面量常把引号一起存进来，
+        // 保留会让译文覆盖层的 old "..." 对不上原句
+        if (t.Length >= 2 && (t[0] == '"' || t[0] == '\'') && t[^1] == t[0]) t = t[1..^1].Trim();
+        cleaned = t;
+        if (t.Length < 8 || t.Length > 2000) return false;
+        if (t.Contains('/') || t.Contains('\\')) return false;                 // 资源路径
+        var lower = t.ToLowerInvariant();
+        foreach (var ext in AssetExtensions)
+            if (lower.EndsWith(ext, StringComparison.Ordinal)) return false;
+        // 代码特征（含这些基本不是对白）
+        if (t.Contains('=') || t.Contains('(') || t.Contains(')') || t.Contains('[') ||
+            t.Contains(']') || t.Contains('{') || t.Contains('}') || t.Contains(';')) return false;
+        if (t.Any(IsCjkChar)) return true;                                     // 中日文：有汉字/假名即可
+        // 西文：至少 3 个词、字母占多数
+        if (t.Count(c => c == ' ') < 2) return false;
+        if (t.Count(char.IsLetter) < t.Length / 2) return false;
+        // 纯标识符：全 ASCII 且带下划线
+        if (t.All(c => c < 128) && t.Contains('_')) return false;
+        // Ren'Py 语句关键字（image/sound 定义、with/play/stop 之类会以字符串形式出现在 AST 里）
+        foreach (var kw in StatementKeywords)
+            if (t.StartsWith(kw, StringComparison.Ordinal)) return false;
+        // 条件/表达式（Ren'Py 的 if 条件会以字符串形式存进 AST，如 "avatar.corruption < 31"）
+        if (t.Contains('<') || t.Contains('>') || t.Contains("&&") || t.Contains("||") ||
+            t.Contains("==") || t.Contains("!=") || t.Contains('+') || t.Contains('%')) return false;
+        // 点号连接、且没有空格的标识符（avatar.corruption / store.foo）
+        if (!t.Contains(' ') && t.Contains('.') && t.All(ch => ch < 128)) return false;
+        return true;
+    }
+
+    private static readonly string[] StatementKeywords =
+    {
+        "stop ", "play ", "queue ", "show ", "scene ", "hide ", "with ", "jump ", "call ",
+        "label ", "image ", "define ", "default ", "transform ", "style ", "screen ",
+        "music ", "sound ", "voice ", "window ", "pause ", "return"
+    };
+
+    private static readonly string[] AssetExtensions =
+    {
+        ".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".ttf", ".otf",
+        ".ogg", ".mp3", ".wav", ".opus", ".webm", ".mp4", ".avi",
+        ".rpy", ".rpyc", ".rpa", ".json", ".txt", ".csv"
+    };
 
     private static void ExtractCjk(string text, int minCjk, List<string> found, HashSet<string> seen)
     {

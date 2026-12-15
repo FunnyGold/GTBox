@@ -39,7 +39,7 @@ public sealed class ResidueReport
     public string Summary()
     {
         var sb = new StringBuilder();
-        sb.AppendLine($"残翻报告：{Title}（{EngineId}）");
+        sb.AppendLine($"漏翻检查报告：{Title}（{EngineId}）");
         sb.AppendLine($"  项目：{ProjectSegments} 段，已译 {ProjectTranslated} 段；本次重新提取 {FreshExtracted} 段（{FilesScanned} 个文件）");
         sb.AppendLine($"  未提取 {UnExtractedCount} 条 / 未翻译 {UntranslatedCount} 条 / 解析失败 {ParseFailedCount} 条");
         foreach (var group in Items.GroupBy(i => i.Kind))
@@ -120,14 +120,20 @@ public static class ResidueScanner
         {
             report.ProjectSegments = project.Segments.Count;
             report.ProjectTranslated = project.Segments.Count(s => s.HasTranslation);
+            int alreadyChinese = 0;
             foreach (var s in project.Segments)
             {
                 var key = Norm(s.Original);
                 if (key.Length > 0) projectOrigs.Add(key);
-                if (!s.HasTranslation && !s.Excluded)
-                    report.Items.Add(new ResidueItem(ResidueKind.Untranslated, s.Original,
-                        s.Locator, "项目里有、还没译文"));
+                if (s.HasTranslation || s.Excluded) continue;
+                // 原文本身已经是中文（多半是"已应用过译文"后重新提取的项目），不该算「未翻译」：
+                // 它不需要再翻，报出来只会制造几万条噪音（实测已汉化的 Twine 游戏报 11910 条）。
+                if (IsLikelyChinese(s.Original)) { alreadyChinese++; continue; }
+                report.Items.Add(new ResidueItem(ResidueKind.Untranslated, s.Original,
+                    s.Locator, "项目里有、还没译文"));
             }
+            if (alreadyChinese > 0)
+                report.Warnings.Add($"项目里有 {alreadyChinese} 段原文已是中文（多半已应用过译文），不计入「未翻译」。");
         }
 
         // 3) 引擎现在能提取、项目里没有 → 未提取
@@ -136,7 +142,7 @@ public static class ResidueScanner
             var key = Norm(original);
             if (key.Length == 0 || projectOrigs.Contains(key)) continue;
             // 已经应用过译文的游戏：文件里现在多是中文，这些不是"未提取"
-            if (HasCjk(original)) continue;
+            if (IsLikelyChinese(original)) continue;
             report.Items.Add(new ResidueItem(ResidueKind.UnExtracted, original, locator, "引擎能提取、项目里没有"));
         }
 
@@ -166,7 +172,7 @@ public static class ResidueScanner
             var key = Norm(t);
             if (key.Length < 2 || t.Contains('<') && t.Contains('>')) return;
             if (!HasLetters(t)) return;
-            if (HasCjk(t)) return;   // 已经是中文（应用过译文）的不算残翻
+            if (IsLikelyChinese(t)) return;   // 已经是中文（应用过译文）的不算残翻
             if (project.Contains(key) || fresh.Contains(key)) return;
             if (!seen.Add(key)) return;
             report.Items.Add(new ResidueItem(ResidueKind.UnExtracted, t, location, note));
@@ -216,7 +222,13 @@ public static class ResidueScanner
         return Regex.Replace(t, @"\s+", " ");
     }
 
-    private static bool HasLetters(string s) => Regex.IsMatch(s, @"[A-Za-z]{2,}|[\u4e00-\u9fff]");
+      /// <summary>有没有"实词"：任何语种的 2 个以上字母（假名/西里尔/泰文都算）。</summary>
+      private static bool HasLetters(string s) => Regex.IsMatch(s, @"[\p{L}]{2,}");
 
-    private static bool HasCjk(string s) => Regex.IsMatch(s, @"[\u4e00-\u9fff]");
+      /// <summary>
+      /// 是否"已经是中文"（= 这个位置应用过译文，不算残翻）。
+      /// 不能写成"含任意汉字"：那样日文汉字、以及 "Hello 世界" 这种混排都会被误判成已翻。
+      /// </summary>
+      private static bool IsLikelyChinese(string s)
+          => GTBox.Core.Translation.LangDetect.Detect(s) == GTBox.Core.Translation.LangKind.Chinese;
 }

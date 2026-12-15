@@ -9,7 +9,7 @@
 | 杀软 | 需要注入器，容易误报 | 纯文件读写，无注入 |
 | 源码 | 闭源（业务逻辑 V8 字节码 + NWSEAL3） | 本仓库公开（MIT） |
 | 云服务 | 强制账号 / 额度 / 会员 | 自带引擎，用自己的 API Key |
-| 修改器 | 有（变量、无敌、穿墙…） | 无（只做存档备份） |
+| 修改器 | 有（变量、无敌、穿墙…） | 有（存档编辑 + 作弊插件，同样不注入进程） |
 
 > MTool 的逆向分析（REA / Ghidra 证据）保存在作者本地，未随仓库发布。
 
@@ -65,7 +65,7 @@
 - 存档备份与恢复（按游戏、带时间戳）
 - 字体修复（MV/MZ）：检查游戏字体缺不缺中文字形，可换成指定字体并调字号，只放一个只读插件、随时还原
 - **修改器**：MV/MZ/RGSS 存档编辑（金钱/等级/道具/开关/变量/坐标，带搜索/快捷填充、备份历史、写前备份可还原）+ MV/MZ 作弊插件 + VX Ace 作弊脚本（无敌/穿墙/不遇敌/加速 + 游戏内面板：金钱/恢复/传送/开关变量/道具技能；MV/MZ 用 js/plugins；XP/VX/VX Ace 用 Game.ini 指向扩展脚本（支持 Game.rgssad / Game.rgss2a / Game.rgss3a 加密包），均可一键卸载；已在真实 MV 与 VX Ace 游戏里验证）
-- 命令行：`gtbox-cli` 支持 extract / translate / apply / restore / export / import / font / save / cheat / marshal / lz，可脚本化批量处理
+- 命令行：`gtbox-cli` 支持 34 个子命令（extract / audit / translate / apply / restore / export / import / info / update / diag / rpa / marshal / font / lz / save / cheat / scripts / archive / external / pck / godotoverlay / renpyoverlay / embedcalib / clean / procscan / backup / project / assess / library / serve / overlay / xunity / xunity-serve / inject），可脚本化批量处理
 
 **实测**：在真实商业游戏 *Fox Girls Never Play Dirty!*（RPG Maker MV）上提取 **85 441 条**文本（406 个 JSON，4.6 秒），
 全量回写 85 441 处到 363 个文件（6.8 秒），回写后 JSON 仍合法、一键还原 0 残留。细节见 [`docs/自测报告.md`](docs/自测报告.md)。
@@ -74,11 +74,11 @@
 
 ## 快速开始
 
-1. 解压 `GTBox-1.0.0-win-x64.zip`，双击 `GTBox.exe`
+1. 解压 `GTBox-1.84.72-win-x64.zip`，双击 `GTBox.exe`
 2. 把游戏的 `Game.exe`（或整个游戏文件夹）拖进窗口
-3. 「翻译中心」→ 选目标语言与引擎 → **提取文本**
+3. 「翻译中心」→ 选目标语言与引擎 → 点流程条第 1 步「提取」
 4. 先用「MyMemory（免费）」试翻看效果，满意后到「设置」填 DeepSeek API Key，换引擎全量翻译
-5. **导出 JSON** 备份一份译文 → **回写游戏文件**（会自动备份原文件）
+5. **导出 JSON** 备份一份译文 → 点流程条第 3 步「回写」（会自动备份原文件）
 6. 进游戏看效果；不行就「还原最近备份」
 
 详细步骤与常见问题：见 [`docs/使用说明.md`](docs/使用说明.md)；实现细节见 [`docs/架构与实现.md`](docs/架构与实现.md)；测试记录见 [`docs/自测报告.md`](docs/自测报告.md)。
@@ -98,6 +98,17 @@ gtbox-cli import    --game "D:\Games\MyGame" --in .\译文.json
 ```
 
 `--provider`：`openai` / `mymemory` / `deepl` / `libretranslate` / `google` / `echo`。
+
+全部 34 个子命令（`Cli.cs` 的 switch、`--cli help` 与下表一致）：
+
+| 分类 | 子命令 |
+|---|---|
+| 主流程 | `extract` / `audit` / `translate` / `apply` / `restore` / `export` / `import` / `info` |
+| 格式工具 | `rpa` / `marshal` / `font` / `lz` / `save` / `scripts` / `archive` / `pck` |
+| 作弊与运行时 | `cheat` / `godotoverlay` / `renpyoverlay` / `embedcalib` / `overlay` / `xunity` / `xunity-serve` / `inject` |
+| 维护与库 | `update --check` / `diag` / `clean` / `procscan` / `backup` / `project` / `assess` / `library` / `serve` / `external` |
+
+`--cli help` 现在列出全部 34 个子命令（按主流程 / 格式工具 / 作弊与运行时 / 维护与库分组），每个子命令不带参数运行仍会打印各自的「用法：」提示。`external` 的列参数是 `--source-col` / `--target-col`（帮助里已同步修正）。
 
 ---
 
@@ -141,10 +152,10 @@ GTBox/
 ## 已知限制
 
 - **WOLF 只能导出、不能回写**：`Data.wolf` / `.dat` 的写回需要 WOLF 自己的数据结构，尚未实现。
-- **RGSS 的归档（`.rgssad` / `.rgss2a` / `.rgss3a`）尚未解包**：只处理解包后的 `Data/*.rxdata|.rvdata|.rvdata2`；封包游戏请先用解包工具。
+- **RGSS 的归档（`.rgssad` / `.rgss2a` / `.rgss3a`）已能读写**：`gtbox-cli archive --file Game.rgss3a [--list] [--unpack 目录]`、`--pack 目录 --out …`（v1/v2/v3 都支持，只做格式转换）；主流程仍按解包后的 `Data/*.rxdata|.rvdata|.rvdata2` 提取与回写。
 - **XP/VX 的编码**：数据是 Shift-JIS / GBK 字节串，GTBox 按文件自动识别编码后回写；中文里目标编码表示不了的字会跳过该条并提示（不会写坏文件）。Ace 是 UTF-8，没有这个问题。
 - **Kirikiri 的 `.xp3` 已能解包与重打包**，但：加密条目（`0x80000000` 标志）需要该游戏的解密方案，目前会跳过；重打包属于实验性功能，**务必保留原归档备份**（回写前会自动备份）。
-- **Unity / Godot / RM2000-2003 未实现文本层**。
+- **Unity 只读**（实验性字符串扫描，IL2CPP 剧情拿不到）；**RM2000-2003 / SRPG Studio 未实现文本层**（走「外部文件」流程）。Godot 已能提取与回写（见上表）。
 - **MV/MZ 的 `note` 字段（插件元数据）默认不提取**，可在 `ExtractionOptions.IncludeNotes` 打开；误翻可能影响插件行为，建议只在确认后开启。
 - 大游戏（上万条）首次提取会占用较多内存（JSON 全量解析），已做行虚拟化，列表默认只显示 3000 条。
 - 本工具能修字体：MV/MZ 可检查缺字并替换字体/调字号（见「设置 → MV/MZ 字体修复」）；woff/woff2 压缩字体无法离线判断字形覆盖，会提示"未知"。
@@ -161,16 +172,16 @@ GTBox/
 |---|---|
 | 并发请求 | 8 |
 | 请求超时 | 120 秒 |
-| 最大输出 tokens | 1024 |
+| 最大输出 tokens | 2048（OpenAI 兼容预设是 1024） |
 | 每批条数 | 1（一行一个请求，最稳；想快改成 0/自动 或 8–20） |
-| 每批字符上限 | 12000 |
+| 每批字符上限 | 0（跟随引擎预设：OpenAI 兼容 12000、MyMemory 450；填 0 时按 2000 兜底） |
 
 「整包翻译」按数据文件成批，不受「每批条数」限制。
 
 ## 下载
 
-- 安装版（推荐，支持自动更新）：[GTBox-1.49.1-Setup.exe](https://github.com/FunnyGold/GTBox/releases/latest)
-- 绿色版（解压即用，不自动升级）：[GTBox-1.49.1-win-x64.zip](https://github.com/FunnyGold/GTBox/releases/latest)
+- 安装版（推荐，支持自动更新）：[GTBox-1.84.72-Setup.exe](https://github.com/FunnyGold/GTBox/releases/latest)
+- 绿色版（解压即用，不自动升级）：[GTBox-1.84.72-win-x64.zip](https://github.com/FunnyGold/GTBox/releases/latest)
 
 安装版会自己检查更新：启动 3 秒后静默比对 `gtbox-update.json`，发现新版弹窗显示说明，
 一键下载 → SHA-256 校验 → 静默升级 → 自动重启。绿色版只会打开下载页，不会偷偷装到别处。
@@ -185,4 +196,3 @@ GTBox/
 - [交接文档](docs/交接文档.md) —— 发版流程、引擎矩阵、已踩过的坑、Godot / Electron 待办方案
 - [架构与实现](docs/架构与实现.md)
 - [自测报告](docs/自测报告.md)
-

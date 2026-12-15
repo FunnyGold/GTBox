@@ -28,19 +28,93 @@ public static partial class SelfTest
         return Path.Combine(AppContext.BaseDirectory, "tests", "fixtures", name);
     }
 
+    /// <summary>
+    /// 清掉上一次自测遗留的目录，避免"被中断过一次 → 之后每次自测都红"。
+    /// 只清 data\ 与 backups\ 下名字以 <c>selftest-</c> / <c>test-</c> 开头的目录。
+    ///
+    /// **无条件清**（不加时间保护）：清扫发生在任何用例跑之前，此刻存在的
+    /// selftest-* / test-* 目录只可能来自上一次自测（或被中断的那次），
+    /// 所以清掉是安全的 —— 这样每次运行都从干净状态开始，计数类断言不会再被残留干扰。
+    /// </summary>
+    private static void SweepStaleTestDirs(bool quiet = false)
+    {
+        int removed = 0;
+        var names = new List<string>();
+        foreach (var dir in new[] { AppPaths.DataDir, AppPaths.BackupsDir })
+        {
+            if (!Directory.Exists(dir)) continue;
+            try
+            {
+                foreach (var sub in Directory.EnumerateDirectories(dir))
+                {
+                    var name = Path.GetFileName(sub);
+                    if (!name.StartsWith("selftest-", StringComparison.OrdinalIgnoreCase) &&
+                        !name.StartsWith("test-", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (name.Equals("selftest-work", StringComparison.OrdinalIgnoreCase)) continue;
+                    try
+                    {
+                        Directory.Delete(sub, true);
+                        removed++;
+                        names.Add(name);
+                    }
+                    catch { }
+                }
+            }
+            catch { }
+        }
+        if (removed > 0)
+            Report.AppendLine($"· 已清理 {removed} 个上次自测遗留的目录：" +
+                              string.Join("、", names.Take(8)) + (names.Count > 8 ? " …" : ""));
+    }
+
+    /// <summary>
+    /// 自测会创建大量临时游戏的翻译项目（data\projects\*.project.json），
+    /// 以前每跑一次就留下几十个（实测攒了 137 个 DemoMv）。这里用"跑前快照 → 跑后删新增"来收口。
+    /// </summary>
+    private static HashSet<string> SnapshotProjectFiles()
+    {
+        var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        try
+        {
+            var dir = Path.Combine(AppPaths.DataDir, "projects");
+            if (Directory.Exists(dir))
+                foreach (var f in Directory.EnumerateFiles(dir, "*.project.json")) set.Add(Path.GetFileName(f));
+        }
+        catch { }
+        return set;
+    }
+
+    private static void CleanupNewProjectFiles(HashSet<string> before)
+    {
+        int removed = 0;
+        try
+        {
+            var dir = Path.Combine(AppPaths.DataDir, "projects");
+            if (!Directory.Exists(dir)) return;
+            foreach (var f in Directory.EnumerateFiles(dir, "*.project.json"))
+            {
+                if (before.Contains(Path.GetFileName(f))) continue;
+                try { File.Delete(f); removed++; } catch { }
+            }
+        }
+        catch { }
+        if (removed > 0) Report.AppendLine($"· 已清理本次自测新建的 {removed} 个项目文件");
+    }
+
     public static int Run(string[] args)
     {
         var root = Path.Combine(AppContext.BaseDirectory, "selftest-work");
         if (Directory.Exists(root)) Directory.Delete(root, true);
-        foreach (var id in new[] { "test-mv", "test-mz", "test-renpy", "test-tyrano" })
-        {
-            var bdir = Path.Combine(AppPaths.BackupsDir, id);
-            if (Directory.Exists(bdir)) Directory.Delete(bdir, true);
-        }
         Directory.CreateDirectory(root);
 
         Report.AppendLine("GTBox 自测  " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
         Report.AppendLine("工作目录：" + root);
+        // 一次性卫生：清掉上次自测遗留的 selftest-* / test-* 目录（data 与 backups 两处）。
+        // 以前这里写死只清 test-mv/mz/renpy/tyrano，别的用例（twine/wholepack/backup-*）留下的
+        // manifest 与 blob 会一直堆着，甚至让"数个数"的用例计数断言出错（v1.84.0 就是这么挂的）。
+        SweepStaleTestDirs();
+        var projectSnapshot = SnapshotProjectFiles();
+        var backupSnapshot = SnapshotBackupDirs();
         Report.AppendLine(new string('=', 72));
 
         try
@@ -59,6 +133,8 @@ public static partial class SelfTest
             TestMapOnly(root);
             TestGlossarySuggest(root);
             TestCommandRefresh();
+            TestTrialDemo();
+            TestPatchPreview(root);
             TestRgssCheat(root);
             TestExternal(root);
             TestExternalVm(root);
@@ -93,6 +169,8 @@ public static partial class SelfTest
             TestTwineGuardV2();
             TestTwineMarkupGuard();
             TestBackupDedupe();
+            TestBackupSafety();
+            TestMzSpeakerAndScroll();
             TestRuntimeHost();
             TestImportDiagnostics();
             TestHiddenUpdateAndExtractGuard();
@@ -113,7 +191,54 @@ public static partial class SelfTest
             TestDetection(root);
             TestResidueScanner(root);
             TestTwineMarkup(root);
+            TestBsscript(root);
+            TestXUnity(root);
+            TestUnityLiterals(root);
+            TestGodotI18n(root);
+            TestInjectionScripts(root);
+            TestRenpyCheats(root);
+            TestPackedDataWarning(root);
+            TestFilePackProbe(root);
+            TestGodotEncryptedPack(root);
+            TestGodotOverlay(root);
+            TestGodotOverlayGate();
+            TestOcr();
+            TestXUnityExport();
+            TestUnitySettings();
+            TestRuntimePrep();
+            TestPerGameCalibration();
+            TestTranslationSanitizer();
+            TestCleanPlanner();
+            TestProjectBackup();
+            TestRuntimeHostPlanner(root);
+            TestLzGuard(root);
+            TestDesignAspect(root);
+            TestGameLogTail(root);
+            TestEmbedDisplay();
+            TestGodotGdcZstd();
+            TestAssess();
+            TestLibraryOps();
+            TestElectronI18nRule();
+            TestGodotI18nSource();
+            TestTextFilterCoverage();
+            TestResidueLangCoverage(root);
+            TestPatchFailure(root);
+            TestBackupRestore2();
+            TestSaveBackup2();
+            TestRpycPickle(root);
+            TestRenpyOverlay(root);
+            TestRenpyLanguageBlock(root);
+            TestMvMzDedupe(root);
             TestMarshalFloat();
+            TestHostOverlaySettings();
+            TestMvMzMapProbe();
+            TestMvMzMapAnalysis();
+            TestMapEventClassifier();
+            TestRgssMapProbe();
+            TestMvMzModifier();
+            TestEngineBoundaryPreflight();
+            TestTranslationUsage();
+            TestCommandPaletteLogic();
         }
         catch (Exception ex)
         {
@@ -125,8 +250,13 @@ public static partial class SelfTest
         Report.AppendLine(new string('=', 72));
         Report.AppendLine($"结果：通过 {_pass} / {_pass + _fail}" + (_fail == 0 ? "  ✔ 全部通过" : $"  失败 {_fail}"));
 
+        CleanupNewProjectFiles(projectSnapshot);
+        CleanupNewBackupDirs(backupSnapshot);
+
         var text = Report.ToString();
         Console.WriteLine(text);
+        // 跑完也清一遍：让磁盘上不留测试残渣（开头那遍保证"从干净状态开始"，这遍保证"不留垃圾"）
+        SweepStaleTestDirs(quiet: true);
         try
         {
             Directory.CreateDirectory(AppPaths.LogsDir);
@@ -138,6 +268,38 @@ public static partial class SelfTest
         try { File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "selftest.log"), text, new UTF8Encoding(false)); } catch { }
         return _fail == 0 ? 0 : 1;
     }
+
+    private static HashSet<string> SnapshotBackupDirs()
+    {
+        var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        try
+        {
+            if (Directory.Exists(AppPaths.BackupsDir))
+                foreach (var d in Directory.EnumerateDirectories(AppPaths.BackupsDir))
+                    set.Add(Path.GetFileName(d));
+        }
+        catch { }
+        return set;
+    }
+
+    /// <summary>删掉自测期间新产生的备份目录（夹具游戏 DemoMv 等不该在用户 data\backups 里留垃圾）。</summary>
+    private static void CleanupNewBackupDirs(HashSet<string> before)
+    {
+        int removed = 0;
+        try
+        {
+            if (!Directory.Exists(AppPaths.BackupsDir)) return;
+            foreach (var d in Directory.EnumerateDirectories(AppPaths.BackupsDir))
+            {
+                var name = Path.GetFileName(d);
+                if (before.Contains(name)) continue;
+                try { Directory.Delete(d, true); removed++; } catch { }
+            }
+        }
+        catch { }
+        if (removed > 0) Log.Info($"自测清理：删除了 {removed} 个自测新建的备份目录");
+    }
+
 
     private static void Check(string name, bool ok, string detail = "")
     {
@@ -179,7 +341,10 @@ public static partial class SelfTest
       { ""code"": 101, ""parameters"": [""なし"",0,0,2] },
       { ""code"": 401, ""parameters"": [""こんにちは、旅の人。""] },
       { ""code"": 401, ""parameters"": [""この村は平和だ。""] },
+      { ""code"": 401, ""parameters"": [""\\n<\\c[4]男>""] },
       { ""code"": 102, ""parameters"": [[""はい"",""いいえ""],0,0,2,0] },
+      { ""code"": 108, ""parameters"": [""<Mini Label: 温室>""] },
+      { ""code"": 122, ""parameters"": [5,5,0,4,""\""勇者の叫び\""""] },
       { ""code"": 0, ""parameters"": [] }
     ] } ] }
   ]
@@ -201,6 +366,15 @@ public static partial class SelfTest
         Check("MV 对白提取", result.Segments.Any(s => s.Kind == "message" && s.Original.Contains("こんにちは")));
         Check("MV 选项提取", result.Segments.Any(s => s.Kind == "choice" && s.Original == "はい"));
         Check("MV 系统用语提取", result.Segments.Any(s => s.Locator == "terms.commands[0]"));
+        // 提取完整性（1.82.1）：插件注释标签里的文案、变量里存的台词、控制码包着的正文都不能丢
+        Check("MV 插件注释标签提取", result.Segments.Any(s => s.Original.Contains("温室")),
+            result.Segments.FirstOrDefault(s => s.Original.Contains("温室"))?.Original ?? "未提取");
+        Check("MV 变量台词提取（去掉 JS 引号）",
+            result.Segments.Any(s => s.Original == "勇者の叫び" && s.Kind == "message"),
+            result.Segments.FirstOrDefault(s => s.Original.Contains("勇者の叫び"))?.Original ?? "未提取");
+        Check("MV 控制码包着的正文不被当纯控制码丢弃",
+            result.Segments.Any(s => s.Original.Contains("\\c[4]") && s.Original.Contains("男")),
+            result.Segments.FirstOrDefault(s => s.Original.Contains("\\c[4]"))?.Original ?? "未提取");
 
         var project = new TranslationProject
         {
@@ -226,6 +400,11 @@ public static partial class SelfTest
         var after = File.ReadAllText(Path.Combine(data, "Map001.json"));
         Check("MV 回写内容正确", after.Contains("【译】こんにちは、旅の人。"));
         Check("MV 回写保留结构", after.Contains("\"code\"") && after.Contains("parameters"));
+        // 变量里的台词写回后必须重新变成带引号的 JS 字符串字面量，否则游戏里 \V[N] 显示会出问题
+        var quotedOk = after.Contains("\\\"【译】勇者の叫び\\\"");
+        Check("MV 变量台词回写仍带 JS 引号", quotedOk, quotedOk ? "已写成 \"台词\" 形态" : "引号形态不对");
+        Check("MV 插件注释标签回写", after.Contains("【译】<Mini Label: 温室>") || after.Contains("<Mini Label: 【译】温室>"),
+            "标签值已随整串翻译");
 
         Check("MV 备份已创建", patch.BackupId is not null && Directory.Exists(Path.Combine(AppPaths.BackupsDir, game.Id, patch.BackupId!)) && new BackupService().List(game.Id).Count >= 1, patch.BackupId ?? "");
 
@@ -244,6 +423,14 @@ public static partial class SelfTest
         Check("MV 运行时覆盖卸载", uok &&
               !File.Exists(Path.Combine(g, "www", "js", "plugins", "GTBoxTranslator.js")) &&
               !File.ReadAllText(Path.Combine(g, "www", "js", "plugins.js")).Contains("GTBoxTranslator"), umsg);
+
+        // D：注入可用时「写插件」降级为备选——界面上会先劝一次，用户坚持才写文件
+        var webRoot = Path.Combine(g, "www");
+        var idxPath = Path.Combine(webRoot, "index.html");
+        if (!File.Exists(idxPath)) File.WriteAllText(idxPath, "<!doctype html><html><body></body></html>");
+        var hostPlan = GTBox.Core.Runtime.RuntimeHostPlanner.Plan(game);
+        Check("D：MV 上「写插件」是备选（注入可用，写前先劝）",
+            hostPlan.Supported, hostPlan.Reason);
     }
 
     // ───────────────────────── MZ ─────────────────────────
@@ -417,6 +604,22 @@ public static partial class SelfTest
         File.WriteAllText(Path.Combine(wolf, "Data.wolf"), "WOLF");
         var det3 = EngineDetector.DetectInDirectory(wolf);
         Check("WOLF 识别", det3.EngineId == "wolf", det3.Reason);
+
+        // 认得出但暂不支持的引擎：要明确报名字，别静默落进「通用文本」让用户以为提取坏了
+        var bishop = Path.Combine(root, "Bishop");
+        Directory.CreateDirectory(Path.Combine(bishop, "GameData"));
+        File.WriteAllText(Path.Combine(bishop, "Game.exe"), "EXE");
+        File.WriteAllText(Path.Combine(bishop, "GameData", "data0.pack"), "PACK");
+        var det4 = EngineDetector.DetectInDirectory(bishop);
+        Check("BISHOP 引擎被点名（不再静默当通用文本）",
+            det4.EngineName.Contains("BISHOP") && det4.Reason.Contains("不支持"), det4.EngineName + "｜" + det4.Reason);
+
+        var pg = Path.Combine(root, "Pygame");
+        Directory.CreateDirectory(Path.Combine(pg, "pygame"));
+        File.WriteAllText(Path.Combine(pg, "Game.exe"), "EXE");
+        File.WriteAllText(Path.Combine(pg, "python313.dll"), "DLL");
+        var det5 = EngineDetector.DetectInDirectory(pg);
+        Check("pygame 引擎被点名", det5.EngineName.Contains("pygame"), det5.EngineName);
     }
 
     private static void WriteJson(string path, string json)

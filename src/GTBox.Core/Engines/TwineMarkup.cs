@@ -58,7 +58,7 @@ public static class TwineMarkup
     }
 
     /// <summary>按词典替换片段里的文本节点与属性值；标签、属性名、引号结构原样保留。</summary>
-    public static string Translate(string markup, IReadOnlyDictionary<string, string> dict, out int changed)
+    public static string Translate(string markup, IReadOnlyDictionary<string, string> dict, out int changed, HashSet<string>? matched = null)
     {
         changed = 0;
         var edits = new List<(int Start, int Length, string Replacement)>();
@@ -69,6 +69,7 @@ public static class TwineMarkup
             var t = raw.Trim();
             var key = Overlay.OverlayPackage.Normalize(t);
             if (!dict.TryGetValue(key, out var zh) || string.IsNullOrWhiteSpace(zh)) continue;
+            matched?.Add(key);
             var lead = raw.Length - raw.TrimStart().Length;
             var trail = raw.Length - raw.TrimEnd().Length;
             var rep = raw[..lead] + zh.Trim() + raw[(raw.Length - trail)..];
@@ -80,6 +81,7 @@ public static class TwineMarkup
             var raw = m.Groups[2].Value;
             var key = Overlay.OverlayPackage.Normalize(raw.Trim());
             if (!dict.TryGetValue(key, out var zh) || string.IsNullOrWhiteSpace(zh)) continue;
+            matched?.Add(key);
             edits.Add((m.Groups[2].Index, raw.Length, zh.Trim()));
         }
 

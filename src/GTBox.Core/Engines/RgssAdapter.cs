@@ -157,17 +157,19 @@ public sealed class RgssAdapter : IEngineAdapter
             .GroupBy(s => s.File, StringComparer.OrdinalIgnoreCase).ToList();
         if (groups.Count == 0) { result.Warnings.Add("没有需要回写的译文"); return result; }
 
-        if (options.CreateBackup)
+        if (!options.PreviewOnly && options.CreateBackup)
             result.BackupId = new BackupService().Create(game, groups.Select(g => g.Key), "patch", "RGSS 回写前备份").Id;
 
         foreach (var group in groups)
         {
+            if (!options.Allows(group.Key)) continue;
             ct.ThrowIfCancellationRequested();
-            var path = Path.Combine(game.RootDir, group.Key.Replace('/', Path.DirectorySeparatorChar));
+            var path = BackupService.SafeCombine(game.RootDir, group.Key);
+            if (path is null) { result.Warnings.Add("路径不在游戏目录内，已跳过：" + group.Key); continue; }
             if (!File.Exists(path)) { result.Warnings.Add("文件不存在：" + group.Key); continue; }
             try
             {
-                if (options.ClearReadOnly) File.SetAttributes(path, File.GetAttributes(path) & ~FileAttributes.ReadOnly);
+                if (!options.PreviewOnly && options.ClearReadOnly) File.SetAttributes(path, File.GetAttributes(path) & ~FileAttributes.ReadOnly);
                 var raw = File.ReadAllBytes(path);
                 var doc = MarshalDocument.Parse(raw);
                 if (!doc.Complete)
@@ -179,7 +181,7 @@ public sealed class RgssAdapter : IEngineAdapter
                 var replacements = new Dictionary<int, byte[]>();
                 foreach (var seg in group)
                 {
-                    if (!int.TryParse(seg.Locator, out var ordinal)) continue;
+                    if (!int.TryParse(seg.Locator, out var ordinal)) { result.Warnings.Add($"{seg.File} · {seg.Locator} 定位无效，已跳过"); continue; }
                     var target = doc.Strings.FirstOrDefault(s => s.Ordinal == ordinal);
                     if (target is null) { result.Warnings.Add($"{seg.File}#{ordinal} 不存在，跳过"); continue; }
                     if (target.Decode(enc) != seg.Original) { result.Warnings.Add($"{seg.File}#{ordinal} 原文不匹配，跳过"); continue; }
@@ -193,7 +195,8 @@ public sealed class RgssAdapter : IEngineAdapter
                 }
                 if (replacements.Count == 0) continue;
                 var output = doc.Splice(replacements);
-                File.WriteAllBytes(path, output);
+                if (!options.PreviewOnly) EncodingHelper.WriteBytes(path, output);
+                result.ChangedPaths.Add(group.Key);
                 result.FilesChanged++;
                 result.ValuesChanged += replacements.Count;
                 progress?.Report($"{group.Key}：写入 {replacements.Count} 条");

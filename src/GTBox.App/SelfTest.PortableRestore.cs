@@ -51,7 +51,12 @@ public static partial class SelfTest
             if (Directory.Exists(backupDir)) Directory.Delete(backupDir, true);
 
             // 4) 用 zip 复原到"另一台电脑"的游戏目录
-            var (count, info) = PortableRestoreKit.Import(zip, newDir);
+            var newGame = new GameEntry
+            {
+                Id = gameId, Title = "便携测试", EngineId = "mv", EngineName = "RPG Maker MV",
+                ExePath = Path.Combine(newDir, "Game.exe"), RootDir = newDir
+            };
+            var (count, info, _) = PortableRestoreKit.Import(zip, newGame);
             var restoredA = File.ReadAllBytes(Path.Combine(newDir, "data", "Map001.json"));
             var restoredB = File.ReadAllBytes(Path.Combine(newDir, "data", "System.json"));
             Check("还原包：在新目录能恢复全部原文件",
@@ -66,7 +71,7 @@ public static partial class SelfTest
             using (var z = System.IO.Compression.ZipFile.Open(junk, System.IO.Compression.ZipArchiveMode.Update))
                 z.CreateEntry("readme.txt");
             var threw = false;
-            try { PortableRestoreKit.Import(junk, newDir); } catch (InvalidDataException) { threw = true; }
+            try { PortableRestoreKit.Import(junk, newGame); } catch (InvalidDataException) { threw = true; }
             Check("还原包：拿错文件会明确报错", threw, "抛 InvalidDataException");
 
             if (Directory.Exists(root)) Directory.Delete(root, true);

@@ -5,14 +5,16 @@ using GTBox.Core.Models;
 namespace GTBox.Core.Engines;
 
 /// <summary>
-/// Electron 游戏：读 <c>resources/app.asar</c> 里的 JSON 文本（只读）。
+/// Electron 游戏：读 <c>resources/app.asar</c> 里的文本，**可写回**（重打包 asar，写前自动备份）。
 ///
-/// 只处理 <c>game/**/*.json</c>，跳过：
-/// - <c>game/i18n/**</c>（那是译文表，不是原文）
-/// - <c>package.json</c> / <c>*.js</c> / 字体 / 图片 / 视频
+/// 提取范围：
+/// - <c>game/**/*.json</c>：按结构取字符串（主要文案在这里）
+/// - <c>game/i18n/&lt;语言&gt;/**</c>：**源语言**的表当原文收下，非源语言的表跳过（v1.84.15 起）
+/// - <c>game/**/*.js</c> / <c>*.html</c>：只取 UI 文案，<c>Kind=runtime</c>，**只读不回写**
+///   （打包后的运行时代码，改它风险高；界面文案以 JSON 里的为准）
 ///
-/// 回写尚未实现：Electron 包的完整性校验虽然默认关闭，但重打包要自己重建 asar 头，
-/// 先只做"能提取 + 能翻译 + 能导出"，写回留给后续版本。
+/// 回写：把译文按「带引号的 JSON 字面量」精确替换回包内 JSON，改完必须仍是合法 JSON，
+/// 否则放弃该文件；随后重建 asar 头并原子替换，写前备份 app.asar。
 /// </summary>
 public sealed class ElectronAdapter : IEngineAdapter
 {
@@ -34,13 +36,45 @@ public sealed class ElectronAdapter : IEngineAdapter
         return candidates.FirstOrDefault(File.Exists);
     }
 
-    private static bool IsGameJson(string name)
+    private static bool IsGameJson(string name, string? sourceLang = null)
     {
         if (!name.StartsWith("game/", StringComparison.OrdinalIgnoreCase)) return false;
         if (!name.EndsWith(".json", StringComparison.OrdinalIgnoreCase)) return false;
-        if (name.StartsWith("game/i18n/", StringComparison.OrdinalIgnoreCase)) return false;
+        if (IsNonSourceI18n(name, sourceLang)) return false;
         if (name.Contains("node_modules/", StringComparison.OrdinalIgnoreCase)) return false;
         return true;
+    }
+
+    /// <summary>
+    /// <c>game/i18n/</c> 下**非源语言**的语言包才算译文表、要跳过；
+    /// 源语言（默认 en）的包是原文，必须提取——否则把英文原文放在
+    /// <c>game/i18n/en.json</c> 的游戏会被整包跳过，一条都提不到。
+    /// 没有语言段的文件（如 <c>game/i18n/index.json</c>）不是文本，跳过。
+    /// </summary>
+    internal static bool IsNonSourceI18n(string name, string? sourceLang)
+    {
+        const string prefix = "game/i18n/";
+        if (!name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) return false;
+        var rest = name[prefix.Length..];
+        var slash = rest.IndexOf('/');
+        var seg = slash < 0 ? rest : rest[..slash];
+        if (seg.EndsWith(".json", StringComparison.OrdinalIgnoreCase)) seg = seg[..^5];
+        if (seg.Length is < 2 or > 8) return true;                       // index 之类
+        if (!seg.All(ch => char.IsLetter(ch) || ch == '_' || ch == '-')) return true;
+        var src = string.IsNullOrWhiteSpace(sourceLang) ? "en" : sourceLang!;
+        return !LocaleMatches(seg, src);
+    }
+
+    /// <summary>语言标签是否等价（en / en_US / en-US / pt-BR 这类）。</summary>
+    internal static bool LocaleMatches(string a, string b)
+    {
+        static string Primary(string s)
+        {
+            var norm = s.Replace('-', '_');
+            var cut = norm.IndexOf('_');
+            return (cut < 0 ? norm : norm[..cut]).ToLowerInvariant();
+        }
+        return Primary(a) == Primary(b);
     }
 
     public ExtractionResult Extract(GameEntry game, ExtractionOptions options,
@@ -67,10 +101,11 @@ public sealed class ElectronAdapter : IEngineAdapter
             return result;
         }
 
-        var jsonEntries = archive.Entries.Where(e => IsGameJson(e.Name)).ToList();
+        var jsonEntries = archive.Entries.Where(e => IsGameJson(e.Name, options.SourceLang)).ToList();
+        // 真正被跳过的数量：按同一套判定算，避免"源语言换了但提示还说 23 个"
         var i18nCount = archive.Entries.Count(e =>
-            e.Name.StartsWith("game/i18n/", StringComparison.OrdinalIgnoreCase) &&
-            e.Name.EndsWith(".json", StringComparison.OrdinalIgnoreCase));
+            e.Name.EndsWith(".json", StringComparison.OrdinalIgnoreCase) &&
+            IsNonSourceI18n(e.Name, options.SourceLang));
 
         foreach (var entry in jsonEntries)
         {
@@ -98,7 +133,7 @@ public sealed class ElectronAdapter : IEngineAdapter
         var jsAdded = ScanJsUi(archive, options, result, ct) + ScanHtmlUi(archive, options, result, ct);
 
         if (i18nCount > 0)
-            result.Warnings.Add($"跳过 {i18nCount} 个 game/i18n/*.json（那是已有译文，不是原文）。");
+            result.Warnings.Add($"跳过 {i18nCount} 个非源语言的 game/i18n 语言包（那是译文，不是原文）。");
 
         result.Warnings.Add("Electron 的写回会重打包 app.asar（写前自动备份、写后校验）；" +
                             "游戏语言若仍显示原文，检查游戏内语言设置或 i18n 表是否优先。");
@@ -311,6 +346,7 @@ public sealed class ElectronAdapter : IEngineAdapter
 
         var replacements = new Dictionary<string, byte[]>(StringComparer.Ordinal);
         var skippedKeys = 0;
+        var jsSkipped = 0;
         foreach (var group in groups)
         {
             ct.ThrowIfCancellationRequested();
@@ -327,7 +363,12 @@ public sealed class ElectronAdapter : IEngineAdapter
             foreach (var seg in group)
             {
                 var origin = seg.Original;
-                if (origin.Length == 0 || seg.Kind == "other") { skippedKeys++; continue; }
+                if (origin.Length == 0 || seg.Kind == "other")
+                {
+                    if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 键名或空原文，已跳过");
+                    skippedKeys++;
+                    continue;
+                }
                 if (!map.ContainsKey(origin)) map[origin] = seg.Translated;
             }
             if (map.Count == 0) continue;
@@ -342,18 +383,32 @@ public sealed class ElectronAdapter : IEngineAdapter
             {
                 var needle = SerializeLiteral(origin);      // 带引号、已转义（中文保持原样，不转 \uXXXX）
                 var replacement = SerializeLiteral(translated);
-                if (!updated.Contains(needle, StringComparison.Ordinal)) continue;
-                var before = updated.Length;
+                if (!updated.Contains(needle, StringComparison.Ordinal))
+                {
+                    if (options.PreviewOnly) result.Warnings.Add($"{entryName} 找不到原文：{origin}");
+                    continue;
+                }
                 updated = updated.Replace(needle, replacement, StringComparison.Ordinal);
-                if (updated.Length != before) changed++;
+                changed++;
             }
             if (updated == text) continue;
 
-            // 必须还是合法 JSON，否则宁可不改这个文件
-            try { System.Text.Json.Nodes.JsonNode.Parse(updated); }
-            catch (Exception ex)
+            // .json 必须还是合法 JSON，否则宁可不改这个文件。
+            // .js 是打包后的运行时代码（提取时那些 UI 文案是 Kind=runtime、只读），
+            // 不能拿 JsonNode.Parse 去校验它 —— 以前对 .js 也解析，导致每个 js 都报
+            // 「替换后 JSON 不合法」，既误导用户又白干活。改成明确跳过，并只提示一次。
+            if (entryName.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
             {
-                result.Warnings.Add($"{entryName}：替换后 JSON 不合法，已放弃（{ex.Message}）");
+                try { System.Text.Json.Nodes.JsonNode.Parse(updated); }
+                catch (Exception ex)
+                {
+                    result.Warnings.Add($"{entryName}：替换后 JSON 不合法，已放弃（{ex.Message}）");
+                    continue;
+                }
+            }
+            else
+            {
+                jsSkipped++;
                 continue;
             }
 
@@ -365,6 +420,8 @@ public sealed class ElectronAdapter : IEngineAdapter
 
         if (skippedKeys > 0)
             result.Warnings.Add($"有 {skippedKeys} 条译文对应的是 JSON 键名（不是文案），写回时不动它们。");
+        if (jsSkipped > 0)
+            result.Warnings.Add($"有 {jsSkipped} 个 .js 里的文案没有回写（打包后的运行时代码，只读；界面文案以 JSON 里的为准）。");
         if (replacements.Count == 0)
         {
             result.Warnings.Add("没有内容可写（原文可能已经变了，建议重新提取）");
@@ -372,6 +429,13 @@ public sealed class ElectronAdapter : IEngineAdapter
         }
 
         // 备份 → 写临时包 → 校验 → 原子替换
+        var physicalFile = Path.GetRelativePath(game.RootDir, asarPath);
+        if (!options.Allows(physicalFile)) throw new IOException("目标文件在预览后发生变化，请重新预览。");
+        result.ChangedPaths.Add(physicalFile);
+        if (options.PreviewOnly)
+        {
+            return result;
+        }
         if (options.CreateBackup)
         {
             try

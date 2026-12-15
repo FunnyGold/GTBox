@@ -229,6 +229,7 @@ public sealed class TwineAdapter : IEngineAdapter
         }
 
         // 原文 → 译文（归一化后匹配，和写回其它引擎一致）
+        var matched = options.PreviewOnly ? new HashSet<string>(StringComparer.Ordinal) : null;
         var dict = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var s in project.Segments)
         {
@@ -278,6 +279,7 @@ public sealed class TwineAdapter : IEngineAdapter
                 var key = Overlay.OverlayPackage.Normalize(t);
                 if (dict.TryGetValue(key, out var zh) && !string.IsNullOrWhiteSpace(zh))
                 {
+                    matched?.Add(key);
                     // 保留首尾空白
                     var lead = t.Length - t.TrimStart().Length;
                     var trail = t.Length - t.TrimEnd().Length;
@@ -288,7 +290,7 @@ public sealed class TwineAdapter : IEngineAdapter
                 pos = start + length;
             }
             sb.Append(plain, pos, plain.Length - pos);
-            var withAttrs = TwineMarkup.Translate(sb.ToString(), dict, out var attrChanged);
+            var withAttrs = TwineMarkup.Translate(sb.ToString(), dict, out var attrChanged, matched);
             if (attrChanged > 0) changed = true;
             if (!changed) continue;
 
@@ -314,6 +316,7 @@ public sealed class TwineAdapter : IEngineAdapter
                 if (TwineCodeGuard.WhyUnsafe(text, lit.Start, lit.Length, lit.Value, applyCodeValues) is not null) continue;
                 var key = Overlay.OverlayPackage.Normalize(lit.Value);
                 if (!dict.TryGetValue(key, out var zh) || string.IsNullOrWhiteSpace(zh)) continue;
+                matched?.Add(key);
                 var escaped = TwineDocument.EscapeJs(zh.Trim(), lit.Quote);
                 edits.Add((lit.Start, lit.Length, $"{lit.Quote}{escaped}{lit.Quote}"));
             }
@@ -327,12 +330,16 @@ public sealed class TwineAdapter : IEngineAdapter
             foreach (var lit in JsLiterals.Scan(script.Content, script.ContentStart))
             {
                 if (!TwineMarkup.LooksLikeMarkup(lit.Value)) continue;
-                var translated = TwineMarkup.Translate(lit.Value, dict, out var fragChanged);
+                var translated = TwineMarkup.Translate(lit.Value, dict, out var fragChanged, matched);
                 if (fragChanged == 0) continue;
                 var escaped = TwineDocument.EscapeJs(translated, lit.Quote);
                 edits.Add((lit.Start, lit.Length, $"{lit.Quote}{escaped}{lit.Quote}"));
             }
         }
+
+        if (matched != null)
+            foreach (var seg in project.Segments.Where(s => !matched.Contains(Overlay.OverlayPackage.Normalize(s.Original))))
+                result.Warnings.Add($"{seg.File} · {seg.Locator} 没有可替换的原文：{seg.Original}");
 
         if (edits.Count == 0)
         {
@@ -354,7 +361,16 @@ public sealed class TwineAdapter : IEngineAdapter
         outText.Append(text, cursor, text.Length - cursor);
 
         // 备份
-        string? backupId = null;
+        string? backupId = options.PreparedBackupId;
+        var physicalFile = Path.GetRelativePath(game.RootDir, html);
+        if (!options.Allows(physicalFile)) throw new IOException("目标文件在预览后发生变化，请重新预览。");
+        result.ChangedPaths.Add(physicalFile);
+        if (options.PreviewOnly)
+        {
+            result.ValuesChanged = applied;
+            result.FilesChanged = 1;
+            return result;
+        }
         if (options.CreateBackup)
         {
             try
@@ -362,17 +378,22 @@ public sealed class TwineAdapter : IEngineAdapter
                 var rel = Path.GetRelativePath(game.RootDir, html).Replace('\\', '/');
                 backupId = new BackupService().Create(game, new[] { rel }, "patch", "写回 Twine HTML 前备份").Id;
             }
-            catch (Exception ex) { result.Warnings.Add("备份失败：" + ex.Message); }
+            catch (Exception ex)
+            {
+                // 备份失败就绝不能覆盖游戏文件：写下去就没有可还原的原版了
+                result.Warnings.Add("备份失败，已中止写回（游戏文件未被修改）：" + ex.Message);
+                return result;
+            }
         }
 
         // 写回 + 自校验
         var bytes = new System.Text.UTF8Encoding(false).GetBytes(outText.ToString());
-        File.WriteAllBytes(html, bytes);
+        EncodingHelper.WriteBytes(html, bytes);
 
         var check = TwineDocument.Parse(File.ReadAllText(html, System.Text.Encoding.UTF8));
         if (check is null || check.Passages.Count != doc.Passages.Count)
         {
-            // 校验不过就用备份还原（备份一定在，前面 CreateBackup 失败会直接中止）
+            // 校验不过就用备份还原（备份失败时上面已经中止写回，走不到这里）
             var msg = check is null
                 ? "写回后无法解析 <tw-storydata>"
                 : $"passage 数变化（{doc.Passages.Count} → {check.Passages.Count}）";
@@ -381,9 +402,11 @@ public sealed class TwineAdapter : IEngineAdapter
             {
                 try { restored = new BackupService().Restore(game, backupId).ok; } catch { }
             }
-            result.Warnings.Add(msg + (restored ? "，已自动从备份还原" : "，请手动用备份还原！"));
-            result.FilesChanged = restored ? 0 : 1;
-            result.ValuesChanged = restored ? 0 : applied;
+            if (!restored)
+                throw new InvalidOperationException(msg + "，自动还原失败，游戏文件当前处于已改写状态，请手动用备份还原");
+            result.Warnings.Add(msg + "，已自动从备份还原");
+            result.FilesChanged = 0;
+            result.ValuesChanged = 0;
             return result;
         }
 

@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using System.Text.RegularExpressions;
 using GTBox.Core.Models;
 using GTBox.Core.Storage;
@@ -82,20 +82,51 @@ public sealed class RenpyAdapter : IEngineAdapter
                 result.Warnings.Add("脚本是 .rpyc（编译产物）：只读提取，译文不会写回。");
         }
 
+        DedupeCompiled(result);
+
         result.Summary = $"扫描 {result.FilesScanned} 个脚本，提取 {result.Segments.Count} 条对白/选项";
         Log.Info(result.Summary);
         return result;
+    }
+
+    /// <summary>
+    /// 合并重复句：Ren'Py 的译文覆盖层是**按字符串**匹配的，同一句只需要一条译文，
+    /// 写一次就覆盖全部出现位置。实测 seeds-of-chaos 重复率 37%（158,273 → 99,699），
+    /// 合并后翻译量直接少三分之一。
+    /// 只对 rpyc| 片段去重：散装 .rpy 是按行定位的，去重会破坏行号映射。
+    /// </summary>
+    private static void DedupeCompiled(ExtractionResult result)
+    {
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        var kept = new List<Segment>(result.Segments.Count);
+        int removed = 0;
+        foreach (var seg in result.Segments)
+        {
+            if (seg.File.StartsWith("rpyc|", StringComparison.OrdinalIgnoreCase))
+            {
+                var key = (seg.Original ?? "").Trim();
+                if (key.Length > 0 && !seen.Add(key)) { removed++; continue; }
+            }
+            kept.Add(seg);
+        }
+        if (removed == 0) return;
+        result.Segments.Clear();
+        result.Segments.AddRange(kept);
+        result.Warnings.Add($"已合并 {removed:N0} 条重复句（Ren'Py 覆盖层按字符串匹配，同一句只翻一次就能覆盖所有出现位置）");
     }
 
     /// <summary>散装 .rpyc（game 目录下）：只读扫描文本段。</summary>
     private static void ScanLooseCompiled(GameEntry game, ExtractionOptions options,
         ExtractionResult result, IProgress<string>? progress)
     {
+        // 根目录用 AllDirectories 会把 game\ 再扫一遍，所以先按完整路径去重
+        var seenPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var dir in new[] { Path.Combine(game.RootDir, "game"), game.RootDir })
         {
             if (!Directory.Exists(dir)) continue;
             foreach (var file in Directory.EnumerateFiles(dir, "*.rpyc", SearchOption.AllDirectories))
             {
+                if (!seenPaths.Add(Path.GetFullPath(file))) continue;
                 var relCheck = Path.GetRelativePath(game.RootDir, file).Replace('\\', '/');
                 // 跳过 Ren'Py 引擎自带脚本（renpy/common/*）、库和缓存，以及译文目录（tl/）
                 if (relCheck.StartsWith("renpy/", StringComparison.OrdinalIgnoreCase) ||
@@ -271,32 +302,84 @@ public sealed class RenpyAdapter : IEngineAdapter
     public PatchResult Apply(GameEntry game, TranslationProject project, PatchOptions options, IProgress<string>? progress, CancellationToken ct)
     {
         var result = new PatchResult();
+        // 只有"真正的散装 .rpy"才走按行替换；rpyc|（编译脚本）与 归档|（rpa 内）走覆盖层或跳过
         var groups = project.Segments
-            .Where(s => !s.Excluded && s.HasTranslation && s.Original != s.Translated)
+            .Where(s => !s.Excluded && s.HasTranslation && s.Original != s.Translated &&
+                        !s.File.StartsWith("rpyc|", StringComparison.OrdinalIgnoreCase) &&
+                        !s.File.Contains('|'))
             .GroupBy(s => s.File, StringComparer.OrdinalIgnoreCase).ToList();
-        if (groups.Count == 0) { result.Warnings.Add("没有需要回写的译文"); return result; }
 
-        if (options.CreateBackup)
+        // 来自 .rpyc（编译产物）的译文：不改编译产物，按官方机制生成 translate strings 覆盖层
+        var compiledPairs = project.Segments
+            .Where(s => !s.Excluded && s.HasTranslation && s.Original != s.Translated &&
+                        s.File.StartsWith("rpyc|", StringComparison.OrdinalIgnoreCase))
+            .Select(s => (Original: s.Original, Translated: s.Translated))
+            .ToList();
+        if (compiledPairs.Count > 0)
+        {
+            var preview = RenpyTranslationOverlay.Build(compiledPairs);
+            var entries = preview.Split('\n').Count(l => l.TrimStart().StartsWith("old \"", StringComparison.Ordinal));
+            if (options.PreviewOnly)
+            {
+                if (entries > 0)
+                {
+                    result.Warnings.Add($"预览：将生成 game\\{RenpyTranslationOverlay.FileName}（{entries} 条译文，重启游戏生效；删掉该文件即可卸载）");
+                    result.ValuesChanged += entries;
+                }
+            }
+            else if (entries > 0 && options.Allows("game/" + RenpyTranslationOverlay.FileName))
+            {
+                var (ok, msg, written) = RenpyTranslationOverlay.Write(game, compiledPairs);
+                if (ok)
+                {
+                    result.ChangedPaths.Add("game/" + RenpyTranslationOverlay.FileName);
+                    result.FilesChanged++;
+                    result.ValuesChanged += written;
+                    progress?.Report(msg);
+                }
+                else result.Warnings.Add(msg);
+            }
+        }
+
+        if (groups.Count == 0 && compiledPairs.Count == 0)
+        {
+            result.Warnings.Add("没有需要回写的译文");
+            return result;
+        }
+        if (groups.Count == 0)
+        {
+            Log.Info(result.Summary);
+            return result;      // 纯 .rpyc 项目：覆盖层已处理完
+        }
+
+        if (!options.PreviewOnly && options.CreateBackup)
             result.BackupId = new BackupService().Create(game, groups.Select(g => g.Key), "patch", "Ren'Py 回写前备份").Id;
 
         foreach (var group in groups)
         {
+            if (!options.Allows(group.Key)) continue;
             ct.ThrowIfCancellationRequested();
-            var path = Path.Combine(game.RootDir, group.Key.Replace('/', Path.DirectorySeparatorChar));
+            var path = BackupService.SafeCombine(game.RootDir, group.Key);
+            if (path is null) { result.Warnings.Add("路径不在游戏目录内，已跳过：" + group.Key); continue; }
             if (!File.Exists(path)) { result.Warnings.Add("文件不存在：" + group.Key); continue; }
             try
             {
-                if (options.ClearReadOnly) File.SetAttributes(path, File.GetAttributes(path) & ~FileAttributes.ReadOnly);
+                if (!options.PreviewOnly && options.ClearReadOnly) File.SetAttributes(path, File.GetAttributes(path) & ~FileAttributes.ReadOnly);
                 var (text, enc) = EncodingHelper.ReadText(path);
                 var newline = text.Contains("\r\n") ? "\r\n" : "\n";
                 var lines = text.Replace("\r\n", "\n").Split('\n');
                 int changed = 0;
                 foreach (var seg in group)
                 {
-                    if (!int.TryParse(seg.Locator, out var ln) || ln < 1 || ln > lines.Length) continue;
+                    if (!int.TryParse(seg.Locator, out var ln) || ln < 1 || ln > lines.Length) { result.Warnings.Add($"{seg.File} · {seg.Locator} 定位无效，已跳过"); continue; }
                     var line = lines[ln - 1];
                     var m = SayLine.Match(line);
                     if (!m.Success || m.Groups["text"].Value != seg.Original) { result.Warnings.Add($"{seg.File}:{ln} 原文不匹配，跳过"); continue; }
+                    if (!EncodingHelper.CanEncode(enc, seg.Translated))
+                    {
+                        result.Warnings.Add($"{seg.File}:{ln} 译文里有 {enc.WebName} 表示不了的字，已跳过");
+                        continue;
+                    }
                     var g = m.Groups["text"];
                     var replaced = line[..g.Index] + Escape(seg.Translated) + line[(g.Index + g.Length)..];
                     lines[ln - 1] = replaced;
@@ -304,7 +387,8 @@ public sealed class RenpyAdapter : IEngineAdapter
                 }
                 if (changed > 0)
                 {
-                    EncodingHelper.WriteText(path, string.Join(newline, lines), enc);
+                    if (!options.PreviewOnly) EncodingHelper.WriteText(path, string.Join(newline, lines), enc);
+                    result.ChangedPaths.Add(group.Key);
                     result.FilesChanged++;
                     result.ValuesChanged += changed;
                     progress?.Report($"{group.Key}：{changed} 条");

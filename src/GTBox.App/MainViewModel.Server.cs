@@ -1,6 +1,8 @@
 using System.Diagnostics;
 using System.IO;
 using GTBox.Core;
+using GTBox.Core.Engines;
+using GTBox.Core.Models;
 using GTBox.Core.Saves;
 using GTBox.Core.Translation;
 using GTBox.Core.Server;
@@ -135,6 +137,143 @@ public partial class MainViewModel
     {
         UnpackPckCommand = new AsyncRelayCommand(UnpackPckAsync, () => !Busy);
         PackPckCommand = new AsyncRelayCommand(PackPckAsync, () => !Busy);
+        BuildGodotOverlayCommand = new AsyncRelayCommand(BuildGodotOverlayAsync, () => !Busy);
+        AssessGameCommand = new AsyncRelayCommand(AssessGameAsync, () => !Busy && SelectedGame != null);
+        LaunchGodotOverlayCommand = new AsyncRelayCommand(LaunchGodotOverlayAsync, () => !Busy);
+        RemoveGodotOverlayCommand = new AsyncRelayCommand(RemoveGodotOverlayAsync, () => !Busy);
+    }
+
+    // ───────────── Godot 覆盖包（注入式翻译：不改游戏文件，删掉即卸载）─────────────
+
+    private string _godotGodotOverlayStatus = "";
+    public string GodotOverlayStatus
+    {
+        get => _godotGodotOverlayStatus;
+        private set { _godotGodotOverlayStatus = value; OnPropertyChanged(); }
+    }
+
+    public AsyncRelayCommand BuildGodotOverlayCommand { get; private set; } = null!;
+    public AsyncRelayCommand AssessGameCommand { get; private set; } = null!;
+    public AsyncRelayCommand LaunchGodotOverlayCommand { get; private set; } = null!;
+    public AsyncRelayCommand RemoveGodotOverlayCommand { get; private set; } = null!;
+
+    /// <summary>让用户挑一个 Godot 游戏的主程序，返回 GameEntry（引擎不对就报错返回 null）。</summary>
+    private GameEntry? PickGodotGame()
+    {
+        var file = Ui.PickFile("游戏主程序|*.exe|所有文件|*.*", "选择 Godot 游戏的主程序（游戏目录里那个 .exe）");
+        if (string.IsNullOrEmpty(file)) return null;
+        var det = EngineDetector.Detect(file);
+        if (!string.Equals(det.EngineId, "godot", StringComparison.OrdinalIgnoreCase))
+        {
+            Ui.Error($"这个游戏是 {det.EngineName}（{det.EngineId}），覆盖包只适用于 Godot。");
+            return null;
+        }
+        return new GameEntry
+        {
+            Id = LibraryStore.ComputeId(file),
+            ExePath = det.ExePath,
+            RootDir = det.RootDir,
+            EngineId = "godot",
+            EngineName = det.EngineName,
+            Title = det.Title
+        };
+    }
+
+    /// <summary>体检当前游戏：引擎/打包/能力/实测提取条数，只读，不建项目。</summary>
+    private async Task AssessGameAsync()
+    {
+        var game = SelectedGame;
+        if (game is null) return;
+        Busy = true; BusyText = "正在体检…";
+        try
+        {
+            var report = await Task.Run(() => GTBox.Core.CommandLine.AssessCommand.Probe(game.ExePath, 180));
+            var caps = report.Capabilities;
+            var lines = new List<string>
+            {
+                $"引擎：{report.EngineName}（{report.EngineId}，置信度 {report.Confidence}）",
+                $"打包：{report.Packaging}",
+                $"能力：{(caps.Count == 0 ? "只读/未支持" : string.Join(" · ", caps))}"
+            };
+            if (report.Cheats.Count > 0) lines.Add("作弊方式：" + string.Join("、", report.Cheats));
+            lines.Add(report.Error is null
+                ? $"实测提取：{report.Segments:N0} 条 / {report.Files:N0} 个文件（{report.Seconds:F1} 秒）"
+                : $"实测提取：失败（{report.Error}）");
+            foreach (var n in report.Notes) lines.Add("备注：" + n);
+            Ui.Info($"【{report.Title}】\n\n" + string.Join("\n", lines));
+            StatusText = report.Error is null
+                ? $"体检完成：{report.Title} → {report.Segments:N0} 条（{string.Join("、", caps)}）"
+                : $"体检完成（有问题）：{report.Error}";
+        }
+        catch (Exception ex)
+        {
+            Ui.Error("体检失败：" + ex.Message);
+            StatusText = "体检失败：" + ex.Message;
+        }
+        finally { Busy = false; BusyText = ""; }
+    }
+
+    private async Task BuildGodotOverlayAsync()
+    {
+        var game = PickGodotGame();
+        if (game is null) return;
+
+        if (!GodotOverlay.SupportsPathOverrides(game))
+        {
+            Ui.Error("这个游戏的导出构建关闭了“路径覆盖”（导出时禁用了外部资源加载），" +
+                "Godot 会拒绝覆盖包启动参数，所以覆盖包用不了。\n\n" +
+                "这类游戏请走常规流程：提取 → 翻译 → 回写。");
+            return;
+        }
+
+        var project = ProjectStore.Load(game.Id);
+        if (project is null || project.DoneCount == 0)
+        {
+            Ui.Error("这个游戏还没有译文。先在翻译页提取并翻译，再来生成覆盖包。");
+            return;
+        }
+
+        var estimate = GodotOverlay.EstimateSize(game) ?? 0;
+        var mb = estimate / 1048576.0;
+        if (!Ui.Confirm($"覆盖包 = 原游戏数据的完整副本（约 {mb:0} MB），生成后放在游戏目录下，原文件不动。\n\n" +
+                        $"项目 {project.Total} 条，已翻译 {project.DoneCount} 条。\n继续生成？"))
+            return;
+
+        Busy = true; BusyText = "生成 Godot 覆盖包…";
+        try
+        {
+            var progress = new Progress<string>(m => { BusyText = "生成覆盖包：" + m; GodotOverlayStatus = m; });
+            var (ok, msg) = await Task.Run(() => GodotOverlay.Build(game, project, progress));
+            GodotOverlayStatus = msg;
+            StatusText = msg;
+            if (ok) Ui.Info(msg); else Ui.Error(msg);
+        }
+        catch (Exception ex)
+        {
+            GodotOverlayStatus = "生成失败：" + ex.Message;
+            Ui.Error("生成覆盖包失败：" + ex.Message);
+        }
+        finally { Busy = false; BusyText = ""; }
+    }
+
+    private async Task LaunchGodotOverlayAsync()
+    {
+        var game = PickGodotGame();
+        if (game is null) return;
+        var (ok, msg) = await Task.Run(() => GodotOverlay.Launch(game));
+        GodotOverlayStatus = msg;
+        StatusText = msg;
+        if (!ok) Ui.Error(msg);
+    }
+
+    private async Task RemoveGodotOverlayAsync()
+    {
+        var game = PickGodotGame();
+        if (game is null) return;
+        var (ok, msg) = await Task.Run(() => GodotOverlay.Remove(game));
+        GodotOverlayStatus = msg;
+        StatusText = msg;
+        if (ok) Ui.Info(msg); else Ui.Error(msg);
     }
 
     private async Task UnpackPckAsync()

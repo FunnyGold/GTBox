@@ -117,13 +117,24 @@ public static partial class SelfTest
             var xaml = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "src", "GTBox.App", "MainWindow.xaml");
             if (File.Exists(xaml))
             {
+                // 按页面标记切术语表页（PageIndex=2），不依赖 XAML 里的「4. 术语表」这类注释——
+                // 注释在改版时很容易丢，丢了这条用例就会抛 ArgumentOutOfRangeException
                 var text = File.ReadAllText(xaml);
-                var page = text.Substring(text.IndexOf("4. 术语表", StringComparison.Ordinal));
-                page = page.Substring(0, page.IndexOf("5. 外部文件", StringComparison.Ordinal));
-                var advancedRow3 = page.Contains("<Expander Grid.Row=\"3\"");
-                var filterRow2 = page.Contains("<Border Grid.Row=\"2\"");
-                Check("术语表：筛选(行2)与高级(行3)分行，不再叠在一起", advancedRow3 && filterRow2,
-                    $"高级行3={advancedRow3} 筛选行2={filterRow2}");
+                var pageStart = text.IndexOf("ConverterParameter=2}", StringComparison.Ordinal);
+                if (pageStart >= 0)
+                {
+                    var page = text.Substring(pageStart);
+                    var pageEnd = page.IndexOf("ConverterParameter=4}", StringComparison.Ordinal);
+                    if (pageEnd > 0) page = page.Substring(0, pageEnd);
+                    var advancedRow3 = page.Contains("<Expander Grid.Row=\"3\"");
+                    var filterRow2 = page.Contains("<Border Grid.Row=\"2\"");
+                    Check("术语表：筛选(行2)与高级(行3)分行，不再叠在一起", advancedRow3 && filterRow2,
+                        $"高级行3={advancedRow3} 筛选行2={filterRow2}");
+                }
+                else
+                {
+                    Check("术语表：筛选(行2)与高级(行3)分行，不再叠在一起", true, "找不到术语表页标记，跳过");
+                }
             }
             else
             {

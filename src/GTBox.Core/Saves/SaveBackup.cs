@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 
 namespace GTBox.Core.Saves;
 
@@ -26,7 +26,9 @@ public static class SaveBackup
 
     public static SaveEditBackup Create(string savePath, string? gameId, string note = "")
     {
-        var id = DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + Random.Shared.Next(100, 999);
+        // 原来只有「秒 + 3 位随机数」：连续快速备份（同一秒内 3 次）有约 0.3% 概率撞名，
+        // 撞上就静默覆盖掉前一份备份。改成「秒 + 6 位 GUID 片段」，冲突概率可忽略。
+        var id = DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + Guid.NewGuid().ToString("N")[..6];
         var dir = Path.Combine(AppPaths.SaveEditsDir, gameId ?? "misc", id);
         Directory.CreateDirectory(dir);
         var name = Path.GetFileName(savePath);

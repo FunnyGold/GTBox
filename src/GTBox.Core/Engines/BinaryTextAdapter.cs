@@ -136,6 +136,7 @@ public static class EngineRegistry
         ["godot"] = new GodotAdapter(),
         ["unity"] = new UnityAdapter(),
         ["twine"] = new TwineAdapter(),
+        ["bsscript"] = new BsscriptAdapter(),
         ["generic"] = new GenericAdapter()
     };
 

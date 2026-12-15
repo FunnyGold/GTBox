@@ -31,7 +31,16 @@ public sealed class Xp3Adapter : IEngineAdapter
             var rel = Path.GetRelativePath(game.RootDir, path).Replace('\\', '/');
             Xp3Archive arc;
             try { arc = Xp3Archive.Open(path); }
-            catch (Exception ex) { result.Warnings.Add($"{rel} 打不开：{ex.Message}"); continue; }
+            catch (Exception ex)
+            {
+                // 实测：这类包是"文件表加密 + 条目压缩"。原始字节扫描试过多种判据，
+                // 要么全是压缩数据解出来的垃圾，要么把真实文本一起滤掉——不可用，所以不做。
+                // 唯一可靠的路是先解密索引（见交接文档的 C 项）。
+                result.Warnings.Add($"{rel} 打不开：{ex.Message}" +
+                                    "（这类包通常是文件表加密；整包内容也大多压缩，硬扫原始字节拿不到可用文本，" +
+                                    "需要先解密索引才能提取。）");
+                continue;
+            }
 
             int before = result.Segments.Count;
             int encrypted = 0, read = 0;
@@ -49,7 +58,8 @@ public sealed class Xp3Adapter : IEngineAdapter
                 catch (Exception ex) { result.Warnings.Add($"{rel}::{entry.Name} 读取失败：{ex.Message}"); }
             }
             result.FilesScanned++;
-            progress?.Report($"{rel}：{read} 个脚本，新增 {result.Segments.Count - before} 条");
+                // 同 MV/MZ：说"扫到 N 条文本"，避免被读成"项目里新增了 N 条"
+                progress?.Report($"{rel}：{read} 个脚本，扫到 {result.Segments.Count - before} 条文本");
             if (encrypted > 0)
                 result.Warnings.Add($"{rel} 有 {encrypted} 个加密 .ks 条目，无法读取（需要该游戏的 XP3 解密方案）。");
         }
@@ -107,9 +117,17 @@ public sealed class Xp3Adapter : IEngineAdapter
     public PatchResult Apply(GameEntry game, TranslationProject project, PatchOptions options, IProgress<string>? progress, CancellationToken ct)
     {
         var result = new PatchResult();
-        var groups = project.Segments
+        var candidates = project.Segments
             .Where(s => !s.Excluded && s.HasTranslation && s.Original != s.Translated)
-            .GroupBy(s => s.File, StringComparer.OrdinalIgnoreCase).ToList();
+            .ToList();
+        // 「索引加密的 xp3」里扫出来的片段定位是 raw:偏移，没有条目边界，写不了
+        var rawCount = candidates.Count(s => s.Locator.StartsWith("raw:", StringComparison.Ordinal));
+        if (rawCount > 0)
+        {
+            result.Warnings.Add($"有 {rawCount} 条来自「索引加密的 xp3」的原始扫描，无法回写（要先解密索引）。已跳过。");
+            candidates = candidates.Where(s => !s.Locator.StartsWith("raw:", StringComparison.Ordinal)).ToList();
+        }
+        var groups = candidates.GroupBy(s => s.File, StringComparer.OrdinalIgnoreCase).ToList();
         if (groups.Count == 0) { result.Warnings.Add("没有需要回写的译文"); return result; }
 
         var archiveGroups = groups.Where(g => g.Key.Contains("::")).ToList();
@@ -117,7 +135,7 @@ public sealed class Xp3Adapter : IEngineAdapter
         var backupFiles = archiveGroups.Select(g => g.Key.Split("::")[0])
             .Concat(looseGroups.Select(g => g.Key)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
 
-        if (options.CreateBackup)
+        if (!options.PreviewOnly && options.CreateBackup)
             result.BackupId = new BackupService().Create(game, backupFiles, "patch", "XP3 回写前备份").Id;
 
         foreach (var group in archiveGroups)
@@ -125,8 +143,10 @@ public sealed class Xp3Adapter : IEngineAdapter
             ct.ThrowIfCancellationRequested();
             var parts = group.Key.Split("::", 2);
             var xp3Rel = parts[0];
+            if (!options.Allows(xp3Rel)) continue;
             var entryName = parts[1];
-            var xp3Path = Path.Combine(game.RootDir, xp3Rel.Replace('/', Path.DirectorySeparatorChar));
+            var xp3Path = BackupService.SafeCombine(game.RootDir, xp3Rel);
+            if (xp3Path is null) { result.Warnings.Add("路径不在游戏目录内，已跳过：" + xp3Rel); continue; }
             if (!File.Exists(xp3Path)) { result.Warnings.Add("归档不存在：" + xp3Rel); continue; }
             try
             {
@@ -141,7 +161,7 @@ public sealed class Xp3Adapter : IEngineAdapter
                 int changed = 0;
                 foreach (var seg in group)
                 {
-                    if (!int.TryParse(seg.Locator, out var ln) || ln < 1 || ln > lines.Length) continue;
+                    if (!int.TryParse(seg.Locator, out var ln) || ln < 1 || ln > lines.Length) { result.Warnings.Add($"{seg.File} · {seg.Locator} 定位无效，已跳过"); continue; }
                     var raw = lines[ln - 1];
                     var leading = raw[..(raw.Length - raw.TrimStart().Length)];
                     var trimmed = raw.Trim();
@@ -164,7 +184,9 @@ public sealed class Xp3Adapter : IEngineAdapter
                     if (e.Name == entryName) newEntries.Add(Xp3NewEntry.FromData(e.Name, newBytes, compress));
                     else newEntries.Add(Xp3NewEntry.FromRaw(e, arc.ReadPackedSegments(e)));
                 }
-                Xp3Builder.Build(xp3Path, newEntries);
+                if (!options.PreviewOnly) Xp3Builder.Build(xp3Path, newEntries);
+
+                result.ChangedPaths.Add(xp3Rel);
 
                 result.FilesChanged++;
                 result.ValuesChanged += changed;
@@ -179,19 +201,20 @@ public sealed class Xp3Adapter : IEngineAdapter
         // 散装脚本
         foreach (var group in looseGroups)
         {
+            if (!options.Allows(group.Key)) continue;
             ct.ThrowIfCancellationRequested();
-            var path = Path.Combine(game.RootDir, group.Key.Replace('/', Path.DirectorySeparatorChar));
+            var path = BackupService.SafeCombine(game.RootDir, group.Key);
             if (!File.Exists(path)) { result.Warnings.Add("文件不存在：" + group.Key); continue; }
             try
             {
-                if (options.ClearReadOnly) File.SetAttributes(path, File.GetAttributes(path) & ~FileAttributes.ReadOnly);
+                if (!options.PreviewOnly && options.ClearReadOnly) File.SetAttributes(path, File.GetAttributes(path) & ~FileAttributes.ReadOnly);
                 var (text, enc) = DecodeScript(File.ReadAllBytes(path));
                 var newline = text.Contains("\r\n") ? "\r\n" : "\n";
                 var lines = text.Replace("\r\n", "\n").Split('\n');
                 int changed = 0;
                 foreach (var seg in group)
                 {
-                    if (!int.TryParse(seg.Locator, out var ln) || ln < 1 || ln > lines.Length) continue;
+                    if (!int.TryParse(seg.Locator, out var ln) || ln < 1 || ln > lines.Length) { result.Warnings.Add($"{seg.File} · {seg.Locator} 定位无效，已跳过"); continue; }
                     var raw = lines[ln - 1];
                     var leading = raw[..(raw.Length - raw.TrimStart().Length)];
                     var trimmed = raw.Trim();
@@ -202,7 +225,8 @@ public sealed class Xp3Adapter : IEngineAdapter
                 }
                 if (changed > 0)
                 {
-                    File.WriteAllBytes(path, enc.GetBytes(string.Join(newline, lines)));
+                    if (!options.PreviewOnly) File.WriteAllBytes(path, enc.GetBytes(string.Join(newline, lines)));
+                    result.ChangedPaths.Add(group.Key);
                     result.FilesChanged++;
                     result.ValuesChanged += changed;
                 }
