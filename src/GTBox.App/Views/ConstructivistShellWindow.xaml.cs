@@ -10,10 +10,13 @@ using GTBox.Core.Storage;
 namespace GTBox.App.Views;
 
 /// <summary>新前端 Shell（从零按 DrawAI 02 画板搭建；不复用旧 MainWindow.xaml 视觉树）。</summary>
-public partial class ConstructivistShellWindow : Window, IUiService
+public partial class ConstructivistShellWindow : Window, IUiService, System.ComponentModel.INotifyPropertyChanged
 {
     private readonly MainViewModel _vm;
     private int _libraryFilter; // 0 全部 / 1 已译完 / 2 翻译中 / 3 未翻译 / 4 不可运行
+    public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
+    public string PendingText => Math.Max(0, (_vm.Project?.Total ?? 0) - (_vm.Project?.DoneCount ?? 0)).ToString("N0");
+    public string FailedText => _vm.Segments.Count(s => s.Failed).ToString("N0");
 
     public sealed class LibraryCard
     {
@@ -55,6 +58,14 @@ public partial class ConstructivistShellWindow : Window, IUiService
         _vm = new MainViewModel(this);
         DataContext = _vm;
         _vm.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(MainViewModel.SearchText)) RefreshLibraryCards(); };
+        _vm.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName is nameof(MainViewModel.Project) or nameof(MainViewModel.SelectedGame))
+            {
+                PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(PendingText)));
+                PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(FailedText)));
+            }
+        };
         _vm.FilteredGames.CollectionChanged += (_, _) => RefreshLibraryCards();
         RefreshLibraryCards();
         // 新前端进入时默认选中第一项，保证翻译中心能直接显示真实项目/进度（旧窗口的选择仍可被用户点击替换）。
