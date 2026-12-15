@@ -259,7 +259,7 @@
                                                 <Border Background="#17140F" Padding="8,2" HorizontalAlignment="Left">
                                                     <TextBlock Text="{Binding EngineName}" Foreground="#F5EEE0" FontFamily="Consolas" FontSize="9.5" FontWeight="Bold"/>
                                                 </Border>
-                                                <TextBlock Text="{Binding DisplayTitle}" Foreground="#17140F" FontFamily="Microsoft YaHei" FontWeight="Bold" FontSize="15"
+                                                <TextBlock Text="{Binding Title}" Foreground="#17140F" FontFamily="Microsoft YaHei" FontWeight="Bold" FontSize="15"
                                                            Margin="0,8,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}"/>
                                                 <TextBlock Text="{Binding Meta}" Foreground="#6E6758" FontSize="10.5" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
                                                 <StackPanel Orientation="Horizontal" Margin="0,7,0,0">

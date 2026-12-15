@@ -86,6 +86,35 @@ public static class Program
             return 0;
         }
 
+        // 新前端界面自检：导出 ConstructivistShellWindow 可视化树与绑定错误（GTBOX_NEWFRONT_PAGE/GLOSSARY_TAB/SETTINGS_SECTION 可指定初始状态）
+        if (args.Any(a => a.Equals("--uidump-new", StringComparison.OrdinalIgnoreCase)))
+        {
+            var sb = new StringBuilder();
+            UiDump.AttachBindingTrace(sb);
+            var win = new GTBox.App.Views.ConstructivistShellWindow();
+            win.Show();
+            var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(2500) };
+            timer.Tick += (_, _) =>
+            {
+                timer.Stop();
+                try
+                {
+                    sb.AppendLine("窗口：" + win.Title + "  " + win.ActualWidth + "x" + win.ActualHeight);
+                    sb.AppendLine("页面：" + (win.DataContext as MainViewModel)?.PageIndex);
+                    sb.AppendLine(new string('=', 60));
+                    sb.Append(UiDump.Dump(win));
+                }
+                catch (Exception ex) { sb.AppendLine("导出失败：" + ex); }
+                var text = sb.ToString();
+                try { File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "uidump-new.log"), text, new UTF8Encoding(false)); } catch { }
+                Console.WriteLine("uidump-new written; page=" + (win.DataContext as MainViewModel)?.PageIndex);
+                app.Shutdown();
+            };
+            timer.Start();
+            app.Run(win);
+            return 0;
+        }
+
         // 界面自检：显示窗口 → 等布局完成 → 导出可视化树 → 退出
         if (args.Any(a => a.Equals("--uidump", StringComparison.OrdinalIgnoreCase)))
         {
