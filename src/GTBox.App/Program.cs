@@ -431,8 +431,11 @@ public static class Program
             app.Run(new GTBox.App.Views.ConstructivistOverlayPreviewWindow());
         else if (args.Any(a => a.Equals("--new-frontend", StringComparison.OrdinalIgnoreCase)))
             app.Run(new GTBox.App.Views.ConstructivistShellWindow());
-        else
+        else if (args.Any(a => a.Equals("--old-frontend", StringComparison.OrdinalIgnoreCase)))
             app.Run(new MainWindow());
+        else
+            // 自 2026-12-17 起默认入口为从零新建的新前端；旧 MainWindow 仅保留作迁移/旧自动化参考，可用 --old-frontend 临时打开。
+            app.Run(new GTBox.App.Views.ConstructivistShellWindow());
         return 0;
     }
 }
