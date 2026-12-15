@@ -1,0 +1,15 @@
+<Window x:Class="GTBox.App.Views.ConstructivistOverlayMapEventsPreviewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:GTBox.App.Views"
+        Title="GTBox 新前端 · 04I 地图事件预览" Width="860" Height="900" WindowStartupLocation="CenterScreen" Background="#14110D">
+    <Grid Margin="24">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel VerticalAlignment="Center" Margin="20,0,24,0">
+            <TextBlock Text="04I · 地图事件" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="12"/>
+            <TextBlock Text="王都 · 事件详情" Foreground="#F5EEE0" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="25" Margin="0,8,0,0" TextWrapping="Wrap"/>
+            <TextBlock Text="从零按 04I 画板搭建的新地图事件页（静态预览；后续接实时地图/事件/筛选数据）。" Foreground="#B9AD96" FontSize="12" Margin="0,10,0,0" TextWrapping="Wrap" MaxWidth="300"/>
+        </StackPanel>
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" MaxHeight="840"><views:ConstructivistOverlayMapEventsView/></ScrollViewer>
+    </Grid>
+</Window>
