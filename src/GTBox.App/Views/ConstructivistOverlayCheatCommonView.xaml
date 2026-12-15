@@ -1,0 +1,78 @@
+<UserControl x:Class="GTBox.App.Views.ConstructivistOverlayCheatCommonView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="430" Background="#EFE6D4" FontFamily="Microsoft YaHei UI">
+    <UserControl.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries><ResourceDictionary Source="pack://application:,,,/GTBox;component/Themes/Constructivist.xaml"/></ResourceDictionary.MergedDictionaries></ResourceDictionary></UserControl.Resources>
+    <Border BorderBrush="#17140F" BorderThickness="2" Background="#F5EEE0">
+        <StackPanel>
+            <Grid Margin="10,8,10,6"><StackPanel Orientation="Horizontal"><Border Background="#C8251C" Width="26" Height="26"><TextBlock Text="GT" Foreground="White" FontFamily="Arial Black" FontWeight="Bold" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Text="GTBox" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="15" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel><TextBlock Text="?  ×" Foreground="#17140F" FontSize="14" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
+            <UniformGrid Columns="3" Height="44">
+                <Border Background="#F5EEE0"><TextBlock Text="状态" Foreground="#17140F" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                <Border Background="#F5EEE0"><TextBlock Text="运行" Foreground="#17140F" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                <Border Background="#C8251C"><TextBlock Text="修改器" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+            </UniformGrid>
+            <StackPanel Margin="14,10,14,12">
+                <TextBlock Text="亨特里亚编年史3" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="17"/>
+                <Grid Margin="0,2,0,0"><TextBlock Text="RPG MAKER MV · 已注入 · 修改器运行时生效" Foreground="#6E6758" FontFamily="Consolas" FontSize="9.5"/><TextBlock Text="■ 已注入" Foreground="#35583F" FontWeight="Bold" FontSize="10" HorizontalAlignment="Right"/></Grid>
+                <Border Height="2" Background="#17140F" Margin="0,8,0,0"/>
+
+                <TextBlock Text="COMMON · 常用" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="10" Margin="0,9,0,5"/>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="金币" Foreground="#17140F" FontWeight="Bold" FontSize="10.5" VerticalAlignment="Center" Width="34"/>
+                    <Border BorderBrush="#17140F" BorderThickness="2" Background="#F5EEE0" Padding="8,3"><TextBlock Text="12345" Foreground="#17140F" FontWeight="Bold" FontSize="11"/></Border>
+                    <Border Background="#17140F" Padding="10,5" Margin="6,0,0,0"><TextBlock Text="+1000" Foreground="#F5EEE0" FontWeight="Bold" FontSize="10"/></Border>
+                    <Border BorderBrush="#17140F" BorderThickness="2" Padding="10,3" Margin="6,0,0,0"><TextBlock Text="全员恢复" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></Border>
+                    <Border BorderBrush="#17140F" BorderThickness="2" Padding="10,3" Margin="6,0,0,0"><TextBlock Text="HP/MP 满" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></Border>
+                </StackPanel>
+                <UniformGrid Columns="4" Margin="0,8,0,0">
+                    <CheckBox Style="{StaticResource CCheck}" IsChecked="True"><TextBlock Text="无敌" Foreground="#17140F" FontSize="10.5"/></CheckBox>
+                    <CheckBox Style="{StaticResource CCheck}" IsChecked="False"><TextBlock Text="穿墙" Foreground="#17140F" FontSize="10.5"/></CheckBox>
+                    <CheckBox Style="{StaticResource CCheck}" IsChecked="False"><TextBlock Text="不遇敌" Foreground="#17140F" FontSize="10.5"/></CheckBox>
+                    <CheckBox Style="{StaticResource CCheck}" IsChecked="True"><TextBlock Text="始终冲刺" Foreground="#17140F" FontSize="10.5"/></CheckBox>
+                </UniformGrid>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <TextBlock Text="移速" Foreground="#17140F" FontWeight="Bold" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <Border BorderBrush="#17140F" BorderThickness="2" Padding="10,3" Margin="0,0,5,0"><TextBlock Text="1×" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></Border>
+                    <Border Background="#C8251C" Padding="10,5" Margin="0,0,5,0"><TextBlock Text="2×" Foreground="White" FontWeight="Bold" FontSize="10"/></Border>
+                    <Border BorderBrush="#17140F" BorderThickness="2" Padding="10,3" Margin="0,0,10,0"><TextBlock Text="3×" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></Border>
+                    <Border BorderBrush="#17140F" BorderThickness="2" Padding="14,3"><TextBlock Text="全部关闭" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></Border>
+                </StackPanel>
+                <Border Height="2" Background="#17140F" Margin="0,9,0,6"/>
+
+                <TextBlock Text="ITEM · 物品 / 技能" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="10" Margin="0,0,0,5"/>
+                <StackPanel Orientation="Horizontal">
+                    <Border BorderBrush="#17140F" BorderThickness="2" Padding="10,4" Margin="0,0,5,0"><TextBlock Text="道具 ▾" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></Border>
+                    <Border BorderBrush="#17140F" BorderThickness="2" Padding="10,4" Margin="0,0,5,0"><TextBlock Text="恢复药水 ▾" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></Border>
+                    <Border BorderBrush="#17140F" BorderThickness="2" Padding="8,4" Margin="0,0,5,0"><TextBlock Text="99" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></Border>
+                    <Border Background="#17140F" Padding="10,5"><TextBlock Text="添加" Foreground="#F5EEE0" FontWeight="Bold" FontSize="10"/></Border>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                    <Border BorderBrush="#17140F" BorderThickness="2" Padding="10,4" Margin="0,0,5,0"><TextBlock Text="技能：治愈术 ▾" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></Border>
+                    <Border BorderBrush="#17140F" BorderThickness="2" Padding="14,4"><TextBlock Text="全体学会" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></Border>
+                </StackPanel>
+                <Border Height="2" Background="#17140F" Margin="0,9,0,6"/>
+
+                <TextBlock Text="MAP · 地图 / 战斗" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="10"/>
+                <TextBlock Text="当前 王都（12）· 坐标 24, 36" Foreground="#6E6758" FontSize="9.5" Margin="0,4,0,4"/>
+                <StackPanel Orientation="Horizontal">
+                    <Border BorderBrush="#17140F" BorderThickness="2" Padding="24,4" Margin="0,0,5,0"><TextBlock Text="王都 ▾" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></Border>
+                    <Border BorderBrush="#17140F" BorderThickness="2" Padding="8,4" Margin="0,0,5,0"><TextBlock Text="24" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></Border>
+                    <Border BorderBrush="#17140F" BorderThickness="2" Padding="8,4" Margin="0,0,5,0"><TextBlock Text="36" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></Border>
+                    <Border BorderBrush="#17140F" BorderThickness="2" Padding="12,4"><TextBlock Text="传送" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></Border>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                    <Border BorderBrush="#17140F" BorderThickness="2" Padding="18,4" Margin="0,0,5,0"><TextBlock Text="战斗胜利" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></Border>
+                    <Border BorderBrush="#17140F" BorderThickness="2" Padding="20,4"><TextBlock Text="逃跑" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></Border>
+                </StackPanel>
+                <Border Height="2" Background="#17140F" Margin="0,9,0,6"/>
+
+                <TextBlock Text="VAR · 变量 / 开关" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="10"/>
+                <Grid Margin="0,4,0,0"><Border BorderBrush="#17140F" BorderThickness="2" Width="220" HorizontalAlignment="Left" Padding="8,5"><TextBlock Text="搜索变量 / 开关..." Foreground="#6E6758" FontSize="10"/></Border><TextBlock Text="开关 124 · 变量 456" Foreground="#6E6758" FontSize="9.5" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
+                <Grid Margin="0,7,0,0"><CheckBox Style="{StaticResource CCheck}" IsChecked="True"><TextBlock Text="003 自动战斗" Foreground="#17140F" FontWeight="Bold" FontSize="10.5"/></CheckBox><TextBlock Text="ON" Foreground="#35583F" FontWeight="Bold" FontSize="9.5" HorizontalAlignment="Right"/></Grid>
+                <Grid Margin="0,5,0,0"><TextBlock Text="045 金币获取倍率" Foreground="#17140F" FontWeight="Bold" FontSize="10.5"/><TextBlock Text="2.5" Foreground="#17140F" FontWeight="Bold" FontSize="10.5" HorizontalAlignment="Right"/></Grid>
+                <TextBlock Text="查看全部 580 项 →" Foreground="#C8251C" FontWeight="Bold" FontSize="9.5" Margin="0,5,0,0"/>
+                <Grid Margin="0,10,0,0"><Border BorderBrush="#17140F" BorderThickness="2" Padding="26,6" HorizontalAlignment="Left"><TextBlock Text="全部恢复默认" Foreground="#17140F" FontWeight="Bold" FontSize="10.5"/></Border><TextBlock Text="仅本机 · 运行时生效" Foreground="#6E6758" FontSize="9" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>
