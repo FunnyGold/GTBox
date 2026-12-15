@@ -1,0 +1,409 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Threading;
+using GTBox.Core.Engines;
+using GTBox.Core.Runtime;
+
+namespace GTBox.App;
+
+/// <summary>
+/// 从零新前端运行时覆盖层（首版）：独立顶层小窗，不读取旧 HostOverlayWindow 的视觉树。
+/// 收起态为可点击的红色 GT 小按钮；点击展开新构成主义面板，运行/状态/修改/日志均从宿主回调实时取数。
+/// 首版先替代旧覆盖层的基本运行、状态、日志入口；拖拽/全局热键/地图/完整修改器联动仍待后续批次。
+/// </summary>
+public sealed class ConstructivistHostOverlayWindow : Window
+{
+    private static readonly Brush Ink = new SolidColorBrush(Color.FromRgb(0x17, 0x14, 0x0F));
+    private static readonly Brush Paper = new SolidColorBrush(Color.FromRgb(0xEF, 0xE6, 0xD4));
+    private static readonly Brush Card = new SolidColorBrush(Color.FromRgb(0xF5, 0xEE, 0xE0));
+    private static readonly Brush Signal = new SolidColorBrush(Color.FromRgb(0xC8, 0x25, 0x1C));
+    private static readonly Brush Muted = new SolidColorBrush(Color.FromRgb(0x6E, 0x67, 0x58));
+    private static readonly Brush Green = new SolidColorBrush(Color.FromRgb(0x35, 0x58, 0x3F));
+    private static readonly FontFamily HeadingFont = new FontFamily("Arial Black, Microsoft YaHei");
+    private static readonly FontFamily MonoFont = new FontFamily("Consolas");
+
+    private readonly IHostOverlayAnchor _anchor;
+    private readonly string _gameId;
+    private readonly string _gameTitle;
+    private readonly string _engineLabel;
+    private readonly Func<IReadOnlyList<HostOverlayAction>> _actionsProvider;
+    private readonly Func<string> _stateSummary;
+    private readonly Func<string> _stateDetails;
+    private readonly Func<string> _logProvider;
+    private readonly Func<string> _diagnosticsProvider;
+    private readonly Func<string> _cheatTextProvider;
+    private readonly Func<RuntimeMapSnapshot?>? _mapProvider;
+    private readonly Func<int, int, Task<(bool ok, string msg)>>? _mapTeleport;
+    private readonly Func<string, Task<(bool ok, string msg)>>? _modifierExecute;
+    private readonly Func<Task<RuntimeModifierState?>>? _modifierState;
+
+    private readonly Border _floatButton;
+    private readonly Border _panel;
+    private readonly Border _toast;
+    private readonly TextBlock _toastText;
+    private readonly TextBlock _titleText;
+    private readonly TextBlock _engineText;
+    private readonly TextBlock _stateText;
+    private readonly TextBlock _cheatText;
+    private readonly TextBlock _logText;
+    private readonly StackPanel _runActions;
+    private readonly StackPanel _stateActions;
+    private readonly StackPanel _cheatActions;
+    private readonly StackPanel _tabsPanel;
+    private readonly Dictionary<string, (Border Border, TextBlock Text)> _tabs = new();
+    private readonly Dictionary<string, FrameworkElement> _hosts = new();
+    private readonly DispatcherTimer _refreshTimer = new() { Interval = TimeSpan.FromSeconds(1.5) };
+    private readonly DispatcherTimer _toastTimer = new() { Interval = TimeSpan.FromSeconds(3) };
+    private bool _panelOpen;
+    private string _activeTab = "run";
+
+    public bool IsPanelOpen => _panelOpen;
+    public string GameTitle => _gameTitle;
+    public string EngineLabel => _engineLabel;
+
+    public ConstructivistHostOverlayWindow(Window host, FrameworkElement hostArea, string gameId, string gameTitle, string engineLabel,
+        Func<IReadOnlyList<HostOverlayAction>> actionsProvider,
+        Func<string> stateSummary, Func<string> stateDetails, Func<string> logProvider,
+        Func<string> diagnosticsProvider, Func<string> cheatTextProvider,
+        Func<RuntimeMapSnapshot?>? mapProvider = null, Func<int, int, Task<(bool ok, string msg)>>? mapTeleport = null,
+        Func<string, Task<(bool ok, string msg)>>? modifierExecute = null, Func<Task<RuntimeModifierState?>>? modifierState = null)
+        : this(new WpfHostAnchor(host, hostArea), gameId, gameTitle, engineLabel,
+            actionsProvider, stateSummary, stateDetails, logProvider, diagnosticsProvider, cheatTextProvider,
+            mapProvider, mapTeleport, modifierExecute, modifierState)
+    {
+    }
+
+    public ConstructivistHostOverlayWindow(IHostOverlayAnchor anchor, string gameId, string gameTitle, string engineLabel,
+        Func<IReadOnlyList<HostOverlayAction>> actionsProvider,
+        Func<string> stateSummary, Func<string> stateDetails, Func<string> logProvider,
+        Func<string> diagnosticsProvider, Func<string> cheatTextProvider,
+        Func<RuntimeMapSnapshot?>? mapProvider = null, Func<int, int, Task<(bool ok, string msg)>>? mapTeleport = null,
+        Func<string, Task<(bool ok, string msg)>>? modifierExecute = null, Func<Task<RuntimeModifierState?>>? modifierState = null)
+    {
+        _anchor = anchor;
+        _gameId = gameId;
+        _gameTitle = gameTitle;
+        _engineLabel = engineLabel;
+        _actionsProvider = actionsProvider;
+        _stateSummary = stateSummary;
+        _stateDetails = stateDetails;
+        _logProvider = logProvider;
+        _diagnosticsProvider = diagnosticsProvider;
+        _cheatTextProvider = cheatTextProvider;
+        _mapProvider = mapProvider;
+        _mapTeleport = mapTeleport;
+        _modifierExecute = modifierExecute;
+        _modifierState = modifierState;
+
+        Title = "GTBox 覆盖层";
+        WindowStyle = WindowStyle.None;
+        AllowsTransparency = true;
+        Background = Brushes.Transparent;
+        ResizeMode = ResizeMode.NoResize;
+        ShowInTaskbar = false;
+        Topmost = anchor.UseExternalTopmost;
+        FontFamily = new FontFamily("Microsoft YaHei");
+        Width = 66;
+        Height = 46;
+
+        _titleText = new TextBlock { Text = gameTitle, Foreground = Brushes.White, FontFamily = HeadingFont, FontWeight = FontWeights.Bold, FontSize = 15, TextTrimming = TextTrimming.CharacterEllipsis };
+        _engineText = new TextBlock { Text = engineLabel, Foreground = new SolidColorBrush(Color.FromRgb(0xB9, 0xAD, 0x96)), FontFamily = MonoFont, FontSize = 9.5, Margin = new Thickness(0, 3, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis };
+        _stateText = MakeReadOnlyText();
+        _cheatText = MakeReadOnlyText();
+        _logText = MakeReadOnlyText();
+        _runActions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
+        _stateActions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
+        _cheatActions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
+        _tabsPanel = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 8) };
+
+        _floatButton = new Border
+        {
+            Width = 64, Height = 44, Background = Signal, BorderBrush = Ink, BorderThickness = new Thickness(2),
+            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+            Cursor = Cursors.Hand, ToolTip = "GTBox 覆盖层 · 点击打开",
+            Child = new TextBlock { Text = "GT", Foreground = Brushes.White, FontFamily = HeadingFont, FontWeight = FontWeights.Bold, FontSize = 17, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }
+        };
+        _floatButton.MouseLeftButtonUp += (_, _) => TogglePanel();
+
+        _panel = BuildPanel();
+        _toastText = new TextBlock { Foreground = Brushes.White, FontSize = 11, TextWrapping = TextWrapping.Wrap };
+        _toast = new Border
+        {
+            Background = Ink, Padding = new Thickness(12, 7, 12, 7), HorizontalAlignment = HorizontalAlignment.Stretch,
+            VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(8, 0, 8, 8), Visibility = Visibility.Collapsed,
+            Child = _toastText
+        };
+
+        var root = new Grid { Background = Brushes.Transparent };
+        root.Children.Add(_floatButton);
+        root.Children.Add(_panel);
+        root.Children.Add(_toast);
+        Content = root;
+
+        if (anchor.OwnerWindow is { } owner && !ReferenceEquals(owner, this))
+        {
+            try { Owner = owner; } catch { }
+        }
+
+        _refreshTimer.Tick += (_, _) => { if (_panelOpen) RefreshOverlay(); };
+        _toastTimer.Tick += (_, _) => { _toastTimer.Stop(); _toast.Visibility = Visibility.Collapsed; };
+        Loaded += (_, _) =>
+        {
+            FollowHost();
+            RefreshOverlay();
+            _refreshTimer.Start();
+            if (Environment.GetEnvironmentVariable("GTBOX_NEW_OVERLAY_OPEN") == "1") Dispatcher.BeginInvoke(new Action(() => SetPanel(true)), DispatcherPriority.ApplicationIdle);
+        };
+        Closed += (_, _) =>
+        {
+            _refreshTimer.Stop();
+            _toastTimer.Stop();
+            try { _anchor.Dispose(); } catch { }
+        };
+        try
+        {
+            _anchor.Attach(this);
+            _anchor.AreaChanged += (_, _) => Dispatcher.BeginInvoke(new Action(FollowHost), DispatcherPriority.Background);
+        }
+        catch { }
+        UpdateTabs();
+    }
+
+    private static TextBlock MakeReadOnlyText() => new()
+    {
+        Foreground = Ink, FontSize = 11.5, TextWrapping = TextWrapping.Wrap, LineHeight = 19,
+        FontFamily = new FontFamily("Microsoft YaHei, Consolas"), Margin = new Thickness(0, 0, 0, 8)
+    };
+
+    private Border BuildPanel()
+    {
+        var grid = new Grid();
+        grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+        grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+
+        var header = new Border { Background = Ink, Padding = new Thickness(12, 9, 10, 8) };
+        var hg = new Grid();
+        hg.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        hg.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        var titles = new StackPanel();
+        titles.Children.Add(new TextBlock { Text = "GTBOX · 运行覆盖层", Foreground = Signal, FontFamily = MonoFont, FontWeight = FontWeights.Bold, FontSize = 9.5 });
+        titles.Children.Add(_titleText);
+        titles.Children.Add(_engineText);
+        hg.Children.Add(titles);
+        var close = new TextBlock { Text = "关闭 ×", Foreground = Brushes.White, FontSize = 10.5, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(8, 0, 0, 0), Cursor = Cursors.Hand };
+        close.MouseLeftButtonUp += (_, _) => SetPanel(false);
+        Grid.SetColumn(close, 1);
+        hg.Children.Add(close);
+        header.Child = hg;
+        Grid.SetRow(header, 0);
+        grid.Children.Add(header);
+
+        var tabHost = new Border { Background = Paper, Padding = new Thickness(10, 10, 10, 2) };
+        AddTab("运行", "run");
+        AddTab("状态", "state");
+        AddTab("修改", "cheat");
+        AddTab("日志", "log");
+        tabHost.Child = _tabsPanel;
+        Grid.SetRow(tabHost, 1);
+        grid.Children.Add(tabHost);
+
+        var content = new Grid { Margin = new Thickness(10, 2, 10, 8) };
+        var runHost = MakeHost(_runActions);
+        var stateHost = new StackPanel();
+        stateHost.Children.Add(new TextBlock { Text = "实时状态 / 诊断", Foreground = Muted, FontFamily = MonoFont, FontWeight = FontWeights.Bold, FontSize = 9.5, Margin = new Thickness(0, 0, 0, 6) });
+        stateHost.Children.Add(_stateText);
+        stateHost.Children.Add(_stateActions);
+        var cheatHost = new StackPanel();
+        cheatHost.Children.Add(new TextBlock { Text = "修改器状态（只读摘要）", Foreground = Muted, FontFamily = MonoFont, FontWeight = FontWeights.Bold, FontSize = 9.5, Margin = new Thickness(0, 0, 0, 6) });
+        cheatHost.Children.Add(_cheatText);
+        cheatHost.Children.Add(_cheatActions);
+        var logHost = MakeHost(_logText);
+        _hosts["run"] = runHost;
+        _hosts["state"] = stateHost;
+        _hosts["cheat"] = cheatHost;
+        _hosts["log"] = logHost;
+        foreach (var h in _hosts.Values) content.Children.Add(h);
+        Grid.SetRow(content, 2);
+        grid.Children.Add(content);
+
+        var footer = new Border { Background = Card, BorderBrush = Ink, BorderThickness = new Thickness(0, 2, 0, 0), Padding = new Thickness(10, 5, 10, 5) };
+        footer.Child = new TextBlock
+        {
+            Text = "新覆盖层首版 · 实时读取宿主状态/动作/日志 · 拖动/热键/完整修改器与地图待后续接入",
+            Foreground = Muted, FontSize = 9.5, TextWrapping = TextWrapping.Wrap
+        };
+        Grid.SetRow(footer, 3);
+        grid.Children.Add(footer);
+
+        return new Border
+        {
+            Background = Paper, BorderBrush = Ink, BorderThickness = new Thickness(2),
+            Visibility = Visibility.Collapsed, Child = grid, Width = 430
+        };
+    }
+
+    private static ScrollViewer MakeHost(UIElement child) => new()
+    {
+        VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+        Content = child, Focusable = false
+    };
+
+    private void AddTab(string label, string key)
+    {
+        var text = new TextBlock { Text = label, Foreground = Ink, FontSize = 11, FontWeight = FontWeights.Bold, Margin = new Thickness(12, 5, 12, 5) };
+        var b = new Border { BorderBrush = Ink, BorderThickness = new Thickness(2), Margin = new Thickness(0, 0, 6, 6), Child = text, Cursor = Cursors.Hand };
+        b.MouseLeftButtonDown += (_, _) => { _activeTab = key; UpdateTabs(); RefreshOverlay(); };
+        _tabs[key] = (b, text);
+        _tabsPanel.Children.Add(b);
+    }
+
+    private void UpdateTabs()
+    {
+        foreach (var kv in _tabs)
+        {
+            var active = kv.Key == _activeTab;
+            kv.Value.Border.Background = active ? Signal : Card;
+            kv.Value.Text.Foreground = active ? Brushes.White : Ink;
+        }
+        foreach (var kv in _hosts) kv.Value.Visibility = kv.Key == _activeTab ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    public void TogglePanel() => SetPanel(!_panelOpen);
+
+    private void SetPanel(bool open)
+    {
+        _panelOpen = open;
+        _panel.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+        _floatButton.Visibility = open ? Visibility.Collapsed : Visibility.Visible;
+        Width = open ? 430 : 66;
+        Height = open ? 560 : 46;
+        if (open) RefreshOverlay();
+        FollowHost();
+    }
+
+    public void FollowHost()
+    {
+        try
+        {
+            var area = _anchor.GetAreaRectDip();
+            if (area.Width < 10 || area.Height < 10) return;
+            var width = _panelOpen ? 430 : 66;
+            var height = _panelOpen ? Math.Min(560, Math.Max(300, area.Height - 32)) : 46;
+            Width = width;
+            Height = height;
+            var left = Math.Max(area.Left + 6, area.Right - width - 14);
+            var top = area.Top + 54;
+            if (_panelOpen && top + height > area.Bottom - 8) top = Math.Max(area.Top + 8, area.Bottom - height - 10);
+            Left = left;
+            Top = top;
+        }
+        catch { }
+    }
+
+    public void ShowToast(string text, bool error = false)
+    {
+        if (!_panelOpen) return;
+        _toastText.Text = text;
+        _toast.Background = error ? Signal : Green;
+        _toast.Visibility = Visibility.Visible;
+        _toastTimer.Stop();
+        _toastTimer.Start();
+    }
+
+    public void RefreshOverlay()
+    {
+        try
+        {
+            _titleText.Text = _gameTitle;
+            _engineText.Text = string.IsNullOrWhiteSpace(_engineLabel) ? "" : _engineLabel;
+            var summary = Safe(_stateSummary); var details = Safe(_stateDetails); var diag = Safe(_diagnosticsProvider);
+            _stateText.Text = "摘要\n" + summary + "\n\n详情\n" + details + "\n\n诊断\n" + diag;
+            _cheatText.Text = Safe(_cheatTextProvider);
+            _logText.Text = Safe(_logProvider);
+        }
+        catch { }
+        if (_panelOpen)
+        {
+            try { RefreshActions(); } catch { }
+            UpdateTabs();
+        }
+    }
+
+    private static string Safe(Func<string> f)
+    {
+        try { return f() ?? ""; } catch (Exception ex) { return "（读取失败：" + ex.Message + "）"; }
+    }
+
+    private void RefreshActions()
+    {
+        _runActions.Children.Clear(); _stateActions.Children.Clear(); _cheatActions.Children.Clear();
+        IReadOnlyList<HostOverlayAction> actions;
+        try { actions = _actionsProvider() ?? Array.Empty<HostOverlayAction>(); } catch { actions = Array.Empty<HostOverlayAction>(); }
+        foreach (var a in actions)
+        {
+            var target = a.Category switch { "state" => _stateActions, "cheat" => _cheatActions, _ => _runActions };
+            target.Children.Add(MakeActionTile(a));
+        }
+        if (_runActions.Children.Count == 0) _runActions.Children.Add(new TextBlock { Text = "当前没有可用的运行操作", Foreground = Muted, FontSize = 11 });
+    }
+
+    private Border MakeActionTile(HostOverlayAction a)
+    {
+        var enabled = a.Enabled;
+        var bg = !enabled ? new SolidColorBrush(Color.FromRgb(0xD8, 0xCD, 0xB6)) : (a.Visual == "primary" ? Signal : (a.Visual == "danger" ? Ink : Card));
+        var fg = !enabled ? Muted : ((a.Visual == "primary" || a.Visual == "danger") ? Brushes.White : Ink);
+        var text = new TextBlock { Text = a.Label, Foreground = fg, FontWeight = FontWeights.Bold, FontSize = 10.5, TextWrapping = TextWrapping.Wrap, MaxWidth = 118 };
+        var tile = new Border
+        {
+            MinWidth = 116, MinHeight = 36, Padding = new Thickness(8, 5, 8, 5), Margin = new Thickness(0, 0, 6, 6),
+            VerticalAlignment = VerticalAlignment.Top,
+            Background = bg, BorderBrush = Ink, BorderThickness = new Thickness(2), Child = text,
+            Cursor = enabled ? Cursors.Hand : Cursors.Arrow, ToolTip = enabled ? null : (string.IsNullOrWhiteSpace(a.DisabledReason) ? "当前不可用" : a.DisabledReason)
+        };
+        if (enabled) tile.MouseLeftButtonUp += async (_, _) => await ExecuteActionAsync(a);
+        return tile;
+    }
+
+    private async Task ExecuteActionAsync(HostOverlayAction a)
+    {
+        if (!a.Enabled) { ShowToast(string.IsNullOrWhiteSpace(a.DisabledReason) ? "当前不可用" : a.DisabledReason!, true); return; }
+        if (!string.IsNullOrWhiteSpace(a.Confirm))
+        {
+            var r = MessageBox.Show(this, a.Confirm, "GTBox", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (r != MessageBoxResult.Yes) return;
+        }
+        try
+        {
+            if (a.Execute is not null) await a.Execute();
+            if (!string.IsNullOrWhiteSpace(a.Toast)) ShowToast(a.Toast!);
+            RefreshOverlay();
+        }
+        catch (Exception ex)
+        {
+            ShowToast("操作失败：" + ex.Message, true);
+        }
+    }
+}
+
+/// <summary>无主窗口时给新覆盖层预览/冒烟用的虚拟锚点（仅 --new-overlay-runtime-preview）。</summary>
+public sealed class ConstructivistOverlayPreviewAnchor : IHostOverlayAnchor
+{
+    public bool UseExternalTopmost => true;
+    public string GameRootDir => "";
+    public Window? OwnerWindow => null;
+    public Rect GetAreaRectDip() => new(120, 80, 980, 720);
+    public Point GetCursorDip() => new(0, 0);
+    public void ActivateHost() { }
+    public void Attach(Window overlay) { }
+    public event EventHandler? AreaChanged { add { } remove { } }
+    public event EventHandler? Closed { add { } remove { } }
+    public void Dispose() { }
+}

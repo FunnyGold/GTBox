@@ -411,7 +411,29 @@ public static class Program
             }
         }
 
-        if (args.Any(a => a.Equals("--new-overlay-live-map-preview", StringComparison.OrdinalIgnoreCase)))
+    if (args.Any(a => a.Equals("--new-overlay-runtime-preview", StringComparison.OrdinalIgnoreCase)))
+    {
+        // 新运行时覆盖层冒烟预览：真实新窗口+新面板，使用演示回调，不启动游戏宿主。
+        var actions = new List<HostOverlayAction>
+        {
+            new() { Label = "启动游戏", Category = "run", Visual = "primary", Toast = "已请求启动游戏（预览）" },
+            new() { Label = "重新注入", Category = "run", Toast = "已请求重新注入（预览）" },
+            new() { Label = "停止宿主", Category = "run", Visual = "danger", Confirm = "停止当前游戏宿主？（预览）" },
+            new() { Label = "复制诊断", Category = "state", Toast = "诊断已复制（预览）" },
+            new() { Label = "完整修改器", Category = "cheat", Enabled = false, DisabledReason = "预览：完整修改器待接入 04H" }
+        };
+        var win = new ConstructivistHostOverlayWindow(new ConstructivistOverlayPreviewAnchor(),
+            "preview", "星露谷物语 · 新覆盖层预览", "运行时宿主 · MV · 内嵌",
+            () => actions,
+            () => "游戏进程运行中 · 注入就绪",
+            () => "玩家：生命 100/100 · 等级 12\n地图：农场（12, 3）\n注入：成功 12:34:56\n最后错误：无",
+            () => "[12:34:56] 宿主已连接\n[12:34:57] 文本翻译注入成功\n[12:34:58] 玩家进入农场",
+            () => "GTBox 诊断摘要：MV / 内嵌 / 注入成功",
+            () => "等级/经验 可调\n移速 ×2 可切换\n战斗失败：关闭",
+            null, null, null, null);
+        app.Run(win);
+    }
+    else if (args.Any(a => a.Equals("--new-overlay-live-map-preview", StringComparison.OrdinalIgnoreCase)))
             app.Run(new GTBox.App.Views.ConstructivistOverlayLiveMapPreviewWindow());
         else if (args.Any(a => a.Equals("--new-overlay-mini-map-preview", StringComparison.OrdinalIgnoreCase)))
             app.Run(new GTBox.App.Views.ConstructivistOverlayMiniMapPreviewWindow());

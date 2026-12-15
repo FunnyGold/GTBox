@@ -19,7 +19,7 @@ public interface IHostOverlayAnchor : IDisposable
     Rect GetAreaRectDip();
     Point GetCursorDip();
     void ActivateHost();
-    void Attach(HostOverlayWindow overlay);
+    void Attach(Window overlay);
     event EventHandler? AreaChanged;
     event EventHandler? Closed;
 }
@@ -58,7 +58,7 @@ public sealed class WpfHostAnchor : IHostOverlayAnchor
         _hostArea = hostArea;
     }
 
-    public void Attach(HostOverlayWindow overlay)
+    public void Attach(Window overlay)
     {
         if (_disposed || _attached) return;
         _ = overlay;
@@ -131,7 +131,7 @@ public sealed class ElectronWindowAnchor : IHostOverlayAnchor
     private int _processId;
     private Func<bool>? _hasExited;
     private Func<IntPtr>? _mainWindowHandleHint;
-    private HostOverlayWindow? _overlay;
+    private Window? _overlay;
     private DispatcherTimer? _timer;
     private IntPtr _hwnd;
     private Rect _lastArea;
@@ -164,7 +164,7 @@ public sealed class ElectronWindowAnchor : IHostOverlayAnchor
         RefreshArea(raiseIfChanged: true);
     }
 
-    public void Attach(HostOverlayWindow overlay)
+    public void Attach(Window overlay)
     {
         if (_disposed || _attached) return;
         _attached = true;
