@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using GTBox.Core.Models;
 
@@ -364,10 +364,14 @@ public sealed class NativeEmbedSession : IDisposable
         int calibrationOffsetX = 0, int calibrationOffsetY = 0, int calibrationScalePercent = 100)
     {
         (int x, int y, int width, int height) box;
-        if (DesignAspect > 0 && !stretch)
+        // 优先锁定嵌入时观察到的可信游戏原生比例：有些引擎不认启动参数、按自己的分辨率开窗
+        // （例如 4:3/16:10），此时仍按启动面板比例 FitAspect 会把画面错误拉伸。GameAspect=0 表示
+        // 窗口比例等于启动比例或不可信，这时才回退到 DesignAspect。
+        var lockedAspect = GameAspect > 0 ? GameAspect : DesignAspect;
+        if (lockedAspect > 0 && !stretch)
         {
             // 锁定设计比例：不放大到面板，按比例放进去并居中（黑边看起来才对称）
-            var (w, h) = EmbedDisplay.FitAspect(DesignAspect, width, height);
+            var (w, h) = EmbedDisplay.FitAspect(lockedAspect, width, height);
             box = ((width - w) / 2, (height - h) / 2, w, h);
         }
         else
