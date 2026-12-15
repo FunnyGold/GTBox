@@ -280,6 +280,12 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         }
     }
 
+    /// <summary>术语表单元格改完暂存并延迟保存（复用原 MainViewModel.SaveGlossaryDebounced）。</summary>
+    private void OnGlossaryCellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
+    {
+        if (e.EditAction == DataGridEditAction.Commit) _vm.SaveGlossaryDebounced();
+    }
+
     private void OnSettingsSectionClick(object sender, RoutedEventArgs e)
     {
         if (sender is Button { Tag: string tag } && int.TryParse(tag, out var section))

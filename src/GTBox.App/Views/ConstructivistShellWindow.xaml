@@ -748,14 +748,15 @@
                     <StackPanel Grid.Row="3" Margin="0,8,0,0">
                         <TextBlock Text="{Binding GlossaryIncompleteText}" Foreground="#C8251C" FontSize="11" FontWeight="Bold"/>
                     </StackPanel>
-                    <DataGrid Grid.Row="4" Margin="0,8,0,0" ItemsSource="{Binding FilteredGlossary}" ColumnHeaderStyle="{StaticResource CGridHeader}" AutoGenerateColumns="False" IsReadOnly="True"
+                    <DataGrid Grid.Row="4" Margin="0,8,0,0" ItemsSource="{Binding FilteredGlossary}" ColumnHeaderStyle="{StaticResource CGridHeader}" AutoGenerateColumns="False" IsReadOnly="False"
+                              CellEditEnding="OnGlossaryCellEditEnding"
                               CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
                               Background="#F5EEE0" RowBackground="#F5EEE0" AlternatingRowBackground="#EFE6D4" Foreground="#17140F"
                               BorderBrush="#17140F" BorderThickness="2" HorizontalGridLinesBrush="#D8CDB6" RowHeight="34" FontSize="12">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="原文" Binding="{Binding Source}" Width="2*"/>
                             <DataGridTextColumn Header="译文" Binding="{Binding Target}" Width="2*"/>
-                            <DataGridTextColumn Header="范围" Binding="{Binding ScopeText}" Width="90"/>
+                            <DataGridTextColumn Header="范围" Binding="{Binding ScopeText}" Width="90" IsReadOnly="True"/>
                             <DataGridTextColumn Header="分类" Binding="{Binding Category}" Width="100"/>
                             <DataGridCheckBoxColumn Header="启用" Binding="{Binding Enabled}" Width="70"/>
                             <DataGridTextColumn Header="备注" Binding="{Binding Note}" Width="2*"/>
