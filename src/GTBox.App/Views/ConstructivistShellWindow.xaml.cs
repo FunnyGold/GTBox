@@ -14,6 +14,8 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
 {
     private readonly MainViewModel _vm;
     private int _libraryFilter; // 0 全部 / 1 已译完 / 2 翻译中 / 3 未翻译 / 4 不可运行
+    private int _translateFilter; // 0 全部 / 1 待翻译 / 2 已翻译 / 3 失败
+    public ObservableCollection<Segment> TranslateRows { get; } = new();
     public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
     public string PendingText => Math.Max(0, (_vm.Project?.Total ?? 0) - (_vm.Project?.DoneCount ?? 0)).ToString("N0");
     public string FailedText => _vm.Segments.Count(s => s.Failed).ToString("N0");
@@ -61,10 +63,15 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         _vm.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName is nameof(MainViewModel.Project) or nameof(MainViewModel.SelectedGame))
+            {
                 UpdateTranslateMetrics();
+                RefreshTranslateRows();
+            }
         };
         _vm.FilteredGames.CollectionChanged += (_, _) => RefreshLibraryCards();
+        _vm.Segments.CollectionChanged += (_, _) => RefreshTranslateRows();
         RefreshLibraryCards();
+        RefreshTranslateRows();
         // 新前端进入时默认选中第一项，保证翻译中心能直接显示真实项目/进度（旧窗口的选择仍可被用户点击替换）。
         if (_vm.SelectedGame is null && _vm.FilteredGames.Count > 0) _vm.SelectedGame = _vm.FilteredGames[0];
         UpdateTranslateMetrics();
@@ -134,6 +141,40 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         }
         catch { }
     }
+
+    private void RefreshTranslateRows()
+    {
+        try
+        {
+            var q = TranslateSearchBox?.Text?.Trim() ?? "";
+            TranslateRows.Clear();
+            foreach (var seg in _vm.Segments)
+            {
+                if (q.Length > 0 && !(seg.Original ?? "").Contains(q, StringComparison.OrdinalIgnoreCase)
+                    && !(seg.Translated ?? "").Contains(q, StringComparison.OrdinalIgnoreCase)) continue;
+                var ok = _translateFilter switch
+                {
+                    1 => !seg.HasTranslation && !seg.Excluded,
+                    2 => seg.HasTranslation,
+                    3 => seg.Failed,
+                    _ => true
+                };
+                if (ok) TranslateRows.Add(seg);
+            }
+        }
+        catch { }
+    }
+
+    private void OnTranslateFilterClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { Tag: string tag } && int.TryParse(tag, out var f))
+        {
+            _translateFilter = f;
+            RefreshTranslateRows();
+        }
+    }
+
+    private void OnTranslateSearchChanged(object sender, TextChangedEventArgs e) => RefreshTranslateRows();
 
     private void OnTitleBarMouseDown(object sender, MouseButtonEventArgs e)
     {
