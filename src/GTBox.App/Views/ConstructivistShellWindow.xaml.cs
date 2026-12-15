@@ -177,6 +177,14 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         Info("恢复项目备份可在命令行执行：\nGTBox.exe --cli project --game <游戏目录或exe> --restore 最新\n\n写前会自动备份项目；译文清洗只回滚项目数据，不改游戏文件。");
     }
 
+    private void OnGlossaryTabClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { Tag: string tag } && int.TryParse(tag, out var tab))
+        {
+            if (tab == 0) _vm.IsGameTab = true; else _vm.IsGlobalTab = true;
+        }
+    }
+
     // ── IUiService（新 Shell 自己的实现；不依赖旧 MainWindow） ──
     public string? PickFile(string filter, string title)
     {

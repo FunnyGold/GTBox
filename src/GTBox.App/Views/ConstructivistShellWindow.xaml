@@ -550,7 +550,53 @@
                     <TextBlock Grid.Row="5" Text="自动备份 · 可回滚 · Ctrl+K 命令面板" Foreground="#6E6758" FontSize="10.5" Margin="0,10,0,0"/>
                 </Grid>
 
-                <!-- 其余画板待后续批次从零实现（当前先保留新 Shell + 02 游戏库 + 03 翻译中心 + 05 工具箱首版） -->
+                <!-- 术语表（新前端独立页；按构成主义设计语言与 02/03/05 统一） -->
+                <Grid x:Name="GlossaryPage" Margin="30,26,30,14">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers><DataTrigger Binding="{Binding PageIndex}" Value="2"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="GLOSSARY · 术语表" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
+                            <TextBlock Text="术语表" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei" FontWeight="Bold" FontSize="44" Margin="0,4,0,0"/>
+                            <TextBlock Text="统一专有名词译法：本游戏术语只对当前游戏生效，通用术语对所有游戏生效。" Foreground="#6E6758" FontSize="12" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,30,0,0">
+                            <TextBox Width="190" Style="{StaticResource CSearchBox}" Margin="0,0,10,0" Text="{Binding GlossarySearch, UpdateSourceTrigger=PropertyChanged}" ToolTip="搜索原文/译文"/>
+                            <Button Content="扫描名词…" Command="{Binding SuggestGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,10,0"/>
+                            <Button Content="＋ 新增术语" Command="{Binding AddGlossaryCommand}" Style="{StaticResource CButtonInk}"/>
+                        </StackPanel>
+                    </Grid>
+                    <Border Grid.Row="1" Height="2" Background="#17140F" Margin="0,16,0,0"/>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button Tag="0" Click="OnGlossaryTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0"><TextBlock Text="{Binding GameTabText}" Foreground="#17140F" FontWeight="Bold"/></Button>
+                        <Button Tag="1" Click="OnGlossaryTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,16,0"><TextBlock Text="{Binding GlobalTabText}" Foreground="#17140F" FontWeight="Bold"/></Button>
+                        <TextBlock Text="{Binding GlossaryTabHint}" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="500"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="3" Margin="0,8,0,0">
+                        <TextBlock Text="{Binding GlossaryIncompleteText}" Foreground="#C8251C" FontSize="11" FontWeight="Bold"/>
+                    </StackPanel>
+                    <DataGrid Grid.Row="4" Margin="0,8,0,0" ItemsSource="{Binding FilteredGlossary}" ColumnHeaderStyle="{StaticResource CGridHeader}" AutoGenerateColumns="False" IsReadOnly="True"
+                              CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              Background="#F5EEE0" RowBackground="#F5EEE0" AlternatingRowBackground="#EFE6D4" Foreground="#17140F"
+                              BorderBrush="#17140F" BorderThickness="2" HorizontalGridLinesBrush="#D8CDB6" RowHeight="34" FontSize="12">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="原文" Binding="{Binding Source}" Width="2*"/>
+                            <DataGridTextColumn Header="译文" Binding="{Binding Target}" Width="2*"/>
+                            <DataGridTextColumn Header="范围" Binding="{Binding ScopeText}" Width="90"/>
+                            <DataGridTextColumn Header="分类" Binding="{Binding Category}" Width="100"/>
+                            <DataGridCheckBoxColumn Header="启用" Binding="{Binding Enabled}" Width="70"/>
+                            <DataGridTextColumn Header="备注" Binding="{Binding Note}" Width="2*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+
+                <!-- 其余画板待后续批次从零实现（当前先保留新 Shell + 02 游戏库 + 03 翻译中心 + 05 工具箱 + 术语表首版） -->
                 <Border Margin="40" BorderBrush="#17140F" BorderThickness="2" Background="#F5EEE0" Padding="30">
                     <Border.Style>
                         <Style TargetType="Border">
@@ -565,12 +611,15 @@
                                 <DataTrigger Binding="{Binding PageIndex}" Value="3">
                                     <Setter Property="Visibility" Value="Collapsed"/>
                                 </DataTrigger>
+                                <DataTrigger Binding="{Binding PageIndex}" Value="2">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Border.Style>
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                         <TextBlock Text="新前端页面施工中" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="24"/>
-                        <TextBlock Text="当前已完成：新 Shell + 02 游戏库 + 03 翻译中心 + 05 工具箱（译文清洗首版）；术语表 / 设置将在后续批次按画板从零重建。" Foreground="#6E6758" FontSize="12" Margin="0,12,0,0" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="560"/>
+                        <TextBlock Text="当前已完成：新 Shell + 02 游戏库 + 03 翻译中心 + 05 工具箱 + 术语表首版；设置页将在后续批次按画板从零重建。" Foreground="#6E6758" FontSize="12" Margin="0,12,0,0" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="560"/>
                     </StackPanel>
                 </Border>
             </Grid>
