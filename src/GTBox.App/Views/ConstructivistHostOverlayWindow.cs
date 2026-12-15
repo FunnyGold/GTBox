@@ -58,6 +58,8 @@ public sealed class ConstructivistHostOverlayWindow : Window
     private readonly TextBlock _mapText;
     private readonly TextBox _mapXBox;
     private readonly TextBox _mapYBox;
+    private readonly TextBlock _modifierInfoText;
+    private readonly WrapPanel _modifierButtons;
     private readonly StackPanel _runActions;
     private readonly StackPanel _stateActions;
     private readonly StackPanel _cheatActions;
@@ -84,6 +86,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
     private uint _hotkeyVk;
     private string _hotkeyLabel = "";
     private bool _hotkeyRegistered;
+    private bool _modifierStateRunning;
     private HwndSource? _hwndSource;
     private const int OverlayHotkeyId = 0x4755;
     private const int WmHotkey = 0x0312;
@@ -151,6 +154,8 @@ public sealed class ConstructivistHostOverlayWindow : Window
         _mapText = MakeReadOnlyText();
         _mapXBox = new TextBox { Width = 48, Text = "12", Background = Card, Foreground = Ink, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(3, 1, 3, 1), FontFamily = MonoFont, FontSize = 11, Margin = new Thickness(0, 0, 8, 0) };
         _mapYBox = new TextBox { Width = 48, Text = "3", Background = Card, Foreground = Ink, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(3, 1, 3, 1), FontFamily = MonoFont, FontSize = 11, Margin = new Thickness(0, 0, 8, 0) };
+        _modifierInfoText = new TextBlock { Text = "读取等级/经验/变速…", Foreground = Muted, FontSize = 10.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 5) };
+        _modifierButtons = new WrapPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
         _runActions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
         _stateActions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
         _cheatActions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
@@ -412,6 +417,14 @@ public sealed class ConstructivistHostOverlayWindow : Window
         stateHost.Children.Add(_stateText);
         stateHost.Children.Add(_stateActions);
         var cheatHost = new StackPanel();
+        if (_modifierExecute is not null || _modifierState is not null)
+        {
+            cheatHost.Children.Add(new TextBlock { Text = "QUICK MODIFIER · 快速修改", Foreground = Signal, FontFamily = MonoFont, FontWeight = FontWeights.Bold, FontSize = 9.5 });
+            cheatHost.Children.Add(_modifierInfoText);
+            cheatHost.Children.Add(_modifierButtons);
+            BuildModifierButtons();
+            cheatHost.Children.Add(new Border { Height = 2, Background = Ink, Margin = new Thickness(0, 5, 0, 6) });
+        }
         cheatHost.Children.Add(new TextBlock { Text = "修改器状态（只读摘要）", Foreground = Muted, FontFamily = MonoFont, FontWeight = FontWeights.Bold, FontSize = 9.5, Margin = new Thickness(0, 0, 0, 6) });
         cheatHost.Children.Add(_cheatText);
         cheatHost.Children.Add(_cheatActions);
@@ -443,7 +456,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
         var footer = new Border { Background = Card, BorderBrush = Ink, BorderThickness = new Thickness(0, 2, 0, 0), Padding = new Thickness(10, 5, 10, 5) };
         footer.Child = new TextBlock
         {
-            Text = "新覆盖层首版 · 实时读取宿主状态/动作/日志 · 已接地图摘要/坐标传送 · 完整地图绘制与修改器待后续接入",
+            Text = "新覆盖层首版 · 实时读取宿主状态/动作/日志 · 地图摘要/传送 · 快速修改器已接 · 图形地图与引导待后续",
             Foreground = Muted, FontSize = 9.5, TextWrapping = TextWrapping.Wrap
         };
         Grid.SetRow(footer, 3);
@@ -548,6 +561,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
             _cheatText.Text = Safe(_cheatTextProvider);
             _logText.Text = Safe(_logProvider);
             RefreshMapSummary();
+            if (_modifierState is not null) _ = RefreshModifierStateAsync();
         }
         catch { }
         if (_panelOpen)
@@ -610,6 +624,71 @@ public sealed class ConstructivistHostOverlayWindow : Window
             RefreshOverlay();
         }
         catch (Exception ex) { ShowToast("传送失败：" + ex.Message, true); }
+    }
+
+    private void BuildModifierButtons()
+    {
+        if (_modifierButtons.Children.Count > 0) return;
+        _modifierButtons.Children.Add(MakeModifierButton("一键满级", MvMzModifier.ActionMaxLevel, true));
+        _modifierButtons.Children.Add(MakeModifierButton("经验 +1000", MvMzModifier.ActionExp1000));
+        _modifierButtons.Children.Add(MakeModifierButton("游戏变速 0.5×", "speed:0.5"));
+        _modifierButtons.Children.Add(MakeModifierButton("1×", "speed:1"));
+        _modifierButtons.Children.Add(MakeModifierButton("2×", "speed:2"));
+        _modifierButtons.Children.Add(MakeModifierButton("4×", "speed:4"));
+        _modifierButtons.Children.Add(MakeModifierButton("战斗失败", MvMzModifier.ActionBattleDefeat));
+        _modifierButtons.Children.Add(MakeModifierButton("金币 + 满血", MvMzModifier.ActionPresetGold));
+        _modifierButtons.Children.Add(MakeModifierButton("全开", MvMzModifier.ActionPresetAllOn));
+        _modifierButtons.Children.Add(MakeModifierButton("我的日常★", MvMzModifier.ActionPresetDaily));
+        _modifierButtons.Children.Add(MakeModifierButton("+ 新建", MvMzModifier.ActionPresetSaveDaily));
+        _modifierButtons.Children.Add(MakeModifierButton("切换全部独立开关", MvMzModifier.ActionToggleSelfSwitches));
+        _modifierButtons.Children.Add(MakeModifierButton("全部关闭", MvMzModifier.ActionAllOff));
+        _modifierButtons.Children.Add(MakeModifierButton("全部恢复默认", MvMzModifier.ActionRestoreDefault));
+    }
+
+    private Border MakeModifierButton(string label, string action, bool primary = false)
+    {
+        var b = new Border
+        {
+            Background = primary ? Signal : Card, BorderBrush = Ink, BorderThickness = new Thickness(2),
+            Padding = new Thickness(7, 4, 7, 4), Margin = new Thickness(0, 0, 5, 5), Cursor = Cursors.Hand,
+            Child = new TextBlock { Text = label, Foreground = primary ? Brushes.White : Ink, FontWeight = FontWeights.Bold, FontSize = 10 }
+        };
+        b.MouseLeftButtonUp += async (_, _) => await RunModifierActionAsync(action);
+        return b;
+    }
+
+    private async Task RunModifierActionAsync(string action)
+    {
+        if (_modifierExecute is null) return;
+        try
+        {
+            var (ok, msg) = await _modifierExecute(action);
+            ShowToast(string.IsNullOrWhiteSpace(msg) ? (ok ? "已执行" : "操作失败") : msg, !ok);
+            await RefreshModifierStateAsync();
+            RefreshActions();
+        }
+        catch (Exception ex) { ShowToast("修改器操作失败：" + ex.Message, true); }
+    }
+
+    private async Task RefreshModifierStateAsync()
+    {
+        if (_modifierState is null || _modifierStateRunning) return;
+        _modifierStateRunning = true;
+        try
+        {
+            var st = await _modifierState();
+            if (st is null || !st.Ok)
+            {
+                _modifierInfoText.Text = "修改器状态不可用：" + (st?.Error ?? "未知");
+                return;
+            }
+            var actor = st.HasActor
+                ? $"{st.ActorName} Lv.{st.Level} · EXP {st.Exp:N0} / MAX {st.MaxLevel}"
+                : "当前没有可修改角色（先进入游戏/队伍）";
+            _modifierInfoText.Text = $"{actor} · 游戏变速 ×{st.GameSpeed:0.##} · {(st.InBattle ? "战斗中" : "非战斗")} · 已修改 {st.ModifiedCount} 项";
+        }
+        catch { }
+        finally { _modifierStateRunning = false; }
     }
 
     private void RefreshActions()

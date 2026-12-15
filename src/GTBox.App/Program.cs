@@ -442,7 +442,8 @@ public static class Program
                 }
             },
             async (x, y) => { await Task.Delay(80); return (true, $"已传送到 ({x},{y})（预览）"); },
-            null, null);
+            async action => { await Task.Delay(60); return (true, $"已执行 {action}（预览）"); },
+            async () => { await Task.Yield(); return new RuntimeModifierState { Ok = true, HasActor = true, ActorName = "亚历克斯", Level = 12, Exp = 3456, MaxLevel = 99, GameSpeed = 2, InBattle = false, ModifiedCount = 3 }; });
         app.Run(win);
     }
     else if (args.Any(a => a.Equals("--new-overlay-live-map-preview", StringComparison.OrdinalIgnoreCase)))

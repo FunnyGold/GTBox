@@ -26,7 +26,7 @@ public partial class RuntimeHostWindow : Window
     private bool _injected;
     private bool _initFailed;
     private bool _ready;
-    private HostOverlayWindow? _overlay;
+    private ConstructivistHostOverlayWindow? _overlay;
     private bool _hostClosed;
     private string _lastError = "";
     private RuntimeMapSnapshot? _mapSnapshot;
@@ -111,7 +111,7 @@ public partial class RuntimeHostWindow : Window
             var isMvMzHost = (string.Equals(_game.EngineId, "mv", StringComparison.OrdinalIgnoreCase)
                               || string.Equals(_game.EngineId, "mz", StringComparison.OrdinalIgnoreCase))
                              && _plan.Mode == RuntimeHostMode.StaticHttp;
-            _overlay = new HostOverlayWindow(
+            _overlay = new ConstructivistHostOverlayWindow(
                 this, WebHost, _game.Id, _game.DisplayTitle, $"运行时宿主 · {_game.EngineName} · {ModeText.Text}",
                 BuildOverlayActions, OverlaySummary, OverlayDetails, () => LogText.Text,
                 OverlayDiagnostics, OverlayCheatText, () => _mapSnapshot, TeleportMapAsync,
