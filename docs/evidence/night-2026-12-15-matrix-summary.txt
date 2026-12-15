@@ -1,0 +1,11 @@
+嵌入成功 42/45
+  unity      19/19
+  godot      8/8
+  mv         5/5
+  mz         3/3
+  renpy      2/3
+  kirikiri   1/2
+  vxace      2/2
+  twine      1/1
+  electron   0/1
+  bsscript   1/1
