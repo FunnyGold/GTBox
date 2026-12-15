@@ -203,6 +203,17 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
 
     private void OnTranslateSearchChanged(object sender, TextChangedEventArgs e) => RefreshTranslateRows();
 
+    private void OnTranslationEditorLostFocus(object sender, RoutedEventArgs e)
+    {
+        if (_vm.Project is null) return;
+        try { ProjectStore.Save(_vm.Project); } catch { }
+        _vm.MarkTranslationsEdited();
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            try { UpdateTranslateMetrics(); RefreshTranslateRows(); } catch { }
+        }), System.Windows.Threading.DispatcherPriority.Background);
+    }
+
     private static void UpdateChipGroup(Button clicked, string activeTag)
     {
         if (clicked.Parent is not Panel panel) return;

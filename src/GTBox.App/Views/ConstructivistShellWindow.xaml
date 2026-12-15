@@ -430,7 +430,7 @@
                                                 <TextBlock FontFamily="Consolas" FontSize="10" Foreground="#6E6758" VerticalAlignment="Center"
                                                            Text="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}, Path=(ItemsControl.AlternationIndex), StringFormat={}{0:000}}"/>
                                                 <TextBlock Grid.Column="1" Text="{Binding Original}" Foreground="#17140F" FontSize="11.5" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
-                                                <TextBlock Grid.Column="2" Text="{Binding Translated}" Foreground="#17140F" FontSize="11.5" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
+                                    <TextBox Grid.Column="2" Text="{Binding Translated, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Foreground="#17140F" FontSize="11.5" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="0,0,0,1" Padding="0,1" Margin="0,0,12,0" VerticalAlignment="Center" LostFocus="OnTranslationEditorLostFocus" ToolTip="可直接修改译文；失焦后保存到项目"/>
                                                 <TextBlock Grid.Column="3" Text="{Binding Status}" Foreground="#35583F" FontSize="10.5" FontWeight="Bold"/>
                                             </Grid>
                                         </DataTemplate>
