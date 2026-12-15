@@ -1,0 +1,309 @@
+<Window x:Class="GTBox.App.Views.ConstructivistShellWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:GTBox.App"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        x:Name="Root"
+        Title="GTBox — 游戏翻译工作台" Width="1280" Height="860" MinWidth="1100" MinHeight="720"
+        WindowStyle="None" ResizeMode="CanResize" WindowStartupLocation="CenterScreen"
+        Background="#EFE6D4" FontFamily="Microsoft YaHei UI" AllowDrop="True">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/GTBox;component/Themes/Constructivist.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <local:CoverConverter x:Key="Cover"/>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="228"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- 新前端 Shell · 墨色侧栏（02 画板：红 GT 块 + GTBox + 01–05 编号导航） -->
+        <Border Grid.Column="0" Background="#17140F">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <StackPanel Margin="22,24,14,28" Orientation="Horizontal">
+                    <Border Width="56" Height="56" Background="#C8251C">
+                        <TextBlock Text="GT" Foreground="White" FontFamily="Arial Black, Microsoft YaHei"
+                                   FontWeight="Bold" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Margin="12,4,0,0">
+                        <TextBlock Text="GTBox" Foreground="#F5EEE0" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="19"/>
+                        <TextBlock Text="游戏翻译工作台" Foreground="#B9AD96" FontSize="10.5" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <ListBox Grid.Row="1" x:Name="NavList" Background="Transparent" BorderThickness="0"
+                         ItemsSource="{Binding DesignNavItems, ElementName=Root}"
+                         SelectedValuePath="PageIndex" SelectedValue="{Binding PageIndex, Mode=TwoWay}">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Foreground" Value="#E4D8BF"/>
+                            <Setter Property="Cursor" Value="Hand"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="bd" Padding="24,15" Background="Transparent">
+                                            <ContentPresenter VerticalAlignment="Center"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="bd" Property="Background" Value="#2A241C"/>
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="bd" Property="Background" Value="#C8251C"/>
+                                                <Setter Property="Foreground" Value="White"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="32"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock FontFamily="Consolas" FontSize="11" VerticalAlignment="Center" Text="{Binding Number}"
+                                           Foreground="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}, Path=Foreground}"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Title}" FontWeight="Bold" FontSize="14"
+                                           Foreground="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}, Path=Foreground}"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <StackPanel Grid.Row="2" Margin="24,12,20,20">
+                    <TextBlock Text="本地翻译 · 不注入进程" Foreground="#B9AD96" FontSize="10.5"/>
+                    <TextBlock Text="v1.84.75" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 新前端 Shell · 右侧纸色内容区 -->
+        <Grid Grid.Column="1" Background="#EFE6D4">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="34"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- 新自绘标题栏（纸色，不是旧 Theme） -->
+            <Grid Grid.Row="0" Background="#EFE6D4" MouseLeftButtonDown="OnTitleBarMouseDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" Margin="22,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="GTBox — 游戏翻译工作台" Foreground="#17140F" FontSize="11" FontFamily="Consolas"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
+                    <Button Click="OnMinimize" Width="34" Height="24" Background="Transparent" BorderThickness="0" Foreground="#17140F" Content="—"/>
+                    <Button Click="OnMaxRestore" Width="34" Height="24" Background="Transparent" BorderThickness="0" Foreground="#17140F" Content="▢"/>
+                    <Button Click="OnClose" Width="34" Height="24" Background="Transparent" BorderThickness="0" Foreground="#17140F" Content="✕"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- 02 游戏库（从零按画板搭建；其他页面后续批次替换为画板实现） -->
+            <Grid Grid.Row="1">
+                <Grid x:Name="LibraryPage" Margin="30,26,30,14">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding PageIndex}" Value="0">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- 页头：小标 + 大标题 + 搜索/扫描/添加 -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="LIBRARY · 游戏库" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
+                            <TextBlock Text="游戏库" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei"
+                                       FontWeight="Bold" FontSize="44" Margin="0,4,0,0"/>
+                            <TextBlock Text="{Binding DesignLibrarySummary}" Foreground="#6E6758" FontSize="12" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,30,0,0">
+                            <TextBox Width="190" Style="{StaticResource CSearchBox}" Margin="0,0,10,0"
+                                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" ToolTip="按标题 / 引擎搜索" Tag="搜索游戏名或引擎"/>
+                            <Button Content="扫描文件夹" Command="{Binding AddFolderCommand}" Style="{StaticResource CButtonPaper}" Margin="0,0,10,0"/>
+                            <Button Content="＋ 添加游戏" Command="{Binding AddGameCommand}" Style="{StaticResource CButtonInk}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Border Grid.Row="1" Height="2" Background="#17140F" Margin="0,18,0,0"/>
+
+                    <!-- 4 项统计（红数字） -->
+                    <Grid Grid.Row="2" Margin="0,18,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{Binding DesignTotalGamesText}" Foreground="#C8251C" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="28"/>
+                            <TextBlock Text="游戏总数" Foreground="#6E6758" FontSize="10.5" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <Border Grid.Column="1" Width="2" Background="#17140F" Margin="0,2,22,2"/>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="{Binding DesignRunnableGamesText}" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="28"/>
+                            <TextBlock Text="可运行（目录存在）" Foreground="#6E6758" FontSize="10.5" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <Border Grid.Column="3" Width="2" Background="#17140F" Margin="0,2,22,2"/>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="{Binding DesignCompletedProjectsText}" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="28"/>
+                            <TextBlock Text="已译完项目" Foreground="#6E6758" FontSize="10.5" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <Border Grid.Column="5" Width="2" Background="#17140F" Margin="0,2,22,2"/>
+                        <StackPanel Grid.Column="6">
+                            <TextBlock Text="{Binding DesignTranslatedSegmentsText}" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="28"/>
+                            <TextBlock Text="已译条目" Foreground="#6E6758" FontSize="10.5" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- 筛选 chips（画板结构；筛选逻辑在后续批次逐项接回） -->
+                    <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,16,0,0">
+                        <Border Background="#17140F" Padding="16,6" Margin="0,0,6,0">
+                            <TextBlock Text="{Binding DesignTotalGamesText, StringFormat=全部 {0}}" Foreground="#F5EEE0" FontSize="11.5" FontWeight="Bold"/>
+                        </Border>
+                        <Border BorderBrush="#17140F" BorderThickness="2" Padding="16,4" Margin="0,0,6,0">
+                            <TextBlock Text="{Binding DesignCompletedProjectsText, StringFormat=已译完 {0}}" Foreground="#17140F" FontSize="11.5" FontWeight="Bold"/>
+                        </Border>
+                        <Border BorderBrush="#17140F" BorderThickness="2" Padding="16,4" Margin="0,0,6,0">
+                            <TextBlock Text="翻译中" Foreground="#17140F" FontSize="11.5" FontWeight="Bold"/>
+                        </Border>
+                        <Border BorderBrush="#17140F" BorderThickness="2" Padding="16,4" Margin="0,0,6,0">
+                            <TextBlock Text="未翻译" Foreground="#17140F" FontSize="11.5" FontWeight="Bold"/>
+                        </Border>
+                        <Border BorderBrush="#17140F" BorderThickness="2" Padding="16,4" Margin="0,0,6,0">
+                            <TextBlock Text="不可运行" Foreground="#17140F" FontSize="11.5" FontWeight="Bold"/>
+                        </Border>
+                        <TextBlock Text="排序：最近添加 ↓" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="18,3,0,0"/>
+                    </StackPanel>
+
+                    <!-- 3 列游戏卡片 -->
+                    <ListBox Grid.Row="4" Margin="0,16,0,0" ItemsSource="{Binding FilteredGames}"
+                             SelectedItem="{Binding SelectedGame, Mode=TwoWay}" Background="Transparent" BorderThickness="0"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Margin" Value="0,0,12,12"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <ContentPresenter/>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="14,12">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="100"/>
+                                                <ColumnDefinition Width="14"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Width="100" Height="100" Background="#E4D8BF" ClipToBounds="True">
+                                                <Grid>
+                                                    <TextBlock Text="{Binding EngineName}" Foreground="#A69A82" FontSize="10.5" FontWeight="Bold"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="4"/>
+                                                    <Image Source="{Binding CoverPath, Converter={StaticResource Cover}}" Stretch="UniformToFill"/>
+                                                </Grid>
+                                            </Border>
+                                            <StackPanel Grid.Column="2">
+                                                <Border Background="#17140F" Padding="8,2" HorizontalAlignment="Left">
+                                                    <TextBlock Text="{Binding EngineName}" Foreground="#F5EEE0" FontFamily="Consolas" FontSize="9.5" FontWeight="Bold"/>
+                                                </Border>
+                                                <TextBlock Text="{Binding DisplayTitle}" Foreground="#17140F" FontFamily="Microsoft YaHei" FontWeight="Bold" FontSize="15"
+                                                           Margin="0,8,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}"/>
+                                                <TextBlock Text="{Binding LastLaunchText}" Foreground="#6E6758" FontSize="10.5" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                                                <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                                                    <Rectangle Width="6" Height="6" Fill="#35583F" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                                    <TextBlock Text="已纳入游戏库" Foreground="#6E6758" FontSize="10.5"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Grid>
+                                        <Border Grid.Row="1" Height="6" Background="#E4D8BF" Margin="0,12,0,0">
+                                            <Border Background="#C8251C" HorizontalAlignment="Left" Width="90"/>
+                                        </Border>
+                                        <Grid Grid.Row="2" Margin="0,10,0,0">
+                                            <TextBlock Text="默认封面 · 素材封面" Foreground="#6E6758" FontSize="10" VerticalAlignment="Center"/>
+                                            <Button Content="注入运行" HorizontalAlignment="Right" Padding="12,4" MinHeight="26" FontSize="10.5"
+                                                    Background="#C8251C" Foreground="White" BorderBrush="#C8251C" BorderThickness="0"
+                                                    Tag="{Binding}" Click="OnCardRunClick"/>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <TextBlock Grid.Row="5" Text="拖入游戏文件夹或 Game.exe 即添加 · Ctrl+K 命令面板" Foreground="#6E6758" FontSize="10.5" Margin="0,6,0,0"/>
+                </Grid>
+
+                <!-- 其余画板待后续批次从零实现（当前先保留新 Shell + 02 游戏库骨架） -->
+                <Border Margin="40" BorderBrush="#17140F" BorderThickness="2" Background="#F5EEE0" Padding="30">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Visibility" Value="Visible"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding PageIndex}" Value="0">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="新前端页面施工中" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="24"/>
+                        <TextBlock Text="当前已完成：新 Shell + 02 游戏库骨架；翻译中心 / 工具箱 / 术语表 / 设置将在后续批次按画板从零重建。" Foreground="#6E6758" FontSize="12" Margin="0,12,0,0" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="560"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

@@ -382,7 +382,10 @@ public static class Program
             }
         }
 
-        app.Run(new MainWindow());
+        if (args.Any(a => a.Equals("--new-frontend", StringComparison.OrdinalIgnoreCase)))
+            app.Run(new GTBox.App.Views.ConstructivistShellWindow());
+        else
+            app.Run(new MainWindow());
         return 0;
     }
 }
