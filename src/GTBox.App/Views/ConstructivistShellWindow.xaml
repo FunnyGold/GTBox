@@ -154,7 +154,7 @@
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,30,0,0">
                             <TextBox Width="190" Style="{StaticResource CSearchBox}" Margin="0,0,10,0"
                                      Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" ToolTip="按标题 / 引擎搜索" Tag="搜索游戏名或引擎"/>
-                            <Button Content="扫描文件夹" Command="{Binding AddFolderCommand}" Style="{StaticResource CButtonPaper}" Margin="0,0,10,0"/>
+                            <Button Content="扫描文件夹" Command="{Binding AddFolderCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,10,0"/>
                             <Button Content="＋ 添加游戏" Command="{Binding AddGameCommand}" Style="{StaticResource CButtonInk}"/>
                         </StackPanel>
                     </Grid>
@@ -195,27 +195,27 @@
 
                     <!-- 筛选 chips（画板结构；筛选逻辑在后续批次逐项接回） -->
                     <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,16,0,0">
-                        <Border Background="#17140F" Padding="16,6" Margin="0,0,6,0">
-                            <TextBlock Text="{Binding DesignTotalGamesText, StringFormat=全部 {0}}" Foreground="#F5EEE0" FontSize="11.5" FontWeight="Bold"/>
-                        </Border>
-                        <Border BorderBrush="#17140F" BorderThickness="2" Padding="16,4" Margin="0,0,6,0">
-                            <TextBlock Text="{Binding DesignCompletedProjectsText, StringFormat=已译完 {0}}" Foreground="#17140F" FontSize="11.5" FontWeight="Bold"/>
-                        </Border>
-                        <Border BorderBrush="#17140F" BorderThickness="2" Padding="16,4" Margin="0,0,6,0">
+                        <Button Tag="0" Click="OnLibraryFilterClick" Style="{StaticResource CButtonInk}" Padding="14,4" MinHeight="28" Margin="0,0,6,0">
+                            <TextBlock x:Name="ChipAllText" Text="全部" FontSize="11.5" FontWeight="Bold"/>
+                        </Button>
+                        <Button Tag="1" Click="OnLibraryFilterClick" Style="{StaticResource CButtonPaper}" Padding="14,4" MinHeight="28" Margin="0,0,6,0">
+                            <TextBlock x:Name="ChipDoneText" Text="已译完" Foreground="#17140F" FontSize="11.5" FontWeight="Bold"/>
+                        </Button>
+                        <Button Tag="2" Click="OnLibraryFilterClick" Style="{StaticResource CButtonPaper}" Padding="14,4" MinHeight="28" Margin="0,0,6,0">
                             <TextBlock Text="翻译中" Foreground="#17140F" FontSize="11.5" FontWeight="Bold"/>
-                        </Border>
-                        <Border BorderBrush="#17140F" BorderThickness="2" Padding="16,4" Margin="0,0,6,0">
-                            <TextBlock Text="未翻译" Foreground="#17140F" FontSize="11.5" FontWeight="Bold"/>
-                        </Border>
-                        <Border BorderBrush="#17140F" BorderThickness="2" Padding="16,4" Margin="0,0,6,0">
-                            <TextBlock Text="不可运行" Foreground="#17140F" FontSize="11.5" FontWeight="Bold"/>
-                        </Border>
+                        </Button>
+                        <Button Tag="3" Click="OnLibraryFilterClick" Style="{StaticResource CButtonPaper}" Padding="14,4" MinHeight="28" Margin="0,0,6,0">
+                            <TextBlock x:Name="ChipUntranslatedText" Text="未翻译" Foreground="#17140F" FontSize="11.5" FontWeight="Bold"/>
+                        </Button>
+                        <Button Tag="4" Click="OnLibraryFilterClick" Style="{StaticResource CButtonPaper}" Padding="14,4" MinHeight="28" Margin="0,0,6,0">
+                            <TextBlock x:Name="ChipBrokenText" Text="不可运行" Foreground="#17140F" FontSize="11.5" FontWeight="Bold"/>
+                        </Button>
                         <TextBlock Text="排序：最近添加 ↓" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="18,3,0,0"/>
                     </StackPanel>
 
                     <!-- 3 列游戏卡片 -->
-                    <ListBox Grid.Row="4" Margin="0,16,0,0" ItemsSource="{Binding FilteredGames}"
-                             SelectedItem="{Binding SelectedGame, Mode=TwoWay}" Background="Transparent" BorderThickness="0"
+                    <ListBox Grid.Row="4" Margin="0,16,0,0" ItemsSource="{Binding LibraryCards, ElementName=Root}"
+                             SelectionChanged="OnCardSelectionChanged" Background="Transparent" BorderThickness="0"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto">
                         <ListBox.ItemsPanel>
                             <ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate>
@@ -261,20 +261,19 @@
                                                 </Border>
                                                 <TextBlock Text="{Binding DisplayTitle}" Foreground="#17140F" FontFamily="Microsoft YaHei" FontWeight="Bold" FontSize="15"
                                                            Margin="0,8,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}"/>
-                                                <TextBlock Text="{Binding LastLaunchText}" Foreground="#6E6758" FontSize="10.5" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Meta}" Foreground="#6E6758" FontSize="10.5" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
                                                 <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
-                                                    <Rectangle Width="6" Height="6" Fill="#35583F" VerticalAlignment="Center" Margin="0,0,5,0"/>
-                                                    <TextBlock Text="已纳入游戏库" Foreground="#6E6758" FontSize="10.5"/>
+                                                    <Rectangle Width="6" Height="6" Fill="{Binding StatusBrush}" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                                    <TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontSize="10.5" FontWeight="Bold"/>
                                                 </StackPanel>
                                             </StackPanel>
                                         </Grid>
-                                        <Border Grid.Row="1" Height="6" Background="#E4D8BF" Margin="0,12,0,0">
-                                            <Border Background="#C8251C" HorizontalAlignment="Left" Width="90"/>
-                                        </Border>
+                                        <ProgressBar Grid.Row="1" Height="6" Margin="0,12,0,0" Minimum="0" Maximum="100" Value="{Binding Progress}"
+                                                     Foreground="#C8251C" Background="#E4D8BF" BorderThickness="0"/>
                                         <Grid Grid.Row="2" Margin="0,10,0,0">
                                             <TextBlock Text="默认封面 · 素材封面" Foreground="#6E6758" FontSize="10" VerticalAlignment="Center"/>
-                                            <Button Content="注入运行" HorizontalAlignment="Right" Padding="12,4" MinHeight="26" FontSize="10.5"
-                                                    Background="#C8251C" Foreground="White" BorderBrush="#C8251C" BorderThickness="0"
+                                            <Button Content="{Binding ActionLabel}" HorizontalAlignment="Right" Padding="12,4" MinHeight="26" FontSize="10.5"
+                                                    Background="{Binding ActionBackground}" Foreground="{Binding ActionForeground}" BorderBrush="{Binding ActionBackground}" BorderThickness="0"
                                                     Tag="{Binding}" Click="OnCardRunClick"/>
                                         </Grid>
                                     </Grid>

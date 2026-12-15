@@ -1,7 +1,11 @@
 using System.Diagnostics;
+using System.Collections.ObjectModel;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using GTBox.Core.Models;
+using GTBox.Core.Storage;
 
 namespace GTBox.App.Views;
 
@@ -9,6 +13,25 @@ namespace GTBox.App.Views;
 public partial class ConstructivistShellWindow : Window, IUiService
 {
     private readonly MainViewModel _vm;
+    private int _libraryFilter; // 0 全部 / 1 已译完 / 2 翻译中 / 3 未翻译 / 4 不可运行
+
+    public sealed class LibraryCard
+    {
+        public GameEntry Game { get; init; } = null!;
+        public string Title => Game.DisplayTitle;
+        public string EngineName => Game.EngineName;
+        public string CoverPath => Game.CoverPath;
+        public string Meta { get; init; } = "";
+        public string StatusText { get; init; } = "";
+        public Brush StatusBrush { get; init; } = Brushes.Gray;
+        public double Progress { get; init; }
+        public string ActionLabel { get; init; } = "";
+        public bool IsRunAction { get; init; }
+        public Brush ActionBackground => IsRunAction ? new SolidColorBrush(Color.FromRgb(0xC8, 0x25, 0x1C)) : new SolidColorBrush(Color.FromRgb(0x17, 0x14, 0x0F));
+        public Brush ActionForeground => IsRunAction ? Brushes.White : new SolidColorBrush(Color.FromRgb(0xF5, 0xEE, 0xE0));
+    }
+
+    public ObservableCollection<LibraryCard> LibraryCards { get; } = new();
 
     public sealed class ShellNavItem
     {
@@ -31,6 +54,58 @@ public partial class ConstructivistShellWindow : Window, IUiService
         InitializeComponent();
         _vm = new MainViewModel(this);
         DataContext = _vm;
+        _vm.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(MainViewModel.SearchText)) RefreshLibraryCards(); };
+        _vm.FilteredGames.CollectionChanged += (_, _) => RefreshLibraryCards();
+        RefreshLibraryCards();
+    }
+
+    private void RefreshLibraryCards()
+    {
+        try
+        {
+            var cards = new List<LibraryCard>();
+            foreach (var g in _vm.FilteredGames.ToList())
+            {
+                TranslationProject p;
+                try { p = ProjectStore.Load(g.Id) ?? new TranslationProject { GameId = g.Id }; }
+                catch { p = new TranslationProject { GameId = g.Id }; }
+                var total = p.Total;
+                var done = p.DoneCount;
+                var pct = total > 0 ? Math.Round(done * 100.0 / total, 1) : 0;
+                var runnable = g.Exists;
+                var translated = total > 0 && done > 0;
+                var bucket = !runnable ? 4 : (total > 0 && done >= total ? 1 : (translated ? 2 : 3));
+                if (_libraryFilter != 0 && bucket != _libraryFilter) continue;
+                var meta = total > 0 ? $"{total:N0} 条 · 已译 {pct:0.#}%" : "尚未提取 · 可扫描";
+                var status = !runnable ? "不可运行" : (translated ? "可运行" : "待翻译");
+                var brush = !runnable || !translated ? new SolidColorBrush(Color.FromRgb(0xC8, 0x25, 0x1C)) : new SolidColorBrush(Color.FromRgb(0x35, 0x58, 0x3F));
+                cards.Add(new LibraryCard
+                {
+                    Game = g, Meta = meta, StatusText = status, StatusBrush = brush, Progress = pct,
+                    ActionLabel = translated && runnable ? "注入运行" : "开始翻译",
+                    IsRunAction = translated && runnable
+                });
+            }
+            LibraryCards.Clear();
+            foreach (var c in cards) LibraryCards.Add(c);
+            if (ChipAllText is not null)
+            {
+                ChipAllText.Text = $"全部 {_vm.DesignTotalGamesText}";
+                ChipDoneText.Text = $"已译完 {_vm.DesignCompletedProjectsText}";
+                ChipUntranslatedText.Text = $"未翻译 {_vm.FilteredGames.Count(c => { try { return c.Exists && (ProjectStore.Load(c.Id)?.DoneCount ?? 0) == 0; } catch { return false; } })}";
+                ChipBrokenText.Text = $"不可运行 {_vm.DesignTotalGames - _vm.DesignRunnableGames}";
+            }
+        }
+        catch { }
+    }
+
+    private void OnLibraryFilterClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { Tag: string s } && int.TryParse(s, out var v))
+        {
+            _libraryFilter = v;
+            RefreshLibraryCards();
+        }
     }
 
     private void OnTitleBarMouseDown(object sender, MouseButtonEventArgs e)
@@ -48,11 +123,20 @@ public partial class ConstructivistShellWindow : Window, IUiService
 
     private void OnCardRunClick(object sender, RoutedEventArgs e)
     {
-        if (sender is FrameworkElement { Tag: GameEntry g })
+        if (sender is FrameworkElement { Tag: LibraryCard card })
         {
-            _vm.SelectedGame = g;
-            if (_vm.RunInHostCommand.CanExecute(null)) _vm.RunInHostCommand.Execute(null);
+            _vm.SelectedGame = card.Game;
+            if (card.IsRunAction)
+            {
+                if (_vm.RunInHostCommand.CanExecute(null)) _vm.RunInHostCommand.Execute(null);
+            }
+            else _vm.PageIndex = 1;
         }
+    }
+
+    private void OnCardSelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (sender is ListBox { SelectedItem: LibraryCard card }) _vm.SelectedGame = card.Game;
     }
 
     // ── IUiService（新 Shell 自己的实现；不依赖旧 MainWindow） ──
