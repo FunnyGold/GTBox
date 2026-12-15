@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
@@ -49,6 +50,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
     private readonly Border _floatButton;
     private readonly Border _panel;
     private readonly Border _toast;
+    private readonly Border _guide;
     private readonly TextBlock _toastText;
     private readonly TextBlock _titleText;
     private readonly TextBlock _engineText;
@@ -82,11 +84,16 @@ public sealed class ConstructivistHostOverlayWindow : Window
     private bool _hideButton;
     private double _buttonWidth = 64;
     private double _buttonHeight = 44;
+    private bool _hasCustomButtonPos;
+    private double _customButtonRelX;
+    private double _customButtonRelY;
     private uint _hotkeyMods;
     private uint _hotkeyVk;
     private string _hotkeyLabel = "";
     private bool _hotkeyRegistered;
     private bool _modifierStateRunning;
+    private bool _guideOpen;
+    private bool _guideShownThisProcess;
     private HwndSource? _hwndSource;
     private const int OverlayHotkeyId = 0x4755;
     private const int WmHotkey = 0x0312;
@@ -196,11 +203,13 @@ public sealed class ConstructivistHostOverlayWindow : Window
             VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(8, 0, 8, 8), Visibility = Visibility.Collapsed,
             Child = _toastText
         };
+        _guide = BuildGuide();
 
         _root = new Grid { Background = Brushes.Transparent };
         _root.Children.Add(_floatButton);
         _root.Children.Add(_panel);
         _root.Children.Add(_toast);
+        _root.Children.Add(_guide);
         Content = _root;
 
         try
@@ -216,6 +225,21 @@ public sealed class ConstructivistHostOverlayWindow : Window
             if (_floatButton.Child is TextBlock ft)
                 ft.FontSize = _settings.HostOverlayButtonSize?.ToLowerInvariant() switch { "small" => 13, "large" => 21, _ => 17 };
             _floatButton.Opacity = _buttonOpacity;
+            if (Environment.GetEnvironmentVariable("GTBOX_NEW_OVERLAY_SKIP_GUIDE") == "1") _guideShownThisProcess = true;
+            if (_settings.HostOverlayButtonPositions is not null
+                && _settings.HostOverlayButtonPositions.TryGetValue(_gameId, out var savedPos)
+                && !string.IsNullOrWhiteSpace(savedPos))
+            {
+                var xy = savedPos.Split(',');
+                if (xy.Length == 2
+                    && double.TryParse(xy[0].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out var sx)
+                    && double.TryParse(xy[1].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out var sy))
+                {
+                    _hasCustomButtonPos = true;
+                    _customButtonRelX = sx;
+                    _customButtonRelY = sy;
+                }
+            }
             if (_hideButton && !_panelOpen)
             {
                 _floatButton.Visibility = Visibility.Collapsed;
@@ -302,6 +326,23 @@ public sealed class ConstructivistHostOverlayWindow : Window
                         ? area.Left + 6
                         : area.Right - Width - 14;
                     Top = Math.Max(area.Top + 4, Math.Min(Top, area.Bottom - Height - 4));
+                }
+            }
+            catch { }
+        }
+        if (_buttonDragMoved)
+        {
+            try
+            {
+                var area = _anchor.GetAreaRectDip();
+                if (area.Width > Width + 8)
+                {
+                    _hasCustomButtonPos = true;
+                    _customButtonRelX = Left - area.Left;
+                    _customButtonRelY = Top - area.Top;
+                    _settings.HostOverlayButtonPositions ??= new Dictionary<string, string>();
+                    _settings.HostOverlayButtonPositions[_gameId] = $"{_customButtonRelX:0.#},{_customButtonRelY:0.#}";
+                    SettingsStore.Save(_settings);
                 }
             }
             catch { }
@@ -475,6 +516,42 @@ public sealed class ConstructivistHostOverlayWindow : Window
         Content = child, Focusable = false
     };
 
+    private Border BuildGuide()
+    {
+        var stack = new StackPanel();
+        stack.Children.Add(new TextBlock { Text = "04K · 快速上手", Foreground = Signal, FontFamily = MonoFont, FontWeight = FontWeights.Bold, FontSize = 10 });
+        stack.Children.Add(new TextBlock { Text = "三步开始", Foreground = Ink, FontFamily = HeadingFont, FontWeight = FontWeights.Bold, FontSize = 22, Margin = new Thickness(0, 4, 0, 10) });
+        stack.Children.Add(new TextBlock { Text = "01  游戏库选择游戏，提取文本", Foreground = Ink, FontSize = 12, Margin = new Thickness(0, 0, 0, 5) });
+        stack.Children.Add(new TextBlock { Text = "02  翻译中心配置模型并批量翻译", Foreground = Ink, FontSize = 12, Margin = new Thickness(0, 0, 0, 5) });
+        stack.Children.Add(new TextBlock { Text = "03  注入运行；Alt+G 开合本面板", Foreground = Ink, FontSize = 12, Margin = new Thickness(0, 0, 0, 9) });
+        stack.Children.Add(new Border { Height = 2, Background = Ink, Margin = new Thickness(0, 2, 0, 9) });
+        stack.Children.Add(new TextBlock { Text = "拖动红色 GT 按钮可移动；点面板右上角关闭按钮可收起。\n只读状态、诊断和运行动作都来自当前真实宿主。", Foreground = Muted, FontSize = 10.5, TextWrapping = TextWrapping.Wrap, LineHeight = 18 });
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 14, 0, 0) };
+        var never = new Border { Background = Card, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(12, 6, 12, 6), Margin = new Thickness(0, 0, 8, 0), Cursor = Cursors.Hand, Child = new TextBlock { Text = "不再显示", Foreground = Ink, FontWeight = FontWeights.Bold, FontSize = 11 } };
+        never.MouseLeftButtonUp += (_, _) => CloseGuide(neverShow: true);
+        var ok = new Border { Background = Signal, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(12, 6, 12, 6), Cursor = Cursors.Hand, Child = new TextBlock { Text = "知道了", Foreground = Brushes.White, FontWeight = FontWeights.Bold, FontSize = 11 } };
+        ok.MouseLeftButtonUp += (_, _) => CloseGuide(neverShow: false);
+        buttons.Children.Add(never);
+        buttons.Children.Add(ok);
+        stack.Children.Add(buttons);
+        var guide = new Border { Background = Paper, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(18, 16, 18, 16), Margin = new Thickness(10), VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Stretch, Visibility = Visibility.Collapsed, Child = stack };
+        Panel.SetZIndex(guide, 10);
+        return guide;
+    }
+
+    private void CloseGuide(bool neverShow)
+    {
+        _guide.Visibility = Visibility.Collapsed;
+        _guideOpen = false;
+        if (!neverShow) return;
+        try
+        {
+            _settings.HostOverlayGuideNeverShow = true;
+            SettingsStore.Save(_settings);
+        }
+        catch { }
+    }
+
     private void AddTab(string label, string key)
     {
         var text = new TextBlock { Text = label, Foreground = Ink, FontSize = 11, FontWeight = FontWeights.Bold, Margin = new Thickness(12, 5, 12, 5) };
@@ -509,9 +586,17 @@ public sealed class ConstructivistHostOverlayWindow : Window
             _floatButton.Visibility = Visibility.Collapsed;
             _root.IsHitTestVisible = true;
             RefreshOverlay();
+            if (!_settings.HostOverlayGuideNeverShow && !_guideShownThisProcess)
+            {
+                _guideShownThisProcess = true;
+                _guideOpen = true;
+                _guide.Visibility = Visibility.Visible;
+            }
         }
         else
         {
+            _guideOpen = false;
+            _guide.Visibility = Visibility.Collapsed;
             _floatButton.Visibility = _hideButton ? Visibility.Collapsed : Visibility.Visible;
             _root.IsHitTestVisible = !_hideButton;
             _floatButton.Opacity = _buttonOpacity;
@@ -531,6 +616,12 @@ public sealed class ConstructivistHostOverlayWindow : Window
             var height = _panelOpen ? Math.Min(560, Math.Max(300, area.Height - 32)) : (_hideButton ? 1 : _buttonHeight);
             Width = width;
             Height = height;
+            if (!_panelOpen && _hasCustomButtonPos)
+            {
+                Left = Math.Max(area.Left + 2, Math.Min(area.Left + _customButtonRelX, area.Right - width - 2));
+                Top = Math.Max(area.Top + 2, Math.Min(area.Top + _customButtonRelY, area.Bottom - height - 2));
+                return;
+            }
             var left = Math.Max(area.Left + 6, area.Right - width - 14);
             var top = area.Top + 54;
             if (_panelOpen && top + height > area.Bottom - 8) top = Math.Max(area.Top + 8, area.Bottom - height - 10);
