@@ -356,6 +356,34 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             : "只对当前游戏生效：这个名字在别的游戏里不用改")
         : "手动添加的通用译法：对所有游戏都生效（本游戏里的同名术语优先）";
 
+    /// <summary>术语表空态标题：区分“没有游戏/该页签暂无术语/筛选无结果”。</summary>
+    public string GlossaryEmptyTitle
+    {
+        get
+        {
+            if (_glossaryTabIndex == 0 && SelectedGame is null) return "还没有选择游戏";
+            var hasAnyInTab = _glossaryTabIndex == 0 ? GameScopeCount > 0 : GlobalScopeCount > 0;
+            if (hasAnyInTab && GlossaryRowCount == 0) return "当前筛选没有匹配的术语";
+            return _glossaryTabIndex == 0 ? "本游戏还没有专属术语" : "还没有通用术语";
+        }
+    }
+
+    /// <summary>术语表空态说明：区分真正为空和筛选无结果，并给下一步。</summary>
+    public string GlossaryEmptyBody
+    {
+        get
+        {
+            if (_glossaryTabIndex == 0 && SelectedGame is null)
+                return "先在左侧游戏库选择一个游戏，再扫描名词或手动新增本游戏专属术语。";
+            var hasAnyInTab = _glossaryTabIndex == 0 ? GameScopeCount > 0 : GlobalScopeCount > 0;
+            if (hasAnyInTab && GlossaryRowCount == 0)
+                return "试试清空搜索，或把状态筛选改为「全部状态」。也可以直接新增术语。";
+            return _glossaryTabIndex == 0
+                ? "扫描名词可以自动找出人名、地名、专有名词，也可以手动新增；这里只对当前游戏生效。"
+                : "手动添加通用译法，对所有游戏生效（本游戏里的同名术语优先）；也可以先扫描候选。";
+        }
+    }
+
     /// <summary>切换作用域后刷新计数。</summary>
     private void RefreshGlossaryCounts()
     {
@@ -364,6 +392,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(GameTabText));
         OnPropertyChanged(nameof(GlobalTabText));
         OnPropertyChanged(nameof(GlossaryTabHint));
+        OnPropertyChanged(nameof(GlossaryEmptyTitle));
+        OnPropertyChanged(nameof(GlossaryEmptyBody));
     }
 
     /// <summary>自测用：强制重算过滤器。</summary>
@@ -379,6 +409,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             FilteredGlossary.Add(e);
         OnPropertyChanged(nameof(GlossaryIncompleteText));
         OnPropertyChanged(nameof(GlossaryRowCount));
+        OnPropertyChanged(nameof(GlossaryEmptyTitle));
+        OnPropertyChanged(nameof(GlossaryEmptyBody));
         RefreshGlossaryCounts();
     }
     public ObservableCollection<GlossarySuggestionRow> GlossarySuggestions { get; } = new();

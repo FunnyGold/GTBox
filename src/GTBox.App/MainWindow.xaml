@@ -141,7 +141,7 @@
 
                 <StackPanel Grid.Row="2" Margin="20,10,20,18">
                     <TextBlock Text="本地翻译 · 不注入进程" Style="{StaticResource MutedText}" FontSize="11"/>
-        <TextBlock Text="v1.84.72" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
+        <TextBlock Text="v1.84.73" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
                 </StackPanel>
             </Grid>
         </Border>
@@ -1477,10 +1477,10 @@
                                         </DataGrid.Columns>
                                     </DataGrid>
                                     <!-- 空表：换成空态（表格为空时才出现） -->
-                                    <ctl:EmptyState x:Name="GlossaryEmptyState" Icon="词"
-                                                    Title="这个游戏还没有术语"
-                                                    Body="扫描名词可以自动找出人名、地名、专有名词，也可以手动新增。"
-                                                    Visibility="{Binding GlossaryRowCount, Converter={StaticResource EmptyToVis}}">
+<ctl:EmptyState x:Name="GlossaryEmptyState" Icon="词"
+                        Title="{Binding GlossaryEmptyTitle}"
+                        Body="{Binding GlossaryEmptyBody}"
+                        Visibility="{Binding GlossaryRowCount, Converter={StaticResource EmptyToVis}}">
                                         <ctl:EmptyState.Actions>
                                             <StackPanel Orientation="Horizontal">
                                                 <Button Content="扫描名词…" Command="{Binding SuggestGlossaryCommand}" Style="{StaticResource PrimaryButton}"/>
