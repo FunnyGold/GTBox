@@ -27,7 +27,7 @@ public partial class NativeHostWindow : Window
     private readonly System.Windows.Threading.DispatcherTimer FitTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private HostChild? _host;
     private GTBox.Core.Runtime.RuntimeTranslationPrep.Result? _prep;
-    private HostOverlayWindow? _overlay;
+    private ConstructivistHostOverlayWindow? _overlay;
     private bool _hostClosed;
     private string _lastError = "";
     private RuntimeMapSnapshot? _mapSnapshot;
@@ -103,7 +103,7 @@ public partial class NativeHostWindow : Window
         if (_overlay is not null) return;
         try
         {
-            _overlay = new HostOverlayWindow(
+            _overlay = new ConstructivistHostOverlayWindow(
                 this, HostArea, _game.Id, _game.DisplayTitle, $"原生嵌入 · {_game.EngineName}",
                 BuildOverlayActions, OverlaySummary, OverlayDetails, () => LogText.Text,
                 OverlayDiagnostics, OverlayCheatText,
