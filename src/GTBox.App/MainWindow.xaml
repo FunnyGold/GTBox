@@ -141,7 +141,7 @@
 
                 <StackPanel Grid.Row="2" Margin="20,10,20,18">
                     <TextBlock Text="本地翻译 · 不注入进程" Style="{StaticResource MutedText}" FontSize="11"/>
-        <TextBlock Text="v1.84.73" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
+        <TextBlock Text="v1.84.74" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
                 </StackPanel>
             </Grid>
         </Border>
@@ -1215,7 +1215,7 @@
                                                         ToolTip="只读：列出可清洗的条目，一个字节都不改"/>
                                                 <Button Content="应用清洗" Command="{Binding CleanApplyCommand}"
                                                         Style="{StaticResource GhostButton}" Margin="8,0,0,0"
-                                                        ToolTip="批量改译文；写之前自动备份项目，可用「恢复备份」回滚"/>
+                        ToolTip="批量改译文；写之前自动备份项目，如需回滚可执行 GTBox.exe --cli project --game &lt;游戏目录或exe&gt; --restore 最新"/>
                                             </WrapPanel>
                                             <TextBlock Text="{Binding CleanSummary}" Style="{StaticResource MutedTextNoWrap}"
                                                        FontSize="11" Margin="2,8,0,0" TextTrimming="CharacterEllipsis"/>
