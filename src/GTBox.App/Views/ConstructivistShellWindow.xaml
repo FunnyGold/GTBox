@@ -703,6 +703,20 @@
                                         </Grid>
                                         <TextBlock Text="{Binding HostOverlayHotkeyMessage}" Foreground="#6E6758" FontSize="10.5" Margin="0,4,0,0" TextWrapping="Wrap"/>
                                         <TextBlock Text="内嵌运行窗口里，用它开合悬浮面板；点击悬浮按钮也可以。与游戏内作弊面板热键（默认 F8）分开设置，改完立即生效。" Foreground="#6E6758" FontSize="10" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                        <Border Height="2" Background="#17140F" Margin="0,12,0,10"/>
+                                        <TextBlock Text="悬浮按钮外观与吸附（04J）" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
+                                        <TextBlock Text="拖动悬浮按钮到边缘；每个游戏位置独立记忆，可随时重置。" Foreground="#6E6758" FontSize="10.5" Margin="0,3,0,8"/>
+                                        <UniformGrid Columns="3">
+                                            <StackPanel Margin="0,0,12,8"><TextBlock Text="按钮大小" Foreground="#6E6758" FontSize="11"/><ComboBox Style="{StaticResource CCombo}" ItemsSource="{Binding HostOverlayButtonSizeOptions}" SelectedItem="{Binding HostOverlayButtonSizeLabel, Mode=TwoWay}" Margin="0,4,0,0"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Foreground="#17140F"/></DataTemplate></ComboBox.ItemTemplate></ComboBox></StackPanel>
+                                            <StackPanel Margin="0,0,12,8"><TextBlock Text="不透明度（20-100，%）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding HostOverlayOpacityPercent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" ToolTip="悬浮按钮不透明度百分比，20–100"/></StackPanel>
+                                            <StackPanel Margin="0,0,0,8"><TextBlock Text="位置记忆" Foreground="#6E6758" FontSize="11"/><Button Command="{Binding ResetHostOverlayPositionsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,4,0,0"><TextBlock Text="重置所有游戏悬浮按钮位置" Foreground="#17140F" FontWeight="Bold"/></Button></StackPanel>
+                                        </UniformGrid>
+                                        <UniformGrid Columns="2">
+                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding HostOverlayAutoFade, Mode=TwoWay}" Margin="0,0,0,6"><TextBlock Text="自动淡出：鼠标移到按钮上恢复 100%" Foreground="#17140F"/></CheckBox>
+                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding HostOverlaySnapEdge, Mode=TwoWay}" Margin="0,0,0,6"><TextBlock Text="吸附到游戏区边缘" Foreground="#17140F"/></CheckBox>
+                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding HostOverlayHideButtonKeepHotkey, Mode=TwoWay}" Margin="0,0,0,6"><TextBlock Text="隐藏悬浮按钮（保留热键）" Foreground="#17140F"/></CheckBox>
+                                        </UniformGrid>
+                                        <TextBlock Text="隐藏按钮时仍可用快捷键/点击边缘呼出；若快捷键为“无”，运行时会自动保持按钮可见并在上方提示。" Foreground="#6E6758" FontSize="10" Margin="0,2,0,0" TextWrapping="Wrap"/>
                                         </StackPanel>
                                 </Border>
                                 </StackPanel>
