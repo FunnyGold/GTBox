@@ -1,0 +1,52 @@
+<UserControl x:Class="GTBox.App.Views.ConstructivistOverlayRunView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="430" Background="#EFE6D4" FontFamily="Microsoft YaHei UI">
+    <Border BorderBrush="#17140F" BorderThickness="2" Background="#F5EEE0">
+        <StackPanel>
+            <Grid Margin="10,8,10,6"><StackPanel Orientation="Horizontal"><Border Background="#C8251C" Width="26" Height="26"><TextBlock Text="GT" Foreground="White" FontFamily="Arial Black" FontWeight="Bold" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Text="GTBox" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="15" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel><TextBlock Text="?  ×" Foreground="#17140F" FontSize="14" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
+            <UniformGrid Columns="3" Height="44">
+                <Border Background="#F5EEE0"><TextBlock Text="状态" Foreground="#17140F" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                <Border Background="#C8251C"><TextBlock Text="运行" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2,0,0,0"><TextBlock Text="修改器" Foreground="#17140F" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+            </UniformGrid>
+            <StackPanel Margin="14,10,14,10">
+                <TextBlock Text="A Small Village" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="17"/>
+                <Grid Margin="0,2,0,0"><TextBlock Text="UNITY 2019.1 · 1262 × 710 · 16:9 原生 · 居中" Foreground="#6E6758" FontFamily="Consolas" FontSize="9.5"/><TextBlock Text="■ 已注入" Foreground="#35583F" FontWeight="Bold" FontSize="10" HorizontalAlignment="Right"/></Grid>
+                <Border Height="2" Background="#17140F" Margin="0,8,0,0"/>
+                <TextBlock Text="译文命中 131 · subHits 374 · 作弊 F8 已注入" Foreground="#6E6758" FontSize="9.5" Margin="0,7,0,0"/>
+                <TextBlock Text="RUN · 运行" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="10" Margin="0,9,0,5"/>
+                <UniformGrid Columns="2">
+                    <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="0,6" Margin="0,0,3,4"><TextBlock Text="重新嵌入" Foreground="#17140F" FontWeight="Bold" FontSize="10.5" HorizontalAlignment="Center"/></Border>
+                    <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="0,6" Margin="3,0,0,4"><TextBlock Text="强制重排" Foreground="#17140F" FontWeight="Bold" FontSize="10.5" HorizontalAlignment="Center"/></Border>
+                    <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="0,6" Margin="0,0,3,4"><TextBlock Text="校准" Foreground="#17140F" FontWeight="Bold" FontSize="10.5" HorizontalAlignment="Center"/></Border>
+                    <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="0,6" Margin="3,0,0,4"><TextBlock Text="全屏" Foreground="#17140F" FontWeight="Bold" FontSize="10.5" HorizontalAlignment="Center"/></Border>
+                    <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="0,6" Margin="0,0,3,4"><TextBlock Text="截图" Foreground="#17140F" FontWeight="Bold" FontSize="10.5" HorizontalAlignment="Center"/></Border>
+                    <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="0,6" Margin="3,0,0,4"><TextBlock Text="隐藏光标" Foreground="#17140F" FontWeight="Bold" FontSize="10.5" HorizontalAlignment="Center"/></Border>
+                    <Border Background="#17140F" BorderBrush="#17140F" BorderThickness="2" Padding="0,6" Margin="0,0,3,4"><TextBlock Text="运行时翻译：开" Foreground="#F5EEE0" FontWeight="Bold" FontSize="10.5" HorizontalAlignment="Center"/></Border>
+                    <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="0,6" Margin="3,0,0,4"><TextBlock Text="重新加载" Foreground="#17140F" FontWeight="Bold" FontSize="10.5" HorizontalAlignment="Center"/></Border>
+                    <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="0,6" Margin="0,0,3,4"><TextBlock Text="应用译文" Foreground="#17140F" FontWeight="Bold" FontSize="10.5" HorizontalAlignment="Center"/></Border>
+                    <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="0,6" Margin="3,0,0,4"><TextBlock Text="还原备份" Foreground="#17140F" FontWeight="Bold" FontSize="10.5" HorizontalAlignment="Center"/></Border>
+                    <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="0,6" Margin="0,0,3,0"><TextBlock Text="脱离窗口" Foreground="#17140F" FontWeight="Bold" FontSize="10.5" HorizontalAlignment="Center"/></Border>
+                    <Border Background="#F5EEE0" BorderBrush="#C8251C" BorderThickness="2" Padding="0,6" Margin="3,0,0,0"><TextBlock Text="结束游戏" Foreground="#C8251C" FontWeight="Bold" FontSize="10.5" HorizontalAlignment="Center"/></Border>
+                </UniformGrid>
+                <Border Height="2" Background="#17140F" Margin="0,10,0,8"/>
+                <TextBlock Text="LOG · 最近日志" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="10"/>
+                <TextBlock Text="注入完成 · hits 131 / subHits 374 / looked 2,467&#10;已嵌入游戏窗口 · 1262 × 710 · 居中&#10;作弊面板已注入（游戏内按 F8 呼出）&#10;自动重排 开 · 系统光标 隐藏" Foreground="#6E6758" FontFamily="Consolas" FontSize="9.5" LineHeight="17" Margin="0,5,0,0"/>
+                <Border Height="2" Background="#17140F" Margin="0,8,0,8"/>
+                <TextBlock Text="STATE · 状态" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="10" Margin="0,0,0,4"/>
+                <UniformGrid Columns="2">
+                    <StackPanel Orientation="Horizontal" Margin="0,2,0,3"><TextBlock Text="引擎" Foreground="#6E6758" FontSize="10" Width="60"/><TextBlock Text="Unity 2019.1" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,2,0,3"><TextBlock Text="比例" Foreground="#6E6758" FontSize="10" Width="42"/><TextBlock Text="16:9 原生" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,2,0,3"><TextBlock Text="分辨率" Foreground="#6E6758" FontSize="10" Width="60"/><TextBlock Text="1262 × 710" Foreground="#17140F" FontFamily="Consolas" FontSize="10"/></StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,2,0,3"><TextBlock Text="对齐" Foreground="#6E6758" FontSize="10" Width="42"/><TextBlock Text="居中" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,2,0,3"><TextBlock Text="自动重排" Foreground="#6E6758" FontSize="10" Width="60"/><TextBlock Text="开" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,2,0,3"><TextBlock Text="系统光标" Foreground="#6E6758" FontSize="10" Width="42"/><TextBlock Text="隐藏" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,2,0,3"><TextBlock Text="DPI 修正" Foreground="#6E6758" FontSize="10" Width="60"/><TextBlock Text="开" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,2,0,3"><TextBlock Text="作弊面板" Foreground="#6E6758" FontSize="10" Width="42"/><TextBlock Text="F8" Foreground="#17140F" FontWeight="Bold" FontSize="10"/></StackPanel>
+                </UniformGrid>
+                <TextBlock Text="Esc / 点击面板外部关闭 · 面板不改变游戏尺寸" Foreground="#6E6758" FontSize="9" Margin="0,8,0,0"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>
