@@ -58,9 +58,13 @@ public sealed class ConstructivistHostOverlayWindow : Window
     private readonly TextBlock _cheatText;
     private readonly TextBlock _logText;
     private readonly TextBlock _mapText;
+    private readonly TextBlock _mapEventsText;
+    private readonly StackPanel _mapEventFilterRow;
     private readonly Canvas _mapCanvas;
     private readonly Border _mapFrame;
     private string _mapSig = "";
+    private RuntimeMapSnapshot? _lastMapSnap;
+    private int _mapEventFilter;
     private readonly TextBox _mapXBox;
     private readonly TextBox _mapYBox;
     private readonly TextBlock _modifierInfoText;
@@ -162,6 +166,8 @@ public sealed class ConstructivistHostOverlayWindow : Window
         _cheatText = MakeReadOnlyText();
         _logText = MakeReadOnlyText();
         _mapText = MakeReadOnlyText();
+        _mapEventsText = MakeReadOnlyText();
+        _mapEventFilterRow = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
         _mapCanvas = new Canvas { Background = Card };
         _mapFrame = new Border
         {
@@ -485,6 +491,9 @@ public sealed class ConstructivistHostOverlayWindow : Window
         mapHost.Children.Add(_mapFrame);
         mapHost.Children.Add(new TextBlock { Text = "浅色=可通行 · 墨色=不可通行 · 红=玩家 · 赭=事件（只读预览，缩放随摘要刷新）", Foreground = Muted, FontSize = 9.5, Margin = new Thickness(0, 0, 0, 5), TextWrapping = TextWrapping.Wrap });
         mapHost.Children.Add(_mapText);
+        BuildMapEventFilters();
+        mapHost.Children.Add(_mapEventFilterRow);
+        mapHost.Children.Add(_mapEventsText);
         var mapButtons = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
         if (_mapTeleport is not null)
         {
@@ -684,12 +693,14 @@ public sealed class ConstructivistHostOverlayWindow : Window
         if (_mapProvider is null) return;
         RuntimeMapSnapshot? snap;
         try { snap = _mapProvider(); }
-        catch (Exception ex) { _mapText.Text = "地图读取失败：" + ex.Message; _mapFrame.Visibility = Visibility.Collapsed; _mapSig = ""; return; }
-        if (snap is null) { _mapText.Text = "正在等待地图数据…"; _mapFrame.Visibility = Visibility.Collapsed; _mapSig = ""; return; }
-        if (snap.Waiting) { _mapText.Text = "地图读取中…（等待游戏初始化）"; _mapFrame.Visibility = Visibility.Collapsed; _mapSig = ""; return; }
+        catch (Exception ex) { _mapText.Text = "地图读取失败：" + ex.Message; _mapEventsText.Text = ""; _lastMapSnap = null; _mapFrame.Visibility = Visibility.Collapsed; _mapSig = ""; return; }
+        if (snap is null) { _mapText.Text = "正在等待地图数据…"; _mapEventsText.Text = ""; _lastMapSnap = null; _mapFrame.Visibility = Visibility.Collapsed; _mapSig = ""; return; }
+        if (snap.Waiting) { _mapText.Text = "地图读取中…（等待游戏初始化）"; _mapEventsText.Text = ""; _lastMapSnap = null; _mapFrame.Visibility = Visibility.Collapsed; _mapSig = ""; return; }
         if (!snap.Ok || snap.Width <= 0 || snap.Height <= 0)
         {
             _mapText.Text = string.IsNullOrWhiteSpace(snap.Error) ? "暂未获取到实时地图。" : "地图不可用：" + snap.Error;
+            _mapEventsText.Text = "";
+            _lastMapSnap = null;
             _mapFrame.Visibility = Visibility.Collapsed;
             _mapSig = "";
             return;
@@ -704,15 +715,66 @@ public sealed class ConstructivistHostOverlayWindow : Window
         sb.AppendLine($"尺寸：{snap.Width} × {snap.Height} · 可通行 {passable}/{total}");
         sb.AppendLine($"玩家：X {snap.PlayerX}, Y {snap.PlayerY} · 朝向 {dir}");
         sb.AppendLine($"事件：{events.Count} 个，其中当前可触发 {events.Count(e => e.CanTrigger)} 个");
-        if (events.Count > 0)
-        {
-            sb.AppendLine();
-            foreach (var ev in events.Take(8))
-                sb.AppendLine($"· #{ev.Id} {ev.Name} ({ev.X},{ev.Y}) {ev.TriggerLabel}{(ev.CanTrigger ? " · 可触发" : "")}");
-            if (events.Count > 8) sb.AppendLine($"… 其余 {events.Count - 8} 个事件未展开");
-        }
         _mapText.Text = sb.ToString();
+        _lastMapSnap = snap;
+        UpdateMapEventText(snap);
         DrawMapPreview(snap);
+    }
+
+    private void BuildMapEventFilters()
+    {
+        if (_mapEventFilterRow.Children.Count > 0) return;
+        _mapEventFilterRow.Children.Add(new TextBlock { Text = "事件筛选", Foreground = Muted, FontSize = 10, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 5, 4) });
+        AddMapEventFilter("全部", 0);
+        AddMapEventFilter("可触发", 1);
+        AddMapEventFilter("调查", 2);
+        AddMapEventFilter("接触", 3);
+        AddMapEventFilter("其他", 4);
+    }
+
+    private void AddMapEventFilter(string label, int filter)
+    {
+        var text = new TextBlock { Text = label, Foreground = Ink, FontSize = 10, FontWeight = FontWeights.Bold, Margin = new Thickness(8, 3, 8, 3) };
+        var chip = new Border { Tag = filter, Background = Card, BorderBrush = Ink, BorderThickness = new Thickness(1.5), Margin = new Thickness(0, 0, 5, 4), Cursor = Cursors.Hand, Child = text };
+        chip.MouseLeftButtonDown += (_, _) =>
+        {
+            _mapEventFilter = filter;
+            if (_lastMapSnap is not null) UpdateMapEventText(_lastMapSnap);
+        };
+        _mapEventFilterRow.Children.Add(chip);
+    }
+
+    private void UpdateMapEventFiltersVisual()
+    {
+        foreach (var chip in _mapEventFilterRow.Children.OfType<Border>())
+        {
+            if (chip.Tag is not int f) continue;
+            var active = f == _mapEventFilter;
+            chip.Background = active ? Signal : Card;
+            if (chip.Child is TextBlock t) t.Foreground = active ? Brushes.White : Ink;
+        }
+    }
+
+    private void UpdateMapEventText(RuntimeMapSnapshot snap)
+    {
+        var events = snap.Events ?? new List<RuntimeMapEvent>();
+        IEnumerable<RuntimeMapEvent> filtered = _mapEventFilter switch
+        {
+            1 => events.Where(e => e.CanTrigger),
+            2 => events.Where(e => e.Trigger == 0),
+            3 => events.Where(e => e.Trigger is 1 or 2),
+            4 => events.Where(e => e.Trigger is 3 or 4 or -1),
+            _ => events
+        };
+        var list = filtered.ToList();
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine($"事件列表（{list.Count}/{events.Count}）");
+        foreach (var ev in list.Take(12))
+            sb.AppendLine($"· #{ev.Id} {ev.Name} ({ev.X},{ev.Y}) {ev.TriggerLabel}{(ev.CanTrigger ? " · 可触发" : "")}");
+        if (list.Count == 0) sb.AppendLine("没有符合当前筛选的事件");
+        else if (list.Count > 12) sb.AppendLine($"… 还有 {list.Count - 12} 个未展开");
+        _mapEventsText.Text = sb.ToString();
+        UpdateMapEventFiltersVisual();
     }
 
     private void DrawMapPreview(RuntimeMapSnapshot snap)
