@@ -755,6 +755,16 @@
                             <Button Click="OnGlossaryUnlockSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="解锁" Foreground="#17140F" FontSize="10.5"/></Button>
                             <TextBlock Text="批量操作仅作用于表格选中行（可按 Ctrl/Shift 多选）" Foreground="#6E6758" FontSize="10" VerticalAlignment="Center" Margin="4,0,0,0"/>
                         </WrapPanel>
+                        <WrapPanel Margin="0,3,0,0">
+                            <TextBlock Text="术语工具" Foreground="#6E6758" FontSize="10" VerticalAlignment="Center" Margin="0,0,6,4"/>
+                            <Button Command="{Binding TranslateGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="用当前翻译引擎把未译文术语翻成目标语言"><TextBlock Text="翻译术语…" Foreground="#17140F" FontSize="10"/></Button>
+                            <Button Command="{Binding SaveGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4"><TextBlock Text="保存" Foreground="#17140F" FontSize="10"/></Button>
+                            <Button Command="{Binding GlossaryImportCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="从 CSV / JSON 导入术语"><TextBlock Text="导入术语…" Foreground="#17140F" FontSize="10"/></Button>
+                            <Button Command="{Binding GlossaryExportCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="导出术语表到 CSV / JSON"><TextBlock Text="导出术语…" Foreground="#17140F" FontSize="10"/></Button>
+                            <Button Command="{Binding CheckGlossaryConflictsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4"><TextBlock Text="冲突检查" Foreground="#17140F" FontSize="10"/></Button>
+                            <Button Command="{Binding ReplaceOldTermsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="把已有译文里记录的旧译法批量替换成当前术语译法"><TextBlock Text="替换旧译法" Foreground="#17140F" FontSize="10"/></Button>
+                            <Button Command="{Binding UndoReplaceOldTermsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4"><TextBlock Text="撤销替换" Foreground="#17140F" FontSize="10"/></Button>
+                        </WrapPanel>
                     </StackPanel>
                     <DataGrid x:Name="GlossaryDataGrid" Grid.Row="4" Margin="0,8,0,0" ItemsSource="{Binding FilteredGlossary}" ColumnHeaderStyle="{StaticResource CGridHeader}" AutoGenerateColumns="False" IsReadOnly="False"
                               SelectionMode="Extended" SelectionUnit="FullRow"
