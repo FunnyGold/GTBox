@@ -382,7 +382,9 @@ public static class Program
             }
         }
 
-        if (args.Any(a => a.Equals("--new-overlay-edge-preview", StringComparison.OrdinalIgnoreCase)))
+        if (args.Any(a => a.Equals("--new-overlay-modifier-preview", StringComparison.OrdinalIgnoreCase)))
+            app.Run(new GTBox.App.Views.ConstructivistOverlayModifierPreviewWindow());
+        else if (args.Any(a => a.Equals("--new-overlay-edge-preview", StringComparison.OrdinalIgnoreCase)))
             app.Run(new GTBox.App.Views.ConstructivistOverlayEdgePreviewWindow());
         else if (args.Any(a => a.Equals("--new-overlay-preview", StringComparison.OrdinalIgnoreCase)))
             app.Run(new GTBox.App.Views.ConstructivistOverlayPreviewWindow());
