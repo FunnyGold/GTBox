@@ -120,6 +120,23 @@ public partial class NativeHostWindow : Window
                 ? GTBox.Core.Runtime.EmbedDisplay.DetectDesignAspect(_game.EngineId, _game.RootDir, _game.ExePath)
                 : GTBox.Core.Runtime.EmbedDisplay.AspectByName(aspectName);
         if (designAspect <= 0) designAspect = 16.0 / 9;   // 识别不到就用最常见的 16:9（比面板的 1.07 安全）
+        // 自测钩子：启动前就把左右侧栏收起 —— 面板变宽后按原生比例能拿到更大的启动尺寸。
+        // 用途：验证"游戏崩溃是不是因为启动尺寸太小/事后被放大"。
+        if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_COLLAPSE_FIRST")))
+        {
+            try
+            {
+                OnCollapseLeft(this, new RoutedEventArgs());
+                OnCollapseRight(this, new RoutedEventArgs());
+                await Task.Delay(350);   // 等布局把面板撑开
+                var dpiPre = System.Windows.Media.VisualTreeHelper.GetDpi(this);
+                panelW = (int)Math.Round(HostArea.ActualWidth * dpiPre.DpiScaleX);
+                panelH = (int)Math.Round(HostArea.ActualHeight * dpiPre.DpiScaleY);
+                Log($"启动前已收起侧栏：面板 {panelW}×{panelH}");
+            }
+            catch (Exception ex) { Log("收起侧栏失败：" + ex.Message); }
+        }
+
         var (launchW, launchH) = aspectName.Equals("panel", StringComparison.OrdinalIgnoreCase)
             ? GTBox.Core.Runtime.EmbedDisplay.PickLaunchSize(panelW, panelH,
                 settings.EmbedLaunchMode, settings.EmbedFixedWidth, settings.EmbedFixedHeight)
@@ -161,8 +178,11 @@ public partial class NativeHostWindow : Window
             Log("父窗口=0x" + GetParentOf(_session.GameHwnd).ToString("X") +
                 "（宿主子窗口=0x" + _host!.Hwnd.ToString("X") + "）");
 
-            // 自动重排：引擎建交换链有延迟，等一小会儿再抖（设置里可关）。
-        if (GTBox.Core.SettingsStore.Load().EmbedAutoRelayout)
+            // 自测钩子：GTBOX_HOSTTEST_NORELAYOUT=1 → 不做自动重排（排查"尺寸抖动导致崩溃"）
+        var noRelayout = !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_NORELAYOUT"));
+
+        // 自动重排：引擎建交换链有延迟，等一小会儿再抖（设置里可关）。
+        if (GTBox.Core.SettingsStore.Load().EmbedAutoRelayout && !noRelayout)
         {
             try
             {

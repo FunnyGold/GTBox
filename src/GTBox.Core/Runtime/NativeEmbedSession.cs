@@ -167,10 +167,13 @@ public sealed class NativeEmbedSession : IDisposable
                     }
                     catch (Exception ex) { Log.Warn("重试启动失败：" + ex.Message); }
                 }
-                throw new InvalidOperationException(proc.ExitCode == 0
+                var tail = GameLogTail.Read(game);
+                if (!string.IsNullOrWhiteSpace(tail)) Log.Warn("游戏日志：\n" + tail);
+                throw new InvalidOperationException((proc.ExitCode == 0
                     ? "游戏启动后自己退出了（exit=0）：常见原因是它已经在跑（单实例游戏会直接退出），" +
                       "或需要先在本机正常跑通一次（缺运行库/要过登入器）"
-                    : "游戏启动后退出了（exit=" + proc.ExitCode + "），可能缺运行库或被安全软件拦下");
+                    : "游戏启动后退出了（exit=" + proc.ExitCode + "），可能缺运行库或被安全软件拦下") +
+                    (string.IsNullOrWhiteSpace(tail) ? "" : "\n\n" + tail));
             }
             proc.Refresh();
             // RGSS / 部分引擎的 MainWindowHandle 可能指向隐藏外壳：优先枚举真实可见窗口
