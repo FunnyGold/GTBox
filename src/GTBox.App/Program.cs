@@ -382,7 +382,9 @@ public static class Program
             }
         }
 
-        if (args.Any(a => a.Equals("--new-frontend", StringComparison.OrdinalIgnoreCase)))
+        if (args.Any(a => a.Equals("--new-overlay-preview", StringComparison.OrdinalIgnoreCase)))
+            app.Run(new GTBox.App.Views.ConstructivistOverlayPreviewWindow());
+        else if (args.Any(a => a.Equals("--new-frontend", StringComparison.OrdinalIgnoreCase)))
             app.Run(new GTBox.App.Views.ConstructivistShellWindow());
         else
             app.Run(new MainWindow());
