@@ -63,7 +63,9 @@ public sealed class BackupService
     {
         var manifest = new BackupManifest
         {
-            Id = DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + Random.Shared.Next(100, 999),
+            // 与 SaveBackup 同样的坑：只用「秒 + 3 位随机数」时，同一秒内连续备份有概率撞名，
+            // 撞上会互相覆盖清单（自测里偶发过一次）。改成秒 + 6 位 GUID 片段。
+            Id = DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + Guid.NewGuid().ToString("N")[..6],
             GameId = game.Id,
             GameTitle = game.DisplayTitle,
             CreatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
@@ -457,6 +459,10 @@ public sealed class BackupService
         if (!Directory.Exists(sourceDir)) return null;
         var stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
         var target = Path.Combine(AppPaths.SaveBackupsDir, game.Id, stamp);
+        // 同一秒内备份两次时目录会撞名 —— 后一次会把前一次的存档文件覆盖掉（等于丢掉一份备份）。
+        // 撞名就加一个短后缀，保证每次备份都有独立目录。
+        if (Directory.Exists(target))
+            target = Path.Combine(AppPaths.SaveBackupsDir, game.Id, stamp + "-" + Guid.NewGuid().ToString("N")[..4]);
         Directory.CreateDirectory(target);
           long size = 0;
           var entries = new List<SaveBackupFileEntry>();
@@ -480,7 +486,7 @@ public sealed class BackupService
           }
           var info = new SaveBackupInfo
           {
-              GameId = game.Id, Name = string.IsNullOrWhiteSpace(name) ? stamp : name,
+              GameId = game.Id, Name = string.IsNullOrWhiteSpace(name) ? Path.GetFileName(target) : name,
               Path = target, CreatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds(), SizeBytes = size,
               Entries = entries
           };

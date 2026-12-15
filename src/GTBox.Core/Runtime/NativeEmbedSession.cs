@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using GTBox.Core.Models;
 
@@ -135,14 +135,36 @@ public sealed class NativeEmbedSession : IDisposable
         }
         var deadline = DateTime.UtcNow + (timeout ?? TimeSpan.FromSeconds(90));
         var gameHwnd = IntPtr.Zero;
+        var retriedAfterQuickExit = false;
         while (DateTime.UtcNow < deadline)
         {
             ct.ThrowIfCancellationRequested();
-        if (proc.HasExited)
-            throw new InvalidOperationException(proc.ExitCode == 0
-                ? "游戏启动后自己退出了（exit=0）：常见原因是它已经在跑（单实例游戏会直接退出），" +
-                  "或需要先在本机正常跑通一次（缺运行库/要过登入器）"
-                : "游戏启动后退出了（exit=" + proc.ExitCode + "），可能缺运行库或被安全软件拦下");
+            if (proc.HasExited)
+            {
+                // 实测：刚关掉游戏就立刻再点「运行」，单实例/带锁的游戏会立刻 exit=0（锁还没释放）。
+                // 等 3 秒重试一次，能救掉这类"用户手快了"的情况。
+                if (proc.ExitCode == 0 && !retriedAfterQuickExit)
+                {
+                    retriedAfterQuickExit = true;
+                    Log.Warn("游戏启动后立刻退出（exit=0）：可能是上一个实例还没完全释放，等 3 秒重试一次");
+                    await Task.Delay(3000, ct);
+                    try
+                    {
+                        var retry = Process.Start(psi);
+                        if (retry is not null && !retry.HasExited)
+                        {
+                            proc = retry;
+                            deadline = DateTime.UtcNow + TimeSpan.FromSeconds(60);
+                            continue;
+                        }
+                    }
+                    catch (Exception ex) { Log.Warn("重试启动失败：" + ex.Message); }
+                }
+                throw new InvalidOperationException(proc.ExitCode == 0
+                    ? "游戏启动后自己退出了（exit=0）：常见原因是它已经在跑（单实例游戏会直接退出），" +
+                      "或需要先在本机正常跑通一次（缺运行库/要过登入器）"
+                    : "游戏启动后退出了（exit=" + proc.ExitCode + "），可能缺运行库或被安全软件拦下");
+            }
             proc.Refresh();
             // RGSS / 部分引擎的 MainWindowHandle 可能指向隐藏外壳：优先枚举真实可见窗口
             gameHwnd = PickGameWindow(proc);
