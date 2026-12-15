@@ -628,7 +628,9 @@
                                     <StackPanel>
                                         <TextBlock Text="翻译引擎" Foreground="#17140F" FontWeight="Bold" FontSize="15"/>
                                         <TextBlock Text="选择翻译服务并填写连接参数；测试连接成功后再开始批量翻译。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,10"/>
-                                        <ComboBox ItemsSource="{Binding ProviderOptions}" SelectedItem="{Binding SelectedProvider, Mode=TwoWay}" DisplayMemberPath="Name" Background="#F5EEE0" Foreground="#17140F" BorderBrush="#17140F" BorderThickness="2" Height="34"/>
+                                        <ComboBox Style="{StaticResource CCombo}" ItemsSource="{Binding ProviderOptions}" SelectedItem="{Binding SelectedProvider, Mode=TwoWay}">
+                                            <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Name}" Foreground="#17140F"/></DataTemplate></ComboBox.ItemTemplate>
+                                        </ComboBox>
                                         <TextBlock Text="{Binding SelectedProvider.Description}" Foreground="#6E6758" FontSize="11" Margin="0,6,0,10" TextWrapping="Wrap"/>
                                         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                                             <StackPanel><TextBlock Text="API Key" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding ApiKey, Mode=TwoWay}" Margin="0,4,0,0"/></StackPanel>
@@ -640,7 +642,9 @@
                                             <StackPanel><TextBlock Text="输出单价 / 1M tokens" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding CompletionPricePerMillion, Mode=TwoWay}" Margin="0,4,8,0"/></StackPanel>
                                             <StackPanel><TextBlock Text="累计 token 预算提醒" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding UsageBudgetTokens, Mode=TwoWay}" Margin="0,4,0,0"/></StackPanel>
                                         </UniformGrid>
-                                        <CheckBox Content="关闭模型的思考过程（并非所有模型都支持）" IsChecked="{Binding ProviderDisableThinking, Mode=TwoWay}" Foreground="#17140F" Margin="0,12,0,0"/>
+                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding ProviderDisableThinking, Mode=TwoWay}" Margin="0,12,0,0">
+                                            <TextBlock Text="关闭模型的思考过程（并非所有模型都支持）" Foreground="#17140F"/>
+                                        </CheckBox>
                                         <TextBlock Text="额外参数（JSON，可留空）" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding ProviderExtra, Mode=TwoWay}" Margin="0,4,0,0"/>
                                         <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
                                             <Button Content="测试连接" Command="{Binding TestProviderCommand}" Style="{StaticResource CButtonSignal}" Margin="0,0,8,0"/>
