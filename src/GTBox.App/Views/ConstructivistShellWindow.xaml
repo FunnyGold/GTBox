@@ -747,8 +747,17 @@
                     </StackPanel>
                     <StackPanel Grid.Row="3" Margin="0,8,0,0">
                         <TextBlock Text="{Binding GlossaryIncompleteText}" Foreground="#C8251C" FontSize="11" FontWeight="Bold"/>
+                        <WrapPanel Margin="0,5,0,0">
+                            <Button Click="OnGlossaryDeleteSelected" Style="{StaticResource CButtonSignal}" Margin="0,0,6,4"><TextBlock Text="删除选中" Foreground="#FFFFFF" FontWeight="Bold" FontSize="10.5"/></Button>
+                            <Button Click="OnGlossaryEnableSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="启用" Foreground="#17140F" FontSize="10.5"/></Button>
+                            <Button Click="OnGlossaryDisableSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="停用" Foreground="#17140F" FontSize="10.5"/></Button>
+                            <Button Click="OnGlossaryLockSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="锁定" Foreground="#17140F" FontSize="10.5"/></Button>
+                            <Button Click="OnGlossaryUnlockSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="解锁" Foreground="#17140F" FontSize="10.5"/></Button>
+                            <TextBlock Text="批量操作仅作用于表格选中行（可按 Ctrl/Shift 多选）" Foreground="#6E6758" FontSize="10" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                        </WrapPanel>
                     </StackPanel>
-                    <DataGrid Grid.Row="4" Margin="0,8,0,0" ItemsSource="{Binding FilteredGlossary}" ColumnHeaderStyle="{StaticResource CGridHeader}" AutoGenerateColumns="False" IsReadOnly="False"
+                    <DataGrid x:Name="GlossaryDataGrid" Grid.Row="4" Margin="0,8,0,0" ItemsSource="{Binding FilteredGlossary}" ColumnHeaderStyle="{StaticResource CGridHeader}" AutoGenerateColumns="False" IsReadOnly="False"
+                              SelectionMode="Extended" SelectionUnit="FullRow"
                               CellEditEnding="OnGlossaryCellEditEnding"
                               CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
                               Background="#F5EEE0" RowBackground="#F5EEE0" AlternatingRowBackground="#EFE6D4" Foreground="#17140F"

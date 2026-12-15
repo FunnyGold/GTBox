@@ -286,6 +286,15 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         if (e.EditAction == DataGridEditAction.Commit) _vm.SaveGlossaryDebounced();
     }
 
+    private List<GlossaryEntry> SelectedGlossary() =>
+        GlossaryDataGrid?.SelectedItems.OfType<GlossaryEntry>().ToList() ?? new List<GlossaryEntry>();
+
+    private void OnGlossaryDeleteSelected(object sender, RoutedEventArgs e) => _vm.DeleteGlossaryRange(SelectedGlossary());
+    private void OnGlossaryEnableSelected(object sender, RoutedEventArgs e) => _vm.SetGlossaryEnabled(SelectedGlossary(), true);
+    private void OnGlossaryDisableSelected(object sender, RoutedEventArgs e) => _vm.SetGlossaryEnabled(SelectedGlossary(), false);
+    private void OnGlossaryLockSelected(object sender, RoutedEventArgs e) => _vm.SetGlossaryLocked(SelectedGlossary(), true);
+    private void OnGlossaryUnlockSelected(object sender, RoutedEventArgs e) => _vm.SetGlossaryLocked(SelectedGlossary(), false);
+
     private void OnSettingsSectionClick(object sender, RoutedEventArgs e)
     {
         if (sender is Button { Tag: string tag } && int.TryParse(tag, out var section))
