@@ -8,7 +8,7 @@ using GTBox.Core.Runtime;
 namespace GTBox.App;
 
 /// <summary>
-/// Electron/CDP 运行时宿主控制器（无 Window/XAML）：持有 ElectronRuntimeSession 与统一的 HostOverlayWindow。
+/// Electron/CDP 运行时宿主控制器（无 Window/XAML）：持有 ElectronRuntimeSession 与从零新前端的 ConstructivistHostOverlayWindow。
 /// 游戏仍是独立 Electron 窗口；覆盖层只提供统一的悬浮按钮、三页签、状态/动作与危险确认。
 /// </summary>
 public sealed class ElectronHostController
@@ -17,7 +17,7 @@ public sealed class ElectronHostController
     private readonly GameEntry _game;
     private readonly RuntimeDictionary _dict;
     private readonly ElectronWindowAnchor _anchor;
-    private readonly HostOverlayWindow _overlay;
+    private readonly ConstructivistHostOverlayWindow _overlay;
 
     private ElectronRuntimeSession? _session;
     private string _log = "";
@@ -50,7 +50,7 @@ public sealed class ElectronHostController
             ? RuntimeDictionary.FromSegments(Array.Empty<Segment>())
             : RuntimeDictionary.FromSegments(project.Segments);
         _anchor = new ElectronWindowAnchor(game.RootDir ?? "");
-        _overlay = new HostOverlayWindow(
+        _overlay = new ConstructivistHostOverlayWindow(
             _anchor,
             game.Id,
             game.DisplayTitle,
