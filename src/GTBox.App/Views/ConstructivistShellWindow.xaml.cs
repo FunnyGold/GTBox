@@ -72,6 +72,8 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
             _vm.PageIndex = Math.Clamp(startPage, 0, 4);
         if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_SETTINGS_SECTION"), out var settingsSection))
             _vm.SettingsSectionIndex = Math.Clamp(settingsSection, 0, 5);
+        if (string.Equals(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_GLOSSARY_TAB"), "global", StringComparison.OrdinalIgnoreCase))
+            _vm.IsGlobalTab = true;
     }
 
     private void RefreshLibraryCards()
