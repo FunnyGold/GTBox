@@ -658,6 +658,11 @@
                             <Button Command="{Binding RestoreSelectedSaveBackupCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="还原选中备份" Foreground="#17140F" FontSize="10"/></Button>
                             <Button Command="{Binding CleanupSaveBackupsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="清理旧备份（保留10份）" Foreground="#17140F" FontSize="10"/></Button>
                         </WrapPanel>
+                        <Border Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Top" Width="430" Height="58" Background="#EFE6D4" BorderBrush="#17140F" BorderThickness="1" Margin="0,2,0,4">
+                            <ListBox ItemsSource="{Binding SaveEditBackups}" SelectedItem="{Binding SelectedSaveBackup, Mode=TwoWay}" Background="Transparent" BorderThickness="0" Padding="2" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                <ListBox.ItemTemplate><DataTemplate><TextBlock Foreground="#17140F" FontSize="9.5" TextTrimming="CharacterEllipsis"><Run Text="{Binding CreatedText}"/><Run Text="  "/><Run Text="{Binding Note}"/><Run Text="  "/><Run Text="{Binding Id}"/></TextBlock></DataTemplate></ListBox.ItemTemplate>
+                            </ListBox>
+                        </Border>
                         <DataGrid Grid.Row="3" ItemsSource="{Binding FilteredSaveFields}" ColumnHeaderStyle="{StaticResource CGridHeader}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#D8CDB6" Background="#F5EEE0" RowBackground="#F5EEE0" AlternatingRowBackground="#EFE6D4" Foreground="#17140F" BorderBrush="#17140F" BorderThickness="2" RowHeight="30" FontSize="11.5" Margin="0,4,0,0">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="分组" Binding="{Binding Group}" Width="70" IsReadOnly="True"/>
@@ -683,9 +688,13 @@
                             </WrapPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
                                 <TextBlock Text="热键" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                <ComboBox Style="{StaticResource CCombo}" Width="96" ItemsSource="{Binding CheatHotkeyOptions}" SelectedItem="{Binding CheatHotkey, Mode=TwoWay}"/>
+                                <ComboBox Style="{StaticResource CCombo}" Width="96" ItemsSource="{Binding CheatHotkeyOptions}" SelectedItem="{Binding CheatHotkey, Mode=TwoWay}">
+                                    <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Foreground="#17140F"/></DataTemplate></ComboBox.ItemTemplate>
+                                </ComboBox>
                                 <TextBlock Text="移速" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center" Margin="14,0,6,0"/>
-                                <ComboBox Style="{StaticResource CCombo}" Width="96" ItemsSource="{Binding CheatSpeedOptions}" SelectedIndex="{Binding CheatSpeedIndex, Mode=TwoWay}"/>
+                                <ComboBox Style="{StaticResource CCombo}" Width="96" ItemsSource="{Binding CheatSpeedOptions}" SelectedIndex="{Binding CheatSpeedIndex, Mode=TwoWay}">
+                                    <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Foreground="#17140F"/></DataTemplate></ComboBox.ItemTemplate>
+                                </ComboBox>
                                 <Button Command="{Binding ApplyCheatCommand}" Style="{StaticResource CButtonSignal}" Margin="16,0,8,0" ToolTip="往游戏目录写一个只读插件/脚本（写前自动备份，可一键卸载）"><TextBlock Text="安装/更新作弊插件" Foreground="#FFFFFF" FontWeight="Bold"/></Button>
                                 <Button Command="{Binding RemoveCheatCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" ToolTip="卸载作弊插件并把游戏文件还原回去"><TextBlock Text="卸载" Foreground="#17140F" FontWeight="Bold"/></Button>
                                 <TextBlock Text="{Binding CheatStatus}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="10,0,0,0" TextTrimming="CharacterEllipsis"/>
