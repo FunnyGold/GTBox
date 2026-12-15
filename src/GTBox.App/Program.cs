@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Threading;
 using GTBox.Core;
 using GTBox.Core.Engines;
+using GTBox.Core.Runtime;
 
 namespace GTBox.App;
 
@@ -430,7 +431,18 @@ public static class Program
             () => "[12:34:56] 宿主已连接\n[12:34:57] 文本翻译注入成功\n[12:34:58] 玩家进入农场",
             () => "GTBox 诊断摘要：MV / 内嵌 / 注入成功",
             () => "等级/经验 可调\n移速 ×2 可切换\n战斗失败：关闭",
-            null, null, null, null);
+            () => new RuntimeMapSnapshot
+            {
+                Ok = true, Name = "农场", MapId = 1, Width = 6, Height = 4, PlayerX = 2, PlayerY = 1, PlayerDirection = 6,
+                Cells = new string('1', 24),
+                Events = new List<RuntimeMapEvent>
+                {
+                    new() { Id = 1, Name = "村长", X = 4, Y = 2, CanTrigger = true, Trigger = 0 },
+                    new() { Id = 2, Name = "宝箱", X = 1, Y = 3, CanTrigger = false, Trigger = 1 }
+                }
+            },
+            async (x, y) => { await Task.Delay(80); return (true, $"已传送到 ({x},{y})（预览）"); },
+            null, null);
         app.Run(win);
     }
     else if (args.Any(a => a.Equals("--new-overlay-live-map-preview", StringComparison.OrdinalIgnoreCase)))

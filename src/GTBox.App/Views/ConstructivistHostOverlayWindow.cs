@@ -55,6 +55,9 @@ public sealed class ConstructivistHostOverlayWindow : Window
     private readonly TextBlock _stateText;
     private readonly TextBlock _cheatText;
     private readonly TextBlock _logText;
+    private readonly TextBlock _mapText;
+    private readonly TextBox _mapXBox;
+    private readonly TextBox _mapYBox;
     private readonly StackPanel _runActions;
     private readonly StackPanel _stateActions;
     private readonly StackPanel _cheatActions;
@@ -145,6 +148,9 @@ public sealed class ConstructivistHostOverlayWindow : Window
         _stateText = MakeReadOnlyText();
         _cheatText = MakeReadOnlyText();
         _logText = MakeReadOnlyText();
+        _mapText = MakeReadOnlyText();
+        _mapXBox = new TextBox { Width = 48, Text = "12", Background = Card, Foreground = Ink, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(3, 1, 3, 1), FontFamily = MonoFont, FontSize = 11, Margin = new Thickness(0, 0, 8, 0) };
+        _mapYBox = new TextBox { Width = 48, Text = "3", Background = Card, Foreground = Ink, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(3, 1, 3, 1), FontFamily = MonoFont, FontSize = 11, Margin = new Thickness(0, 0, 8, 0) };
         _runActions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
         _stateActions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
         _cheatActions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
@@ -226,6 +232,8 @@ public sealed class ConstructivistHostOverlayWindow : Window
             RefreshOverlay();
             _refreshTimer.Start();
             if (Environment.GetEnvironmentVariable("GTBOX_NEW_OVERLAY_OPEN") == "1") Dispatcher.BeginInvoke(new Action(() => SetPanel(true)), DispatcherPriority.ApplicationIdle);
+            var initialTab = Environment.GetEnvironmentVariable("GTBOX_NEW_OVERLAY_TAB");
+            if (!string.IsNullOrWhiteSpace(initialTab) && _hosts.ContainsKey(initialTab)) { _activeTab = initialTab; UpdateTabs(); }
         };
         SourceInitialized += (_, _) => RegisterOverlayHotkey();
         Closed += (_, _) =>
@@ -392,6 +400,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
         AddTab("状态", "state");
         AddTab("修改", "cheat");
         AddTab("日志", "log");
+        if (_mapProvider is not null) AddTab("地图", "map");
         tabHost.Child = _tabsPanel;
         Grid.SetRow(tabHost, 1);
         grid.Children.Add(tabHost);
@@ -407,10 +416,26 @@ public sealed class ConstructivistHostOverlayWindow : Window
         cheatHost.Children.Add(_cheatText);
         cheatHost.Children.Add(_cheatActions);
         var logHost = MakeHost(_logText);
+        var mapHost = new StackPanel { VerticalAlignment = VerticalAlignment.Top };
+        mapHost.Children.Add(new TextBlock { Text = "实时地图摘要", Foreground = Muted, FontFamily = MonoFont, FontWeight = FontWeights.Bold, FontSize = 9.5, Margin = new Thickness(0, 0, 0, 6) });
+        mapHost.Children.Add(_mapText);
+        var mapButtons = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
+        if (_mapTeleport is not null)
+        {
+            mapButtons.Children.Add(new TextBlock { Text = "X", Foreground = Muted, FontSize = 10.5, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 4, 0) });
+            mapButtons.Children.Add(_mapXBox);
+            mapButtons.Children.Add(new TextBlock { Text = "Y", Foreground = Muted, FontSize = 10.5, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 4, 0) });
+            mapButtons.Children.Add(_mapYBox);
+            var tp = new Border { Background = Signal, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(10, 4, 10, 4), Cursor = Cursors.Hand, Child = new TextBlock { Text = "传送到坐标", Foreground = Brushes.White, FontWeight = FontWeights.Bold, FontSize = 10.5 } };
+            tp.MouseLeftButtonUp += async (_, _) => await TeleportMapAsync();
+            mapButtons.Children.Add(tp);
+        }
+        mapHost.Children.Add(mapButtons);
         _hosts["run"] = runHost;
         _hosts["state"] = stateHost;
         _hosts["cheat"] = cheatHost;
         _hosts["log"] = logHost;
+        if (_mapProvider is not null) _hosts["map"] = mapHost;
         foreach (var h in _hosts.Values) content.Children.Add(h);
         Grid.SetRow(content, 2);
         grid.Children.Add(content);
@@ -418,7 +443,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
         var footer = new Border { Background = Card, BorderBrush = Ink, BorderThickness = new Thickness(0, 2, 0, 0), Padding = new Thickness(10, 5, 10, 5) };
         footer.Child = new TextBlock
         {
-            Text = "新覆盖层首版 · 实时读取宿主状态/动作/日志 · 拖动/热键/完整修改器与地图待后续接入",
+            Text = "新覆盖层首版 · 实时读取宿主状态/动作/日志 · 已接地图摘要/坐标传送 · 完整地图绘制与修改器待后续接入",
             Foreground = Muted, FontSize = 9.5, TextWrapping = TextWrapping.Wrap
         };
         Grid.SetRow(footer, 3);
@@ -522,6 +547,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
             _stateText.Text = "摘要\n" + summary + "\n\n详情\n" + details + "\n\n诊断\n" + diag;
             _cheatText.Text = Safe(_cheatTextProvider);
             _logText.Text = Safe(_logProvider);
+            RefreshMapSummary();
         }
         catch { }
         if (_panelOpen)
@@ -534,6 +560,56 @@ public sealed class ConstructivistHostOverlayWindow : Window
     private static string Safe(Func<string> f)
     {
         try { return f() ?? ""; } catch (Exception ex) { return "（读取失败：" + ex.Message + "）"; }
+    }
+
+    private void RefreshMapSummary()
+    {
+        if (_mapProvider is null) return;
+        RuntimeMapSnapshot? snap;
+        try { snap = _mapProvider(); }
+        catch (Exception ex) { _mapText.Text = "地图读取失败：" + ex.Message; return; }
+        if (snap is null) { _mapText.Text = "正在等待地图数据…"; return; }
+        if (snap.Waiting) { _mapText.Text = "地图读取中…（等待游戏初始化）"; return; }
+        if (!snap.Ok || snap.Width <= 0 || snap.Height <= 0)
+        {
+            _mapText.Text = string.IsNullOrWhiteSpace(snap.Error) ? "暂未获取到实时地图。" : "地图不可用：" + snap.Error;
+            return;
+        }
+        var total = snap.Width * snap.Height;
+        var cells = snap.Cells ?? "";
+        var passable = cells.Length == total ? cells.Count(c => c == '1') : 0;
+        var events = snap.Events ?? new List<RuntimeMapEvent>();
+        var dir = snap.PlayerDirection switch { 2 => "下", 4 => "左", 6 => "右", 8 => "上", _ => snap.PlayerDirection.ToString() };
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine($"地图：{snap.Name}（#{snap.MapId}）");
+        sb.AppendLine($"尺寸：{snap.Width} × {snap.Height} · 可通行 {passable}/{total}");
+        sb.AppendLine($"玩家：X {snap.PlayerX}, Y {snap.PlayerY} · 朝向 {dir}");
+        sb.AppendLine($"事件：{events.Count} 个，其中当前可触发 {events.Count(e => e.CanTrigger)} 个");
+        if (events.Count > 0)
+        {
+            sb.AppendLine();
+            foreach (var ev in events.Take(8))
+                sb.AppendLine($"· #{ev.Id} {ev.Name} ({ev.X},{ev.Y}) {ev.TriggerLabel}{(ev.CanTrigger ? " · 可触发" : "")}");
+            if (events.Count > 8) sb.AppendLine($"… 其余 {events.Count - 8} 个事件未展开");
+        }
+        _mapText.Text = sb.ToString();
+    }
+
+    private async Task TeleportMapAsync()
+    {
+        if (_mapTeleport is null) return;
+        if (!int.TryParse(_mapXBox.Text?.Trim(), out var x) || !int.TryParse(_mapYBox.Text?.Trim(), out var y))
+        {
+            ShowToast("请输入有效的 X / Y 坐标整数。", true);
+            return;
+        }
+        try
+        {
+            var (ok, msg) = await _mapTeleport(x, y);
+            ShowToast(string.IsNullOrWhiteSpace(msg) ? (ok ? "已传送" : "传送失败") : msg, !ok);
+            RefreshOverlay();
+        }
+        catch (Exception ex) { ShowToast("传送失败：" + ex.Message, true); }
     }
 
     private void RefreshActions()
