@@ -165,10 +165,12 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     {
         try
         {
-            var allCount = _vm.Segments.Count;
-            var pendingCount = _vm.Segments.Count(s => !s.HasTranslation && !s.Excluded);
-            var doneCount = _vm.Segments.Count(s => s.HasTranslation);
-            var failedCount = _vm.Segments.Count(s => s.Failed);
+            // _vm.Segments 是 VM 为旧列表截断后的前 3000 条；新前端筛选/计数/搜索必须基于完整项目，再自行限制展示量。
+            var source = _vm.Project?.Segments ?? new List<Segment>();
+            var allCount = source.Count;
+            var pendingCount = source.Count(s => !s.HasTranslation && !s.Excluded);
+            var doneCount = source.Count(s => s.HasTranslation);
+            var failedCount = source.Count(s => s.Failed);
             if (TranslateAllChipText is not null)
             {
                 TranslateAllChipText.Text = $"全部 {allCount:N0}";
@@ -178,7 +180,9 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
             }
             var q = TranslateSearchBox?.Text?.Trim() ?? "";
             TranslateRows.Clear();
-            foreach (var seg in _vm.Segments)
+            const int displayLimit = 3000;
+            int matched = 0;
+            foreach (var seg in source)
             {
                 if (q.Length > 0 && !(seg.Original ?? "").Contains(q, StringComparison.OrdinalIgnoreCase)
                     && !(seg.Translated ?? "").Contains(q, StringComparison.OrdinalIgnoreCase)) continue;
@@ -189,8 +193,14 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
                     3 => seg.Failed,
                     _ => true
                 };
-                if (ok) TranslateRows.Add(seg);
+                if (!ok) continue;
+                matched++;
+                if (TranslateRows.Count < displayLimit) TranslateRows.Add(seg);
             }
+            if (TranslateLimitHint is not null)
+                TranslateLimitHint.Text = matched > displayLimit
+                    ? $"当前匹配 {matched:N0} 条，列表仅显示前 {displayLimit:N0} 条，请用搜索或筛选缩小范围"
+                    : "";
         }
         catch { }
     }
