@@ -185,6 +185,12 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         }
     }
 
+    private void OnSettingsSectionClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { Tag: string tag } && int.TryParse(tag, out var section))
+            _vm.SettingsSectionIndex = Math.Clamp(section, 0, 5);
+    }
+
     // ── IUiService（新 Shell 自己的实现；不依赖旧 MainWindow） ──
     public string? PickFile(string filter, string title)
     {

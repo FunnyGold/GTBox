@@ -596,7 +596,73 @@
                     </DataGrid>
                 </Grid>
 
-                <!-- 其余画板待后续批次从零实现（当前先保留新 Shell + 02 游戏库 + 03 翻译中心 + 05 工具箱 + 术语表首版） -->
+                <!-- 设置（新前端独立页；左边 6 分区，翻译引擎分区接真实设置绑定） -->
+                <Grid x:Name="SettingsPage" Margin="30,26,30,14">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers><DataTrigger Binding="{Binding PageIndex}" Value="4"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="SETTINGS · 设置" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
+                        <TextBlock Text="设置" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei" FontWeight="Bold" FontSize="44" Margin="0,4,0,0"/>
+                        <TextBlock Text="翻译引擎、运行参数、数据与备份、外观字体、本地服务与更新。" Foreground="#6E6758" FontSize="12" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Row="1" Height="2" Background="#17140F" Margin="0,16,0,0"/>
+                    <Grid Grid.Row="2" Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="150"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,18,0">
+                            <Button Tag="0" Click="OnSettingsSectionClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" HorizontalContentAlignment="Left" Margin="0,0,0,6"><TextBlock Text="翻译引擎" Foreground="#17140F" FontWeight="Bold"/></Button>
+                            <Button Tag="1" Click="OnSettingsSectionClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" HorizontalContentAlignment="Left" Margin="0,0,0,6"><TextBlock Text="运行参数" Foreground="#17140F" FontWeight="Bold"/></Button>
+                            <Button Tag="2" Click="OnSettingsSectionClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" HorizontalContentAlignment="Left" Margin="0,0,0,6"><TextBlock Text="数据与备份" Foreground="#17140F" FontWeight="Bold"/></Button>
+                            <Button Tag="3" Click="OnSettingsSectionClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" HorizontalContentAlignment="Left" Margin="0,0,0,6"><TextBlock Text="外观与字体" Foreground="#17140F" FontWeight="Bold"/></Button>
+                            <Button Tag="4" Click="OnSettingsSectionClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" HorizontalContentAlignment="Left" Margin="0,0,0,6"><TextBlock Text="本地服务" Foreground="#17140F" FontWeight="Bold"/></Button>
+                            <Button Tag="5" Click="OnSettingsSectionClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" HorizontalContentAlignment="Left" Margin="0,0,0,6"><TextBlock Text="更新与关于" Foreground="#17140F" FontWeight="Bold"/></Button>
+                        </StackPanel>
+                        <Grid Grid.Column="1">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="20,16">
+                                    <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="0"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Border.Style>
+                                    <StackPanel>
+                                        <TextBlock Text="翻译引擎" Foreground="#17140F" FontWeight="Bold" FontSize="15"/>
+                                        <TextBlock Text="选择翻译服务并填写连接参数；测试连接成功后再开始批量翻译。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,10"/>
+                                        <ComboBox ItemsSource="{Binding ProviderOptions}" SelectedItem="{Binding SelectedProvider, Mode=TwoWay}" DisplayMemberPath="Name" Background="#F5EEE0" Foreground="#17140F" BorderBrush="#17140F" BorderThickness="2" Height="34"/>
+                                        <TextBlock Text="{Binding SelectedProvider.Description}" Foreground="#6E6758" FontSize="11" Margin="0,6,0,10" TextWrapping="Wrap"/>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <StackPanel><TextBlock Text="API Key" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding ApiKey, Mode=TwoWay}" Margin="0,4,0,0"/></StackPanel>
+                                            <StackPanel Grid.Column="2"><TextBlock Text="模型（OpenAI 兼容接口用）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding ModelName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0"/></StackPanel>
+                                        </Grid>
+                                        <TextBlock Text="接口地址（Base URL）" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding BaseUrl, Mode=TwoWay}" Margin="0,4,0,0"/>
+                                        <UniformGrid Columns="3" Margin="0,10,0,0">
+                                            <StackPanel><TextBlock Text="输入单价 / 1M tokens" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding PromptPricePerMillion, Mode=TwoWay}" Margin="0,4,8,0"/></StackPanel>
+                                            <StackPanel><TextBlock Text="输出单价 / 1M tokens" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding CompletionPricePerMillion, Mode=TwoWay}" Margin="0,4,8,0"/></StackPanel>
+                                            <StackPanel><TextBlock Text="累计 token 预算提醒" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding UsageBudgetTokens, Mode=TwoWay}" Margin="0,4,0,0"/></StackPanel>
+                                        </UniformGrid>
+                                        <CheckBox Content="关闭模型的思考过程（并非所有模型都支持）" IsChecked="{Binding ProviderDisableThinking, Mode=TwoWay}" Foreground="#17140F" Margin="0,12,0,0"/>
+                                        <TextBlock Text="额外参数（JSON，可留空）" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding ProviderExtra, Mode=TwoWay}" Margin="0,4,0,0"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                            <Button Content="测试连接" Command="{Binding TestProviderCommand}" Style="{StaticResource CButtonSignal}" Margin="0,0,8,0"/>
+                                            <Button Content="获取模型" Command="{Binding FetchModelsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0"/>
+                                            <Button Content="局域网预设" Command="{Binding ApplyLanPresetCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0"/>
+                                            <Button Content="恢复默认参数" Command="{Binding RestoreDefaultParamsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </ScrollViewer>
+                            <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="24">
+                                <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Visible"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="0"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Border.Style>
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <TextBlock Text="该设置分区施工中" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="20"/>
+                                    <TextBlock Text="运行参数 / 数据与备份 / 外观与字体 / 本地服务 / 更新与关于 将在后续批次按设计从零接入。" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0" TextWrapping="Wrap" MaxWidth="430" TextAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Grid>
+
+                <!-- 其余画板待后续批次从零实现（当前 5 个主页面已有新前端首版；下一步 HostOverlay 04A–04K 及其余分区） -->
                 <Border Margin="40" BorderBrush="#17140F" BorderThickness="2" Background="#F5EEE0" Padding="30">
                     <Border.Style>
                         <Style TargetType="Border">
@@ -614,12 +680,15 @@
                                 <DataTrigger Binding="{Binding PageIndex}" Value="2">
                                     <Setter Property="Visibility" Value="Collapsed"/>
                                 </DataTrigger>
+                                <DataTrigger Binding="{Binding PageIndex}" Value="4">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Border.Style>
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                         <TextBlock Text="新前端页面施工中" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="24"/>
-                        <TextBlock Text="当前已完成：新 Shell + 02 游戏库 + 03 翻译中心 + 05 工具箱 + 术语表首版；设置页将在后续批次按画板从零重建。" Foreground="#6E6758" FontSize="12" Margin="0,12,0,0" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="560"/>
+                        <TextBlock Text="当前 5 个主页面均已有新前端首版；HostOverlay 04A–04K 与各页细节/其余设置分区将在后续批次继续从零实现。" Foreground="#6E6758" FontSize="12" Margin="0,12,0,0" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="560"/>
                     </StackPanel>
                 </Border>
             </Grid>
