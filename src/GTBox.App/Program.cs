@@ -67,6 +67,44 @@ public static class Program
                     if (win.DataContext is MainViewModel vm2) vm2.SettingsSectionIndex = sectionNo;
                 }), DispatcherPriority.Background);
 
+            // 工具箱是 TabControl：未选中的页签**不进可视树**，所以没法验证它里面的绑定。
+            // 加 --tab=N 直接切过去，让目标页签被真实创建出来（否则 --uidump 只会显示当前页签）。
+            var tabArg = args.FirstOrDefault(a => a.StartsWith("--tab=", StringComparison.OrdinalIgnoreCase));
+            if (tabArg != null && int.TryParse(tabArg["--tab=".Length..], out var tabNo))
+                win.Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    var tabs = UiDump.FindTabControls(win);
+                    if (tabs.Count == 0)
+                    {
+                        Console.WriteLine("⚠ 窗口里没有 TabControl，--tab 无效");
+                        return;
+                    }
+                    var t = tabs[0];
+                    if (tabNo < 0 || tabNo >= t.Items.Count)
+                    {
+                        Console.WriteLine($"⚠ --tab={tabNo} 不存在。可用页签：" +
+                            string.Join("、", Enumerable.Range(0, t.Items.Count)
+                                .Select(i => $"{i}={(t.Items[i] as System.Windows.Controls.TabItem)?.Header}")));
+                        return;
+                    }
+                    t.SelectedIndex = tabNo;
+                    // 页签内容只有在**可见**之后才会被创建；--page 的切换是 Background 优先级、
+                    // 排在本回调之后，所以这里再排一次（ApplicationIdle 更晚）补设 + 强制布局。
+                    win.Dispatcher.BeginInvoke(new Action(() =>
+                    {
+                        try
+                        {
+                            t.SelectedIndex = tabNo;
+                            t.UpdateLayout();
+                        }
+                        catch (Exception ex) { Console.WriteLine("[tab] 补设失败：" + ex.Message); }
+                    }), DispatcherPriority.ApplicationIdle);
+                }), DispatcherPriority.Background);
+
+            var depthArg = args.FirstOrDefault(a => a.StartsWith("--depth=", StringComparison.OrdinalIgnoreCase));
+            if (depthArg != null && int.TryParse(depthArg["--depth=".Length..], out var depthNo))
+                UiDump.DepthLimit = Math.Clamp(depthNo, 5, 200);
+
             var pageArg = args.FirstOrDefault(a => a.StartsWith("--page=", StringComparison.OrdinalIgnoreCase));
             if (pageArg != null && int.TryParse(pageArg[7..], out var pageNo))
                 win.Dispatcher.BeginInvoke(new Action(() =>

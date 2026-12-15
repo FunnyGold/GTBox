@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using GTBox.Core.Engines;
 using GTBox.Core.Storage;
 using GTBox.Core.Translation;
@@ -49,34 +49,34 @@ public static class CleanCommand
 
         // 默认只报告不改：批量改译文风险高，必须显式 --apply
         var apply = o.ContainsKey("apply");
-        var dryRun = !apply;
         var wantJson = o.ContainsKey("json");
-        var limit = int.TryParse(o.GetValueOrDefault("limit"), out var lim) && lim > 0 ? lim : int.MaxValue;
 
-        var changed = new List<(string file, string original, string before, string after, List<string> why)>();
-        var unbalanced = 0;
-        foreach (var seg in project.Segments)
+        // 扫描/落地的唯一实现放在 Core（界面也调它），这里只负责输出与落盘
+        var plan = CleanPlanner.Build(project);
+        var applied = 0;
+        if (apply && plan.Any)
         {
-            var cur = seg.Translated;
-            if (string.IsNullOrWhiteSpace(cur)) continue;
-            // 顺手体检：引号被写坏的存量译文（不影响清洗，只报告）
-            if (!TranslationSanitizer.IsQuoteBalanced(cur)) unbalanced++;
-            var (clean, why) = TranslationSanitizer.Sanitize(cur, seg.Original);
-            if (why.Count == 0 || string.Equals(clean, cur, StringComparison.Ordinal)) continue;
-            changed.Add((seg.File ?? "", seg.Original ?? "", cur!, clean, why));
-            if (!dryRun && changed.Count <= limit) seg.Translated = clean;
+            applied = CleanPlanner.ApplyTo(project, plan);
+            // ProjectStore.Save 会先把旧版本备份进 data\projects\.backups（可用 project --restore 回滚）
+            ProjectStore.Save(project);
         }
-
-        if (!dryRun && changed.Count > 0) ProjectStore.Save(project);
+        // 再看一眼剩余（apply 之后应该是 0；dry-run 时等于 plan.Count）
+        var remaining = apply ? CleanPlanner.Build(project) : plan;
 
         if (wantJson)
         {
             var json = System.Text.Json.JsonSerializer.Serialize(new
             {
-                title = det.Title, total = project.Segments.Count, changed = changed.Count, unbalanced,
-                dryRun, items = changed.Take(200).Select(c => new
+                title = det.Title,
+                total = remaining.Total,
+                changed = plan.Count,
+                applied,
+                remaining = remaining.Count,
+                unbalanced = remaining.Unbalanced,
+                dryRun = !apply,
+                items = plan.Changes.Take(200).Select(c => new
                 {
-                    file = c.file, original = c.original, before = c.before, after = c.after, why = c.why
+                    file = c.File, original = c.Original, before = c.Before, after = c.After, why = c.Why
                 })
             }, new System.Text.Json.JsonSerializerOptions
             {
@@ -87,15 +87,16 @@ public static class CleanCommand
             return 0;
         }
 
-        Console.WriteLine($"游戏：{det.Title}（{project.Segments.Count} 条）");
-        Console.WriteLine($"这次可清洗：{changed.Count} 条" + (dryRun ? "（仅报告，加 --apply 才写）" : "（已保存）"));
-        if (unbalanced > 0)
-            Console.WriteLine($"⚠ 另有 {unbalanced} 条译文引号不配对，建议人工看一眼");
-        foreach (var c in changed.Take(20))
-        {
-            Console.WriteLine($"  [{string.Join("/", c.why)}] {(c.before.Length > 40 ? c.before[..40] + "…" : c.before)}  →  {(c.after.Length > 40 ? c.after[..40] + "…" : c.after)}");
-        }
-        if (changed.Count > 20) Console.WriteLine($"  … 还有 {changed.Count - 20} 条");
+        Console.WriteLine($"游戏：{det.Title}（{remaining.Total} 条）");
+        if (apply)
+            Console.WriteLine($"已清洗并保存 {applied} 条；剩余可清洗 {remaining.Count} 条。");
+        else
+            Console.WriteLine($"这次可清洗：{plan.Count} 条（仅报告，加 --apply 才写）");
+        if (remaining.Unbalanced > 0)
+            Console.WriteLine($"⚠ 另有 {remaining.Unbalanced} 条译文引号不配对，建议人工看一眼");
+        foreach (var c in plan.Changes.Take(20))
+            Console.WriteLine($"  [{c.WhyText}] {(c.Before.Length > 40 ? c.Before[..40] + "…" : c.Before)}  →  {(c.After.Length > 40 ? c.After[..40] + "…" : c.After)}");
+        if (plan.Count > 20) Console.WriteLine($"  … 还有 {plan.Count - 20} 条");
         return 0;
     }
 }

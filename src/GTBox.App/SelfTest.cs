@@ -208,6 +208,7 @@ public static partial class SelfTest
             TestRuntimePrep();
             TestPerGameCalibration();
             TestTranslationSanitizer();
+            TestCleanPlanner();
             TestProjectBackup();
             TestRuntimeHostPlanner(root);
             TestLzGuard(root);
