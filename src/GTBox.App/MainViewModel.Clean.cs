@@ -55,7 +55,7 @@ public partial class MainViewModel
         foreach (var c in _cleanPlan.Changes.Take(300)) CleanCandidates.Add(c);
 
         CleanSummary = _cleanPlan.Count == 0
-            ? $"扫了 {_cleanPlan.Total:N0} 条，没发现格式垃圾。"
+            ? $"扫了 {_cleanPlan.Total:N0} 条，没有发现需要清洗的格式问题。"
             : $"可清洗 {_cleanPlan.Count:N0} 条（共 {_cleanPlan.Total:N0} 条）"
               + (_cleanPlan.Count > 300 ? $"，列表只显示前 300 条" : "")
               + (_cleanPlan.Unbalanced > 0 ? $"；另有 {_cleanPlan.Unbalanced:N0} 条译文引号不配对，需要人工看" : "");
@@ -79,8 +79,8 @@ public partial class MainViewModel
             .Select(c => $"· {c.Before}  →  {c.After}"));
         var more = n > 6 ? $"\n… 还有 {n - 6:N0} 条" : "";
         if (!Ui.Confirm($"要清洗 {n:N0} 条译文吗？\n\n{sample}{more}\n\n" +
-                        "只剥掉模型抄进来的格式垃圾（引号外壳、/no_think、残缺控制码、改坏的占位符）；\n" +
-                        "写之前会自动备份项目，可以用「项目 → 恢复备份」回滚。"))
+                        "只会清理模型带入的多余格式（多余的引号外壳、思考开关标记、不完整的格式控制符或损坏的占位符）；\n" +
+                        "写之前会自动备份项目；如需回滚，可在命令行执行 GTBox.exe --cli project --game <游戏目录或exe> --restore 最新。"))
             return;
 
         var applied = CleanPlanner.ApplyTo(project, _cleanPlan);
@@ -92,7 +92,7 @@ public partial class MainViewModel
         OnPropertyChanged(nameof(CleanSummary));
         OnPropertyChanged(nameof(HasCleanPlan));
         StatusText = CleanSummary;
-        Ui.Info($"已清洗 {applied:N0} 条译文。\n\n项目已自动备份，如需回滚：工具箱 → 数据与备份 → 恢复备份。");
+        Ui.Info($"已清洗 {applied:N0} 条译文。\n\n项目已自动备份，如需回滚可在命令行执行：\nGTBox.exe --cli project --game <游戏目录或exe> --restore 最新");
         RefreshCommands();
     }
 }

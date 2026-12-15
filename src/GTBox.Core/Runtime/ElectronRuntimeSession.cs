@@ -21,6 +21,32 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
     public int Port => _port;
     public CdpClient Cdp => _cdp;
     public string? PageUrl { get; private set; }
+    public int ProcessId { get; }
+
+    /// <summary>只读观察面：进程是否已经退出；进程对象已释放/异常时按已退出处理。</summary>
+    public bool HasExited
+    {
+        get
+        {
+            try { return _process.HasExited; }
+            catch { return true; }
+        }
+    }
+
+    /// <summary>只读观察面：供悬浮覆盖层跟随游戏主窗口；拿不到时为 0。</summary>
+    public IntPtr MainWindowHandle
+    {
+        get
+        {
+            try
+            {
+                if (_process.HasExited) return IntPtr.Zero;
+                _process.Refresh();
+                return _process.MainWindowHandle;
+            }
+            catch { return IntPtr.Zero; }
+        }
+    }
 
     private ElectronRuntimeSession(GameEntry game, Process process, int port, CdpClient cdp, string pageUrl)
     {
@@ -29,6 +55,7 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
         _port = port;
         _cdp = cdp;
         PageUrl = pageUrl;
+        ProcessId = process.Id;
     }
 
     /// <summary>启动游戏并附加。timeout 默认 90 秒（Electron 冷启动可能很慢）。</summary>

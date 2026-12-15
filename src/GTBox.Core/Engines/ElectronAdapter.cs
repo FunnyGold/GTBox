@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using System.Text.Json.Nodes;
 using GTBox.Core.Models;
 
@@ -133,7 +133,7 @@ public sealed class ElectronAdapter : IEngineAdapter
         var jsAdded = ScanJsUi(archive, options, result, ct) + ScanHtmlUi(archive, options, result, ct);
 
         if (i18nCount > 0)
-            result.Warnings.Add($"跳过 {i18nCount} 个**非源语言**的 game/i18n 语言包（那是译文，不是原文）。");
+            result.Warnings.Add($"跳过 {i18nCount} 个非源语言的 game/i18n 语言包（那是译文，不是原文）。");
 
         result.Warnings.Add("Electron 的写回会重打包 app.asar（写前自动备份、写后校验）；" +
                             "游戏语言若仍显示原文，检查游戏内语言设置或 i18n 表是否优先。");

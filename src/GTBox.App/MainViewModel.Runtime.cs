@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using GTBox.Core.Models;
 using GTBox.Core.Runtime;
 using GTBox.Core.Storage;
@@ -112,9 +112,16 @@ public sealed partial class MainViewModel
 
         if (plan.Mode == RuntimeHostMode.CdPAttach)
         {
-            var toolbar = new ElectronToolbarWindow(game, project) { Owner = Application.Current?.MainWindow };
-            toolbar.Show();
-            StatusText = $"Electron 工具栏：{game.DisplayTitle}（CDP 附加注入）";
+            var existing = ElectronHostController.OpenHosts.FirstOrDefault(h => h.Game.Id == game.Id && !h.IsClosed);
+            if (existing is not null)
+            {
+                existing.Activate();
+                StatusText = $"Electron 悬浮工具栏：{game.DisplayTitle}（已打开）";
+                return;
+            }
+            var electron = new ElectronHostController(game, project);
+            electron.Start();
+            StatusText = $"Electron 悬浮工具栏：{game.DisplayTitle}（CDP 附加注入）";
             return;
         }
 

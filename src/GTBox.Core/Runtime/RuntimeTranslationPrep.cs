@@ -1,4 +1,4 @@
-﻿using GTBox.Core.Engines;
+using GTBox.Core.Engines;
 using GTBox.Core.Models;
 using GTBox.Core.Storage;
 using GTBox.Core.Translation;
@@ -165,7 +165,7 @@ public static class RuntimeTranslationPrep
             {
                 NeedsFileWriteback = true,
                 Failure = GodotFailure.GateBlocked,
-                Summary = "Godot：覆盖包被安全闸拦下 —— " + gate.reason,
+                Summary = "Godot：覆盖包被兼容性保护拦下（避免生成会崩溃的包）—— " + gate.reason,
                 Hint = "这是已知会崩的构建（拦下比生成坏包好）；请走写回路径"
             };
 

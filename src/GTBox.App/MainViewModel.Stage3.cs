@@ -87,7 +87,7 @@ public partial class MainViewModel
         Cmd("开始翻译", "动作", TranslateCommand, () => Project is not null);
         Cmd("回写游戏文件", "动作", ApplyCommand, () => Project is not null);
         Cmd("还原最近备份", "动作", RestoreLatestCommand, () => SelectedGame is not null);
-        Cmd("残翻扫描", "动作", AuditResidueCommand, () => SelectedGame is not null);
+        Cmd("漏翻检查", "动作", AuditResidueCommand, () => SelectedGame is not null);
         Cmd("在 GTBox 里运行", "动作", RunInHostCommand, () => SelectedGame is not null);
         items.Add(new PaletteItem
         {

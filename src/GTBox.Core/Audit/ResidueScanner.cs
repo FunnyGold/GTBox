@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -39,7 +39,7 @@ public sealed class ResidueReport
     public string Summary()
     {
         var sb = new StringBuilder();
-        sb.AppendLine($"残翻报告：{Title}（{EngineId}）");
+        sb.AppendLine($"漏翻检查报告：{Title}（{EngineId}）");
         sb.AppendLine($"  项目：{ProjectSegments} 段，已译 {ProjectTranslated} 段；本次重新提取 {FreshExtracted} 段（{FilesScanned} 个文件）");
         sb.AppendLine($"  未提取 {UnExtractedCount} 条 / 未翻译 {UntranslatedCount} 条 / 解析失败 {ParseFailedCount} 条");
         foreach (var group in Items.GroupBy(i => i.Kind))

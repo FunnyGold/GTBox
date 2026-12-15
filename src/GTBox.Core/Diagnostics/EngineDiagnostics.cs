@@ -177,13 +177,13 @@ public static class EngineDiagnostics
                     report.Lines.Add(new DiagLine
                     {
                         Level = DiagLevel.Problem,
-                        Text = $"「{model}」是向量模型（embeddings），不能拿来翻译。换一个 llm 类型的。"
+                        Text = $"「{model}」是文本向量模型，不能用于翻译；请换用支持对话的文本生成模型。"
                     });
                 else if (mine.Type is "vlm")
                     report.Lines.Add(new DiagLine
                     {
                         Level = DiagLevel.Note,
-                        Text = $"「{model}」是多模态模型（能看图），翻译文本也能用，但不比同尺寸 llm 快。"
+                        Text = $"「{model}」是多模态模型，可以看图也能翻译文本，但速度通常不比同尺寸文本模型快。"
                     });
 
                 if (Translation.TranslationService.LooksLikeThinkingModel(mine.Id))
@@ -197,7 +197,7 @@ public static class EngineDiagnostics
                         Level = bad ? DiagLevel.Warn : DiagLevel.Note,
                         Text = $"「{model}」是思考型模型：每句先想一两千 token，比非思考模型慢几十倍。\n" +
                                (bad ? $"     而且它是 {mine.Quant}（2–3bit），质量也打折。\n" : "") +
-                               "     建议：换非思考模型，或把 max_tokens 设到 3072 以上（GTBox 也会自动放大重试）。"
+                               "     建议：换非思考模型，或把设置里的「最大输出 tokens」调到 3072 以上（GTBox 也会自动放大重试）。"
                     });
                 }
 

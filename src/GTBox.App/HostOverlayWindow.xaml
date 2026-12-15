@@ -1,0 +1,294 @@
+<Window x:Class="GTBox.App.HostOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="GTBox 悬浮面板"
+        Width="56" Height="56"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="False" ShowActivated="False" ResizeMode="NoResize"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        PreviewKeyDown="OnPreviewKeyDown">
+    <Window.Resources>
+        <Style x:Key="FlatButton" TargetType="Button">
+            <Setter Property="Background" Value="#F5EEE0"/>
+            <Setter Property="Foreground" Value="#17140F"/>
+            <Setter Property="BorderBrush" Value="#17140F"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="FontFamily" Value="Microsoft YaHei"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="6,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}"
+                                              TextElement.FontFamily="{TemplateBinding FontFamily}"
+                                              TextElement.FontSize="{TemplateBinding FontSize}"
+                                              TextElement.FontWeight="{TemplateBinding FontWeight}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="HeaderButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#EFE6D4"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontFamily" Value="Microsoft YaHei"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}"
+                                              TextElement.FontFamily="{TemplateBinding FontFamily}"
+                                              TextElement.FontSize="{TemplateBinding FontSize}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid x:Name="RootLayer">
+        <!-- 收起态：唯一可见的 UI，可拖动 -->
+        <Border x:Name="ButtonRoot" Width="56" Height="56" HorizontalAlignment="Left" VerticalAlignment="Top"
+                Background="#C8251C" BorderBrush="#17140F" BorderThickness="2" Cursor="SizeAll"
+                MouseLeftButtonDown="OnButtonMouseDown" MouseMove="OnButtonMouseMove"
+                MouseLeftButtonUp="OnButtonMouseUp" MouseEnter="OnButtonMouseEnter" MouseLeave="OnButtonMouseLeave">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Border Width="28" Height="4" Background="#EFE6D4" Margin="0,0,0,4"/>
+                <Border Width="28" Height="4" Background="#EFE6D4" Margin="0,0,0,4"/>
+                <Border Width="28" Height="4" Background="#EFE6D4"/>
+            </StackPanel>
+        </Border>
+
+        <!-- 展开态：右侧覆盖层（不改变宿主/游戏窗口大小） -->
+        <Border x:Name="PanelRoot" Visibility="Collapsed" Background="#EFE6D4" BorderBrush="#17140F" BorderThickness="3">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="56"/>
+                    <RowDefinition Height="44"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Background="#17140F">
+                    <Grid Margin="16,0,8,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="28" Height="28" Background="#C8251C" VerticalAlignment="Center">
+                            <TextBlock Text="GT" Foreground="#EFE6D4" FontFamily="Arial Black" FontWeight="Black"
+                                       FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Grid.Column="1" Text="GTBox" Foreground="#EFE6D4" FontSize="16" FontWeight="Bold"
+                                   FontFamily="Microsoft YaHei" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                        <Button Grid.Column="2" Content="?" Style="{StaticResource HeaderButton}" Click="OnHelpClick"
+                                ToolTip="首次使用与快捷键"/>
+                        <Button Grid.Column="3" Content="×" Style="{StaticResource HeaderButton}" Click="OnPanelCloseClick"
+                                ToolTip="关闭 (Esc)"/>
+                    </Grid>
+                </Border>
+
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="TabState" Grid.Column="0" Tag="state" Click="OnTabClick"
+                            Style="{StaticResource FlatButton}" BorderThickness="0,0,1,2">
+                        <TextBlock x:Name="TabStateText" Text="状态" Foreground="#17140F"/>
+                    </Button>
+                    <Button x:Name="TabRun" Grid.Column="1" Tag="run" Click="OnTabClick"
+                            Style="{StaticResource FlatButton}" BorderThickness="0,0,1,2">
+                        <TextBlock x:Name="TabRunText" Text="运行" Foreground="#17140F"/>
+                    </Button>
+                    <Button x:Name="TabCheat" Grid.Column="2" Tag="cheat" Click="OnTabClick"
+                            Style="{StaticResource FlatButton}" BorderThickness="0,0,0,2">
+                        <TextBlock x:Name="TabCheatText" Text="修改器" Foreground="#17140F"/>
+                    </Button>
+                </Grid>
+
+                <Grid Grid.Row="2">
+                    <!-- 运行 -->
+                    <ScrollViewer x:Name="RunScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="16,12,16,12">
+                            <TextBlock x:Name="GameTitleText" FontFamily="Microsoft YaHei" FontSize="21" FontWeight="Bold"
+                                       Foreground="#17140F" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="EngineLineText" FontFamily="Microsoft YaHei" FontSize="11" Foreground="#6E6758"
+                                       Margin="0,2,0,0" TextWrapping="Wrap"/>
+                            <Border Height="2" Background="#17140F" Margin="0,8,0,10"/>
+                            <TextBlock Text="RUN · 运行" FontFamily="Consolas" FontSize="11" Foreground="#C8251C" Margin="0,0,0,8"/>
+                            <WrapPanel x:Name="RunActionsPanel"/>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- 状态 / 诊断 -->
+                    <ScrollViewer x:Name="StateScroll" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="16,12,16,12">
+                            <TextBlock x:Name="StateSummaryText" FontFamily="Microsoft YaHei" FontSize="20" FontWeight="Bold"
+                                       Foreground="#17140F" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="StateDetailsText" FontFamily="Microsoft YaHei" FontSize="12" Foreground="#17140F"
+                                       Margin="0,8,0,0" TextWrapping="Wrap"/>
+                            <TextBlock Text="LOG · 最近日志" FontFamily="Consolas" FontSize="11" Foreground="#C8251C" Margin="0,12,0,6"/>
+                            <TextBox x:Name="LogBox" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True"
+                                     VerticalScrollBarVisibility="Auto" Height="190" Background="#F5EEE0"
+                                     Foreground="#17140F" BorderBrush="#17140F" BorderThickness="1"
+                                     FontFamily="Consolas, Microsoft YaHei" FontSize="10.5"/>
+                            <WrapPanel x:Name="StateActionsPanel" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- 修改器（P0 只做骨架，具体能力按 P1 顺序补） -->
+                    <ScrollViewer x:Name="CheatScroll" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="16,12,16,12">
+                            <TextBlock Text="MODIFIER · 修改器" FontFamily="Consolas" FontSize="11" Foreground="#C8251C" Margin="0,0,0,8"/>
+                            <TextBlock x:Name="CheatText" FontFamily="Microsoft YaHei" FontSize="13" Foreground="#17140F" TextWrapping="Wrap"/>
+                            <!-- P1-4 / 04H：修改器补全（等级/经验、游戏变速、战斗失败） -->
+                            <StackPanel x:Name="ModifierHost" Visibility="Collapsed" Margin="0,10,0,0"/>
+                            <!-- P1-1：MV/MZ 实时地图（数据只读；不挤压游戏） -->
+                            <Border x:Name="MapCard" Visibility="Collapsed" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2"
+                                    Margin="0,12,0,0" Padding="10">
+                                <StackPanel>
+                                    <TextBlock Text="LIVE MAP · 实时地图" FontFamily="Consolas" FontSize="10.5" Foreground="#C8251C"/>
+                                    <TextBlock x:Name="MapStatusText" FontFamily="Microsoft YaHei" FontSize="11" Foreground="#17140F"
+                                               TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                    <Border Width="360" Height="250" Background="#0F0D0B" BorderBrush="#17140F" BorderThickness="2"
+                                            Margin="0,6,0,0" ClipToBounds="True">
+                                        <ScrollViewer x:Name="MapScroll" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"
+                                                      Background="Transparent">
+                                            <Canvas x:Name="MapCanvas" Width="0" Height="0" Background="Transparent"
+                                                    MouseLeftButtonDown="OnMapCanvasMouseDown" MouseMove="OnMapCanvasMouseMove"
+                                                    MouseLeftButtonUp="OnMapCanvasMouseUp">
+                                                <Image x:Name="MapImage" Stretch="None" IsHitTestVisible="False"/>
+                                                <Canvas x:Name="MapMarkers" Width="0" Height="0" IsHitTestVisible="False"/>
+                                            </Canvas>
+                                        </ScrollViewer>
+                                    </Border>
+                                    <TextBlock x:Name="MapTargetText" FontFamily="Microsoft YaHei" FontSize="10.5" Foreground="#6E6758"
+                                               TextWrapping="Wrap" Margin="0,5,0,0"/>
+                                    <WrapPanel x:Name="MapControlsHost" Orientation="Horizontal" Margin="0,4,0,0"/>
+                                    <WrapPanel x:Name="MapFilterHost" Orientation="Horizontal" Margin="0,4,0,0"/>
+                                    <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="1" Margin="0,4,0,0" Padding="4">
+                                        <ScrollViewer Height="94" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                            <WrapPanel x:Name="MapEventListHost" Orientation="Horizontal"/>
+                                        </ScrollViewer>
+                                    </Border>
+                                    <Border x:Name="MapEventDetailCard" Background="#E4D8BF" BorderBrush="#17140F" BorderThickness="1"
+                                            Margin="0,4,0,0" Padding="6,5">
+                                        <TextBlock x:Name="MapEventDetailText" FontFamily="Microsoft YaHei" FontSize="10.5"
+                                                   Foreground="#17140F" TextWrapping="Wrap"
+                                                   Text="选择一个事件查看详情（事件类型按名称估算，不代表官方分类）。"/>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+                            <WrapPanel x:Name="CheatActionsPanel" Margin="0,12,0,0"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+
+                <Border Grid.Row="3" Background="#0F0D0B" Padding="16,6">
+                    <TextBlock x:Name="ToastText" Text="" FontFamily="Microsoft YaHei" FontSize="11" Foreground="#EFE6D4" TextWrapping="Wrap"/>
+                </Border>
+</Grid>
+</Border>
+
+<!-- P2-1 / 04K：首用引导与帮助浮层（面板右上角 ? 入口；首次打开自动弹出，可“不再显示”） -->
+<Border x:Name="GuideOverlay" Visibility="Collapsed" Background="#F2EAD8" BorderBrush="#17140F" BorderThickness="3" Panel.ZIndex="50">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="22,20,22,18">
+            <TextBlock Text="04K · 三步上手" FontFamily="Consolas" FontSize="11" FontWeight="Bold" Foreground="#C8251C"/>
+            <TextBlock Text="GTBox 悬浮面板帮助" FontFamily="Microsoft YaHei" FontSize="22" FontWeight="Bold" Foreground="#17140F" Margin="0,4,0,12"/>
+
+            <Border Background="#EFE6D4" BorderBrush="#17140F" BorderThickness="1" Padding="12,10" Margin="0,0,0,8">
+                <StackPanel>
+                    <TextBlock Text="① 拖动" FontFamily="Microsoft YaHei" FontSize="14" FontWeight="Bold" Foreground="#17140F"/>
+            <TextBlock Text="按住红色悬浮按钮拖动，松手会自动吸附宿主区域边缘；位置按游戏分别记住。" FontFamily="Microsoft YaHei" FontSize="12" Foreground="#17140F" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Background="#EFE6D4" BorderBrush="#17140F" BorderThickness="1" Padding="12,10" Margin="0,0,0,8">
+                <StackPanel>
+                    <TextBlock Text="② 点开" FontFamily="Microsoft YaHei" FontSize="14" FontWeight="Bold" Foreground="#17140F"/>
+                    <TextBlock Text="点一下按钮（或按 Alt+G）开合右侧状态 / 运行 / 修改器面板；面板覆盖在游戏上，不挤压游戏、不改窗口尺寸。" FontFamily="Microsoft YaHei" FontSize="12" Foreground="#17140F" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Background="#EFE6D4" BorderBrush="#17140F" BorderThickness="1" Padding="12,10" Margin="0,0,0,8">
+                <StackPanel>
+                    <TextBlock Text="③ 快捷操作" FontFamily="Microsoft YaHei" FontSize="14" FontWeight="Bold" Foreground="#17140F"/>
+                    <TextBlock Text="面板右上角 ? 随时打开本帮助；在设置页可改快捷键、按钮大小/透明度/自动淡出。" FontFamily="Microsoft YaHei" FontSize="12" Foreground="#17140F" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="快捷键表" FontFamily="Microsoft YaHei" FontSize="13" FontWeight="Bold" Foreground="#17140F" Margin="0,8,0,4"/>
+            <Border BorderBrush="#17140F" BorderThickness="1" Background="#F5EEE0">
+                <StackPanel>
+                    <Grid Margin="10,6"><Grid.ColumnDefinitions><ColumnDefinition Width="90"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <TextBlock Text="Alt+G" FontFamily="Consolas" FontWeight="Bold" FontSize="12" Foreground="#C8251C"/>
+                        <TextBlock Grid.Column="1" Text="开合悬浮面板（可在设置页改键）" FontFamily="Microsoft YaHei" FontSize="12" Foreground="#17140F"/>
+                    </Grid>
+                    <Border Height="1" Background="#D6CCB6"/>
+                    <Grid Margin="10,6"><Grid.ColumnDefinitions><ColumnDefinition Width="90"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <TextBlock Text="Esc" FontFamily="Consolas" FontWeight="Bold" FontSize="12" Foreground="#C8251C"/>
+                        <TextBlock Grid.Column="1" Text="关闭帮助 / 收起面板" FontFamily="Microsoft YaHei" FontSize="12" Foreground="#17140F"/>
+                    </Grid>
+                    <Border Height="1" Background="#D6CCB6"/>
+                    <Grid Margin="10,6"><Grid.ColumnDefinitions><ColumnDefinition Width="90"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <TextBlock Text="− / ＋" FontFamily="Consolas" FontWeight="Bold" FontSize="12" Foreground="#C8251C"/>
+                        <TextBlock Grid.Column="1" Text="缩小 / 放大实时地图" FontFamily="Microsoft YaHei" FontSize="12" Foreground="#17140F"/>
+                    </Grid>
+                    <Border Height="1" Background="#D6CCB6"/>
+                    <Grid Margin="10,6"><Grid.ColumnDefinitions><ColumnDefinition Width="90"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <TextBlock Text="F8" FontFamily="Consolas" FontWeight="Bold" FontSize="12" Foreground="#C8251C"/>
+                        <TextBlock Grid.Column="1" Text="游戏内修改器面板（MV/MZ 注入或已安装 RGSS 脚本）" FontFamily="Microsoft YaHei" FontSize="12" Foreground="#17140F" TextWrapping="Wrap"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <WrapPanel Orientation="Horizontal" Margin="0,14,0,0">
+                <Button Click="OnGuideOkClick" Style="{StaticResource FlatButton}" Background="#C8251C" Foreground="White" BorderBrush="#C8251C" Margin="0,0,8,6">
+                    <TextBlock Text="知道了" Foreground="White"/>
+                </Button>
+                <Button Click="OnGuideNeverClick" Style="{StaticResource FlatButton}" Margin="0,0,8,6">
+                    <TextBlock Text="不再显示" Foreground="#17140F"/>
+                </Button>
+            </WrapPanel>
+            <TextBlock Text="“知道了”仅本次运行不再自动弹出；“不再显示”会记入设置，之后仍可从 ? 打开。" FontFamily="Microsoft YaHei" FontSize="10.5" Foreground="#6E6758" TextWrapping="Wrap" Margin="0,4,0,0"/>
+</StackPanel>
+</ScrollViewer>
+</Border>
+
+<!-- P0-4：覆盖层内危险确认（替代 ThemedDialog 模态；Esc=取消） -->
+<Border x:Name="ConfirmOverlay" Visibility="Collapsed" Background="#D917140F" Panel.ZIndex="80">
+    <Border MaxWidth="360" Margin="10" Background="#F2EAD8" BorderBrush="#17140F" BorderThickness="3"
+            HorizontalAlignment="Center" VerticalAlignment="Center" Padding="18,16">
+        <StackPanel>
+            <TextBlock Text="CONFIRM · 请确认" FontFamily="Consolas" FontSize="10.5" FontWeight="Bold" Foreground="#C8251C"/>
+            <TextBlock x:Name="ConfirmTitleText" Text="确认操作" FontFamily="Microsoft YaHei" FontSize="18" FontWeight="Bold"
+                       Foreground="#17140F" Margin="0,5,0,8" TextWrapping="Wrap"/>
+            <TextBlock x:Name="ConfirmMessageText" Text="" FontFamily="Microsoft YaHei" FontSize="12.5"
+                       Foreground="#17140F" TextWrapping="Wrap" LineHeight="19"/>
+            <WrapPanel Orientation="Horizontal" Margin="0,14,0,0">
+                <Button x:Name="ConfirmCancelButton" Click="OnConfirmCancelClick" Style="{StaticResource FlatButton}" Margin="0,0,8,0">
+                    <TextBlock Text="取消" Foreground="#17140F"/>
+                </Button>
+                <Button Click="OnConfirmOkClick" Style="{StaticResource FlatButton}" Background="#C8251C" BorderBrush="#C8251C">
+                    <TextBlock Text="确认" Foreground="White"/>
+                </Button>
+            </WrapPanel>
+            <TextBlock Text="按 Esc 取消。确认后才会执行该危险操作。" FontFamily="Microsoft YaHei" FontSize="10.5"
+                       Foreground="#6E6758" Margin="0,10,0,0" TextWrapping="Wrap"/>
+        </StackPanel>
+    </Border>
+</Border>
+</Grid>
+</Window>

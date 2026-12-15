@@ -95,16 +95,23 @@ public static class Cli
         GTBox.exe --cli diag                        （诊断本机引擎：加载了几个模型、上下文多大）
         GTBox.exe --cli rpa --file game\archive.rpa [--list] [--extract 目录] [--only .rpy,.rpyc]
   GTBox.exe --cli extract   --game <路径> [--engine mz]
-  GTBox.exe --cli audit     --game <路径> [--out 报告.json]   （残翻扫描：未提取/未翻译/解析失败）
+  GTBox.exe --cli audit     --game <路径> [--out 报告.json]   （漏翻检查：未提取/未翻译/解析失败）
   GTBox.exe --cli translate --game <路径> [--provider echo|mymemory|openai|deepl] [--from ja] [--to zh-CN] [--context off|event|map|file]
   GTBox.exe --cli apply     --game <路径> [--no-backup]
   GTBox.exe --cli export    --game <路径> --out <文件.json|.csv|.jsonl 或目录> [--lang en] [--only-untranslated] [--protect-codes] [--with-glossary] [--split-by-file]
   GTBox.exe --cli import    --game <路径> --in <文件.json|.csv|.jsonl>
-  GTBox.exe --cli external  --in <文件.csv|tsv|json|jsonl|po|txt> [--out 输出] [--dump] [--field text] [--col 源列,译文列]
+  GTBox.exe --cli external  --in <文件.csv|tsv|json|jsonl|po|txt> [--out 输出] [--dump] [--field text] [--source-col 0] [--target-col 1]
   GTBox.exe --cli overlay   --game <路径> --build            （生成外挂字幕包，不改游戏文件）
   GTBox.exe --cli overlay   --game <路径> --launch [--seconds 20] [--screenshot x.png]
   GTBox.exe --cli overlay   --game <路径> --i18n [--click 文本]        （实验性：外挂 i18n 语言包）
 
+全部 34 个子命令（与 Cli.cs 的 switch 实际支持一致）：
+  主流程：extract audit translate apply restore export import info
+  格式工具：rpa marshal font lz save scripts archive pck
+  作弊与运行时：cheat godotoverlay renpyoverlay embedcalib overlay xunity xunity-serve inject
+  维护与库：update diag clean procscan backup project assess library serve external
+
+每个子命令不带参数运行也会打印自己的“用法：”提示；external 的列参数是 --source-col / --target-col。
 说明：翻译结果保存在 data\projects\<游戏ID>.project.json，回写前会自动备份到 data\backups\。");
     }
 

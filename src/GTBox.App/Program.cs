@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Text;
 using System.Windows;
 using System.Windows.Threading;
@@ -52,6 +52,40 @@ public static class Program
             e.Handled = true;
         };
 
+        // P2-3：真实命令面板窗口自动化（打开 → 输入过滤 → 回车执行页面跳转 → 退出）
+        if (args.Any(a => a.Equals("--palette-test", StringComparison.OrdinalIgnoreCase)))
+        {
+            var win = new MainWindow { ShowActivated = true };
+            win.Show();
+            var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+            timer.Tick += (_, _) =>
+            {
+                timer.Stop();
+                try
+                {
+                    var vm = (MainViewModel)win.DataContext;
+                    var palette = new CommandPalette(vm) { Owner = win };
+                    palette.Show();
+                    var result = palette.RunAutomationCheck();
+                    var text = (result.ok ? "PASS " : "FAIL ") + result.detail;
+                    Console.WriteLine(text);
+                    try { File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "palette-test.log"), text, new UTF8Encoding(false)); } catch { }
+                    if (!palette.IsVisible) { } else palette.Close();
+                }
+                catch (Exception ex)
+                {
+                    var text = "FAIL " + ex.Message;
+                    Console.WriteLine(text);
+                    try { File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "palette-test.log"), text, new UTF8Encoding(false)); } catch { }
+                }
+                win.Close();
+                app.Shutdown();
+            };
+            timer.Start();
+            app.Run(win);
+            return 0;
+        }
+
         // 界面自检：显示窗口 → 等布局完成 → 导出可视化树 → 退出
         if (args.Any(a => a.Equals("--uidump", StringComparison.OrdinalIgnoreCase)))
         {
@@ -59,6 +93,19 @@ public static class Program
             UiDump.AttachBindingTrace(sb);
             var win = new MainWindow { ShowActivated = true };
             win.Show();
+            // P2-3：自动化 ui 检查可指定窗口宽高（Load 后再设，避免被恢复的 WindowWidth/Height 覆盖）。
+            var widthArg = args.FirstOrDefault(a => a.StartsWith("--width=", StringComparison.OrdinalIgnoreCase));
+            var heightArg = args.FirstOrDefault(a => a.StartsWith("--height=", StringComparison.OrdinalIgnoreCase));
+            int testW = 0, testH = 0;
+            if (widthArg != null) int.TryParse(widthArg["--width=".Length..], out testW);
+            if (heightArg != null) int.TryParse(heightArg["--height=".Length..], out testH);
+            if (testW > 0 || testH > 0)
+                win.Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    if (testW > 0) win.Width = Math.Max(win.MinWidth, Math.Min(4000, testW));
+                    if (testH > 0) win.Height = Math.Max(win.MinHeight, Math.Min(3000, testH));
+                    win.UpdateLayout();
+                }), DispatcherPriority.ApplicationIdle);
             // 设置页有子分区（翻译引擎/运行参数/…），自测时用 --section=N 直接切过去
             var sectionArg = args.FirstOrDefault(a => a.StartsWith("--section=", StringComparison.OrdinalIgnoreCase));
             if (sectionArg != null && int.TryParse(sectionArg["--section=".Length..], out var sectionNo))

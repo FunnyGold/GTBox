@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
@@ -114,7 +114,7 @@ public sealed class GodotAdapter : IEngineAdapter
                 result.Warnings.Add("⚠ 找到了 Godot 数据包，但读不了：" + packError);
             else
                 result.Warnings.Add("没找到可读的 .pck。常见原因：① 单 exe 游戏的 pck 嵌在末尾但读不出来 " +
-                                    "② **文件表被加密**（作者导出时用了加密密钥，没有密钥谁也读不了）③ 文件损坏。");
+                                    "② 文件表被加密（作者导出时用了加密密钥，没有密钥谁也读不了）③ 文件损坏。");
             result.Summary = "没有可读的 Godot 数据包";
             return result;
         }

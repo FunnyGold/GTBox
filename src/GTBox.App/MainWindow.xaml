@@ -1,4 +1,4 @@
-﻿<Window x:Class="GTBox.App.MainWindow"
+<Window x:Class="GTBox.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:GTBox.App"
@@ -18,59 +18,12 @@
     </shell:WindowChrome.WindowChrome>
 
     <Window.Resources>
-        <local:EmptyToVisibilityConverter x:Key="EmptyToVis"/>
-        <!-- 设置页左侧子导航用：SettingsSectionIndex → 对应分区可见 -->
-        <local:PageIndexToVisibilityConverter x:Key="SectionVis"/>
-
-        <!-- 工具箱页签：顶部一条下划线标签 + 下方内容区 -->
-        <Style x:Key="ToolboxTabItem" TargetType="TabItem">
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
-            <Setter Property="Foreground" Value="{StaticResource Muted}"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="TabItem">
-                        <Border x:Name="bd" Padding="14,8" Margin="0,0,18,0"
-                                BorderBrush="Transparent" BorderThickness="0,0,0,2">
-                            <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Foreground" Value="{StaticResource Text}"/>
-                            </Trigger>
-                            <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource Accent}"/>
-                                <Setter Property="Foreground" Value="{StaticResource Text}"/>
-                                <Setter Property="FontWeight" Value="SemiBold"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <Style x:Key="ToolboxTabs" TargetType="TabControl">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="ItemContainerStyle" Value="{StaticResource ToolboxTabItem}"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="TabControl">
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="*"/>
-                            </Grid.RowDefinitions>
-                            <Border BorderBrush="{StaticResource Border}" BorderThickness="0,0,0,1">
-                                <TabPanel IsItemsHost="True" HorizontalAlignment="Left" Margin="0,0,0,-1"/>
-                            </Border>
-                            <ContentPresenter Grid.Row="1" ContentSource="SelectedContent"/>
-                        </Grid>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- P2-3：主窗本地样式/转换器抽到独立资源字典，主窗 XAML 先减一层资源块。 -->
+                <ResourceDictionary Source="MainWindowResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
     </Window.Resources>
 
     <Grid>
@@ -188,7 +141,7 @@
 
                 <StackPanel Grid.Row="2" Margin="20,10,20,18">
                     <TextBlock Text="本地翻译 · 不注入进程" Style="{StaticResource MutedText}" FontSize="11"/>
-                    <TextBlock Text="v1.84.71" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
+        <TextBlock Text="v1.84.75" Style="{StaticResource MutedText}" FontSize="11" Margin="0,4,0,0"/>
                 </StackPanel>
             </Grid>
         </Border>
@@ -247,7 +200,7 @@
                                             <Border Style="{StaticResource MenuSeparator}"/>
                                             <TextBlock Text="回写模式（备选）" Style="{StaticResource MenuGroupLabel}"/>
                                             <Button Style="{StaticResource MenuItemButton}" Command="{Binding LaunchCommand}"
-                                                    ToolTip="直接启动游戏 exe（最快）。只有已经「写回」过译文才看得到中文；不想改文件请用上面的注入运行">
+                                                    ToolTip="直接启动游戏 exe（最快）。只有已经「回写」过译文才看得到中文；不想改文件请用上面的注入运行">
                                                 <Grid>
                                                     <TextBlock Text="直接启动游戏"/>
                                                     <TextBlock Text="需先写回" Style="{StaticResource MenuHintText}"/>
@@ -406,7 +359,7 @@
                                                 <TextBlock Text="{Binding StatsText}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,6,0,0"/>
                                                 <TextBlock Text="{Binding BackupUsageText}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,2,0,0"/>
                                                 <WrapPanel Margin="0,8,0,0">
-                                                    <Button Content="残翻扫描" Command="{Binding AuditResidueCommand}" Style="{StaticResource SubtleButton}" FontSize="11" Padding="8,4" ToolTip="找出引擎能提取但项目里没有、或翻漏了的文本" />
+                                                    <Button Content="漏翻检查" Command="{Binding AuditResidueCommand}" Style="{StaticResource SubtleButton}" FontSize="11" Padding="8,4" ToolTip="找出引擎能提取但项目里没有、或翻漏了的文本" />
                                                 </WrapPanel>
                                             </StackPanel>
                                         </Border>
@@ -544,7 +497,7 @@
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock Text="{Binding GameEngineText}" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,14,0"/>
                         <Button Content="试翻一段" Command="{Binding TrialCommand}" Style="{StaticResource PrimaryButton}" ToolTip="使用当前引擎试翻最多五条，查看对照后可采用译文"/>
-                        <Button Margin="8,0,0,0" Content="残翻扫描" Command="{Binding AuditResidueCommand}" Style="{StaticResource GhostButton}" ToolTip="找出引擎能提取但项目里没有、或翻漏了的文本" />
+                        <Button Margin="8,0,0,0" Content="漏翻检查" Command="{Binding AuditResidueCommand}" Style="{StaticResource GhostButton}" ToolTip="找出引擎能提取但项目里没有、或翻漏了的文本" />
                     </StackPanel>
                 </ctl:PageHeader.Actions>
             </ctl:PageHeader>
@@ -985,7 +938,7 @@
                         </Grid.RowDefinitions>
 
                         <ctl:PageHeader Title="工具箱"
-                                        Subtitle="主流程之外的三件事：别的工具导出的文本、存档修改、Godot pck。"/>
+                                        Subtitle="主流程之外的常用工具：外部文本翻译、存档修改、Godot 资源包、Unity 汉化包与译文清洗。"/>
 
                         <TabControl Grid.Row="1" Margin="0,12,0,0" Style="{StaticResource ToolboxTabs}">
 
@@ -1156,9 +1109,9 @@
                                     <!-- 作弊插件（原设置页的整张卡，挪到工具箱 · 存档修改） -->
                                     <Border Grid.Row="2" Style="{StaticResource CardBorder}" Margin="0,12,0,0">
                                         <StackPanel>
-                                            <TextBlock Text="作弊插件（MV/MZ/VX Ace，仅单机）" Style="{StaticResource H2}"/>
+        <TextBlock Text="作弊插件（MV/MZ、XP/VX/VX Ace，仅单机）" Style="{StaticResource H2}"/>
                                             <TextBlock Style="{StaticResource MutedText}" Margin="0,6,0,0" TextWrapping="Wrap"
-                                                       Text="勾选后安装到当前游戏：只往 js/plugins 放一个插件，不改 data、不注入、不改内存，退出游戏可一键卸载。修改选项后点「安装/更新」生效。"/>
+                Text="勾选后安装到当前游戏：MV/MZ 只往 js/plugins 放一个插件；RGSS（XP/VX/VX Ace）通过扩展脚本和 Game.ini 生效，不改原脚本；均可一键卸载。不注入、不改内存。修改选项后点「安装/更新作弊插件」生效。"/>
                                             <WrapPanel Margin="0,10,0,0">
                                                 <CheckBox Content="无敌" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding CheatGod}" Margin="0,0,20,8"/>
                                                 <CheckBox Content="穿墙" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding CheatNoclip}" Margin="0,0,20,8"/>
@@ -1212,7 +1165,7 @@
                                                 ToolTip="把原 pck 复制一份、把译文写进去，生成 gtbox_overlay.pck（原文件不动，体积约等于游戏数据）"/>
                                         <Button Content="用覆盖包启动" Command="{Binding LaunchGodotOverlayCommand}"
                                                 Style="{StaticResource GhostButton}" FontSize="11.5" Padding="8,5" Margin="8,0,0,0"
-                                                ToolTip="用 --main-pack 启动游戏；原 pck/exe 一个字节都不动"/>
+                                                ToolTip="用生成的覆盖包启动游戏；原 pck 与 exe 不改动"/>
                                         <Button Content="删除覆盖包" Command="{Binding RemoveGodotOverlayCommand}"
                                                 Style="{StaticResource GhostButton}" FontSize="11.5" Padding="8,5" Margin="8,0,0,0"
                                                 ToolTip="卸载：只删 gtbox_overlay.pck，游戏回到原样"/>
@@ -1220,7 +1173,7 @@
                                     <TextBlock Text="{Binding GodotOverlayStatus}" Style="{StaticResource MutedTextNoWrap}"
                                                FontSize="11" Margin="2,8,0,0" TextTrimming="CharacterEllipsis"/>
                                     <TextBlock Style="{StaticResource MutedText}" FontSize="11" Margin="2,6,0,0" TextWrapping="Wrap"
-                                               Text="覆盖包 = 原游戏数据的完整副本 + 译文，启动加 --main-pack 让它当主数据包，原文件一个字节不动、删掉即卸载。只有导出时没禁用路径覆盖的游戏能用（点「生成覆盖包」会自动判断）。"/>
+                                               Text="覆盖包 = 原游戏数据的完整副本 + 译文，用来在不改动原文件的情况下运行游戏；删掉覆盖包即恢复原样。只有允许加载外部资源包的游戏可用（点「生成覆盖包」会自动检查）。"/>
                                     <TextBlock Style="{StaticResource MutedText}" FontSize="11" Margin="2,10,0,0" TextWrapping="Wrap"
                                                Text="解包出来的 *.po / *.csv 到「外部文件」页签里选文件翻译，翻完保存回原文件，再用「目录打包成 pck…」重新打包。"/>
                                 </StackPanel>
@@ -1253,16 +1206,16 @@
                                 <StackPanel Margin="0,14,0,0" VerticalAlignment="Top">
                                     <Border Style="{StaticResource CardBorder}" Padding="14">
                                         <StackPanel>
-                                            <TextBlock Text="译文清洗（剥掉模型抄进来的格式垃圾）" Style="{StaticResource H2}"/>
+                                            <TextBlock Text="译文清洗（清除模型带入的多余格式）" Style="{StaticResource H2}"/>
                                             <TextBlock Style="{StaticResource MutedText}" Margin="0,8,0,0" TextWrapping="Wrap"
-                                                       Text="有些模型会把 JSON 引号、/no_think 尾巴、残缺控制码、改坏的保护占位符一起吐进译文。这里帮你剥掉它们——先「扫描」（只读），看清要改什么再「应用」；应用前会自动备份项目。"/>
+                                                       Text="有些模型会把多余的 JSON 引号、思考开关标记、不完整的格式控制符或损坏的占位符写进译文。可先「扫描」预览（只读），确认后再「应用」；应用前会自动备份项目。"/>
                                             <WrapPanel Margin="0,12,0,0">
                                                 <Button Content="扫描译文" Command="{Binding CleanScanCommand}"
                                                         Style="{StaticResource PrimaryButton}"
                                                         ToolTip="只读：列出可清洗的条目，一个字节都不改"/>
                                                 <Button Content="应用清洗" Command="{Binding CleanApplyCommand}"
                                                         Style="{StaticResource GhostButton}" Margin="8,0,0,0"
-                                                        ToolTip="批量改译文；写之前自动备份项目，可用「恢复备份」回滚"/>
+                        ToolTip="批量改译文；写之前自动备份项目，如需回滚可执行 GTBox.exe --cli project --game &lt;游戏目录或exe&gt; --restore 最新"/>
                                             </WrapPanel>
                                             <TextBlock Text="{Binding CleanSummary}" Style="{StaticResource MutedTextNoWrap}"
                                                        FontSize="11" Margin="2,8,0,0" TextTrimming="CharacterEllipsis"/>
@@ -1524,10 +1477,10 @@
                                         </DataGrid.Columns>
                                     </DataGrid>
                                     <!-- 空表：换成空态（表格为空时才出现） -->
-                                    <ctl:EmptyState x:Name="GlossaryEmptyState" Icon="词"
-                                                    Title="这个游戏还没有术语"
-                                                    Body="扫描名词可以自动找出人名、地名、专有名词，也可以手动新增。"
-                                                    Visibility="{Binding GlossaryRowCount, Converter={StaticResource EmptyToVis}}">
+<ctl:EmptyState x:Name="GlossaryEmptyState" Icon="词"
+                        Title="{Binding GlossaryEmptyTitle}"
+                        Body="{Binding GlossaryEmptyBody}"
+                        Visibility="{Binding GlossaryRowCount, Converter={StaticResource EmptyToVis}}">
                                         <ctl:EmptyState.Actions>
                                             <StackPanel Orientation="Horizontal">
                                                 <Button Content="扫描名词…" Command="{Binding SuggestGlossaryCommand}" Style="{StaticResource PrimaryButton}"/>
@@ -1671,10 +1624,32 @@
                                             </StackPanel>
                                         </Grid>
 
-                                        <TextBlock Text="接口地址（Base URL）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,12,0,4"/>
-                                        <TextBox Style="{StaticResource InputBox}" Text="{Binding BaseUrl, Mode=TwoWay}"/>
+                <TextBlock Text="接口地址（Base URL）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,12,0,4"/>
+                <TextBox Style="{StaticResource InputBox}" Text="{Binding BaseUrl, Mode=TwoWay}"/>
 
-                                        <Grid Margin="0,12,0,0">
+                <Grid Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="14"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="14"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="输入单价 / 1M tokens（0=不算费）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                        <TextBox Style="{StaticResource InputBox}" Text="{Binding PromptPricePerMillion, Mode=TwoWay}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="输出单价 / 1M tokens（0=不算费）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                        <TextBox Style="{StaticResource InputBox}" Text="{Binding CompletionPricePerMillion, Mode=TwoWay}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="累计 token 预算提醒（0=不提醒）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                        <TextBox Style="{StaticResource InputBox}" Text="{Binding UsageBudgetTokens, Mode=TwoWay}"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,12,0,0">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
                                                 <ColumnDefinition Width="14"/>
@@ -1682,9 +1657,10 @@
                                             </Grid.ColumnDefinitions>
                                             <StackPanel>
                                                 <TextBlock Text="思考 / 推理模型" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
-                                                <CheckBox Content="关闭思考（加 /no_think 并请求关掉 thinking）"
+                                                <CheckBox Content="关闭模型的思考过程（并非所有模型都支持）"
                                                           Style="{StaticResource DarkCheckBox}"
-                                                          IsChecked="{Binding ProviderDisableThinking, Mode=TwoWay}"/>
+                                                          IsChecked="{Binding ProviderDisableThinking, Mode=TwoWay}"
+                                                          ToolTip="会请求模型跳过推理阶段，适合回答前思考过久的情况；不支持该开关的模型可能无效"/>
                                             </StackPanel>
                                             <StackPanel Grid.Column="2">
                                                 <TextBlock Text="额外参数（JSON，可留空）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
@@ -1713,7 +1689,7 @@
                                     <StackPanel>
                                         <TextBlock Text="关于免费引擎" Style="{StaticResource H2}"/>
                                         <TextBlock Style="{StaticResource MutedText}" Margin="0,8,0,0" TextWrapping="Wrap"
-                                                   Text="· MyMemory 免密钥、国内可直连，但每天有额度、长句质量一般，适合先看看效果。&#10;· DeepSeek / OpenAI 兼容接口质量最好，能整段上下文翻译，推荐日常使用。&#10;· Google 免费接口在国内通常连不上；DeepL 需要 Key。&#10;· 想要完全离线，可自建 LibreTranslate 后把地址填进来。"/>
+                                                   Text="· MyMemory 免密钥、国内可直连，但每天有额度、长句质量一般，适合先看看效果。&#10;· DeepSeek / OpenAI 兼容接口通常翻译质量较好，支持整段上下文翻译，适合日常使用；实际效果取决于所用模型。&#10;· Google 免费接口在国内通常连不上；DeepL 需要 Key。&#10;· 想要完全离线，可自建 LibreTranslate 后把地址填进来。"/>
                                     </StackPanel>
                                 </Border>
                                 </StackPanel>
@@ -1729,7 +1705,7 @@
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
                                             <StackPanel>
-                                                <TextBlock Text="并发请求数（1-16）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                            <TextBlock Text="并发请求数（1-16，超出自动取最近有效值）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
                                                 <TextBox Style="{StaticResource InputBox}" Text="{Binding Concurrency, Mode=TwoWay}"/>
                                             </StackPanel>
                                             <TextBlock Grid.Column="1" Style="{StaticResource MutedText}" FontSize="11" Margin="14,0,0,0"
@@ -1747,7 +1723,7 @@
                                                 <TextBox Style="{StaticResource InputBox}" Text="{Binding MaxTokens, Mode=TwoWay}"/>
                                             </StackPanel>
                                             <StackPanel Width="205" Margin="0,0,14,8">
-                                                <TextBlock Text="每批条数（0=自动，越小单请求越快）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                                                <TextBlock Text="每批条数（0=自动；越小单次响应越快，但请求次数更多）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
                                                 <TextBox Style="{StaticResource InputBox}" Text="{Binding BatchSize, Mode=TwoWay}"/>
                                             </StackPanel>
                                             <StackPanel Width="205" Margin="0,0,14,8">
@@ -1840,9 +1816,35 @@
                                                 <TextBlock Text="高" Style="{StaticResource MutedText}" FontSize="11" Margin="0,0,4,10" VerticalAlignment="Center"/>
                                                 <TextBox Style="{StaticResource InputBox}" Width="70" Text="{Binding EmbedFixedHeight, UpdateSourceTrigger=LostFocus}" Margin="0,0,22,10"/>
                                             </WrapPanel>
-                                            <CheckBox Content="允许自动安装 IL2CPP 修改器（BepInEx 6）" Style="{StaticResource DarkCheckBox}"
+                                            <TextBlock Text="悬浮按钮与悬浮面板（内嵌 / 运行时宿主）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,12,0,4"/>
+                                            <WrapPanel>
+                                                <TextBlock Text="悬浮面板快捷键" Style="{StaticResource MutedText}" FontSize="11" Margin="0,0,6,10" VerticalAlignment="Center"/>
+                                                <ComboBox Width="150" Style="{StaticResource DarkCombo}" ItemsSource="{Binding HostOverlayHotkeyOptions}"
+                                                          SelectedItem="{Binding HostOverlayHotkey, Mode=TwoWay}" Margin="0,0,18,10"/>
+                                                <TextBlock Text="{Binding HostOverlayHotkeyMessage}" Style="{StaticResource MutedText}" FontSize="11"
+                                                           Foreground="#D8A03A" VerticalAlignment="Center" Margin="0,0,0,10"/>
+                                            </WrapPanel>
+                                            <WrapPanel>
+                                                <TextBlock Text="按钮不透明度" Style="{StaticResource MutedText}" FontSize="11" Margin="0,0,6,10" VerticalAlignment="Center"/>
+                                                <Slider Width="170" Minimum="20" Maximum="100" SmallChange="5" LargeChange="10"
+                                                        IsSnapToTickEnabled="False" Value="{Binding HostOverlayOpacityPercent, Mode=TwoWay}" Margin="0,0,8,10"/>
+                                                <TextBlock Text="{Binding HostOverlayOpacityPercent, StringFormat={}{0:0}%}" Style="{StaticResource MutedText}"
+                                                           FontSize="11" Width="40" VerticalAlignment="Center" Margin="0,0,18,10"/>
+                                                <TextBlock Text="大小" Style="{StaticResource MutedText}" FontSize="11" Margin="0,0,6,10" VerticalAlignment="Center"/>
+                                                <ComboBox Width="78" Style="{StaticResource DarkCombo}" ItemsSource="{Binding HostOverlayButtonSizeOptions}"
+                                                          SelectedItem="{Binding HostOverlayButtonSizeLabel, Mode=TwoWay}" Margin="0,0,18,10"/>
+                                                <CheckBox Content="无操作 1.5 秒后淡到 45%" Style="{StaticResource DarkCheckBox}"
+                                                          IsChecked="{Binding HostOverlayAutoFade}" Margin="0,0,18,10"/>
+                                                <CheckBox Content="松手吸附最近边缘" Style="{StaticResource DarkCheckBox}"
+                                                          IsChecked="{Binding HostOverlaySnapEdge}" Margin="0,0,18,10"/>
+                                                <CheckBox Content="只隐藏按钮，保留快捷键" Style="{StaticResource DarkCheckBox}"
+                                                          IsChecked="{Binding HostOverlayHideButtonKeepHotkey}" Margin="0,0,18,10"/>
+                                                <Button Content="重置全部按钮位置" Command="{Binding ResetHostOverlayPositionsCommand}"
+                                                        Style="{StaticResource SubtleButton}" Margin="0,0,0,10"/>
+                                            </WrapPanel>
+                                            <CheckBox Content="允许自动安装 BepInEx 6 组件（Unity IL2CPP 汉化用）" Style="{StaticResource DarkCheckBox}"
                                                       IsChecked="{Binding AllowIl2CppAutoInstall}" Margin="0,0,22,10"
-                                                      ToolTip="Unity IL2CPP 游戏的中文化要用 BepInEx 6（官方 nightly，约 33MB）。勾上后 xunity --install 会自动下载安装；不勾只打印手动步骤。"/>
+                                                      ToolTip="安装 Unity IL2CPP 游戏的运行时汉化组件时，会自动下载约 33 MB 的 BepInEx 6；不勾选时只显示手动安装步骤。"/>
                                             <TextBlock Text="Unity 中文字体（解决方块字，可留空）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,12,0,4"/>
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBox Style="{StaticResource InputBox}" Width="420" IsReadOnly="True"
@@ -1880,7 +1882,7 @@
                                         <Border Height="1" Background="{StaticResource Border}" Margin="0,14,0,12"/>
 
                                         <WrapPanel>
-                                            <TextBlock Text="写回时自动备份，可撤销本次写回" Style="{StaticResource MutedText}"/>
+                                            <TextBlock Text="回写时自动备份，可撤销本次回写" Style="{StaticResource MutedText}"/>
                                             <StackPanel Orientation="Horizontal" Margin="0,0,22,10" VerticalAlignment="Center">
                                                 <TextBlock Text="备份保留份数" Style="{StaticResource MutedText}" FontSize="11.5" VerticalAlignment="Center"/>
                                                 <TextBox Text="{Binding BackupKeep, UpdateSourceTrigger=PropertyChanged}" Width="56" Margin="6,0,0,0"
@@ -1964,7 +1966,7 @@
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
                                             <StackPanel>
-                                                <TextBlock Text="端口" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
+                            <TextBlock Text="端口（1024-65535，超出自动取最近有效值）" Style="{StaticResource MutedText}" FontSize="11" Margin="2,0,0,4"/>
                                                 <TextBox Style="{StaticResource InputBox}" Text="{Binding LocalServerPort, Mode=TwoWay}"/>
                                             </StackPanel>
                                             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="12,0,0,0">

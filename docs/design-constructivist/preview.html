@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTBox 界面重构提案 · 构成主义</title>
+<style>
+  :root { --paper:#EFE6D4; --ink:#17140F; --red:#C8251C; --ochre:#D8A03A; --steel:#6E6758; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:#17140F; color:var(--paper); font-family:"Microsoft YaHei","PingFang SC",sans-serif; letter-spacing:0.4px; }
+  .head { padding:48px 48px 28px; background:var(--paper); color:var(--ink); border-bottom:10px solid var(--red); }
+  .kicker { font-family: Consolas, monospace; letter-spacing:3px; font-size:13px; color:var(--red); margin:0 0 10px; }
+  h1 { font-size: clamp(36px, 6vw, 76px); line-height:0.98; margin:0 0 14px; letter-spacing:-1px; }
+  .sub { font-size:15px; color:var(--steel); margin:0 0 22px; line-height:1.8; max-width:1000px; }
+  .changes { margin:26px 0 0; padding:18px 22px; border-left:6px solid var(--red); background:#E4D8BF; color:var(--ink); font-size:13px; line-height:1.9; }
+  .changes b { color:var(--red); }
+  main { padding:28px 48px 60px; }
+  .board { margin:0 0 36px; border:2px solid #3a342c; }
+  .board .cap { display:flex; justify-content:space-between; gap:12px; padding:10px 14px; background:#0f0d0b; font-size:13px; color:#d8cdb8; font-family:Consolas,monospace; letter-spacing:0.4px; }
+  .board .cap span:last-child { color:var(--ochre); }
+  .board img { display:block; width:100%; height:auto; background:var(--paper); }
+  .board a { display:block; }
+  footer { padding:0 48px 48px; color:#8C8270; font-family:Consolas,monospace; font-size:12px; line-height:1.8; }
+</style>
+</head>
+<body>
+<header class="head">
+  <p class="kicker">GTBox · CONSTRUCTIVIST UI PROPOSAL · 2026.12</p>
+  <h1>GTBox 界面重构提案<br>构成主义 · 视觉预览</h1>
+  <p class="sub">纸 / 墨 / 信号红 / 赭 —— 硬边直角、对角线构图、大数字、大留白。以下 16 张 1440×900 画板预览（点开可看原尺寸 PNG）。</p>
+  <div class="changes">
+    <b>本版更新（内嵌运行方向已确认）</b><br>
+    ① 第 04 张重画为<b>独立运行窗口</b>：只有窄标题条 + 16:9 游戏画面 + 一个<b>可拖动</b>的半透明红色悬浮按钮（56×56 纸色三横杠）；<br>
+    ② 新增 04A <b>悬浮面板 · 运行与状态</b>：状态 / 运行 / 修改器三 tab；右侧 420px 覆盖层滑出，<b>不挤压游戏</b>；<br>
+    ③ 新增 04B <b>悬浮面板 · 修改器</b>：参考参考软件的作弊项（金币/恢复/无敌/穿墙/不遇敌/冲刺/移速/物品/技能/地图/战斗/变量开关）；<br>
+    ④ 新增 04C <b>设置 · 运行参数</b>：新增「悬浮面板快捷键」下拉（无 / Alt+G / Ctrl+Shift+G / F9 / Ctrl+F9，默认 Alt+G），与 F8 游戏内作弊热键分开；<br>
+    ⑤ 其他引擎尽量注入（MV/MZ 已有运行时 JS；Ren'Py/RGSS 先试运行时/引擎机制，不行明示需安装；Unity/Godot 等只显示状态）；不支持的引擎打开悬浮面板只显示部分信息、修改器灰掉；<br>
+    ⑥ 上一轮已生效：全去俄文、统一字距 0.4px、无文字重叠、游戏库真实素材封面；页面切换 200ms 淡入淡出（规范）。<br>
+    ⑦ <b>实时地图预览（先支持现有 RPG 系列：MV/MZ + XP/VX/VX Ace）</b>：04D 内嵌修改器地图区（当前地图实时渲染、玩家/事件、缩放/跟随/不可通行/隐藏路径、点图选点传送）；04E 可弹出的可拖动小地图（相当于参考软件的「缩到旁边」）；覆盖层不挤压游戏。<br>
+    ⑧ <b>P0 / P1 / P2 全部补入</b>：04F 独立状态与诊断（健康、错误、日志、复制诊断、重新注入）；04G 不支持引擎降级 + Toast/确认/禁用态 + 能力矩阵；04H 等级/经验、游戏变速、战斗失败、高级项、预设/收藏、已修改 N 项；04I 地图事件详情/列表、筛选、图例收起、切换目标地图；04J 悬浮按钮大小/透明度/自动隐藏/重置位置 + 快捷键冲突检测 + 只隐藏按钮保留快捷键；04K 三步上手与快捷键帮助。
+  </div>
+</header>
+<main>
+  <section class="board"><div class="cap"><span>01 · 封面 — 视觉宣言 / MANIFESTO</span><span>1440 × 900</span></div><a href="01-cover.png" target="_blank"><img src="01-cover.png" alt="01 封面 · 视觉宣言"></a></section>
+  <section class="board"><div class="cap"><span>02 · 游戏库 — LIBRARY</span><span>1440 × 900</span></div><a href="02-library.png" target="_blank"><img src="02-library.png" alt="02 游戏库"></a></section>
+  <section class="board"><div class="cap"><span>03 · 翻译中心 — TRANSLATION</span><span>1440 × 900</span></div><a href="03-translate.png" target="_blank"><img src="03-translate.png" alt="03 翻译中心"></a></section>
+  <section class="board"><div class="cap"><span>04 · 内嵌运行 — 收起态 / RUNTIME HOST</span><span>1440 × 900</span></div><a href="04-runtime.png" target="_blank"><img src="04-runtime.png" alt="04 内嵌运行 · 收起态"></a></section>
+  <section class="board"><div class="cap"><span>04A · 悬浮面板 — 运行与状态 / RUN &amp; STATUS</span><span>1440 × 900</span></div><a href="04a-panel-run.png" target="_blank"><img src="04a-panel-run.png" alt="04A 悬浮面板 · 运行与状态"></a></section>
+  <section class="board"><div class="cap"><span>04B · 悬浮面板 — 修改器 / MODIFIER</span><span>1440 × 900</span></div><a href="04b-panel-cheat.png" target="_blank"><img src="04b-panel-cheat.png" alt="04B 悬浮面板 · 修改器"></a></section>
+  <section class="board"><div class="cap"><span>04C · 设置 — 悬浮面板快捷键 / HOTKEY</span><span>1440 × 900</span></div><a href="04c-settings-hotkey.png" target="_blank"><img src="04c-settings-hotkey.png" alt="04C 设置 · 悬浮面板快捷键"></a></section>
+  <section class="board"><div class="cap"><span>04D · 实时地图预览 — 内嵌修改器 / LIVE MAP</span><span>1440 × 900</span></div><a href="04d-live-map.png" target="_blank"><img src="04d-live-map.png" alt="04D 实时地图预览 · 内嵌修改器"></a></section>
+  <section class="board"><div class="cap"><span>04E · 实时地图预览 — 弹出小地图 / MINI MAP</span><span>1440 × 900</span></div><a href="04e-mini-map.png" target="_blank"><img src="04e-mini-map.png" alt="04E 实时地图预览 · 弹出小地图"></a></section>
+  <section class="board"><div class="cap"><span>04F · 状态与诊断 — 健康 / 日志 / 重试 / DIAGNOSTICS</span><span>1440 × 900</span></div><a href="04f-status.png" target="_blank"><img src="04f-status.png" alt="04F 状态与诊断"></a></section>
+  <section class="board"><div class="cap"><span>04G · 边界状态 — 降级 / 反馈 / 能力矩阵 / EDGE STATES</span><span>1440 × 900</span></div><a href="04g-edge-states.png" target="_blank"><img src="04g-edge-states.png" alt="04G 边界状态"></a></section>
+  <section class="board"><div class="cap"><span>04H · 修改器补全 — 成长 / 变速 / 战斗 / 预设</span><span>1440 × 900</span></div><a href="04h-modifier-full.png" target="_blank"><img src="04h-modifier-full.png" alt="04H 修改器补全"></a></section>
+  <section class="board"><div class="cap"><span>04I · 地图事件详情与筛选 — 事件列表 / 条件 / MAP EVENTS</span><span>1440 × 900</span></div><a href="04i-map-events.png" target="_blank"><img src="04i-map-events.png" alt="04I 地图事件详情与筛选"></a></section>
+  <section class="board"><div class="cap"><span>04J · 设置 — 悬浮按钮与快捷键冲突 / HOTKEY SETTINGS</span><span>1440 × 900</span></div><a href="04j-settings-button.png" target="_blank"><img src="04j-settings-button.png" alt="04J 设置 · 悬浮按钮与快捷键冲突"></a></section>
+  <section class="board"><div class="cap"><span>04K · 首用引导与帮助 — 拖动 / 点击 / Alt+G / HELP</span><span>1440 × 900</span></div><a href="04k-help.png" target="_blank"><img src="04k-help.png" alt="04K 首用引导与帮助"></a></section>
+  <section class="board"><div class="cap"><span>05 · 工具箱 · 译文清洗 — TOOLBOX</span><span>1440 × 900</span></div><a href="05-toolbox.png" target="_blank"><img src="05-toolbox.png" alt="05 工具箱 · 译文清洗"></a></section>
+</main>
+<footer>
+  GTBox · docs/design-constructivist · 画布原件：E:\LinShi\AI\未命名画布-mxomzw9m.drawai（38 个节点：16 画板 + 16 标题条 + 6 个素材封面缩略图）<br>
+  设计说明：设计说明.md · 内嵌运行讨论稿与已确认决定：内嵌运行-悬浮面板-讨论稿.md
+</footer>
+</body>
+</html>

@@ -23,7 +23,7 @@ public class ResidueWindow : Window
         _game = game;
         _project = project;
         _report = report;
-        Title = $"残翻扫描 · {game.DisplayTitle}";
+        Title = $"漏翻检查 · {game.DisplayTitle}";
         Height = 640; Width = 860;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
 
@@ -36,7 +36,7 @@ public class ResidueWindow : Window
 
         var title = new TextBlock
         {
-            Text = $"残翻报告 · {game.DisplayTitle}",
+            Text = $"漏翻检查报告 · {game.DisplayTitle}",
             FontSize = 20, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 6)
         };
         root.Children.Add(title);
@@ -69,7 +69,7 @@ public class ResidueWindow : Window
             var empty = new EmptyState
             {
                 Icon = "✅",
-                Title = "没有发现残翻项",
+                Title = "没有发现漏翻项",
                 Body = "项目已覆盖引擎能提取的文本。如果游戏里还有英文，先在翻译中心点「提取文本」再扫一次。",
                 Margin = new Thickness(0, 24, 0, 0)
             };

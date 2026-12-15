@@ -19,6 +19,34 @@ public sealed class ProviderContext
     public int LastReasoningChars { get; set; }
     public int LastContentChars { get; set; }
     public int? LastTotalTokens { get; set; }
+    public int? LastPromptTokens { get; set; }
+    public int? LastCompletionTokens { get; set; }
+
+    /// <summary>P1-6：把接口返回的 usage 累计到本次上下文（每个 chunk 使用独立上下文，避免并行覆盖）。</summary>
+    public long AccumulatedPromptTokens { get; private set; }
+    public long AccumulatedCompletionTokens { get; private set; }
+    public long AccumulatedTotalTokens { get; private set; }
+    public int UsageResponseCount { get; private set; }
+
+    public void AddUsage(int? prompt, int? completion, int? total)
+    {
+        var p = Math.Max(0, prompt ?? 0);
+        var c = Math.Max(0, completion ?? 0);
+        var t = total ?? (p + c);
+        if (t <= 0) return;
+        AccumulatedPromptTokens += p;
+        AccumulatedCompletionTokens += c;
+        AccumulatedTotalTokens += t;
+        UsageResponseCount++;
+    }
+
+    public void CopyAccumulatedFrom(ProviderContext src)
+    {
+        AccumulatedPromptTokens += src.AccumulatedPromptTokens;
+        AccumulatedCompletionTokens += src.AccumulatedCompletionTokens;
+        AccumulatedTotalTokens += src.AccumulatedTotalTokens;
+        UsageResponseCount += src.UsageResponseCount;
+    }
 }
 
 public interface ITranslationProvider
@@ -33,7 +61,17 @@ public interface ITranslationProvider
 
 public sealed class TranslationException : Exception
 {
-    public TranslationException(string message) : base(message) { }
+    /// <summary>内部失败类型，只用于自动重试判断，不写进用户可见消息。</summary>
+    public string FailureKind { get; }
+    /// <summary>接口返回的 finish_reason，只用于自动重试判断和日志，不写进用户可见消息。</summary>
+    public string FinishReason { get; }
+
+    public TranslationException(string message, string failureKind = "", string finishReason = "")
+        : base(message)
+    {
+        FailureKind = failureKind;
+        FinishReason = finishReason;
+    }
 }
 
 public static class TranslationProviders
@@ -179,7 +217,19 @@ public sealed class OpenAiProvider : ITranslationProvider
         var body = await resp.Content.ReadAsStringAsync(ct);
         sw.Stop();
         ctx.LastElapsedMs = (int)sw.ElapsedMilliseconds;
-        if (!resp.IsSuccessStatusCode) throw new TranslationException($"接口 HTTP {(int)resp.StatusCode}: {Trim(body)}");
+        if (!resp.IsSuccessStatusCode)
+        {
+            var code = (int)resp.StatusCode;
+            var hint = code switch
+            {
+                401 or 403 => "请到「设置 → 翻译引擎」检查 API 密钥和接口地址。",
+                404 => "请检查接口地址（Base URL）和模型名。",
+                429 => "请求过于频繁或额度不足，请稍后重试。",
+                >= 500 => "翻译服务暂时出错，请稍后重试。",
+                _ => "请检查接口地址、模型名和请求参数后再试。"
+            };
+            throw new TranslationException($"接口请求失败（HTTP {code}）：{hint}\n服务返回：{Trim(body)}");
+        }
 
         var node = JsonNode.Parse(body);
         var choice = node?["choices"]?[0];
@@ -189,21 +239,34 @@ public sealed class OpenAiProvider : ITranslationProvider
         ctx.LastFinishReason = choice?["finish_reason"]?.GetValue<string>() ?? "";
         ctx.LastReasoningChars = reasoning.Length;
         ctx.LastContentChars = content.Length;
-        ctx.LastTotalTokens = node?["usage"]?["total_tokens"]?.GetValue<int?>();
+        var usage = node?["usage"];
+        ctx.LastPromptTokens = usage?["prompt_tokens"]?.GetValue<int?>();
+        ctx.LastCompletionTokens = usage?["completion_tokens"]?.GetValue<int?>();
+        ctx.LastTotalTokens = usage?["total_tokens"]?.GetValue<int?>();
+        ctx.AddUsage(ctx.LastPromptTokens, ctx.LastCompletionTokens, ctx.LastTotalTokens);
         if (string.IsNullOrWhiteSpace(content))
         {
             if (reasoning.Length > 0)
+            {
+                LogModelIssue(ctx, "thinking_only", content.Length, reasoning.Length);
                 throw new TranslationException(
-                    $"模型只输出了思考内容（{reasoning.Length} 字符），正文为空（finish={ctx.LastFinishReason}，max_tokens={ctx.Settings.MaxTokens}）。\n" +
-                    "这个模型多半关不掉思考：请在 LM Studio 换一个支持 /no_think 的模型（如 qwen3-8b），\n" +
-                    "或把「最大输出 tokens」调大后重试。");
-            throw new TranslationException($"模型返回空正文（finish={ctx.LastFinishReason}）。");
+                    "模型只输出了思考过程，没有生成译文。\n" +
+                    "请换用非思考模型，或在「设置 → 翻译引擎」调大「最大输出 tokens」后重试。",
+                    "thinking_only", ctx.LastFinishReason);
+            }
+            LogModelIssue(ctx, "empty_content", content.Length, reasoning.Length);
+            throw new TranslationException(
+                "模型没有返回译文。\n请尝试调大「最大输出 tokens」，或更换模型后重试。",
+                "empty_content", ctx.LastFinishReason);
         }
         if (LooksLikeLoop(content))
+        {
+            LogModelIssue(ctx, "repetition", content.Length, reasoning.Length);
             throw new TranslationException(
-                $"模型输出疑似死循环（{content.Length} 字符，finish={ctx.LastFinishReason}），已停止写入。\n" +
-                "建议：设置 → 翻译引擎 勾选「关闭思考」、把「最大输出 tokens」设为 1024，\n" +
-                "或在 LM Studio 换一个非思考模型。");
+                "模型输出似乎在重复，已停止写入。\n" +
+                "请检查所选模型是否适合翻译，或在「设置 → 翻译引擎」调大「最大输出 tokens」后重试；必要时请更换模型。",
+                "repetition", ctx.LastFinishReason);
+        }
         var arr = ExtractJsonArray(content);
         if (arr is null || arr.Count != texts.Count)
         {
@@ -242,6 +305,11 @@ public sealed class OpenAiProvider : ITranslationProvider
         }
         return false;
     }
+
+    /// <summary>接口诊断字段只写日志，不进入用户可见报错。</summary>
+    private static void LogModelIssue(ProviderContext ctx, string kind, int contentChars, int reasoningChars)
+        => Log.Warn($"模型响应异常（{kind}）：finish={ctx.LastFinishReason}，max_tokens={ctx.Settings.MaxTokens}，" +
+                    $"正文 {contentChars} 字符，思考 {reasoningChars} 字符。");
 
     private static void MergeExtra(JsonObject payload, string extra)
     {
@@ -431,7 +499,9 @@ public sealed class TruncatingStubProvider : ITranslationProvider
     {
         if (ctx.Settings.MaxTokens < 2048)
             throw new TranslationException(
-                $"模型只输出了思考内容（1544 字符），正文为空（finish=length，max_tokens={ctx.Settings.MaxTokens}）。");
+                "模型只输出了思考过程，没有生成译文。\n" +
+                "请换用非思考模型，或在「设置 → 翻译引擎」调大「最大输出 tokens」后重试。",
+                "thinking_only", "length");
         return Task.FromResult<IReadOnlyList<string>>(texts.Select(t => "【译】" + t).ToList());
     }
 }
@@ -449,7 +519,9 @@ public sealed class ThinkingStubProvider : ITranslationProvider
     {
         if (!ctx.Settings.DisableThinking)
             throw new TranslationException(
-                "模型只输出了思考内容（900 字符），正文为空（finish=stop，max_tokens=2048）。");
+                "模型只输出了思考过程，没有生成译文。\n" +
+                "请换用非思考模型，或在「设置 → 翻译引擎」调大「最大输出 tokens」后重试。",
+                "thinking_only", "stop");
         return Task.FromResult<IReadOnlyList<string>>(texts.Select(t => "【译】" + t).ToList());
     }
 }

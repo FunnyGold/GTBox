@@ -41,6 +41,6 @@ public static partial class SelfTest
         };
         var res2 = new GenericAdapter().Extract(game2, new ExtractionOptions(), null, CancellationToken.None);
         Check("打包文件：没有打包文件的游戏不误报",
-            !string.Join(" | ", res2.Warnings).Contains("主要内容在**打包文件**里"), "");
+            !string.Join(" | ", res2.Warnings).Contains("主要内容在打包文件里"), "");
     }
 }

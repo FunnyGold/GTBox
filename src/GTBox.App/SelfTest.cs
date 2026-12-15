@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Text;
 using System.Text.Json.Nodes;
 using GTBox.Core;
@@ -230,6 +230,15 @@ public static partial class SelfTest
             TestRenpyLanguageBlock(root);
             TestMvMzDedupe(root);
             TestMarshalFloat();
+            TestHostOverlaySettings();
+            TestMvMzMapProbe();
+            TestMvMzMapAnalysis();
+            TestMapEventClassifier();
+            TestRgssMapProbe();
+            TestMvMzModifier();
+            TestEngineBoundaryPreflight();
+            TestTranslationUsage();
+            TestCommandPaletteLogic();
         }
         catch (Exception ex)
         {

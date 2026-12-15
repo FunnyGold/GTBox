@@ -1,4 +1,4 @@
-﻿using System.Net.Http;
+using System.Net.Http;
 using System.Windows.Input;
 using System.IO;
 using System.Text;
@@ -82,7 +82,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             if (dlg.ShowDialog() == true)
             {
                 UnityCjkFontPath = dlg.FileName;
-                Ui.Info("已选择字体：" + dlg.FileName + "\n\n下次 xunity --install 会把它复制进游戏并写进 XUnity 配置。");
+                Ui.Info("已选择字体：" + dlg.FileName + "\n\n下次安装或更新 XUnity 汉化包时会自动应用该字体。");
             }
         });
         ClearUnityFontCommand = new RelayCommand(() => UnityCjkFontPath = "");
@@ -97,7 +97,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             if (dlg.ShowDialog() == true)
             {
                 UnityTmpFontPath = dlg.FileName;
-                Ui.Info("已选择 TMP 字体 bundle：" + dlg.FileName + "\n\n下次 xunity --install 会把它复制到 BepInEx\\fonts 并写进 OverrideFontTextMeshPro。");
+                Ui.Info("已选择 TMP 字体 bundle：" + dlg.FileName + "\n\n下次安装或更新 XUnity 汉化包时会自动应用该字体。");
             }
         });
         ClearUnityTmpFontCommand = new RelayCommand(() => UnityTmpFontPath = "");
@@ -356,6 +356,34 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             : "只对当前游戏生效：这个名字在别的游戏里不用改")
         : "手动添加的通用译法：对所有游戏都生效（本游戏里的同名术语优先）";
 
+    /// <summary>术语表空态标题：区分“没有游戏/该页签暂无术语/筛选无结果”。</summary>
+    public string GlossaryEmptyTitle
+    {
+        get
+        {
+            if (_glossaryTabIndex == 0 && SelectedGame is null) return "还没有选择游戏";
+            var hasAnyInTab = _glossaryTabIndex == 0 ? GameScopeCount > 0 : GlobalScopeCount > 0;
+            if (hasAnyInTab && GlossaryRowCount == 0) return "当前筛选没有匹配的术语";
+            return _glossaryTabIndex == 0 ? "本游戏还没有专属术语" : "还没有通用术语";
+        }
+    }
+
+    /// <summary>术语表空态说明：区分真正为空和筛选无结果，并给下一步。</summary>
+    public string GlossaryEmptyBody
+    {
+        get
+        {
+            if (_glossaryTabIndex == 0 && SelectedGame is null)
+                return "先在左侧游戏库选择一个游戏，再扫描名词或手动新增本游戏专属术语。";
+            var hasAnyInTab = _glossaryTabIndex == 0 ? GameScopeCount > 0 : GlobalScopeCount > 0;
+            if (hasAnyInTab && GlossaryRowCount == 0)
+                return "试试清空搜索，或把状态筛选改为「全部状态」。也可以直接新增术语。";
+            return _glossaryTabIndex == 0
+                ? "扫描名词可以自动找出人名、地名、专有名词，也可以手动新增；这里只对当前游戏生效。"
+                : "手动添加通用译法，对所有游戏生效（本游戏里的同名术语优先）；也可以先扫描候选。";
+        }
+    }
+
     /// <summary>切换作用域后刷新计数。</summary>
     private void RefreshGlossaryCounts()
     {
@@ -364,6 +392,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(GameTabText));
         OnPropertyChanged(nameof(GlobalTabText));
         OnPropertyChanged(nameof(GlossaryTabHint));
+        OnPropertyChanged(nameof(GlossaryEmptyTitle));
+        OnPropertyChanged(nameof(GlossaryEmptyBody));
     }
 
     /// <summary>自测用：强制重算过滤器。</summary>
@@ -379,6 +409,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             FilteredGlossary.Add(e);
         OnPropertyChanged(nameof(GlossaryIncompleteText));
         OnPropertyChanged(nameof(GlossaryRowCount));
+        OnPropertyChanged(nameof(GlossaryEmptyTitle));
+        OnPropertyChanged(nameof(GlossaryEmptyBody));
         RefreshGlossaryCounts();
     }
     public ObservableCollection<GlossarySuggestionRow> GlossarySuggestions { get; } = new();
@@ -726,6 +758,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             OnPropertyChanged(nameof(ProviderDisableThinking));
             OnPropertyChanged(nameof(ProviderExtra));
             OnPropertyChanged(nameof(MaxTokens));
+            OnPropertyChanged(nameof(PromptPricePerMillion));
+            OnPropertyChanged(nameof(CompletionPricePerMillion));
             SaveSettingsDebounced();
         }
     }
@@ -1008,6 +1042,99 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         get => Settings.EmbedAutoRelayout;
         set { Settings.EmbedAutoRelayout = value; OnPropertyChanged(); SaveSettingsDebounced(); }
     }
+
+    // ── P0-5：悬浮按钮 / 悬浮面板快捷键设置 ──
+    public string[] HostOverlayHotkeyOptions { get; } = { "Alt+G", "Ctrl+Shift+G", "F9", "Ctrl+F9", "无" };
+
+    public string HostOverlayHotkey
+    {
+        get => string.IsNullOrWhiteSpace(Settings.HostOverlayHotkey) ? "无" : Settings.HostOverlayHotkey;
+        set
+        {
+            Settings.HostOverlayHotkey = string.Equals(value, "无", StringComparison.Ordinal) ? "" : (value ?? "");
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HostOverlayHotkeyMessage));
+            SaveSettingsDebounced();
+        }
+    }
+
+    public string HostOverlayHotkeyMessage
+    {
+        get
+        {
+            var hk = HostOverlayHotkey;
+            if (Settings.HostOverlayHideButtonKeepHotkey && hk == "无")
+                return "该组合无效：按钮被隐藏且没有快捷键，运行时已自动保持按钮可见；请设置快捷键或取消隐藏按钮。";
+            if (hk == "无") return "不注册全局快捷键（仍可点击悬浮按钮开合）。";
+            if (string.Equals(hk, Settings.CheatHotkey, StringComparison.OrdinalIgnoreCase))
+                return $"{hk} 已被游戏内作弊热键占用，请换一个（不能保存冲突绑定）。";
+            return $"正常：按 {hk} 开合悬浮面板；与游戏内作弊热键 {Settings.CheatHotkey} 分开。";
+        }
+    }
+
+    public double HostOverlayOpacityPercent
+    {
+        get => Math.Round(Settings.HostOverlayButtonOpacity * 100);
+        set
+        {
+            var p = Math.Clamp(value, 20, 100);
+            if (Math.Abs(Settings.HostOverlayButtonOpacity - p / 100.0) < 0.0001) return;
+            Settings.HostOverlayButtonOpacity = p / 100.0;
+            OnPropertyChanged();
+            SaveSettingsDebounced();
+        }
+    }
+
+    public bool HostOverlayAutoFade
+    {
+        get => Settings.HostOverlayAutoFade;
+        set { Settings.HostOverlayAutoFade = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    public bool HostOverlaySnapEdge
+    {
+        get => Settings.HostOverlaySnapEdge;
+        set { Settings.HostOverlaySnapEdge = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    public bool HostOverlayHideButtonKeepHotkey
+    {
+        get => Settings.HostOverlayHideButtonKeepHotkey;
+        set
+        {
+            Settings.HostOverlayHideButtonKeepHotkey = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HostOverlayHotkeyMessage));
+            SaveSettingsDebounced();
+        }
+    }
+
+    public string[] HostOverlayButtonSizeOptions { get; } = { "小", "中", "大" };
+
+    public string HostOverlayButtonSizeLabel
+    {
+        get => (Settings.HostOverlayButtonSize ?? "medium").ToLowerInvariant() switch
+        {
+            "small" => "小",
+            "large" => "大",
+            _ => "中"
+        };
+        set
+        {
+            Settings.HostOverlayButtonSize = value switch { "小" => "small", "大" => "large", _ => "medium" };
+            OnPropertyChanged();
+            SaveSettingsDebounced();
+        }
+    }
+
+    public RelayCommand ResetHostOverlayPositionsCommand => _resetOverlayPos ??= new RelayCommand(() =>
+    {
+        Settings.HostOverlayButtonPositions.Clear();
+        SettingsStore.Save(Settings);
+        Ui.Info("已重置全部游戏的悬浮按钮位置。\n下次打开宿主时回到游戏区右下角。");
+        StatusText = "已重置悬浮按钮位置";
+    });
+    private RelayCommand? _resetOverlayPos;
 
     /// <summary>嵌入后是否等比缩放（true=等比+黑边，false=拉伸铺满）。</summary>
     public bool EmbedKeepAspect
@@ -1329,9 +1456,9 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 {
                     var go = Ui.Confirm(
                         $"注意：这次提取到的原文和现有项目几乎没有重合（重合 {overlap:P0}）。\n\n" +
-                        "最常见原因：游戏文件**已经应用过译文**——在它上面重新提取，项目里的原文会变成中文，\n" +
+                        "最常见原因：游戏文件已经应用过译文——在它上面重新提取，项目里的原文会变成中文，\n" +
                         "之后再导入英文译文就匹配不上了。\n\n" +
-                        "建议：点「取消」→ 用「备份」页/还原包恢复原始文件 → 再提取。\n\n" +
+                        "建议：点「取消」→ 到「游戏库」当前游戏的「翻译回写备份」点「还原」（或「从还原包复原…」）恢复原始文件 → 再提取。\n\n" +
                         "仍然继续吗？（继续会覆盖现有项目）");
                     if (!go) { StatusText = "已取消提取（项目没有变化）"; return; }
                 }
@@ -1704,7 +1831,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                     BusyText = $"[{index}/{pending.Count}] {item.GameName} {item.Label} {p.Done}/{p.Total}";
                 });
                 await service.RunAsync(project, Settings, Glossary, Cache, selector, progress, _cts.Token);
-                item.Status = $"完成（{project.Segments.Count(s => InFiles(s) && s.HasTranslation)} 条已译）";
+                var queueUsage = RecordTranslationUsage(service, Settings.GetProvider(Settings.ProviderId));
+                item.Status = $"完成（{project.Segments.Count(s => InFiles(s) && s.HasTranslation)} 条已译）" + (queueUsage.Length > 0 ? " · " + queueUsage : "");
                 ProjectStore.Save(project);
 
                 if (item.GameId == Project?.GameId)
@@ -1778,6 +1906,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             });
 
             await service.RunAsync(project, Settings, Glossary, Cache, selector, progress, _cts.Token);
+            var usageText = RecordTranslationUsage(service, Settings.GetProvider(Settings.ProviderId));
 
             ProjectStore.Save(project);
             RefreshStats();
@@ -1792,7 +1921,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 : string.Join("\n", timings.OrderByDescending(x => x.Ms).Take(6).Select(x => x.Display));
             var elapsed = sw.Elapsed.TotalSeconds;
             var rate = elapsed > 0.5 ? $"，{project.DoneCount / elapsed:0.0} 条/秒" : "";
-            StatusText = $"翻译完成：{project.DoneCount}/{project.Total}" + timingText + rate;
+            StatusText = $"翻译完成：{project.DoneCount}/{project.Total}" + timingText + rate + (usageText.Length > 0 ? " · " + usageText : "");
             if (project.FailedCount > 0)
                 Ui.Info($"有 {project.FailedCount} 条翻译失败，可在列表中筛选“失败”查看原因。");
         }
@@ -2130,14 +2259,14 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             var looksTranslated = !IsCjkLanguage(Settings.SourceLang) && probe.Count > 0 &&
                                   probe.Count(s => HasCjk(s.Original)) > probe.Count * 0.5;
             var translatedHint = looksTranslated
-                ? "\n\n⚠ 当前项目里的原文看起来已经是中文——多半是在**已经应用过译文**的文件上重新提取了。\n" +
+                ? "\n\n⚠ 当前项目里的原文看起来已经是中文——多半是在已经应用过译文的文件上重新提取了。\n" +
                   "   请先还原原始文件再提取，否则英文译文一条也匹配不上。\n"
                 : "";
             Ui.Error($"没有匹配到任何条目。\n\n" +
                      $"文件里：{fileCount} 条\n当前项目：{Project.Segments.Count} 条\n\n" +
                      $"文件前几条：\n{fileSample}\n\n项目前几条：\n{projectSample}{translatedHint}\n\n" +
                      "常见原因：\n" +
-                     "· 在**已经应用过译文**的文件上重新提取了（项目里的原文已经变成中文）——先用还原包/备份恢复原始文件，再提取\n" +
+                     "· 在已经应用过译文的文件上重新提取了（项目里的原文已经变成中文）——先用还原包/备份恢复原始文件，再提取\n" +
                      "· 选错了游戏（导入只匹配当前选中的那个游戏）\n" +
                      "· 文件是从另一个游戏导出的");
         }
@@ -2402,7 +2531,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         if (Glossary.Entries.Any(e => string.Equals(e.Source, row.Term, StringComparison.OrdinalIgnoreCase)))
         {
             row.Added = true;
-            StatusText = $"「{row.Term}」已经在术语表里了（可能属于另一种范围，可在「全部范围」里看）";
+            StatusText = $"「{row.Term}」已经在本游戏术语或通用术语里了，请切到对应页签查看。";
             return;
         }
 
@@ -2468,14 +2597,24 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         var gameId = _glossaryTabIndex == 0 ? SelectedGame?.Id ?? "" : "";
         var scopeText = gameId.Length == 0 ? "通用术语（对所有游戏生效）" : $"「{SelectedGame?.Title}」的本游戏术语";
         if (!Ui.Confirm($"把 {todo.Count} 个候选加入{scopeText}？\n\n" +
-                        "· 加入时**不带译文、默认停用**（不会影响现有翻译结果）\n" +
-                        "· 你可以之后逐条填译文并勾「启用」，或点「翻译术语」批量补\n" +
+                        "· 已填译文的候选会直接启用；未填译文的会先停用（不会影响现有翻译结果）\n" +
+                        "· 之后可逐条补译文并勾「启用」，或点「翻译术语」批量补\n" +
                         "· 来源会标成「候选」，方便以后筛出来清理"))
             return;
+        var beforeCount = Glossary.Entries.Count;
         foreach (var row in todo) AddSuggestion(row);
-        StatusText = $"已加入 {todo.Count} 个候选（{scopeText}，默认停用，填完译文再启用）";
-        Ui.Info($"已加入 {todo.Count} 个候选到{scopeText}，都是停用状态。\n\n" +
-                "填好译文后在表格里勾「启用」即可；点「翻译术语…」也能批量补译文（补完仍需启用）。");
+        var added = Glossary.Entries.Skip(beforeCount).ToList();
+        var enabledCount = added.Count(e => e.Enabled);
+        var disabledCount = added.Count - enabledCount;
+        if (added.Count == 0)
+        {
+            StatusText = "没有新增候选（都已在术语表中）";
+            Ui.Info("没有新增候选：这些词已经在术语表里了。");
+            return;
+        }
+        StatusText = $"已加入 {added.Count} 个候选（{scopeText}）：{enabledCount} 个已填译文并启用，{disabledCount} 个未填译文、先停用";
+        Ui.Info($"已加入 {added.Count} 个候选到{scopeText}：{enabledCount} 个已填译文并启用，{disabledCount} 个未填译文、先停用。\n\n" +
+                "已填译文的候选现在就能生效；停用的候选填好译文后，在表格里勾「启用」即可；点「翻译术语…」也能批量补译文（补完仍需启用）。");
     }
     private int _newGlossaryScopeIndex;
     public string[] GlossaryScopeOptions { get; } = { "全局", "本游戏" };
@@ -2514,7 +2653,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         ClearGlossaryStatus();
         ApplyGlossaryFilter();
         if (gameId.Length == 0 && _glossaryTabIndex == 0)
-            StatusText = "还没有选中游戏，这条先存成「通用术语」；选好游戏后可在高级里「设为本游戏」";
+            StatusText = "还没有选中游戏，这条先存成「通用术语」；选好游戏后可在「更多」→「选中项设为本游戏」中调整作用范围。";
         OnPropertyChanged(nameof(GlossaryEntries));
         GlossaryEntryAdded?.Invoke(entry);
         StatusText = "已新增一条：直接填「原文」，再填「译文」就生效";
@@ -3050,7 +3189,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     private bool _cheatNoEncounter;
     private bool _cheatAlwaysDash;
     private int _cheatSpeedIndex;
-    private string _cheatStatus = "选中 MV/MZ 游戏后可安装作弊插件。";
+    private string _cheatStatus = "选中 MV/MZ、XP/VX/VX Ace 游戏后可安装作弊插件。";
 
     public bool CheatGod { get => _cheatGod; set { _cheatGod = value; OnPropertyChanged(); } }
     public bool CheatNoclip { get => _cheatNoclip; set { _cheatNoclip = value; OnPropertyChanged(); } }
@@ -3074,7 +3213,13 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public string CheatHotkey
     {
         get => Settings.CheatHotkey;
-        set { Settings.CheatHotkey = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+        set
+        {
+            Settings.CheatHotkey = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HostOverlayHotkeyMessage));
+            SaveSettingsDebounced();
+        }
     }
     private bool _showAllSaveFields;
     public bool ShowAllSaveFields
@@ -3096,17 +3241,17 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
     public void RefreshCheatStatus()
     {
-        if (SelectedGame is null) { CheatStatus = "选中 MV/MZ/VX Ace 游戏后可安装作弊插件。"; return; }
+        if (SelectedGame is null) { CheatStatus = "选中 MV/MZ、XP/VX/VX Ace 游戏后可安装作弊插件。"; return; }
         if (RgssCheats.Supports(SelectedGame))
         {
             CheatStatus = RgssCheats.IsInstalled(SelectedGame)
                 ? "已安装 RGSS 脚本（F8 面板；改选项后点「安装/更新」）"
-                : "未安装（VX Ace：改 Game.ini 指向扩展脚本，可一键卸载）";
+                : $"未安装（{SelectedGame.EngineName}：通过扩展脚本生效，可一键卸载）";
             return;
         }
         if (SelectedGame.EngineId is not ("mv" or "mz"))
         {
-            CheatStatus = $"{SelectedGame.EngineName} 不支持作弊插件（只做 MV/MZ/XP/VX/VX Ace）。";
+            CheatStatus = $"{SelectedGame.EngineName} 不支持作弊插件（支持 MV/MZ、XP/VX/VX Ace）。";
             return;
         }
         CheatStatus = MvMzCheats.IsInstalled(SelectedGame)
@@ -3119,7 +3264,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         if (SelectedGame is null) return;
         if (SelectedGame.EngineId is not ("mv" or "mz") && !RgssCheats.Supports(SelectedGame))
         {
-            Ui.Info("作弊插件只支持 MV/MZ/VX Ace。");
+            Ui.Info("作弊插件只支持 MV/MZ、XP/VX/VX Ace。");
             return;
         }
         var options = BuildCheatOptions();

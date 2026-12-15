@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using GTBox.Core.Models;
@@ -117,6 +117,9 @@ public sealed class ProviderSettings
     public bool DisableThinking { get; set; }
     /// <summary>单次请求最大输出 token（0=不限制）。防止思考/循环模型无限生成。</summary>
     public int MaxTokens { get; set; } = 2048;
+    /// <summary>P1-6：可选单价（每 1M prompt tokens，美元/自定义货币）；0=未配置则只显示 token 不算费用。</summary>
+    public double PromptPricePerMillion { get; set; }
+    public double CompletionPricePerMillion { get; set; }
 }
 
 /// <summary>内嵌窗口的人工校准（按游戏可单独存一份）。</summary>
@@ -216,6 +219,30 @@ public sealed class AppSettings
     public string EmbedAspect { get; set; } = "fit";
     /// <summary>嵌入成功后自动做一次尺寸重排（逼引擎按面板尺寸重建渲染目标）。默认开。</summary>
     public bool EmbedAutoRelayout { get; set; } = true;
+    /// <summary>悬浮面板全局快捷键；与游戏内作弊热键（CheatHotkey）分开。空/「无」= 不注册。</summary>
+    public string HostOverlayHotkey { get; set; } = "Alt+G";
+    /// <summary>悬浮按钮常态不透明度（0.2–1.0；悬停时固定 100%）。</summary>
+    public double HostOverlayButtonOpacity { get; set; } = 0.75;
+    /// <summary>悬浮按钮大小：small / medium / large。</summary>
+    public string HostOverlayButtonSize { get; set; } = "medium";
+    /// <summary>无操作 1.5 秒后按钮淡到 45%（悬停恢复 100%）。</summary>
+    public bool HostOverlayAutoFade { get; set; } = true;
+    /// <summary>松手后吸附最近屏幕边缘。</summary>
+    public bool HostOverlaySnapEdge { get; set; } = true;
+    /// <summary>只隐藏红色按钮，保留全局快捷键开合面板。</summary>
+    public bool HostOverlayHideButtonKeepHotkey { get; set; }
+    /// <summary>P2-1 / 04K：用户点过“不再显示”后，不再自动弹首用引导。</summary>
+    public bool HostOverlayGuideNeverShow { get; set; }
+    /// <summary>每个游戏各记一次按钮位置（相对宿主游戏区左上角的 DIP，格式 "x,y"）。</summary>
+    public Dictionary<string, string> HostOverlayButtonPositions { get; set; } = new();
+    /// <summary>每个游戏各记一次悬浮面板 UI 偏好（上次 tab、地图缩放、跟随、不可通行、隐藏路径开关）。</summary>
+    public Dictionary<string, HostOverlayPrefs> HostOverlayPrefsByGame { get; set; } = new();
+    /// <summary>P1-6：累计 token 用量（仅在接口返回 usage 时累计；用于“本轮/累计”显示）。</summary>
+    public long UsagePromptTokensTotal { get; set; }
+    public long UsageCompletionTokensTotal { get; set; }
+    public long UsageRequestsTotal { get; set; }
+    /// <summary>P1-6：累计 token 预算提醒阈值；0=不提醒。</summary>
+    public long UsageBudgetTokens { get; set; }
     /// <summary>
     /// 鼠标进游戏面板时是否藏掉 GTBox 这侧的系统箭头。
     /// 默认藏（避免"系统箭头 + 游戏自绘光标"重影）；个别游戏自己不画光标时关掉。

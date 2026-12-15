@@ -130,7 +130,7 @@ public sealed class GenericAdapter : IEngineAdapter
             return;
         }
         result.Warnings.Add(
-            $"⚠ 这个游戏的主要内容在**打包文件**里：{list}，合计 {total / 1048576.0:0} MB。" +
+            $"⚠ 这个游戏的主要内容在打包文件里：{list}，合计 {total / 1048576.0:0} MB。" +
             $"GTBox 读不了这种格式，所以现在这些条目（{result.Segments.Count} 条）几乎肯定不是全部正文。" +
             "如果这类包能解密/解开（例如 Kirikiri 的 additional.xp3 覆盖机制），才好继续。");
     }

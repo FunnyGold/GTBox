@@ -122,10 +122,10 @@ public static class FilePackProbe
 
         var ver = versions.Count == 0 ? "FilePack" : string.Join(" / ", versions);
         var sb = new StringBuilder();
-        sb.Append($"能认出这是 **{ver}** 归档：{packCount} 个包、约 {total / 1048576.0:0} MB");
+        sb.Append($"能认出这是 {ver} 归档：{packCount} 个包、约 {total / 1048576.0:0} MB");
         if (entries > 0) sb.Append($"，合计 {entries:N0} 个条目");
         if (keyFiles > 0) sb.Append($"，另有 {keyFiles} 个 KeyFile（密钥文件）");
-        sb.Append("。索引是加密的（内部可见 HashVer1.3 标记），而且 **文件名只存哈希、不存明文名字**，")
+        sb.Append("。索引是加密的（内部可见 HashVer1.3 标记），而且文件名只存哈希、不存明文名字，")
           .Append("payload 也基本加密/压缩过 —— 所以 GTBox 读不出里面的正文。");
         return sb.ToString();
     }

@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.IO;
 using GTBox.Core;
 using GTBox.Core.Engines;
@@ -220,9 +220,9 @@ public partial class MainViewModel
 
         if (!GodotOverlay.SupportsPathOverrides(game))
         {
-            Ui.Error("这个游戏的导出构建禁用了路径覆盖（disable_path_overrides），" +
-                     "Godot 会拒绝 --main-pack 参数，覆盖包用不了。\n\n" +
-                     "这类游戏请走常规流程：提取 → 翻译 → 回写。");
+            Ui.Error("这个游戏的导出构建关闭了“路径覆盖”（导出时禁用了外部资源加载），" +
+                "Godot 会拒绝覆盖包启动参数，所以覆盖包用不了。\n\n" +
+                "这类游戏请走常规流程：提取 → 翻译 → 回写。");
             return;
         }
 

@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
 using GTBox.Core.Engines;
@@ -235,7 +235,7 @@ public static class AssessCommand
             if (report.Sampled >= 30)
         {
             if (report.ChineseShare >= 0.8)
-                report.Notes.Add($"原文 {report.ChineseShare:P0} 是中文：**这个游戏看起来已经汉化过了**，重做前先确认");
+                report.Notes.Add($"原文 {report.ChineseShare:P0} 是中文：这个游戏看起来已经汉化过了，重做前先确认");
             else if (report.ChineseShare >= 0.3)
                 report.Notes.Add($"原文 {report.ChineseShare:P0} 是中文：部分已汉化（可能只汉化了一部分）");
         }
@@ -277,7 +277,7 @@ public static class AssessCommand
         if (report.Sampled >= 30)
         {
             if (report.ChineseShare >= 0.8)
-                report.Notes.Add($"原文 {report.ChineseShare:P0} 是中文：**这个游戏看起来已经汉化过了**，重做前先确认");
+                report.Notes.Add($"原文 {report.ChineseShare:P0} 是中文：这个游戏看起来已经汉化过了，重做前先确认");
             else if (report.ChineseShare >= 0.3)
                 report.Notes.Add($"原文 {report.ChineseShare:P0} 是中文：部分已汉化（可能只汉化了一部分）");
         }

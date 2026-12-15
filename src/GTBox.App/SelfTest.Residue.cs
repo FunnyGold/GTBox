@@ -44,7 +44,7 @@ public static partial class SelfTest
         Check("残翻：项目里未翻译的段被列出",
             report.UntranslatedCount >= 1, $"未翻译 {report.UntranslatedCount} 条");
         Check("残翻：报告能生成摘要",
-            report.Summary().Contains("残翻报告"), report.Summary().Split('\n')[0]);
+            report.Summary().Contains("漏翻检查报告"), report.Summary().Split('\n')[0]);
     }
 
     /// <summary>Twine 片段/属性：提取 → 回写，标签与选择器不能被改坏。</summary>

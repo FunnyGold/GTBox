@@ -1,9 +1,12 @@
-﻿using System.IO;
+using System.Globalization;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using GTBox.Core;
+using GTBox.Core.Engines;
 using GTBox.Core.Models;
 using GTBox.Core.Runtime;
+using GTBox.Core.Storage;
 using GTBox.Core.Translation;
 using Microsoft.Web.WebView2.Core;
 
@@ -23,6 +26,13 @@ public partial class RuntimeHostWindow : Window
     private bool _injected;
     private bool _initFailed;
     private bool _ready;
+    private HostOverlayWindow? _overlay;
+    private bool _hostClosed;
+    private string _lastError = "";
+    private RuntimeMapSnapshot? _mapSnapshot;
+    private bool _mapBusy;
+    private bool _gameSpeedReplayAttempted;
+    private System.Windows.Threading.DispatcherTimer? _mapTimer;
 
     /// <summary>当前打开着的独立宿主窗口（同一游戏只允许一个，避免多开抢注入）。</summary>
     public static readonly List<RuntimeHostWindow> OpenWindows = new();
@@ -32,6 +42,8 @@ public partial class RuntimeHostWindow : Window
     public RuntimeHostWindow(GameEntry game, TranslationProject? project, RuntimeHostPlan plan)
     {
         InitializeComponent();
+        HostWindowChrome.Attach(this);
+        Title = "GTBox · " + game.DisplayTitle;
         _game = game;
         _plan = plan;
         _dict = project is null
@@ -57,6 +69,10 @@ public partial class RuntimeHostWindow : Window
         OpenWindows.Add(this);
         Closed += (_, _) => OpenWindows.Remove(this);
         Loaded += async (_, _) => await InitAsync();
+        Loaded += (_, _) => Dispatcher.BeginInvoke(new Action(EnsureOverlay),
+            System.Windows.Threading.DispatcherPriority.Loaded);
+        Closed += (_, _) => { _hostClosed = true; try { _overlay?.Close(); } catch { } };
+        Closed += (_, _) => { try { _mapTimer?.Stop(); } catch { } };
     }
 
     private void Trace(string msg)
@@ -76,6 +92,371 @@ public partial class RuntimeHostWindow : Window
         var line = $"[{DateTime.Now:HH:mm:ss}] {msg}\n";
         LogText.Text += line;
         if (LogText.Text.Length > 20000) LogText.Text = LogText.Text[^20000..];
+        if (msg.Contains("失败") || msg.Contains("错误") || msg.Contains("异常") || msg.Contains("超时"))
+            _lastError = line.Trim();
+    }
+
+    private void Notify(string msg, bool error = false)
+    {
+        if (_overlay is { IsPanelOpen: true }) _overlay.ShowToast(msg, error);
+        else if (error) ThemedDialog.Error(this, msg);
+        else ThemedDialog.Info(this, msg);
+    }
+
+    private void EnsureOverlay()
+    {
+        if (_overlay is not null) return;
+        try
+        {
+            var isMvMzHost = (string.Equals(_game.EngineId, "mv", StringComparison.OrdinalIgnoreCase)
+                              || string.Equals(_game.EngineId, "mz", StringComparison.OrdinalIgnoreCase))
+                             && _plan.Mode == RuntimeHostMode.StaticHttp;
+            _overlay = new HostOverlayWindow(
+                this, WebHost, _game.Id, _game.DisplayTitle, $"运行时宿主 · {_game.EngineName} · {ModeText.Text}",
+                BuildOverlayActions, OverlaySummary, OverlayDetails, () => LogText.Text,
+                OverlayDiagnostics, OverlayCheatText, () => _mapSnapshot, TeleportMapAsync,
+                isMvMzHost ? (Func<string, Task<(bool ok, string msg)>>)ExecuteModifierAsync : null,
+                isMvMzHost ? (Func<Task<RuntimeModifierState?>>)ReadModifierStateAsync : null);
+            _overlay.Show();
+            _overlay.FollowHost();
+            var created = _overlay;
+            created.Closed += (_, _) =>
+            {
+                if (!ReferenceEquals(_overlay, created)) return;
+                _overlay = null;
+                if (_hostClosed || !IsLoaded || !IsVisible) return;
+                try { Dispatcher.BeginInvoke(new Action(EnsureOverlay), System.Windows.Threading.DispatcherPriority.Background); } catch { }
+            };
+        }
+        catch (Exception ex) { Log("悬浮面板创建失败：" + ex.Message); }
+    }
+
+    private string OverlaySummary()
+    {
+        if (_initFailed) return "初始化失败";
+        if (!_ready) return "正在加载…";
+        if (!_injected) return "加载中…";
+        if (_dict.Count == 0) return "已注入 · 无可用译文（作弊已就绪）";
+        return "已注入 · 运行时翻译中";
+    }
+
+    private string OverlayDetails()
+    {
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine($"引擎：{_game.EngineName}（{_game.EngineId}）");
+        sb.AppendLine($"宿主：运行时宿主 · {ModeText.Text}");
+        sb.AppendLine($"状态：{OverlaySummary()}");
+        sb.AppendLine("最后错误：" + (_lastError.Length > 0 ? _lastError : "无"));
+        var isMvMz = string.Equals(_game.EngineId, "mv", StringComparison.OrdinalIgnoreCase)
+                     || string.Equals(_game.EngineId, "mz", StringComparison.OrdinalIgnoreCase);
+        sb.AppendLine($"能力：运行 ✓ · 翻译 {(_dict.Count > 0 ? "✓" : "—")} · 作弊 {(isMvMz && _plan.Mode == RuntimeHostMode.StaticHttp ? "✓ F8" : "—")} · 实时地图 {(isMvMz && _plan.Mode == RuntimeHostMode.StaticHttp ? "✓ 04D/04E" : "—")}");
+        try
+        {
+            foreach (var hint in EngineBoundaryPreflight.Build(_game, ProjectStore.Load(_game.Id)))
+                sb.AppendLine("边界提示：" + hint);
+        }
+        catch { }
+        sb.AppendLine($"词典：{_dict.Count:N0} 条 · 运行时翻译：{(_dict.Count == 0 ? "无可用译文" : (TranslateToggle.IsChecked == true ? "开" : "关"))}");
+        if (!string.IsNullOrWhiteSpace(StatsText.Text)) sb.AppendLine(StatsText.Text);
+        sb.AppendLine($"目录：{_game.RootDir}");
+        return sb.ToString().TrimEnd();
+    }
+
+    private string OverlayDiagnostics()
+    {
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine("GTBox 内嵌运行 · 诊断信息");
+        sb.AppendLine("时间：" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+        sb.AppendLine("版本：" + (System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "?"));
+        sb.AppendLine("游戏：" + _game.DisplayTitle + " / " + _game.Id);
+        sb.AppendLine(OverlayDetails());
+        sb.AppendLine("------ 最近日志 ------");
+        sb.AppendLine(LogText.Text);
+        return sb.ToString();
+    }
+
+    private string OverlayCheatText()
+    {
+        var isMvMz = string.Equals(_game.EngineId, "mv", StringComparison.OrdinalIgnoreCase)
+                     || string.Equals(_game.EngineId, "mz", StringComparison.OrdinalIgnoreCase);
+        if (isMvMz && _plan.Mode == RuntimeHostMode.StaticHttp)
+        {
+            return "MV/MZ 修改器已由注入脚本装好：游戏内按 F8 呼出（免安装、不写游戏文件）。\n\n实时地图预览见下方（数据只读）。";
+        }
+        return $"「{_game.EngineName}」当前宿主不注入修改器；这里只显示运行时翻译与运行状态。\n\n实时地图与快速修改器仅在支持注入的 MV/MZ 运行时宿主提供。";
+    }
+
+    /// <summary>P1-1：注入/作弊就绪后按 250ms 只读轮询当前地图；解析失败不打扰翻译/游戏。</summary>
+    private void StartMapPolling()
+    {
+        if (_mapTimer is not null) return;
+        if (Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_FAKE_MAP") == "1")
+        {
+            // 仅回归用：不依赖游戏场景的合成地图，验证画布把可通行(纸色)/不可通行(墨色)/事件/玩家画对。
+            const int w = 12, h = 8;
+            var cells = new char[w * h];
+            for (var y = 0; y < h; y++)
+            for (var x = 0; x < w; x++)
+                cells[y * w + x] = (x == 0 || y == 0 || x == w - 1 || y == h - 1 || (x == 6 && y >= 2 && y <= 5)) ? '0' : '1';
+            _mapSnapshot = new RuntimeMapSnapshot
+            {
+                Ok = true, MapId = 999, Name = "TEST · 合成地图", Width = w, Height = h, TileWidth = 48, TileHeight = 48,
+                PlayerX = 2, PlayerY = 2, PlayerDirection = 6, Cells = new string(cells),
+                Events = new List<RuntimeMapEvent>
+                {
+                    new() { Id = 3, X = 8, Y = 3, Name = "宝箱", Pages = 2, PageIndex = 1, Trigger = 0, CanTrigger = true, Conditions = "开关 12 = ON · 独立开关 A = ON" },
+                    new() { Id = 6, X = 3, Y = 5, Name = "NPC", Pages = 1, PageIndex = 0, Trigger = 1, CanTrigger = false, Conditions = "变量 5 ≥ 3" }
+                }
+            };
+            return;
+        }
+        var isMvMz = string.Equals(_game.EngineId, "mv", StringComparison.OrdinalIgnoreCase)
+                     || string.Equals(_game.EngineId, "mz", StringComparison.OrdinalIgnoreCase);
+        if (!isMvMz || _plan.Mode != RuntimeHostMode.StaticHttp) return;
+        _mapTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
+        _mapTimer.Tick += async (_, _) => await PollMapAsync();
+        _mapTimer.Start();
+        if (Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_ENTER_MAP") == "1")
+            _ = EnterMapForTestAsync();
+    }
+
+    /// <summary>回归钩子：直接调游戏的 commandNewGame 进地图，用来验证实时地图画布（不参与正常路径）。</summary>
+    private async Task EnterMapForTestAsync()
+    {
+        try
+        {
+            await Task.Delay(1500);
+            if (_web?.CoreWebView2 is null) return;
+            await _web.CoreWebView2.ExecuteScriptAsync(
+                "(() => { try { var sc=window.SceneManager&&SceneManager._scene; if(sc&&typeof sc.commandNewGame==='function'){ sc.commandNewGame(); return 'ok'; } return 'no'; } catch(e){ return 'err:'+e.message; } })()");
+            // 有的游戏新游戏先弹角色名输入：等 Scene_Name 出现后自动确认进真正的起始地图（仅回归钩子）。
+            for (var i = 0; i < 20; i++)
+            {
+                await Task.Delay(500);
+                var r = await _web.CoreWebView2.ExecuteScriptAsync(
+                    "(() => { try { var sc=window.SceneManager&&SceneManager._scene; if(sc){ var w=sc._inputWindow||sc._nameWindow; if(w&&typeof w.callHandler==='function'){ w.callHandler('ok'); return 'name-ok'; } if(w&&typeof w.onOk==='function'){ w.onOk(); return 'name-ok'; } if(sc.constructor&&sc.constructor.name==='Scene_Name'&&typeof sc.onInputOk==='function'){ sc.onInputOk(); return 'name-ok'; } } return 'not-name'; } catch(e){ return 'err:'+e.message; } })()");
+                if (r.Contains("name-ok")) break;
+            }
+        }
+        catch { }
+    }
+
+    private async Task PollMapAsync()
+    {
+        if (_mapBusy || _web?.CoreWebView2 is null) return;
+        _mapBusy = true;
+        try
+        {
+            var raw = await _web.CoreWebView2.ExecuteScriptAsync(MvMzMapProbe.ProbeScript);
+            _mapSnapshot = MvMzMapProbe.Parse(raw);
+        }
+        catch { /* 页面切换/关闭瞬间可能失败，下一 tick 重试 */ }
+        finally { _mapBusy = false; }
+    }
+
+    /// <summary>P1-1 点格传送：复用游戏自己的 reserveTransfer；不直接改存档/内存。</summary>
+    private async Task<(bool ok, string msg)> TeleportMapAsync(int x, int y)
+    {
+        if (_web?.CoreWebView2 is null) return (false, "页面尚未就绪");
+        if (_mapSnapshot is not { HasMap: true } snap) return (false, "当前没有地图");
+        if (x < 0 || y < 0 || x >= snap.Width || y >= snap.Height) return (false, "坐标超出地图范围");
+        try
+        {
+            var script = "(function(){try{var p=window.$gamePlayer,m=window.$gameMap;if(!p||!m)return 'no-player';" +
+                         "p.reserveTransfer(m.mapId()," + x + "," + y + ",0,0);return 'ok';}catch(e){return 'err:'+e.message;}})()";
+            var r = await _web.CoreWebView2.ExecuteScriptAsync(script);
+            var ok = r.Contains("ok") && !r.Contains("err:");
+            return ok ? (true, "ok") : (false, r.Trim('"'));
+        }
+        catch (Exception ex) { return (false, ex.Message); }
+    }
+
+    // ── P1-4 MV/MZ 修改器补全：JS 桥接 ──
+    private async Task<(bool ok, string msg)> ExecuteModifierAsync(string action)
+    {
+        var result = await ExecuteModifierCoreAsync(action);
+        if (result.ok)
+            await RememberGameSpeedPreferenceAsync(action);
+        return result;
+    }
+
+    /// <summary>只执行修改器脚本，不写偏好；用户动作与启动恢复共用，由外层按动作记录偏好。</summary>
+    private async Task<(bool ok, string msg)> ExecuteModifierCoreAsync(string action)
+    {
+        if (_web?.CoreWebView2 is null) return (false, "页面尚未就绪");
+        try
+        {
+            var raw = await _web.CoreWebView2.ExecuteScriptAsync(MvMzModifier.BuildActionScript(action));
+            return MvMzModifier.ParseActionResult(raw);
+        }
+        catch (Exception ex) { return (false, ex.Message); }
+    }
+
+    /// <summary>
+    /// 动作成功后更新游戏变速偏好：变速按钮记录所选倍率，“全部关闭/全部恢复默认”记回 1，
+    /// “我的日常★”按实际状态记录，避免下次启动恢复成与用户最后一次操作不一致的速度。
+    /// </summary>
+    private async Task RememberGameSpeedPreferenceAsync(string action)
+    {
+        try
+        {
+            if (TryParseSupportedGameSpeed(action, out var speed))
+            {
+                SaveGameSpeedPreference(speed);
+                return;
+            }
+            if (action is MvMzModifier.ActionAllOff or MvMzModifier.ActionRestoreDefault)
+            {
+                SaveGameSpeedPreference(1.0);
+                return;
+            }
+            if (action == MvMzModifier.ActionPresetDaily)
+            {
+                var st = await ReadModifierStateAsync();
+                if (st is { Ok: true } && TryNormalizeGameSpeed(st.GameSpeed, out var actual))
+                    SaveGameSpeedPreference(actual);
+            }
+        }
+        catch (Exception ex) { Log("记录游戏变速偏好失败：" + ex.Message); }
+    }
+
+    /// <summary>只解析并接受界面提供的 0.5/1/2/4 倍率变速动作。</summary>
+    private static bool TryParseSupportedGameSpeed(string? action, out double speed)
+    {
+        speed = 1.0;
+        if (string.IsNullOrWhiteSpace(action) || !action.StartsWith("speed:", StringComparison.OrdinalIgnoreCase))
+            return false;
+        return double.TryParse(action[6..].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out var parsed)
+               && TryNormalizeGameSpeed(parsed, out speed);
+    }
+
+    /// <summary>拒绝异常倍率，防止手改配置写入意外值后在启动时被自动应用。</summary>
+    private static bool TryNormalizeGameSpeed(double value, out double speed)
+    {
+        if (double.IsFinite(value))
+        {
+            if (Math.Abs(value - 0.5) < 0.0001) { speed = 0.5; return true; }
+            if (Math.Abs(value - 1.0) < 0.0001) { speed = 1.0; return true; }
+            if (Math.Abs(value - 2.0) < 0.0001) { speed = 2.0; return true; }
+            if (Math.Abs(value - 4.0) < 0.0001) { speed = 4.0; return true; }
+        }
+        speed = 1.0;
+        return false;
+    }
+
+    private static string FormatGameSpeedAction(double speed) =>
+        "speed:" + speed.ToString("0.###", CultureInfo.InvariantCulture);
+
+    private double ReadSavedGameSpeedPreference()
+    {
+        try
+        {
+            var latest = SettingsStore.Load();
+            if (string.IsNullOrWhiteSpace(_game.Id) || latest.HostOverlayPrefsByGame is null) return 1.0;
+            if (!latest.HostOverlayPrefsByGame.TryGetValue(_game.Id, out var prefs) || prefs is null) return 1.0;
+            return TryNormalizeGameSpeed(prefs.GameSpeed, out var speed) ? speed : 1.0;
+        }
+        catch { return 1.0; }
+    }
+
+    /// <summary>只读取最新磁盘设置并改写当前游戏的游戏变速字段，不覆盖主窗口或覆盖层刚保存的其他字段。</summary>
+    private void SaveGameSpeedPreference(double speed)
+    {
+        if (string.IsNullOrWhiteSpace(_game.Id)) return;
+        try
+        {
+            var latest = SettingsStore.Load();
+            latest.HostOverlayPrefsByGame ??= new();
+            if (!latest.HostOverlayPrefsByGame.TryGetValue(_game.Id, out var prefs) || prefs is null)
+            {
+                prefs = new HostOverlayPrefs();
+                latest.HostOverlayPrefsByGame[_game.Id] = prefs;
+            }
+            if (Math.Abs(prefs.GameSpeed - speed) < 0.0001) return;
+            prefs.GameSpeed = speed;
+            SettingsStore.Save(latest);
+            Log($"已记住该游戏变速偏好：×{speed:0.##}（下次进入自动应用）");
+        }
+        catch (Exception ex) { Log("保存游戏变速偏好失败：" + ex.Message); }
+    }
+
+    /// <summary>新页面注入后恢复该游戏非 1 倍的游戏变速；每页面只尝试一次，失败只记日志，不打断游戏。</summary>
+    private async Task RestoreGameSpeedPreferenceAsync()
+    {
+        if (_gameSpeedReplayAttempted) return;
+        _gameSpeedReplayAttempted = true;
+        if (_plan.Mode != RuntimeHostMode.StaticHttp) return;
+        if (!string.Equals(_game.EngineId, "mv", StringComparison.OrdinalIgnoreCase) &&
+            !string.Equals(_game.EngineId, "mz", StringComparison.OrdinalIgnoreCase)) return;
+        var saved = ReadSavedGameSpeedPreference();
+        if (Math.Abs(saved - 1.0) < 0.0001) return;
+        try
+        {
+            var result = await ExecuteModifierAsync(FormatGameSpeedAction(saved));
+            if (result.ok) Log($"已恢复上次游戏变速偏好：×{saved:0.##}");
+            else Log($"恢复游戏变速偏好 ×{saved:0.##} 失败（不影响游戏运行）：{result.msg}");
+        }
+        catch (Exception ex) { Log("恢复游戏变速偏好失败（不影响游戏运行）：" + ex.Message); }
+    }
+
+    private async Task<RuntimeModifierState?> ReadModifierStateAsync()
+    {
+        if (_web?.CoreWebView2 is null) return null;
+        try
+        {
+            var raw = await _web.CoreWebView2.ExecuteScriptAsync(MvMzModifier.BuildStateScript());
+            return MvMzModifier.ParseState(raw);
+        }
+        catch { return null; }
+    }
+
+    /// <summary>仅回归用：GTBOX_HOSTTEST_MODIFIER_ACTION=max_level/exp_1000/speed:2 时，注入完成后走与 UI 按钮相同的 ExecuteModifierAsync。</summary>
+    private async Task RunModifierTestHookAsync()
+    {
+        var act = Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_MODIFIER_ACTION");
+        if (string.IsNullOrWhiteSpace(act)) return;
+        try
+        {
+            await Task.Delay(1500);
+            var r = await ExecuteModifierAsync(act);
+            Log("测试修改器动作 " + act + " → " + (r.ok ? "OK：" : "失败：") + r.msg);
+            var st = await ReadModifierStateAsync();
+            if (st is { Ok: true })
+                Log($"测试修改器状态：{st.ActorName} Lv.{st.Level} EXP {st.Exp} 游戏变速×{st.GameSpeed:0.##} 已修改{st.ModifiedCount}项");
+        }
+        catch (Exception ex) { Log("测试修改器钩子异常：" + ex.Message); }
+    }
+
+    private IReadOnlyList<HostOverlayAction> BuildOverlayActions()
+    {
+        var on = TranslateToggle.IsChecked == true;
+        var canTranslate = _ready && !_initFailed && _dict.Count > 0;
+        var list = new List<HostOverlayAction>
+        {
+            new() { Label = !canTranslate ? "运行时翻译：无可用译文" : (on ? "运行时翻译：开（点击关闭）" : "运行时翻译：关（点击开启）"), Category = "run",
+                    Visual = on ? "primary" : "normal", Enabled = canTranslate,
+                    DisabledReason = _dict.Count == 0 ? "还没有可用译文：先提取并翻译/导入" : "正在加载或初始化失败",
+                    Execute = () => { TranslateToggle.IsChecked = !on; return Task.CompletedTask; } },
+            new() { Label = "重新加载页面", Category = "run", Enabled = _ready && !_initFailed,
+                    DisabledReason = "正在加载或初始化失败",
+                    Execute = () => { OnReload(this, new RoutedEventArgs()); return Task.CompletedTask; } },
+            new() { Label = "截图", Category = "run", Enabled = _ready && !_initFailed,
+                    DisabledReason = "正在加载或初始化失败",
+                    Execute = () => { OnScreenshot(this, new RoutedEventArgs()); return Task.CompletedTask; } },
+            new() { Label = "运行时统计", Category = "run", Enabled = _ready && !_initFailed,
+                    DisabledReason = "正在加载或初始化失败",
+                    Execute = () => { OnShowStats(this, new RoutedEventArgs()); return Task.CompletedTask; } },
+            new() { Label = "打开游戏目录", Category = "run", Enabled = !string.IsNullOrWhiteSpace(_game.RootDir),
+                    DisabledReason = "游戏目录为空",
+                    Execute = () => { OnOpenGameDir(this, new RoutedEventArgs()); return Task.CompletedTask; } },
+            new() { Label = "重新注入", Category = "state", Enabled = _ready && !_initFailed && _web?.CoreWebView2 is not null,
+                    DisabledReason = "页面尚未就绪",
+                    Execute = async () => { _injected = false; await InjectAsync(); } },
+            new() { Label = "关闭宿主", Category = "run", Visual = "danger",
+                    Confirm = "关闭宿主会结束当前运行时翻译会话并退出嵌入窗口，确定关闭吗？",
+                    Execute = () => { Close(); return Task.CompletedTask; } }
+        };
+        return list;
     }
 
     private async Task InitAsync()
@@ -159,7 +540,15 @@ public partial class RuntimeHostWindow : Window
                 Trace("导航完成 success=" + e.IsSuccess);
                 Log($"导航完成 success={e.IsSuccess}");
                 if (!e.IsSuccess) return;
+                _gameSpeedReplayAttempted = false; // 新页面或刷新后允许恢复一次已保存的游戏变速偏好
                 await Task.Delay(1200);
+                try
+                {
+                    // 独立宿主不再需要网页自己的滚动条；WebView2 视口偶有 1px 溢出会露出横向滚动条，隐藏掉让画面干净。
+                    await _web.CoreWebView2.ExecuteScriptAsync(
+                        "try{document.documentElement.style.overflow='hidden';if(document.body)document.body.style.overflow='hidden';}catch(e){}");
+                }
+                catch { }
                 Trace("延迟结束，准备注入");
                 await InjectAsync();
                 Trace("注入调用返回");
@@ -218,6 +607,10 @@ public partial class RuntimeHostWindow : Window
             //（以前这里直接 return，导致"没提取/没翻译的游戏按 F8 没反应"）
             Log("没有可用译文（项目为空或未翻译）：跳过翻译注入，但作弊面板照常注入");
             await InjectCheatsAsync();
+            _injected = true;
+            StartMapPolling();
+            await RestoreGameSpeedPreferenceAsync();
+            await RunModifierTestHookAsync();
             await AutoTestAsync();
             return;
         }
@@ -277,9 +670,12 @@ public partial class RuntimeHostWindow : Window
             }
             _injected = true;
             Log("注入完成：" + r);
+            StartMapPolling();
 
             // MV/MZ：同一条注入通道顺带装作弊面板（不写游戏文件）。
             await InjectCheatsAsync();
+            await RestoreGameSpeedPreferenceAsync();
+            await RunModifierTestHookAsync();
             Trace("开始刷统计");
               var statsTask = RefreshStatsAsync();
               if (await Task.WhenAny(statsTask, Task.Delay(8000)) == statsTask) { await statsTask; Trace("统计完成"); }
@@ -677,7 +1073,7 @@ const string posJs = """
             using (var fs = File.Create(file))
                 await _web.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png, fs);
             Log("截图已保存：" + file);
-            ThemedDialog.Info(this, "已保存：\n" + file, "截图");
+            Notify("已保存截图：" + file);
         }
         catch (Exception ex) { Log("截图失败：" + ex.Message); }
     }
@@ -685,7 +1081,7 @@ const string posJs = """
     private async void OnShowStats(object sender, RoutedEventArgs e)
     {
         await RefreshStatsAsync();
-        ThemedDialog.Info(this, StatsText.Text, "运行时统计");
+        Notify(string.IsNullOrWhiteSpace(StatsText.Text) ? "暂无统计" : StatsText.Text);
     }
 
     private void OnOpenGameDir(object sender, RoutedEventArgs e)
@@ -707,17 +1103,15 @@ const string posJs = """
 
     private void OnCollapseLeft(object sender, RoutedEventArgs e)
     {
-        var hide = LeftColumn.Width.Value > 0;
-        LeftColumn.Width = hide ? new GridLength(0) : new GridLength(250);
-        LeftPanel.Visibility = hide ? Visibility.Collapsed : Visibility.Visible;
-        CollapseLeftButton.Content = hide ? "展开左侧" : "收起左侧";
+        LeftColumn.Width = new GridLength(0);
+        LeftPanel.Visibility = Visibility.Collapsed;
+        CollapseLeftButton.Content = "收起左侧";
     }
 
     private void OnCollapseRight(object sender, RoutedEventArgs e)
     {
-        var hide = RightColumn.Width.Value > 0;
-        RightColumn.Width = hide ? new GridLength(0) : new GridLength(220);
-        RightPanel.Visibility = hide ? Visibility.Collapsed : Visibility.Visible;
+        RightColumn.Width = new GridLength(0);
+        RightPanel.Visibility = Visibility.Collapsed;
     }
 
     private void OnClose(object sender, RoutedEventArgs e) => Close();
@@ -730,4 +1124,3 @@ const string posJs = """
         _web = null;
     }
 }
-

@@ -90,6 +90,7 @@ public static class RgssCheats
             var sections = RgssScripts.Parse(raw);
             var maxId = sections.Count == 0 ? 0 : sections.Max(s => s.Id);
 
+            Directory.CreateDirectory(RgssMapProbe.OutputDir(g));
             var code = BuildRubyScript(options, g);
             var appended = RgssScripts.InsertBeforeMain(raw, maxId + 1, ScriptName, code, Legacy(g));
 
@@ -222,6 +223,7 @@ public static class RgssCheats
 
         var sections = RgssScripts.Parse(scriptsEntry.Data);
         var maxId = sections.Count == 0 ? 0 : sections.Max(s => s.Id);
+        Directory.CreateDirectory(RgssMapProbe.OutputDir(g));
         var code = BuildRubyScript(options, g);
         var modified = RgssScripts.InsertBeforeMain(scriptsEntry.Data, maxId + 1, ScriptName, code, Legacy(g));
 
@@ -320,14 +322,17 @@ public static class RgssCheats
         return string.Join("\r\n", lines);
     }
 
-    internal static string BuildRubyScript(CheatOptions o, GameEntry? g = null)
+    public static string BuildRubyScript(CheatOptions o, GameEntry? g = null)
     {
         var template = g is not null && Legacy(g) ? LegacyRubyTemplate : RubyTemplate;
-        return template
+        var built = template
             .Replace("__GOD__", o.GodMode ? "true" : "false")
             .Replace("__NOCLIP__", o.Noclip ? "true" : "false")
             .Replace("__NOENC__", o.NoEncounter ? "true" : "false")
             .Replace("__SPEED__", Math.Max(1, (int)Math.Round(o.SpeedMultiplier)).ToString());
+        if (g is not null)
+            built += "\n\n" + RgssMapProbe.BuildRubySnippet(g) + "\n";
+        return built;
     }
 
     private const string LegacyRubyTemplate = """
@@ -514,6 +519,7 @@ class Scene_Map
       $scene = Scene_GTBox.new
       return
     end
+    GTBoxCheats::MapProbe.tick
     gtbox_update
   end
 end
@@ -527,7 +533,7 @@ end
 # 由 GTBox 安装：只追加脚本，不注入进程、不改内存。卸载会还原 Game.ini。
 #==============================================================================
 module GTBoxCheats
-  VERSION = "1.2.0"
+  VERSION = "1.3.0"
   @god = __GOD__
   @noclip = __NOCLIP__
   @no_encounter = __NOENC__
@@ -858,6 +864,7 @@ class Scene_Map
       SceneManager.call(Scene_GTBox)
       return
     end
+    GTBoxCheats::MapProbe.tick
     gtbox_update
   end
 end

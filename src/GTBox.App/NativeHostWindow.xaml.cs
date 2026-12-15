@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Threading;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -27,11 +27,18 @@ public partial class NativeHostWindow : Window
     private readonly System.Windows.Threading.DispatcherTimer FitTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private HostChild? _host;
     private GTBox.Core.Runtime.RuntimeTranslationPrep.Result? _prep;
+    private HostOverlayWindow? _overlay;
+    private bool _hostClosed;
+    private string _lastError = "";
+    private RuntimeMapSnapshot? _mapSnapshot;
+    private System.Windows.Threading.DispatcherTimer? _rgssMapTimer;
 
     public NativeHostWindow(GameEntry game, Func<Task<(bool ok, string message)>>? apply,
         Func<Task<(bool ok, string message)>>? restore, bool autoTest = false)
     {
         InitializeComponent();
+        HostWindowChrome.Attach(this);
+        Title = "GTBox · " + game.DisplayTitle;
         _game = game;
         _apply = apply;
         _restore = restore;
@@ -59,6 +66,16 @@ public partial class NativeHostWindow : Window
         // 不监听这里，收起侧栏后游戏窗口会停在旧位置，看起来"不居中"。
         HostArea.SizeChanged += OnHostAreaSizeChanged;
         Loaded += async (_, _) => await StartAsync();
+        Loaded += (_, _) => Dispatcher.BeginInvoke(new Action(EnsureOverlay),
+            System.Windows.Threading.DispatcherPriority.Loaded);
+        Closed += (_, _) => { _hostClosed = true; try { _overlay?.Close(); } catch { } };
+        if (RgssCheats.Supports(_game))
+        {
+            _rgssMapTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
+            _rgssMapTimer.Tick += (_, _) => PollRgssMap();
+            _rgssMapTimer.Start();
+        }
+        Closed += (_, _) => { try { _rgssMapTimer?.Stop(); } catch { } };
         // 有些引擎启动后会自己改窗口尺寸/样式：前几秒持续顶到宿主大小
         FitTimer.Start();
     }
@@ -68,6 +85,179 @@ public partial class NativeHostWindow : Window
         var line = $"[{DateTime.Now:HH:mm:ss}] {msg}\n";
         LogText.Text += line;
         if (LogText.Text.Length > 20000) LogText.Text = LogText.Text[^20000..];
+        if (msg.Contains("失败") || msg.Contains("错误") || msg.Contains("异常") || msg.Contains("超时"))
+            _lastError = line.Trim();
+    }
+
+    public GameEntry Game => _game;
+
+    private void Notify(string msg, bool error = false)
+    {
+        if (_overlay is { IsPanelOpen: true }) _overlay.ShowToast(msg, error);
+        else if (error) ThemedDialog.Error(this, msg);
+        else ThemedDialog.Info(this, msg);
+    }
+
+    private void EnsureOverlay()
+    {
+        if (_overlay is not null) return;
+        try
+        {
+            _overlay = new HostOverlayWindow(
+                this, HostArea, _game.Id, _game.DisplayTitle, $"原生嵌入 · {_game.EngineName}",
+                BuildOverlayActions, OverlaySummary, OverlayDetails, () => LogText.Text,
+                OverlayDiagnostics, OverlayCheatText,
+                RgssCheats.Supports(_game) ? (Func<RuntimeMapSnapshot?>)(() => _mapSnapshot) : null,
+                TeleportRgssMapAsync);
+            _overlay.Show();
+            _overlay.FollowHost();
+            var created = _overlay;
+            created.Closed += (_, _) =>
+            {
+                if (!ReferenceEquals(_overlay, created)) return;
+                _overlay = null;
+                if (_hostClosed || !IsLoaded || !IsVisible) return;
+                try { Dispatcher.BeginInvoke(new Action(EnsureOverlay), System.Windows.Threading.DispatcherPriority.Background); } catch { }
+            };
+        }
+        catch (Exception ex) { Log("悬浮面板创建失败：" + ex.Message); }
+    }
+
+    private string OverlaySummary()
+    {
+        if (_session is null) return "正在启动…";
+        return _session.IsEmbedded ? "运行中 · 已嵌入" : "运行中 · 已脱离（独立窗口）";
+    }
+
+    private string OverlayDetails()
+    {
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine($"引擎：{_game.EngineName}（{_game.EngineId}）");
+        sb.AppendLine($"宿主：原生窗口嵌入 · {ModeText.Text}");
+        sb.AppendLine($"状态：{OverlaySummary()}");
+        sb.AppendLine("最后错误：" + (_lastError.Length > 0 ? _lastError : "无"));
+        sb.AppendLine($"能力：运行 ✓ · 翻译 {(_apply is not null ? "写回" : "不适用")} · 作弊 {(CheatInstallButton.Visibility == Visibility.Visible ? "脚本（需安装）" : "—")} · 实时地图 {(RgssCheats.Supports(_game) ? "✓ RGSS（需安装脚本）" : "—")}");
+        try
+        {
+            var project = GTBox.Core.Storage.ProjectStore.Load(_game.Id);
+            foreach (var hint in GTBox.Core.Runtime.EngineBoundaryPreflight.Build(_game, project))
+                sb.AppendLine("边界提示：" + hint);
+        }
+        catch { }
+        sb.AppendLine($"目录：{_game.RootDir}");
+        if (!string.IsNullOrWhiteSpace(InfoText.Text)) sb.AppendLine(InfoText.Text);
+        return sb.ToString().TrimEnd();
+    }
+
+    private string OverlayDiagnostics()
+    {
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine("GTBox 内嵌运行 · 诊断信息");
+        sb.AppendLine("时间：" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+        sb.AppendLine("版本：" + (System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "?"));
+        sb.AppendLine("游戏：" + _game.DisplayTitle + " / " + _game.Id);
+        sb.AppendLine(OverlayDetails());
+        sb.AppendLine("------ 最近日志 ------");
+        sb.AppendLine(LogText.Text);
+        return sb.ToString();
+    }
+
+    private string OverlayCheatText() => string.IsNullOrWhiteSpace(CheatHintText.Text)
+        ? "「" + _game.EngineName + "」暂无作弊支持。"
+        : CheatHintText.Text + "\n\n更多修改器功能以游戏内 F8 面板为准；RGSS 实时地图会在安装/更新作弊脚本后显示在下方。";
+
+    /// <summary>P1-2：读 RGSS MapProbe 写出的 live-map\&lt;gameId&gt;.json；文件还没出现时给出可操作提示。</summary>
+    private void PollRgssMap()
+    {
+        try
+        {
+            var path = RgssMapProbe.OutputPath(_game);
+            if (!File.Exists(path))
+            {
+                if (_mapSnapshot is null || _mapSnapshot.HasMap)
+                    _mapSnapshot = new RuntimeMapSnapshot { Ok = false, Error = "等待 RGSS 脚本输出（请安装/更新作弊脚本并进入地图）" };
+                return;
+            }
+            var text = File.ReadAllText(path);
+            var snap = MvMzMapProbe.Parse(text);
+            if (snap.HasMap) _mapSnapshot = snap;
+            else if (_mapSnapshot is null) _mapSnapshot = snap; // 真错误才显示
+        }
+        catch
+        {
+            // 脚本写入与读取并发时可能读到半截 JSON；保留上一快照，下个 250ms 重试。
+        }
+    }
+
+    /// <summary>P1-2：点格传送 -> 写 live-map\&lt;gameId&gt;.cmd；RGSS MapProbe 下一 tick 消费并调 reserve_transfer。</summary>
+    private Task<(bool ok, string msg)> TeleportRgssMapAsync(int x, int y)
+    {
+        if (!RgssCheats.Supports(_game)) return Task.FromResult((false, "当前引擎不支持 RGSS 传送"));
+        if (_mapSnapshot is not { HasMap: true } snap) return Task.FromResult((false, "当前没有地图"));
+        if (x < 0 || y < 0 || x >= snap.Width || y >= snap.Height)
+            return Task.FromResult((false, "坐标超出地图范围"));
+        try
+        {
+            Directory.CreateDirectory(RgssMapProbe.OutputDir(_game));
+            File.WriteAllText(RgssMapProbe.CommandPath(_game), $"teleport {x} {y}\n", new System.Text.UTF8Encoding(false));
+            return Task.FromResult((true, "已发送到 RGSS 脚本"));
+        }
+        catch (Exception ex) { return Task.FromResult((false, ex.Message)); }
+    }
+
+    private IReadOnlyList<HostOverlayAction> BuildOverlayActions()
+    {
+        var list = new List<HostOverlayAction>
+        {
+            new() { Label = "应用译文", Category = "run", Visual = "primary",
+                    Enabled = _apply is not null && !_actionBusy,
+                    DisabledReason = _apply is null ? "当前没有可用的回写入口" : "正在处理上一个操作",
+                    Confirm = _session is not null
+                        ? "游戏正在运行，文件可能被占用，回写可能只写进一部分。\n\n建议先「结束游戏」再回写。仍要继续吗？"
+                        : null,
+                    Execute = ApplyFromOverlayAsync },
+            new() { Label = "还原最近备份", Category = "run",
+                    Enabled = _restore is not null && !_actionBusy,
+                    DisabledReason = _restore is null ? "没有备份入口" : "正在处理上一个操作",
+                    Execute = () => { OnRestoreClick(this, new RoutedEventArgs()); return Task.CompletedTask; } },
+            new() { Label = "重新嵌入", Category = "run", Enabled = _session is not null,
+                    DisabledReason = "游戏尚未启动",
+                    Execute = () => { OnReEmbedClick(this, new RoutedEventArgs()); return Task.CompletedTask; } },
+            new() { Label = "脱离窗口", Category = "run", Enabled = _session is not null,
+                    DisabledReason = "游戏尚未启动",
+                    Execute = () => { OnDetachClick(this, new RoutedEventArgs()); return Task.CompletedTask; } },
+            new() { Label = "强制重排", Category = "run", Enabled = _session is not null,
+                    DisabledReason = "游戏尚未启动",
+                    Execute = () => { OnForceRelayout(this, new RoutedEventArgs()); return Task.CompletedTask; } },
+            new() { Label = "截图", Category = "run", Enabled = _session is not null,
+                    DisabledReason = "游戏尚未启动",
+                    Execute = () => { OnScreenshot(this, new RoutedEventArgs()); return Task.CompletedTask; } },
+            new() { Label = "结束游戏", Category = "run", Visual = "danger", Enabled = _session is not null,
+                    DisabledReason = "游戏尚未启动",
+                    Confirm = "结束游戏进程？",
+                    Execute = () => { StopGameCore(); return Task.CompletedTask; } },
+            new() { Label = "关闭宿主", Category = "run", Visual = "danger",
+                    Confirm = "关闭宿主会结束当前游戏会话并退出嵌入窗口，确定关闭吗？",
+                    Execute = () => { Close(); return Task.CompletedTask; } }
+        };
+        if (CheatInstallButton.Visibility == Visibility.Visible)
+        {
+            list.Add(new HostOverlayAction
+            {
+                Label = "安装 / 更新作弊脚本", Category = "cheat",
+                Enabled = CheatInstallButton.IsEnabled && !_actionBusy,
+                DisabledReason = CheatInstallButton.IsEnabled ? "正在处理上一个操作" : "已安装",
+                Execute = () => { OnCheatInstall(this, new RoutedEventArgs()); return Task.CompletedTask; }
+            });
+            list.Add(new HostOverlayAction
+            {
+                Label = "卸载作弊脚本", Category = "cheat",
+                Enabled = CheatUninstallButton.IsEnabled && !_actionBusy,
+                DisabledReason = CheatUninstallButton.IsEnabled ? "正在处理上一个操作" : "未安装",
+                Execute = () => { OnCheatUninstall(this, new RoutedEventArgs()); return Task.CompletedTask; }
+            });
+        }
+        return list;
     }
 
     protected override void OnClosed(EventArgs e)
@@ -87,6 +277,12 @@ public partial class NativeHostWindow : Window
         try
         {
             Log("启动游戏并等待主窗口…");
+            if (RgssCheats.Supports(_game))
+            {
+                try { if (File.Exists(RgssMapProbe.OutputPath(_game))) File.Delete(RgssMapProbe.OutputPath(_game)); } catch { }
+                try { if (File.Exists(RgssMapProbe.CommandPath(_game))) File.Delete(RgssMapProbe.CommandPath(_game)); } catch { }
+                _mapSnapshot = null;
+            }
             // 按引擎准备翻译：Unity 导出 + 本地后端；Godot 生成覆盖包（不改原文件）
         _prep?.Dispose();
         _prep = null;
@@ -409,15 +605,20 @@ public partial class NativeHostWindow : Window
             }
             ResizeSessionToHost();
             Log($"强制重排完成：发了 {sent} 次尺寸变化，最后按面板 {target.width}×{target.height} 摆正。");
+            Notify("强制重排完成");
         }
         catch (Exception ex) { Log("强制重排失败：" + ex.Message); }
     }
 
-    private async void OnApplyClick(object sender, RoutedEventArgs e)
+    private async void OnApplyClick(object sender, RoutedEventArgs e) => await ApplyCoreAsync(false);
+
+    private Task ApplyFromOverlayAsync() => ApplyCoreAsync(true);
+
+    private async Task ApplyCoreAsync(bool confirmedByOverlay)
     {
         if (_actionBusy) return;
         if (_apply is null) { Log("当前没有可用的回写入口"); return; }
-        if (_session is not null && !ThemedDialog.Confirm(this,
+        if (!confirmedByOverlay && _session is not null && !ThemedDialog.Confirm(this,
                 "游戏正在运行，文件可能被占用，回写可能只写进一部分。\n\n建议先「结束游戏」再回写。仍要继续吗？", "应用译文"))
             return;
 
@@ -428,13 +629,12 @@ public partial class NativeHostWindow : Window
             Log("开始应用译文（写前自动备份）…");
             var (ok, msg) = await _apply();
             Log(msg);
-            if (ok) ThemedDialog.Info(this, msg, "应用译文");
-            else ThemedDialog.Error(this, msg, "应用译文");
+            Notify(ok ? "已应用译文" : ("应用失败：" + msg), !ok);
         }
         catch (Exception ex)
         {
             Log("应用失败：" + ex.Message);
-            ThemedDialog.Error(this, "应用失败：" + ex.Message, "应用译文");
+            Notify("应用失败：" + ex.Message, true);
         }
         finally { _actionBusy = false; SetActionButtons(true); }
     }
@@ -450,13 +650,12 @@ public partial class NativeHostWindow : Window
         {
             var (ok, msg) = await _restore();
             Log(msg);
-            if (ok) ThemedDialog.Info(this, msg, "还原最近备份");
-            else ThemedDialog.Error(this, "还原没有完全成功：\n" + msg, "还原最近备份");
+            Notify(ok ? "已还原最近备份" : ("还原没有完全成功：" + msg), !ok);
         }
         catch (Exception ex)
         {
             Log("还原失败：" + ex.Message);
-            ThemedDialog.Error(this, "还原失败：" + ex.Message, "还原最近备份");
+            Notify("还原失败：" + ex.Message, true);
         }
         finally { _actionBusy = false; SetActionButtons(true); }
     }
@@ -479,6 +678,7 @@ public partial class NativeHostWindow : Window
         _session?.Detach();
         ModeText.Text = "已脱离（游戏变成独立窗口）";
         Log("已解除父子关系，游戏在独立窗口继续运行");
+        Notify("已脱离窗口：游戏在独立窗口继续运行");
     }
 
     private void OnScreenshot(object sender, RoutedEventArgs e)
@@ -494,7 +694,7 @@ public partial class NativeHostWindow : Window
             else
                 ScreenCapture.SaveWindow(new WindowInteropHelper(this).Handle, file);
             Log("截图已保存：" + file);
-            ThemedDialog.Info(this, "已保存：\n" + file, "截图");
+            Notify("已保存截图：" + file);
         }
         catch (Exception ex) { Log("截图失败：" + ex.Message); }
     }
@@ -503,6 +703,12 @@ public partial class NativeHostWindow : Window
     {
         if (_session is null) return;
         if (!ThemedDialog.Confirm(this, "结束游戏进程？", "确认")) return;
+        StopGameCore();
+    }
+
+    private void StopGameCore()
+    {
+        if (_session is null) return;
         _session.Stop(true);
         _session = null;
         Log("已结束游戏");
@@ -511,20 +717,18 @@ public partial class NativeHostWindow : Window
 
     private void OnCollapseLeft(object sender, RoutedEventArgs e)
     {
-        var hide = LeftColumn.Width.Value > 0;
-        LeftColumn.Width = hide ? new GridLength(0) : new GridLength(250);
-        LeftPanel.Visibility = hide ? Visibility.Collapsed : Visibility.Visible;
-        // 列宽变了：布局跑完再按新面板尺寸摆放游戏窗口（否则停在旧位置）
+        // P0 起旧左右栏永久收起（新界面由 HostOverlayWindow 接管）；保留方法供旧自测钩子调用。
+        LeftColumn.Width = new GridLength(0);
+        LeftPanel.Visibility = Visibility.Collapsed;
         Dispatcher.BeginInvoke(new Action(() => ResizeSessionToHost()),
             System.Windows.Threading.DispatcherPriority.Loaded);
-        CollapseLeftButton.Content = hide ? "展开左侧" : "收起左侧";
+        CollapseLeftButton.Content = "收起左侧";
     }
 
     private void OnCollapseRight(object sender, RoutedEventArgs e)
     {
-        var hide = RightColumn.Width.Value > 0;
-        RightColumn.Width = hide ? new GridLength(0) : new GridLength(210);
-        RightPanel.Visibility = hide ? Visibility.Collapsed : Visibility.Visible;
+        RightColumn.Width = new GridLength(0);
+        RightPanel.Visibility = Visibility.Collapsed;
         Dispatcher.BeginInvoke(new Action(() => ResizeSessionToHost()),
             System.Windows.Threading.DispatcherPriority.Loaded);
     }

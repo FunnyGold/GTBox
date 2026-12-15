@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -9,9 +9,10 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>GTBox</AssemblyName>
     <RootNamespace>GTBox.App</RootNamespace>
-    <Version>1.84.71</Version>
-    <FileVersion>1.84.71.0</FileVersion>
+    <Version>1.84.75</Version>
+    <FileVersion>1.84.75.0</FileVersion>
     <ApplicationIcon>Assets\gtbox.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
     <Product>GTBox</Product>
     <Company>GTBox</Company>
     <Description>游戏文本翻译 / 汉化工作台</Description>

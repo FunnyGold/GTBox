@@ -1,5 +1,5 @@
-﻿param(
-    [string]$Version = "1.84.71",
+param(
+    [string]$Version = "1.84.75",
     [switch]$SkipZip
 )
 
@@ -33,7 +33,7 @@ Copy-Item "README.md" $outDir -Force
 New-Item -ItemType Directory -Force -Path (Join-Path $outDir "docs") | Out-Null
 Copy-Item "docs\*" (Join-Path $outDir "docs") -Recurse -Force
 New-Item -ItemType Directory -Force -Path (Join-Path $outDir "_analysis") | Out-Null
-Copy-Item "_analysis\MTool-解析报告.md" (Join-Path $outDir "_analysis") -Force
+Copy-Item "_analysis\*.md" (Join-Path $outDir "_analysis") -Force
 New-Item -ItemType Directory -Force -Path (Join-Path $outDir "tests\fixtures") | Out-Null
 Get-ChildItem "tests\fixtures" -Directory | ForEach-Object {
     Copy-Item $_.FullName (Join-Path $outDir "tests\fixtures") -Recurse -Force

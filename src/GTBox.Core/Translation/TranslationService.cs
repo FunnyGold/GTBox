@@ -1,4 +1,4 @@
-﻿using System.Security.Cryptography;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using GTBox.Core.Models;
@@ -593,6 +593,46 @@ public sealed class TranslationService
     /// <summary>本次运行是否自动放大过 max_tokens（思考模型把额度吃光时）。</summary>
     public int EscalatedTokens { get; private set; }
 
+    // P1-6：本轮 token 用量（仅在 provider 返回 usage 时累计；每次 RunAsync 重置）。
+    private long _runPromptTokens, _runCompletionTokens, _runTotalTokens;
+    private int _runUsageResponses;
+    public long RunPromptTokens => Interlocked.Read(ref _runPromptTokens);
+    public long RunCompletionTokens => Interlocked.Read(ref _runCompletionTokens);
+    public long RunTotalTokens => Interlocked.Read(ref _runTotalTokens);
+    public int RunUsageResponses => Volatile.Read(ref _runUsageResponses);
+    public bool RunHasTokenUsage => RunTotalTokens > 0;
+
+    private void AccumulateUsage(ProviderContext c)
+    {
+        if (c.AccumulatedTotalTokens <= 0) return;
+        Interlocked.Add(ref _runPromptTokens, c.AccumulatedPromptTokens);
+        Interlocked.Add(ref _runCompletionTokens, c.AccumulatedCompletionTokens);
+        Interlocked.Add(ref _runTotalTokens, c.AccumulatedTotalTokens);
+        Interlocked.Add(ref _runUsageResponses, c.UsageResponseCount);
+    }
+
+    /// <summary>本轮用量文本；配置了该 provider 的 PromptPricePerMillion/CompletionPricePerMillion 时附估算费用。</summary>
+    public string BuildUsageSummary(ProviderSettings ps)
+        => FormatUsage(RunPromptTokens, RunCompletionTokens, RunTotalTokens, RunUsageResponses, ps);
+
+    public static string FormatUsage(long prompt, long completion, long total, int responses, ProviderSettings ps)
+    {
+        if (total <= 0) return "";
+        var s = $"Token 本轮 {total:N0}（输入 {prompt:N0} / 输出 {completion:N0}，{responses} 次带 usage）";
+        if (ps.PromptPricePerMillion > 0 || ps.CompletionPricePerMillion > 0)
+        {
+            var cost = (prompt * ps.PromptPricePerMillion + completion * ps.CompletionPricePerMillion) / 1_000_000.0;
+            s += $" · 估算费用 {cost:0.####}";
+        }
+        return s;
+    }
+
+    /// <summary>P1-6：累计 token 达到预算时返回提醒后缀；预算 0 或未达到返回空串。</summary>
+    public static string FormatBudgetWarning(long cumulativeTokens, long budgetTokens)
+        => budgetTokens > 0 && cumulativeTokens >= budgetTokens
+            ? $" · ⚠ 已达 token 预算 {budgetTokens:N0}"
+            : "";
+
     /// <summary>模型名看起来是思考型（qwen3-thinking / deepseek-reasoner / r1 / qwq…）。</summary>
     public static bool LooksLikeThinkingModel(string? model)
     {
@@ -603,11 +643,13 @@ public sealed class TranslationService
     }
 
     private static bool IsThinkingOnlyError(Exception ex)
-        => ex.Message.Contains("只输出了思考内容", StringComparison.Ordinal);
+        => ex is TranslationException { FailureKind: "thinking_only" } ||
+           ex.Message.Contains("只输出了思考内容", StringComparison.Ordinal);
 
-    /// <summary>输出被截断（finish=length）或条数不匹配——加大 max_tokens 往往就好了。</summary>
+    /// <summary>输出被截断（finish_reason=length）或条数不匹配——加大 max_tokens 往往就好了。</summary>
     private static bool LooksTruncated(Exception ex)
-        => ex.Message.Contains("finish=length", StringComparison.Ordinal) ||
+        => ex is TranslationException { FinishReason: "length" } ||
+           ex.Message.Contains("finish=length", StringComparison.Ordinal) ||
            ex.Message.Contains("条数不匹配", StringComparison.Ordinal);
 
     /// <summary>复制一份把 max_tokens 放大的引擎设置（0 视为 1024 起步）。</summary>
@@ -620,11 +662,13 @@ public sealed class TranslationService
             MaxCharsPerRequest = s.MaxCharsPerRequest, RequestsPerSecond = s.RequestsPerSecond,
             Extra = s.Extra, DisableThinking = s.DisableThinking, MaxTokens = tokens
         };
-        return new ProviderContext
+        var clonedCtx = new ProviderContext
         {
             Settings = clone, Http = ctx.Http, TimeoutSeconds = ctx.TimeoutSeconds,
             GlossaryHint = ctx.GlossaryHint
         };
+        clonedCtx.CopyAccumulatedFrom(ctx);
+        return clonedCtx;
     }
 
     /// <summary>复制一份关掉思考的引擎设置（ProviderContext 是 init-only，只能重建）。</summary>
@@ -637,11 +681,13 @@ public sealed class TranslationService
             MaxCharsPerRequest = s.MaxCharsPerRequest, RequestsPerSecond = s.RequestsPerSecond,
             Extra = s.Extra, DisableThinking = true, MaxTokens = s.MaxTokens
         };
-        return new ProviderContext
+        var clonedCtx = new ProviderContext
         {
             Settings = clone, Http = ctx.Http, TimeoutSeconds = ctx.TimeoutSeconds,
             GlossaryHint = ctx.GlossaryHint
         };
+        clonedCtx.CopyAccumulatedFrom(ctx);
+        return clonedCtx;
     }
 
     private HttpClient Http(int timeoutSeconds)
@@ -677,6 +723,10 @@ public sealed class TranslationService
         ArgumentNullException.ThrowIfNull(cache);
         // 捕获进 lambda 之后，可空分析不再认前面的断言，这里换成明确的非空局部变量
         var gl = glossary ?? throw new ArgumentNullException(nameof(glossary));
+        Interlocked.Exchange(ref _runPromptTokens, 0);
+        Interlocked.Exchange(ref _runCompletionTokens, 0);
+        Interlocked.Exchange(ref _runTotalTokens, 0);
+        Interlocked.Exchange(ref _runUsageResponses, 0);
 
         var targets = project.Segments.Where(selector).ToList();
         if (targets.Count == 0)
@@ -771,8 +821,19 @@ public sealed class TranslationService
                     return;
                 }
 
-                var (results, lastError) = await TranslatePendingAsync(provider, pending,
-                    project.SourceLang, project.TargetLang, ctx, chunk.Hint, settings.RetryCount, ct);
+                var chunkCtx = new ProviderContext
+                {
+                    Settings = ctx.Settings, Http = ctx.Http, TimeoutSeconds = ctx.TimeoutSeconds,
+                    GlossaryHint = ctx.GlossaryHint
+                };
+                IReadOnlyList<string>? results;
+                Exception? lastError;
+                try
+                {
+                    (results, lastError) = await TranslatePendingAsync(provider, pending,
+                        project.SourceLang, project.TargetLang, chunkCtx, chunk.Hint, settings.RetryCount, ct);
+                }
+                finally { AccumulateUsage(chunkCtx); }
 
                 if (results is null || results.Count != pending.Count)
                 {

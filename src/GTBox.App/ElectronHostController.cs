@@ -1,0 +1,458 @@
+using System.IO;
+using System.Text;
+using System.Threading;
+using GTBox.Core;
+using GTBox.Core.Models;
+using GTBox.Core.Runtime;
+
+namespace GTBox.App;
+
+/// <summary>
+/// Electron/CDP 运行时宿主控制器（无 Window/XAML）：持有 ElectronRuntimeSession 与统一的 HostOverlayWindow。
+/// 游戏仍是独立 Electron 窗口；覆盖层只提供统一的悬浮按钮、三页签、状态/动作与危险确认。
+/// </summary>
+public sealed class ElectronHostController
+{
+    private const int MaxLogChars = 12000;
+    private readonly GameEntry _game;
+    private readonly RuntimeDictionary _dict;
+    private readonly ElectronWindowAnchor _anchor;
+    private readonly HostOverlayWindow _overlay;
+
+    private ElectronRuntimeSession? _session;
+    private string _log = "";
+    private string _lastError = "";
+    private string _stats = "";
+    private string _pageUrl = "";
+    private int _port;
+    private bool _starting = true;
+    private bool _startFailed;
+    private bool _injectionFailed;
+    private bool _injected;
+    private bool _translationEnabled;
+    private bool _actionBusy;
+    private bool _ending;
+    private bool _closed;
+    private bool _overlayClosed;
+    private bool _started;
+
+    /// <summary>当前打开的 Electron 悬浮宿主（与 RuntimeHostWindow.OpenWindows 同思路：同一游戏只开一个）。</summary>
+    public static readonly List<ElectronHostController> OpenHosts = new();
+
+    public GameEntry Game => _game;
+    public bool IsClosed => _closed || _overlayClosed;
+    public event EventHandler? Closed;
+
+    public ElectronHostController(GameEntry game, TranslationProject? project)
+    {
+        _game = game;
+        _dict = project is null
+            ? RuntimeDictionary.FromSegments(Array.Empty<Segment>())
+            : RuntimeDictionary.FromSegments(project.Segments);
+        _anchor = new ElectronWindowAnchor(game.RootDir ?? "");
+        _overlay = new HostOverlayWindow(
+            _anchor,
+            game.Id,
+            game.DisplayTitle,
+            "Electron 独立窗口 · CDP 附加（不改游戏文件）",
+            BuildActions, OverlaySummary, OverlayDetails, () => _log,
+            OverlayDiagnostics, OverlayCheatText);
+        _overlay.Closed += OnOverlayClosed;
+    }
+
+    public void Start()
+    {
+        if (_started || _closed) return;
+        _started = true;
+        _overlay.Show();
+        if (!OpenHosts.Contains(this)) OpenHosts.Add(this);
+        _ = StartAsync();
+    }
+
+    public void Activate()
+    {
+        if (_closed || _overlayClosed) return;
+        try
+        {
+            _overlay.Show();
+            _overlay.Activate();
+        }
+        catch { }
+    }
+
+    private async Task StartAsync()
+    {
+        try
+        {
+            Log("启动游戏并等待调试端口…");
+            var port = ElectronRuntimeSession.FreePort();
+            _port = port;
+            ElectronRuntimeSession session;
+            try
+            {
+                session = await ElectronRuntimeSession.StartAsync(_game, port, TimeSpan.FromSeconds(90));
+            }
+            catch (Exception ex)
+            {
+                if (!_closed)
+                {
+                    _startFailed = true;
+                    Log("附加失败：" + ex.Message);
+                }
+                return;
+            }
+
+            // 等待期间覆盖层已关闭：只断开，不把会话挂到已销毁的 UI 上。
+            if (_closed)
+            {
+                await StopQuietlyAsync(session, killGame: false);
+                return;
+            }
+
+            _session = session;
+            _pageUrl = session.PageUrl ?? "";
+            _anchor.Bind(session.ProcessId, () => session.HasExited, () => session.MainWindowHandle);
+            if (_closed) return;
+            Log($"已附加：{_pageUrl}（端口 {port}）");
+
+            if (_dict.Count > 0)
+            {
+                try { await session.InjectAsync(_dict); }
+                catch (Exception ex)
+                {
+                    if (!_closed && ReferenceEquals(_session, session))
+                    {
+                        _injectionFailed = true;
+                        Log("注入失败：" + ex.Message);
+                    }
+                    return;
+                }
+                if (_closed || !ReferenceEquals(_session, session)) return;
+                _injected = true;
+                _injectionFailed = false;
+                _translationEnabled = true;
+                Log("注入完成（词典 " + _dict.Count.ToString("N0") + " 条）");
+            }
+            else
+            {
+                Log("项目里还没有译文，先只附加；翻译开关不可用。");
+            }
+
+            if (_closed || !ReferenceEquals(_session, session)) return;
+            await RefreshStatsCoreAsync(session);
+        }
+        catch (Exception ex)
+        {
+            if (!_closed)
+            {
+                if (_session is null) _startFailed = true;
+                Log("启动失败：" + ex.Message);
+            }
+        }
+        finally
+        {
+            _starting = false;
+            RefreshOverlayIfOpen();
+        }
+    }
+
+    private async Task ToggleTranslationAsync()
+    {
+        if (_actionBusy || _ending || _closed) return;
+        var session = _session;
+        if (session is null || _dict.Count == 0 || !_injected) return;
+        var target = !_translationEnabled;
+        _actionBusy = true;
+        RefreshOverlayIfOpen();
+        try
+        {
+            await session.ToggleAsync(target);
+            if (_closed || !ReferenceEquals(_session, session)) return;
+            // 只有 await 成功返回后才翻转 UI/缓存状态；异常时保持旧状态。
+            _translationEnabled = target;
+            Log(target ? "翻译：开" : "翻译：关（恢复原文）");
+            await RefreshStatsCoreAsync(session);
+            if (!_closed) _overlay.ShowToast(target ? "运行时翻译已开启" : "运行时翻译已关闭，已恢复原文");
+        }
+        catch (Exception ex)
+        {
+            if (!_closed)
+            {
+                Log("切换失败：" + ex.Message);
+                _overlay.ShowToast("切换失败：" + ex.Message, true);
+            }
+        }
+        finally
+        {
+            _actionBusy = false;
+            RefreshOverlayIfOpen();
+        }
+    }
+
+    private async Task RefreshStatsForActionAsync()
+    {
+        if (_actionBusy || _ending || _closed) return;
+        var session = _session;
+        if (session is null) return;
+        _actionBusy = true;
+        RefreshOverlayIfOpen();
+        try
+        {
+            var ok = await RefreshStatsCoreAsync(session);
+            if (_closed) return;
+            if (!ok)
+            {
+                _overlay.ShowToast("读取统计失败，详见状态页日志", true);
+                return;
+            }
+            _overlay.ShowToast(string.IsNullOrWhiteSpace(_stats) ? "还没有统计" : _stats);
+        }
+        finally
+        {
+            _actionBusy = false;
+            RefreshOverlayIfOpen();
+        }
+    }
+
+    private async Task<bool> RefreshStatsCoreAsync(ElectronRuntimeSession session)
+    {
+        try
+        {
+            var raw = await session.StatsAsync();
+            if (_closed || !ReferenceEquals(_session, session)) return false;
+            _stats = raw ?? "";
+            return true;
+        }
+        catch (Exception ex)
+        {
+            if (!_closed && ReferenceEquals(_session, session)) Log("读取统计失败：" + ex.Message);
+            return false;
+        }
+    }
+
+    private async Task TakeScreenshotAsync()
+    {
+        if (_actionBusy || _ending || _closed) return;
+        var session = _session;
+        if (session is null) return;
+        _actionBusy = true;
+        RefreshOverlayIfOpen();
+        try
+        {
+            var dir = Path.Combine(AppPaths.DataDir, "screenshots");
+            Directory.CreateDirectory(dir);
+            var file = Path.Combine(dir, $"{_game.Id}-electron-{DateTime.Now:yyyyMMdd-HHmmss}.png");
+            await session.ScreenshotAsync(file);
+            if (_closed || !ReferenceEquals(_session, session)) return;
+            Log("截图已保存：" + file);
+            _overlay.ShowToast("已保存：\n" + file);
+        }
+        catch (Exception ex)
+        {
+            if (!_closed)
+            {
+                Log("截图失败：" + ex.Message);
+                _overlay.ShowToast("截图失败：" + ex.Message, true);
+            }
+        }
+        finally
+        {
+            _actionBusy = false;
+            RefreshOverlayIfOpen();
+        }
+    }
+
+    private async Task EndGameAsync()
+    {
+        if (_ending || _closed) return;
+        var session = Interlocked.Exchange(ref _session, null);
+        if (session is null) return;
+        _ending = true;
+        _closed = true;
+        _injected = false;
+        _translationEnabled = false;
+        try
+        {
+            await session.StopAsync(killGame: true);
+            Log("已结束游戏");
+        }
+        catch (Exception ex) { Log("结束失败：" + ex.Message); }
+        finally { CloseOverlaySafely(); }
+    }
+
+    private async Task CloseToolbarAsync()
+    {
+        if (_ending || _overlayClosed) return;
+        _ending = true;
+        _closed = true;
+        _injected = false;
+        _translationEnabled = false;
+        var session = Interlocked.Exchange(ref _session, null);
+        if (session is not null)
+        {
+            try
+            {
+                await session.StopAsync(killGame: false);
+                Log("已断开 CDP（游戏继续运行）");
+            }
+            catch (Exception ex) { Log("断开失败：" + ex.Message); }
+        }
+        CloseOverlaySafely();
+    }
+
+    private void CloseOverlaySafely()
+    {
+        if (_overlayClosed) return;
+        try { _overlay.Close(); } catch { }
+    }
+
+    private async void OnOverlayClosed(object? sender, EventArgs e)
+    {
+        if (_overlayClosed) return;
+        _overlayClosed = true;
+        _closed = true;
+        _ending = true;
+        _starting = false;
+        _injected = false;
+        _translationEnabled = false;
+        OpenHosts.Remove(this);
+        try { Closed?.Invoke(this, EventArgs.Empty); } catch { }
+
+        // 覆盖层关闭（包括游戏自行退出导致的关闭）：若还有会话，只断开 CDP，不结束游戏进程。
+        // 结束游戏/关闭工具栏路径在 await 前已把 _session 取走，因此不会重复 StopAsync。
+        var session = Interlocked.Exchange(ref _session, null);
+        if (session is not null) await StopQuietlyAsync(session, killGame: false);
+    }
+
+    private static async Task StopQuietlyAsync(ElectronRuntimeSession session, bool killGame)
+    {
+        try { await session.StopAsync(killGame); } catch { }
+    }
+
+    private void RefreshOverlayIfOpen()
+    {
+        if (_closed || _overlayClosed) return;
+        try { _overlay.RefreshOverlay(); } catch { }
+    }
+
+    private void Log(string msg)
+    {
+        var line = $"[{DateTime.Now:HH:mm:ss}] {msg}\n";
+        _log += line;
+        if (_log.Length > MaxLogChars) _log = _log[^MaxLogChars..];
+        if (msg.Contains("失败") || msg.Contains("错误") || msg.Contains("异常") || msg.Contains("超时"))
+            _lastError = line.Trim();
+    }
+
+    private IReadOnlyList<HostOverlayAction> BuildActions()
+    {
+        var hasDict = _dict.Count > 0;
+        var canUseSession = _session is not null && !_ending && !_actionBusy && !_closed;
+        var on = _translationEnabled;
+        var canTranslate = canUseSession && hasDict && _injected;
+
+        string toggleLabel = !hasDict
+            ? "运行时翻译：无可用译文"
+            : !_injected
+                ? "运行时翻译：尚未就绪"
+                : (on ? "运行时翻译：开（点击关闭）" : "运行时翻译：关（点击开启）");
+        string toggleReason = !hasDict
+            ? "还没有可用译文：先提取并翻译/导入"
+            : !_injected
+                ? (_startFailed ? "附加失败，详见状态页日志"
+                    : _injectionFailed ? "注入失败，详见状态页日志"
+                    : _starting ? "正在注入运行时翻译"
+                    : "尚未注入，详见状态页日志")
+                : SessionDisabledReason();
+
+        return new List<HostOverlayAction>
+        {
+            new()
+            {
+                Label = toggleLabel, Category = "run", Visual = on ? "primary" : "normal",
+                Enabled = canTranslate, DisabledReason = toggleReason, Execute = ToggleTranslationAsync
+            },
+            new()
+            {
+                Label = "运行时统计", Category = "run", Enabled = canUseSession,
+                DisabledReason = SessionDisabledReason(), Execute = RefreshStatsForActionAsync
+            },
+            new()
+            {
+                Label = "截图", Category = "run", Enabled = canUseSession,
+                DisabledReason = SessionDisabledReason(), Execute = TakeScreenshotAsync
+            },
+            new()
+            {
+                Label = "结束游戏", Category = "run", Visual = "danger", Enabled = canUseSession,
+                DisabledReason = SessionDisabledReason(), Confirm = "结束游戏进程？", Execute = EndGameAsync
+            },
+            new()
+            {
+                Label = "关闭工具栏", Category = "run", Enabled = !_ending && !_overlayClosed,
+                DisabledReason = _ending ? "正在关闭" : "已关闭",
+                Confirm = "关闭后将仅断开 CDP 连接，游戏会继续运行，运行时翻译也会停止。\n\n确定关闭悬浮工具栏吗？",
+                Execute = CloseToolbarAsync
+            }
+        };
+    }
+
+    private string SessionDisabledReason()
+    {
+        if (_ending) return "正在关闭";
+        if (_startFailed) return "附加失败，详见状态页日志";
+        if (_session is null) return _starting ? "正在启动游戏并等待 CDP 附加" : "游戏尚未附加";
+        if (_actionBusy) return "正在处理上一个操作";
+        return "当前不可用";
+    }
+
+    private string OverlaySummary()
+    {
+        if (_closed || _overlayClosed || _ending) return "已结束";
+        if (_startFailed) return "附加失败";
+        if (_starting)
+            return _session is null
+                ? "正在启动 Electron 游戏并等待调试端口…"
+                : (_dict.Count == 0 ? "已附加 · 正在读取统计…" : "已附加 · 正在注入运行时翻译…");
+        if (_injectionFailed) return "已附加 · 注入失败";
+        if (_dict.Count == 0) return "已附加 · 未加载译文（先只附加）";
+        if (!_injected) return "已附加 · 尚未注入";
+        return _translationEnabled ? "已附加 · 运行时翻译中" : "已附加 · 运行时翻译已关闭（显示原文）";
+    }
+
+    private string OverlayDetails()
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine($"引擎：{_game.EngineName}（{_game.EngineId}）");
+        sb.AppendLine("宿主：Electron 独立窗口 · CDP 附加注入（不改游戏文件）");
+        sb.AppendLine("状态：" + OverlaySummary());
+        sb.AppendLine("最后错误：" + (string.IsNullOrWhiteSpace(_lastError) ? "无" : _lastError));
+        sb.AppendLine("端口：" + (_port > 0 ? _port.ToString() : "—"));
+        sb.AppendLine("页面：" + (string.IsNullOrWhiteSpace(_pageUrl) ? "—" : _pageUrl));
+        sb.AppendLine($"词典：{_dict.Count:N0} 条 · 运行时翻译：{(_dict.Count == 0 ? "无可用译文" : (_injected ? (_translationEnabled ? "开" : "关") : "未就绪"))}");
+        sb.AppendLine("能力：运行 ✓ · 翻译 " + (_dict.Count > 0 ? "✓" : "—") + " · 截图 ✓ · 修改器 — · 实时地图 —");
+        sb.AppendLine("提示：仅支持由 GTBox 启动的实例；已有游戏实例请先退出，且游戏需支持 --remote-debugging-port。");
+        sb.AppendLine("统计：" + (string.IsNullOrWhiteSpace(_stats) ? "暂无" : _stats));
+        sb.AppendLine("目录：" + _game.RootDir);
+        return sb.ToString().TrimEnd();
+    }
+
+    private string OverlayDiagnostics()
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine("GTBox Electron 悬浮工具栏 · 诊断信息");
+        sb.AppendLine("时间：" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+        sb.AppendLine("版本：" + (System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "?"));
+        sb.AppendLine("游戏：" + _game.DisplayTitle + " / " + _game.Id);
+        sb.AppendLine(OverlayDetails());
+        sb.AppendLine("------ 最近日志 ------");
+        sb.AppendLine(_log);
+        return sb.ToString();
+    }
+
+    private string OverlayCheatText()
+    {
+        return "Electron 通道当前只提供运行时翻译、统计、截图与诊断，未接入修改器或实时地图。\n\n" +
+               "这里的翻译通过 CDP 注入到由 GTBox 启动的游戏窗口，不改写游戏文件。";
+    }
+}

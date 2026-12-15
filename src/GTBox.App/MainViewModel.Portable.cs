@@ -43,7 +43,7 @@ public partial class MainViewModel
             StatusText = $"已导出还原包（{count} 个文件，备份于 {backup.CreatedText}）";
             Log.Info($"导出还原包 → {path}（{count} 个文件）");
             Ui.Info($"已导出便携还原包：\n{path}\n\n包含 {count} 个文件 + 还原说明。\n" +
-                    $"内容是 {backup.CreatedText} 那次回写**之前**的文件状态" +
+                    $"内容是 {backup.CreatedText} 那次回写之前的文件状态" +
                     "（只有当这份是最早那次回写的备份时，它才是未汉化的原版）。\n\n" +
                     "换电脑时把这个 zip 和游戏一起带过去：\n" +
                     "· 装了 GTBox：选「从还原包复原…」\n" +
