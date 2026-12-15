@@ -65,6 +65,9 @@ public sealed class ConstructivistHostOverlayWindow : Window
     private string _mapSig = "";
     private RuntimeMapSnapshot? _lastMapSnap;
     private int _mapEventFilter;
+    private double _mapCellSize = 1;
+    private int _mapDrawWidth;
+    private int _mapDrawHeight;
     private readonly TextBox _mapXBox;
     private readonly TextBox _mapYBox;
     private readonly TextBlock _modifierInfoText;
@@ -169,6 +172,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
         _mapEventsText = MakeReadOnlyText();
         _mapEventFilterRow = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
         _mapCanvas = new Canvas { Background = Card };
+        _mapCanvas.MouseLeftButtonDown += OnMapCanvasMouseDown;
         _mapFrame = new Border
         {
             Background = Card, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(2),
@@ -273,6 +277,8 @@ public sealed class ConstructivistHostOverlayWindow : Window
         _toastTimer.Tick += (_, _) => { _toastTimer.Stop(); _toast.Visibility = Visibility.Collapsed; };
         Loaded += (_, _) =>
         {
+            if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_NEW_OVERLAY_MAP_FILTER"), out var mapFilter))
+                _mapEventFilter = Math.Clamp(mapFilter, 0, 4);
             FollowHost();
             RefreshOverlay();
             _refreshTimer.Start();
@@ -739,7 +745,12 @@ public sealed class ConstructivistHostOverlayWindow : Window
         chip.MouseLeftButtonDown += (_, _) =>
         {
             _mapEventFilter = filter;
-            if (_lastMapSnap is not null) UpdateMapEventText(_lastMapSnap);
+            if (_lastMapSnap is not null)
+            {
+                _mapSig = "";
+                UpdateMapEventText(_lastMapSnap);
+                DrawMapPreview(_lastMapSnap);
+            }
         };
         _mapEventFilterRow.Children.Add(chip);
     }
@@ -758,15 +769,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
     private void UpdateMapEventText(RuntimeMapSnapshot snap)
     {
         var events = snap.Events ?? new List<RuntimeMapEvent>();
-        IEnumerable<RuntimeMapEvent> filtered = _mapEventFilter switch
-        {
-            1 => events.Where(e => e.CanTrigger),
-            2 => events.Where(e => e.Trigger == 0),
-            3 => events.Where(e => e.Trigger is 1 or 2),
-            4 => events.Where(e => e.Trigger is 3 or 4 or -1),
-            _ => events
-        };
-        var list = filtered.ToList();
+        var list = FilterMapEvents(events);
         var sb = new System.Text.StringBuilder();
         sb.AppendLine($"事件列表（{list.Count}/{events.Count}）");
         foreach (var ev in list.Take(12))
@@ -775,6 +778,27 @@ public sealed class ConstructivistHostOverlayWindow : Window
         else if (list.Count > 12) sb.AppendLine($"… 还有 {list.Count - 12} 个未展开");
         _mapEventsText.Text = sb.ToString();
         UpdateMapEventFiltersVisual();
+    }
+
+    private List<RuntimeMapEvent> FilterMapEvents(IEnumerable<RuntimeMapEvent> events) => (_mapEventFilter switch
+    {
+        1 => events.Where(e => e.CanTrigger),
+        2 => events.Where(e => e.Trigger == 0),
+        3 => events.Where(e => e.Trigger is 1 or 2),
+        4 => events.Where(e => e.Trigger is 3 or 4 or -1),
+        _ => events
+    }).ToList();
+
+    private void OnMapCanvasMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        if (_lastMapSnap is null || _mapCellSize <= 0) return;
+        var p = e.GetPosition(_mapCanvas);
+        var x = (int)(p.X / _mapCellSize);
+        var y = (int)(p.Y / _mapCellSize);
+        if (x < 0 || y < 0 || x >= _mapDrawWidth || y >= _mapDrawHeight) return;
+        _mapXBox.Text = x.ToString();
+        _mapYBox.Text = y.ToString();
+        ShowToast($"已选择地图坐标 ({x},{y})；点「传送到坐标」执行", false);
     }
 
     private void DrawMapPreview(RuntimeMapSnapshot snap)
@@ -787,13 +811,16 @@ public sealed class ConstructivistHostOverlayWindow : Window
             _mapSig = "";
             return;
         }
-        var events = snap.Events ?? new List<RuntimeMapEvent>();
-        var sig = $"{snap.MapId}|{snap.Width}x{snap.Height}|{snap.PlayerX},{snap.PlayerY}|{events.Count}|{cells.GetHashCode()}";
+        var events = FilterMapEvents(snap.Events ?? new List<RuntimeMapEvent>());
+        var sig = $"{snap.MapId}|{snap.Width}x{snap.Height}|{snap.PlayerX},{snap.PlayerY}|{events.Count}|{_mapEventFilter}|{cells.GetHashCode()}";
         if (sig == _mapSig) return;
         _mapSig = sig;
         _mapCanvas.Children.Clear();
         var cell = Math.Min(24.0, Math.Min(380.0 / snap.Width, 180.0 / snap.Height));
         if (cell < 2.0) cell = 2.0;
+        _mapCellSize = cell;
+        _mapDrawWidth = snap.Width;
+        _mapDrawHeight = snap.Height;
         _mapCanvas.Width = snap.Width * cell;
         _mapCanvas.Height = snap.Height * cell;
         for (var y = 0; y < snap.Height; y++)
