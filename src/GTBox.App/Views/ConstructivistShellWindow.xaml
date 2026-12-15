@@ -576,6 +576,23 @@
                         </DataGrid>
                     </Border>
                 </Grid>
+                <!-- 工具箱 · 04 Unity 汉化包（真实绑定） -->
+                <Grid x:Name="ToolboxUnityPanel" Grid.Row="3" Margin="0,18,0,0" Visibility="Collapsed">
+                    <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="20,16" VerticalAlignment="Top">
+                        <StackPanel>
+                            <TextBlock Text="Unity 运行时汉化包（XUnity.AutoTranslator）" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="18"/>
+                            <TextBlock Text="{Binding XUnityHintText}" Foreground="#6E6758" FontSize="11.5" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                <Button Command="{Binding ExportXUnityCommand}" Style="{StaticResource CButtonSignal}" Margin="0,0,10,0" ToolTip="把当前项目里已翻译的条目导出成 XUnity 的 Translation/&lt;语言&gt;/Text/GTBox.txt"><TextBlock Text="导出译文表 →" Foreground="#FFFFFF" FontWeight="Bold"/></Button>
+                                <Button Command="{Binding ImportXUnityCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" ToolTip="递归读 Translation 目录里的 .txt（原文=译文），把已有的运行时译文收进项目"><TextBlock Text="导入 XUnity 译文…" Foreground="#17140F" FontWeight="Bold"/></Button>
+                            </StackPanel>
+                            <Border Height="2" Background="#17140F" Margin="0,16,0,10"/>
+                            <TextBlock Text="使用步骤" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="10.5"/>
+                            <TextBlock Foreground="#17140F" FontSize="11.5" Margin="0,6,0,0" TextWrapping="Wrap" LineHeight="21"
+                                       Text="① 给游戏装 BepInEx + XUnity.AutoTranslator&#10;② 在 GTBox 里提取并翻译这个游戏&#10;③ 点「导出译文表 →」&#10;④ 把 Translation 目录放到 BepInEx\Translation\ 下，重启游戏。"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
                 <Border x:Name="ToolboxPlaceholder" Grid.Row="3" Margin="0,22,0,0" Visibility="Collapsed" BorderBrush="#17140F" BorderThickness="2" Background="#F5EEE0" Padding="30">
                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                             <TextBlock x:Name="ToolboxPlaceholderTitle" Text="此页签施工中" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="22"/>
