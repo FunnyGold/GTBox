@@ -620,6 +620,54 @@
                                    Text="解包出来的 *.po / *.csv 到「外部文件」页签里选文件翻译，翻完保存回原文件，再用「目录打包成 pck…」重新打包。"/>
                     </StackPanel>
                 </Grid>
+                <!-- 工具箱 · 02 存档修改（真实绑定首版） -->
+                <Grid x:Name="ToolboxSavePanel" Grid.Row="3" Margin="0,18,0,0" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="240"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="10">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="存档文件" Foreground="#17140F" FontWeight="Bold" FontSize="13" Margin="4,2,4,6"/>
+                            <TextBlock DockPanel.Dock="Bottom" Text="{Binding SaveHint}" Foreground="#6E6758" FontSize="10" Margin="4,6,4,2" TextWrapping="Wrap"/>
+                            <ListBox ItemsSource="{Binding SaveFiles}" SelectedItem="{Binding SelectedSaveFile, Mode=TwoWay}" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem"><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Padding" Value="4,4"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border x:Name="bd" Background="Transparent" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border><ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter TargetName="bd" Property="Background" Value="#D8CDB6"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style></ListBox.ItemContainerStyle>
+                                <ListBox.ItemTemplate><DataTemplate><StackPanel><TextBlock Text="{Binding Name}" Foreground="#17140F" FontSize="11.5" FontWeight="Bold" TextTrimming="CharacterEllipsis"/><TextBlock Text="{Binding ModifiedText}" Foreground="#6E6758" FontSize="10"/></StackPanel></DataTemplate></ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
+                    </Border>
+                    <Grid Grid.Column="2">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="{Binding SaveFormatText}" Foreground="#6E6758" FontSize="11"/>
+                            <TextBlock Text="{Binding SelectedSaveFile.Path}" Foreground="#6E6758" FontFamily="Consolas" FontSize="10" TextTrimming="CharacterEllipsis" ToolTip="{Binding SelectedSaveFile.Path}" Margin="0,2,0,0"/>
+                            <WrapPanel Margin="0,8,0,0">
+                                <Button Command="{Binding RefreshSavesCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="刷新存档" Foreground="#17140F" FontWeight="Bold"/></Button>
+                                <Button Command="{Binding PickSaveDirCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="选择存档文件夹" Foreground="#17140F" FontWeight="Bold"/></Button>
+                                <Button Command="{Binding ApplySaveCommand}" Style="{StaticResource CButtonSignal}" Margin="0,0,6,4" ToolTip="先备份当前存档再写入修改（可随时还原）"><TextBlock Text="备份并写入" Foreground="#FFFFFF" FontWeight="Bold"/></Button>
+                                <Button Command="{Binding RestoreSaveCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" ToolTip="把最近一次存档修改前的备份还原回去"><TextBlock Text="还原最近备份" Foreground="#17140F" FontWeight="Bold"/></Button>
+                                <Button Command="{Binding OpenSaveDirCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="打开存档目录" Foreground="#17140F" FontWeight="Bold"/></Button>
+                            </WrapPanel>
+                        </StackPanel>
+                        <WrapPanel Grid.Row="1" Margin="0,6,0,0">
+                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding ShowAllSaveFields, Mode=TwoWay}" Margin="0,0,14,4" ToolTip="自定义存档里的额外数值/文本也会列出来"><TextBlock Text="显示全部字段" Foreground="#17140F" FontSize="10.5"/></CheckBox>
+                            <Button Command="{Binding FillSaveGoldCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="满钱" Foreground="#17140F" FontSize="10.5"/></Button>
+                            <Button Command="{Binding FillSaveLevelsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="满级" Foreground="#17140F" FontSize="10.5"/></Button>
+                            <Button Command="{Binding FillSaveItemsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="已有道具×99" Foreground="#17140F" FontSize="10.5"/></Button>
+                            <TextBox Width="190" Style="{StaticResource CSearchBox}" Text="{Binding SaveFieldSearch, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ToolTip="按名称/路径/当前值搜索字段" Margin="4,0,0,4"/>
+                        </WrapPanel>
+                        <WrapPanel Grid.Row="2" Margin="0,6,0,4">
+                            <Button Command="{Binding RestoreSelectedSaveBackupCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="还原选中备份" Foreground="#17140F" FontSize="10"/></Button>
+                            <Button Command="{Binding CleanupSaveBackupsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="清理旧备份（保留10份）" Foreground="#17140F" FontSize="10"/></Button>
+                        </WrapPanel>
+                        <DataGrid Grid.Row="3" ItemsSource="{Binding FilteredSaveFields}" ColumnHeaderStyle="{StaticResource CGridHeader}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#D8CDB6" Background="#F5EEE0" RowBackground="#F5EEE0" AlternatingRowBackground="#EFE6D4" Foreground="#17140F" BorderBrush="#17140F" BorderThickness="2" RowHeight="30" FontSize="11.5" Margin="0,4,0,0">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="分组" Binding="{Binding Group}" Width="70" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="名称" Binding="{Binding Label}" Width="*" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="路径" Binding="{Binding Path}" Width="180" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="当前值" Binding="{Binding Value}" Width="100" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="新值（双击编辑）" Binding="{Binding NewValue, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Width="120"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Grid>
                 <Border x:Name="ToolboxPlaceholder" Grid.Row="3" Margin="0,22,0,0" Visibility="Collapsed" BorderBrush="#17140F" BorderThickness="2" Background="#F5EEE0" Padding="30">
                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                             <TextBlock x:Name="ToolboxPlaceholderTitle" Text="此页签施工中" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="22"/>
