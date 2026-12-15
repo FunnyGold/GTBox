@@ -59,6 +59,7 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         InitializeComponent();
         _vm = new MainViewModel(this);
         DataContext = _vm;
+        PreviewKeyDown += OnGlobalKeyDown;
         _vm.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(MainViewModel.SearchText)) RefreshLibraryCards(); };
         _vm.PropertyChanged += (_, e) =>
         {
@@ -85,6 +86,15 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         ApplyGlossaryTabVisuals(globalGlossary ? 1 : 0);
         if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_TOOLBOX_TAB"), out var toolboxTab))
             ApplyToolboxTab(Math.Clamp(toolboxTab, 0, 4));
+    }
+
+    private void OnGlobalKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.K && (Keyboard.Modifiers & ModifierKeys.Control) != 0)
+        {
+            e.Handled = true;
+            new CommandPalette(_vm) { Owner = this }.ShowDialog();
+        }
     }
 
     private void RefreshLibraryCards()
