@@ -680,11 +680,37 @@
                                 </Border>
                                 </StackPanel>
                             </ScrollViewer>
+                            <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="20,16">
+                                <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="2"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Border.Style>
+                                <StackPanel>
+                                    <TextBlock Text="数据与备份" Foreground="#17140F" FontWeight="Bold" FontSize="15"/>
+                                    <TextBlock Text="配置 / 项目 / 备份 / 日志都在数据目录下，可随文件夹一起备份。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,10"/>
+                                    <TextBlock Text="数据目录" Foreground="#6E6758" FontSize="11"/>
+                                    <TextBox Style="{StaticResource CSearchBox}" IsReadOnly="True" Text="{Binding DataDirText, Mode=OneWay}" Margin="0,4,0,0" ToolTip="配置 / 项目 / 备份 / 日志都在这个目录下，可随文件夹一起备份"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                        <Button Content="打开数据目录" Command="{Binding OpenDataFolderCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0"/>
+                                        <Button Content="从旧目录导入数据…" Command="{Binding ImportOldDataCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0" ToolTip="把旧 GTBox 目录的配置/项目/备份补回来（不会覆盖现有文件）"/>
+                                        <Button Content="打开日志" Command="{Binding OpenLogFolderCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F"/>
+                                    </StackPanel>
+                                    <Border Height="2" Background="#17140F" Margin="0,14,0,12"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="回写时自动备份，可撤销本次回写" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center"/>
+                                        <TextBlock Text="备份保留份数" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center" Margin="22,0,0,0"/>
+                                        <TextBox Style="{StaticResource CSearchBox}" Text="{Binding BackupKeep, UpdateSourceTrigger=PropertyChanged}" Width="70" Margin="8,0,0,0" ToolTip="每个游戏最多保留几份回写备份（0=不自动清理）"/>
+                                    </StackPanel>
+                                    <Border Height="2" Background="#17140F" Margin="0,12,0,12"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding CacheStats}" Foreground="#17140F" FontSize="12" VerticalAlignment="Center"/>
+                                        <TextBlock Text="· 相同原文只翻译一次，命中缓存不消耗额度" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                        <Button Content="清空缓存" Command="{Binding ClearCacheCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="10,0,0,0" ToolTip="清掉译文缓存：相同原文下次会重新翻译（会再花额度）"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
                             <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="24">
-                                <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Visible"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="0"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="1"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Border.Style>
+                                <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Visible"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="0"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="1"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="2"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Border.Style>
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <TextBlock Text="该设置分区施工中" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="20"/>
-                                    <TextBlock Text="数据与备份 / 外观与字体 / 本地服务 / 更新与关于 将在后续批次按设计从零接入。" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0" TextWrapping="Wrap" MaxWidth="430" TextAlignment="Center"/>
+                                    <TextBlock Text="外观与字体 / 本地服务 / 更新与关于 将在后续批次按设计从零接入。" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0" TextWrapping="Wrap" MaxWidth="430" TextAlignment="Center"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
