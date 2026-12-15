@@ -104,6 +104,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
     private bool _modifierStateRunning;
     private bool _guideOpen;
     private bool _guideShownThisProcess;
+    private ConstructivistMiniMapWindow? _miniMapWindow;
     private HwndSource? _hwndSource;
     private const int OverlayHotkeyId = 0x4755;
     private const int WmHotkey = 0x0312;
@@ -285,6 +286,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
             if (Environment.GetEnvironmentVariable("GTBOX_NEW_OVERLAY_OPEN") == "1") Dispatcher.BeginInvoke(new Action(() => SetPanel(true)), DispatcherPriority.ApplicationIdle);
             var initialTab = Environment.GetEnvironmentVariable("GTBOX_NEW_OVERLAY_TAB");
             if (!string.IsNullOrWhiteSpace(initialTab) && _hosts.ContainsKey(initialTab)) { _activeTab = initialTab; UpdateTabs(); }
+            if (Environment.GetEnvironmentVariable("GTBOX_NEW_OVERLAY_MINIMAP") == "1") OpenMiniMap();
         };
         SourceInitialized += (_, _) => RegisterOverlayHotkey();
         Closed += (_, _) =>
@@ -510,6 +512,12 @@ public sealed class ConstructivistHostOverlayWindow : Window
             var tp = new Border { Background = Signal, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(10, 4, 10, 4), Cursor = Cursors.Hand, Child = new TextBlock { Text = "传送到坐标", Foreground = Brushes.White, FontWeight = FontWeights.Bold, FontSize = 10.5 } };
             tp.MouseLeftButtonUp += async (_, _) => await TeleportMapAsync();
             mapButtons.Children.Add(tp);
+        }
+        if (_mapProvider is not null)
+        {
+            var mini = new Border { Background = Card, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(8, 4, 8, 4), Margin = new Thickness(8, 0, 0, 0), Cursor = Cursors.Hand, Child = new TextBlock { Text = "弹出小地图", Foreground = Ink, FontWeight = FontWeights.Bold, FontSize = 10.5 } };
+            mini.MouseLeftButtonUp += (_, _) => OpenMiniMap();
+            mapButtons.Children.Add(mini);
         }
         mapHost.Children.Add(mapButtons);
         _hosts["run"] = runHost;
@@ -878,6 +886,24 @@ public sealed class ConstructivistHostOverlayWindow : Window
             RefreshOverlay();
         }
         catch (Exception ex) { ShowToast("传送失败：" + ex.Message, true); }
+    }
+
+    private void OpenMiniMap()
+    {
+        if (_mapProvider is null) return;
+        try
+        {
+            if (_miniMapWindow is { IsLoaded: true })
+            {
+                _miniMapWindow.Activate();
+                return;
+            }
+            var mini = new ConstructivistMiniMapWindow(_mapProvider) { Owner = this };
+            mini.Closed += (_, _) => { if (ReferenceEquals(_miniMapWindow, mini)) _miniMapWindow = null; };
+            _miniMapWindow = mini;
+            mini.Show();
+        }
+        catch (Exception ex) { ShowToast("小地图打开失败：" + ex.Message, true); }
     }
 
     private void BuildModifierButtons()
