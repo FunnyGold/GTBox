@@ -382,7 +382,9 @@ public static class Program
             }
         }
 
-        if (args.Any(a => a.Equals("--new-overlay-mini-map-preview", StringComparison.OrdinalIgnoreCase)))
+        if (args.Any(a => a.Equals("--new-overlay-live-map-preview", StringComparison.OrdinalIgnoreCase)))
+            app.Run(new GTBox.App.Views.ConstructivistOverlayLiveMapPreviewWindow());
+        else if (args.Any(a => a.Equals("--new-overlay-mini-map-preview", StringComparison.OrdinalIgnoreCase)))
             app.Run(new GTBox.App.Views.ConstructivistOverlayMiniMapPreviewWindow());
         else if (args.Any(a => a.Equals("--new-overlay-cheat-common-preview", StringComparison.OrdinalIgnoreCase)))
             app.Run(new GTBox.App.Views.ConstructivistOverlayCheatCommonPreviewWindow());
