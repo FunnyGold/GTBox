@@ -128,6 +128,7 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         if (sender is Button { Tag: string s } && int.TryParse(s, out var v))
         {
             _libraryFilter = v;
+            UpdateChipGroup((Button)sender, s);
             RefreshLibraryCards();
         }
     }
@@ -170,11 +171,25 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         if (sender is Button { Tag: string tag } && int.TryParse(tag, out var f))
         {
             _translateFilter = f;
+            UpdateChipGroup((Button)sender, tag);
             RefreshTranslateRows();
         }
     }
 
     private void OnTranslateSearchChanged(object sender, TextChangedEventArgs e) => RefreshTranslateRows();
+
+    private static void UpdateChipGroup(Button clicked, string activeTag)
+    {
+        if (clicked.Parent is not Panel panel) return;
+        foreach (var b in panel.Children.OfType<Button>())
+        {
+            var active = string.Equals(b.Tag as string, activeTag, StringComparison.Ordinal);
+            b.Background = new SolidColorBrush(active ? Color.FromRgb(0x17, 0x14, 0x0F) : Color.FromRgb(0xEF, 0xE6, 0xD4));
+            b.BorderBrush = new SolidColorBrush(Color.FromRgb(0x17, 0x14, 0x0F));
+            if (b.Content is TextBlock tb)
+                tb.Foreground = new SolidColorBrush(active ? Colors.White : Color.FromRgb(0x17, 0x14, 0x0F));
+        }
+    }
 
     private void OnTitleBarMouseDown(object sender, MouseButtonEventArgs e)
     {
