@@ -154,6 +154,21 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         if (sender is ListBox { SelectedItem: LibraryCard card }) _vm.SelectedGame = card.Game;
     }
 
+    private void OnToolboxTabClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: string tag } || !int.TryParse(tag, out var tab)) return;
+        var isClean = tab == 4;
+        if (ToolboxCleanPanel is not null) ToolboxCleanPanel.Visibility = isClean ? Visibility.Visible : Visibility.Collapsed;
+        if (ToolboxPlaceholder is not null) ToolboxPlaceholder.Visibility = isClean ? Visibility.Collapsed : Visibility.Visible;
+        if (ToolboxPlaceholderTitle is not null)
+            ToolboxPlaceholderTitle.Text = tab switch { 0 => "外部文件 · 施工中", 1 => "存档修改 · 施工中", 2 => "pck 工具 · 施工中", _ => "Unity 汉化包 · 施工中" };
+    }
+
+    private void OnRestoreBackupInfoClick(object sender, RoutedEventArgs e)
+    {
+        Info("恢复项目备份可在命令行执行：\nGTBox.exe --cli project --game <游戏目录或exe> --restore 最新\n\n写前会自动备份项目；译文清洗只回滚项目数据，不改游戏文件。");
+    }
+
     // ── IUiService（新 Shell 自己的实现；不依赖旧 MainWindow） ──
     public string? PickFile(string filter, string title)
     {

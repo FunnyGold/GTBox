@@ -447,7 +447,110 @@
                     </Grid>
                 </Grid>
 
-                <!-- 其余画板待后续批次从零实现（当前先保留新 Shell + 02 游戏库 + 03 翻译中心骨架） -->
+                <!-- 05 工具箱（从零按 05 画板搭建；译文清洗页签接真实 Clean 命令/候选） -->
+                <Grid x:Name="ToolboxPage" Margin="30,26,30,14">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding PageIndex}" Value="3">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="TOOLBOX · 工具箱" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
+                        <TextBlock Text="工具箱" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei" FontWeight="Bold" FontSize="44" Margin="0,4,0,0"/>
+                        <TextBlock Text="主流程之外的活：外部文件、存档、pck、Unity 汉化包、译文清洗。" Foreground="#6E6758" FontSize="12" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Row="1" Height="2" Background="#17140F" Margin="0,16,0,0"/>
+                    <UniformGrid Grid.Row="2" Columns="5" Margin="0,14,0,0">
+                        <Button Tag="0" Click="OnToolboxTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="42" Margin="0,0,0,0"><TextBlock Text="外部文件" Foreground="#17140F" FontWeight="Bold"/></Button>
+                        <Button Tag="1" Click="OnToolboxTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="42"><TextBlock Text="存档修改" Foreground="#17140F" FontWeight="Bold"/></Button>
+                        <Button Tag="2" Click="OnToolboxTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="42"><TextBlock Text="pck 工具" Foreground="#17140F" FontWeight="Bold"/></Button>
+                        <Button Tag="3" Click="OnToolboxTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="42"><TextBlock Text="Unity 汉化包" Foreground="#17140F" FontWeight="Bold"/></Button>
+                        <Button Tag="4" Click="OnToolboxTabClick" Style="{StaticResource CButtonSignal}" Height="42"><TextBlock Text="译文清洗" Foreground="#FFFFFF" FontWeight="Bold"/></Button>
+                    </UniformGrid>
+
+                    <Grid x:Name="ToolboxCleanPanel" Grid.Row="3" Margin="0,18,0,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="300"/></Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,22,0">
+                            <Grid>
+                                <StackPanel>
+                                    <TextBlock Text="CLEANUP · 译文清洗" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="10.5"/>
+                                    <TextBlock Text="扫描结果" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="24" Margin="0,4,0,0"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding CleanSummary}" Foreground="#6E6758" FontSize="10.5" HorizontalAlignment="Right" VerticalAlignment="Bottom" TextTrimming="CharacterEllipsis" MaxWidth="360"/>
+                            </Grid>
+                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                <TextBlock Text="{Binding CleanCandidates.Count}" Foreground="#C8251C" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="34"/>
+                                <StackPanel Margin="12,8,0,0">
+                                    <TextBlock Text="条可清洗" Foreground="#17140F" FontWeight="Bold" FontSize="13"/>
+                                    <TextBlock Text="{Binding CleanSummary}" Foreground="#6E6758" FontSize="10.5" MaxWidth="430" TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <TextBlock Text="候选清单（改前 → 改后 · 原因）" Foreground="#17140F" FontWeight="Bold" FontSize="11" Margin="0,10,0,6"/>
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="290">
+                                <ItemsControl ItemsSource="{Binding CleanCandidates}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border BorderBrush="#17140F" BorderThickness="0,0,0,1" Padding="0,8">
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding ChangeText}" Foreground="#17140F" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                                                    <TextBlock Text="{Binding WhyText}" Foreground="#6E6758" FontSize="10" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                            <TextBlock Text="先「扫描译文」只读预览，确认后再「应用清洗」；写前自动备份项目。" Foreground="#6E6758" FontSize="10.5" Margin="0,8,0,0"/>
+                        </StackPanel>
+                        <Border Grid.Column="1" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="18,16">
+                            <StackPanel>
+                                <TextBlock Text="ORDER · 操作顺序" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="10.5"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                                    <TextBlock Text="01" Foreground="#C8251C" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="24" Width="42"/>
+                                    <StackPanel><TextBlock Text="扫描译文" Foreground="#17140F" FontWeight="Bold" FontSize="12"/><TextBlock Text="只读 · 不改一个字节" Foreground="#6E6758" FontSize="10" Margin="0,2,0,0"/></StackPanel>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                    <TextBlock Text="02" Foreground="#C8251C" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="24" Width="42"/>
+                                    <StackPanel><TextBlock Text="确认样例" Foreground="#17140F" FontWeight="Bold" FontSize="12"/><TextBlock Text="改前 → 改后 + 原因" Foreground="#6E6758" FontSize="10" Margin="0,2,0,0"/></StackPanel>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                    <TextBlock Text="03" Foreground="#C8251C" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="24" Width="42"/>
+                                    <StackPanel><TextBlock Text="应用清洗" Foreground="#17140F" FontWeight="Bold" FontSize="12"/><TextBlock Text="写前自动备份，可回滚" Foreground="#6E6758" FontSize="10" Margin="0,2,0,0"/></StackPanel>
+                                </StackPanel>
+                                <Border Height="2" Background="#17140F" Margin="0,14,0,12"/>
+                                <Button Command="{Binding CleanApplyCommand}" Style="{StaticResource CButtonSignal}" Height="38"><TextBlock Text="应用清洗" Foreground="#FFFFFF" FontWeight="Bold"/></Button>
+                                <Grid Margin="0,8,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="重新扫描" Command="{Binding CleanScanCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,4,0"/>
+                                    <Button Grid.Column="1" Content="恢复备份" Click="OnRestoreBackupInfoClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="4,0,0,0"/>
+                                </Grid>
+                                <TextBlock Text="扫描后手改过的译文不会被覆盖 · 写前自动备份" Foreground="#6E6758" FontSize="10" Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    <Border x:Name="ToolboxPlaceholder" Grid.Row="3" Margin="0,22,0,0" Visibility="Collapsed" BorderBrush="#17140F" BorderThickness="2" Background="#F5EEE0" Padding="30">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock x:Name="ToolboxPlaceholderTitle" Text="此页签施工中" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="22"/>
+                            <TextBlock Text="该工具箱页签将在后续批次按 05 画板从零实现；当前先完成「译文清洗」真实数据页。" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <UniformGrid Grid.Row="4" Columns="4" Margin="0,16,0,0">
+                        <Border BorderBrush="#17140F" BorderThickness="2" Background="#F5EEE0" Padding="12,8" Margin="0,0,8,0"><StackPanel><TextBlock Text="外部文件" Foreground="#17140F" FontWeight="Bold" FontSize="12"/><TextBlock Text="txt / csv / json 表格" Foreground="#6E6758" FontSize="10" Margin="0,3,0,0"/></StackPanel></Border>
+                        <Border BorderBrush="#17140F" BorderThickness="2" Background="#F5EEE0" Padding="12,8" Margin="0,0,8,0"><StackPanel><TextBlock Text="存档修改" Foreground="#17140F" FontWeight="Bold" FontSize="12"/><TextBlock Text="RPG Maker 存档" Foreground="#6E6758" FontSize="10" Margin="0,3,0,0"/></StackPanel></Border>
+                        <Border BorderBrush="#17140F" BorderThickness="2" Background="#F5EEE0" Padding="12,8" Margin="0,0,8,0"><StackPanel><TextBlock Text="pck 工具" Foreground="#17140F" FontWeight="Bold" FontSize="12"/><TextBlock Text="解包 / 打包 / 覆盖包" Foreground="#6E6758" FontSize="10" Margin="0,3,0,0"/></StackPanel></Border>
+                        <Border BorderBrush="#17140F" BorderThickness="2" Background="#F5EEE0" Padding="12,8"><StackPanel><TextBlock Text="Unity 汉化包" Foreground="#17140F" FontWeight="Bold" FontSize="12"/><TextBlock Text="XUnity 译文表导出" Foreground="#6E6758" FontSize="10" Margin="0,3,0,0"/></StackPanel></Border>
+                    </UniformGrid>
+                    <TextBlock Grid.Row="5" Text="自动备份 · 可回滚 · Ctrl+K 命令面板" Foreground="#6E6758" FontSize="10.5" Margin="0,10,0,0"/>
+                </Grid>
+
+                <!-- 其余画板待后续批次从零实现（当前先保留新 Shell + 02 游戏库 + 03 翻译中心 + 05 工具箱首版） -->
                 <Border Margin="40" BorderBrush="#17140F" BorderThickness="2" Background="#F5EEE0" Padding="30">
                     <Border.Style>
                         <Style TargetType="Border">
@@ -459,12 +562,15 @@
                                 <DataTrigger Binding="{Binding PageIndex}" Value="1">
                                     <Setter Property="Visibility" Value="Collapsed"/>
                                 </DataTrigger>
+                                <DataTrigger Binding="{Binding PageIndex}" Value="3">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Border.Style>
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                         <TextBlock Text="新前端页面施工中" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="24"/>
-                        <TextBlock Text="当前已完成：新 Shell + 02 游戏库 + 03 翻译中心首版；工具箱 / 术语表 / 设置将在后续批次按画板从零重建。" Foreground="#6E6758" FontSize="12" Margin="0,12,0,0" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="560"/>
+                        <TextBlock Text="当前已完成：新 Shell + 02 游戏库 + 03 翻译中心 + 05 工具箱（译文清洗首版）；术语表 / 设置将在后续批次按画板从零重建。" Foreground="#6E6758" FontSize="12" Margin="0,12,0,0" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="560"/>
                     </StackPanel>
                 </Border>
             </Grid>
