@@ -260,9 +260,10 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         if (ToolboxCleanPanel is not null) ToolboxCleanPanel.Visibility = isClean ? Visibility.Visible : Visibility.Collapsed;
         if (ToolboxExternalPanel is not null) ToolboxExternalPanel.Visibility = tab == 0 ? Visibility.Visible : Visibility.Collapsed;
         if (ToolboxUnityPanel is not null) ToolboxUnityPanel.Visibility = tab == 3 ? Visibility.Visible : Visibility.Collapsed;
-        if (ToolboxPlaceholder is not null) ToolboxPlaceholder.Visibility = (tab == 1 || tab == 2) ? Visibility.Visible : Visibility.Collapsed;
+        if (ToolboxPckPanel is not null) ToolboxPckPanel.Visibility = tab == 2 ? Visibility.Visible : Visibility.Collapsed;
+        if (ToolboxPlaceholder is not null) ToolboxPlaceholder.Visibility = tab == 1 ? Visibility.Visible : Visibility.Collapsed;
         if (ToolboxPlaceholderTitle is not null)
-            ToolboxPlaceholderTitle.Text = tab switch { 1 => "存档修改 · 施工中", 2 => "pck 工具 · 施工中", _ => "施工中" };
+            ToolboxPlaceholderTitle.Text = tab switch { 1 => "存档修改 · 施工中", _ => "施工中" };
     }
 
     private void OnRestoreBackupInfoClick(object sender, RoutedEventArgs e)

@@ -593,6 +593,33 @@
                         </StackPanel>
                     </Border>
                 </Grid>
+                <!-- 工具箱 · 03 pck 工具（真实绑定） -->
+                <Grid x:Name="ToolboxPckPanel" Grid.Row="3" Margin="0,18,0,0" Visibility="Collapsed">
+                    <StackPanel VerticalAlignment="Top">
+                        <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="16,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Godot pck" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="15" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                    <Button Command="{Binding UnpackPckCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0" ToolTip="把 Godot 的 .pck 解包成文件目录（只读游戏文件）"><TextBlock Text="解包 pck…" Foreground="#17140F" FontWeight="Bold"/></Button>
+                                    <Button Command="{Binding PackPckCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" ToolTip="把一个目录打包成 Godot .pck（会覆盖选定的 pck 文件，注意备份）"><TextBlock Text="目录打包成 pck…" Foreground="#17140F" FontWeight="Bold"/></Button>
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Text="{Binding PckStatus}" Foreground="#6E6758" FontSize="11" Margin="14,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                            </Grid>
+                        </Border>
+                        <WrapPanel Margin="0,12,0,0">
+                            <Button Command="{Binding BuildGodotOverlayCommand}" Style="{StaticResource CButtonSignal}" Margin="0,0,8,6" ToolTip="把原 pck 复制一份、把译文写进去，生成 gtbox_overlay.pck（原文件不动）"><TextBlock Text="生成覆盖包…" Foreground="#FFFFFF" FontWeight="Bold"/></Button>
+                            <Button Command="{Binding LaunchGodotOverlayCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,6" ToolTip="用生成的覆盖包启动游戏；原 pck 与 exe 不改动"><TextBlock Text="用覆盖包启动" Foreground="#17140F" FontWeight="Bold"/></Button>
+                            <Button Command="{Binding RemoveGodotOverlayCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,6" ToolTip="卸载：只删 gtbox_overlay.pck，游戏回到原样"><TextBlock Text="删除覆盖包" Foreground="#17140F" FontWeight="Bold"/></Button>
+                        </WrapPanel>
+                        <TextBlock Text="{Binding GodotOverlayStatus}" Foreground="#6E6758" FontSize="11" Margin="2,4,0,0" TextTrimming="CharacterEllipsis"/>
+                        <Border Height="2" Background="#17140F" Margin="0,12,0,10"/>
+                        <TextBlock Foreground="#6E6758" FontSize="11" TextWrapping="Wrap"
+                                   Text="覆盖包 = 原游戏数据的完整副本 + 译文，用来在不改动原文件的情况下运行游戏；删掉覆盖包即恢复原样。只有允许加载外部资源包的游戏可用（点「生成覆盖包」会自动检查）。"/>
+                        <TextBlock Foreground="#6E6758" FontSize="11" Margin="0,8,0,0" TextWrapping="Wrap"
+                                   Text="解包出来的 *.po / *.csv 到「外部文件」页签里选文件翻译，翻完保存回原文件，再用「目录打包成 pck…」重新打包。"/>
+                    </StackPanel>
+                </Grid>
                 <Border x:Name="ToolboxPlaceholder" Grid.Row="3" Margin="0,22,0,0" Visibility="Collapsed" BorderBrush="#17140F" BorderThickness="2" Background="#F5EEE0" Padding="30">
                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                             <TextBlock x:Name="ToolboxPlaceholderTitle" Text="此页签施工中" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="22"/>
