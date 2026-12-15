@@ -93,9 +93,13 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         if (e.Key == Key.K && (Keyboard.Modifiers & ModifierKeys.Control) != 0)
         {
             e.Handled = true;
-            new CommandPalette(_vm) { Owner = this }.ShowDialog();
+            OpenCommandPalette();
         }
     }
+
+    private void OnOpenCommandPaletteClick(object sender, RoutedEventArgs e) => OpenCommandPalette();
+
+    private void OpenCommandPalette() => new CommandPalette(_vm) { Owner = this }.ShowDialog();
 
     private void RefreshLibraryCards()
     {
