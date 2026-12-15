@@ -1775,6 +1775,9 @@
                                             <CheckBox Content="MV/MZ 写插件（旧方式·不改 data，但会写文件）" Style="{StaticResource DarkCheckBox}" IsChecked="{Binding InstallRuntimePlugin}" Margin="0,0,22,10"/>
                                             <TextBlock Text="内嵌运行的窗口分辨率" Style="{StaticResource MutedText}" FontSize="11" Margin="2,12,0,4"/>
                                             <WrapPanel>
+                                                <CheckBox Content="按游戏原生比例启动（推荐）" Style="{StaticResource DarkCheckBox}"
+                                                          IsChecked="{Binding EmbedUseDesignAspect}" Margin="0,0,22,10"
+                                                          ToolTip="按游戏自己的画面比例（如 16:9）启动，嵌入后等比居中留黑边；取消则按 GTBox 面板比例启动，面板接近方形时游戏会被压扁"/>
                                                 <CheckBox Content="跟随 GTBox 面板大小" Style="{StaticResource DarkCheckBox}"
                                                           IsChecked="{Binding EmbedFollowPanel}" Margin="0,0,22,10"
                                                           ToolTip="启动时按宿主面板的真实像素尺寸启动游戏，避免先渲染 1600×900 再被缩放（文字会糊）"/>

@@ -980,6 +980,21 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     private RelayCommand? _clearCalib;
 
 
+    /// <summary>
+    /// 按游戏原生比例启动（推荐）。勾上 = auto（MV/MZ 读 package.json、Unity 读注册表、兜底 16:9）；
+    /// 取消 = 跟随面板（面板接近方形时游戏会被压扁）。
+    /// </summary>
+    public bool EmbedUseDesignAspect
+    {
+        get => !string.Equals(Settings.EmbedDesignAspect, "panel", StringComparison.OrdinalIgnoreCase);
+        set
+        {
+            Settings.EmbedDesignAspect = value ? "auto" : "panel";
+            OnPropertyChanged();
+            SaveSettingsDebounced();
+        }
+    }
+
     /// <summary>鼠标进面板时是否藏系统箭头（默认藏）。</summary>
     public bool EmbedHideSystemCursor
     {

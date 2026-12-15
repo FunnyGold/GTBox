@@ -113,4 +113,110 @@ public static class EmbedDisplay
         if (launchAspect > 0 && Math.Abs(windowAspect - launchAspect) < 0.02) return false;
         return true;
     }
+
+    /// <summary>
+    /// 常见设计比例（按名字取）。返回 0 表示未知。
+    /// </summary>
+    public static double AspectByName(string? name) => (name ?? "").Trim().ToLowerInvariant() switch
+    {
+        "16:9" or "169" => 16.0 / 9,
+        "16:10" => 1.6,
+        "4:3" or "43" => 4.0 / 3,
+        "3:2" => 1.5,
+        "21:9" => 21.0 / 9,
+        "1:1" => 1.0,
+        _ => 0
+    };
+
+    /// <summary>
+    /// 按"设计比例"把窗口放进面板：取能容纳的最大尺寸，保持比例。
+    /// 这样游戏按自己的比例渲染（16:9 就是 16:9），不会被面板的接近方形比例压扁。
+    /// </summary>
+    public static (int width, int height) FitAspect(double aspect, int hostWidth, int hostHeight)
+    {
+        hostWidth = Math.Max(320, hostWidth);
+        hostHeight = Math.Max(200, hostHeight);
+        if (aspect <= 0) return (hostWidth, hostHeight);
+        var w = Math.Min(hostWidth, (int)Math.Round(hostHeight * aspect));
+        var h = (int)Math.Round(w / aspect);
+        if (h > hostHeight)
+        {
+            h = hostHeight;
+            w = (int)Math.Round(h * aspect);
+        }
+        return (Math.Max(320, w), Math.Max(200, h));
+    }
+
+    /// <summary>
+    /// 猜游戏的设计比例：
+    /// <list type="bullet">
+    /// <item>MV/MZ：读 <c>package.json</c> 里的 window.width/height（MV 默认 816×624，MZ 默认 1280×720）</item>
+    /// <item>Unity：读注册表 PlayerPrefs 的 Screenmanager Resolution Width/Height（玩家存过的窗口分辨率）</item>
+    /// <item>其它：0（调用方回落 16:9）</item>
+    /// </list>
+    /// 拿不到就返回 0，绝不瞎猜（宁可 16:9 也不要算错）。
+    /// </summary>
+    public static double DetectDesignAspect(string? engineId, string? rootDir, string? exePath)
+    {
+        var engine = (engineId ?? "").ToLowerInvariant();
+        try
+        {
+            if (engine is "mv" or "mz")
+            {
+                var aspect = AspectFromPackageJson(rootDir ?? "", exePath ?? "");
+                if (aspect > 0) return aspect;
+            }
+            if (engine == "unity")
+            {
+                var aspect = AspectFromUnityPlayerPrefs(exePath ?? "");
+                if (aspect > 0) return aspect;
+            }
+        }
+        catch { }
+        return 0;
+    }
+
+    private static double AspectFromPackageJson(string rootDir, string exePath)
+    {
+        var candidates = new List<string>();
+        if (!string.IsNullOrWhiteSpace(rootDir))
+        {
+            candidates.Add(Path.Combine(rootDir, "package.json"));
+            candidates.Add(Path.Combine(rootDir, "www", "package.json"));
+        }
+        if (!string.IsNullOrWhiteSpace(exePath))
+        {
+            var dir = Path.GetDirectoryName(exePath);
+            if (!string.IsNullOrEmpty(dir))
+            {
+                candidates.Add(Path.Combine(dir, "package.json"));
+                candidates.Add(Path.Combine(dir, "www", "package.json"));
+            }
+        }
+        foreach (var f in candidates)
+        {
+            if (!File.Exists(f)) continue;
+            using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(f));
+            if (!doc.RootElement.TryGetProperty("window", out var win)) continue;
+            if (!win.TryGetProperty("width", out var w) || !win.TryGetProperty("height", out var h)) continue;
+            if (w.TryGetInt32(out var ww) && h.TryGetInt32(out var hh) && ww > 0 && hh > 0)
+                return (double)ww / hh;
+        }
+        return 0;
+    }
+
+    private static double AspectFromUnityPlayerPrefs(string exePath)
+    {
+        if (string.IsNullOrWhiteSpace(exePath) || !File.Exists(exePath)) return 0;
+        var ver = System.Diagnostics.FileVersionInfo.GetVersionInfo(exePath);
+        var company = ver.CompanyName;
+        var product = ver.ProductName;
+        if (string.IsNullOrWhiteSpace(company) || string.IsNullOrWhiteSpace(product)) return 0;
+        using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey($@"Software\{company}\{product}");
+        if (key is null) return 0;
+        var w = key.GetValue("Screenmanager Resolution Width") as int?;
+        var h = key.GetValue("Screenmanager Resolution Height") as int?;
+        if (w is > 0 && h is > 0) return (double)w.Value / h.Value;
+        return 0;
+    }
 }

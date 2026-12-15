@@ -211,6 +211,7 @@ public static partial class SelfTest
             TestProjectBackup();
             TestRuntimeHostPlanner(root);
             TestLzGuard(root);
+            TestDesignAspect(root);
             TestEmbedDisplay();
             TestGodotGdcZstd();
             TestAssess();

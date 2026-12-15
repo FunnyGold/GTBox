@@ -112,10 +112,22 @@ public partial class NativeHostWindow : Window
             panelH = (int)Math.Round(HostArea.ActualHeight * dpi.DpiScaleY);
         }
         catch { }
-        var (launchW, launchH) = GTBox.Core.Runtime.EmbedDisplay.PickLaunchSize(panelW, panelH,
-            settings.EmbedLaunchMode, settings.EmbedFixedWidth, settings.EmbedFixedHeight);
-        Log($"启动分辨率：{launchW}×{launchH}" +
-            (string.Equals(settings.EmbedLaunchMode, "fixed", StringComparison.OrdinalIgnoreCase) ? "（固定）" : "（跟随面板）"));
+        // 设计比例：按游戏原生比例启动（面板接近方形时，按面板比例启动会把 16:9 游戏压扁）
+        var aspectName = string.IsNullOrWhiteSpace(settings.EmbedDesignAspect) ? "auto" : settings.EmbedDesignAspect;
+        var designAspect = aspectName.Equals("panel", StringComparison.OrdinalIgnoreCase)
+            ? 0
+            : aspectName.Equals("auto", StringComparison.OrdinalIgnoreCase)
+                ? GTBox.Core.Runtime.EmbedDisplay.DetectDesignAspect(_game.EngineId, _game.RootDir, _game.ExePath)
+                : GTBox.Core.Runtime.EmbedDisplay.AspectByName(aspectName);
+        if (designAspect <= 0) designAspect = 16.0 / 9;   // 识别不到就用最常见的 16:9（比面板的 1.07 安全）
+        var (launchW, launchH) = aspectName.Equals("panel", StringComparison.OrdinalIgnoreCase)
+            ? GTBox.Core.Runtime.EmbedDisplay.PickLaunchSize(panelW, panelH,
+                settings.EmbedLaunchMode, settings.EmbedFixedWidth, settings.EmbedFixedHeight)
+            : GTBox.Core.Runtime.EmbedDisplay.FitAspect(designAspect, panelW, panelH);
+        Log($"游戏比例：{designAspect:0.000}（{aspectName}）→ 启动 {launchW}×{launchH}，面板 {panelW}×{panelH}");
+        Log($"启动分辨率：{launchW}×{launchH}（" +
+            (aspectName.Equals("panel", StringComparison.OrdinalIgnoreCase) ? "跟随面板" :
+             aspectName.Equals("auto", StringComparison.OrdinalIgnoreCase) ? "游戏原生比例" : aspectName) + "）");
 
         // 等窗口期间每 10 秒报一次进度：Godot 大包首启动实测能到 80 秒，不打字用户以为卡死了
         var waited = 0;

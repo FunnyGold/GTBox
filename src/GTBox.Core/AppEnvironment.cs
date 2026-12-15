@@ -200,11 +200,20 @@ public sealed class AppSettings
     /// <summary>fixed 策略下的高度（物理像素）。</summary>
     public int EmbedFixedHeight { get; set; } = 720;
     /// <summary>
-    /// 嵌入后的缩放方式：stretch=铺满面板（默认，嵌入的意义就是填满）/ fit=等比+居中黑边。
+    /// 启动游戏时用的比例：auto=按游戏原生比例（默认，MV/MZ 读 package.json、Unity 读注册表，拿不到用 16:9）/
+    /// panel=跟随面板（游戏会被面板的接近方形比例压扁）/ 16:9、4:3、16:10、21:9 等固定值。
+    /// </summary>
+    public string EmbedDesignAspect { get; set; } = "auto";
+
+    /// <summary>设置结构版本：用于一次性迁移（0 = 老版本，还没迁移过）。</summary>
+    public int SettingsSchema { get; set; }
+
+    /// <summary>
+    /// 嵌入后的缩放方式：stretch=铺满面板（可能变形）/ fit=等比+居中黑边。
     /// 默认从 fit 改成 stretch 的原因：启动时就是按面板尺寸给的，引擎会自己适配；
     /// 用"当前窗口宽高比"算等比，很容易被启动器窗口/接近方形的比例骗到，留下大片黑边。
     /// </summary>
-    public string EmbedAspect { get; set; } = "stretch";
+    public string EmbedAspect { get; set; } = "fit";
     /// <summary>嵌入成功后自动做一次尺寸重排（逼引擎按面板尺寸重建渲染目标）。默认开。</summary>
     public bool EmbedAutoRelayout { get; set; } = true;
     /// <summary>
@@ -304,6 +313,15 @@ public static class SettingsStore
                 var s = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(AppPaths.SettingsFile), Options);
                 if (s != null)
                 {
+                    // 一次性迁移（v1.84.68）：以前默认"铺满面板"，会把游戏按面板的近方形比例压扁；
+                    // 现在改成"按原生比例启动 + 等比黑边"，所以把老的 stretch 迁到 fit。
+                    if (s.SettingsSchema < 1)
+                    {
+                        if (string.Equals(s.EmbedAspect, "stretch", StringComparison.OrdinalIgnoreCase))
+                            s.EmbedAspect = "fit";
+                        s.SettingsSchema = 1;
+                        Log.Info("设置已迁移到 schema 1：内嵌改为按游戏原生比例 + 等比黑边");
+                    }
                     if (s.Providers is null || s.Providers.Count == 0)
                         s.Providers = AppSettings.CreateDefault().Providers;
                     return s;

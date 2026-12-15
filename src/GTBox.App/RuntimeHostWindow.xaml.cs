@@ -182,13 +182,42 @@ public partial class RuntimeHostWindow : Window
         }
     }
 
+    /// <summary>
+    /// MV/MZ 作弊面板：**运行时注入，不写游戏目录**（参考软件那种做法）。
+    /// 与译文无关，所以即使项目为空也要注入；注入后游戏内按热键（默认 F8）呼出。
+    /// </summary>
+    private async Task InjectCheatsAsync()
+    {
+        if (_web is null || _plan.Mode != RuntimeHostMode.StaticHttp) return;
+        try
+        {
+            var cheatTask = _web.CoreWebView2.ExecuteScriptAsync(GTBox.Core.Engines.MvMzCheats.BuildInlineScript());
+            Trace("作弊脚本开始");
+            string cheatResult = "";
+            if (await Task.WhenAny(cheatTask, Task.Delay(15000)) == cheatTask)
+            {
+                cheatResult = await cheatTask;
+                Trace("作弊脚本返回：" + cheatResult);
+            }
+            else Trace("作弊脚本超时（页面卡住）");
+            Log("作弊面板已注入（游戏内按 F8 呼出，不写游戏文件）：" + cheatResult);
+        }
+        catch (Exception ex)
+        {
+            Log("作弊面板注入失败：" + ex.Message);
+        }
+    }
+
     private async Task InjectAsync()
     {
         if (_injected || _web is null) return;
         Trace("InjectAsync 进入，词典 " + _dict.Count);
         if (_dict.Count == 0)
         {
-            Log("没有可用译文（项目为空或未翻译），跳过注入");
+            // 没有译文 ≠ 什么都不注入：作弊面板跟译文无关，必须照常注入
+            //（以前这里直接 return，导致"没提取/没翻译的游戏按 F8 没反应"）
+            Log("没有可用译文（项目为空或未翻译）：跳过翻译注入，但作弊面板照常注入");
+            await InjectCheatsAsync();
             await AutoTestAsync();
             return;
         }
@@ -250,23 +279,7 @@ public partial class RuntimeHostWindow : Window
             Log("注入完成：" + r);
 
             // MV/MZ：同一条注入通道顺带装作弊面板（不写游戏文件）。
-            // 默认所有作弊项关闭、只带面板，游戏内按热键（F8）呼出再勾选。
-            if (_plan.Mode == RuntimeHostMode.StaticHttp)
-            {
-                try
-                {
-                    var cheatTask = _web.CoreWebView2.ExecuteScriptAsync(GTBox.Core.Engines.MvMzCheats.BuildInlineScript());
-                      Trace("作弊脚本开始");
-                      string cheatResult = "";
-                      if (await Task.WhenAny(cheatTask, Task.Delay(15000)) == cheatTask) { cheatResult = await cheatTask; Trace("作弊脚本返回：" + cheatResult); }
-                      else { Trace("作弊脚本超时（页面卡住）"); }
-                    Log("作弊面板注入：" + cheatResult);
-                }
-                catch (Exception ex)
-                {
-                    Log("作弊面板注入失败：" + ex.Message);
-                }
-            }
+            await InjectCheatsAsync();
             Trace("开始刷统计");
               var statsTask = RefreshStatsAsync();
               if (await Task.WhenAny(statsTask, Task.Delay(8000)) == statsTask) { await statsTask; Trace("统计完成"); }

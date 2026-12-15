@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Runtime.InteropServices;
 using GTBox.Core.Models;
 
@@ -22,6 +22,12 @@ public sealed class NativeEmbedSession : IDisposable
     /// 这种时候窗口要按逻辑像素设，否则内容比面板大、点击会偏。
     /// </summary>
     public bool GameIsDpiUnaware { get; private set; }
+
+    /// <summary>
+    /// 游戏的**设计比例**（16:9 = 1.778 之类）。&gt;0 时缩放一律按它来：
+    /// 窗口始终保持这个比例，在面板里居中留黑边 —— 这样游戏按原生比例渲染，不会被面板压扁。
+    /// </summary>
+    public double DesignAspect { get; init; }
 
     /// <summary>这次是接管了已经在跑的游戏窗口（而不是新启动的）。</summary>
     public bool AdoptedExisting { get; init; }
@@ -81,7 +87,8 @@ public sealed class NativeEmbedSession : IDisposable
             return new NativeEmbedSession(game, adopted, adopted.MainWindowHandle)
             {
                 LastLaunchSize = launchSize,
-                AdoptedExisting = true
+                AdoptedExisting = true,
+                DesignAspect = launchSize.Item2 > 0 ? (double)launchSize.Item1 / launchSize.Item2 : 0
             };
         }
 
@@ -177,7 +184,11 @@ public sealed class NativeEmbedSession : IDisposable
             try { proc.Kill(true); } catch { }
             throw new TimeoutException("等不到游戏主窗口（可能启动很慢或被安全软件拦截）");
         }
-        return new NativeEmbedSession(game, proc, gameHwnd) { LastLaunchSize = launchSize };
+        return new NativeEmbedSession(game, proc, gameHwnd)
+        {
+            LastLaunchSize = launchSize,
+            DesignAspect = launchSize.Item2 > 0 ? (double)launchSize.Item1 / launchSize.Item2 : 0
+        };
     }
 
     /// <summary>嵌到宿主的子窗口里。宿主窗口要做成 WS_CHILD 才能被正确合成。</summary>
@@ -231,12 +242,14 @@ public sealed class NativeEmbedSession : IDisposable
 
         IsEmbedded = true;
         GameIsDpiUnaware = GetProcessDpiAwareness(GameHwnd) == 0;
-        MoveWindow(GameHwnd, 0, 0, Math.Max(64, _lastWidth), Math.Max(64, _lastHeight), true);
+        MoveWindow(GameHwnd, _lastX, _lastY, Math.Max(64, _lastWidth), Math.Max(64, _lastHeight), true);
         SetForegroundWindow(GameHwnd);
         return (true, "已嵌入游戏窗口");
     }
 
     private int _lastWidth = 800, _lastHeight = 600;
+    // 记住摆放的位置：ReapplyChrome（去标题栏）也会 MoveWindow，不能重新变成 (0,0)
+    private int _lastX, _lastY;
 
     /// <summary>把窗口样式还原成嵌入前的样子（嵌入失败时用）。</summary>
     private void RestoreStyle()
@@ -335,7 +348,7 @@ public sealed class NativeEmbedSession : IDisposable
             SetWindowLongPtr(GameHwnd, GWL_STYLE, new IntPtr(style));
             SetWindowPos(GameHwnd, IntPtr.Zero, 0, 0, 0, 0,
                 SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER);
-            MoveWindow(GameHwnd, 0, 0, _lastWidth, _lastHeight, true);
+            MoveWindow(GameHwnd, _lastX, _lastY, _lastWidth, _lastHeight, true);
         }
         catch { }
     }
@@ -347,15 +360,27 @@ public sealed class NativeEmbedSession : IDisposable
     public void Resize(int width, int height, bool stretch = true,
         int calibrationOffsetX = 0, int calibrationOffsetY = 0, int calibrationScalePercent = 100)
     {
-        var srcW = GameAspect > 0 ? (int)Math.Round(GameAspect * 1000) : 0;
-        var srcH = srcW > 0 ? 1000 : 0;
-        var box = EmbedDisplay.Fit(srcW, srcH, width, height, stretch);
+        (int x, int y, int width, int height) box;
+        if (DesignAspect > 0 && !stretch)
+        {
+            // 锁定设计比例：不放大到面板，按比例放进去并居中（黑边看起来才对称）
+            var (w, h) = EmbedDisplay.FitAspect(DesignAspect, width, height);
+            box = ((width - w) / 2, (height - h) / 2, w, h);
+        }
+        else
+        {
+            var srcW = GameAspect > 0 ? (int)Math.Round(GameAspect * 1000) : 0;
+            var srcH = srcW > 0 ? 1000 : 0;
+            box = EmbedDisplay.Fit(srcW, srcH, width, height, stretch);
+        }
         box = EmbedDisplay.ApplyCalibration(box.x, box.y, box.width, box.height, width, height,
             calibrationOffsetX, calibrationOffsetY, calibrationScalePercent);
         _lastWidth = box.width;
         _lastHeight = box.height;
+        _lastX = box.x;
+        _lastY = box.y;
         if (!IsEmbedded) return;
-        try { MoveWindow(GameHwnd, box.x, box.y, box.width, box.height, true); } catch { }
+        try { MoveWindow(GameHwnd, _lastX, _lastY, box.width, box.height, true); } catch { }
     }
 
     /// <summary>
@@ -374,14 +399,14 @@ public sealed class NativeEmbedSession : IDisposable
         {
             try
             {
-                MoveWindow(GameHwnd, 0, 0, w, h, true);
+                MoveWindow(GameHwnd, _lastX, _lastY, w, h, true);
                 sent.Add((w, h));
                 Thread.Sleep(70);   // Core 不是 WPF，别用 Dispatcher；70ms 足够消息泵处理 WM_SIZE
             }
             catch { break; }
         }
         // 最后一定落回目标尺寸
-        try { MoveWindow(GameHwnd, 0, 0, targetW, targetH, true); } catch { }
+        try { MoveWindow(GameHwnd, _lastX, _lastY, targetW, targetH, true); } catch { }
         return sent;
     }
 
@@ -392,7 +417,7 @@ public sealed class NativeEmbedSession : IDisposable
     public void ApplyRelayoutStep(int width, int height)
     {
         if (!IsEmbedded) return;
-        try { MoveWindow(GameHwnd, 0, 0, Math.Max(64, width), Math.Max(64, height), true); } catch { }
+        try { MoveWindow(GameHwnd, _lastX, _lastY, Math.Max(64, width), Math.Max(64, height), true); } catch { }
     }
 
     /// <summary>这次嵌入的目标尺寸（给异步重排收尾用）。</summary>
