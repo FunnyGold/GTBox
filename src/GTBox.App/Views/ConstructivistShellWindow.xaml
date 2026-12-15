@@ -676,7 +676,34 @@
                                             <Button Command="{Binding CloudPerfPresetCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,6"><TextBlock Text="云端推荐（并发10 / 16条 / 12000字符 / 2048tokens）" Foreground="#17140F"/></Button>
                                             <Button Command="{Binding DiagnoseEngineCommand}" Style="{StaticResource CButtonInk}" Margin="0,0,8,6"><TextBlock Text="诊断本机引擎…" Foreground="#FFFFFF"/></Button>
                                         </WrapPanel>
-                                    </StackPanel>
+                                        <Border Height="2" Background="#17140F" Margin="0,12,0,10"/>
+                                        <TextBlock Text="内嵌运行窗口行为与悬浮面板设置（04C）" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
+                                        <TextBlock Text="仅影响内嵌运行窗口与覆盖面板，不影响翻译引擎。" Foreground="#6E6758" FontSize="10.5" Margin="0,3,0,8"/>
+                                        <UniformGrid Columns="2">
+                                            <StackPanel Margin="0,0,14,8">
+                                                <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding EmbedUseDesignAspect, Mode=TwoWay}"><TextBlock Text="按游戏原生比例启动（推荐）" Foreground="#17140F" FontWeight="Bold"/></CheckBox>
+                                                <TextBlock Text="16:9 / 4:3 / 16:10 / 21:9 等比居中" Foreground="#6E6758" FontSize="10.5" Margin="24,3,0,0"/>
+                                            </StackPanel>
+                                            <StackPanel Margin="0,0,0,8">
+                                                <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding EmbedAutoRelayout, Mode=TwoWay}"><TextBlock Text="自动重排" Foreground="#17140F" FontWeight="Bold"/></CheckBox>
+                                                <TextBlock Text="嵌入后窗口尺寸变化时让游戏重新铺满" Foreground="#6E6758" FontSize="10.5" Margin="24,3,0,0"/>
+                                            </StackPanel>
+                                            <StackPanel Margin="0,0,14,8">
+                                                <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding EmbedHideSystemCursor, Mode=TwoWay}"><TextBlock Text="隐藏系统光标" Foreground="#17140F" FontWeight="Bold"/></CheckBox>
+                                                <TextBlock Text="鼠标贴近悬浮按钮时自动显示" Foreground="#6E6758" FontSize="10.5" Margin="24,3,0,0"/>
+                                            </StackPanel>
+                                        </UniformGrid>
+                                        <Grid Margin="0,6,0,0">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="240"/></Grid.ColumnDefinitions>
+                                            <TextBlock Text="悬浮面板快捷键" Foreground="#17140F" FontWeight="Bold" FontSize="11.5" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="1" Text="RUNNING HOTKEY · 悬浮快捷键" Foreground="#C8251C" FontFamily="Consolas" FontSize="9.5" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <ComboBox Grid.Column="2" Style="{StaticResource CCombo}" ItemsSource="{Binding HostOverlayHotkeyOptions}" SelectedItem="{Binding HostOverlayHotkey, Mode=TwoWay}">
+                                                <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Foreground="#17140F"/></DataTemplate></ComboBox.ItemTemplate>
+                                            </ComboBox>
+                                        </Grid>
+                                        <TextBlock Text="{Binding HostOverlayHotkeyMessage}" Foreground="#6E6758" FontSize="10.5" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                        <TextBlock Text="内嵌运行窗口里，用它开合悬浮面板；点击悬浮按钮也可以。与游戏内作弊面板热键（默认 F8）分开设置，改完立即生效。" Foreground="#6E6758" FontSize="10" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                        </StackPanel>
                                 </Border>
                                 </StackPanel>
                             </ScrollViewer>
