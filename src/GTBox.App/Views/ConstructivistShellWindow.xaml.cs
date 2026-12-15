@@ -61,15 +61,13 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         _vm.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName is nameof(MainViewModel.Project) or nameof(MainViewModel.SelectedGame))
-            {
-                PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(PendingText)));
-                PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(FailedText)));
-            }
+                UpdateTranslateMetrics();
         };
         _vm.FilteredGames.CollectionChanged += (_, _) => RefreshLibraryCards();
         RefreshLibraryCards();
         // 新前端进入时默认选中第一项，保证翻译中心能直接显示真实项目/进度（旧窗口的选择仍可被用户点击替换）。
         if (_vm.SelectedGame is null && _vm.FilteredGames.Count > 0) _vm.SelectedGame = _vm.FilteredGames[0];
+        UpdateTranslateMetrics();
         if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_PAGE"), out var startPage))
             _vm.PageIndex = Math.Clamp(startPage, 0, 4);
     }
@@ -121,6 +119,16 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
             _libraryFilter = v;
             RefreshLibraryCards();
         }
+    }
+
+    private void UpdateTranslateMetrics()
+    {
+        try
+        {
+            if (PendingValueText is not null) PendingValueText.Text = PendingText;
+            if (FailedValueText is not null) FailedValueText.Text = FailedText;
+        }
+        catch { }
     }
 
     private void OnTitleBarMouseDown(object sender, MouseButtonEventArgs e)

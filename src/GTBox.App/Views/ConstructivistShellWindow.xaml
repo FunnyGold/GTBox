@@ -379,11 +379,11 @@
                                     <TextBlock Text="进度" Foreground="#6E6758" FontSize="10.5"/>
                                 </StackPanel>
                                 <StackPanel>
-                                    <TextBlock Text="{Binding PendingText, ElementName=Root}" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="26"/>
+                                    <TextBlock x:Name="PendingValueText" Text="0" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="26"/>
                                     <TextBlock Text="待译（见项目进度）" Foreground="#6E6758" FontSize="10.5"/>
                                 </StackPanel>
                                 <StackPanel>
-                                    <TextBlock Text="{Binding FailedText, ElementName=Root}" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="26"/>
+                                    <TextBlock x:Name="FailedValueText" Text="0" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="26"/>
                                     <TextBlock Text="失败" Foreground="#6E6758" FontSize="10.5"/>
                                 </StackPanel>
                             </UniformGrid>
