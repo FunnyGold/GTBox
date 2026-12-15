@@ -740,7 +740,7 @@
                         </StackPanel>
                     </Grid>
                     <Border Grid.Row="1" Height="2" Background="#17140F" Margin="0,16,0,0"/>
-                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,12,0,0">
+                    <StackPanel x:Name="GlossaryTabBar" Grid.Row="2" Orientation="Horizontal" Margin="0,12,0,0">
                         <Button Tag="0" Click="OnGlossaryTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0"><TextBlock Text="{Binding GameTabText}" Foreground="#17140F" FontWeight="Bold"/></Button>
                         <Button Tag="1" Click="OnGlossaryTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,16,0"><TextBlock Text="{Binding GlobalTabText}" Foreground="#17140F" FontWeight="Bold"/></Button>
                         <TextBlock Text="{Binding GlossaryTabHint}" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="500"/>

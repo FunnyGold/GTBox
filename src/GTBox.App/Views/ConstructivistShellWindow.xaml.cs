@@ -79,8 +79,10 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
             _vm.PageIndex = Math.Clamp(startPage, 0, 4);
         if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_SETTINGS_SECTION"), out var settingsSection))
             _vm.SettingsSectionIndex = Math.Clamp(settingsSection, 0, 5);
-        if (string.Equals(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_GLOSSARY_TAB"), "global", StringComparison.OrdinalIgnoreCase))
+        var globalGlossary = string.Equals(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_GLOSSARY_TAB"), "global", StringComparison.OrdinalIgnoreCase);
+        if (globalGlossary)
             _vm.IsGlobalTab = true;
+        ApplyGlossaryTabVisuals(globalGlossary ? 1 : 0);
         if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_TOOLBOX_TAB"), out var toolboxTab))
             ApplyToolboxTab(Math.Clamp(toolboxTab, 0, 4));
     }
@@ -277,6 +279,22 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         if (sender is Button { Tag: string tag } && int.TryParse(tag, out var tab))
         {
             if (tab == 0) _vm.IsGameTab = true; else _vm.IsGlobalTab = true;
+            ApplyGlossaryTabVisuals(tab);
+        }
+    }
+
+    private void ApplyGlossaryTabVisuals(int tab)
+    {
+        if (GlossaryTabBar is null) return;
+        var idx = 0;
+        foreach (var b in GlossaryTabBar.Children.OfType<Button>())
+        {
+            var active = idx == tab;
+            b.Background = new SolidColorBrush(active ? Color.FromRgb(0x17, 0x14, 0x0F) : Color.FromRgb(0xEF, 0xE6, 0xD4));
+            b.BorderBrush = new SolidColorBrush(Color.FromRgb(0x17, 0x14, 0x0F));
+            if (b.Content is TextBlock tb)
+                tb.Foreground = new SolidColorBrush(active ? Colors.White : Color.FromRgb(0x17, 0x14, 0x0F));
+            idx++;
         }
     }
 
