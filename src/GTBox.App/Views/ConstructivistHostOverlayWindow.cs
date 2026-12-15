@@ -58,6 +58,9 @@ public sealed class ConstructivistHostOverlayWindow : Window
     private readonly TextBlock _cheatText;
     private readonly TextBlock _logText;
     private readonly TextBlock _mapText;
+    private readonly Canvas _mapCanvas;
+    private readonly Border _mapFrame;
+    private string _mapSig = "";
     private readonly TextBox _mapXBox;
     private readonly TextBox _mapYBox;
     private readonly TextBlock _modifierInfoText;
@@ -159,6 +162,13 @@ public sealed class ConstructivistHostOverlayWindow : Window
         _cheatText = MakeReadOnlyText();
         _logText = MakeReadOnlyText();
         _mapText = MakeReadOnlyText();
+        _mapCanvas = new Canvas { Background = Card };
+        _mapFrame = new Border
+        {
+            Background = Card, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(2),
+            HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 0, 0, 6),
+            Visibility = Visibility.Collapsed, Child = _mapCanvas
+        };
         _mapXBox = new TextBox { Width = 48, Text = "12", Background = Card, Foreground = Ink, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(3, 1, 3, 1), FontFamily = MonoFont, FontSize = 11, Margin = new Thickness(0, 0, 8, 0) };
         _mapYBox = new TextBox { Width = 48, Text = "3", Background = Card, Foreground = Ink, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(3, 1, 3, 1), FontFamily = MonoFont, FontSize = 11, Margin = new Thickness(0, 0, 8, 0) };
         _modifierInfoText = new TextBlock { Text = "读取等级/经验/变速…", Foreground = Muted, FontSize = 10.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 5) };
@@ -472,6 +482,8 @@ public sealed class ConstructivistHostOverlayWindow : Window
         var logHost = MakeHost(_logText);
         var mapHost = new StackPanel { VerticalAlignment = VerticalAlignment.Top };
         mapHost.Children.Add(new TextBlock { Text = "实时地图摘要", Foreground = Muted, FontFamily = MonoFont, FontWeight = FontWeights.Bold, FontSize = 9.5, Margin = new Thickness(0, 0, 0, 6) });
+        mapHost.Children.Add(_mapFrame);
+        mapHost.Children.Add(new TextBlock { Text = "浅色=可通行 · 墨色=不可通行 · 红=玩家 · 赭=事件（只读预览，缩放随摘要刷新）", Foreground = Muted, FontSize = 9.5, Margin = new Thickness(0, 0, 0, 5), TextWrapping = TextWrapping.Wrap });
         mapHost.Children.Add(_mapText);
         var mapButtons = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
         if (_mapTeleport is not null)
@@ -672,12 +684,14 @@ public sealed class ConstructivistHostOverlayWindow : Window
         if (_mapProvider is null) return;
         RuntimeMapSnapshot? snap;
         try { snap = _mapProvider(); }
-        catch (Exception ex) { _mapText.Text = "地图读取失败：" + ex.Message; return; }
-        if (snap is null) { _mapText.Text = "正在等待地图数据…"; return; }
-        if (snap.Waiting) { _mapText.Text = "地图读取中…（等待游戏初始化）"; return; }
+        catch (Exception ex) { _mapText.Text = "地图读取失败：" + ex.Message; _mapFrame.Visibility = Visibility.Collapsed; _mapSig = ""; return; }
+        if (snap is null) { _mapText.Text = "正在等待地图数据…"; _mapFrame.Visibility = Visibility.Collapsed; _mapSig = ""; return; }
+        if (snap.Waiting) { _mapText.Text = "地图读取中…（等待游戏初始化）"; _mapFrame.Visibility = Visibility.Collapsed; _mapSig = ""; return; }
         if (!snap.Ok || snap.Width <= 0 || snap.Height <= 0)
         {
             _mapText.Text = string.IsNullOrWhiteSpace(snap.Error) ? "暂未获取到实时地图。" : "地图不可用：" + snap.Error;
+            _mapFrame.Visibility = Visibility.Collapsed;
+            _mapSig = "";
             return;
         }
         var total = snap.Width * snap.Height;
@@ -698,6 +712,66 @@ public sealed class ConstructivistHostOverlayWindow : Window
             if (events.Count > 8) sb.AppendLine($"… 其余 {events.Count - 8} 个事件未展开");
         }
         _mapText.Text = sb.ToString();
+        DrawMapPreview(snap);
+    }
+
+    private void DrawMapPreview(RuntimeMapSnapshot snap)
+    {
+        var total = snap.Width * snap.Height;
+        var cells = snap.Cells ?? "";
+        if (cells.Length != total || total <= 0 || total > 12000 || snap.Width > 400 || snap.Height > 400)
+        {
+            _mapFrame.Visibility = Visibility.Collapsed;
+            _mapSig = "";
+            return;
+        }
+        var events = snap.Events ?? new List<RuntimeMapEvent>();
+        var sig = $"{snap.MapId}|{snap.Width}x{snap.Height}|{snap.PlayerX},{snap.PlayerY}|{events.Count}|{cells.GetHashCode()}";
+        if (sig == _mapSig) return;
+        _mapSig = sig;
+        _mapCanvas.Children.Clear();
+        var cell = Math.Min(24.0, Math.Min(380.0 / snap.Width, 180.0 / snap.Height));
+        if (cell < 2.0) cell = 2.0;
+        _mapCanvas.Width = snap.Width * cell;
+        _mapCanvas.Height = snap.Height * cell;
+        for (var y = 0; y < snap.Height; y++)
+        {
+            for (var x = 0; x < snap.Width; x++)
+            {
+                var pass = cells[y * snap.Width + x] == '1';
+                var rect = new System.Windows.Shapes.Rectangle
+                {
+                    Width = cell + 0.2, Height = cell + 0.2, Fill = pass ? Card : Ink, StrokeThickness = 0
+                };
+                Canvas.SetLeft(rect, x * cell);
+                Canvas.SetTop(rect, y * cell);
+                _mapCanvas.Children.Add(rect);
+            }
+        }
+        foreach (var ev in events)
+        {
+            if (ev.X < 0 || ev.Y < 0 || ev.X >= snap.Width || ev.Y >= snap.Height) continue;
+            var marker = new System.Windows.Shapes.Rectangle
+            {
+                Width = Math.Max(4, cell * 0.72), Height = Math.Max(4, cell * 0.72),
+                Fill = new SolidColorBrush(Color.FromRgb(0xD8, 0xA0, 0x3A)), Stroke = Ink, StrokeThickness = 1,
+                ToolTip = $"#{ev.Id} {ev.Name} ({ev.X},{ev.Y}) {ev.TriggerLabel}"
+            };
+            Canvas.SetLeft(marker, ev.X * cell + cell * 0.14);
+            Canvas.SetTop(marker, ev.Y * cell + cell * 0.14);
+            Panel.SetZIndex(marker, 2);
+            _mapCanvas.Children.Add(marker);
+        }
+        var player = new System.Windows.Shapes.Rectangle
+        {
+            Width = Math.Max(5, cell * 0.9), Height = Math.Max(5, cell * 0.9), Fill = Signal, Stroke = Brushes.White, StrokeThickness = 1,
+            ToolTip = $"玩家 ({snap.PlayerX},{snap.PlayerY})"
+        };
+        Canvas.SetLeft(player, snap.PlayerX * cell + cell * 0.05);
+        Canvas.SetTop(player, snap.PlayerY * cell + cell * 0.05);
+        Panel.SetZIndex(player, 3);
+        _mapCanvas.Children.Add(player);
+        _mapFrame.Visibility = Visibility.Visible;
     }
 
     private async Task TeleportMapAsync()
