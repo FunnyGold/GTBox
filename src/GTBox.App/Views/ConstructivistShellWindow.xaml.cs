@@ -147,6 +147,17 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     {
         try
         {
+            var allCount = _vm.Segments.Count;
+            var pendingCount = _vm.Segments.Count(s => !s.HasTranslation && !s.Excluded);
+            var doneCount = _vm.Segments.Count(s => s.HasTranslation);
+            var failedCount = _vm.Segments.Count(s => s.Failed);
+            if (TranslateAllChipText is not null)
+            {
+                TranslateAllChipText.Text = $"全部 {allCount:N0}";
+                TranslatePendingChipText.Text = $"待翻译 {pendingCount:N0}";
+                TranslateDoneChipText.Text = $"已翻译 {doneCount:N0}";
+                TranslateFailedChipText.Text = $"失败 {failedCount:N0}";
+            }
             var q = TranslateSearchBox?.Text?.Trim() ?? "";
             TranslateRows.Clear();
             foreach (var seg in _vm.Segments)

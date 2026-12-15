@@ -392,10 +392,10 @@
                                     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
                                     <Grid Grid.Row="0" Margin="0,0,0,6">
                                         <StackPanel Orientation="Horizontal">
-                                            <Button Tag="0" Click="OnTranslateFilterClick" Style="{StaticResource CButtonInk}" Padding="10,3" MinHeight="26" Margin="0,0,5,0"><TextBlock Text="全部" Foreground="#FFFFFF" FontSize="10.5" FontWeight="Bold"/></Button>
-                                            <Button Tag="1" Click="OnTranslateFilterClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="26" Margin="0,0,5,0"><TextBlock Text="待翻译" Foreground="#17140F" FontSize="10.5"/></Button>
-                                            <Button Tag="2" Click="OnTranslateFilterClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="26" Margin="0,0,5,0"><TextBlock Text="已翻译" Foreground="#17140F" FontSize="10.5"/></Button>
-                                            <Button Tag="3" Click="OnTranslateFilterClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="26"><TextBlock Text="失败" Foreground="#17140F" FontSize="10.5"/></Button>
+                                            <Button Tag="0" Click="OnTranslateFilterClick" Style="{StaticResource CButtonInk}" Padding="10,3" MinHeight="26" Margin="0,0,5,0"><TextBlock x:Name="TranslateAllChipText" Text="全部" Foreground="#FFFFFF" FontSize="10.5" FontWeight="Bold"/></Button>
+                                            <Button Tag="1" Click="OnTranslateFilterClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="26" Margin="0,0,5,0"><TextBlock x:Name="TranslatePendingChipText" Text="待翻译" Foreground="#17140F" FontSize="10.5"/></Button>
+                                            <Button Tag="2" Click="OnTranslateFilterClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="26" Margin="0,0,5,0"><TextBlock x:Name="TranslateDoneChipText" Text="已翻译" Foreground="#17140F" FontSize="10.5"/></Button>
+                                            <Button Tag="3" Click="OnTranslateFilterClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="26"><TextBlock x:Name="TranslateFailedChipText" Text="失败" Foreground="#17140F" FontSize="10.5"/></Button>
                                         </StackPanel>
                                         <TextBox x:Name="TranslateSearchBox" HorizontalAlignment="Right" Width="200" Style="{StaticResource CSearchBox}" TextChanged="OnTranslateSearchChanged" ToolTip="搜索原文 / 译文"/>
                                     </Grid>
@@ -603,6 +603,22 @@
                             <DataGridTextColumn Header="备注" Binding="{Binding Note}" Width="2*"/>
                         </DataGrid.Columns>
                     </DataGrid>
+                    <Border Grid.Row="4" Margin="0,28,0,0" Background="#F5EEE0">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding FilteredGlossary.Count}" Value="0">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding GlossaryEmptyTitle}" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="18" TextAlignment="Center"/>
+                            <TextBlock Text="{Binding GlossaryEmptyBody}" Foreground="#6E6758" FontSize="11.5" Margin="0,8,0,0" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="460"/>
+                        </StackPanel>
+                    </Border>
                 </Grid>
 
                 <!-- 设置（新前端独立页；左边 6 分区，翻译引擎分区接真实设置绑定） -->
