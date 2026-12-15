@@ -57,6 +57,8 @@ public partial class ConstructivistShellWindow : Window, IUiService
         _vm.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(MainViewModel.SearchText)) RefreshLibraryCards(); };
         _vm.FilteredGames.CollectionChanged += (_, _) => RefreshLibraryCards();
         RefreshLibraryCards();
+        // 新前端进入时默认选中第一项，保证翻译中心能直接显示真实项目/进度（旧窗口的选择仍可被用户点击替换）。
+        if (_vm.SelectedGame is null && _vm.FilteredGames.Count > 0) _vm.SelectedGame = _vm.FilteredGames[0];
         if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_PAGE"), out var startPage))
             _vm.PageIndex = Math.Clamp(startPage, 0, 4);
     }

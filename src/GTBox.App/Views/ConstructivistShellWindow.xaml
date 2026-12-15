@@ -375,7 +375,7 @@
                                     <TextBlock Text="已译" Foreground="#6E6758" FontSize="10.5"/>
                                 </StackPanel>
                                 <StackPanel>
-                                    <TextBlock Text="{Binding ProjectProgressPercent, StringFormat={}{0:0}%}" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="26"/>
+                                    <TextBlock Text="{Binding ProjectProgressPercent, Mode=OneWay, StringFormat={}{0:0}%}" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="26"/>
                                     <TextBlock Text="进度" Foreground="#6E6758" FontSize="10.5"/>
                                 </StackPanel>
                                 <StackPanel>
@@ -433,7 +433,7 @@
                         <Border Grid.Column="1" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="18,16">
                             <StackPanel>
                                 <TextBlock Text="PROGRESS · 进度" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="10.5"/>
-                                <TextBlock Text="{Binding ProjectProgressPercent, StringFormat={}{0:0}%}" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="48" HorizontalAlignment="Center" Margin="0,20,0,0"/>
+                                <TextBlock Text="{Binding ProjectProgressPercent, Mode=OneWay, StringFormat={}{0:0}%}" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="48" HorizontalAlignment="Center" Margin="0,20,0,0"/>
                                 <ProgressBar Value="{Binding ProjectProgressPercent, Mode=OneWay}" Minimum="0" Maximum="100" Height="8" Margin="0,16,0,0" Foreground="#C8251C" Background="#E4D8BF" BorderThickness="0"/>
                                 <TextBlock Text="{Binding ProjectProgressText}" Foreground="#6E6758" FontSize="11" HorizontalAlignment="Center" Margin="0,8,0,0"/>
                                 <Border Height="2" Background="#17140F" Margin="0,18,0,14"/>
