@@ -81,6 +81,8 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
             _vm.SettingsSectionIndex = Math.Clamp(settingsSection, 0, 5);
         if (string.Equals(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_GLOSSARY_TAB"), "global", StringComparison.OrdinalIgnoreCase))
             _vm.IsGlobalTab = true;
+        if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_TOOLBOX_TAB"), out var toolboxTab))
+            ApplyToolboxTab(Math.Clamp(toolboxTab, 0, 4));
     }
 
     private void RefreshLibraryCards()
@@ -236,11 +238,30 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     private void OnToolboxTabClick(object sender, RoutedEventArgs e)
     {
         if (sender is not Button { Tag: string tag } || !int.TryParse(tag, out var tab)) return;
+        ApplyToolboxTab(tab);
+    }
+
+    private void ApplyToolboxTab(int tab)
+    {
+        if (ToolboxTabBar is not null)
+        {
+            var idx = 0;
+            foreach (var b in ToolboxTabBar.Children.OfType<Button>())
+            {
+                var active = idx == tab;
+                b.Background = new SolidColorBrush(active ? Color.FromRgb(0xC8, 0x25, 0x1C) : Color.FromRgb(0xF5, 0xEE, 0xE0));
+                b.BorderBrush = new SolidColorBrush(active ? Color.FromRgb(0xC8, 0x25, 0x1C) : Color.FromRgb(0x17, 0x14, 0x0F));
+                if (b.Content is TextBlock tb)
+                    tb.Foreground = new SolidColorBrush(active ? Colors.White : Color.FromRgb(0x17, 0x14, 0x0F));
+                idx++;
+            }
+        }
         var isClean = tab == 4;
         if (ToolboxCleanPanel is not null) ToolboxCleanPanel.Visibility = isClean ? Visibility.Visible : Visibility.Collapsed;
-        if (ToolboxPlaceholder is not null) ToolboxPlaceholder.Visibility = isClean ? Visibility.Collapsed : Visibility.Visible;
+        if (ToolboxExternalPanel is not null) ToolboxExternalPanel.Visibility = tab == 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (ToolboxPlaceholder is not null) ToolboxPlaceholder.Visibility = (tab == 0 || isClean) ? Visibility.Collapsed : Visibility.Visible;
         if (ToolboxPlaceholderTitle is not null)
-            ToolboxPlaceholderTitle.Text = tab switch { 0 => "外部文件 · 施工中", 1 => "存档修改 · 施工中", 2 => "pck 工具 · 施工中", _ => "Unity 汉化包 · 施工中" };
+            ToolboxPlaceholderTitle.Text = tab switch { 1 => "存档修改 · 施工中", 2 => "pck 工具 · 施工中", _ => "Unity 汉化包 · 施工中" };
     }
 
     private void OnRestoreBackupInfoClick(object sender, RoutedEventArgs e)

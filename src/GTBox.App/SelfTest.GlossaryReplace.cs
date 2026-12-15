@@ -90,7 +90,8 @@ public static partial class SelfTest
                 vm.GlossaryOldTargetHint);
 
             vm.ReplaceOldTermsCommand.Execute(null);
-            for (int i = 0; i < 100 && vm.Busy; i++) Thread.Sleep(100);
+            // 等命令自身完成（IsRunning 同步置位），避免 Busy 尚未置位时误以为完成导致撤销过早执行。
+            for (int i = 0; i < 300 && (vm.ReplaceOldTermsCommand.IsRunning || vm.Busy); i++) Thread.Sleep(100);
             Thread.Sleep(300);
 
             var p1 = project.Segments.First(s => s.Id == "p1");
