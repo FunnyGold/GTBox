@@ -889,10 +889,10 @@ public sealed class ConstructivistHostOverlayWindow : Window
         var sb = new System.Text.StringBuilder();
         var selected = _selectedMapEventId is int selectedId ? events.FirstOrDefault(e => e.Id == selectedId) : null;
         if (selected is not null)
-            sb.AppendLine($"已选：#{selected.Id} {selected.Name} ({selected.X},{selected.Y}) {selected.TriggerLabel}{(selected.CanTrigger ? " · 可触发" : "")}");
+            sb.AppendLine($"已选：#{selected.Id} {selected.Name} ({selected.X},{selected.Y}) {selected.TriggerLabel}{(selected.CanTrigger ? " · 可触发" : "")}{(string.IsNullOrWhiteSpace(selected.Conditions) ? "" : " · 出现条件：" + selected.Conditions)}");
         sb.AppendLine($"事件列表（{list.Count}/{events.Count}）");
         foreach (var ev in list.Take(12))
-            sb.AppendLine($"· #{ev.Id} {ev.Name} ({ev.X},{ev.Y}) {ev.TriggerLabel}{(ev.CanTrigger ? " · 可触发" : "")}");
+            sb.AppendLine($"· #{ev.Id} {ev.Name} ({ev.X},{ev.Y}) {ev.TriggerLabel}{(ev.CanTrigger ? " · 可触发" : "")}{(string.IsNullOrWhiteSpace(ev.Conditions) ? "" : " · 出现条件：" + ev.Conditions)}");
         if (list.Count == 0) sb.AppendLine("没有符合当前筛选的事件");
         else if (list.Count > 12) sb.AppendLine($"… 还有 {list.Count - 12} 个未展开");
         _mapEventsText.Text = sb.ToString();

@@ -130,6 +130,8 @@ public static class MvMzMapProbe
                     var conditions = "";
                     if (ev.TryGetProperty("conditions", out var cv) && cv.ValueKind == JsonValueKind.Object)
                         conditions = FormatConditions(cv);
+                    else if (ev.TryGetProperty("conditions", out var csv) && csv.ValueKind == JsonValueKind.String)
+                        conditions = csv.GetString() ?? "";
                     snap.Events.Add(new RuntimeMapEvent
                     {
                         Id = Int(ev, "id"), X = Int(ev, "x"), Y = Int(ev, "y"), Name = Str(ev, "name"),

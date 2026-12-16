@@ -81,6 +81,7 @@ module GTBoxCheats
               pi = -1
               tr = -1
               ct = false
+              cond = ''
               begin
                 raw2 = ev.instance_variable_get(:@event)
                 pgs = raw2.pages if raw2 && raw2.respond_to?(:pages)
@@ -91,17 +92,32 @@ module GTBoxCheats
                     pi = pgs.index(cur) || -1
                     tr = cur.trigger.to_i if cur.respond_to?(:trigger)
                     ct = true
+                    begin
+                      cnd = cur.condition
+                      cp = []
+                      if cnd
+                        cp << "开关 #{cnd.switch1_id} = ON" if cnd.respond_to?(:switch1_valid) && cnd.switch1_valid
+                        cp << "开关 #{cnd.switch2_id} = ON" if cnd.respond_to?(:switch2_valid) && cnd.switch2_valid
+                        cp << "变量 #{cnd.variable_id} ≥ #{cnd.variable_value}" if cnd.respond_to?(:variable_valid) && cnd.variable_valid
+                        cp << "独立开关 #{cnd.self_switch_ch} = ON" if cnd.respond_to?(:self_switch_valid) && cnd.self_switch_valid
+                        cp << "持有道具 #{cnd.item_id}" if cnd.respond_to?(:item_valid) && cnd.item_valid
+                        cp << "角色 #{cnd.actor_id} 在队" if cnd.respond_to?(:actor_valid) && cnd.actor_valid
+                      end
+                      cond = cp.empty? ? '无条件' : cp.join(' · ')
+                    rescue
+                      cond = ''
+                    end
                   end
                 end
               rescue
               end
-              evs << [evid, ev.x, ev.y, nm, pc, pi, tr, ct]
+              evs << [evid, ev.x, ev.y, nm, pc, pi, tr, ct, cond]
             rescue
             end
           end
         rescue
         end
-        ev_json = evs.map { |a| "{\"id\":#{a[0].to_i},\"x\":#{a[1].to_i},\"y\":#{a[2].to_i},\"name\":\"#{esc(a[3])}\",\"pages\":#{a[4].to_i},\"pageIndex\":#{a[5].to_i},\"trigger\":#{a[6].to_i},\"canTrigger\":#{a[7] ? 'true' : 'false'}}" }.join(",")
+        ev_json = evs.map { |a| "{\"id\":#{a[0].to_i},\"x\":#{a[1].to_i},\"y\":#{a[2].to_i},\"name\":\"#{esc(a[3])}\",\"pages\":#{a[4].to_i},\"pageIndex\":#{a[5].to_i},\"trigger\":#{a[6].to_i},\"canTrigger\":#{a[7] ? 'true' : 'false'},\"conditions\":\"#{esc(a[8])}\"}" }.join(",")
         sig = "#{mid}|#{px}|#{py}|#{dir}|#{ev_json}"
         return if sig == @last_sig
         @last_sig = sig
