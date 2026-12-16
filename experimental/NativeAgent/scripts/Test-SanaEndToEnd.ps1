@@ -21,9 +21,32 @@ using System;
 using System.Runtime.InteropServices;
 public static class SanaE2EInput {
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
+    [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid);
+    [DllImport("kernel32.dll")] public static extern uint GetCurrentThreadId();
+    [DllImport("user32.dll")] public static extern bool AttachThreadInput(uint idAttach, uint idAttachTo, bool attach);
+    [DllImport("user32.dll")] public static extern bool BringWindowToTop(IntPtr hWnd);
+    [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int cmd);
     [DllImport("user32.dll")] public static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra);
 }
 "@
+
+function Set-SanaForeground([IntPtr]$hwnd) {
+    for ($i = 0; $i -lt 12; $i++) {
+        $fg = [SanaE2EInput]::GetForegroundWindow()
+        if ($fg -eq $hwnd) { return $true }
+        [uint32]$fgPid = 0
+        $fgThread = [SanaE2EInput]::GetWindowThreadProcessId($fg, [ref]$fgPid)
+        $curThread = [SanaE2EInput]::GetCurrentThreadId()
+        [SanaE2EInput]::AttachThreadInput($curThread, $fgThread, $true) | Out-Null
+        [SanaE2EInput]::ShowWindow($hwnd, 9) | Out-Null
+        [SanaE2EInput]::BringWindowToTop($hwnd) | Out-Null
+        [SanaE2EInput]::SetForegroundWindow($hwnd) | Out-Null
+        [SanaE2EInput]::AttachThreadInput($curThread, $fgThread, $false) | Out-Null
+        Start-Sleep -Milliseconds 250
+    }
+    return ([SanaE2EInput]::GetForegroundWindow() -eq $hwnd)
+}
 
 function Send-Enter {
     [SanaE2EInput]::keybd_event(0x0D, 0, 0, [UIntPtr]::Zero)
@@ -42,7 +65,7 @@ try {
     Start-Sleep -Seconds 10
     $main.Refresh()
     if ($main.MainWindowHandle -eq [IntPtr]::Zero) { throw 'main window not ready' }
-    [SanaE2EInput]::SetForegroundWindow($main.MainWindowHandle) | Out-Null
+    if (-not (Set-SanaForeground $main.MainWindowHandle)) { throw 'SetForegroundWindow failed: game window is not foreground' }
     Start-Sleep -Milliseconds 350
     Send-Enter; Start-Sleep -Milliseconds 1000
     Send-Enter; Start-Sleep -Milliseconds 900
@@ -57,11 +80,12 @@ try {
     }
     if (-not $renderer) { throw 'renderer not found' }
     $rpid = [int]$renderer.ProcessId
-    Write-Output ("E2E mainPid={0} rendererPid={1} window={2}" -f $main.Id, $rpid, $main.MainWindowTitle)
+    Write-Output ("E2E mainPid={0} rendererPid={1} window={2} foreground={3}" -f $main.Id, $rpid, $main.MainWindowTitle, ([SanaE2EInput]::GetForegroundWindow() -eq $main.MainWindowHandle))
 
     $loc = & $probe $rpid --locate-pair $Gold $Steps --no-modules 2>&1
     if ($LASTEXITCODE -ne 0) { throw "locate probe exit $LASTEXITCODE" }
     $locLine = ($loc | Where-Object { "$_" -match '^LocatePair=' } | Select-Object -Last 1)
+    ($loc | Where-Object { "$_" -match '^LocatePairCandidates' } | ForEach-Object { Write-Output ("E2E locate-candidates: {0}" -f $_) })
     Write-Output ("E2E locate: {0}" -f $locLine)
     if ($locLine -notmatch '^LocatePair=OK GoldAddress=0x([0-9A-Fa-f]+) StepsAddress=0x([0-9A-Fa-f]+)') { throw 'LocatePair not OK' }
     $goldAddr = '0x' + $Matches[1]

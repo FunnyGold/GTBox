@@ -79,6 +79,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\experimental\NativeAgent\s
 
 脚本自动启动 Sana→加载 File24→`--locate-pair`→`roundtrip-smi32`→`hook-qpc`→核对 Responding/模块卸载/存档哈希/无残留，输出到 `docs\evidence\p2-5b-e2e-sana.txt`。最近一次 `E2E_RESULT=PASS`。
 
+2026-12-16 第三阶段第4轮：E2E 使用 `AttachThreadInput` + `SetForegroundWindow` 修复后台进程无法把 Sana 带到前台导致按键丢失的回归；修复后重测 `foreground=True`、`LocatePair=OK`、`E2E_RESULT=PASS`，证据 `docs\evidence\p2-5b-cli-e2e-focusfix.json`。
+
 ## 行为级 hook：QPC 返回值偏移（第二阶段第1轮）
 
 `hook-qpc-offset <rendererPid> <dll> [module] [offsetTicks]`（默认 `nw.dll`、250000）：
