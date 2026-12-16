@@ -505,6 +505,22 @@ public sealed class ConstructivistHostOverlayWindow : Window
         };
         openLogs.MouseLeftButtonUp += (_, _) => OpenLogsFolder();
         diagButtons.Children.Add(openLogs);
+        var openData = new Border
+        {
+            Background = Card, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(10, 5, 10, 5),
+            Margin = new Thickness(6, 0, 0, 0), Cursor = Cursors.Hand,
+            Child = new TextBlock { Text = "数据目录", Foreground = Ink, FontWeight = FontWeights.Bold, FontSize = 10.5 }
+        };
+        openData.MouseLeftButtonUp += (_, _) => OpenDataFolder();
+        diagButtons.Children.Add(openData);
+        var openGame = new Border
+        {
+            Background = Card, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(10, 5, 10, 5),
+            Margin = new Thickness(6, 0, 0, 0), Cursor = Cursors.Hand,
+            Child = new TextBlock { Text = "游戏目录", Foreground = Ink, FontWeight = FontWeights.Bold, FontSize = 10.5 }
+        };
+        openGame.MouseLeftButtonUp += (_, _) => OpenGameFolder();
+        diagButtons.Children.Add(openGame);
         stateHost.Children.Add(diagButtons);
         stateHost.Children.Add(_stateText);
         stateHost.Children.Add(_stateActions);
@@ -754,12 +770,26 @@ public sealed class ConstructivistHostOverlayWindow : Window
 
     private void OpenLogsFolder()
     {
+        OpenFolder(AppPaths.LogsDir, "日志目录");
+    }
+
+    private void OpenDataFolder() => OpenFolder(AppPaths.DataDir, "数据目录");
+
+    private void OpenGameFolder()
+    {
+        var root = _anchor.GameRootDir;
+        if (string.IsNullOrWhiteSpace(root)) { ShowToast("当前宿主未提供游戏目录。", true); return; }
+        OpenFolder(root, "游戏目录");
+    }
+
+    private void OpenFolder(string path, string label)
+    {
         try
         {
-            System.IO.Directory.CreateDirectory(AppPaths.LogsDir);
-            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", $"\"{AppPaths.LogsDir}\"") { UseShellExecute = true });
+            System.IO.Directory.CreateDirectory(path);
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", $"\"{path}\"") { UseShellExecute = true });
         }
-        catch (Exception ex) { ShowToast("打开日志目录失败：" + ex.Message, true); }
+        catch (Exception ex) { ShowToast("打开" + label + "失败：" + ex.Message, true); }
     }
 
     private static string Safe(Func<string> f)
