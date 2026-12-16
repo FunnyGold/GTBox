@@ -1,0 +1,14 @@
+OK
+交互：场景 Scene_Title → Scene_Map（CDP 点击第 2 轮，命中=CANVAS#UpperCanvas 画布=1280x720 坐标=(640,515)，探针 {\"p\":{\"down\":2,\"up\":2,\"key\":0,\"last\":{\"x\":640,\"y\":515,\"target\":\"CANVAS\"}},\"ti\":{\"pressed\":false,\"x\":640,\"y\":462}}）
+
+[22:13:21] 词典已下发：/__gtbox_dict.json（0 KB）
+[22:13:21] 静态服务已启动：http://127.0.0.1:52497/
+[22:13:22] WebView2 159.0.4402.55
+[22:13:22] 加载 http://127.0.0.1:52497/
+[22:13:23] 导航完成 success=True
+[22:13:24] 没有可用译文（项目为空或未翻译）：跳过翻译注入，但作弊面板照常注入
+[22:13:24] 作弊面板已注入（游戏内按 F8 呼出，不写游戏文件）：null
+[22:13:25] 测试修改器动作 restore_default → OK：已全部关闭（速度×1、作弊开关关闭；无原始等级/经验记录）
+[22:13:25] 测试修改器状态：贵幸 Lv.1 EXP 0 游戏变速×1 已修改0项
+[22:13:30] 交互回归：场景 Scene_Title → Scene_Map（CDP 点击第 2 轮，命中=CANVAS#UpperCanvas 画布=1280x720 坐标=(640,515)，探针 {\"p\":{\"down\":2,\"up\":2,\"key\":0,\"last\":{\"x\":640,\"y\":515,\"target\":\"CANVAS\"}},\"ti\":{\"pressed\":false,\"x\":640,\"y\":462}}）
+[22:13:33] 作弊探针："{\"panelInDom\":true,\"panelOpen\":false,\"cheatInstalled\":true,\"noclipHook\":true,\"noEncounterHook\":true,\"dashHook\":true,\"godHook\":true,\"speedHook\":true,\"bitmapWrapped\":false,\"gold\":0}"

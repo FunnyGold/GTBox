@@ -115,7 +115,7 @@ public static class MvMzModifier
         "(function(){try{['gtb-god','gtb-noclip','gtb-noencounter','gtb-alwaysdash'].forEach(function(id){var el=document.getElementById(id);if(el&&el.checked)el.click();});" +
         SpeedPatch + "window.__gtbGameSpeed=1;" +
         (restore
-            ? "var a=$gameParty&&$gameParty.members&&$gameParty.members()[0];var o=window.__gtbModOriginal;if(a&&o){try{if(typeof a.changeExp==='function')a.changeExp(o.exp,false);}catch(e1){}try{a.changeLevel(o.level);}catch(e2){a._level=o.level;}try{if(a.refresh)a.refresh();}catch(e3){}}window.__gtbModOriginal=null;return JSON.stringify({ok:true,message:'已恢复默认（速度×1、作弊开关关闭、原始等级/经验）'});}return JSON.stringify({ok:true,message:'已全部关闭（速度×1、作弊开关关闭）'});"
+            ? "var a=$gameParty&&$gameParty.members&&$gameParty.members()[0];var o=window.__gtbModOriginal;if(a&&o){try{if(typeof a.changeExp==='function')a.changeExp(o.exp,false);}catch(e1){}try{a.changeLevel(o.level);}catch(e2){a._level=o.level;}try{if(a.refresh)a.refresh();}catch(e3){}window.__gtbModOriginal=null;return JSON.stringify({ok:true,message:'已恢复默认（速度×1、作弊开关关闭、原始等级/经验）'});}return JSON.stringify({ok:true,message:'已全部关闭（速度×1、作弊开关关闭；无原始等级/经验记录）'});"
             : "return JSON.stringify({ok:true,message:'已全部关闭（速度×1、作弊开关关闭；等级经验保留）'});") +
         "}catch(e){return JSON.stringify({ok:false,error:String(e)});}})()";
 
