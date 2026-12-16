@@ -27,6 +27,8 @@ public partial class NativeHostWindow : Window
     private RgssInjectionClient? _rgssInject;
     private int _rgssInjectTick;
     private bool _rgssInjectBusy;
+    private bool _rgssInjectHooked;
+    private string _rgssInjectHookScript = "";
     private readonly System.Windows.Threading.DispatcherTimer FitTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private HostChild? _host;
     private GTBox.Core.Runtime.RuntimeTranslationPrep.Result? _prep;
@@ -101,11 +103,17 @@ public partial class NativeHostWindow : Window
             // RGSSEval 从游戏 update 调用栈内执行，Ruby 词法作用域可能在 Scene_Base 下；
             // 显式使用 :: 根命名空间定义 GTBoxCheats 并打开 ::Scene_Map，避免嵌套到 Scene_Base 的空类。
             var hook = "\nclass ::Scene_Map\n  alias_method :gtbox_injected_update, :update\n  def update\n    gtbox_injected_update\n    begin\n      ::GTBoxCheats::MapProbe.tick\n    rescue Exception => gtbox_e\n      begin\n        File.open('E:/Downloads/DeepSeek/rgss_hook_runtime_err.txt','w'){|f| f << gtbox_e.class.to_s + ': ' + gtbox_e.message + \"\\n\" + gtbox_e.backtrace.join(\"\\n\")}\n      rescue Exception\n      end\n    end\n  end\nend\n";
-            var snippet = RgssMapProbe.BuildRubySnippet(_game).Replace("module GTBoxCheats", "module ::GTBoxCheats") + hook;
+            var snippet = RgssMapProbe.BuildRubySnippet(_game).Replace("module GTBoxCheats", "module ::GTBoxCheats");
             try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(typeof(NativeHostWindow).Assembly.Location)!, "rgss-inject-debug.log"), "before eval snippet\n"); } catch { }
             var r = await Task.Run(() => client.Eval(snippet));
             try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(typeof(NativeHostWindow).Assembly.Location)!, "rgss-inject-debug.log"), $"after eval snippet r={r}\n"); } catch { }
-            if (r == 0) { _rgssInject = client; Log("RGSS 注入桥已加载（未修改游戏文件）"); }
+            if (r == 0)
+            {
+                _rgssInjectHookScript = hook;
+                _rgssInjectHooked = false;
+                _rgssInject = client;
+                Log("RGSS 注入桥已加载（未修改游戏文件）");
+            }
             else { Log("RGSS 注入初始化返回 " + r); client.Dispose(); }
         }
         catch (Exception ex) { Log("RGSS 注入不可用：" + ex.Message); }
@@ -202,6 +210,29 @@ public partial class NativeHostWindow : Window
     {
         try
         {
+            if (_rgssInject is not null && !_rgssInjectHooked && !_rgssInjectBusy)
+            {
+                _rgssInjectBusy = true;
+                var inject = _rgssInject;
+                var hookScript = _rgssInjectHookScript;
+                _ = Task.Run(() =>
+                {
+                    try
+                    {
+                        var marker = Path.Combine(AppPaths.DataDir, "tmp", "rgss_scene_probe.txt");
+                        var markerRuby = marker.Replace("\\", "/").Replace("'", "\\'");
+                        var probe = $"begin; File.open('{markerRuby}','w'){{|f| f << SceneManager.scene.class.to_s}}; rescue Exception; end";
+                        inject.Eval(probe);
+                        if (File.Exists(marker) && File.ReadAllText(marker).Trim() == "Scene_Map")
+                        {
+                            var hr = inject.Eval(hookScript);
+                            if (hr == 0) _rgssInjectHooked = true;
+                        }
+                    }
+                    catch { }
+                    finally { _rgssInjectBusy = false; }
+                });
+            }
             var path = RgssMapProbe.OutputPath(_game);
             if (!File.Exists(path))
             {
