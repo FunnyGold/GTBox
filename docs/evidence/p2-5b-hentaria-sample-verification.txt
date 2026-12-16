@@ -1,0 +1,10 @@
+﻿HeNTeRia Chronicles (new 未玩 sample) verification log 2026-12-17
+Original: E:\Other\Game\F95Zon\未玩\HeNTeRia_Chronicles_Chap.1_Update_6_20_ver.fix2\HeNTeRia Chronicles Chap.1 (Update 6 20$+ ver
+Test copy: E:\Downloads\DeepSeek\HeNTeRia-test (copied, 262MB, untouched original)
+Copied 54 provided Save*.rvdata2 into test copy Save\ (Save01 temporarily replaced by Save20 for a midgame try; Save01.orig.rvdata2 kept).
+Added to Downloads test library via gtbox-cli library --add -> Id fa6b29f3686f4d8ec1afc69161af3477, EngineId vxace, 46 games.
+Launched GTBox Debug --embedhosttest=<id> with GTBOX_DATA_DIR=Downloads test data.
+Game started/embedded and displayed real title screen. Runtime injection MapProbe produced live-map for map221 Skip Intro -> map59 Casio Room (17x13 events15) while pressing Enter through provided-save intro dialogue.
+F8 injected panel finally opened when in Scene_Map with message not busy: screenshot p2-5b-hentaria-f8-open.png (items: 金钱+10000 / 全员恢复 / 无敌关 / 穿墙关 / 不遇敌关 / 移速1x / 物品武器防具 / 技能 / 开关 / 变量 / 传送（地图）/ 关闭).
+Also verified F8 map list can teleport: selecting map1 moved live-map to id=1 Intro Maps.
+NOT YET VERIFIED: actual battle effects (god/no_encounter/heal/skill/item) on HeNTeRia; need teleport to encounter map and trigger battle.
