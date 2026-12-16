@@ -82,9 +82,17 @@ try {
     $rpid = [int]$renderer.ProcessId
     Write-Output ("E2E mainPid={0} rendererPid={1} window={2} foreground={3}" -f $main.Id, $rpid, $main.MainWindowTitle, ([SanaE2EInput]::GetForegroundWindow() -eq $main.MainWindowHandle))
 
-    $loc = & $probe $rpid --locate-pair $Gold $Steps --no-modules 2>&1
+    # The save may still be loading after the automated Enter sequence. Poll locate for up to ~16s.
+    $loc = $null
+    $locLine = $null
+    for ($attempt = 1; $attempt -le 8; $attempt++) {
+        $loc = & $probe $rpid --locate-pair $Gold $Steps --no-modules 2>&1
+        $locLine = ($loc | Where-Object { "$_" -match '^LocatePair=' } | Select-Object -Last 1)
+        if ($LASTEXITCODE -eq 0 -and "$locLine" -match '^LocatePair=OK') { break }
+        Write-Output ("E2E locate-retry[{0}]={1}" -f $attempt, $locLine)
+        Start-Sleep -Seconds 2
+    }
     if ($LASTEXITCODE -ne 0) { throw "locate probe exit $LASTEXITCODE" }
-    $locLine = ($loc | Where-Object { "$_" -match '^LocatePair=' } | Select-Object -Last 1)
     ($loc | Where-Object { "$_" -match '^LocatePairCandidates' } | ForEach-Object { Write-Output ("E2E locate-candidates: {0}" -f $_) })
     Write-Output ("E2E locate: {0}" -f $locLine)
     if ($locLine -notmatch '^LocatePair=OK GoldAddress=0x([0-9A-Fa-f]+) StepsAddress=0x([0-9A-Fa-f]+)') { throw 'LocatePair not OK' }
