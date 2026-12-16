@@ -1,6 +1,6 @@
 # P2-5 B：完整 native memory hook 架构与风险评估（2026-12-17）
 
-> 状态：**架构/风险评估文档；2026-12-16 已新增只读探针并完成 Phase 1 只读接入 + 模式/数值扫描 + 首个受控 4 字节写入/Undo 实验；尚无 DLL 注入/in-process hook**。
+> 状态：**架构/风险评估文档 + 已实现可验证实验原型：只读扫描、运行时重定位、受控写入/Undo、32位 native agent DLL 注入/读值/写恢复/卸载、nw.dll IAT QueryPerformanceCounter detour（计数真实增长→恢复→卸载）**。未做内核/隐藏/反作弊/DRM；仅本地。
 > 用户已明确偏向路线 B（完整 native memory hook）而非仅做 A 窄 POC；但在用户**明确指定并批准单人离线、无 DRM/反作弊绕过的样本**前，不进入附件、扫描或写入实验。本文取代旧评估 `P2-5-评估-Unity作弊与native-hook-2026-12-16.md` 中“B 暂缓、优先 A 窄 POC”的建议作为后续方向记录；旧文仍作为历史评估保留。
 >
 > **2026-12-16 更新**：用户告知游戏都在 `E:\Other\Game\`、都是单机不联网、可以自行扫描。已按本地静态预检选出一个标准 RPG Maker MV/NW.js 单机样本，完成 Phase 1 的**只读接入与只读模式扫描**（OpenProcess 只读权限、模块枚举、可读区域统计、4096 字节可读性抽样、UTF-16 标题扫描命中475、私有可写区 int32=450 候选首扫23个）；**无写入、无注入、无 hook**。结果与剩余验收见 `docs/P2-5-B-Phase1-只读探针-结果-2026-12-16.md`。
@@ -8,6 +8,8 @@
 > **同日追加**：按用户指定读取 `Sana_v.1.2_Windows` 第24号存档（真实加载 File24，只读解码存档：gold 78701 / steps 44805 / map26）并对 NW.js renderer 只读扫描：金币 V8 Smi `78701<<1=157402` 唯一命中 `0xBDF4010`；步数 Smi `44805<<1=89610` 20 个候选中含相邻 `0xBDF404C`；主进程 raw/shift 全 0。存档哈希前后一致，无内存写入。
 >
 > **同日继续**：用户授权在 `E:\Other\Game` 做注入测试及此前未允许的测试（无需再等批准）。已新增 `NativeControlledWriteProbe`：在重载第24号存档后的 renderer（PID24652）对金币 Smi 候选 `0xA9A17D0` 受控写入 78702（旧值校验→写入→读回 OK）；随后 V8 GC 将对象移至 `0x2BB137E0`（旧地址不可读、新值唯一命中新址）；在新地址写回 78701 完成 Undo，重扫恢复唯一旧值命中。存档哈希不变。尚未做 DLL 注入；详细见结果文档第8节。
+>
+> **同日第2-3轮（新目标）**：`--locate-pair` 3次重载全部OK（日志 `p2-5b-locate-pair-reloads.txt`）；`experimental\NativeAgent` 32位 `GTBoxAgent32.dll` 真实注入 Sana renderer（模块78→79→78），PING 返回0x47544258+自身PID，读/写/Undo金币78701→78702→78701全部Exit0，VirtualQuery防护防stale地址崩溃；随后在 nw.dll IAT 安装 QueryPerformanceCounter detour，计数0→12294→24392、恢复原指针、卸载模块且renderer/main仍响应。结果见 `docs\P2-5-B-Phase1-只读探针-结果-2026-12-16.md` 第9-11节与 `docs\evidence\p2-5b-native-agent-*.txt`。
 
 ## 1. 目标与硬边界
 

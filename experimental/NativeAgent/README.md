@@ -47,3 +47,26 @@ $dll = 'experimental\NativeAgent\bin\GTBoxAgent32.dll'
 - 注入的是单一 32 位无保护 NW.js 单人样本（Sana v1.2），不宣称通用；不是 hook，尚未对任何 JS 原生函数打补丁。
 - 曾遇到：重复使用 GC 前旧地址时 agent 无地址校验导致 renderer 访问违规退出；随后给 agent 加了 `VirtualQuery` 校验并用新进程/新定位地址重测通过。`docs\evidence\p2-5b-native-agent-invalid-address.txt` 记录无效地址安全返回 exit=6 + 正常卸载。
 - 仍需要下一次重载/GC 后重定位（地址不是固定指针）；后续可做指针/AOB 稳定定位。
+
+## IAT detour（2026-12-16 第3轮）
+
+agent 现在额外支持 4 类 IAT detour 命令（只计数并转发原函数，不改变返回值）：
+
+```powershell
+# 在真实 renderer 的 nw.dll 中安装 QueryPerformanceCounter hook，观察约2.4秒调用次数，再恢复原始 IAT 并卸载：
+& $inj hook-qpc <rendererPid> $dll nw.dll
+# 其它可选（本样本中未被消息泵调用，计数为0，退出码5）：
+& $inj hook-peek <rendererPid> $dll nw.dll
+& $inj hook-getmessage <rendererPid> $dll nw.dll
+& $inj hook-gettickcount <rendererPid> $dll nw.dll
+```
+
+实测 `hook-qpc` 成功（`docs\evidence\p2-5b-native-agent-hook-nw-qpc.txt`）：
+
+- `nw.dll` base `0x52C70000`，QPC IAT RVA `0x410A6C8`，slot `0x56D7A6C8`
+- 原指针 `0x75AB9970` → detour `0x051215E0`
+- 计数 `0 → 12294 → 24392`（±1.2s 两次采样）
+- 恢复原指针 `0x75AB9970` 读回匹配，`AgentUnload Exit=1`，模块数 `78→79→78`
+- renderer/main 仍 Responding=True；存档哈希未变
+
+负结果：`PeekMessageW`/`GetMessageW` 在本样本对应 IAT 槽位安装成功并恢复成功，但计数0，说明不是实际消息泵路径；对应日志保留在 `docs\evidence\`。

@@ -26,12 +26,16 @@ internal static class Program
     private const uint WaitObject0 = 0;
     private const uint AgentMagic = 0x47544241; // GTBA
     private const uint CmdPing = 0, CmdRead32 = 1, CmdTransactionSmi32 = 2;
+    private const uint CmdHookPeekInstall = 3, CmdHookCount = 4, CmdHookUninstall = 5;
+    private const uint CmdHookGetMessageInstall = 6, CmdHookGetMessageCount = 7, CmdHookGetMessageUninstall = 8;
+    private const uint CmdHookGetTickCountInstall = 9, CmdHookGetTickCountCount = 10, CmdHookGetTickCountUninstall = 11;
+    private const uint CmdHookQpcInstall = 12, CmdHookQpcCount = 13, CmdHookQpcUninstall = 14;
 
     private static int Main(string[] args)
     {
         if (args.Length < 3)
         {
-            Console.Error.WriteLine("用法: NativeAgentInjector.exe ping|read32|roundtrip-smi32 <pid> <dllPath> [args...]");
+            Console.Error.WriteLine("用法: NativeAgentInjector.exe ping|read32|roundtrip-smi32|hook-peek|hook-getmessage|hook-gettickcount|hook-qpc <pid> <dllPath> [module] [args...]");
             return 2;
         }
         var mode = args[0].ToLowerInvariant();
@@ -53,7 +57,7 @@ internal static class Program
             { Console.Error.WriteLine("roundtrip-smi32 需要 <0xaddress> <oldGameValue> <newGameValue>"); return 2; }
             address = a;
         }
-        else if (mode != "ping") { Console.Error.WriteLine("未知模式: " + mode); return 2; }
+        else if (mode != "ping" && mode != "hook-peek" && mode != "hook-getmessage" && mode != "hook-gettickcount" && mode != "hook-qpc") { Console.Error.WriteLine("未知模式: " + mode); return 2; }
 
         var access = ProcessCreateThread | ProcessQueryInformation | ProcessVmOperation | ProcessVmRead | ProcessVmWrite;
         var h = OpenProcess(access, false, pid);
@@ -64,6 +68,9 @@ internal static class Program
         uint moduleBase = 0;
         long freeAddr = 0;
         var dllName = Path.GetFileName(dllPath);
+        var agentAddr = IntPtr.Zero;
+        long hookSlot = 0;
+        var hookInstalled = false;
         try
         {
             var path = new StringBuilder(2048); var plen = (uint)path.Capacity;
@@ -110,13 +117,62 @@ internal static class Program
 
             remoteReq = VirtualAllocEx(h, IntPtr.Zero, (nuint)36, MemCommit | MemReserve, PageReadWrite);
             if (remoteReq == IntPtr.Zero) { Console.Error.WriteLine("VirtualAllocEx(req) 失败"); return 4; }
-            var agentAddr = (IntPtr)(moduleBase + agentRva);
+            agentAddr = (IntPtr)(moduleBase + agentRva);
 
             var ping = CallAgent(h, agentAddr, remoteReq, CmdPing, 0, 0, 0);
             Console.WriteLine($"AgentPing Exit={ping.Exit} Result=0x{ping.Result:X8} Result2(pid)={ping.Result2}");
             if (ping.Exit != 0 || ping.Result != 0x47544258) { Console.Error.WriteLine("AgentPing 失败"); return 5; }
 
             if (mode == "ping") { var rc = FinishUnload(h, pid, freeAddr, moduleBase, dllName, out _); unloadDone = true; return rc; }
+
+            if (mode == "hook-peek" || mode == "hook-getmessage" || mode == "hook-gettickcount" || mode == "hook-qpc")
+            {
+                var apiName = mode switch { "hook-getmessage" => "GetMessageW", "hook-gettickcount" => "GetTickCount", "hook-qpc" => "QueryPerformanceCounter", _ => "PeekMessageW" };
+                var cmdInstall = mode switch { "hook-getmessage" => CmdHookGetMessageInstall, "hook-gettickcount" => CmdHookGetTickCountInstall, "hook-qpc" => CmdHookQpcInstall, _ => CmdHookPeekInstall };
+                var cmdCount = mode switch { "hook-getmessage" => CmdHookGetMessageCount, "hook-gettickcount" => CmdHookGetTickCountCount, "hook-qpc" => CmdHookQpcCount, _ => CmdHookCount };
+                var cmdUninstall = mode switch { "hook-getmessage" => CmdHookGetMessageUninstall, "hook-gettickcount" => CmdHookGetTickCountUninstall, "hook-qpc" => CmdHookQpcUninstall, _ => CmdHookUninstall };
+                var exePath = pathOk ? path.ToString() : throw new InvalidOperationException("无法获取目标 exe 路径");
+                var gameName = args.Length >= 4 ? args[3] : Path.GetFileName(exePath);
+                var gameMod = before.FirstOrDefault(x => x.Name.Equals(gameName, StringComparison.OrdinalIgnoreCase) && x.Base > 0 && x.Base <= 0xFFFFFFFFL);
+                if (gameMod.Name is null) throw new InvalidOperationException("未找到 32 位主模块 " + gameName);
+                var moduleFile = gameName.Equals(Path.GetFileName(exePath), StringComparison.OrdinalIgnoreCase)
+                    ? exePath : Path.Combine(Path.GetDirectoryName(exePath)!, gameName);
+                var peekRva = PeImport.GetImportSlotRva(moduleFile, apiName);
+                hookSlot = gameMod.Base + peekRva;
+                Console.WriteLine($"HookModule={gameName} ModuleBase=0x{gameMod.Base:X} {apiName}IatRva=0x{peekRva:X} Slot=0x{hookSlot:X}");
+                var iatBefore = CallAgent(h, agentAddr, remoteReq, CmdRead32, hookSlot, 0, 0);
+                Console.WriteLine($"IatBefore Exit={iatBefore.Exit} Ptr=0x{iatBefore.Result:X8}");
+                if (iatBefore.Exit != 0 || iatBefore.Result == 0) { Console.Error.WriteLine($"读取 {apiName} IAT 失败"); return 5; }
+                var inst = CallAgent(h, agentAddr, remoteReq, cmdInstall, hookSlot, 0, 0);
+                Console.WriteLine($"AgentHookInstall Exit={inst.Exit} SavedPtr=0x{inst.Result:X8} (oldPtr=0x{iatBefore.Result:X8}) Count={inst.Result2}");
+                if (inst.Exit != 0 || inst.Result != iatBefore.Result) { Console.Error.WriteLine("AgentHookInstall 失败"); return 5; }
+                hookInstalled = true;
+                var iatHooked = CallAgent(h, agentAddr, remoteReq, CmdRead32, hookSlot, 0, 0);
+                Console.WriteLine($"IatWhileHooked=0x{iatHooked.Result:X8} Changed={iatHooked.Result != iatBefore.Result}");
+                if (iatHooked.Exit != 0 || iatHooked.Result == iatBefore.Result) { Console.Error.WriteLine("IAT 未被替换"); return 5; }
+                var c0 = CallAgent(h, agentAddr, remoteReq, cmdCount, 0, 0, 0);
+                Console.WriteLine($"HookCount[0] Exit={c0.Exit} Count={c0.Result} Active={c0.Result2}");
+                Thread.Sleep(1200);
+                var c1 = CallAgent(h, agentAddr, remoteReq, cmdCount, 0, 0, 0);
+                Console.WriteLine($"HookCount[+1.2s] Exit={c1.Exit} Count={c1.Result} Delta={c1.Result - c0.Result}");
+                Thread.Sleep(1200);
+                var c2 = CallAgent(h, agentAddr, remoteReq, cmdCount, 0, 0, 0);
+                Console.WriteLine($"HookCount[+2.4s] Exit={c2.Exit} Count={c2.Result} Delta={c2.Result - c1.Result}");
+                var hookObserved = c2.Exit == 0 && c2.Result > c1.Result && c1.Result >= c0.Result;
+                Console.WriteLine($"HookCountIncreasing={hookObserved}");
+                var un = CallAgent(h, agentAddr, remoteReq, cmdUninstall, hookSlot, 0, 0);
+                Console.WriteLine($"AgentHookUninstall Exit={un.Exit} RestoredPtr=0x{un.Result:X8} FinalCount={un.Result2}");
+                if (un.Exit != 0) { Console.Error.WriteLine("AgentHookUninstall 失败"); return 5; }
+                hookInstalled = false;
+                var iatAfter = CallAgent(h, agentAddr, remoteReq, CmdRead32, hookSlot, 0, 0);
+                Console.WriteLine($"IatAfterUninstall=0x{iatAfter.Result:X8} MatchesOriginal={iatAfter.Result == iatBefore.Result}");
+                if (iatAfter.Exit != 0 || iatAfter.Result != iatBefore.Result) { Console.Error.WriteLine("IAT 未恢复原指针"); return 5; }
+                if (!hookObserved) { Console.Error.WriteLine($"hook 已安装/恢复，但计数未增长（{apiName} 未被该消息泵调用？）"); return 5; }
+                Thread.Sleep(500); // 等待任何在途 detour 调用返回后再卸载 agent
+                var hookRc = FinishUnload(h, pid, freeAddr, moduleBase, dllName, out _);
+                unloadDone = true;
+                return hookRc;
+            }
 
             var addr = address!.Value;
             var read0 = CallAgent(h, agentAddr, remoteReq, CmdRead32, addr, 0, 0);
@@ -151,6 +207,17 @@ internal static class Program
         }
         finally
         {
+            if (hookInstalled && agentAddr != IntPtr.Zero && remoteReq != IntPtr.Zero)
+            {
+                try
+                {
+                    if (mode == "hook-getmessage") CallAgent(h, agentAddr, remoteReq, CmdHookGetMessageUninstall, hookSlot, 0, 0);
+                    else if (mode == "hook-gettickcount") CallAgent(h, agentAddr, remoteReq, CmdHookGetTickCountUninstall, hookSlot, 0, 0);
+                    else if (mode == "hook-qpc") CallAgent(h, agentAddr, remoteReq, CmdHookQpcUninstall, hookSlot, 0, 0);
+                    else if (mode == "hook-peek") CallAgent(h, agentAddr, remoteReq, CmdHookUninstall, hookSlot, 0, 0);
+                }
+                catch { }
+            }
             if (loaded && !unloadDone && freeAddr != 0)
             {
                 try { FinishUnload(h, pid, freeAddr, moduleBase, dllName, out _); } catch { }
@@ -333,5 +400,62 @@ internal static class PeExport
             return BitConverter.ToUInt32(b, (int)RvaToOffset(addrFunctions) + ord * 4);
         }
         throw new InvalidDataException($"导出 {exportName} 未找到: {filePath}");
+    }
+}
+
+internal static class PeImport
+{
+    public static uint GetImportSlotRva(string filePath, string importName)
+    {
+        var b = File.ReadAllBytes(filePath);
+        int eLfanew = BitConverter.ToInt32(b, 0x3C);
+        if (BitConverter.ToUInt32(b, eLfanew) != 0x00004550) throw new InvalidDataException("不是 PE 文件: " + filePath);
+        var coff = eLfanew + 4;
+        int numSections = BitConverter.ToUInt16(b, coff + 2);
+        int sizeOptional = BitConverter.ToUInt16(b, coff + 16);
+        int optional = coff + 20;
+        int magic = BitConverter.ToUInt16(b, optional);
+        if (magic != 0x10B) throw new InvalidDataException("PeImport 仅支持 PE32 (magic=0x10B)");
+        int dataDir = optional + 96;
+        var importRva = BitConverter.ToUInt32(b, dataDir + 8);
+        if (importRva == 0) throw new InvalidDataException("无导入表: " + filePath);
+        int secTable = optional + sizeOptional;
+        long RvaToOffset(uint rva)
+        {
+            for (var i = 0; i < numSections; i++)
+            {
+                var s = secTable + i * 40;
+                var va = BitConverter.ToUInt32(b, s + 12);
+                var vs = BitConverter.ToUInt32(b, s + 8);
+                var rawSize = BitConverter.ToUInt32(b, s + 16);
+                var rawPtr = BitConverter.ToUInt32(b, s + 20);
+                if (rva >= va && rva < va + Math.Max(vs, rawSize)) return rawPtr + (rva - va);
+            }
+            throw new InvalidDataException($"RVA 0x{rva:X} 不在节中");
+        }
+        var descOff = (int)RvaToOffset(importRva);
+        while (true)
+        {
+            var oft = BitConverter.ToUInt32(b, descOff);
+            var nameRva = BitConverter.ToUInt32(b, descOff + 12);
+            var ft = BitConverter.ToUInt32(b, descOff + 16);
+            if (nameRva == 0 || ft == 0) break;
+            var thunkRva = oft != 0 ? oft : ft;
+            var thunkOff = (int)RvaToOffset(thunkRva);
+            for (var i = 0; ; i++)
+            {
+                var thunk = BitConverter.ToUInt32(b, thunkOff + i * 4);
+                if (thunk == 0) break;
+                if ((thunk & 0x80000000) != 0) continue; // import by ordinal
+                var ibnOff = (int)RvaToOffset(thunk);
+                var noff = ibnOff + 2;
+                var end = noff;
+                while (end < b.Length && b[end] != 0) end++;
+                var name = Encoding.ASCII.GetString(b, noff, end - noff);
+                if (name == importName) return ft + (uint)(i * 4);
+            }
+            descOff += 20;
+        }
+        throw new InvalidDataException($"导入 {importName} 未找到: {filePath}");
     }
 }
