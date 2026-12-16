@@ -98,8 +98,10 @@ public partial class NativeHostWindow : Window
             if (_hostClosed || session.Process.HasExited) { try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(typeof(NativeHostWindow).Assembly.Location)!, "rgss-inject-debug.log"), "game exited before snippet eval\n"); } catch { } return; }
             // Ruby 内自挂 Scene_Map#update（与补丁脚本同思路，但仅存在内存里）：每帧由游戏自己 tick，
             // 不再让宿主每秒 SendMessageTimeout 注入一次（会干扰游戏输入）。
-            var hook = "\nclass Scene_Map\n  alias_method :gtbox_injected_update, :update\n  def update\n    gtbox_injected_update\n    GTBoxCheats::MapProbe.tick\n  end\nend\n";
-            var snippet = RgssMapProbe.BuildRubySnippet(_game) + hook;
+            // RGSSEval 从游戏 update 调用栈内执行，Ruby 词法作用域可能在 Scene_Base 下；
+            // 显式使用 :: 根命名空间定义 GTBoxCheats 并打开 ::Scene_Map，避免嵌套到 Scene_Base 的空类。
+            var hook = "\nclass ::Scene_Map\n  alias_method :gtbox_injected_update, :update\n  def update\n    gtbox_injected_update\n    ::GTBoxCheats::MapProbe.tick\n  end\nend\n";
+            var snippet = RgssMapProbe.BuildRubySnippet(_game).Replace("module GTBoxCheats", "module ::GTBoxCheats") + hook;
             try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(typeof(NativeHostWindow).Assembly.Location)!, "rgss-inject-debug.log"), "before eval snippet\n"); } catch { }
             var r = await Task.Run(() => client.Eval(snippet));
             try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(typeof(NativeHostWindow).Assembly.Location)!, "rgss-inject-debug.log"), $"after eval snippet r={r}\n"); } catch { }
