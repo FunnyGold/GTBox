@@ -111,10 +111,12 @@ public partial class RuntimeHostWindow : Window
             var isMvMzHost = (string.Equals(_game.EngineId, "mv", StringComparison.OrdinalIgnoreCase)
                               || string.Equals(_game.EngineId, "mz", StringComparison.OrdinalIgnoreCase))
                              && _plan.Mode == RuntimeHostMode.StaticHttp;
+            // 地图页只在真正提供实时地图的宿主（MV/MZ，或回归用合成地图）出现；Twine/其它运行时宿主不再显示永远等待的地图页。
+            var hasOverlayMap = isMvMzHost || Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_FAKE_MAP") == "1";
             _overlay = new ConstructivistHostOverlayWindow(
                 this, WebHost, _game.Id, _game.DisplayTitle, $"运行时宿主 · {_game.EngineName} · {ModeText.Text}",
                 BuildOverlayActions, OverlaySummary, OverlayDetails, () => LogText.Text,
-                OverlayDiagnostics, OverlayCheatText, () => _mapSnapshot, TeleportMapAsync,
+                OverlayDiagnostics, OverlayCheatText, hasOverlayMap ? () => _mapSnapshot : null, TeleportMapAsync,
                 isMvMzHost ? (Func<string, Task<(bool ok, string msg)>>)ExecuteModifierAsync : null,
                 isMvMzHost ? (Func<Task<RuntimeModifierState?>>)ReadModifierStateAsync : null);
             _overlay.Show();
