@@ -1,7 +1,7 @@
 ﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('locate', 'roundtrip', 'hook-qpc', 'hook-qpc-offset', 'e2e-sana')]
+    [ValidateSet('locate', 'roundtrip', 'roundtrip-auto', 'hook-qpc', 'hook-qpc-offset', 'e2e-sana')]
     [string]$Action,
     [Alias('Pid')]
     [int]$TargetPid = 0,
@@ -55,6 +55,31 @@ try {
             $text = $out -join "`n"
             $result.success = ($code -eq 0 -and $text -match 'AgentWriteUndoBody=OK' -and $text -match 'AgentStillLoaded=False' -and $text -match 'AgentLifecycle=LOADED_CALLED_UNLOADED')
             $result.address = $Address
+            $result.gold = $Gold
+            $result.newGold = $NewGold
+        }
+        'roundtrip-auto' {
+            if ($TargetPid -le 0) { throw 'roundtrip-auto requires -Pid <rendererPid>' }
+            # Always re-resolve via runtime scan first: avoids stale GC/reload addresses.
+            $locOut = & $probe $TargetPid --locate-pair $Gold $Steps --no-modules 2>&1
+            $locCode = $LASTEXITCODE
+            $locText = $locOut -join "`n"
+            if ($locCode -ne 0 -or $locText -notmatch 'LocatePair=OK GoldAddress=0x([0-9A-Fa-f]+) StepsAddress=0x([0-9A-Fa-f]+)') {
+                $result.exitCode = $locCode
+                $result.output = @($locOut | ForEach-Object { "locate| $_" })
+                throw 'automatic locate failed; refusing stale-address write'
+            }
+            $addr = '0x' + $Matches[1]
+            $stepsAddr = '0x' + $Matches[2]
+            $result.goldAddress = $addr
+            $result.stepsAddress = $stepsAddr
+            $rtOut = & $inj roundtrip-smi32 $TargetPid $dll $addr $Gold $NewGold 2>&1
+            $rtCode = $LASTEXITCODE
+            $result.exitCode = $rtCode
+            $result.output = @($locOut | ForEach-Object { "locate| $_" }) + @($rtOut | ForEach-Object { "agent| $_" })
+            $rtText = $rtOut -join "`n"
+            $result.success = ($rtCode -eq 0 -and $rtText -match 'AgentWriteUndoBody=OK' -and $rtText -match 'AgentStillLoaded=False' -and $rtText -match 'AgentLifecycle=LOADED_CALLED_UNLOADED')
+            $result.address = $addr
             $result.gold = $Gold
             $result.newGold = $NewGold
         }

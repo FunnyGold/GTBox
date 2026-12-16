@@ -101,8 +101,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\experimental\NativeAgent\s
 $cli = '.\experimental\NativeAgent\scripts\gtbox-native-cli.ps1'
 powershell -NoProfile -ExecutionPolicy Bypass -File $cli -Action locate -Pid <rendererPid>
 powershell -NoProfile -ExecutionPolicy Bypass -File $cli -Action roundtrip -Pid <rendererPid> -Address 0x...
+powershell -NoProfile -ExecutionPolicy Bypass -File $cli -Action roundtrip-auto -Pid <rendererPid>
 powershell -NoProfile -ExecutionPolicy Bypass -File $cli -Action hook-qpc-offset -Pid <rendererPid> -Module nw.dll -Offset 250000
 powershell -NoProfile -ExecutionPolicy Bypass -File $cli -Action e2e-sana
 ```
 
 成功输出 `success:true` 且 exit0；失败输出 `success:false`/`error` 且 exit1。实测日志：`docs\evidence\p2-5b-cli-e2e.json`（e2e-sana, `E2E_RESULT=PASS`，exit0）与 `docs\evidence\p2-5b-cli-failure.json`（无效 PID，exit1）。
+
+`roundtrip-auto` 每次先通过只读探针运行时重定位，再执行 agent 写/Undo；定位失败直接拒绝写入。实测日志 `docs\evidence\p2-5b-cli-roundtrip-auto.json`（`success=true`，goldAddress=`0x143B34F8`）。
