@@ -100,7 +100,7 @@ public partial class NativeHostWindow : Window
             // 不再让宿主每秒 SendMessageTimeout 注入一次（会干扰游戏输入）。
             // RGSSEval 从游戏 update 调用栈内执行，Ruby 词法作用域可能在 Scene_Base 下；
             // 显式使用 :: 根命名空间定义 GTBoxCheats 并打开 ::Scene_Map，避免嵌套到 Scene_Base 的空类。
-            var hook = "\nclass ::Scene_Map\n  alias_method :gtbox_injected_update, :update\n  def update\n    gtbox_injected_update\n    ::GTBoxCheats::MapProbe.tick\n  end\nend\n";
+            var hook = "\nclass ::Scene_Map\n  alias_method :gtbox_injected_update, :update\n  def update\n    gtbox_injected_update\n    begin\n      ::GTBoxCheats::MapProbe.tick\n    rescue Exception => gtbox_e\n      begin\n        File.open('E:/Downloads/DeepSeek/rgss_hook_runtime_err.txt','w'){|f| f << gtbox_e.class.to_s + ': ' + gtbox_e.message + \"\\n\" + gtbox_e.backtrace.join(\"\\n\")}\n      rescue Exception\n      end\n    end\n  end\nend\n";
             var snippet = RgssMapProbe.BuildRubySnippet(_game).Replace("module GTBoxCheats", "module ::GTBoxCheats") + hook;
             try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(typeof(NativeHostWindow).Assembly.Location)!, "rgss-inject-debug.log"), "before eval snippet\n"); } catch { }
             var r = await Task.Run(() => client.Eval(snippet));
