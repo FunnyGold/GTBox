@@ -94,8 +94,8 @@ public partial class NativeHostWindow : Window
             if (session is null || _hostClosed || _game.EngineId != "vxace") return;
             var client = await Task.Run(() => RgssInjectionClient.TryAttachByGameWindow(session.GameHwnd, session.Process));
             if (client is null) { Log("RGSS 注入桥加载失败（未找到 RGSS301/目标非 WOW64）；仍可使用补丁路径"); return; }
-            // 等游戏完成启动/进入事件循环后再执行 Ruby，太早会打断启动导致 Game 退出。
-            await Task.Delay(7000);
+            // 等游戏完成启动/进入标题事件循环后再执行 Ruby；sayoko 启动耗时不稳定，太早执行会黑屏/失败。
+            await Task.Delay(16000);
             if (_hostClosed || session.Process.HasExited) return;
             // 直接把完整的 RGSS VX Ace 作弊/修改器 Ruby（F8 面板、无敌/穿墙/不遇敌/移速/物品技能开关变量/地图传送 + MapProbe）
             // 经 RGSSEval 注入到游戏内存，不再安装到 Scripts.rvdata2/Game.ini；所有 class/module 显式挂根命名空间，
