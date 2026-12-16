@@ -196,6 +196,7 @@ public static partial class SelfTest
             TestUnityLiterals(root);
             TestGodotI18n(root);
             TestInjectionScripts(root);
+            TestNativeMemoryProduct();
             TestRenpyCheats(root);
             TestPackedDataWarning(root);
             TestFilePackProbe(root);

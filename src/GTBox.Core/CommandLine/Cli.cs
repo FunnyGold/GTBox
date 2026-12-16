@@ -60,6 +60,7 @@ public static class Cli
                 case "xunity": return XUnityCommand.Run(list.Skip(1).ToArray());
                 case "xunity-serve": return XunityServeCommand.Run(list.Skip(1).ToArray());
                 case "inject": return InjectCommand.Run(list.Skip(1).ToArray());
+                case "native-memory": return GTBox.Core.NativeMemory.NativeMemoryCommand.Run(list.Skip(1).ToArray());
                 default:
                     PrintHelp();
                     return 0;
