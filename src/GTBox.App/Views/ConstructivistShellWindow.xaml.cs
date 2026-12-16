@@ -374,6 +374,14 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
             NativeMemoryOutputBox.Text = "请填写有效的 PID、当前金币、步数、写入新金币。";
             return;
         }
+        var confirmed = ThemedDialog.Confirm(this,
+            $"原生内存 · 受控写入确认\n\n目标 PID：{pid}\n金币：{gold} → {newGold}（步数参考：{steps}）\n\n将要执行：\n① 只读重定位金币地址\n② 校验旧值后写入新值\n③ 立即读回并自动 Undo 恢复原值\n④ 卸载内置 agent\n\n不会写入存档文件。确认执行？",
+            "原生内存 · 写入确认");
+        if (!confirmed)
+        {
+            NativeMemoryOutputBox.Text = "已取消受控写入，未修改目标进程。";
+            return;
+        }
         await RunNativeMemoryAsync(new[] { "roundtrip-auto", pid.ToString(), gold.ToString(), steps.ToString(), newGold.ToString() });
     }
 
