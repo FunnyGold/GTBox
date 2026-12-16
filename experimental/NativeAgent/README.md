@@ -78,3 +78,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\experimental\NativeAgent\s
 ```
 
 脚本自动启动 Sana→加载 File24→`--locate-pair`→`roundtrip-smi32`→`hook-qpc`→核对 Responding/模块卸载/存档哈希/无残留，输出到 `docs\evidence\p2-5b-e2e-sana.txt`。最近一次 `E2E_RESULT=PASS`。
+
+## 行为级 hook：QPC 返回值偏移（第二阶段第1轮）
+
+`hook-qpc-offset <rendererPid> <dll> [module] [offsetTicks]`（默认 `nw.dll`、250000）：
+
+1. 安装 `QueryPerformanceCounter` IAT detour；
+2. `CmdHookQpcSetOffset` 设置偏移；detour 调用原函数后给返回的计数加 offset，并累计 `QpcModifiedCount`；
+3. 约1.2秒后通过 `CmdHookQpcStats` 输出 `ModifiedCalls` 与实际 `AppliedOffsetTicks`；
+4. 清零 offset → 统计 ModifiedCalls=0；
+5. 恢复原 IAT 指针，卸载 agent，校验模块数。
+
+实测 9484 次返回被改写（offset=250000），清零后0次；原指针恢复、模块 78→79→78、renderer/main Responding=True、存档哈希未变。证据 `docs\evidence\p2-5b-native-agent-hook-qpc-offset.txt`。
+
+负结果：`hook-key <pid> <dll> nw.dll 0x28` 给 `GetAsyncKeyState` IAT 安装强制 VK_DOWN detour，安装/恢复成功但调用计数=0（`docs\evidence\p2-5b-native-agent-hook-key.txt`），说明该样本输入非此导入轮询；未造成移动，不作为成功。

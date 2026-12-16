@@ -30,12 +30,14 @@ internal static class Program
     private const uint CmdHookGetMessageInstall = 6, CmdHookGetMessageCount = 7, CmdHookGetMessageUninstall = 8;
     private const uint CmdHookGetTickCountInstall = 9, CmdHookGetTickCountCount = 10, CmdHookGetTickCountUninstall = 11;
     private const uint CmdHookQpcInstall = 12, CmdHookQpcCount = 13, CmdHookQpcUninstall = 14;
+    private const uint CmdHookKeyStateInstall = 15, CmdHookKeyStateCount = 16, CmdHookKeyStateForce = 17, CmdHookKeyStateUninstall = 18;
+    private const uint CmdHookQpcSetOffset = 19, CmdHookQpcStats = 20;
 
     private static int Main(string[] args)
     {
         if (args.Length < 3)
         {
-            Console.Error.WriteLine("用法: NativeAgentInjector.exe ping|read32|roundtrip-smi32|hook-peek|hook-getmessage|hook-gettickcount|hook-qpc <pid> <dllPath> [module] [args...]");
+            Console.Error.WriteLine("用法: NativeAgentInjector.exe ping|read32|roundtrip-smi32|hook-peek|hook-getmessage|hook-gettickcount|hook-qpc|hook-qpc-offset|hook-key <pid> <dllPath> [module] [vk|offset] [args...]");
             return 2;
         }
         var mode = args[0].ToLowerInvariant();
@@ -57,7 +59,7 @@ internal static class Program
             { Console.Error.WriteLine("roundtrip-smi32 需要 <0xaddress> <oldGameValue> <newGameValue>"); return 2; }
             address = a;
         }
-        else if (mode != "ping" && mode != "hook-peek" && mode != "hook-getmessage" && mode != "hook-gettickcount" && mode != "hook-qpc") { Console.Error.WriteLine("未知模式: " + mode); return 2; }
+        else if (mode != "ping" && mode != "hook-peek" && mode != "hook-getmessage" && mode != "hook-gettickcount" && mode != "hook-qpc" && mode != "hook-qpc-offset" && mode != "hook-key") { Console.Error.WriteLine("未知模式: " + mode); return 2; }
 
         var access = ProcessCreateThread | ProcessQueryInformation | ProcessVmOperation | ProcessVmRead | ProcessVmWrite;
         var h = OpenProcess(access, false, pid);
@@ -71,6 +73,7 @@ internal static class Program
         var agentAddr = IntPtr.Zero;
         long hookSlot = 0;
         var hookInstalled = false;
+        var keyHookInstalled = false;
         try
         {
             var path = new StringBuilder(2048); var plen = (uint)path.Capacity;
@@ -124,6 +127,107 @@ internal static class Program
             if (ping.Exit != 0 || ping.Result != 0x47544258) { Console.Error.WriteLine("AgentPing 失败"); return 5; }
 
             if (mode == "ping") { var rc = FinishUnload(h, pid, freeAddr, moduleBase, dllName, out _); unloadDone = true; return rc; }
+
+            if (mode == "hook-qpc-offset")
+            {
+                var exePath = pathOk ? path.ToString() : throw new InvalidOperationException("无法获取目标 exe 路径");
+                var moduleName = args.Length >= 4 ? args[3] : "nw.dll";
+                var offset = args.Length >= 5 && uint.TryParse(args[4], out var parsedOffset) ? parsedOffset : 250000u;
+                var hookMod = before.FirstOrDefault(x => x.Name.Equals(moduleName, StringComparison.OrdinalIgnoreCase) && x.Base > 0 && x.Base <= 0xFFFFFFFFL);
+                if (hookMod.Name is null) throw new InvalidOperationException("未找到 32 位模块 " + moduleName);
+                var moduleFile = moduleName.Equals(Path.GetFileName(exePath), StringComparison.OrdinalIgnoreCase) ? exePath : Path.Combine(Path.GetDirectoryName(exePath)!, moduleName);
+                var rva = PeImport.GetImportSlotRva(moduleFile, "QueryPerformanceCounter");
+                hookSlot = hookMod.Base + rva;
+                Console.WriteLine($"HookModule={moduleName} ModuleBase=0x{hookMod.Base:X} QueryPerformanceCounterIatRva=0x{rva:X} Slot=0x{hookSlot:X} RequestedReturnOffsetTicks={offset}");
+                var iatBefore = CallAgent(h, agentAddr, remoteReq, CmdRead32, hookSlot, 0, 0);
+                Console.WriteLine($"IatBefore Exit={iatBefore.Exit} Ptr=0x{iatBefore.Result:X8}");
+                if (iatBefore.Exit != 0 || iatBefore.Result == 0) { Console.Error.WriteLine("读取 QPC IAT 失败"); return 5; }
+                var inst = CallAgent(h, agentAddr, remoteReq, CmdHookQpcInstall, hookSlot, 0, 0);
+                Console.WriteLine($"AgentQpcInstall Exit={inst.Exit} SavedPtr=0x{inst.Result:X8}");
+                if (inst.Exit != 0 || inst.Result != iatBefore.Result) { Console.Error.WriteLine("AgentQpcInstall 失败"); return 5; }
+                hookInstalled = true;
+                var iatHooked = CallAgent(h, agentAddr, remoteReq, CmdRead32, hookSlot, 0, 0);
+                Console.WriteLine($"IatWhileHooked=0x{iatHooked.Result:X8} Changed={iatHooked.Result != iatBefore.Result}");
+                if (iatHooked.Exit != 0 || iatHooked.Result == iatBefore.Result) { Console.Error.WriteLine("IAT 未被替换"); return 5; }
+                var set = CallAgent(h, agentAddr, remoteReq, CmdHookQpcSetOffset, 0, offset, 0);
+                Console.WriteLine($"AgentQpcSetOffset Exit={set.Exit} CallsBefore={set.Result} RequestedOffset={set.Result2}");
+                if (set.Exit != 0) { Console.Error.WriteLine("设置 QPC 返回值偏移失败"); return 5; }
+                Thread.Sleep(1200);
+                var stats = CallAgent(h, agentAddr, remoteReq, CmdHookQpcStats, 0, 0, 0);
+                var count = CallAgent(h, agentAddr, remoteReq, CmdHookQpcCount, 0, 0, 0);
+                Console.WriteLine($"QpcBehaviorStats ModifiedCalls={stats.Result} AppliedOffsetTicks={stats.Result2} TotalHookCalls={count.Result}");
+                var clear = CallAgent(h, agentAddr, remoteReq, CmdHookQpcSetOffset, 0, 0, 0);
+                Console.WriteLine($"AgentQpcClearOffset Exit={clear.Exit} Calls={clear.Result}");
+                if (clear.Exit != 0) { Console.Error.WriteLine("清除 QPC 返回值偏移失败"); return 5; }
+                Thread.Sleep(200);
+                var statsAfter = CallAgent(h, agentAddr, remoteReq, CmdHookQpcStats, 0, 0, 0);
+                Console.WriteLine($"QpcBehaviorAfterClear ModifiedCalls={statsAfter.Result} AppliedOffsetTicks={statsAfter.Result2}");
+                var un = CallAgent(h, agentAddr, remoteReq, CmdHookQpcUninstall, hookSlot, 0, 0);
+                Console.WriteLine($"AgentQpcUninstall Exit={un.Exit} RestoredPtr=0x{un.Result:X8} FinalCalls={un.Result2}");
+                if (un.Exit != 0) { Console.Error.WriteLine("AgentQpcUninstall 失败"); return 5; }
+                hookInstalled = false;
+                var iatAfter = CallAgent(h, agentAddr, remoteReq, CmdRead32, hookSlot, 0, 0);
+                Console.WriteLine($"IatAfterUninstall=0x{iatAfter.Result:X8} MatchesOriginal={iatAfter.Result == iatBefore.Result}");
+                if (iatAfter.Exit != 0 || iatAfter.Result != iatBefore.Result) { Console.Error.WriteLine("IAT 未恢复原指针"); return 5; }
+                var behaviorObserved = stats.Result > 0 && stats.Result2 == offset;
+                Console.WriteLine($"QpcReturnValueModifiedObserved={behaviorObserved}");
+                Thread.Sleep(400);
+                var qpcRc = FinishUnload(h, pid, freeAddr, moduleBase, dllName, out _);
+                unloadDone = true;
+                if (!behaviorObserved) { Console.Error.WriteLine("QPC hook 未能观察到返回值改写"); return qpcRc == 0 ? 5 : qpcRc; }
+                return qpcRc;
+            }
+
+            if (mode == "hook-key")
+            {
+                var exePath = pathOk ? path.ToString() : throw new InvalidOperationException("无法获取目标 exe 路径");
+                var moduleName = args.Length >= 4 ? args[3] : "nw.dll";
+                var vk = args.Length >= 5 && int.TryParse(args[4], out var parsedVk) ? parsedVk : 0x28;
+                var hookMod = before.FirstOrDefault(x => x.Name.Equals(moduleName, StringComparison.OrdinalIgnoreCase) && x.Base > 0 && x.Base <= 0xFFFFFFFFL);
+                if (hookMod.Name is null) throw new InvalidOperationException("未找到 32 位模块 " + moduleName);
+                var moduleFile = moduleName.Equals(Path.GetFileName(exePath), StringComparison.OrdinalIgnoreCase) ? exePath : Path.Combine(Path.GetDirectoryName(exePath)!, moduleName);
+                var rva = PeImport.GetImportSlotRva(moduleFile, "GetAsyncKeyState");
+                hookSlot = hookMod.Base + rva;
+                Console.WriteLine($"HookModule={moduleName} ModuleBase=0x{hookMod.Base:X} GetAsyncKeyStateIatRva=0x{rva:X} Slot=0x{hookSlot:X} ForceVk=0x{vk:X2}");
+                var iatBefore = CallAgent(h, agentAddr, remoteReq, CmdRead32, hookSlot, 0, 0);
+                Console.WriteLine($"IatBefore Exit={iatBefore.Exit} Ptr=0x{iatBefore.Result:X8}");
+                if (iatBefore.Exit != 0 || iatBefore.Result == 0) { Console.Error.WriteLine("读取 GetAsyncKeyState IAT 失败"); return 5; }
+                var inst = CallAgent(h, agentAddr, remoteReq, CmdHookKeyStateInstall, hookSlot, 0, 0);
+                Console.WriteLine($"AgentKeyHookInstall Exit={inst.Exit} SavedPtr=0x{inst.Result:X8} (oldPtr=0x{iatBefore.Result:X8})");
+                if (inst.Exit != 0 || inst.Result != iatBefore.Result) { Console.Error.WriteLine("AgentKeyHookInstall 失败"); return 5; }
+                keyHookInstalled = true;
+                var iatHooked = CallAgent(h, agentAddr, remoteReq, CmdRead32, hookSlot, 0, 0);
+                Console.WriteLine($"IatWhileHooked=0x{iatHooked.Result:X8} Changed={iatHooked.Result != iatBefore.Result}");
+                if (iatHooked.Exit != 0 || iatHooked.Result == iatBefore.Result) { Console.Error.WriteLine("IAT 未被替换"); return 5; }
+                var k0 = CallAgent(h, agentAddr, remoteReq, CmdHookKeyStateCount, 0, 0, 0);
+                Thread.Sleep(800);
+                var k1 = CallAgent(h, agentAddr, remoteReq, CmdHookKeyStateCount, 0, 0, 0);
+                Console.WriteLine($"KeyCallCount[before-force] {k0.Result} -> {k1.Result} (calls while not forcing; delta={k1.Result - k0.Result})");
+                var forced = CallAgent(h, agentAddr, remoteReq, CmdHookKeyStateForce, 0, unchecked((uint)vk), 0);
+                Console.WriteLine($"AgentKeyStateForce Exit={forced.Exit} ForcedVk=0x{vk:X2} (calls={forced.Result} forcedHitsBefore={forced.Result2})");
+                Thread.Sleep(1600);
+                var k2 = CallAgent(h, agentAddr, remoteReq, CmdHookKeyStateCount, 0, 0, 0);
+                Console.WriteLine($"KeyCallCount[forced+1.6s]={k2.Result} ForcedHits={k2.Result2}");
+                var cleared = CallAgent(h, agentAddr, remoteReq, CmdHookKeyStateForce, 0, 0, 0);
+                Console.WriteLine($"AgentKeyStateForceClear Exit={cleared.Exit} Calls={cleared.Result} ForcedHits={cleared.Result2}");
+                Thread.Sleep(250);
+                var k3 = CallAgent(h, agentAddr, remoteReq, CmdHookKeyStateCount, 0, 0, 0);
+                Console.WriteLine($"KeyCallCount[after-clear]={k3.Result} ForcedHits={k3.Result2}");
+                var un = CallAgent(h, agentAddr, remoteReq, CmdHookKeyStateUninstall, hookSlot, 0, 0);
+                Console.WriteLine($"AgentKeyHookUninstall Exit={un.Exit} RestoredPtr=0x{un.Result:X8} FinalCalls={un.Result2}");
+                if (un.Exit != 0) { Console.Error.WriteLine("AgentKeyHookUninstall 失败"); return 5; }
+                keyHookInstalled = false;
+                var iatAfter = CallAgent(h, agentAddr, remoteReq, CmdRead32, hookSlot, 0, 0);
+                Console.WriteLine($"IatAfterUninstall=0x{iatAfter.Result:X8} MatchesOriginal={iatAfter.Result == iatBefore.Result}");
+                if (iatAfter.Exit != 0 || iatAfter.Result != iatBefore.Result) { Console.Error.WriteLine("IAT 未恢复原指针"); return 5; }
+                var keyObserved = k2.Result2 > 0 && k2.Result > k1.Result;
+                Console.WriteLine($"KeyStateHookObserved={keyObserved}");
+                Thread.Sleep(400);
+                var keyRc = FinishUnload(h, pid, freeAddr, moduleBase, dllName, out _);
+                unloadDone = true;
+                if (!keyObserved) { Console.Error.WriteLine("GetAsyncKeyState hook 已安装/恢复，但未观察到调用/强制命中"); return keyRc == 0 ? 5 : keyRc; }
+                return keyRc;
+            }
 
             if (mode == "hook-peek" || mode == "hook-getmessage" || mode == "hook-gettickcount" || mode == "hook-qpc")
             {
@@ -215,6 +319,15 @@ internal static class Program
                     else if (mode == "hook-gettickcount") CallAgent(h, agentAddr, remoteReq, CmdHookGetTickCountUninstall, hookSlot, 0, 0);
                     else if (mode == "hook-qpc") CallAgent(h, agentAddr, remoteReq, CmdHookQpcUninstall, hookSlot, 0, 0);
                     else if (mode == "hook-peek") CallAgent(h, agentAddr, remoteReq, CmdHookUninstall, hookSlot, 0, 0);
+                }
+                catch { }
+            }
+            if (keyHookInstalled && agentAddr != IntPtr.Zero && remoteReq != IntPtr.Zero)
+            {
+                try
+                {
+                    CallAgent(h, agentAddr, remoteReq, CmdHookKeyStateForce, 0, 0, 0);
+                    CallAgent(h, agentAddr, remoteReq, CmdHookKeyStateUninstall, hookSlot, 0, 0);
                 }
                 catch { }
             }

@@ -24,6 +24,12 @@ const
   CmdHookQpcInstall = 12;
   CmdHookQpcCount = 13;
   CmdHookQpcUninstall = 14;
+  CmdHookKeyStateInstall = 15;
+  CmdHookKeyStateCount = 16;
+  CmdHookKeyStateForce = 17;
+  CmdHookKeyStateUninstall = 18;
+  CmdHookQpcSetOffset = 19;
+  CmdHookQpcStats = 20;
 
 type
   PAgentRequest = ^TAgentRequest;
@@ -87,6 +93,8 @@ var
   OriginalQpc: TQueryPerformanceCounter = nil;
   QpcOriginalAddr: LongWord = 0;
   QpcCallCount: LongWord = 0;
+  QpcOffsetTicks: Int64 = 0;
+  QpcModifiedCount: LongWord = 0;
 
 function DetourGetTickCount: DWORD; stdcall;
 begin
@@ -101,9 +109,41 @@ function DetourQpc(var lpPerformanceCount: Int64): BOOL; stdcall;
 begin
   Inc(QpcCallCount);
   if Assigned(OriginalQpc) then
-    Result := OriginalQpc(lpPerformanceCount)
+  begin
+    Result := OriginalQpc(lpPerformanceCount);
+    if Result and (QpcOffsetTicks <> 0) then
+    begin
+      lpPerformanceCount := lpPerformanceCount + QpcOffsetTicks;
+      Inc(QpcModifiedCount);
+    end;
+  end
   else
     Result := False;
+end;
+
+type
+  TGetAsyncKeyState = function(vKey: Integer): SmallInt; stdcall;
+
+var
+  KeySlot: PLongWord = nil;
+  OriginalGetAsyncKeyState: TGetAsyncKeyState = nil;
+  KeyOriginalAddr: LongWord = 0;
+  KeyCallCount: LongWord = 0;
+  ForcedKeyVk: Integer = 0;
+  KeyForcedHits: LongWord = 0;
+
+function DetourGetAsyncKeyState(vKey: Integer): SmallInt; stdcall;
+begin
+  Inc(KeyCallCount);
+  if (ForcedKeyVk <> 0) and (vKey = ForcedKeyVk) then
+  begin
+    Inc(KeyForcedHits);
+    Result := SmallInt($8001); // high bit = key down, low bit = pressed since last query
+  end
+  else if Assigned(OriginalGetAsyncKeyState) then
+    Result := OriginalGetAsyncKeyState(vKey)
+  else
+    Result := 0;
 end;
 
 function GTBoxAgentProcess(ReqPtr: Pointer): Integer; stdcall;
@@ -350,6 +390,8 @@ begin
         OriginalQpc := TQueryPerformanceCounter(OldValue);
         QpcOriginalAddr := OldValue;
         QpcCallCount := 0;
+        QpcModifiedCount := 0;
+        QpcOffsetTicks := 0;
         PLongWord(Req^.Address)^ := LongWord(@DetourQpc);
         VirtualProtect(Pointer(Req^.Address), 4, OldProtect, Dummy);
         Req^.Result := OldValue;
@@ -373,6 +415,70 @@ begin
         Req^.Result2 := QpcCallCount;
         QpcSlot := nil;
         OriginalQpc := nil;
+        QpcOffsetTicks := 0;
+        Result := 0;
+      end;
+    CmdHookQpcSetOffset:
+      begin
+        QpcOffsetTicks := Int64(Req^.Expected);
+        QpcModifiedCount := 0;
+        Req^.Result := QpcCallCount;
+        Req^.Result2 := LongWord(QpcOffsetTicks);
+        Result := 0;
+      end;
+    CmdHookQpcStats:
+      begin
+        Req^.Result := QpcModifiedCount;
+        Req^.Result2 := LongWord(QpcOffsetTicks);
+        Result := 0;
+      end;
+    CmdHookKeyStateInstall:
+      begin
+        if (Req^.Address = 0) or (VirtualQuery(Pointer(Req^.Address), Mbi, SizeOf(Mbi)) = 0)
+          or (Mbi.State <> MEM_COMMIT) or ((Mbi.Protect and (PAGE_GUARD or PAGE_NOACCESS)) <> 0) then
+        begin Req^.Result := 0; Req^.Result2 := 0; Result := 6; Exit; end;
+        if KeySlot <> nil then begin Req^.Result := 0; Req^.Result2 := KeyCallCount; Result := 8; Exit; end;
+        OldProtect := 0;
+        if not VirtualProtect(Pointer(Req^.Address), 4, PAGE_READWRITE, OldProtect) then
+        begin Req^.Result := 0; Result := 9; Exit; end;
+        OldValue := PLongWord(Req^.Address)^;
+        KeySlot := PLongWord(Req^.Address);
+        OriginalGetAsyncKeyState := TGetAsyncKeyState(OldValue);
+        KeyOriginalAddr := OldValue;
+        KeyCallCount := 0;
+        KeyForcedHits := 0;
+        ForcedKeyVk := 0;
+        PLongWord(Req^.Address)^ := LongWord(@DetourGetAsyncKeyState);
+        VirtualProtect(Pointer(Req^.Address), 4, OldProtect, Dummy);
+        Req^.Result := OldValue;
+        Req^.Result2 := 0;
+        Result := 0;
+      end;
+    CmdHookKeyStateCount:
+      begin
+        Req^.Result := KeyCallCount;
+        Req^.Result2 := KeyForcedHits;
+        Result := 0;
+      end;
+    CmdHookKeyStateForce:
+      begin
+        ForcedKeyVk := LongInt(Req^.Expected);
+        Req^.Result := KeyCallCount;
+        Req^.Result2 := KeyForcedHits;
+        Result := 0;
+      end;
+    CmdHookKeyStateUninstall:
+      begin
+        if KeySlot = nil then begin Req^.Result := KeyCallCount; Req^.Result2 := KeyForcedHits; Result := 10; Exit; end;
+        ForcedKeyVk := 0;
+        SavedHook := VirtualProtect(Pointer(KeySlot), 4, PAGE_READWRITE, OldProtect);
+        OldHookValue := KeyOriginalAddr;
+        PLongWord(KeySlot)^ := OldHookValue;
+        if SavedHook then VirtualProtect(Pointer(KeySlot), 4, OldProtect, Dummy);
+        Req^.Result := OldHookValue;
+        Req^.Result2 := KeyCallCount;
+        KeySlot := nil;
+        OriginalGetAsyncKeyState := nil;
         Result := 0;
       end;
   else
