@@ -56,7 +56,7 @@ public static class Program
         // P2-3：真实命令面板窗口自动化（打开 → 输入过滤 → 回车执行页面跳转 → 退出）
         if (args.Any(a => a.Equals("--palette-test", StringComparison.OrdinalIgnoreCase)))
         {
-            var win = new MainWindow { ShowActivated = true };
+            var win = new GTBox.App.Views.ConstructivistShellWindow { ShowActivated = true };
             win.Show();
             var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
             timer.Tick += (_, _) =>
