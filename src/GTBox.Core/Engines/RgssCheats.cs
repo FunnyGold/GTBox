@@ -586,7 +586,7 @@ end
 class Window_GTBoxCommand < Window_Selectable
   def initialize
     @items = []
-    super(0, 0, 300, 12 * 28)
+    super(0, 0, 300, 12 * 28 + 32)
     build
     refresh
     select(0)
