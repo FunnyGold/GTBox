@@ -689,7 +689,10 @@ class Scene_GTBox < Scene_MenuBase
     @status.contents.draw_text(0, 24, 300, 24, "地图：" + $game_map.map_id.to_s +
                                "  X " + $game_player.x.to_s + "  Y " + $game_player.y.to_s)
     @status.contents.draw_text(0, 48, 300, 24, "GTBox " + GTBoxCheats::VERSION)
-    @cmd.refresh if @cmd
+    if @cmd
+      @cmd.build
+      @cmd.refresh
+    end
   end
 
   def update
