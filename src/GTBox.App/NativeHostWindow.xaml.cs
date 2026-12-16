@@ -97,19 +97,18 @@ public partial class NativeHostWindow : Window
             // 等游戏完成启动/进入事件循环后再执行 Ruby，太早会打断启动导致 Game 退出。
             await Task.Delay(7000);
             if (_hostClosed || session.Process.HasExited) return;
-            // Ruby 内自挂 Scene_Map#update（与补丁脚本同思路，但仅存在内存里）：每帧由游戏自己 tick，
-            // 不再让宿主每秒 SendMessageTimeout 注入一次（会干扰游戏输入）。
-            // RGSSEval 从游戏 update 调用栈内执行，Ruby 词法作用域可能在 Scene_Base 下；
-            // 显式使用 :: 根命名空间定义 GTBoxCheats 并打开 ::Scene_Map，避免嵌套到 Scene_Base 的空类。
-            var hook = "\nclass ::Scene_Map\n  alias_method :gtbox_injected_update, :update\n  def update\n    gtbox_injected_update\n    begin\n      ::GTBoxCheats::MapProbe.tick\n    rescue Exception\n    end\n  end\nend\n";
-            var snippet = RgssMapProbe.BuildRubySnippet(_game).Replace("module GTBoxCheats", "module ::GTBoxCheats");
+            // 直接把完整的 RGSS VX Ace 作弊/修改器 Ruby（F8 面板、无敌/穿墙/不遇敌/移速/物品技能开关变量/地图传送 + MapProbe）
+            // 经 RGSSEval 注入到游戏内存，不再安装到 Scripts.rvdata2/Game.ini；所有 class/module 显式挂根命名空间，
+            // 避免 RGSSEval 在 Scene_Base 调用栈内执行时被嵌套进 Scene_Base 下。
+            var ruby = RgssCheats.BuildRubyScript(new CheatOptions(), _game);
+            var snippet = System.Text.RegularExpressions.Regex.Replace(ruby, @"(?m)^(class|module) ([A-Za-z_][A-Za-z0-9_]*)", "$1 ::$2");
             var r = await Task.Run(() => client.Eval(snippet));
             if (r == 0)
             {
-                _rgssInjectHookScript = hook;
-                _rgssInjectHooked = false;
+                _rgssInjectHookScript = "";
+                _rgssInjectHooked = true;
                 _rgssInject = client;
-                Log("RGSS 注入桥已加载（未修改游戏文件）");
+                Log("RGSS 注入桥已加载（F8 修改器 + 实时地图，未修改游戏文件）");
             }
             else { Log("RGSS 注入初始化返回 " + r); client.Dispose(); }
         }
