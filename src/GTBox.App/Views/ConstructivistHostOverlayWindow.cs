@@ -65,6 +65,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
     private string _mapSig = "";
     private RuntimeMapSnapshot? _lastMapSnap;
     private int _mapEventFilter;
+    private int? _selectedMapEventId;
     private double _mapCellSize = 1;
     private int _mapDrawWidth;
     private int _mapDrawHeight;
@@ -836,6 +837,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
         sb.AppendLine($"玩家：X {snap.PlayerX}, Y {snap.PlayerY} · 朝向 {dir}");
         sb.AppendLine($"事件：{events.Count} 个，其中当前可触发 {events.Count(e => e.CanTrigger)} 个");
         _mapText.Text = sb.ToString();
+        if (_lastMapSnap is null || _lastMapSnap.MapId != snap.MapId) _selectedMapEventId = null;
         _lastMapSnap = snap;
         UpdateMapEventText(snap);
         DrawMapPreview(snap);
@@ -885,6 +887,9 @@ public sealed class ConstructivistHostOverlayWindow : Window
         var events = snap.Events ?? new List<RuntimeMapEvent>();
         var list = FilterMapEvents(events);
         var sb = new System.Text.StringBuilder();
+        var selected = _selectedMapEventId is int selectedId ? events.FirstOrDefault(e => e.Id == selectedId) : null;
+        if (selected is not null)
+            sb.AppendLine($"已选：#{selected.Id} {selected.Name} ({selected.X},{selected.Y}) {selected.TriggerLabel}{(selected.CanTrigger ? " · 可触发" : "")}");
         sb.AppendLine($"事件列表（{list.Count}/{events.Count}）");
         foreach (var ev in list.Take(12))
             sb.AppendLine($"· #{ev.Id} {ev.Name} ({ev.X},{ev.Y}) {ev.TriggerLabel}{(ev.CanTrigger ? " · 可触发" : "")}");
@@ -926,7 +931,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
             return;
         }
         var events = FilterMapEvents(snap.Events ?? new List<RuntimeMapEvent>());
-        var sig = $"{snap.MapId}|{snap.Width}x{snap.Height}|{snap.PlayerX},{snap.PlayerY}|{events.Count}|{_mapEventFilter}|{cells.GetHashCode()}";
+        var sig = $"{snap.MapId}|{snap.Width}x{snap.Height}|{snap.PlayerX},{snap.PlayerY}|{events.Count}|{_mapEventFilter}|{_selectedMapEventId}|{cells.GetHashCode()}";
         if (sig == _mapSig) return;
         _mapSig = sig;
         _mapCanvas.Children.Clear();
@@ -957,8 +962,19 @@ public sealed class ConstructivistHostOverlayWindow : Window
             var marker = new System.Windows.Shapes.Rectangle
             {
                 Width = Math.Max(4, cell * 0.72), Height = Math.Max(4, cell * 0.72),
-                Fill = new SolidColorBrush(Color.FromRgb(0xD8, 0xA0, 0x3A)), Stroke = Ink, StrokeThickness = 1,
+                Fill = _selectedMapEventId == ev.Id ? Signal : new SolidColorBrush(Color.FromRgb(0xD8, 0xA0, 0x3A)), Stroke = Ink, StrokeThickness = 1,
+                Cursor = Cursors.Hand,
                 ToolTip = $"#{ev.Id} {ev.Name} ({ev.X},{ev.Y}) {ev.TriggerLabel}"
+            };
+            marker.MouseLeftButtonDown += (_, me) =>
+            {
+                _selectedMapEventId = ev.Id;
+                _mapXBox.Text = ev.X.ToString();
+                _mapYBox.Text = ev.Y.ToString();
+                ShowToast($"已选事件 #{ev.Id} {ev.Name} ({ev.X},{ev.Y}) · {ev.TriggerLabel}" + (ev.CanTrigger ? " · 可触发" : ""), false);
+                // 重绘以标红当前选中事件；延后一拍避免在点击事件分发中清空 Canvas。
+                Dispatcher.BeginInvoke(new Action(() => { _mapSig = ""; if (_lastMapSnap is not null) DrawMapPreview(_lastMapSnap); }), System.Windows.Threading.DispatcherPriority.Background);
+                me.Handled = true;
             };
             Canvas.SetLeft(marker, ev.X * cell + cell * 0.14);
             Canvas.SetTop(marker, ev.Y * cell + cell * 0.14);
