@@ -371,6 +371,9 @@ public static class RuntimeInjection
         const w = sc._messageWindow || sc._goldWindow || null;
         if (w && typeof w.refresh === 'function') { try { w.refresh(); } catch (e) { } }
         if (w && typeof w.refreshContents === 'function') { try { w.refreshContents(); } catch (e) { } }
+        // 标题命令菜单在注入前就已画好；仅刷新消息窗不够，重新注入完成后要把标题命令窗重绘一次显示译文。
+        const cw = sc._commandWindow || sc._choiceWindow || null;
+        if (cw && typeof cw.refresh === 'function') { try { cw.refresh(); } catch (e) { } }
       } catch (e) { }
     }, 0);
   };
