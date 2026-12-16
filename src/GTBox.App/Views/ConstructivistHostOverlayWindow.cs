@@ -488,6 +488,14 @@ public sealed class ConstructivistHostOverlayWindow : Window
         var runHost = MakeHost(_runActions);
         var stateHost = new StackPanel();
         stateHost.Children.Add(new TextBlock { Text = "实时状态 / 诊断", Foreground = Muted, FontFamily = MonoFont, FontWeight = FontWeights.Bold, FontSize = 9.5, Margin = new Thickness(0, 0, 0, 6) });
+        var copyDiag = new Border
+        {
+            Background = Card, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(10, 5, 10, 5),
+            HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 8), Cursor = Cursors.Hand,
+            Child = new TextBlock { Text = "复制诊断", Foreground = Ink, FontWeight = FontWeights.Bold, FontSize = 10.5 }
+        };
+        copyDiag.MouseLeftButtonUp += (_, _) => CopyDiagnostics();
+        stateHost.Children.Add(copyDiag);
         stateHost.Children.Add(_stateText);
         stateHost.Children.Add(_stateActions);
         var cheatHost = new StackPanel();
@@ -720,6 +728,18 @@ public sealed class ConstructivistHostOverlayWindow : Window
             try { RefreshActions(); } catch { }
             UpdateTabs();
         }
+    }
+
+    private void CopyDiagnostics()
+    {
+        try
+        {
+            var text = Safe(_diagnosticsProvider);
+            if (string.IsNullOrWhiteSpace(text)) { ShowToast("暂无可复制的诊断信息", true); return; }
+            Clipboard.SetText(text);
+            ShowToast("诊断信息已复制到剪贴板");
+        }
+        catch (Exception ex) { ShowToast("复制诊断失败：" + ex.Message, true); }
     }
 
     private static string Safe(Func<string> f)
