@@ -24,6 +24,9 @@ public partial class NativeHostWindow : Window
     private readonly string? _autoShot;
     private NativeEmbedSession? _session;
     private bool _actionBusy;
+    private RgssInjectionClient? _rgssInject;
+    private int _rgssInjectTick;
+    private bool _rgssInjectBusy;
     private readonly System.Windows.Threading.DispatcherTimer FitTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private HostChild? _host;
     private GTBox.Core.Runtime.RuntimeTranslationPrep.Result? _prep;
@@ -78,6 +81,26 @@ public partial class NativeHostWindow : Window
         Closed += (_, _) => { try { _rgssMapTimer?.Stop(); } catch { } };
         // 有些引擎启动后会自己改窗口尺寸/样式：前几秒持续顶到宿主大小
         FitTimer.Start();
+    }
+
+    private async Task InitRgssInjectionAsync()
+    {
+        try
+        {
+            await Task.Delay(4000);
+            var session = _session;
+            if (session is null || _hostClosed || _game.EngineId != "vxace") return;
+            var client = await Task.Run(() => RgssInjectionClient.TryAttachByGameWindow(session.GameHwnd, session.Process));
+            try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(typeof(NativeHostWindow).Assembly.Location)!, "rgss-inject-debug.log"), $"{DateTime.Now:HH:mm:ss} hwnd=0x{session.GameHwnd:X} fallbackPid={session.Process.Id} attached={(client is not null)}\n"); } catch { }
+            if (client is null) { Log("RGSS 注入桥加载失败（未找到 RGSS301/目标非 WOW64）；仍可使用补丁路径"); return; }
+            _rgssInject = client;
+            var snippet = RgssMapProbe.BuildRubySnippet(_game);
+            try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(typeof(NativeHostWindow).Assembly.Location)!, "rgss-inject-debug.log"), "before eval snippet\n"); } catch { }
+            var r = await Task.Run(() => client.Eval(snippet));
+            try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(typeof(NativeHostWindow).Assembly.Location)!, "rgss-inject-debug.log"), $"after eval snippet r={r}\n"); } catch { }
+            Log(r == 0 ? "RGSS 注入桥已加载（未修改游戏文件）" : "RGSS 注入初始化返回 " + r);
+        }
+        catch (Exception ex) { Log("RGSS 注入不可用：" + ex.Message); }
     }
 
     private void Log(string msg)
@@ -171,6 +194,16 @@ public partial class NativeHostWindow : Window
     {
         try
         {
+            if (_rgssInject is not null && !_rgssInjectBusy && (++_rgssInjectTick % 4 == 0))
+            {
+                _rgssInjectBusy = true;
+                var inject = _rgssInject;
+                _ = Task.Run(() =>
+                {
+                    try { inject.Eval("GTBoxCheats::MapProbe.tick"); } catch { }
+                    finally { _rgssInjectBusy = false; }
+                });
+            }
             var path = RgssMapProbe.OutputPath(_game);
             if (!File.Exists(path))
             {
@@ -196,6 +229,19 @@ public partial class NativeHostWindow : Window
         if (_mapSnapshot is not { HasMap: true } snap) return Task.FromResult((false, "当前没有地图"));
         if (x < 0 || y < 0 || x >= snap.Width || y >= snap.Height)
             return Task.FromResult((false, "坐标超出地图范围"));
+        var inject = _rgssInject;
+        if (inject is not null)
+        {
+            return Task.Run(() =>
+            {
+                try
+                {
+                    var res = inject.Eval($"$game_player.reserve_transfer($game_map.map_id, {x}, {y}, $game_player.direction)");
+                    return res == 0 ? (true, "已通过 RGSS 注入传送") : (false, "RGSS 注入传送失败：" + res);
+                }
+                catch (Exception ex) { return (false, ex.Message); }
+            });
+        }
         try
         {
             Directory.CreateDirectory(RgssMapProbe.OutputDir(_game));
@@ -363,6 +409,9 @@ public partial class NativeHostWindow : Window
             {
                 ResizeSessionToHost();
             }
+            // 注入桥仍在试验收口：默认关闭，显式 GTBOX_RGSS_INJECT=1 才启用，避免影响正常宿主。
+            if (RgssCheats.Supports(_game) && Environment.GetEnvironmentVariable("GTBOX_RGSS_INJECT") == "1")
+                _ = InitRgssInjectionAsync();
             try
             {
                 var dpiNow = System.Windows.Media.VisualTreeHelper.GetDpi(this);
