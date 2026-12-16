@@ -434,7 +434,12 @@ public partial class NativeHostWindow : Window
 
             if (_autoTest)
             {
-                await Task.Delay(9000);
+                // 回归钩子：允许真实宿主长流程测试延长自动退出等待（默认保持原 9 秒，避免影响既有自测）。
+                var waitMs = 9000;
+                if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_WAIT_MS"), out var parsedWait) &&
+                    parsedWait is >= 1000 and <= 120000)
+                    waitMs = parsedWait;
+                await Task.Delay(waitMs);
                 if (!string.IsNullOrWhiteSpace(_autoShot) && File.Exists(_autoShot + ".pending") == false)
                 {
                     try { ScreenCapture.SaveWindow(new WindowInteropHelper(this).Handle, _autoShot); }
