@@ -84,7 +84,7 @@
 
 ## 快速开始
 
-1. 解压 `GTBox-1.84.80-win-x64.zip`，双击 `GTBox.exe`
+1. 解压 `GTBox-1.84.81-win-x64.zip`，双击 `GTBox.exe`
 2. 把游戏的 `Game.exe`（或整个游戏文件夹）拖进窗口
 3. 「翻译中心」→ 选目标语言与引擎 → 点流程条第 1 步「提取」
 4. 先用「MyMemory（免费）」试翻看效果，满意后到「设置」填 DeepSeek API Key，换引擎全量翻译
@@ -190,8 +190,8 @@ GTBox/
 
 ## 下载
 
-- 安装版（推荐，支持自动更新）：[GTBox-1.84.80-Setup.exe](https://github.com/FunnyGold/GTBox/releases/latest)
-- 绿色版（解压即用，不自动升级）：[GTBox-1.84.80-win-x64.zip](https://github.com/FunnyGold/GTBox/releases/latest)
+- 安装版（推荐，支持自动更新）：[GTBox-1.84.81-Setup.exe](https://github.com/FunnyGold/GTBox/releases/latest)
+- 绿色版（解压即用，不自动升级）：[GTBox-1.84.81-win-x64.zip](https://github.com/FunnyGold/GTBox/releases/latest)
 
 安装版会自己检查更新：启动 3 秒后静默比对 `gtbox-update.json`，发现新版弹窗显示说明，
 一键下载 → SHA-256 校验 → 静默升级 → 自动重启。绿色版只会打开下载页，不会偷偷装到别处。
