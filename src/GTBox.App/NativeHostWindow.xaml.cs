@@ -93,20 +93,17 @@ public partial class NativeHostWindow : Window
             var session = _session;
             if (session is null || _hostClosed || _game.EngineId != "vxace") return;
             var client = await Task.Run(() => RgssInjectionClient.TryAttachByGameWindow(session.GameHwnd, session.Process));
-            try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(typeof(NativeHostWindow).Assembly.Location)!, "rgss-inject-debug.log"), $"{DateTime.Now:HH:mm:ss} hwnd=0x{session.GameHwnd:X} fallbackPid={session.Process.Id} attached={(client is not null)}\n"); } catch { }
             if (client is null) { Log("RGSS 注入桥加载失败（未找到 RGSS301/目标非 WOW64）；仍可使用补丁路径"); return; }
             // 等游戏完成启动/进入事件循环后再执行 Ruby，太早会打断启动导致 Game 退出。
             await Task.Delay(7000);
-            if (_hostClosed || session.Process.HasExited) { try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(typeof(NativeHostWindow).Assembly.Location)!, "rgss-inject-debug.log"), "game exited before snippet eval\n"); } catch { } return; }
+            if (_hostClosed || session.Process.HasExited) return;
             // Ruby 内自挂 Scene_Map#update（与补丁脚本同思路，但仅存在内存里）：每帧由游戏自己 tick，
             // 不再让宿主每秒 SendMessageTimeout 注入一次（会干扰游戏输入）。
             // RGSSEval 从游戏 update 调用栈内执行，Ruby 词法作用域可能在 Scene_Base 下；
             // 显式使用 :: 根命名空间定义 GTBoxCheats 并打开 ::Scene_Map，避免嵌套到 Scene_Base 的空类。
-            var hook = "\nclass ::Scene_Map\n  alias_method :gtbox_injected_update, :update\n  def update\n    gtbox_injected_update\n    begin\n      ::GTBoxCheats::MapProbe.tick\n    rescue Exception => gtbox_e\n      begin\n        File.open('E:/Downloads/DeepSeek/rgss_hook_runtime_err.txt','w'){|f| f << gtbox_e.class.to_s + ': ' + gtbox_e.message + \"\\n\" + gtbox_e.backtrace.join(\"\\n\")}\n      rescue Exception\n      end\n    end\n  end\nend\n";
+            var hook = "\nclass ::Scene_Map\n  alias_method :gtbox_injected_update, :update\n  def update\n    gtbox_injected_update\n    begin\n      ::GTBoxCheats::MapProbe.tick\n    rescue Exception\n    end\n  end\nend\n";
             var snippet = RgssMapProbe.BuildRubySnippet(_game).Replace("module GTBoxCheats", "module ::GTBoxCheats");
-            try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(typeof(NativeHostWindow).Assembly.Location)!, "rgss-inject-debug.log"), "before eval snippet\n"); } catch { }
             var r = await Task.Run(() => client.Eval(snippet));
-            try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(typeof(NativeHostWindow).Assembly.Location)!, "rgss-inject-debug.log"), $"after eval snippet r={r}\n"); } catch { }
             if (r == 0)
             {
                 _rgssInjectHookScript = hook;
@@ -438,8 +435,8 @@ public partial class NativeHostWindow : Window
             {
                 ResizeSessionToHost();
             }
-            // 注入桥仍在试验收口：默认关闭，显式 GTBOX_RGSS_INJECT=1 才启用，避免影响正常宿主。
-            if (RgssCheats.Supports(_game) && Environment.GetEnvironmentVariable("GTBOX_RGSS_INJECT") == "1")
+            // RGSS VX Ace 默认优先走运行时注入（不写 Scripts*.rvdata2/Game.ini）；已装补丁/XP/VX 或显式禁用时保留补丁路径。
+            if (RgssCheats.Supports(_game) && _game.EngineId == "vxace" && !RgssCheats.IsInstalled(_game) && Environment.GetEnvironmentVariable("GTBOX_RGSS_INJECT") != "0")
                 _ = InitRgssInjectionAsync();
             try
             {
