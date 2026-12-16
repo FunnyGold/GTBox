@@ -1,0 +1,21 @@
+﻿HeNTeRia archive scan (GTBox.Core RgssArchive, temp tool E:\Downloads\DeepSeek\RgssDump):
+- Game.rgss3a entries=1250; Data\Map*.rvdata2 count=485 contiguous ids 1..485.
+- Map132 encounter_list is empty (Ruby Marshal 5B 00); many maps likely no random encounter list.
+- Scanned all map data for event command code 301 (Battle Processing): maps with battle events:
+  080 Old Man Gary's Cabin (Inside) x1
+  084 Woodcutter's Forest x2
+  111 Kitchen x1
+  220 (no display_name, likely battle/common map) x11
+  294 Men's Tents (Gizmo and Ezekiel) x5
+  296 Campfire x1
+  302 (no display_name) x2
+  303 Forest Lake x1
+  305 Eleonora's Tent x1
+  322 x2
+  364 Highlace Manor Frontyard x1
+  366 Woodcutter's Forest x2
+  379 Woodcutter's Forest x2
+  408 x11
+  480 Woodcutter's Forest x2
+- F8 map list is sorted by map id, zero-based index=id-1 because ids contiguous. Attempts using keybd_event Down repeat did not reliably select target index (got map284 with 131 downs at 30ms; map163 with 83 downs at 150ms? likely SetForegroundWindow returned False and repeated keys timing), so no actual battle reached yet.
+- Need next: modify a save copy (user explicitly allowed save modification/save/load) to put player on battle event map or precise map list selection + trigger battle event then test god/no_encounter/heal actual effects.
