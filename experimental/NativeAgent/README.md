@@ -91,6 +91,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\experimental\NativeAgent\s
 
 实测 9484 次返回被改写（offset=250000），清零后0次；原指针恢复、模块 78→79→78、renderer/main Responding=True、存档哈希未变。证据 `docs\evidence\p2-5b-native-agent-hook-qpc-offset.txt`。
 
+第三阶段第2轮增加同进程计时对比（`CmdHookQpcProbe=21`）：偏移活动时原 QPC 与已挂钩 IAT 目标返回值差 **250002 ticks**（请求250000），清零后差 **2 ticks**；`QpcTimingEffectObserved=True`。证据 `docs\evidence\p2-5b-native-agent-hook-qpc-offset-timing.txt`。
+
 负结果：`hook-key <pid> <dll> nw.dll 0x28` 给 `GetAsyncKeyState` IAT 安装强制 VK_DOWN detour，安装/恢复成功但调用计数=0（`docs\evidence\p2-5b-native-agent-hook-key.txt`），说明该样本输入非此导入轮询；未造成移动，不作为成功。
 
 ## 统一结构化实验 CLI（第二阶段第3轮）

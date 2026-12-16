@@ -31,7 +31,7 @@ internal static class Program
     private const uint CmdHookGetTickCountInstall = 9, CmdHookGetTickCountCount = 10, CmdHookGetTickCountUninstall = 11;
     private const uint CmdHookQpcInstall = 12, CmdHookQpcCount = 13, CmdHookQpcUninstall = 14;
     private const uint CmdHookKeyStateInstall = 15, CmdHookKeyStateCount = 16, CmdHookKeyStateForce = 17, CmdHookKeyStateUninstall = 18;
-    private const uint CmdHookQpcSetOffset = 19, CmdHookQpcStats = 20;
+    private const uint CmdHookQpcSetOffset = 19, CmdHookQpcStats = 20, CmdHookQpcProbe = 21;
 
     private static int Main(string[] args)
     {
@@ -156,12 +156,16 @@ internal static class Program
                 var stats = CallAgent(h, agentAddr, remoteReq, CmdHookQpcStats, 0, 0, 0);
                 var count = CallAgent(h, agentAddr, remoteReq, CmdHookQpcCount, 0, 0, 0);
                 Console.WriteLine($"QpcBehaviorStats ModifiedCalls={stats.Result} AppliedOffsetTicks={stats.Result2} TotalHookCalls={count.Result}");
+                var probeActive = CallAgent(h, agentAddr, remoteReq, CmdHookQpcProbe, 0, 0, 0);
+                Console.WriteLine($"QpcTimingComparison[offset-active] Exit={probeActive.Exit} OrigVsHookedDeltaTicks={probeActive.Result} RequestedOffset={probeActive.Result2}");
                 var clear = CallAgent(h, agentAddr, remoteReq, CmdHookQpcSetOffset, 0, 0, 0);
                 Console.WriteLine($"AgentQpcClearOffset Exit={clear.Exit} Calls={clear.Result}");
                 if (clear.Exit != 0) { Console.Error.WriteLine("清除 QPC 返回值偏移失败"); return 5; }
                 Thread.Sleep(200);
                 var statsAfter = CallAgent(h, agentAddr, remoteReq, CmdHookQpcStats, 0, 0, 0);
                 Console.WriteLine($"QpcBehaviorAfterClear ModifiedCalls={statsAfter.Result} AppliedOffsetTicks={statsAfter.Result2}");
+                var probeCleared = CallAgent(h, agentAddr, remoteReq, CmdHookQpcProbe, 0, 0, 0);
+                Console.WriteLine($"QpcTimingComparison[offset-cleared] Exit={probeCleared.Exit} OrigVsHookedDeltaTicks={probeCleared.Result} RequestedOffset={probeCleared.Result2}");
                 var un = CallAgent(h, agentAddr, remoteReq, CmdHookQpcUninstall, hookSlot, 0, 0);
                 Console.WriteLine($"AgentQpcUninstall Exit={un.Exit} RestoredPtr=0x{un.Result:X8} FinalCalls={un.Result2}");
                 if (un.Exit != 0) { Console.Error.WriteLine("AgentQpcUninstall 失败"); return 5; }
@@ -169,8 +173,11 @@ internal static class Program
                 var iatAfter = CallAgent(h, agentAddr, remoteReq, CmdRead32, hookSlot, 0, 0);
                 Console.WriteLine($"IatAfterUninstall=0x{iatAfter.Result:X8} MatchesOriginal={iatAfter.Result == iatBefore.Result}");
                 if (iatAfter.Exit != 0 || iatAfter.Result != iatBefore.Result) { Console.Error.WriteLine("IAT 未恢复原指针"); return 5; }
-                var behaviorObserved = stats.Result > 0 && stats.Result2 == offset;
+                var behaviorObserved = stats.Result > 0 && stats.Result2 == offset
+                    && probeActive.Exit == 0 && probeActive.Result >= offset && probeActive.Result < offset + 1000000
+                    && probeCleared.Exit == 0 && probeCleared.Result < offset / 2;
                 Console.WriteLine($"QpcReturnValueModifiedObserved={behaviorObserved}");
+                Console.WriteLine($"QpcTimingEffectObserved={behaviorObserved}");
                 Thread.Sleep(400);
                 var qpcRc = FinishUnload(h, pid, freeAddr, moduleBase, dllName, out _);
                 unloadDone = true;

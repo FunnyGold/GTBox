@@ -30,6 +30,7 @@ const
   CmdHookKeyStateUninstall = 18;
   CmdHookQpcSetOffset = 19;
   CmdHookQpcStats = 20;
+  CmdHookQpcProbe = 21;
 
 type
   PAgentRequest = ^TAgentRequest;
@@ -154,6 +155,8 @@ var
   Mbi: TMemoryBasicInformation;
   OldProtect, Dummy: LongWord;
   SavedHook: Boolean;
+  OrigSample, HookSample: Int64;
+  HookFn: TQueryPerformanceCounter;
 begin
   Result := 10;
   if ReqPtr = nil then
@@ -429,6 +432,25 @@ begin
     CmdHookQpcStats:
       begin
         Req^.Result := QpcModifiedCount;
+        Req^.Result2 := LongWord(QpcOffsetTicks);
+        Result := 0;
+      end;
+    CmdHookQpcProbe:
+      begin
+        // Measure original QPC vs the currently-installed nw.dll IAT target (ours when hooked).
+        if (QpcSlot = nil) or (not Assigned(OriginalQpc)) then
+        begin Req^.Result := 0; Req^.Result2 := 0; Result := 11; Exit; end;
+        HookFn := TQueryPerformanceCounter(PLongWord(QpcSlot)^);
+        if not Assigned(HookFn) then
+        begin Req^.Result := 0; Req^.Result2 := 0; Result := 11; Exit; end;
+        OrigSample := 0;
+        HookSample := 0;
+        if not OriginalQpc(OrigSample) then
+        begin Req^.Result := 0; Req^.Result2 := 0; Result := 12; Exit; end;
+        if not HookFn(HookSample) then
+        begin Req^.Result := 0; Req^.Result2 := 0; Result := 12; Exit; end;
+        // Low 32 bits of the difference (ticks) are sufficient for this experiment.
+        Req^.Result := LongWord(HookSample - OrigSample);
         Req^.Result2 := LongWord(QpcOffsetTicks);
         Result := 0;
       end;
