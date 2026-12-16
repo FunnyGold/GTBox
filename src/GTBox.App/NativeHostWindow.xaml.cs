@@ -171,7 +171,12 @@ public partial class NativeHostWindow : Window
         sb.AppendLine($"宿主：原生窗口嵌入 · {ModeText.Text}");
         sb.AppendLine($"状态：{OverlaySummary()}");
         sb.AppendLine("最后错误：" + (_lastError.Length > 0 ? _lastError : "无"));
-        sb.AppendLine($"能力：运行 ✓ · 翻译 {(_apply is not null ? "写回" : "不适用")} · 作弊 {(CheatInstallButton.Visibility == Visibility.Visible ? "脚本（需安装）" : "—")} · 实时地图 {(RgssCheats.Supports(_game) ? "✓ RGSS（需安装脚本）" : "—")}");
+        var rgssPatched = RgssCheats.IsInstalled(_game);
+        var rgssInjected = _rgssInject is not null;
+        var rgssWillInject = RgssCheats.Supports(_game) && _game.EngineId == "vxace" && !rgssPatched && Environment.GetEnvironmentVariable("GTBOX_RGSS_INJECT") != "0";
+        var rgssCheatCap = rgssInjected ? "运行时注入 ✓（F8）" : rgssWillInject ? "运行时注入（等待游戏就绪）" : rgssPatched ? "补丁脚本（F8）" : CheatInstallButton.Visibility == Visibility.Visible ? "脚本（需安装）" : "—";
+        var rgssMapCap = rgssInjected ? "✓ RGSS 运行时注入" : rgssWillInject ? "等待注入就绪" : rgssPatched ? "✓ RGSS（补丁脚本）" : RgssCheats.Supports(_game) ? "需安装脚本" : "—";
+        sb.AppendLine($"能力：运行 ✓ · 翻译 {(_apply is not null ? "写回" : "不适用")} · 作弊 {rgssCheatCap} · 实时地图 {rgssMapCap}");
         try
         {
             var project = GTBox.Core.Storage.ProjectStore.Load(_game.Id);
@@ -197,9 +202,16 @@ public partial class NativeHostWindow : Window
         return sb.ToString();
     }
 
-    private string OverlayCheatText() => string.IsNullOrWhiteSpace(CheatHintText.Text)
-        ? "「" + _game.EngineName + "」暂无作弊支持。"
-        : CheatHintText.Text + "\n\n更多修改器功能以游戏内 F8 面板为准；RGSS 实时地图会在安装/更新作弊脚本后显示在下方。";
+    private string OverlayCheatText()
+    {
+        if (_game.EngineId == "vxace" && !RgssCheats.IsInstalled(_game))
+            return _rgssInject is not null
+                ? "RGSS VX Ace：已启用运行时注入，游戏内按 F8 呼出修改器/地图传送；实时地图自动显示，无需安装脚本、不改 Game.ini。\n\n下方“安装作弊脚本”仅作兼容备选。"
+                : "RGSS VX Ace：运行时注入正在等待游戏启动稳定（约需30秒）；就绪后游戏内按 F8 呼出修改器，实时地图自动显示。\n\n下方“安装作弊脚本”仅作兼容备选。";
+        return string.IsNullOrWhiteSpace(CheatHintText.Text)
+            ? "「" + _game.EngineName + "」暂无作弊支持。"
+            : CheatHintText.Text + "\n\n更多修改器功能以游戏内 F8 面板为准；RGSS 实时地图会在安装/更新作弊脚本后显示在下方。";
+    }
 
     /// <summary>P1-2：读 RGSS MapProbe 写出的 live-map\&lt;gameId&gt;.json；文件还没出现时给出可操作提示。</summary>
     private void PollRgssMap()
@@ -825,9 +837,12 @@ public partial class NativeHostWindow : Window
             if (RgssCheats.Supports(_game))
             {
                 var installed = RgssCheats.IsInstalled(_game);
-                CheatHintText.Text = installed
-                    ? "已安装 RGSS 作弊脚本：游戏内按 F8 呼出（金钱/物品/技能/无敌/穿墙/移速…）。\n改的是脚本文件，所以每次改完要重启游戏才生效。"
-                    : "RGSS 引擎可装作弊脚本：生成 Data\\Scripts.gtbox.* 并让 Game.ini 指向它，游戏内 F8 呼出面板。";
+                if (_game.EngineId == "vxace" && !installed)
+                    CheatHintText.Text = "RGSS VX Ace 默认运行时注入：启动完成后游戏内按 F8 呼出修改器（无需安装脚本、不改 Game.ini）；下方安装按钮仅作补丁备选。";
+                else
+                    CheatHintText.Text = installed
+                        ? "已安装 RGSS 作弊脚本：游戏内按 F8 呼出（金钱/物品/技能/无敌/穿墙/移速…）。\n改的是脚本文件，所以每次改完要重启游戏才生效。"
+                        : "RGSS 引擎可装作弊脚本：生成 Data\\Scripts.gtbox.* 并让 Game.ini 指向它，游戏内 F8 呼出面板。";
                 Show(installed, visible: true);
                 return;
             }
