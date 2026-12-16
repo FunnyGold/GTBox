@@ -70,3 +70,11 @@ agent 现在额外支持 4 类 IAT detour 命令（只计数并转发原函数�
 - renderer/main 仍 Responding=True；存档哈希未变
 
 负结果：`PeekMessageW`/`GetMessageW` 在本样本对应 IAT 槽位安装成功并恢复成功，但计数0，说明不是实际消息泵路径；对应日志保留在 `docs\evidence\`。
+
+## 单命令端到端（第4轮）
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\experimental\NativeAgent\scripts\Test-SanaEndToEnd.ps1
+```
+
+脚本自动启动 Sana→加载 File24→`--locate-pair`→`roundtrip-smi32`→`hook-qpc`→核对 Responding/模块卸载/存档哈希/无残留，输出到 `docs\evidence\p2-5b-e2e-sana.txt`。最近一次 `E2E_RESULT=PASS`。
