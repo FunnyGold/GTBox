@@ -1,0 +1,49 @@
+# P2-5 B · 最小用户态 in-process agent / injector（2026-12-16）
+
+> 用户已授权在 `E:\Other\Game` 进行写入/注入测试（仅单人离线，不碰联机/反作弊/DRM/内核/隐藏）。本目录只做可验证的最小用户态 DLL 注入实验，默认不加入 GTBox 主构建。
+
+## 组成
+
+- `GTBoxAgent32.lpr` → 用现有 FPC 3.2.2 (`i386-Win32`) 编译为 `bin\GTBoxAgent32.dll`（32 位，WOW64 目标）。
+  - 只导出一个函数 `GTBoxAgentProcess(ReqPtr)`。
+  - 无后台线程、无 hook、无网络、无文件写入。
+  - 请求缓冲由调用方（injector）在目标进程中用 `VirtualAllocEx` 分配；命令：PING、READ32、TRANSACTION_SMI32（校验旧值→写新值→读回；读回失败回滚）。
+  - 2026-12-16 修复：访问目标内存前用 `VirtualQuery` 校验地址有效性，避免 stale 地址导致 renderer 访问违规崩溃；无效地址返回 exit=6。
+- `NativeAgentInjector/`（.NET 10 console，x64）：
+  - `OpenProcess` 申请 `CREATE_THREAD|QUERY_INFORMATION|VM_OPERATION|VM_READ|VM_WRITE`。
+  - 通过远程 `LoadLibraryW` 加载 DLL，读远程 HMODULE；解析本地 PE 导出表定位 `GTBoxAgentProcess` RVA；调用后以远程 `FreeLibrary` 卸载。
+  - 前后用 `EnumProcessModulesEx(LIST_MODULES_ALL)` 核对 agent DLL 是否加载/卸载；等待每个远程线程退出并关闭 handle。
+
+## 构建
+
+```powershell
+# 32 位 DLL（本机已有 FPC 位于 CHM页匠\tools，不在 E:\LinShi\AI 根目录新增内容）
+& 'E:\LinShi\AI\DSH\软件\CHM页匠\tools\fpc\install\bin\i386-Win32\fpc.exe' -Mdelphi -B -O1 -o'bin\GTBoxAgent32.dll' GTBoxAgent32.lpr
+dotnet build experimental\NativeAgent\NativeAgentInjector\NativeAgentInjector.csproj -c Debug
+```
+
+## 用法与 2026-12-16 实测
+
+```powershell
+$inj = 'experimental\NativeAgent\NativeAgentInjector\bin\Debug\net10.0-windows\NativeAgentInjector.exe'
+$dll = 'experimental\NativeAgent\bin\GTBoxAgent32.dll'
+# 只注入/调用 PING/卸载：
+& $inj ping <rendererPid> $dll
+# 在已加载 Sana 第24号存档的 renderer 上对已定位的活跃金币 Smi 地址：
+& $inj roundtrip-smi32 <rendererPid> $dll <0xaddress> 78701 78702
+```
+
+实测结果（详见 `docs\evidence\p2-5b-native-agent-roundtrip.txt`）：
+
+- `ModulesBefore=78 AgentLoadedBefore=False` → `AgentLoaded Handle=0xB0D0000` → `ModulesAfterLoad=79 AgentLoadedAfterLoad=True`
+- `AgentPing Exit=0 Result=0x47544258 Result2=7220`（确认在 renderer 内部运行，返回自身 PID）
+- 读旧值 `Raw=0x000266DA`（78701 Smi）→ 写新值 `0x000266DC`（78702 Smi）→ 读回一致
+- Undo 写回 `0x000266DA` → 读回一致
+- `AgentUnload Exit=1` → `ModulesAfterUnload=78 AgentStillLoaded=False`
+- renderer/main 仍 Responding=True；重扫金币原值仍唯一命中；存档哈希前后一致。
+
+## 注意 / 已知边界
+
+- 注入的是单一 32 位无保护 NW.js 单人样本（Sana v1.2），不宣称通用；不是 hook，尚未对任何 JS 原生函数打补丁。
+- 曾遇到：重复使用 GC 前旧地址时 agent 无地址校验导致 renderer 访问违规退出；随后给 agent 加了 `VirtualQuery` 校验并用新进程/新定位地址重测通过。`docs\evidence\p2-5b-native-agent-invalid-address.txt` 记录无效地址安全返回 exit=6 + 正常卸载。
+- 仍需要下一次重载/GC 后重定位（地址不是固定指针）；后续可做指针/AOB 稳定定位。
