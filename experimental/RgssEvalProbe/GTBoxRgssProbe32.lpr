@@ -123,7 +123,13 @@ begin
 end;
 
 function GTBoxRgssRun(Script: PAnsiChar): LongInt; stdcall;
+var
+  HMod: HMODULE;
 begin
+  HMod := GetModuleHandleA('RGSS301.dll');
+  if HMod = 0 then begin Result := -1004; Exit; end;
+  @Fn := GetProcAddress(HMod, 'RGSSEval');
+  if @Fn = nil then begin Result := -1005; Exit; end;
   Result := EvalOnMainThread(Script);
 end;
 

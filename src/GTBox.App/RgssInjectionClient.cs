@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 using System.Text;
 using GTBox.Core;
 
@@ -122,14 +123,14 @@ internal sealed class RgssInjectionClient : IDisposable
 
     private static string ExtractProbeDll()
     {
-        var path = Path.Combine(AppPaths.DataDir, "tmp", "GTBoxRgssProbe32.dll");
-        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("GTBoxRgssProbe32.dll")
                       ?? throw new InvalidOperationException("内嵌 RGSS 注入探针缺失");
         var bytes = new byte[s.Length];
         s.ReadExactly(bytes);
-        if (!File.Exists(path) || new FileInfo(path).Length != bytes.Length)
-            File.WriteAllBytes(path, bytes);
+        var hash = Convert.ToHexString(SHA256.HashData(bytes))[..12];
+        var path = Path.Combine(AppPaths.DataDir, "tmp", $"GTBoxRgssProbe32-{hash}.dll");
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        if (!File.Exists(path)) File.WriteAllBytes(path, bytes);
         return path;
     }
 

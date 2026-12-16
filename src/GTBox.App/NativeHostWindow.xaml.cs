@@ -93,12 +93,15 @@ public partial class NativeHostWindow : Window
             var client = await Task.Run(() => RgssInjectionClient.TryAttachByGameWindow(session.GameHwnd, session.Process));
             try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(typeof(NativeHostWindow).Assembly.Location)!, "rgss-inject-debug.log"), $"{DateTime.Now:HH:mm:ss} hwnd=0x{session.GameHwnd:X} fallbackPid={session.Process.Id} attached={(client is not null)}\n"); } catch { }
             if (client is null) { Log("RGSS 注入桥加载失败（未找到 RGSS301/目标非 WOW64）；仍可使用补丁路径"); return; }
-            _rgssInject = client;
+            // 等游戏完成启动/进入事件循环后再执行 Ruby，太早会打断启动导致 Game 退出。
+            await Task.Delay(7000);
+            if (_hostClosed || session.Process.HasExited) { try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(typeof(NativeHostWindow).Assembly.Location)!, "rgss-inject-debug.log"), "game exited before snippet eval\n"); } catch { } return; }
             var snippet = RgssMapProbe.BuildRubySnippet(_game);
             try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(typeof(NativeHostWindow).Assembly.Location)!, "rgss-inject-debug.log"), "before eval snippet\n"); } catch { }
             var r = await Task.Run(() => client.Eval(snippet));
             try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(typeof(NativeHostWindow).Assembly.Location)!, "rgss-inject-debug.log"), $"after eval snippet r={r}\n"); } catch { }
-            Log(r == 0 ? "RGSS 注入桥已加载（未修改游戏文件）" : "RGSS 注入初始化返回 " + r);
+            if (r == 0) { _rgssInject = client; Log("RGSS 注入桥已加载（未修改游戏文件）"); }
+            else { Log("RGSS 注入初始化返回 " + r); client.Dispose(); }
         }
         catch (Exception ex) { Log("RGSS 注入不可用：" + ex.Message); }
     }
