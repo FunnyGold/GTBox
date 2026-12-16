@@ -47,6 +47,9 @@ public static partial class SelfTest
         Check("P1-4 全部关闭 vs 全部恢复默认：都关 cheat+速度×1，但恢复默认额外还原原始等级/经验",
             off.Contains("已全部关闭") && !off.Contains("changeExp(o.exp")
             && restore.Contains("已恢复默认") && restore.Contains("__gtbModOriginal") && restore.Contains("changeExp(o.exp"), "ok");
+        Check("P1-4 恢复默认：无原始等级记录时有可读 OK 后备返回（防止恢复默认解析失败回归）",
+            restore.Contains("已恢复默认") && restore.Contains("无原始等级/经验记录")
+            && restore.Contains("经验）'});}return JSON.stringify({ok:true,message:'已全部关闭"), "fallback ok");
 
         var payload = JsonSerializer.Serialize("{\"ok\":true,\"hasActor\":true,\"actorName\":\"主角\",\"level\":12,\"exp\":3456,\"maxLevel\":99,\"gameSpeed\":2,\"inBattle\":true,\"modifiedCount\":3}");
         var s = MvMzModifier.ParseState(payload);
