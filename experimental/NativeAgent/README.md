@@ -82,6 +82,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\experimental\NativeAgent\s
 2026-12-16 第三阶段第4轮：E2E 使用 `AttachThreadInput` + `SetForegroundWindow` 修复后台进程无法把 Sana 带到前台导致按键丢失的回归；修复后重测 `foreground=True`、`LocatePair=OK`、`E2E_RESULT=PASS`，证据 `docs\evidence\p2-5b-cli-e2e-focusfix.json`。
 第三阶段第5轮：E2E 加载后对 locate 增加最多8次×2秒轮询重试，解决自动 Enter 后存档尚在加载的时序竞态；连续3次重载 3/3 PASS（`docs\evidence\p2-5b-e2e-stability3-summary.txt`），同时保留此前 2/3 失败记录 `p2-5b-e2e-stability2-summary.txt`。
 
+## V8 属性名锚点定位（第三阶段第6轮）
+
+只读探针新动作：`NativeReadOnlyProbe.exe <pid> --locate-names _gold _steps --no-modules`
+
+- 搜索 V8 内部字符串 `_gold`/`_steps`（校验 String 头 map 指针 + Smi 长度字段）；
+- 扫描指向该字符串（tagged base+1）的32位引用，按字典条目 `[key,value,details]` 取 `ref+4` 的 Smi 字段地址；
+- 对 `_gold`/`_steps` 字段取最近配对，输出 `LocateNames=OK GoldAddress=… StepsAddress=…`。
+
+实测 Sana renderer29796：`_gold` 字段 `0x12C136D8`（Smi `0x266DA`=78701），`_steps` 字段 `0x12C136A8`（Smi `0x15E0A`=44805）；写入78702后仍定位同一槽并读到78702，再恢复78701。CLI 新动作 `locate-names`、`roundtrip-names`、`e2e-sana-names`；E2E 脚本可加 `-UseNameAnchor`。连续3次真实重载 E2E 3/3 PASS（`docs\evidence\p2-5b-name-anchor-e2e-summary.txt`），三轮地址分别为 `0xBBF7208`/`0x13254FD8`/`0x12D2B51C`。
+
 ## 行为级 hook：QPC 返回值偏移（第二阶段第1轮）
 
 `hook-qpc-offset <rendererPid> <dll> [module] [offsetTicks]`（默认 `nw.dll`、250000）：

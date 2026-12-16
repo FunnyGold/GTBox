@@ -1,7 +1,7 @@
 ﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('locate', 'roundtrip', 'roundtrip-auto', 'hook-qpc', 'hook-qpc-offset', 'e2e-sana', 'save-values')]
+    [ValidateSet('locate', 'locate-names', 'roundtrip', 'roundtrip-auto', 'roundtrip-names', 'hook-qpc', 'hook-qpc-offset', 'e2e-sana', 'e2e-sana-names', 'save-values')]
     [string]$Action,
     [Alias('Pid')]
     [int]$TargetPid = 0,
@@ -55,7 +55,7 @@ try {
         $result.mapId = $vals.mapId
         $result.saveCount = $vals.saveCount
     }
-    elseif (($Action -eq 'locate' -and ($Gold -le 0 -or $Steps -le 0)) -or ($Action -in @('roundtrip', 'roundtrip-auto') -and ($Gold -le 0 -or $Steps -le 0 -or $NewGold -le 0))) {
+    elseif (($Action -in @('locate', 'locate-names') -and ($Gold -le 0 -or $Steps -le 0)) -or ($Action -in @('roundtrip', 'roundtrip-auto', 'roundtrip-names') -and ($Gold -le 0 -or $Steps -le 0 -or $NewGold -le 0))) {
         $vals = Read-SaveValues $GameRoot $Slot
         if ($Gold -le 0) { $Gold = $vals.gold }
         if ($Steps -le 0) { $Steps = $vals.steps }
@@ -71,6 +71,19 @@ try {
             $result.output = @($out | ForEach-Object { "$_" })
             $line = ($out | Where-Object { "$_" -match '^LocatePair=' } | Select-Object -Last 1)
             if ($code -eq 0 -and "$line" -match '^LocatePair=OK GoldAddress=0x([0-9A-Fa-f]+) StepsAddress=0x([0-9A-Fa-f]+)') {
+                $result.success = $true
+                $result.goldAddress = '0x' + $Matches[1]
+                $result.stepsAddress = '0x' + $Matches[2]
+            }
+        }
+        'locate-names' {
+            if ($TargetPid -le 0) { throw 'locate-names requires -Pid <rendererPid>' }
+            $out = & $probe $TargetPid --locate-names _gold _steps --no-modules 2>&1
+            $code = $LASTEXITCODE
+            $result.exitCode = $code
+            $result.output = @($out | ForEach-Object { "$_" })
+            $line = ($out | Where-Object { "$_" -match '^LocateNames=' } | Select-Object -Last 1)
+            if ($code -eq 0 -and "$line" -match '^LocateNames=OK GoldAddress=0x([0-9A-Fa-f]+) StepsAddress=0x([0-9A-Fa-f]+)') {
                 $result.success = $true
                 $result.goldAddress = '0x' + $Matches[1]
                 $result.stepsAddress = '0x' + $Matches[2]
@@ -113,6 +126,30 @@ try {
             $result.gold = $Gold
             $result.newGold = $NewGold
         }
+        'roundtrip-names' {
+            if ($TargetPid -le 0) { throw 'roundtrip-names requires -Pid <rendererPid>' }
+            $locOut = & $probe $TargetPid --locate-names _gold _steps --no-modules 2>&1
+            $locCode = $LASTEXITCODE
+            $locText = $locOut -join "`n"
+            if ($locCode -ne 0 -or $locText -notmatch 'LocateNames=OK GoldAddress=0x([0-9A-Fa-f]+) StepsAddress=0x([0-9A-Fa-f]+)') {
+                $result.exitCode = $locCode
+                $result.output = @($locOut | ForEach-Object { "locate-names| $_" })
+                throw 'name-anchor locate failed; refusing stale-address write'
+            }
+            $addr = '0x' + $Matches[1]
+            $stepsAddr = '0x' + $Matches[2]
+            $result.goldAddress = $addr
+            $result.stepsAddress = $stepsAddr
+            $rtOut = & $inj roundtrip-smi32 $TargetPid $dll $addr $Gold $NewGold 2>&1
+            $rtCode = $LASTEXITCODE
+            $result.exitCode = $rtCode
+            $result.output = @($locOut | ForEach-Object { "locate-names| $_" }) + @($rtOut | ForEach-Object { "agent| $_" })
+            $rtText = $rtOut -join "`n"
+            $result.success = ($rtCode -eq 0 -and $rtText -match 'AgentWriteUndoBody=OK' -and $rtText -match 'AgentStillLoaded=False' -and $rtText -match 'AgentLifecycle=LOADED_CALLED_UNLOADED')
+            $result.address = $addr
+            $result.gold = $Gold
+            $result.newGold = $NewGold
+        }
         'hook-qpc' {
             if ($TargetPid -le 0) { throw 'hook-qpc requires -Pid <rendererPid>' }
             $out = & $inj hook-qpc $TargetPid $dll $Module 2>&1
@@ -141,6 +178,14 @@ try {
         }
         'e2e-sana' {
             $out = & powershell -NoProfile -ExecutionPolicy Bypass -File $e2e 2>&1
+            $code = $LASTEXITCODE
+            $result.exitCode = $code
+            $result.output = @($out | ForEach-Object { "$_" })
+            $text = $out -join "`n"
+            $result.success = ($code -eq 0 -and $text -match 'E2E_RESULT=PASS')
+        }
+        'e2e-sana-names' {
+            $out = & powershell -NoProfile -ExecutionPolicy Bypass -File $e2e -UseNameAnchor 2>&1
             $code = $LASTEXITCODE
             $result.exitCode = $code
             $result.output = @($out | ForEach-Object { "$_" })

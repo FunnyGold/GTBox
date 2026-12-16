@@ -2,7 +2,8 @@
     [string]$GameRoot = 'E:\Other\Game\F95Zon\完结\My_Girlfriend_Advanced_to_the_Dancer_Class_and_She_Buffs_Everybody\Sana_v.1.2_Windows',
     [int]$Gold = 78701,
     [int]$NewGold = 78702,
-    [int]$Steps = 44805
+    [int]$Steps = 44805,
+    [switch]$UseNameAnchor
 )
 
 # P2-5 B single-command E2E smoke:
@@ -85,17 +86,34 @@ try {
     # The save may still be loading after the automated Enter sequence. Poll locate for up to ~16s.
     $loc = $null
     $locLine = $null
-    for ($attempt = 1; $attempt -le 8; $attempt++) {
-        $loc = & $probe $rpid --locate-pair $Gold $Steps --no-modules 2>&1
-        $locLine = ($loc | Where-Object { "$_" -match '^LocatePair=' } | Select-Object -Last 1)
-        if ($LASTEXITCODE -eq 0 -and "$locLine" -match '^LocatePair=OK') { break }
-        Write-Output ("E2E locate-retry[{0}]={1}" -f $attempt, $locLine)
-        Start-Sleep -Seconds 2
+    if ($UseNameAnchor) {
+        Write-Output 'E2E locator=name-anchor(_gold/_steps internalized strings)'
+        for ($attempt = 1; $attempt -le 8; $attempt++) {
+            $loc = & $probe $rpid --locate-names _gold _steps --no-modules 2>&1
+            $locLine = ($loc | Where-Object { "$_" -match '^LocateNames=' } | Select-Object -Last 1)
+            if ($LASTEXITCODE -eq 0 -and "$locLine" -match '^LocateNames=OK') { break }
+            Write-Output ("E2E locate-names-retry[{0}]={1}" -f $attempt, $locLine)
+            Start-Sleep -Seconds 2
+        }
+        if ($LASTEXITCODE -ne 0) { throw "locate-names probe exit $LASTEXITCODE" }
+        ($loc | Where-Object { "$_" -match '^NameFieldCandidates' } | ForEach-Object { Write-Output ("E2E locate-candidates: {0}" -f $_) })
+        ($loc | Where-Object { "$_" -match '^NameFieldCandidate' } | ForEach-Object { Write-Output ("E2E locate-field: {0}" -f $_) })
+        Write-Output ("E2E locate: {0}" -f $locLine)
+        if ($locLine -notmatch '^LocateNames=OK GoldAddress=0x([0-9A-Fa-f]+) StepsAddress=0x([0-9A-Fa-f]+)') { throw 'LocateNames not OK' }
     }
-    if ($LASTEXITCODE -ne 0) { throw "locate probe exit $LASTEXITCODE" }
-    ($loc | Where-Object { "$_" -match '^LocatePairCandidates' } | ForEach-Object { Write-Output ("E2E locate-candidates: {0}" -f $_) })
-    Write-Output ("E2E locate: {0}" -f $locLine)
-    if ($locLine -notmatch '^LocatePair=OK GoldAddress=0x([0-9A-Fa-f]+) StepsAddress=0x([0-9A-Fa-f]+)') { throw 'LocatePair not OK' }
+    else {
+        for ($attempt = 1; $attempt -le 8; $attempt++) {
+            $loc = & $probe $rpid --locate-pair $Gold $Steps --no-modules 2>&1
+            $locLine = ($loc | Where-Object { "$_" -match '^LocatePair=' } | Select-Object -Last 1)
+            if ($LASTEXITCODE -eq 0 -and "$locLine" -match '^LocatePair=OK') { break }
+            Write-Output ("E2E locate-retry[{0}]={1}" -f $attempt, $locLine)
+            Start-Sleep -Seconds 2
+        }
+        if ($LASTEXITCODE -ne 0) { throw "locate probe exit $LASTEXITCODE" }
+        ($loc | Where-Object { "$_" -match '^LocatePairCandidates' } | ForEach-Object { Write-Output ("E2E locate-candidates: {0}" -f $_) })
+        Write-Output ("E2E locate: {0}" -f $locLine)
+        if ($locLine -notmatch '^LocatePair=OK GoldAddress=0x([0-9A-Fa-f]+) StepsAddress=0x([0-9A-Fa-f]+)') { throw 'LocatePair not OK' }
+    }
     $goldAddr = '0x' + $Matches[1]
     $stepsAddr = '0x' + $Matches[2]
     Write-Output ("E2E addresses gold={0} steps={1}" -f $goldAddr, $stepsAddr)

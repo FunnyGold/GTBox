@@ -62,6 +62,8 @@ internal static class Program
             else if (args.Length >= 4 && args[1] == "--locate-pair"
                      && int.TryParse(args[2], out var pairGold) && int.TryParse(args[3], out var pairSteps))
                 LocatePair(h, pairGold, pairSteps);
+            else if (args.Length >= 4 && args[1] == "--locate-names")
+                LocateByNames(h, args[2], args[3]);
 
             ScanRegions(h);
             return 0;
@@ -202,6 +204,69 @@ internal static class Program
             return;
         }
         Console.WriteLine($"LocatePair=OK GoldAddress=0x{bestGold:X} StepsAddress=0x{bestSteps:X} Delta={(bestSteps - bestGold >= 0 ? "+" : "")}{bestSteps - bestGold} (0x{bestDist:X})");
+    }
+
+    private sealed record NameField(long Address, uint Smi, long KeyRef);
+
+    private static bool TryReadUInt32(IntPtr h, long address, out uint value)
+    {
+        var bytes = new byte[4];
+        value = 0;
+        if (ReadProcessMemory(h, (IntPtr)address, bytes, (nuint)bytes.Length, out var got) && got == 4)
+        {
+            value = BitConverter.ToUInt32(bytes, 0);
+            return true;
+        }
+        return false;
+    }
+
+    private static List<NameField> FindNamedFields(IntPtr h, string name)
+    {
+        // Value-independent anchor: V8 internalized property-name strings "_gold"/"_steps".
+        // In this 32-bit V8: object base = content-12; map ptr at -12 (odd), Smi length field at -8.
+        var contentHits = new List<long>();
+        ScanPattern(h, Encoding.UTF8.GetBytes(name), false, $"name-anchor-string({name})", contentHits);
+        var fields = new List<NameField>();
+        foreach (var content in contentHits)
+        {
+            if (content < 12) continue;
+            var hdr = new byte[12];
+            if (!ReadProcessMemory(h, (IntPtr)(content - 12), hdr, (nuint)hdr.Length, out var got) || got != 12) continue;
+            var map = BitConverter.ToUInt32(hdr, 0);
+            var len = BitConverter.ToUInt32(hdr, 8);
+            if ((map & 1) == 0 || len != (uint)(name.Length * 2)) continue;
+            var objBase = content - 12;
+            var tagged = (uint)(objBase + 1);
+            Console.WriteLine($"NameStringCandidate name={name} objectBase=0x{objBase:X} content=0x{content:X} map=0x{map:X} lengthField={len}");
+            var refs = new List<long>();
+            ScanPattern(h, BitConverter.GetBytes(tagged), false, $"name-ref({name})", refs);
+            foreach (var r in refs)
+            {
+                // Dictionary entry layout: [key = tagged string][value][details]; value at r+4.
+                if (TryReadUInt32(h, r + 4, out var v) && (v & 1) == 0)
+                    fields.Add(new NameField(r + 4, v, r));
+            }
+        }
+        return fields;
+    }
+
+    private static void LocateByNames(IntPtr h, string goldName, string stepsName)
+    {
+        var goldFields = FindNamedFields(h, goldName);
+        var stepsFields = FindNamedFields(h, stepsName);
+        Console.WriteLine($"NameFieldCandidates goldName={goldName} goldHits={goldFields.Count} stepsName={stepsName} stepsHits={stepsFields.Count}");
+        foreach (var g in goldFields.Take(20)) Console.WriteLine($"NameFieldCandidate name={goldName} address=0x{g.Address:X} smi=0x{g.Smi:X} game={g.Smi >> 1} keyRef=0x{g.KeyRef:X}");
+        foreach (var s in stepsFields.Take(20)) Console.WriteLine($"NameFieldCandidate name={stepsName} address=0x{s.Address:X} smi=0x{s.Smi:X} game={s.Smi >> 1} keyRef=0x{s.KeyRef:X}");
+        if (goldFields.Count == 0) { Console.WriteLine("LocateNames=FAIL reason=gold-name-field-not-found"); return; }
+        if (stepsFields.Count == 0) { Console.WriteLine("LocateNames=FAIL reason=steps-name-field-not-found"); return; }
+        long bestGold = 0, bestSteps = 0, bestDist = long.MaxValue;
+        foreach (var g in goldFields)
+        foreach (var s in stepsFields)
+        {
+            var dist = Math.Abs(s.Address - g.Address);
+            if (dist < bestDist) { bestDist = dist; bestGold = g.Address; bestSteps = s.Address; }
+        }
+        Console.WriteLine($"LocateNames=OK GoldAddress=0x{bestGold:X} StepsAddress=0x{bestSteps:X} Delta={(bestSteps - bestGold >= 0 ? "+" : "")}{bestSteps - bestGold} (0x{bestDist:X})");
     }
 
     private static int FindBytes(byte[] haystack, int offset, int length, byte[] needle)
