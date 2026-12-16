@@ -575,7 +575,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
         _hosts["state"] = MakeHost(stateHost);
         _hosts["cheat"] = MakeHost(cheatHost);
         _hosts["log"] = logHost;
-        if (_mapProvider is not null) _hosts["map"] = mapHost;
+        if (_mapProvider is not null) _hosts["map"] = MakeHost(mapHost);
         foreach (var h in _hosts.Values) content.Children.Add(h);
         Grid.SetRow(content, 2);
         grid.Children.Add(content);
