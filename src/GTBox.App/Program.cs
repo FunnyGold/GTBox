@@ -116,19 +116,21 @@ public static class Program
             return 0;
         }
 
-        // 界面自检：显示窗口 → 等布局完成 → 导出可视化树 → 退出
+        // 界面自检（兼容旧 ui-regression 参数）：旧 MainWindow 已退场；--uidump/--page/--width/--height 现在导出从零新 Shell 的可视化树。
         if (args.Any(a => a.Equals("--uidump", StringComparison.OrdinalIgnoreCase)))
         {
             var sb = new StringBuilder();
             UiDump.AttachBindingTrace(sb);
-            var win = new MainWindow { ShowActivated = true };
-            win.Show();
-            // P2-3：自动化 ui 检查可指定窗口宽高（Load 后再设，避免被恢复的 WindowWidth/Height 覆盖）。
+            var pageArg = args.FirstOrDefault(a => a.StartsWith("--page=", StringComparison.OrdinalIgnoreCase));
+            if (pageArg != null && int.TryParse(pageArg[7..], out var pageNo))
+                Environment.SetEnvironmentVariable("GTBOX_NEWFRONT_PAGE", Math.Clamp(pageNo, 0, 4).ToString());
             var widthArg = args.FirstOrDefault(a => a.StartsWith("--width=", StringComparison.OrdinalIgnoreCase));
             var heightArg = args.FirstOrDefault(a => a.StartsWith("--height=", StringComparison.OrdinalIgnoreCase));
             int testW = 0, testH = 0;
             if (widthArg != null) int.TryParse(widthArg["--width=".Length..], out testW);
             if (heightArg != null) int.TryParse(heightArg["--height=".Length..], out testH);
+            var win = new GTBox.App.Views.ConstructivistShellWindow { ShowActivated = true };
+            win.Show();
             if (testW > 0 || testH > 0)
                 win.Dispatcher.BeginInvoke(new Action(() =>
                 {
@@ -136,68 +138,7 @@ public static class Program
                     if (testH > 0) win.Height = Math.Max(win.MinHeight, Math.Min(3000, testH));
                     win.UpdateLayout();
                 }), DispatcherPriority.ApplicationIdle);
-            // 设置页有子分区（翻译引擎/运行参数/…），自测时用 --section=N 直接切过去
-            var sectionArg = args.FirstOrDefault(a => a.StartsWith("--section=", StringComparison.OrdinalIgnoreCase));
-            if (sectionArg != null && int.TryParse(sectionArg["--section=".Length..], out var sectionNo))
-                win.Dispatcher.BeginInvoke(new Action(() =>
-                {
-                    if (win.DataContext is MainViewModel vm2) vm2.SettingsSectionIndex = sectionNo;
-                }), DispatcherPriority.Background);
-
-            // 工具箱是 TabControl：未选中的页签**不进可视树**，所以没法验证它里面的绑定。
-            // 加 --tab=N 直接切过去，让目标页签被真实创建出来（否则 --uidump 只会显示当前页签）。
-            var tabArg = args.FirstOrDefault(a => a.StartsWith("--tab=", StringComparison.OrdinalIgnoreCase));
-            if (tabArg != null && int.TryParse(tabArg["--tab=".Length..], out var tabNo))
-                win.Dispatcher.BeginInvoke(new Action(() =>
-                {
-                    var tabs = UiDump.FindTabControls(win);
-                    if (tabs.Count == 0)
-                    {
-                        Console.WriteLine("⚠ 窗口里没有 TabControl，--tab 无效");
-                        return;
-                    }
-                    var t = tabs[0];
-                    if (tabNo < 0 || tabNo >= t.Items.Count)
-                    {
-                        Console.WriteLine($"⚠ --tab={tabNo} 不存在。可用页签：" +
-                            string.Join("、", Enumerable.Range(0, t.Items.Count)
-                                .Select(i => $"{i}={(t.Items[i] as System.Windows.Controls.TabItem)?.Header}")));
-                        return;
-                    }
-                    t.SelectedIndex = tabNo;
-                    // 页签内容只有在**可见**之后才会被创建；--page 的切换是 Background 优先级、
-                    // 排在本回调之后，所以这里再排一次（ApplicationIdle 更晚）补设 + 强制布局。
-                    win.Dispatcher.BeginInvoke(new Action(() =>
-                    {
-                        try
-                        {
-                            t.SelectedIndex = tabNo;
-                            t.UpdateLayout();
-                        }
-                        catch (Exception ex) { Console.WriteLine("[tab] 补设失败：" + ex.Message); }
-                    }), DispatcherPriority.ApplicationIdle);
-                }), DispatcherPriority.Background);
-
-            var depthArg = args.FirstOrDefault(a => a.StartsWith("--depth=", StringComparison.OrdinalIgnoreCase));
-            if (depthArg != null && int.TryParse(depthArg["--depth=".Length..], out var depthNo))
-                UiDump.DepthLimit = Math.Clamp(depthNo, 5, 200);
-
-            var pageArg = args.FirstOrDefault(a => a.StartsWith("--page=", StringComparison.OrdinalIgnoreCase));
-            if (pageArg != null && int.TryParse(pageArg[7..], out var pageNo))
-                win.Dispatcher.BeginInvoke(new Action(() =>
-                {
-                    if (win.DataContext is not MainViewModel vm) return;
-                    var pages = vm.NavItems.Where(n => !n.IsGroup).Select(n => n.PageIndex).OrderBy(x => x).ToList();
-                    if (!pages.Contains(pageNo))
-                    {
-                        // 越界时以前会静默导出"空壳"（只有窗口边框），看着像页面坏了；明确报出来
-                        Console.WriteLine($"⚠ --page={pageNo} 不存在。可用页面：" +
-                            string.Join("、", vm.NavItems.Where(n => !n.IsGroup).Select(n => $"{n.PageIndex}={n.Title}")));
-                        return;
-                    }
-                    vm.PageIndex = pageNo;
-                }), DispatcherPriority.Background);
-            var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(1500) };
+            var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(2500) };
             timer.Tick += (_, _) =>
             {
                 timer.Stop();
@@ -209,8 +150,8 @@ public static class Program
                 }
                 catch (Exception ex) { sb.AppendLine("导出失败：" + ex); }
                 var text = sb.ToString();
-                Console.WriteLine(text);
                 try { File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "uidump.log"), text, new UTF8Encoding(false)); } catch { }
+                Console.WriteLine("uidump(new shell) written; page=" + (win.DataContext as MainViewModel)?.PageIndex);
                 app.Shutdown();
             };
             timer.Start();
@@ -466,10 +407,8 @@ public static class Program
             app.Run(new GTBox.App.Views.ConstructivistOverlayPreviewWindow());
         else if (args.Any(a => a.Equals("--new-frontend", StringComparison.OrdinalIgnoreCase)))
             app.Run(new GTBox.App.Views.ConstructivistShellWindow());
-        else if (args.Any(a => a.Equals("--old-frontend", StringComparison.OrdinalIgnoreCase)))
-            app.Run(new MainWindow());
         else
-            // 自 2026-12-17 起默认入口为从零新建的新前端；旧 MainWindow 仅保留作迁移/旧自动化参考，可用 --old-frontend 临时打开。
+            // 自 2026-12-17 起唯一主入口为从零新建的新前端；旧 MainWindow 已删除。
             app.Run(new GTBox.App.Views.ConstructivistShellWindow());
         return 0;
     }
