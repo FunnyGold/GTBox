@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Exe = "",
     [int]$Width = 1100,
     [int]$Height = 720
@@ -11,9 +11,22 @@ if ([string]::IsNullOrWhiteSpace($Exe)) {
 }
 if (-not (Test-Path -LiteralPath $Exe)) { throw "GTBox.exe not found: $Exe (build Debug first)" }
 
-Write-Host "[1/3] selftest..."
-& $Exe --selftest 2>&1 | Out-Null
-$selftestExit = $LASTEXITCODE
+Write-Host "[1/3] selftest (isolated data)..."
+# 自测会枚举/构造大量临时项目；若直接用已积累真实游戏的 Debug 数据目录，
+# 会因真实数据状态显著变慢甚至长期不结束。用独立的空数据目录隔离。
+$isoData = Join-Path $root ".out\regression-selftest-data"
+if (Test-Path -LiteralPath $isoData) { Remove-Item -LiteralPath $isoData -Recurse -Force }
+New-Item -ItemType Directory -Path $isoData -Force | Out-Null
+$oldDataDir = $env:GTBOX_DATA_DIR
+try {
+    $env:GTBOX_DATA_DIR = $isoData
+    & $Exe --selftest 2>&1 | Out-Null
+    $selftestExit = $LASTEXITCODE
+}
+finally {
+    $env:GTBOX_DATA_DIR = $oldDataDir
+    try { if (Test-Path -LiteralPath $isoData) { Remove-Item -LiteralPath $isoData -Recurse -Force } } catch { }
+}
 if ($selftestExit -ne 0) { Write-Host "FAIL selftest exit=$selftestExit"; exit 1 }
 Write-Host "PASS selftest exit=0"
 
