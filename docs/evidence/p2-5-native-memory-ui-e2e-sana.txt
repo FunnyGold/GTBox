@@ -1,0 +1,33 @@
+﻿P2-5 native memory product UI end-to-end on real Sana sample (2026-12-17)
+GTBox new frontend Debug from E:\Downloads\DeepSeek\GTBox, tool page NativeMemory tab (pid 30808, hwnd 61148530)
+Target: Sana main pid 9796, NW.js renderer pid 21772, save slot24 loaded; file24 SHA256 before/after = F753C86A70F12E81A63E48C47548C82D723F8B2643E0837B2AA47433B5AFD9B3
+UI actions via Windows UI Automation (not mouse): set NativeMemoryPidBox=21772; invoke 只读定位地址; invoke 受控写入并 Undo; invoke Ping（注入/卸载）
+
+[1] 只读定位地址 output: exit=0
+PID=21772 ExePath=E:\Other\Game\F95Zon\完结\My_Girlfriend_Advanced_to_the_Dancer_Class_and_She_Buffs_Everybody\Sana_v.1.2_Windows\Game.exe
+Access=PROCESS_QUERY_INFORMATION|PROCESS_VM_READ（未申请 VM_WRITE / VM_OPERATION / CREATE_THREAD）
+ExeSha256=487BD28F3D0B43ED9827BA519D6D113C4F31059BD62B4492DA586C7BC82A9474 IsWow64=True
+ScanDone=locate-gold-smi(78701) scannedRegions=527 skippedRegions=0 scannedBytes=103084032 hits=1
+Hit[1]=0xE98B4D4
+ScanDone=locate-steps-smi(44805) scannedRegions=527 skippedRegions=0 scannedBytes=103084032 hits=5
+LocatePair=OK GoldAddress=0xE98B4D4 StepsAddress=0xE98B5AC Delta=+216 (0xD8)
+
+[2] 受控写入并 Undo output: exit=0
+LocatePair=OK GoldAddress=0xE98B4D4 StepsAddress=0xE98B5AC
+已定位：GoldAddress=0xE98B4D4；开始受控写入并恢复原值...
+Access=CREATE_THREAD|QUERY_INFORMATION|VM_OPERATION|VM_READ|VM_WRITE
+ModulesBefore=78 AgentLoadedBefore=False
+AgentLoaded Handle=0x4AE0000 ModulesAfterLoad=79 AgentLoadedAfterLoad=True AgentPing Exit=0 Result=0x47544258 Result2(pid)=21772
+AgentReadBefore Exit=0 Raw=0x000266DA (157402)
+AgentWrite Exit=0 Result=0x000266DC (newRaw=0x000266DC)
+AgentReadAfterWrite Exit=0 Raw=0x000266DC
+AgentUndo Exit=0 Result=0x000266DA (oldRaw=0x000266DA)
+AgentReadAfterUndo Exit=0 Raw=0x000266DA
+AgentWriteUndoBody=OK GameOld=78701 GameNew=78702
+AgentUnload Exit=1 ModulesAfterUnload=78 AgentStillLoaded=False AgentLifecycle=LOADED_CALLED_UNLOADED
+
+[3] Ping（注入/卸载） output: exit=0
+ModulesBefore=78 AgentLoadedBefore=False AgentLoaded Handle=0x4AE0000 ModulesAfterLoad=79 AgentLoadedAfterLoad=True
+AgentPing Exit=0 Result=0x47544258 Result2(pid)=21772 AgentUnload Exit=1 ModulesAfterUnload=78 AgentStillLoaded=False AgentLifecycle=LOADED_CALLED_UNLOADED
+
+Post-check: renderer pid 21772 Responding=True; file24.rpgsave SHA256 unchanged; GTBox and Sana test processes stopped after capture.
