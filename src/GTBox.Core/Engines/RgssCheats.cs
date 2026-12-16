@@ -601,6 +601,27 @@ class Window_GTBoxCommand < Window_Selectable
     (@items || []).size
   end
 
+  # 防止同一帧/连续两帧的重复方向事件让光标一次跳两格（高速连发按键仍可正常移动）。
+  def cursor_down(wrap = false)
+    return if gtbox_cursor_locked?
+    super
+  end
+
+  def cursor_up(wrap = false)
+    return if gtbox_cursor_locked?
+    super
+  end
+
+  def gtbox_cursor_locked?
+    now = Time.now.to_f
+    if @gtbox_last_cursor && now - @gtbox_last_cursor < 0.18
+      true
+    else
+      @gtbox_last_cursor = now
+      false
+    end
+  end
+
   def current_symbol
     @items[@index] ? @items[@index][0] : nil
   end
