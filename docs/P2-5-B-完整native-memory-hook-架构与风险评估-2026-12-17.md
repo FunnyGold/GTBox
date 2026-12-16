@@ -10,6 +10,8 @@
 > **同日继续**：用户授权在 `E:\Other\Game` 做注入测试及此前未允许的测试（无需再等批准）。已新增 `NativeControlledWriteProbe`：在重载第24号存档后的 renderer（PID24652）对金币 Smi 候选 `0xA9A17D0` 受控写入 78702（旧值校验→写入→读回 OK）；随后 V8 GC 将对象移至 `0x2BB137E0`（旧地址不可读、新值唯一命中新址）；在新地址写回 78701 完成 Undo，重扫恢复唯一旧值命中。存档哈希不变。尚未做 DLL 注入；详细见结果文档第8节。
 >
 > **同日第2-3轮（新目标）**：`--locate-pair` 3次重载全部OK（日志 `p2-5b-locate-pair-reloads.txt`）；`experimental\NativeAgent` 32位 `GTBoxAgent32.dll` 真实注入 Sana renderer（模块78→79→78），PING 返回0x47544258+自身PID，读/写/Undo金币78701→78702→78701全部Exit0，VirtualQuery防护防stale地址崩溃；随后在 nw.dll IAT 安装 QueryPerformanceCounter detour，计数0→12294→24392、恢复原指针、卸载模块且renderer/main仍响应。结果见 `docs\P2-5-B-Phase1-只读探针-结果-2026-12-16.md` 第9-11节与 `docs\evidence\p2-5b-native-agent-*.txt`。
+>
+> **第二阶段进展**：行为级 QPC 返回值偏移 hook：9484次调用加250000ticks→清零→恢复IAT→卸载（`p2-5b-native-agent-hook-qpc-offset.txt`）；第二款样本 A Nursery Tale Story 只读UTF16扫描99命中+agent PING/卸载78→79→78（`p2-5b-second-sample-a-nursery.txt`）。固定指针/AOB与正式CLI封装仍待。
 
 ## 1. 目标与硬边界
 
