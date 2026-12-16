@@ -3,3 +3,9 @@
 - Runtime-injection host loaded this save successfully: live-map appeared with map221 Skip Intro (player10,13), proving modified Save53 is loadable (unlike Save20 map220 attempt which hung at faded title).
 - After 105 Enter presses and F8, F8 panel opened and bottom status showed 金钱：0 地图：221 X10 Y13 (background black/Skip Intro). This save is still gated by update6 Skip Intro event before map84. Pressing Esc+Enter then host auto-test window expired/killed before mapping completed; no actual battle triggered yet.
 - All saves restored afterwards (Save01 from Save01.orig; other saves moved back from _hidden2); original game untouched. No plugin used.
+
+Round138 additional HeNTeRia Save53 update6 intro path (runtime injection only):
+- Modified Save53 (map84) copied to Save01 x/y=10; injected host loaded it -> live map221 Skip Intro.
+- 105 Enters -> F8 panel opened at map221 x10 y13. Esc+Enter then wait5s -> live map59 Casio's Room (player12,7 events15) = update6 intro/tutorial.
+- 120 more Enters -> room59 dialogue cleared (normal room59 controllable). F8 map-list teleport attempt did not leave map59 before host window ended; map84 battle still not reached.
+- Saves restored; original game untouched; no plugin used.
