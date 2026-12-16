@@ -770,6 +770,10 @@ public partial class RuntimeHostWindow : Window
                 }
                 catch (Exception ex) { Log("评测失败：" + ex.Message); }
             }
+            // 回归钩子：GTBOX_HOSTTEST_EVAL 执行后可延长等待再截图，给真实游戏进入地图/覆盖层刷新留出时间。
+            if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_POST_EVAL_MS"), out var postEvalWait) &&
+                postEvalWait is >= 0 and <= 120000)
+                await Task.Delay(postEvalWait);
 
             Trace("准备截图");
             try
