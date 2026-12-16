@@ -85,7 +85,7 @@ public sealed partial class MainViewModel
                 var applyFirst = Ui.Confirm(
                     $"「{game.DisplayTitle}」有 {translated:N0} 条已翻译。\n\n" +
                     "原生引擎的翻译靠「启动前写回」生效（写前自动备份，可一键还原）。\n\n" +
-                    "现在先在游戏文件里应用译文，再启动并嵌入窗口？\n（选“否”就直接启动，游戏文件保持原样）");
+                      "现在先在游戏文件里应用译文，再启动并嵌入窗口？\n（选“取消”就直接启动，游戏文件保持原样）");
                 if (applyFirst)
                 {
                     Busy = true; BusyText = "正在应用译文…";
