@@ -530,8 +530,8 @@ public sealed class ConstructivistHostOverlayWindow : Window
         }
         mapHost.Children.Add(mapButtons);
         _hosts["run"] = runHost;
-        _hosts["state"] = stateHost;
-        _hosts["cheat"] = cheatHost;
+        _hosts["state"] = MakeHost(stateHost);
+        _hosts["cheat"] = MakeHost(cheatHost);
         _hosts["log"] = logHost;
         if (_mapProvider is not null) _hosts["map"] = mapHost;
         foreach (var h in _hosts.Values) content.Children.Add(h);
