@@ -322,6 +322,8 @@ public static class Program
                 var win = new RuntimeHostWindow(game, project, plan);
                 app.Dispatcher.InvokeAsync(async () =>
                 {
+                    // 无 GTBOX_HOSTTEST_SHOT 时不自动等待/退出：--inlinetest 可作为人工真机验收窗口保持打开。
+                    if (string.IsNullOrWhiteSpace(shot)) return;
                     try
                     {
                         await Task.Delay(7000);
@@ -341,7 +343,7 @@ public static class Program
                     {
                         try { if (!string.IsNullOrWhiteSpace(shot)) File.WriteAllText(shot + ".log", "FAIL " + ex); } catch { }
                     }
-                    finally { app.Shutdown(); }
+                    finally { if (!string.IsNullOrWhiteSpace(shot)) app.Shutdown(); }
                 });
                 app.Run(win);
                 return 0;
