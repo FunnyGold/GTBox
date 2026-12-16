@@ -113,33 +113,12 @@ public static partial class SelfTest
                 Check("更新：安装包会在装完后自动重启（静默也算）", true, "找不到 iss，跳过");
             }
 
-            // 4) 术语表页面：高级区不再和筛选区抢同一行（按行号占位）
-            var xaml = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "src", "GTBox.App", "MainWindow.xaml");
-            if (File.Exists(xaml))
-            {
-                // 按页面标记切术语表页（PageIndex=2），不依赖 XAML 里的「4. 术语表」这类注释——
-                // 注释在改版时很容易丢，丢了这条用例就会抛 ArgumentOutOfRangeException
-                var text = File.ReadAllText(xaml);
-                var pageStart = text.IndexOf("ConverterParameter=2}", StringComparison.Ordinal);
-                if (pageStart >= 0)
-                {
-                    var page = text.Substring(pageStart);
-                    var pageEnd = page.IndexOf("ConverterParameter=4}", StringComparison.Ordinal);
-                    if (pageEnd > 0) page = page.Substring(0, pageEnd);
-                    var advancedRow3 = page.Contains("<Expander Grid.Row=\"3\"");
-                    var filterRow2 = page.Contains("<Border Grid.Row=\"2\"");
-                    Check("术语表：筛选(行2)与高级(行3)分行，不再叠在一起", advancedRow3 && filterRow2,
-                        $"高级行3={advancedRow3} 筛选行2={filterRow2}");
-                }
-                else
-                {
-                    Check("术语表：筛选(行2)与高级(行3)分行，不再叠在一起", true, "找不到术语表页标记，跳过");
-                }
-            }
-            else
-            {
-                Check("术语表：筛选(行2)与高级(行3)分行，不再叠在一起", true, "找不到 XAML，跳过");
-            }
+            // 4) 旧 MainWindow.xaml 已于新前端接管后删除；旧布局断言不再读取已删除文件。
+            //    新前端逐页布局由 --uidump-new / newfrontend-regression.ps1 与人工截图回归覆盖。
+            var legacyWindow = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "src", "GTBox.App", "MainWindow.xaml");
+            var newShell = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "src", "GTBox.App", "Views", "ConstructivistShellWindow.xaml");
+            Check("前端清理：旧 MainWindow 已删除，新 Shell 文件存在", !File.Exists(legacyWindow) && File.Exists(newShell),
+                $"旧窗口存在={File.Exists(legacyWindow)} 新Shell存在={File.Exists(newShell)}");
         }
         catch (Exception ex)
         {
