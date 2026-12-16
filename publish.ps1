@@ -1,5 +1,5 @@
 ﻿param(
-    [string]$Version = "1.84.88",
+    [string]$Version = "1.84.89",
     [switch]$SkipZip
 )
 
@@ -32,8 +32,10 @@ Write-Host "== 附带文档 ==" -ForegroundColor Cyan
 Copy-Item "README.md" $outDir -Force
 New-Item -ItemType Directory -Force -Path (Join-Path $outDir "docs") | Out-Null
 Copy-Item "docs\*" (Join-Path $outDir "docs") -Recurse -Force
-New-Item -ItemType Directory -Force -Path (Join-Path $outDir "_analysis") | Out-Null
-Copy-Item "_analysis\*.md" (Join-Path $outDir "_analysis") -Force
+if (Test-Path "_analysis") {
+    New-Item -ItemType Directory -Force -Path (Join-Path $outDir "_analysis") | Out-Null
+    Copy-Item "_analysis\*.md" (Join-Path $outDir "_analysis") -Force
+}
 New-Item -ItemType Directory -Force -Path (Join-Path $outDir "tests\fixtures") | Out-Null
 Get-ChildItem "tests\fixtures" -Directory | ForEach-Object {
     Copy-Item $_.FullName (Join-Path $outDir "tests\fixtures") -Recurse -Force
