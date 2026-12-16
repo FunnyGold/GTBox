@@ -22,7 +22,7 @@
                               Heading="{Binding Text, ElementName=TitleText}"
                               Subheading="{Binding Text, ElementName=ModeText}"/>
 
-        <!-- P0：旧顶栏/左右栏退场，独立宿主 + 悬浮覆盖层（HostOverlayWindow）接管。控件保留供旧逻辑/自测引用。 -->
+<!-- P0：旧顶栏/左右栏退场，独立宿主 + 新覆盖层（ConstructivistHostOverlayWindow）接管。控件保留供旧逻辑/自测引用。 -->
         <Border Grid.Row="0" Background="{StaticResource Card}" Padding="14,10" Visibility="Collapsed">
             <DockPanel>
                 <TextBlock x:Name="TitleText" Style="{StaticResource H2}" VerticalAlignment="Center"/>

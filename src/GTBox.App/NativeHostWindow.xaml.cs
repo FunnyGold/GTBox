@@ -717,7 +717,7 @@ public partial class NativeHostWindow : Window
 
     private void OnCollapseLeft(object sender, RoutedEventArgs e)
     {
-        // P0 起旧左右栏永久收起（新界面由 HostOverlayWindow 接管）；保留方法供旧自测钩子调用。
+        // P0 起旧左右栏永久收起（新界面由 ConstructivistHostOverlayWindow 接管）；保留方法供旧自测钩子调用。
         LeftColumn.Width = new GridLength(0);
         LeftPanel.Visibility = Visibility.Collapsed;
         Dispatcher.BeginInvoke(new Action(() => ResizeSessionToHost()),

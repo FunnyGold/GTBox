@@ -2,7 +2,7 @@ using System.Windows.Controls;
 
 namespace GTBox.App.Views;
 
-/// <summary>新前端覆盖面板 04F 状态页（从零新建；预览用快照模型，后续接 HostOverlayWindow 实时数据）。</summary>
+/// <summary>新前端覆盖面板 04F 状态页（从零新建；预览用快照模型，运行时数据由 ConstructivistHostOverlayWindow 状态页承载）。</summary>
 public partial class ConstructivistOverlayStatusView : UserControl
 {
     public sealed class StatusSnapshot

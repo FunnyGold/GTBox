@@ -9,7 +9,7 @@ namespace GTBox.App;
 
 /// <summary>
 /// 覆盖层的宿主锚点：只隔离“相对谁定位/跟随、焦点还给谁、游戏目录、是否外部置顶”。
-/// UI、三页签、确认、引导与动作模型仍由 HostOverlayWindow 统一负责。
+/// UI、页签、确认、引导与动作模型由新前端 ConstructivistHostOverlayWindow 统一负责。
 /// </summary>
 public interface IHostOverlayAnchor : IDisposable
 {
@@ -24,7 +24,7 @@ public interface IHostOverlayAnchor : IDisposable
     event EventHandler? Closed;
 }
 
-/// <summary>WPF 宿主窗口内的内容区域锚点；保留原 HostOverlayWindow 的定位/DPI/焦点行为。</summary>
+/// <summary>WPF 宿主窗口内的内容区域锚点；为新前端 ConstructivistHostOverlayWindow 提供定位/DPI/焦点行为。</summary>
 public sealed class WpfHostAnchor : IHostOverlayAnchor
 {
     private readonly Window _host;
