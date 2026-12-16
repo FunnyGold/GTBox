@@ -3,6 +3,7 @@ using System.Threading;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
+using GTBox.App.Views;
 using GTBox.Core;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
@@ -316,6 +317,8 @@ public partial class NativeHostWindow : Window
             new() { Label = "截图", Category = "run", Enabled = _session is not null,
                     DisabledReason = "游戏尚未启动",
                     Execute = () => { OnScreenshot(this, new RoutedEventArgs()); return Task.CompletedTask; } },
+            new() { Label = "原生内存工具", Category = "cheat",
+                    Execute = () => { OpenNativeMemoryToolbox(); return Task.CompletedTask; } },
             new() { Label = "结束游戏", Category = "run", Visual = "danger", Enabled = _session is not null,
                     DisabledReason = "游戏尚未启动",
                     Confirm = "结束游戏进程？",
@@ -342,6 +345,24 @@ public partial class NativeHostWindow : Window
             });
         }
         return list;
+    }
+
+    /// <summary>P2-5 产品化：从原生宿主覆盖层打开主窗口的工具箱「原生内存」页。</summary>
+    private void OpenNativeMemoryToolbox()
+    {
+        try
+        {
+            var shell = Owner as ConstructivistShellWindow
+                        ?? Application.Current?.Windows.OfType<ConstructivistShellWindow>().FirstOrDefault();
+            if (shell is null)
+            {
+                Log("找不到主窗口，无法打开原生内存工具箱");
+                return;
+            }
+            shell.OpenToolboxNativeMemoryTab();
+            Log("已从覆盖层打开 GTBox 工具箱 · 原生内存页");
+        }
+        catch (Exception ex) { Log("打开原生内存工具箱失败：" + ex.Message); }
     }
 
     protected override void OnClosed(EventArgs e)

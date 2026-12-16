@@ -1,0 +1,6 @@
+﻿P2-5 overlay entry test on non-sayoko Kirikiri sample (2026-12-17)
+Debug GTBox from Downloads source clone, --embedhosttest=7e0980018cab6a59b775410d895f74c8 (Taimanin_Yukikaze, Kirikiri 2/Z), WAIT_MS=120000.
+Opened overlay with Alt+G; clicked "修改" tab (mouse allowed for non-sayoko); UIA saw new action Text "原生内存工具" at tile rect.
+Clicked tile via system mouse; then clicked overlay "日志" tab and read LogText:
+  日志末行: [03:16:06] 找不到主窗口，无法打开原生内存工具箱
+Interpretation: action tile is rendered and click handler executed. The automated --embedhosttest launches NativeHostWindow directly without main shell Owner, so graceful no-main log is expected here. Real product flow sets NativeHostWindow.Owner = Application.Current.MainWindow (ConstructivistShellWindow) in MainViewModel.Runtime.cs, where OpenToolboxNativeMemoryTab() selects _vm.PageIndex=3 and ApplyToolboxTab(5).

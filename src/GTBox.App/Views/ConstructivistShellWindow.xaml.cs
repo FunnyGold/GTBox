@@ -280,6 +280,16 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         ApplyToolboxTab(tab);
     }
 
+    /// <summary>产品入口：供原生宿主覆盖层跳转到工具箱「原生内存」页（P2-5）。</summary>
+    public void OpenToolboxNativeMemoryTab()
+    {
+        if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+        Show();
+        Activate();
+        _vm.PageIndex = 3;
+        ApplyToolboxTab(5);
+    }
+
     private void ApplyToolboxTab(int tab)
     {
         if (ToolboxTabBar is not null)
