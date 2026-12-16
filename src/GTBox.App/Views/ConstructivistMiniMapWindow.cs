@@ -108,6 +108,9 @@ public sealed class ConstructivistMiniMapWindow : Window
         if (cell < 2.0) cell = 2.0;
         _canvas.Width = snap.Width * cell;
         _canvas.Height = snap.Height * cell;
+        // 小地图内容小时收紧窗口高度，避免底部大片空白；大地图仍用最大高度。
+        var desiredHeight = Math.Max(205.0, Math.Min(302.0, 112.0 + _canvas.Height));
+        if (Math.Abs(Height - desiredHeight) > 1.0) Height = desiredHeight;
         for (var y = 0; y < snap.Height; y++)
         {
             for (var x = 0; x < snap.Width; x++)
@@ -146,6 +149,7 @@ public sealed class ConstructivistMiniMapWindow : Window
         _canvas.Children.Clear();
         _canvas.Width = 0;
         _canvas.Height = 0;
+        if (Math.Abs(Height - 205.0) > 1.0) Height = 205.0;
         _frame.Visibility = Visibility.Collapsed;
         _info.Text = text;
     }
