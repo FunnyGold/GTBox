@@ -187,6 +187,14 @@ public sealed class NativeEmbedSession : IDisposable
             try { proc.Kill(true); } catch { }
             throw new TimeoutException("等不到游戏主窗口（可能启动很慢或被安全软件拦截）");
         }
+        // RGSS VX Ace 的窗口会早于引擎首帧初始化出现；若宿主立刻 SetParent/改窗口样式，实测偶发停在黑屏。
+        // 等引擎把首帧/标题画面初始化稳定后再把窗口交给宿主嵌入。
+        if (game.EngineId == "vxace")
+        {
+            await Task.Delay(6000, ct);
+            if (proc.HasExited) throw new InvalidOperationException("游戏在初始化期间退出了");
+            if (!IsWindow(gameHwnd)) throw new InvalidOperationException("游戏窗口在初始化期间消失");
+        }
         return new NativeEmbedSession(game, proc, gameHwnd)
         {
             LastLaunchSize = launchSize,
