@@ -117,8 +117,9 @@ public static partial class SelfTest
             //    新前端逐页布局由 --uidump-new / newfrontend-regression.ps1 与人工截图回归覆盖。
             var legacyWindow = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "src", "GTBox.App", "MainWindow.xaml");
             var newShell = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "src", "GTBox.App", "Views", "ConstructivistShellWindow.xaml");
-            Check("前端清理：旧 MainWindow 已删除，新 Shell 文件存在", !File.Exists(legacyWindow) && File.Exists(newShell),
-                $"旧窗口存在={File.Exists(legacyWindow)} 新Shell存在={File.Exists(newShell)}");
+            var hasSourceTree = Directory.Exists(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "src", "GTBox.App")));
+            Check("前端清理：旧 MainWindow 已删除，新 Shell 文件存在", !hasSourceTree || (!File.Exists(legacyWindow) && File.Exists(newShell)),
+                hasSourceTree ? $"旧窗口存在={File.Exists(legacyWindow)} 新Shell存在={File.Exists(newShell)}" : "安装包无源码树，跳过源码布局断言");
         }
         catch (Exception ex)
         {
