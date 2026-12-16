@@ -123,6 +123,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         InstallOverlayCommand = new AsyncRelayCommand(InstallOverlayAsync, () => Project != null && !Busy);
         UninstallOverlayCommand = new AsyncRelayCommand(UninstallOverlayAsync, () => SelectedGame != null && !Busy);
         ExportJsonCommand = new AsyncRelayCommand(ExportJsonAsync, () => Project != null);
+        TranslateAndExportJsonCommand = new AsyncRelayCommand(TranslateAndExportJsonAsync, () => Project != null && !Busy);
+        ExportTranslatedJsonCommand = new AsyncRelayCommand(ExportAllTranslatedJsonAsync, () => Project != null);
         ExportCsvCommand = new AsyncRelayCommand(ExportCsvAsync, () => Project != null);
     ExportJsonLinesCommand = new AsyncRelayCommand(ExportJsonLinesAsync, () => Project != null);
     ExportSplitCommand = new AsyncRelayCommand(ExportSplitAsync, () => Project != null);
@@ -463,6 +465,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public AsyncRelayCommand InstallOverlayCommand { get; }
     public AsyncRelayCommand UninstallOverlayCommand { get; }
     public AsyncRelayCommand ExportJsonCommand { get; }
+    public AsyncRelayCommand TranslateAndExportJsonCommand { get; private set; } = null!;
+    public AsyncRelayCommand ExportTranslatedJsonCommand { get; private set; } = null!;
     public AsyncRelayCommand ExportCsvCommand { get; }
     public AsyncRelayCommand ExportJsonLinesCommand { get; }
     public AsyncRelayCommand ExportSplitCommand { get; }
@@ -1594,6 +1598,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
     private async Task TranslateAsync()
     {
+        _lastTranslationCompleted = false;
         if (!PrepareTranslation()) return;
         await RunTranslationAsync(seg => IsPending(seg, RetryFailed), "全部未翻译");
     }
@@ -1909,6 +1914,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             var usageText = RecordTranslationUsage(service, Settings.GetProvider(Settings.ProviderId));
 
             ProjectStore.Save(project);
+            if (project.DoneCount > 0) _lastTranslationCompleted = true;
             RefreshStats();
             // 每个请求的耗时：慢的排前面，方便看出是哪个文件把模型卡住了
             var timings = service.ChunkTimings;

@@ -89,7 +89,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地翻译 · 不注入进程" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.84.76" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.84.77" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -112,9 +112,15 @@
                     <TextBlock Text="GTBox — 游戏翻译工作台" Foreground="#17140F" FontSize="11" FontFamily="Consolas"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
-                    <Button Click="OnMinimize" Width="34" Height="24" Background="Transparent" BorderThickness="0" Foreground="#17140F" Content="—"/>
-                    <Button Click="OnMaxRestore" Width="34" Height="24" Background="Transparent" BorderThickness="0" Foreground="#17140F" Content="▢"/>
-                    <Button Click="OnClose" Width="34" Height="24" Background="Transparent" BorderThickness="0" Foreground="#17140F" Content="✕"/>
+                    <Button Click="OnMinimize" Style="{StaticResource CButtonInk}" Width="40" Height="28" MinHeight="0" Padding="0" Margin="4,0,0,0"
+                            BorderThickness="1.5" FontFamily="Segoe UI Symbol, Microsoft YaHei UI" FontSize="16" FontWeight="Bold"
+                            Foreground="#FFFFFF" Content="—" ToolTip="折叠到任务栏" AutomationProperties.Name="折叠到任务栏"/>
+                    <Button Click="OnMaxRestore" Style="{StaticResource CButtonInk}" Width="40" Height="28" MinHeight="0" Padding="0" Margin="4,0,0,0"
+                            BorderThickness="1.5" FontFamily="Segoe UI Symbol, Microsoft YaHei UI" FontSize="16" FontWeight="Bold"
+                            Foreground="#FFFFFF" Content="□" ToolTip="放大 / 还原窗口" AutomationProperties.Name="放大或还原窗口"/>
+                    <Button Click="OnClose" Style="{StaticResource CButtonSignal}" Width="40" Height="28" MinHeight="0" Padding="0" Margin="4,0,0,0"
+                            BorderThickness="1.5" FontFamily="Segoe UI Symbol, Microsoft YaHei UI" FontSize="16" FontWeight="Bold"
+                            Foreground="#FFFFFF" Content="✕" ToolTip="关闭窗口" AutomationProperties.Name="关闭窗口"/>
                 </StackPanel>
             </Grid>
 
@@ -302,7 +308,6 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
@@ -323,14 +328,14 @@
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,30,0,0">
                             <Button Command="{Binding AuditResidueCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0"><TextBlock Text="漏翻检查" Foreground="#17140F"/></Button>
                             <Button Command="{Binding TrialCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0"><TextBlock Text="试翻一段" Foreground="#17140F"/></Button>
-                            <Button Command="{Binding TranslateCommand}" Style="{StaticResource CButtonSignal}">
-                                <TextBlock Text="翻译" Foreground="#FFFFFF" FontWeight="Bold"/>
+                            <Button Command="{Binding TranslateAndExportJsonCommand}" Style="{StaticResource CButtonSignal}">
+                                <TextBlock Text="翻译并导出 JSON" Foreground="#FFFFFF" FontWeight="Bold"/>
                             </Button>
                         </StackPanel>
                     </Grid>
                     <Border Grid.Row="1" Height="2" Background="#17140F" Margin="0,16,0,0"/>
 
-                    <!-- 4 步流水线（01 提取黑 / 02 翻译红 / 03 回写 / 04 运行） -->
+                    <!-- 4 步流水线（01 提取黑 / 02 翻译红 / 03 导出 JSON / 04 运行注入） -->
                     <UniformGrid Grid.Row="2" Columns="4" Margin="0,14,0,0">
                         <Border Background="#17140F" Height="72" Margin="0,0,8,0" Padding="14,10">
                             <StackPanel>
@@ -346,14 +351,14 @@
                         </Border>
                         <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Height="72" Margin="0,0,8,0" Padding="14,10">
                             <StackPanel>
-                                <TextBlock Text="03 回写" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="18"/>
-                                <TextBlock Text="写出译文到游戏（自动备份）" Foreground="#6E6758" FontSize="10" Margin="0,4,0,0"/>
+                                <TextBlock Text="03 导出 JSON" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="18"/>
+                                <TextBlock Text="翻译完成后导出给注入/备份使用" Foreground="#6E6758" FontSize="10" Margin="0,4,0,0"/>
                             </StackPanel>
                         </Border>
                         <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Height="72" Padding="14,10">
                             <StackPanel>
-                                <TextBlock Text="04 运行" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="18"/>
-                                <TextBlock Text="注入运行或启动验证" Foreground="#6E6758" FontSize="10" Margin="0,4,0,0"/>
+                                <TextBlock Text="04 运行（注入）" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="18"/>
+                                <TextBlock Text="注入运行或启动验证（默认路线）" Foreground="#6E6758" FontSize="10" Margin="0,4,0,0"/>
                             </StackPanel>
                         </Border>
                     </UniformGrid>
@@ -412,7 +417,8 @@
                                 </Grid>
                                     <Border Grid.Row="2" Height="2" Background="#17140F" VerticalAlignment="Bottom" Margin="0,0,0,-4"/>
                                     <ListBox Grid.Row="3" ItemsSource="{Binding TranslateRows, ElementName=Root}" Background="Transparent" BorderThickness="0"
-                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" AlternationCount="100000" Padding="0">
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                         ScrollViewer.CanContentScroll="True" AlternationCount="100000" Padding="0">
                                     <ListBox.ItemContainerStyle>
                                         <Style TargetType="ListBoxItem">
                                             <Setter Property="Template">
@@ -449,9 +455,10 @@
                                 <TextBlock Text="{Binding ProjectProgressText}" Foreground="#6E6758" FontSize="11" HorizontalAlignment="Center" Margin="0,8,0,0"/>
                                 <Border Height="2" Background="#17140F" Margin="0,18,0,14"/>
                                 <TextBlock Text="下一步" Foreground="#17140F" FontWeight="Bold" FontSize="12"/>
-                                <TextBlock Text="· 在「设置 → 翻译引擎」配置并测试模型" Foreground="#6E6758" FontSize="10.5" Margin="0,8,0,0" TextWrapping="Wrap"/>
-                                <TextBlock Text="· 已配置后点击下方按钮开始批量翻译" Foreground="#6E6758" FontSize="10.5" Margin="0,5,0,0" TextWrapping="Wrap"/>
-                                <Button Command="{Binding TranslateCommand}" Style="{StaticResource CButtonSignal}" Margin="0,18,0,0"><TextBlock Text="继续翻译" Foreground="#FFFFFF"/></Button>
+                                <TextBlock Text="· 翻译完成后自动打开 JSON 导出保存对话框" Foreground="#6E6758" FontSize="10.5" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                                <TextBlock Text="· 默认走注入运行，不再自动回写游戏文件" Foreground="#6E6758" FontSize="10.5" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                                <Button Command="{Binding TranslateAndExportJsonCommand}" Style="{StaticResource CButtonSignal}" Margin="0,18,0,0"><TextBlock Text="翻译并导出 JSON" Foreground="#FFFFFF"/></Button>
+                                <Button Command="{Binding ExportTranslatedJsonCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,8,0,0"><TextBlock Text="仅导出已译 JSON" Foreground="#17140F"/></Button>
                                 <TextBlock Text="仅本地模型 · 文本不离开本机" Foreground="#6E6758" FontSize="10" HorizontalAlignment="Center" Margin="0,8,0,0"/>
                             </StackPanel>
                         </Border>

@@ -130,6 +130,38 @@ public partial class MainViewModel
     private async Task ExportJsonAsync() =>
         await ExportAsync(".json", "翻译交换文件|*.json", "导出 JSON（{原文: 译文}）");
 
+    private bool _lastTranslationCompleted;
+
+    /// <summary>翻译中心默认流程：翻译完成后直接导出 JSON（用于注入运行/备份），不再默认回写游戏文件。</summary>
+    private async Task TranslateAndExportJsonAsync()
+    {
+        _lastTranslationCompleted = false;
+        await TranslateAsync();
+        if (_lastTranslationCompleted) await ExportAllTranslatedJsonAsync();
+    }
+
+    /// <summary>导出全部已翻译条目（不受当前筛选/搜索/3000条显示上限影响）。</summary>
+    private async Task ExportAllTranslatedJsonAsync()
+    {
+        if (Project is null) { Ui.Info("先选一个游戏并提取文本。"); return; }
+        var segments = Project.Segments.Where(s => s.HasTranslation && !s.Excluded).ToList();
+        if (segments.Count == 0) { Ui.Info("项目里还没有已翻译的条目。"); return; }
+        var name = SafeName(Project.GameTitle) + "_译文.json";
+        var path = Ui.SaveFile("翻译交换文件|*.json", name, "导出 JSON（{原文: 译文}）");
+        if (string.IsNullOrWhiteSpace(path)) return;
+        try
+        {
+            var opt = BuildExportOptions();
+            var n = await Task.Run(() => PortableText.Export(Project, path, opt, segments));
+            StatusText = $"已导出 {n} 条到 {path}";
+            Ui.Info($"已导出 {n} 条已翻译条目到：\n{path}\n\n用于注入运行或备份；本操作不会回写游戏文件。");
+        }
+        catch (Exception ex)
+        {
+            Ui.Error("导出失败：" + ex.Message);
+        }
+    }
+
     private async Task ExportCsvAsync() =>
         await ExportAsync(".csv", "CSV 表格|*.csv", "导出 CSV（Excel 编辑）");
 
