@@ -44,6 +44,15 @@ public static partial class SelfTest
         Check("P1-3 事件页：出现条件转中文摘要（开关/变量/独立开关）",
             pe.Conditions.Contains("开关 12 = ON") && pe.Conditions.Contains("变量 5 ≥ 3")
             && pe.Conditions.Contains("独立开关 A = ON"), pe.Conditions);
+        var rgssPagePayload = "{\"ok\":true,\"waiting\":false,\"id\":96,\"name\":\"D 标题\",\"width\":2,\"height\":1," +
+                              "\"player\":{\"x\":0,\"y\":0,\"d\":2},\"cells\":\"11\"," +
+                              "\"events\":[{\"id\":3,\"x\":1,\"y\":0,\"name\":\"文字<色调对象外>\",\"pages\":1,\"pageIndex\":0,\"trigger\":0,\"canTrigger\":true," +
+                              "\"conditions\":\"变量 113 ≥ 3 · 开关 12 = ON\"},{\"id\":1,\"x\":0,\"y\":0,\"name\":\"主线\",\"pages\":1,\"pageIndex\":0,\"trigger\":4,\"canTrigger\":true,\"conditions\":\"无条件\"}]}";
+        var sr = MvMzMapProbe.Parse(rgssPagePayload);
+        Check("P1-3 事件页：RGSS 字符串 conditions 原样解析（中文摘要，不要求对象）",
+            sr.Events.Count == 2 && sr.Events[0].Conditions == "变量 113 ≥ 3 · 开关 12 = ON"
+            && sr.Events[1].Conditions == "无条件" && sr.Events[1].Trigger == 4 && sr.Events[1].TriggerLabel == "并行处理",
+            $"{sr.Events.Count}: {(sr.Events.Count > 0 ? sr.Events[0].Conditions : "")} / {(sr.Events.Count > 1 ? sr.Events[1].Conditions : "")}");
         var waiting = MvMzMapProbe.Parse("\"{\\\"ok\\\":false,\\\"waiting\\\":true}\"");
         Check("P1 地图探针：标题/战斗无 $dataMap → waiting，不报错也不显示假地图",
             !waiting.Ok && waiting.Waiting && !waiting.HasMap && waiting.Error.Length == 0, $"waiting={waiting.Waiting}");
