@@ -488,14 +488,24 @@ public sealed class ConstructivistHostOverlayWindow : Window
         var runHost = MakeHost(_runActions);
         var stateHost = new StackPanel();
         stateHost.Children.Add(new TextBlock { Text = "实时状态 / 诊断", Foreground = Muted, FontFamily = MonoFont, FontWeight = FontWeights.Bold, FontSize = 9.5, Margin = new Thickness(0, 0, 0, 6) });
+        var diagButtons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 8) };
         var copyDiag = new Border
         {
             Background = Card, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(10, 5, 10, 5),
-            HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 8), Cursor = Cursors.Hand,
+            Margin = new Thickness(0, 0, 6, 0), Cursor = Cursors.Hand,
             Child = new TextBlock { Text = "复制诊断", Foreground = Ink, FontWeight = FontWeights.Bold, FontSize = 10.5 }
         };
         copyDiag.MouseLeftButtonUp += (_, _) => CopyDiagnostics();
-        stateHost.Children.Add(copyDiag);
+        diagButtons.Children.Add(copyDiag);
+        var openLogs = new Border
+        {
+            Background = Card, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(10, 5, 10, 5),
+            Cursor = Cursors.Hand,
+            Child = new TextBlock { Text = "打开日志目录", Foreground = Ink, FontWeight = FontWeights.Bold, FontSize = 10.5 }
+        };
+        openLogs.MouseLeftButtonUp += (_, _) => OpenLogsFolder();
+        diagButtons.Children.Add(openLogs);
+        stateHost.Children.Add(diagButtons);
         stateHost.Children.Add(_stateText);
         stateHost.Children.Add(_stateActions);
         var cheatHost = new StackPanel();
@@ -740,6 +750,16 @@ public sealed class ConstructivistHostOverlayWindow : Window
             ShowToast("诊断信息已复制到剪贴板");
         }
         catch (Exception ex) { ShowToast("复制诊断失败：" + ex.Message, true); }
+    }
+
+    private void OpenLogsFolder()
+    {
+        try
+        {
+            System.IO.Directory.CreateDirectory(AppPaths.LogsDir);
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", $"\"{AppPaths.LogsDir}\"") { UseShellExecute = true });
+        }
+        catch (Exception ex) { ShowToast("打开日志目录失败：" + ex.Message, true); }
     }
 
     private static string Safe(Func<string> f)
