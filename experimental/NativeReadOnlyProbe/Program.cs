@@ -53,6 +53,13 @@ internal static class Program
             if (!args.Contains("--no-modules", StringComparer.OrdinalIgnoreCase))
                 DumpModules(h, exePath);
 
+            if (args.Length >= 3 && args[1] == "--scan-int32" && int.TryParse(args[2], out var needleInt))
+                ScanPattern(h, BitConverter.GetBytes(needleInt), privateWritableOnly: true, $"int32({needleInt})");
+            else if (args.Length >= 3 && args[1] == "--scan-utf16" && args[2].Length > 0)
+                ScanPattern(h, Encoding.Unicode.GetBytes(args[2]), privateWritableOnly: false, $"utf16(\"{args[2]}\")");
+            else if (args.Length >= 3 && args[1] == "--scan-utf8" && args[2].Length > 0)
+                ScanPattern(h, Encoding.UTF8.GetBytes(args[2]), privateWritableOnly: false, $"utf8(\"{args[2]}\")");
+
             ScanRegions(h);
             return 0;
         }
@@ -84,6 +91,94 @@ internal static class Program
             if (GetModuleInformation(h, mods[i], out var info, (uint)Marshal.SizeOf<ModuleInfo>()))
                 Console.WriteLine($"Module[{i}] {baseName} base=0x{(ulong)info.lpBaseOfDll.ToInt64():X} size={info.SizeOfImage}");
         }
+    }
+
+    private static void ScanPattern(IntPtr h, byte[] needle, bool privateWritableOnly, string label)
+    {
+        if (needle.Length == 0) return;
+        ulong address = 0;
+        var mbiSize = (uint)Marshal.SizeOf<MemoryBasicInformation>();
+        long scannedBytes = 0;
+        int scannedRegions = 0, skippedRegions = 0, hits = 0;
+        const int chunkSize = 4 * 1024 * 1024;
+        var buffer = new byte[chunkSize + 64];
+        var readBuffer = new byte[chunkSize];
+        Console.WriteLine($"ScanStart={label} privateWritableOnly={privateWritableOnly}");
+        while (address < 0x00007FFFFFFFFFFFUL)
+        {
+            var res = VirtualQueryEx(h, (IntPtr)(long)address, out var mbi, mbiSize);
+            if (res == 0) break;
+            var baseAddr = (ulong)mbi.BaseAddress.ToInt64();
+            var size = (ulong)mbi.RegionSize.ToUInt64();
+            if (size == 0) break;
+            if (mbi.State == MemCommit)
+            {
+                var prot = mbi.Protect & 0xFF;
+                var readable = (mbi.Protect & PageGuard) == 0 && prot != PageNoAccess && (prot & ReadableMask) != 0;
+                var writable = prot is 0x04 or 0x08 or 0x40 or 0x80;
+                var eligible = readable && (!privateWritableOnly || (mbi.Type == MemPrivate && writable));
+                if (eligible)
+                {
+                    scannedRegions++;
+                    // 分块读取，块之间保留 needle.Length-1 重叠，避免命中跨块边界被漏掉。
+                    long regionPos = 0;
+                    var regionLen = (long)Math.Min(size, long.MaxValue);
+                    var carry = 0;
+                    while (regionPos < regionLen)
+                    {
+                        var toRead = (int)Math.Min(chunkSize, regionLen - regionPos);
+                        var ok = ReadProcessMemory(h, (IntPtr)((long)baseAddr + regionPos), readBuffer, (nuint)toRead, out var got) && got > 0;
+                        if (!ok)
+                        {
+                            skippedRegions++;
+                            break;
+                        }
+                        var n = (int)got;
+                        scannedBytes += n;
+                        Buffer.BlockCopy(readBuffer, 0, buffer, carry, n);
+                        // 块内扫描 + 跨块 carry（carry 仅用于接缝，已经统计的旧块内部不重复计数）。
+                        var searchLen = carry + n;
+                        var spanStart = 0;
+                        while (true)
+                        {
+                            var idx = FindBytes(buffer, spanStart, searchLen - spanStart, needle);
+                            if (idx < 0) break;
+                            hits++;
+                            if (hits <= 20)
+                            {
+                                var hitAddr = baseAddr + (ulong)(regionPos - carry) + (ulong)idx;
+                                Console.WriteLine($"Hit[{hits}]=0x{hitAddr:X}");
+                            }
+                            spanStart = idx + 1;
+                        }
+                        // 保留最后 needle.Length-1 字节到块首，继续下一块。
+                        carry = Math.Min(needle.Length - 1, n);
+                        Buffer.BlockCopy(readBuffer, n - carry, buffer, 0, carry);
+                        regionPos += toRead;
+                    }
+                }
+            }
+            address = baseAddr + size;
+        }
+        Console.WriteLine($"ScanDone={label} scannedRegions={scannedRegions} skippedRegions={skippedRegions} scannedBytes={scannedBytes} hits={hits}");
+    }
+
+    private static int FindBytes(byte[] haystack, int offset, int length, byte[] needle)
+    {
+        if (length < needle.Length) return -1;
+        var last = offset + length - needle.Length;
+        for (var i = offset; i <= last; i++)
+        {
+            var ok = true;
+            for (var j = 0; j < needle.Length; j++)
+            {
+                if (haystack[i + j] == needle[j]) continue;
+                ok = false;
+                break;
+            }
+            if (ok) return i;
+        }
+        return -1;
     }
 
     private static void ScanRegions(IntPtr h)

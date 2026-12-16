@@ -18,4 +18,13 @@ dotnet build experimental\NativeReadOnlyProbe\NativeReadOnlyProbe.csproj -c Debu
 & .\experimental\NativeReadOnlyProbe\bin\Debug\net10.0-windows\NativeReadOnlyProbe.exe <pid>
 ```
 
+只读模式扫描（2026-12-16 追加）：
+
+```powershell
+# UTF-16/UTF-8 文本模式：扫描所有已提交可读区域，打印前20命中地址+总命中数
+& .\experimental\NativeReadOnlyProbe\bin\Debug\net10.0-windows\NativeReadOnlyProbe.exe <pid> --scan-utf16 "一个童谣故事"
+# int32 值模式：仅扫描 MEM_PRIVATE 可写区域，打印前20候选地址+候选总数（只读，不写目标）
+& .\experimental\NativeReadOnlyProbe\bin\Debug\net10.0-windows\NativeReadOnlyProbe.exe <pid> --scan-int32 450
+```
+
 退出码：0 已只读打开并检查，2 参数错误，3 OpenProcess 失败。句柄在 finally 中关闭。
