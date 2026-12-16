@@ -17,9 +17,9 @@ using GTBox.Core.Runtime;
 namespace GTBox.App;
 
 /// <summary>
-/// 从零新前端运行时覆盖层（首版）：独立顶层小窗，不读取旧 HostOverlayWindow 的视觉树。
-/// 收起态为可点击的红色 GT 小按钮；点击展开新构成主义面板，运行/状态/修改/日志均从宿主回调实时取数。
-/// 首版先替代旧覆盖层的基本运行、状态、日志入口；拖拽/全局热键/地图/完整修改器联动仍待后续批次。
+/// 从零新前端运行时覆盖层：独立顶层小窗，不读取已删除的旧 HostOverlayWindow 视觉树。
+/// 收起态为红色 GT 按钮（拖动/吸附/设置读取）；展开新构成主义面板，运行/状态/修改/日志/地图页均从宿主回调实时取数。
+/// 已接 MV/MZ 快速修改器、地图网格+事件筛选+传送、04E 小地图、04K 引导；小地图缩放等高级细节仍待后续。
 /// </summary>
 public sealed class ConstructivistHostOverlayWindow : Window
 {
@@ -559,7 +559,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
         var footer = new Border { Background = Card, BorderBrush = Ink, BorderThickness = new Thickness(0, 2, 0, 0), Padding = new Thickness(10, 5, 10, 5) };
         footer.Child = new TextBlock
         {
-            Text = "新覆盖层首版 · 实时读取宿主状态/动作/日志 · 地图摘要/传送 · 快速修改器已接 · 图形地图与引导待后续",
+            Text = "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接",
             Foreground = Muted, FontSize = 9.5, TextWrapping = TextWrapping.Wrap
         };
         Grid.SetRow(footer, 3);

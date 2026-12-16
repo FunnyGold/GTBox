@@ -28,9 +28,12 @@ public sealed class ConstructivistMiniMapWindow : Window
     private readonly Func<RuntimeMapSnapshot?> _mapProvider;
     private readonly Canvas _canvas = new() { Background = Card };
     private readonly Border _frame;
+    private readonly ScrollViewer _canvasScroll;
+    private readonly TextBlock _zoomLabel = new() { Text = "100%", Foreground = Ink, FontFamily = MonoFont, FontSize = 10, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(5, 0, 5, 0) };
     private readonly TextBlock _info = new() { Foreground = Muted, FontSize = 10, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0), LineHeight = 16 };
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromMilliseconds(250) };
     private string _sig = "";
+    private double _zoom = 1.0;
 
     public ConstructivistMiniMapWindow(Func<RuntimeMapSnapshot?> mapProvider)
     {
@@ -51,6 +54,12 @@ public sealed class ConstructivistMiniMapWindow : Window
             Background = Card, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(2),
             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top,
             Child = _canvas
+        };
+        _canvasScroll = new ScrollViewer
+        {
+            Content = _frame, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            MaxWidth = 292, MaxHeight = 172
         };
 
         var grid = new Grid();
@@ -76,7 +85,20 @@ public sealed class ConstructivistMiniMapWindow : Window
         Grid.SetRow(header, 0);
         grid.Children.Add(header);
         var body = new StackPanel { Margin = new Thickness(8, 8, 8, 8) };
-        body.Children.Add(_frame);
+        var zoomRow = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 0, 0, 4) };
+        var zoomOut = new TextBlock { Text = "−", Foreground = Ink, FontSize = 15, FontWeight = FontWeights.Bold, Margin = new Thickness(4, 0, 4, 0), Cursor = Cursors.Hand, ToolTip = "缩小地图" };
+        zoomOut.MouseLeftButtonUp += (_, e) => { AdjustZoom(-0.25); e.Handled = true; };
+        var zoomIn = new TextBlock { Text = "＋", Foreground = Ink, FontSize = 14, FontWeight = FontWeights.Bold, Margin = new Thickness(4, 0, 4, 0), Cursor = Cursors.Hand, ToolTip = "放大地图" };
+        zoomIn.MouseLeftButtonUp += (_, e) => { AdjustZoom(0.25); e.Handled = true; };
+        var zoomReset = new TextBlock { Text = "复位", Foreground = Muted, FontSize = 10, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 2, 0), Cursor = Cursors.Hand, ToolTip = "100% 缩放" };
+        zoomReset.MouseLeftButtonUp += (_, e) => { _zoom = 1.0; _zoomLabel.Text = "100%"; _sig = ""; RefreshMap(); e.Handled = true; };
+        zoomRow.Children.Add(new TextBlock { Text = "缩放", Foreground = Muted, FontSize = 10, VerticalAlignment = VerticalAlignment.Center });
+        zoomRow.Children.Add(zoomOut);
+        zoomRow.Children.Add(_zoomLabel);
+        zoomRow.Children.Add(zoomIn);
+        zoomRow.Children.Add(zoomReset);
+        body.Children.Add(zoomRow);
+        body.Children.Add(_canvasScroll);
         body.Children.Add(_info);
         Grid.SetRow(body, 1);
         grid.Children.Add(body);
@@ -98,18 +120,20 @@ public sealed class ConstructivistMiniMapWindow : Window
         var cells = snap.Cells ?? "";
         if (cells.Length != total || total > 12000 || snap.Width > 300 || snap.Height > 300) { ShowMessage($"{snap.Name}（#{snap.MapId}）· {snap.Width}×{snap.Height} · 地图过大，仅摘要"); return; }
         var events = snap.Events ?? new List<RuntimeMapEvent>();
-        var sig = $"{snap.MapId}|{snap.Width}x{snap.Height}|{snap.PlayerX},{snap.PlayerY}|{events.Count}|{cells.GetHashCode()}";
+        var sig = $"{snap.MapId}|{snap.Width}x{snap.Height}|{snap.PlayerX},{snap.PlayerY}|{events.Count}|{cells.GetHashCode()}|{_zoom:0.##}";
         var dir = snap.PlayerDirection switch { 2 => "下", 4 => "左", 6 => "右", 8 => "上", _ => snap.PlayerDirection.ToString() };
         _info.Text = $"{snap.Name}（#{snap.MapId}）· 玩家 ({snap.PlayerX},{snap.PlayerY}) 朝{dir} · 事件 {events.Count}（可触发 {events.Count(e => e.CanTrigger)}）\n浅=可通行 · 墨=不可通行 · 红=玩家 · 赭=事件";
         if (sig == _sig) return;
         _sig = sig;
         _canvas.Children.Clear();
-        var cell = Math.Min(24.0, Math.Min(292.0 / snap.Width, 172.0 / snap.Height));
+        _canvasScroll.Visibility = Visibility.Visible;
+        var cell = Math.Min(24.0, Math.Min(292.0 / snap.Width, 172.0 / snap.Height)) * _zoom;
         if (cell < 2.0) cell = 2.0;
         _canvas.Width = snap.Width * cell;
         _canvas.Height = snap.Height * cell;
         // 小地图内容小时收紧窗口高度，避免底部大片空白；大地图仍用最大高度。
-        var desiredHeight = Math.Max(205.0, Math.Min(302.0, 112.0 + _canvas.Height));
+        var visibleHeight = Math.Min(172.0, _canvas.Height + 4);
+        var desiredHeight = Math.Max(228.0, Math.Min(302.0, 132.0 + visibleHeight));
         if (Math.Abs(Height - desiredHeight) > 1.0) Height = desiredHeight;
         for (var y = 0; y < snap.Height; y++)
         {
@@ -149,8 +173,17 @@ public sealed class ConstructivistMiniMapWindow : Window
         _canvas.Children.Clear();
         _canvas.Width = 0;
         _canvas.Height = 0;
-        if (Math.Abs(Height - 205.0) > 1.0) Height = 205.0;
+        _canvasScroll.Visibility = Visibility.Collapsed;
+        if (Math.Abs(Height - 228.0) > 1.0) Height = 228.0;
         _frame.Visibility = Visibility.Collapsed;
         _info.Text = text;
+    }
+
+    private void AdjustZoom(double delta)
+    {
+        _zoom = Math.Clamp(_zoom + delta, 0.5, 3.0);
+        _zoomLabel.Text = $"{_zoom * 100:0}%";
+        _sig = "";
+        RefreshMap();
     }
 }
