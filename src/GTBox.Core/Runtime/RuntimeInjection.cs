@@ -319,7 +319,11 @@ public static class RuntimeInjection
           if (stats.enabled && window.$gameMessage && typeof $gameMessage.allText === 'function') {
             const rawText = $gameMessage.allText();
             if (typeof rawText === 'string') {
-              const tr = trEngine(rawText);
+              let tr = trEngine(rawText);
+              if (tr === rawText) {
+                const byS = bySentences(rawText);
+                if (byS !== null) tr = byS;
+              }
               if (tr !== rawText) rawHit = tr;
             }
           }
@@ -334,7 +338,11 @@ public static class RuntimeInjection
             return r;
           }
           if (stats.enabled && this._textState && typeof this._textState.text === 'string') {
-            const translated = trEngine(this._textState.text);
+            let translated = trEngine(this._textState.text);
+            if (translated === this._textState.text) {
+              const byS = bySentences(this._textState.text);
+              if (byS !== null) translated = byS;
+            }
             if (translated !== this._textState.text) {
               this._textState.text = translated;
               stats.messageHits = (stats.messageHits || 0) + 1;
