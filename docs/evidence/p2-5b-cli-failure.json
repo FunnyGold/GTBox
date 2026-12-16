@@ -1,0 +1,10 @@
+﻿{
+    "action":  "locate",
+    "success":  false,
+    "exitCode":  -1,
+    "pid":  999999,
+    "output":  [
+
+               ],
+    "error":  "OpenProcess 失败: Win32Error=0（目标可能已退出或拒绝只读打开）"
+}
