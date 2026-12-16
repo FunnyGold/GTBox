@@ -247,6 +247,15 @@ public sealed class ConstructivistHostOverlayWindow : Window
                 ft.FontSize = _settings.HostOverlayButtonSize?.ToLowerInvariant() switch { "small" => 13, "large" => 21, _ => 17 };
             _floatButton.Opacity = _buttonOpacity;
             if (Environment.GetEnvironmentVariable("GTBOX_NEW_OVERLAY_SKIP_GUIDE") == "1") _guideShownThisProcess = true;
+            try
+            {
+                _settings.HostOverlayPrefsByGame ??= new Dictionary<string, HostOverlayPrefs>();
+                if (_settings.HostOverlayPrefsByGame.TryGetValue(_gameId, out var savedPrefs) && savedPrefs is not null
+                    && savedPrefs.LastTab is "run" or "state" or "cheat" or "log" or "map"
+                    && _hosts.ContainsKey(savedPrefs.LastTab))
+                    _activeTab = savedPrefs.LastTab;
+            }
+            catch { }
             if (_settings.HostOverlayButtonPositions is not null
                 && _settings.HostOverlayButtonPositions.TryGetValue(_gameId, out var savedPos)
                 && !string.IsNullOrWhiteSpace(savedPos))
@@ -591,7 +600,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
     {
         var text = new TextBlock { Text = label, Foreground = Ink, FontSize = 11, FontWeight = FontWeights.Bold, Margin = new Thickness(12, 5, 12, 5) };
         var b = new Border { BorderBrush = Ink, BorderThickness = new Thickness(2), Margin = new Thickness(0, 0, 6, 6), Child = text, Cursor = Cursors.Hand };
-        b.MouseLeftButtonDown += (_, _) => { _activeTab = key; UpdateTabs(); RefreshOverlay(); };
+        b.MouseLeftButtonDown += (_, _) => { _activeTab = key; PersistActiveTab(); UpdateTabs(); RefreshOverlay(); };
         _tabs[key] = (b, text);
         _tabsPanel.Children.Add(b);
     }
@@ -605,6 +614,22 @@ public sealed class ConstructivistHostOverlayWindow : Window
             kv.Value.Text.Foreground = active ? Brushes.White : Ink;
         }
         foreach (var kv in _hosts) kv.Value.Visibility = kv.Key == _activeTab ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void PersistActiveTab()
+    {
+        try
+        {
+            _settings.HostOverlayPrefsByGame ??= new Dictionary<string, HostOverlayPrefs>();
+            if (!_settings.HostOverlayPrefsByGame.TryGetValue(_gameId, out var prefs) || prefs is null)
+            {
+                prefs = new HostOverlayPrefs();
+                _settings.HostOverlayPrefsByGame[_gameId] = prefs;
+            }
+            prefs.LastTab = _activeTab;
+            SettingsStore.Save(_settings);
+        }
+        catch { }
     }
 
     public void TogglePanel() => SetPanel(!_panelOpen);
