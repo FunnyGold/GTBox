@@ -96,7 +96,10 @@ public partial class NativeHostWindow : Window
             // 等游戏完成启动/进入事件循环后再执行 Ruby，太早会打断启动导致 Game 退出。
             await Task.Delay(7000);
             if (_hostClosed || session.Process.HasExited) { try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(typeof(NativeHostWindow).Assembly.Location)!, "rgss-inject-debug.log"), "game exited before snippet eval\n"); } catch { } return; }
-            var snippet = RgssMapProbe.BuildRubySnippet(_game);
+            // Ruby 内自挂 Scene_Map#update（与补丁脚本同思路，但仅存在内存里）：每帧由游戏自己 tick，
+            // 不再让宿主每秒 SendMessageTimeout 注入一次（会干扰游戏输入）。
+            var hook = "\nclass Scene_Map\n  alias_method :gtbox_injected_update, :update\n  def update\n    gtbox_injected_update\n    GTBoxCheats::MapProbe.tick\n  end\nend\n";
+            var snippet = RgssMapProbe.BuildRubySnippet(_game) + hook;
             try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(typeof(NativeHostWindow).Assembly.Location)!, "rgss-inject-debug.log"), "before eval snippet\n"); } catch { }
             var r = await Task.Run(() => client.Eval(snippet));
             try { File.AppendAllText(Path.Combine(Path.GetDirectoryName(typeof(NativeHostWindow).Assembly.Location)!, "rgss-inject-debug.log"), $"after eval snippet r={r}\n"); } catch { }
@@ -197,16 +200,6 @@ public partial class NativeHostWindow : Window
     {
         try
         {
-            if (_rgssInject is not null && !_rgssInjectBusy && (++_rgssInjectTick % 4 == 0))
-            {
-                _rgssInjectBusy = true;
-                var inject = _rgssInject;
-                _ = Task.Run(() =>
-                {
-                    try { inject.Eval("GTBoxCheats::MapProbe.tick"); } catch { }
-                    finally { _rgssInjectBusy = false; }
-                });
-            }
             var path = RgssMapProbe.OutputPath(_game);
             if (!File.Exists(path))
             {
