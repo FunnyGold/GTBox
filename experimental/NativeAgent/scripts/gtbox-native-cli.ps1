@@ -1,15 +1,16 @@
 ﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('locate', 'roundtrip', 'roundtrip-auto', 'hook-qpc', 'hook-qpc-offset', 'e2e-sana')]
+    [ValidateSet('locate', 'roundtrip', 'roundtrip-auto', 'hook-qpc', 'hook-qpc-offset', 'e2e-sana', 'save-values')]
     [string]$Action,
     [Alias('Pid')]
     [int]$TargetPid = 0,
     [string]$GameRoot = 'E:\Other\Game\F95Zon\完结\My_Girlfriend_Advanced_to_the_Dancer_Class_and_She_Buffs_Everybody\Sana_v.1.2_Windows',
     [string]$Address = '',
-    [int]$Gold = 78701,
-    [int]$NewGold = 78702,
-    [int]$Steps = 44805,
+    [int]$Gold = 0,
+    [int]$NewGold = 0,
+    [int]$Steps = 0,
+    [int]$Slot = 24,
     [uint32]$Offset = 250000,
     [string]$Module = 'nw.dll'
 )
@@ -22,6 +23,17 @@ $probe = (Resolve-Path (Join-Path $experimental 'NativeReadOnlyProbe\bin\Debug\n
 $inj = (Resolve-Path (Join-Path $experimental 'NativeAgent\NativeAgentInjector\bin\Debug\net10.0-windows\NativeAgentInjector.exe')).Path
 $dll = (Resolve-Path (Join-Path $experimental 'NativeAgent\bin\GTBoxAgent32.dll')).Path
 $e2e = Join-Path $PSScriptRoot 'Test-SanaEndToEnd.ps1'
+$gtboxCli = Join-Path (Split-Path $experimental -Parent) 'src\GTBox.Cli\bin\Debug\net10.0\gtbox-cli.exe'
+
+function Read-SaveValues([string]$root, [int]$slot) {
+    $savePath = Join-Path $root ("www\save\file{0}.rpgsave" -f $slot)
+    if (-not (Test-Path -LiteralPath $savePath)) { throw ("save file not found: " + $savePath) }
+    if (-not (Test-Path -LiteralPath $gtboxCli)) { throw ("gtbox-cli not found: " + $gtboxCli) }
+    $raw = & $gtboxCli lz --b64file $savePath 2>&1
+    if ($LASTEXITCODE -ne 0) { throw ("gtbox-cli lz failed exit " + $LASTEXITCODE) }
+    $j = (($raw | ForEach-Object { "$_" }) -join "`n") | ConvertFrom-Json
+    return @{ gold = [int]$j.party._gold; steps = [int]$j.party._steps; mapId = [int]$j.map._mapId; saveCount = [int]$j.system._saveCount; savePath = $savePath }
+}
 
 $result = [ordered]@{
     action = $Action
@@ -32,6 +44,24 @@ $result = [ordered]@{
 }
 
 try {
+    if ($Action -eq 'save-values') {
+        $vals = Read-SaveValues $GameRoot $Slot
+        $result.success = $true
+        $result.exitCode = 0
+        $result.slot = $Slot
+        $result.savePath = $vals.savePath
+        $result.gold = $vals.gold
+        $result.steps = $vals.steps
+        $result.mapId = $vals.mapId
+        $result.saveCount = $vals.saveCount
+    }
+    elseif (($Action -eq 'locate' -and ($Gold -le 0 -or $Steps -le 0)) -or ($Action -in @('roundtrip', 'roundtrip-auto') -and ($Gold -le 0 -or $Steps -le 0 -or $NewGold -le 0))) {
+        $vals = Read-SaveValues $GameRoot $Slot
+        if ($Gold -le 0) { $Gold = $vals.gold }
+        if ($Steps -le 0) { $Steps = $vals.steps }
+        if ($NewGold -le 0) { $NewGold = $Gold + 1 }
+    }
+
     switch ($Action) {
         'locate' {
             if ($TargetPid -le 0) { throw 'locate requires -Pid <rendererPid>' }

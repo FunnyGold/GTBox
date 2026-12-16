@@ -1,0 +1,15 @@
+﻿{
+    "action":  "e2e-sana",
+    "success":  false,
+    "exitCode":  1,
+    "pid":  0,
+    "output":  [
+                   "E2E mainPid=13676 rendererPid=46636 window=Dancer 1.2",
+                   "E2E locate: LocatePair=FAIL reason=gold-not-found",
+                   "E2E_ERROR: LocatePair not OK",
+                   "E2E save_hash_before=F753C86A70F12E81A63E48C47548C82D723F8B2643E0837B2AA47433B5AFD9B3 global_before=07E67EBA7B88CBB7139D570E3066D6EB076D65C9B50C59B97687E48553A19988",
+                   "E2E save_hash_unchanged=True",
+                   "E2E game_processes_remaining=0",
+                   "E2E_RESULT=FAIL"
+               ]
+}
