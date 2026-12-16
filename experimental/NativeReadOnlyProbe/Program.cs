@@ -59,6 +59,9 @@ internal static class Program
                 ScanPattern(h, Encoding.Unicode.GetBytes(args[2]), privateWritableOnly: false, $"utf16(\"{args[2]}\")");
             else if (args.Length >= 3 && args[1] == "--scan-utf8" && args[2].Length > 0)
                 ScanPattern(h, Encoding.UTF8.GetBytes(args[2]), privateWritableOnly: false, $"utf8(\"{args[2]}\")");
+            else if (args.Length >= 4 && args[1] == "--locate-pair"
+                     && int.TryParse(args[2], out var pairGold) && int.TryParse(args[3], out var pairSteps))
+                LocatePair(h, pairGold, pairSteps);
 
             ScanRegions(h);
             return 0;
@@ -93,7 +96,7 @@ internal static class Program
         }
     }
 
-    private static void ScanPattern(IntPtr h, byte[] needle, bool privateWritableOnly, string label)
+    private static void ScanPattern(IntPtr h, byte[] needle, bool privateWritableOnly, string label, List<long>? collect = null)
     {
         if (needle.Length == 0) return;
         ulong address = 0;
@@ -144,9 +147,10 @@ internal static class Program
                             var idx = FindBytes(buffer, spanStart, searchLen - spanStart, needle);
                             if (idx < 0) break;
                             hits++;
+                            var hitAddr = baseAddr + (ulong)(regionPos - carry) + (ulong)idx;
+                            if (collect is not null) collect.Add((long)hitAddr);
                             if (hits <= 20)
                             {
-                                var hitAddr = baseAddr + (ulong)(regionPos - carry) + (ulong)idx;
                                 Console.WriteLine($"Hit[{hits}]=0x{hitAddr:X}");
                             }
                             spanStart = idx + 1;
@@ -161,6 +165,43 @@ internal static class Program
             address = baseAddr + size;
         }
         Console.WriteLine($"ScanDone={label} scannedRegions={scannedRegions} skippedRegions={skippedRegions} scannedBytes={scannedBytes} hits={hits}");
+    }
+
+    private static void LocatePair(IntPtr h, int gold, int steps)
+    {
+        var goldHits = new List<long>();
+        var stepsHits = new List<long>();
+        ScanPattern(h, BitConverter.GetBytes(unchecked(gold * 2)), true, $"locate-gold-smi({gold})", goldHits);
+        ScanPattern(h, BitConverter.GetBytes(unchecked(steps * 2)), true, $"locate-steps-smi({steps})", stepsHits);
+        Console.WriteLine($"LocatePairCandidates gold={gold} goldHits={goldHits.Count} steps={steps} stepsHits={stepsHits.Count}");
+        foreach (var a in goldHits.Take(20)) Console.WriteLine($"GoldCandidate=0x{a:X}");
+        foreach (var a in stepsHits.Take(20)) Console.WriteLine($"StepsCandidate=0x{a:X}");
+        if (goldHits.Count == 0)
+        {
+            Console.WriteLine("LocatePair=FAIL reason=gold-not-found");
+            return;
+        }
+        long bestGold = 0, bestSteps = 0, bestDist = long.MaxValue;
+        foreach (var g in goldHits)
+        {
+            long nearSteps = 0, nearDist = long.MaxValue;
+            foreach (var s in stepsHits)
+            {
+                var dist = Math.Abs(s - g);
+                if (dist < nearDist) { nearDist = dist; nearSteps = s; }
+            }
+            if (stepsHits.Count > 0)
+            {
+                Console.WriteLine($"GoldCandidate=0x{g:X} NearestSteps=0x{nearSteps:X} StepsDelta={(nearSteps - g >= 0 ? "+" : "")}{nearSteps - g} Distance=0x{nearDist:X}");
+                if (nearDist < bestDist) { bestDist = nearDist; bestGold = g; bestSteps = nearSteps; }
+            }
+        }
+        if (stepsHits.Count == 0 || bestDist > 0x200)
+        {
+            Console.WriteLine($"LocatePair=FAIL reason=steps-neighbor-not-found nearestSteps={(stepsHits.Count == 0 ? "none" : $"0x{bestSteps:X} dist=0x{bestDist:X}")}");
+            return;
+        }
+        Console.WriteLine($"LocatePair=OK GoldAddress=0x{bestGold:X} StepsAddress=0x{bestSteps:X} Delta={(bestSteps - bestGold >= 0 ? "+" : "")}{bestSteps - bestGold} (0x{bestDist:X})");
     }
 
     private static int FindBytes(byte[] haystack, int offset, int length, byte[] needle)

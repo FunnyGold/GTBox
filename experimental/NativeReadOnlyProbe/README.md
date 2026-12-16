@@ -25,6 +25,10 @@ dotnet build experimental\NativeReadOnlyProbe\NativeReadOnlyProbe.csproj -c Debu
 & .\experimental\NativeReadOnlyProbe\bin\Debug\net10.0-windows\NativeReadOnlyProbe.exe <pid> --scan-utf16 "一个童谣故事"
 # int32 值模式：仅扫描 MEM_PRIVATE 可写区域，打印前20候选地址+候选总数（只读，不写目标）
 & .\experimental\NativeReadOnlyProbe\bin\Debug\net10.0-windows\NativeReadOnlyProbe.exe <pid> --scan-int32 450
+# 运行时成对重定位（私有可写区；金币 Smi 与最近步数 Smi 配对）
+& .\experimental\NativeReadOnlyProbe\bin\Debug\net10.0-windows\NativeReadOnlyProbe.exe <rendererPid> --locate-pair 78701 44805 --no-modules
+# 3次真实重载定位验证（自动启动 Sana→Continue→File24→Load→找 renderer→locate→关进程）
+powershell -NoProfile -ExecutionPolicy Bypass -File .\experimental\NativeReadOnlyProbe\scripts\Test-LocatePair.ps1 -Rounds 3
 ```
 
 **NW.js / RPG Maker MV 提示（2026-12-16 实测）**：游戏状态 JS 在 renderer 子进程，不在主进程；数值常为 32 位 V8 Smi = `value << 1`。例如第24号存档 `_gold=78701` 在 renderer 中命中 `int32 157402`（0xBDF4010），裸 `78701` 为 0 命中；`_steps=44805 → 89610` 命中包含相邻地址 0xBDF404C。扫描时应同时尝试 `value` 与 `value << 1`，不能把 raw int32 0 命中当成“没有值”。
