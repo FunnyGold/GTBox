@@ -32,7 +32,7 @@ type
 
 var
   Fn: TRgssEval;
-  ScriptBuf: array[0..4095] of AnsiChar;
+  ScriptBuf: array[0..32767] of AnsiChar;
   EvalResult: LongInt;
   EvalDone: Boolean;
   TargetPid: LongWord;
@@ -124,7 +124,7 @@ end;
 function GTBoxAgentProcess(ReqPtr: Pointer): Integer; stdcall;
 var
   HMod: HMODULE;
-  Buf: array[0..4095] of AnsiChar;
+  Buf: array[0..32767] of AnsiChar;
   N, ReadN, Dummy: DWORD;
   HFile: THandle;
   Hw: HWND;
