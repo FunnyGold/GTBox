@@ -9,3 +9,8 @@ Round138 additional HeNTeRia Save53 update6 intro path (runtime injection only):
 - 105 Enters -> F8 panel opened at map221 x10 y13. Esc+Enter then wait5s -> live map59 Casio's Room (player12,7 events15) = update6 intro/tutorial.
 - 120 more Enters -> room59 dialogue cleared (normal room59 controllable). F8 map-list teleport attempt did not leave map59 before host window ended; map84 battle still not reached.
 - Saves restored; original game untouched; no plugin used.
+
+Round139 room59 movement (runtime injection only):
+- After Save53 modified load and tutorial clear, room59 controllable; 35 Down moved player from 12,7 to 12,11 (live-map confirmed).
+- Left4+Down15 moved to 10,11 but Down blocked by furniture/wall; did not exit room59 or trigger map84 battle before host window ended.
+- All saves restored; original game untouched; no plugin.
