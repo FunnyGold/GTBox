@@ -521,6 +521,14 @@ public sealed class ConstructivistHostOverlayWindow : Window
         };
         openGame.MouseLeftButtonUp += (_, _) => OpenGameFolder();
         diagButtons.Children.Add(openGame);
+        var openShots = new Border
+        {
+            Background = Card, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(10, 5, 10, 5),
+            Margin = new Thickness(6, 0, 0, 0), Cursor = Cursors.Hand,
+            Child = new TextBlock { Text = "截图目录", Foreground = Ink, FontWeight = FontWeights.Bold, FontSize = 10.5 }
+        };
+        openShots.MouseLeftButtonUp += (_, _) => OpenScreenshotsFolder();
+        diagButtons.Children.Add(openShots);
         stateHost.Children.Add(diagButtons);
         stateHost.Children.Add(_stateText);
         stateHost.Children.Add(_stateActions);
@@ -774,6 +782,8 @@ public sealed class ConstructivistHostOverlayWindow : Window
     }
 
     private void OpenDataFolder() => OpenFolder(AppPaths.DataDir, "数据目录");
+
+    private void OpenScreenshotsFolder() => OpenFolder(System.IO.Path.Combine(AppPaths.DataDir, "screenshots"), "截图目录");
 
     private void OpenGameFolder()
     {
