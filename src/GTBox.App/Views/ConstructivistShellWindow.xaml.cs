@@ -1,10 +1,12 @@
 using System.Diagnostics;
+using System.IO;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using GTBox.Core.Models;
+using GTBox.Core.NativeMemory;
 using GTBox.Core.Storage;
 
 namespace GTBox.App.Views;
@@ -85,7 +87,7 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
             _vm.IsGlobalTab = true;
         ApplyGlossaryTabVisuals(globalGlossary ? 1 : 0);
         if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_TOOLBOX_TAB"), out var toolboxTab))
-            ApplyToolboxTab(Math.Clamp(toolboxTab, 0, 4));
+            ApplyToolboxTab(Math.Clamp(toolboxTab, 0, 5));
     }
 
     private void OnGlobalKeyDown(object sender, KeyEventArgs e)
@@ -299,9 +301,123 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         if (ToolboxUnityPanel is not null) ToolboxUnityPanel.Visibility = tab == 3 ? Visibility.Visible : Visibility.Collapsed;
         if (ToolboxPckPanel is not null) ToolboxPckPanel.Visibility = tab == 2 ? Visibility.Visible : Visibility.Collapsed;
         if (ToolboxSavePanel is not null) ToolboxSavePanel.Visibility = tab == 1 ? Visibility.Visible : Visibility.Collapsed;
+        if (ToolboxNativeMemoryPanel is not null) ToolboxNativeMemoryPanel.Visibility = tab == 5 ? Visibility.Visible : Visibility.Collapsed;
         if (ToolboxPlaceholder is not null) ToolboxPlaceholder.Visibility = Visibility.Collapsed;
         if (ToolboxPlaceholderTitle is not null)
             ToolboxPlaceholderTitle.Text = tab switch { 1 => "存档修改 · 施工中", _ => "施工中" };
+    }
+
+    private static readonly object NativeMemoryConsoleLock = new();
+    private bool _nativeMemoryBusy;
+    private sealed class NativeMemoryProcessItem
+    {
+        public int Pid { get; init; }
+        public string Label { get; init; } = "";
+        public override string ToString() => Label;
+    }
+
+    private void OnNativeMemoryRefreshProcesses(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var items = new List<NativeMemoryProcessItem>();
+            foreach (var p in Process.GetProcesses())
+            {
+                try
+                {
+                    if (p.Id <= 4) continue;
+                    var title = p.MainWindowTitle;
+                    if (string.IsNullOrWhiteSpace(title)) continue;
+                    items.Add(new NativeMemoryProcessItem { Pid = p.Id, Label = $"{p.Id} · {p.ProcessName} · {title}" });
+                }
+                catch { }
+            }
+            items = items.OrderBy(x => x.Pid).ToList();
+            NativeMemoryProcessCombo.ItemsSource = items;
+            if (items.Count > 0) NativeMemoryProcessCombo.SelectedIndex = 0;
+            NativeMemoryOutputBox.Text = $"已列出 {items.Count} 个带窗口进程；NW.js renderer 等子进程可能需要手工填写 PID。";
+        }
+        catch (Exception ex) { NativeMemoryOutputBox.Text = "刷新进程失败：" + ex.Message; }
+    }
+
+    private void OnNativeMemoryProcessChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (NativeMemoryProcessCombo.SelectedItem is NativeMemoryProcessItem item && NativeMemoryPidBox is not null)
+            NativeMemoryPidBox.Text = item.Pid.ToString();
+    }
+
+    private static bool TryNativeMemoryInt(TextBox? box, out int value)
+    {
+        value = 0;
+        return box is not null && int.TryParse(box.Text.Trim(), out value);
+    }
+
+    private async void OnNativeMemoryLocate(object sender, RoutedEventArgs e)
+    {
+        if (!TryNativeMemoryInt(NativeMemoryPidBox, out var pid) || pid <= 0
+            || !TryNativeMemoryInt(NativeMemoryGoldBox, out var gold) || gold <= 0
+            || !TryNativeMemoryInt(NativeMemoryStepsBox, out var steps) || steps <= 0)
+        {
+            NativeMemoryOutputBox.Text = "请填写有效的目标 PID、当前金币、步数（均为正整数）。";
+            return;
+        }
+        await RunNativeMemoryAsync(new[] { "probe", pid.ToString(), "--locate-pair", gold.ToString(), steps.ToString(), "--no-modules" });
+    }
+
+    private async void OnNativeMemoryRoundTrip(object sender, RoutedEventArgs e)
+    {
+        if (!TryNativeMemoryInt(NativeMemoryPidBox, out var pid) || pid <= 0
+            || !TryNativeMemoryInt(NativeMemoryGoldBox, out var gold) || gold <= 0
+            || !TryNativeMemoryInt(NativeMemoryStepsBox, out var steps) || steps <= 0
+            || !TryNativeMemoryInt(NativeMemoryNewGoldBox, out var newGold) || newGold <= 0)
+        {
+            NativeMemoryOutputBox.Text = "请填写有效的 PID、当前金币、步数、写入新金币。";
+            return;
+        }
+        await RunNativeMemoryAsync(new[] { "roundtrip-auto", pid.ToString(), gold.ToString(), steps.ToString(), newGold.ToString() });
+    }
+
+    private async void OnNativeMemoryPing(object sender, RoutedEventArgs e)
+    {
+        if (!TryNativeMemoryInt(NativeMemoryPidBox, out var pid) || pid <= 0)
+        {
+            NativeMemoryOutputBox.Text = "请填写有效的目标 PID。";
+            return;
+        }
+        await RunNativeMemoryAsync(new[] { "agent", "ping", pid.ToString() });
+    }
+
+    private void OnNativeMemoryClear(object sender, RoutedEventArgs e) => NativeMemoryOutputBox.Text = "";
+
+    private async Task RunNativeMemoryAsync(string[] args)
+    {
+        if (_nativeMemoryBusy) { NativeMemoryOutputBox.Text = "上一个 native-memory 操作仍在运行，请等待完成。"; return; }
+        _nativeMemoryBusy = true;
+        NativeMemoryOutputBox.Text = "运行中...\n";
+        try
+        {
+            var result = await Task.Run(() =>
+            {
+                lock (NativeMemoryConsoleLock)
+                {
+                    var oldOut = Console.Out;
+                    var oldErr = Console.Error;
+                    var sw = new StringWriter();
+                    try
+                    {
+                        Console.SetOut(sw);
+                        Console.SetError(sw);
+                        var rc = NativeMemoryCommand.Run(args);
+                        return (rc, sw.ToString());
+                    }
+                    finally { Console.SetOut(oldOut); Console.SetError(oldErr); }
+                }
+            });
+            NativeMemoryOutputBox.Text = $"exit={result.Item1}\n{result.Item2}";
+            NativeMemoryOutputBox.ScrollToEnd();
+        }
+        catch (Exception ex) { NativeMemoryOutputBox.Text = "执行失败：" + ex.Message; }
+        finally { _nativeMemoryBusy = false; }
     }
 
     private void OnRestoreBackupInfoClick(object sender, RoutedEventArgs e)

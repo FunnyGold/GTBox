@@ -17,6 +17,8 @@ public static partial class SelfTest
                 $"path={dll}, bytes={bytes.Length}");
             Check("P2-5 产品化：native-memory 命令未知子命令安全返回码2",
                 NativeMemoryCommand.Run(new[] { "gtbox-invalid-subcommand" }) == 2, "ok");
+            Check("P2-5 产品化：roundtrip-auto 缺少参数拒绝写入并返回2",
+                NativeMemoryCommand.Run(new[] { "roundtrip-auto" }) == 2, "ok");
         }
         catch (Exception ex)
         {

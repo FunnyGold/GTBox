@@ -1,0 +1,10 @@
+﻿P2-5 native memory UI UIA verification (2026-12-17)
+Window: GTBox — 游戏翻译工作台 (pid 9176, Debug, Downloads source clone)
+Action: InvokePattern on Button "刷新进程列表" (no mouse)
+Result after invoke:
+  NativeMemoryPidBox = 4160
+  NativeMemoryGoldBox = 78701
+  NativeMemoryStepsBox = 44805
+  NativeMemoryNewGoldBox = 78702
+  NativeMemoryOutputBox = 已列出 9 个带窗口进程；NW.js renderer 等子进程可能需要手工填写 PID。
+  ComboBox selected item = "4160 · TextInputHost · Windows 输入体验"

@@ -483,15 +483,16 @@
                     <StackPanel>
                         <TextBlock Text="TOOLBOX · 工具箱" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
                         <TextBlock Text="工具箱" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei" FontWeight="Bold" FontSize="44" Margin="0,4,0,0"/>
-                        <TextBlock Text="主流程之外的活：外部文件、存档、pck、Unity 汉化包、译文清洗。" Foreground="#6E6758" FontSize="12" Margin="0,2,0,0"/>
+                        <TextBlock Text="主流程之外的活：外部文件、存档、pck、Unity 汉化包、译文清洗、原生内存。" Foreground="#6E6758" FontSize="12" Margin="0,2,0,0"/>
                     </StackPanel>
                     <Border Grid.Row="1" Height="2" Background="#17140F" Margin="0,16,0,0"/>
-                    <UniformGrid x:Name="ToolboxTabBar" Grid.Row="2" Columns="5" Margin="0,14,0,0">
+                    <UniformGrid x:Name="ToolboxTabBar" Grid.Row="2" Columns="6" Margin="0,14,0,0">
                         <Button Tag="0" Click="OnToolboxTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="42" Margin="0,0,0,0"><TextBlock Text="外部文件" Foreground="#17140F" FontWeight="Bold"/></Button>
                         <Button Tag="1" Click="OnToolboxTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="42"><TextBlock Text="存档修改" Foreground="#17140F" FontWeight="Bold"/></Button>
                         <Button Tag="2" Click="OnToolboxTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="42"><TextBlock Text="pck 工具" Foreground="#17140F" FontWeight="Bold"/></Button>
                         <Button Tag="3" Click="OnToolboxTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="42"><TextBlock Text="Unity 汉化包" Foreground="#17140F" FontWeight="Bold"/></Button>
                         <Button Tag="4" Click="OnToolboxTabClick" Style="{StaticResource CButtonSignal}" Height="42"><TextBlock Text="译文清洗" Foreground="#FFFFFF" FontWeight="Bold"/></Button>
+                        <Button Tag="5" Click="OnToolboxTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="42"><TextBlock Text="原生内存" Foreground="#17140F" FontWeight="Bold"/></Button>
                     </UniformGrid>
 
                     <Grid x:Name="ToolboxCleanPanel" Grid.Row="3" Margin="0,18,0,0">
@@ -708,6 +709,49 @@
                                 <Button Command="{Binding RemoveCheatCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" ToolTip="卸载作弊插件并把游戏文件还原回去"><TextBlock Text="卸载" Foreground="#17140F" FontWeight="Bold"/></Button>
                                 <TextBlock Text="{Binding CheatStatus}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="10,0,0,0" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+                <!-- 工具箱 · 06 原生内存（P2-5 产品化首版 UI：只读定位 / 受控写入并 Undo） -->
+                <Grid x:Name="ToolboxNativeMemoryPanel" Grid.Row="3" Margin="0,18,0,0" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="310"/></Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,22,0">
+                        <TextBlock Text="NATIVE MEMORY · 原生内存（P2-5）" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="10.5"/>
+                        <TextBlock Text="运行时内存定位与受控写入" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="24" Margin="0,4,0,0"/>
+                        <TextBlock Text="内置 GTBoxAgent32.dll：先只读重定位，再受控写入并读回/Undo；不依赖 experimental 路径。" Foreground="#6E6758" FontSize="10.5" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <TextBlock Text="目标 PID" Foreground="#17140F" FontWeight="Bold" FontSize="11" VerticalAlignment="Center"/>
+                            <TextBox x:Name="NativeMemoryPidBox" Width="86" Height="28" Margin="8,0,0,0" Foreground="#17140F" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="1"/>
+                            <Button Click="OnNativeMemoryRefreshProcesses" Margin="8,0,0,0" Height="28" Style="{StaticResource CButtonPaper}"><TextBlock Text="刷新进程列表" Foreground="#17140F" FontWeight="Bold"/></Button>
+                            <ComboBox x:Name="NativeMemoryProcessCombo" Width="300" Height="28" Margin="8,0,0,0" Foreground="#17140F" Background="#F5EEE0" DisplayMemberPath="Label" SelectionChanged="OnNativeMemoryProcessChanged"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <TextBlock Text="当前金币" Foreground="#17140F" FontWeight="Bold" FontSize="11" VerticalAlignment="Center"/>
+                            <TextBox x:Name="NativeMemoryGoldBox" Width="90" Height="28" Margin="8,0,14,0" Text="78701" Foreground="#17140F" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="1"/>
+                            <TextBlock Text="步数" Foreground="#17140F" FontWeight="Bold" FontSize="11" VerticalAlignment="Center"/>
+                            <TextBox x:Name="NativeMemoryStepsBox" Width="90" Height="28" Margin="8,0,14,0" Text="44805" Foreground="#17140F" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="1"/>
+                            <TextBlock Text="写入新金币" Foreground="#17140F" FontWeight="Bold" FontSize="11" VerticalAlignment="Center"/>
+                            <TextBox x:Name="NativeMemoryNewGoldBox" Width="90" Height="28" Margin="8,0,0,0" Text="78702" Foreground="#17140F" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="1"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <Button Content="只读定位地址" Click="OnNativeMemoryLocate" Padding="12,6" Background="#17140F" Foreground="#F5EEE0" BorderBrush="#17140F" FontWeight="Bold"/>
+                            <Button Content="受控写入并 Undo" Click="OnNativeMemoryRoundTrip" Margin="8,0,0,0" Padding="12,6" Background="#C8251C" Foreground="#FFFFFF" BorderBrush="#C8251C" FontWeight="Bold"/>
+                            <Button Click="OnNativeMemoryPing" Margin="8,0,0,0" Style="{StaticResource CButtonPaper}"><TextBlock Text="Ping（注入/卸载）" Foreground="#17140F" FontWeight="Bold"/></Button>
+                            <Button Click="OnNativeMemoryClear" Margin="8,0,0,0" Style="{StaticResource CButtonPaper}"><TextBlock Text="清空输出" Foreground="#17140F" FontWeight="Bold"/></Button>
+                        </StackPanel>
+                        <TextBlock Text="输出（真实工具标准输出）" Foreground="#17140F" FontWeight="Bold" FontSize="11" Margin="0,10,0,4"/>
+                        <TextBox x:Name="NativeMemoryOutputBox" Height="205" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Foreground="#17140F" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="1.5" Padding="8" FontFamily="Consolas, Microsoft YaHei UI" FontSize="10.5"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="18,16">
+                        <StackPanel>
+                            <TextBlock Text="ORDER · 操作顺序" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="10.5"/>
+                            <TextBlock Text="01" Foreground="#C8251C" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="22" Margin="0,12,0,0"/>
+                            <TextBlock Text="填写目标进程 PID（NW.js 样本填 renderer PID），可使用“刷新进程列表”挑选带窗口进程。" Foreground="#17140F" FontSize="11" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                            <TextBlock Text="02" Foreground="#C8251C" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="22" Margin="0,12,0,0"/>
+                            <TextBlock Text="“只读定位地址”：只做只读扫描，不申请写入权限，不修改进程。" Foreground="#17140F" FontSize="11" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                            <TextBlock Text="03" Foreground="#C8251C" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="22" Margin="0,12,0,0"/>
+                            <TextBlock Text="“受控写入并 Undo”：自动重定位→校验旧值→写入新值→读回→恢复原值→卸载 agent，全程输出日志。" Foreground="#17140F" FontSize="11" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                            <TextBlock Text="保护边界：只对已授权的本机单机样本使用；不碰联机/反作弊/DRM；定位失败拒绝写入，不猜地址。" Foreground="#6E6758" FontSize="10.5" TextWrapping="Wrap" Margin="0,14,0,0"/>
                         </StackPanel>
                     </Border>
                 </Grid>
