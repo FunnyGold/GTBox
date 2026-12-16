@@ -314,8 +314,25 @@ public static class RuntimeInjection
       const origStart = WM.prototype.startMessage;
       WM.prototype.__gtboxOrigStartMessage = origStart;
       WM.prototype.startMessage = function () {
+        let rawHit = null;
+        try {
+          if (stats.enabled && window.$gameMessage && typeof $gameMessage.allText === 'function') {
+            const rawText = $gameMessage.allText();
+            if (typeof rawText === 'string') {
+              const tr = trEngine(rawText);
+              if (tr !== rawText) rawHit = tr;
+            }
+          }
+        } catch (e) { }
         const r = origStart.apply(this, arguments);
         try {
+          // 优先匹配原始消息（含 \C[n]/\! 等转义序列，词典从事件参数原样提取），再走原版转义转换与分页计算。
+          if (rawHit !== null && this._textState) {
+            this._textState.text = this.convertEscapeCharacters(rawHit);
+            if (typeof this.newPage === 'function') this.newPage(this._textState);
+            stats.messageHits = (stats.messageHits || 0) + 1;
+            return r;
+          }
           if (stats.enabled && this._textState && typeof this._textState.text === 'string') {
             const translated = trEngine(this._textState.text);
             if (translated !== this._textState.text) {
