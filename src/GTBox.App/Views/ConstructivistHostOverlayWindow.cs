@@ -72,9 +72,9 @@ public sealed class ConstructivistHostOverlayWindow : Window
     private readonly TextBox _mapYBox;
     private readonly TextBlock _modifierInfoText;
     private readonly WrapPanel _modifierButtons;
-    private readonly StackPanel _runActions;
-    private readonly StackPanel _stateActions;
-    private readonly StackPanel _cheatActions;
+    private readonly WrapPanel _runActions;
+    private readonly WrapPanel _stateActions;
+    private readonly WrapPanel _cheatActions;
     private readonly StackPanel _tabsPanel;
     private readonly Dictionary<string, (Border Border, TextBlock Text)> _tabs = new();
     private readonly Dictionary<string, FrameworkElement> _hosts = new();
@@ -184,9 +184,9 @@ public sealed class ConstructivistHostOverlayWindow : Window
         _mapYBox = new TextBox { Width = 48, Text = "3", Background = Card, Foreground = Ink, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(3, 1, 3, 1), FontFamily = MonoFont, FontSize = 11, Margin = new Thickness(0, 0, 8, 0) };
         _modifierInfoText = new TextBlock { Text = "读取等级/经验/变速…", Foreground = Muted, FontSize = 10.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 5) };
         _modifierButtons = new WrapPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
-        _runActions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
-        _stateActions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
-        _cheatActions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
+        _runActions = new WrapPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
+        _stateActions = new WrapPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
+        _cheatActions = new WrapPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
         _tabsPanel = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 8) };
 
         _floatButton = new Border
