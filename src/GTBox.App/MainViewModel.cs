@@ -1534,6 +1534,13 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             PageIndex = 4;
             return false;
         }
+        var usedTokens = Settings.UsagePromptTokensTotal + Settings.UsageCompletionTokensTotal;
+        if (IsUsageBudgetReached(usedTokens, Settings.UsageBudgetTokens))
+        {
+            Ui.Info($"累计 token 已达到预算上限（{usedTokens:N0} / {Settings.UsageBudgetTokens:N0}），已阻止继续翻译。\n请到「设置」页提高预算上限或清零累计后再翻译。");
+            PageIndex = 4;
+            return false;
+        }
         return true;
     }
 
@@ -1780,6 +1787,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         Busy = true; BusyText = "队列执行中…"; ProgressPercent = 0;
         _cts = new CancellationTokenSource();
         var service = new TranslationService();
+        var budgetStopped = false;
         int index = 0;
         try
         {
@@ -1834,6 +1842,12 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                     item.Status = $"翻译中 {p.Done}/{p.Total}" + (p.Failed > 0 ? $"（失败 {p.Failed}）" : "");
                     ProgressPercent = p.Percent;
                     BusyText = $"[{index}/{pending.Count}] {item.GameName} {item.Label} {p.Done}/{p.Total}";
+                    if (IsUsageBudgetReached(Settings.UsagePromptTokensTotal + Settings.UsageCompletionTokensTotal + service.RunTotalTokens, Settings.UsageBudgetTokens) &&
+                        _cts is { IsCancellationRequested: false })
+                    {
+                        budgetStopped = true;
+                        _cts.Cancel();
+                    }
                 });
                 await service.RunAsync(project, Settings, Glossary, Cache, selector, progress, _cts.Token);
                 var queueUsage = RecordTranslationUsage(service, Settings.GetProvider(Settings.ProviderId));
@@ -1869,7 +1883,12 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         {
             foreach (var q in pending.Where(q => q.Status.StartsWith("翻译中") || q.Status.StartsWith("回写") || q.Status == "待处理"))
                 q.Status = "已取消";
-            StatusText = "队列已停止（已完成的部分已保存）";
+            if (budgetStopped)
+            {
+                StatusText = "已达 token 预算上限，队列已停止（已完成的部分已保存）";
+                Ui.Info($"累计 token 已达到预算上限（预算 {Settings.UsageBudgetTokens:N0}），队列翻译已停止；已完成的部分已保存。");
+            }
+            else StatusText = "队列已停止（已完成的部分已保存）";
         }
         catch (Exception ex)
         {
@@ -1897,6 +1916,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         var failedBefore = project.FailedCount;
         Busy = true; BusyText = "翻译中…"; ProgressPercent = 0;
         _cts = new CancellationTokenSource();
+        var budgetStopped = false;
         project.SourceLang = Settings.SourceLang;
         project.TargetLang = Settings.TargetLang;
         project.ProviderId = Settings.ProviderId;
@@ -1908,6 +1928,12 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 ProgressPercent = p.Percent;
                 BusyText = $"{p.Message} — {p.Done}/{p.Total}" + (p.Failed > 0 ? $"（失败 {p.Failed}）" : "");
                 StatsTextRefresh();
+                if (IsUsageBudgetReached(Settings.UsagePromptTokensTotal + Settings.UsageCompletionTokensTotal + service.RunTotalTokens, Settings.UsageBudgetTokens) &&
+                    _cts is { IsCancellationRequested: false })
+                {
+                    budgetStopped = true;
+                    _cts.Cancel();
+                }
             });
 
             await service.RunAsync(project, Settings, Glossary, Cache, selector, progress, _cts.Token);
@@ -1931,7 +1957,15 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             if (project.FailedCount > 0)
                 Ui.Info($"有 {project.FailedCount} 条翻译失败，可在列表中筛选“失败”查看原因。");
         }
-        catch (OperationCanceledException) { StatusText = "已停止翻译（已完成的部分已保存）"; }
+        catch (OperationCanceledException)
+        {
+            if (budgetStopped)
+            {
+                StatusText = "已达 token 预算上限，已停止翻译（已完成的部分已保存）";
+                Ui.Info($"累计 token 已达到预算上限（预算 {Settings.UsageBudgetTokens:N0}），翻译已停止；已完成的部分已保存。");
+            }
+            else StatusText = "已停止翻译（已完成的部分已保存）";
+        }
         catch (Exception ex)
         {
             Log.Error(ex.ToString());

@@ -853,7 +853,7 @@
                                         <UniformGrid Columns="3" Margin="0,10,0,0">
                                             <StackPanel><TextBlock Text="输入单价 / 1M tokens" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding PromptPricePerMillion, Mode=TwoWay}" Margin="0,4,8,0"/></StackPanel>
                                             <StackPanel><TextBlock Text="输出单价 / 1M tokens" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding CompletionPricePerMillion, Mode=TwoWay}" Margin="0,4,8,0"/></StackPanel>
-                                            <StackPanel><TextBlock Text="累计 token 预算提醒" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding UsageBudgetTokens, Mode=TwoWay}" Margin="0,4,0,0"/></StackPanel>
+                                            <StackPanel><TextBlock Text="累计 token 预算上限（0=不限）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding UsageBudgetTokens, Mode=TwoWay}" Margin="0,4,0,0" ToolTip="累计 token 达到该值后会在继续翻译前阻止并提示：0 表示不设置上限"/></StackPanel>
                                         </UniformGrid>
                                         <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding ProviderDisableThinking, Mode=TwoWay}" Margin="0,12,0,0">
                                             <TextBlock Text="关闭模型的思考过程（并非所有模型都支持）" Foreground="#17140F"/>

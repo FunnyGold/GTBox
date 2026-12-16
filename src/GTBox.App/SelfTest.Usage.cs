@@ -41,6 +41,11 @@ public static partial class SelfTest
             && TranslationService.FormatBudgetWarning(5000, 0) == ""
             && TranslationService.FormatBudgetWarning(1000, 1000).Contains("⚠ 已达 token 预算 1,000")
             && TranslationService.FormatBudgetWarning(1200, 1000).Contains("已达 token 预算"), "ok");
+        Check("P1-6 预算硬上限：0=不限，累计达到或超过预算才阻止继续翻译",
+            !MainViewModel.IsUsageBudgetReached(999, 1000)
+            && !MainViewModel.IsUsageBudgetReached(999, 0)
+            && MainViewModel.IsUsageBudgetReached(1000, 1000)
+            && MainViewModel.IsUsageBudgetReached(1200, 1000), "ok");
         try
         {
             var providerSettings = new ProviderSettings
