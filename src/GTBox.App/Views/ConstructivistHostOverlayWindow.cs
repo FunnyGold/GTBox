@@ -397,7 +397,8 @@ public sealed class ConstructivistHostOverlayWindow : Window
             if (hwnd == IntPtr.Zero) return;
             _hwndSource = HwndSource.FromHwnd(hwnd);
             _hwndSource?.AddHook(OverlayWndProc);
-            _hotkeyRegistered = RegisterHotKey(hwnd, OverlayHotkeyId, (int)(_hotkeyMods | 0x400), (int)_hotkeyVk);
+            // MOD_NOREPEAT = 0x4000。此前误写 0x400，RegisterHotKey 会因非法修饰符失败，导致 Alt+G 等全局热键完全不生效。
+            _hotkeyRegistered = RegisterHotKey(hwnd, OverlayHotkeyId, (int)(_hotkeyMods | 0x4000), (int)_hotkeyVk);
         }
         catch { }
     }
