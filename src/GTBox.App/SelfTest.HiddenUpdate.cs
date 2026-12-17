@@ -37,6 +37,8 @@ public static partial class SelfTest
                 && cnVbs.Contains("GTBOX_UPD_SETUP") && cnVbs.Contains("GTBOX_UPD_APP") && cnVbs.Contains("GTBOX_UPD_RESULT")
                 && cnVbs.Contains("C:\\用户\\下载\\GTBox-1.2.3-Setup.exe") && cnVbs.Contains("C:\\用户\\应用\\GTBox"),
                 $"ascii={cnScript.All(c => c < 128)} scriptEnv={cnScript.Contains("GTBOX_UPD_SETUP")}/{cnScript.Contains("GTBOX_UPD_RESULT")} vbsEnv={cnVbs.Contains("GTBOX_UPD_SETUP")}/{cnVbs.Contains("GTBOX_UPD_APP")}/{cnVbs.Contains("GTBOX_UPD_RESULT")} vbsSetup={cnVbs.Contains("C:\\用户\\下载\\GTBox-1.2.3-Setup.exe")} vbsApp={cnVbs.Contains("C:\\用户\\应用\\GTBox")}");
+            Check("更新：安装失败回写 RC 标记时数字与重定向符之间有空格，避免 5> 被 cmd 当句柄重定向",
+                cnScript.Contains("echo FAIL %RC% >\"%RESULT%\"") && !cnScript.Contains("echo FAIL %RC%>\"%RESULT%\""), "rc-echo-spacing");
 
             // 2) 提取防呆用的语言判断
             Check("提取防呆：源语言判断正确",

@@ -215,7 +215,7 @@ if "%RC%"=="0" (
     echo [%date% %time%] GTBox.exe not found in %APP% >> "%LOG%"
   )
 ) else (
-  echo FAIL %RC%>"%RESULT%"
+  echo FAIL %RC% >"%RESULT%"
   echo [%date% %time%] installer failed, still restarting existing GTBox if present >> "%LOG%"
   timeout /t 2 /nobreak >nul
   if exist "%APP%\GTBox.exe" start "" "%APP%\GTBox.exe"
