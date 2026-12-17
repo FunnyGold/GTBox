@@ -33,8 +33,10 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     public string PendingText => Math.Max(0, (_vm.Project?.Total ?? 0) - (_vm.Project?.DoneCount ?? 0)).ToString("N0");
     public string FailedText => _vm.Segments.Count(s => s.Failed).ToString("N0");
 
-    public sealed class LibraryCard
+    public sealed class LibraryCard : System.ComponentModel.INotifyPropertyChanged
     {
+        public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
+        public void NotifyCoverChanged() => PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(CoverPath)));
         public GameEntry Game { get; init; } = null!;
         public string Title => Game.DisplayTitle;
         public string EngineName => Game.EngineName;
@@ -75,8 +77,10 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         _vm = new MainViewModel(this, loadProjectsInBackground: true);
         DataContext = _vm;
         _editSaveDebounce.Tick += (_, _) => FlushPendingProjectSave();
+        CoverConverter.CoverReady += OnCoverReady;
         Closed += (_, _) =>
         {
+            CoverConverter.CoverReady -= OnCoverReady;
             FlushPendingProjectSave();
             try { ProjectSaveQueue.FlushAllAsync().GetAwaiter().GetResult(); } catch { }
             try { _vm.OnClosing(); } catch { }
@@ -114,6 +118,20 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         ApplyGlossaryTabVisuals(globalGlossary ? 1 : 0);
         if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_TOOLBOX_TAB"), out var toolboxTab))
             ApplyToolboxTab(Math.Clamp(toolboxTab, 0, 5));
+    }
+
+    private void OnCoverReady(string path)
+    {
+        // 事件在工作线程触发：只做 Dispatcher 投递，实际重新求值/更新绑定在 UI 线程。
+        try
+        {
+            _ = Dispatcher.BeginInvoke(new Action(() =>
+            {
+                foreach (var card in LibraryCards.ToList())
+                    if (string.Equals(card.CoverPath, path, StringComparison.OrdinalIgnoreCase)) card.NotifyCoverChanged();
+            }), DispatcherPriority.Background);
+        }
+        catch { }
     }
 
     private void OnGlobalKeyDown(object sender, KeyEventArgs e)

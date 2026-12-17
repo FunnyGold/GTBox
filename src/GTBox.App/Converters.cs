@@ -65,6 +65,11 @@ public sealed class CoverConverter : IValueConverter
     private sealed record Entry(DateTime WriteUtc, object? Image);
     private static readonly Dictionary<string, Entry> Cache = new(StringComparer.OrdinalIgnoreCase);
     private static readonly object Sync = new();
+    private static readonly HashSet<string> Pending = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly SemaphoreSlim DecodeSlots = new(2, 2);
+
+    /// <summary>后台有界解码完成（在工作线程触发）；Shell 用 Dispatcher 转 UI 后让对应卡片重新求值 CoverPath。</summary>
+    public static event Action<string>? CoverReady;
 
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
@@ -77,16 +82,40 @@ public sealed class CoverConverter : IValueConverter
                 lock (Sync)
                 {
                     if (Cache.TryGetValue(path, out var hit) && hit.WriteUtc == writeUtc) return hit.Image!;
+                    if (!Pending.Add(path)) return null!; // 同一张图已在后台队列/解码中，避免重复提交
                 }
-                var bmp = new System.Windows.Media.Imaging.BitmapImage();
-                bmp.BeginInit();
-                bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
-                bmp.DecodePixelWidth = 320;
-                bmp.UriSource = new Uri(path, UriKind.Absolute);
-                bmp.EndInit();
-                bmp.Freeze();
-                lock (Sync) Cache[path] = new Entry(writeUtc, bmp);
-                return bmp;
+                _ = Task.Run(async () =>
+                {
+                    await DecodeSlots.WaitAsync().ConfigureAwait(false);
+                    object? image = null;
+                    try
+                    {
+                        // 后台线程：最多2张并发解码；读入内存流 + OnLoad + Freeze，不占用 UI 线程，也不锁文件。
+                        var bytes = System.IO.File.ReadAllBytes(path);
+                        using var ms = new System.IO.MemoryStream(bytes);
+                        var bmp = new System.Windows.Media.Imaging.BitmapImage();
+                        bmp.BeginInit();
+                        bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
+                        bmp.DecodePixelWidth = 320;
+                        bmp.StreamSource = ms;
+                        bmp.EndInit();
+                        bmp.Freeze();
+                        image = bmp;
+                    }
+                    catch { image = null; }
+                    finally
+                    {
+                        lock (Sync)
+                        {
+                            // 失败也缓存 null（同一 mtime 不反复重试）；文件更新后 writeUtc 变化会重新排队。
+                            Cache[path] = new Entry(writeUtc, image);
+                            Pending.Remove(path);
+                        }
+                        DecodeSlots.Release();
+                    }
+                    if (image is not null) { try { CoverReady?.Invoke(path); } catch { } }
+                });
+                return null!;
             }
             catch { }
         }
