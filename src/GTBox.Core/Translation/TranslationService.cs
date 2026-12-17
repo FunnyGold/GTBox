@@ -471,6 +471,15 @@ public sealed class GlossaryStore
     }
 }
 
+/// <summary>翻译过程中项目周期/最终保存失败或被外部版本冲突拒绝时抛出，供 CLI 等调用方返回非零退出码。</summary>
+public sealed class ProjectSaveFailedException : Exception
+{
+    public string GameId { get; }
+    public ProjectSaveFailedException(string gameId, Exception? inner = null)
+        : base($"翻译项目 {gameId} 保存失败或被外部版本冲突拒绝，磁盘未被覆盖", inner)
+        => GameId = gameId;
+}
+
 public sealed class TranslationCache
 {
     private static readonly JsonSerializerOptions Options = new() { WriteIndented = false };
@@ -785,6 +794,7 @@ public sealed class TranslationService
         }
         int chunkCounter = 0;
         int totalChunks = chunks.Count;
+        bool saveFailed = false;
         var tasks = chunks.Select(async chunk =>
         {
             var chunkNo = System.Threading.Interlocked.Increment(ref chunkCounter);
@@ -951,8 +961,8 @@ public sealed class TranslationService
                         else
                         {
                             project.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
-                            Storage.ProjectStore.Save(project);
-                            cache.Save();
+                            if (!Storage.ProjectStore.Save(project)) saveFailed = true;
+                            else cache.Save();
                         }
                     }
                 }
@@ -977,11 +987,12 @@ public sealed class TranslationService
                 else
                 {
                     project.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
-                    Storage.ProjectStore.Save(project);
-                    try { cache.Save(true); } catch { }
+                    if (!Storage.ProjectStore.Save(project)) saveFailed = true;
+                    else { try { cache.Save(true); } catch { } }
                 }
             }
         }
+        if (saveFailed) throw new ProjectSaveFailedException(project.GameId);
         // 每个请求的耗时按顺序收好，慢的排前面方便定位
         ChunkTimings.Clear();
         ChunkTimings.AddRange(timings.OrderBy(t => t.Index));

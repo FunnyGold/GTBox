@@ -102,8 +102,8 @@ public static partial class SelfTest
                 exDone && !exWrite.Result && ProjectStore.Load(gameId)?.Segments[0].Translated == "S3",
                 $"done={exDone} result={(exDone ? exWrite.Result.ToString() : "pending")}");
             var lateFlush = ProjectSaveQueue.FlushAsync(gameId);
-            Check("队列失败：失败后再 FlushAsync/FlushAllAsync 不掩盖最新一代失败",
-                lateFlush.Wait(3000) && !lateFlush.Result && !ProjectSaveQueue.FlushAllAsync().GetAwaiter().GetResult(), "flush-false");
+            Check("队列失败：空闲后再次 Flush 不被历史失败永久污染（当次失败已由当次 Enqueue/Flush 返回）",
+                lateFlush.Wait(3000) && lateFlush.Result && ProjectSaveQueue.FlushAllAsync().GetAwaiter().GetResult(), "flush-idle-true");
 
             // 7) 故障恢复后同一 worker 可继续成功保存最新内容
             ProjectSaveQueue.TestWriteOverride = null;

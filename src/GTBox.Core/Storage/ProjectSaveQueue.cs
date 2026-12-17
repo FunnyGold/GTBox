@@ -153,8 +153,9 @@ public static class ProjectSaveQueue
     private static Task<bool> FlushSlotLocked(Slot s)
     {
         if (s.Abandoned && !s.Running && s.Pending is null) return Task.FromResult(true);
-        if (!s.Running && s.Pending is null)
-            return Task.FromResult(s.LastEnqueuedGen > 0 && s.LastDoneGen >= s.LastEnqueuedGen);
+        // Flush 只等待“调用时仍在途/待写”的工作并返回这次等待的结果；空闲后的历史上一次失败由那次 Enqueue/Flush 的返回值承担，
+        // 不能永久污染后续 Flush（重载/新租约成功后仍应可确认已落盘）。
+        if (!s.Running && s.Pending is null) return Task.FromResult(true);
         var target = Math.Max(s.Pending is not null ? s.PendingGen : 0, s.Running ? s.RunningGen : 0);
         if (target <= s.LastDoneGen && !s.Running && s.Pending is null) return Task.FromResult(true);
         var waiter = new Waiter { Gen = target };

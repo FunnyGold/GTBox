@@ -359,8 +359,8 @@ public sealed class ProjectStore
             while (File.Exists(dest)) dest = Path.Combine(dir, stamp + "-" + (++suffix) + ".json");
             File.Copy(currentFile, dest, false);
 
-            // 轮转：按名字（含时间戳）排序，删掉超出的最旧备份
-            var all = Directory.GetFiles(dir, "*.json").OrderBy(p => Path.GetFileName(p), StringComparer.Ordinal).ToList();
+            // 轮转：按“时间戳 + 数值序号”排序（stamp.json=0，stamp-1=1，stamp-2=2，stamp-10=10），删最旧。
+            var all = Directory.GetFiles(dir, "*.json").OrderBy(BackupSortKey).ToList();
             foreach (var old in all.Take(Math.Max(0, all.Count - KeepBackups)))
             {
                 try { File.Delete(old); } catch { }
@@ -378,10 +378,27 @@ public sealed class ProjectStore
             var dir = BackupDirFor(gameId);
             if (!Directory.Exists(dir)) return list;
             foreach (var p in Directory.GetFiles(dir, "*.json"))
-                list.Add((p, File.GetLastWriteTime(p)));
+            {
+                var key = BackupSortKey(p);
+                var time = key.Stamp.Length == 19 && DateTime.TryParseExact(key.Stamp, "yyyyMMdd-HHmmss-fff", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var parsed)
+                    ? parsed : File.GetLastWriteTime(p);
+                list.Add((p, time));
+            }
         }
         catch { }
-        return list.OrderByDescending(x => x.Item2).ToList();
+        return list.OrderByDescending(x => BackupSortKey(x.Item1)).ToList();
+    }
+
+    private static (string Stamp, int Seq, string Name) BackupSortKey(string path)
+    {
+        var name = Path.GetFileName(path);
+        var m = Regex.Match(name, @"^(?<stamp>\d{8}-\d{6}-\d{3})(?:-(?<seq>\d+))?\.json$");
+        if (m.Success)
+        {
+            int.TryParse(m.Groups["seq"].Value, out var seq);
+            return (m.Groups["stamp"].Value, seq, name);
+        }
+        return ("00000000-000000-000", 0, name);
     }
 
     /// <summary>

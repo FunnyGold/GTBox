@@ -414,11 +414,19 @@ public static class Cli
             last = DateTime.Now;
             Console.WriteLine($"  {p.Done}/{p.Total} 失败 {p.Failed}  {p.Message}");
         });
-        service.RunAsync(project, settings, glossary, cache,
-                s => !s.Excluded && !s.HasTranslation && InMap(s) && InLang(s) &&
-                     (limit == int.MaxValue || selectedIds.Contains(s.Id)),
-                progress, CancellationToken.None)
-            .GetAwaiter().GetResult();
+        try
+        {
+            service.RunAsync(project, settings, glossary, cache,
+                    s => !s.Excluded && !s.HasTranslation && InMap(s) && InLang(s) &&
+                         (limit == int.MaxValue || selectedIds.Contains(s.Id)),
+                    progress, CancellationToken.None)
+                .GetAwaiter().GetResult();
+        }
+        catch (ProjectSaveFailedException ex)
+        {
+            Console.WriteLine("✗ " + ex.Message + "；请检查 data\\projects\\.conflicts\\。");
+            return 2;
+        }
         if (!ProjectStore.Save(project))
         {
             Console.WriteLine("✗ 翻译结果保存失败或被外部版本冲突拒绝；磁盘未被覆盖，请检查 data\\projects\\.conflicts\\。");
