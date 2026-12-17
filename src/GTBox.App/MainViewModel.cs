@@ -41,7 +41,6 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     private CancellationTokenSource? _cts;
     private string _statusText = "就绪";
     private double _progressPercent;
-    private bool _busy;
     private string _busyText = "";
     private int _pageIndex;
     private GameEntry? _selectedGame;
@@ -528,21 +527,6 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         set { _statusText = value; OnPropertyChanged(); }
     }
 
-    public bool Busy
-    {
-        get => _busy;
-        set
-        {
-            if (_busy == value) return;
-            _busy = value;
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(NotBusy));
-            RefreshCommands();
-            OnPropertyChanged(nameof(ProgressIndeterminate));
-            if (value) StartBusyHeartbeat(); else StopBusyHeartbeat();
-        }
-    }
-
     private readonly System.Diagnostics.Stopwatch _busyWatch = new();
     private System.Windows.Threading.DispatcherTimer? _busyTimer;
 
@@ -578,12 +562,17 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         BusyElapsedText = s < 60 ? $"已用时 {s:0} 秒" : $"已用时 {(int)s / 60} 分 {s % 60:0} 秒";
     }
 
-    public bool NotBusy => !_busy;
-
     public string BusyText
     {
         get => _busyText;
-        set { _busyText = value; OnPropertyChanged(); }
+        set
+        {
+            // 仍有租约/旧式持有者时忽略清空：旧代码“先结束者”的 BusyText="" 不应覆盖
+            // 仍活跃的更新/翻译等操作的进度文案；最后一个持有者释放时会统一清空。
+            if (string.IsNullOrEmpty(value) && Busy) return;
+            _busyText = value;
+            OnPropertyChanged();
+        }
     }
 
     public double ProgressPercent
@@ -596,9 +585,6 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             OnPropertyChanged(nameof(ProgressIndeterminate));
         }
     }
-
-    /// <summary>进度还是 0 的时候让进度条跑动画，别让人以为卡死。</summary>
-    public bool ProgressIndeterminate => _busy && _progressPercent < 0.5;
 
     /// <summary>最新一行运行日志：翻译过程中在进度条下面滚动显示。</summary>
     public string LastLogLine
@@ -1359,7 +1345,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public async Task AddFolderByPathAsync(string dir)
     {
         if (!Directory.Exists(dir)) return;
-        Busy = true; BusyText = "正在扫描目录…";
+        using var scanBusy = AcquireBusy("扫描目录");
+        BusyText = "正在扫描目录…";
         try
         {
             var found = await Task.Run(() => EngineDetector.ScanFolder(dir));
@@ -1386,7 +1373,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             OnPropertyChanged(nameof(GameCountText));
             StatusText = $"扫描完成，新增/更新 {count} 个游戏";
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; } // 原 try/finally 的 finally 只负责释放 Busy；租约由 using 统一释放，异常原样上抛
     }
 
     public void Refresh()
@@ -1474,7 +1461,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 return;
         }
 
-        Busy = true; BusyText = "正在提取游戏文本…"; ProgressPercent = 0;
+        using var extractBusy = AcquireBusy("提取文本");
+        BusyText = "正在提取游戏文本…"; ProgressPercent = 0;
         _cts = new CancellationTokenSource();
         try
         {
@@ -1552,7 +1540,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
         finally
         {
-            Busy = false; BusyText = ""; RefreshStats(); _cts?.Dispose(); _cts = null;
+            RefreshStats(); _cts?.Dispose(); _cts = null;
         }
     }
 
@@ -1620,7 +1608,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             Segments = originals.Select(s => new Segment { Id = s.Id, Original = s.Original,
                 File = s.File, Locator = s.Locator, Kind = s.Kind, Speaker = s.Speaker }).ToList()
         };
-        Busy = true;
+        using var trialBusy = AcquireBusy("试翻");
         BusyText = $"正在试翻 {sample.Total} 条文本…";
         _cts = new CancellationTokenSource();
         try
@@ -1648,7 +1636,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             StatusText = title;
         }
         catch (OperationCanceledException) { StatusText = "已停止试翻"; }
-        finally { Busy = false; BusyText = ""; _cts.Dispose(); _cts = null; }
+        finally { _cts.Dispose(); _cts = null; }
     }
 
     private async Task TranslateAsync()
@@ -1832,7 +1820,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         if (!Ui.Confirm($"开始执行队列：{pending.Count} 个任务（{pending.Count(q => q.Mode != "apply")} 个翻译 / " +
                         $"{pending.Count(q => q.Mode == "apply")} 个回写）。\n可随时点「停止」中断。")) return;
 
-        Busy = true; BusyText = "队列执行中…"; ProgressPercent = 0;
+        using var queueBusy = AcquireBusy("翻译队列");
+        BusyText = "队列执行中…"; ProgressPercent = 0;
         _cts = new CancellationTokenSource();
         var service = new TranslationService();
         var budgetStopped = false;
@@ -1947,8 +1936,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         finally
         {
             SaveQueue();
-            Busy = false; BusyText = ""; _cts?.Dispose(); _cts = null; ProgressPercent = 0;
-            RefreshCommands();
+            _cts?.Dispose(); _cts = null;
         }
     }
 
@@ -1963,7 +1951,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
         var sw = System.Diagnostics.Stopwatch.StartNew();
         var failedBefore = project.FailedCount;
-        Busy = true; BusyText = "翻译中…"; ProgressPercent = 0;
+        using var translateBusy = AcquireBusy("翻译");
+        BusyText = "翻译中…"; ProgressPercent = 0;
         _cts = new CancellationTokenSource();
         var budgetStopped = false;
         project.SourceLang = Settings.SourceLang;
@@ -2028,8 +2017,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
         finally
         {
-            Busy = false; BusyText = ""; _cts?.Dispose(); _cts = null;
-            ProgressPercent = 0;
+            _cts?.Dispose(); _cts = null;
             ApplyFilter();
             // 翻译过程会累计术语命中次数，刷新一下表格（顺手把命中次数落盘）
             if (Settings.UseGlossary)
@@ -2073,8 +2061,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             return;
         }
 
-        var wasBusy = Busy;
-        Busy = true;
+        using var applyBusy = AcquireBusy("回写");
         BusyText = "正在检查游戏文件…";
         try
         {
@@ -2094,7 +2081,6 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             Log.Error(ex.ToString());
             Ui.Error("回写失败：" + ex.Message);
         }
-        finally { if (!wasBusy) { Busy = false; BusyText = ""; } }
     }
 
     private async Task<PatchResult?> PreviewAndApplyAsync(GameEntry game, TranslationProject project,
@@ -2245,7 +2231,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         var game = SelectedGame;
         var project = Project;
         if (!Ui.Confirm($"还原到 {manifest.CreatedText} 的备份？\n将覆盖 {manifest.Files.Count} 个游戏文件。")) return;
-        Busy = true; BusyText = "正在还原…";
+        using var restoreBusy = AcquireBusy("备份还原");
+        BusyText = "正在还原…";
         try
         {
             var (ok, msg) = await Task.Run(() => Backup.Restore(game, manifest.Id));
@@ -2260,7 +2247,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             if (ok) Ui.Info(msg); else Ui.Error(msg);
             StatusText = msg;
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
     /// <summary>只还原备份里的一个文件（其它文件不动）。</summary>
@@ -2270,14 +2257,15 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         if (string.IsNullOrWhiteSpace(relativePath)) return;
         var game = SelectedGame;
         if (!Ui.Confirm($"只还原这一个文件？\n\n{relativePath}\n\n这份备份里其它文件不会动。")) return;
-        Busy = true; BusyText = "正在还原单个文件…";
+        using var restoreFileBusy = AcquireBusy("备份还原单文件");
+        BusyText = "正在还原单个文件…";
         try
         {
             var (ok, msg) = await Task.Run(() => Backup.Restore(game, manifest.Id, new[] { relativePath }));
             if (ok) Ui.Info(msg); else Ui.Error(msg);
             StatusText = msg;
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
 
@@ -2326,13 +2314,14 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
         if (!Ui.Confirm($"安装运行时覆盖（旧方式）：\n· 生成 GTBoxTranslations.json（{ready} 条）\n· 在 js/plugins 里放一个只读插件并注册\n· 不修改 data/*.json\n\n卸载时可完全还原。继续吗？")) return;
 
-        Busy = true; BusyText = "安装运行时覆盖…";
+        using var installOverlayBusy = AcquireBusy("安装运行时覆盖");
+        BusyText = "安装运行时覆盖…";
         try
         {
             var (ok, msg) = await Task.Run(() => overlay.InstallOverlay(SelectedGame, Project));
             if (ok) { Ui.Info(msg); StatusText = msg; } else { Ui.Error(msg); StatusText = msg; }
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
     private async Task UninstallOverlayAsync()
@@ -2340,14 +2329,14 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         if (SelectedGame is null) return;
         if (EngineRegistry.Get(SelectedGame.EngineId) is not IRuntimeOverlay overlay) { Ui.Info("当前引擎不支持运行时覆盖。"); return; }
         if (!Ui.Confirm("卸载运行时覆盖并还原 plugins.js？")) return;
-        Busy = true;
+        using var uninstallOverlayBusy = AcquireBusy("卸载运行时覆盖");
         try
         {
             var (ok, msg) = await Task.Run(() => overlay.UninstallOverlay(SelectedGame));
             if (ok) Ui.Info(msg); else Ui.Error(msg);
             StatusText = msg;
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
     // ───────────── 导出 / 导入 ─────────────
@@ -2434,7 +2423,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             dir = Ui.PickFolder("没有自动找到存档目录，请手动选择（通常是游戏目录下的 save / savedata）");
             if (string.IsNullOrWhiteSpace(dir)) return;
         }
-        Busy = true; BusyText = "正在备份存档…";
+        using var backupSaveBusy = AcquireBusy("备份存档");
+        BusyText = "正在备份存档…";
         try
         {
             var info = await Task.Run(() => Backup.CreateSaveBackup(SelectedGame, dir, $"手动备份 {DateTime.Now:MM-dd HH:mm}"));
@@ -2443,7 +2433,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             foreach (var s in Backup.ListSaveBackups(SelectedGame.Id)) SaveBackups.Add(s);
             StatusText = $"存档已备份（{info.SizeText}）";
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
     public async Task RestoreSaveAsync(SaveBackupInfo info)
@@ -2457,14 +2447,14 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             if (string.IsNullOrWhiteSpace(dir)) return;
         }
         if (!Ui.Confirm($"把 {info.CreatedText} 的存档恢复到：\n{dir}\n\n同名文件会被覆盖。")) return;
-        Busy = true;
+        using var restoreSaveBusy = AcquireBusy("恢复存档备份");
         try
         {
             var (ok, msg) = await Task.Run(() => Backup.RestoreSaveBackup(SelectedGame, info, dir));
             if (ok) Ui.Info(msg); else Ui.Error(msg);
             StatusText = msg;
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
     // ───────────── 术语表 / 设置 ─────────────
@@ -2619,12 +2609,13 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     private async Task SuggestGlossaryAsync()
     {
         if (Project is null) { Ui.Info("请先提取文本后再扫描。"); return; }
-        Busy = true; BusyText = "扫描候选术语…";
+        using var scanGlossaryBusy = AcquireBusy("扫描候选术语");
+        BusyText = "扫描候选术语…";
         try
         {
             await ScanGlossaryAsync(preScan: false);
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
     private async Task ScanGlossaryAsync(bool preScan)
@@ -2851,7 +2842,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
     private async Task FetchModelsAsync()
     {
-        Busy = true; BusyText = "获取模型列表…";
+        using var fetchModelsBusy = AcquireBusy("获取模型列表");
+        BusyText = "获取模型列表…";
         try
         {
             using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
@@ -2867,7 +2859,6 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             Ui.Error("获取模型失败：" + ex.Message +
                      "\n\n检查：Base URL 是否为 http://IP:1234/v1、LM Studio 是否开启 Local Server 并允许局域网、防火墙是否放行 1234。");
         }
-        finally { Busy = false; BusyText = ""; }
     }
     private async Task TestProviderAsync()
     {
@@ -2878,7 +2869,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             Ui.Info("请先填写 API Key。");
             return;
         }
-        Busy = true; BusyText = "正在测试翻译引擎…";
+        using var testProviderBusy = AcquireBusy("测试翻译引擎");
+        BusyText = "正在测试翻译引擎…";
         try
         {
             using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(Math.Max(10, Settings.TimeoutSeconds)) };
@@ -2906,7 +2898,6 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             StatusText = "测试失败";
             Ui.Error($"引擎「{provider.Name}」测试失败：\n{ex.Message}");
         }
-        finally { Busy = false; BusyText = ""; }
     }
 
     // ───────────── 字体修复（MV/MZ）─────────────
@@ -2984,7 +2975,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         if (!Ui.Confirm($"给《{SelectedGame.Title}》安装字体修复？\n\n· 会在 js/plugins 放一个只读插件\n· 字体复制为 fonts/gtbox-font.<ext>\n· 不改 data、不改 gamefont.css，可随时还原"))
             return;
 
-        Busy = true; BusyText = "安装字体修复…";
+        using var applyFontBusy = AcquireBusy("安装字体修复");
+        BusyText = "安装字体修复…";
         try
         {
             int? size = int.TryParse(FontSizeValue, out var s) && s > 0 ? s : null;
@@ -2997,14 +2989,14 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             if (ok) { Ui.Info(msg); StatusText = msg; } else { Ui.Error(msg); StatusText = msg; }
             await RefreshFontInfoAsync();
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
     private async Task RemoveFontAsync()
     {
         if (SelectedGame is null) return;
         if (!Ui.Confirm("还原字体设置（删除修复插件与字体文件）？")) return;
-        Busy = true;
+        using var removeFontBusy = AcquireBusy("还原字体修复");
         try
         {
             var (ok, msg) = await Task.Run(() => MvMzFontFix.Uninstall(SelectedGame));
@@ -3012,7 +3004,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             StatusText = msg;
             await RefreshFontInfoAsync();
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
     // ───────────── 修改器：存档 ─────────────
@@ -3265,7 +3257,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         if (changed.Count == 0) { Ui.Info("没有改动任何值。"); return; }
         if (!Ui.Confirm($"要修改 {changed.Count} 个值并写入：\n{SelectedSaveFile.Name}\n\n写入前会自动备份，出问题可以还原。")) return;
 
-        Busy = true; BusyText = "写入存档…";
+        using var applySaveBusy = AcquireBusy("写入存档");
+        BusyText = "写入存档…";
         try
         {
             var path = SelectedSaveFile.Path;
@@ -3293,7 +3286,6 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             Log.Error(ex.ToString());
             Ui.Error("写入失败：" + ex.Message);
         }
-        finally { Busy = false; BusyText = ""; }
     }
 
     private async Task RestoreSaveAsync()
@@ -3421,28 +3413,30 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             if (!Ui.Confirm($"给《{SelectedGame.Title}》安装 RGSS 作弊脚本：{options.Summary()}\n\n" +
                             "· 不改原脚本：生成 Data\\Scripts.gtbox.rvdata2 并让 Game.ini 指向它\n" +
                             "· 游戏里按 F8 呼出面板，可一键卸载还原\n· 只对单机游戏有效")) return;
-            Busy = true; BusyText = "安装 RGSS 脚本…";
+            using var rgssCheatBusy = AcquireBusy("安装RGSS作弊脚本");
+            BusyText = "安装 RGSS 脚本…";
             try
             {
                 var (ok, msg) = await Task.Run(() => RgssCheats.Install(SelectedGame, options));
                 if (ok) { Ui.Info(msg); StatusText = msg; } else { Ui.Error(msg); StatusText = msg; }
                 RefreshCheatStatus();
             }
-            finally { Busy = false; BusyText = ""; }
+            catch { throw; }
             return;
         }
 
         if (!Ui.Confirm($"给《{SelectedGame.Title}》安装/更新作弊插件：{options.Summary()}\n\n" +
                         "· 只往 js/plugins 放一个插件，可一键卸载\n" +
                         "· 只对单机游戏有效，请勿用于联机/竞技\n· 会改动游戏体验，注意存档")) return;
-        Busy = true; BusyText = "安装作弊插件…";
+        using var mvMzCheatBusy = AcquireBusy("安装作弊插件");
+        BusyText = "安装作弊插件…";
         try
         {
             var (ok, msg) = await Task.Run(() => MvMzCheats.Install(SelectedGame, options));
             if (ok) { Ui.Info(msg); StatusText = msg; } else { Ui.Error(msg); StatusText = msg; }
             RefreshCheatStatus();
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
     private async Task RemoveCheatAsync()
@@ -3451,7 +3445,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         if (RgssCheats.Supports(SelectedGame))
         {
             if (!Ui.Confirm("卸载 RGSS 作弊脚本并还原 Game.ini？")) return;
-            Busy = true;
+            using var rgssCheatRemoveBusy = AcquireBusy("卸载RGSS作弊脚本");
             try
             {
                 var (ok, msg) = await Task.Run(() => RgssCheats.Uninstall(SelectedGame));
@@ -3459,11 +3453,11 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 StatusText = msg;
                 RefreshCheatStatus();
             }
-            finally { Busy = false; BusyText = ""; }
+            catch { throw; }
             return;
         }
         if (!Ui.Confirm("卸载作弊插件并还原 plugins.js？")) return;
-        Busy = true;
+        using var mvMzCheatRemoveBusy = AcquireBusy("卸载作弊插件");
         try
         {
             var (ok, msg) = await Task.Run(() => MvMzCheats.Uninstall(SelectedGame));
@@ -3471,7 +3465,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             StatusText = msg;
             RefreshCheatStatus();
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
     // ───────────── 过滤 / 统计 ─────────────
@@ -3554,6 +3548,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         _timer.Stop();
         _settingsSaveTimer?.Stop();
         try { _projectLoadVersion++; _projectLoadCts?.Cancel(); _projectLoadCts?.Dispose(); _projectLoadCts = null; } catch { }
+        _projectLoadBusyLease?.Dispose();
+        _projectLoadBusyLease = null;
         CancelUpdateWork();
         _isProjectLoading = false;
         ProjectSaveQueue.ConflictDetected -= OnProjectSaveConflict;

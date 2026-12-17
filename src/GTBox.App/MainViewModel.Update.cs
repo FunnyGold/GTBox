@@ -250,12 +250,13 @@ public partial class MainViewModel
 
     private async Task CheckUpdateAsync(bool manual)
     {
-        if (UpdateBusy || UpdateDownloading || UpdateInstalling) return;
+        if (Busy || UpdateBusy || UpdateDownloading || UpdateInstalling) return;
         var generation = ++_updateGeneration;
         try { _updateCheckCts?.Cancel(); _updateCheckCts?.Dispose(); } catch { }
         var cts = new CancellationTokenSource();
         _updateCheckCts = cts;
         UpdateBusy = true;
+        using var updateCheckBusy = AcquireBusy("更新检查");
         // 自动检查也要让更新页看得到“正在检查”，不再只有手动检查才更新状态。
         UpdateStatusText = "正在检查…";
         UpdateStageText = "阶段：正在检查更新";
@@ -400,6 +401,7 @@ public partial class MainViewModel
     private async Task DownloadAndInstallAsync(UpdateInfo info)
     {
         if (UpdateDownloading || UpdateInstalling) return; // 与「立即更新」命令双重防重入
+        using var updateDownloadBusy = AcquireBusy("更新下载安装");
         var generation = _updateGeneration;
         try { _updateDownloadCts?.Cancel(); _updateDownloadCts?.Dispose(); } catch { }
         var cts = new CancellationTokenSource();
@@ -411,7 +413,6 @@ public partial class MainViewModel
         UpdateInstalling = false;
         UpdateStageText = "阶段：正在下载 0%";
         UpdateStatusText = $"正在下载 {info.VersionText}…";
-        Busy = true;
         BusyText = $"正在下载 {info.VersionText}…";
         var acceptingProgress = true; // 下载循环结束后丢弃迟到的进度回调，避免覆盖“正在校验/安装”状态
         try
@@ -507,11 +508,8 @@ public partial class MainViewModel
         finally
         {
             acceptingProgress = false;
-            Busy = false;
-            BusyText = "";
             UpdateInstalling = false;
             UpdateDownloading = false;
-            ProgressPercent = 0;
             UpdateProgressPercent = 0;
             try
             {

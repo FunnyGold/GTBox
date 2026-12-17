@@ -1,4 +1,5 @@
 using System.IO;
+using GTBox.Core;
 using GTBox.Core.Models;
 using GTBox.Core.Storage;
 
@@ -288,6 +289,95 @@ public static partial class SelfTest
             Check("损坏JSON：语法损坏拒绝读取，无基线写入失败且原文件字节保留",
                 brokenLoaded is null && !brokenOk && File.ReadAllText(overflowPath) == brokenRaw,
                 $"loaded={(brokenLoaded is null ? "null" : "obj")} ok={brokenOk} preserved={File.ReadAllText(overflowPath) == brokenRaw}");
+
+            // 14) --overwrite-external 一次性期望版本令牌：严格解析 + LoadExactVersion 精确匹配 + 不匹配/损坏不动磁盘 + 普通保存仍冲突
+            var exactPath = ProjectStore.PathFor(gameId);
+            var tokenBase = Make("TOKEN-BASE");
+            ProjectStore.Save(tokenBase); // 覆盖上一步的损坏文件，得到可解析的已知版本（AllowLegacyOverwrite 仅测试用）
+            var tokenDisk = ProjectStore.Load(gameId)!;
+            var tokenRev = tokenDisk.Revision;
+            var tokenHash = tokenDisk.BaselineHash!;
+            var tokenBytes = File.ReadAllBytes(exactPath);
+
+            var parseValid = OverwriteExternalOption.TryParseValue("  " + tokenRev + ":" + tokenHash.ToLowerInvariant() + "  ",
+                out var parsedRev, out var parsedHash, out _);
+            var invalidTokens = new List<string?>
+            {
+                "true", "", "   ", "-1:" + tokenHash, tokenRev + ":" + tokenHash[..63], tokenRev + ":" + tokenHash + ":extra",
+                ":" + tokenHash, tokenRev + ":", "abc:" + tokenHash, "9223372036854775808:" + tokenHash, tokenRev + ":zz" + tokenHash[2..]
+            };
+            var acceptedInvalid = invalidTokens.Where(v => OverwriteExternalOption.TryParseValue(v, out _, out _, out _)).ToList();
+            var dictValid = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["overwrite-external"] = tokenRev + ":" + tokenHash };
+            var stateValid = OverwriteExternalOption.Parse(dictValid, out var parsedToken, out _);
+            var stateBare = OverwriteExternalOption.Parse(new Dictionary<string, string> { ["overwrite-external"] = "true" }, out _, out _);
+            var stateAbsent = OverwriteExternalOption.Parse(new Dictionary<string, string>(), out _, out _);
+            var stateEquals = OverwriteExternalOption.Parse(
+                new Dictionary<string, string> { ["overwrite-external=" + tokenRev + ":" + tokenHash] = "true" }, out _, out _);
+            Check("期望版本令牌解析：大小写/trim 合法，裸 true/空/负修订/短hash/多冒号/非十六进制/溢出/等号写法全部拒绝",
+                parseValid && parsedRev == tokenRev && parsedHash == tokenHash.ToUpperInvariant()
+                && acceptedInvalid.Count == 0 && stateValid == OverwriteExternalParse.Valid
+                && parsedToken.Revision == tokenRev && parsedToken.Hash == tokenHash
+                && stateBare == OverwriteExternalParse.Invalid && stateAbsent == OverwriteExternalParse.Absent
+                && stateEquals == OverwriteExternalParse.Invalid,
+                $"valid={parseValid} rev={parsedRev} invalidAccepted={acceptedInvalid.Count} states={stateValid}/{stateBare}/{stateAbsent}/{stateEquals}");
+
+            var exactOk = ProjectStore.LoadExactVersion(gameId, tokenRev, tokenHash.ToLowerInvariant());
+            var exactProject = exactOk.Project;
+            Check("期望版本加载：正确令牌（hash 小写）LoadExactVersion 成功并绑定新基线/新租约，磁盘字节不变",
+                exactOk.Ok && exactOk.Status == ProjectExactLoadStatus.Ok
+                && exactProject is not null && exactProject.Revision == tokenRev
+                && exactProject.BaselineRevision == tokenRev
+                && string.Equals(exactProject.BaselineHash, tokenHash, StringComparison.OrdinalIgnoreCase)
+                && !string.IsNullOrEmpty(exactProject.WriteOwnerId)
+                && exactProject.WriteOwnerId != tokenDisk.WriteOwnerId
+                && File.ReadAllBytes(exactPath).SequenceEqual(tokenBytes),
+                $"ok={exactOk.Ok} status={exactOk.Status} rev={(exactProject?.Revision)} baseline={(exactProject?.BaselineRevision)}");
+
+            var wrongHash = (tokenHash[0] == '0' ? "1" : "0") + tokenHash[1..];
+            var wrongHashResult = ProjectStore.LoadExactVersion(gameId, tokenRev, wrongHash);
+            var wrongRevResult = ProjectStore.LoadExactVersion(gameId, tokenRev + 1, tokenHash);
+            Check("期望版本加载：hash 错/revision 错均失败并回报当前磁盘 r{rev}:{hash}，Project 为空且磁盘字节不变",
+                wrongHashResult.Status == ProjectExactLoadStatus.HashMismatch && wrongHashResult.Project is null
+                && wrongHashResult.DiskRevision == tokenRev && string.Equals(wrongHashResult.DiskHash, tokenHash, StringComparison.OrdinalIgnoreCase)
+                && wrongRevResult.Status == ProjectExactLoadStatus.RevisionMismatch && wrongRevResult.Project is null
+                && wrongRevResult.DiskRevision == tokenRev && string.Equals(wrongRevResult.DiskHash, tokenHash, StringComparison.OrdinalIgnoreCase)
+                && File.ReadAllBytes(exactPath).SequenceEqual(tokenBytes),
+                $"hash={wrongHashResult.Status}/r{wrongHashResult.DiskRevision} rev={wrongRevResult.Status}/r{wrongRevResult.DiskRevision}");
+
+            var brokenTokenRaw = "{\"GameId\":\"" + gameId + "\",\"Revision\":" + tokenRev + ",\"Segments\":[ BROKEN";
+            File.WriteAllText(exactPath, brokenTokenRaw);
+            var corruptTokenResult = ProjectStore.LoadExactVersion(gameId, tokenRev, tokenHash);
+            Check("期望版本加载：令牌匹配但文件损坏时仍失败、Project 为空且磁盘原字节保留",
+                corruptTokenResult.Status == ProjectExactLoadStatus.Corrupt && corruptTokenResult.Project is null
+                && corruptTokenResult.DiskHash is null && File.ReadAllText(exactPath) == brokenTokenRaw,
+                $"status={corruptTokenResult.Status} project={(corruptTokenResult.Project is null ? "null" : "obj")} preserved={File.ReadAllText(exactPath) == brokenTokenRaw}");
+            File.WriteAllBytes(exactPath, tokenBytes); // 恢复成可解析的令牌基准版本
+
+            var viaToken = ProjectStore.LoadExactVersion(gameId, tokenRev, tokenHash);
+            // 第三方（另一个副本/进程）在令牌加载成功后写入新版本
+            var thirdParty = Make("THIRD-PARTY");
+            var thirdPartyOk = ProjectStore.Save(thirdParty);
+            var afterThirdParty = ProjectStore.ReadDiskVersion(gameId);
+            var tokenLocal = viaToken.Project!;
+            tokenLocal.Segments[0].Translated = "TOKEN-LOCAL-STALE";
+            var staleTokenSave = ProjectStore.Save(tokenLocal);
+            var diskAfterTokenConflict = ProjectStore.Load(gameId)?.Segments[0].Translated;
+            Check("期望版本加载后第三方修改：普通 Save 仍冲突不覆盖（令牌不残留为永久强制标志）",
+                viaToken.Ok && thirdPartyOk && afterThirdParty.Readable && afterThirdParty.Revision > tokenRev
+                && !string.Equals(afterThirdParty.Hash, tokenHash, StringComparison.OrdinalIgnoreCase)
+                && !staleTokenSave && diskAfterTokenConflict == "THIRD-PARTY"
+                && ProjectStore.ReadDiskVersion(gameId).Revision == afterThirdParty.Revision,
+                $"viaToken={viaToken.Ok} third={thirdPartyOk} disk=r{afterThirdParty.Revision} save={staleTokenSave} content={diskAfterTokenConflict}");
+
+            var retryDisk = ProjectStore.ReadDiskVersion(gameId);
+            var retryLoad = ProjectStore.LoadExactVersion(gameId, retryDisk.Revision, retryDisk.Hash!);
+            retryLoad.Project!.Segments[0].Translated = "TOKEN-RETRY-OK";
+            var retrySave = ProjectStore.Save(retryLoad.Project);
+            Check("期望版本重试：用冲突提示给出的当前 r{rev}:{hash} 重新加载后可正常保存，且旧令牌此时已失效",
+                retryDisk.Readable && retryLoad.Ok && retrySave
+                && ProjectStore.Load(gameId)?.Segments[0].Translated == "TOKEN-RETRY-OK"
+                && ProjectStore.LoadExactVersion(gameId, tokenRev, tokenHash).Status == ProjectExactLoadStatus.RevisionMismatch,
+                $"ok={retryLoad.Ok} save={retrySave} content={ProjectStore.Load(gameId)?.Segments[0].Translated} oldToken={ProjectStore.LoadExactVersion(gameId, tokenRev, tokenHash).Status}");
         }
         catch (Exception ex)
         {

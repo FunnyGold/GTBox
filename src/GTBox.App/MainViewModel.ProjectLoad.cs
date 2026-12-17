@@ -13,6 +13,7 @@ public partial class MainViewModel
     private CancellationTokenSource? _projectLoadCts;
     private Task _projectLoadTask = Task.CompletedTask;
     private bool _isProjectLoading;
+    private IDisposable? _projectLoadBusyLease;
 
     /// <summary>异步模式下正在后台读取项目；此期间 Project 为 null，旧项目已立即从 UI 状态移除。</summary>
     public bool IsProjectLoading => _isProjectLoading;
@@ -48,6 +49,12 @@ public partial class MainViewModel
         try { _projectLoadCts?.Cancel(); _projectLoadCts?.Dispose(); } catch { }
         var cts = new CancellationTokenSource();
         _projectLoadCts = cts;
+        // 本次后台加载持有自己的 Busy 租约；新选择先拿到新租约再释放旧租约，
+        // 被取代的旧加载即使稍后才走到 finally，也只会重复 Dispose 自己的旧令牌。
+        var loadBusy = value is not null ? AcquireBusy("项目加载") : null;
+        var previousLoadBusy = _projectLoadBusyLease;
+        _projectLoadBusyLease = loadBusy;
+        previousLoadBusy?.Dispose();
 
         _selectedGame = value;
         _project = null;
@@ -84,10 +91,10 @@ public partial class MainViewModel
         var srcSnap = Settings.SourceLang;
         var tgtSnap = Settings.TargetLang;
         var gameId = value.Id;
-        _projectLoadTask = LoadProjectCoreAsync(gameId, version, cts, srcSnap, tgtSnap);
+        _projectLoadTask = LoadProjectCoreAsync(gameId, version, cts, srcSnap, tgtSnap, loadBusy);
     }
 
-    private async Task LoadProjectCoreAsync(string gameId, int version, CancellationTokenSource cts, string srcSnap, string tgtSnap)
+    private async Task LoadProjectCoreAsync(string gameId, int version, CancellationTokenSource cts, string srcSnap, string tgtSnap, IDisposable? loadBusy)
     {
         TranslationProject? loaded = null;
         try
@@ -115,17 +122,35 @@ public partial class MainViewModel
         catch (Exception ex) { GTBox.Core.Log.Warn("提交后台加载项目失败：" + ex.Message); }
         finally
         {
-            // 提交阶段若异常（或取消发生在同一版本上），保证 loading 不会永久卡住等待者。
-            try
+            // 提交阶段若异常（或取消发生在同一版本上），保证 loading 不会永久卡住等待者，
+            // 并在 UI 收尾后释放本次加载自己的忙碌租约（被新选择取代时旧租约已提前释放，Dispose 幂等）。
+            var uiDisp = _uiDispatcher;
+            if (uiDisp is null)
             {
-                _uiDispatcher?.BeginInvoke(new Action(() =>
-                {
-                    if (version != _projectLoadVersion || !_isProjectLoading) return;
-                    SetProjectLoading(false);
-                    RefreshCommands();
-                }));
+                loadBusy?.Dispose();
             }
-            catch { }
+            else
+            {
+                try
+                {
+                    uiDisp.BeginInvoke(new Action(() =>
+                    {
+                        try
+                        {
+                            if (version == _projectLoadVersion && _isProjectLoading)
+                            {
+                                SetProjectLoading(false);
+                                RefreshCommands();
+                            }
+                        }
+                        finally
+                        {
+                            loadBusy?.Dispose();
+                        }
+                    }));
+                }
+                catch { loadBusy?.Dispose(); }
+            }
         }
     }
 
@@ -217,6 +242,10 @@ public partial class MainViewModel
         try { _projectLoadCts?.Cancel(); _projectLoadCts?.Dispose(); } catch { }
         var cts = new CancellationTokenSource();
         _projectLoadCts = cts;
+        var loadBusy = AcquireBusy("项目加载");
+        var previousLoadBusy = _projectLoadBusyLease;
+        _projectLoadBusyLease = loadBusy;
+        previousLoadBusy?.Dispose();
         _project = null;
         _justApplied = false;
         Segments.Clear();
@@ -229,6 +258,6 @@ public partial class MainViewModel
         RefreshCommands();
         var srcSnap = Settings.SourceLang;
         var tgtSnap = Settings.TargetLang;
-        _projectLoadTask = LoadProjectCoreAsync(gameId, version, cts, srcSnap, tgtSnap);
+        _projectLoadTask = LoadProjectCoreAsync(gameId, version, cts, srcSnap, tgtSnap, loadBusy);
     }
 }

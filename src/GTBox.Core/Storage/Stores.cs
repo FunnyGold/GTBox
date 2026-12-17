@@ -101,6 +101,21 @@ public sealed class LibraryStore
     }
 }
 
+/// <summary>按期望版本精确加载的结果状态。</summary>
+public enum ProjectExactLoadStatus { Ok, NotFound, Corrupt, RevisionMismatch, HashMismatch, Failed }
+
+/// <summary>
+/// LoadExactVersion 的结果：失败时在磁盘内容可解析的情况下携带当前修订/哈希（DiskRevision/DiskHash），
+/// 供 CLI 打印可重试的 --overwrite-external 令牌；Ok 时 Project 已绑定该磁盘版本的新基线/新写租约。
+/// </summary>
+public sealed record ProjectExactLoadResult(ProjectExactLoadStatus Status, TranslationProject? Project, long DiskRevision, string? DiskHash, string? Message)
+{
+    public bool Ok => Status == ProjectExactLoadStatus.Ok;
+}
+
+/// <summary>只读磁盘版本快照：Readable=true 时 Revision/Hash 可用于生成 --overwrite-external 令牌。</summary>
+public sealed record ProjectDiskVersion(bool Exists, bool Readable, long Revision, string? Hash);
+
 public sealed class ProjectStore
 {
     private static readonly JsonSerializerOptions Options = new()
@@ -190,28 +205,101 @@ public sealed class ProjectStore
 
     public static TranslationProject? Load(string gameId)
     {
-        var f = PathFor(gameId);
-        if (!File.Exists(f)) return null;
         try
         {
+            var f = PathFor(gameId);
+            if (!File.Exists(f)) return null;
             var raw = ReadAllTextShared(f);
-            if (!TryReadProjectState(raw, out var hash, out var rev))
+            if (!TryReadProjectState(raw, out var hash, out var rev) || hash is null)
             {
                 Log.Warn("读取翻译项目失败：JSON 损坏或 Revision 非法，未加载且原文件保留");
                 return null;
             }
-            var loaded = JsonSerializer.Deserialize<TranslationProject>(raw, Options);
-            if (loaded is not null)
-            {
-                loaded.Revision = rev;
-                loaded.BaselineRevision = loaded.Revision;
-                loaded.BaselineHash = hash;
-                loaded.WriteOwnerId = Guid.NewGuid().ToString("N");
-                ClearProjectLeases(gameId);
-            }
-            return loaded;
+            return ApplyLoadedLease(gameId, raw, hash, rev);
         }
         catch (Exception ex) { Log.Warn("读取翻译项目失败：" + ex.Message); return null; }
+    }
+
+    /// <summary>
+    /// 磁盘内容已由 TryReadProjectState 校验通过后的公共加载收尾：反序列化并绑定新基线/新写租约。
+    /// Load 与 LoadExactVersion 共用，避免两处行为漂移。
+    /// </summary>
+    private static TranslationProject? ApplyLoadedLease(string gameId, string raw, string hash, long revision)
+    {
+        var loaded = JsonSerializer.Deserialize<TranslationProject>(raw, Options);
+        if (loaded is null) return null;
+        loaded.Revision = revision;
+        loaded.BaselineRevision = revision;
+        loaded.BaselineHash = hash;
+        loaded.WriteOwnerId = Guid.NewGuid().ToString("N");
+        ClearProjectLeases(gameId);
+        return loaded;
+    }
+
+    /// <summary>
+    /// 仅当 ProjectFileGate 内读到的磁盘当前版本与期望 Revision + 规范化哈希（忽略大小写）完全一致时才加载项目，
+    /// 并把该版本设为新基线/新写租约；不匹配、损坏或缺失时不反序列化、不改租约、不写盘。
+    /// 这里只消费一次“期望版本”令牌：加载成功后的保存仍走普通基线/租约 Guard，不携带任何永久强制覆盖标志。
+    /// </summary>
+    public static ProjectExactLoadResult LoadExactVersion(string gameId, long expectedRevision, string expectedHash)
+    {
+        long currentRev = 0;
+        string? currentHash = null;
+        try
+        {
+            using var fileGate = ProjectFileGate.Enter(gameId);
+            var f = PathFor(gameId);
+            if (!File.Exists(f))
+                return new(ProjectExactLoadStatus.NotFound, null, 0, null, "项目文件不存在，无法按期望版本加载");
+            string raw;
+            try { raw = ReadAllTextShared(f); }
+            catch (Exception ex)
+            {
+                return new(ProjectExactLoadStatus.Failed, null, 0, null, "读取项目文件失败：" + ex.Message);
+            }
+            if (!TryReadProjectState(raw, out currentHash, out currentRev) || currentHash is null)
+                return new(ProjectExactLoadStatus.Corrupt, null, 0, null, "当前项目文件 JSON 损坏或 Revision 非法，已拒绝按期望版本加载（原文件未改动）");
+            var expected = (expectedHash ?? "").Trim();
+            if (currentRev != expectedRevision)
+                return new(ProjectExactLoadStatus.RevisionMismatch, null, currentRev, currentHash,
+                    $"期望版本 r{expectedRevision} 与当前磁盘版本 r{currentRev} 不一致（原文件未改动）");
+            if (!string.Equals(currentHash, expected, StringComparison.OrdinalIgnoreCase))
+                return new(ProjectExactLoadStatus.HashMismatch, null, currentRev, currentHash,
+                    "期望内容哈希与当前磁盘版本不一致（原文件未改动）");
+            var loaded = ApplyLoadedLease(gameId, raw, currentHash, currentRev);
+            if (loaded is null)
+                return new(ProjectExactLoadStatus.Corrupt, null, currentRev, currentHash, "项目内容无法解析（原文件未改动）");
+            return new(ProjectExactLoadStatus.Ok, loaded, currentRev, currentHash, null);
+        }
+        catch (Exception ex)
+        {
+            return new(ProjectExactLoadStatus.Failed, null, currentRev, currentHash, "按期望版本加载失败：" + ex.Message);
+        }
+    }
+
+    /// <summary>只读查看磁盘当前版本（不反序列化、不加载/清理租约、不写盘），用于 CLI 冲突失败后提示可重试令牌。</summary>
+    public static ProjectDiskVersion ReadDiskVersion(string gameId)
+    {
+        try
+        {
+            using var fileGate = ProjectFileGate.Enter(gameId);
+            return ReadDiskVersionUnderGate(gameId);
+        }
+        catch { return new ProjectDiskVersion(false, false, 0, null); }
+    }
+
+    private static ProjectDiskVersion ReadDiskVersionUnderGate(string gameId)
+    {
+        var f = PathFor(gameId);
+        if (!File.Exists(f)) return new ProjectDiskVersion(false, false, 0, null);
+        try
+        {
+            var raw = ReadAllTextShared(f);
+            if (TryReadProjectState(raw, out var hash, out var rev) && hash is not null)
+                return new ProjectDiskVersion(true, true, rev, hash);
+        }
+        catch { }
+        return new ProjectDiskVersion(true, false, 0, null);
     }
 
     private static string ReadAllTextShared(string path)

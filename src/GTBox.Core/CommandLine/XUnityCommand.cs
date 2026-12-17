@@ -20,6 +20,10 @@ public static class XUnityCommand
         // --install 不要求 --game 之外的东西，且要在参数检查之前处理（否则只显示旧帮助）
         if (o.ContainsKey("install")) return XUnityInstallCommand.Run(args);
 
+        // 一次性期望版本令牌：格式非法在任何加载/写盘前 exit 2；裸参数不能被通用解析器当成 true。
+        var tokenState = OverwriteExternalOption.Parse(o, out _, out var tokenError);
+        if (tokenState == OverwriteExternalParse.Invalid) { ProjectCliAccess.PrintTokenError(tokenError); return 2; }
+
         if (!o.TryGetValue("game", out var gamePath) || string.IsNullOrWhiteSpace(gamePath))
         {
             Console.WriteLine("用法：");
@@ -73,9 +77,9 @@ public static class XUnityCommand
         }
 
         // --install / --check 要在"项目是否存在"之前处理：没提取过也要能装/看环境
-        if (o.ContainsKey("check")) return Check(game);
+        if (o.ContainsKey("check")) return Check(game, o);
 
-        var project = ProjectStore.Load(game.Id);
+        if (!ProjectCliAccess.TryLoad(o, game.Id, out var project, out var loadExit)) return loadExit;
         if (project is null || project.Segments.Count == 0)
         {
             Console.WriteLine("还没有项目：先跑一次 extract。");
@@ -106,7 +110,7 @@ public static class XUnityCommand
             var (matched, entries, files) = UnityXUnity.Import(project, importDir);
             if (!ProjectStore.Save(project))
             {
-                Console.WriteLine("✗ 保存失败或被外部版本冲突拒绝；本次导入未覆盖磁盘。");
+                ProjectCliAccess.PrintSaveFailureHint(game.Id, "保存失败或被外部版本冲突拒绝；本次导入未覆盖磁盘。");
                 return 2;
             }
             Console.WriteLine($"读了 {files.Count} 个文件、{entries} 条译文，匹配到 {matched} 条片段（已保存项目）。");
@@ -143,7 +147,7 @@ public static class XUnityCommand
     /// 检查 Unity 游戏能不能走 XUnity.AutoTranslator 路线（Unity 唯一不改包的中文化方式）。
     /// 只读：不动游戏任何文件。
     /// </summary>
-    private static int Check(GTBox.Core.Models.GameEntry game)
+    private static int Check(GTBox.Core.Models.GameEntry game, IReadOnlyDictionary<string, string>? options = null)
     {
         var root = game.RootDir;
         string? dataDir = null;
@@ -187,7 +191,13 @@ public static class XUnityCommand
             return 3;
         }
 
-        var project = ProjectStore.Load(game.Id);
+        GTBox.Core.Models.TranslationProject? project;
+        if (options is not null)
+        {
+            // --check 只读；若提供了 --overwrite-external 也只做精确版本校验加载，绝不写盘。
+            if (!ProjectCliAccess.TryLoad(options, game.Id, out project, out var checkExit)) return checkExit;
+        }
+        else project = ProjectStore.Load(game.Id);
         var done = project?.Segments.Count(sg => !string.IsNullOrWhiteSpace(sg.Translated)) ?? 0;
         Console.WriteLine($"  项目：{(project is null ? "还没提取" : $"{done}/{project.Segments.Count} 条已译")}");
         if (done > 0)

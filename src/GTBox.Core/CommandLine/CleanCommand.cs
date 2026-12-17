@@ -21,12 +21,17 @@ public static class CleanCommand
             o[key] = i + 1 < args.Length && !args[i + 1].StartsWith("--") ? args[++i] : "true";
         }
 
+        // 先校验一次性令牌格式：裸参数/缺值/错格式一律 exit 2，绝不当作 true 或静默忽略。
+        var tokenState = OverwriteExternalOption.Parse(o, out _, out var tokenError);
+        if (tokenState == OverwriteExternalParse.Invalid) { ProjectCliAccess.PrintTokenError(tokenError); return 2; }
+
         if (!o.TryGetValue("game", out var path) || string.IsNullOrWhiteSpace(path))
         {
-            Console.WriteLine("用法：clean --game <游戏目录> [--apply] [--json] [--limit N]");
+            Console.WriteLine("用法：clean --game <游戏目录> [--apply] [--json] [--limit N] [--overwrite-external <revision>:<64位hex>]");
             Console.WriteLine();
             Console.WriteLine("  剥掉译文里的格式垃圾（引号包裹、no_think 尾巴、残缺控制码、改坏的占位符）。");
             Console.WriteLine("  默认只报告不改；确认无误后加 --apply 才会写回项目。");
+            Console.WriteLine("  --overwrite-external  一次性期望版本令牌：仅当磁盘当前版本精确匹配时才加载，--apply 保存仍受冲突保护。");
             return 1;
         }
 
@@ -40,7 +45,7 @@ public static class CleanCommand
 
         var det = EngineDetector.Detect(Path.Combine(path, EngineDetector.FindCandidateExes(path).First()));
         var gameId = LibraryStore.ComputeId(det.ExePath);
-        var project = ProjectStore.Load(gameId);
+        if (!ProjectCliAccess.TryLoad(o, gameId, out var project, out var loadExit)) return loadExit;
         if (project is null || project.Segments.Count == 0)
         {
             Console.WriteLine("还没有项目：先跑一次 extract。");
@@ -60,7 +65,7 @@ public static class CleanCommand
             // ProjectStore.Save 会先把旧版本备份进 data\projects\.backups（可用 project --restore 回滚）
             if (!ProjectStore.Save(project))
             {
-                Console.WriteLine("✗ 保存失败或被外部版本冲突拒绝；本次清洗未覆盖磁盘，冲突双副本见 data\\projects\\.conflicts\\。");
+                ProjectCliAccess.PrintSaveFailureHint(gameId, "保存失败或被外部版本冲突拒绝；本次清洗未覆盖磁盘，冲突双副本见 data\\projects\\.conflicts\\。");
                 return 2;
             }
         }

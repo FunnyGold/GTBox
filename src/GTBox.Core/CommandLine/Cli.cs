@@ -1,4 +1,5 @@
 using System.IO;
+using System.Globalization;
 using System.Text;
 using GTBox.Core;
 using GTBox.Core.CommandLine;
@@ -113,7 +114,10 @@ public static class Cli
   维护与库：update diag clean procscan backup project assess library serve external
 
 每个子命令不带参数运行也会打印自己的“用法：”提示；external 的列参数是 --source-col / --target-col。
-说明：翻译结果保存在 data\projects\<游戏ID>.project.json，回写前会自动备份到 data\backups\。");
+说明：翻译结果保存在 data\projects\<游戏ID>.project.json，回写前会自动备份到 data\backups\。
+写项目命令（extract / translate / import / clean --apply / project --touch / xunity --import）支持一次性期望版本令牌：
+  --overwrite-external <revision>:<64位hex>   仅当磁盘当前版本精确匹配时才加载；后续保存仍走普通冲突保护，不会强制覆盖。
+  保存/冲突失败时会打印当前磁盘版本 r<revision>:<hash>；确认要覆盖该版本后，用该值作为新令牌重试原命令。");
     }
 
     private static (GameEntry game, IEngineAdapter adapter)? Resolve(Dictionary<string, string> o)
@@ -314,15 +318,23 @@ public static class Cli
 
     private static int Extract(Dictionary<string, string> o)
     {
+        // 令牌格式错误一律在任何提取/写盘之前 exit 2；带合法令牌时在提取前就按精确版本加载，失败也不写盘。
+        var tokenState = OverwriteExternalOption.Parse(o, out _, out var tokenError);
+        if (tokenState == OverwriteExternalParse.Invalid) { ProjectCliAccess.PrintTokenError(tokenError); return 2; }
         var r = Resolve(o);
         if (r is null) return 1;
         var (game, adapter) = r.Value;
         if (!adapter.CanExtract) { Console.WriteLine("该引擎不支持提取。"); return 1; }
 
+        TranslationProject? tokenLoaded = null;
+        if (tokenState == OverwriteExternalParse.Valid
+            && !ProjectCliAccess.TryLoad(o, game.Id, out tokenLoaded, out var tokenLoadExit))
+            return tokenLoadExit;
+
         Console.WriteLine($"正在提取：{game.Title}（{game.EngineName}）");
         var extractOptions = new ExtractionOptions { IncludeUnityLiterals = o.ContainsKey("literals"), SourceLang = o.TryGetValue("from", out var fromLang) ? fromLang : "en" };
         var result = adapter.Extract(game, extractOptions, new Progress<string>(m => Console.WriteLine("  " + m)), CancellationToken.None);
-        var project = ProjectStore.Load(game.Id) ?? new TranslationProject
+        var project = tokenLoaded ?? ProjectStore.Load(game.Id) ?? new TranslationProject
         {
             GameId = game.Id, GameTitle = game.DisplayTitle, EngineId = game.EngineId,
             CreatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
@@ -344,16 +356,23 @@ public static class Cli
         project.Segments = result.Segments;
         foreach (var s in project.Segments)
             if (previous.TryGetValue(s.Original, out var t) && !string.IsNullOrWhiteSpace(t)) s.Translated = t;
-        if (!ProjectStore.Save(project)) { Console.WriteLine("✗ 提取结果保存失败或被外部版本冲突拒绝；磁盘未被覆盖。"); return 2; }
+        if (!ProjectStore.Save(project))
+        {
+            ProjectCliAccess.PrintSaveFailureHint(game.Id, "提取结果保存失败或被外部版本冲突拒绝；磁盘未被覆盖。");
+            return 2;
+        }
         return 0;
     }
 
     private static int Translate(Dictionary<string, string> o)
     {
+        // 令牌格式错误一律 exit 2（不依赖 --game 是否能解析）；合法令牌在加载项目时精确匹配磁盘版本。
+        var tokenState = OverwriteExternalOption.Parse(o, out _, out var tokenError);
+        if (tokenState == OverwriteExternalParse.Invalid) { ProjectCliAccess.PrintTokenError(tokenError); return 2; }
         var r = Resolve(o);
         if (r is null) return 1;
         var (game, _) = r.Value;
-        var project = ProjectStore.Load(game.Id);
+        if (!ProjectCliAccess.TryLoad(o, game.Id, out var project, out var loadExit)) return loadExit;
         if (project is null) { Console.WriteLine("还没有提取，先运行 extract。"); return 1; }
 
         var settings = SettingsStore.Load();
@@ -424,12 +443,12 @@ public static class Cli
         }
         catch (ProjectSaveFailedException ex)
         {
-            Console.WriteLine("✗ " + ex.Message + "；请检查 data\\projects\\.conflicts\\。");
+            ProjectCliAccess.PrintSaveFailureHint(game.Id, ex.Message + "；请检查 data\\projects\\.conflicts\\。");
             return 2;
         }
         if (!ProjectStore.Save(project))
         {
-            Console.WriteLine("✗ 翻译结果保存失败或被外部版本冲突拒绝；磁盘未被覆盖，请检查 data\\projects\\.conflicts\\。");
+            ProjectCliAccess.PrintSaveFailureHint(game.Id, "翻译结果保存失败或被外部版本冲突拒绝；磁盘未被覆盖，请检查 data\\projects\\.conflicts\\。");
             return 2;
         }
         Console.WriteLine($"完成：已翻译 {project.DoneCount}/{project.Total}，失败 {project.FailedCount}");
@@ -538,17 +557,165 @@ public static class Cli
 
     private static int Import(Dictionary<string, string> o)
     {
+        // 令牌格式错误一律 exit 2（不依赖 --game 是否能解析）；合法令牌在加载项目时精确匹配磁盘版本。
+        var tokenState = OverwriteExternalOption.Parse(o, out _, out var tokenError);
+        if (tokenState == OverwriteExternalParse.Invalid) { ProjectCliAccess.PrintTokenError(tokenError); return 2; }
         var r = Resolve(o);
         if (r is null) return 1;
         var (game, _) = r.Value;
-        var project = ProjectStore.Load(game.Id);
+        if (!ProjectCliAccess.TryLoad(o, game.Id, out var project, out var loadExit)) return loadExit;
         if (project is null) { Console.WriteLine("没有翻译项目。"); return 1; }
         if (!o.TryGetValue("in", out var inPath)) { Console.WriteLine("缺少 --in"); return 1; }
         var res = PortableText.Import(project, inPath);
-        if (!ProjectStore.Save(project)) { Console.WriteLine("✗ 导入结果保存失败或被外部版本冲突拒绝；磁盘未被覆盖。"); return 2; }
+        if (!ProjectStore.Save(project))
+        {
+            ProjectCliAccess.PrintSaveFailureHint(game.Id, "导入结果保存失败或被外部版本冲突拒绝；磁盘未被覆盖。");
+            return 2;
+        }
         Console.WriteLine("导入完成：" + res.Summary);
         if (res.Updated == 0 && res.Matched == 0)
             Console.WriteLine("提示：一行都没匹配到。检查文件里的 id 或原文列是否和项目一致。");
         return 0;
+    }
+}
+
+/// <summary>--overwrite-external 令牌解析结果：未提供 / 格式合法 / 格式非法。</summary>
+public enum OverwriteExternalParse { Absent, Valid, Invalid }
+
+/// <summary>已经过严格校验并规范化（哈希转大写）的期望版本令牌。</summary>
+public readonly record struct OverwriteExternalToken(long Revision, string Hash);
+
+/// <summary>
+/// CLI 一次性期望版本令牌 --overwrite-external &lt;revision&gt;:&lt;64hex&gt; 的严格解析。
+/// 绝不把裸参数（通用解析器补出的 "true"）当作真值；格式错误必须由调用方以 exit 2 拒绝。
+/// </summary>
+public static class OverwriteExternalOption
+{
+    public const string Name = "overwrite-external";
+    public const string Usage = "--overwrite-external <revision>:<64位十六进制hash>";
+
+    /// <summary>严格解析单个令牌文本：允许整体前后空白，只接受“非负十进制 long + 单个冒号 + 恰好 64 位十六进制”。</summary>
+    public static bool TryParseValue(string? raw, out long revision, out string hash, out string error)
+    {
+        revision = 0; hash = ""; error = "";
+        if (string.IsNullOrWhiteSpace(raw)) { error = "令牌为空（缺少 <revision>:<64位hex>）"; return false; }
+        var text = raw.Trim();
+        var colon = text.IndexOf(':');
+        if (colon < 0) { error = "令牌缺少冒号，应为 <revision>:<64位hex>"; return false; }
+        if (text.IndexOf(':', colon + 1) >= 0) { error = "令牌只能包含一个冒号"; return false; }
+        var revPart = text[..colon];
+        var hashPart = text[(colon + 1)..];
+        if (revPart.Length == 0) { error = "缺少 revision"; return false; }
+        foreach (var ch in revPart)
+            if (ch is < '0' or > '9') { error = "revision 必须是非负十进制整数"; return false; }
+        if (!long.TryParse(revPart, NumberStyles.None, CultureInfo.InvariantCulture, out revision))
+        { error = "revision 超出 long 范围"; return false; }
+        if (hashPart.Length != 64) { error = "hash 必须是恰好 64 位十六进制"; return false; }
+        foreach (var ch in hashPart)
+            if (!Uri.IsHexDigit(ch)) { error = "hash 必须是恰好 64 位十六进制"; return false; }
+        hash = hashPart.ToUpperInvariant();
+        return true;
+    }
+
+    public static OverwriteExternalParse Parse(IReadOnlyDictionary<string, string> options, out OverwriteExternalToken token, out string error)
+    {
+        token = default; error = "";
+        // 通用参数解析器只认 --key value；若用户写了 --overwrite-external=... 会被当成一个未知 flag 静默忽略，
+        // 这里显式识别并报错，避免“以为给了令牌其实走了普通 Load”的误解。
+        foreach (var key in options.Keys)
+        {
+            if (key.StartsWith(Name + "=", StringComparison.OrdinalIgnoreCase))
+            {
+                error = "不支持 --overwrite-external=<令牌> 写法，请用空格分隔：" + Usage;
+                return OverwriteExternalParse.Invalid;
+            }
+        }
+        if (!options.TryGetValue(Name, out var raw)) return OverwriteExternalParse.Absent;
+        if (!TryParseValue(raw, out var revision, out var hash, out error)) return OverwriteExternalParse.Invalid;
+        token = new OverwriteExternalToken(revision, hash);
+        return OverwriteExternalParse.Valid;
+    }
+}
+
+/// <summary>
+/// CLI 带写操作命令共用的项目加载/失败提示入口：
+/// 未给 --overwrite-external 时仍是普通 ProjectStore.Load（fail-closed）；
+/// 给了合法令牌时才走 ProjectStore.LoadExactVersion 一次性精确匹配；格式非法或不匹配均 exit 2。
+/// 加载成功后返回的仍是普通 TranslationProject，后续保存继续走普通基线/租约 Guard。
+/// </summary>
+public static class ProjectCliAccess
+{
+    public static void PrintTokenError(string error)
+    {
+        Console.WriteLine("✗ --overwrite-external 令牌格式非法：" + error);
+        Console.WriteLine("  用法：" + OverwriteExternalOption.Usage);
+        Console.WriteLine("  未提供该参数时保持普通加载；提供时仅当磁盘 Revision 与规范化哈希同时匹配才加载，不会强制覆盖后续冲突。");
+    }
+
+    public static bool TryLoad(IReadOnlyDictionary<string, string> options, string gameId, out TranslationProject? project, out int exitCode)
+    {
+        project = null; exitCode = 0;
+        var parsed = OverwriteExternalOption.Parse(options, out var token, out var error);
+        if (parsed == OverwriteExternalParse.Invalid)
+        {
+            PrintTokenError(error);
+            exitCode = 2;
+            return false;
+        }
+        if (parsed == OverwriteExternalParse.Absent)
+        {
+            project = ProjectStore.Load(gameId);
+            return true;
+        }
+
+        var result = ProjectStore.LoadExactVersion(gameId, token.Revision, token.Hash);
+        if (!result.Ok)
+        {
+            Console.WriteLine("✗ 未按 --overwrite-external 令牌加载项目：" + result.Message);
+            if (result.DiskHash is not null)
+            {
+                Console.WriteLine($"  当前磁盘版本：r{result.DiskRevision}:{result.DiskHash}");
+                if (result.Status is ProjectExactLoadStatus.RevisionMismatch or ProjectExactLoadStatus.HashMismatch)
+                    Console.WriteLine($"  确认要针对当前磁盘版本重试，请使用：--overwrite-external {result.DiskRevision}:{result.DiskHash}");
+                else
+                    Console.WriteLine("  当前磁盘版本无法用该令牌重试加载；请先检查/修复项目文件，原文件未被本次操作改写。");
+            }
+            else if (result.Status == ProjectExactLoadStatus.Corrupt)
+            {
+                Console.WriteLine("  当前项目文件已损坏或 Revision 非法，无法生成可重试令牌；原文件保留，本次未加载也未写盘。");
+            }
+            else if (result.Status == ProjectExactLoadStatus.NotFound)
+            {
+                Console.WriteLine("  当前没有可匹配的项目文件；请先运行 extract 创建项目（新建项目不需要该参数）。");
+            }
+            else
+            {
+                Console.WriteLine("  未能读取当前磁盘版本；原文件未被本次操作改写。");
+            }
+            exitCode = 2;
+            return false;
+        }
+        project = result.Project;
+        return true;
+    }
+
+    /// <summary>保存失败/冲突时打印可重试提示：从磁盘只读取得当前 r{rev}:{hash}，并给出一次性令牌参数。</summary>
+    public static void PrintSaveFailureHint(string gameId, string failureText)
+    {
+        Console.WriteLine("✗ " + failureText);
+        var disk = ProjectStore.ReadDiskVersion(gameId);
+        if (disk.Readable && disk.Hash is not null)
+        {
+            Console.WriteLine($"  当前磁盘版本：r{disk.Revision}:{disk.Hash}");
+            Console.WriteLine($"  确认要以本次结果覆盖该版本，请重试并在原命令后加：--overwrite-external {disk.Revision}:{disk.Hash}");
+        }
+        else if (disk.Exists)
+        {
+            Console.WriteLine("  当前项目文件损坏或 Revision 非法，无法生成 --overwrite-external 令牌；磁盘未被覆盖。");
+        }
+        else
+        {
+            Console.WriteLine("  未能读取当前磁盘版本（项目文件不存在、无法访问或被其他进程锁定），无法生成 --overwrite-external 令牌；磁盘未被覆盖。");
+        }
     }
 }
