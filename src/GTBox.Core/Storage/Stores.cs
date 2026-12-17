@@ -675,13 +675,13 @@ public sealed class ProjectStore
     /// 把当前文件复制到 .backups\&lt;gameId&gt;\&lt;时间戳&gt;.json，并轮转只留 <see cref="KeepBackups"/> 份。
     /// 一次性写入把项目改坏时（清洗事故就是这么来的），可以拿这里的历史版本回滚。
     /// <paramref name="rotate"/>=false 时只复制当前状态不删除任何旧备份（恢复流程写入成功后再显式 <see cref="PruneBackups"/>）。
-    /// 返回是否成功创建了当前状态备份。
+    /// 返回本次新建的当前状态备份路径；未创建（无当前文件/复制失败）时返回 null。
     /// </summary>
-    private static bool BackupBeforeSave(string gameId, string currentFile, bool rotate = true)
+    private static string? BackupBeforeSave(string gameId, string currentFile, bool rotate = true)
     {
         try
         {
-            if (!File.Exists(currentFile)) return false;
+            if (!File.Exists(currentFile)) return null;
             var dir = BackupDirFor(gameId);
             Directory.CreateDirectory(dir);
             var stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss-fff");
@@ -690,9 +690,9 @@ public sealed class ProjectStore
             while (File.Exists(dest)) dest = Path.Combine(dir, stamp + "-" + (++suffix) + ".json");
             File.Copy(currentFile, dest, false);
             if (rotate) PruneBackups(gameId);
-            return true;
+            return dest;
         }
-        catch (Exception ex) { Log.Warn("备份翻译项目失败（继续保存）：" + ex.Message); return false; }
+        catch (Exception ex) { Log.Warn("备份翻译项目失败（继续保存）：" + ex.Message); return null; }
     }
 
     /// <summary>轮转备份目录至 <see cref="KeepBackups"/> 份；只应在当前状态已成功备份/写入后调用。</summary>
@@ -810,10 +810,34 @@ public sealed class ProjectStore
                 return (false, "恢复内容校验失败", null);
             // 先复制当前状态保住现状，但写入成功前绝不轮转：目标只读/共享占用导致写入失败时，
             // 必须保留所有旧备份（尤其是用户选中的最旧一份），不得先删后写。
-            var currentBackedUp = BackupBeforeSave(gameId, current, rotate: false);
-            WriteTextAtomic(current, restoredJson);
-            // 恢复真正落盘成功后才轮转至配额；失败则保留新增的当前状态备份和全部旧备份。
-            if (currentBackedUp) PruneBackups(gameId);
+            var createdBackup = BackupBeforeSave(gameId, current, rotate: false);
+            try
+            {
+                WriteTextAtomic(current, restoredJson);
+            }
+            catch
+            {
+                // 写入失败时仅移除本次 BackupBeforeSave 新建的那一份当前状态备份，避免失败重试导致备份无限增长；
+                // 先确认路径确属本次新建的备份文件（不在原备份列表、不是被选备份、位于本项目备份目录），原备份全部保留。
+                // 清理失败只记日志，不掩盖原始写入异常。
+                try
+                {
+                    if (createdBackup is not null)
+                    {
+                        var createdFull = Path.GetFullPath(createdBackup);
+                        var backupDirFull = Path.GetFullPath(BackupDirFor(gameId)).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+                        var isThisAttemptBackup = !backups.Any(b => string.Equals(Path.GetFullPath(b.path), createdFull, StringComparison.OrdinalIgnoreCase))
+                            && !string.Equals(createdFull, Path.GetFullPath(pick.path), StringComparison.OrdinalIgnoreCase)
+                            && string.Equals(Path.GetDirectoryName(createdFull), backupDirFull, StringComparison.OrdinalIgnoreCase);
+                        if (isThisAttemptBackup) File.Delete(createdBackup);
+                        else Log.Warn($"跳过清理非本次新建的恢复备份：{createdBackup}");
+                    }
+                }
+                catch (Exception cleanupEx) { Log.Warn("清理恢复失败时新增的当前状态备份失败：" + cleanupEx.Message); }
+                throw;
+            }
+            // 恢复真正落盘成功后才轮转至配额，并保留本次新建的当前状态备份供回退。
+            if (createdBackup is not null) PruneBackups(gameId);
             restored.BaselineRevision = restored.Revision;
             restored.BaselineHash = restoredHash;
             restored.WriteOwnerId = Guid.NewGuid().ToString("N");

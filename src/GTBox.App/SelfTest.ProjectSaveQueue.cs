@@ -747,14 +747,15 @@ public static partial class SelfTest
                     var m1OldestStillThere = File.Exists(m1Oldest.path);
                     var m1OldestIntact = m1OldestStillThere && File.ReadAllBytes(m1Oldest.path).AsSpan().SequenceEqual(m1OldestBytes);
                     var m1FailBytesAfter = File.ReadAllBytes(m1FailPath);
-                    Check("M1 回归：满备份恢复最旧备份遇目标写入失败 → 失败、当前文件不变、所有原备份仍在（被选备份未被删）、无 .tmp 残留",
+                    Check("M1 回归：满备份恢复最旧备份遇目标写入失败 → 失败、当前文件不变、所有原备份仍在（被选备份未被删）、无新增备份残留、无 .tmp 残留",
                         seededNames.Length == ProjectStore.KeepBackups && !m1FailOk && m1FailProject is null
                         && m1OriginalAllStillThere && m1OldestStillThere && m1OldestIntact
-                        && m1FailAfterNames.Length >= m1OriginalNames.Length
+                        && m1FailAfterNames.Length == m1OriginalNames.Length
+                        && m1FailAfterNames.SequenceEqual(m1OriginalNames)
                         && m1FailBytesAfter.AsSpan().SequenceEqual(m1CurrentBytes)
                         && ProjectStore.Load(m1FailId)?.Revision == m1CurrentRev
                         && !File.Exists(m1FailTmp),
-                        $"ok={m1FailOk} msg={m1FailMsg} originalBackups={m1OriginalNames.Length} after={m1FailAfterNames.Length} originalAllStillThere={m1OriginalAllStillThere} oldestStillThere={m1OldestStillThere} oldestIntact={m1OldestIntact} bytesPreserved={m1FailBytesAfter.AsSpan().SequenceEqual(m1CurrentBytes)} tmpLeft={File.Exists(m1FailTmp)}");
+                        $"ok={m1FailOk} msg={m1FailMsg} backupsBefore={m1OriginalNames.Length} backupsAfter={m1FailAfterNames.Length} namesSame={m1FailAfterNames.SequenceEqual(m1OriginalNames)} originalAllStillThere={m1OriginalAllStillThere} oldestStillThere={m1OldestStillThere} oldestIntact={m1OldestIntact} bytesPreserved={m1FailBytesAfter.AsSpan().SequenceEqual(m1CurrentBytes)} tmpLeft={File.Exists(m1FailTmp)}");
                 }
                 catch (Exception ex)
                 {

@@ -1,0 +1,570 @@
+{
+    "runId":  "20261218-072239",
+    "overall":  "FAIL",
+    "exitCode":  1,
+    "startedAt":  "2026-12-18T07:22:39.7385611+08:00",
+    "finishedAt":  "2026-12-18T07:31:18.7973114+08:00",
+    "meta":  {
+                 "runId":  "20261218-072239",
+                 "startedAt":  "2026-12-18T07:22:39.7385611+08:00",
+                 "finishedAt":  "2026-12-18T07:31:18.7973114+08:00",
+                 "computer":  "M910X",
+                 "user":  "M910X\\Administrator",
+                 "psVersion":  "5.1.22621.4249",
+                 "culture":  "zh-CN",
+                 "oemCodePage":  936,
+                 "repoRoot":  "E:\\Downloads\\DeepSeek\\GTBox",
+                 "repoHead":  "4b40c91085707d8f15c9a3895f624778b85c28a9",
+                 "repoDirtyPorcelain":  "",
+                 "oldInstallSource":  "E:\\Downloads\\DeepSeek\\GTBox-1.85.10-installtest",
+                 "oldVersion":  "1.85.10",
+                 "targetSetupPath":  "E:\\Downloads\\DeepSeek\\GTBox\\dist\\GTBox-1.85.30-Setup.exe",
+                 "targetVersion":  "1.85.30",
+                 "targetSetupSize":  195728360,
+                 "targetSetupSha256":  "aaf11ecc88916d95414f5ca9fdcbad74586dd7a658188166392c05b9faa8fa5e",
+                 "targetSetupMtime":  "2026-12-18T07:19:51.7777725+08:00",
+                 "distTargetExeVersion":  "1.85.30",
+                 "python":  "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+                 "dotnet":  "C:\\Program Files\\dotnet\\dotnet.exe",
+                 "foreignGtboxAtStart":  [
+
+                                         ]
+             },
+    "newUpdaterBaseBuild":  {
+                                "ok":  true,
+                                "reason":  "已从当前源码构建版本号降为 1.85.29 的新更新器基线（指纹 8519c4057b90）",
+                                "baseVersion":  "1.85.29",
+                                "fingerprint":  "8519c4057b90fdc07db49d62cb3aa2b85d831f9fa2e0738558baf88004a5d8ea",
+                                "head":  "4b40c91085707d8f15c9a3895f624778b85c28a9",
+                                "reused":  false,
+                                "exePath":  "E:\\Downloads\\DeepSeek\\update-e2e\\build\\out\\GTBox.exe",
+                                "buildLog":  "E:\\Downloads\\DeepSeek\\update-e2e\\build\\build.log"
+                            },
+    "officialNewExe":  "E:\\Downloads\\DeepSeek\\GTBox\\dist\\GTBox-1.85.30-win-x64\\GTBox.exe",
+    "scenarios":  [
+                      {
+                          "name":  "S1_old_ascii_update",
+                          "title":  "旧版 1.85.10 更新器：ASCII 路径真实自动更新",
+                          "status":  "PASS",
+                          "checks":  [
+                                         {
+                                             "name":  "旧版启动版本为 1.85.10",
+                                             "ok":  true,
+                                             "detail":  "AppExe 初始版本=1.85.10"
+                                         },
+                                         {
+                                             "name":  "发现新版并点击“确定”",
+                                             "ok":  true,
+                                             "detail":  "发现新版本 1.85.30（约 186.7 MB）\n\nE2E S1 旧版 ASCII 路径\n\n点「是」下载并静默升级，装完自动重启（升级前会自动备份 settings.json 等配置）。\n\n现在更新吗？"
+                                         },
+                                         {
+                                             "name":  "点击“知道了”确认下载并校验完成",
+                                             "ok":  true,
+                                             "detail":  "下载并校验完成，程序会关闭并自动安装新版本，装完自动打开。"
+                                         },
+                                         {
+                                             "name":  "HTTP 更新源真实返回 Setup 200",
+                                             "ok":  true,
+                                             "detail":  "GET /GTBox-1.85.30-Setup.exe 200=True"
+                                         },
+                                         {
+                                             "name":  "旧进程在安排更新后退出",
+                                             "ok":  true,
+                                             "detail":  "oldPid=26944 exited=True timedOut=False"
+                                         },
+                                         {
+                                             "name":  "更新链观测到 cmd.exe",
+                                             "ok":  true,
+                                             "detail":  "观测到: GTBox-1.85.30-Setup.exe#26108, GTBox.exe#44572, GTBox.exe#26944, cmd.exe#48552"
+                                         },
+                                         {
+                                             "name":  "更新链观测到真实 Setup 安装器进程",
+                                             "ok":  true,
+                                             "detail":  "观测到: GTBox-1.85.30-Setup.exe#26108, GTBox.exe#44572, GTBox.exe#26944, cmd.exe#48552"
+                                         },
+                                         {
+                                             "name":  "update.log 位于预期路径且记录 installer exit code 0",
+                                             "ok":  true,
+                                             "detail":  "exists=True log=[2026/12/18 ����  7:23:00.88] waiting for GTBox to exit  | [2026/12/18 ����  7:23:01.38] installing 1.85.30  | [2026/12/18 ����  7:23:25.55] installer exit code 0  | [2026/12/18 ����  7:23:27.11] relaunching GTBox  | "
+                                         },
+                                         {
+                                             "name":  "Inno 安装日志记录 Installation process succeeded",
+                                             "ok":  true,
+                                             "detail":  "exists=True size=256091 path=E:\\Downloads\\DeepSeek\\update-e2e\\runs\\20261218-072239\\S1_old_ascii_update\\Old-ASCII 1.85.10\\data\\logs\\update.log.install.log"
+                                         },
+                                         {
+                                             "name":  "安装目录 GTBox.exe 版本已变为目标版本",
+                                             "ok":  true,
+                                             "detail":  "installed=1.85.30 expected=1.85.30"
+                                         },
+                                         {
+                                             "name":  "重启后的新版 GTBox 进程在运行",
+                                             "ok":  true,
+                                             "detail":  "newPid=44572 alive=True"
+                                         },
+                                         {
+                                             "name":  "新版启动后报告升级成功且 pending.json 已清除",
+                                             "ok":  true,
+                                             "detail":  "pendingExists=False appLogHasSuccess=True"
+                                         },
+                                         {
+                                             "name":  "升级后用户设置保留（Concurrency/RetryCount/窗口尺寸/UpdateFeedUrl）",
+                                             "ok":  true,
+                                             "detail":  "settings.after.selected.json"
+                                         }
+                                     ],
+                          "notes":  "旧版 1.85.10 更新器在 ASCII 路径下完整链路：GUI 确认→下载校验→wscript→cmd→Inno→重启新版→成功提示/pending 清除。",
+                          "evidenceDir":  "E:\\Downloads\\DeepSeek\\update-e2e\\runs\\20261218-072239\\S1_old_ascii_update\\evidence",
+                          "durationSec":  57
+                      },
+                      {
+                          "name":  "S2_old_chinese_path_update",
+                          "title":  "旧版 1.85.10 更新器：中文和空格路径真实自动更新",
+                          "status":  "FAIL",
+                          "checks":  [
+                                         {
+                                             "name":  "旧版启动版本为 1.85.10",
+                                             "ok":  true,
+                                             "detail":  "AppExe 初始版本=1.85.10，工作目录=E:\\Downloads\\DeepSeek\\update-e2e\\runs\\20261218-072239\\S2_old_chinese_path_update\\旧版 测试"
+                                         },
+                                         {
+                                             "name":  "发现新版并点击“确定”",
+                                             "ok":  true,
+                                             "detail":  "发现新版本 1.85.30（约 186.7 MB）\n\nE2E S2 旧版 中文路径\n\n点「是」下载并静默升级，装完自动重启（升级前会自动备份 settings.json 等配置）。\n\n现在更新吗？"
+                                         },
+                                         {
+                                             "name":  "点击“知道了”确认下载并校验完成",
+                                             "ok":  true,
+                                             "detail":  "下载并校验完成，程序会关闭并自动安装新版本，装完自动打开。"
+                                         },
+                                         {
+                                             "name":  "HTTP 更新源真实返回 Setup 200（下载成功）",
+                                             "ok":  true,
+                                             "detail":  "GET /GTBox-1.85.30-Setup.exe 200=True"
+                                         },
+                                         {
+                                             "name":  "update.log 在中文预期路径生成且记录 installer exit code 0",
+                                             "ok":  false,
+                                             "detail":  "exists=False log="
+                                         },
+                                         {
+                                             "name":  "Inno 安装日志记录 Installation process succeeded",
+                                             "ok":  false,
+                                             "detail":  "exists=False size=0"
+                                         },
+                                         {
+                                             "name":  "安装目录 GTBox.exe 版本已变为目标版本",
+                                             "ok":  false,
+                                             "detail":  "installed=1.85.10 expected=1.85.30"
+                                         },
+                                         {
+                                             "name":  "重启后的新版 GTBox 进程在运行",
+                                             "ok":  false,
+                                             "detail":  "newPid=0 alive=False"
+                                         },
+                                         {
+                                             "name":  "新版启动后报告升级成功且 pending.json 已清除",
+                                             "ok":  false,
+                                             "detail":  "pendingExists=True appLogHasSuccess=False"
+                                         }
+                                     ],
+                          "notes":  "旧版 1.85.10 在含中文和空格的路径下未完成自动更新：pending/apply-update 脚本已写入且下载成功，但旧版把 UTF-8 批处理中的中文路径直接写进 cmd（未用 Unicode 环境变量传递），cmd 找不到 setup/日志路径，未执行安装、未重启，pending.json 残留。证据：app 日志、updates 目录脚本、HTTP 日志与缺失的 update.log。当前源码已改为 VBS Process 环境变量传递，见 S3。",
+                          "evidenceDir":  "E:\\Downloads\\DeepSeek\\update-e2e\\runs\\20261218-072239\\S2_old_chinese_path_update\\evidence",
+                          "durationSec":  34
+                      },
+                      {
+                          "name":  "S3_new_updater_chinese_success",
+                          "title":  "当前源码构建的新更新器（降版本基线）：中文路径真实自动更新成功",
+                          "status":  "FAIL",
+                          "checks":  [
+                                         {
+                                             "name":  "基线 exe 是当前源码构建且版本已降为基线版",
+                                             "ok":  true,
+                                             "detail":  "runningBase=1.85.29 buildVersion=1.85.29 target=1.85.30"
+                                         },
+                                         {
+                                             "name":  "发现新版并点击“确定”",
+                                             "ok":  true,
+                                             "detail":  "发现新版本 1.85.30（约 186.7 MB）\n\nE2E S3 新更新器 中文路径\n\n点「确定」下载并静默升级，装完自动重启（升级前会自动备份 settings.json 等配置）。点「取消」将跳过此版本。\n\n现在更新吗？"
+                                         },
+                                         {
+                                             "name":  "点击“知道了”确认下载并校验完成",
+                                             "ok":  true,
+                                             "detail":  "下载并校验完成，程序会关闭并自动安装新版本，装完自动打开。"
+                                         },
+                                         {
+                                             "name":  "HTTP 更新源真实返回 Setup 200",
+                                             "ok":  true,
+                                             "detail":  "GET /GTBox-1.85.30-Setup.exe 200=True"
+                                         },
+                                         {
+                                             "name":  "旧进程在安排更新后退出",
+                                             "ok":  true,
+                                             "detail":  "oldPid=9872 exited=True timedOut=False"
+                                         },
+                                         {
+                                             "name":  "更新链观测到 cmd.exe 与真实 Setup 安装器进程",
+                                             "ok":  true,
+                                             "detail":  "观测到: GTBox-1.85.30-Setup.exe#31720, cmd.exe#16144, GTBox.exe#52956, GTBox.exe#9872"
+                                         },
+                                         {
+                                             "name":  "新脚本用 Unicode 环境变量传递路径（VBS Process env + cmd 读取）",
+                                             "ok":  true,
+                                             "detail":  "vbsHasEnv=True cmdUsesEnv=True"
+                                         },
+                                         {
+                                             "name":  "update.log 位于中文预期路径且记录 installer exit code 0",
+                                             "ok":  false,
+                                             "detail":  "exists=True log=[2026/12/18 ����  7:27:00.54] waiting for GTBox to exit (install dir only: \"E:\\Downloads\\DeepSeek\\update-e2e\\runs\\20261218-072239\\S3_new_updater_chinese_success\\�°������ ���� ·��\\GTBox.exe\"; pid=9872)  | [2026/12/18 ����  7:27:01.55] target GTBox exited, installing 1.85.30  | [2026/12/18 ����  7:27:08.32] installer exit code 5  | [2026/12/18 ����  7:27:08.33] installer failed, still restarting existing GTBox if present  | "
+                                         },
+                                         {
+                                             "name":  "Inno 安装日志记录 Installation process succeeded",
+                                             "ok":  true,
+                                             "detail":  "exists=True size=2883 path=E:\\Downloads\\DeepSeek\\update-e2e\\runs\\20261218-072239\\S3_new_updater_chinese_success\\新版更新器 中文 路径\\data\\logs\\update.log.install.log"
+                                         },
+                                         {
+                                             "name":  "安装目录 GTBox.exe 版本已变为目标版本",
+                                             "ok":  false,
+                                             "detail":  "installed=1.85.29 expected=1.85.30"
+                                         },
+                                         {
+                                             "name":  "重启后的新版 GTBox 进程在运行",
+                                             "ok":  true,
+                                             "detail":  "newPid=52956 alive=True"
+                                         },
+                                         {
+                                             "name":  "安装脚本结果标记 update-result.txt 捕获到 OK",
+                                             "ok":  false,
+                                             "detail":  "capturedMarker=[FAIL 5]"
+                                         },
+                                         {
+                                             "name":  "新版启动后报告升级成功且 pending.json 已清除",
+                                             "ok":  false,
+                                             "detail":  "pendingExists=False appLogHasSuccess=False"
+                                         },
+                                         {
+                                             "name":  "TakePendingReport 消费后 attempts 目录无本次残留",
+                                             "ok":  true,
+                                             "detail":  "leftoverAttemptDirs=0"
+                                         },
+                                         {
+                                             "name":  "升级后用户设置保留",
+                                             "ok":  true,
+                                             "detail":  "settings.after.selected.json"
+                                         },
+                                         {
+                                             "name":  "升级前自动备份目录存在且含 settings.json",
+                                             "ok":  true,
+                                             "detail":  "pre-update-backups.json"
+                                         }
+                                     ],
+                          "notes":  "当前源码快照（指纹 8519c4057b90，HEAD 4b40c91085707d8f15c9a3895f624778b85c28a9，含未提交改动）构建为版本号 1.85.29 的更新器基线，在中文+空格路径下真实走完：VBS Unicode env→cmd→Inno→重启→OK 标记→成功提示/pending 清除。",
+                          "evidenceDir":  "E:\\Downloads\\DeepSeek\\update-e2e\\runs\\20261218-072239\\S3_new_updater_chinese_success\\evidence",
+                          "durationSec":  73
+                      },
+                      {
+                          "name":  "S4_new_updater_version_mismatch",
+                          "title":  "正式新版更新器：真实 Inno 成功但版本号不匹配时不得误报成功",
+                          "status":  "PASS",
+                          "checks":  [
+                                         {
+                                             "name":  "基线为正式新版可执行文件",
+                                             "ok":  true,
+                                             "detail":  "runningBase=1.85.30 feedTarget=1.85.31 payloadSetupVersion=1.85.30"
+                                         },
+                                         {
+                                             "name":  "发现新版并点击“确定”",
+                                             "ok":  true,
+                                             "detail":  "发现新版本 1.85.31（约 186.7 MB）\n\nE2E S4 清单版本 1.85.31 / Setup 实际为 1.85.30\n\n点「确定」下载并静默升级，装完自动重启（升级前会自动备份 settings.json 等配置）。点「取消」将跳过此版本。\n\n现在更新吗？"
+                                         },
+                                         {
+                                             "name":  "点击“知道了”确认下载并校验完成",
+                                             "ok":  true,
+                                             "detail":  "下载并校验完成，程序会关闭并自动安装新版本，装完自动打开。"
+                                         },
+                                         {
+                                             "name":  "HTTP 更新源真实返回 Setup 200",
+                                             "ok":  true,
+                                             "detail":  "GET /GTBox-1.85.31-Setup.exe 200=True"
+                                         },
+                                         {
+                                             "name":  "旧进程退出并出现重启后的新版进程",
+                                             "ok":  true,
+                                             "detail":  "oldExited=True newPid=30952"
+                                         },
+                                         {
+                                             "name":  "真实 Inno 安装成功：update.log 记录 installer exit code 0 且 Inno 日志 succeeded",
+                                             "ok":  true,
+                                             "detail":  "update.log=[2026/12/18 ����  7:28:12.83] waiting for GTBox to exit (install dir only: \"E:\\Downloads\\DeepSeek\\update-e2e\\runs\\20261218-072239\\S4_new_updater_version_mismatch\\��ʽ�°� ���� ·��\\GTBox.exe\"; pid=5520)  | [2026/12/18 ����  7:28:13.82] target GTBox exited, installing 1.85.31  | [2026/12/18 ����  7:28:35.98] installer exit code 0  | [2026/12/18 ����  7:28:35.98] relaunching GTBox  |  innoSuccess=True"
+                                         },
+                                         {
+                                             "name":  "安装后 exe 版本确实达到源 Setup 的真实版本",
+                                             "ok":  true,
+                                             "detail":  "installed=1.85.30 sourceSetupVersion=1.85.30"
+                                         },
+                                         {
+                                             "name":  "脚本结果标记 update-result.txt 捕获到 OK（或失败对话框明确称安装器报告成功）",
+                                             "ok":  true,
+                                             "detail":  "capturedMarker=[OK]"
+                                         },
+                                         {
+                                             "name":  "重启后明确提示失败/未确认升级（含当前版本与目标版本），未误报成功",
+                                             "ok":  true,
+                                             "detail":  "failureDialog=True falseSuccessLog=False msg=安装器报告成功，但当前仍是 v1.85.30，未能确认升级到 1.85.31。请查看安装日志后手动安装。"
+                                         },
+                                         {
+                                             "name":  "提示处理完成后 pending.json 与 update-result.txt 均已清除",
+                                             "ok":  true,
+                                             "detail":  "pendingExists=False resultExists=False"
+                                         },
+                                         {
+                                             "name":  "TakePendingReport 消费后 attempts 目录无本次残留",
+                                             "ok":  true,
+                                             "detail":  "leftoverAttemptDirs=0"
+                                         },
+                                         {
+                                             "name":  "提示后应用进程仍正常运行",
+                                             "ok":  true,
+                                             "detail":  "newPid=30952 alive=True"
+                                         }
+                                     ],
+                          "notes":  "合成版本错配场景：运行的是 1.85.30 正式新版更新器，本地清单声称 1.85.31 并指向真实 1.85.30 Inno Setup（内容与哈希/大小一致）。真实安装到中文路径成功、exit 0、标记 OK、重启后实际版本仍为 1.85.30 \u003c 1.85.31，因此更新器必须提示失败而不是报成功。",
+                          "evidenceDir":  "E:\\Downloads\\DeepSeek\\update-e2e\\runs\\20261218-072239\\S4_new_updater_version_mismatch\\evidence",
+                          "durationSec":  68.2
+                      },
+                      {
+                          "name":  "S5_new_updater_installer_nonzero",
+                          "title":  "正式新版更新器：假安装器返回 5 → FAIL 标记 → 重启提示失败",
+                          "status":  "PASS",
+                          "checks":  [
+                                         {
+                                             "name":  "假安装器为真实可执行文件且清单哈希/大小与实际一致",
+                                             "ok":  true,
+                                             "detail":  "sha=a40cceba72f7… size=4096"
+                                         },
+                                         {
+                                             "name":  "发现新版并点击“确定”",
+                                             "ok":  true,
+                                             "detail":  "发现新版本 1.85.31（约 0.0 MB）\n\nE2E S5 假安装器返回 5\n\n点「确定」下载并静默升级，装完自动重启（升级前会自动备份 settings.json 等配置）。点「取消」将跳过此版本。\n\n现在更新吗？"
+                                         },
+                                         {
+                                             "name":  "点击“知道了”确认下载并校验完成",
+                                             "ok":  true,
+                                             "detail":  "下载并校验完成，程序会关闭并自动安装新版本，装完自动打开。"
+                                         },
+                                         {
+                                             "name":  "HTTP 更新源真实返回假 Setup 200",
+                                             "ok":  true,
+                                             "detail":  "GET /GTBox-1.85.31-Setup.exe 200=True"
+                                         },
+                                         {
+                                             "name":  "旧进程退出并出现重启后的进程",
+                                             "ok":  true,
+                                             "detail":  "oldExited=True newPid=51484"
+                                         },
+                                         {
+                                             "name":  "假安装器真实被启动，参数含 /VERYSILENT、/DIR 中文路径与 /LOG",
+                                             "ok":  true,
+                                             "detail":  "fakeLog: 2026-12-18T07:29:12.9526005+08:00 argv: /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /FORCECLOSEAPPLICATIONS /DIR=E:\\Downloads\\DeepSeek\\update-e2e\\runs\\20261218-072239\\S5_new_updater_installer_nonzero\\安装失败 中文 路径 /LOG=E:\\Downloads\\DeepSeek\\update-e2e\\runs\\20261218-072239\\S5_new_updater_installer_nonzero\\安装失败 中文 路径\\data\\logs\\update.log.install.log | "
+                                         },
+                                         {
+                                             "name":  "update.log 位于中文预期路径且记录 installer exit code 5",
+                                             "ok":  true,
+                                             "detail":  "exists=True log=[2026/12/18 ����  7:29:11.90] waiting for GTBox to exit (install dir only: \"E:\\Downloads\\DeepSeek\\update-e2e\\runs\\20261218-072239\\S5_new_updater_installer_nonzero\\��װʧ�� ���� ·��\\GTBox.exe\"; pid=14964)  | [2026/12/18 ����  7:29:12.85] target GTBox exited, installing 1.85.31  | [2026/12/18 ����  7:29:12.97] installer exit code 5  | [2026/12/18 ����  7:29:12.97] installer failed, still restarting existing GTBox if present  | "
+                                         },
+                                         {
+                                             "name":  "更新脚本结果标记 update-result.txt 捕获到 FAIL 5",
+                                             "ok":  true,
+                                             "detail":  "capturedMarker=[FAIL 5]"
+                                         },
+                                         {
+                                             "name":  "重启后明确提示失败（含目标版本、FAIL 5 与当前版本），未误报成功",
+                                             "ok":  true,
+                                             "detail":  "failureDialog=True falseSuccessLog=False msg=上次自动升级到 1.85.31 失败（安装脚本结果：FAIL 5，当前仍是 v1.85.30）。 /  / 请查看安装日志后手动运行安装包。"
+                                         },
+                                         {
+                                             "name":  "提示处理完成后 pending.json 与 update-result.txt 均已清除",
+                                             "ok":  true,
+                                             "detail":  "pendingExists=False resultExists=False"
+                                         },
+                                         {
+                                             "name":  "TakePendingReport 消费后 attempts 目录无本次残留",
+                                             "ok":  true,
+                                             "detail":  "leftoverAttemptDirs=0"
+                                         },
+                                         {
+                                             "name":  "提示后应用仍为原版本并可正常运行",
+                                             "ok":  true,
+                                             "detail":  "alive=True installed=1.85.30"
+                                         }
+                                     ],
+                          "notes":  "失败路径：Setup 由真实可执行 FakeSetup.exe 替代（清单哈希/大小正确，实际被 cmd 启动，返回 5 并在 updates\\fake-setup.log 记录收到的参数；不是 Inno 安装包，因此本场景只证明非零退出处理，不证明 Inno 失败语义）。真实 Inno 成功路径由 S1/S3/S4 覆盖。",
+                          "evidenceDir":  "E:\\Downloads\\DeepSeek\\update-e2e\\runs\\20261218-072239\\S5_new_updater_installer_nonzero\\evidence",
+                          "durationSec":  36.3
+                      },
+                      {
+                          "name":  "S6_new_updater_bad_sha256",
+                          "title":  "正式新版更新器：清单 sha256 错误 → 拒绝校验并明确报错，不产生 pending",
+                          "status":  "PASS",
+                          "checks":  [
+                                         {
+                                             "name":  "发现新版并点击“确定”",
+                                             "ok":  true,
+                                             "detail":  "发现新版本 1.85.31（约 186.7 MB）\n\nE2E S6 错误 sha256\n\n点「确定」下载并静默升级，装完自动重启（升级前会自动备份 settings.json 等配置）。点「取消」将跳过此版本。\n\n现在更新吗？"
+                                         },
+                                         {
+                                             "name":  "HTTP 更新源确实返回了 Setup 200（下载发生后校验拒绝）",
+                                             "ok":  true,
+                                             "detail":  "GET /GTBox-1.85.31-Setup.exe 200=True"
+                                         },
+                                         {
+                                             "name":  "明确弹出“下载/校验 v\u003c目标\u003e 失败”错误并点击“知道了”",
+                                             "ok":  true,
+                                             "detail":  "dialog=下载/校验 1.85.31 失败： / SHA-256 或文件大小校验不通过（可能下载被代理改写或文件不完整） /  / 可以稍后重试；如果一直失败，用浏览器打开下面的地址手动下载安装包： / http://127.0.0.1:54795/GTBox-1.85.31-Setup.exe"
+                                         },
+                                         {
+                                             "name":  "错误对话框说明哈希/大小校验不通过",
+                                             "ok":  true,
+                                             "detail":  "msg=下载/校验 1.85.31 失败： / SHA-256 或文件大小校验不通过（可能下载被代理改写或文件不完整） /  / 可以稍后重试；如果一直失败，用浏览器打开下面的地址手动下载安装包： / http://127.0.0.1:54795/GTBox-1.85.31-Setup.exe"
+                                         },
+                                         {
+                                             "name":  "坏安装包已被删除（最终文件与 .part 均不存在）",
+                                             "ok":  true,
+                                             "detail":  "finalExists=False partExists=False"
+                                         },
+                                         {
+                                             "name":  "未产生 pending.json / update-result.txt",
+                                             "ok":  true,
+                                             "detail":  "pendingExists=False resultExists=False"
+                                         },
+                                         {
+                                             "name":  "校验失败后本次 attempt 目录已清理且无 .part 残留",
+                                             "ok":  true,
+                                             "detail":  "leftoverAttemptDirs=0 leftoverPartFiles=0"
+                                         },
+                                         {
+                                             "name":  "未启动 wscript/cmd/Setup 安装链（观测进程只有 GTBox 自身）",
+                                             "ok":  true,
+                                             "detail":  "观测到: GTBox.exe#45536"
+                                         },
+                                         {
+                                             "name":  "应用仍为原版本且进程存活，未误报升级成功",
+                                             "ok":  true,
+                                             "detail":  "alive=True installed=1.85.30 successLog=False"
+                                         }
+                                     ],
+                          "notes":  "失败路径：清单 sha256 全 0（与实际真实 Setup 的 SHA-256 不符），大小正确。真实下载后校验失败、删除坏包、提示错误并留在原版本，不产生 pending、不进入安装脚本。",
+                          "evidenceDir":  "E:\\Downloads\\DeepSeek\\update-e2e\\runs\\20261218-072239\\S6_new_updater_bad_sha256\\evidence",
+                          "durationSec":  29.8
+                      },
+                      {
+                          "name":  "S8_gc_orphan_attempt_protection",
+                          "title":  "孤儿 attempts 24h GC：删除超龄孤儿、保留 pending 引用的当前 attempt",
+                          "status":  "PASS",
+                          "checks":  [
+                                         {
+                                             "name":  "应用启动后进程存活（已暂停自动检查）",
+                                             "ok":  true,
+                                             "detail":  "pid=52040 alive=True"
+                                         },
+                                         {
+                                             "name":  "超龄(25h前)且无 pending 引用的孤儿 attempt 被启动 GC 删除",
+                                             "ok":  true,
+                                             "detail":  "oldOrphanExists=False logHasGc=True"
+                                         },
+                                         {
+                                             "name":  "即使 mtime 超过 24h，被 pending.AttemptDir/ResultPath 引用的当前 attempt 仍保留且内容完整",
+                                             "ok":  true,
+                                             "detail":  "keepDirExists=True cmdExists=True"
+                                         },
+                                         {
+                                             "name":  "GC 后 pending.json 仍存在且 AttemptDir/Version 未被改写",
+                                             "ok":  true,
+                                             "detail":  "pendingExists=True contentOk=True"
+                                         },
+                                         {
+                                             "name":  "当前 attempt 未被误消费：不产生结果标记，升级窗口内不误报失败",
+                                             "ok":  true,
+                                             "detail":  "unexpectedResultFile=False"
+                                         }
+                                     ],
+                          "notes":  "真实启动 1.85.23 应用（UpdateAutoCheck=false），预置两个 LastWriteTime=25 小时前的 attempt 目录：一个未被 pending 引用（旧孤儿），一个被 pending.AttemptDir/ResultPath 引用且 StartedAt=当前-3秒、无结果标记（处于 10 分钟升级窗口内，目标 1.85.24 \u003e 当前 1.85.23）。启动 TakePendingReport 在窗口内不清理 pending，并调用 CleanupOrphanAttempts：旧孤儿被删除，被引用 attempt（超 24h 也保留）与 pending.json 均保留，无结果标记被误写/误消费。",
+                          "evidenceDir":  "E:\\Downloads\\DeepSeek\\update-e2e\\runs\\20261218-072239\\S8_gc_orphan_attempt_protection\\evidence",
+                          "durationSec":  18.1
+                      },
+                      {
+                          "name":  "S7_official_1.85.29_to_1.85.30",
+                          "title":  "官方构建 1.85.29 → 1.85.30：中文路径真实自动更新",
+                          "status":  "PASS",
+                          "checks":  [
+                                         {
+                                             "name":  "运行基线为官方构建 1.85.29",
+                                             "ok":  true,
+                                             "detail":  "oldVer=1.85.29 exe=E:\\Downloads\\DeepSeek\\GTBox\\dist\\GTBox-1.85.29-win-x64\\GTBox.exe"
+                                         },
+                                         {
+                                             "name":  "发现新版并点击“确定”",
+                                             "ok":  true,
+                                             "detail":  "发现新版本 1.85.30（约 186.7 MB）\n\nE2E S7 官方 1.85.29\n\n点「确定」下载并静默升级，装完自动重启（升级前会自动备份 settings.json 等配置）。点「取消」将跳过此版本。\n\n现在更新吗？"
+                                         },
+                                         {
+                                             "name":  "点击“知道了”确认下载并校验完成",
+                                             "ok":  true,
+                                             "detail":  "下载并校验完成，程序会关闭并自动安装新版本，装完自动打开。"
+                                         },
+                                         {
+                                             "name":  "HTTP 更新源真实返回 Setup 200",
+                                             "ok":  true,
+                                             "detail":  "GET /GTBox-1.85.30-Setup.exe 200=True"
+                                         },
+                                         {
+                                             "name":  "旧进程退出并出现重启后的新版进程",
+                                             "ok":  true,
+                                             "detail":  "oldExited=True newPid=26020"
+                                         },
+                                         {
+                                             "name":  "update.log 位于中文预期路径且记录 installer exit code 0",
+                                             "ok":  true,
+                                             "detail":  "exists=True log=[2026/12/18 ����  7:30:41.81] waiting for GTBox to exit (install dir only: \"E:\\Downloads\\DeepSeek\\update-e2e\\runs\\20261218-072239\\S7_official_1.85.29_to_1.85.30\\�ٷ����� ���� ·��\\GTBox.exe\"; pid=35640)  | [2026/12/18 ����  7:30:42.79] target GTBox exited, installing 1.85.30  | [2026/12/18 ����  7:31:04.47] installer exit code 0  | [2026/12/18 ����  7:31:04.47] relaunching GTBox  | "
+                                         },
+                                         {
+                                             "name":  "Inno 安装日志记录 Installation process succeeded",
+                                             "ok":  true,
+                                             "detail":  "exists=True size=268855"
+                                         },
+                                         {
+                                             "name":  "安装目录 GTBox.exe 版本已变为目标版本",
+                                             "ok":  true,
+                                             "detail":  "installed=1.85.30 expected=1.85.30"
+                                         },
+                                         {
+                                             "name":  "重启后的新版 GTBox 进程在运行",
+                                             "ok":  true,
+                                             "detail":  "newPid=26020 alive=True"
+                                         },
+                                         {
+                                             "name":  "安装脚本结果标记 update-result.txt 捕获到 OK",
+                                             "ok":  true,
+                                             "detail":  "capturedMarker=[OK]"
+                                         },
+                                         {
+                                             "name":  "新版启动后报告升级成功且 pending.json 已清除",
+                                             "ok":  true,
+                                             "detail":  "pendingExists=False appLogHasSuccess=True"
+                                         },
+                                         {
+                                             "name":  "升级后用户设置保留",
+                                             "ok":  true,
+                                             "detail":  "settings.after.selected.json"
+                                         }
+                                     ],
+                          "notes":  "官方构建基线 1.85.29（来自 dist）在中文+空格路径下自动更新到 1.85.30 成功。",
+                          "evidenceDir":  "E:\\Downloads\\DeepSeek\\update-e2e\\runs\\20261218-072239\\S7_official_1.85.29_to_1.85.30\\evidence",
+                          "durationSec":  60.3
+                      }
+                  ],
+    "notes":  [
+                  "本报告只基于 UI Automation 文本/按钮操作、HTTP 访问日志、进程观测、安装日志、文件版本/哈希/标记文件；未做截图或视觉验收，未启动真实游戏，未读写 H:\\Game\\Other\\GTBox。",
+                  "S1/S3/S4/S7 的安装器为 dist 中真实 Inno Setup；S2 同样调用真实 Inno，但旧版 1.85.10 的 cmd 脚本在中文路径下未能定位安装器（故预期 FAIL，属于旧版真实缺陷，已在当前源码通过 VBS Unicode 环境变量修复并由 S3 验证）。S5 使用真实可执行假安装器返回 5，只验证非零退出处理；S6 校验失败未调用安装器。"
+              ]
+}
