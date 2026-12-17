@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Text;
 using System.Text.Json;
 using GTBox.Core;
 using GTBox.Core.Models;
@@ -120,10 +121,131 @@ public static partial class SelfTest
             var hasSourceTree = Directory.Exists(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "src", "GTBox.App")));
             Check("前端清理：旧 MainWindow 已删除，新 Shell 文件存在", !hasSourceTree || (!File.Exists(legacyWindow) && File.Exists(newShell)),
                 hasSourceTree ? $"旧窗口存在={File.Exists(legacyWindow)} 新Shell存在={File.Exists(newShell)}" : "安装包无源码树，跳过源码布局断言");
+
+            // 5) 恢复结果一次性展示：只认本次恢复的 pending 标记，旧 restore-result.txt 不再长期误导。
+            TestRestoreResultConsumption();
         }
         catch (Exception ex)
         {
             Check("1.69.1 修复：自测不崩", false, ex.GetType().Name + ": " + ex.Message);
+        }
+    }
+
+    /// <summary>
+    /// 恢复结果消费状态机回归：
+    /// 无 marker + 旧 result → 不展示；有 marker → 展示并清 marker（保留 result）；再次读取不展示；
+    /// 启动捕获 → 本次进程内持续展示、marker 已消费、再次重启不展示；失败/空结果同样只消费一次。
+    /// 测试会临时改写真实 updates 下的 restore-result.txt / restore-pending.flag，finally 原样还原。
+    /// </summary>
+    private static void TestRestoreResultConsumption()
+    {
+        var resultPath = UpdateService.RestoreResultPath;
+        var markerPath = UpdateService.RestorePendingMarkerPath;
+        var resultExisted = File.Exists(resultPath);
+        var oldResult = resultExisted ? File.ReadAllText(resultPath) : null;
+        var markerExisted = File.Exists(markerPath);
+        var oldMarker = markerExisted ? File.ReadAllText(markerPath) : null;
+        var utf8 = new UTF8Encoding(false);
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(resultPath)!);
+            UpdateService.ResetStartupRestoreReportForTest();
+            try { if (File.Exists(markerPath)) File.Delete(markerPath); } catch { }
+
+            // 1) 无 marker + 长期残留旧 result：不展示（旧成功/旧失败都不能泄漏出来）。
+            File.WriteAllText(resultPath, "OK v1.85.20", utf8);
+            try { File.SetLastWriteTime(resultPath, DateTime.Now.AddHours(-3)); } catch { }
+            var noMarkerText = UpdateService.GetRestoreStatusText(out _);
+            Check("恢复展示：无 pending 标记时忽略长期残留的旧 restore-result（旧成功不展示）",
+                !noMarkerText.Contains("上次恢复结果") && File.Exists(resultPath) &&
+                File.ReadAllText(resultPath).Trim() == "OK v1.85.20", noMarkerText);
+
+            // 2) 有 marker：展示一次并清除 marker，result 保留；再次读取不再展示。
+            UpdateService.WriteRestorePendingMarker(markerPath, "1.85.20", new DateTime(2026, 12, 18, 9, 30, 0));
+            var markerContent = File.ReadAllText(markerPath);
+            Check("恢复标记：内容含目标版本与写入时间",
+                markerContent.Contains("v1.85.20") && markerContent.Contains("2026-12-18 09:30:00"), markerContent);
+            var withMarkerText = UpdateService.GetRestoreStatusText(out _);
+            Check("恢复展示：有 pending 标记时展示本次 restore-result（OK v1.85.20）",
+                withMarkerText.Contains("上次恢复结果：成功（OK v1.85.20）"), withMarkerText);
+            Check("恢复展示：展示后清除 pending 标记但保留 restore-result 证据文件",
+                !File.Exists(markerPath) && File.Exists(resultPath), $"marker={File.Exists(markerPath)} result={File.Exists(resultPath)}");
+            var secondText = UpdateService.GetRestoreStatusText(out _);
+            Check("恢复展示：同一次恢复结果消费后再次读取不重复展示",
+                !secondText.Contains("上次恢复结果"), secondText);
+
+            // 3) 失败结果也仅在 marker 存在时展示一次，并提示日志。
+            File.WriteAllText(resultPath, "FAIL_REPLACE", utf8);
+            UpdateService.WriteRestorePendingMarker(markerPath, "1.85.20", DateTime.Now);
+            var failText = UpdateService.GetRestoreStatusText(out _);
+            Check("恢复展示：失败结果在有标记时展示一次并提示 restore.log，随后消费标记",
+                failText.Contains("上次恢复结果：未完成（FAIL_REPLACE）") && failText.Contains("restore.log") && !File.Exists(markerPath), failText);
+            var failAgain = UpdateService.GetRestoreStatusText(out _);
+            Check("恢复展示：旧失败结果消费后即使 result 仍残留也不再展示",
+                !failAgain.Contains("上次恢复结果") && File.Exists(resultPath), failAgain);
+
+            // 4) marker 存在但结果为空：消费 marker，不展示旧内容。
+            File.WriteAllText(resultPath, "", utf8);
+            UpdateService.WriteRestorePendingMarker(markerPath, "1.85.20", DateTime.Now);
+            var emptyText = UpdateService.GetRestoreStatusText(out _);
+            Check("恢复展示：标记存在但结果为空时消费标记且不展示",
+                !emptyText.Contains("上次恢复结果") && !File.Exists(markerPath), emptyText);
+
+            // 5) 启动捕获：一次性消费 marker，报告留在本次进程内存里（About 页切页/刷新不丢）；模拟再次重启后不展示。
+            UpdateService.ResetStartupRestoreReportForTest();
+            File.WriteAllText(resultPath, "OK v1.85.20", utf8);
+            UpdateService.WriteRestorePendingMarker(markerPath, "1.85.20", DateTime.Now);
+            var startupReport = UpdateService.CaptureStartupRestoreReport();
+            Check("启动恢复报告：启动时读取标记对应结果并消费标记、保留 result 文件",
+                startupReport == "上次恢复结果：成功（OK v1.85.20）" && !File.Exists(markerPath) && File.Exists(resultPath),
+                startupReport ?? "null");
+            var about1 = UpdateService.GetRestoreStatusText(out _);
+            var about2 = UpdateService.GetRestoreStatusText(out _);
+            Check("启动恢复报告：本次进程内反复刷新 About 状态仍能看到同一次结果",
+                about1.Contains("上次恢复结果：成功（OK v1.85.20）") && about2.Contains("上次恢复结果：成功（OK v1.85.20）"), about2);
+            UpdateService.ResetStartupRestoreReportForTest(); // 模拟再次重启：新进程内存快照为空且 marker 已被消费
+            var nextStart = UpdateService.GetRestoreStatusText(out _);
+            Check("启动恢复报告：再次重启（无 marker、无内存快照）不再展示上次成功结果",
+                !nextStart.Contains("上次恢复结果") && File.Exists(resultPath), nextStart);
+
+            // 6) 直接执行恢复脚本（不经过 TrySchedule）也必须写 marker：由恢复脚本测试检查脚本全文；
+            //    这里静态确认 TrySchedule 成功启动脚本前会写 marker，并在启动失败时撤销。
+            var sourcePath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "src", "GTBox.App", "UpdateService.cs"));
+            if (File.Exists(sourcePath))
+            {
+                var src = File.ReadAllText(sourcePath);
+                var startIdx = src.IndexOf("public static bool TryScheduleRestoreLastBackup", StringComparison.Ordinal);
+                var endIdx = startIdx >= 0 ? src.IndexOf("internal static string? FormatRestoreResultReport", startIdx, StringComparison.Ordinal) : -1;
+                var region = startIdx >= 0 && endIdx > startIdx ? src.Substring(startIdx, endIdx - startIdx) : "";
+                Check("恢复标记：TryScheduleRestoreLastBackup 成功启动脚本前写 restore-pending.flag，启动失败时撤销",
+                    region.Contains("WriteRestorePendingMarker(RestorePendingMarkerPath, manifest.FromVersion") &&
+                    region.Contains("TryDeleteRestorePendingMarker(RestorePendingMarkerPath)"),
+                    $"regionLen={region.Length}");
+            }
+            else
+            {
+                Check("恢复标记：TryScheduleRestoreLastBackup 成功启动脚本前写 restore-pending.flag，启动失败时撤销", true, "安装包无源码树，跳过源码静态断言");
+            }
+        }
+        catch (Exception ex)
+        {
+            Check("恢复展示：一次性消费回归不崩", false, ex.GetType().Name + ": " + ex.Message);
+        }
+        finally
+        {
+            UpdateService.ResetStartupRestoreReportForTest();
+            try
+            {
+                if (resultExisted) File.WriteAllText(resultPath, oldResult ?? "", utf8);
+                else if (File.Exists(resultPath)) File.Delete(resultPath);
+            }
+            catch { }
+            try
+            {
+                if (markerExisted) File.WriteAllText(markerPath, oldMarker ?? "", utf8);
+                else if (File.Exists(markerPath)) File.Delete(markerPath);
+            }
+            catch { }
         }
     }
 }

@@ -154,12 +154,28 @@ public partial class MainViewModel
         }
     }
 
-    /// <summary>翻译周期/结束的轻量保存回调：只在当前线程捕获不可变快照入队，重活交给后台单写线程。</summary>
-    private void RequestTranslationSave(TranslationProject project, TranslationCache cache, string reason)
+    /// <summary>
+    /// 翻译周期/结束的保存回调：返回项目快照是否真正落盘（ProjectSaveQueue.Enqueue 的结果）。
+    /// 由 TranslationService 在线程池调用，因此这里等待 Enqueue 完成不会阻塞 UI 线程；
+    /// 若队列写盘失败、被外部版本冲突拒绝或入队异常，一律返回 false，由翻译服务置 saveFailed 并在返回前抛 ProjectSaveFailedException。
+    /// </summary>
+    private bool RequestTranslationSave(TranslationProject project, TranslationCache cache, string reason)
     {
-        _ = ProjectSaveQueue.Enqueue(project, "translation:" + reason);
-        // cache.Save 的整个序列化+原子替换现在持有内部锁；放后台，避免翻译结束在 UI 线程同步写大缓存。
-        _ = Task.Run(() => { try { cache.Save(reason == "final"); } catch { } });
+        var saved = false;
+        try
+        {
+            saved = ProjectSaveQueue.Enqueue(project, "translation:" + reason).GetAwaiter().GetResult();
+        }
+        catch (Exception ex)
+        {
+            GTBox.Core.Log.Warn($"翻译检查点保存（{reason}）入队失败：{ex.Message}");
+            saved = false;
+        }
+        // 缓存只是加速数据：项目保存失败时也尽力写缓存，但绝不让缓存结果掩盖项目保存失败。
+        try { cache.Save(reason == "final"); }
+        catch (Exception ex) { GTBox.Core.Log.Warn("保存翻译缓存失败：" + ex.Message); }
+        if (!saved) GTBox.Core.Log.Warn($"翻译检查点保存（{reason}）失败或被外部版本冲突拒绝：{project.GameId}");
+        return saved;
     }
 
     private void CommitLoadedProject(TranslationProject? loaded, string srcSnap, string tgtSnap, CancellationTokenSource cts)

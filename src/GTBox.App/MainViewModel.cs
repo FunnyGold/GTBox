@@ -1948,6 +1948,16 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             }
             StatusText = "队列执行完成";
         }
+        catch (ProjectSaveFailedException ex)
+        {
+            // 保存失败/外部版本冲突：绝不能让队列显示“完成/已完成的部分已保存”。
+            foreach (var q in pending.Where(q => q.Status.StartsWith("翻译中") || q.Status.StartsWith("回写") || q.Status == "待处理"))
+                q.Status = "保存失败";
+            Log.Error(ex.ToString());
+            StatusText = "队列已停止：翻译结果保存失败或被外部版本冲突拒绝，磁盘未被覆盖";
+            BusyText = "保存失败";
+            Ui.Error("翻译结果保存失败：" + ex.Message);
+        }
         catch (OperationCanceledException)
         {
             foreach (var q in pending.Where(q => q.Status.StartsWith("翻译中") || q.Status.StartsWith("回写") || q.Status == "待处理"))
@@ -2031,6 +2041,14 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             StatusText = $"翻译完成：{project.DoneCount}/{project.Total}" + timingText + rate + (usageText.Length > 0 ? " · " + usageText : "");
             if (project.FailedCount > 0)
                 Ui.Info($"有 {project.FailedCount} 条翻译失败，可在列表中筛选“失败”查看原因。");
+        }
+        catch (ProjectSaveFailedException ex)
+        {
+            // 保存失败/外部版本冲突：不得更新为“翻译完成”，也不得走取消分支的“已完成的部分已保存”。
+            Log.Error(ex.ToString());
+            StatusText = "翻译结果保存失败或被外部版本冲突拒绝，磁盘未被覆盖";
+            BusyText = "保存失败";
+            Ui.Error("翻译结果保存失败：" + ex.Message);
         }
         catch (OperationCanceledException)
         {

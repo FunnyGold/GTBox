@@ -311,7 +311,12 @@ public static partial class SelfTest
             var vbsWithPid = UpdateService.BuildRestoreLauncherVbs(@"C:\用户\数据\updates\restore-last.cmd", @"C:\用户\数据\pre-update-20261218-100005", @"C:\程序\GTBox", @"C:\日志\restore.log", @"C:\结果\restore-result.txt", 4242);
             var main = validManifest!.Files.First(f => f.RelativePath == "bin/GTBox.exe");
             var cli = validManifest.Files.First(f => f.RelativePath == "bin/gtbox-cli.exe");
+            var resultWrites = script.Split(new[] { ">\"%RESULT%\"" }, StringSplitOptions.None).Length - 1;
+            var markerWrites = script.Split(new[] { ">\"%MARKER%\"" }, StringSplitOptions.None).Length - 1;
             var scriptOk = script.All(c => c < 128) &&
+                           script.Contains("for %%I in (\"%RESULT%\") do set \"MARKER=%%~dpIrestore-pending.flag\"") &&
+                           script.Contains("echo v1.85.25 %date% %time%>\"%MARKER%\"") &&
+                           resultWrites > 0 && markerWrites == resultWrites &&
                            script.Contains("certutil -hashfile \"%BACKUP%\\bin\\GTBox.exe\" SHA256") &&
                            script.Contains("certutil -hashfile \"%BACKUP%\\bin\\gtbox-cli.exe\" SHA256") &&
                            script.Contains("certutil -hashfile \"%APP%\\GTBox.exe\" SHA256") &&
@@ -370,7 +375,13 @@ public static partial class SelfTest
                            !script.Contains("echo FAIL_MOVE>\"%RESULT%\"") &&
                            script.Contains("start \"\" \"%APP%\\GTBox.exe\"");
             Check("恢复脚本：先验源哈希→等本目录 GTBox 退出→暂存并验大小/哈希→备份当前双 EXE→成对替换→再验目标→失败按标记回滚并清理→写结果重启（纯 ASCII）", scriptOk,
-                $"len={script.Length} mainHash={main.Sha256[..12]}…");
+                $"len={script.Length} mainHash={main.Sha256[..12]}… resultWrites={resultWrites} markerWrites={markerWrites}");
+            Check("恢复脚本：每个成功/失败结果写出后都同步写 restore-pending.flag（同目录，直接执行脚本也能一次性展示）",
+                resultWrites == 10 && markerWrites == resultWrites &&
+                script.Contains("echo FAIL_MISSING>\"%RESULT%\"") &&
+                script.Contains("echo FAIL_TIMEOUT>\"%RESULT%\"") &&
+                script.Contains("echo FAIL_ROLLBACK>\"%RESULT%\""),
+                $"resultWrites={resultWrites} markerWrites={markerWrites}");
             Check("恢复启动器：wscript 隐藏运行，Unicode 环境变量传备份/安装/日志/结果路径",
                 vbs.Contains("env(\"GTBOX_RESTORE_BACKUP\")") && vbs.Contains("env(\"GTBOX_RESTORE_APP\")") &&
                 vbs.Contains("env(\"GTBOX_RESTORE_LOG\")") && vbs.Contains("env(\"GTBOX_RESTORE_RESULT\")") &&

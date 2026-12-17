@@ -2,6 +2,7 @@ using System.IO;
 using GTBox.Core;
 using GTBox.Core.Models;
 using GTBox.Core.Storage;
+using GTBox.Core.Translation;
 
 namespace GTBox.App;
 
@@ -508,6 +509,296 @@ public static partial class SelfTest
                 lockedRetryOk && lockedRetryDisk?.Segments[0].Translated == "LOCKED-RELEASED-SAVE-OK"
                 && lockedRetryDisk!.Revision > lockedBeforeRev && !File.Exists(sharedTmp),
                 $"save={lockedRetryOk} disk={lockedRetryDisk?.Segments[0].Translated} rev={lockedBeforeRev}->{lockedRetryDisk?.Revision} tmpLeft={File.Exists(sharedTmp)}");
+
+            // 19) F1 回归：RestoreBackup 选中 Revision=long.MaxValue 的备份时，NextRevision 溢出必须在
+            //     BackupBeforeSave / 轮转 / 写盘之前失败：当前项目字节、备份列表与数量均保持不变。
+            var maxRestoreId = "selftest-maxrestore-" + Guid.NewGuid().ToString("N")[..8];
+            try
+            {
+                var currentP = Make("CURRENT-BEFORE-MAX-RESTORE");
+                currentP.GameId = maxRestoreId;
+                currentP.WriteOwnerId = "selftest-owner-" + maxRestoreId;
+                var maxSeedOk = ProjectStore.Save(currentP);
+                // 先积累到 KeepBackups 份备份，再放入合成的 long.MaxValue 备份；
+                // 旧实现失败前会 BackupBeforeSave 并轮转掉最旧一份，名单/数量必然变化。
+                for (var i = 0; i < ProjectStore.KeepBackups; i++)
+                {
+                    currentP.GameTitle = "当前项目-" + i;
+                    maxSeedOk &= ProjectStore.Save(currentP);
+                }
+                var maxBackupDir = ProjectStore.BackupDirFor(maxRestoreId);
+                Directory.CreateDirectory(maxBackupDir);
+                var maxBackupPath = Path.Combine(maxBackupDir, "20991218-235959-999.json");
+                var maxBackupP = Make("MAX-REV-BACKUP");
+                maxBackupP.GameId = maxRestoreId;
+                maxBackupP.WriteOwnerId = "selftest-max-backup-owner-" + maxRestoreId;
+                maxBackupP.Revision = long.MaxValue;
+                File.WriteAllText(maxBackupPath, System.Text.Json.JsonSerializer.Serialize(maxBackupP));
+                var maxRestorePath = ProjectStore.PathFor(maxRestoreId);
+                var maxRestoreTmp = maxRestorePath + ".tmp";
+                var maxBytesBefore = File.ReadAllBytes(maxRestorePath);
+                var maxNamesBefore = ProjectStore.ListBackups(maxRestoreId).Select(b => Path.GetFileName(b.path)).ToArray();
+                var maxCountBefore = maxNamesBefore.Length;
+                var (maxRestoreOk, maxRestoreMsg, maxRestoreProject) = ProjectStore.RestoreBackup(maxRestoreId);
+                var maxBytesAfter = File.ReadAllBytes(maxRestorePath);
+                var maxNamesAfter = ProjectStore.ListBackups(maxRestoreId).Select(b => Path.GetFileName(b.path)).ToArray();
+                Check("F1 回归：RestoreBackup 遇 maxrev 备份在产生任何备份/轮转前失败，当前文件与备份列表/数量不变",
+                    maxSeedOk && !maxRestoreOk && maxRestoreProject is null
+                    && maxBytesAfter.AsSpan().SequenceEqual(maxBytesBefore)
+                    && maxCountBefore >= ProjectStore.KeepBackups + 1
+                    && maxNamesAfter.Length == maxCountBefore
+                    && maxNamesAfter.SequenceEqual(maxNamesBefore)
+                    && !File.Exists(maxRestoreTmp),
+                    $"ok={maxRestoreOk} msg={maxRestoreMsg} bytesPreserved={maxBytesAfter.AsSpan().SequenceEqual(maxBytesBefore)} backupsBefore={maxCountBefore} backupsAfter={maxNamesAfter.Length} namesSame={maxNamesAfter.SequenceEqual(maxNamesBefore)} tmpLeft={File.Exists(maxRestoreTmp)}");
+            }
+            catch (Exception ex)
+            {
+                Check("F1 回归：RestoreBackup maxrev 恢复测试不崩", false, ex.GetType().Name + ": " + ex.Message);
+            }
+            finally
+            {
+                try
+                {
+                    ProjectStore.Delete(maxRestoreId);
+                    var maxDir = ProjectStore.BackupDirFor(maxRestoreId);
+                    if (Directory.Exists(maxDir)) Directory.Delete(maxDir, true);
+                }
+                catch { }
+            }
+
+            // 20) High2 回归：翻译 checkpoint 必须把真实保存失败传播给翻译调用方，取消不得掩盖保存失败。
+            {
+                TranslationProject MakeTrans(string id, int count, string provider)
+                {
+                    var p = new TranslationProject
+                    {
+                        GameId = id, GameTitle = "TransSave", EngineId = "mv",
+                        SourceLang = "ja", TargetLang = "zh-CN", ProviderId = provider,
+                        WriteOwnerId = "selftest-owner-" + id,
+                        AllowLegacyOverwrite = true
+                    };
+                    for (var i = 0; i < count; i++)
+                        p.Segments.Add(new Segment
+                        {
+                            Id = "t" + i, File = "Map" + i.ToString("000") + ".json", Locator = i.ToString(),
+                            Kind = "message", Original = "セリフ " + i
+                        });
+                    return p;
+                }
+                AppSettings MakeSettings(string provider) => new()
+                {
+                    ProviderId = provider, SourceLang = "ja", TargetLang = "zh-CN",
+                    Concurrency = 1, BatchOverride = 1, CacheEnabled = false, UseGlossary = false,
+                    ProtectControlCodes = false, ContextScope = "file", RetryCount = 0
+                };
+
+                // 20a) checkpoint 返回 false：抛 ProjectSaveFailedException，且不报告“翻译完成”。
+                var failProj = MakeTrans("selftest-transsave-false", 2, "echo");
+                var failMessages = new List<string>();
+                var failProgress = new SyncProgress(p => { lock (failMessages) failMessages.Add(p.Message); });
+                Exception? falseEx = null;
+                try
+                {
+                    new TranslationService().RunAsync(failProj, MakeSettings("echo"), new GlossaryStore(),
+                        new TranslationCache(), _ => true, failProgress, CancellationToken.None,
+                        checkpoint: (_, _, _) => false).GetAwaiter().GetResult();
+                }
+                catch (Exception ex) { falseEx = ex; }
+                bool anyDoneMessage;
+                lock (failMessages) anyDoneMessage = failMessages.Any(m => m.Contains("翻译完成"));
+                Check("High2：checkpoint 返回 false → 抛 ProjectSaveFailedException 且不上报翻译完成",
+                    falseEx is ProjectSaveFailedException && !anyDoneMessage,
+                    $"ex={falseEx?.GetType().Name ?? "null"} done={anyDoneMessage}");
+
+                // 20b) 取消 + checkpoint=false：保存失败优先于 OperationCanceledException。
+                var cancelProj = MakeTrans("selftest-transsave-cancel", 4, "echoslow");
+                using (var cts = new CancellationTokenSource())
+                {
+                    var cancelTask = Task.Run(async () => { await Task.Delay(60); cts.Cancel(); });
+                    Exception? cancelSaveEx = null;
+                    try
+                    {
+                        new TranslationService().RunAsync(cancelProj, MakeSettings("echoslow"), new GlossaryStore(),
+                            new TranslationCache(), _ => true, null, cts.Token,
+                            checkpoint: (_, _, _) => false).GetAwaiter().GetResult();
+                    }
+                    catch (Exception ex) { cancelSaveEx = ex; }
+                    cancelTask.GetAwaiter().GetResult();
+                    Check("High2：取消 + checkpoint=false → ProjectSaveFailedException 优先（不被取消掩盖）",
+                        cancelSaveEx is ProjectSaveFailedException, cancelSaveEx?.GetType().Name ?? "null");
+                }
+
+                // 20c) 正常取消 + checkpoint=true：仍是 OperationCanceledException。
+                var cancelOkProj = MakeTrans("selftest-transsave-cancel-ok", 4, "echoslow");
+                using (var cts = new CancellationTokenSource())
+                {
+                    var cancelTask = Task.Run(async () => { await Task.Delay(60); cts.Cancel(); });
+                    Exception? cancelOkEx = null;
+                    try
+                    {
+                        new TranslationService().RunAsync(cancelOkProj, MakeSettings("echoslow"), new GlossaryStore(),
+                            new TranslationCache(), _ => true, null, cts.Token,
+                            checkpoint: (_, _, _) => true).GetAwaiter().GetResult();
+                    }
+                    catch (Exception ex) { cancelOkEx = ex; }
+                    cancelTask.GetAwaiter().GetResult();
+                    Check("High2：正常取消 + checkpoint=true 仍走原取消路径",
+                        cancelOkEx is OperationCanceledException && cancelOkEx is not ProjectSaveFailedException,
+                        cancelOkEx?.GetType().Name ?? "null");
+                }
+
+                // 20d) 端到端：真实 ProjectSaveQueue 写盘失败（注入 false）→ 翻译调用方看到 ProjectSaveFailedException，旧磁盘不变；恢复后同队列可成功。
+                var queueFailId = "selftest-transsave-queue-" + Guid.NewGuid().ToString("N")[..8];
+                try
+                {
+                    var queueProj = MakeTrans(queueFailId, 2, "echo");
+                    queueProj.Segments[0].Translated = "OLD-DISK";
+                    var seedOk = ProjectStore.Save(queueProj);
+                    var queueCheckpoint = new Func<TranslationProject, TranslationCache, string, bool>((p, c, reason) =>
+                    {
+                        var ok = ProjectSaveQueue.Enqueue(p, "translation:" + reason).GetAwaiter().GetResult();
+                        try { c.Save(reason == "final"); } catch { }
+                        return ok;
+                    });
+                    ProjectSaveQueue.TestWriteOverride = (id, json) => false;
+                    Exception? queueEx = null;
+                    try
+                    {
+                        new TranslationService().RunAsync(queueProj, MakeSettings("echo"), new GlossaryStore(),
+                            new TranslationCache(), _ => true, null, CancellationToken.None,
+                            checkpoint: queueCheckpoint).GetAwaiter().GetResult();
+                    }
+                    catch (Exception ex) { queueEx = ex; }
+                    ProjectSaveQueue.TestWriteOverride = null;
+                    var queueFlushed = ProjectSaveQueue.FlushAsync(queueFailId).GetAwaiter().GetResult();
+                    var diskAfterFail = ProjectStore.Load(queueFailId)?.Segments[0].Translated;
+                    Check("High2：真实队列写盘失败 → 翻译抛出 ProjectSaveFailedException，旧磁盘内容不被覆盖",
+                        seedOk && queueEx is ProjectSaveFailedException && diskAfterFail == "OLD-DISK",
+                        $"seed={seedOk} ex={queueEx?.GetType().Name ?? "null"} disk={diskAfterFail} flush={queueFlushed}");
+
+                    var recoverOk = ProjectSaveQueue.Enqueue(queueProj, "translation:retry").GetAwaiter().GetResult();
+                    var diskAfterRecover = ProjectStore.Load(queueFailId)?.Segments[0].Translated;
+                    Check("High2：写盘故障恢复后同一队列可成功保存翻译结果",
+                        recoverOk && diskAfterRecover is not null && diskAfterRecover.StartsWith("【译】"),
+                        $"ok={recoverOk} disk={diskAfterRecover}");
+                }
+                finally
+                {
+                    ProjectSaveQueue.TestWriteOverride = null;
+                    try { ProjectSaveQueue.FlushAllAsync().GetAwaiter().GetResult(); } catch { }
+                    ProjectStore.Delete(queueFailId);
+                    var qDir = ProjectStore.BackupDirFor(queueFailId);
+                    if (Directory.Exists(qDir)) Directory.Delete(qDir, true);
+                }
+            }
+
+            // 21) M1 回归：满备份 + 恢复最旧备份 + 目标写入失败（FileShare.Read 阻塞）时，
+            //     不得提前轮转删除被选中的最旧备份；当前文件不变、所有原备份仍在、无 .tmp。
+            //     正常恢复成功时仍先备份当前状态，成功后轮转至 KeepBackups。
+            {
+                string[] SeedM1Backups(string id)
+                {
+                    var seed = Make("M1-INITIAL");
+                    seed.GameId = id;
+                    seed.WriteOwnerId = "selftest-owner-" + id;
+                    var seedOk = ProjectStore.Save(seed);
+                    for (var i = 0; i < ProjectStore.KeepBackups; i++)
+                    {
+                        seed.GameTitle = "M1-当前-" + i;
+                        seed.Segments[0].Translated = "M1-CURRENT-" + i;
+                        seedOk &= ProjectStore.Save(seed);
+                    }
+                    return seedOk ? ProjectStore.ListBackups(id).Select(b => Path.GetFileName(b.path)!).ToArray() : Array.Empty<string>();
+                }
+                void CleanupM1(string id)
+                {
+                    try
+                    {
+                        ProjectStore.Delete(id);
+                        var dir = ProjectStore.BackupDirFor(id);
+                        if (Directory.Exists(dir)) Directory.Delete(dir, true);
+                    }
+                    catch { }
+                }
+
+                // 21a) 失败路径：目标被 FileShare.Read（允许读、拒绝写/删除）句柄阻塞。
+                var m1FailId = "selftest-m1-fail-" + Guid.NewGuid().ToString("N")[..8];
+                try
+                {
+                    var seededNames = SeedM1Backups(m1FailId);
+                    var m1Backups = ProjectStore.ListBackups(m1FailId);
+                    var m1Oldest = m1Backups[^1];
+                    var m1OldestName = Path.GetFileName(m1Oldest.path);
+                    var m1Expected = System.Text.Json.JsonSerializer.Deserialize<TranslationProject>(File.ReadAllText(m1Oldest.path))!;
+                    var m1OldestBytes = File.ReadAllBytes(m1Oldest.path);
+                    var m1OriginalNames = m1Backups.Select(b => Path.GetFileName(b.path)!).ToArray();
+                    var m1FailPath = ProjectStore.PathFor(m1FailId);
+                    var m1FailTmp = m1FailPath + ".tmp";
+                    var m1CurrentBytes = File.ReadAllBytes(m1FailPath);
+                    var m1CurrentRev = ProjectStore.Load(m1FailId)!.Revision;
+                    bool m1FailOk; string m1FailMsg; TranslationProject? m1FailProject;
+                    using (var blocker = new FileStream(m1FailPath, FileMode.Open, FileAccess.Read, FileShare.Read))
+                    {
+                        blocker.ReadByte();
+                        (m1FailOk, m1FailMsg, m1FailProject) = ProjectStore.RestoreBackup(m1FailId, m1OldestName);
+                    }
+                    var m1FailAfterNames = ProjectStore.ListBackups(m1FailId).Select(b => Path.GetFileName(b.path)!).ToArray();
+                    var m1OriginalAllStillThere = m1OriginalNames.All(n => m1FailAfterNames.Contains(n, StringComparer.OrdinalIgnoreCase));
+                    var m1OldestStillThere = File.Exists(m1Oldest.path);
+                    var m1OldestIntact = m1OldestStillThere && File.ReadAllBytes(m1Oldest.path).AsSpan().SequenceEqual(m1OldestBytes);
+                    var m1FailBytesAfter = File.ReadAllBytes(m1FailPath);
+                    Check("M1 回归：满备份恢复最旧备份遇目标写入失败 → 失败、当前文件不变、所有原备份仍在（被选备份未被删）、无 .tmp 残留",
+                        seededNames.Length == ProjectStore.KeepBackups && !m1FailOk && m1FailProject is null
+                        && m1OriginalAllStillThere && m1OldestStillThere && m1OldestIntact
+                        && m1FailAfterNames.Length >= m1OriginalNames.Length
+                        && m1FailBytesAfter.AsSpan().SequenceEqual(m1CurrentBytes)
+                        && ProjectStore.Load(m1FailId)?.Revision == m1CurrentRev
+                        && !File.Exists(m1FailTmp),
+                        $"ok={m1FailOk} msg={m1FailMsg} originalBackups={m1OriginalNames.Length} after={m1FailAfterNames.Length} originalAllStillThere={m1OriginalAllStillThere} oldestStillThere={m1OldestStillThere} oldestIntact={m1OldestIntact} bytesPreserved={m1FailBytesAfter.AsSpan().SequenceEqual(m1CurrentBytes)} tmpLeft={File.Exists(m1FailTmp)}");
+                }
+                catch (Exception ex)
+                {
+                    Check("M1 回归：写入失败保护最旧备份测试不崩", false, ex.GetType().Name + ": " + ex.Message);
+                }
+                finally { CleanupM1(m1FailId); }
+
+                // 21b) 成功路径：恢复最旧备份仍先备份当前状态，成功后轮转恰好 KeepBackups 份。
+                var m1OkId = "selftest-m1-ok-" + Guid.NewGuid().ToString("N")[..8];
+                try
+                {
+                    var seededNames = SeedM1Backups(m1OkId);
+                    var m1Backups = ProjectStore.ListBackups(m1OkId);
+                    var m1Oldest = m1Backups[^1];
+                    var m1OldestName = Path.GetFileName(m1Oldest.path);
+                    var m1Expected = System.Text.Json.JsonSerializer.Deserialize<TranslationProject>(File.ReadAllText(m1Oldest.path))!;
+                    var m1OkPath = ProjectStore.PathFor(m1OkId);
+                    var m1OkTmp = m1OkPath + ".tmp";
+                    var m1CurrentBytes = File.ReadAllBytes(m1OkPath);
+                    var m1CurrentRev = ProjectStore.Load(m1OkId)!.Revision;
+                    var (m1Ok, m1OkMsg, m1Restored) = ProjectStore.RestoreBackup(m1OkId, m1OldestName);
+                    var m1Disk = ProjectStore.Load(m1OkId);
+                    var m1After = ProjectStore.ListBackups(m1OkId);
+                    var m1AfterNames = m1After.Select(b => Path.GetFileName(b.path)!).ToArray();
+                    var m1PreRestoreBackedUp = m1After.Any(b =>
+                    {
+                        try { return File.ReadAllBytes(b.path).AsSpan().SequenceEqual(m1CurrentBytes); }
+                        catch { return false; }
+                    });
+                    Check("M1 回归：正常恢复成功仍先备份当前状态，并在成功后轮转至 KeepBackups、无 .tmp",
+                        seededNames.Length == ProjectStore.KeepBackups && m1Ok && m1Restored is not null && m1Disk is not null
+                        && m1Disk.GameTitle == m1Expected.GameTitle && m1Disk.Segments[0].Translated == m1Expected.Segments[0].Translated
+                        && m1Restored.GameTitle == m1Expected.GameTitle && m1Disk.Revision == m1Restored.Revision && m1Restored.Revision > m1CurrentRev
+                        && m1After.Count == ProjectStore.KeepBackups && m1PreRestoreBackedUp
+                        && !m1AfterNames.Contains(m1OldestName, StringComparer.OrdinalIgnoreCase)
+                        && !File.Exists(m1OkTmp),
+                        $"ok={m1Ok} msg={m1OkMsg} diskTitle={m1Disk?.GameTitle} rev={m1CurrentRev}->{m1Disk?.Revision} backupsAfter={m1After.Count} preRestoreBackedUp={m1PreRestoreBackedUp} oldestRotatedOut={!m1AfterNames.Contains(m1OldestName, StringComparer.OrdinalIgnoreCase)} tmpLeft={File.Exists(m1OkTmp)}");
+                }
+                catch (Exception ex)
+                {
+                    Check("M1 回归：正常恢复备份轮转测试不崩", false, ex.GetType().Name + ": " + ex.Message);
+                }
+                finally { CleanupM1(m1OkId); }
+            }
         }
         catch (Exception ex)
         {
@@ -528,5 +819,13 @@ public static partial class SelfTest
             }
             catch { }
         }
+    }
+
+    /// <summary>自测用同步 IProgress：不借助线程池投递，断言时不会漏掉已 Report 的消息。</summary>
+    private sealed class SyncProgress : IProgress<TranslationProgress>
+    {
+        private readonly Action<TranslationProgress> _report;
+        public SyncProgress(Action<TranslationProgress> report) => _report = report;
+        public void Report(TranslationProgress value) => _report(value);
     }
 }

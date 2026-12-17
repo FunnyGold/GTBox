@@ -7,8 +7,8 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>GTBox.Core</AssemblyName>
     <RootNamespace>GTBox.Core</RootNamespace>
-    <Version>1.85.26</Version>
-    <FileVersion>1.85.26.0</FileVersion>
+    <Version>1.85.28</Version>
+    <FileVersion>1.85.28.0</FileVersion>
     <InvariantGlobalization>false</InvariantGlobalization>
   </PropertyGroup>
 

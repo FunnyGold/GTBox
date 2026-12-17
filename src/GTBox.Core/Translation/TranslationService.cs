@@ -29,6 +29,72 @@ public sealed class UnfulfilledHit
     }
 }
 
+/// <summary>术语表/翻译缓存共用的原子写与跨进程锁小工具（不改主存档 ProjectStore）。</summary>
+internal static class TranslationFileIo
+{
+    private static readonly UTF8Encoding Utf8NoBom = new(false);
+
+    public static string LockName(string scope, string path)
+        => "Local\\GTBox_" + scope + "_" + Convert.ToHexString(SHA1.HashData(Encoding.UTF8.GetBytes(path)))[..24];
+
+    private static bool Wait(Mutex mutex)
+    {
+        try { return mutex.WaitOne(TimeSpan.FromSeconds(10)); }
+        catch (AbandonedMutexException) { return true; }   // 上个持有者崩溃：现在本进程持有锁
+    }
+
+    /// <summary>进程内/跨进程串行执行；拿不到命名锁时返回 false（调用方保留本地修改，下次重试）。</summary>
+    public static bool RunLocked(string scope, string path, Action action)
+    {
+        using var mutex = new Mutex(false, LockName(scope, path));
+        bool held = false;
+        try
+        {
+            held = Wait(mutex);
+            if (!held) return false;
+            action();
+            return true;
+        }
+        finally { if (held) { try { mutex.ReleaseMutex(); } catch { } } }
+    }
+
+    private static bool IsReplaceUnsupported(Exception ex)
+    {
+        if (ex is NotSupportedException) return true;
+        if (ex is not IOException io) return false;
+        var code = io.HResult & 0xFFFF;
+        return code is 1 or 50 or 87 or 120;   // Windows：替换操作不受支持，才允许回退 Move
+    }
+
+    /// <summary>同目录唯一临时文件 + File.Replace 原子替换；失败清 tmp，旧文件保持完整。</summary>
+    public static void WriteTextAtomic(string target, string content, bool backupOld = false)
+    {
+        var tmp = target + "." + Environment.ProcessId + "." + Guid.NewGuid().ToString("N")[..8] + ".tmp";
+        try
+        {
+            File.WriteAllText(tmp, content, Utf8NoBom);
+            if (File.Exists(target))
+            {
+                try
+                {
+                    File.Replace(tmp, target, backupOld ? target + ".bak" : null, ignoreMetadataErrors: true);
+                    return;
+                }
+                catch (FileNotFoundException) { /* 目标在检查后消失：按不存在走 Move */ }
+                catch (DirectoryNotFoundException) { throw; }
+                catch (Exception ex) when (IsReplaceUnsupported(ex)) { /* 平台/文件系统不支持替换：回退 Move */ }
+                if (backupOld) { try { File.Copy(target, target + ".bak", true); } catch { } }
+            }
+            if (!File.Exists(target)) File.Move(tmp, target);
+            else File.Move(tmp, target, true);
+        }
+        finally
+        {
+            try { if (File.Exists(tmp)) File.Delete(tmp); } catch { }
+        }
+    }
+}
+
 public sealed class GlossaryStore
 {
     private static readonly JsonSerializerOptions Options = new()
@@ -39,6 +105,9 @@ public sealed class GlossaryStore
     };
 
     public List<GlossaryEntry> Entries { get; private set; } = new();
+
+    // 同一进程内 GUI 线程保存与后台读取串行；跨进程由 glossary.json 路径派生的命名锁串行。
+    private readonly object _gate = new();
 
     // 上次保存时的译文快照：用来发现"改了哪条译文"，并把旧译法记进 History
     private readonly Dictionary<GlossaryEntry, string> _snapshot = new();
@@ -63,68 +132,115 @@ public sealed class GlossaryStore
 
     public void Load()
     {
-        var existed = File.Exists(AppPaths.GlossaryFile);
+        lock (_gate)
+        {
+            var path = AppPaths.GlossaryFile;
+            var seed = false;
+            bool acquired;
+            try
+            {
+                acquired = TranslationFileIo.RunLocked("Glossary", path, () =>
+                {
+                    if (!File.Exists(path))
+                    {
+                        // 第一次运行：留一条示例，告诉用户这个表怎么填（锁外再 Save，避免同线程重复获取命名锁）
+                        Entries = new List<GlossaryEntry> { new() { Source = "勇者", Target = "勇士", Enabled = true } };
+                        ResetSnapshot();
+                        seed = true;
+                        return;
+                    }
+                    try
+                    {
+                        Entries = ReadEntries(path);
+                    }
+                    catch (Exception ex)
+                    {
+                        // 坏档：留唯一命名的 .corrupt 副本、保留原文件，再当作空表；下次 Save 前还会重新检查。
+                        Log.Warn("读取术语表失败：" + ex.Message);
+                        QuarantineCorrupt(path, "加载时解析失败：" + ex.Message);
+                        Entries = new List<GlossaryEntry>();
+                    }
+                    ResetSnapshot();
+                });
+            }
+            catch (Exception ex)
+            {
+                Log.Warn("读取术语表失败：" + ex.Message);
+                acquired = false;
+            }
+            if (!acquired) { Log.Warn("读取术语表失败：等待其他 GTBox 进程释放术语表文件锁超时"); return; }
+            if (seed) Save();
+        }
+    }
+
+    private static List<GlossaryEntry> ReadEntries(string path)
+    {
+        var list = JsonSerializer.Deserialize<List<GlossaryEntry>>(File.ReadAllText(path, Encoding.UTF8), Options);
+        if (list is null) throw new InvalidDataException("术语表顶层不是数组");
+        if (list.Any(e => e is null)) throw new InvalidDataException("术语表里包含空条目");
+        return list;
+    }
+
+    /// <summary>把损坏文件复制成唯一命名的 .corrupt-* 留档（保留原文件供排障）；失败返回 null。</summary>
+    private static string? QuarantineCorrupt(string path, string reason)
+    {
         try
         {
-            if (existed)
-                Entries = JsonSerializer.Deserialize<List<GlossaryEntry>>(
-                    File.ReadAllText(AppPaths.GlossaryFile), Options) ?? new();
+            if (!File.Exists(path)) return null;
+            var backup = path + ".corrupt-" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff") +
+                         "-" + Environment.ProcessId + "-" + Guid.NewGuid().ToString("N")[..8];
+            File.Copy(path, backup, false);
+            Log.Warn($"原术语表已留档为：{backup}（{reason}）");
+            return backup;
         }
         catch (Exception ex)
         {
-            // 坏档：先把原文件留个副本，再当作空表，绝不直接覆盖用户数据
-            Log.Warn("读取术语表失败：" + ex.Message);
-            try
-            {
-                var bad = AppPaths.GlossaryFile + ".corrupt-" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
-                File.Copy(AppPaths.GlossaryFile, bad, true);
-                Log.Warn("原术语表已备份为：" + bad);
-            }
-            catch { }
-            Entries = new List<GlossaryEntry>();
-            return;
-        }
-
-        if (!existed)
-        {
-            // 第一次运行：留一条示例，告诉用户这个表怎么填
-            Entries.Add(new GlossaryEntry { Source = "勇者", Target = "勇士", Enabled = true });
-            ResetSnapshot();
-            Save();
-        }
-        else
-        {
-            ResetSnapshot();
+            Log.Warn("术语表损坏留档失败：" + ex.Message);
+            return null;
         }
     }
 
     public void Save()
     {
-        // 先记历史：谁改了译文，旧译法存进去（最多留 5 条）
-        var now = DateTimeOffset.Now.ToUnixTimeMilliseconds();
-        foreach (var e in Entries)
+        lock (_gate)
         {
-            if (_snapshot.TryGetValue(e, out var old) && old != e.Target && !string.IsNullOrWhiteSpace(old))
+            try
             {
-                e.History.RemoveAll(h => h.OldTarget == e.Target);   // 改回来了就不留重复
-                e.History.Add(new GlossaryHistoryItem { OldTarget = old, ChangedAt = now });
-                while (e.History.Count > 5) e.History.RemoveAt(0);
-                Log.Info($"术语「{e.Source}」译文改动：{old} → {e.Target}（旧译法已记录，可用于替换已有译文）");
+                var path = AppPaths.GlossaryFile;
+                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                var acquired = TranslationFileIo.RunLocked("Glossary", path, () =>
+                {
+                    // 写前若磁盘文件损坏（例如 Load 之后被外部改坏），先留档；留档失败就放弃覆盖，绝不丢证据。
+                    if (File.Exists(path))
+                    {
+                        string? bad = null;
+                        try { ReadEntries(path); }
+                        catch (Exception ex) { bad = ex.Message; }
+                        if (bad is not null && QuarantineCorrupt(path, "保存前发现损坏：" + bad) is null)
+                            throw new IOException("术语表损坏且留档失败，保留原文件不覆盖");
+                    }
+
+                    // 先记历史：谁改了译文，旧译法存进去（最多留 5 条）
+                    var now = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+                    foreach (var e in Entries)
+                    {
+                        if (_snapshot.TryGetValue(e, out var old) && old != e.Target && !string.IsNullOrWhiteSpace(old))
+                        {
+                            e.History.RemoveAll(h => h.OldTarget == e.Target);   // 改回来了就不留重复
+                            e.History.Add(new GlossaryHistoryItem { OldTarget = old, ChangedAt = now });
+                            while (e.History.Count > 5) e.History.RemoveAt(0);
+                            Log.Info($"术语「{e.Source}」译文改动：{old} → {e.Target}（旧译法已记录，可用于替换已有译文）");
+                        }
+                        _snapshot[e] = e.Target;
+                    }
+
+                    var json = JsonSerializer.Serialize(Entries, Options);
+                    TranslationFileIo.WriteTextAtomic(path, json, backupOld: true);
+                });
+                if (!acquired) Log.Warn("保存术语表失败：等待其他 GTBox 进程释放术语表文件锁超时");
             }
-            _snapshot[e] = e.Target;
+            catch (Exception ex) { Log.Warn("保存术语表失败：" + ex.Message); }
         }
-        try
-        {
-            var json = JsonSerializer.Serialize(Entries, Options);
-            var tmp = AppPaths.GlossaryFile + ".tmp";
-            File.WriteAllText(tmp, json, new UTF8Encoding(false));
-            if (File.Exists(AppPaths.GlossaryFile))
-            {
-                try { File.Copy(AppPaths.GlossaryFile, AppPaths.GlossaryFile + ".bak", true); } catch { }
-            }
-            File.Move(tmp, AppPaths.GlossaryFile, true);
-        }
-        catch (Exception ex) { Log.Warn("保存术语表失败：" + ex.Message); }
     }
 
     public IReadOnlyList<GlossaryEntry> ActiveFor(string? gameId) => Entries
@@ -484,6 +600,9 @@ public sealed class TranslationCache
 {
     private static readonly JsonSerializerOptions Options = new() { WriteIndented = false };
     private Dictionary<string, string> _map = new();
+    // 自上次 Load/成功 Save 后本实例 Set 过的 key：与磁盘同 key 冲突时只有这些才保留内存值。
+    // 其余 key 以磁盘为准（别的实例可能刚更新过，旧内存不能把新值盖回去）。
+    private readonly HashSet<string> _pendingWrites = new(StringComparer.Ordinal);
     private bool _dirty;
     private DateTime _lastSave = DateTime.MinValue;
     // 翻译是并发的（批量 + 本机 HTTP 服务），Dictionary 不是线程安全的，必须加锁
@@ -491,21 +610,82 @@ public sealed class TranslationCache
 
     public int Count { get { lock (_gate) return _map.Count; } }
 
-    public void Load()
+    private static Dictionary<string, string> ParseCache(string text)
+    {
+        var loaded = JsonSerializer.Deserialize<Dictionary<string, string>>(text, Options);
+        if (loaded is null) throw new InvalidDataException("翻译缓存顶层不是 JSON 对象");
+        foreach (var kv in loaded)
+        {
+            if (string.IsNullOrEmpty(kv.Key) || kv.Value is null)
+                throw new InvalidDataException("翻译缓存包含空键或空值");
+        }
+        return new Dictionary<string, string>(loaded, StringComparer.Ordinal);
+    }
+
+    /// <summary>损坏缓存复制成唯一命名的 translation-cache.corrupt-*.json（保留原文件）；失败返回 null。</summary>
+    private static string? QuarantineCorrupt(string path, string reason)
     {
         try
         {
-            if (File.Exists(AppPaths.CacheFile))
-            {
-                var loaded = JsonSerializer.Deserialize<Dictionary<string, string>>(
-                    File.ReadAllText(AppPaths.CacheFile), Options) ?? new();
-                lock (_gate) _map = loaded;
-            }
+            if (!File.Exists(path)) return null;
+            var dir = Path.GetDirectoryName(path)!;
+            var name = Path.GetFileNameWithoutExtension(path);
+            var backup = Path.Combine(dir, $"{name}.corrupt-{DateTime.Now:yyyyMMdd-HHmmss-fff}-{Environment.ProcessId}-{Guid.NewGuid().ToString("N")[..8]}.json");
+            File.Copy(path, backup, false);
+            Log.Warn($"损坏的翻译缓存已留档为：{backup}（{reason}）");
+            return backup;
         }
         catch (Exception ex)
         {
-            Log.Warn("读取翻译缓存失败：" + ex.Message);
-            lock (_gate) _map = new();
+            Log.Warn("翻译缓存损坏留档失败：" + ex.Message);
+            return null;
+        }
+    }
+
+    public void Load()
+    {
+        lock (_gate)
+        {
+            var path = AppPaths.CacheFile;
+            if (!File.Exists(path)) return;   // 首次运行：保持内存现状（新实例为空）
+            bool acquired;
+            try
+            {
+                acquired = TranslationFileIo.RunLocked("Cache", path, () =>
+                {
+                    string text;
+                    try { text = File.ReadAllText(path, Encoding.UTF8); }
+                    catch (Exception ex)
+                    {
+                        Log.Warn("读取翻译缓存失败：" + ex.Message);
+                        _map = new Dictionary<string, string>();
+                        _pendingWrites.Clear();
+                        _dirty = false;
+                        return;
+                    }
+                    try
+                    {
+                        _map = ParseCache(text);
+                        _pendingWrites.Clear();
+                        _dirty = false;
+                    }
+                    catch (Exception ex) when (ex is JsonException or InvalidDataException or NotSupportedException or ArgumentException or InvalidOperationException)
+                    {
+                        // 损坏：记录警告并把原样内容留档（copy 保留原文件）；当作空缓存，后续 Save 创建新有效缓存。
+                        Log.Warn("读取翻译缓存失败（文件损坏）：" + ex.Message);
+                        QuarantineCorrupt(path, "加载时解析失败：" + ex.Message);
+                        _map = new Dictionary<string, string>();
+                        _pendingWrites.Clear();
+                        _dirty = false;
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                Log.Warn("读取翻译缓存失败：" + ex.Message);
+                acquired = false;
+            }
+            if (!acquired) Log.Warn("读取翻译缓存失败：等待其他 GTBox 进程释放翻译缓存文件锁超时");
         }
     }
 
@@ -517,23 +697,41 @@ public sealed class TranslationCache
             if (!force && (DateTime.UtcNow - _lastSave).TotalSeconds < 5) return;
             try
             {
-                var json = JsonSerializer.Serialize(_map, Options);
-                var tmp = AppPaths.CacheFile + ".tmp";
-                Directory.CreateDirectory(Path.GetDirectoryName(AppPaths.CacheFile)!);
-                // GUI 与 CLI 共用同一缓存文件时也用命名互斥锁保护 .tmp 替换，避免抢同一个 .tmp。
-                var cacheLock = "Local\\GTBox_Cache_" + Convert.ToHexString(SHA1.HashData(Encoding.UTF8.GetBytes(AppPaths.CacheFile)))[..24];
-                using var mutex = new Mutex(false, cacheLock);
-                bool held = false;
-                try
+                var path = AppPaths.CacheFile;
+                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                // GUI 与 CLI 共用同一缓存文件：命名互斥锁内“读磁盘最新有效表 → 按 key 合并 → 原子替换”。
+                var acquired = TranslationFileIo.RunLocked("Cache", path, () =>
                 {
-                    held = mutex.WaitOne(TimeSpan.FromSeconds(10));
-                    if (!held) throw new TimeoutException("等待其他 GTBox 进程释放翻译缓存文件锁超时");
-                    File.WriteAllText(tmp, json, new UTF8Encoding(false));
-                    File.Move(tmp, AppPaths.CacheFile, true);
-                }
-                finally { if (held) { try { mutex.ReleaseMutex(); } catch { } } }
-                _dirty = false;          // 只有在原子替换成功后才清脏，失败下次还会重试
-                _lastSave = DateTime.UtcNow;
+                    var merged = new Dictionary<string, string>(_map, StringComparer.Ordinal);
+                    if (File.Exists(path))
+                    {
+                        var diskText = File.ReadAllText(path, Encoding.UTF8);   // IO 异常向上抛：放弃本次写入，不碰磁盘
+                        try
+                        {
+                            var disk = ParseCache(diskText);
+                            foreach (var kv in disk)
+                            {
+                                // 本实例自上次落盘后 Set 过的 key：内存值更新，保留内存值（后写者胜）。
+                                // 否则磁盘为准：既补回别的实例新增条目，也用别的实例的新值刷新本实例的陈旧内存。
+                                if (!_pendingWrites.Contains(kv.Key)) merged[kv.Key] = kv.Value;
+                            }
+                        }
+                        catch (Exception ex) when (ex is JsonException or InvalidDataException or NotSupportedException or ArgumentException or InvalidOperationException)
+                        {
+                            // 磁盘缓存是坏的：先留档再继续写本实例的新有效缓存；留档失败则放弃覆盖，保住证据。
+                            Log.Warn("保存前发现翻译缓存损坏：" + ex.Message);
+                            if (QuarantineCorrupt(path, "保存前发现损坏：" + ex.Message) is null)
+                                throw new IOException("翻译缓存损坏且留档失败，放弃覆盖以保留排障证据");
+                        }
+                    }
+                    // 磁盘有而内存没有的条目已在 merged；内存新增的条目也已在 merged；合并后回填内存。
+                    TranslationFileIo.WriteTextAtomic(path, JsonSerializer.Serialize(merged, Options));
+                    _map = merged;
+                    _pendingWrites.Clear();
+                    _dirty = false;          // 只有原子替换成功后才清脏，失败下次还会重试
+                    _lastSave = DateTime.UtcNow;
+                });
+                if (!acquired) Log.Warn("保存翻译缓存失败：等待其他 GTBox 进程释放翻译缓存文件锁超时");
             }
             catch (Exception ex) { Log.Warn("保存翻译缓存失败：" + ex.Message); }
         }
@@ -544,9 +742,28 @@ public sealed class TranslationCache
         lock (_gate)
         {
             _map.Clear();
-            _dirty = true;
+            _pendingWrites.Clear();
+            _dirty = false;
+            try
+            {
+                // Clear 是显式清空：删除缓存文件，不能走合并保存（否则刚清掉的内存会被磁盘旧条目补回来）。
+                var path = AppPaths.CacheFile;
+                var acquired = TranslationFileIo.RunLocked("Cache", path, () =>
+                {
+                    if (File.Exists(path)) File.Delete(path);
+                });
+                if (!acquired)
+                {
+                    _dirty = true;
+                    Log.Warn("清空翻译缓存失败：等待其他 GTBox 进程释放翻译缓存文件锁超时");
+                }
+            }
+            catch (Exception ex)
+            {
+                _dirty = true;
+                Log.Warn("清空翻译缓存失败：" + ex.Message);
+            }
         }
-        Save(true);
     }
 
     public static string Key(string provider, string src, string dst, string variant, string text)
@@ -565,6 +782,7 @@ public sealed class TranslationCache
         lock (_gate)
         {
             _map[key] = value;
+            _pendingWrites.Add(key);
             _dirty = true;
         }
     }
@@ -729,7 +947,11 @@ public sealed class TranslationService
     /// <summary>两次落盘至少间隔这么久（大项目一次落盘几十 MB，别刷盘）。</summary>
     private static readonly TimeSpan SaveEvery = TimeSpan.FromSeconds(15);
 
-    public async Task<int> RunAsync(
+    /// <summary>
+    /// 兼容旧调用方（无返回值的 checkpoint，或完全不传 checkpoint）：保存失败只能由回调抛异常或内部 ProjectStore.Save 返回 false 表达。
+    /// 新代码应使用带返回值的 checkpoint 重载，真实等待落盘结果。
+    /// </summary>
+    public Task<int> RunAsync(
         TranslationProject project,
         AppSettings settings,
         GlossaryStore glossary,
@@ -738,6 +960,40 @@ public sealed class TranslationService
         IProgress<TranslationProgress>? progress,
         CancellationToken ct, bool preview = false,
         Action<TranslationProject, TranslationCache, string>? checkpoint = null)
+    {
+        var legacy = checkpoint;
+        Func<TranslationProject, TranslationCache, string, bool>? result = null;
+        if (legacy is not null)
+            result = (p, c, reason) => { legacy(p, c, reason); return true; };
+        return RunAsyncCore(project, settings, glossary, cache, selector, progress, ct, preview, result);
+    }
+
+    /// <summary>
+    /// 带保存结果语义的翻译入口：checkpoint 同步等待真实落盘并返回是否成功（false/抛异常均视为保存失败）。
+    /// 周期或最终 checkpoint 失败时，RunAsync 在返回前抛 ProjectSaveFailedException；取消与保存失败同时发生时保存失败优先。
+    /// 结果回调在线程池执行，允许回调同步等待 ProjectSaveQueue 写盘而不阻塞 UI 线程。
+    /// </summary>
+    public Task<int> RunAsync(
+        TranslationProject project,
+        AppSettings settings,
+        GlossaryStore glossary,
+        TranslationCache cache,
+        Func<Segment, bool> selector,
+        IProgress<TranslationProgress>? progress,
+        CancellationToken ct,
+        Func<TranslationProject, TranslationCache, string, bool>? checkpoint,
+        bool preview = false)
+        => RunAsyncCore(project, settings, glossary, cache, selector, progress, ct, preview, checkpoint);
+
+    private async Task<int> RunAsyncCore(
+        TranslationProject project,
+        AppSettings settings,
+        GlossaryStore glossary,
+        TranslationCache cache,
+        Func<Segment, bool> selector,
+        IProgress<TranslationProgress>? progress,
+        CancellationToken ct, bool preview,
+        Func<TranslationProject, TranslationCache, string, bool>? checkpoint)
     {
         ArgumentNullException.ThrowIfNull(project);
         ArgumentNullException.ThrowIfNull(settings);
@@ -794,7 +1050,49 @@ public sealed class TranslationService
         }
         int chunkCounter = 0;
         int totalChunks = chunks.Count;
-        bool saveFailed = false;
+        int saveFailed = 0;
+        Exception? saveFailure = null;
+        // 周期/最终保存串行执行，避免多个 chunk 同时触发 checkpoint 让快照/队列次序错乱。
+        var saveGate = new SemaphoreSlim(1, 1);
+
+        // 真实落盘并回报结果：结果回调放在线程池执行（回调内部可能同步等待后台保存队列），
+        // 这样即使 RunAsync 从 UI 线程发起，checkpoint 也绝不会在 UI 线程同步阻塞。
+        async Task<bool> SaveCheckpointAsync(string reason)
+        {
+            try
+            {
+                bool ok;
+                if (checkpoint is not null)
+                {
+                    ok = await Task.Run(() => checkpoint(project, cache, reason)).ConfigureAwait(false);
+                }
+                else
+                {
+                    ok = await Task.Run(() =>
+                    {
+                        project.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+                        if (!Storage.ProjectStore.Save(project)) return false;
+                        try { cache.Save(reason == "final"); } catch { }
+                        return true;
+                    }).ConfigureAwait(false);
+                }
+                if (!ok)
+                {
+                    saveFailure ??= new InvalidOperationException($"翻译检查点保存（{reason}）失败或被外部版本冲突拒绝");
+                    Interlocked.Exchange(ref saveFailed, 1);
+                    Log.Warn($"翻译检查点保存（{reason}）失败或被外部版本冲突拒绝：{project.GameId}");
+                }
+                return ok;
+            }
+            catch (Exception ex)
+            {
+                saveFailure ??= ex;
+                Interlocked.Exchange(ref saveFailed, 1);
+                Log.Warn($"翻译检查点保存（{reason}）异常：{ex.Message}");
+                return false;
+            }
+        }
+
         var tasks = chunks.Select(async chunk =>
         {
             var chunkNo = System.Threading.Interlocked.Increment(ref chunkCounter);
@@ -950,49 +1248,50 @@ public sealed class TranslationService
                 Log.Info($"请求 {timing.Index}/{totalChunks}：{timing.Count} 条 / {timing.SecondsText} / " +
                          $"{timing.Scope}（累计 {Volatile.Read(ref done)}/{total}）");
                 gate.Release();
+                bool checkpointDue;
                 lock (saveLock)
                 {
                     var nowSave = DateTime.UtcNow;
-                    if (!preview && (++sinceSave >= SaveEveryChunks || nowSave - lastSaveAt >= SaveEvery))
+                    checkpointDue = !preview && (++sinceSave >= SaveEveryChunks || nowSave - lastSaveAt >= SaveEvery);
+                    if (checkpointDue)
                     {
                         sinceSave = 0;
                         lastSaveAt = nowSave;
-                        if (checkpoint is not null) checkpoint(project, cache, "periodic");
-                        else
-                        {
-                            project.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
-                            if (!Storage.ProjectStore.Save(project)) saveFailed = true;
-                            else cache.Save();
-                        }
                     }
+                }
+                if (checkpointDue)
+                {
+                    await saveGate.WaitAsync().ConfigureAwait(false);
+                    try { await SaveCheckpointAsync("periodic").ConfigureAwait(false); }
+                    finally { saveGate.Release(); }
                 }
             }
         });
 
+        Exception? runError = null;
         try
         {
-            await Task.WhenAll(tasks);
+            await Task.WhenAll(tasks).ConfigureAwait(false);
         }
         catch (Exception ex)
         {
-            // finally 会统一落盘当前进度；这里不再重复保存，原异常继续抛给上层。
+            // 先记住中断/取消原因，等最终保存完成后再统一决定抛哪个异常：取消 + 保存失败时保存失败优先。
+            runError = ex;
             Log.Warn($"翻译中断（{ex.GetType().Name}：{ex.Message}），正在保存当前进度");
-            throw;
         }
-        finally
+
+        // 最终 checkpoint 无论成功、失败还是取消都必须执行并等待真实结果；保存失败不再被取消异常掩盖。
+        if (!preview)
         {
-            if (!preview)
-            {
-                if (checkpoint is not null) checkpoint(project, cache, "final");
-                else
-                {
-                    project.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
-                    if (!Storage.ProjectStore.Save(project)) saveFailed = true;
-                    else { try { cache.Save(true); } catch { } }
-                }
-            }
+            await saveGate.WaitAsync().ConfigureAwait(false);
+            try { await SaveCheckpointAsync("final").ConfigureAwait(false); }
+            finally { saveGate.Release(); }
         }
-        if (saveFailed) throw new ProjectSaveFailedException(project.GameId);
+
+        if (Volatile.Read(ref saveFailed) != 0)
+            throw new ProjectSaveFailedException(project.GameId, saveFailure);
+        if (runError is not null)
+            System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(runError).Throw();
         // 每个请求的耗时按顺序收好，慢的排前面方便定位
         ChunkTimings.Clear();
         ChunkTimings.AddRange(timings.OrderBy(t => t.Index));

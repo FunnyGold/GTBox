@@ -99,6 +99,10 @@ public partial class MainViewModel
     }
     private string _updateLastResultText = "暂无自动升级记录";
 
+    // 本次进程启动时从 restore-pending.flag 一次性捕获的恢复结果（marker 已消费；仅内存保留，供本次启动展示）。
+    private string? _startupRestoreReport;
+    private bool _startupRestoreCaptured;
+
     public string CurrentVersionText => UpdateService.VersionText;
 
     public bool UpdateAutoCheck
@@ -268,6 +272,12 @@ public partial class MainViewModel
             var version = report.Success.Trim().TrimStart('v', 'V');
             UpdateLastResultText = $"上次自动升级成功：已升级到 v{version}";
         }
+        else if (!string.IsNullOrWhiteSpace(_startupRestoreReport))
+        {
+            // 本次启动没有待报告的自动升级，但有本次恢复（marker 存在才捕获）：展示一次恢复结果；
+            // marker 已在启动捕获时消费，下次重启不再显示旧恢复结果。
+            UpdateLastResultText = _startupRestoreReport;
+        }
         // Failure / Success 都为空：没有待确认的结果，保留当前显示（可能是 Peek 预览或默认文案）。
     }
 
@@ -359,6 +369,14 @@ public partial class MainViewModel
         // 让更新页在报告被消费前就能显示上次升级结果；SetPendingReport 之后会用正式结果覆盖。
         try { SetPendingReport(UpdateService.PeekPendingReport()); }
         catch { /* 只读预览失败不影响启动 */ }
+        // 恢复结果同样只在启动时消费一次：没有 restore-pending.flag 就忽略长期残留的 restore-result.txt；
+        // 有标记则读取并消费标记（保留 result 文件），结果留在本次进程内存里，SetPendingReport 负责展示。
+        if (!_startupRestoreCaptured)
+        {
+            _startupRestoreCaptured = true;
+            try { _startupRestoreReport = UpdateService.CaptureStartupRestoreReport(); }
+            catch { _startupRestoreReport = null; }
+        }
 
         if (!Settings.UpdateAutoCheck) return;
         var app = System.Windows.Application.Current;

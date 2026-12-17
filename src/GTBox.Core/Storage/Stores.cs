@@ -674,12 +674,14 @@ public sealed class ProjectStore
     /// <summary>
     /// 把当前文件复制到 .backups\&lt;gameId&gt;\&lt;时间戳&gt;.json，并轮转只留 <see cref="KeepBackups"/> 份。
     /// 一次性写入把项目改坏时（清洗事故就是这么来的），可以拿这里的历史版本回滚。
+    /// <paramref name="rotate"/>=false 时只复制当前状态不删除任何旧备份（恢复流程写入成功后再显式 <see cref="PruneBackups"/>）。
+    /// 返回是否成功创建了当前状态备份。
     /// </summary>
-    private static void BackupBeforeSave(string gameId, string currentFile)
+    private static bool BackupBeforeSave(string gameId, string currentFile, bool rotate = true)
     {
         try
         {
-            if (!File.Exists(currentFile)) return;
+            if (!File.Exists(currentFile)) return false;
             var dir = BackupDirFor(gameId);
             Directory.CreateDirectory(dir);
             var stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss-fff");
@@ -687,7 +689,19 @@ public sealed class ProjectStore
             var suffix = 0;
             while (File.Exists(dest)) dest = Path.Combine(dir, stamp + "-" + (++suffix) + ".json");
             File.Copy(currentFile, dest, false);
+            if (rotate) PruneBackups(gameId);
+            return true;
+        }
+        catch (Exception ex) { Log.Warn("备份翻译项目失败（继续保存）：" + ex.Message); return false; }
+    }
 
+    /// <summary>轮转备份目录至 <see cref="KeepBackups"/> 份；只应在当前状态已成功备份/写入后调用。</summary>
+    private static void PruneBackups(string gameId)
+    {
+        try
+        {
+            var dir = BackupDirFor(gameId);
+            if (!Directory.Exists(dir)) return;
             // 轮转：按“时间戳 + 数值序号”排序（stamp.json=0，stamp-1=1，stamp-2=2，stamp-10=10），删最旧。
             var all = Directory.GetFiles(dir, "*.json").OrderBy(BackupSortKey).ToList();
             foreach (var old in all.Take(Math.Max(0, all.Count - KeepBackups)))
@@ -695,7 +709,7 @@ public sealed class ProjectStore
                 try { File.Delete(old); } catch { }
             }
         }
-        catch (Exception ex) { Log.Warn("备份翻译项目失败（继续保存）：" + ex.Message); }
+        catch (Exception ex) { Log.Warn("轮转翻译项目备份失败：" + ex.Message); }
     }
 
     /// <summary>列出某个项目的历史备份（新→旧）。</summary>
@@ -786,15 +800,21 @@ public sealed class ProjectStore
                 return (false, "备份文件 JSON 损坏或 Revision 非法，已中止恢复", null);
             var restored = JsonSerializer.Deserialize<TranslationProject>(backupRaw, Options);
             if (restored is null) return (false, "备份内容无法解析，已中止恢复", null);
-            BackupBeforeSave(gameId, current);      // 先保住现状
             // 恢复等同于一次真实写入：分配比当前和备份都更大的新修订，旧租约即使内容碰巧等于旧基线也会因 Revision 不同被判冲突（防 ABA）。
+            // 修订计算与恢复内容校验必须在任何备份/轮转/写盘之前完成：例如备份为 long.MaxValue 时 NextRevision 溢出，
+            // 此时不得新增当前状态备份、轮转旧备份或改动当前项目文件。
             restored.Revision = NextRevision(currentRev, Math.Max(backupRev, restored.Revision));
             restored.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
             var restoredJson = JsonSerializer.Serialize(restored, Options);
-            WriteTextAtomic(current, restoredJson);
-            restored.BaselineRevision = restored.Revision;
             if (!TryReadProjectState(restoredJson, out var restoredHash, out _) || restoredHash is null)
-                return (false, "恢复写入后的项目校验失败", null);
+                return (false, "恢复内容校验失败", null);
+            // 先复制当前状态保住现状，但写入成功前绝不轮转：目标只读/共享占用导致写入失败时，
+            // 必须保留所有旧备份（尤其是用户选中的最旧一份），不得先删后写。
+            var currentBackedUp = BackupBeforeSave(gameId, current, rotate: false);
+            WriteTextAtomic(current, restoredJson);
+            // 恢复真正落盘成功后才轮转至配额；失败则保留新增的当前状态备份和全部旧备份。
+            if (currentBackedUp) PruneBackups(gameId);
+            restored.BaselineRevision = restored.Revision;
             restored.BaselineHash = restoredHash;
             restored.WriteOwnerId = Guid.NewGuid().ToString("N");
             ClearProjectLeases(gameId);

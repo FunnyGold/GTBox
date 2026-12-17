@@ -318,6 +318,10 @@ public static class UpdateService
     public static string RestoreLauncherPath => Path.Combine(DownloadDirectory, "restore-last.vbs");
     public static string RestoreLogPath => Path.Combine(AppPaths.DataDir, "logs", "restore.log");
     public static string RestoreResultPath => Path.Combine(DownloadDirectory, "restore-result.txt");
+    /// <summary>一次恢复结果待消费标记的文件名：与 restore-result.txt 同目录，存在才允许展示 restore-result.txt。</summary>
+    public const string RestorePendingMarkerFileName = "restore-pending.flag";
+    /// <summary>固定恢复结果对应的待消费标记：data\updates\restore-pending.flag。</summary>
+    public static string RestorePendingMarkerPath => Path.Combine(DownloadDirectory, RestorePendingMarkerFileName);
 
     /// <summary>
     /// 当前程序所在目录（更新时要装回这里）。
@@ -617,6 +621,13 @@ exit /b 1
             foreach (var exe in RollbackBinaryNames)
                 sb.AppendLine($"del /F /Q \"%APP%\\{exe}{suffix}\" >nul 2>nul");
         }
+        // 每次写出 restore-result.txt 的同一时刻写/刷新 restore-pending.flag（内容含目标版本与时间）：
+        // 新进程只展示带本次标记的结果；脚本被直接执行（不经过 TrySchedule）也能一次性展示。
+        void AppendResult(string resultLine)
+        {
+            sb.AppendLine(resultLine);
+            sb.AppendLine($"echo v{version} %date% %time%>\"%MARKER%\"");
+        }
 
         sb.AppendLine("@echo off");
         sb.AppendLine("setlocal EnableExtensions DisableDelayedExpansion");
@@ -628,6 +639,9 @@ exit /b 1
         sb.AppendLine("if not defined APP set \"APP=" + Ascii(appDir) + "\"");
         sb.AppendLine("if not defined LOG set \"LOG=" + Ascii(logPath) + "\"");
         sb.AppendLine("if not defined RESULT set \"RESULT=" + Ascii(resultPath) + "\"");
+        // 标记路径从 RESULT（运行期环境变量或 ASCII 回落值）动态取同目录，避免把中文路径写进纯 ASCII 脚本。
+        sb.AppendLine("for %%I in (\"%RESULT%\") do set \"MARKER=%%~dpI" + RestorePendingMarkerFileName + "\"");
+        sb.AppendLine("if not defined MARKER set \"MARKER=" + RestorePendingMarkerFileName + "\"");
         sb.AppendLine($"echo [%date% %time%] restore requested: v{version} >> \"%LOG%\"");
         // 恢复前置条件：只要求当前 GTBox.exe 存在（GUI 缺失无法安全替换/重启）；当前 CLI 允许缺失（被删或被杀软隔离），
         // 先记录 HAD_CURRENT_CLI=1/0，缺失时跳过“备份当前 CLI / fc 校验”，回滚时只恢复实际替换过的文件。
@@ -731,7 +745,7 @@ exit /b 1
 
         // 7) 成功：写 OK、清理当前版本回退副本与暂存文件、重启旧版本主程序。
         sb.AppendLine($"echo [%date% %time%] restored to v{version}, relaunching GTBox >> \"%LOG%\"");
-        sb.AppendLine($"echo OK v{version}>\"%RESULT%\"");
+        AppendResult($"echo OK v{version}>\"%RESULT%\"");
         AppendDeleteTemps(".gtbox-restore");
         AppendDeleteTemps(".gtbox-current");
         sb.AppendLine("start \"\" \"%APP%\\GTBox.exe\"");
@@ -740,35 +754,35 @@ exit /b 1
         // ── 预检/暂存/当前版本备份失败：尚未替换任何目标，只清理临时副本并重启当前版本 ──
         sb.AppendLine(":backup_missing");
         sb.AppendLine("echo [%date% %time%] FAIL_MISSING: backup binary missing, nothing changed >> \"%LOG%\"");
-        sb.AppendLine("echo FAIL_MISSING>\"%RESULT%\"");
+        AppendResult("echo FAIL_MISSING>\"%RESULT%\"");
         sb.AppendLine("goto relaunch_current");
         sb.AppendLine(":source_bad");
         sb.AppendLine("echo [%date% %time%] FAIL_SOURCE_HASH: backup binary checksum mismatch, nothing changed >> \"%LOG%\"");
-        sb.AppendLine("echo FAIL_SOURCE_HASH>\"%RESULT%\"");
+        AppendResult("echo FAIL_SOURCE_HASH>\"%RESULT%\"");
         sb.AppendLine("goto relaunch_current");
         sb.AppendLine(":app_missing");
         sb.AppendLine("echo [%date% %time%] FAIL_APP_MISSING: current GTBox.exe not found, nothing changed >> \"%LOG%\"");
-        sb.AppendLine("echo FAIL_APP_MISSING>\"%RESULT%\"");
+        AppendResult("echo FAIL_APP_MISSING>\"%RESULT%\"");
         sb.AppendLine("goto relaunch_current");
         sb.AppendLine(":timeout");
         sb.AppendLine("echo [%date% %time%] FAIL_TIMEOUT: GTBox in install dir still running after %WAIT_SECONDS%s, nothing changed >> \"%LOG%\"");
-        sb.AppendLine("echo FAIL_TIMEOUT>\"%RESULT%\"");
+        AppendResult("echo FAIL_TIMEOUT>\"%RESULT%\"");
         sb.AppendLine("exit /b 1");
         sb.AppendLine(":stage_fail");
         sb.AppendLine("echo [%date% %time%] FAIL_STAGE: staging backup copy failed, nothing replaced >> \"%LOG%\"");
         AppendDeleteTemps(".gtbox-restore");
-        sb.AppendLine("echo FAIL_STAGE>\"%RESULT%\"");
+        AppendResult("echo FAIL_STAGE>\"%RESULT%\"");
         sb.AppendLine("goto relaunch_current");
         sb.AppendLine(":stage_verify_fail");
         sb.AppendLine("echo [%date% %time%] FAIL_STAGE_VERIFY: staged backup size or checksum mismatch, nothing replaced >> \"%LOG%\"");
         AppendDeleteTemps(".gtbox-restore");
-        sb.AppendLine("echo FAIL_STAGE_VERIFY>\"%RESULT%\"");
+        AppendResult("echo FAIL_STAGE_VERIFY>\"%RESULT%\"");
         sb.AppendLine("goto relaunch_current");
         sb.AppendLine(":current_backup_fail");
         sb.AppendLine("echo [%date% %time%] FAIL_CURRENT_BACKUP: could not back up current binaries, nothing replaced >> \"%LOG%\"");
         AppendDeleteTemps(".gtbox-restore");
         AppendDeleteTemps(".gtbox-current");
-        sb.AppendLine("echo FAIL_CURRENT_BACKUP>\"%RESULT%\"");
+        AppendResult("echo FAIL_CURRENT_BACKUP>\"%RESULT%\"");
         sb.AppendLine("goto relaunch_current");
 
         // ── 替换或最终校验失败：进入事务回滚，只把已经替换的文件从当前版本副本恢复 ──
@@ -834,13 +848,13 @@ exit /b 1
         sb.AppendLine(":rollback_done");
         sb.AppendLine("if not \"%ROLLBACK_FAILED%\"==\"0\" goto rollback_failed");
         sb.AppendLine("echo [%date% %time%] rollback complete, current binaries restored >> \"%LOG%\"");
-        sb.AppendLine("echo %FAIL_CODE%>\"%RESULT%\"");
+        AppendResult("echo %FAIL_CODE%>\"%RESULT%\"");
         AppendDeleteTemps(".gtbox-restore");
         AppendDeleteTemps(".gtbox-current");
         sb.AppendLine("goto relaunch_current");
         sb.AppendLine(":rollback_failed");
         sb.AppendLine("echo [%date% %time%] FAIL_ROLLBACK: rollback incomplete for %FAIL_CODE%, keeping .gtbox-current files for recovery >> \"%LOG%\"");
-        sb.AppendLine("echo FAIL_ROLLBACK>\"%RESULT%\"");
+        AppendResult("echo FAIL_ROLLBACK>\"%RESULT%\"");
         AppendDeleteTemps(".gtbox-restore");
         // 回滚失败时保留 *.gtbox-current 作为当前版本证据；不要删除。
         sb.AppendLine("goto relaunch_current");
@@ -886,17 +900,31 @@ exit /b 1
             File.WriteAllText(script, scriptText, new UTF8Encoding(false));
             File.WriteAllText(vbs, BuildRestoreLauncherVbs(script, candidate.DirectoryPath, AppDirectory, log, result, Environment.ProcessId), new UnicodeEncoding(false, true));
             try { if (File.Exists(result)) File.Delete(result); } catch { }
+            // 预定本次恢复：先写待消费标记（含目标版本与时间）；脚本稍后写结果时会用实际结果时间刷新它。
+            // 启动失败时撤销该标记，避免残留标记把更早/无关的结果误当成本次恢复。
+            var markerWritten = false;
+            try
+            {
+                WriteRestorePendingMarker(RestorePendingMarkerPath, manifest.FromVersion, DateTime.Now);
+                markerWritten = true;
+            }
+            catch (Exception ex)
+            {
+                Log.Warn("写入恢复待消费标记失败（不影响恢复脚本执行）：" + ex.Message);
+            }
             Process? launcher;
             try { launcher = Process.Start(BuildLauncher(vbs)); }
             catch (Exception ex)
             {
                 Log.Error("恢复脚本启动失败：" + ex.Message);
+                if (markerWritten) TryDeleteRestorePendingMarker(RestorePendingMarkerPath);
                 message = "恢复脚本启动失败：" + ex.Message;
                 return false;
             }
             if (launcher is null)
             {
                 Log.Error("恢复脚本启动失败（wscript 没有启动）");
+                if (markerWritten) TryDeleteRestorePendingMarker(RestorePendingMarkerPath);
                 message = "恢复脚本启动失败（wscript 没有启动）。";
                 return false;
             }
@@ -918,6 +946,85 @@ exit /b 1
         }
     }
 
+    /// <summary>把 restore-result.txt 原始结果格式化为展示文案；空内容返回 null。</summary>
+    internal static string? FormatRestoreResultReport(string? raw)
+    {
+        raw = (raw ?? "").Trim();
+        if (raw.Length == 0) return null;
+        return raw.StartsWith("OK", StringComparison.OrdinalIgnoreCase)
+            ? "上次恢复结果：成功（" + raw + "）"
+            : "上次恢复结果：未完成（" + raw + "），请查看日志 " + RestoreLogPath;
+    }
+
+    /// <summary>恢复待消费标记的内容：目标版本 + 安排/写入时间（纯诊断用途，存在性才是展示门槛）。</summary>
+    internal static string RestorePendingMarkerContent(string? version, DateTime when)
+    {
+        var v = (version ?? "").Trim().TrimStart('v', 'V');
+        if (v.Length == 0) v = "unknown";
+        return $"v{v} {when:yyyy-MM-dd HH:mm:ss}";
+    }
+
+    internal static void WriteRestorePendingMarker(string markerPath, string? version, DateTime when)
+    {
+        var dir = Path.GetDirectoryName(markerPath);
+        if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+        File.WriteAllText(markerPath, RestorePendingMarkerContent(version, when), new UTF8Encoding(false));
+    }
+
+    private static void TryDeleteRestorePendingMarker(string markerPath)
+    {
+        try { if (File.Exists(markerPath)) File.Delete(markerPath); }
+        catch (Exception ex) { Log.Warn("清除恢复待消费标记失败：" + ex.Message); }
+    }
+
+    /// <summary>
+    /// 一次性消费：仅当 markerPath 存在时读取 resultPath 并返回展示文案，随后删除 marker，
+    /// 永不删除 restore-result.txt（保留作 E2E/排障证据）。无 marker 时一律返回 null，忽略旧的 restore-result.txt；
+    /// marker 存在但结果缺失/为空时同样消费 marker 并返回 null。
+    /// </summary>
+    internal static string? ConsumeRestorePendingResult(string resultPath, string markerPath)
+    {
+        try
+        {
+            if (!File.Exists(markerPath)) return null;
+            string? report = null;
+            try
+            {
+                if (File.Exists(resultPath))
+                    report = FormatRestoreResultReport(File.ReadAllText(resultPath));
+            }
+            catch (Exception ex)
+            {
+                Log.Warn("读取恢复结果失败：" + ex.Message);
+            }
+            try { File.Delete(markerPath); }
+            catch (Exception ex) { Log.Warn("清除恢复待消费标记失败：" + ex.Message); }
+            return report;
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("读取恢复待消费标记失败：" + ex.Message);
+            return null;
+        }
+    }
+
+    // 仅本次进程启动时捕获的恢复报告（内存态）：让更新与关于页在本次启动内反复刷新仍能显示同一次结果；
+    // marker 此时已被消费，下一次重启不会再展示，除非又发生了一次新的恢复。
+    private static string? _startupRestoreReport;
+
+    /// <summary>
+    /// 应用启动时调用一次：marker 存在才读取 restore-result.txt，消费 marker，并把报告留在内存供本次进程展示；
+    /// 无 marker 返回 null（旧结果不展示）。不删除 restore-result.txt。
+    /// </summary>
+    public static string? CaptureStartupRestoreReport()
+    {
+        _startupRestoreReport = ConsumeRestorePendingResult(RestoreResultPath, RestorePendingMarkerPath);
+        return _startupRestoreReport;
+    }
+
+    /// <summary>仅供自测模拟“再次重启的新进程”：清空启动时捕获的内存态恢复报告（不触碰任何文件）。</summary>
+    internal static void ResetStartupRestoreReportForTest() => _startupRestoreReport = null;
+
     /// <summary>更新与关于页的状态文本；canRestore 表示当前是否有完整且校验通过的备份。</summary>
     public static string GetRestoreStatusText(out bool canRestore)
     {
@@ -928,16 +1035,10 @@ exit /b 1
             : $"可恢复上次版本 v{candidate.Manifest.FromVersion}（备份时间 {FormatBackupTime(candidate.Manifest.CreatedAt)}，已通过 SHA-256 校验）";
         try
         {
-            if (File.Exists(RestoreResultPath))
-            {
-                var raw = (File.ReadAllText(RestoreResultPath) ?? "").Trim();
-                if (raw.Length > 0)
-                {
-                    text += raw.StartsWith("OK", StringComparison.OrdinalIgnoreCase)
-                        ? "；上次恢复结果：成功（" + raw + "）"
-                        : "；上次恢复结果：未完成（" + raw + "），请查看日志 " + RestoreLogPath;
-                }
-            }
+            // 展示门槛：只认 pending 标记（本次启动已捕获的内存报告等价于 marker 已被本次启动消费）。
+            // 直接调用本方法（尚未经过启动捕获）时也会展示并消费 marker，保证“只展示一次”。
+            var report = ConsumeRestorePendingResult(RestoreResultPath, RestorePendingMarkerPath) ?? _startupRestoreReport;
+            if (!string.IsNullOrEmpty(report)) text += "；" + report;
         }
         catch { }
         return text;
