@@ -66,6 +66,7 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         new() { Number = "03", Title = "术语表", PageIndex = 2 },
         new() { Number = "04", Title = "工具箱", PageIndex = 3 },
         new() { Number = "05", Title = "设置", PageIndex = 4 },
+        new() { Number = "06", Title = "更新与关于", PageIndex = 5 },
     };
 
     public ConstructivistShellWindow()
@@ -103,9 +104,9 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         RefreshTranslateRows();
         UpdateTranslateMetrics();
         if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_PAGE"), out var startPage))
-            _vm.PageIndex = Math.Clamp(startPage, 0, 4);
+            _vm.PageIndex = Math.Clamp(startPage, 0, 5);
         if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_SETTINGS_SECTION"), out var settingsSection))
-            _vm.SettingsSectionIndex = Math.Clamp(settingsSection, 0, 5);
+            _vm.SettingsSectionIndex = Math.Clamp(settingsSection, 0, 4);
         var globalGlossary = string.Equals(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_GLOSSARY_TAB"), "global", StringComparison.OrdinalIgnoreCase);
         if (globalGlossary)
             _vm.IsGlobalTab = true;
@@ -657,7 +658,36 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     private void OnSettingsSectionClick(object sender, RoutedEventArgs e)
     {
         if (sender is Button { Tag: string tag } && int.TryParse(tag, out var section))
-            _vm.SettingsSectionIndex = Math.Clamp(section, 0, 5);
+            _vm.SettingsSectionIndex = Math.Clamp(section, 0, 4);
+    }
+
+    // ── 更新与关于 · 页内操作 ──
+    private void OnOpenGitHubClick(object sender, RoutedEventArgs e) => OpenExternalUrl("https://github.com/FunnyGold/GTBox");
+
+    private void OnOpenGitHubIssuesClick(object sender, RoutedEventArgs e) => OpenExternalUrl("https://github.com/FunnyGold/GTBox/issues");
+
+    private void OpenExternalUrl(string url)
+    {
+        try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); }
+        catch (Exception ex) { ThemedDialog.Error(this, "打开链接失败：" + ex.Message); }
+    }
+
+    private void OnCopyDiagnosticsClick(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine("GTBox 诊断信息");
+            sb.AppendLine("版本：" + _vm.CurrentVersionText);
+            sb.AppendLine("运行环境：" + Environment.OSVersion.VersionString + (Environment.Is64BitOperatingSystem ? " · x64" : " · x86"));
+            sb.AppendLine("数据目录：" + GTBox.Core.AppPaths.DataDir);
+            sb.AppendLine("游戏库：" + _vm.Games.Count + " 个游戏");
+            if (_vm.SelectedGame is not null)
+                sb.AppendLine("当前选中：" + _vm.SelectedGame.Title + " · " + _vm.SelectedGame.EngineName);
+            Clipboard.SetText(sb.ToString());
+            ThemedDialog.Info(this, "诊断信息已复制到剪贴板。");
+        }
+        catch (Exception ex) { ThemedDialog.Error(this, "复制诊断信息失败：" + ex.Message); }
     }
 
     // ── IUiService（新 Shell 自己的实现；不依赖旧 MainWindow） ──

@@ -88,8 +88,8 @@
                 </ListBox>
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
-                            <TextBlock Text="本地翻译 · 不注入进程" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.84.98" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
+                            <TextBlock Text="v1.84.99" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -881,7 +881,7 @@
                     <StackPanel>
                         <TextBlock Text="SETTINGS · 设置" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
                         <TextBlock Text="设置" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei" FontWeight="Bold" FontSize="44" Margin="0,4,0,0"/>
-                        <TextBlock Text="翻译引擎、运行参数、数据与备份、外观字体、本地服务与更新。" Foreground="#6E6758" FontSize="12" Margin="0,2,0,0"/>
+                        <TextBlock Text="翻译引擎、运行参数、数据与备份、外观字体、本地服务。" Foreground="#6E6758" FontSize="12" Margin="0,2,0,0"/>
                     </StackPanel>
                     <Border Grid.Row="1" Height="2" Background="#17140F" Margin="0,16,0,0"/>
                     <Grid Grid.Row="2" Margin="0,16,0,0">
@@ -892,7 +892,6 @@
                             <Button Tag="2" Click="OnSettingsSectionClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" HorizontalContentAlignment="Left" Margin="0,0,0,6"><TextBlock Text="数据与备份" Foreground="#17140F" FontWeight="Bold"/></Button>
                             <Button Tag="3" Click="OnSettingsSectionClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" HorizontalContentAlignment="Left" Margin="0,0,0,6"><TextBlock Text="外观与字体" Foreground="#17140F" FontWeight="Bold"/></Button>
                             <Button Tag="4" Click="OnSettingsSectionClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" HorizontalContentAlignment="Left" Margin="0,0,0,6"><TextBlock Text="本地服务" Foreground="#17140F" FontWeight="Bold"/></Button>
-                            <Button Tag="5" Click="OnSettingsSectionClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" HorizontalContentAlignment="Left" Margin="0,0,0,6"><TextBlock Text="更新与关于" Foreground="#17140F" FontWeight="Bold"/></Button>
                         </StackPanel>
                         <Grid Grid.Column="1">
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -1073,39 +1072,137 @@
                                     <TextBlock Text="XUnity 配置：[Service] Endpoint=CustomTranslate，[Custom] Url=http://127.0.0.1:8971/translate?text={0}。也可以直接用 /v1/chat/completions（OpenAI 兼容）。" Foreground="#6E6758" FontSize="11" Margin="0,6,0,0" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </Border>
-                            <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="20,16">
-                                <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="5"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Border.Style>
-                                <StackPanel>
-                                    <TextBlock Text="更新与关于" Foreground="#17140F" FontWeight="Bold" FontSize="15"/>
-                                    <TextBlock Foreground="#6E6758" FontSize="11" Margin="0,4,0,8" TextWrapping="Wrap">
-                                        <Run Text="当前版本 "/><Run Text="{Binding CurrentVersionText, Mode=OneWay}" FontWeight="Bold"/><Run Text="  ·  "/><Run Text="{Binding UpdateStatusText, Mode=OneWay}"/><Run Text="  ·  "/><Run Text="{Binding UpdateLastCheckText, Mode=OneWay}"/>
-                                    </TextBlock>
-                                    <StackPanel Orientation="Horizontal">
-                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding UpdateAutoCheck}"><TextBlock Text="启动时自动检查" Foreground="#17140F"/></CheckBox>
-                                        <Button Command="{Binding CheckUpdateCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="14,0,0,0"><TextBlock Text="检查更新" Foreground="#17140F"/></Button>
-                                    </StackPanel>
-                                    <TextBlock Text="更新源（留空 = 用 GitHub 官方清单；内网/镜像环境可填自己的地址）" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0"/>
-                                    <TextBox Style="{StaticResource CSearchBox}" Text="{Binding UpdateFeedUrl, Mode=TwoWay}" Margin="0,4,0,0"/>
-                                    <TextBlock Text="{Binding EffectiveFeedUrl}" Foreground="#6E6758" FontSize="10.5" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
-                                    <Border Height="2" Background="#17140F" Margin="0,14,0,12"/>
-                                    <TextBlock Text="关于 GTBox" Foreground="#17140F" FontWeight="Bold" FontSize="13"/>
-                                    <TextBlock Text="一个不注入游戏进程、可一键还原的游戏文本翻译工作台。" Foreground="#6E6758" FontSize="11" Margin="0,5,0,0"/>
-                                    <TextBlock Foreground="#17140F" FontSize="11" Margin="0,8,0,0" TextWrapping="Wrap">
-                                        <Run Text="· 引擎识别：RPG Maker MV/MZ、XP/VX/VX Ace、Ren'Py、Tyrano、Kirikiri、WOLF、通用文本"/><LineBreak/>
-                                        <Run Text="· 文本提取：对白、选项、角色名、道具/技能说明、系统用语"/><LineBreak/>
-                                        <Run Text="· 机器翻译：OpenAI 兼容接口、MyMemory、DeepL、LibreTranslate、Google，带缓存与术语表"/><LineBreak/>
-                                        <Run Text="· 回写：写前自动备份、原文变更自动跳过、一键还原；MV/MZ 另可只放插件不改数据"/><LineBreak/>
-                                        <Run Text="· 交换：导出 JSON / CSV 给人工或 AI，导入后继续回写"/><LineBreak/>
-                                        <Run Text="· 存档：按游戏备份与恢复；修改器：MV/MZ/RGSS 存档编辑与 MV/MZ 作弊插件"/>
-                                    </TextBlock>
-                                    <TextBlock Text="GTBox 是独立实现，没有复用 MTool 的任何代码；选择解析游戏数据 + 回写 / 只读插件覆盖，随时可以还原。" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0" TextWrapping="Wrap"/>
-                                </StackPanel>
-                            </Border>
                         </Grid>
                     </Grid>
                 </Grid>
 
-                <!-- 其余画板待后续批次从零实现（当前 5 个主页面已有新前端首版；下一步 HostOverlay 04A–04K 及其余分区） -->
+                <!-- 更新与关于（独立主页面，位于设置下方；新构造主义纸底/粗黑边/直角） -->
+                <Grid x:Name="UpdateAboutPage" Margin="30,26,30,14">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers><DataTrigger Binding="{Binding PageIndex}" Value="5"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="UPDATE · ABOUT" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
+                        <TextBlock Text="更新与关于" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei" FontWeight="Bold" FontSize="44" Margin="0,4,0,0"/>
+                        <TextBlock Text="版本、更新记录，与 GTBox 的一点自我介绍。" Foreground="#6E6758" FontSize="12" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Row="1" Height="2" Background="#17140F" Margin="0,16,0,0"/>
+                    <ScrollViewer Grid.Row="2" Margin="0,12,0,0" VerticalScrollBarVisibility="Auto">
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="300"/></Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="0,0,18,0">
+                                <Border Background="#17140F" BorderBrush="#17140F" BorderThickness="2" Padding="18,16">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <Border Width="64" Height="64" Background="#C8251C" VerticalAlignment="Top">
+                                            <TextBlock Text="GT" Foreground="White" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                                            <TextBlock Text="把游戏，翻译成你读得懂的样子。" Foreground="#F5EEE0" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei" FontWeight="Bold" FontSize="22" TextWrapping="Wrap"/>
+                                            <TextBlock Text="GTBox 是一个本地优先的游戏翻译与运行时运行工作台。从提取文本、翻译、人工校对，到运行时注入运行、备份还原，都在同一个窗口里完成。" Foreground="#E4D8BF" FontSize="12" LineHeight="21" Margin="0,10,0,0" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="16,14" Margin="0,8,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="WE WORK · 我们怎么做" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
+                                        <UniformGrid Columns="2" Margin="0,10,0,0">
+                                            <Border BorderBrush="#17140F" BorderThickness="2" Padding="12,10" Margin="0,0,8,6" Background="#EFE6D4">
+                                                <StackPanel>
+                                                    <TextBlock Text="01 · 运行时优先" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
+                                                    <TextBlock Text="能在运行时注入，就不改游戏原始文件。" Foreground="#17140F" FontSize="12" FontWeight="Bold" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <Border BorderBrush="#17140F" BorderThickness="2" Padding="12,10" Margin="0,0,0,6" Background="#EFE6D4">
+                                                <StackPanel>
+                                                    <TextBlock Text="02 · 你的项目属于你" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
+                                                    <TextBlock Text="译文、术语、进度、备份都在本地，可导出，可还原。" Foreground="#17140F" FontSize="12" FontWeight="Bold" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <Border BorderBrush="#17140F" BorderThickness="2" Padding="12,10" Margin="0,0,8,6" Background="#EFE6D4">
+                                                <StackPanel>
+                                                    <TextBlock Text="03 · 改动要可逆" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
+                                                    <TextBlock Text="写文件前先备份；出错能看到日志，也能退回去。" Foreground="#17140F" FontSize="12" FontWeight="Bold" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <Border BorderBrush="#17140F" BorderThickness="2" Padding="12,10" Margin="0,0,0,6" Background="#EFE6D4">
+                                                <StackPanel>
+                                                    <TextBlock Text="04 · 边界说清楚" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
+                                                    <TextBlock Text="不是所有游戏都能完美汉化；能做什么、不能做什么，不藏着。" Foreground="#17140F" FontSize="12" FontWeight="Bold" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </UniformGrid>
+                                        <TextBlock Text="GTBox 不替你决定游戏该怎么改；它只把每次改动放在明面上，并尽量让它可撤回。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="16,14" Margin="0,8,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="YOUR DATA · 关于数据" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
+                                        <TextBlock Text="文本、术语表、翻译项目、缓存和备份默认留在本机数据目录。只有你主动使用云端翻译服务时，当前批次需要翻译的文本才会发送给对应模型服务。" Foreground="#17140F" FontSize="12" LineHeight="21" Margin="0,7,0,0" TextWrapping="Wrap"/>
+                                        <TextBlock Text="你的项目，永远可以先导出、先备份、先离开。" Foreground="#6E6758" FontSize="11" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                            <Button Command="{Binding OpenDataFolderCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0"><TextBlock Text="打开数据目录" Foreground="#17140F" FontWeight="Bold"/></Button>
+                                            <Button Command="{Binding OpenLogFolderCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0"><TextBlock Text="打开日志目录" Foreground="#17140F" FontWeight="Bold"/></Button>
+                                            <Button Click="OnCopyDiagnosticsClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F"><TextBlock Text="复制诊断信息" Foreground="#17140F" FontWeight="Bold"/></Button>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1">
+                                <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="14,12">
+                                    <StackPanel>
+                                        <TextBlock Text="CURRENT BUILD · 当前版本" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
+                                        <TextBlock Text="{Binding CurrentVersionText}" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei" FontWeight="Bold" FontSize="32" Margin="0,4,0,0"/>
+                                        <TextBlock Text="{Binding UpdateStatusText}" Foreground="#17140F" FontSize="11.5" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding UpdateLastCheckText}" Foreground="#6E6758" FontSize="10.5" Margin="0,3,0,0"/>
+                                        <Border Height="2" Background="#17140F" Margin="0,12,0,10"/>
+                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding UpdateAutoCheck}"><TextBlock Text="启动时自动检查更新" Foreground="#17140F" FontSize="11.5"/></CheckBox>
+                                        <Button Command="{Binding CheckUpdateCommand}" Style="{StaticResource CButtonSignal}" Margin="0,10,0,0"><TextBlock Text="检查更新" Foreground="#FFFFFF" FontWeight="Bold"/></Button>
+                                        <TextBlock Text="更新源（留空 = 用 GitHub 官方清单）" Foreground="#6E6758" FontSize="10.5" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                                        <TextBox Style="{StaticResource CSearchBox}" Text="{Binding UpdateFeedUrl, Mode=TwoWay}" Margin="0,4,0,0" FontSize="11"/>
+                                        <TextBlock Text="{Binding EffectiveFeedUrl}" Foreground="#6E6758" FontSize="9.5" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="14,12" Margin="0,8,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="CONTACT · 联系与反馈" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
+                                        <TextBlock Text="GitHub" Foreground="#17140F" FontWeight="Bold" FontSize="16" Margin="0,5,0,0"/>
+                                        <TextBlock Text="github.com/FunnyGold/GTBox" Foreground="#17140F" FontFamily="Consolas" FontSize="10.5" Margin="0,2,0,0"/>
+                                        <Button Click="OnOpenGitHubClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0"><TextBlock Text="GitHub 仓库 ↗" Foreground="#17140F" FontWeight="Bold"/></Button>
+                                        <Button Click="OnOpenGitHubIssuesClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,6,0,0"><TextBlock Text="问题反馈 ↗" Foreground="#17140F" FontWeight="Bold"/></Button>
+                                        <TextBlock Text="欢迎在 GitHub 提 Issue、建议，或分享你用它翻译的游戏。" Foreground="#6E6758" FontSize="10.5" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Background="#17140F" BorderBrush="#17140F" BorderThickness="2" Padding="14,12" Margin="0,8,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="THANKS · 致谢" Foreground="#D8A03A" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
+                                        <TextBlock Text="DeepSeek" Foreground="#F5EEE0" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei" FontWeight="Bold" FontSize="22" Margin="0,4,0,0"/>
+                                        <TextBlock Text="感谢 DeepSeek。GTBox 本质上是一个 AI 项目：从翻译模型到开发协作，AI 都是我们的重要伙伴。" Foreground="#E4D8BF" FontSize="11" LineHeight="19" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Background="#EFE6D4" BorderBrush="#17140F" BorderThickness="2" Padding="14,10" Margin="0,8,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="独立维护 · FunnyGold" Foreground="#17140F" FontWeight="Bold" FontSize="12"/>
+                                        <TextBlock Text="Windows x64 · .NET 10 · WPF · WebView2" Foreground="#6E6758" FontFamily="Consolas" FontSize="9.5" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                                        <TextBlock Text="GTBox 是独立实现，没有复用 MTool 的任何代码。" Foreground="#6E6758" FontSize="10" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </ScrollViewer>
+                </Grid>
+
+                <!-- 兜底占位：6 个主页面编号 0–5 都有对应页面，正常不会显示 -->
                 <Border Margin="40" BorderBrush="#17140F" BorderThickness="2" Background="#F5EEE0" Padding="30">
                     <Border.Style>
                         <Style TargetType="Border">
@@ -1126,12 +1223,15 @@
                                 <DataTrigger Binding="{Binding PageIndex}" Value="4">
                                     <Setter Property="Visibility" Value="Collapsed"/>
                                 </DataTrigger>
+                                <DataTrigger Binding="{Binding PageIndex}" Value="5">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Border.Style>
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                         <TextBlock Text="新前端页面施工中" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="24"/>
-                        <TextBlock Text="当前 5 个主页面均已有新前端首版；HostOverlay 04A–04K 与各页细节/其余设置分区将在后续批次继续从零实现。" Foreground="#6E6758" FontSize="12" Margin="0,12,0,0" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="560"/>
+                        <TextBlock Text="当前 6 个主页面均已有新前端首版；HostOverlay 04A–04K 与各页细节将在后续批次继续完善。" Foreground="#6E6758" FontSize="12" Margin="0,12,0,0" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="560"/>
                     </StackPanel>
                 </Border>
             </Grid>

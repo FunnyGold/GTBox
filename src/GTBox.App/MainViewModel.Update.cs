@@ -16,7 +16,7 @@ public partial class MainViewModel
         get => _updateStatusText;
         private set { _updateStatusText = value; OnPropertyChanged(); }
     }
-    private string _updateStatusText = "";
+    private string _updateStatusText = "可手动检查更新";
 
     public string CurrentVersionText => UpdateService.VersionText;
 
