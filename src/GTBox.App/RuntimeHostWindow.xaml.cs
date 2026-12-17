@@ -503,6 +503,19 @@ public partial class RuntimeHostWindow : Window
             Directory.CreateDirectory(udf);
             var env = await CoreWebView2Environment.CreateAsync(null, udf);
             await _web.EnsureCoreWebView2Async(env);
+            if (_plan.Mode == RuntimeHostMode.StaticHttp && !string.IsNullOrWhiteSpace(_plan.ServeRoot))
+            {
+                try
+                {
+                    await _web.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(MvSaveBridge.BuildDocumentScript(_plan.ServeRoot!));
+                    _web.CoreWebView2.WebMessageReceived += (_, e) =>
+                    {
+                        try { MvSaveBridge.HandleMessage(e.WebMessageAsJson, _plan.ServeRoot!); } catch { }
+                    };
+                    Log("MV 存档桥已挂接：本地 save\\*.rpgsave ↔ WebView2 localStorage");
+                }
+                catch (Exception ex) { Log("MV 存档桥挂接失败（继续运行）：" + ex.Message); }
+            }
             _web.Visibility = Visibility.Visible;
             Log("WebView2 " + env.BrowserVersionString);
 
