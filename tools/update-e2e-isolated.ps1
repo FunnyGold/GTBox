@@ -1405,6 +1405,84 @@ function Invoke-Scenario-OfficialSuccess {
     return $r
 }
 
+function Invoke-Scenario-GcProtection {
+    param([string]$NewExe)
+    $name = 'S8_gc_orphan_attempt_protection'
+    $title = '孤儿 attempts 24h GC：删除超龄孤儿、保留 pending 引用的当前 attempt'
+    $sw = [System.Diagnostics.Stopwatch]::StartNew()
+    $ctx = $null; $checks = New-Object System.Collections.ArrayList; $notes = ''
+    try {
+        $ctx = New-UpdateScenario -Name $name -FolderName 'GC 保护 中文 路径' -BaseExeOverride $NewExe -FeedVersion $script:TargetVersion -PayloadFile $script:SetupPath -Notes 'E2E S8 GC 保护'
+        # 暂停自动检查，避免 3 秒后自动弹确认框干扰 GC 观察
+        $sp = Join-Path $ctx.AppDir 'data\settings.json'
+        $st = (Read-Utf8File -Path $sp) | ConvertFrom-Json
+        $st.UpdateAutoCheck = $false
+        Write-Utf8File -Path $sp -Text ($st | ConvertTo-Json -Depth 6)
+        $upd = Join-Path $ctx.AppDir 'data\updates'
+        $attempts = Join-Path $upd 'attempts'
+        [void](New-Item -ItemType Directory -Path $attempts -Force)
+        $oldOrphan = Join-Path $attempts ('old-orphan-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
+        $keepAttempt = Join-Path $attempts ('pending-current-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
+        foreach ($d in @($oldOrphan, $keepAttempt)) { [void](New-Item -ItemType Directory -Path $d -Force) }
+        Write-Utf8File -Path (Join-Path $oldOrphan 'orphan.txt') -Text 'old orphan should be GCed'
+        Write-Utf8File -Path (Join-Path $oldOrphan 'update-result.txt') -Text 'STALE'
+        Write-Utf8File -Path (Join-Path $keepAttempt 'apply-update.cmd') -Text '@echo off rem keep'
+        $gcTarget = Get-NextPatchVersion -Version3 $script:TargetVersion
+        Write-Utf8File -Path (Join-Path $keepAttempt ("GTBox-$gcTarget-Setup.exe")) -Text 'dummy'
+        $nowMs = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+        $pending = [ordered]@{
+            Version    = $gcTarget
+            SetupPath  = (Join-Path $keepAttempt ("GTBox-$gcTarget-Setup.exe"))
+            AppDir     = $ctx.AppDir
+            StartedAt  = ($nowMs - 3000)
+            AttemptDir = $keepAttempt
+            ResultPath = (Join-Path $keepAttempt 'update-result.txt')
+        }
+        Write-Utf8File -Path (Join-Path $upd 'pending.json') -Text ($pending | ConvertTo-Json -Depth 5)
+        $oldTime = (Get-Date).AddHours(-25)
+        foreach ($d in @($oldOrphan, $keepAttempt)) { (Get-Item -LiteralPath $d).LastWriteTime = $oldTime }
+        [void](Start-IsolatedApp -Ctx $ctx)
+        $deadline = (Get-Date).AddSeconds(20)
+        $gcLog = ''
+        while ((Get-Date) -lt $deadline) {
+            $gcLog = Get-AppLogText -Ctx $ctx
+            if ((-not (Test-Path -LiteralPath $oldOrphan)) -and ($gcLog -match '已清理超龄孤儿更新尝试目录')) { break }
+            Start-Sleep -Milliseconds 500
+        }
+        Start-Sleep -Milliseconds 500
+        $gcLog = Get-AppLogText -Ctx $ctx
+        $alive = [bool](Get-Process -Id $ctx.OldPid -ErrorAction SilentlyContinue)
+        $keepCmdPath = Join-Path $keepAttempt 'apply-update.cmd'
+        $keepAlive = Test-Path -LiteralPath $keepCmdPath
+        $keepContent = ''; if ($keepAlive) { try { $keepContent = Read-Utf8File -Path $keepCmdPath } catch { } }
+        $pendingTarget = Join-Path $upd 'pending.json'
+        $pendingAlive = Test-Path -LiteralPath $pendingTarget
+        $pendingOk = $false
+        if ($pendingAlive) { try { $pj = (Read-Utf8File -Path $pendingTarget) | ConvertFrom-Json; $pendingOk = ($pj.AttemptDir -eq $keepAttempt -and $pj.Version -eq $gcTarget) } catch { } }
+        $unexpectedMarker = Test-Path -LiteralPath (Join-Path $keepAttempt 'update-result.txt')
+        Add-Check $checks '应用启动后进程存活（已暂停自动检查）' ([bool]$alive) "pid=$($ctx.OldPid) alive=$alive"
+        Add-Check $checks '超龄(25h前)且无 pending 引用的孤儿 attempt 被启动 GC 删除' ((-not (Test-Path -LiteralPath $oldOrphan)) -and ($gcLog -match '已清理超龄孤儿更新尝试目录')) ("oldOrphanExists=" + (Test-Path -LiteralPath $oldOrphan) + " logHasGc=" + ($gcLog -match '已清理超龄孤儿更新尝试目录'))
+        Add-Check $checks '即使 mtime 超过 24h，被 pending.AttemptDir/ResultPath 引用的当前 attempt 仍保留且内容完整' ((Test-Path -LiteralPath $keepAttempt) -and $keepAlive -and ($keepContent -match 'keep')) ("keepDirExists=" + (Test-Path -LiteralPath $keepAttempt) + " cmdExists=$keepAlive")
+        Add-Check $checks 'GC 后 pending.json 仍存在且 AttemptDir/Version 未被改写' ($pendingAlive -and $pendingOk) "pendingExists=$pendingAlive contentOk=$pendingOk"
+        Add-Check $checks '当前 attempt 未被误消费：不产生结果标记，升级窗口内不误报失败' (-not $unexpectedMarker) "unexpectedResultFile=$unexpectedMarker"
+        $notes = '真实启动 1.85.23 应用（UpdateAutoCheck=false），预置两个 LastWriteTime=25 小时前的 attempt 目录：一个未被 pending 引用（旧孤儿），一个被 pending.AttemptDir/ResultPath 引用且 StartedAt=当前-3秒、无结果标记（处于 10 分钟升级窗口内，目标 1.85.24 > 当前 1.85.23）。启动 TakePendingReport 在窗口内不清理 pending，并调用 CleanupOrphanAttempts：旧孤儿被删除，被引用 attempt（超 24h 也保留）与 pending.json 均保留，无结果标记被误写/误消费。'
+    } catch {
+        Add-Check $checks '场景执行未抛异常' $false ("$($_.Exception.Message) @ line $($_.InvocationInfo.ScriptLineNumber)")
+        Write-Host ("  [场景异常] " + $_.Exception.Message + " @ line " + $_.InvocationInfo.ScriptLineNumber) -ForegroundColor Yellow
+    } finally {
+        if ($ctx) {
+            try { $ctx.Cleanup = @(Stop-ScenarioOwnedProcesses -Ctx $ctx) } catch { $notes += " 清理异常:$($_.Exception.Message)" }
+            try { Save-ScenarioEvidence -Ctx $ctx } catch { $notes += " 证据保存异常:$($_.Exception.Message)" }
+        }
+    }
+    $status = Get-ChecksStatus -Checks $checks
+    $evDir = if ($ctx) { $ctx.EvidenceDir } else { '' }
+    $r = New-ScenarioResult -Name $name -Title $title -Status $status -Checks $checks -Notes $notes -EvidenceDir $evDir -DurationSec $sw.Elapsed.TotalSeconds
+    try { Save-JsonFile -Path (Join-Path $script:RunDir ($name + '\result.json')) -Object $r } catch { }
+    Write-Host ("[{0}] {1} — {2}" -f $status, $name, $title) -ForegroundColor $(if ($status -eq 'PASS') { 'Green' } else { 'Red' })
+    return $r
+}
+
 function New-UnverifiedResult {
     param([string]$Name, [string]$Title, [string]$Reason)
     return (New-ScenarioResult -Name $Name -Title $Title -Status 'UNVERIFIED' -Checks @() -Notes $Reason -EvidenceDir '' -DurationSec 0)
@@ -1544,6 +1622,11 @@ if ($SkipNewFailurePaths) {
     $results.Add((Invoke-Scenario-NewMismatch -NewBaseExe $newOfficialExe -NewBaseVersion $script:TargetVersion)) | Out-Null
     $results.Add((Invoke-Scenario-NewInstallerFail -NewBaseExe $newOfficialExe -NewBaseVersion $script:TargetVersion)) | Out-Null
     $results.Add((Invoke-Scenario-NewBadSha -NewBaseExe $newOfficialExe -NewBaseVersion $script:TargetVersion)) | Out-Null
+}
+
+# ---- S8：1.85.23+ 孤儿 attempts 24h GC 安全性（仅在正式新版 exe 可用且未跳过失败路径组时执行） ----
+if ($newOfficialExe -and (-not $SkipNewFailurePaths)) {
+    $results.Add((Invoke-Scenario-GcProtection -NewExe $newOfficialExe)) | Out-Null
 }
 
 # ---- S7：若 dist 里存在“高于 1.85.10 且低于目标版”的官方构建，则额外跑一次官方新版成功更新（中文路径） ----

@@ -15,15 +15,21 @@ param(
     [string]$RepoRoot = 'E:\Downloads\DeepSeek\GTBox',
     [string]$WorkRoot = 'E:\Downloads\DeepSeek\update-ui-e2e',
     [string]$InstallSource = 'E:\Downloads\DeepSeek\GTBox-1.85.20-installtest',
-    [ValidateSet('All', 'CancelRecover', 'ShaRetry', 'InstallFail5', 'PendingInject')]
+    [ValidateSet('All', 'CancelRecover', 'ShaRetry', 'InstallFail5', 'PendingInject', 'LockUnavailable')]
     [string]$Scenario = 'All',
-    [string]$Version = '1.85.21'
+    [string]$Version = '1.85.21',
+    [string]$CurrentVersion = ''
 )
 
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
 
+if (-not $CurrentVersion) {
+    $fv = (Get-Item -LiteralPath (Join-Path $InstallSource 'GTBox.exe')).VersionInfo.FileVersion
+    if ($fv -match '(\d+)\.(\d+)\.(\d+)') { $CurrentVersion = "$($Matches[1]).$($Matches[2]).$($Matches[3])" } else { $CurrentVersion = '0.0.0' }
+}
+$script:CurrentVersion = $CurrentVersion
 $script:StartedAt = Get-Date
 $script:RunDir = Join-Path $WorkRoot ('runs\' + $script:StartedAt.ToString('yyyyMMdd-HHmmss'))
 $script:ServerScript = Join-Path $script:RunDir 'server\ui_update_server.py'
@@ -477,7 +483,7 @@ function Get-ScenarioProcesses {
 
 function Get-InstallChainProcesses {
     param($Ctx)
-    return @(Get-ScenarioProcesses $Ctx | Where-Object { $_.name -in @('wscript.exe', 'cmd.exe', 'GTBox-1.85.21-Setup.exe') -or $_.name -like 'GTBox-*-Setup.exe' })
+    return @(Get-ScenarioProcesses $Ctx | Where-Object { $_.name -in @('wscript.exe', 'cmd.exe') -or $_.name -like 'GTBox-*-Setup.exe' })
 }
 
 function Get-UpdatesFiles {
@@ -712,7 +718,7 @@ function Invoke-ScenarioCancelRecover {
         if ($null -eq $win) { throw '主窗口未出现' }
         $s = Save-Snapshot $ctx 'start' $win
         $all = Join-Text $s
-        Add-Check $ctx '更新页（GTBOX_NEWFRONT_PAGE=5）初始：v1.85.20 / 暂无可用更新 / 检查更新可用 / 立即更新禁用 / 取消下载禁用' (($all -match 'v1\.85\.20') -and ($all -match '暂无可用更新') -and (Test-ButtonEnabled $s '检查更新') -and (Test-ButtonDisabled $s '立即更新') -and (Test-ButtonDisabled $s '取消下载')) ("stage=$(Get-StageText $s); buttons=$(($s.buttons | ForEach-Object { $_.name + '=' + $_.enabled }) -join ', ')")
+        Add-Check $ctx ('更新页（GTBOX_NEWFRONT_PAGE=5）初始：v' + $CurrentVersion + ' / 暂无可用更新 / 检查更新可用 / 立即更新禁用 / 取消下载禁用') (($all -match [regex]::Escape('v' + $CurrentVersion)) -and ($all -match '暂无可用更新') -and (Test-ButtonEnabled $s '检查更新') -and (Test-ButtonDisabled $s '立即更新') -and (Test-ButtonDisabled $s '取消下载')) ("stage=$(Get-StageText $s); buttons=$(($s.buttons | ForEach-Object { $_.name + '=' + $_.enabled }) -join ', ')")
         [void](Save-Artifacts $ctx 'before-check')
 
         $ok = Invoke-CheckAndSkipConfirm $ctx $win
@@ -801,7 +807,7 @@ function Invoke-ScenarioCancelRecover {
                 $rep = Receive-ReportAfterRestart $ctx $newApp '上次自动升级|安装器报告成功' 10
                 $pt = $rep.pageText
                 $expectWarn = ($pt -match '安装器报告成功，但当前仍是') -or ($rep.dialogMessage -match '安装器报告成功，但当前仍是')
-                Add-Check $ctx '假安装器返回0且未替换真实 exe（仍 1.85.20 < 1.85.21）：重启后如实提示“安装器报告成功，但当前仍是…未能确认升级”，不误报成功' ($rep.dialogSeen -and $expectWarn -and ($pt -notmatch '上次自动升级成功')) ("dialogSeen=$($rep.dialogSeen); dialogMessage=$(($rep.dialogMessage -replace "`r?`n", ' / ')); pageHasWarn=$($pt -match '安装器报告成功，但当前仍是')")
+                Add-Check $ctx ('假安装器返回0且未替换真实 exe（仍 ' + $CurrentVersion + ' < ' + $Version + '）：重启后如实提示“安装器报告成功，但当前仍是…未能确认升级”，不误报成功') ($rep.dialogSeen -and $expectWarn -and ($pt -notmatch '上次自动升级成功')) ("dialogSeen=$($rep.dialogSeen); dialogMessage=$(($rep.dialogMessage -replace "`r?`n", ' / ')); pageHasWarn=$($pt -match '安装器报告成功，但当前仍是')")
                 Add-Check $ctx '重启报告处理后 pending.json 已清除、attempts 无残留' ((-not (Test-Path -LiteralPath (Join-Path $ctx.DataDir 'updates\pending.json'))) -and (@(Get-ChildItem -LiteralPath (Join-Path $ctx.DataDir 'updates\attempts') -Directory -ErrorAction SilentlyContinue).Count -eq 0)) ("pendingExists=$(Test-Path -LiteralPath (Join-Path $ctx.DataDir 'updates\pending.json'))")
             }
         }
@@ -870,7 +876,7 @@ function Invoke-ScenarioShaRetry {
                     Add-Check $ctx '重试成功后假安装器被启动（rc=0）并重启新 App' ($null -ne $newApp -and (Read-TextShared -Path $ctx.FakeLog) -match 'rc=0') ("newPid=$(if ($newApp) { $newApp.Pid } else { 0 })")
                     if ($null -ne $newApp) {
                         $rep = Receive-ReportAfterRestart $ctx $newApp '上次自动升级|安装器报告成功' 10
-                        Add-Check $ctx '重试成功后重启报告如实显示“安装器报告成功，但当前仍是 1.85.20”（未真实替换 exe），不误报成功' ($rep.dialogSeen -and (($rep.pageText -match '安装器报告成功，但当前仍是') -or ($rep.dialogMessage -match '安装器报告成功，但当前仍是')) -and ($rep.pageText -notmatch '上次自动升级成功')) ("dialogSeen=$($rep.dialogSeen); pageHasWarn=$($rep.pageText -match '安装器报告成功，但当前仍是')")
+                        Add-Check $ctx ('重试成功后重启报告如实显示“安装器报告成功，但当前仍是 ' + $CurrentVersion + '”（未真实替换 exe），不误报成功') ($rep.dialogSeen -and (($rep.pageText -match '安装器报告成功，但当前仍是') -or ($rep.dialogMessage -match '安装器报告成功，但当前仍是')) -and ($rep.pageText -notmatch '上次自动升级成功')) ("dialogSeen=$($rep.dialogSeen); pageHasWarn=$($rep.pageText -match '安装器报告成功，但当前仍是')")
                     }
                 }
             }
@@ -928,7 +934,7 @@ function Invoke-ScenarioInstallFail5 {
                     throw '__ENV_BLOCKED__'
                 }
                 Add-Check $ctx '假安装器真实被启动，收到 /VERYSILENT、/DIR=隔离目录、/LOG 且记录 rc=5' ($null -ne $newApp -and $fl -match 'rc=5' -and $fl -match '/VERYSILENT' -and $fl.IndexOf('/DIR=' + $ctx.AppDir, [StringComparison]::OrdinalIgnoreCase) -ge 0 -and $fl -match '/LOG=') ("fakeLog=" + (($fl -replace "`r?`n", ' | ').Trim()))
-                Add-Check $ctx '重启前捕获到 pending.json（含版本 1.85.21 与隔离路径）与 update-result.txt=FAIL 5' (($ctx.CapturedPending -match '"Version"\s*:\s*"1\.85\.21"') -and ($ctx.CapturedResult -eq 'FAIL 5')) ("capturedPendingLen=$($ctx.CapturedPending.Length); capturedResult=[$($ctx.CapturedResult)]")
+                Add-Check $ctx ('重启前捕获到 pending.json（含版本 ' + $Version + ' 与隔离路径）与 update-result.txt=FAIL 5') (($ctx.CapturedPending -match ('"Version"\s*:\s*"' + [regex]::Escape($Version) + '"')) -and ($ctx.CapturedResult -eq 'FAIL 5')) ("capturedPendingLen=$($ctx.CapturedPending.Length); capturedResult=[$($ctx.CapturedResult)]")
                 $updLog = ''
                 $logDir = Join-Path $ctx.DataDir 'logs'
                 if (Test-Path -LiteralPath $logDir) { foreach ($f in @(Get-ChildItem -LiteralPath $logDir -Filter 'update*.log' -ErrorAction SilentlyContinue)) { $updLog += (Read-TextShared -Path $f.FullName) } }
@@ -936,8 +942,8 @@ function Invoke-ScenarioInstallFail5 {
                 if ($null -ne $newApp) {
                     $rep = Receive-ReportAfterRestart $ctx $newApp '上次自动升级|安装脚本结果|安装器报告成功' 10
                     $pt = $rep.pageText
-                    $hasReport = (($pt -match '安装脚本结果：FAIL 5') -and ($pt -match '上次自动升级到 1\.85\.21 失败') -and ($pt -match '当前仍是\s*v?1\.85\.20'))
-                    Add-Check $ctx '重启后 App 弹出并在更新页显示“上次自动升级到 1.85.21 失败（安装脚本结果：FAIL 5，当前仍是 v1.85.20）”报告，不误报成功' ($rep.dialogSeen -and $hasReport -and ($pt -notmatch '上次自动升级成功')) ("dialogSeen=$($rep.dialogSeen); dialogMessage=$(($rep.dialogMessage -replace "`r?`n", ' / ')); pageHasFail5=$($pt -match '安装脚本结果：FAIL 5')")
+                    $hasReport = (($pt -match '安装脚本结果：FAIL 5') -and ($pt -match ('上次自动升级到 ' + [regex]::Escape($Version) + ' 失败')) -and ($pt -match ('当前仍是\s*v?' + [regex]::Escape($CurrentVersion) + '(?!\d)')))
+                    Add-Check $ctx ('重启后 App 弹出并在更新页显示“上次自动升级到 ' + $Version + ' 失败（安装脚本结果：FAIL 5，当前仍是 v' + $CurrentVersion + '）”报告，不误报成功') ($rep.dialogSeen -and $hasReport -and ($pt -notmatch '上次自动升级成功')) ("dialogSeen=$($rep.dialogSeen); dialogMessage=$(($rep.dialogMessage -replace "`r?`n", ' / ')); pageHasFail5=$($pt -match '安装脚本结果：FAIL 5')")
                     [void](Save-Artifacts $ctx 'after-report-ack')
                     Add-Check $ctx '报告处理后 pending.json 清除、指定 attempt 被清理（无残留 Setup/.part）' ((-not (Test-Path -LiteralPath (Join-Path $ctx.DataDir 'updates\pending.json'))) -and (@(Get-ChildItem -LiteralPath (Join-Path $ctx.DataDir 'updates\attempts') -Directory -ErrorAction SilentlyContinue).Count -eq 0) -and (@(Get-UpdatedLeftFiles $ctx).Count -eq 0)) ''
 
@@ -1008,7 +1014,7 @@ function Invoke-ScenarioPendingInject {
         if ($null -eq $win) { throw '主窗口未出现' }
         $rep = Receive-ReportAfterRestart $ctx ([pscustomobject]@{ Pid = $ctx.CurrentPid; Win = $win }) '上次自动升级|安装脚本结果' 10
         $pt = $rep.pageText
-        Add-Check $ctx '注入 pending + attempt 内 update-result.txt=FAIL 5 后启动：弹窗并在更新页显示“安装脚本结果：FAIL 5”“当前仍是 v1.85.20”' ($rep.dialogSeen -and ($pt -match '安装脚本结果：FAIL 5') -and ($pt -match '当前仍是\s*v?1\.85\.20') -and ($pt -match '上次自动升级到 1\.85\.21 失败')) ("dialogSeen=$($rep.dialogSeen); dialogMessage=$(($rep.dialogMessage -replace "`r?`n", ' / ')); pageHasFail5=$($pt -match '安装脚本结果：FAIL 5')")
+        Add-Check $ctx ('注入 pending + attempt 内 update-result.txt=FAIL 5 后启动：弹窗并在更新页显示“安装脚本结果：FAIL 5”“当前仍是 v' + $CurrentVersion + '”') ($rep.dialogSeen -and ($pt -match '安装脚本结果：FAIL 5') -and ($pt -match ('当前仍是\s*v?' + [regex]::Escape($CurrentVersion) + '(?!\d)')) -and ($pt -match ('上次自动升级到 ' + [regex]::Escape($Version) + ' 失败'))) ("dialogSeen=$($rep.dialogSeen); dialogMessage=$(($rep.dialogMessage -replace "`r?`n", ' / ')); pageHasFail5=$($pt -match '安装脚本结果：FAIL 5')")
         Add-Check $ctx '消费后：pending.json 清除、指定 attempt 清除' ((-not (Test-Path -LiteralPath (Join-Path $upd 'pending.json'))) -and (-not (Test-Path -LiteralPath $att)))
         $legacyStill = Test-Path -LiteralPath (Join-Path $upd 'update-result.txt')
         Add-Check $ctx '未误删：与本次 pending 无关的诱饵 attempt 目录及文件仍在；结果未串到 LEGACY-DECOY' ((Test-Path -LiteralPath (Join-Path $decoy 'keep\unrelated.txt')) -and ($pt -notmatch 'LEGACY-DECOY') -and ($rep.dialogMessage -notmatch 'LEGACY-DECOY')) ("decoyKept=$(Test-Path -LiteralPath (Join-Path $decoy 'keep\unrelated.txt')); legacyRootStillExists=$legacyStill")
@@ -1036,6 +1042,43 @@ function Invoke-ScenarioPendingInject {
     return $obj
 }
 
+
+# ============================================================================
+# 场景 E（保守评估，不执行 UI）：锁目录不可用提示。产品锁目录固定解析到每用户真实
+# %LOCALAPPDATA%\GTBox（GetFolderPath），不受 GTBOX_DATA_DIR / LOCALAPPDATA 环境变量隔离；
+# 强行使它不可写需触碰真实用户目录并会影响其它 GTBox 实例，超出本测试的隔离写权限，记为 UNVERIFIED。
+# ============================================================================
+function Invoke-ScenarioLockUnavailable {
+    $sw = [System.Diagnostics.Stopwatch]::StartNew()
+    $ev = Join-Path $script:RunDir 'E_lock_unavailable'
+    [void](New-Item -ItemType Directory -Path $ev -Force)
+    $probeScript = Join-Path $WorkRoot 'lock_env_probe.ps1'
+    $probeOut = @()
+    if (Test-Path -LiteralPath $probeScript) { $probeOut = @(& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $probeScript 2>&1 | ForEach-Object { [string]$_ }) }
+    $real = [Environment]::GetFolderPath([Environment+SpecialFolder]::LocalApplicationData)
+    $lockDir = Join-Path $real 'GTBox'
+    $lockExists = Test-Path -LiteralPath $lockDir
+    $lockFile = Join-Path $lockDir 'update-global.lock'
+    $obj = [ordered]@{
+        name = 'E_lock_unavailable'; title = '更新互斥锁不可用提示（无效 LOCALAPPDATA 轻量评估）'; status = 'UNVERIFIED'; checks = @()
+        notes = @(
+            '未执行真实 UI 场景 E，原因：锁目录无法通过隔离 data 或 LOCALAPPDATA 环境变量重定向，强行令其不可写会触碰共享的真实用户目录。',
+            '静态核对 UpdateRunLock.cs GlobalLockDirectory（约 L57-66）：优先 Environment.GetFolderPath(SpecialFolder.LocalApplicationData)，仅当它返回空才兜底 LOCALAPPDATA 环境变量，再兜底临时目录。',
+            '探针实测（powershell 子进程设 LOCALAPPDATA=Z:\nonexistent-gtbox-probe\LocalAppData、USERPROFILE/APPDATA 同类无效路径）：GetFolderPath 仍返回 C:\Users\Administrator\AppData\Local，解析锁目录仍为 C:\Users\Administrator\AppData\Local\GTBox。',
+            '真实锁目录存在（见 realLockDirExists）；要让 TryAcquire 降级(Ubavailable)需占名/改 ACL 等，影响同用户真实 GTBox 与其它实例，超出本测试授权（只可写隔离副本/data 与脚本），故不做。',
+            '源码核对（未运行验证）：MainViewModel.Update.cs L515 TryAcquire 后，L525-533 对 Degraded 在任何 CTS/attempt 创建前调用 Ui.Error(UpdateRunLock.UnavailableMessage) 并 return；UpdateStatusText="更新失败：无法创建更新互斥锁，请检查 %LOCALAPPDATA%\\GTBox 目录写权限后重试；本次未开始下载"，UpdateStageText="阶段：更新不可用（无法创建更新互斥锁）"。',
+            '补充：产品内置 SelfTest.HiddenUpdate.cs 用显式 lockDir 参数测试 TryAcquire 降级与 UnavailableMessage；本次未执行该自测。'
+        )
+        evidenceDir = $ev; durationSec = [math]::Round($sw.Elapsed.TotalSeconds, 1)
+        probeOutput = @($probeOut); resolvedLockDirectory = $lockDir; resolvedLockFile = $lockFile; realLockDirExists = $lockExists
+        lockFileExists = (Test-Path -LiteralPath $lockFile)
+    }
+    $obj.notes = @($obj.notes | ForEach-Object { $_ -replace 'Ubavailable', 'Unavailable' })
+    Write-Utf8File -Path (Join-Path $ev 'lock-unavailable-assessment.json') -Text ($obj | ConvertTo-Json -Depth 6)
+    Write-Utf8File -Path (Join-Path $ev 'lock-env-probe.txt') -Text ($probeOut -join "`n")
+    return $obj
+}
+
 # ============================================================================
 # 入口：准备公共载荷、场景调度、写结果
 # ============================================================================
@@ -1060,6 +1103,7 @@ function Invoke-Main {
             'ShaRetry' { $obj = Invoke-ScenarioShaRetry }
             'InstallFail5' { $obj = Invoke-ScenarioInstallFail5 }
             'PendingInject' { $obj = Invoke-ScenarioPendingInject }
+            'LockUnavailable' { $obj = Invoke-ScenarioLockUnavailable }
         }
         if ($null -ne $obj) {
             [void]$script:ResultList.Add($obj)
@@ -1077,7 +1121,7 @@ function Invoke-Main {
         scenarios = @($script:ResultList)
     }
     Save-JsonFile -Path (Join-Path $script:RunDir 'result.json') -Object $meta
-    try { Save-JsonFile -Path (Join-Path $WorkRoot 'latest-result.json') -Object $meta } catch { }
+    try { if ($Scenario -eq 'LockUnavailable') { Save-JsonFile -Path (Join-Path $WorkRoot 'latest-lock-assessment.json') -Object $meta } else { Save-JsonFile -Path (Join-Path $WorkRoot 'latest-result.json') -Object $meta } } catch { }
     Write-Host ("SUMMARY PASS=$pass FAIL=$fail UNVERIFIED=$unv result=" + (Join-Path $script:RunDir 'result.json'))
     if ($fail -gt 0) { return 2 }
     if ($pass -eq 0) { return 3 }
