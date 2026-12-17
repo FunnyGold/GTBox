@@ -160,6 +160,78 @@ public static partial class SelfTest
                     catch { }
                 }
             }
+
+            // ---- 独立临时 gameId：RestoreBackup 精确名优先 / 唯一前缀正常 / 多候选明确失败且不改盘 ----
+            var pickId = "selftest-restorepick-" + Guid.NewGuid().ToString("N")[..8];
+            try
+            {
+                static string PickRaw(string id, string translated, long revision) => JsonSerializer.Serialize(new TranslationProject
+                {
+                    GameId = id, GameTitle = "RestorePickGame", EngineId = "renpy",
+                    SourceLang = "en", TargetLang = "zh-CN", ProviderId = "echo", Revision = revision,
+                    Segments = new List<Segment>
+                    {
+                        new() { Id = "1", File = "x", Locator = "1", Original = "A", Translated = translated, Kind = "message" }
+                    }
+                });
+                var pickDir = ProjectStore.BackupDirFor(pickId);
+                Directory.CreateDirectory(pickDir);
+                var pNames = new[] { "20260304-050607-008.json", "20260304-050607-008-1.json", "20260304-050607-008-2.json", "20260305-060708-009.json" };
+                var pTexts = new[] { "恢复-基础", "恢复-1", "恢复-2", "恢复-唯一前缀" };
+                for (var i = 0; i < pNames.Length; i++)
+                    File.WriteAllText(Path.Combine(pickDir, pNames[i]), PickRaw(pickId, pTexts[i], i + 1));
+                var pickPath = ProjectStore.PathFor(pickId);
+                File.WriteAllText(pickPath, PickRaw(pickId, "当前版本", 1));
+                var pickBytes = File.ReadAllBytes(pickPath);
+                var beforePickCount = ProjectStore.ListBackups(pickId).Count;
+
+                var (shortOk, shortMsg, shortProj) = ProjectStore.RestoreBackup(pickId, "2026");
+                var shortUnchanged = File.ReadAllBytes(pickPath).SequenceEqual(pickBytes) && ProjectStore.ListBackups(pickId).Count == beforePickCount;
+                var (stampOk, stampMsg, stampProj) = ProjectStore.RestoreBackup(pickId, "20260304-050607-008");
+                var stampUnchanged = File.ReadAllBytes(pickPath).SequenceEqual(pickBytes) && ProjectStore.ListBackups(pickId).Count == beforePickCount;
+                Check("备份恢复歧义：短前缀/同 stamp 前缀命中多份必须明确报错、列出候选、不写盘不新增备份",
+                    beforePickCount == 4 && !shortOk && shortProj is null && shortUnchanged && shortMsg.Contains("不唯一")
+                    && !stampOk && stampProj is null && stampUnchanged && stampMsg.Contains("不唯一")
+                    && shortMsg.Contains("20260304-050607-008-2.json") && stampMsg.Contains("20260304-050607-008-2.json"),
+                    $"short={shortOk}:{shortMsg} stamp={stampOk}:{stampMsg}");
+
+                var (exactOk, exactMsg, exactProj) = ProjectStore.RestoreBackup(pickId, "20260304-050607-008.json");
+                var exactDisk = ProjectStore.Load(pickId)?.Segments[0].Translated;
+                Check("备份恢复精确名：精确文件名优先于同前缀的更新备份（stamp.json 不被 stamp-1/-2 抢走）",
+                    exactOk && exactProj?.Segments[0].Translated == "恢复-基础" && exactDisk == "恢复-基础",
+                    $"ok={exactOk} msg={exactMsg} disk={exactDisk}");
+
+                var (uniqueOk, uniqueMsg, uniqueProj) = ProjectStore.RestoreBackup(pickId, "20260305");
+                var uniqueDisk = ProjectStore.Load(pickId)?.Segments[0].Translated;
+                Check("备份恢复唯一前缀：仅命中一份前缀时正常恢复",
+                    uniqueOk && uniqueProj?.Segments[0].Translated == "恢复-唯一前缀" && uniqueDisk == "恢复-唯一前缀",
+                    $"ok={uniqueOk} msg={uniqueMsg} disk={uniqueDisk}");
+
+                var beforeNull = ProjectStore.ListBackups(pickId);
+                var expectedLatestPath = beforeNull.Count > 0 ? beforeNull[0].path : "";
+                var expectedLatestText = expectedLatestPath.Length > 0 && File.Exists(expectedLatestPath) ? File.ReadAllText(expectedLatestPath) : "";
+                var expectedLatestContent = expectedLatestText.Length > 0
+                    ? JsonSerializer.Deserialize<TranslationProject>(expectedLatestText)?.Segments[0].Translated
+                    : null;
+                var (nullOk, nullMsg, nullProj) = ProjectStore.RestoreBackup(pickId, null);
+                var nullDisk = ProjectStore.Load(pickId)?.Segments[0].Translated;
+                Check("备份恢复 null：which=null 仍选最新一份备份（不受多候选前缀规则影响）",
+                    nullOk && nullProj is not null && expectedLatestContent is not null
+                    && nullDisk == expectedLatestContent && nullDisk == nullProj?.Segments[0].Translated,
+                    $"ok={nullOk} msg={nullMsg} disk={nullDisk} expected={expectedLatestContent} latest={Path.GetFileName(expectedLatestPath)}");
+            }
+            finally
+            {
+                try
+                {
+                    ProjectStore.Delete(pickId);
+                    var d = ProjectStore.BackupDirFor(pickId);
+                    if (Directory.Exists(d)) Directory.Delete(d, true);
+                    var conflicts = Path.Combine(GTBox.Core.AppPaths.ProjectsDir, ".conflicts", pickId);
+                    if (Directory.Exists(conflicts)) Directory.Delete(conflicts, true);
+                }
+                catch { }
+            }
         }
         catch (Exception ex)
         {

@@ -164,7 +164,8 @@ public sealed class ProjectStore
         }
     }
 
-    /// <summary>清理某游戏的全部旧租约（删除/恢复/加载产生新租约时调用），避免旧 owner 条目无限累积。</summary>
+    /// <summary>清理某游戏的全部旧租约：仅用于 Delete/RestoreBackup 这类真实版本切换。
+    /// 只读 Load/LoadExactVersion 绝不能调用它，否则会误伤同进程仍活跃的编辑对象（统计/宿主窗口反复 Load 后保存被误判为外部修改）。</summary>
     internal static void ClearProjectLeases(string gameId)
     {
         if (string.IsNullOrWhiteSpace(gameId)) return;
@@ -203,6 +204,35 @@ public sealed class ProjectStore
         }
     }
 
+    /// <summary>
+    /// 后台队列成功写入/确认某快照后，把该 owner 的最新基线/修订同步回被捕获的 live TranslationProject。
+    /// 仅当 live 仍是同一 owner、其 Revision 仍等于快照 Revision（期间没有较新的同步 Save/队列回写推进它），
+    /// 且租约表里该 owner 的当前版本仍就是本次结果（快照序号不早于租约最后序号）时才回写；
+    /// 任一条件不满足（旧快照晚到、并发 Save 已完成、租约已被恢复/删除清理）一律跳过，绝不回退较新基线。
+    /// </summary>
+    internal static bool TrySyncLiveBaseline(TranslationProject? project, ProjectSnapshot snapshot, string? hash, long revision, long updatedAt)
+    {
+        if (project is null || string.IsNullOrEmpty(snapshot.OwnerId) || hash is null) return false;
+        lock (project)
+        {
+            if (!string.Equals(project.GameId, snapshot.GameId, StringComparison.Ordinal)) return false;
+            if (!string.Equals(project.WriteOwnerId, snapshot.OwnerId, StringComparison.Ordinal)) return false;
+            if (project.Revision != snapshot.Revision) return false;
+            lock (LeaseGate)
+            {
+                if (!LeaseStates.TryGetValue(LeaseKey(snapshot.GameId, snapshot.OwnerId), out var state) || state.Hash is null)
+                    return false;
+                if (snapshot.LeaseSeq < state.LastSeq) return false;
+                if (state.Revision != revision || !string.Equals(state.Hash, hash, StringComparison.OrdinalIgnoreCase)) return false;
+            }
+            project.BaselineHash = hash;
+            project.BaselineRevision = revision;
+            project.Revision = revision;
+            if (updatedAt > 0) project.UpdatedAt = updatedAt;
+            return true;
+        }
+    }
+
     public static TranslationProject? Load(string gameId)
     {
         try
@@ -232,7 +262,9 @@ public sealed class ProjectStore
         loaded.BaselineRevision = revision;
         loaded.BaselineHash = hash;
         loaded.WriteOwnerId = Guid.NewGuid().ToString("N");
-        ClearProjectLeases(gameId);
+        // 只读加载不得清空该 gameId 的其他 owner 租约：同进程的统计 worker/LaunchLastHost/NativeHostWindow 都会 Load，
+        // 清掉正在编辑对象的租约会让其后续保存被误判为“外部修改”。新 owner 尚未写入、不会命中任何旧租约；
+        // 旧条目保留（内存增长可接受），只在 Delete/RestoreBackup 这类真实版本切换时清理。
         return loaded;
     }
 
@@ -572,10 +604,14 @@ public sealed class ProjectStore
             var outcome = WriteSnapshotJsonGuarded(project.GameId, snapshot);
             if (outcome.Result is ProjectWriteResult.Written or ProjectWriteResult.SkippedUnchanged)
             {
-                project.BaselineHash = outcome.Hash ?? snapshot.BaselineHash;
-                project.BaselineRevision = outcome.Revision;
-                project.Revision = outcome.Revision;
-                if (outcome.Result == ProjectWriteResult.Written && outcome.UpdatedAt > 0) project.UpdatedAt = outcome.UpdatedAt;
+                // 与后台队列的基线回写共用 project 锁，避免旧快照的延迟回写覆盖较新同步 Save 的基线。
+                lock (project)
+                {
+                    project.BaselineHash = outcome.Hash ?? snapshot.BaselineHash;
+                    project.BaselineRevision = outcome.Revision;
+                    project.Revision = outcome.Revision;
+                    if (outcome.Result == ProjectWriteResult.Written && outcome.UpdatedAt > 0) project.UpdatedAt = outcome.UpdatedAt;
+                }
                 return true;
             }
             return false;
@@ -658,10 +694,38 @@ public sealed class ProjectStore
             using var fileGate = ProjectFileGate.Enter(gameId);
             var backups = ListBackups(gameId);
             if (backups.Count == 0) return (false, "这个项目还没有历史备份", null);
-            var pick = which is null
-                ? backups[0]
-                : backups.FirstOrDefault(b => Path.GetFileName(b.path) == which || Path.GetFileName(b.path).StartsWith(which));
-            if (pick.path is null) return (false, $"没找到备份 {which}（用 --backups 看列表）", null);
+            (string path, DateTime time) pick;
+            if (which is null)
+            {
+                // 未指定（或 CLI 传“最新/latest”）才选最新一份。
+                pick = backups[0];
+            }
+            else if (string.IsNullOrWhiteSpace(which))
+            {
+                return (false, "备份文件名不能为空；要恢复最新请省略名称或使用“最新/latest”", null);
+            }
+            else
+            {
+                // 1) 精确文件名优先（即使它同时也是其他备份名的前缀，例如 stamp.json 与 stamp-1.json 并存）。
+                var exact = backups.FirstOrDefault(b => string.Equals(Path.GetFileName(b.path), which, StringComparison.Ordinal));
+                if (exact.path is not null)
+                {
+                    pick = exact;
+                }
+                else
+                {
+                    // 2) 否则按前缀匹配：必须唯一命中；多个候选时明确失败且不写盘、不备份，绝不静默选“最新匹配”。
+                    var matches = backups.Where(b => Path.GetFileName(b.path).StartsWith(which, StringComparison.Ordinal)).ToList();
+                    if (matches.Count == 0)
+                        return (false, $"没找到备份 {which}（用 --backups 看列表）", null);
+                    if (matches.Count > 1)
+                    {
+                        var names = string.Join("、", matches.Select(b => Path.GetFileName(b.path)));
+                        return (false, $"备份名“{which}”不唯一，匹配到 {matches.Count} 份：{names}；请给出完整文件名或更具体的前缀（未改动当前项目）", null);
+                    }
+                    pick = matches[0];
+                }
+            }
 
             var current = PathFor(gameId);
             long currentRev = 0;

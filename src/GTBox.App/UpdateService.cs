@@ -107,6 +107,17 @@ public static class UpdateService
         string? dir = null;
         try
         {
+            // 恢复会成对替换两个运行 EXE：缺任一文件都不能生成“可自动恢复”的完整备份。
+            // 预检必须在创建备份目录之前；宁可不留可恢复备份，也不能让 manifest 看似有效却只含一份。
+            var missingRollbackBinaries = RollbackBinaryNames
+                .Where(exe => !File.Exists(Path.Combine(appDir, exe)))
+                .ToList();
+            if (missingRollbackBinaries.Count > 0)
+            {
+                Log.Warn("升级前备份：当前安装目录缺少 " + string.Join("、", missingRollbackBinaries) + "，无法成对备份程序文件，本次不生成可恢复备份");
+                return null;
+            }
+
             dir = CreateBackupDirectory(dataDir, now);
             var entries = new List<BackupFileEntry>();
 
@@ -120,12 +131,11 @@ public static class UpdateService
                 entries.Add(new BackupFileEntry { RelativePath = name, Size = new FileInfo(dst).Length, Sha256 = ComputeFileSha256(dst) });
             }
 
-            // 2) 旧版本二进制：GTBox.exe 必须备份；gtbox-cli.exe 存在才备份。
+            // 2) 旧版本二进制：两个 EXE 必须都在且一并写入 manifest；任一消失都会抛错并由 catch 清理整个半成品目录。
             var binDir = Path.Combine(dir, "bin");
             foreach (var exe in RollbackBinaryNames)
             {
                 var src = Path.Combine(appDir, exe);
-                if (!File.Exists(src)) continue;
                 Directory.CreateDirectory(binDir);
                 var dst = Path.Combine(binDir, exe);
                 File.Copy(src, dst, overwrite: false);
@@ -139,9 +149,8 @@ public static class UpdateService
                 return null;
             }
 
-            var hasMainExe = entries.Any(e => IsRollbackRelativePath(e.RelativePath, "GTBox.exe"));
-            if (!hasMainExe)
-                Log.Warn("升级前备份：当前安装目录未找到 GTBox.exe，仅备份了配置；该次备份不能用于恢复旧版本");
+            if (!RollbackBinaryNames.All(exe => entries.Any(e => IsRollbackRelativePath(e.RelativePath, exe))))
+                throw new IOException("升级前备份：未能同时记录 GTBox.exe 与 gtbox-cli.exe");
 
             var manifest = new BackupManifest
             {
@@ -155,7 +164,7 @@ public static class UpdateService
             File.WriteAllText(manifestTmp, JsonSerializer.Serialize(manifest, JsonOptions), new UTF8Encoding(false));
             File.Move(manifestTmp, manifestPath, true);
 
-            // 3) 只轮转我们带 manifest 的备份；旧的仅配置备份/无 manifest 目录不动，避免误删。
+            // 3) 只轮转通过完整性校验的有效备份；损坏备份、旧的仅配置备份/无 manifest 目录不动，避免误删。
             try { PruneOldBackups(dataDir, BackupRetentionCount, dir); }
             catch (Exception ex) { Log.Warn("升级前备份轮转失败（不影响本次备份）：" + ex.Message); }
 
@@ -177,7 +186,9 @@ public static class UpdateService
         => string.Equals((relativePath ?? "").Replace('\\', '/'), "bin/" + exeName, StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
-    /// 只轮转带 manifest.json 的 pre-update-* 备份，按目录名从新到旧保留 keep 份（时间戳格式保证字典序=时间序）。
+    /// 只轮转带 manifest.json 且通过 <see cref="TryValidateBackup"/> 的 pre-update-* 备份，按目录名从新到旧保留 keep 份
+    /// （时间戳格式保证字典序=时间序）。无效/损坏备份以及无 manifest 的旧式目录不占保留名额、也不在这里删除，
+    /// 避免坏备份把唯一可回滚的有效备份挤掉；循环内只调用校验，不反向调用本方法，无递归。
     /// 返回删除的目录数；单个目录删除失败只记警告，不抛出。
     /// </summary>
     public static int PruneOldBackups(string dataDir, int keep = BackupRetentionCount, string? protectedDir = null)
@@ -192,6 +203,8 @@ public static class UpdateService
         int validSeen = 0, deleted = 0;
         foreach (var d in dirs)
         {
+            // 只有完整校验（manifest/schema/路径/大小/SHA-256/成对的可回滚 EXE）通过的备份才占保留名额。
+            if (!TryValidateBackup(d, out _, out _)) continue;
             validSeen++;
             if (validSeen <= keep) continue;
             var full = Path.GetFullPath(d).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
@@ -211,7 +224,7 @@ public static class UpdateService
 
     /// <summary>
     /// 校验备份目录：manifest 可解析、版本号合法、路径不越界、每个条目存在且大小/SHA-256 一致，
-    /// 并且至少包含可用于回滚的 bin/GTBox.exe。
+    /// 并且必须同时包含可用于回滚的 bin/GTBox.exe 与 bin/gtbox-cli.exe（成对替换，缺 CLI 的旧备份不可自动恢复）。
     /// </summary>
     public static bool TryValidateBackup(string backupDir, out BackupManifest? manifest, out string error)
     {
@@ -233,6 +246,7 @@ public static class UpdateService
 
             var rootWithSep = root + Path.DirectorySeparatorChar;
             bool hasMainExe = false;
+            bool hasCliExe = false;
             foreach (var f in m.Files)
             {
                 var rel = (f.RelativePath ?? "").Replace('\\', '/');
@@ -250,8 +264,10 @@ public static class UpdateService
                 if (!string.Equals(actual, f.Sha256, StringComparison.OrdinalIgnoreCase))
                 { error = "备份文件校验失败（已损坏或被修改）：" + f.RelativePath; return false; }
                 if (IsRollbackRelativePath(rel, "GTBox.exe")) hasMainExe = true;
+                if (IsRollbackRelativePath(rel, "gtbox-cli.exe")) hasCliExe = true;
             }
             if (!hasMainExe) { error = "备份中没有可回滚的 bin/GTBox.exe"; return false; }
+            if (!hasCliExe) { error = "备份中没有可回滚的 bin/gtbox-cli.exe（必须与 GTBox.exe 成对备份）"; return false; }
             manifest = m;
             return true;
         }
@@ -551,8 +567,9 @@ exit /b 1
 
     /// <summary>
     /// 生成实际恢复脚本（纯 ASCII，路径经环境变量传入）：预校验备份源哈希 → 等 GTBox 退出 →
-    /// 全部暂存到 *.gtbox-restore → 逐个替换 exe → 再校验目标哈希 → 写 restore-result 并重启。
-    /// 任一预检失败都不会改动现有文件；失败时尽量重新拉起当前 exe，日志写入 restore.log。
+    /// 把旧版两个 EXE 暂存到 *.gtbox-restore 并验大小/哈希 → 把当前两个 EXE 备份到 *.gtbox-current →
+    /// 成对替换并验目标大小/哈希；替换或校验失败时只回滚已替换的文件并写 FAIL_REPLACE/FAIL_VERIFY，
+    /// 回滚失败写 FAIL_ROLLBACK 并保留 *.gtbox-current 证据。预检失败不改动现有文件，日志写入 restore.log。
     /// 单独拆出便于自测检查内容，不真的执行复制。
     /// </summary>
     /// <param name="currentPid">发起恢复的当前进程 PID（<see cref="TryScheduleRestoreLastBackup"/> 传 <see cref="Environment.ProcessId"/>）；不传则仅按路径等待。</param>
@@ -564,20 +581,27 @@ exit /b 1
         var version = new string((manifest.FromVersion ?? "").Where(c => char.IsDigit(c) || c == '.').ToArray());
         if (version.Length == 0) version = "unknown";
 
-        // 固定顺序：先主程序再 CLI；只接受已通过校验的固定回滚文件名，且哈希必须是 64 位十六进制。
+        // 固定顺序：先主程序再 CLI；两者必须成对出现在 manifest 中，哈希必须是 64 位十六进制、大小非负。
         var files = new List<BackupFileEntry>();
         foreach (var exe in RollbackBinaryNames)
         {
             var entry = manifest.Files?.FirstOrDefault(f => IsRollbackRelativePath(f.RelativePath, exe));
-            if (entry is null) continue;
+            if (entry is null)
+                throw new InvalidDataException("恢复清单缺少 " + exe + "（必须成对恢复 GTBox.exe 与 gtbox-cli.exe）");
             if (string.IsNullOrWhiteSpace(entry.Sha256) || entry.Sha256.Length != 64 || !entry.Sha256.All(Uri.IsHexDigit))
                 throw new InvalidDataException("恢复清单哈希无效：" + exe);
+            if (entry.Size < 0)
+                throw new InvalidDataException("恢复清单大小无效：" + exe);
             files.Add(entry);
         }
-        if (files.Count == 0 || !IsRollbackRelativePath(files[0].RelativePath, "GTBox.exe"))
-            throw new InvalidDataException("恢复清单缺少 GTBox.exe");
 
         var sb = new StringBuilder();
+        void AppendDeleteTemps(string suffix)
+        {
+            foreach (var exe in RollbackBinaryNames)
+                sb.AppendLine($"del /F /Q \"%APP%\\{exe}{suffix}\" >nul 2>nul");
+        }
+
         sb.AppendLine("@echo off");
         sb.AppendLine("setlocal EnableExtensions DisableDelayedExpansion");
         sb.AppendLine("set \"BACKUP=%GTBOX_RESTORE_BACKUP%\"");
@@ -589,20 +613,23 @@ exit /b 1
         sb.AppendLine("if not defined LOG set \"LOG=" + Ascii(logPath) + "\"");
         sb.AppendLine("if not defined RESULT set \"RESULT=" + Ascii(resultPath) + "\"");
         sb.AppendLine($"echo [%date% %time%] restore requested: v{version} >> \"%LOG%\"");
+        // 成对恢复前置条件：当前两个目标都必须存在，备份源两个都必须存在且哈希匹配（只读预检，不触碰目标）。
         sb.AppendLine("if not exist \"%APP%\\GTBox.exe\" goto app_missing");
+        sb.AppendLine("if not exist \"%APP%\\gtbox-cli.exe\" goto app_missing");
         sb.AppendLine("if not exist \"%BACKUP%\\bin\\GTBox.exe\" goto backup_missing");
+        sb.AppendLine("if not exist \"%BACKUP%\\bin\\gtbox-cli.exe\" goto backup_missing");
 
         // 1) 替换前先校验备份源，防止拿损坏的备份做“恢复”。
         foreach (var f in files)
         {
             var name = Path.GetFileName(f.RelativePath.Replace('\\', '/'));
-            sb.AppendLine($"if not exist \"%BACKUP%\\bin\\{name}\" goto backup_missing");
             sb.AppendLine($"certutil -hashfile \"%BACKUP%\\bin\\{name}\" SHA256 | findstr /I /C:\"{f.Sha256}\" >nul");
             sb.AppendLine("if errorlevel 1 goto source_bad");
         }
 
         // 2) 只等本安装目录的 GTBox.exe 退出：先等发起恢复的当前 PID，再按完整路径过滤同目录的其他实例；
         //    其他安装目录的同名进程不参与等待（旧实现按进程名 tasklist 会等全机，恢复会被外部实例阻塞）。
+        //    CLI 不在这里等待：若它仍占用目标文件，后续替换会失败并回滚已替换的 GUI，不会留下新旧混搭。
         sb.AppendLine("set \"WAIT_PID=%GTBOX_RESTORE_PID%\"");
         if (currentPid is > 0) sb.AppendLine("if not defined WAIT_PID set \"WAIT_PID=" + currentPid.Value.ToString() + "\"");
         sb.AppendLine("set \"WAIT_SECONDS=" + timeoutSeconds + "\"");
@@ -626,34 +653,65 @@ exit /b 1
         sb.AppendLine("goto waitpid");
         sb.AppendLine(":app_exited");
 
-        // 3) 全部先复制到同目录暂存文件，任一失败都不动现有 exe。
+        // 3) 先把旧版本两个 EXE 复制到同目录 *.gtbox-restore，并逐个校验大小与 SHA-256；任一失败都还没动现有 exe。
+        sb.AppendLine($"echo [%date% %time%] staging v{version} binaries >> \"%LOG%\"");
         foreach (var f in files)
         {
             var name = Path.GetFileName(f.RelativePath.Replace('\\', '/'));
+            var sizeText = f.Size.ToString(System.Globalization.CultureInfo.InvariantCulture);
             sb.AppendLine($"if exist \"%APP%\\{name}.gtbox-restore\" del /F /Q \"%APP%\\{name}.gtbox-restore\" >nul 2>nul");
             sb.AppendLine($"copy /Y /B \"%BACKUP%\\bin\\{name}\" \"%APP%\\{name}.gtbox-restore\" >nul");
             sb.AppendLine("if errorlevel 1 goto stage_fail");
+            sb.AppendLine("set \"STAGED_SIZE=\"");
+            sb.AppendLine($"for %%I in (\"%APP%\\{name}.gtbox-restore\") do set \"STAGED_SIZE=%%~zI\"");
+            sb.AppendLine($"if not \"%STAGED_SIZE%\"==\"{sizeText}\" goto stage_verify_fail");
+            sb.AppendLine($"certutil -hashfile \"%APP%\\{name}.gtbox-restore\" SHA256 | findstr /I /C:\"{f.Sha256}\" >nul");
+            sb.AppendLine("if errorlevel 1 goto stage_verify_fail");
         }
 
-        // 4) 逐个替换；最后再做一次目标文件哈希校验。
-        foreach (var f in files)
+        // 4) 替换前把当前版本两个 EXE 备份到 *.gtbox-current，并用逐字节比较确认回退副本与当前目标完全一致。
+        sb.AppendLine($"echo [%date% %time%] backing up current binaries >> \"%LOG%\"");
+        foreach (var exe in RollbackBinaryNames)
         {
-            var name = Path.GetFileName(f.RelativePath.Replace('\\', '/'));
-            sb.AppendLine($"move /Y \"%APP%\\{name}.gtbox-restore\" \"%APP%\\{name}\" >nul");
-            sb.AppendLine("if errorlevel 1 goto move_fail");
+            sb.AppendLine($"if exist \"%APP%\\{exe}.gtbox-current\" del /F /Q \"%APP%\\{exe}.gtbox-current\" >nul 2>nul");
+            sb.AppendLine($"copy /Y /B \"%APP%\\{exe}\" \"%APP%\\{exe}.gtbox-current\" >nul");
+            sb.AppendLine("if errorlevel 1 goto current_backup_fail");
+            sb.AppendLine($"fc /B \"%APP%\\{exe}\" \"%APP%\\{exe}.gtbox-current\" >nul");
+            sb.AppendLine("if errorlevel 1 goto current_backup_fail");
         }
+
+        // 5) 成对替换并记录每个文件是否已真正 move 成功；后续任一失败只回滚已经替换的文件。
+        sb.AppendLine("set \"REPLACED_GTBOX=0\"");
+        sb.AppendLine("set \"REPLACED_CLI=0\"");
+        sb.AppendLine($"echo [%date% %time%] replacing installed binaries with v{version} >> \"%LOG%\"");
+        sb.AppendLine("move /Y \"%APP%\\GTBox.exe.gtbox-restore\" \"%APP%\\GTBox.exe\" >nul");
+        sb.AppendLine("if errorlevel 1 goto replace_fail");
+        sb.AppendLine("set \"REPLACED_GTBOX=1\"");
+        sb.AppendLine("move /Y \"%APP%\\gtbox-cli.exe.gtbox-restore\" \"%APP%\\gtbox-cli.exe\" >nul");
+        sb.AppendLine("if errorlevel 1 goto replace_fail");
+        sb.AppendLine("set \"REPLACED_CLI=1\"");
+
+        // 6) 替换后再校验两个目标的大小与 SHA-256；任一不匹配同样回滚，不写 OK。
         foreach (var f in files)
         {
             var name = Path.GetFileName(f.RelativePath.Replace('\\', '/'));
+            var sizeText = f.Size.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            sb.AppendLine("set \"TARGET_SIZE=\"");
+            sb.AppendLine($"for %%I in (\"%APP%\\{name}\") do set \"TARGET_SIZE=%%~zI\"");
+            sb.AppendLine($"if not \"%TARGET_SIZE%\"==\"{sizeText}\" goto verify_fail");
             sb.AppendLine($"certutil -hashfile \"%APP%\\{name}\" SHA256 | findstr /I /C:\"{f.Sha256}\" >nul");
             sb.AppendLine("if errorlevel 1 goto verify_fail");
         }
 
+        // 7) 成功：写 OK、清理当前版本回退副本与暂存文件、重启旧版本主程序。
         sb.AppendLine($"echo [%date% %time%] restored to v{version}, relaunching GTBox >> \"%LOG%\"");
         sb.AppendLine($"echo OK v{version}>\"%RESULT%\"");
+        AppendDeleteTemps(".gtbox-restore");
+        AppendDeleteTemps(".gtbox-current");
         sb.AppendLine("start \"\" \"%APP%\\GTBox.exe\"");
         sb.AppendLine("exit /b 0");
 
+        // ── 预检/暂存/当前版本备份失败：尚未替换任何目标，只清理临时副本并重启当前版本 ──
         sb.AppendLine(":backup_missing");
         sb.AppendLine("echo [%date% %time%] FAIL_MISSING: backup binary missing, nothing changed >> \"%LOG%\"");
         sb.AppendLine("echo FAIL_MISSING>\"%RESULT%\"");
@@ -663,36 +721,95 @@ exit /b 1
         sb.AppendLine("echo FAIL_SOURCE_HASH>\"%RESULT%\"");
         sb.AppendLine("goto relaunch_current");
         sb.AppendLine(":app_missing");
-        sb.AppendLine("echo [%date% %time%] FAIL_APP_MISSING: current GTBox.exe not found >> \"%LOG%\"");
+        sb.AppendLine("echo [%date% %time%] FAIL_APP_MISSING: current GTBox.exe or gtbox-cli.exe not found, nothing changed >> \"%LOG%\"");
         sb.AppendLine("echo FAIL_APP_MISSING>\"%RESULT%\"");
-        sb.AppendLine("exit /b 1");
+        sb.AppendLine("goto relaunch_current");
         sb.AppendLine(":timeout");
         sb.AppendLine("echo [%date% %time%] FAIL_TIMEOUT: GTBox in install dir still running after %WAIT_SECONDS%s, nothing changed >> \"%LOG%\"");
         sb.AppendLine("echo FAIL_TIMEOUT>\"%RESULT%\"");
         sb.AppendLine("exit /b 1");
         sb.AppendLine(":stage_fail");
         sb.AppendLine("echo [%date% %time%] FAIL_STAGE: staging backup copy failed, nothing replaced >> \"%LOG%\"");
-        foreach (var f in files)
-        {
-            var name = Path.GetFileName(f.RelativePath.Replace('\\', '/'));
-            sb.AppendLine($"del /F /Q \"%APP%\\{name}.gtbox-restore\" >nul 2>nul");
-        }
+        AppendDeleteTemps(".gtbox-restore");
         sb.AppendLine("echo FAIL_STAGE>\"%RESULT%\"");
         sb.AppendLine("goto relaunch_current");
-        sb.AppendLine(":move_fail");
-        sb.AppendLine("echo [%date% %time%] FAIL_MOVE: replacing installed binary failed, see restore.log >> \"%LOG%\"");
-        foreach (var f in files)
-        {
-            var name = Path.GetFileName(f.RelativePath.Replace('\\', '/'));
-            sb.AppendLine($"if exist \"%APP%\\{name}.gtbox-restore\" del /F /Q \"%APP%\\{name}.gtbox-restore\" >nul 2>nul");
-        }
-        sb.AppendLine("echo FAIL_MOVE>\"%RESULT%\"");
+        sb.AppendLine(":stage_verify_fail");
+        sb.AppendLine("echo [%date% %time%] FAIL_STAGE_VERIFY: staged backup size or checksum mismatch, nothing replaced >> \"%LOG%\"");
+        AppendDeleteTemps(".gtbox-restore");
+        sb.AppendLine("echo FAIL_STAGE_VERIFY>\"%RESULT%\"");
         sb.AppendLine("goto relaunch_current");
+        sb.AppendLine(":current_backup_fail");
+        sb.AppendLine("echo [%date% %time%] FAIL_CURRENT_BACKUP: could not back up current binaries, nothing replaced >> \"%LOG%\"");
+        AppendDeleteTemps(".gtbox-restore");
+        AppendDeleteTemps(".gtbox-current");
+        sb.AppendLine("echo FAIL_CURRENT_BACKUP>\"%RESULT%\"");
+        sb.AppendLine("goto relaunch_current");
+
+        // ── 替换或最终校验失败：进入事务回滚，只把已经替换的文件从当前版本副本恢复 ──
+        sb.AppendLine(":replace_fail");
+        sb.AppendLine("set \"FAIL_CODE=FAIL_REPLACE\"");
+        sb.AppendLine("echo [%date% %time%] FAIL_REPLACE: replacing installed binary failed, rolling back replaced files >> \"%LOG%\"");
+        sb.AppendLine("goto rollback");
         sb.AppendLine(":verify_fail");
-        sb.AppendLine("echo [%date% %time%] FAIL_VERIFY: restored binary checksum mismatch >> \"%LOG%\"");
-        sb.AppendLine("echo FAIL_VERIFY>\"%RESULT%\"");
+        sb.AppendLine("set \"FAIL_CODE=FAIL_VERIFY\"");
+        sb.AppendLine("echo [%date% %time%] FAIL_VERIFY: restored binary size or checksum mismatch, rolling back >> \"%LOG%\"");
+        sb.AppendLine("goto rollback");
+
+        sb.AppendLine(":rollback");
+        sb.AppendLine("set \"ROLLBACK_FAILED=0\"");
+        sb.AppendLine("if not \"%REPLACED_GTBOX%\"==\"1\" goto rollback_cli");
+        sb.AppendLine("set \"ROLLBACK_TRY=0\"");
+        sb.AppendLine(":rollback_gui_retry");
+        sb.AppendLine("set /a ROLLBACK_TRY+=1");
+        sb.AppendLine("copy /Y /B \"%APP%\\GTBox.exe.gtbox-current\" \"%APP%\\GTBox.exe\" >nul");
+        sb.AppendLine("if errorlevel 1 goto rollback_gui_retry_wait");
+        sb.AppendLine("fc /B \"%APP%\\GTBox.exe.gtbox-current\" \"%APP%\\GTBox.exe\" >nul");
+        sb.AppendLine("if not errorlevel 1 goto rollback_gui_ok");
+        sb.AppendLine(":rollback_gui_retry_wait");
+        sb.AppendLine("if %ROLLBACK_TRY% GEQ 3 goto rollback_gui_failed");
+        sb.AppendLine("timeout /t 1 /nobreak >nul");
+        sb.AppendLine("goto rollback_gui_retry");
+        sb.AppendLine(":rollback_gui_ok");
+        sb.AppendLine("echo [%date% %time%] rollback restored GTBox.exe from .gtbox-current >> \"%LOG%\"");
+        sb.AppendLine("goto rollback_cli");
+        sb.AppendLine(":rollback_gui_failed");
+        sb.AppendLine("set \"ROLLBACK_FAILED=1\"");
+        sb.AppendLine("echo [%date% %time%] FAIL_ROLLBACK: could not restore GTBox.exe from .gtbox-current >> \"%LOG%\"");
+        sb.AppendLine(":rollback_cli");
+        sb.AppendLine("if not \"%REPLACED_CLI%\"==\"1\" goto rollback_done");
+        sb.AppendLine("set \"ROLLBACK_TRY=0\"");
+        sb.AppendLine(":rollback_cli_retry");
+        sb.AppendLine("set /a ROLLBACK_TRY+=1");
+        sb.AppendLine("copy /Y /B \"%APP%\\gtbox-cli.exe.gtbox-current\" \"%APP%\\gtbox-cli.exe\" >nul");
+        sb.AppendLine("if errorlevel 1 goto rollback_cli_retry_wait");
+        sb.AppendLine("fc /B \"%APP%\\gtbox-cli.exe.gtbox-current\" \"%APP%\\gtbox-cli.exe\" >nul");
+        sb.AppendLine("if not errorlevel 1 goto rollback_cli_ok");
+        sb.AppendLine(":rollback_cli_retry_wait");
+        sb.AppendLine("if %ROLLBACK_TRY% GEQ 3 goto rollback_cli_failed");
+        sb.AppendLine("timeout /t 1 /nobreak >nul");
+        sb.AppendLine("goto rollback_cli_retry");
+        sb.AppendLine(":rollback_cli_ok");
+        sb.AppendLine("echo [%date% %time%] rollback restored gtbox-cli.exe from .gtbox-current >> \"%LOG%\"");
+        sb.AppendLine("goto rollback_done");
+        sb.AppendLine(":rollback_cli_failed");
+        sb.AppendLine("set \"ROLLBACK_FAILED=1\"");
+        sb.AppendLine("echo [%date% %time%] FAIL_ROLLBACK: could not restore gtbox-cli.exe from .gtbox-current >> \"%LOG%\"");
+        sb.AppendLine(":rollback_done");
+        sb.AppendLine("if not \"%ROLLBACK_FAILED%\"==\"0\" goto rollback_failed");
+        sb.AppendLine("echo [%date% %time%] rollback complete, current binaries restored >> \"%LOG%\"");
+        sb.AppendLine("echo %FAIL_CODE%>\"%RESULT%\"");
+        AppendDeleteTemps(".gtbox-restore");
+        AppendDeleteTemps(".gtbox-current");
         sb.AppendLine("goto relaunch_current");
+        sb.AppendLine(":rollback_failed");
+        sb.AppendLine("echo [%date% %time%] FAIL_ROLLBACK: rollback incomplete for %FAIL_CODE%, keeping .gtbox-current files for recovery >> \"%LOG%\"");
+        sb.AppendLine("echo FAIL_ROLLBACK>\"%RESULT%\"");
+        AppendDeleteTemps(".gtbox-restore");
+        // 回滚失败时保留 *.gtbox-current 作为当前版本证据；不要删除。
+        sb.AppendLine("goto relaunch_current");
+
         sb.AppendLine(":relaunch_current");
+        sb.AppendLine("echo [%date% %time%] relaunching current GTBox >> \"%LOG%\"");
         sb.AppendLine("if exist \"%APP%\\GTBox.exe\" start \"\" \"%APP%\\GTBox.exe\"");
         sb.AppendLine("exit /b 1");
         sb.AppendLine("endlocal");

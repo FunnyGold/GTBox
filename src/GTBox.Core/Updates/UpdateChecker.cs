@@ -117,8 +117,9 @@ public static class UpdateChecker
 
     /// <summary>
     /// 检查更新清单源是否允许：仅 HTTPS；回环 HTTP（127.0.0.1 / localhost / ::1）仅用于本地自测。
-    /// 默认拒绝非回环 HTTP（公网/内网自定义源）；allowInsecureHttp=true 时仅放开清单检查的 HTTP 限制，
-    /// 仍拒绝 ftp/file/相对地址等非 HTTP(S) 地址。
+    /// 默认拒绝非回环 HTTP（公网/内网自定义源）；allowInsecureHttp=true 时仅放开清单检查的 HTTP 限制
+    /// （调用方必须在用户明确确认“仅继续检查清单”后传入），仍拒绝 ftp/file/相对地址等非 HTTP(S) 地址。
+    /// 该开关不传入 <see cref="IsAllowedDownloadUri"/>，安装包下载永远只允许 HTTPS/回环。
     /// </summary>
     public static bool IsAllowedFeedUri(string? url, bool allowInsecureHttp = false)
     {
@@ -129,7 +130,10 @@ public static class UpdateChecker
         return allowInsecureHttp || uri.IsLoopback;
     }
 
-    /// <summary>只允许 HTTPS 下载；自测回环 HTTP 例外。避免自定义源/重定向把执行文件降级为明文。</summary>
+    /// <summary>
+    /// 安装包下载地址的硬性规则：只允许 HTTPS；自测回环 HTTP 例外。没有“用户已确认明文本地源”的覆盖开关，
+    /// 清单检查的 allowInsecureHttp 也绝不会放开这里。避免自定义源/重定向把执行文件降级为明文。
+    /// </summary>
     public static bool IsAllowedDownloadUri(string? raw)
     {
         if (!Uri.TryCreate(raw, UriKind.Absolute, out var uri)) return false;

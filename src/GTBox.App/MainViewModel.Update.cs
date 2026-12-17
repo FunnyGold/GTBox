@@ -152,6 +152,17 @@ public partial class MainViewModel
     private const string InsecureFeedTitle = "不安全更新源";
     private const string InsecureFeedCancelText = "已取消：更新源不是 HTTPS";
 
+    /// <summary>安装包地址不安全（非 HTTPS 且非回环）时统一的不可下载提示；状态、阶段、可用性提示共用同一句。</summary>
+    internal const string InsecurePackageMessage = "安装包地址不是 HTTPS，无法下载";
+
+    /// <summary>手动检查遇到非回环 HTTP 清单源时的确认文案：明确只放开清单检查，安装包下载仍强制 HTTPS。</summary>
+    internal const string InsecureFeedCheckNotice =
+        "当前清单源使用不安全的 HTTP。仅允许继续检查清单；安装包下载仍强制 HTTPS（回环除外），若清单中的安装包地址不是 HTTPS 将被拒绝。建议改用 HTTPS。点「确定」仅继续检查，点「取消」放弃。";
+
+    /// <summary>「立即更新」时清单源仍为 HTTP 的再次确认文案：仅对已通过 HTTPS/回环校验的安装包继续下载。</summary>
+    internal const string InsecureFeedInstallNotice =
+        "当前清单源使用不安全的 HTTP。安装包下载仍强制 HTTPS（回环除外），仅当清单中的安装包地址为 HTTPS（本地回环测试除外）时才允许继续。建议改用 HTTPS。点「确定」继续更新，点「取消」放弃。";
+
     /// <summary>HTTP 且非回环的更新源属于明文自定义源；HTTPS 与本地回环 HTTP（自测）不算。</summary>
     private static bool IsInsecureHttpFeed(string? url)
     {
@@ -159,14 +170,15 @@ public partial class MainViewModel
         return uri.Scheme.Equals(Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase) && !uri.IsLoopback;
     }
 
-    /// <summary>手动检查/立即更新前：不安全 HTTP 源必须由用户明确确认；取消则不发起任何后续动作。</summary>
-    private bool ConfirmInsecureFeed(string feed, string cancelStage)
+    /// <summary>
+    /// 手动检查/立即更新前：不安全 HTTP 源必须由用户明确确认；取消则不发起任何后续动作。
+    /// checking=true 用于手动检查（只放开清单检查，不放开安装包明文下载）；checking=false 用于已发现可用更新后的立即更新再次确认。
+    /// </summary>
+    private bool ConfirmInsecureFeed(string feed, string cancelStage, bool checking)
     {
         if (!IsInsecureHttpFeed(feed)) return true;
-        if (Ui.Confirm(
-                "当前更新源使用不安全的 HTTP，传输内容可能被窃听或篡改。\n\n更新源：" + feed +
-                "\n\n建议改用 HTTPS。点「确定」仍继续，点「取消」放弃。",
-                InsecureFeedTitle))
+        var notice = checking ? InsecureFeedCheckNotice : InsecureFeedInstallNotice;
+        if (Ui.Confirm(notice + "\n\n更新源：" + feed, InsecureFeedTitle))
             return true;
         UpdateStatusText = InsecureFeedCancelText;
         UpdateStageText = cancelStage;
@@ -282,29 +294,51 @@ public partial class MainViewModel
     }
     public bool NotUpdateBusy => !_updateBusy;
 
-    /// <summary>更新是否可用：安装版需要有效的 HTTPS(回环例外)/SHA-256 校验信息，绿色版走下载页。</summary>
-    private static bool IsUsableUpdate(UpdateInfo? info)
+    /// <summary>
+    /// 更新是否可用（纯逻辑，installed 可注入以便自测覆盖安装版/绿色版两种语义）：
+    /// 安装包地址必须是 HTTPS 或回环 HTTP（否则明确返回“安装包地址不是 HTTPS，无法下载”，不再显示成可立即更新）；
+    /// 安装版还需有效的 64 位十六进制 SHA-256 且大小不超过上限；绿色版只打开下载页，地址合法即可用。
+    /// </summary>
+    internal static bool IsUsableUpdate(UpdateInfo? info, bool installed, out string reason)
     {
-        if (info is null || string.IsNullOrWhiteSpace(info.Url)) return false;
-        if (!UpdateService.IsInstalled) return true; // 绿色版：与确认框一致，打开下载页由用户手动安装
+        reason = "";
+        if (info is null || string.IsNullOrWhiteSpace(info.Url)) { reason = "更新清单缺少安装包地址"; return false; }
+        if (!UpdateChecker.IsAllowedDownloadUri(info.Url)) { reason = InsecurePackageMessage; return false; }
+        if (!installed) return true; // 绿色版：与确认框一致，打开下载页由用户手动安装
         var sha = (info.Sha256 ?? "").Trim();
-        return sha.Length == 64 && sha.All(Uri.IsHexDigit)
-            && UpdateChecker.IsAllowedDownloadUri(info.Url)
-            && info.Size <= UpdateChecker.MaxDownloadBytes;
+        if (sha.Length != 64 || !sha.All(Uri.IsHexDigit)) { reason = "更新清单缺少有效的 SHA-256，无法自动更新"; return false; }
+        if (info.Size > UpdateChecker.MaxDownloadBytes) { reason = "安装包超过安全大小上限，无法自动更新"; return false; }
+        return true;
     }
+
+    private static bool IsUsableUpdate(UpdateInfo? info, out string reason)
+        => IsUsableUpdate(info, UpdateService.IsInstalled, out reason);
+
+    private static bool IsUsableUpdate(UpdateInfo? info)
+        => IsUsableUpdate(info, UpdateService.IsInstalled, out _);
 
     private void SetAvailableUpdate(UpdateInfo? info, bool deferred = false)
     {
-        if (!IsUsableUpdate(info)) info = null; // 清单信息不完整/不安全时不启用「立即更新」
+        var unavailableReason = "";
+        var usable = info is not null && IsUsableUpdate(info, out unavailableReason);
+        if (!usable) info = null; // 清单信息不完整/不安全时不启用「立即更新」，但保留不可用原因供页面显示
         var changed = !ReferenceEquals(_availableUpdate, info);
         _availableUpdate = info;
         if (changed) OnPropertyChanged(nameof(UpdateAvailable));
         UpdateAvailableText = info is null
-            ? "暂无可用更新"
+            ? (string.IsNullOrEmpty(unavailableReason) ? "暂无可用更新" : $"发现新版但不可下载：{unavailableReason}")
             : deferred
                 ? $"有可用更新 · v{info.VersionText}（已跳过自动提示）"
                 : $"有可用更新 · v{info.VersionText}";
         RaiseUpdateCommands();
+    }
+
+    /// <summary>发现新版但清单/安装包地址不可安全下载：清空可用更新（禁用「立即更新」）并在状态与阶段中给出同一原因。</summary>
+    private void ShowUpdateUnavailable(UpdateInfo info, string reason)
+    {
+        SetAvailableUpdate(info);
+        UpdateStatusText = $"发现新版 {info.VersionText}，但{reason}";
+        UpdateStageText = $"阶段：无法下载（{reason}）";
     }
 
     /// <summary>启动后静默检查一次（3 秒后，不影响启动）。</summary>
@@ -346,8 +380,8 @@ public partial class MainViewModel
                 Log.Info("更新：" + UpdateStatusText);
                 return;
             }
-            if (!ConfirmInsecureFeed(feed, "阶段：已取消检查")) return;
-            allowInsecureHttp = true; // 仅本次用户已明确确认的清单检查放开；下载仍由 DownloadAsync 强制 HTTPS/回环
+            if (!ConfirmInsecureFeed(feed, "阶段：已取消检查", checking: true)) return;
+            allowInsecureHttp = true; // 仅本次用户已明确确认的清单检查放开；安装包下载仍强制 HTTPS/回环
         }
         var generation = ++_updateGeneration;
         try { _updateCheckCts?.Cancel(); _updateCheckCts?.Dispose(); } catch { }
@@ -383,6 +417,19 @@ public partial class MainViewModel
                 UpdateStatusText = $"已是最新（{current.ToString(3)}）";
                 UpdateStageText = "阶段：已是最新";
                 if (manual) Ui.Info($"已经是最新版本 {current.ToString(3)}。");
+                return;
+            }
+
+            // 新版存在但安装包地址不是 HTTPS/回环（或安装版清单缺 SHA/过大）：明确标记不可下载并禁用「立即更新」，
+            // 绝不进入承诺“下载并升级”的确认框；手动检查时额外提示用户改用 HTTPS 源或修正清单。
+            if (!IsUsableUpdate(info, out var unusableReason))
+            {
+                ShowUpdateUnavailable(info, unusableReason);
+                Log.Warn($"更新：{info.VersionText} 不可下载：{unusableReason}；清单源={feed}；安装包地址={info.Url}");
+                if (manual)
+                    Ui.Info($"发现新版本 {info.VersionText}，但{unusableReason}。\n\n清单源：" + feed +
+                            "\n安装包地址：" + info.Url +
+                            "\n\n安装包下载只允许 HTTPS（本地回环测试除外）；请改用 HTTPS 更新源，或联系源维护者修正清单。");
                 return;
             }
 
@@ -436,6 +483,13 @@ public partial class MainViewModel
 
     private async Task PromptUpdateAsync(UpdateInfo info)
     {
+        // 防御性复核：不可安全下载的更新绝不显示“点确定下载并升级”的承诺。
+        if (!IsUsableUpdate(info, out var unusableReason))
+        {
+            ShowUpdateUnavailable(info, unusableReason);
+            Log.Warn($"更新：拒绝进入更新确认：{info.VersionText}，{unusableReason}；安装包地址={info.Url}");
+            return;
+        }
         var sizeText = info.SizeMb > 0 ? $"（约 {info.SizeMb:0.0} MB）" : "";
         var notes = string.IsNullOrWhiteSpace(info.Notes) ? "" : "\n\n" + info.Notes.Trim();
         var mode = UpdateService.IsInstalled
@@ -471,9 +525,14 @@ public partial class MainViewModel
     {
         if (UpdateBusy || Busy || UpdateDownloading || UpdateInstalling) return;
         var info = _availableUpdate;
-        if (info is null || !IsUsableUpdate(info))
+        if (info is null)
         {
             SetAvailableUpdate(null);
+            return;
+        }
+        if (!IsUsableUpdate(info, out var unusableReason))
+        {
+            ShowUpdateUnavailable(info, unusableReason);
             return;
         }
 
@@ -481,7 +540,7 @@ public partial class MainViewModel
         if (BlockUpdateStart(manual: true)) return;
 
         // 当前更新源仍是不安全 HTTP 时，手动立即更新前再次明确确认（避免检查后残留的可用更新绕过警告）。
-        if (!ConfirmInsecureFeed(UpdateService.FeedUrl(Settings), "阶段：已取消更新")) return;
+        if (!ConfirmInsecureFeed(UpdateService.FeedUrl(Settings), "阶段：已取消更新", checking: false)) return;
 
         if (!UpdateService.IsInstalled)
         {
@@ -508,6 +567,14 @@ public partial class MainViewModel
     private async Task DownloadAndInstallAsync(UpdateInfo info)
     {
         if (UpdateDownloading || UpdateInstalling) return; // 与「立即更新」命令双重防重入
+        // 下载入口兜底：即使绕过按钮/确认框，也不为不安全或信息不完整的安装包启动下载/写 attempt。
+        if (!IsUsableUpdate(info, out var unusableReason))
+        {
+            ShowUpdateUnavailable(info, unusableReason);
+            Log.Warn($"更新未开始：{info.VersionText} 不可下载：{unusableReason}；安装包地址={info.Url}");
+            Ui.Error($"无法下载 {info.VersionText}：{unusableReason}。\n\n安装包下载只允许 HTTPS（本地回环测试除外）。");
+            return;
+        }
         using var updateDownloadBusy = AcquireBusy("更新下载安装");
 
         // 跨进程互斥：锁覆盖 下载/二次校验 → 写 attempt 的 Setup/脚本与 pending → 启动安装器。

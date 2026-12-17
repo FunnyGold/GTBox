@@ -136,6 +136,20 @@ public static partial class SelfTest
             Check("旧版备份：同秒重复备份自动加后缀，不覆盖已有备份", preserved,
                 $"first={Path.GetFileName(first ?? "null")} second={Path.GetFileName(second ?? "null")}");
 
+            // 成对备份预检：当前安装目录缺 CLI 时不能生成看似可恢复的半份备份。
+            var incompleteRoot = Path.Combine(root, "缺 CLI 安装目录");
+            var incompleteData = Path.Combine(incompleteRoot, "data");
+            var incompleteApp = Path.Combine(incompleteRoot, "app");
+            Directory.CreateDirectory(incompleteData);
+            Directory.CreateDirectory(incompleteApp);
+            File.WriteAllBytes(Path.Combine(incompleteApp, "GTBox.exe"), exeBytes);
+            File.WriteAllText(Path.Combine(incompleteData, "settings.json"), "{\"only\":\"gui\"}");
+            var incompleteBackup = UpdateService.BackupBeforeUpdate(incompleteData, incompleteApp, "1.85.23", t0.AddSeconds(30));
+            var incompleteBackupDirs = Directory.GetDirectories(incompleteData, UpdateService.BackupDirectoryPrefix + "*");
+            Check("旧版备份：当前安装目录缺 gtbox-cli.exe 时不成对，不生成可恢复备份/manifest 并返回 null",
+                incompleteBackup is null && incompleteBackupDirs.Length == 0,
+                $"backup={incompleteBackup ?? "null"} dirs={incompleteBackupDirs.Length}");
+
             // 再做 5 次不同时间的备份；带 manifest 的备份轮转后只留最近 3 份。
             var backups = new List<string>();
             for (int i = 1; i <= 5; i++)
@@ -172,6 +186,18 @@ public static partial class SelfTest
                 fallback is not null && string.Equals(fallback.DirectoryPath, backups[3], StringComparison.OrdinalIgnoreCase),
                 fallback?.DirectoryPath ?? "null");
 
+            // 成对校验：manifest 故意不列 CLI 条目，但 CLI 文件仍在且内容正确 → 仍必须拒绝，不能只换 GUI。
+            var onlyGuiDir = Path.Combine(dataDir, "pre-update-19700101-000001");
+            CopyDir(backups[2], onlyGuiDir);
+            UpdateService.TryValidateBackup(onlyGuiDir, out var onlyGuiManifest, out _);
+            onlyGuiManifest!.Files.RemoveAll(f => f.RelativePath == "bin/gtbox-cli.exe");
+            File.WriteAllText(UpdateService.BackupManifestPath(onlyGuiDir), JsonSerializer.Serialize(onlyGuiManifest), new UTF8Encoding(false));
+            var cliEntryMissingRejected = !UpdateService.TryValidateBackup(onlyGuiDir, out _, out var cliEntryMissingError) &&
+                                          cliEntryMissingError.Contains("gtbox-cli.exe") &&
+                                          File.Exists(Path.Combine(onlyGuiDir, "bin", "gtbox-cli.exe"));
+            Check("旧版备份：manifest 未列 bin/gtbox-cli.exe 时即使 CLI 文件仍在也拒绝（必须成对）",
+                cliEntryMissingRejected, cliEntryMissingError);
+
             // 缺失文件与缺失 manifest 都拒绝。
             File.Delete(Path.Combine(backups[3], "bin", "GTBox.exe"));
             var missingRejected = !UpdateService.TryValidateBackup(backups[3], out _, out var missingError) && missingError.Contains("缺失");
@@ -186,6 +212,66 @@ public static partial class SelfTest
             Check("旧版备份：缺少 manifest 拒绝恢复；全部无效时没有可恢复候选",
                 missingManifestRejected && UpdateService.FindLatestValidBackup(dataDir) is null,
                 manifestError);
+
+            // ── M1 回归：轮转配额只统计通过 TryValidateBackup 的有效备份 ──
+            // 3 份有效旧备份 + 3 个名字更新但损坏/缺文件的带 manifest 备份 + 1 个旧式无 manifest 目录，再新建 1 份备份。
+            // 新逻辑应保留“新建的 + 最新的 2 份旧有效”共 3 份；旧逻辑会把损坏目录计入配额而删光旧有效备份。
+            var rotationRoot = Path.Combine(root, "配额轮转");
+            var rotationData = Path.Combine(rotationRoot, "data");
+            var rotationApp = Path.Combine(rotationRoot, "app");
+            Directory.CreateDirectory(rotationData);
+            Directory.CreateDirectory(rotationApp);
+            File.WriteAllBytes(Path.Combine(rotationApp, "GTBox.exe"), exeBytes);
+            File.WriteAllBytes(Path.Combine(rotationApp, "gtbox-cli.exe"), cliBytes);
+            File.WriteAllText(Path.Combine(rotationData, "settings.json"), "{\"rotation\":true}");
+            var rotationStart = new DateTime(2026, 12, 18, 11, 0, 0);
+            var oldValid = new List<string>();
+            for (int i = 0; i < 3; i++)
+            {
+                var b = UpdateService.BackupBeforeUpdate(rotationData, rotationApp, "1.85." + (10 + i), rotationStart.AddSeconds(i));
+                if (b is not null) oldValid.Add(b);
+            }
+            // 旧式无 manifest 的仅配置备份：目录名刻意比有效备份新，既不占配额也不得被轮转删除。
+            var legacyNoManifest = Path.Combine(rotationData, UpdateService.BackupDirectoryPrefix + "20261218-110050");
+            Directory.CreateDirectory(legacyNoManifest);
+            File.WriteAllText(Path.Combine(legacyNoManifest, "settings.json"), "{\"legacy\":true}");
+
+            var damagedDirs = new List<string>();
+            if (oldValid.Count == 3)
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    var stamp = rotationStart.AddSeconds(10 + i).ToString("yyyyMMdd-HHmmss");
+                    var damaged = Path.Combine(rotationData, UpdateService.BackupDirectoryPrefix + stamp);
+                    CopyDir(oldValid[0], damaged);
+                    if (i == 0)
+                        File.WriteAllText(UpdateService.BackupManifestPath(damaged), "{ 这不是有效 JSON");
+                    else if (i == 1)
+                        File.Delete(Path.Combine(damaged, "bin", "gtbox-cli.exe")); // manifest 仍在但引用文件缺失
+                    else
+                        File.Delete(Path.Combine(damaged, "bin", "GTBox.exe")); // 缺少可回滚主程序
+                    damagedDirs.Add(damaged);
+                }
+            }
+            var newestValid = oldValid.Count == 3
+                ? UpdateService.BackupBeforeUpdate(rotationData, rotationApp, "1.85.30", rotationStart.AddSeconds(20))
+                : null;
+            var expectedValid = newestValid is not null && oldValid.Count == 3
+                ? new[] { newestValid, oldValid[2], oldValid[1] }
+                : Array.Empty<string>();
+            var newestThreeValidAndOlderRemoved = newestValid is not null && oldValid.Count == 3 &&
+                expectedValid.All(d => Directory.Exists(d) && UpdateService.TryValidateBackup(d, out _, out _)) &&
+                !Directory.Exists(oldValid[0]) &&
+                UpdateService.FindLatestValidBackup(rotationData) is { } found &&
+                string.Equals(found.DirectoryPath, newestValid, StringComparison.OrdinalIgnoreCase);
+            var oldestValidStillExists = oldValid.Count > 0 && Directory.Exists(oldValid[0]);
+            Check("备份轮转：只把通过 TryValidateBackup 的备份计入配额，新建后最新 3 份有效备份仍全在且可校验（最旧有效备份被轮转）",
+                newestThreeValidAndOlderRemoved,
+                $"oldValid={oldValid.Count} newest={Path.GetFileName(newestValid ?? "null")} survivingValid={expectedValid.Count(d => Directory.Exists(d))} oldestStillExists={oldestValidStillExists}");
+            Check("备份轮转：损坏 manifest / 缺文件 / 缺主程序的备份不占配额也不被当作有效备份删除，旧式无 manifest 目录保持原策略",
+                damagedDirs.Count == 3 && damagedDirs.All(d => Directory.Exists(d) && !UpdateService.TryValidateBackup(d, out _, out _)) &&
+                Directory.Exists(legacyNoManifest),
+                $"damagedKept={damagedDirs.Count(d => Directory.Exists(d))}/3 legacyKept={Directory.Exists(legacyNoManifest)}");
 
             // manifest 路径越界（../）必须拒绝，不能读取备份目录之外文件。
             var evilDir = Path.Combine(dataDir, "pre-update-19700101-000000");
@@ -215,7 +301,9 @@ public static partial class SelfTest
             var cli = validManifest.Files.First(f => f.RelativePath == "bin/gtbox-cli.exe");
             var scriptOk = script.All(c => c < 128) &&
                            script.Contains("certutil -hashfile \"%BACKUP%\\bin\\GTBox.exe\" SHA256") &&
+                           script.Contains("certutil -hashfile \"%BACKUP%\\bin\\gtbox-cli.exe\" SHA256") &&
                            script.Contains("certutil -hashfile \"%APP%\\GTBox.exe\" SHA256") &&
+                           script.Contains("certutil -hashfile \"%APP%\\gtbox-cli.exe\" SHA256") &&
                            script.Contains(main.Sha256) && script.Contains(cli.Sha256) &&
                            script.Contains("Get-CimInstance Win32_Process") &&
                            script.Contains("$_.ExecutablePath -ieq $target") &&
@@ -224,29 +312,56 @@ public static partial class SelfTest
                            script.Contains("tasklist /FI \"PID eq %WAIT_PID%\" /FO CSV /NH") &&
                            !script.Contains("tasklist /FI \"IMAGENAME eq GTBox.exe\"") &&
                            script.Contains("copy /Y /B \"%BACKUP%\\bin\\GTBox.exe\" \"%APP%\\GTBox.exe.gtbox-restore\"") &&
+                           script.Contains("copy /Y /B \"%BACKUP%\\bin\\gtbox-cli.exe\" \"%APP%\\gtbox-cli.exe.gtbox-restore\"") &&
+                           script.Contains($"if not \"%STAGED_SIZE%\"==\"{main.Size}\" goto stage_verify_fail") &&
+                           script.Contains($"if not \"%STAGED_SIZE%\"==\"{cli.Size}\" goto stage_verify_fail") &&
                            script.Contains("if errorlevel 1 goto source_bad") &&
                            script.Contains("if errorlevel 1 goto stage_fail") &&
+                           script.Contains("if errorlevel 1 goto current_backup_fail") &&
+                           script.Contains("fc /B \"%APP%\\GTBox.exe\" \"%APP%\\GTBox.exe.gtbox-current\"") &&
+                           script.Contains("fc /B \"%APP%\\gtbox-cli.exe\" \"%APP%\\gtbox-cli.exe.gtbox-current\"") &&
+                           script.Contains("move /Y \"%APP%\\GTBox.exe.gtbox-restore\" \"%APP%\\GTBox.exe\"") &&
+                           script.Contains("move /Y \"%APP%\\gtbox-cli.exe.gtbox-restore\" \"%APP%\\gtbox-cli.exe\"") &&
+                           script.Contains("if errorlevel 1 goto replace_fail") &&
                            script.Contains("if errorlevel 1 goto verify_fail") &&
+                           script.Contains("set \"REPLACED_GTBOX=1\"") && script.Contains("set \"REPLACED_CLI=1\"") &&
+                           script.Contains("copy /Y /B \"%APP%\\GTBox.exe.gtbox-current\" \"%APP%\\GTBox.exe\"") &&
+                           script.Contains("copy /Y /B \"%APP%\\gtbox-cli.exe.gtbox-current\" \"%APP%\\gtbox-cli.exe\"") &&
+                           script.Contains("if not errorlevel 1 goto rollback_gui_ok") &&
+                           script.Contains("if not errorlevel 1 goto rollback_cli_ok") &&
+                           script.Contains("set \"ROLLBACK_FAILED=1\"") &&
+                           script.Contains("goto rollback_failed") &&
+                           script.Contains("set \"FAIL_CODE=FAIL_REPLACE\"") &&
+                           script.Contains("set \"FAIL_CODE=FAIL_VERIFY\"") &&
+                           script.Contains("echo %FAIL_CODE%>\"%RESULT%\"") &&
+                           script.Contains("echo FAIL_ROLLBACK>\"%RESULT%\"") &&
                            script.Contains("echo OK v1.85.25>\"%RESULT%\"") &&
                            script.Contains("echo FAIL_SOURCE_HASH>\"%RESULT%\"") &&
                            script.Contains("echo FAIL_TIMEOUT>\"%RESULT%\"") &&
-                           script.Contains("echo FAIL_MOVE>\"%RESULT%\"") &&
+                           script.Contains("echo FAIL_STAGE_VERIFY>\"%RESULT%\"") &&
+                           script.Contains("echo FAIL_CURRENT_BACKUP>\"%RESULT%\"") &&
+                           script.Contains("del /F /Q \"%APP%\\GTBox.exe.gtbox-current\" >nul 2>nul") &&
+                           script.Contains("del /F /Q \"%APP%\\gtbox-cli.exe.gtbox-current\" >nul 2>nul") &&
+                           !script.Contains("echo FAIL_MOVE>\"%RESULT%\"") &&
                            script.Contains("start \"\" \"%APP%\\GTBox.exe\"");
-            Check("恢复脚本：先验源哈希→只等本目录 GTBox 退出→全量暂存→替换→再验目标哈希→写结果并重启（纯 ASCII）", scriptOk,
+            Check("恢复脚本：先验源哈希→等本目录 GTBox 退出→暂存并验大小/哈希→备份当前双 EXE→成对替换→再验目标→失败按标记回滚并清理→写结果重启（纯 ASCII）", scriptOk,
                 $"len={script.Length} mainHash={main.Sha256[..12]}…");
             Check("恢复启动器：wscript 隐藏运行，Unicode 环境变量传备份/安装/日志/结果路径",
                 vbs.Contains("env(\"GTBOX_RESTORE_BACKUP\")") && vbs.Contains("env(\"GTBOX_RESTORE_APP\")") &&
                 vbs.Contains("env(\"GTBOX_RESTORE_LOG\")") && vbs.Contains("env(\"GTBOX_RESTORE_RESULT\")") &&
                 vbs.Contains("sh.Run \"cmd /c \"\"" + @"C:\用户\数据\updates\restore-last.cmd" + "\"\"\", 0, False"),
                 "Unicode env + window style 0");
-            Check("恢复等待：按 %APP%\\GTBox.exe 完整路径与当前 PID 过滤（不按进程名等全机），超时/替换失败写 FAIL_* 标记",
+            Check("恢复等待：按 %APP%\\GTBox.exe 完整路径与当前 PID 过滤（不按进程名等全机），超时/替换/回滚失败写 FAIL_* 标记",
                 scriptWithPid.All(c => c < 128) &&
                 scriptWithPid.Contains("if not defined WAIT_PID set \"WAIT_PID=4242\"") &&
                 scriptWithPid.Contains("if \"%WAIT_RC%\"==\"10\" goto timeout") &&
                 scriptWithPid.Contains("WARN: path-aware wait unavailable") &&
                 scriptWithPid.Contains("echo FAIL_TIMEOUT>\"%RESULT%\"") &&
-                scriptWithPid.Contains("echo FAIL_MOVE>\"%RESULT%\"") &&
-                scriptWithPid.Contains("echo FAIL_VERIFY>\"%RESULT%\"") &&
+                scriptWithPid.Contains("set \"FAIL_CODE=FAIL_REPLACE\"") &&
+                scriptWithPid.Contains("set \"FAIL_CODE=FAIL_VERIFY\"") &&
+                scriptWithPid.Contains("echo FAIL_ROLLBACK>\"%RESULT%\"") &&
+                scriptWithPid.Contains("copy /Y /B \"%APP%\\gtbox-cli.exe.gtbox-current\" \"%APP%\\gtbox-cli.exe\"") &&
+                !scriptWithPid.Contains("echo FAIL_MOVE>\"%RESULT%\"") &&
                 vbsWithPid.Contains("env(\"GTBOX_RESTORE_PID\") = \"4242\"") &&
                 !vbs.Contains("GTBOX_RESTORE_PID"),
                 $"cim={scriptWithPid.Contains("Get-CimInstance Win32_Process")} pathEq={scriptWithPid.Contains("$_.ExecutablePath -ieq $target")} pidFallback={scriptWithPid.Contains("WAIT_PID=4242")} vbsPid={vbsWithPid.Contains("GTBOX_RESTORE_PID")}");
@@ -255,6 +370,19 @@ public static partial class SelfTest
             try { UpdateService.BuildRestoreScript(@"C:\备份", @"C:\程序", @"C:\日志", @"C:\结果", new UpdateService.BackupManifest()); }
             catch (InvalidDataException) { invalidScriptRejected = true; }
             Check("恢复脚本：manifest 缺少 GTBox.exe 或不含有效哈希时拒绝生成", invalidScriptRejected, invalidScriptRejected ? "抛 InvalidDataException" : "未拒绝");
+            // 只有 GUI 的有效条目、故意不列 CLI：不能生成“只换主程序”的恢复脚本。
+            var onlyGuiScriptManifest = new UpdateService.BackupManifest
+            {
+                CreatedAt = DateTime.Now.ToString("O"), FromVersion = "1.85.20",
+                Files = new List<UpdateService.BackupFileEntry>
+                {
+                    new() { RelativePath = "bin/GTBox.exe", Size = main.Size, Sha256 = main.Sha256 }
+                }
+            };
+            var missingCliScriptRejected = false;
+            try { UpdateService.BuildRestoreScript(@"C:\备份", @"C:\程序", @"C:\日志", @"C:\结果", onlyGuiScriptManifest); }
+            catch (InvalidDataException ex) { missingCliScriptRejected = ex.Message.Contains("gtbox-cli.exe"); }
+            Check("恢复脚本：manifest 只有 bin/GTBox.exe、缺 gtbox-cli.exe 时拒绝生成（成对替换）", missingCliScriptRejected, missingCliScriptRejected ? "抛 InvalidDataException 含 gtbox-cli.exe" : "未拒绝或缺 CLI 提示");
         }
         catch (Exception ex)
         {
@@ -278,14 +406,130 @@ public static partial class SelfTest
         {
             if (Directory.Exists(lockDir)) Directory.Delete(lockDir, true);
 
-            // ── 1) 文件锁：默认路径 + 同一进程两个独占句柄互斥 + 等待预算 + 释放后可再获取 ──
-            var defaultLock = UpdateRunLock.ResolveLockPath();
-            var globalLockDir = UpdateRunLock.GlobalLockDirectory;
-            Check("更新锁：默认锁文件在每用户全局目录 GTBox 下（不随 data/安装目录变化）",
-                string.Equals(defaultLock, Path.Combine(globalLockDir, "update-global.lock"), StringComparison.OrdinalIgnoreCase) &&
-                string.Equals(Path.GetDirectoryName(defaultLock), globalLockDir, StringComparison.OrdinalIgnoreCase) &&
-                !defaultLock.StartsWith(Path.GetFullPath(UpdateService.DownloadDirectory), StringComparison.OrdinalIgnoreCase),
-                defaultLock);
+            // ── 1a) 默认锁目录与显式测试模式覆盖（GTBOX_TEST_MODE=1 + GTBOX_TEST_UPDATE_LOCK_DIR）──
+            // 先清空进程环境模拟生产默认；任何分支退出都恢复外部原值并清理隔离目录，不干扰后续显式目录用例。
+            // 覆盖只服务测试，不构成安全隔离；未显式开启测试模式时必须与生产实例共用默认全局锁。
+            var originalOverride = Environment.GetEnvironmentVariable(UpdateRunLock.LockDirectoryOverrideVariable);
+            var originalTestMode = Environment.GetEnvironmentVariable(UpdateRunLock.TestModeVariable);
+            const string legacyOverrideVariable = "GTBOX_UPDATE_LOCK_DIR";
+            var originalLegacyOverride = Environment.GetEnvironmentVariable(legacyOverrideVariable);
+            var overrideDir = Path.Combine(lockDir, "env-lock-override");
+            try
+            {
+                Environment.SetEnvironmentVariable(UpdateRunLock.LockDirectoryOverrideVariable, null);
+                Environment.SetEnvironmentVariable(UpdateRunLock.TestModeVariable, null);
+                Environment.SetEnvironmentVariable(legacyOverrideVariable, null);
+                var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+                if (string.IsNullOrWhiteSpace(localAppData)) localAppData = Environment.GetEnvironmentVariable("LOCALAPPDATA") ?? "";
+                if (string.IsNullOrWhiteSpace(localAppData)) localAppData = Path.GetTempPath();
+                var expectedGlobalDir = Path.Combine(localAppData, "GTBox");
+                var globalLockDir = UpdateRunLock.GlobalLockDirectory;
+                var defaultLock = UpdateRunLock.ResolveLockPath();
+                Check("更新锁：未设置测试模式/覆盖变量时 GlobalLockDirectory 为 %LOCALAPPDATA%\\GTBox",
+                    string.Equals(globalLockDir, expectedGlobalDir, StringComparison.OrdinalIgnoreCase),
+                    $"actual={globalLockDir} expected={expectedGlobalDir}");
+                Check("更新锁：默认无 env 时 ResolveLockPath() 为 GlobalLockDirectory\\update-global.lock（不随 data/安装目录变化）",
+                    string.Equals(defaultLock, Path.Combine(globalLockDir, UpdateRunLock.LockFileName), StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(defaultLock, Path.Combine(expectedGlobalDir, UpdateRunLock.LockFileName), StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(Path.GetDirectoryName(defaultLock), globalLockDir, StringComparison.OrdinalIgnoreCase) &&
+                    !defaultLock.StartsWith(Path.GetFullPath(UpdateService.DownloadDirectory), StringComparison.OrdinalIgnoreCase),
+                    defaultLock);
+
+                var isolatedOverrideDir = Path.GetFullPath(overrideDir);
+                var overriddenLockPath = Path.Combine(isolatedOverrideDir, UpdateRunLock.LockFileName);
+                var explicitDir = Path.Combine(lockDir, "explicit-dir-lock");
+
+                // 仅设置覆盖变量而没有显式测试模式：必须忽略（子进程继承残留变量的生产场景）。
+                Environment.SetEnvironmentVariable(UpdateRunLock.LockDirectoryOverrideVariable, isolatedOverrideDir);
+                Check("更新锁：仅设置 GTBOX_TEST_UPDATE_LOCK_DIR 而未设置 GTBOX_TEST_MODE=1 时忽略并回落默认目录",
+                    string.Equals(UpdateRunLock.GlobalLockDirectory, expectedGlobalDir, StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(UpdateRunLock.ResolveLockPath(), defaultLock, StringComparison.OrdinalIgnoreCase) &&
+                    !Directory.Exists(isolatedOverrideDir),
+                    $"resolved={UpdateRunLock.ResolveLockPath()}");
+
+                // 测试模式必须是精确的 "1"；0/true/yes/空值/带空格等一律不生效。
+                var modeNotOneIgnored = true;
+                foreach (var notOne in new[] { "0", "true", "yes", "", " 1" })
+                {
+                    Environment.SetEnvironmentVariable(UpdateRunLock.TestModeVariable, notOne);
+                    if (!string.Equals(UpdateRunLock.GlobalLockDirectory, expectedGlobalDir, StringComparison.OrdinalIgnoreCase) ||
+                        !string.Equals(UpdateRunLock.ResolveLockPath(), defaultLock, StringComparison.OrdinalIgnoreCase))
+                        modeNotOneIgnored = false;
+                }
+                Check("更新锁：GTBOX_TEST_MODE 不是精确的 1（0/true/yes/空/带空格）时覆盖不生效、回落默认目录",
+                    modeNotOneIgnored, $"last={Environment.GetEnvironmentVariable(UpdateRunLock.TestModeVariable) ?? "(null)"} → {UpdateRunLock.ResolveLockPath()}");
+
+                // 即使开启测试模式，旧的 GTBOX_UPDATE_LOCK_DIR 名称也不再被读取。
+                Environment.SetEnvironmentVariable(UpdateRunLock.TestModeVariable, "1");
+                Environment.SetEnvironmentVariable(UpdateRunLock.LockDirectoryOverrideVariable, null);
+                Environment.SetEnvironmentVariable(legacyOverrideVariable, isolatedOverrideDir);
+                Check("更新锁：GTBOX_TEST_MODE=1 时旧变量 GTBOX_UPDATE_LOCK_DIR 仍不生效（回落默认目录）",
+                    string.Equals(UpdateRunLock.GlobalLockDirectory, expectedGlobalDir, StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(UpdateRunLock.ResolveLockPath(), defaultLock, StringComparison.OrdinalIgnoreCase),
+                    $"legacy={isolatedOverrideDir} resolved={UpdateRunLock.ResolveLockPath()}");
+                Environment.SetEnvironmentVariable(legacyOverrideVariable, null);
+
+                // 显式测试模式下，相对路径必须忽略并完整回落到生产默认，不能拼到进程当前目录下。
+                Environment.SetEnvironmentVariable(UpdateRunLock.LockDirectoryOverrideVariable, "relative-lock-dir");
+                Check("更新锁：测试模式下 GTBOX_TEST_UPDATE_LOCK_DIR 为相对路径时忽略并回落默认目录",
+                    string.Equals(UpdateRunLock.GlobalLockDirectory, expectedGlobalDir, StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(UpdateRunLock.ResolveLockPath(), defaultLock, StringComparison.OrdinalIgnoreCase),
+                    "relative-lock-dir → " + UpdateRunLock.ResolveLockPath());
+
+                // 语法上是绝对路径但含 Windows 非法文件名字符，同样不得采用。
+                Environment.SetEnvironmentVariable(UpdateRunLock.LockDirectoryOverrideVariable, @"C:\gtbox-invalid|lock?dir");
+                Check("更新锁：测试模式下 GTBOX_TEST_UPDATE_LOCK_DIR 为非法绝对路径时忽略并回落默认目录",
+                    string.Equals(UpdateRunLock.GlobalLockDirectory, expectedGlobalDir, StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(UpdateRunLock.ResolveLockPath(), defaultLock, StringComparison.OrdinalIgnoreCase),
+                    "invalid-absolute → " + UpdateRunLock.ResolveLockPath());
+
+                // 只有测试模式=1 且覆盖目录为合法绝对路径时才替换默认锁目录；显式传入 directory 的解析仍严格使用该 directory。
+                Environment.SetEnvironmentVariable(UpdateRunLock.LockDirectoryOverrideVariable, isolatedOverrideDir);
+                Check("更新锁：仅 GTBOX_TEST_MODE=1 且 GTBOX_TEST_UPDATE_LOCK_DIR 为隔离绝对目录时默认解析使用隔离目录，显式 directory 不受影响",
+                    string.Equals(UpdateRunLock.GlobalLockDirectory, isolatedOverrideDir, StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(UpdateRunLock.ResolveLockPath(), overriddenLockPath, StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(UpdateRunLock.ResolveLockPath(null), overriddenLockPath, StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(UpdateRunLock.ResolveLockPath(explicitDir), Path.Combine(explicitDir, UpdateRunLock.LockFileName), StringComparison.OrdinalIgnoreCase),
+                    $"mode={Environment.GetEnvironmentVariable(UpdateRunLock.TestModeVariable)} env={isolatedOverrideDir} resolved={UpdateRunLock.ResolveLockPath()} explicit={UpdateRunLock.ResolveLockPath(explicitDir)}");
+
+                var overriddenFirst = UpdateRunLock.TryAcquire(TimeSpan.Zero);
+                try
+                {
+                    Check("更新锁：测试覆盖下默认 TryAcquire 在隔离目录创建并持有 update-global.lock，IsBusy 默认探测同一把锁",
+                        overriddenFirst is not null && overriddenFirst.Held && !overriddenFirst.Degraded &&
+                        string.Equals(overriddenFirst.LockPath, overriddenLockPath, StringComparison.OrdinalIgnoreCase) &&
+                        File.Exists(overriddenLockPath) && UpdateRunLock.IsBusy(),
+                        overriddenFirst is null ? "null" : $"Held={overriddenFirst.Held} Path={overriddenFirst.LockPath}");
+                }
+                finally
+                {
+                    overriddenFirst?.Dispose();
+                }
+
+                var busyAfterRelease = UpdateRunLock.IsBusy();
+                var overriddenAgain = UpdateRunLock.TryAcquire(TimeSpan.Zero);
+                try
+                {
+                    Check("更新锁：测试覆盖释放后 IsBusy=false 且可再次取得同一隔离锁",
+                        !busyAfterRelease && overriddenAgain is not null && overriddenAgain.Held &&
+                        string.Equals(overriddenAgain.LockPath, overriddenLockPath, StringComparison.OrdinalIgnoreCase) &&
+                        File.Exists(overriddenLockPath),
+                        overriddenAgain is null ? "null" : $"Held={overriddenAgain.Held} Path={overriddenAgain.LockPath}");
+                }
+                finally
+                {
+                    overriddenAgain?.Dispose();
+                }
+            }
+            finally
+            {
+                Environment.SetEnvironmentVariable(UpdateRunLock.LockDirectoryOverrideVariable, originalOverride);
+                Environment.SetEnvironmentVariable(UpdateRunLock.TestModeVariable, originalTestMode);
+                Environment.SetEnvironmentVariable(legacyOverrideVariable, originalLegacyOverride);
+                try { if (Directory.Exists(overrideDir)) Directory.Delete(overrideDir, true); } catch { }
+            }
+
+            // ── 1b) 文件锁（显式目录）：同一进程两个独占句柄互斥 + 等待预算 + 释放后可再获取 ──
 
             var first = UpdateRunLock.TryAcquire(TimeSpan.Zero, lockDir);
             try

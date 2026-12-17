@@ -32,6 +32,8 @@ public sealed record ProjectSnapshot
     [JsonIgnore] public string? OwnerId { get; init; }
     /// <summary>仅内存：本快照写意图在 gameId+ownerId 租约内单调递增的序号；不写入 JSON。</summary>
     [JsonIgnore] public long LeaseSeq { get; init; }
+    /// <summary>仅内存：捕获来源对象，供后台成功写出后把最新基线/修订回写到 live 项目；不写入 JSON。</summary>
+    [JsonIgnore] internal TranslationProject? LiveProject { get; init; }
     [JsonIgnore] internal bool AllowLegacyOverwrite { get; init; }
     [JsonExtensionData] public Dictionary<string, JsonElement>? Extra { get; init; }
 
@@ -58,6 +60,7 @@ public sealed record ProjectSnapshot
             ProviderId = p.ProviderId, CreatedAt = p.CreatedAt, UpdatedAt = p.UpdatedAt, Revision = p.Revision,
             Segments = segs, BaselineHash = p.BaselineHash, BaselineRevision = p.BaselineRevision, OwnerId = p.WriteOwnerId,
             LeaseSeq = leaseSeq,
+            LiveProject = p,
             AllowLegacyOverwrite = p.AllowLegacyOverwrite,
             Extra = p.Extra is null ? null : new Dictionary<string, JsonElement>(p.Extra)
         };
@@ -224,6 +227,8 @@ public static class ProjectSaveQueue
                 }
                 var gameId = snap!.GameId;
                 bool ok = false; ProjectSaveConflict? conflict = null;
+                ProjectStore.ProjectWriteOutcome outcome = default;
+                bool fromGuardedWrite = false;
                 try
                 {
                     TestBeforeWrite?.Invoke(gameId);
@@ -235,7 +240,8 @@ public static class ProjectSaveQueue
                     }
                     else
                     {
-                        var outcome = ProjectStore.WriteSnapshotJsonGuarded(gameId, snap!);
+                        outcome = ProjectStore.WriteSnapshotJsonGuarded(gameId, snap!);
+                        fromGuardedWrite = true;
                         if (outcome.Result is ProjectStore.ProjectWriteResult.Written or ProjectStore.ProjectWriteResult.SkippedUnchanged)
                         {
                             ok = true;
@@ -252,6 +258,14 @@ public static class ProjectSaveQueue
                 if (conflict is not null)
                 {
                     try { ConflictDetected?.Invoke(conflict); } catch { }
+                }
+
+                // 成功写出/确认后把本 owner 的最新基线/修订同步回 live 项目；旧快照若已被较新的同步 Save/队列写入超越则跳过，
+                // 不会把对象基线回退到旧版本。测试写盘替身（TestWriteOverride）并不真正提交租约，故不回写。
+                if (ok && fromGuardedWrite && snap!.LiveProject is not null)
+                {
+                    try { ProjectStore.TrySyncLiveBaseline(snap.LiveProject, snap, outcome.Hash, outcome.Revision, outcome.UpdatedAt); }
+                    catch (Exception ex) { Log.Warn("同步后台保存基线失败：" + ex.Message); }
                 }
 
                 lock (Gate)

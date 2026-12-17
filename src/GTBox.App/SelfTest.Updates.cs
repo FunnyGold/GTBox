@@ -71,6 +71,80 @@ public static partial class SelfTest
                 !insecureDownloadOk && !File.Exists(insecureTarget),
                 "非回环 HTTP 安装包下载仍被拒绝，未落盘");
 
+            // ── 1c. M3：不安全 HTTP 源确认文案与 IsUsableUpdate 语义必须诚实一致 ──
+            var insecureNotice = MainViewModel.InsecureFeedCheckNotice;
+            var insecureNoticeOk = insecureNotice.Contains("不安全的 HTTP") &&
+                insecureNotice.Contains("仅允许继续检查清单") &&
+                insecureNotice.Contains("安装包下载仍强制 HTTPS（回环除外）") &&
+                insecureNotice.Contains("安装包地址不是 HTTPS 将被拒绝") &&
+                insecureNotice.Contains("建议改用 HTTPS") &&
+                insecureNotice.Contains("点「确定」仅继续检查") &&
+                insecureNotice.Contains("点「取消」放弃") &&
+                !insecureNotice.Contains("仍继续，点");
+            Check("更新源：非回环 HTTP 手动确认文案只承诺继续检查清单，明确安装包下载仍强制 HTTPS/回环且不安全地址会被拒",
+                insecureNoticeOk, insecureNotice);
+            Check("更新源：立即更新再次确认文案说明安装包仍强制 HTTPS/回环，不承诺放开明文下载",
+                MainViewModel.InsecureFeedInstallNotice.Contains("安装包下载仍强制 HTTPS（回环除外）") &&
+                MainViewModel.InsecureFeedInstallNotice.Contains("点「确定」继续更新") &&
+                MainViewModel.InsecureFeedInstallNotice.Contains("点「取消」放弃"),
+                MainViewModel.InsecureFeedInstallNotice);
+
+            var goodShaForUsability = new string('a', 64);
+            var securePkg = new UpdateInfo
+            {
+                Version = new Version(9, 9, 9),
+                Url = "https://example.com/GTBox-Setup.exe",
+                Sha256 = goodShaForUsability,
+                Size = 1024
+            };
+            var insecurePkg = new UpdateInfo
+            {
+                Version = new Version(9, 9, 9),
+                Url = "http://example.com/GTBox-Setup.exe",
+                Sha256 = goodShaForUsability,
+                Size = 1024
+            };
+            var loopbackPkg = new UpdateInfo
+            {
+                Version = new Version(9, 9, 9),
+                Url = "http://127.0.0.1:5000/GTBox-Setup.exe",
+                Sha256 = goodShaForUsability,
+                Size = 1024
+            };
+            var noShaPkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "https://example.com/GTBox-Setup.exe", Sha256 = "", Size = 1024 };
+            var badShaPkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "https://example.com/GTBox-Setup.exe", Sha256 = new string('z', 64), Size = 1024 };
+            var hugePkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "https://example.com/GTBox-Setup.exe", Sha256 = goodShaForUsability, Size = UpdateChecker.MaxDownloadBytes + 1 };
+            var emptyUrlPkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "", Sha256 = goodShaForUsability, Size = 1024 };
+
+            var secureInstalledOk = MainViewModel.IsUsableUpdate(securePkg, installed: true, out var secureReason);
+            var insecureInstalledRejected = !MainViewModel.IsUsableUpdate(insecurePkg, installed: true, out var insecureReason);
+            var insecureGreenRejected = !MainViewModel.IsUsableUpdate(insecurePkg, installed: false, out var insecureGreenReason);
+            var loopbackInstalledOk = MainViewModel.IsUsableUpdate(loopbackPkg, installed: true, out _);
+            var loopbackGreenOk = MainViewModel.IsUsableUpdate(loopbackPkg, installed: false, out _);
+            var noShaInstalledRejected = !MainViewModel.IsUsableUpdate(noShaPkg, installed: true, out var noShaReason);
+            var badShaInstalledRejected = !MainViewModel.IsUsableUpdate(badShaPkg, installed: true, out var badShaReason);
+            var hugeInstalledRejected = !MainViewModel.IsUsableUpdate(hugePkg, installed: true, out var hugeReason);
+            var greenOnlyOpensPageOk = MainViewModel.IsUsableUpdate(noShaPkg, installed: false, out _) &&
+                                       MainViewModel.IsUsableUpdate(badShaPkg, installed: false, out _);
+            var nullRejected = !MainViewModel.IsUsableUpdate(null, installed: true, out var nullReason);
+            var emptyUrlRejected = !MainViewModel.IsUsableUpdate(emptyUrlPkg, installed: true, out var emptyUrlReason);
+            var missingRejected = nullRejected && emptyUrlRejected;
+            Check("更新可用性：安装版要求安装包为 HTTPS/回环且 SHA-256 有效、大小不超限；绿色版仅 HTTPS/回环地址可打开下载页",
+                secureInstalledOk && string.IsNullOrEmpty(secureReason) &&
+                loopbackInstalledOk && loopbackGreenOk &&
+                noShaInstalledRejected && badShaInstalledRejected && hugeInstalledRejected &&
+                noShaReason.Contains("SHA-256") && badShaReason.Contains("SHA-256") &&
+                hugeReason.Contains("大小上限") &&
+                greenOnlyOpensPageOk && missingRejected &&
+                !string.IsNullOrEmpty(nullReason) && !string.IsNullOrEmpty(emptyUrlReason),
+                $"secure={secureInstalledOk} loopback={loopbackInstalledOk}/{loopbackGreenOk} noSha={noShaInstalledRejected} badSha={badShaInstalledRejected} huge={hugeInstalledRejected} greenPage={greenOnlyOpensPageOk}");
+            Check("更新可用性：非回环 HTTP 安装包对安装版与绿色版都判为不可下载，原因明确为“安装包地址不是 HTTPS，无法下载”",
+                insecureInstalledRejected && insecureGreenRejected &&
+                insecureReason == MainViewModel.InsecurePackageMessage &&
+                insecureGreenReason == MainViewModel.InsecurePackageMessage &&
+                MainViewModel.InsecurePackageMessage.Contains("安装包地址不是 HTTPS，无法下载"),
+                $"installed({insecureInstalledRejected})={insecureReason}；green({insecureGreenRejected})={insecureGreenReason}");
+
             // ── 2. 清单解析 ──
             var manifestJson = """
             {"version":"1.48.1","url":"https://example.com/GTBox-Setup.exe",

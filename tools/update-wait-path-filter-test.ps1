@@ -108,8 +108,14 @@ if (mode == "restore")
     var backup = args[2]; var appDir = args[3]; var log = args[4]; var result = args[5];
     var version = args[10];
     var manifest = new UpdateService.BackupManifest { FromVersion = version, SourceAppDir = appDir, CreatedAt = "2026-12-18T10:00:00+08:00" };
-    manifest.Files.Add(new UpdateService.BackupFileEntry { RelativePath = "bin/GTBox.exe", Size = 1, Sha256 = args[6] });
-    if (args[7] != "-") manifest.Files.Add(new UpdateService.BackupFileEntry { RelativePath = "bin/gtbox-cli.exe", Size = 1, Sha256 = args[7] });
+    // 新恢复脚本会校验暂存/目标文件大小必须等于 manifest.Size，这里必须写真实文件大小而不是占位值。
+    var exePath = Path.Combine(backup, "bin", "GTBox.exe");
+    manifest.Files.Add(new UpdateService.BackupFileEntry { RelativePath = "bin/GTBox.exe", Size = new FileInfo(exePath).Length, Sha256 = args[6] });
+    if (args[7] != "-")
+    {
+        var cliPath = Path.Combine(backup, "bin", "gtbox-cli.exe");
+        manifest.Files.Add(new UpdateService.BackupFileEntry { RelativePath = "bin/gtbox-cli.exe", Size = new FileInfo(cliPath).Length, Sha256 = args[7] });
+    }
     var pid = int.Parse(args[8]); var timeout = int.Parse(args[9]);
     var script = UpdateService.BuildRestoreScript(backup, appDir, log, result, manifest, pid > 0 ? pid : null, timeout);
     File.WriteAllText(Path.Combine(outDir, "restore-last.cmd"), script, new UTF8Encoding(false));
@@ -306,28 +312,92 @@ return 0;
         ) "rc=$rc marker=[$marker] oldExeUnchanged=$($nowExeHash -eq $oldExeHash) staged=$staged elapsed=$([math]::Round($sw.Elapsed.TotalSeconds,1))s"
     } finally { Stop-Dummy $same }
 
-    # ── 6) 恢复：目标 exe 被其他句柄独占导致 move 失败 → FAIL_MOVE，不误报 OK、不留暂存文件 ──
+    # ── 6) 恢复：CLI 被“允许读”的句柄占用 → 当前版本备份可通过，GUI 替换成功、CLI move 失败
+    #        → 回滚已替换的 GUI → 两文件保持旧版并写 FAIL_REPLACE（不再有 FAIL_MOVE），不误报 OK、不留临时副本 ──
     $app6 = Join-Path $root '恢复 程序 E & 空格 (主)\GTBox'
     Reset-App $app6 'OLD-CLI-E'
-    $target6 = Join-Path $app6 'GTBox.exe'
-    $oldExeHash = (Get-FileHash -LiteralPath $target6 -Algorithm SHA256).Hash.ToLowerInvariant()
-    $run = Join-Path $root 'run-restore-move-fail'
+    $target6Gui = Join-Path $app6 'GTBox.exe'
+    $target6Cli = Join-Path $app6 'gtbox-cli.exe'
+    $oldExeHash = (Get-FileHash -LiteralPath $target6Gui -Algorithm SHA256).Hash.ToLowerInvariant()
+    $oldCliHash = (Get-FileHash -LiteralPath $target6Cli -Algorithm SHA256).Hash.ToLowerInvariant()
+    $run = Join-Path $root 'run-restore-replace-fail'
     $gen = Invoke-Gen @('restore', $run, $backupDir, $app6, (Join-Path $run 'restore.log'), (Join-Path $run 'restore-result.txt'), $shaExe, $shaCli, '0', '10', '1.85.25')
     $lock = $null
     try {
         Set-RestoreEnv $run $app6
-        $lock = [IO.File]::Open($target6, 'Open', 'ReadWrite', 'None')
+        # FileAccess.Read + FileShare.Read：允许读共享（备份当前 CLI、fc 校验可用），但不允许写入/删除，CLI 目标 move 被占用而失败。
+        $lock = [IO.File]::Open($target6Cli, 'Open', 'Read', 'Read')
         $p = Start-Process -FilePath 'cmd.exe' -ArgumentList '/d','/c',"`"$(Join-Path $run 'restore-last.cmd')`"" -WindowStyle Hidden -PassThru
         $rc = Wait-Cmd $p 30000
         $lock.Dispose(); $lock = $null
         $marker = if (Test-Path -LiteralPath (Join-Path $run 'restore-result.txt')) { (Get-Content -Raw -LiteralPath (Join-Path $run 'restore-result.txt')).Trim() } else { '<missing>' }
         $log = if (Test-Path -LiteralPath (Join-Path $run 'restore.log')) { Get-Content -Raw -LiteralPath (Join-Path $run 'restore.log') } else { '' }
-        $nowExeHash = (Get-FileHash -LiteralPath $target6 -Algorithm SHA256).Hash.ToLowerInvariant()
+        $nowExeHash = (Get-FileHash -LiteralPath $target6Gui -Algorithm SHA256).Hash.ToLowerInvariant()
+        $nowCliHash = (Get-FileHash -LiteralPath $target6Cli -Algorithm SHA256).Hash.ToLowerInvariant()
         $staged = @(Get-ChildItem -LiteralPath $app6 -Filter '*.gtbox-restore' -ErrorAction SilentlyContinue).Count
-        Add-Check '恢复：目标 exe 被占用导致替换失败写 FAIL_MOVE，不误报成功、清理暂存文件' (
-            $rc -ne 0 -and $marker -eq 'FAIL_MOVE' -and $log.Contains('FAIL_MOVE') -and $nowExeHash -eq $oldExeHash -and $staged -eq 0
-        ) "rc=$rc marker=[$marker] oldExeUnchanged=$($nowExeHash -eq $oldExeHash) staged=$staged"
+        $current = @(Get-ChildItem -LiteralPath $app6 -Filter '*.gtbox-current' -ErrorAction SilentlyContinue).Count
+        Add-Check '恢复：CLI 被读共享占用→GUI 替换后回滚两文件、写 FAIL_REPLACE、两文件保持旧版且不误报 OK' (
+            $rc -ne 0 -and $marker -eq 'FAIL_REPLACE' -and $log.Contains('FAIL_REPLACE') -and $log.Contains('rollback complete') -and
+            $log.Contains('rollback restored GTBox.exe') -and $nowExeHash -eq $oldExeHash -and $nowCliHash -eq $oldCliHash -and
+            $staged -eq 0 -and $current -eq 0 -and -not $log.Contains('restored to v')
+        ) "rc=$rc marker=[$marker] guiUnchanged=$($nowExeHash -eq $oldExeHash) cliUnchanged=$($nowCliHash -eq $oldCliHash) staged=$staged current=$current log=$($log -replace "`r?`n",' / ')"
     } finally { if ($lock) { $lock.Dispose() } }
+
+    # ── 7) 恢复：manifest 缺少 gtbox-cli.exe 时拒绝生成恢复脚本（成对恢复约束） ──
+    $app7 = Join-Path $root '恢复 程序 F & 空格 (主)\GTBox'
+    Reset-App $app7 'OLD-CLI-F'
+    $run7 = Join-Path $root 'run-restore-manifest-no-cli'
+    # 这里故意让生成器抛 InvalidDataException：.NET 未处理异常写 stderr，Windows PowerShell 5.1 在
+    # $ErrorActionPreference='Stop' 时会把它当成终止错误，需临时放宽以读取真实退出码与输出。
+    $oldEap7 = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $out7 = & dotnet $dll.FullName restore $run7 $backupDir $app7 (Join-Path $run7 'restore.log') (Join-Path $run7 'restore-result.txt') $shaExe '-' '0' '10' '1.85.25' 2>&1
+        $code7 = $LASTEXITCODE
+    } finally { $ErrorActionPreference = $oldEap7 }
+    $text7 = ($out7 | Out-String)
+    Add-Check '恢复：manifest 缺 gtbox-cli.exe 时 BuildRestoreScript 拒绝生成（抛 InvalidDataException）' (
+        $code7 -ne 0 -and $text7.Contains('gtbox-cli.exe') -and -not (Test-Path -LiteralPath (Join-Path $run7 'restore-last.cmd'))
+    ) "code=$code7 output=$($text7 -replace "`r?`n",' / ')"
+
+    # ── 8) 恢复：备份源 gtbox-cli.exe 哈希与 manifest 不符 → FAIL_SOURCE_HASH，现有两文件都不动 ──
+    $app8 = Join-Path $root '恢复 程序 G & 空格 (主)\GTBox'
+    Reset-App $app8 'OLD-CLI-G'
+    $oldExe8 = (Get-FileHash -LiteralPath (Join-Path $app8 'GTBox.exe') -Algorithm SHA256).Hash.ToLowerInvariant()
+    $oldCli8 = (Get-FileHash -LiteralPath (Join-Path $app8 'gtbox-cli.exe') -Algorithm SHA256).Hash.ToLowerInvariant()
+    $run = Join-Path $root 'run-restore-source-bad'
+    $badCliSha = '0' * 64
+    $gen = Invoke-Gen @('restore', $run, $backupDir, $app8, (Join-Path $run 'restore.log'), (Join-Path $run 'restore-result.txt'), $shaExe, $badCliSha, '0', '10', '1.85.25')
+    Set-RestoreEnv $run $app8
+    $p = Start-Process -FilePath 'cmd.exe' -ArgumentList '/d','/c',"`"$(Join-Path $run 'restore-last.cmd')`"" -WindowStyle Hidden -PassThru
+    $rc = Wait-Cmd $p 30000
+    $marker = if (Test-Path -LiteralPath (Join-Path $run 'restore-result.txt')) { (Get-Content -Raw -LiteralPath (Join-Path $run 'restore-result.txt')).Trim() } else { '<missing>' }
+    $log = if (Test-Path -LiteralPath (Join-Path $run 'restore.log')) { Get-Content -Raw -LiteralPath (Join-Path $run 'restore.log') } else { '' }
+    $nowExe8 = (Get-FileHash -LiteralPath (Join-Path $app8 'GTBox.exe') -Algorithm SHA256).Hash.ToLowerInvariant()
+    $nowCli8 = (Get-FileHash -LiteralPath (Join-Path $app8 'gtbox-cli.exe') -Algorithm SHA256).Hash.ToLowerInvariant()
+    $temps8 = @(Get-ChildItem -LiteralPath $app8 -Filter '*.gtbox-*' -ErrorAction SilentlyContinue).Count
+    Add-Check '恢复：备份源 CLI 哈希不符写 FAIL_SOURCE_HASH，现有两文件不变、无临时副本' (
+        $rc -ne 0 -and $marker -eq 'FAIL_SOURCE_HASH' -and $log.Contains('FAIL_SOURCE_HASH') -and
+        $nowExe8 -eq $oldExe8 -and $nowCli8 -eq $oldCli8 -and $temps8 -eq 0
+    ) "rc=$rc marker=[$marker] guiUnchanged=$($nowExe8 -eq $oldExe8) cliUnchanged=$($nowCli8 -eq $oldCli8) temps=$temps8"
+
+    # ── 9) 恢复：当前安装目录缺 gtbox-cli.exe → 预检 FAIL_APP_MISSING，不替换 GTBox.exe ──
+    $app9 = Join-Path $root '恢复 程序 H & 空格 (主)\GTBox'
+    Reset-App $app9 'OLD-CLI-H'
+    Remove-Item -LiteralPath (Join-Path $app9 'gtbox-cli.exe') -Force
+    $oldExe9 = (Get-FileHash -LiteralPath (Join-Path $app9 'GTBox.exe') -Algorithm SHA256).Hash.ToLowerInvariant()
+    $run = Join-Path $root 'run-restore-app-missing-cli'
+    $gen = Invoke-Gen @('restore', $run, $backupDir, $app9, (Join-Path $run 'restore.log'), (Join-Path $run 'restore-result.txt'), $shaExe, $shaCli, '0', '10', '1.85.25')
+    Set-RestoreEnv $run $app9
+    $p = Start-Process -FilePath 'cmd.exe' -ArgumentList '/d','/c',"`"$(Join-Path $run 'restore-last.cmd')`"" -WindowStyle Hidden -PassThru
+    $rc = Wait-Cmd $p 30000
+    $marker = if (Test-Path -LiteralPath (Join-Path $run 'restore-result.txt')) { (Get-Content -Raw -LiteralPath (Join-Path $run 'restore-result.txt')).Trim() } else { '<missing>' }
+    $log = if (Test-Path -LiteralPath (Join-Path $run 'restore.log')) { Get-Content -Raw -LiteralPath (Join-Path $run 'restore.log') } else { '' }
+    $nowExe9 = (Get-FileHash -LiteralPath (Join-Path $app9 'GTBox.exe') -Algorithm SHA256).Hash.ToLowerInvariant()
+    Add-Check '恢复：当前目录缺 gtbox-cli.exe 预检写 FAIL_APP_MISSING，不替换 GTBox.exe、不创建 CLI' (
+        $rc -ne 0 -and $marker -eq 'FAIL_APP_MISSING' -and $log.Contains('FAIL_APP_MISSING') -and
+        $nowExe9 -eq $oldExe9 -and -not (Test-Path -LiteralPath (Join-Path $app9 'gtbox-cli.exe'))
+    ) "rc=$rc marker=[$marker] guiUnchanged=$($nowExe9 -eq $oldExe9)"
 }
 catch {
     $script:fail++

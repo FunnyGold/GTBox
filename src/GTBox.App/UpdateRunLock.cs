@@ -8,6 +8,8 @@ namespace GTBox.App;
 /// <summary>
 /// 跨进程“更新操作”互斥锁：独占打开每用户全局固定的 %LOCALAPPDATA%\GTBox\update-global.lock（FileShare.None）。
 /// 锁路径不依赖当前 data 目录：同一 Windows 用户下，不同安装目录 / 独立 data 的所有 GTBox 实例共享同一把锁。
+/// 仅在显式测试模式（GTBOX_TEST_MODE=1）下，GTBOX_TEST_UPDATE_LOCK_DIR 才可替换默认锁目录（见 <see cref="GlobalLockDirectory"/>）；
+/// 生产进程未显式开启测试模式时一律使用每用户全局锁，不会被子进程继承的普通环境变量静默分裂。
 /// 作用域由调用方（MainViewModel.DownloadAndInstallAsync）控制：下载与二次校验 → 写 attempt/pending/脚本 → 启动安装器。
 /// 锁由操作系统文件句柄承载：进程正常退出或崩溃时句柄自动关闭，不会留下需要手工删除的死锁。
 /// 锁文件不删除（删除会制造“旧句柄仍持有、新进程又创建同名新文件”的竞态）。
@@ -16,6 +18,15 @@ public sealed class UpdateRunLock : IDisposable
 {
     /// <summary>全局锁文件名（位于每用户固定的 <see cref="GlobalLockDirectory"/> 下）。</summary>
     public const string LockFileName = "update-global.lock";
+
+    /// <summary>
+    /// 测试专用锁目录覆盖变量。仅当 <see cref="TestModeVariable"/> 精确为 1 时才生效；否则忽略并回落默认目录。
+    /// 仅替换“默认锁目录”，不覆盖调用方显式传入的 directory。仅用于隔离自测/受控 UI 测试，不构成安全隔离。
+    /// </summary>
+    public const string LockDirectoryOverrideVariable = "GTBOX_TEST_UPDATE_LOCK_DIR";
+
+    /// <summary>显式测试模式开关：只有值为 "1" 时上述测试锁目录覆盖才生效；生产环境不应设置。</summary>
+    public const string TestModeVariable = "GTBOX_TEST_MODE";
 
     /// <summary>另一个 GTBox 进程持有更新锁时给用户的明确提示。</summary>
     public const string BusyMessage = "另一个 GTBox 进程正在更新，请稍候";
@@ -51,8 +62,13 @@ public sealed class UpdateRunLock : IDisposable
     }
 
     /// <summary>
-    /// 每用户全局固定的锁目录：%LOCALAPPDATA%\GTBox（不依赖当前 data 目录）。
+    /// 默认每用户全局锁目录：%LOCALAPPDATA%\GTBox（不依赖当前 data 目录）。
     /// 同一用户的所有 GTBox 安装/实例都会解析到同一路径；LocalApplicationData 取不到时退回 LOCALAPPDATA 环境变量，再退回系统临时目录。
+    /// 仅测试覆盖：必须同时显式设置 GTBOX_TEST_MODE=1 且 GTBOX_TEST_UPDATE_LOCK_DIR 为去除首尾空白后的非空合法绝对路径，
+    /// 才用它替换此默认目录，使隔离进程的默认 ResolveLockPath/TryAcquire/IsBusy 指向隔离锁目录；
+    /// 未开启测试模式、相对路径、非法值或空值都忽略并回落默认目录（设置了覆盖变量但未开启测试模式时记警告日志）。
+    /// 默认 %LOCALAPPDATA%\GTBox 不变；普通生产环境即使继承了旧变量或测试目录变量，也不会分裂每用户全局锁。
+    /// 该覆盖只服务于隔离 UI 验证/受控诊断，不构成跨安全边界绕过，不得当作安全隔离或权限校验机制。
     /// </summary>
     public static string GlobalLockDirectory
     {
@@ -61,7 +77,77 @@ public sealed class UpdateRunLock : IDisposable
             var root = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             if (string.IsNullOrWhiteSpace(root)) root = Environment.GetEnvironmentVariable("LOCALAPPDATA") ?? "";
             if (string.IsNullOrWhiteSpace(root)) root = Path.GetTempPath();
-            return Path.Combine(root, "GTBox");
+            var defaultDirectory = Path.Combine(root, "GTBox");
+            return TryResolveOverrideDirectory(out var overrideDirectory) ? overrideDirectory : defaultDirectory;
+        }
+    }
+
+    /// <summary>
+    /// 读取测试专用覆盖目录：先要求 GTBOX_TEST_MODE=1（精确匹配），再接受非空且为合法绝对路径的
+    /// GTBOX_TEST_UPDATE_LOCK_DIR；任何读值/校验异常都只记诊断并回落默认目录，不阻断生产加锁。
+    /// </summary>
+    private static bool TryResolveOverrideDirectory(out string directory)
+    {
+        directory = "";
+        string? raw;
+        try
+        {
+            raw = Environment.GetEnvironmentVariable(LockDirectoryOverrideVariable);
+        }
+        catch (Exception ex) when (ex is System.Security.SecurityException or UnauthorizedAccessException)
+        {
+            try { Log.Warn("读取 GTBOX_TEST_UPDATE_LOCK_DIR 失败，回落默认更新锁目录：" + ex.Message); } catch { }
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(raw)) return false;
+
+        // 显式测试模式门槛：即使子进程继承了 GTBOX_TEST_UPDATE_LOCK_DIR，没有 GTBOX_TEST_MODE=1 也不能绕过全局锁。
+        string? testMode;
+        try
+        {
+            testMode = Environment.GetEnvironmentVariable(TestModeVariable);
+        }
+        catch (Exception ex) when (ex is System.Security.SecurityException or UnauthorizedAccessException)
+        {
+            try { Log.Warn("读取 GTBOX_TEST_MODE 失败，忽略 GTBOX_TEST_UPDATE_LOCK_DIR，回落默认更新锁目录：" + ex.Message); } catch { }
+            return false;
+        }
+        if (!string.Equals(testMode, "1", StringComparison.Ordinal))
+        {
+            try { Log.Warn("忽略 GTBOX_TEST_UPDATE_LOCK_DIR：未显式设置 GTBOX_TEST_MODE=1，回落默认更新锁目录"); } catch { }
+            return false;
+        }
+
+        var candidate = raw.Trim();
+        try
+        {
+            if (!Path.IsPathFullyQualified(candidate))
+            {
+                try { Log.Warn("忽略 GTBOX_TEST_UPDATE_LOCK_DIR（不是绝对路径），回落默认更新锁目录：" + candidate); } catch { }
+                return false;
+            }
+
+            var full = Path.GetFullPath(candidate);
+            var rootLength = Path.GetPathRoot(full)?.Length ?? 0;
+            // 盘符/UNC 根前缀之外不允许文件名非法字符（如 |、?、* 或非根的冒号），避免把非法绝对路径当成受控目录。
+            var invalidNameChars = Path.GetInvalidFileNameChars()
+                .Where(c => c != Path.DirectorySeparatorChar && c != Path.AltDirectorySeparatorChar)
+                .ToArray();
+            if (rootLength == 0 ||
+                (full.Length > rootLength && full.IndexOfAny(invalidNameChars, rootLength) >= 0))
+            {
+                try { Log.Warn("忽略 GTBOX_TEST_UPDATE_LOCK_DIR（绝对路径含非法字符），回落默认更新锁目录：" + candidate); } catch { }
+                return false;
+            }
+
+            directory = full;
+            return true;
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException or IOException or System.Security.SecurityException)
+        {
+            try { Log.Warn("忽略非法的 GTBOX_TEST_UPDATE_LOCK_DIR，回落默认更新锁目录：" + ex.Message); } catch { }
+            return false;
         }
     }
 

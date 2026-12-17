@@ -378,6 +378,63 @@ public static partial class SelfTest
                 && ProjectStore.Load(gameId)?.Segments[0].Translated == "TOKEN-RETRY-OK"
                 && ProjectStore.LoadExactVersion(gameId, tokenRev, tokenHash).Status == ProjectExactLoadStatus.RevisionMismatch,
                 $"ok={retryLoad.Ok} save={retrySave} content={ProjectStore.Load(gameId)?.Segments[0].Translated} oldToken={ProjectStore.LoadExactVersion(gameId, tokenRev, tokenHash).Status}");
+
+            // 15) H1 回归：队列保存成功后，同进程只读 Load（统计 worker/LaunchLastHost/NativeHostWindow 等）反复加载同 gameId，
+            //     不得清掉正在编辑对象的 owner 租约/同步后的基线；之后再修改并 Save/Enqueue 必须成功且磁盘到达新内容。
+            var liveP = ProjectStore.Load(gameId)!;
+            var h1BaseRev = liveP.Revision;
+            liveP.Segments[0].Translated = "H1-QUEUE-1";
+            var h1FirstOk = ProjectSaveQueue.Enqueue(liveP, "h1-queue-1").GetAwaiter().GetResult();
+            var h1DiskAfter1 = ProjectStore.ReadDiskVersion(gameId);
+            var h1Synced = h1FirstOk && h1DiskAfter1.Readable && h1BaseRev < h1DiskAfter1.Revision
+                && liveP.BaselineRevision == h1DiskAfter1.Revision && liveP.Revision == h1DiskAfter1.Revision
+                && string.Equals(liveP.BaselineHash, h1DiskAfter1.Hash, StringComparison.OrdinalIgnoreCase);
+            Check("H1 修复：队列成功写出后把 owner 最新基线/修订同步回 live 项目",
+                h1Synced,
+                $"queueOk={h1FirstOk} baseRev={h1BaseRev} disk=r{h1DiskAfter1.Revision} liveRev={liveP.Revision} liveBaseRev={liveP.BaselineRevision} hashSame={string.Equals(liveP.BaselineHash, h1DiskAfter1.Hash, StringComparison.OrdinalIgnoreCase)}");
+
+            // 多次只读加载（并保留这些只读对象，模拟统计/宿主各自持有的副本），包含 LoadExactVersion 路径
+            var readonlyLoads = new List<TranslationProject?>();
+            for (var i = 0; i < 3; i++) readonlyLoads.Add(ProjectStore.Load(gameId));
+            var roExact = ProjectStore.LoadExactVersion(gameId, h1DiskAfter1.Revision, h1DiskAfter1.Hash!);
+            var roAllOk = roExact.Ok && readonlyLoads.Count == 3 && readonlyLoads.All(x => x is not null && x.WriteOwnerId != liveP.WriteOwnerId);
+
+            liveP.Segments[0].Translated = "H1-SYNC-SAVE-2";
+            var h1SyncOk = ProjectStore.Save(liveP);
+            var h1DiskAfter2 = ProjectStore.ReadDiskVersion(gameId);
+            var h1SyncDisk = ProjectStore.Load(gameId)?.Segments[0].Translated;
+            Check("H1 回归：队列保存成功后同进程只读 Load/LoadExactVersion 多次，再修改并同步 ProjectStore.Save 必须成功且磁盘为新内容",
+                roAllOk && h1SyncOk && h1SyncDisk == "H1-SYNC-SAVE-2"
+                && h1DiskAfter2.Readable && h1DiskAfter2.Revision > h1DiskAfter1.Revision
+                && string.Equals(h1DiskAfter2.Hash, liveP.BaselineHash, StringComparison.OrdinalIgnoreCase),
+                $"roOk={roAllOk} saveOk={h1SyncOk} disk={h1SyncDisk} diskRev=r{h1DiskAfter2.Revision} liveRev={liveP.Revision}");
+
+            // 再只读加载一次，然后修改 live 项目走队列：同样必须成功并同步 live 基线
+            var roAgain = ProjectStore.Load(gameId);
+            liveP.Segments[0].Translated = "H1-QUEUE-3";
+            var h1SecondQueueOk = ProjectSaveQueue.Enqueue(liveP, "h1-queue-3").GetAwaiter().GetResult();
+            var h1DiskAfter3 = ProjectStore.ReadDiskVersion(gameId);
+            var h1QueueDisk = ProjectStore.Load(gameId)?.Segments[0].Translated;
+            Check("H1 回归：只读 Load 后再次修改 live 项目并 Enqueue 必须成功，磁盘到达最新内容且 live 基线同步",
+                roAgain is not null && h1SecondQueueOk && h1QueueDisk == "H1-QUEUE-3"
+                && h1DiskAfter3.Revision > h1DiskAfter2.Revision
+                && liveP.BaselineRevision == h1DiskAfter3.Revision && liveP.Revision == h1DiskAfter3.Revision
+                && string.Equals(liveP.BaselineHash, h1DiskAfter3.Hash, StringComparison.OrdinalIgnoreCase),
+                $"queueOk={h1SecondQueueOk} disk={h1QueueDisk} diskRev=r{h1DiskAfter3.Revision} liveRev={liveP.Revision} liveBaseRev={liveP.BaselineRevision}");
+
+            // 独立验证“租约保留”：人为让 live 基线失效（模拟队列不回写基线的旧场景），只读 Load 后同 owner 仍应凭 sameAsOwn 保存成功
+            var leaseOnly = ProjectStore.Load(gameId)!;
+            leaseOnly.Segments[0].Translated = "H1-LEASE-PRIME";
+            var leasePrimeOk = ProjectSaveQueue.Enqueue(leaseOnly, "h1-lease-prime").GetAwaiter().GetResult();
+            leaseOnly.BaselineHash = new string('0', 64);
+            leaseOnly.BaselineRevision = 0;
+            var roLease = ProjectStore.Load(gameId);
+            leaseOnly.Segments[0].Translated = "H1-LEASE-ONLY-SAVE";
+            var leaseOnlySaveOk = ProjectStore.Save(leaseOnly);
+            var leaseOnlyDisk = ProjectStore.Load(gameId)?.Segments[0].Translated;
+            Check("H1 回归：只读 Load 后同一 owner 租约仍保留（即使基线滞后也能凭 sameAsOwn 保存成功且落盘新内容）",
+                leasePrimeOk && roLease is not null && leaseOnlySaveOk && leaseOnlyDisk == "H1-LEASE-ONLY-SAVE",
+                $"prime={leasePrimeOk} save={leaseOnlySaveOk} disk={leaseOnlyDisk}");
         }
         catch (Exception ex)
         {
