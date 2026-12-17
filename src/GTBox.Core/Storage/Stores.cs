@@ -126,12 +126,36 @@ public sealed class ProjectStore
     public static string BackupDirFor(string gameId) =>
         Path.Combine(AppPaths.ProjectsDir, ".backups", gameId);
 
+    /// <summary>同一项目文件的跨进程命名互斥锁（GUI 后台队列与 CLI 同时写时防止抢同一个 .tmp / 备份轮转交错）。</summary>
+    private sealed class ProjectFileGate : IDisposable
+    {
+        private readonly Mutex _mutex;
+        private bool _held;
+        private ProjectFileGate(Mutex mutex) { _mutex = mutex; _held = true; }
+        public static ProjectFileGate Enter(string gameId)
+        {
+            var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(gameId ?? "")))[..24];
+            var mutex = new Mutex(false, "Local\\GTBox_Project_" + hash);
+            bool taken;
+            try { taken = mutex.WaitOne(TimeSpan.FromSeconds(15)); }
+            catch (AbandonedMutexException) { taken = true; }
+            if (!taken) { mutex.Dispose(); throw new TimeoutException("等待其他 GTBox 进程释放项目文件锁超时"); }
+            return new ProjectFileGate(mutex);
+        }
+        public void Dispose()
+        {
+            if (_held) { try { _mutex.ReleaseMutex(); } catch { } _held = false; }
+            _mutex.Dispose();
+        }
+    }
+
     /// <summary>后台单写队列专用：JSON 已由快照在工作线程生成，这里只做备份+原子替换（不触碰活项目对象）。</summary>
     internal static bool WriteSnapshotJson(string gameId, string json)
     {
         if (string.IsNullOrWhiteSpace(gameId) || gameId.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) return false;
         try
         {
+            using var fileGate = ProjectFileGate.Enter(gameId);
             var f = PathFor(gameId);
             BackupBeforeSave(gameId, f);
             var tmp = f + ".tmp";
@@ -175,6 +199,7 @@ public sealed class ProjectStore
         project.UpdatedAt = newUpdatedAt;
         try
         {
+            using var fileGate = ProjectFileGate.Enter(project.GameId);
             var json = JsonSerializer.Serialize(project, Options);
             var f = PathFor(project.GameId);
             var hash = NormalizedHash(json);
@@ -271,6 +296,7 @@ public sealed class ProjectStore
     {
         try
         {
+            using var fileGate = ProjectFileGate.Enter(gameId);
             var backups = ListBackups(gameId);
             if (backups.Count == 0) return (false, "这个项目还没有历史备份", null);
             var pick = which is null
@@ -289,6 +315,6 @@ public sealed class ProjectStore
 
     public static void Delete(string gameId)
     {
-        try { File.Delete(PathFor(gameId)); } catch { }
+        try { using var fileGate = ProjectFileGate.Enter(gameId); File.Delete(PathFor(gameId)); } catch { }
     }
 }
