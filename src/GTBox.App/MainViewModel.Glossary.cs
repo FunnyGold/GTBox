@@ -327,6 +327,7 @@ public partial class MainViewModel
     private async Task RetranslateByGlossaryAsync()
     {
         if (Project is null) { Ui.Info("先选一个游戏并提取文本。"); return; }
+        var projectAtStart = Project;
         if (!PrepareTranslation()) return;
 
         var affected = Project.Segments
@@ -372,7 +373,8 @@ public partial class MainViewModel
             s.Failed = false;
             s.Error = "";
         }
-        await ProjectSaveQueue.Enqueue(Project, "glossary-retranslate");
+        var clearedSaved = await ProjectSaveQueue.Enqueue(projectAtStart, "glossary-retranslate");
+        if (!clearedSaved || !ReferenceEquals(Project, projectAtStart)) return;
         ApplyFilter();
 
         try
@@ -426,6 +428,7 @@ public partial class MainViewModel
     private async Task RetranslateUnfulfilledAsync()
     {
         if (Project is null || _unfulfilled.Count == 0) return;
+        var projectAtStart = Project;
         if (!PrepareTranslation()) return;
 
         var ids = _unfulfilled.Select(h => h.Id).Distinct(StringComparer.Ordinal).ToHashSet();
@@ -455,7 +458,8 @@ public partial class MainViewModel
             s.Failed = false;
             s.Error = "";
         }
-        await ProjectSaveQueue.Enqueue(Project, "glossary-retranslate");
+        var clearedSaved = await ProjectSaveQueue.Enqueue(projectAtStart, "glossary-retranslate");
+        if (!clearedSaved || !ReferenceEquals(Project, projectAtStart)) return;
         ApplyFilter();
 
         try

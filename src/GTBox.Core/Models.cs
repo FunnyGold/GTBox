@@ -119,6 +119,8 @@ public sealed class TranslationProject
     public long CreatedAt { get; set; }
     public long UpdatedAt { get; set; }
     public List<Segment> Segments { get; set; } = new();
+    /// <summary>加载/上次成功保存时的规范内容哈希（忽略 UpdatedAt），用于检测其他进程是否已修改磁盘项目；不写入 JSON。</summary>
+    [JsonIgnore] public string? BaselineHash { get; set; }
 
     [JsonIgnore] public int Total => Segments.Count;
     [JsonIgnore] public int DoneCount => Segments.Count(s => s.HasTranslation);

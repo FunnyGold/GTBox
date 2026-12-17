@@ -103,8 +103,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             }
         });
         ClearUnityTmpFontCommand = new RelayCommand(() => UnityTmpFontPath = "");
-        ExtractCommand = new AsyncRelayCommand(ExtractAsync, () => SelectedGame != null && !Busy);
-        TrialCommand = new AsyncRelayCommand(TrialAsync, () => SelectedGame != null && !Busy);
+        ExtractCommand = new AsyncRelayCommand(ExtractAsync, () => SelectedGame != null && !Busy && !IsProjectLoading);
+        TrialCommand = new AsyncRelayCommand(TrialAsync, () => SelectedGame != null && !Busy && !IsProjectLoading);
         TranslateCommand = new AsyncRelayCommand(TranslateAsync, () => Project != null && !Busy);
         TranslateMapCommand = new AsyncRelayCommand(TranslateMapAsync, () => Project != null && SelectedMap != null && !Busy);
         TranslateMapRangeCommand = new AsyncRelayCommand(TranslateMapRangeAsync, () => Project != null && SelectedMap != null && !Busy);
@@ -191,6 +191,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         _timer.Tick += (_, _) => { if (Busy) OnPropertyChanged(nameof(StatsText)); };
 
         Log.Message += OnLog;
+        ProjectSaveQueue.ConflictDetected += OnProjectSaveConflict;
         StatusText = $"已加载 {Games.Count} 个游戏 · 数据目录 {AppPaths.DataDir}";
 
         ScheduleAutoUpdateCheck();
@@ -1454,6 +1455,9 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         var game = SelectedGame;
         if (game is null) return;
+        if (_loadProjectsInBackground && IsProjectLoading) await WaitForProjectLoadAsync();
+        if (!ReferenceEquals(SelectedGame, game)) return;
+        var loadVersionAtStart = _projectLoadVersion;
         var adapter = EngineRegistry.Get(game.EngineId);
         if (!adapter.CanExtract)
         {
@@ -1523,7 +1527,10 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             project.SourceLang = Settings.SourceLang;
             project.TargetLang = Settings.TargetLang;
             project.ProviderId = Settings.ProviderId;
-            await ProjectSaveQueue.Enqueue(project, "extract");
+            var saved = await ProjectSaveQueue.Enqueue(project, "extract");
+            if (!saved || !ReferenceEquals(SelectedGame, game) || loadVersionAtStart != _projectLoadVersion
+                || (Project is not null && !ReferenceEquals(Project, project)))
+                return;
             Project = project;
 
             ApplyFilter();
@@ -1587,6 +1594,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         var game = SelectedGame;
         if (game is null || Busy) return;
+        if (_loadProjectsInBackground && IsProjectLoading) await WaitForProjectLoadAsync();
+        if (!ReferenceEquals(SelectedGame, game)) return;
         PageIndex = 1;
         if (Project is null || Project.Total == 0) await ExtractAsync();
         var project = Project;
@@ -3539,7 +3548,9 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         _timer.Stop();
         _settingsSaveTimer?.Stop();
-        try { _projectLoadCts?.Cancel(); _projectLoadCts?.Dispose(); _projectLoadCts = null; } catch { }
+        try { _projectLoadVersion++; _projectLoadCts?.Cancel(); _projectLoadCts?.Dispose(); _projectLoadCts = null; } catch { }
+        _isProjectLoading = false;
+        ProjectSaveQueue.ConflictDetected -= OnProjectSaveConflict;
         Log.Message -= OnLog;
         SaveSettings();
     }

@@ -54,6 +54,103 @@ public static partial class SelfTest
             var bad = Make("X"); bad.GameId = "external:临时项目";
             var badOk = ProjectSaveQueue.Enqueue(bad, "test-bad").GetAwaiter().GetResult();
             Check("后台保存队列：非法 GameId 不入队不落盘且返回失败", !badOk, "reject");
+
+            // 5) 慢写卡住首份快照时连续入队：中间 pending 合并，最终磁盘为最新；等待者到期才完成
+            using (var entered = new ManualResetEventSlim(false))
+            using (var release = new ManualResetEventSlim(false))
+            {
+                int calls = 0;
+                ProjectSaveQueue.TestBeforeWrite = id =>
+                {
+                    if (id == gameId && Interlocked.Increment(ref calls) == 1)
+                    {
+                        entered.Set();
+                        release.Wait(5000);
+                    }
+                };
+                var slow1 = ProjectSaveQueue.Enqueue(Make("S1"), "slow1");
+                var enteredOk = entered.Wait(3000);
+                var slow2 = ProjectSaveQueue.Enqueue(Make("S2"), "slow2");
+                var slow3 = ProjectSaveQueue.Enqueue(Make("S3"), "slow3");
+                var slowFlush = ProjectSaveQueue.FlushAsync(gameId);
+                var flushAll = ProjectSaveQueue.FlushAllAsync();
+                var notDoneEarly = !slow3.IsCompleted && !slowFlush.IsCompleted;
+                release.Set();
+                var allDone = Task.WhenAll(slow1, slow2, slow3, slowFlush, flushAll).Wait(8000);
+                var afterSlow = ProjectStore.Load(gameId)?.Segments[0].Translated;
+                Check("队列压力：慢写卡住首份时连续入队合并，最终磁盘为最新且等待到真正写盘完成",
+                    enteredOk && notDoneEarly && allDone && slow1.Result && slow2.Result && slow3.Result && slowFlush.Result && afterSlow == "S3",
+                    $"entered={enteredOk} early={notDoneEarly} done={allDone} slow={slow1.IsCompleted}/{slow2.IsCompleted}/{slow3.IsCompleted} flush={slowFlush.IsCompleted}/{slowFlush.Result} all={flushAll.IsCompleted}/{flushAll.Result} final={afterSlow}");
+            }
+
+            // 6) 写盘失败/抛异常：Enqueue 与 Flush 都必须拿到 false，旧磁盘内容不变，后续 worker 仍可用
+            ProjectSaveQueue.TestWriteOverride = (id, json) => false;
+            var failWrite = ProjectSaveQueue.Enqueue(Make("FAIL1"), "fail-write");
+            var failFlush = ProjectSaveQueue.FlushAsync(gameId);
+            var failDone = Task.WhenAll(failWrite, failFlush).Wait(5000);
+            var afterFail = ProjectStore.Load(gameId)?.Segments[0].Translated;
+            Check("队列失败：写盘返回 false 时 Enqueue/Flush 均回报失败，旧内容保留",
+                failDone && !failWrite.Result && !failFlush.Result && afterFail == "S3",
+                $"done={failDone} write={failWrite.Status} flush={(failFlush.IsCompleted ? failFlush.Result.ToString() : "pending")} disk={afterFail}");
+
+            ProjectSaveQueue.TestWriteOverride = (id, json) => throw new IOException("注入写盘异常");
+            var exWrite = ProjectSaveQueue.Enqueue(Make("FAIL2"), "fail-ex");
+            var exDone = exWrite.Wait(5000);
+            Check("队列失败：写入抛异常被捕获且等待者收到 false，worker 不死",
+                exDone && !exWrite.Result && ProjectStore.Load(gameId)?.Segments[0].Translated == "S3",
+                $"done={exDone} result={(exDone ? exWrite.Result.ToString() : "pending")}");
+            var lateFlush = ProjectSaveQueue.FlushAsync(gameId);
+            Check("队列失败：失败后再 FlushAsync/FlushAllAsync 不掩盖最新一代失败",
+                lateFlush.Wait(3000) && !lateFlush.Result && !ProjectSaveQueue.FlushAllAsync().GetAwaiter().GetResult(), "flush-false");
+
+            // 7) 故障恢复后同一 worker 可继续成功保存最新内容
+            ProjectSaveQueue.TestWriteOverride = null;
+            var recover = ProjectSaveQueue.Enqueue(Make("RECOVER"), "recover").GetAwaiter().GetResult();
+            var afterRecover = ProjectStore.Load(gameId)?.Segments[0].Translated;
+            Check("队列恢复：故障后 worker 仍能保存成功，该游戏 FlushAsync 返回 true",
+                recover && afterRecover == "RECOVER" && ProjectSaveQueue.FlushAsync(gameId).GetAwaiter().GetResult(),
+                $"recover={recover} disk={afterRecover} perGameFlush={ProjectSaveQueue.FlushAsync(gameId).GetAwaiter().GetResult()}");
+
+            // 8) 跨进程旧内容覆盖检测：GUI 持有基线 RECOVER，外部直接写入 EXTERNAL，队列保存必须拒绝并保留外部版本副本
+            var stale = ProjectStore.Load(gameId)!;
+            var external = Make("EXTERNAL"); // BaselineHash=null 模拟另一进程新建/已加载后保存
+            ProjectStore.Save(external);
+            stale.Segments[0].Translated = "GUI-STALE";
+            ProjectSaveConflict? seen = null;
+            Action<ProjectSaveConflict> handler = c => seen = c;
+            ProjectSaveQueue.ConflictDetected += handler;
+            try
+            {
+                var conflictTask = ProjectSaveQueue.Enqueue(stale, "conflict-test");
+                var conflictDone = conflictTask.Wait(5000);
+                var diskAfterConflict = ProjectStore.Load(gameId)?.Segments[0].Translated;
+                var copyText = seen?.ConflictCopyPath is { } cp && File.Exists(cp) ? File.ReadAllText(cp) : "";
+                var localText = seen?.LocalCopyPath is { } lp && File.Exists(lp) ? File.ReadAllText(lp) : "";
+                Check("跨进程冲突：队列检测到外部修改，拒绝覆盖并保留外部版本副本/事件",
+                    conflictDone && !conflictTask.Result && diskAfterConflict == "EXTERNAL" && seen is not null
+                    && seen.GameId == gameId && copyText.Contains("EXTERNAL") && !copyText.Contains("GUI-STALE")
+                    && localText.Contains("GUI-STALE") && !localText.Contains("EXTERNAL"),
+                    $"done={conflictDone} disk={diskAfterConflict} diskCopy={seen?.ConflictCopyPath} localCopy={seen?.LocalCopyPath}");
+            }
+            finally { ProjectSaveQueue.ConflictDetected -= handler; }
+
+            // 9) 用户重新加载磁盘外部版本后再保存：基线等于 EXTERNAL，应当允许并成功
+            var reloaded = ProjectStore.Load(gameId)!;
+            reloaded.Segments[0].Translated = "GUI-AFTER-RELOAD";
+            var afterReloadOk = ProjectSaveQueue.Enqueue(reloaded, "after-reload").GetAwaiter().GetResult();
+            Check("跨进程冲突：重新加载外部版本后保存可成功，不被误判冲突",
+                afterReloadOk && ProjectStore.Load(gameId)?.Segments[0].Translated == "GUI-AFTER-RELOAD",
+                $"ok={afterReloadOk} disk={ProjectStore.Load(gameId)?.Segments[0].Translated}");
+
+            // 10) 同步 ProjectStore.Save（CLI/ResidueWindow路径）同样拒绝覆盖外部修改
+            var staleSync = ProjectStore.Load(gameId)!;
+            var ext2 = Make("EXTERNAL-2");
+            ProjectStore.Save(ext2);
+            staleSync.Segments[0].Translated = "GUI-SYNC-STALE";
+            var syncOk = ProjectStore.Save(staleSync);
+            Check("跨进程冲突：同步 ProjectStore.Save 也拒绝覆盖外部修改",
+                !syncOk && ProjectStore.Load(gameId)?.Segments[0].Translated == "EXTERNAL-2",
+                $"syncOk={syncOk} disk={ProjectStore.Load(gameId)?.Segments[0].Translated}");
         }
         catch (Exception ex)
         {
@@ -61,12 +158,16 @@ public static partial class SelfTest
         }
         finally
         {
+            ProjectSaveQueue.TestWriteOverride = null;
+            ProjectSaveQueue.TestBeforeWrite = null;
             try
             {
                 ProjectSaveQueue.FlushAllAsync().GetAwaiter().GetResult();
                 ProjectStore.Delete(gameId);
                 var dir = ProjectStore.BackupDirFor(gameId);
                 if (Directory.Exists(dir)) Directory.Delete(dir, true);
+                var conflicts = Path.Combine(GTBox.Core.AppPaths.ProjectsDir, ".conflicts", gameId);
+                if (Directory.Exists(conflicts)) Directory.Delete(conflicts, true);
             }
             catch { }
         }

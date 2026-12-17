@@ -93,6 +93,7 @@ var __gtbSeq = 0;
 var __gtbSession = 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 var __gtbMZQueues = {};
 var __gtbMZJammed = {};
+var __gtbPageGone = false;
 var __gtbMZAckWait = 15000;
 var __gtbMkErr = function(code, msg) { var e = new Error(msg || code); e.code = code; return e; };
 var __gtbSendMZ = function(op, saveName, value) {
@@ -119,7 +120,11 @@ var __gtbChainMZ = function(saveName, fn) {
     var k = String(saveName).toLowerCase();
     if (__gtbMZJammed[k]) return Promise.reject(__gtbMkErr('BRIDGE_UNCERTAIN', '该存档槽上次写入结果未知，请重新打开游戏'));
     var prev = __gtbMZQueues[k] || Promise.resolve();
-    var run = prev.catch(function(){}).then(fn);
+    var run = prev.catch(function(){}).then(function() {
+        if (__gtbPageGone) return Promise.reject(__gtbMkErr('BRIDGE_UNLOADED', '页面已离开，无法发送保存请求'));
+        if (__gtbMZJammed[k]) return Promise.reject(__gtbMkErr('BRIDGE_UNCERTAIN', '该存档槽上次写入结果未知，请重新打开游戏'));
+        return fn();
+    });
     __gtbMZQueues[k] = run.catch(function(){});
     return run;
 };
@@ -137,6 +142,7 @@ try {
         });
     }
     window.addEventListener('pagehide', function() {
+        __gtbPageGone = true;
         for (var id in __gtbPending) {
             var p = __gtbPending[id];
             try { clearTimeout(p.timer); p.reject(__gtbMkErr('BRIDGE_UNLOADED', '页面已离开，无法等待写盘回执')); } catch(e){}

@@ -463,20 +463,22 @@ public partial class RuntimeHostWindow : Window
 
     private async Task InitAsync()
     {
-        if (_web is null) return;
+        var web = _web;
+        if (web is null) return;
+        LocalHttpServer? server = null;
         Trace("InitAsync 开始");
         try
         {
             if (_plan.Mode == RuntimeHostMode.StaticHttp)
             {
-                _server = LocalHttpServer.StartForGame(_plan.ServeRoot!, _game.Id);
+                server = LocalHttpServer.StartForGame(_plan.ServeRoot!, _game.Id); _server = server;
                 try
                 {
-                    _server.SetSaveSnapshotProvider(() => MvSaveBridge.BuildSnapshotPayload(_plan.ServeRoot!));
+                    server.SetSaveSnapshotProvider(() => MvSaveBridge.BuildSnapshotPayload(_plan.ServeRoot!));
                     if (string.Equals(_game.EngineId, "mz", StringComparison.OrdinalIgnoreCase))
                     {
                         var patched = MvSaveBridge.BuildPatchedManagersJs(_plan.ServeRoot!);
-                        if (patched is not null) _server.AddVirtualFile("/js/rmmz_managers.js", patched);
+                        if (patched is not null) server.AddVirtualFile("/js/rmmz_managers.js", patched);
                     }
                 }
                 catch (Exception ex) { Log("存档快照服务挂接失败（继续运行）：" + ex.Message); }
@@ -501,24 +503,26 @@ public partial class RuntimeHostWindow : Window
                     {
                         Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
                     });
-                    _server.AddVirtualFile("/__gtbox_dict.json", System.Text.Encoding.UTF8.GetBytes(payload));
+                    server.AddVirtualFile("/__gtbox_dict.json", System.Text.Encoding.UTF8.GetBytes(payload));
                     Log($"词典已下发：/__gtbox_dict.json（{payload.Length / 1024} KB）");
                 }
                 catch (Exception ex) { Log("词典下发失败，退回分块注入：" + ex.Message); }
-                Log("静态服务已启动：" + _server.Url);
+                Log("静态服务已启动：" + server.Url);
             }
 
             // 按游戏分目录：两个宿主同时开着时共用一个 UDF 会互相抢缓存、词典注入也会串
             var udf = Path.Combine(AppPaths.DataDir, "webview2", _game.Id);
             Directory.CreateDirectory(udf);
             var env = await CoreWebView2Environment.CreateAsync(null, udf);
-            await _web.EnsureCoreWebView2Async(env);
+            await web.EnsureCoreWebView2Async(env);
+            if (!ReferenceEquals(_web, web)) return; // 初始化期间窗口已关闭：静默放弃，不碰新生命周期/空字段
             if (_plan.Mode == RuntimeHostMode.StaticHttp && !string.IsNullOrWhiteSpace(_plan.ServeRoot))
             {
                 try
                 {
-                    await _web.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(MvSaveBridge.BuildDocumentScript(_plan.ServeRoot!));
-                    var bridgeCore = _web.CoreWebView2;
+                    await web.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(MvSaveBridge.BuildDocumentScript(_plan.ServeRoot!));
+                    if (!ReferenceEquals(_web, web)) return;
+                    var bridgeCore = web.CoreWebView2;
                     var bridgeRoot = _plan.ServeRoot!;
                     bridgeCore.WebMessageReceived += (_, e) =>
                     {
@@ -533,7 +537,7 @@ public partial class RuntimeHostWindow : Window
                 }
                 catch (Exception ex) { Log("MV 存档桥挂接失败（继续运行）：" + ex.Message); }
             }
-            _web.Visibility = Visibility.Visible;
+            web.Visibility = Visibility.Visible;
             Log("WebView2 " + env.BrowserVersionString);
 
             // 页面控制台进 Trace：注入后若每帧抛错会立刻暴露（这是"宿主页面失去响应"最常见的原因）。
@@ -541,7 +545,7 @@ public partial class RuntimeHostWindow : Window
             try
             {
                 int consoleCount = 0;
-                var recv = _web.CoreWebView2.GetDevToolsProtocolEventReceiver("Runtime.consoleAPICalled");
+                var recv = web.CoreWebView2.GetDevToolsProtocolEventReceiver("Runtime.consoleAPICalled");
                 recv.DevToolsProtocolEventReceived += (s, e) =>
                 {
                     try
@@ -551,7 +555,7 @@ public partial class RuntimeHostWindow : Window
                     }
                     catch { }
                 };
-                var logRecv = _web.CoreWebView2.GetDevToolsProtocolEventReceiver("Log.entryAdded");
+                var logRecv = web.CoreWebView2.GetDevToolsProtocolEventReceiver("Log.entryAdded");
                 logRecv.DevToolsProtocolEventReceived += (s, e) =>
                 {
                     try
@@ -561,13 +565,13 @@ public partial class RuntimeHostWindow : Window
                     }
                     catch { }
                 };
-                _ = _web.CoreWebView2.CallDevToolsProtocolMethodAsync("Runtime.enable", "{}");
-                _ = _web.CoreWebView2.CallDevToolsProtocolMethodAsync("Log.enable", "{}");
+                _ = web.CoreWebView2.CallDevToolsProtocolMethodAsync("Runtime.enable", "{}");
+                _ = web.CoreWebView2.CallDevToolsProtocolMethodAsync("Log.enable", "{}");
             }
             catch (Exception ex) { Trace("控制台捕获挂载失败：" + ex.Message); }
 
-            _web.CoreWebView2.Settings.AreDefaultContextMenusEnabled = false;
-            _web.CoreWebView2.NavigationCompleted += async (_, e) =>
+            web.CoreWebView2.Settings.AreDefaultContextMenusEnabled = false;
+            web.CoreWebView2.NavigationCompleted += async (_, e) =>
             {
                 Trace("导航完成 success=" + e.IsSuccess);
                 Log($"导航完成 success={e.IsSuccess}");
@@ -577,7 +581,7 @@ public partial class RuntimeHostWindow : Window
                 try
                 {
                     // 独立宿主不再需要网页自己的滚动条；WebView2 视口偶有 1px 溢出会露出横向滚动条，隐藏掉让画面干净。
-                    await _web.CoreWebView2.ExecuteScriptAsync(
+                    await web.CoreWebView2.ExecuteScriptAsync(
                         "try{document.documentElement.style.overflow='hidden';if(document.body)document.body.style.overflow='hidden';}catch(e){}");
                 }
                 catch { }
@@ -586,20 +590,21 @@ public partial class RuntimeHostWindow : Window
                 Trace("注入调用返回");
             };
 
-            var url = _plan.Mode == RuntimeHostMode.StaticHttp ? _server!.Url : _plan.Url!;
+            var url = _plan.Mode == RuntimeHostMode.StaticHttp ? server!.Url : _plan.Url!;
             Log("加载 " + url);
-            _web.CoreWebView2.Navigate(url);
+            web.CoreWebView2.Navigate(url);
         }
         catch (Exception ex)
         {
+            if (!ReferenceEquals(_web, web)) return; // 关闭导致的释放异常不是初始化失败，更不能访问已置空的 _web
             _initFailed = true;
-            _web.Visibility = Visibility.Collapsed;
+            web.Visibility = Visibility.Collapsed;
             FallbackText.Visibility = Visibility.Visible;
             FallbackText.Text = "运行时宿主初始化失败：\n" + ex.Message +
                                 "\n\n如果提示缺少 WebView2 Runtime，请安装 Microsoft Edge WebView2 Runtime 后重开。\n" +
                                 "（也可以继续用「提取 → 翻译 → 回写」）";
             Log("初始化失败：" + ex.Message);
-            if (_server is not null) { _server.Dispose(); _server = null; }
+            if (server is not null) { try { server.Dispose(); } catch { } if (ReferenceEquals(_server, server)) _server = null; }
         }
     }
 

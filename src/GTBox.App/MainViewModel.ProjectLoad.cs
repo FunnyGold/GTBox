@@ -113,6 +113,20 @@ public partial class MainViewModel
         }
         catch (OperationCanceledException) { }
         catch (Exception ex) { GTBox.Core.Log.Warn("提交后台加载项目失败：" + ex.Message); }
+        finally
+        {
+            // 提交阶段若异常（或取消发生在同一版本上），保证 loading 不会永久卡住等待者。
+            try
+            {
+                _uiDispatcher?.BeginInvoke(new Action(() =>
+                {
+                    if (version != _projectLoadVersion || !_isProjectLoading) return;
+                    SetProjectLoading(false);
+                    RefreshCommands();
+                }));
+            }
+            catch { }
+        }
     }
 
     /// <summary>翻译周期/结束的轻量保存回调：只在当前线程捕获不可变快照入队，重活交给后台单写线程。</summary>
@@ -157,5 +171,53 @@ public partial class MainViewModel
         _ = RefreshSavesAsync();
         _ = RefreshMapsAsync();
         try { _projectLoadCts?.Dispose(); if (ReferenceEquals(_projectLoadCts, cts)) _projectLoadCts = null; } catch { }
+    }
+
+    private void OnProjectSaveConflict(ProjectSaveConflict conflict)
+    {
+        var dispatcher = _uiDispatcher;
+        if (dispatcher is null) return; // CLI/无 UI：ProjectStore 已记录警告并拒绝覆盖
+        try { dispatcher.BeginInvoke(new Action(() => ShowProjectSaveConflict(conflict))); } catch { }
+    }
+
+    private void ShowProjectSaveConflict(ProjectSaveConflict conflict)
+    {
+        var backup = string.IsNullOrWhiteSpace(conflict.ConflictCopyPath) ? "（外部版本备份副本未生成）" : conflict.ConflictCopyPath;
+        var local = string.IsNullOrWhiteSpace(conflict.LocalCopyPath) ? "（本地候选备份未生成）" : conflict.LocalCopyPath;
+        bool reload;
+        try
+        {
+            reload = Ui.Confirm(
+                $"检测到项目文件被其他程序修改（例如另一个 GTBox 或 CLI）。\n\n" +
+                $"本次保存已中止，磁盘上的外部版本未被覆盖。\n外部版本备份：\n{backup}\n\n" +
+                $"本次未保存的本地候选备份：\n{local}\n\n" +
+                $"是否重新加载磁盘上的外部版本？\n选“取消”则保持当前界面；再次保存仍会被拒绝，避免覆盖外部修改。",
+                "项目文件冲突");
+        }
+        catch { return; }
+        if (reload && SelectedGame?.Id == conflict.GameId) ReloadSelectedProjectFromDisk(conflict.GameId);
+    }
+
+    private void ReloadSelectedProjectFromDisk(string gameId)
+    {
+        var game = SelectedGame;
+        if (game is null || !string.Equals(game.Id, gameId, StringComparison.Ordinal)) return;
+        var version = ++_projectLoadVersion;
+        try { _projectLoadCts?.Cancel(); _projectLoadCts?.Dispose(); } catch { }
+        var cts = new CancellationTokenSource();
+        _projectLoadCts = cts;
+        _project = null;
+        _justApplied = false;
+        Segments.Clear();
+        Backups.Clear();
+        SaveBackups.Clear();
+        OnPropertyChanged(nameof(Project));
+        OnPropertyChanged(nameof(HasPatchBackup));
+        SetProjectLoading(true);
+        RefreshStats();
+        RefreshCommands();
+        var srcSnap = Settings.SourceLang;
+        var tgtSnap = Settings.TargetLang;
+        _projectLoadTask = LoadProjectCoreAsync(gameId, version, cts, srcSnap, tgtSnap);
     }
 }

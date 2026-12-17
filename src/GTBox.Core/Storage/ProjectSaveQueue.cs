@@ -22,6 +22,7 @@ public sealed record ProjectSnapshot
     public string ProviderId { get; init; } = "";
     public long CreatedAt { get; init; }
     public long UpdatedAt { get; init; }
+    public string? BaselineHash { get; init; }
     public List<SegmentSnapshot> Segments { get; init; } = new();
 
     public static ProjectSnapshot Capture(TranslationProject p)
@@ -33,10 +34,13 @@ public sealed record ProjectSnapshot
         {
             LastPatchBackupId = p.LastPatchBackupId, GameId = p.GameId, GameTitle = p.GameTitle,
             EngineId = p.EngineId, SourceLang = p.SourceLang, TargetLang = p.TargetLang,
-            ProviderId = p.ProviderId, CreatedAt = p.CreatedAt, UpdatedAt = p.UpdatedAt, Segments = segs
+            ProviderId = p.ProviderId, CreatedAt = p.CreatedAt, UpdatedAt = p.UpdatedAt, BaselineHash = p.BaselineHash, Segments = segs
         };
     }
 }
+
+/// <summary>后台检测到项目文件被其他进程修改：本次保存未覆盖磁盘，ConflictCopyPath 是保留的外部版本副本。</summary>
+public sealed record ProjectSaveConflict(string GameId, string? DiskHash, string? BaselineHash, string? ConflictCopyPath, string? LocalCopyPath = null);
 
 /// <summary>
 /// 进程内项目后台单写队列：同 GameId 连续保存合并为最新快照，后台串行原子写；
@@ -64,6 +68,7 @@ public static class ProjectSaveQueue
         public long PendingGen;
         public long RunningGen;
         public long LastDoneGen;
+        public long LastEnqueuedGen;
         public string? LastHash;
         public long LastWriteTicks;
         public long LastLength;
@@ -78,6 +83,13 @@ public static class ProjectSaveQueue
     private static readonly SemaphoreSlim Signal = new(0);
     private static Task? _worker;
     private static long _nextGen;
+
+    /// <summary>仅 selftest 使用的故障/时序注入：替代实际写盘委托；生产保持 null。</summary>
+    internal static Func<string, string, bool>? TestWriteOverride;
+    /// <summary>仅 selftest 使用：写盘前阻塞点（如慢盘），生产保持 null。</summary>
+    internal static Action<string>? TestBeforeWrite;
+    /// <summary>发生跨进程旧内容覆盖冲突时在工作线程触发；UI 层需自行 Dispatcher 到 UI 线程提示用户。</summary>
+    public static event Action<ProjectSaveConflict>? ConflictDetected;
 
     private static string NormalizedHash(string json)
         => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(UpdatedAtRegex.Replace(json, "\"UpdatedAt\":0"))));
@@ -121,6 +133,7 @@ public static class ProjectSaveQueue
             if (!Slots.TryGetValue(snapshot.GameId, out var s)) { s = new Slot(); Slots[snapshot.GameId] = s; }
             s.Pending = snapshot;
             s.PendingGen = gen;
+            s.LastEnqueuedGen = gen;
             var waiter = new Waiter { Gen = gen };
             s.Waiters.Add(waiter);
             if (!s.Queued)
@@ -140,7 +153,8 @@ public static class ProjectSaveQueue
         lock (Gate)
         {
             if (!Slots.TryGetValue(gameId, out var s)) return Task.FromResult(true);
-            if (!s.Running && s.Pending is null) return Task.FromResult(s.LastDoneGen > 0);
+            if (!s.Running && s.Pending is null)
+                return Task.FromResult(s.LastEnqueuedGen > 0 && s.LastDoneGen >= s.LastEnqueuedGen);
             var target = Math.Max(s.Pending is not null ? s.PendingGen : 0, s.Running ? s.RunningGen : 0);
             if (target <= s.LastDoneGen) return Task.FromResult(true);
             var waiter = new Waiter { Gen = target };
@@ -180,58 +194,47 @@ public static class ProjectSaveQueue
                     s0.RunningGen = gen;
                 }
 
-                bool ok = false; string? hash = null;
+                bool ok = false; string? hash = null; ProjectSaveConflict? conflict = null;
                 try
                 {
+                    TestBeforeWrite?.Invoke(id!);
                     var withTime = snap! with { UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds() };
                     var json = JsonSerializer.Serialize(withTime, SnapshotOptions);
                     hash = NormalizedHash(json);
                     var file = ProjectStore.PathFor(id!);
-                    bool skip = false;
-                    lock (Gate)
+                    // 不在锁外做 skip 判定：是否无变化/是否冲突/是否写入必须在 ProjectFileGate 内统一决定。
+                    var writeOverride = TestWriteOverride;
+                    string? ownLastHash;
+                    lock (Gate) ownLastHash = Slots[id!].LastHash;
+                    if (writeOverride is not null)
                     {
-                        var s1 = Slots[id!];
-                        if (s1.LastHash == hash && TryFileInfo(file, out var t, out var l) && t == s1.LastWriteTicks && l == s1.LastLength)
-                            skip = true;
-                    }
-                    if (!skip)
-                    {
-                        try
-                        {
-                            if (File.Exists(file))
-                            {
-                                var old = File.ReadAllText(file, Encoding.UTF8);
-                                if (NormalizedHash(old) == hash) skip = true;
-                            }
-                        }
-                        catch { }
-                    }
-                    if (skip)
-                    {
-                        ok = true;
-                        if (TryFileInfo(file, out var ticks, out var length))
-                        {
-                            lock (Gate)
-                            {
-                                var s2 = Slots[id!];
-                                s2.LastWriteTicks = ticks; s2.LastLength = length;
-                            }
-                        }
+                        ok = writeOverride(id!, json);
                     }
                     else
                     {
-                        ok = ProjectStore.WriteSnapshotJson(id!, json);
-                        if (ok && TryFileInfo(file, out var ticks, out var length))
+                        var outcome = ProjectStore.WriteSnapshotJsonGuarded(id!, json, hash, snap!.BaselineHash, ownLastHash);
+                        if (outcome.Result is ProjectStore.ProjectWriteResult.Written or ProjectStore.ProjectWriteResult.SkippedUnchanged)
+                            ok = true;
+                        else if (outcome.Result == ProjectStore.ProjectWriteResult.Conflict)
+                            conflict = new ProjectSaveConflict(id!, outcome.DiskHash, snap!.BaselineHash, outcome.ConflictCopyPath,
+                                ProjectStore.PreserveConflictCandidate(id!, json));
+                    }
+                    if (ok && TryFileInfo(file, out var ticks, out var length))
+                    {
+                        lock (Gate)
                         {
-                            lock (Gate)
-                            {
-                                var s2 = Slots[id!];
-                                s2.LastWriteTicks = ticks; s2.LastLength = length;
-                            }
+                            var s2 = Slots[id!];
+                            s2.LastWriteTicks = ticks; s2.LastLength = length;
                         }
                     }
                 }
                 catch (Exception ex) { Log.Warn("后台保存翻译项目失败：" + ex.Message); ok = false; }
+
+                // 冲突提示事件先于等待者完成触发：调用方 await 返回 false 时，UI 已经收到外部修改信息。
+                if (conflict is not null)
+                {
+                    try { ConflictDetected?.Invoke(conflict); } catch { }
+                }
 
                 List<Waiter> completed;
                 lock (Gate)

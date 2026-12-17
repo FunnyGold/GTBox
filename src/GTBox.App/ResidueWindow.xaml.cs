@@ -167,7 +167,11 @@ public class ResidueWindow : Window
             added++;
         }
         if (added == 0) { ThemedDialog.Info(this, "没有需要补充的条目。", Title); return; }
-        ProjectStore.Save(_project);
+        if (!ProjectStore.Save(_project))
+        {
+            ThemedDialog.Info(this, "检测到项目文件已被其他程序修改，本次保存未覆盖磁盘上的外部版本。\n请关闭此窗口，回到主界面重新选择游戏后再做残留补充。", "项目文件冲突");
+            return;
+        }
         ThemedDialog.Info(this, $"已加入 {added} 条到项目，回到「翻译中心」翻译即可。", Title);
     }
 }
