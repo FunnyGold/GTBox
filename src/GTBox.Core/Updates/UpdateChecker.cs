@@ -44,6 +44,7 @@ public static class UpdateChecker
         {
             using var doc = JsonDocument.Parse(json);
             var root = doc.RootElement;
+            if (root.ValueKind != JsonValueKind.Object) return null;
 
             var versionText = GetString(root, "version");
             if (versionText is null) return null;
@@ -70,13 +71,13 @@ public static class UpdateChecker
         }
     }
 
-    /// <summary>把 "1.48.0" / "v1.48.0" / "1.48" 都归一成 Version；失败返回 null。</summary>
+    /// <summary>把 "1.48.0" / "v1.48.0" / "1.48" 都归一成三段 Version；四段或非法返回 null（避免显示/下载/pending 版本不一致）。</summary>
     public static Version? ParseVersion(string? text)
     {
         if (string.IsNullOrWhiteSpace(text)) return null;
         var s = text.Trim().TrimStart('v', 'V');
         var parts = s.Split('.', StringSplitOptions.RemoveEmptyEntries);
-        if (parts.Length is < 2 or > 4) return null;
+        if (parts.Length is < 2 or > 3) return null;
 
         var nums = new int[4];
         for (int i = 0; i < parts.Length; i++)
@@ -94,6 +95,9 @@ public static class UpdateChecker
     public static async Task<bool> DownloadAsync(UpdateInfo info, string destPath,
         IProgress<double>? progress = null, CancellationToken ct = default)
     {
+        // 更新包必须带有效 SHA-256；缺失/格式错误时拒绝下载，不能把“没有哈希”当成校验通过。
+        var expectedSha = (info.Sha256 ?? "").Trim();
+        if (expectedSha.Length != 64 || !expectedSha.All(Uri.IsHexDigit)) return false;
         using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(20) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
 
@@ -104,11 +108,11 @@ public static class UpdateChecker
         response.EnsureSuccessStatusCode();
 
         var total = response.Content.Headers.ContentLength ?? info.Size;
+        long received = 0;
         await using (var output = File.Create(destPath))
         await using (var input = await response.Content.ReadAsStreamAsync(ct))
         {
             var buffer = new byte[81920];
-            long received = 0;
             int read;
             while ((read = await input.ReadAsync(buffer, ct)) > 0)
             {
@@ -118,10 +122,14 @@ public static class UpdateChecker
             }
         }
 
-        if (string.IsNullOrWhiteSpace(info.Sha256)) return true;
+        if (info.Size > 0 && received != info.Size)
+        {
+            try { File.Delete(destPath); } catch { }
+            return false;
+        }
 
         var hash = await ComputeSha256Async(destPath, ct);
-        if (string.Equals(hash, info.Sha256.Trim(), StringComparison.OrdinalIgnoreCase)) return true;
+        if (string.Equals(hash, expectedSha, StringComparison.OrdinalIgnoreCase)) return true;
 
         try { File.Delete(destPath); } catch { }
         return false;

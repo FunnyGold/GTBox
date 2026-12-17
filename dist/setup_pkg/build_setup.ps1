@@ -5,7 +5,8 @@ $ErrorActionPreference = 'Stop'
 $here  = Split-Path -Parent $MyInvocation.MyCommand.Path
 $dist  = Split-Path -Parent $here
 $root  = Split-Path -Parent $dist
-$version = '1.85.10'
+$issText = Get-Content (Join-Path $here 'GTBox.iss') -Raw -Encoding UTF8
+if ($issText -match '#define AppVersion "([^"]+)"') { $version = $Matches[1] } else { throw '读不到 GTBox.iss 的 AppVersion' }
 $appDir = Join-Path $dist "GTBox-$version-win-x64"
 $isccSrc = 'E:\LinShi\AI\DSH\软件\DMaster\.tools\toolsinno\tools'
 $isccTools = Join-Path $env:TEMP 'gtbox-iscc-tools'
@@ -18,8 +19,7 @@ if (-not (Test-Path $appDir)) { throw "找不到发布目录：$appDir（先跑 
 if (-not (Test-Path $iscc))   { throw "找不到 Inno Setup：$iscc" }
 
 # 1. 攒一份干净 payload（不带 data / 日志 / 自测临时目录）
-if (Test-Path $payload) { Remove-Item $payload -Recurse -Force
-if (Test-Path $isccTools) { Remove-Item $isccTools -Recurse -Force } }
+if (Test-Path $payload) { Remove-Item $payload -Recurse -Force }
 New-Item -ItemType Directory -Path $payload | Out-Null
 Get-ChildItem $appDir -Force | Where-Object { $_.Name -notin @('data', 'selftest-work') } | ForEach-Object {
     if ($_.Name -like '*.log') { return }

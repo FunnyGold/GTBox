@@ -88,6 +88,7 @@ public static class UpdateService
         var updatesDir = DownloadDirectory;
         Directory.CreateDirectory(updatesDir);
         Directory.CreateDirectory(Path.Combine(AppPaths.DataDir, "logs"));
+        try { if (File.Exists(UpdateResultPath)) File.Delete(UpdateResultPath); } catch { }
 
         // 记下"正在升级到哪个版本"，下次启动用来确认升级是否真的成功
         var pending = new PendingUpdate
@@ -97,19 +98,34 @@ public static class UpdateService
             AppDir = appDir,
             StartedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
         };
-        File.WriteAllText(PendingPath, JsonSerializer.Serialize(pending, JsonOptions), new UTF8Encoding(false));
-
         var script = Path.Combine(updatesDir, "apply-update.cmd");
         var log = Path.Combine(AppPaths.DataDir, "logs", "update.log");
-        File.WriteAllText(script, BuildUpdateScript(setupPath, targetVersion, appDir, log), new UTF8Encoding(false));
-
-        // 用 wscript 跑一个 VBS 来"无窗口"启动 cmd 脚本：
-        // 直接 Process.Start("cmd.exe") 每次更新都会闪一个黑窗口（timeout/tasklist 还会让它留在任务栏）
         var vbs = Path.Combine(updatesDir, "apply-update.vbs");
-        File.WriteAllText(vbs, BuildUpdateLauncherVbs(script), new UTF8Encoding(false));
+        try
+        {
+            var pendingTmp = PendingPath + ".tmp";
+            File.WriteAllText(pendingTmp, JsonSerializer.Serialize(pending, JsonOptions), new UTF8Encoding(false));
+            File.Move(pendingTmp, PendingPath, true);
+            File.WriteAllText(script, BuildUpdateScript(setupPath, targetVersion, appDir, log), new UTF8Encoding(false));
+            // 用 wscript 跑 VBS 无窗口启动 cmd；VBS 以 Unicode 环境变量传递路径，避免中文/特殊字符乱码。
+            File.WriteAllText(vbs, BuildUpdateLauncherVbs(script, setupPath, appDir, log, UpdateResultPath), new UTF8Encoding(false));
+        }
+        catch (Exception ex)
+        {
+            Log.Error("写更新脚本失败：" + ex.Message);
+            ClearPending();
+            throw new InvalidOperationException("写更新脚本失败：" + ex.Message, ex);
+        }
 
         var psi = BuildLauncher(vbs);
-        var launcher = Process.Start(psi);
+        Process? launcher;
+        try { launcher = Process.Start(psi); }
+        catch (Exception ex)
+        {
+            Log.Error("更新脚本启动失败：" + ex.Message);
+            ClearPending();
+            throw new InvalidOperationException("更新脚本启动失败：" + ex.Message, ex);
+        }
         if (launcher is null)
         {
             // 启动器没起来就说明这次升级不会发生，pending 留在磁盘上只会误导下次启动的"升级成功"判断
@@ -124,6 +140,22 @@ public static class UpdateService
     public static string BuildUpdateLauncherVbs(string scriptPath)
         => "Set sh = CreateObject(\"WScript.Shell\")\r\n" +
            "sh.Run \"cmd /c \"\"" + scriptPath + "\"\"\", 0, False\r\n";
+
+    /// <summary>
+    /// 通过进程级 Unicode 环境变量把路径交给 cmd 脚本，避免 UTF-8 批处理在中文路径/用户名下按 OEM 代码页乱码。
+    /// VBS 本身由 wscript 按 Unicode 读取；保留与单参数版本相同的隐藏启动方式。
+    /// </summary>
+    public static string BuildUpdateLauncherVbs(string scriptPath, string setupPath, string appDir, string logPath, string resultPath)
+    {
+        static string Q(string s) => "\"" + (s ?? "").Replace("\"", "\"\"") + "\"";
+        return "Set sh = CreateObject(\"WScript.Shell\")\r\n" +
+               "Set env = sh.Environment(\"Process\")\r\n" +
+               "env(\"GTBOX_UPD_SETUP\") = " + Q(setupPath) + "\r\n" +
+               "env(\"GTBOX_UPD_APP\") = " + Q(appDir) + "\r\n" +
+               "env(\"GTBOX_UPD_LOG\") = " + Q(logPath) + "\r\n" +
+               "env(\"GTBOX_UPD_RESULT\") = " + Q(resultPath) + "\r\n" +
+               "sh.Run \"cmd /c \"\"" + scriptPath + "\"\"\", 0, False\r\n";
+    }
 
     /// <summary>wscript.exe 是 GUI 子系统程序，启动它本身不会弹控制台窗口。</summary>
     public static ProcessStartInfo BuildLauncher(string vbsPath)
@@ -140,12 +172,20 @@ public static class UpdateService
     /// </summary>
     public static string BuildUpdateScript(string setupPath, string targetVersion, string appDir, string logPath)
     {
+        // 兼容直接运行脚本的调试：ASCII 路径作为 fallback；正常由 VBS 通过 Unicode 环境变量覆盖（支持中文路径）。
+        static string Ascii(string s) => s.All(c => c < 128) ? s : "";
+        var resultPath = Path.Combine(Path.GetDirectoryName(logPath) ?? "", "..", "updates", "update-result.txt");
         return $"""
 @echo off
 setlocal enabledelayedexpansion
-set "LOG={logPath}"
-set "SETUP={setupPath}"
-set "APP={appDir}"
+set "LOG=%GTBOX_UPD_LOG%"
+set "SETUP=%GTBOX_UPD_SETUP%"
+set "APP=%GTBOX_UPD_APP%"
+set "RESULT=%GTBOX_UPD_RESULT%"
+if not defined LOG set "LOG={Ascii(logPath)}"
+if not defined SETUP set "SETUP={Ascii(setupPath)}"
+if not defined APP set "APP={Ascii(appDir)}"
+if not defined RESULT set "RESULT={Ascii(resultPath)}"
 set TRIES=0
 echo [%date% %time%] waiting for GTBox to exit >> "%LOG%"
 :waitapp
@@ -160,15 +200,24 @@ if not errorlevel 1 (
   goto waitapp
 )
 echo [%date% %time%] installing {targetVersion} >> "%LOG%"
-"{setupPath}" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /FORCECLOSEAPPLICATIONS /DIR="%APP%" /LOG="%LOG%.install.log"
+"%SETUP%" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /FORCECLOSEAPPLICATIONS /DIR="%APP%" /LOG="%LOG%.install.log"
 set "RC=%ERRORLEVEL%"
 echo [%date% %time%] installer exit code %RC% >> "%LOG%"
-timeout /t 2 /nobreak >nul
-if exist "%APP%\GTBox.exe" (
-  echo [%date% %time%] relaunching GTBox >> "%LOG%"
-  start "" "%APP%\GTBox.exe"
+if "%RC%"=="0" (
+  timeout /t 2 /nobreak >nul
+  if exist "%APP%\GTBox.exe" (
+    echo OK>"%RESULT%"
+    echo [%date% %time%] relaunching GTBox >> "%LOG%"
+    start "" "%APP%\GTBox.exe"
+  ) else (
+    echo FAIL_NOBINARY>"%RESULT%"
+    echo [%date% %time%] GTBox.exe not found in %APP% >> "%LOG%"
+  )
 ) else (
-  echo [%date% %time%] GTBox.exe not found in %APP% >> "%LOG%"
+  echo FAIL %RC%>"%RESULT%"
+  echo [%date% %time%] installer failed, still restarting existing GTBox if present >> "%LOG%"
+  timeout /t 2 /nobreak >nul
+  if exist "%APP%\GTBox.exe" start "" "%APP%\GTBox.exe"
 )
 endlocal
 """;
@@ -181,6 +230,7 @@ endlocal
     };
 
     public static string PendingPath => Path.Combine(DownloadDirectory, "pending.json");
+    public static string UpdateResultPath => Path.Combine(DownloadDirectory, "update-result.txt");
 
     public sealed class PendingUpdate
     {
@@ -204,6 +254,7 @@ endlocal
     public static void ClearPending()
     {
         try { if (File.Exists(PendingPath)) File.Delete(PendingPath); } catch { }
+        try { if (File.Exists(UpdateResultPath)) File.Delete(UpdateResultPath); } catch { }
     }
 
     /// <summary>一次升级的结果：失败原因 / 成功后的新版本（二者最多一个非空）。</summary>
@@ -228,7 +279,20 @@ endlocal
             return new PendingReport(null, null);
         }
         var current = CurrentVersion;
-        if (current.CompareTo(new Version(target.Major, target.Minor, Math.Max(target.Build, 0))) >= 0)
+        var targetVersion = new Version(target.Major, target.Minor, Math.Max(target.Build, 0));
+        // 安装脚本结果标记优先于“当前版本已达到目标”：即使安装器已替换 exe 后返回非零，也应按 FAIL 报告而不是误报成功。
+        string marker = "";
+        try { if (File.Exists(UpdateResultPath)) marker = File.ReadAllText(UpdateResultPath, Encoding.UTF8).Trim(); } catch { }
+        if (marker.Length > 0)
+        {
+            ClearPending();
+            if (marker.Equals("OK", StringComparison.OrdinalIgnoreCase) && current.CompareTo(targetVersion) >= 0)
+                return new PendingReport(null, pending.Version);
+            if (marker.Equals("OK", StringComparison.OrdinalIgnoreCase))
+                return new PendingReport($"安装器报告成功，但当前仍是 {VersionText}，未能确认升级到 {pending.Version}。请查看安装日志后手动安装。", null);
+            return new PendingReport($"上次自动升级到 {pending.Version} 失败（安装脚本结果：{marker}，当前仍是 {VersionText}）。\n\n请查看安装日志后手动运行安装包。", null);
+        }
+        if (current.CompareTo(targetVersion) >= 0)
         {
             ClearPending();          // 已经更新到位
             return new PendingReport(null, pending.Version);

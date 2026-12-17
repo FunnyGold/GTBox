@@ -59,7 +59,14 @@ public partial class MainViewModel
     public bool UpdateBusy
     {
         get => _updateBusy;
-        private set { _updateBusy = value; OnPropertyChanged(); OnPropertyChanged(nameof(NotUpdateBusy)); }
+        private set
+        {
+            if (_updateBusy == value) return;
+            _updateBusy = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(NotUpdateBusy));
+            CheckUpdateCommand?.RaiseCanExecuteChanged();
+        }
     }
     public bool NotUpdateBusy => !_updateBusy;
 
@@ -72,8 +79,9 @@ public partial class MainViewModel
         var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
         timer.Tick += async (_, _) =>
         {
+            if (!Settings.UpdateAutoCheck) { timer.Stop(); return; }
+            if (Busy || UpdateBusy) return; // 忙时保留计时器稍后重试，不再永久丢弃本次启动检查
             timer.Stop();
-            if (Busy) return;
             await CheckUpdateAsync(manual: false);
         };
         timer.Start();
@@ -108,12 +116,13 @@ public partial class MainViewModel
                 return;
             }
 
-            UpdateStatusText = $"发现新版 {info.VersionText}";
             if (!manual && Settings.UpdateSkippedVersion == info.VersionText)
             {
+                UpdateStatusText = $"已跳过 {info.VersionText}（自动检查不再提示）";
                 Log.Info($"更新：{info.VersionText} 已被跳过，不再提示");
                 return;
             }
+            UpdateStatusText = $"发现新版 {info.VersionText}";
             await PromptUpdateAsync(info);
         }
         catch (Exception ex)
@@ -133,10 +142,10 @@ public partial class MainViewModel
         var sizeText = info.SizeMb > 0 ? $"（约 {info.SizeMb:0.0} MB）" : "";
         var notes = string.IsNullOrWhiteSpace(info.Notes) ? "" : "\n\n" + info.Notes.Trim();
         var mode = UpdateService.IsInstalled
-            ? "点「是」下载并静默升级，装完自动重启（升级前会自动备份 settings.json 等配置）。"
-            : "当前是绿色版（免安装）：点「是」打开下载页。\n" +
+            ? "点「确定」下载并静默升级，装完自动重启（升级前会自动备份 settings.json 等配置）。点「取消」将跳过此版本。"
+            : "当前是绿色版（免安装）：点「确定」打开下载页。\n" +
               "⚠️ 替换文件夹时【不要删 data 目录】——翻译项目、术语表、备份、API 配置全在里面。\n" +
-              "   也可以直接下 Setup.exe 安装：GTBox 启动时会自动从旧目录导入 data（不覆盖已有文件）。";
+              "   也可以直接下 Setup.exe 安装：GTBox 启动时会自动从旧目录导入 data（不覆盖已有文件）。\n点「取消」将跳过此版本。";
         if (!Ui.Confirm($"发现新版本 {info.VersionText}{sizeText}{notes}\n\n{mode}\n\n现在更新吗？"))
         {
             Settings.UpdateSkippedVersion = info.VersionText;
@@ -173,6 +182,7 @@ public partial class MainViewModel
             Exception? lastError = null;
             for (int attempt = 1; attempt <= 2 && !ok; attempt++)
             {
+                lastError = null;
                 try
                 {
                     ok = await Task.Run(() => UpdateChecker.DownloadAsync(info, file, progress));
@@ -186,7 +196,7 @@ public partial class MainViewModel
             }
             if (!ok)
             {
-                var reason = lastError?.Message ?? "SHA-256 校验不通过（可能下载被代理改写）";
+                var reason = lastError?.Message ?? "SHA-256 或文件大小校验不通过（可能下载被代理改写或文件不完整）";
                 UpdateStatusText = "更新失败：" + reason;
                 Log.Warn($"更新失败（{info.VersionText}）：{reason}；URL={info.Url}");
                 Ui.Error($"下载/校验 {info.VersionText} 失败：\n{reason}\n\n" +

@@ -90,6 +90,21 @@ public static partial class SelfTest
             Check("更新：SHA 不符要拒绝并删除",
                 !okBad && !File.Exists(badTarget), $"返回 {okBad}，文件还在={File.Exists(badTarget)}");
 
+            // 缺失/非法 SHA 或大小不符也必须失败，不能未校验就放行自动安装
+            var noShaTarget = Path.Combine(dir, "nosha.exe");
+            var noShaOk = UpdateChecker.DownloadAsync(new UpdateInfo
+            {
+                Version = remote!.Version, Url = remote.Url, Sha256 = "", Size = payload.Length
+            }, noShaTarget).GetAwaiter().GetResult();
+            Check("更新：清单缺失/非法 SHA 必须拒绝下载", !noShaOk && !File.Exists(noShaTarget), $"返回 {noShaOk}");
+
+            var badSizeTarget = Path.Combine(dir, "badsize.exe");
+            var badSizeOk = UpdateChecker.DownloadAsync(new UpdateInfo
+            {
+                Version = remote.Version, Url = remote.Url, Sha256 = goodSha, Size = payload.Length + 100
+            }, badSizeTarget).GetAwaiter().GetResult();
+            Check("更新：下载字节数与清单 size 不符要拒绝并删除", !badSizeOk && !File.Exists(badSizeTarget), $"返回 {badSizeOk}");
+
             // ── 4. 当前版本 / 安装形态 ──
             Check("更新：当前版本可读", UpdateService.CurrentVersion.Major >= 1,
                 UpdateService.VersionText);

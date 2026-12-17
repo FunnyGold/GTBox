@@ -28,9 +28,14 @@ def sha256(path):
 def main():
     ver = sys.argv[1]
     notes_file = sys.argv[2]
+    import re
+    if not re.fullmatch(r"\d+(?:\.\d+){1,3}", ver):
+        raise SystemExit(f"非法版本号：{ver}（只允许 2-4 段数字点分版本）")
     tag = f"v{ver}"
     setup = os.path.join(DIST, f"GTBox-{ver}-Setup.exe")
     zipf = os.path.join(DIST, f"GTBox-{ver}-win-x64.zip")
+    if not os.path.isfile(setup) or not os.path.isfile(zipf):
+        raise SystemExit(f"缺少发布产物：{setup} 或 {zipf}")
     notes = io.open(notes_file, encoding="utf-8").read()
 
     manifest = {
@@ -54,6 +59,8 @@ def main():
     for line in cred.splitlines():
         if line.startswith("password="):
             token = line[len("password="):]
+    if not token:
+        raise SystemExit("取不到 GitHub 令牌（git credential fill 失败）")
 
     def api(method, url, payload=None, raw=None, content_type=None):
         data = raw if raw is not None else (json.dumps(payload, ensure_ascii=False).encode("utf-8") if payload else None)
