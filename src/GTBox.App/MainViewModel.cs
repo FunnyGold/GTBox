@@ -2128,14 +2128,64 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     /// <summary>刷新回写备份列表 + 占用文案。</summary>
     public void RefreshBackupList()
     {
+        if (System.Windows.Application.Current is not null && _uiDispatcher is not null)
+        {
+            var game = SelectedGame;
+            var version = ++_backupRefreshVersion;
+            Backups.Clear();
+            SaveBackups.Clear();
+            if (game is null) { BackupUsageText = "暂无备份"; NotifyBackupMeta(); return; }
+            _ = RefreshBackupListAsync(game.Id, version);
+            return;
+        }
+        RefreshBackupListSync();
+    }
+
+    private int _backupRefreshVersion;
+
+    private async Task RefreshBackupListAsync(string gameId, int version)
+    {
+        try
+        {
+            var (manifests, saves, usage) = await Task.Run(() =>
+            {
+                var b = Backup.List(gameId);
+                var s = Backup.ListSaveBackups(gameId);
+                var u = Backup.Usage(gameId);
+                return (b, s, u);
+            }).ConfigureAwait(false);
+            var dispatcher = _uiDispatcher;
+            if (dispatcher is null) return;
+            await dispatcher.InvokeAsync(() =>
+            {
+                if (version != _backupRefreshVersion || !string.Equals(SelectedGame?.Id, gameId, StringComparison.Ordinal)) return;
+                Backups.Clear();
+                foreach (var b in manifests) Backups.Add(b);
+                SaveBackups.Clear();
+                foreach (var s in saves) SaveBackups.Add(s);
+                Backup.KeepCount = Math.Max(0, Settings.BackupKeepCount);
+                NotifyBackupMeta();
+                BackupUsageText = usage.Count == 0 ? "暂无备份" : usage.Summary;
+            }, DispatcherPriority.Background);
+        }
+        catch (Exception ex) { GTBox.Core.Log.Warn("后台刷新备份清单失败：" + ex.Message); }
+    }
+
+    private void NotifyBackupMeta()
+    {
+        OnPropertyChanged(nameof(HasPatchBackup));
+        UndoPatchCommand.RaiseCanExecuteChanged();
+    }
+
+    private void RefreshBackupListSync()
+    {
         Backups.Clear();
         SaveBackups.Clear();
         if (SelectedGame is null) { BackupUsageText = "暂无备份"; return; }
         foreach (var b in Backup.List(SelectedGame.Id)) Backups.Add(b);
         foreach (var s in Backup.ListSaveBackups(SelectedGame.Id)) SaveBackups.Add(s);
         Backup.KeepCount = Math.Max(0, Settings.BackupKeepCount);
-        OnPropertyChanged(nameof(HasPatchBackup));
-        UndoPatchCommand.RaiseCanExecuteChanged();
+        NotifyBackupMeta();
         var usage = Backup.Usage(SelectedGame.Id);
         BackupUsageText = usage.Count == 0 ? "暂无备份" : usage.Summary;
     }

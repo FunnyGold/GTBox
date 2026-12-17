@@ -119,7 +119,8 @@ public partial class MainViewModel
     private void RequestTranslationSave(TranslationProject project, TranslationCache cache, string reason)
     {
         _ = ProjectSaveQueue.Enqueue(project, "translation:" + reason);
-        try { cache.Save(reason == "final"); } catch { }
+        // cache.Save 的整个序列化+原子替换现在持有内部锁；放后台，避免翻译结束在 UI 线程同步写大缓存。
+        _ = Task.Run(() => { try { cache.Save(reason == "final"); } catch { } });
     }
 
     private void CommitLoadedProject(TranslationProject? loaded, string srcSnap, string tgtSnap, CancellationTokenSource cts)

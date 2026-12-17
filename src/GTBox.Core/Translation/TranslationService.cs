@@ -502,21 +502,22 @@ public sealed class TranslationCache
 
     public void Save(bool force = false)
     {
-        if (!_dirty && !force) return;
-        if (!force && (DateTime.UtcNow - _lastSave).TotalSeconds < 5) return;
-        try
+        lock (_gate)
         {
-            string json;
-            lock (_gate)
+            if (!_dirty && !force) return;
+            if (!force && (DateTime.UtcNow - _lastSave).TotalSeconds < 5) return;
+            try
             {
-                if (!_dirty && !force) return;
-                json = JsonSerializer.Serialize(_map, Options);
-                _dirty = false;
+                var json = JsonSerializer.Serialize(_map, Options);
+                var tmp = AppPaths.CacheFile + ".tmp";
+                Directory.CreateDirectory(Path.GetDirectoryName(AppPaths.CacheFile)!);
+                File.WriteAllText(tmp, json, new UTF8Encoding(false));
+                File.Move(tmp, AppPaths.CacheFile, true);
+                _dirty = false;          // 只有在原子替换成功后才清脏，失败下次还会重试
                 _lastSave = DateTime.UtcNow;
             }
-            File.WriteAllText(AppPaths.CacheFile, json, new UTF8Encoding(false));
+            catch (Exception ex) { Log.Warn("保存翻译缓存失败：" + ex.Message); }
         }
-        catch (Exception ex) { Log.Warn("保存翻译缓存失败：" + ex.Message); }
     }
 
     public void Clear()
