@@ -1,0 +1,3 @@
+[2026/12/18 周五  4:35:36.49] restore requested: v1.85.20 
+[2026/12/18 周五  4:35:38.24] waiting for GTBox to exit (install dir only: "C:\Users\Administrator\AppData\Local\Temp\GTBox恢复回归1.85.22-043414-中文路径\GTBox.exe"; pid=18724) 
+[2026/12/18 周五  4:35:40.87] restored to v1.85.20, relaunching GTBox 
