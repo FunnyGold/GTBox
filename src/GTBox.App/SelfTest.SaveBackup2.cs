@@ -15,7 +15,9 @@ namespace GTBox.App;
 /// ③ 目标文件被占用时报错，不乱写
 /// ④ 提示里说明"备份里没有的旧存档不会被删"
 /// ⑤ （1.85.27）每次备份写 backup.json 清单；复制/校验失败整体失败并清理；
-///    还原按清单预检全部条目（存在 + 大小 + SHA-256 + 路径合法）后才落盘，缺失/损坏/无清单/越界一律拒绝。
+///    新格式还原按清单预检全部条目（存在 + 大小 + SHA-256 + 路径合法）后才落盘，缺失/损坏/越界一律拒绝。
+/// ⑥ 兼容 1.85.28 之前的无清单旧格式：直接存档文件布局仍可列出与保守恢复；
+///    旧格式须通过路径/重解析点/非空预检，全部暂存并校验源/副本一致后才原子替换，源备份保持只读。
 /// </summary>
 public static partial class SelfTest
 {
@@ -106,6 +108,10 @@ public static partial class SelfTest
             File.WriteAllText(Path.Combine(badSizeDir, "backup.json"), JsonSerializer.Serialize(badManifest), new UTF8Encoding(false));
 
             File.Delete(Path.Combine(info2!.Path, "file2.rpgsave"));
+            var listedMissing = svc.ListSaveBackups(game.Id).FirstOrDefault(x => x.Path == info2!.Path);
+            Check("存档备份：新格式缺文件时在列表标注不完整，不走旧格式回退",
+                listedMissing is not null && listedMissing.Name.Contains("不完整") && !listedMissing.Name.Contains("旧格式备份"),
+                listedMissing?.Name ?? "列表里找不到");
             var (okMissing, msgMissing) = svc.RestoreSaveBackup(game, info2, saveDir);
             Check("存档还原：备份文件缺失时整体拒绝且不覆盖当前存档",
                 !okMissing && Snap() == state2 && msgMissing.Contains("缺失"), msgMissing);
@@ -129,21 +135,6 @@ public static partial class SelfTest
             Check("存档备份：单文件失败时返回 null、清理半成品且不列入备份列表",
                 failedInfo is null && BackupDirs() == beforeCount && !afterFailed.Any(x => x.Name == "锁文件失败"),
                 $"info={(failedInfo is null ? "null" : failedInfo.Name)} 备份目录数 {beforeCount}→{BackupDirs()}");
-
-            // ── 无 manifest 的旧备份：列出但标注不完整，拒绝还原、不动目标 ──
-            var legacyDir = Path.Combine(backupRoot, "legacy-no-manifest");
-            Directory.CreateDirectory(legacyDir);
-            File.WriteAllText(Path.Combine(legacyDir, "file1.rpgsave"), "LEGACY-1", new UTF8Encoding(false));
-            File.WriteAllText(Path.Combine(legacyDir, "file2.rpgsave"), "LEGACY-2", new UTF8Encoding(false));
-            var legacy = svc.ListSaveBackups(game.Id).FirstOrDefault(x => x.Path == legacyDir);
-            var stateLegacy = Snap();
-            var (okLegacy, msgLegacy) = legacy is null
-                ? (false, "列表里没有旧备份") : svc.RestoreSaveBackup(game, legacy, saveDir);
-            Check("存档还原：无 backup.json 的旧备份被列出但标注不完整",
-                legacy is not null && legacy.Name.Contains("不完整") && legacy.Entries.Count == 0,
-                legacy?.Name ?? "缺失");
-            Check("存档还原：无 manifest 的旧备份拒绝恢复且目标文件不变",
-                !okLegacy && Snap() == stateLegacy && msgLegacy.Contains("backup.json"), msgLegacy);
 
             // 有 backup.json 但 Entries 为空的空壳/旧清单：同样列出标注不完整并拒绝恢复。
             var emptyManifestDir = Path.Combine(backupRoot, "legacy-empty-manifest");
@@ -220,6 +211,141 @@ public static partial class SelfTest
             Check("存档还原：可用恢复前状态备份 B 回到 B",
                 okRestoreB && File.ReadAllText(f1) == "STATE-B-1" && File.ReadAllText(f2) == "STATE-B-2" &&
                 infoB!.Entries.All(e => Sha(Path.Combine(saveDir, e.Path)) == e.Sha256), msgRestoreB);
+
+            // ── 旧格式兼容（1.85.28 之前）：备份目录根直接存存档文件/子目录，没有 backup.json、没有原始 SHA ──
+            var legacyDir = Path.Combine(backupRoot, "20200101-000000-legacy");
+            Directory.CreateDirectory(Path.Combine(legacyDir, "nested", "deep"));
+            File.WriteAllText(Path.Combine(legacyDir, "file1.rpgsave"), "LEGACY-1", new UTF8Encoding(false));
+            File.WriteAllText(Path.Combine(legacyDir, "file2.rpgsave"), "LEGACY-2", new UTF8Encoding(false));
+            File.WriteAllText(Path.Combine(legacyDir, "nested", "deep", "slot.dat"), "LEGACY-NESTED", new UTF8Encoding(false));
+            var legacyBefore = Directory.EnumerateFiles(legacyDir, "*", SearchOption.AllDirectories)
+                .ToDictionary(p => p, Sha, StringComparer.OrdinalIgnoreCase);
+            File.WriteAllText(f1, "CURRENT-1-BEFORE-LEGACY", new UTF8Encoding(false));
+            File.WriteAllText(f2, "CURRENT-2-BEFORE-LEGACY", new UTF8Encoding(false));
+            File.WriteAllText(extra, "CURRENT-EXTRA-KEEP", new UTF8Encoding(false));
+            var legacy = svc.ListSaveBackups(game.Id).FirstOrDefault(x => x.Path == legacyDir);
+            Check("存档兼容：无 backup.json 的旧格式备份被列为“旧格式备份”而非不完整",
+                legacy is not null && legacy.Name.Contains("旧格式备份") && !legacy.Name.Contains("不完整") &&
+                !File.Exists(Path.Combine(legacyDir, "backup.json")),
+                legacy?.Name ?? "缺失");
+            var (okLegacy, msgLegacy) = legacy is null ? (false, "列表里没有旧备份") : svc.RestoreSaveBackup(game, legacy, saveDir);
+            Check("存档兼容：旧格式备份可恢复，根文件与子目录结果正确且当前额外存档保留",
+                okLegacy && File.ReadAllText(f1) == "LEGACY-1" && File.ReadAllText(f2) == "LEGACY-2" &&
+                File.ReadAllText(Path.Combine(saveDir, "nested", "deep", "slot.dat")) == "LEGACY-NESTED" &&
+                File.ReadAllText(extra) == "CURRENT-EXTRA-KEEP" && msgLegacy.Contains("不会被删除"),
+                msgLegacy);
+            var legacyAfter = Directory.EnumerateFiles(legacyDir, "*", SearchOption.AllDirectories)
+                .ToDictionary(p => p, Sha, StringComparer.OrdinalIgnoreCase);
+            Check("存档兼容：旧格式还原后源备份文件完整保留、不生成清单，提示不含原始 SHA",
+                legacyBefore.Count == legacyAfter.Count &&
+                legacyBefore.All(kv => legacyAfter.TryGetValue(kv.Key, out var sha) && sha == kv.Value) &&
+                !File.Exists(Path.Combine(legacyDir, "backup.json")) && msgLegacy.Contains("原始 SHA-256"),
+                $"源文件 {legacyBefore.Count}→{legacyAfter.Count}；{msgLegacy}");
+            var stateLegacyDone = Snap();
+
+            // 旧格式 info.Path 带 ../ 指向备份根外（即使外部目录也是无清单旧布局）：拒绝且不写目标。
+            var outsideLegacyDir = Path.Combine(root, "outside-legacy-backup");
+            Directory.CreateDirectory(outsideLegacyDir);
+            File.WriteAllText(Path.Combine(outsideLegacyDir, "file1.rpgsave"), "OUTSIDE-LEGACY", new UTF8Encoding(false));
+            File.WriteAllText(Path.Combine(outsideLegacyDir, "outside-only.dat"), "OUTSIDE-ONLY", new UTF8Encoding(false));
+            var traversalLegacyInfo = new SaveBackupInfo
+            {
+                GameId = game.Id, Name = "traversal-legacy", Entries = new(),
+                Path = Path.Combine(backupRoot, "..", "..", Path.GetFileName(root), "outside-legacy-backup")
+            };
+            var (okLegacyTrav, msgLegacyTrav) = svc.RestoreSaveBackup(game, traversalLegacyInfo, saveDir);
+            Check("存档兼容：旧格式通过 ../ 指向备份根外时拒绝且不写目标",
+                !okLegacyTrav && Snap() == stateLegacyDone && !File.Exists(Path.Combine(saveDir, "outside-only.dat")) &&
+                msgLegacyTrav.Contains("不在该游戏"),
+                msgLegacyTrav);
+
+            // 真正的 backup.json 存在但损坏：必须留在新格式严格分支，不能回退旧格式，也不能动目标。
+            var corruptDir = Path.Combine(backupRoot, "corrupt-new-manifest");
+            Directory.CreateDirectory(corruptDir);
+            File.WriteAllText(Path.Combine(corruptDir, "file1.rpgsave"), "CORRUPT-NEW", new UTF8Encoding(false));
+            File.WriteAllText(Path.Combine(corruptDir, "backup.json"), "{ 这不是合法 JSON", new UTF8Encoding(false));
+            var corruptListed = svc.ListSaveBackups(game.Id).FirstOrDefault(x => x.Path == corruptDir);
+            var (okCorrupt, msgCorrupt) = corruptListed is null
+                ? (false, "列表里没有损坏清单备份") : svc.RestoreSaveBackup(game, corruptListed, saveDir);
+            Check("存档兼容：backup.json 存在但损坏仍标不完整并拒绝，不回退旧格式",
+                corruptListed is not null && corruptListed.Name.Contains("不完整") && !corruptListed.Name.Contains("旧格式备份") &&
+                !okCorrupt && Snap() == stateLegacyDone && msgCorrupt.Contains("损坏"),
+                $"{corruptListed?.Name ?? "未列出"} | {msgCorrupt}");
+
+            // 无清单空目录（有文件才算旧备份；只有空子目录仍视为空）：拒绝且不改目标。
+            var emptyLegacyDir = Path.Combine(backupRoot, "legacy-empty-dir");
+            Directory.CreateDirectory(Path.Combine(emptyLegacyDir, "empty-sub"));
+            var listedEmptyLegacy = svc.ListSaveBackups(game.Id).FirstOrDefault(x => x.Path == emptyLegacyDir);
+            var (okEmptyLegacy, msgEmptyLegacy) = listedEmptyLegacy is null
+                ? (false, "列表里没有空旧备份") : svc.RestoreSaveBackup(game, listedEmptyLegacy, saveDir);
+            Check("存档兼容：无清单空目录标不完整并拒绝恢复，目标不变",
+                listedEmptyLegacy is not null && listedEmptyLegacy.Name.Contains("不完整") && !okEmptyLegacy &&
+                Snap() == stateLegacyDone && msgEmptyLegacy.Contains("空目录"),
+                $"{listedEmptyLegacy?.Name ?? "未列出"} | {msgEmptyLegacy}");
+
+            // 旧格式目录里含联接点（重解析点）：不能沿链接读取/恢复，整份拒绝且外部文件不动。
+            var reparseLegacyDir = Path.Combine(backupRoot, "legacy-reparse");
+            Directory.CreateDirectory(reparseLegacyDir);
+            File.WriteAllText(Path.Combine(reparseLegacyDir, "file1.rpgsave"), "REPARSE-LEGIT", new UTF8Encoding(false));
+            var junctionTarget = Path.Combine(root, "junction-target");
+            Directory.CreateDirectory(junctionTarget);
+            File.WriteAllText(Path.Combine(junctionTarget, "escaped.dat"), "OUTSIDE-VIA-JUNCTION", new UTF8Encoding(false));
+            var junctionPath = Path.Combine(reparseLegacyDir, "linked-outside");
+            var junctionMade = false;
+            string junctionDetail = "";
+            try
+            {
+                var psi = new System.Diagnostics.ProcessStartInfo("cmd.exe",
+                    $"/d /c mklink /J \"{junctionPath}\" \"{junctionTarget}\"")
+                {
+                    UseShellExecute = false, CreateNoWindow = true,
+                    RedirectStandardOutput = true, RedirectStandardError = true
+                };
+                using var proc = System.Diagnostics.Process.Start(psi)!;
+                var stdout = proc.StandardOutput.ReadToEnd();
+                var stderr = proc.StandardError.ReadToEnd();
+                proc.WaitForExit();
+                junctionMade = proc.ExitCode == 0 && Directory.Exists(junctionPath) &&
+                    (File.GetAttributes(junctionPath) & FileAttributes.ReparsePoint) != 0;
+                junctionDetail = $"exit={proc.ExitCode} {stdout} {stderr}".Trim();
+            }
+            catch (Exception ex) { junctionDetail = ex.GetType().Name + ": " + ex.Message; }
+            try
+            {
+                var listedReparse = svc.ListSaveBackups(game.Id).FirstOrDefault(x => x.Path == reparseLegacyDir);
+                var (okReparseLegacy, msgReparseLegacy) = listedReparse is null
+                    ? (false, "列表里没有含联接点旧备份") : svc.RestoreSaveBackup(game, listedReparse, saveDir);
+                Check("存档兼容：旧格式含联接点/重解析点时标不完整并拒绝，目标与外部文件不变",
+                    junctionMade && listedReparse is not null && listedReparse.Name.Contains("不完整") &&
+                    !listedReparse.Name.Contains("（旧格式备份）") && !okReparseLegacy && Snap() == stateLegacyDone &&
+                    !File.Exists(Path.Combine(saveDir, "escaped.dat")) &&
+                    File.ReadAllText(Path.Combine(junctionTarget, "escaped.dat")) == "OUTSIDE-VIA-JUNCTION" &&
+                    msgReparseLegacy.Contains("重解析点"),
+                    $"联接点={junctionMade}（{junctionDetail}）| {listedReparse?.Name ?? "未列出"} | {msgReparseLegacy}");
+            }
+            finally
+            {
+                // 只删除联接点本身；即使删除失败也绝不对目标目录递归删除。
+                try { if (junctionMade) Directory.Delete(junctionPath, false); } catch { }
+            }
+
+            // 旧格式一个文件读取失败：整份在预检/暂存阶段中止，当前存档（含另一个可读文件）都不能被部分覆盖。
+            var lockedLegacyDir = Path.Combine(backupRoot, "legacy-read-failure");
+            Directory.CreateDirectory(lockedLegacyDir);
+            File.WriteAllText(Path.Combine(lockedLegacyDir, "file1.rpgsave"), "LOCK-LEG-1", new UTF8Encoding(false));
+            File.WriteAllText(Path.Combine(lockedLegacyDir, "file2.rpgsave"), "LOCK-LEG-2", new UTF8Encoding(false));
+            var listedLockedLegacy = svc.ListSaveBackups(game.Id).FirstOrDefault(x => x.Path == lockedLegacyDir);
+            bool okLockedLegacy;
+            string msgLockedLegacy;
+            using (var hold = new FileStream(Path.Combine(lockedLegacyDir, "file2.rpgsave"), FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            {
+                (okLockedLegacy, msgLockedLegacy) = listedLockedLegacy is null
+                    ? (false, "列表里没有读取失败旧备份") : svc.RestoreSaveBackup(game, listedLockedLegacy, saveDir);
+            }
+            Check("存档兼容：旧格式任一文件读取失败时整体中止、当前存档不变",
+                !okLockedLegacy && Snap() == stateLegacyDone && msgLockedLegacy.Contains("读取") &&
+                msgLockedLegacy.Contains("未改动任何目标文件"),
+                msgLockedLegacy);
         }
         catch (Exception ex)
         {

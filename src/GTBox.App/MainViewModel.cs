@@ -1842,6 +1842,60 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         else
             StatusText = "已加入队列：" + item.Display;
     }
+    /// <summary>
+    /// Medium2：把本次 RunAsync 已累计的 usage 累加进设置账本。只要本次 run 产生了 usage（total&gt;0）就记一次；
+    /// 是否落盘/生成摘要由调用方统一处理。纯设置操作，便于自测直接断言 Settings.Usage*Total。
+    /// </summary>
+    internal static bool AccumulateRunTranslationUsage(AppSettings settings, TranslationService service)
+    {
+        if (!service.RunHasTokenUsage) return false;
+        settings.UsagePromptTokensTotal += service.RunPromptTokens;
+        settings.UsageCompletionTokensTotal += service.RunCompletionTokens;
+        settings.UsageRequestsTotal += service.RunUsageResponses;
+        return true;
+    }
+
+    /// <summary>Medium2：一次 run 入账后的“本轮 + 累计”摘要；无 usage 时返回空串（与旧 RecordTranslationUsage 文案一致）。</summary>
+    internal static string FormatRunTranslationUsageSummary(AppSettings settings, TranslationService service, ProviderSettings ps)
+    {
+        if (!service.RunHasTokenUsage) return "";
+        var one = service.BuildUsageSummary(ps);
+        if (string.IsNullOrEmpty(one)) return "";
+        var cumulative = settings.UsagePromptTokensTotal + settings.UsageCompletionTokensTotal;
+        var summary = one + $" · 累计 {cumulative:N0} tokens（{settings.UsageRequestsTotal} 次带 usage）";
+        summary += TranslationService.FormatBudgetWarning(cumulative, settings.UsageBudgetTokens);
+        return summary;
+    }
+
+    /// <summary>
+    /// Medium2：用 try/finally 包住一次 RunAsync，无论成功、ProjectSaveFailedException、取消还是其他异常，
+    /// 退出时都只调用一次 recordUsage；成功时返回退出时生成的摘要供 UI 使用，失败时原异常继续向上抛。
+    /// </summary>
+    internal static async Task<(int Result, string UsageText)> RunTranslationWithUsageAccountingAsync(
+        Func<Task<int>> run, Func<string> recordUsage)
+    {
+        var result = 0;
+        var usageText = "";
+        try
+        {
+            result = await run();
+        }
+        finally
+        {
+            try { usageText = recordUsage(); }
+            catch (Exception ex) { Log.Error("记录翻译 usage 失败（不覆盖原翻译结果/异常）：" + ex); }
+        }
+        return (result, usageText);
+    }
+
+    /// <summary>Medium2：一次 run 结束后统一入账（设置累加 + 去抖落盘 + 返回摘要），只供 RunTranslationWithUsageAccountingAsync 的 finally 调用。</summary>
+    private string RecordRunTranslationUsage(TranslationService service)
+    {
+        if (!AccumulateRunTranslationUsage(Settings, service)) return "";
+        SaveSettingsDebounced();
+        return FormatRunTranslationUsageSummary(Settings, service, Settings.GetProvider(Settings.ProviderId));
+    }
+
     private async Task StartQueueAsync()
     {
         var pending = TranslationQueue.Where(q => q.Enabled && q.Status is "待处理" or "失败" or "已取消").ToList();
@@ -1919,8 +1973,10 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                         _cts.Cancel();
                     }
                 });
-                await service.RunAsync(project, Settings, Glossary, Cache, selector, progress, _cts.Token, checkpoint: RequestTranslationSave);
-                var queueUsage = RecordTranslationUsage(service, Settings.GetProvider(Settings.ProviderId));
+                // Medium2：保存失败/取消/异常时本次 run 已产生的 usage 也必须在退出时入账且只入账一次。
+                var (_, queueUsage) = await RunTranslationWithUsageAccountingAsync(
+                    () => service.RunAsync(project, Settings, Glossary, Cache, selector, progress, _cts.Token, checkpoint: RequestTranslationSave),
+                    () => RecordRunTranslationUsage(service));
                 item.Status = $"完成（{project.Segments.Count(s => InFiles(s) && s.HasTranslation)} 条已译）" + (queueUsage.Length > 0 ? " · " + queueUsage : "");
 
                 if (item.GameId == Project?.GameId)
@@ -2021,8 +2077,10 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 RefreshProjectProgress();
             });
 
-            await service.RunAsync(project, Settings, Glossary, Cache, selector, progress, _cts.Token, checkpoint: RequestTranslationSave);
-            var usageText = RecordTranslationUsage(service, Settings.GetProvider(Settings.ProviderId));
+            // Medium2：成功/保存失败/取消/异常退出时，本次 run 已产生的 usage 统一在 finally 入账且只记一次。
+            var (_, usageText) = await RunTranslationWithUsageAccountingAsync(
+                () => service.RunAsync(project, Settings, Glossary, Cache, selector, progress, _cts.Token, checkpoint: RequestTranslationSave),
+                () => RecordRunTranslationUsage(service));
 
             if (project.DoneCount > 0) _lastTranslationCompleted = true;
             RefreshStats();

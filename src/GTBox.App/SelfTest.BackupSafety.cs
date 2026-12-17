@@ -114,18 +114,28 @@ public static partial class SelfTest
             var deleteInvalid = new[]
             {
                 "", " ", ".", "a\\b", "a/b", "../selftest-missing-" + runId,
-                Path.Combine(root, "abs-missing-" + runId)
+                Path.Combine(root, "abs-missing-" + runId),
+                // L4：blobs（含大小写变体）是保留的 blob 存储目录，不能通过 backupId 删除/还原。
+                "blobs", "Blobs", "BLOBS"
             };
             var restoreInvalid = new[]
             {
                 "", " ", ".", "..", "../x", "..\\x", "a/b", "a\\b", "x..y",
-                Path.Combine(root, "abs-missing-" + runId)
+                Path.Combine(root, "abs-missing-" + runId),
+                "blobs", "Blobs", "BLOBS"
             };
             var acceptedDelete = deleteInvalid.Where(id => svc.DeleteBackup(game.Id, id)).ToList();
             var acceptedRestore = restoreInvalid.Where(id => svc.Restore(game, id).ok).ToList();
             Check("备份安全：非法 backupId 的删除/还原全部拒绝且目录树不变",
                 acceptedDelete.Count == 0 && acceptedRestore.Count == 0 && Tree() == treeBefore,
                 $"delete 接受=[{string.Join(",", acceptedDelete)}] restore 接受=[{string.Join(",", acceptedRestore)}] 树不变={Tree() == treeBefore}");
+            var reservedDeleteAccepted = new[] { "blobs", "Blobs", "BLOBS" }.Where(id => svc.DeleteBackup(game.Id, id)).ToList();
+            var reservedRestoreAccepted = new[] { "blobs", "Blobs", "BLOBS" }.Where(id => svc.Restore(game, id).ok).ToList();
+            Check("备份安全：保留名 blobs（及大小写变体）不能删除/还原，blob 目录与备份树完整",
+                reservedDeleteAccepted.Count == 0 && reservedRestoreAccepted.Count == 0 &&
+                Directory.Exists(blobsDir) && Blobs() > 0 && Tree() == treeBefore,
+                $"delete 接受=[{string.Join(",", reservedDeleteAccepted)}] restore 接受=[{string.Join(",", reservedRestoreAccepted)}] " +
+                $"blob 目录={Directory.Exists(blobsDir)} blob 数={Blobs()} 树不变={Tree() == treeBefore}");
         }
         catch (Exception ex)
         {

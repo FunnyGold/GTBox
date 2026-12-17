@@ -611,12 +611,14 @@ public sealed class BackupService
         GcBlobs(gameId);
     }
 
-    /// <summary>backupId 是否为单个合法目录段（非空、非 . / ..、不含路径分隔符或 ..、不含非法文件名字符）。</summary>
+    /// <summary>backupId 是否为单个合法目录段（非空、非 . / ..、不含路径分隔符或 ..、不含非法文件名字符，且不是保留的 blobs 目录）。</summary>
     private static bool IsValidBackupId(string? backupId)
     {
         if (string.IsNullOrEmpty(backupId)) return false;
         if (!string.Equals(backupId, backupId.Trim(), StringComparison.Ordinal)) return false;
         if (backupId is "." or "..") return false;
+        // L4：blobs 是内容寻址存储根，不是备份条目；拒绝所有大小写变体，避免被 DeleteBackup/Restore 当作普通备份目录。
+        if (backupId.Equals("blobs", StringComparison.OrdinalIgnoreCase)) return false;
         if (backupId.Contains("..", StringComparison.Ordinal)) return false;
         if (backupId.EndsWith('.')) return false;
         if (backupId.IndexOfAny(new[] { '/', '\\', ':', '*', '?', '"', '<', '>', '|' }) >= 0) return false;
@@ -633,6 +635,8 @@ public sealed class BackupService
             var gameDir = Path.TrimEndingDirectorySeparator(Path.GetFullPath(GameDir(gameId)));
             var dir = Path.GetFullPath(Path.Combine(gameDir, backupId!));
             if (!string.Equals(Path.GetDirectoryName(dir), gameDir, StringComparison.OrdinalIgnoreCase)) return null;
+            var blobsDir = Path.TrimEndingDirectorySeparator(Path.GetFullPath(BlobsDir(gameId)));
+            if (string.Equals(Path.TrimEndingDirectorySeparator(dir), blobsDir, StringComparison.OrdinalIgnoreCase)) return null;
             return dir;
         }
         catch { return null; }
@@ -734,49 +738,64 @@ public sealed class BackupService
             var dirName = Path.GetFileName(sub);
             try
             {
-                if (File.Exists(meta))
+                if (HasSaveManifestEntry(meta))
                 {
-                    var i = JsonSerializer.Deserialize<SaveBackupInfo>(File.ReadAllText(meta), Options);
-                    if (i != null)
+                    // 只要 backup.json 这一项存在（普通文件、目录或重解析点），就绝不再走旧格式回退：
+                    // 损坏/空的清单只能标为不完整，不能被伪装成“无清单旧备份”绕过校验。
+                    if (!File.Exists(meta) || IsReparsePoint(meta))
                     {
-                        // 以实际目录为准，防止备份目录被移动/复制后 Path 仍指向旧位置。
-                        i.Path = sub;
-                        if (string.IsNullOrEmpty(i.GameId)) i.GameId = gameId;
-                        if (string.IsNullOrEmpty(i.Name)) i.Name = dirName;
-                        if (i.Entries is null || i.Entries.Count == 0)
-                        {
-                            // 旧格式/损坏清单没有逐文件条目：保留列出，但明确标注不完整（Restore 会拒绝）。
-                            i.Entries ??= new List<SaveBackupFileEntry>();
-                            i.Name = MarkIncomplete(i.Name, "缺少文件清单");
-                        }
-                        result.Add(i);
+                        AddIncompleteSaveBackup(result, gameId, dirName, sub, "清单不是普通文件");
                         continue;
                     }
+                    SaveBackupInfo? i;
+                    try { i = JsonSerializer.Deserialize<SaveBackupInfo>(File.ReadAllText(meta), Options); }
+                    catch (Exception ex)
+                    {
+                        Log.Warn("读取存档备份清单失败，按不完整列出 " + meta + "：" + ex.Message);
+                        AddIncompleteSaveBackup(result, gameId, dirName, sub, "清单损坏");
+                        continue;
+                    }
+                    if (i is null)
+                    {
+                        AddIncompleteSaveBackup(result, gameId, dirName, sub, "清单为空");
+                        continue;
+                    }
+                    // 以实际目录为准，防止备份目录被移动/复制后 Path 仍指向旧位置。
+                    i.Path = sub;
+                    if (string.IsNullOrEmpty(i.GameId)) i.GameId = gameId;
+                    if (string.IsNullOrEmpty(i.Name)) i.Name = dirName;
+                    // 新格式必须完整：空条目、缺文件、大小/SHA 不符都只是“不完整”，Restore 仍会严格拒绝。
+                    var problem = SaveManifestProblem(sub, i);
+                    if (problem is not null)
+                    {
+                        i.Entries ??= new List<SaveBackupFileEntry>();
+                        i.Name = MarkIncomplete(i.Name, problem);
+                    }
+                    result.Add(i);
+                    continue;
                 }
-                // 没有 backup.json（旧版本创建的备份）或清单为空/损坏：不能伪造正常条目；
-                // 列出但标明不完整，RestoreSaveBackup 会因缺少清单而拒绝恢复。
+
+                // 真正没有 backup.json：1.85.28 之前的 CreateSaveBackup 直接把存档文件/子目录复制到备份目录根。
+                // 只有通过了完整路径/重解析点检查且含至少一个文件的目录才作为“旧格式备份”列出。
+                if (!TryEnumerateLegacySaveBackup(sub, out var legacyFiles, out var legacyReason))
+                {
+                    AddIncompleteSaveBackup(result, gameId, dirName, sub, legacyReason);
+                    continue;
+                }
                 result.Add(new SaveBackupInfo
                 {
                     GameId = gameId,
-                    Name = MarkIncomplete(dirName, File.Exists(meta) ? "清单损坏或为空" : "缺少 backup.json"),
+                    Name = dirName + "（旧格式备份）",
                     Path = sub,
-                    CreatedAt = new DateTimeOffset(Directory.GetCreationTimeUtc(sub)).ToUnixTimeMilliseconds(),
-                    SizeBytes = 0,
+                    CreatedAt = SaveBackupCreatedAt(sub),
+                    SizeBytes = legacyFiles.Sum(f => f.Size),
                     Entries = new List<SaveBackupFileEntry>()
                 });
             }
             catch (Exception ex)
             {
-                Log.Warn("读取存档备份清单失败，按不完整列出 " + meta + "：" + ex.Message);
-                result.Add(new SaveBackupInfo
-                {
-                    GameId = gameId,
-                    Name = MarkIncomplete(dirName, "清单损坏"),
-                    Path = sub,
-                    CreatedAt = new DateTimeOffset(Directory.GetCreationTimeUtc(sub)).ToUnixTimeMilliseconds(),
-                    SizeBytes = 0,
-                    Entries = new List<SaveBackupFileEntry>()
-                });
+                Log.Warn("读取存档备份信息失败，按不完整列出 " + sub + "：" + ex.Message);
+                AddIncompleteSaveBackup(result, gameId, dirName, sub, "读取备份信息失败");
             }
         }
         return result.OrderByDescending(x => x.CreatedAt).ToList();
@@ -790,21 +809,34 @@ public sealed class BackupService
         if (string.IsNullOrWhiteSpace(info.Path) || !Directory.Exists(info.Path))
             return (false, "备份目录不存在");
 
-        // 只接受本游戏存档备份根下的直接子目录，避免调用方传入任意 info.Path 读取备份根以外的文件。
-        string backupDir;
+        // 只接受 SaveBackupsDir/<gameId> 的直接子目录，避免调用方传入任意 info.Path 读取/还原备份根以外的文件。
+        string backupDir, gameRoot;
         try
         {
-            var root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Path.Combine(AppPaths.SaveBackupsDir, game.Id)));
+            var saveRoot = Path.TrimEndingDirectorySeparator(Path.GetFullPath(AppPaths.SaveBackupsDir));
+            gameRoot = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Path.Combine(saveRoot, game.Id)));
+            if (!string.Equals(Path.GetDirectoryName(gameRoot), saveRoot, StringComparison.OrdinalIgnoreCase))
+                return (false, "游戏备份根非法（必须是存档备份目录的直接子目录），拒绝还原");
             backupDir = Path.TrimEndingDirectorySeparator(Path.GetFullPath(info.Path));
-            if (!string.Equals(Path.GetDirectoryName(backupDir), root, StringComparison.OrdinalIgnoreCase))
+            if (!string.Equals(Path.GetDirectoryName(backupDir), gameRoot, StringComparison.OrdinalIgnoreCase))
                 return (false, "备份目录不在该游戏的存档备份目录下，拒绝还原");
         }
         catch (Exception ex) { return (false, "备份目录路径非法，拒绝还原：" + ex.Message); }
 
+        // 备份根或备份目录本身是符号链接/联接点时，目录枚举会跑到别处；无论新老格式都拒绝。
+        try
+        {
+            if (IsReparsePoint(gameRoot) || IsReparsePoint(backupDir))
+                return (false, "备份目录或其上级是符号链接或重解析点，拒绝还原");
+        }
+        catch (Exception ex) { return (false, "无法读取备份目录属性，拒绝还原：" + ex.Message); }
+
         // 清单以磁盘上的 backup.json 为准（不信任调用方传入的 Entries，避免旧列表/被篡改对象绕过校验）。
         var metaPath = Path.Combine(backupDir, "backup.json");
-        if (!File.Exists(metaPath))
-            return (false, "备份缺少 backup.json 清单（旧格式或不完整），拒绝还原");
+        if (!HasSaveManifestEntry(metaPath))
+            return RestoreLegacySaveBackup(game, backupDir, targetDir);
+        if (!File.Exists(metaPath) || IsReparsePoint(metaPath))
+            return (false, "备份清单不是普通文件或为符号链接/重解析点，拒绝还原");
         SaveBackupInfo? manifest;
         try { manifest = JsonSerializer.Deserialize<SaveBackupInfo>(File.ReadAllText(metaPath), Options); }
         catch (Exception ex) { return (false, "备份清单损坏，拒绝还原：" + ex.Message); }
@@ -841,6 +873,11 @@ public sealed class BackupService
             try
             {
                 var fi = new FileInfo(src);
+                if (IsReparsePoint(src))
+                {
+                    errors.Add($"{rel}：备份文件是符号链接或重解析点");
+                    continue;
+                }
                 if (fi.Length != e.Size)
                 {
                     errors.Add($"{rel}：备份文件大小不符（{fi.Length} / {e.Size} 字节）");
@@ -898,6 +935,263 @@ public sealed class BackupService
         var msg = $"已恢复 {copied} 个存档文件到 {targetDir}" +
                   (added > 0 || replaced > 0 ? $"（新增 {added}、覆盖 {replaced}）" : "") +
                   "。注意：备份里没有的旧存档不会被删除。";
+        Log.Info(msg);
+        return (copied == plan.Count && copied > 0, msg);
+    }
+
+    /// <summary>区分“磁盘上存在 backup.json 这一项”与“完全不存在”。存在但不可读/是目录/悬空链接也必须走严格分支。</summary>
+    private static bool HasSaveManifestEntry(string metaPath)
+    {
+        try { return File.Exists(metaPath) || Directory.Exists(metaPath) || IsReparsePoint(metaPath); }
+        catch (FileNotFoundException) { return false; }
+        catch (DirectoryNotFoundException) { return false; }
+        catch { return true; }
+    }
+
+    private static bool IsReparsePoint(string path)
+        => (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0;
+
+    private static long SaveBackupCreatedAt(string dir)
+    {
+        try { return new DateTimeOffset(Directory.GetCreationTimeUtc(dir)).ToUnixTimeMilliseconds(); }
+        catch { return 0; }
+    }
+
+    private static void AddIncompleteSaveBackup(List<SaveBackupInfo> result, string gameId, string dirName, string sub, string reason)
+    {
+        result.Add(new SaveBackupInfo
+        {
+            GameId = gameId,
+            Name = MarkIncomplete(dirName, reason),
+            Path = sub,
+            CreatedAt = SaveBackupCreatedAt(sub),
+            SizeBytes = 0,
+            Entries = new List<SaveBackupFileEntry>()
+        });
+    }
+
+    /// <summary>新格式清单的只读完整性检查：空条目/缺文件/大小或 SHA 不符只用于列表标注不完整。</summary>
+    private static string? SaveManifestProblem(string backupDir, SaveBackupInfo info)
+    {
+        if (info.Entries is null || info.Entries.Count == 0) return "缺少文件清单";
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var e in info.Entries)
+        {
+            if (e is null) return "清单含空条目";
+            if (!IsSafeRelPath(e.Path)) return "清单含非法路径";
+            var rel = e.Path.Replace('\\', '/');
+            if (rel.Equals("backup.json", StringComparison.OrdinalIgnoreCase)) return "清单不能引用自身";
+            if (string.IsNullOrEmpty(e.Sha256) || e.Sha256.Length != 64 || !e.Sha256.All(Uri.IsHexDigit))
+                return "清单缺少有效的 SHA-256";
+            if (e.Size < 0) return "清单大小非法";
+            if (!seen.Add(rel)) return "清单含重复路径";
+            var src = SafeCombine(backupDir, rel);
+            if (src is null) return "清单路径越界";
+            try
+            {
+                if (!File.Exists(src)) return $"{rel}：备份文件缺失";
+                if (IsReparsePoint(src)) return $"{rel}：备份文件是符号链接或重解析点";
+                if (new FileInfo(src).Length != e.Size) return $"{rel}：备份文件大小不符";
+                var (sha, length) = HashFile(src);
+                if (length != e.Size || !string.Equals(sha, e.Sha256, StringComparison.OrdinalIgnoreCase))
+                    return $"{rel}：备份内容校验失败（SHA-256 不符）";
+            }
+            catch (Exception ex) { return $"{rel}：读取备份文件失败（{ex.Message}）"; }
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// 枚举 1.85.28 之前无清单的存档备份：布局就是备份目录根下直接/递归保存存档文件。
+    /// 只返回普通文件；任何符号链接/重解析点、越界相对路径、重复路径、空路径或空目录都使整份旧备份不可用。
+    /// </summary>
+    private static bool TryEnumerateLegacySaveBackup(string backupDir, out List<(string Rel, string Src, long Size)> files, out string reason)
+    {
+        files = new List<(string Rel, string Src, long Size)>();
+        reason = "";
+        try
+        {
+            var rootFull = Path.TrimEndingDirectorySeparator(Path.GetFullPath(backupDir));
+            var rootAttrs = File.GetAttributes(rootFull);
+            if ((rootAttrs & FileAttributes.Directory) == 0) { reason = "备份根不是目录"; return false; }
+            if ((rootAttrs & FileAttributes.ReparsePoint) != 0) { reason = "备份目录是符号链接或重解析点"; return false; }
+            var pending = new Stack<string>();
+            pending.Push(rootFull);
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var scanOptions = new EnumerationOptions
+            {
+                RecurseSubdirectories = false,
+                IgnoreInaccessible = false,
+                AttributesToSkip = 0,
+                ReturnSpecialDirectories = false
+            };
+            while (pending.Count > 0)
+            {
+                var current = pending.Pop();
+                foreach (var entry in Directory.EnumerateFileSystemEntries(current, "*", scanOptions))
+                {
+                    var rel = Path.GetRelativePath(rootFull, entry);
+                    var relNorm = rel.Replace('\\', '/');
+                    if (string.IsNullOrWhiteSpace(relNorm) || relNorm == "." || !IsSafeRelPath(relNorm))
+                    {
+                        reason = "备份包含非法相对路径：" + relNorm;
+                        files.Clear();
+                        return false;
+                    }
+                    FileAttributes attrs;
+                    try { attrs = File.GetAttributes(entry); }
+                    catch (Exception ex) { reason = $"{relNorm}：无法读取属性（{ex.Message}）"; files.Clear(); return false; }
+                    if ((attrs & FileAttributes.ReparsePoint) != 0)
+                    {
+                        reason = $"{relNorm}：旧格式备份包含符号链接或重解析点";
+                        files.Clear();
+                        return false;
+                    }
+                    if (relNorm.Equals("backup.json", StringComparison.OrdinalIgnoreCase))
+                    {
+                        // 正常情况下已被 HasSaveManifestEntry 分流；这里防止大小写/异常文件系统下把清单当存档复制。
+                        reason = "备份根存在保留的 backup.json 项";
+                        files.Clear();
+                        return false;
+                    }
+                    if ((attrs & FileAttributes.Directory) != 0)
+                    {
+                        pending.Push(entry);
+                        continue;
+                    }
+                    var src = SafeCombine(rootFull, relNorm);
+                    if (src is null || !string.Equals(Path.GetFullPath(src), Path.GetFullPath(entry), StringComparison.OrdinalIgnoreCase))
+                    {
+                        reason = $"{relNorm}：路径越界";
+                        files.Clear();
+                        return false;
+                    }
+                    if (!seen.Add(relNorm))
+                    {
+                        reason = $"{relNorm}：旧格式备份包含重复路径";
+                        files.Clear();
+                        return false;
+                    }
+                    files.Add((relNorm, src, new FileInfo(entry).Length));
+                }
+            }
+            if (files.Count == 0)
+            {
+                reason = "旧格式备份为空目录";
+                return false;
+            }
+            return true;
+        }
+        catch (Exception ex)
+        {
+            files.Clear();
+            reason = "读取旧格式备份失败：" + ex.Message;
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// 旧格式（无 backup.json、无原始 SHA）的保守还原：全部路径/重解析点/源文件预检 →
+    /// 全部复制到目标卷上的唯一暂存文件并校验大小与源/副本 SHA 一致 → 才逐个原子 Move 到目标。
+    /// 暂存完成前任何缺失/读取/复制/校验失败都不改目标；旧备份本身始终只读。
+    /// </summary>
+    private (bool ok, string message) RestoreLegacySaveBackup(GameEntry game, string backupDir, string targetDir)
+    {
+        Log.Info("旧格式存档备份不含 backup.json 与原始 SHA-256，按文件预检 + 全量暂存后原子替换的保守策略还原：" + backupDir);
+        if (!TryEnumerateLegacySaveBackup(backupDir, out var files, out var reason))
+        {
+            var bad = "拒绝还原旧格式存档备份（未改动任何目标文件）：" + reason;
+            Log.Warn(bad);
+            return (false, bad);
+        }
+        string targetRoot;
+        try { targetRoot = Path.TrimEndingDirectorySeparator(Path.GetFullPath(targetDir)); }
+        catch (Exception ex) { return (false, "还原目标目录路径非法，拒绝还原：" + ex.Message); }
+
+        // 第一步：只读预检。逐文件确认路径安全、源存在且不是重解析点，并记录长度与源 SHA（仅作为本次一致性基准）。
+        var plan = new List<(string Rel, string Src, string Dst, long Size, string Sha256)>();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var errors = new List<string>();
+        foreach (var f in files)
+        {
+            if (!seen.Add(f.Rel)) { errors.Add($"{f.Rel}：重复路径"); continue; }
+            var src = SafeCombine(backupDir, f.Rel);
+            var dst = SafeCombine(targetRoot, f.Rel);
+            if (src is null || dst is null) { errors.Add($"{f.Rel}：路径越界"); continue; }
+            try
+            {
+                if (!File.Exists(src)) { errors.Add($"{f.Rel}：备份文件缺失"); continue; }
+                if (IsReparsePoint(src)) { errors.Add($"{f.Rel}：备份文件是符号链接或重解析点"); continue; }
+                var (sha, length) = HashFile(src);
+                if (length != f.Size) { errors.Add($"{f.Rel}：备份文件大小在枚举后发生变化"); continue; }
+                plan.Add((f.Rel, src, dst, length, sha));
+            }
+            catch (Exception ex) { errors.Add($"{f.Rel}：读取备份文件失败（{ex.Message}）"); }
+        }
+        if (errors.Count > 0 || plan.Count == 0)
+        {
+            var detail = errors.Count > 0 ? "（" + string.Join("；", errors.Take(3)) + (errors.Count > 3 ? $" 等共 {errors.Count} 项" : "") + "）" : "（没有可还原文件）";
+            var bad = "旧格式存档备份不完整或不可读，拒绝还原（未改动任何目标文件）" + detail;
+            Log.Warn(bad);
+            return (false, bad);
+        }
+
+        var parent = Path.GetDirectoryName(targetRoot);
+        if (string.IsNullOrEmpty(parent))
+            return (false, "还原目标没有可用的上级目录，拒绝还原旧格式存档备份（未改动任何目标文件）");
+        var stageDir = Path.Combine(parent, ".gtbox-restore-stage-" + Guid.NewGuid().ToString("N"));
+        var staged = new List<(string Temp, string Dst, string Rel)>();
+        int copied = 0, added = 0, replaced = 0;
+        try
+        {
+            // 第二步：全部暂存到与目标同卷的独立临时目录（不在存档目录里留临时文件）。
+            // 这里任何一个文件缺失/读取失败/复制失败/校验失败都抛异常，此时还没有触碰任何目标文件。
+            Directory.CreateDirectory(stageDir);
+            for (int i = 0; i < plan.Count; i++)
+            {
+                var p = plan[i];
+                if (!File.Exists(p.Src)) throw new IOException($"{p.Rel}：暂存时备份文件已缺失");
+                if (IsReparsePoint(p.Src)) throw new IOException($"{p.Rel}：暂存时备份文件变为符号链接或重解析点");
+                var tmp = Path.Combine(stageDir, "f-" + i + "-" + Guid.NewGuid().ToString("N") + ".tmp");
+                File.Copy(p.Src, tmp, true);
+                var (copiedSha, copiedLen) = HashFile(tmp);
+                if (copiedLen != p.Size || !string.Equals(copiedSha, p.Sha256, StringComparison.OrdinalIgnoreCase))
+                    throw new IOException($"{p.Rel}：暂存副本大小或 SHA-256 与预检源不一致");
+                // 复算源：确认复制期间源没有被改写/截断（旧格式没有可对照的原始哈希，只做保守的一致性校验）。
+                var (srcSha, srcLen) = HashFile(p.Src);
+                if (srcLen != copiedLen || !string.Equals(srcSha, p.Sha256, StringComparison.OrdinalIgnoreCase))
+                    throw new IOException($"{p.Rel}：源文件在预检与复制期间发生变化");
+                Log.Info($"旧格式备份暂存校验通过 {p.Rel}：{copiedLen} 字节，SHA-256={copiedSha}（原备份无原始 SHA，仅记录源/副本一致性）");
+                staged.Add((tmp, p.Dst, p.Rel));
+            }
+
+            // 第三步：全部暂存成功后才提交。此时仅做同卷原子 Move；任何目标都不会在预检/暂存失败时被改动。
+            foreach (var s in staged)
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(s.Dst)!);
+                if (Directory.Exists(s.Dst)) throw new IOException($"{s.Rel}：目标位置是目录，无法写入文件");
+                var existed = File.Exists(s.Dst);
+                if (existed) File.SetAttributes(s.Dst, FileAttributes.Normal);
+                File.Move(s.Temp, s.Dst, true);
+                copied++;
+                if (existed) replaced++; else added++;
+            }
+        }
+        catch (Exception ex)
+        {
+            var fail = $"还原旧格式存档失败：{ex.Message}（已成功还原 {copied} 个，其余未动）";
+            Log.Warn(fail);
+            return (false, fail);
+        }
+        finally
+        {
+            try { if (Directory.Exists(stageDir)) Directory.Delete(stageDir, true); } catch { }
+        }
+
+        var msg = $"已恢复 {copied} 个存档文件到 {targetDir}" +
+                  (added > 0 || replaced > 0 ? $"（新增 {added}、覆盖 {replaced}）" : "") +
+                  "（旧格式备份：原备份没有 backup.json 与原始 SHA-256，已逐文件校验源与暂存副本大小一致并记录副本 SHA-256 后才替换）。" +
+                  "注意：备份里没有的旧存档不会被删除。";
         Log.Info(msg);
         return (copied == plan.Count && copied > 0, msg);
     }

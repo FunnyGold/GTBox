@@ -66,6 +66,7 @@ public static partial class SelfTest
         catch (Exception ex) { Check("P1-6 接口集成：OpenAI 兼容响应真实解析 choices + usage 并累计", false, ex.Message); }
 
         TestRetryUsageAccumulation();
+        TestRunUsageAccounting();
     }
 
     /// <summary>自动关思考 / 放大 max_tokens 重试时，所有实际请求的 usage 都应回写并累计到本轮统计。</summary>
@@ -179,6 +180,182 @@ public static partial class SelfTest
         {
             Check("P1-6 重试 usage：自测不崩", false, ex.GetType().Name + ": " + ex.Message);
         }
+    }
+
+    /// <summary>Medium2：RunAsync 成功/保存失败/取消退出时，调用方统一把本次 usage 记入 AppSettings，且只记一次。</summary>
+    private static void TestRunUsageAccounting()
+    {
+        static TranslationProject Project(int count = 1)
+        {
+            var p = new TranslationProject
+            {
+                GameId = "selftest-usage-ledger", GameTitle = "usage-ledger", EngineId = "mv",
+                SourceLang = "ja", TargetLang = "zh-CN", ProviderId = "openai"
+            };
+            for (var i = 0; i < count; i++)
+                p.Segments.Add(new Segment
+                {
+                    Id = "usage-ledger-" + i, File = "Map001.json", Locator = i.ToString(), Kind = "message", Original = "こんにちは"
+                });
+            return p;
+        }
+
+        static AppSettings Settings()
+        {
+            var s = new AppSettings
+            {
+                ProviderId = "openai", SourceLang = "ja", TargetLang = "zh-CN", ContextScope = "off",
+                Concurrency = 1, CacheEnabled = false, UseGlossary = false, ProtectControlCodes = false,
+                BatchOverride = 1, RetryCount = 0
+            };
+            var ps = s.GetProvider("openai");
+            ps.ApiKey = "test-key";
+            ps.BaseUrl = "http://localhost/v1";
+            ps.Model = "test-model";
+            ps.MaxCharsPerRequest = 2000;
+            ps.MaxTokens = 1024;
+            return s;
+        }
+
+        static string Record(AppSettings settings, TranslationService svc, ProviderSettings ps)
+            => MainViewModel.AccumulateRunTranslationUsage(settings, svc)
+                ? MainViewModel.FormatRunTranslationUsageSummary(settings, svc, ps)
+                : "";
+
+        try
+        {
+            // 1) 最终 checkpoint 返回 false → RunAsync 抛 ProjectSaveFailedException，但 100+40 已产生并应入账一次。
+            {
+                var settings = Settings();
+                var ps = settings.GetProvider("openai");
+                var handler = new ScriptedUsageHandler((HttpStatusCode.OK, UsageJson("[\"你好\"]", "stop", 100, 40, 140)));
+                var svc = new TranslationService(new HttpClient(handler));
+                var project = Project();
+                Exception? error = null;
+                var calls = 0;
+                var text = "";
+                try
+                {
+                    var r = MainViewModel.RunTranslationWithUsageAccountingAsync(
+                        () => svc.RunAsync(project, settings, new GlossaryStore(), new TranslationCache(), _ => true,
+                            null, default, checkpoint: (_, _, _) => false),
+                        () => { calls++; return Record(settings, svc, ps); }).GetAwaiter().GetResult();
+                    text = r.UsageText;
+                }
+                catch (Exception ex) { error = ex; }
+                Check("M2 usage 账本：最终保存失败抛 ProjectSaveFailedException，已产生的 100+40 仍入账且只记一次",
+                    error is ProjectSaveFailedException && calls == 1
+                    && settings.UsagePromptTokensTotal == 100 && settings.UsageCompletionTokensTotal == 40
+                    && settings.UsagePromptTokensTotal + settings.UsageCompletionTokensTotal == 140
+                    && settings.UsageRequestsTotal == 1 && text == "",
+                    $"error={error?.GetType().Name} calls={calls} prompt={settings.UsagePromptTokensTotal} completion={settings.UsageCompletionTokensTotal} total={settings.UsagePromptTokensTotal + settings.UsageCompletionTokensTotal} requests={settings.UsageRequestsTotal}");
+            }
+
+            // 2) 成功一次 100+40：只记一次（不是成功回调 + finally 双记），摘要仍为本轮+累计。
+            {
+                var settings = Settings();
+                var ps = settings.GetProvider("openai");
+                var handler = new ScriptedUsageHandler((HttpStatusCode.OK, UsageJson("[\"你好\"]", "stop", 100, 40, 140)));
+                var svc = new TranslationService(new HttpClient(handler));
+                var project = Project();
+                var calls = 0;
+                var r = MainViewModel.RunTranslationWithUsageAccountingAsync(
+                    () => svc.RunAsync(project, settings, new GlossaryStore(), new TranslationCache(), _ => true,
+                        null, default, preview: true),
+                    () => { calls++; return Record(settings, svc, ps); }).GetAwaiter().GetResult();
+                Check("M2 usage 账本：成功一次 100+40 只入账一次，Settings 累计 140 且摘要为“本轮+累计”",
+                    calls == 1 && r.Result == 1 && project.Segments[0].HasTranslation
+                    && settings.UsagePromptTokensTotal == 100 && settings.UsageCompletionTokensTotal == 40
+                    && settings.UsagePromptTokensTotal + settings.UsageCompletionTokensTotal == 140
+                    && settings.UsageRequestsTotal == 1
+                    && r.UsageText.Contains("Token 本轮 140") && r.UsageText.Contains("累计 140 tokens")
+                    && r.UsageText.Contains("1 次带 usage") && !r.UsageText.Contains("累计 280"),
+                    $"calls={calls} result={r.Result} prompt={settings.UsagePromptTokensTotal} completion={settings.UsageCompletionTokensTotal} requests={settings.UsageRequestsTotal} text={r.UsageText}");
+            }
+
+            // 3) 队列复用同一 service 连续两次 run：第一次保存失败（100+40），第二次成功（30+20），累计 190 且不重复。
+            {
+                var settings = Settings();
+                var ps = settings.GetProvider("openai");
+                var handler = new ScriptedUsageHandler(
+                    (HttpStatusCode.OK, UsageJson("[\"你好\"]", "stop", 100, 40, 140)),
+                    (HttpStatusCode.OK, UsageJson("[\"你好\"]", "stop", 30, 20, 50)));
+                var svc = new TranslationService(new HttpClient(handler));
+                Exception? firstError = null;
+                var calls = 0;
+                try
+                {
+                    MainViewModel.RunTranslationWithUsageAccountingAsync(
+                        () => svc.RunAsync(Project(), settings, new GlossaryStore(), new TranslationCache(), _ => true,
+                            null, default, checkpoint: (_, _, _) => false),
+                        () => { calls++; return Record(settings, svc, ps); }).GetAwaiter().GetResult();
+                }
+                catch (Exception ex) { firstError = ex; }
+                var afterFirst = settings.UsagePromptTokensTotal == 100 && settings.UsageCompletionTokensTotal == 40
+                                 && settings.UsageRequestsTotal == 1;
+                var r2 = MainViewModel.RunTranslationWithUsageAccountingAsync(
+                    () => svc.RunAsync(Project(), settings, new GlossaryStore(), new TranslationCache(), _ => true,
+                        null, default, preview: true),
+                    () => { calls++; return Record(settings, svc, ps); }).GetAwaiter().GetResult();
+                Check("M2 usage 账本：同一 service 连续两次（保存失败 100+40 → 成功 30+20）累计 130/60/190、2 次且不重复",
+                    firstError is ProjectSaveFailedException && afterFirst && calls == 2 && r2.Result == 1
+                    && settings.UsagePromptTokensTotal == 130 && settings.UsageCompletionTokensTotal == 60
+                    && settings.UsagePromptTokensTotal + settings.UsageCompletionTokensTotal == 190
+                    && settings.UsageRequestsTotal == 2
+                    && r2.UsageText.Contains("Token 本轮 50") && r2.UsageText.Contains("累计 190 tokens")
+                    && r2.UsageText.Contains("2 次带 usage"),
+                    $"first={(firstError?.GetType().Name ?? "null")} calls={calls} prompt={settings.UsagePromptTokensTotal} completion={settings.UsageCompletionTokensTotal} total={settings.UsagePromptTokensTotal + settings.UsageCompletionTokensTotal} requests={settings.UsageRequestsTotal} text={r2.UsageText}");
+            }
+
+            // 4) 真实 RunAsync 取消：两条文本并发 1，第一条已返回 usage=100+40 后在进度回调取消，第二次请求未发出。
+            {
+                var settings = Settings();
+                var ps = settings.GetProvider("openai");
+                var handler = new ScriptedUsageHandler(
+                    (HttpStatusCode.OK, UsageJson("[\"你好\"]", "stop", 100, 40, 140)),
+                    (HttpStatusCode.OK, UsageJson("[\"你好\"]", "stop", 30, 20, 50)));
+                var svc = new TranslationService(new HttpClient(handler));
+                var project = Project(2);
+                using var cts = new CancellationTokenSource();
+                var calls = 0;
+                var cancelled = false;
+                Exception? cancelError = null;
+                try
+                {
+                    MainViewModel.RunTranslationWithUsageAccountingAsync(
+                        () => svc.RunAsync(project, settings, new GlossaryStore(), new TranslationCache(), _ => true,
+                            new InlineProgress(p =>
+                            {
+                                if (p.Done >= 1 && !cts.IsCancellationRequested)
+                                {
+                                    cancelled = true;
+                                    cts.Cancel();
+                                }
+                            }),
+                            cts.Token, preview: true),
+                        () => { calls++; return Record(settings, svc, ps); }).GetAwaiter().GetResult();
+                }
+                catch (Exception ex) { cancelError = ex; }
+                Check("M2 usage 账本：真实 RunAsync 取消（已产生 100+40）仍入账且只记一次，第二次请求未发出",
+                    cancelled && cancelError is OperationCanceledException && calls == 1
+                    && handler.RequestBodies.Count == 1
+                    && settings.UsagePromptTokensTotal == 100 && settings.UsageCompletionTokensTotal == 40
+                    && settings.UsagePromptTokensTotal + settings.UsageCompletionTokensTotal == 140
+                    && settings.UsageRequestsTotal == 1,
+                    $"cancelled={cancelled} error={cancelError?.GetType().Name} calls={calls} requests={handler.RequestBodies.Count} prompt={settings.UsagePromptTokensTotal} completion={settings.UsageCompletionTokensTotal} total={settings.UsagePromptTokensTotal + settings.UsageCompletionTokensTotal}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Check("M2 usage 账本：自测不崩", false, ex.GetType().Name + ": " + ex.Message);
+        }
+    }
+
+    private sealed class InlineProgress : IProgress<TranslationProgress>
+    {
+        private readonly Action<TranslationProgress> _onReport;
+        public InlineProgress(Action<TranslationProgress> onReport) => _onReport = onReport;
+        public void Report(TranslationProgress value) => _onReport(value);
     }
 
     private static string UsageJson(string content, string finishReason, int prompt, int completion, int total, string reasoning = "")
