@@ -381,12 +381,12 @@ return 0;
         $nowExe8 -eq $oldExe8 -and $nowCli8 -eq $oldCli8 -and $temps8 -eq 0
     ) "rc=$rc marker=[$marker] guiUnchanged=$($nowExe8 -eq $oldExe8) cliUnchanged=$($nowCli8 -eq $oldCli8) temps=$temps8"
 
-    # ── 9) 恢复：当前安装目录缺 gtbox-cli.exe → 预检 FAIL_APP_MISSING，不替换 GTBox.exe ──
+    # ── 9) 恢复（L1 回归）：当前安装目录缺 gtbox-cli.exe（被删/被杀软隔离）→ 不再 FAIL_APP_MISSING，
+    #        仍用备份恢复两旧 EXE（含把备份的旧 CLI 放入 APP），写 OK、退出 0 ──
     $app9 = Join-Path $root '恢复 程序 H & 空格 (主)\GTBox'
     Reset-App $app9 'OLD-CLI-H'
     Remove-Item -LiteralPath (Join-Path $app9 'gtbox-cli.exe') -Force
-    $oldExe9 = (Get-FileHash -LiteralPath (Join-Path $app9 'GTBox.exe') -Algorithm SHA256).Hash.ToLowerInvariant()
-    $run = Join-Path $root 'run-restore-app-missing-cli'
+    $run = Join-Path $root 'run-restore-current-cli-missing-ok'
     $gen = Invoke-Gen @('restore', $run, $backupDir, $app9, (Join-Path $run 'restore.log'), (Join-Path $run 'restore-result.txt'), $shaExe, $shaCli, '0', '10', '1.85.25')
     Set-RestoreEnv $run $app9
     $p = Start-Process -FilePath 'cmd.exe' -ArgumentList '/d','/c',"`"$(Join-Path $run 'restore-last.cmd')`"" -WindowStyle Hidden -PassThru
@@ -394,10 +394,79 @@ return 0;
     $marker = if (Test-Path -LiteralPath (Join-Path $run 'restore-result.txt')) { (Get-Content -Raw -LiteralPath (Join-Path $run 'restore-result.txt')).Trim() } else { '<missing>' }
     $log = if (Test-Path -LiteralPath (Join-Path $run 'restore.log')) { Get-Content -Raw -LiteralPath (Join-Path $run 'restore.log') } else { '' }
     $nowExe9 = (Get-FileHash -LiteralPath (Join-Path $app9 'GTBox.exe') -Algorithm SHA256).Hash.ToLowerInvariant()
-    Add-Check '恢复：当前目录缺 gtbox-cli.exe 预检写 FAIL_APP_MISSING，不替换 GTBox.exe、不创建 CLI' (
-        $rc -ne 0 -and $marker -eq 'FAIL_APP_MISSING' -and $log.Contains('FAIL_APP_MISSING') -and
-        $nowExe9 -eq $oldExe9 -and -not (Test-Path -LiteralPath (Join-Path $app9 'gtbox-cli.exe'))
-    ) "rc=$rc marker=[$marker] guiUnchanged=$($nowExe9 -eq $oldExe9)"
+    $nowCli9 = if (Test-Path -LiteralPath (Join-Path $app9 'gtbox-cli.exe')) { (Get-FileHash -LiteralPath (Join-Path $app9 'gtbox-cli.exe') -Algorithm SHA256).Hash.ToLowerInvariant() } else { '<missing>' }
+    $temps9 = @(Get-ChildItem -LiteralPath $app9 -Filter '*.gtbox-*' -ErrorAction SilentlyContinue).Count
+    Add-Check '恢复：当前目录缺 gtbox-cli.exe 时仍成功恢复备份的两旧 EXE（GUI+CLI 哈希均等于旧版），写 OK、退出 0、无临时副本' (
+        $rc -eq 0 -and $marker -eq 'OK v1.85.25' -and $log.Contains('restored to v1.85.25') -and
+        -not $log.Contains('FAIL_APP_MISSING') -and $nowExe9 -eq $shaExe -and $nowCli9 -eq $shaCli -and $temps9 -eq 0
+    ) "rc=$rc marker=[$marker] guiOld=$($nowExe9 -eq $shaExe) cliOld=$($nowCli9 -eq $shaCli) temps=$temps9 log=$($log -replace "`r?`n",' / ')"
+
+    # ── 10) 恢复（L1 回归）：当前缺 CLI 且 CLI 替换失败（预置的暂存 CLI 被占：允许读写但拒绝删除共享）→
+    #        GUI 先替换成功，CLI move 失败 → 回滚 GUI；原本无 CLI，回滚后 CLI 仍不存在、不误报 OK ──
+    $app10 = Join-Path $root '恢复 程序 I & 空格 (主)\GTBox'
+    Reset-App $app10 'OLD-CLI-I'
+    Remove-Item -LiteralPath (Join-Path $app10 'gtbox-cli.exe') -Force
+    $target10Gui = Join-Path $app10 'GTBox.exe'
+    $oldExe10 = (Get-FileHash -LiteralPath $target10Gui -Algorithm SHA256).Hash.ToLowerInvariant()
+    $staged10Cli = Join-Path $app10 'gtbox-cli.exe.gtbox-restore'
+    Write-Utf8NoBom $staged10Cli 'PRECREATED-STAGED-CLI'
+    $run = Join-Path $root 'run-restore-missing-cli-replace-fail'
+    $gen = Invoke-Gen @('restore', $run, $backupDir, $app10, (Join-Path $run 'restore.log'), (Join-Path $run 'restore-result.txt'), $shaExe, $shaCli, '0', '10', '1.85.25')
+    $lock10 = $null
+    try {
+        Set-RestoreEnv $run $app10
+        # 允许脚本 copy 覆盖暂存 CLI 并 certutil 读取，但不共享 delete：move 到目标时因句柄占用失败。
+        $lock10 = [IO.File]::Open($staged10Cli, 'Open', 'Read', 'ReadWrite')
+        $p = Start-Process -FilePath 'cmd.exe' -ArgumentList '/d','/c',"`"$(Join-Path $run 'restore-last.cmd')`"" -WindowStyle Hidden -PassThru
+        $log10Path = Join-Path $run 'restore.log'
+        # 看到 GUI 已回滚（或脚本结束）就释放暂存文件，让脚本随后的临时文件清理能够删除 CLI 暂存副本。
+        $sw10 = [Diagnostics.Stopwatch]::StartNew()
+        while (-not $p.HasExited -and $sw10.Elapsed.TotalSeconds -lt 15) {
+            $mid = if (Test-Path -LiteralPath $log10Path) { Get-Content -Raw -LiteralPath $log10Path } else { '' }
+            if ($mid.Contains('rollback restored GTBox.exe') -or $mid.Contains('FAIL_ROLLBACK')) { break }
+            Start-Sleep -Milliseconds 40
+        }
+        $lock10.Dispose(); $lock10 = $null
+        $rc = Wait-Cmd $p 30000
+        $marker = if (Test-Path -LiteralPath (Join-Path $run 'restore-result.txt')) { (Get-Content -Raw -LiteralPath (Join-Path $run 'restore-result.txt')).Trim() } else { '<missing>' }
+        $log = if (Test-Path -LiteralPath $log10Path) { Get-Content -Raw -LiteralPath $log10Path } else { '' }
+        $nowExe10 = (Get-FileHash -LiteralPath $target10Gui -Algorithm SHA256).Hash.ToLowerInvariant()
+        $cliExists10 = Test-Path -LiteralPath (Join-Path $app10 'gtbox-cli.exe')
+        $temps10 = @(Get-ChildItem -LiteralPath $app10 -Filter '*.gtbox-*' -ErrorAction SilentlyContinue | ForEach-Object { $_.Name } | Sort-Object)
+        $currentTemps10 = @($temps10 | Where-Object { $_ -like '*.gtbox-current' })
+        $unexpectedRestore10 = @($temps10 | Where-Object { $_ -ne 'gtbox-cli.exe.gtbox-restore' })
+        Add-Check '恢复：当前缺 CLI 且 CLI 替换失败→写 FAIL_REPLACE、GUI 从 .gtbox-current 回滚、回滚后 CLI 仍不存在且不误报 OK' (
+            $rc -ne 0 -and $marker -eq 'FAIL_REPLACE' -and
+            $log.Contains('FAIL_REPLACE') -and $log.Contains('rollback restored GTBox.exe from .gtbox-current') -and
+            $log.Contains('rollback complete') -and -not $log.Contains('rollback restored gtbox-cli.exe') -and
+            -not $log.Contains('restored to v') -and $nowExe10 -eq $oldExe10 -and -not $cliExists10
+        ) "rc=$rc marker=[$marker] guiUnchanged=$($nowExe10 -eq $oldExe10) cliExists=$cliExists10 temps=[$($temps10 -join ',')] log=$($log -replace "`r?`n",' / ')"
+        # 注：本用例由测试进程故意长期占用 gtbox-cli.exe.gtbox-restore（不共享 delete），脚本回滚收尾时的 del 无法删除它；
+        # 真实场景中占用随即结束，下一轮开始前的 del 会清掉。这里只断言没有 .gtbox-current、没有其他暂存残留，且回滚后无新 CLI；
+        # 释放测试句柄后由测试自行清掉注入的暂存文件。
+        Add-Check '恢复：缺 CLI 替换失败回滚后不留 .gtbox-current 等回退证据，也不留下新 CLI（仅剩测试故意锁住的 CLI 暂存文件）' (
+            -not $cliExists10 -and $currentTemps10.Count -eq 0 -and $unexpectedRestore10.Count -eq 0 -and $temps10.Count -le 1
+        ) "cliExists=$cliExists10 temps=[$($temps10 -join ',')]"
+    } finally { if ($lock10) { $lock10.Dispose() } }
+    try { Remove-Item -LiteralPath $staged10Cli -Force -ErrorAction SilentlyContinue } catch { }
+
+    # ── 11) 恢复：当前安装目录缺 GTBox.exe（GUI）→ 仍必须预检 FAIL_APP_MISSING，不触碰现有 CLI ──
+    $app11 = Join-Path $root '恢复 程序 J & 空格 (主)\GTBox'
+    Reset-App $app11 'OLD-CLI-J'
+    Remove-Item -LiteralPath (Join-Path $app11 'GTBox.exe') -Force
+    $oldCli11 = (Get-FileHash -LiteralPath (Join-Path $app11 'gtbox-cli.exe') -Algorithm SHA256).Hash.ToLowerInvariant()
+    $run = Join-Path $root 'run-restore-app-missing-gui'
+    $gen = Invoke-Gen @('restore', $run, $backupDir, $app11, (Join-Path $run 'restore.log'), (Join-Path $run 'restore-result.txt'), $shaExe, $shaCli, '0', '10', '1.85.25')
+    Set-RestoreEnv $run $app11
+    $p = Start-Process -FilePath 'cmd.exe' -ArgumentList '/d','/c',"`"$(Join-Path $run 'restore-last.cmd')`"" -WindowStyle Hidden -PassThru
+    $rc = Wait-Cmd $p 30000
+    $marker = if (Test-Path -LiteralPath (Join-Path $run 'restore-result.txt')) { (Get-Content -Raw -LiteralPath (Join-Path $run 'restore-result.txt')).Trim() } else { '<missing>' }
+    $log = if (Test-Path -LiteralPath (Join-Path $run 'restore.log')) { Get-Content -Raw -LiteralPath (Join-Path $run 'restore.log') } else { '' }
+    $nowCli11 = (Get-FileHash -LiteralPath (Join-Path $app11 'gtbox-cli.exe') -Algorithm SHA256).Hash.ToLowerInvariant()
+    Add-Check '恢复：当前目录缺 GTBox.exe 仍预检写 FAIL_APP_MISSING（仅 GTBox.exe not found），不创建 GUI、不动现有 CLI' (
+        $rc -ne 0 -and $marker -eq 'FAIL_APP_MISSING' -and $log.Contains('FAIL_APP_MISSING: current GTBox.exe not found') -and
+        -not (Test-Path -LiteralPath (Join-Path $app11 'GTBox.exe')) -and $nowCli11 -eq $oldCli11
+    ) "rc=$rc marker=[$marker] cliUnchanged=$($nowCli11 -eq $oldCli11)"
 }
 catch {
     $script:fail++

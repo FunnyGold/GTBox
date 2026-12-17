@@ -115,10 +115,38 @@ public static partial class SelfTest
             var badShaPkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "https://example.com/GTBox-Setup.exe", Sha256 = new string('z', 64), Size = 1024 };
             var hugePkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "https://example.com/GTBox-Setup.exe", Sha256 = goodShaForUsability, Size = UpdateChecker.MaxDownloadBytes + 1 };
             var emptyUrlPkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "", Sha256 = goodShaForUsability, Size = 1024 };
+            // 绿色版只看真正会打开的发布页 PageUrl；安装包 Url/SHA/大小都不参与绿色版可用性判断。
+            var greenHttpsPagePkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "", Sha256 = "", Size = 0, PageUrl = "https://example.com/releases" };
+            var greenHttpPkgHttpsPagePkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "http://example.com/GTBox-Setup.exe", Sha256 = "", Size = 1024, PageUrl = "https://example.com/releases" };
+            var greenEmptyPagePkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "http://example.com/GTBox-Setup.exe", Sha256 = "", Size = 1024, PageUrl = "" };
+            var greenWhitespacePagePkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "", PageUrl = "   " };
+            var greenLoopbackPagePkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "https://example.com/GTBox-Setup.exe", Sha256 = "", PageUrl = "http://127.0.0.1:5000/releases" };
+            var greenInsecurePagePkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "https://example.com/GTBox-Setup.exe", Sha256 = goodShaForUsability, Size = 1024, PageUrl = "http://example.com/releases" };
+            var greenJavascriptPagePkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "https://example.com/GTBox-Setup.exe", PageUrl = "javascript:alert(1)" };
+            var greenFilePagePkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "https://example.com/GTBox-Setup.exe", PageUrl = "file:///C:/Windows/System32/calc.exe" };
 
             var secureInstalledOk = MainViewModel.IsUsableUpdate(securePkg, installed: true, out var secureReason);
             var insecureInstalledRejected = !MainViewModel.IsUsableUpdate(insecurePkg, installed: true, out var insecureReason);
-            var insecureGreenRejected = !MainViewModel.IsUsableUpdate(insecurePkg, installed: false, out var insecureGreenReason);
+            // 绿色版默认发布页与 OpenReleasePage 回落值一致（两处常量不得漂移）。
+            var defaultReleasePageOk = UpdateChecker.DefaultReleasePageUrl == UpdateService.DefaultReleasePageUrl &&
+                UpdateChecker.EffectiveReleasePageUrl("") == UpdateChecker.DefaultReleasePageUrl &&
+                UpdateChecker.EffectiveReleasePageUrl("   ") == UpdateChecker.DefaultReleasePageUrl &&
+                UpdateChecker.EffectiveReleasePageUrl(null) == UpdateChecker.DefaultReleasePageUrl &&
+                UpdateChecker.DefaultReleasePageUrl == "https://github.com/FunnyGold/GTBox/releases/latest";
+            var greenHttpsPageOk = MainViewModel.IsUsableUpdate(greenHttpsPagePkg, installed: false, out var greenHttpsReason);
+            var greenHttpPkgHttpsPageOk = MainViewModel.IsUsableUpdate(greenHttpPkgHttpsPagePkg, installed: false, out _);
+            var greenInsecurePkgBlankPageOk = MainViewModel.IsUsableUpdate(insecurePkg, installed: false, out _); // 发布页为空→默认 https，不看 http 安装包
+            var greenEmptyPageOk = MainViewModel.IsUsableUpdate(greenEmptyPagePkg, installed: false, out _);
+            var greenWhitespacePageOk = MainViewModel.IsUsableUpdate(greenWhitespacePagePkg, installed: false, out _);
+            var greenLoopbackPageOk = MainViewModel.IsUsableUpdate(greenLoopbackPagePkg, installed: false, out _);
+            var greenInsecurePageRejected = !MainViewModel.IsUsableUpdate(greenInsecurePagePkg, installed: false, out var greenInsecurePageReason);
+            var greenJavascriptRejected = !MainViewModel.IsUsableUpdate(greenJavascriptPagePkg, installed: false, out var greenJavascriptReason);
+            var greenFileRejected = !MainViewModel.IsUsableUpdate(greenFilePagePkg, installed: false, out var greenFileReason);
+            var greenBadPageReasonsOk = greenInsecurePageReason == MainViewModel.InsecureReleasePageMessage &&
+                                        greenJavascriptReason == MainViewModel.InsecureReleasePageMessage &&
+                                        greenFileReason == MainViewModel.InsecureReleasePageMessage &&
+                                        MainViewModel.InsecureReleasePageMessage.Contains("发布页地址不是 HTTPS，无法打开") &&
+                                        MainViewModel.InsecureReleasePageMessage != MainViewModel.InsecurePackageMessage;
             var loopbackInstalledOk = MainViewModel.IsUsableUpdate(loopbackPkg, installed: true, out _);
             var loopbackGreenOk = MainViewModel.IsUsableUpdate(loopbackPkg, installed: false, out _);
             var noShaInstalledRejected = !MainViewModel.IsUsableUpdate(noShaPkg, installed: true, out var noShaReason);
@@ -126,10 +154,16 @@ public static partial class SelfTest
             var hugeInstalledRejected = !MainViewModel.IsUsableUpdate(hugePkg, installed: true, out var hugeReason);
             var greenOnlyOpensPageOk = MainViewModel.IsUsableUpdate(noShaPkg, installed: false, out _) &&
                                        MainViewModel.IsUsableUpdate(badShaPkg, installed: false, out _);
+            // 安装版即使发布页是 https 或缺失，也绝不因绿色版规则放宽：非回环 HTTP 安装包、缺失/非法 SHA 仍拒绝。
+            var greenHttpsPageDoesNotLoosenInstalled = !MainViewModel.IsUsableUpdate(greenHttpPkgHttpsPagePkg, installed: true, out var installedWithHttpsPageReason) &&
+                !MainViewModel.IsUsableUpdate(new UpdateInfo { Url = "http://192.168.1.10/GTBox-Setup.exe", Sha256 = goodShaForUsability, Size = 1024, PageUrl = "https://example.com/releases" }, installed: true, out _) &&
+                installedWithHttpsPageReason == MainViewModel.InsecurePackageMessage &&
+                !MainViewModel.IsUsableUpdate(new UpdateInfo { Url = "https://example.com/GTBox-Setup.exe", Sha256 = "", Size = 1024, PageUrl = "https://example.com/releases" }, installed: true, out _);
             var nullRejected = !MainViewModel.IsUsableUpdate(null, installed: true, out var nullReason);
+            var nullGreenRejected = !MainViewModel.IsUsableUpdate(null, installed: false, out var nullGreenReason);
             var emptyUrlRejected = !MainViewModel.IsUsableUpdate(emptyUrlPkg, installed: true, out var emptyUrlReason);
             var missingRejected = nullRejected && emptyUrlRejected;
-            Check("更新可用性：安装版要求安装包为 HTTPS/回环且 SHA-256 有效、大小不超限；绿色版仅 HTTPS/回环地址可打开下载页",
+            Check("更新可用性：安装版要求安装包为 HTTPS/回环且 SHA-256 有效、大小不超限；绿色版无 SHA/HTTPS URL 也应可用",
                 secureInstalledOk && string.IsNullOrEmpty(secureReason) &&
                 loopbackInstalledOk && loopbackGreenOk &&
                 noShaInstalledRejected && badShaInstalledRejected && hugeInstalledRejected &&
@@ -138,12 +172,22 @@ public static partial class SelfTest
                 greenOnlyOpensPageOk && missingRejected &&
                 !string.IsNullOrEmpty(nullReason) && !string.IsNullOrEmpty(emptyUrlReason),
                 $"secure={secureInstalledOk} loopback={loopbackInstalledOk}/{loopbackGreenOk} noSha={noShaInstalledRejected} badSha={badShaInstalledRejected} huge={hugeInstalledRejected} greenPage={greenOnlyOpensPageOk}");
-            Check("更新可用性：非回环 HTTP 安装包对安装版与绿色版都判为不可下载，原因明确为“安装包地址不是 HTTPS，无法下载”",
-                insecureInstalledRejected && insecureGreenRejected &&
+            Check("更新可用性：非回环 HTTP 安装包对安装版仍拒绝，原因明确为“安装包地址不是 HTTPS，无法下载”；绿色版不看安装包地址",
+                insecureInstalledRejected &&
                 insecureReason == MainViewModel.InsecurePackageMessage &&
-                insecureGreenReason == MainViewModel.InsecurePackageMessage &&
-                MainViewModel.InsecurePackageMessage.Contains("安装包地址不是 HTTPS，无法下载"),
-                $"installed({insecureInstalledRejected})={insecureReason}；green({insecureGreenRejected})={insecureGreenReason}");
+                MainViewModel.InsecurePackageMessage.Contains("安装包地址不是 HTTPS，无法下载") &&
+                MainViewModel.IsUsableUpdate(insecurePkg, installed: false, out _) &&
+                greenInsecurePkgBlankPageOk,
+                $"installed({insecureInstalledRejected})={insecureReason}；greenBlankPage={greenInsecurePkgBlankPageOk}");
+            Check("更新可用性：绿色版只校验发布页 PageUrl——HTTPS 或回环 HTTP 可用，与安装包 Url/SHA 无关；http 安装包 + https PageUrl 可用",
+                defaultReleasePageOk && greenHttpsPageOk && string.IsNullOrEmpty(greenHttpsReason) &&
+                greenHttpPkgHttpsPageOk && greenEmptyPageOk && greenWhitespacePageOk && greenLoopbackPageOk &&
+                greenHttpsPageDoesNotLoosenInstalled &&
+                nullGreenRejected && !string.IsNullOrEmpty(nullGreenReason),
+                $"default={defaultReleasePageOk} httpsPage={greenHttpsPageOk} httpPkgHttpsPage={greenHttpPkgHttpsPageOk} emptyDefault={greenEmptyPageOk} whitespaceDefault={greenWhitespacePageOk} loopbackPage={greenLoopbackPageOk} installedStillStrict={greenHttpsPageDoesNotLoosenInstalled}");
+            Check("更新可用性：绿色版发布页 http 非回环 / javascript: / file: 一律拒绝，原因为“发布页地址不是 HTTPS，无法打开”",
+                greenInsecurePageRejected && greenJavascriptRejected && greenFileRejected && greenBadPageReasonsOk,
+                $"http={greenInsecurePageRejected}({greenInsecurePageReason}) js={greenJavascriptRejected}({greenJavascriptReason}) file={greenFileRejected}({greenFileReason})");
 
             // ── 2. 清单解析 ──
             var manifestJson = """

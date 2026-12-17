@@ -281,6 +281,25 @@ return 2;
         $r3.Ascii -and $temps3.Count -eq 0 -and $r3.Elapsed -lt 20
     ) "rc=$($r3.Rc) marker=[$($r3.Marker)] guiOld=$($after3.GuiSha -eq $old3.GuiSha) cliOld=$($after3.CliSha -eq $old3.CliSha) temps=[$($temps3 -join ',')] ascii=$($r3.Ascii) elapsed=$([math]::Round($r3.Elapsed,1))s"
 
+    # ── 3b) L1 回归：当前安装目录缺 CLI（被删/被杀软隔离），备份完整 → 仍成功恢复两旧 EXE（含把备份的旧 CLI 放入 APP）──
+    $caseDir = Join-Path $root '恢复 当前缺CLI仍成功'
+    $backup3b = Join-Path $caseDir '旧版 备份'
+    $app3b = Join-Path $caseDir '当前 程序'
+    $run3b = Join-Path $caseDir '运行'
+    New-OldBackup $backup3b $hostnameExe
+    New-CurrentApp $app3b $whoamiExe 'CURRENT-CLI-THEN-DELETED'
+    Remove-Item -LiteralPath (Join-Path $app3b 'gtbox-cli.exe') -Force
+    $old3b = [pscustomobject]@{ GuiSha = Get-Sha (Join-Path $backup3b 'bin\GTBox.exe'); CliSha = Get-Sha (Join-Path $backup3b 'bin\gtbox-cli.exe') }
+    $before3bGui = Get-Sha (Join-Path $app3b 'GTBox.exe')
+    $r3b = Invoke-Restore $run3b $backup3b $app3b 15
+    $after3b = Get-AppSnapshot $app3b
+    $temps3b = Get-TempArtifacts $app3b
+    Add-Check '当前缺 CLI 仍可成功恢复：两旧 EXE 哈希均等于备份、写 OK v1.85.25、退出 0、不再 FAIL_APP_MISSING、无临时副本' (
+        $r3b.Rc -eq 0 -and $r3b.Marker -eq 'OK v1.85.25' -and $r3b.Log.Contains('restored to v1.85.25') -and -not $r3b.Log.Contains('FAIL_APP_MISSING') -and
+        $after3b.GuiSha -eq $old3b.GuiSha -and $after3b.CliSha -eq $old3b.CliSha -and $after3b.GuiSha -ne $before3bGui -and
+        $temps3b.Count -eq 0 -and $r3b.Ascii
+    ) "rc=$($r3b.Rc) marker=[$($r3b.Marker)] guiOld=$($after3b.GuiSha -eq $old3b.GuiSha) cliOld=$($after3b.CliSha -eq $old3b.CliSha) temps=[$($temps3b -join ',')] log=$($r3b.Log -replace "`r?`n",' / ')"
+
     # ── 4) CLI 目标被占用（只允许读、拒绝改写/删除）：GUI 已替换后 CLI move 失败 → 从 .gtbox-current 回滚 GUI，两文件保持当前版本 ──
     $caseDir = Join-Path $root '恢复 回滚 (CLI 占用)'
     $backup4 = Join-Path $caseDir '旧版 备份'
@@ -313,6 +332,51 @@ return 2;
         (Get-Content -Raw -LiteralPath $r3.ScriptPath).Contains('echo FAIL_ROLLBACK>"%RESULT%"') -and
         (Get-Content -Raw -LiteralPath $r3.ScriptPath).Contains('keeping .gtbox-current files for recovery')
     ) '脚本缺少预期回滚分支'
+
+    # ── 4b) L1 回归：当前缺 CLI 且 CLI 替换失败（预置的暂存 CLI 被占：允许读写共享但拒绝删除）→
+    #        GUI 已替换后 CLI move 失败 → FAIL_REPLACE、回滚 GUI；原本无 CLI，回滚后 CLI 仍不存在、不误报 OK ──
+    $caseDir = Join-Path $root '恢复 当前缺CLI且替换失败'
+    $backup4b = Join-Path $caseDir '旧版 备份'
+    $app4b = Join-Path $caseDir '当前 程序'
+    $run4b = Join-Path $caseDir '运行'
+    New-OldBackup $backup4b $hostnameExe
+    New-CurrentApp $app4b $whoamiExe 'CURRENT-CLI-WILL-BE-GONE'
+    Remove-Item -LiteralPath (Join-Path $app4b 'gtbox-cli.exe') -Force
+    $before4bGui = Get-Sha (Join-Path $app4b 'GTBox.exe')
+    $staged4bCli = Join-Path $app4b 'gtbox-cli.exe.gtbox-restore'
+    Write-Utf8NoBom $staged4bCli 'PRECREATED-STAGED-CLI'
+    $lock4b = $null
+    try {
+        # 只读访问 + 读写共享：脚本 copy 可覆盖暂存文件、certutil 可读，但不共享 delete → 随后 move 到目标失败。
+        $lock4b = [IO.File]::Open($staged4bCli, 'Open', 'Read', 'ReadWrite')
+        $r4b = Invoke-Restore $run4b $backup4b $app4b 15
+    } finally { if ($lock4b) { $lock4b.Dispose() }; try { Remove-Item -LiteralPath $staged4bCli -Force -ErrorAction SilentlyContinue } catch { } }
+    $guiAfter4b = Get-Sha (Join-Path $app4b 'GTBox.exe')
+    $cliExists4b = Test-Path -LiteralPath (Join-Path $app4b 'gtbox-cli.exe')
+    $currentTemps4b = @(Get-ChildItem -LiteralPath $app4b -Filter '*.gtbox-current' -Force -ErrorAction SilentlyContinue)
+    Add-Check '当前缺 CLI 且 CLI 替换失败回滚：写 FAIL_REPLACE、GUI 从 .gtbox-current 回滚为当前版本、回滚后 CLI 仍不存在、不误报 OK、不留 .gtbox-current' (
+        $r4b.Rc -ne 0 -and $r4b.Marker -eq 'FAIL_REPLACE' -and
+        $r4b.Log.Contains('FAIL_REPLACE') -and $r4b.Log.Contains('rollback restored GTBox.exe from .gtbox-current') -and
+        $r4b.Log.Contains('rollback complete') -and -not $r4b.Log.Contains('rollback restored gtbox-cli.exe') -and
+        -not $r4b.Log.Contains('restored to v') -and -not $r4b.Log.Contains('FAIL_ROLLBACK') -and
+        $guiAfter4b -eq $before4bGui -and -not $cliExists4b -and $currentTemps4b.Count -eq 0
+    ) "rc=$($r4b.Rc) marker=[$($r4b.Marker)] guiCurrent=$($guiAfter4b -eq $before4bGui) cliExists=$cliExists4b currentTemps=$($currentTemps4b.Count) log=$($r4b.Log -replace "`r?`n",' / ')"
+
+    # ── 4c) 当前缺 GTBox.exe（GUI）→ 仍必须 FAIL_APP_MISSING，不创建 GUI、不动现有 CLI ──
+    $caseDir = Join-Path $root '恢复 当前缺GUI'
+    $backup4c = Join-Path $caseDir '旧版 备份'
+    $app4c = Join-Path $caseDir '当前 程序'
+    $run4c = Join-Path $caseDir '运行'
+    New-OldBackup $backup4c $hostnameExe
+    New-CurrentApp $app4c $whoamiExe 'CURRENT-CLI-KEEP'
+    Remove-Item -LiteralPath (Join-Path $app4c 'GTBox.exe') -Force
+    $before4cCli = Get-Sha (Join-Path $app4c 'gtbox-cli.exe')
+    $r4c = Invoke-Restore $run4c $backup4c $app4c 10
+    $after4cCli = Get-Sha (Join-Path $app4c 'gtbox-cli.exe')
+    Add-Check '当前缺 GTBox.exe 仍预检 FAIL_APP_MISSING（仅 GUI 缺失），不创建 GUI、现有 CLI 不变' (
+        $r4c.Rc -ne 0 -and $r4c.Marker -eq 'FAIL_APP_MISSING' -and $r4c.Log.Contains('FAIL_APP_MISSING: current GTBox.exe not found') -and
+        -not (Test-Path -LiteralPath (Join-Path $app4c 'GTBox.exe')) -and $after4cCli -eq $before4cCli
+    ) "rc=$($r4c.Rc) marker=[$($r4c.Marker)] cliUnchanged=$($after4cCli -eq $before4cCli) log=$($r4c.Log -replace "`r?`n",' / ')"
 
     # ── 5) 源缺失：脚本生成后备份缺 CLI → FAIL_MISSING，两个当前目标都不动、无临时副本 ──
     $caseDir = Join-Path $root '恢复 源缺失'

@@ -1,0 +1,15 @@
+真实运行期恢复回归（1.85.24 → 备份的 1.85.20，隔离中文路径副本；事务化恢复脚本）
+结论：PASS
+初始目标版本：1.85.24.0；GTBox.exe SHA256=9b11f62adf4777fd84bf3721cecfa4512ce7c2e0d97d9e5224c62ac9cff88963；gtbox-cli.exe SHA256=7fa8004c56c47b24a9a940528d2189f72dfd1704bf81065c2094e50144ad1c19
+真实备份：1.85.20-installtest 的 GTBox.exe/gtbox-cli.exe 与 manifest.json（FromVersion=1.85.20，SHA-256 与文件一致）
+打开前 UIA：RestoreLastVersionButton enabled=True；RestoreBackupStatusText=可恢复上次版本 v1.85.20（备份时间 2026-12-18 05:29:41，已通过 SHA-256 校验）
+UIA 操作：点击恢复上次版本 → 确认框点击确定 → 通知框即将关闭 GTBox 点击知道了
+同机其他实例：本次测试的旁观 GTBox.exe（另一隔离目录，PID 30736）恢复全程存活；另观察到并行测试的 GTBox.exe（另一路径 PID 28276）在恢复期间运行；恢复均未等待它们。
+restore.log 实际顺序：restore requested: v1.85.20 → waiting for GTBox to exit (install dir only: <隔离>\GTBox.exe; pid=40040) → staging v1.85.20 binaries → backing up current binaries → replacing installed binaries with v1.85.20 → restored to v1.85.20, relaunching GTBox
+restore-result.txt：OK v1.85.20
+恢复后 GTBox.exe SHA256=b325bbd4acf20d33203a4fb886d521cf04d4e4c6cdafa601db381db670ef1df8（与旧版一致），FileVersion=1.85.20.0
+恢复后 gtbox-cli.exe SHA256=f00b2f0b5499f58f5a6a5a0fc2ffd6b3aecd6d1aff0b553e0cf56f4050c74711（与旧版一致），FileVersion=1.85.20.0
+恢复后对恢复的 GTBox.exe 执行 --version：退出码 0
+自动重启：目标路径仅 1 个 GTBox 进程，PID=22952，UIA 可见窗口='GTBox — 游戏翻译工作台' hwnd=18487128
+事务临时文件残留：0（未发现 .gtbox-restore / .gtbox-current）；data\updates 仅 restore-last.cmd、restore-last.vbs、restore-result.txt
+清理：仅终止本次测试自有的重启后目标进程与旁观实例；测试自有 GTBox 残留=0；隔离临时目录已删除；未修改 H:、生产源码或构建产物。

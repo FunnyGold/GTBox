@@ -150,6 +150,18 @@ public static partial class SelfTest
                 incompleteBackup is null && incompleteBackupDirs.Length == 0,
                 $"backup={incompleteBackup ?? "null"} dirs={incompleteBackupDirs.Length}");
 
+            // L2 回归：备份返回 null 时 RunInstaller 使用的入口必须明确告警“未创建可恢复旧版本备份”，且不阻断（仍返回 null）。
+            var missingWarnMessages = new List<string>();
+            var warnedBackup = UpdateService.BackupBeforeUpdateOrWarn(incompleteData, incompleteApp, "1.85.23", t0.AddSeconds(30), missingWarnMessages.Add);
+            var warnedBackupDirs = Directory.GetDirectories(incompleteData, UpdateService.BackupDirectoryPrefix + "*");
+            Check("升级前备份：缺 gtbox-cli.exe 时调用处经 BackupBeforeUpdateOrWarn 明确告警“未创建可恢复旧版本备份（缺少 GTBox.exe/gtbox-cli.exe…）”，仍返回 null 不阻断且不残留备份目录",
+                warnedBackup is null && warnedBackupDirs.Length == 0 &&
+                missingWarnMessages.Count == 1 &&
+                missingWarnMessages[0] == UpdateService.NoRecoverableBackupWarning &&
+                UpdateService.NoRecoverableBackupWarning.Contains("未创建可恢复旧版本备份（缺少 GTBox.exe/gtbox-cli.exe") &&
+                UpdateService.NoRecoverableBackupWarning.Contains("本次升级仍继续"),
+                $"warned={warnedBackup ?? "null"} warns={missingWarnMessages.Count} text={string.Join(" | ", missingWarnMessages)}");
+
             // 再做 5 次不同时间的备份；带 manifest 的备份轮转后只留最近 3 份。
             var backups = new List<string>();
             for (int i = 1; i <= 5; i++)
@@ -325,6 +337,19 @@ public static partial class SelfTest
                            script.Contains("if errorlevel 1 goto replace_fail") &&
                            script.Contains("if errorlevel 1 goto verify_fail") &&
                            script.Contains("set \"REPLACED_GTBOX=1\"") && script.Contains("set \"REPLACED_CLI=1\"") &&
+                           // L1 回归：只要求当前 GTBox.exe；记录 HAD_CURRENT_CLI，当前缺 CLI 时跳过回退副本/fc，回滚时删除新放入的 CLI。
+                           script.Contains("set \"HAD_CURRENT_CLI=0\"") &&
+                           script.Contains("if exist \"%APP%\\gtbox-cli.exe\" set \"HAD_CURRENT_CLI=1\"") &&
+                           script.Contains("if not exist \"%APP%\\GTBox.exe\" goto app_missing") &&
+                           !script.Contains("if not exist \"%APP%\\gtbox-cli.exe\" goto app_missing") &&
+                           script.Contains("FAIL_APP_MISSING: current GTBox.exe not found, nothing changed") &&
+                           !script.Contains("FAIL_APP_MISSING: current GTBox.exe or gtbox-cli.exe") &&
+                           script.Contains("if \"%HAD_CURRENT_CLI%\"==\"0\" goto current_backup_skip_") &&
+                           script.Contains("if \"%HAD_CURRENT_CLI%\"==\"1\" goto rollback_cli_restore") &&
+                           script.Contains("del /F /Q \"%APP%\\gtbox-cli.exe\" >nul 2>nul") &&
+                           script.Contains("if exist \"%APP%\\gtbox-cli.exe\" goto rollback_cli_remove_failed") &&
+                           script.Contains("rollback removed newly placed gtbox-cli.exe (none existed before)") &&
+                           script.Contains(":rollback_cli_restore") &&
                            script.Contains("copy /Y /B \"%APP%\\GTBox.exe.gtbox-current\" \"%APP%\\GTBox.exe\"") &&
                            script.Contains("copy /Y /B \"%APP%\\gtbox-cli.exe.gtbox-current\" \"%APP%\\gtbox-cli.exe\"") &&
                            script.Contains("if not errorlevel 1 goto rollback_gui_ok") &&

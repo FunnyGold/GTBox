@@ -62,3 +62,52 @@
 - A/B/C/D 全部 **PASS**（真实 UIA 点击、真实本地 HTTP 慢速/断流观察、真实 VBS→cmd→假安装器→重启链）；P0 按钮交互未发现功能缺陷。
 - 新构建的初始页多出“恢复上次版本”按钮（禁用），未影响更新按钮可用性；其余取消/失败/重试/报告行为与 1.85.20 一致。
 - 场景 E **UNVERIFIED**：受隔离权限与产品全局锁路径设计限制，未做真实 UI 触发；原因与源码依据如上。
+
+---
+
+# 1.85.24 回归（2026-12-18 05:30–05:33）
+
+## A–D（对已安装 1.85.24）
+
+- 命令：`powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File E:\Downloads\DeepSeek\GTBox\tools\update-ui-interaction-test.ps1 -InstallSource E:\Downloads\DeepSeek\GTBox-1.85.24-installtest -Version 1.85.25 -Scenario All`
+- 退出码 **0**；**PASS=4，FAIL=0**。证据：`E:\Downloads\DeepSeek\update-ui-e2e\runs\20261218-053033\result.json`；控制台：`E:\Downloads\DeepSeek\update-ui-e2e\run-all-1.85.24-console.log`。
+- A `A_cancel_recover`（18 项，39.0s）**PASS**：v1.85.24 初始态；检查→取消确认→立即更新，进度到约 5.5%（阶段“正在下载 8%”）；取消后“已取消下载更新”“阶段：已取消下载”，进度条消失、稳定不回跳，按钮恢复（检查/立即更新可用、取消下载禁用）；HTTP `client_disconnected`，507904/4194304；无 pending/attempts/.part/Setup、无 wscript/cmd/安装器、无弹窗；恢复后再次立即更新→安装提示→假安装器 rc=0（真实 /VERYSILENT /DIR=隔离目录 /LOG=）→重启提示“安装器报告成功，但当前仍是 v1.85.24，未能确认升级到 1.85.25”，pending/attempts 清理。
+- B `B_sha_fail_retry`（11 项，35.3s）**PASS**：sha 错页面显示“更新失败：SHA-256 或文件大小校验不通过…”+“阶段：下载失败”，Ui.Error 说明原因/重试建议/手动地址；关后按钮恢复，无 pending/attempt/.part，未启动安装链；修正清单后重试成功→rc=0 假安装器→重启如实提示当前仍 1.85.24。
+- C `C_installer_fail5`（10 项，41.0s）**PASS**：假安装器 rc=5 参数含 /VERYSILENT /DIR=隔离目录 /LOG=；捕获 pending（Version 1.85.25）与 `FAIL 5`；update.log 含 installer exit code 5；重启弹窗与页面显示“上次自动升级到 1.85.25 失败（安装脚本结果：FAIL 5，当前仍是 v1.85.24）”；确认后 pending/attempts 清理；再次启动不重复旧报告、回到“暂无自动升级记录”，按钮态正常。
+- D `D_pending_inject`（5 项，19.5s）**PASS**：注入 FAIL 5 后显示同报告（当前 v1.85.24），指定 pending/attempt 清理，诱饵 attempt 目录及文件保留、报告未串 LEGACY-DECOY，再次启动不重复弹旧结果。
+
+## E：锁目录不可写（显式测试模式）— **PASS**
+
+- 命令：`powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File E:\Downloads\DeepSeek\GTBox\tools\update-ui-interaction-test.ps1 -InstallSource E:\Downloads\DeepSeek\GTBox-1.85.24-installtest -Version 1.85.25 -Scenario LockUnavailable`
+- 退出码 **0**；**PASS**（14 项，24.2s）。证据：`E:\Downloads\DeepSeek\update-ui-e2e\runs\20261218-053002\result.json`；`...\runs\20261218-053002\E_lock_unavailable\evidence\`（UIA/对话框快照、`http.jsonl`、`after-lock-errors.artifacts.json`、logs、scenario-result.json）。
+- 方法：脚本 `Start-App` 增加 `-ExtraEnv`，启动被测 GTBox 子进程时设 `GTBOX_TEST_MODE=1`、`GTBOX_TEST_UPDATE_LOCK_DIR=E:\Downloads\DeepSeek\update-ui-e2e\runs\20261218-053002\E_lock_unavailable\blocked-lock-dir`，该路径先写入普通文件占名，使 `TryAcquire` 的 `Directory.CreateDirectory` 失败→Degraded；未触碰真实 `%LOCALAPPDATA%\GTBox`。
+- 结果（全部 PASS）：
+  1. 开启动自动检查（回环安全源）：发现新版弹“发现新版本 1.85.25”确认，点“取消”跳过→“有可用更新”、立即更新可用。
+  2. 点“立即更新”：弹出 `GTBox — 出错了` Ui.Error，消息**精确等于**“无法创建更新互斥锁，请检查 %LOCALAPPDATA%\GTBox 目录写权限后重试；本次未开始下载”；页面显示“更新失败：<同一提示>”与“阶段：更新不可用（无法创建更新互斥锁）”；HTTP 清单请求数保持 1、无 fast/slow 下载请求；关弹窗后无残留弹窗，立即更新/检查更新=True、取消下载=False、App 存活（Busy 已恢复）。
+  3. 点“检查更新”：同样弹出精确 Ui.Error；页面同一失败文本与阶段；清单请求数保持 1（未新增请求）、无下载请求；关弹窗后检查更新=True、取消下载=False、无弹窗、App 存活，页面原因保留且阶段不再是“正在检查更新”。
+  4. 全程无 pending、`updates\attempts` 未创建、updates 下 0 个文件（无 .part/Setup）、无 wscript/cmd/安装器进程、fake-setup.log 为空；占名文件仍在；真实默认锁目录未被本场景改动。
+- 可选附加项（仅设 `GTBOX_TEST_UPDATE_LOCK_DIR` 但不设 `GTBOX_TEST_MODE=1` 应仍用默认锁不降级）**未单独跑 UI 验证（UNVERIFIED）**；源码 `UpdateRunLock.cs` L105-118 及内置 SelfTest.HiddenUpdate.cs 有对应门槛（本次未执行自测）。
+
+## F：非回环 HTTP 更新源安全提示 — **UNVERIFIED（未实现/未执行）**
+
+- 本次未在脚本中实现 F 场景、未执行 UI 验证，故不给 PASS/FAIL。
+- 可行性记录：本机存在非回环 IPv4（192.168.1.202 等），技术上可用非回环地址绑定本地 HTTP server；但需扩展 server bind 与单独确认/取消/确认后“安装包地址不是 HTTPS，无法下载”的弹窗序列，在 7 分钟窗口内未完成，按约定标 UNVERIFIED。
+- 仅源码核对（未运行）：`MainViewModel.Update.cs` L152-198 定义 `InsecureFeedTitle="不安全更新源"`、确认文案“当前清单源使用不安全的 HTTP。仅允许继续检查清单；安装包下载仍强制 HTTPS（回环除外）…”；自动检查在 `IsInsecureHttpFeed` 为真时直接设为“自动检查已跳过：更新源不是 HTTPS，请手动检查并确认或改用 HTTPS”且不发请求（L373-385）；手动检查取消不发请求（ConfirmInsecureFeed 返回 false）；确认后 `allowInsecureHttp=true` 仅用于查清单，`IsUsableUpdate` 拒绝非 HTTPS/非回环安装包地址并 `ShowUpdateUnavailable`→“发现新版 …，但安装包地址不是 HTTPS，无法下载”/“阶段：无法下载（安装包地址不是 HTTPS，无法下载）”，禁用立即更新并提示用户（L300-346、L391-400）。
+
+---
+
+# F 场景实际验证（非回环 IPv4 HTTP 更新源）— **PASS**
+
+- 脚本已实现：Python 本地更新源增加 `--bind <host>`；`Get-LanIPv4Candidate` 从 `Get-NetIPAddress -AddressFamily IPv4` 选 Preferred 非 127/169.254 地址并试绑定 `TcpListener`；本次选中 **192.168.1.202**（以太网 2），HTTP server 绑定该 IP 的端口 52236；隔离 data 的 `UpdateFeedUrl=http://192.168.1.202:52236/gtbox-update.json`（非回环 HTTP，不是 127/localhost）；清单 `version=1.85.25`，安装包 URL 为 `http://192.168.1.202:52236/fast/GTBox-1.85.25-Setup.exe`（同为非回环 HTTP），sha256/size 正常。
+- 命令：
+  ```
+  powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File E:\Downloads\DeepSeek\GTBox\tools\update-ui-interaction-test.ps1 -InstallSource E:\Downloads\DeepSeek\GTBox-1.85.24-installtest -Version 1.85.25 -Scenario InsecureFeed
+  ```
+- 退出码 **0**；**PASS**（14 项，27.6s）。证据目录：`E:\Downloads\DeepSeek\update-ui-e2e\runs\20261218-053359\`（`result.json`；`F_insecure_http_feed\evidence\` 下含 UIA 快照、对话框快照、`http.jsonl`、artifacts、logs、`fake-setup.log`、captures）；控制台：`E:\Downloads\DeepSeek\update-ui-e2e\run-F-insecure-feed-console.log`。
+- 实跑结果（全部 PASS）：
+  1. 探针：本机 `Invoke-WebRequest` 访问 `http://192.168.1.202:52236/gtbox-update.json` 返回 200（计入 1 次清单请求；本机经非回环 IP 可达，防火墙未阻断）。
+  2. 启动自动检查（UpdateAutoCheck=true）：页面显示“自动检查已跳过：更新源不是 HTTPS…”与“阶段：自动检查已跳过（不安全更新源）”；无确认/错误弹窗；**App 自动检查未发清单请求**（探针 1 次后 HTTP 清单计数仍为 1）、无下载请求；无 pending/attempt/更新文件/安装链进程。
+  3. 手动点“检查更新”：弹出标题 **“不安全更新源”** 的确认框，正文含“仅允许继续检查清单”“安装包下载仍强制 HTTPS（回环除外）”“点「确定」仅继续检查”“点「取消」放弃”，并附更新源地址；点“取消”后页面“已取消：更新源不是 HTTPS”“阶段：已取消检查”，无弹窗、App 存活；清单请求仍为 1 次（未增加）、无下载请求；按钮：检查更新=True、立即更新=False、取消下载=False。
+  4. 再次手动检查→在确认框点“确定”：发出 1 次清单请求（累计 2 次，探针+确认后手动检查），解析到新版 1.85.25；因安装包非 HTTPS/非回环，页面显示 **“发现新版但不可下载：安装包地址不是 HTTPS，无法下载”**、状态 **“发现新版 1.85.25，但安装包地址不是 HTTPS，无法下载”**、阶段 **“阶段：无法下载（安装包地址不是 HTTPS，无法下载）”**；弹出 Ui.Info 说明清单源/安装包地址并提示“安装包下载只允许 HTTPS（本地回环测试除外）…”。点“知道了”后无残留弹窗，按钮：立即更新=False、取消下载=False、检查更新=True；页面保留原因与阶段。
+  5. HTTP 日志：仅 2 次 `/gtbox-update.json`（探针与确认后的 App 手动检查），**0 次** `/fast/*` 或 `/slow/*` 安装包下载请求；无 pending、`updates\attempts` 未创建、updates 无文件、无 wscript/cmd/安装器、fake-setup.log 为空。
+- 未验证分支（可选）：清单 HTTP 非回环但安装包为 HTTPS 的“允许继续更新”路径未测试，仍为 UNVERIFIED；本次仅验证安装包也为 HTTP 非回环→不可下载分支。

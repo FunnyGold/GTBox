@@ -15,7 +15,7 @@ param(
     [string]$RepoRoot = 'E:\Downloads\DeepSeek\GTBox',
     [string]$WorkRoot = 'E:\Downloads\DeepSeek\update-ui-e2e',
     [string]$InstallSource = 'E:\Downloads\DeepSeek\GTBox-1.85.20-installtest',
-    [ValidateSet('All', 'CancelRecover', 'ShaRetry', 'InstallFail5', 'PendingInject', 'LockUnavailable')]
+    [ValidateSet('All', 'CancelRecover', 'ShaRetry', 'InstallFail5', 'PendingInject', 'LockUnavailable', 'InsecureFeed')]
     [string]$Scenario = 'All',
     [string]$Version = '1.85.21',
     [string]$CurrentVersion = ''
@@ -160,31 +160,34 @@ if __name__ == '__main__':
     ap.add_argument('--log', required=True)
     ap.add_argument('--chunk', type=int, default=16384)
     ap.add_argument('--delay', type=float, default=0.08)
+    ap.add_argument('--bind', default='127.0.0.1')
     a = ap.parse_args()
     ROOT = a.root; LOG = a.log; CHUNK = a.chunk; DELAY = a.delay
-    srv = S(('127.0.0.1', a.port), H)
+    srv = S((a.bind, a.port), H)
     log({'event': 'server_start', 'port': a.port, 'root': ROOT, 'chunk': CHUNK, 'delay': DELAY})
     srv.serve_forever()
 '@
 
 function Start-ScenarioServer {
-    param($Ctx)
+    param($Ctx, [string]$BindHost = '127.0.0.1')
     Write-Utf8File -Path $script:ServerScript -Text $serverPy
     $py = (Get-Command python.exe -ErrorAction Stop).Source
     $Ctx.Port = Get-FreeTcpPort
     $Ctx.ServerLog = Join-Path $Ctx.ServerLogDir 'http.jsonl'
     $stdout = Join-Path $Ctx.ServerLogDir 'http.stdout.log'
     $stderr = Join-Path $Ctx.ServerLogDir 'http.stderr.log'
-    $argList = @('-u', $script:ServerScript, '--port', [string]$Ctx.Port, '--root', $Ctx.WwwDir, '--log', $Ctx.ServerLog)
+    $argList = @('-u', $script:ServerScript, '--port', [string]$Ctx.Port, '--root', $Ctx.WwwDir, '--log', $Ctx.ServerLog, '--bind', $BindHost)
     $proc = Start-Process -FilePath $py -ArgumentList $argList -PassThru -WindowStyle Hidden -RedirectStandardOutput $stdout -RedirectStandardError $stderr
     $Ctx.ServerPid = [int]$proc.Id
     $ready = $false
     for ($i = 0; $i -lt 80; $i++) {
         if ($proc.HasExited) { break }
-        try { $c = New-Object System.Net.Sockets.TcpClient; $c.Connect('127.0.0.1', $Ctx.Port); $c.Close(); $ready = $true; break } catch { Start-Sleep -Milliseconds 150 }
+        $probeHost = $BindHost; if ($probeHost -eq '0.0.0.0') { $probeHost = '127.0.0.1' }
+        try { $c = New-Object System.Net.Sockets.TcpClient; $c.Connect($probeHost, $Ctx.Port); $c.Close(); $ready = $true; break } catch { Start-Sleep -Milliseconds 150 }
     }
     if (-not $ready) { throw "本地 HTTP 更新源启动失败，端口 $($Ctx.Port)，见 $stderr" }
-    $Ctx.FeedUrl = "http://127.0.0.1:$($Ctx.Port)/gtbox-update.json"
+    $Ctx.PublicHost = $BindHost
+    $Ctx.FeedUrl = "http://$BindHost`:$($Ctx.Port)/gtbox-update.json"
 }
 
 # ============================================================================
@@ -239,7 +242,7 @@ function New-Scenario {
         AppExe = (Join-Path $app 'GTBox.exe'); FakeLog = (Join-Path $dir 'fake-setup.log')
         ServerPid = 0; Port = 0; FeedUrl = ''; ServerLog = ''; CurrentPid = 0
         Checks = (New-Object System.Collections.ArrayList); Notes = (New-Object System.Collections.ArrayList)
-        SnapSeq = 0; CapturedPending = ''; CapturedResult = ''; Started = (Get-Date); StatusOverride = ''
+        SnapSeq = 0; CapturedPending = ''; CapturedResult = ''; Started = (Get-Date); StatusOverride = ''; PublicHost = '127.0.0.1'
     }
     foreach ($d in @($ctx.Dir, $ctx.AppDir, $ctx.DataDir, $ctx.WwwDir, (Join-Path $www 'slow'), (Join-Path $www 'fast'), $ctx.EvidenceDir, $ctx.ServerLogDir)) { [void](New-Item -ItemType Directory -Path $d -Force) }
     foreach ($f in @('GTBox.exe', 'unins000.exe', 'unins000.dat', 'gtbox-cli.exe', 'README.md', 'checksums.txt', '安装说明.txt')) {
@@ -261,15 +264,17 @@ function Write-IsolatedSettings {
 }
 
 function Start-App {
-    param($Ctx, [string]$DataDirOverride = '')
+    param($Ctx, [string]$DataDirOverride = '', [hashtable]$ExtraEnv = @{})
     $dataDir = $Ctx.DataDir; if ($DataDirOverride) { $dataDir = $DataDirOverride }
     $env:GTBOX_DATA_DIR = $dataDir
     $env:GTBOX_NEWFRONT_PAGE = '5'
     $env:GTBOX_UI_FAKE_LOG = $Ctx.FakeLog
+    foreach ($k in @($ExtraEnv.Keys)) { Set-Item -Path ("Env:\" + $k) -Value ([string]$ExtraEnv[$k]) }
     $p = Start-Process -FilePath $Ctx.AppExe -WorkingDirectory $Ctx.AppDir -PassThru
     Remove-Item Env:\GTBOX_DATA_DIR -ErrorAction SilentlyContinue
     Remove-Item Env:\GTBOX_NEWFRONT_PAGE -ErrorAction SilentlyContinue
     Remove-Item Env:\GTBOX_UI_FAKE_LOG -ErrorAction SilentlyContinue
+    foreach ($k in @($ExtraEnv.Keys)) { Remove-Item -Path ("Env:\" + $k) -ErrorAction SilentlyContinue }
     $Ctx.CurrentPid = [int]$p.Id
     return $p
 }
@@ -580,7 +585,7 @@ function Write-FeedManifest {
     $sha = $Payload.Sha256; if ($Sha256Override) { $sha = $Sha256Override }
     $m = [ordered]@{
         version = $Version
-        url = "http://127.0.0.1:$($Ctx.Port)/$($Payload.Kind)/$($Payload.FileName)"
+        url = "http://$($Ctx.PublicHost):$($Ctx.Port)/$($Payload.Kind)/$($Payload.FileName)"
         sha256 = $sha
         size = $Payload.Size
         notes = $Notes
@@ -1049,33 +1054,278 @@ function Invoke-ScenarioPendingInject {
 # 强行使它不可写需触碰真实用户目录并会影响其它 GTBox 实例，超出本测试的隔离写权限，记为 UNVERIFIED。
 # ============================================================================
 function Invoke-ScenarioLockUnavailable {
+    # 1.85.24+ 显式测试模式：GTBOX_TEST_MODE=1 + GTBOX_TEST_UPDATE_LOCK_DIR=<隔离路径>，用普通文件占住锁目录名令
+    # TryAcquire 的 Directory.CreateDirectory 失败→Degraded。不触碰真实 %LOCALAPPDATA%\GTBox。
     $sw = [System.Diagnostics.Stopwatch]::StartNew()
-    $ev = Join-Path $script:RunDir 'E_lock_unavailable'
-    [void](New-Item -ItemType Directory -Path $ev -Force)
-    $probeScript = Join-Path $WorkRoot 'lock_env_probe.ps1'
-    $probeOut = @()
-    if (Test-Path -LiteralPath $probeScript) { $probeOut = @(& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $probeScript 2>&1 | ForEach-Object { [string]$_ }) }
-    $real = [Environment]::GetFolderPath([Environment+SpecialFolder]::LocalApplicationData)
-    $lockDir = Join-Path $real 'GTBox'
-    $lockExists = Test-Path -LiteralPath $lockDir
-    $lockFile = Join-Path $lockDir 'update-global.lock'
-    $obj = [ordered]@{
-        name = 'E_lock_unavailable'; title = '更新互斥锁不可用提示（无效 LOCALAPPDATA 轻量评估）'; status = 'UNVERIFIED'; checks = @()
-        notes = @(
-            '未执行真实 UI 场景 E，原因：锁目录无法通过隔离 data 或 LOCALAPPDATA 环境变量重定向，强行令其不可写会触碰共享的真实用户目录。',
-            '静态核对 UpdateRunLock.cs GlobalLockDirectory（约 L57-66）：优先 Environment.GetFolderPath(SpecialFolder.LocalApplicationData)，仅当它返回空才兜底 LOCALAPPDATA 环境变量，再兜底临时目录。',
-            '探针实测（powershell 子进程设 LOCALAPPDATA=Z:\nonexistent-gtbox-probe\LocalAppData、USERPROFILE/APPDATA 同类无效路径）：GetFolderPath 仍返回 C:\Users\Administrator\AppData\Local，解析锁目录仍为 C:\Users\Administrator\AppData\Local\GTBox。',
-            '真实锁目录存在（见 realLockDirExists）；要让 TryAcquire 降级(Ubavailable)需占名/改 ACL 等，影响同用户真实 GTBox 与其它实例，超出本测试授权（只可写隔离副本/data 与脚本），故不做。',
-            '源码核对（未运行验证）：MainViewModel.Update.cs L515 TryAcquire 后，L525-533 对 Degraded 在任何 CTS/attempt 创建前调用 Ui.Error(UpdateRunLock.UnavailableMessage) 并 return；UpdateStatusText="更新失败：无法创建更新互斥锁，请检查 %LOCALAPPDATA%\\GTBox 目录写权限后重试；本次未开始下载"，UpdateStageText="阶段：更新不可用（无法创建更新互斥锁）"。',
-            '补充：产品内置 SelfTest.HiddenUpdate.cs 用显式 lockDir 参数测试 TryAcquire 降级与 UnavailableMessage；本次未执行该自测。'
-        )
-        evidenceDir = $ev; durationSec = [math]::Round($sw.Elapsed.TotalSeconds, 1)
-        probeOutput = @($probeOut); resolvedLockDirectory = $lockDir; resolvedLockFile = $lockFile; realLockDirExists = $lockExists
-        lockFileExists = (Test-Path -LiteralPath $lockFile)
+    $ctx = New-Scenario -Name 'E_lock_unavailable' -Title 'GTBOX_TEST_MODE+隔离锁目录被占名：手动检查/立即更新出现无法创建更新互斥锁提示且不下载'
+    try {
+        Start-ScenarioServer $ctx
+        Write-IsolatedSettings $ctx
+        # 打开启动自动检查：使用本地回环安全源发现可用更新（不弹不安全源确认），使“立即更新”可用，从而覆盖其锁阻断分支。
+        $sp = Join-Path $ctx.DataDir 'settings.json'
+        $settingsObj = (Read-TextShared -Path $sp) | ConvertFrom-Json
+        $settingsObj.UpdateAutoCheck = $true
+        Write-Utf8File -Path $sp -Text ($settingsObj | ConvertTo-Json -Depth 6)
+        $fast = Set-Payload $ctx 'fast' $script:Fake0
+        Write-FeedManifest -Ctx $ctx -Payload $fast -Notes 'E: 锁目录不可用场景，不应发生任何下载'
+
+        # 在隔离目录内创建普通文件占住“锁目录”这个路径（目录名被同路径文件占用）。
+        $lockDirPath = Join-Path $ctx.Dir 'blocked-lock-dir'
+        Write-Utf8File -Path $lockDirPath -Text 'occupied-to-force-lock-directory-create-failure'
+        Add-Check $ctx '隔离测试锁路径已被普通文件占名（未触碰真实 %LOCALAPPDATA%\GTBox）' ((Test-Path -LiteralPath $lockDirPath -PathType Leaf)) ("lockDirPath(occupiedByFile)=$lockDirPath")
+
+        [void](Start-App $ctx -ExtraEnv @{ GTBOX_TEST_MODE = '1'; GTBOX_TEST_UPDATE_LOCK_DIR = $lockDirPath })
+        $win = Wait-MainWindow $ctx 30
+        Add-Check $ctx '主窗口出现并可 UIA 读取' ($null -ne $win) ("pid=$($ctx.CurrentPid)")
+        if ($null -eq $win) { throw '主窗口未出现' }
+        [void](Save-Snapshot $ctx 'start' $win)
+
+        # 等启动自动检查（3s 后）发现新版并弹确认；在确认框点“取消”跳过，得到“有可用更新”且立即更新可用。
+        $autoDlg = Wait-Dialog $ctx.CurrentPid '发现新版本' 18
+        if ($null -ne $autoDlg) {
+            Save-DialogEvidence $ctx 'auto-check-new-version-confirm' $autoDlg
+            [void](Invoke-DialogButton $autoDlg 'Cancel')
+        }
+        $availDeadline = (Get-Date).AddSeconds(8); $avail = $false
+        while ((Get-Date) -lt $availDeadline) {
+            $sn = Get-UiSnapshot $win
+            if (((Join-Text $sn) -match '有可用更新') -and (Test-ButtonEnabled $sn '立即更新')) { $avail = $true; break }
+            Start-Sleep -Milliseconds 150
+        }
+        $sAvail = Save-Snapshot $ctx 'available-before-lock-error' $win
+        Add-Check $ctx '启动自动检查（回环安全源）已发现可用更新并弹确认；取消确认后立即更新可用（准备验证立即更新的锁阻断）' ($avail -and ($null -ne $autoDlg)) ("autoDialogSeen=$($null -ne $autoDlg); available=$avail; stage=$(Get-StageText $sAvail)")
+
+        $preEvents = @(Read-ServerEvents $ctx)
+        $preManifest = @($preEvents | Where-Object { $_.manifest -eq $true }).Count
+
+        # ---- 路径 1：点击“立即更新” ----
+        if ($avail) {
+            $clickedImm = Invoke-UiButton $win '立即更新'
+            $dlgImm = Wait-Dialog $ctx.CurrentPid '无法创建更新互斥锁' 8
+            $sImm = Save-Snapshot $ctx 'immediate-update-lock-error-with-dialog' $win
+            $immAll = Join-Text $sImm
+            $exact = '无法创建更新互斥锁，请检查 %LOCALAPPDATA%\GTBox 目录写权限后重试；本次未开始下载'
+            Add-Check $ctx '点击“立即更新”弹出 Ui.Error：“无法创建更新互斥锁，请检查 %LOCALAPPDATA%\GTBox 目录写权限后重试；本次未开始下载”' ($clickedImm -and ($null -ne $dlgImm) -and ($dlgImm.Message -eq $exact)) $(if ($dlgImm) { "dialogTitle=$($dlgImm.Title) message=$(($dlgImm.Message -replace "`r?`n", ' / '))" } else { '未出现锁错误对话框' })
+            Add-Check $ctx '立即更新锁阻断：页面 UpdateStatusText=更新失败：<锁提示>、UpdateStageText=阶段：更新不可用（无法创建更新互斥锁）' (($immAll -match ('更新失败：' + [regex]::Escape($exact))) -and ($immAll -match '阶段：更新不可用（无法创建更新互斥锁）')) ("stage=$(Get-StageText $sImm)")
+            if ($null -ne $dlgImm) {
+                Save-DialogEvidence $ctx 'immediate-update-lock-error-dialog' $dlgImm
+                [void](Invoke-DialogButton $dlgImm 'Ok')
+                [void](Wait-GoneDialogs $ctx.CurrentPid 5)
+            }
+            Start-Sleep -Milliseconds 500
+            $sImmAfter = Save-Snapshot $ctx 'after-immediate-update-lock-error' $win
+            $afterEvents = @(Read-ServerEvents $ctx)
+            $afterManifest = @($afterEvents | Where-Object { $_.manifest -eq $true }).Count
+            $dlRequests = @($afterEvents | Where-Object { $_.path -like '/fast/*' -or $_.path -like '/slow/*' })
+            Add-Check $ctx '立即更新被锁阻断后：无下载请求（HTTP 无 fast/slow 请求，清单请求数未增加）、未开始下载' (($afterManifest -eq $preManifest) -and ($dlRequests.Count -eq 0)) ("manifestBefore=$preManifest manifestAfter=$afterManifest downloadRequests=$($dlRequests.Count)")
+            Add-Check $ctx '关闭立即更新锁错误弹窗后：无残留弹窗、旧 App 存活、取消下载禁用、检查更新/立即更新可用（Busy 已释放）' ((@(Get-Dialogs $ctx.CurrentPid).Count -eq 0) -and [bool](Get-Process -Id $ctx.CurrentPid -ErrorAction SilentlyContinue) -and (Test-ButtonDisabled $sImmAfter '取消下载') -and (Test-ButtonEnabled $sImmAfter '检查更新') -and (Test-ButtonEnabled $sImmAfter '立即更新')) ("dialogs=$(@(Get-Dialogs $ctx.CurrentPid).Count); buttons=$(($sImmAfter.buttons | Where-Object { $_.name -in @('检查更新','立即更新','取消下载') } | ForEach-Object { $_.name + '=' + $_.enabled }) -join ', ')")
+        }
+
+        # ---- 路径 2：手动检查更新 ----
+        $preEvents2 = @(Read-ServerEvents $ctx)
+        $preManifest2 = @($preEvents2 | Where-Object { $_.manifest -eq $true }).Count
+        $beforeManual = Get-UiSnapshot $win
+        $clickedCheck = Invoke-UiButton $win '检查更新'
+        $dlg = Wait-Dialog $ctx.CurrentPid '无法创建更新互斥锁' 8
+        $sErr = Save-Snapshot $ctx 'manual-check-lock-error-with-dialog' $win
+        $errAll = Join-Text $sErr
+        $exact2 = '无法创建更新互斥锁，请检查 %LOCALAPPDATA%\GTBox 目录写权限后重试；本次未开始下载'
+        Add-Check $ctx '点击“检查更新”弹出 Ui.Error：“无法创建更新互斥锁，请检查 %LOCALAPPDATA%\GTBox 目录写权限后重试；本次未开始下载”' ($clickedCheck -and ($null -ne $dlg) -and ($dlg.Message -eq $exact2)) $(if ($dlg) { "dialogTitle=$($dlg.Title) message=$(($dlg.Message -replace "`r?`n", ' / '))" } else { '未出现锁错误对话框' })
+        Add-Check $ctx '手动检查锁阻断：页面显示“更新失败：无法创建更新互斥锁…”与“阶段：更新不可用（无法创建更新互斥锁）”' (($errAll -match ('更新失败：' + [regex]::Escape($exact2))) -and ($errAll -match '阶段：更新不可用（无法创建更新互斥锁）')) ("stage=$(Get-StageText $sErr)")
+        if ($null -ne $dlg) {
+            Save-DialogEvidence $ctx 'manual-check-lock-error-dialog' $dlg
+            [void](Invoke-DialogButton $dlg 'Ok')
+            [void](Wait-GoneDialogs $ctx.CurrentPid 5)
+        }
+        Start-Sleep -Milliseconds 700
+        $sAfter = Save-Snapshot $ctx 'after-manual-check-lock-error' $win
+        $afterAll = Join-Text $sAfter
+        $postEvents = @(Read-ServerEvents $ctx)
+        $postManifest = @($postEvents | Where-Object { $_.manifest -eq $true }).Count
+        $dlPost = @($postEvents | Where-Object { $_.path -like '/fast/*' -or $_.path -like '/slow/*' })
+        Add-Check $ctx '手动检查被锁阻断：未发清单请求（清单请求数不增加）、未发任何下载请求' (($postManifest -eq $preManifest2) -and ($dlPost.Count -eq 0)) ("manifestBefore=$preManifest2 manifestAfter=$postManifest downloadRequests=$($dlPost.Count)")
+        Add-Check $ctx '关闭弹窗后 Busy/按钮恢复：检查更新可用、取消下载禁用、无残留弹窗、App 存活；页面保留失败原因与阶段' ((Test-ButtonEnabled $sAfter '检查更新') -and (Test-ButtonDisabled $sAfter '取消下载') -and (@(Get-Dialogs $ctx.CurrentPid).Count -eq 0) -and [bool](Get-Process -Id $ctx.CurrentPid -ErrorAction SilentlyContinue) -and ($afterAll -match '更新失败：无法创建更新互斥锁') -and ($afterAll -match '阶段：更新不可用（无法创建更新互斥锁）') -and ($afterAll -notmatch '阶段：正在检查更新')) ("buttons=$(($sAfter.buttons | Where-Object { $_.name -in @('检查更新','立即更新','取消下载') } | ForEach-Object { $_.name + '=' + $_.enabled }) -join ', '); dialogs=$(@(Get-Dialogs $ctx.CurrentPid).Count)")
+        $art = Save-Artifacts $ctx 'after-lock-errors'
+        $files = @($art.files)
+        $attExists = Test-Path -LiteralPath (Join-Path $ctx.DataDir 'updates\attempts')
+        $chain = @(Get-InstallChainProcesses $ctx)
+        Add-Check $ctx '锁目录不可用阻断后：不产生 pending、不创建 attempts/任何下载文件（含 .part/Setup）、无 wscript/cmd/安装器进程、fake log 为空' ((-not $art.pendingExists) -and (-not $attExists) -and ($files.Count -eq 0) -and ($chain.Count -eq 0) -and (-not (Read-TextShared -Path $ctx.FakeLog))) ("pendingExists=$($art.pendingExists); attemptsExists=$attExists; updateFiles=$($files.Count); chain=$($chain.Count); fakeLogEmpty=$(-not [bool](Read-TextShared -Path $ctx.FakeLog))")
+        Add-Check $ctx '测试锁目录占名文件仍在（未被删除或改写为目录）' ((Test-Path -LiteralPath $lockDirPath -PathType Leaf)) ''
+        Add-Check $ctx '真实默认锁目录未被本场景使用/改写（本场景仅写隔离 blocked-lock-dir）' ($lockDirPath.StartsWith($ctx.Dir, [StringComparison]::OrdinalIgnoreCase)) ''
+        Add-Note $ctx '说明：1.85.24 显式测试模式 GTBOX_TEST_MODE=1 + GTBOX_TEST_UPDATE_LOCK_DIR 仅替换更新互斥锁目录；用文件占名令 Directory.CreateDirectory 失败→TryAcquire 返回 Degraded。未触碰真实 %LOCALAPPDATA%\GTBox。'
+    } catch {
+        Add-Check $ctx '场景 E 执行未抛异常' $false ([string]$_.Exception.Message)
+        Add-Note $ctx ('异常堆栈：' + $_.ScriptStackTrace)
+    } finally {
+        try { [void](Save-Artifacts $ctx 'finally') } catch { }
+        Stop-ScenarioOwned $ctx
     }
-    $obj.notes = @($obj.notes | ForEach-Object { $_ -replace 'Ubavailable', 'Unavailable' })
-    Write-Utf8File -Path (Join-Path $ev 'lock-unavailable-assessment.json') -Text ($obj | ConvertTo-Json -Depth 6)
-    Write-Utf8File -Path (Join-Path $ev 'lock-env-probe.txt') -Text ($probeOut -join "`n")
+    $obj = Complete-Scenario $ctx
+    $obj['durationSec'] = [math]::Round($sw.Elapsed.TotalSeconds, 1)
+    return $obj
+}
+
+
+# ============================================================================
+# 场景 F：非回环 IPv4 上的 HTTP 自定义更新源（不安全更新源）
+#   1) 启动自动检查跳过、无清单请求；2) 手动检查弹“不安全更新源”，取消→无请求；
+#   3) 再手动检查→确定→仅清单请求允许发出；安装包 URL 同为 HTTP 非回环 → 不可下载、立即更新禁用、无下载。
+# ============================================================================
+function Get-LanIPv4Candidate {
+    # 选一个本机可绑定的非回环 IPv4（非 127/169.254，Preferred）；优先常见物理网段，跳过明显虚拟网卡。
+    $cands = @(Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue | Where-Object {
+        $_.IPAddress -notmatch '^(127\.|169\.254\.|0\.)' -and $_.AddressState -eq 'Preferred' -and $_.PrefixOrigin -ne 'WellKnown'
+    })
+    $ordered = @($cands | Sort-Object @{ Expression = { if ($_.IPAddress -like '192.168.*' -and $_.InterfaceAlias -notmatch 'VirtualBox|VMware|Hyper-V|WSL|vEthernet') { 0 } else { 1 } } }, @{ Expression = { if ($_.InterfaceAlias -match 'VirtualBox|VMware|Hyper-V|WSL|vEthernet|Meta') { 1 } else { 0 } } })
+    foreach ($c in $ordered) {
+        try {
+            $l = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Parse($c.IPAddress), 0)
+            $l.Start(); $l.Stop()
+            return [pscustomobject]@{ IP = $c.IPAddress; InterfaceAlias = $c.InterfaceAlias; CandidateCount = $cands.Count }
+        } catch { }
+    }
+    return $null
+}
+
+function Invoke-ScenarioInsecureFeed {
+    $sw = [System.Diagnostics.Stopwatch]::StartNew()
+    $ctx = New-Scenario -Name 'F_insecure_http_feed' -Title '非回环 IPv4 HTTP 更新源：自动跳过→手动确认取消/确定→仅清单可查、安装包不可下载'
+    try {
+        $lan = Get-LanIPv4Candidate
+        if ($null -eq $lan) {
+            Add-Note $ctx '本机没有可绑定的非回环 IPv4（仅 127/169.254 或绑定失败），F 未执行，记 UNVERIFIED。'
+            $ctx.StatusOverride = 'UNVERIFIED'
+            Write-Utf8File -Path (Join-Path $ctx.EvidenceDir 'lan-ip-unavailable.txt') -Text ((Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue | ForEach-Object { "$($_.IPAddress)`t$($_.InterfaceAlias)`t$($_.AddressState)" }) -join "`n")
+            return (Complete-Scenario $ctx)
+        }
+        Add-Note $ctx "选择本机非回环 IPv4：$($lan.IP)（接口 $($lan.InterfaceAlias)）"
+        Start-ScenarioServer $ctx -BindHost $lan.IP
+        $ctx.PublicHost = $lan.IP
+        Write-IsolatedSettings $ctx
+        # 打开启动自动检查，验证其跳过不安全 HTTP 源
+        $sp = Join-Path $ctx.DataDir 'settings.json'
+        $settingsObj = (Read-TextShared -Path $sp) | ConvertFrom-Json
+        $settingsObj.UpdateAutoCheck = $true
+        $settingsObj.UpdateFeedUrl = $ctx.FeedUrl
+        Write-Utf8File -Path $sp -Text ($settingsObj | ConvertTo-Json -Depth 6)
+        $fast = Set-Payload $ctx 'fast' $script:Fake0
+        Write-FeedManifest -Ctx $ctx -Payload $fast -Notes 'F: 非回环 HTTP 清单；安装包 URL 也是非回环 HTTP，应被判不可下载'
+        Add-Check $ctx '更新源为 HTTP 非回环地址（不是 127/localhost）且安装包 URL 也是 HTTP 非回环' (($ctx.FeedUrl -match ('^http://' + [regex]::Escape($lan.IP) + ':')) -and ($ctx.FeedUrl -notmatch '127\.0\.0\.1|localhost')) ("feedUrl=$($ctx.FeedUrl); lanIp=$($lan.IP)")
+
+        # 探针：本机经该 LAN IP 访问本地 HTTP 源是否可用（防火墙/网络若拦截则如实 UNVERIFIED）
+        $reachable = $false; $probeErr = ''
+        try {
+            $resp = Invoke-WebRequest -Uri $ctx.FeedUrl -UseBasicParsing -TimeoutSec 6
+            if ($resp.StatusCode -eq 200) { $reachable = $true }
+        } catch { $probeErr = [string]$_.Exception.Message }
+        if (-not $reachable) {
+            Add-Note $ctx ("本机经非回环 IP 访问本地 HTTP 源失败（可能防火墙/路由限制）：" + $probeErr + "；F 未执行 UI，记 UNVERIFIED。")
+            $ctx.StatusOverride = 'UNVERIFIED'
+            Write-Utf8File -Path (Join-Path $ctx.EvidenceDir 'lan-feed-unreachable.txt') -Text ("FeedUrl=$($ctx.FeedUrl)`r`nError=$probeErr")
+            return (Complete-Scenario $ctx)
+        }
+        [void](Save-Artifacts $ctx 'probe-before-start')
+
+        [void](Start-App $ctx)
+        $win = Wait-MainWindow $ctx 30
+        Add-Check $ctx '主窗口出现并可 UIA 读取' ($null -ne $win) ("pid=$($ctx.CurrentPid)")
+        if ($null -eq $win) { throw '主窗口未出现' }
+        [void](Save-Snapshot $ctx 'start' $win)
+
+        # ---------- 1) 启动自动检查：跳过，不发请求，不弹任何确认/错误 ----------
+        $autoDeadline = (Get-Date).AddSeconds(18); $autoSkipped = $false
+        while ((Get-Date) -lt $autoDeadline) {
+            $sn = Get-UiSnapshot $win
+            if ((Join-Text $sn) -match '自动检查已跳过' -and (Join-Text $sn) -match '更新源不是 HTTPS') { $autoSkipped = $true; break }
+            Start-Sleep -Milliseconds 200
+        }
+        Start-Sleep -Milliseconds 600
+        $sAuto = Save-Snapshot $ctx 'auto-check-skipped' $win
+        $autoAll = Join-Text $sAuto
+        $evAuto = @(Read-ServerEvents $ctx)
+        $manifestAuto = @($evAuto | Where-Object { $_.manifest -eq $true -and $_.method -eq 'GET' -and $_.status -eq 200 -and $_.path -eq '/gtbox-update.json' -and $_.bytes -gt 100 }).Count
+        $dlAuto = @($evAuto | Where-Object { $_.path -like '/fast/*' -or $_.path -like '/slow/*' }).Count
+        $dlgAuto = @(Get-Dialogs $ctx.CurrentPid)
+        Add-Check $ctx '启动自动检查跳过不安全 HTTP 源：页面显示“自动检查已跳过…更新源不是 HTTPS…”（阶段：自动检查已跳过（不安全更新源）），无弹窗' ($autoSkipped -and ($autoAll -match '自动检查已跳过') -and ($autoAll -match '更新源不是 HTTPS') -and ($autoAll -match '阶段：自动检查已跳过（不安全更新源）') -and ($dlgAuto.Count -eq 0)) ("autoSkipped=$autoSkipped; dialogs=$($dlgAuto.Count); stage=$(Get-StageText $sAuto)")
+        Add-Check $ctx '自动检查阶段未向非回环 HTTP 清单发出 Http 清单请求（探针 curl 计数已扣除：脚本探针 1 次，App 自动检查后清单请求仍为 1 次，无下载请求）' (($manifestAuto -eq 1) -and ($dlAuto -eq 0)) ("httpManifestRequests(total incl. probe)=$manifestAuto; downloadRequests=$dlAuto; events=$($evAuto.Count)")
+        Add-Check $ctx '自动检查跳过不产生 pending/attempt，无下载文件、无 wscript/cmd/安装器进程' ((-not (Test-Path -LiteralPath (Join-Path $ctx.DataDir 'updates\pending.json'))) -and (-not (Test-Path -LiteralPath (Join-Path $ctx.DataDir 'updates\attempts'))) -and (@(Get-UpdatesFiles $ctx).Count -eq 0) -and (@(Get-InstallChainProcesses $ctx).Count -eq 0)) ("attemptsExists=$(Test-Path -LiteralPath (Join-Path $ctx.DataDir 'updates\attempts'))")
+
+        # ---------- 2) 手动检查 → 弹“不安全更新源” → 取消，无请求 ----------
+        $beforeCancelManifest = @($evAuto | Where-Object { $_.manifest -eq $true -and $_.bytes -gt 100 }).Count
+        $clicked1 = Invoke-UiButton $win '检查更新'
+        $dlg1 = Wait-Dialog $ctx.CurrentPid '不安全的 HTTP' 10
+        $dlgOk = $false; $dlgTitleOk = $false; $msgPhraseOk = $false
+        if ($null -ne $dlg1) {
+            Save-DialogEvidence $ctx 'insecure-feed-check-notice' $dlg1
+            $dlgOk = $true
+            $dlgTitleOk = ($dlg1.Title -eq '不安全更新源')
+            $msgPhraseOk = ($dlg1.Message -match '仅允许继续检查清单') -and ($dlg1.Message -match '安装包下载仍强制 HTTPS') -and ($dlg1.Message -match '点「确定」仅继续检查') -and ($dlg1.Message -match '点「取消」放弃')
+        }
+        Add-Check $ctx '手动点“检查更新”弹出标题“不安全更新源”的确认框，正文含“仅允许继续检查清单/安装包下载仍强制HTTPS/点「确定」仅继续检查/点「取消」放弃”' ($clicked1 -and $dlgOk -and $dlgTitleOk -and $msgPhraseOk) $(if ($dlg1) { "title=[$($dlg1.Title)]; message=$(($dlg1.Message -replace "`r?`n", ' / '))" } else { '未出现不安全更新源确认框' })
+        if ($null -ne $dlg1) { [void](Invoke-DialogButton $dlg1 'Cancel') }
+        $cDead = (Get-Date).AddSeconds(6); $cancelSeen = $false
+        while ((Get-Date) -lt $cDead) {
+            $sn = Get-UiSnapshot $win
+            if ((Join-Text $sn) -match '已取消：更新源不是 HTTPS') { $cancelSeen = $true; break }
+            Start-Sleep -Milliseconds 150
+        }
+        Start-Sleep -Milliseconds 700
+        $sCancel = Save-Snapshot $ctx 'manual-check-cancelled' $win
+        $cancelAll = Join-Text $sCancel
+        $evCancel = @(Read-ServerEvents $ctx)
+        $manifestCancel = @($evCancel | Where-Object { $_.manifest -eq $true -and $_.bytes -gt 100 }).Count
+        Add-Check $ctx '取消“不安全更新源”确认：状态显示“已取消：更新源不是 HTTPS”、阶段“阶段：已取消检查”，无弹窗，App 存活' ($cancelSeen -and ($cancelAll -match '已取消：更新源不是 HTTPS') -and ($cancelAll -match '阶段：已取消检查') -and (@(Get-Dialogs $ctx.CurrentPid).Count -eq 0) -and [bool](Get-Process -Id $ctx.CurrentPid -ErrorAction SilentlyContinue)) ("cancelSeen=$cancelSeen; stage=$(Get-StageText $sCancel)")
+        Add-Check $ctx '取消后不发清单请求（清单请求计数不变）、无下载请求' ($manifestCancel -eq $beforeCancelManifest -and (@($evCancel | Where-Object { $_.path -like '/fast/*' -or $_.path -like '/slow/*' }).Count -eq 0)) ("manifestBefore=$beforeCancelManifest manifestAfter=$manifestCancel")
+        Add-Check $ctx '取消后按钮恢复：检查更新可用、立即更新禁用、取消下载禁用' ((Test-ButtonEnabled $sCancel '检查更新') -and (Test-ButtonDisabled $sCancel '立即更新') -and (Test-ButtonDisabled $sCancel '取消下载')) ("buttons=$(($sCancel.buttons | Where-Object { $_.name -in @('检查更新','立即更新','取消下载') } | ForEach-Object { $_.name + '=' + $_.enabled }) -join ', ')")
+
+        # ---------- 3) 再次手动检查 → 确定 → 仅清单请求发出；安装包 HTTP 非回环 → 不可下载 ----------
+        $clicked2 = Invoke-UiButton $win '检查更新'
+        $dlg2 = Wait-Dialog $ctx.CurrentPid '不安全的 HTTP' 10
+        if ($null -ne $dlg2) { [void](Invoke-DialogButton $dlg2 'Ok') }
+        $uDead = (Get-Date).AddSeconds(12); $unavailableSeen = $false
+        while ((Get-Date) -lt $uDead) {
+            $sn = Get-UiSnapshot $win
+            $t = Join-Text $sn
+            if ($t -match '发现新版但不可下载' -and $t -match '安装包地址不是 HTTPS，无法下载' -and $t -match '阶段：无法下载') { $unavailableSeen = $true; break }
+            Start-Sleep -Milliseconds 150
+        }
+        $dlg3 = Wait-Dialog $ctx.CurrentPid '发现新版本 .*安装包地址不是 HTTPS' 8
+        $sUnavail = Save-Snapshot $ctx 'insecure-package-unavailable-with-dialog' $win
+        $unavailAll = Join-Text $sUnavail
+        Add-Check $ctx '二次手动检查点确定后发出清单请求：解析到新版 1.85.25，但安装包地址非 HTTPS/非回环 → 页面显示“发现新版但不可下载：安装包地址不是 HTTPS，无法下载”、状态“发现新版 1.85.25，但安装包地址不是 HTTPS，无法下载”、阶段“阶段：无法下载（安装包地址不是 HTTPS，无法下载）”' ($clicked2 -and $unavailableSeen -and ($unavailAll -match '发现新版但不可下载：安装包地址不是 HTTPS，无法下载') -and ($unavailAll -match '发现新版 1\.85\.25，但安装包地址不是 HTTPS，无法下载') -and ($unavailAll -match '阶段：无法下载（安装包地址不是 HTTPS，无法下载）')) ("stage=$(Get-StageText $sUnavail); unavailableSeen=$unavailableSeen")
+        Add-Check $ctx '不可下载时弹出 Ui.Info 说明清单源/安装包地址并提示安装包下载只允许 HTTPS（本地回环测试除外）' ($null -ne $dlg3 -and $dlg3.Message -match '安装包地址不是 HTTPS，无法下载' -and $dlg3.Message -match '安装包下载只允许 HTTPS（本地回环测试除外）') $(if ($dlg3) { "title=[$($dlg3.Title)]; message=$(($dlg3.Message -replace "`r?`n", ' / '))" } else { '未出现不可下载提示框' })
+        if ($null -ne $dlg3) {
+            Save-DialogEvidence $ctx 'insecure-package-unavailable-notice' $dlg3
+            [void](Invoke-DialogButton $dlg3 'Ok')
+            [void](Wait-GoneDialogs $ctx.CurrentPid 5)
+        }
+        Start-Sleep -Milliseconds 600
+        $sFinal = Save-Snapshot $ctx 'after-unavailable-notice-closed' $win
+        $finalAll = Join-Text $sFinal
+        $evFinal = @(Read-ServerEvents $ctx)
+        $manifestFinal = @($evFinal | Where-Object { $_.manifest -eq $true -and $_.bytes -gt 100 -and $_.path -eq '/gtbox-update.json' })
+        $dlFinal = @($evFinal | Where-Object { $_.path -like '/fast/*' -or $_.path -like '/slow/*' })
+        Add-Check $ctx '确认后仅清单请求被放行（HTTP 清单 GET 共 2 次：探针 1 次 + 确认后 App 手动检查 1 次），无任何安装包下载请求' (($manifestFinal.Count -eq 2) -and ($dlFinal.Count -eq 0)) ("manifestRequestsWithPayload=$($manifestFinal.Count); downloadRequests=$($dlFinal.Count); paths=$(($evFinal | Where-Object { $_.path } | ForEach-Object { $_.path + '@' + $_.t }) -join ' | ')")
+        Add-Check $ctx '不可下载后无残留弹窗、App 存活，按钮：立即更新禁用、取消下载禁用、检查更新可用；页面保留不可下载原因与阶段' ((@(Get-Dialogs $ctx.CurrentPid).Count -eq 0) -and [bool](Get-Process -Id $ctx.CurrentPid -ErrorAction SilentlyContinue) -and (Test-ButtonDisabled $sFinal '立即更新') -and (Test-ButtonDisabled $sFinal '取消下载') -and (Test-ButtonEnabled $sFinal '检查更新') -and ($finalAll -match '发现新版但不可下载：安装包地址不是 HTTPS，无法下载') -and ($finalAll -match '阶段：无法下载（安装包地址不是 HTTPS，无法下载）')) ("buttons=$(($sFinal.buttons | Where-Object { $_.name -in @('检查更新','立即更新','取消下载') } | ForEach-Object { $_.name + '=' + $_.enabled }) -join ', '); dialogs=$(@(Get-Dialogs $ctx.CurrentPid).Count)")
+        $art = Save-Artifacts $ctx 'insecure-feed-final'
+        $files = @($art.files)
+        $attExists = Test-Path -LiteralPath (Join-Path $ctx.DataDir 'updates\attempts')
+        $chain = @(Get-InstallChainProcesses $ctx)
+        Add-Check $ctx '不安全安装包不触发下载/安装链：无 pending、attempts 未创建、updates 无任何文件、无 wscript/cmd/安装器、fake-setup.log 为空' ((-not $art.pendingExists) -and (-not $attExists) -and ($files.Count -eq 0) -and ($chain.Count -eq 0) -and (-not (Read-TextShared -Path $ctx.FakeLog))) ("pendingExists=$($art.pendingExists); attemptsExists=$attExists; updateFiles=$($files.Count); chain=$($chain.Count); fakeLogEmpty=$(-not [bool](Read-TextShared -Path $ctx.FakeLog))")
+        Add-Note $ctx ("清单源与安装包地址均为非回环 HTTP（LAN IP=$($lan.IP)）：源=$($ctx.FeedUrl)，安装包=http://$($lan.IP):$($ctx.Port)/fast/GTBox-$Version-Setup.exe。未测试 清单HTTP非回环+安装包HTTPS 的可用分支。")
+    } catch {
+        if ([string]$_.Exception.Message -eq '__ENV_BLOCKED__') {
+            Add-Note $ctx 'F 因环境原因未完成。'
+        } else {
+            Add-Check $ctx '场景 F 执行未抛异常' $false ([string]$_.Exception.Message)
+            Add-Note $ctx ('异常堆栈：' + $_.ScriptStackTrace)
+        }
+    } finally {
+        try { [void](Save-Artifacts $ctx 'finally') } catch { }
+        Stop-ScenarioOwned $ctx
+    }
+    $obj = Complete-Scenario $ctx
+    $obj['durationSec'] = [math]::Round($sw.Elapsed.TotalSeconds, 1)
     return $obj
 }
 
@@ -1104,6 +1354,7 @@ function Invoke-Main {
             'InstallFail5' { $obj = Invoke-ScenarioInstallFail5 }
             'PendingInject' { $obj = Invoke-ScenarioPendingInject }
             'LockUnavailable' { $obj = Invoke-ScenarioLockUnavailable }
+            'InsecureFeed' { $obj = Invoke-ScenarioInsecureFeed }
         }
         if ($null -ne $obj) {
             [void]$script:ResultList.Add($obj)
@@ -1121,7 +1372,7 @@ function Invoke-Main {
         scenarios = @($script:ResultList)
     }
     Save-JsonFile -Path (Join-Path $script:RunDir 'result.json') -Object $meta
-    try { if ($Scenario -eq 'LockUnavailable') { Save-JsonFile -Path (Join-Path $WorkRoot 'latest-lock-assessment.json') -Object $meta } else { Save-JsonFile -Path (Join-Path $WorkRoot 'latest-result.json') -Object $meta } } catch { }
+    try { Save-JsonFile -Path (Join-Path $WorkRoot 'latest-result.json') -Object $meta } catch { }
     Write-Host ("SUMMARY PASS=$pass FAIL=$fail UNVERIFIED=$unv result=" + (Join-Path $script:RunDir 'result.json'))
     if ($fail -gt 0) { return 2 }
     if ($pass -eq 0) { return 3 }

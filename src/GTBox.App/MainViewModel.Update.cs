@@ -154,6 +154,8 @@ public partial class MainViewModel
 
     /// <summary>安装包地址不安全（非 HTTPS 且非回环）时统一的不可下载提示；状态、阶段、可用性提示共用同一句。</summary>
     internal const string InsecurePackageMessage = "安装包地址不是 HTTPS，无法下载";
+    /// <summary>绿色版不可用原因：实际要打开的发布页不是 HTTPS/回环 HTTP（与安装包地址分开校验）。</summary>
+    internal const string InsecureReleasePageMessage = "发布页地址不是 HTTPS，无法打开";
 
     /// <summary>手动检查遇到非回环 HTTP 清单源时的确认文案：明确只放开清单检查，安装包下载仍强制 HTTPS。</summary>
     internal const string InsecureFeedCheckNotice =
@@ -296,15 +298,24 @@ public partial class MainViewModel
 
     /// <summary>
     /// 更新是否可用（纯逻辑，installed 可注入以便自测覆盖安装版/绿色版两种语义）：
-    /// 安装包地址必须是 HTTPS 或回环 HTTP（否则明确返回“安装包地址不是 HTTPS，无法下载”，不再显示成可立即更新）；
-    /// 安装版还需有效的 64 位十六进制 SHA-256 且大小不超过上限；绿色版只打开下载页，地址合法即可用。
+    /// 绿色版只打开 info.PageUrl 发布页（不下载 info.Url）：PageUrl 非空必须是 HTTPS 或回环 HTTP，为空则回落默认发布页
+    /// https://github.com/FunnyGold/GTBox/releases/latest；发布页不合法返回“发布页地址不是 HTTPS，无法打开”，绝不打开危险页。
+    /// 安装版仍要求安装包地址是 HTTPS 或回环 HTTP（否则“安装包地址不是 HTTPS，无法下载”），且 SHA-256 为有效 64 位十六进制、
+    /// 大小不超过上限，与绿色版各自只看真正会用到的地址。
     /// </summary>
     internal static bool IsUsableUpdate(UpdateInfo? info, bool installed, out string reason)
     {
         reason = "";
-        if (info is null || string.IsNullOrWhiteSpace(info.Url)) { reason = "更新清单缺少安装包地址"; return false; }
+        if (info is null) { reason = installed ? "更新清单缺少安装包地址" : "更新清单缺少发布页地址"; return false; }
+        if (!installed)
+        {
+            // 绿色版：只校验实际会 ShellExecute 打开的发布页；清单里的安装包地址只给安装版用，不参与绿色版判断。
+            var page = UpdateChecker.EffectiveReleasePageUrl(info.PageUrl);
+            if (!UpdateChecker.IsAllowedReleasePageUri(page)) { reason = InsecureReleasePageMessage; return false; }
+            return true;
+        }
+        if (string.IsNullOrWhiteSpace(info.Url)) { reason = "更新清单缺少安装包地址"; return false; }
         if (!UpdateChecker.IsAllowedDownloadUri(info.Url)) { reason = InsecurePackageMessage; return false; }
-        if (!installed) return true; // 绿色版：与确认框一致，打开下载页由用户手动安装
         var sha = (info.Sha256 ?? "").Trim();
         if (sha.Length != 64 || !sha.All(Uri.IsHexDigit)) { reason = "更新清单缺少有效的 SHA-256，无法自动更新"; return false; }
         if (info.Size > UpdateChecker.MaxDownloadBytes) { reason = "安装包超过安全大小上限，无法自动更新"; return false; }
@@ -420,16 +431,28 @@ public partial class MainViewModel
                 return;
             }
 
-            // 新版存在但安装包地址不是 HTTPS/回环（或安装版清单缺 SHA/过大）：明确标记不可下载并禁用「立即更新」，
-            // 绝不进入承诺“下载并升级”的确认框；手动检查时额外提示用户改用 HTTPS 源或修正清单。
+            // 新版存在但实际会用的地址不可用（安装版：安装包地址/SHA/大小；绿色版：发布页地址）：明确标记不可用并禁用「立即更新」，
+            // 绝不进入承诺“下载并升级”的确认框，绿色版也绝不打开不安全的发布页；手动检查时额外提示用户改用 HTTPS 源或修正清单。
             if (!IsUsableUpdate(info, out var unusableReason))
             {
                 ShowUpdateUnavailable(info, unusableReason);
-                Log.Warn($"更新：{info.VersionText} 不可下载：{unusableReason}；清单源={feed}；安装包地址={info.Url}");
-                if (manual)
-                    Ui.Info($"发现新版本 {info.VersionText}，但{unusableReason}。\n\n清单源：" + feed +
-                            "\n安装包地址：" + info.Url +
-                            "\n\n安装包下载只允许 HTTPS（本地回环测试除外）；请改用 HTTPS 更新源，或联系源维护者修正清单。");
+                if (!UpdateService.IsInstalled)
+                {
+                    var page = UpdateChecker.EffectiveReleasePageUrl(info.PageUrl);
+                    Log.Warn($"更新：{info.VersionText} 不可用：{unusableReason}；清单源={feed}；发布页地址={page}");
+                    if (manual)
+                        Ui.Info($"发现新版本 {info.VersionText}，但{unusableReason}。\n\n清单源：" + feed +
+                                "\n发布页地址：" + page +
+                                "\n\n绿色版只打开发布页，仅允许 HTTPS（本地回环测试除外）；请改用 HTTPS 更新源，或联系源维护者修正清单。");
+                }
+                else
+                {
+                    Log.Warn($"更新：{info.VersionText} 不可下载：{unusableReason}；清单源={feed}；安装包地址={info.Url}");
+                    if (manual)
+                        Ui.Info($"发现新版本 {info.VersionText}，但{unusableReason}。\n\n清单源：" + feed +
+                                "\n安装包地址：" + info.Url +
+                                "\n\n安装包下载只允许 HTTPS（本地回环测试除外）；请改用 HTTPS 更新源，或联系源维护者修正清单。");
+                }
                 return;
             }
 
@@ -487,7 +510,9 @@ public partial class MainViewModel
         if (!IsUsableUpdate(info, out var unusableReason))
         {
             ShowUpdateUnavailable(info, unusableReason);
-            Log.Warn($"更新：拒绝进入更新确认：{info.VersionText}，{unusableReason}；安装包地址={info.Url}");
+            Log.Warn(UpdateService.IsInstalled
+                ? $"更新：拒绝进入更新确认：{info.VersionText}，{unusableReason}；安装包地址={info.Url}"
+                : $"更新：拒绝进入更新确认：{info.VersionText}，{unusableReason}；发布页地址={UpdateChecker.EffectiveReleasePageUrl(info.PageUrl)}");
             return;
         }
         var sizeText = info.SizeMb > 0 ? $"（约 {info.SizeMb:0.0} MB）" : "";

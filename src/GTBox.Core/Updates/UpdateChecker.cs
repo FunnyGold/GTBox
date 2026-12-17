@@ -26,6 +26,14 @@ public static class UpdateChecker
     public const string DefaultFeedUrl =
         "https://github.com/FunnyGold/GTBox/releases/latest/download/gtbox-update.json";
 
+    /// <summary>默认发布页（绿色版手动下载入口）：清单未提供 page 或 page 为空时使用；与 UpdateService.OpenReleasePage 的回落值保持一致。</summary>
+    public const string DefaultReleasePageUrl =
+        "https://github.com/FunnyGold/GTBox/releases/latest";
+
+    /// <summary>绿色版实际会打开的发布页：PageUrl 非空用 PageUrl，为空（或纯空白）回落默认发布页。</summary>
+    public static string EffectiveReleasePageUrl(string? pageUrl)
+        => string.IsNullOrWhiteSpace(pageUrl) ? DefaultReleasePageUrl : pageUrl.Trim();
+
     /// <summary>最多跟随的安全重定向次数（每一跳都先校验，避免被重定向到明文地址）。</summary>
     private const int MaxSafeRedirects = 10;
 
@@ -137,6 +145,19 @@ public static class UpdateChecker
     public static bool IsAllowedDownloadUri(string? raw)
     {
         if (!Uri.TryCreate(raw, UriKind.Absolute, out var uri)) return false;
+        if (uri.Scheme.Equals(Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)) return true;
+        return uri.Scheme.Equals(Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase) && uri.IsLoopback;
+    }
+
+    /// <summary>
+    /// 发布页（绿色版手动下载入口）可打开规则：仅 HTTPS；回环 HTTP（127.0.0.1 / localhost / ::1）仅本地自测例外。
+    /// 与安装包下载地址规则相同，显式拒绝 file/javascript/custom 等协议与非回环 HTTP。空值由调用方先经
+    /// <see cref="EffectiveReleasePageUrl"/> 回落默认发布页，再交给本方法校验。
+    /// </summary>
+    public static bool IsAllowedReleasePageUri(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw)) return false;
+        if (!Uri.TryCreate(raw.Trim(), UriKind.Absolute, out var uri)) return false;
         if (uri.Scheme.Equals(Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)) return true;
         return uri.Scheme.Equals(Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase) && uri.IsLoopback;
     }

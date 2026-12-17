@@ -102,6 +102,21 @@ public static class UpdateService
     /// </summary>
     public static string? BackupBeforeUpdate() => BackupBeforeUpdate(AppPaths.DataDir, AppDirectory, CurrentVersion.ToString(3), DateTime.Now);
 
+    /// <summary>没有生成可恢复备份（缺任一 EXE 或复制/写清单失败）时，升级脚本调用处必须明确记下的警告文案。</summary>
+    public const string NoRecoverableBackupWarning =
+        "未创建可恢复旧版本备份（缺少 GTBox.exe/gtbox-cli.exe 或备份写入失败）；本次升级仍继续，但升级后无法通过“恢复上次版本”回滚";
+
+    /// <summary>
+    /// RunInstaller 备份入口：调用 <see cref="BackupBeforeUpdate(string, string, string, DateTime)"/>，返回 null 时
+    /// 额外通过 warn（默认 Log.Warn）记录明确的“未创建可恢复旧版本备份”提示；不阻断升级。warn 可注入以便自测。
+    /// </summary>
+    public static string? BackupBeforeUpdateOrWarn(string dataDir, string appDir, string version, DateTime now, Action<string>? warn = null)
+    {
+        var dir = BackupBeforeUpdate(dataDir, appDir, version, now);
+        if (dir is null) (warn ?? Log.Warn)(NoRecoverableBackupWarning);
+        return dir;
+    }
+
     public static string? BackupBeforeUpdate(string dataDir, string appDir, string version, DateTime now)
     {
         string? dir = null;
@@ -114,7 +129,7 @@ public static class UpdateService
                 .ToList();
             if (missingRollbackBinaries.Count > 0)
             {
-                Log.Warn("升级前备份：当前安装目录缺少 " + string.Join("、", missingRollbackBinaries) + "，无法成对备份程序文件，本次不生成可恢复备份");
+                Log.Warn("升级前备份：当前安装目录缺少 " + string.Join("、", missingRollbackBinaries) + "，无法成对备份程序文件，未创建可恢复旧版本备份（缺少 GTBox.exe/gtbox-cli.exe）");
                 return null;
             }
 
@@ -329,7 +344,8 @@ public static class UpdateService
     /// </param>
     public static void RunInstaller(string setupPath, string targetVersion, string? attemptDir = null)
     {
-        BackupBeforeUpdate();
+        // 备份返回 null（缺 GTBox.exe/gtbox-cli.exe 或复制失败）时不再静默：调用处明确告警，仍不阻断升级。
+        BackupBeforeUpdateOrWarn(AppPaths.DataDir, AppDirectory, CurrentVersion.ToString(3), DateTime.Now);
         var appDir = AppDirectory;
         var updatesDir = DownloadDirectory;
         Directory.CreateDirectory(updatesDir);
@@ -613,9 +629,12 @@ exit /b 1
         sb.AppendLine("if not defined LOG set \"LOG=" + Ascii(logPath) + "\"");
         sb.AppendLine("if not defined RESULT set \"RESULT=" + Ascii(resultPath) + "\"");
         sb.AppendLine($"echo [%date% %time%] restore requested: v{version} >> \"%LOG%\"");
-        // 成对恢复前置条件：当前两个目标都必须存在，备份源两个都必须存在且哈希匹配（只读预检，不触碰目标）。
+        // 恢复前置条件：只要求当前 GTBox.exe 存在（GUI 缺失无法安全替换/重启）；当前 CLI 允许缺失（被删或被杀软隔离），
+        // 先记录 HAD_CURRENT_CLI=1/0，缺失时跳过“备份当前 CLI / fc 校验”，回滚时只恢复实际替换过的文件。
+        // 备份源两个都必须存在且哈希匹配（只读预检，不触碰目标）。
+        sb.AppendLine("set \"HAD_CURRENT_CLI=0\"");
+        sb.AppendLine("if exist \"%APP%\\gtbox-cli.exe\" set \"HAD_CURRENT_CLI=1\"");
         sb.AppendLine("if not exist \"%APP%\\GTBox.exe\" goto app_missing");
-        sb.AppendLine("if not exist \"%APP%\\gtbox-cli.exe\" goto app_missing");
         sb.AppendLine("if not exist \"%BACKUP%\\bin\\GTBox.exe\" goto backup_missing");
         sb.AppendLine("if not exist \"%BACKUP%\\bin\\gtbox-cli.exe\" goto backup_missing");
 
@@ -669,15 +688,22 @@ exit /b 1
             sb.AppendLine("if errorlevel 1 goto stage_verify_fail");
         }
 
-        // 4) 替换前把当前版本两个 EXE 备份到 *.gtbox-current，并用逐字节比较确认回退副本与当前目标完全一致。
+        // 4) 替换前把当前版本中原本存在的 EXE 备份到 *.gtbox-current，并用逐字节比较确认回退副本与当前目标完全一致；
+        //    原本没有 CLI（HAD_CURRENT_CLI=0）时跳过 CLI 的回退副本与 fc。
         sb.AppendLine($"echo [%date% %time%] backing up current binaries >> \"%LOG%\"");
+        var currentBackupIndex = 0;
         foreach (var exe in RollbackBinaryNames)
         {
+            currentBackupIndex++;
             sb.AppendLine($"if exist \"%APP%\\{exe}.gtbox-current\" del /F /Q \"%APP%\\{exe}.gtbox-current\" >nul 2>nul");
+            if (!string.Equals(exe, "GTBox.exe", StringComparison.OrdinalIgnoreCase))
+                sb.AppendLine($"if \"%HAD_CURRENT_CLI%\"==\"0\" goto current_backup_skip_{currentBackupIndex}");
             sb.AppendLine($"copy /Y /B \"%APP%\\{exe}\" \"%APP%\\{exe}.gtbox-current\" >nul");
             sb.AppendLine("if errorlevel 1 goto current_backup_fail");
             sb.AppendLine($"fc /B \"%APP%\\{exe}\" \"%APP%\\{exe}.gtbox-current\" >nul");
             sb.AppendLine("if errorlevel 1 goto current_backup_fail");
+            if (!string.Equals(exe, "GTBox.exe", StringComparison.OrdinalIgnoreCase))
+                sb.AppendLine($":current_backup_skip_{currentBackupIndex}");
         }
 
         // 5) 成对替换并记录每个文件是否已真正 move 成功；后续任一失败只回滚已经替换的文件。
@@ -721,7 +747,7 @@ exit /b 1
         sb.AppendLine("echo FAIL_SOURCE_HASH>\"%RESULT%\"");
         sb.AppendLine("goto relaunch_current");
         sb.AppendLine(":app_missing");
-        sb.AppendLine("echo [%date% %time%] FAIL_APP_MISSING: current GTBox.exe or gtbox-cli.exe not found, nothing changed >> \"%LOG%\"");
+        sb.AppendLine("echo [%date% %time%] FAIL_APP_MISSING: current GTBox.exe not found, nothing changed >> \"%LOG%\"");
         sb.AppendLine("echo FAIL_APP_MISSING>\"%RESULT%\"");
         sb.AppendLine("goto relaunch_current");
         sb.AppendLine(":timeout");
@@ -777,6 +803,17 @@ exit /b 1
         sb.AppendLine("echo [%date% %time%] FAIL_ROLLBACK: could not restore GTBox.exe from .gtbox-current >> \"%LOG%\"");
         sb.AppendLine(":rollback_cli");
         sb.AppendLine("if not \"%REPLACED_CLI%\"==\"1\" goto rollback_done");
+        // 原本没有 CLI：新放入的 CLI 必须删除，回滚后才与恢复前“只有 GTBox.exe”的状态一致。
+        sb.AppendLine("if \"%HAD_CURRENT_CLI%\"==\"1\" goto rollback_cli_restore");
+        sb.AppendLine("del /F /Q \"%APP%\\gtbox-cli.exe\" >nul 2>nul");
+        sb.AppendLine("if exist \"%APP%\\gtbox-cli.exe\" goto rollback_cli_remove_failed");
+        sb.AppendLine("echo [%date% %time%] rollback removed newly placed gtbox-cli.exe (none existed before) >> \"%LOG%\"");
+        sb.AppendLine("goto rollback_done");
+        sb.AppendLine(":rollback_cli_remove_failed");
+        sb.AppendLine("set \"ROLLBACK_FAILED=1\"");
+        sb.AppendLine("echo [%date% %time%] FAIL_ROLLBACK: could not remove newly placed gtbox-cli.exe >> \"%LOG%\"");
+        sb.AppendLine("goto rollback_done");
+        sb.AppendLine(":rollback_cli_restore");
         sb.AppendLine("set \"ROLLBACK_TRY=0\"");
         sb.AppendLine(":rollback_cli_retry");
         sb.AppendLine("set /a ROLLBACK_TRY+=1");
@@ -1331,10 +1368,23 @@ exit /b 1
         return age >= 0 && age < UpdateWindowMs;
     }
 
-    /// <summary>打开 Release 页面（绿色版让用户自己下 zip）。</summary>
+    /// <summary>绿色版发布页默认值，必须与 <see cref="UpdateChecker.DefaultReleasePageUrl"/> 一致（自测断言相等）。</summary>
+    public const string DefaultReleasePageUrl = "https://github.com/FunnyGold/GTBox/releases/latest";
+
+    /// <summary>
+    /// 打开发布页（绿色版更新只打开这里，不下载/执行安装包）。空值回落默认发布页；仅允许 HTTPS 或回环 HTTP，
+    /// 其他协议/非回环 HTTP 一律不改用危险地址，记警告后回落到固定的默认 https 发布页。
+    /// </summary>
     public static void OpenReleasePage(string url)
     {
-        if (string.IsNullOrWhiteSpace(url)) url = "https://github.com/FunnyGold/GTBox/releases/latest";
-        try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); } catch { }
+        var target = string.IsNullOrWhiteSpace(url) ? DefaultReleasePageUrl : url.Trim();
+        if (!Uri.TryCreate(target, UriKind.Absolute, out var uri) ||
+            !(uri.Scheme.Equals(Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase) ||
+              (uri.Scheme.Equals(Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase) && uri.IsLoopback)))
+        {
+            Log.Warn("拒绝打开发布页（仅允许 HTTPS 或回环 HTTP）：" + target + "，已改用默认发布页");
+            target = DefaultReleasePageUrl;
+        }
+        try { Process.Start(new ProcessStartInfo(target) { UseShellExecute = true }); } catch { }
     }
 }
