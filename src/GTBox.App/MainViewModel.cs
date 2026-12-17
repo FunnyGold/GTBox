@@ -290,7 +290,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public string GlossarySearch
     {
         get => _glossarySearch;
-        set { _glossarySearch = value; OnPropertyChanged(); ApplyGlossaryFilter(); }
+        set { _glossarySearch = value; OnPropertyChanged(); ScheduleGlossarySearchFilter(); }
     }
 
     public string[] GlossaryScopeFilterOptions { get; } = { "全部范围", "全局", "本游戏" };
@@ -2968,7 +2968,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public string SaveFieldSearch
     {
         get => _saveFieldSearch;
-        set { _saveFieldSearch = value; OnPropertyChanged(); ApplySaveFieldFilter(); }
+        set { _saveFieldSearch = value; OnPropertyChanged(); ScheduleSaveFieldSearchFilter(); }
     }
 
     private SaveEditBackup? _selectedSaveBackup;
