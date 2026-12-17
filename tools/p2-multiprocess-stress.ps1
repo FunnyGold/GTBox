@@ -513,7 +513,7 @@ function Invoke-Scenario1 {
 
         Set-Release $releaseA
         $a = Complete-ProbeActor -Handle $hA
-        $aRejected = ($null -ne $a) -and (-not [bool]$a.SaveResult) -and (($Mode -ne 'queue') -or (-not [bool]$a.FlushResult))
+$aRejected = ($null -ne $a) -and (-not [bool]$a.SaveResult) -and (($Mode -ne 'queue') -or ([bool]$a.FlushResult))
         Add-Check 'A 使用旧基线保存必须返回冲突(False)' $aRejected ("SaveResult={0}; FlushResult={1}; AttemptedContent={2}; DiskBefore.Revision={3}" -f $a.SaveResult, $a.FlushResult, $a.AttemptedContent, $a.DiskBefore.Revision)
 
         $disk = Read-DiskFile $ctx
@@ -690,7 +690,7 @@ function Invoke-Scenario3 {
         $beforeAttempt = Read-DiskFile $ctx
         Set-Release $releaseA
         $a = Complete-ProbeActor -Handle $hA
-        $abaRejected = ($null -ne $a) -and (-not [bool]$a.SaveResult) -and (($Mode -ne 'queue') -or (-not [bool]$a.FlushResult))
+$abaRejected = ($null -ne $a) -and (-not [bool]$a.SaveResult) -and (($Mode -ne 'queue') -or ([bool]$a.FlushResult))
         Add-Check 'ABA：旧租约保存即使内容等于旧基线也必须返回冲突(False)' $abaRejected ("期望 SaveResult=False；实际 SaveResult={0}, FlushResult={1}; A尝试内容={2}, A旧基线内容={3}, 磁盘已恢复内容={4}; 旧基线修订={5}, 恢复后修订={6}; NewConflicts={7}" -f $a.SaveResult, $a.FlushResult, $a.AttemptedContent, $rA.Loaded.Content, $beforeAttempt.Content, $rA.Loaded.BaselineRevision, $beforeAttempt.Revision, @($a.NewConflicts).Count)
 
         $firstAttemptDisk = $a.DiskAfter
@@ -700,7 +700,7 @@ function Invoke-Scenario3 {
         Add-Check 'ABA 首次尝试被拒绝且磁盘保持已恢复版本(Revision 不变)' $diskKeptAfterFirst ("期望拒绝并保持 r{0}; 首次尝试后 r{1}, content={2}, sha256={3}, A.SaveResult={4}" -f $restoredDisk.Revision, $firstAttemptDisk.Revision, $firstAttemptDisk.Content, $firstAttemptDisk.RawSha256, $a.SaveResult)
 
         $secondRejected = ($null -ne $a) -and ($a.HasSecondAttempt -eq $true) -and
-            (-not [bool]$a.SecondSaveResult) -and (($Mode -ne 'queue') -or (-not [bool]$a.SecondFlushResult)) -and
+(-not [bool]$a.SecondSaveResult) -and (($Mode -ne 'queue') -or ([bool]$a.SecondFlushResult)) -and
             $null -ne $a.SecondDiskAfter -and $a.SecondDiskAfter.Parsed -and
             ($a.SecondDiskAfter.Content -eq 'BASE') -and ([long]$a.SecondDiskAfter.Revision -eq [long]$restoredDisk.Revision) -and
             ($a.SecondDiskAfter.RawSha256 -eq $restoredDisk.RawSha256)
@@ -828,8 +828,9 @@ function Invoke-Scenario5 {
                 $flushOk = $true
                 foreach ($result in $results) {
                     if ($Mode -eq 'queue') {
-                        if ($result.SaveResult -eq $true -and $result.FlushResult -ne $true) { $flushOk = $false }
-                        if ($result.SaveResult -eq $false -and $result.FlushResult -ne $false) { $flushOk = $false }
+                        # 新契约：Persist 已等待 Enqueue 完成；随后 Flush 面对空闲槽只确认没有在途工作而返回 true。
+                        # 失败由当次 SaveResult/Enqueue 承担，不再让历史失败永久污染空闲 Flush。
+                        if ($result.FlushResult -ne $true) { $flushOk = $false }
                     }
                 }
                 $outcomeParts = @()

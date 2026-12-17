@@ -467,25 +467,90 @@ function Save-UpdateSnapshots {
     param($Ctx)
     $upd = Join-Path $Ctx.AppDir 'data\updates'
     if (-not (Test-Path -LiteralPath $upd)) { return }
-    foreach ($name in @('pending.json', 'update-result.txt')) {
-        $p = Join-Path $upd $name
-        if (Test-Path -LiteralPath $p) {
-            try {
-                $content = Read-Utf8File -Path $p
-                $key = $name
-                if (-not $Ctx.Snapshots.ContainsKey($key) -or [string]$Ctx.Snapshots[$key] -ne $content) {
-                    $idx = 0
-                    if ($Ctx.Snapshots.ContainsKey("$name.count")) { $idx = [int]$Ctx.Snapshots["$name.count"] }
-                    $idx++
-                    $Ctx.Snapshots["$name.count"] = $idx
-                    $Ctx.Snapshots[$key] = $content
-                    $dest = Join-Path $Ctx.SnapshotsDir ("{0}.observed-{1}.txt" -f $name, $idx)
-                    Write-Utf8File -Path $dest -Text $content
-                    $Ctx.Snapshots["$name.lastFile"] = $dest
-                }
-            } catch { }
+    # 1.85.20+：pending.json 仍在 updates 根，但 Setup/cmd/vbs/update-result.txt 移入 updates\attempts\<guid>\。
+    # 旧版（<=1.85.19）与旧 pending 没有 AttemptDir/ResultPath：继续按 updates 根下固定路径读取。
+    $pendingObj = $null
+    $pPending = Join-Path $upd 'pending.json'
+    if (Test-Path -LiteralPath $pPending) {
+        try {
+            $content = Read-Utf8File -Path $pPending
+            if (-not $Ctx.Snapshots.ContainsKey('pending.json') -or [string]$Ctx.Snapshots['pending.json'] -ne $content) {
+                $idx = 0
+                if ($Ctx.Snapshots.ContainsKey('pending.json.count')) { $idx = [int]$Ctx.Snapshots['pending.json.count'] }
+                $idx++
+                $Ctx.Snapshots['pending.json.count'] = $idx
+                $Ctx.Snapshots['pending.json'] = $content
+                $dest = Join-Path $Ctx.SnapshotsDir ("pending.json.observed-{0}.txt" -f $idx)
+                Write-Utf8File -Path $dest -Text $content
+                $Ctx.Snapshots['pending.json.lastFile'] = $dest
+            }
+            $pendingObj = $content | ConvertFrom-Json
+        } catch { }
+    }
+    $attemptDirs = @()
+    $resultCandidates = @()
+    $legacyResult = Join-Path $upd 'update-result.txt'
+    $resultCandidates += $legacyResult
+    if ($pendingObj) {
+        if ($pendingObj.PSObject.Properties.Name -contains 'AttemptDir' -and $pendingObj.AttemptDir) { $attemptDirs += [string]$pendingObj.AttemptDir }
+        if ($pendingObj.PSObject.Properties.Name -contains 'ResultPath' -and $pendingObj.ResultPath) { $resultCandidates += [string]$pendingObj.ResultPath }
+        if ($pendingObj.AttemptDir) { $resultCandidates += (Join-Path ([string]$pendingObj.AttemptDir) 'update-result.txt') }
+    }
+    $attemptsRoot = Join-Path $upd 'attempts'
+    if (Test-Path -LiteralPath $attemptsRoot) {
+        foreach ($d in @(Get-ChildItem -LiteralPath $attemptsRoot -Directory -ErrorAction SilentlyContinue)) {
+            if ($attemptDirs -notcontains $d.FullName) { $attemptDirs += $d.FullName }
+            $rp = Join-Path $d.FullName 'update-result.txt'
+            if ($resultCandidates -notcontains $rp) { $resultCandidates += $rp }
         }
     }
+    # 结果标记：先读 attempt 目录内的 ResultPath 与 attempts\*\update-result.txt，再回落根下旧固定路径；只采纳非空内容。
+    $latestMarker = ''
+    foreach ($rp in $resultCandidates) {
+        if (-not (Test-Path -LiteralPath $rp)) { continue }
+        try {
+            $c = Read-Utf8File -Path $rp
+            if ($c.Trim().Length -gt 0) { $latestMarker = $c; break }
+        } catch { }
+    }
+    if ($latestMarker.Trim().Length -gt 0) {
+        if (-not $Ctx.Snapshots.ContainsKey('update-result.txt') -or [string]$Ctx.Snapshots['update-result.txt'] -ne $latestMarker) {
+            $idx = 0
+            if ($Ctx.Snapshots.ContainsKey('update-result.txt.count')) { $idx = [int]$Ctx.Snapshots['update-result.txt.count'] }
+            $idx++
+            $Ctx.Snapshots['update-result.txt.count'] = $idx
+            $Ctx.Snapshots['update-result.txt'] = $latestMarker
+            $dest = Join-Path $Ctx.SnapshotsDir ("update-result.txt.observed-{0}.txt" -f $idx)
+            Write-Utf8File -Path $dest -Text $latestMarker
+            $Ctx.Snapshots['update-result.txt.lastFile'] = $dest
+        }
+    }
+    # 在 attempt 被 TakePendingReport 清掉前，把其中的 cmd/vbs/结果/fake-setup.log 等小文件快照出来。
+    foreach ($ad in $attemptDirs) {
+        if (-not (Test-Path -LiteralPath $ad)) { continue }
+        $destDir = Join-Path $Ctx.SnapshotsDir 'attempt'
+        if (-not (Test-Path -LiteralPath $destDir)) { [void](New-Item -ItemType Directory -Path $destDir -Force) }
+        $Ctx.Snapshots['attempt.lastDir'] = $ad
+        foreach ($f in @(Get-ChildItem -LiteralPath $ad -File -ErrorAction SilentlyContinue)) {
+            if ($f.Length -gt 20MB) { continue }
+            if ($f.Extension -in @('.exe', '.part')) { continue }
+            try { Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $destDir $f.Name) -Force } catch { }
+        }
+    }
+}
+
+function Get-AttemptSnapshotFile {
+    param($Ctx, [string]$Name)
+    $p = Join-Path $Ctx.SnapshotsDir ('attempt\' + $Name)
+    if (Test-Path -LiteralPath $p) { return $p }
+    return ''
+}
+
+function Get-AttemptLeftoverDirs {
+    param($Ctx)
+    $root = Join-Path $Ctx.AppDir 'data\updates\attempts'
+    if (-not (Test-Path -LiteralPath $root)) { return @() }
+    return @(Get-ChildItem -LiteralPath $root -Directory -ErrorAction SilentlyContinue)
 }
 
 function Wait-ForNewApp {
@@ -654,6 +719,34 @@ function Save-ScenarioEvidence {
             [ordered]@{ name = $_.Name; size = $_.Length; lastWriteTime = $_.LastWriteTime.ToString('o') }
         })
         Save-JsonFile -Path (Join-Path $ev 'updates-listing.json') -Object $listing
+        # 1.85.20+： attempts\<guid> 独立目录（根下文件 + 尝试目录清单/副本）
+        $attemptsRoot = Join-Path $upd 'attempts'
+        $attemptListing = @()
+        if (Test-Path -LiteralPath $attemptsRoot) {
+            foreach ($ad in @(Get-ChildItem -LiteralPath $attemptsRoot -Directory -ErrorAction SilentlyContinue)) {
+                $attemptListing += [ordered]@{
+                    name     = $ad.Name
+                    fullPath = $ad.FullName
+                    files    = @(Get-ChildItem -LiteralPath $ad.FullName -File -ErrorAction SilentlyContinue | ForEach-Object { [ordered]@{ name = $_.Name; size = $_.Length } })
+                }
+                $destDir = Join-Path $ev ('attempts\' + $ad.Name)
+                foreach ($f in @(Get-ChildItem -LiteralPath $ad.FullName -File -ErrorAction SilentlyContinue)) {
+                    if ($f.Length -gt 20MB -or $f.Extension -in @('.exe', '.part')) { continue }
+                    [void](New-Item -ItemType Directory -Path $destDir -Force)
+                    try { Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $destDir $f.Name) -Force } catch { }
+                }
+            }
+        }
+        Save-JsonFile -Path (Join-Path $ev 'attempts-listing.json') -Object $attemptListing
+    }
+    # 清理后 attempt 目录可能已被删除：保存轮询期间抓到的 attempt 快照（cmd/vbs/result/fake-setup.log）
+    $snapAttemptDir = Join-Path $Ctx.SnapshotsDir 'attempt'
+    if (Test-Path -LiteralPath $snapAttemptDir) {
+        $evAttemptSnap = Join-Path $ev 'attempt-snapshots'
+        [void](New-Item -ItemType Directory -Path $evAttemptSnap -Force)
+        foreach ($f in @(Get-ChildItem -LiteralPath $snapAttemptDir -File -ErrorAction SilentlyContinue)) {
+            try { Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $evAttemptSnap $f.Name) -Force } catch { }
+        }
     }
     # 设置快照
     $settings = Join-Path $Ctx.AppDir 'data\settings.json'
@@ -693,7 +786,7 @@ function Save-ScenarioEvidence {
     Save-JsonFile -Path (Join-Path $ev 'observed-processes.json') -Object $procs
     $snapInfo = [ordered]@{}
     foreach ($k in @($Ctx.Snapshots.Keys | Sort-Object)) {
-        if ($k -match '\.count$|\.lastFile$') { continue }
+        if ($k -match '\.count$|\.lastFile$|^attempt\.lastDir$') { continue }
         $snapInfo[$k] = [string]$Ctx.Snapshots[$k]
     }
     Save-JsonFile -Path (Join-Path $ev 'marker-snapshots.json') -Object $snapInfo
@@ -995,10 +1088,14 @@ function Invoke-Scenario-NewSuccess {
         $cmdObserved = @($ctx.State.Processes.Values | Where-Object { $_.name -ieq 'cmd.exe' }).Count -gt 0
         $setupObserved = @($ctx.State.Processes.Values | Where-Object { $_.name -match '^GTBox-.*-Setup\.exe$' }).Count -gt 0
         $markerText = (Get-CapturedMarkerText -Ctx $ctx).Trim()
-        $vbsPath = Join-Path $ctx.AppDir 'data\updates\apply-update.vbs'
-        $cmdPath = Join-Path $ctx.AppDir 'data\updates\apply-update.cmd'
-        $vbsText = ''; if (Test-Path -LiteralPath $vbsPath) { try { $vbsText = Read-Utf8File -Path $vbsPath } catch { } }
-        $cmdText = ''; if (Test-Path -LiteralPath $cmdPath) { try { $cmdText = Read-Utf8File -Path $cmdPath } catch { } }
+        # <=1.85.19 脚本在 updates 根；1.85.20+ 在 updates\attempts\<guid>（成功清理后只剩轮询快照）
+        $vbsText = ''; $cmdText = ''
+        foreach ($cand in @((Join-Path $ctx.AppDir 'data\updates\apply-update.vbs'), (Get-AttemptSnapshotFile -Ctx $ctx -Name 'apply-update.vbs'))) {
+            if ($cand -and (Test-Path -LiteralPath $cand)) { try { $vbsText = Read-Utf8File -Path $cand; break } catch { } }
+        }
+        foreach ($cand in @((Join-Path $ctx.AppDir 'data\updates\apply-update.cmd'), (Get-AttemptSnapshotFile -Ctx $ctx -Name 'apply-update.cmd'))) {
+            if ($cand -and (Test-Path -LiteralPath $cand)) { try { $cmdText = Read-Utf8File -Path $cand; break } catch { } }
+        }
         $envPassing = ($vbsText -match 'GTBOX_UPD_SETUP') -and ($vbsText -match 'GTBOX_UPD_APP') -and ($vbsText -match 'GTBOX_UPD_RESULT') -and ($cmdText -match '%GTBOX_UPD_SETUP%') -and ($cmdText -match '%GTBOX_UPD_APP%')
         Add-Check $checks '基线 exe 是当前源码构建且版本已降为基线版' (($oldVer -eq $BuildInfo.Version) -and ($BuildInfo.Version -ne $script:TargetVersion)) "runningBase=$oldVer buildVersion=$($BuildInfo.Version) target=$($script:TargetVersion)"
         Add-Check $checks '发现新版并点击“确定”' (Test-DialogLogged -Ctx $ctx -ButtonRegex '^确定$' -MessageRegex '发现新版本') (Get-DialogMessageLogged -Ctx $ctx -ButtonRegex '^确定$' -MessageRegex '发现新版本')
@@ -1013,6 +1110,7 @@ function Invoke-Scenario-NewSuccess {
         Add-Check $checks '重启后的新版 GTBox 进程在运行' ([bool]$newAlive) "newPid=$($ctx.NewPid) alive=$newAlive"
         Add-Check $checks '安装脚本结果标记 update-result.txt 捕获到 OK' ($markerText -match '^OK$') "capturedMarker=[$markerText]"
         Add-Check $checks '新版启动后报告升级成功且 pending.json 已清除' (($b.AppLog -match ('自动升级成功[：:]\s*v?' + $targetEsc)) -and -not (Test-Path -LiteralPath $b.PendingPath)) ("pendingExists=" + (Test-Path -LiteralPath $b.PendingPath) + " appLogHasSuccess=" + ($b.AppLog -match '自动升级成功'))
+        Add-Check $checks 'TakePendingReport 消费后 attempts 目录无本次残留' (@(Get-AttemptLeftoverDirs -Ctx $ctx).Count -eq 0) ("leftoverAttemptDirs=" + (@(Get-AttemptLeftoverDirs -Ctx $ctx).Count))
         Add-Check $checks '升级后用户设置保留' (Test-SettingsPreserved -AppDir $ctx.AppDir -FeedUrl $ctx.FeedUrl) 'settings.after.selected.json'
         Add-Check $checks '升级前自动备份目录存在且含 settings.json' (@((Get-ChildItem -LiteralPath (Join-Path $ctx.AppDir 'data') -Directory -Filter 'pre-update-*' -ErrorAction SilentlyContinue) | Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'settings.json') }).Count -gt 0) 'pre-update-backups.json'
         $notes = "当前源码快照（指纹 $($BuildInfo.Fingerprint.Substring(0,12))，HEAD $($BuildInfo.Head)，含未提交改动）构建为版本号 $($BuildInfo.Version) 的更新器基线，在中文+空格路径下真实走完：VBS Unicode env→cmd→Inno→重启→OK 标记→成功提示/pending 清除。"
@@ -1076,6 +1174,7 @@ function Invoke-Scenario-NewMismatch {
         Add-Check $checks '脚本结果标记 update-result.txt 捕获到 OK（或失败对话框明确称安装器报告成功）' (($markerText -match '^OK$') -or ($failDialogMsg -match '安装器报告成功|结果：OK')) "capturedMarker=[$markerText]"
         Add-Check $checks '重启后明确提示失败/未确认升级（含当前版本与目标版本），未误报成功' ([bool]$failDialogShown -and -not $successLog) ("failureDialog=" + $failDialogShown + " falseSuccessLog=" + $successLog + " msg=" + ($failDialogMsg -replace "`r?`n", ' / '))
         Add-Check $checks '提示处理完成后 pending.json 与 update-result.txt 均已清除' ((-not (Test-Path -LiteralPath $b.PendingPath)) -and (-not (Test-Path -LiteralPath $b.ResultPath))) ("pendingExists=" + (Test-Path -LiteralPath $b.PendingPath) + " resultExists=" + (Test-Path -LiteralPath $b.ResultPath))
+        Add-Check $checks 'TakePendingReport 消费后 attempts 目录无本次残留' (@(Get-AttemptLeftoverDirs -Ctx $ctx).Count -eq 0) ("leftoverAttemptDirs=" + (@(Get-AttemptLeftoverDirs -Ctx $ctx).Count))
         Add-Check $checks '提示后应用进程仍正常运行' ([bool]$newAlive) "newPid=$($ctx.NewPid) alive=$newAlive"
         $notes = "合成版本错配场景：运行的是 $NewBaseVersion 正式新版更新器，本地清单声称 $fakeTarget 并指向真实 $($script:TargetVersion) Inno Setup（内容与哈希/大小一致）。真实安装到中文路径成功、exit 0、标记 OK、重启后实际版本仍为 $($script:TargetVersion) < $fakeTarget，因此更新器必须提示失败而不是报成功。"
     } catch {
@@ -1160,8 +1259,11 @@ function Invoke-Scenario-NewInstallerFail {
         $httpOk = $b.HttpLog -match ('GET /' + [regex]::Escape($ctx.FeedFileName) + ' HTTP/1\.1" 200')
         $markerText = (Get-CapturedMarkerText -Ctx $ctx).Trim()
         $newAlive = $false; if ($ctx.NewPid -gt 0) { $newAlive = [bool](Get-Process -Id $ctx.NewPid -ErrorAction SilentlyContinue) }
-        $fakeLogPath = Join-Path $ctx.AppDir 'data\updates\fake-setup.log'
-        $fakeLog = ''; if (Test-Path -LiteralPath $fakeLogPath) { try { $fakeLog = Read-Utf8File -Path $fakeLogPath } catch { } }
+        # <=1.85.19 假安装器日志在 updates 根；1.85.20+ 在 attempts\<guid>（消费后目录被清理，只剩轮询快照）
+        $fakeLog = ''
+        foreach ($cand in @((Join-Path $ctx.AppDir 'data\updates\fake-setup.log'), (Get-AttemptSnapshotFile -Ctx $ctx -Name 'fake-setup.log'))) {
+            if ($cand -and (Test-Path -LiteralPath $cand)) { try { $fakeLog = Read-Utf8File -Path $cand; break } catch { } }
+        }
         $targetEsc = [regex]::Escape($fakeTarget)
         $failDialogShown = Test-DialogLogged -Ctx $ctx -ButtonRegex '^知道了$' -MessageRegex ('上次自动升级到\s*' + $targetEsc + '.*(失败|FAIL)')
         $failDialogMsg = Get-DialogMessageLogged -Ctx $ctx -ButtonRegex '^知道了$' -MessageRegex ('上次自动升级到\s*' + $targetEsc)
@@ -1176,6 +1278,7 @@ function Invoke-Scenario-NewInstallerFail {
         Add-Check $checks '更新脚本结果标记 update-result.txt 捕获到 FAIL 5' ($markerText -match '^FAIL 5$') "capturedMarker=[$markerText]"
         Add-Check $checks '重启后明确提示失败（含目标版本、FAIL 5 与当前版本），未误报成功' ([bool]$failDialogShown -and -not $successLog) ("failureDialog=" + $failDialogShown + " falseSuccessLog=" + $successLog + " msg=" + ($failDialogMsg -replace "`r?`n", ' / '))
         Add-Check $checks '提示处理完成后 pending.json 与 update-result.txt 均已清除' ((-not (Test-Path -LiteralPath $b.PendingPath)) -and (-not (Test-Path -LiteralPath $b.ResultPath))) ("pendingExists=" + (Test-Path -LiteralPath $b.PendingPath) + " resultExists=" + (Test-Path -LiteralPath $b.ResultPath))
+        Add-Check $checks 'TakePendingReport 消费后 attempts 目录无本次残留' (@(Get-AttemptLeftoverDirs -Ctx $ctx).Count -eq 0) ("leftoverAttemptDirs=" + (@(Get-AttemptLeftoverDirs -Ctx $ctx).Count))
         Add-Check $checks '提示后应用仍为原版本并可正常运行' ($newAlive -and ($b.InstalledVer -eq $NewBaseVersion)) "alive=$newAlive installed=$($b.InstalledVer)"
         $notes = "失败路径：Setup 由真实可执行 FakeSetup.exe 替代（清单哈希/大小正确，实际被 cmd 启动，返回 5 并在 updates\fake-setup.log 记录收到的参数；不是 Inno 安装包，因此本场景只证明非零退出处理，不证明 Inno 失败语义）。真实 Inno 成功路径由 S1/S3/S4 覆盖。"
     } catch {
@@ -1225,6 +1328,9 @@ function Invoke-Scenario-NewBadSha {
         Add-Check $checks '错误对话框说明哈希/大小校验不通过' ($errorDialogMsg -match 'SHA-256|哈希|校验不通过|文件大小') ("msg=" + ($errorDialogMsg -replace "`r?`n", ' / '))
         Add-Check $checks '坏安装包已被删除（最终文件与 .part 均不存在）' ((-not (Test-Path -LiteralPath $finalSetup)) -and (-not (Test-Path -LiteralPath $partSetup))) "finalExists=$(Test-Path -LiteralPath $finalSetup) partExists=$(Test-Path -LiteralPath $partSetup)"
         Add-Check $checks '未产生 pending.json / update-result.txt' ((-not (Test-Path -LiteralPath $b.PendingPath)) -and (-not (Test-Path -LiteralPath $b.ResultPath))) "pendingExists=$(Test-Path -LiteralPath $b.PendingPath) resultExists=$(Test-Path -LiteralPath $b.ResultPath)"
+        $leftAttempts = @(Get-AttemptLeftoverDirs -Ctx $ctx)
+        $leftParts = @(Get-ChildItem -LiteralPath (Join-Path $ctx.AppDir 'data\updates') -Recurse -File -Filter '*.part' -ErrorAction SilentlyContinue)
+        Add-Check $checks '校验失败后本次 attempt 目录已清理且无 .part 残留' (($leftAttempts.Count -eq 0) -and ($leftParts.Count -eq 0)) ("leftoverAttemptDirs=" + $leftAttempts.Count + " leftoverPartFiles=" + $leftParts.Count)
         Add-Check $checks '未启动 wscript/cmd/Setup 安装链（观测进程只有 GTBox 自身）' ($nonGtbox.Count -eq 0) ("观测到: " + ((@($ctx.State.Processes.Values | ForEach-Object { $_.name + '#' + $_.pid })) -join ', '))
         Add-Check $checks '应用仍为原版本且进程存活，未误报升级成功' ($alive -and ($b.InstalledVer -eq $NewBaseVersion) -and (-not $successLog)) "alive=$alive installed=$($b.InstalledVer) successLog=$successLog"
         $notes = '失败路径：清单 sha256 全 0（与实际真实 Setup 的 SHA-256 不符），大小正确。真实下载后校验失败、删除坏包、提示错误并留在原版本，不产生 pending、不进入安装脚本。'
