@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.IO;
+using System.Text.Json;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -84,6 +85,7 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         };
         _vm.FilteredGames.CollectionChanged += (_, _) => ScheduleLibraryRefresh();
         _vm.Segments.CollectionChanged += (_, _) => ScheduleTranslateRefresh();
+        LoadProjectStatsCache();
         RefreshLibraryCards();
         RefreshTranslateRows();
         // 新前端进入时默认选中第一项，保证翻译中心能直接显示真实项目/进度（旧窗口的选择仍可被用户点击替换）。
@@ -217,6 +219,7 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         if (_statsWorkerRunning) return;
         _statsWorkerRunning = true;
         var ids = _vm.Games.Select(g => g.Id).ToList();
+        var snapshot = _projectStats.ToDictionary(kv => kv.Key, kv => kv.Value, StringComparer.OrdinalIgnoreCase);
         _ = Task.Run(() =>
         {
             var results = new List<(string Id, ProjectCardStats Stats)>();
@@ -224,6 +227,11 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
             {
                 long stamp = 0;
                 try { var path = ProjectStore.PathFor(id); if (File.Exists(path)) stamp = File.GetLastWriteTimeUtc(path).Ticks; } catch { }
+                if (snapshot.TryGetValue(id, out var cached) && cached.Stamp == stamp)
+                {
+                    results.Add((id, cached));
+                    continue;
+                }
                 var total = 0; var done = 0;
                 try { var p = ProjectStore.Load(id); if (p is not null) { total = p.Total; done = p.DoneCount; } } catch { }
                 results.Add((id, new ProjectCardStats(total, done, stamp)));
@@ -232,9 +240,37 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
             {
                 foreach (var r in results) _projectStats[r.Id] = r.Stats;
                 _statsWorkerRunning = false;
+                SaveProjectStatsCache();
                 ScheduleLibraryRefresh();
             }), DispatcherPriority.Background);
         });
+    }
+
+    private static string ProjectStatsCachePath => Path.Combine(GTBox.Core.AppPaths.DataDir, "project-stats-cache.json");
+
+    private void LoadProjectStatsCache()
+    {
+        try
+        {
+            if (!File.Exists(ProjectStatsCachePath)) return;
+            var map = JsonSerializer.Deserialize<Dictionary<string, ProjectCardStats>>(File.ReadAllText(ProjectStatsCachePath, System.Text.Encoding.UTF8));
+            if (map is null) return;
+            foreach (var kv in map) _projectStats[kv.Key] = kv.Value;
+        }
+        catch { }
+    }
+
+    private void SaveProjectStatsCache()
+    {
+        try
+        {
+            var path = ProjectStatsCachePath;
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            var tmp = path + ".tmp";
+            File.WriteAllText(tmp, JsonSerializer.Serialize(_projectStats), new System.Text.UTF8Encoding(false));
+            File.Move(tmp, path, true);
+        }
+        catch { }
     }
 
     private void OnLibraryFilterClick(object sender, RoutedEventArgs e)
