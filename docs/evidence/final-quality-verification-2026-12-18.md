@@ -352,3 +352,39 @@ CLI：E:\Downloads\DeepSeek\GTBox\dist\GTBox-1.85.30-win-x64\gtbox-cli.exe（1.8
 | 旧 CLI 证据（未覆盖） | `docs\evidence\cli-overwrite-external-result.md`（1.85.23 旧记录） |
 
 **最终建议**：父任务可据本报告确认功能回归六项全通过；但在宣称“最终 1.85.30 已提交且工作区干净”前，必须先确认并处理 07:33 左右并发产生的两份生产源码修改，并按最终提交重编/重跑快速质量门或明确以当前工作树 + Core SHA-256 `3587B608…E37CB9` 为被验对象。本报告没有替父任务做提交或回滚决定。
+
+## 收尾确认（post-commit）
+
+- 确认时间：2026-12-18 07:46–07:47（Asia/Shanghai）。本节为此前验证完成后的只读收尾核对，**没有重跑整套测试**。
+- **已正式提交，工作树干净度更新为最终 PASS。** 主代理已将前一节所列、验证期间并发出现的未提交修改正式提交为 **1.85.31**：
+  - 本地主仓库 `E:\Downloads\DeepSeek\GTBox` 与镜像仓库 `E:\LinShi\AI\DSH\软件\GTBox` 在本次追加前均为分支 `main`，`git rev-parse HEAD` 均为 `29f547bbd63e61c32982c9b04259f8ff4ee5a4be`（短哈希 `29f547b`，提交时间 2026-12-18 07:46:11 +08:00）；
+  - 两仓库 `git status --short` 均退出 0 且输出为空（0 行），追加本节前工作树均干净；
+  - 该提交的 `git show --stat HEAD` 包含此前两份生产修改 `src/GTBox.Core/Storage/Stores.cs`、`src/GTBox.App/SelfTest.ProjectSaveQueue.cs`，也包含本验证报告。提交后当前源码仍与本报告此前记录的被测工作树哈希完全一致：`Stores.cs` = `356d3c6c5fe855ed54e8a62da67bee6d1a1eb6ecf041e1dc83055bb9e2e1a006`，`SelfTest.ProjectSaveQueue.cs` = `ff1f33e93851d09aefd833c0d78be31f0acb44bb49e670219fac00f2160054bb`；`git diff --exit-code HEAD --` 对两文件退出 0。因此，**此前全部非 GUI 测试通过的当前工作树代码已正式纳入 1.85.31 / `29f547b`**；第 8.1 节的并发时脏工作树 FAIL 是历史快照状态，最终干净度检查为 **PASS**。重命名后的 1.85.31 未由本验证者重跑六项测试；主代理报告其构建成功、安装版 selftest **1239/1239**，本角色确认仓库的 `docs/evidence/selftest-1.85.31-installed-2026-12-18.md` 对应安装日志 `selftest-1.85.31-installed-2026-12-18.log` 存在（187,658 字节，写入 07:45:36），不将主代理结果冒充为本角色复测。
+
+### dist 的 1.85.31 发行物（只读）
+
+| 项目 | 大小（字节） | 最后写入 | 版本信息 | SHA-256 |
+|---|---:|---|---|---|
+| `E:\Downloads\DeepSeek\GTBox\dist\GTBox-1.85.31-Setup.exe` | 195,738,643 | 2026-12-18 07:43:51 | ProductVersion `1.85.31` | `f8f179f3dc805bd7f38b749d83532b796ebd82f66bf642c37c2b99532394eae2` |
+| `E:\Downloads\DeepSeek\GTBox\dist\GTBox-1.85.31-win-x64.zip` | 214,129,947 | 2026-12-18 07:42:52 | 归档文件无版本资源 | `742f6c354e6c1dbe9dbd00147cd523cc292891830603fc36e94db9c3595fad6f` |
+| `dist\GTBox-1.85.31-win-x64\GTBox.exe` | 69,539,751 | 2026-12-18 07:41:58 | FileVersion `1.85.31.0`；ProductVersion `1.85.31+4b40c910…` | `fb71e905f5d3105f948849191f77c0783c8d853484c19aca8a979c0215e58190` |
+| `dist\GTBox-1.85.31-win-x64\gtbox-cli.exe` | 75,269,545 | 2026-12-18 07:42:06 | FileVersion `1.85.31.0`；ProductVersion `1.85.31+4b40c910…` | `ff328d66939bde82c9d3982dc5634ffd33351cb0ed8d343e108de47d3b530ce5` |
+
+**确认：`dist` 根下同时存在 1.85.31 的 Setup 与 win-x64 zip，解压目录及 CLI 也齐备。**
+
+### H 安装版 1.85.31（只读）
+
+- 卸载注册表项显示 `DisplayName = GTBox 游戏翻译工作台 1.85.31`、`DisplayVersion = 1.85.31`、`InstallLocation = H:\Game\Other\GTBox\`。
+- 实际安装的可执行文件：
+
+| 文件 | FileVersion | SHA-256 | 与 dist 内对应文件对比 |
+|---|---|---|---|
+| `H:\Game\Other\GTBox\GTBox.exe`（69,539,751 字节） | `1.85.31.0` | `fb71e905f5d3105f948849191f77c0783c8d853484c19aca8a979c0215e58190` | 哈希一致 |
+| `H:\Game\Other\GTBox\gtbox-cli.exe`（75,269,545 字节） | `1.85.31.0` | `ff328d66939bde82c9d3982dc5634ffd33351cb0ed8d343e108de47d3b530ce5` | 哈希一致 |
+
+- **确认：H 已安装 GUI 与 CLI 均为 1.85.31.0，且与 1.85.31 发行目录对应文件逐字节哈希一致。** 只读检查时无 GTBox 进程在运行。H 的运行行为/selftest 通过结论依赖主代理的安装验证，本角色未重新运行安装器、GUI、selftest 或改动 H。
+- 溯源备注：Setup/GTBox/CLI 在 07:46:11 提交之前数分钟构建，所以二进制内嵌的 ProductVersion 提交后缀仍为构建前最近提交 `4b40c91…`，这是构建时元数据；实际 FileVersion、安装注册表 DisplayVersion 与发行文件名均为 **1.85.31**，而“提交内容与已测源码一致”由上述源码哈希和 Git 提交内容确认。不将内嵌的旧提交后缀误写成 `29f547b`。
+
+### 追加后的文件边界
+
+本次收尾只向本报告末尾追加本节，未改其他文件、未提交、未运行测试/构建/安装。追加前两仓库均 clean；**追加后**本地主仓库唯一预期变化是本报告变为未提交修改 `M docs/evidence/final-quality-verification-2026-12-18.md`，这是主代理要求的证据追加，不代表源码或发行物不干净；镜像仓库不被此次追加触碰。最终收尾状态：**两仓库 HEAD 一致（29f547b）且追加前工作树 PASS、dist 1.85.31 发行物 PASS、H 1.85.31 PASS；非 GUI 功能验证结论沿用前文，未在 1.85.31 提交后重跑。**
