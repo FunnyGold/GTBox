@@ -149,6 +149,38 @@ public partial class MainViewModel
     private bool CanCheckUpdate() => !Busy && !UpdateBusy && !UpdateDownloading && !UpdateInstalling;
     private bool CanInstallUpdateNow() => UpdateAvailable && !Busy && !UpdateBusy && !UpdateDownloading && !UpdateInstalling;
 
+    /// <summary>
+    /// 进入任何“检查/更新”动作前先看是否已有更新在进行：
+    /// 1) 上次升级仍在窗口内（pending.json 在、当前版本低于目标、尚无结果标记）→ 不重新启动安装器；
+    /// 2) 另一个 GTBox 进程正持有跨进程更新锁 → 提示 Wait。
+    /// 自动检查静默跳过（不弹确认框）；手动检查/立即更新给出明确等待提示。
+    /// </summary>
+    private bool BlockUpdateStart(bool manual)
+    {
+        string? message = null;
+        string stage;
+        if (UpdateService.IsUpdateInProgress())
+        {
+            message = UpdateService.UpdateInProgressMessage;
+            stage = "阶段：更新正在进行，等待完成";
+        }
+        else if (UpdateRunLock.IsBusy())
+        {
+            message = UpdateRunLock.BusyMessage;
+            stage = "阶段：另一个更新正在进行";
+        }
+        else
+        {
+            return false;
+        }
+
+        UpdateStatusText = message;
+        UpdateStageText = stage;
+        if (manual) Ui.Info(message);
+        else Log.Info("更新：" + message + "（已跳过本次自动检查，不弹确认）");
+        return true;
+    }
+
     /// <summary>刷新更新相关命令的可用状态（Busy setter 通过 RefreshCommands 也会反射刷新）。</summary>
     private void RaiseUpdateCommands()
     {
@@ -251,6 +283,8 @@ public partial class MainViewModel
     private async Task CheckUpdateAsync(bool manual)
     {
         if (Busy || UpdateBusy || UpdateDownloading || UpdateInstalling) return;
+        // 上次升级还在进行 / 另一个 GTBox 进程正在更新：自动检查静默跳过，手动检查提示等待，均不再弹更新确认。
+        if (BlockUpdateStart(manual)) return;
         var generation = ++_updateGeneration;
         try { _updateCheckCts?.Cancel(); _updateCheckCts?.Dispose(); } catch { }
         var cts = new CancellationTokenSource();
@@ -296,6 +330,9 @@ public partial class MainViewModel
                 Log.Info($"更新：{info.VersionText} 已被跳过，不再提示");
                 return;
             }
+
+            // 网络检查期间状态可能变化（另一个实例开始更新或已写好 pending）：再核对一次，避免弹出确认后又重复启动安装器。
+            if (BlockUpdateStart(manual)) return;
 
             SetAvailableUpdate(info);
             UpdateStatusText = $"发现新版 {info.VersionText}";
@@ -376,6 +413,9 @@ public partial class MainViewModel
             return;
         }
 
+        // 手动「立即更新」：升级窗口内或另一个进程持锁时明确提示等待，不打开下载页/不再次启动安装器。
+        if (BlockUpdateStart(manual: true)) return;
+
         if (!UpdateService.IsInstalled)
         {
             UpdateService.OpenReleasePage(info.PageUrl);
@@ -402,12 +442,33 @@ public partial class MainViewModel
     {
         if (UpdateDownloading || UpdateInstalling) return; // 与「立即更新」命令双重防重入
         using var updateDownloadBusy = AcquireBusy("更新下载安装");
+
+        // 跨进程互斥：锁覆盖 下载/二次校验 → 写 attempt 的 Setup/脚本与 pending → 启动安装器。
+        // 另一个 GTBox 进程正持锁时直接提示并放弃，绝不触碰同一个 Setup / 脚本 / pending。
+        using var updateLock = UpdateRunLock.TryAcquire(TimeSpan.Zero);
+        if (updateLock is null)
+        {
+            UpdateStatusText = "更新未开始：" + UpdateRunLock.BusyMessage;
+            UpdateStageText = "阶段：另一个更新正在进行";
+            Ui.Info(UpdateRunLock.BusyMessage);
+            return;
+        }
+        // 拿到锁后再核对一次：可能在“检查更新/确认框”期间，另一个实例已经安排好安装并进入升级窗口。
+        if (UpdateService.IsUpdateInProgress())
+        {
+            UpdateStatusText = UpdateService.UpdateInProgressMessage;
+            UpdateStageText = "阶段：更新正在进行，等待完成";
+            Ui.Info(UpdateService.UpdateInProgressMessage);
+            return;
+        }
+
         var generation = _updateGeneration;
         try { _updateDownloadCts?.Cancel(); _updateDownloadCts?.Dispose(); } catch { }
         var cts = new CancellationTokenSource();
         _updateDownloadCts = cts;
-        var dir = UpdateService.DownloadDirectory;
-        var file = Path.Combine(dir, $"GTBox-{info.VersionText}-Setup.exe");
+        // 每次更新独立 attempt 目录：Setup/cmd/vbs/result 都放里面，pending.json 仍固定在 updates 根目录。
+        string? attemptDir = null;
+        var scheduled = false; // 是否已成功把更新交给安装脚本（成功后 attempt 归脚本/下一次 TakePendingReport 清理）
         UpdateProgressPercent = 0;
         UpdateDownloading = true;
         UpdateInstalling = false;
@@ -417,6 +478,8 @@ public partial class MainViewModel
         var acceptingProgress = true; // 下载循环结束后丢弃迟到的进度回调，避免覆盖“正在校验/安装”状态
         try
         {
+            attemptDir = UpdateService.CreateAttemptDirectory();
+            var file = UpdateService.GetSetupPath(attemptDir, info.VersionText);
             var progress = new Progress<double>(p =>
             {
                 if (!acceptingProgress || generation != _updateGeneration || cts.IsCancellationRequested) return;
@@ -482,7 +545,8 @@ public partial class MainViewModel
             Ui.Info("下载并校验完成，程序会关闭并自动安装新版本，装完自动打开。");
             // 提示期间若更新源变更/窗口关闭导致取消，则不再启动安装包。
             if (generation != _updateGeneration || cts.IsCancellationRequested) return;
-            UpdateService.RunInstaller(file, info.VersionText);
+            UpdateService.RunInstaller(file, info.VersionText, attemptDir);
+            scheduled = true; // 从这里起 Setup/脚本/结果标记归安装脚本使用，取消/失败清理不能删它
             UpdateStageText = "阶段：安装程序已启动，等待自动重启";
             UpdateStatusText = $"已启动 {info.VersionText} 的安装程序，安装完成后会自动打开新版本";
             System.Windows.Application.Current?.Shutdown();
@@ -508,6 +572,9 @@ public partial class MainViewModel
         finally
         {
             acceptingProgress = false;
+            // 未成功交给安装脚本（取消 / 下载失败 / 二次校验失败 / 写脚本或启动器失败）：只清本次自己的 attempt 目录；
+            // 成功安排后保留 attempt，由新进程 TakePendingReport 报告成功/失败后再清理。
+            if (!scheduled && attemptDir is not null) UpdateService.TryDeleteOwnAttempt(attemptDir);
             UpdateInstalling = false;
             UpdateDownloading = false;
             UpdateProgressPercent = 0;
