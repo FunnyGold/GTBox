@@ -24,8 +24,12 @@
       新实例自动检查应静默跳过（无对话框、无 HTTP 请求），更新页出现等待状态；手动检查提示等待（pending 文案）；
       pending 仍保留；随后写入 FAIL 5 结果标记并重启，应立刻提示“上次自动升级到 1.85.22 失败（安装脚本结果：FAIL 5…）”，
       确认后 pending/标记/attempt 一并清除（证明 FAIL 标记没有被 IsUpdateInProgress 吞掉）。
-    D 独立安装副本 + 各自独立 data 的双实例同时更新：两把 update.lock 路径不同，预期暴露“不互斥”的范围缺口而 FAIL
-      （修复为每用户全局锁后本场景应转为 PASS；A/B/C PASS 只证明共享同一 data 目录时锁机制成立）。
+    D 独立安装副本 + 各自独立 data 的双实例同时更新：两副本应共享全局 update-global.lock（锁路径不在各 data 下），
+      第二副本自动静默/手动提示等待、不创建 attempt、不发起下载；第一副本取消后第二副本可取得同一全局锁重新发起。
+      1.85.20 及更早版本的两把 update.lock 路径不同，本场景会因“不互斥”而 FAIL；
+      （1.85.21 起锁路径改为每用户全局 %LOCALAPPDATA%\GTBox\update-global.lock，D 断言两独立 data 副本共享同一全局锁：
+      第二副本自动静默/手动提示等待、不建 attempt、不发起下载；第一副本取消后第二副本可取得同一全局锁重新发起）。
+  A/B/C/D 的锁路径都按实际全局锁路径 %LOCALAPPDATA%\GTBox\update-global.lock 观测（可用 -GlobalLockPath 显式覆盖）。
 
 .EXAMPLE
   powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:\Downloads\DeepSeek\GTBox\tools\update-dual-instance-test.ps1
@@ -34,10 +38,11 @@
 param(
     [string]$RepoRoot = 'E:\Downloads\DeepSeek\GTBox',
     [string]$WorkRoot = 'E:\Downloads\DeepSeek\update-dual-e2e',
-    [string]$AppSourceDir = 'E:\Downloads\DeepSeek\GTBox-1.85.20-installtest',
+    [string]$AppSourceDir = 'E:\Downloads\DeepSeek\GTBox-1.85.21-installtest',
     [string]$AppSourceExe = '',
-    [string]$TargetVersion = '1.85.21',
+    [string]$TargetVersion = '1.85.22',
     [string]$PendingTargetVersion = '1.85.22',
+    [string]$GlobalLockPath = '',
     [string]$Only = ''
 )
 
@@ -277,7 +282,7 @@ function New-Instance {
     return [pscustomobject]@{
         Name = $DisplayName; FolderName = $FolderName; Dir = $dir; Exe = (Join-Path $dir 'GTBox.exe'); DataDir = $dataDir
         UpdatesDir = (Join-Path $dataDir 'updates'); Pid = 0; Proc = $null; Win = $null
-        LockPath = (Join-Path $dataDir 'updates\update.lock'); PendingPath = (Join-Path $dataDir 'updates\pending.json')
+        LockPath = $script:GlobalLockPath; PendingPath = (Join-Path $dataDir 'updates\pending.json')
     }
 }
 function Start-Instance {
@@ -592,7 +597,7 @@ function Invoke-ScenarioA {
         Add-Check $checks '实例1自动检查→确认框点确定→进入下载并创建自己的 attempts\ 与 .part' ($got1 -and $stalled1) ("attemptDirs=[{0}] attemptBytes={1}" -f ((Get-AttemptDirs $i1) -join ','), (Get-AttemptBytes $i1))
         [void](Wait-For -Condition { (Get-AttemptBytes $script:Scn.Instances[0]) -gt 0 } -TimeoutSec 5 -DialogPids @($i1.Pid))
         $m1 = Get-DialogByPid -ProcessId $i1.Pid -MessageRegex '发现新版本' -Action 'invoked'
-        Add-Check $checks '实例1出现并确认“发现新版本 1.85.21”对话框（UIA 文本）' ($m1.Count -gt 0) $(if ($m1.Count -gt 0) { [string]$m1[0].message } else { '' })
+        Add-Check $checks '实例1出现并确认“发现新版本”对话框（UIA 文本）' ($m1.Count -gt 0) $(if ($m1.Count -gt 0) { (([string]$m1[0].message -split "`n")[0]) } else { '' })
         $before = Get-InstanceStateSnapshot -Inst $i1
         [void](Select-UpdatePage -Win $i1.Win)
         Save-JsonFile -Path (Join-Path $scn.EvidenceDir 'state-A1-instance1-downloading.json') -Object $before
@@ -645,9 +650,9 @@ function Invoke-ScenarioA {
 
         # 实例2再次手动检查
         $inv3 = Invoke-UiButtonByName -Win $i2.Win -Name '检查更新'
-        $confirm2 = Wait-For -Condition { @(Get-DialogByPid -ProcessId $script:Scn.Instances[1].Pid -MessageRegex '发现新版本 1.85\.21' -Action 'invoked').Count -gt 0 } -TimeoutSec 12 -DialogPids @($i1.Pid, $i2.Pid)
+        $confirm2 = Wait-For -Condition { @(Get-DialogByPid -ProcessId $script:Scn.Instances[1].Pid -MessageRegex ('发现新版本 ' + [regex]::Escape($script:TargetVersion)) -Action 'invoked').Count -gt 0 } -TimeoutSec 12 -DialogPids @($i1.Pid, $i2.Pid)
         $cfmMsg = @(Get-DialogByPid -ProcessId $i2.Pid -MessageRegex '发现新版本')
-        Add-Check $checks '实例1取消后，实例2再次点“检查更新”不再提示等待，而是弹出并确认“发现新版本 1.85.21”' ($inv3.ok -and $confirm2) $(if ($cfmMsg.Count -gt 0) { [string]$cfmMsg[0].message } else { $inv3.detail })
+        Add-Check $checks '实例1取消后，实例2再次点“检查更新”不再提示等待，而是弹出并确认“发现新版本”' ($inv3.ok -and $confirm2) $(if ($cfmMsg.Count -gt 0) { (([string]$cfmMsg[0].message -split "`n")[0]) } else { $inv3.detail })
         $got2 = Wait-For -Condition { (@(Get-ServerEventsNamed $script:Scn 'download_started' | Where-Object { $_.ordinal -eq 2 }).Count -gt 0) -and (@(Get-AttemptDirs $script:Scn.Instances[1]).Count -gt 0) -and ((Get-AttemptBytes $script:Scn.Instances[1]) -gt 0) } -TimeoutSec 15 -DialogPids @($i1.Pid, $i2.Pid)
         $s2dl = Get-InstanceStateSnapshot -Inst $i2
         Add-Check $checks '实例2随后取得锁并开始自己的下载：HTTP 第2次 download_started 且实例2出现独立 attempt/.part' $got2 ("download_started total=" + @(Get-ServerEventsNamed $scn 'download_started').Count + "; 实例2 attempts=[" + ($s2dl.attempts -join ',') + "] bytes=" + $s2dl.attemptBytes + "; lockState=" + $s2dl.lockState)
@@ -724,9 +729,9 @@ function Invoke-ScenarioB {
         $sel = Select-UpdatePage -Win $i2.Win
         Save-UiSnapshot -Scn $scn -Label 'B3-实例2检查前' -Inst $i2 | Out-Null
         $inv = Invoke-UiButtonByName -Win $i2.Win -Name '检查更新'
-        $confirm2 = Wait-For -Condition { @(Get-DialogByPid -ProcessId $script:Scn.Instances[1].Pid -MessageRegex '发现新版本 1\.85\.21' -Action 'invoked').Count -gt 0 } -TimeoutSec 15 -DialogPids @($i2.Pid)
+        $confirm2 = Wait-For -Condition { @(Get-DialogByPid -ProcessId $script:Scn.Instances[1].Pid -MessageRegex ('发现新版本 ' + [regex]::Escape($script:TargetVersion)) -Action 'invoked').Count -gt 0 } -TimeoutSec 15 -DialogPids @($i2.Pid)
         $cfm = @(Get-DialogByPid -ProcessId $i2.Pid -MessageRegex '发现新版本')
-        Add-Check $checks '实例2手动点“检查更新”未被“另一个 GTBox 进程正在更新”拦住，正常弹出并确认“发现新版本 1.85.21”' ($sel -and $inv.ok -and $confirm2) $(if ($cfm.Count -gt 0) { [string]$cfm[0].message } else { $inv.detail })
+        Add-Check $checks '实例2手动点“检查更新”未被“另一个 GTBox 进程正在更新”拦住，正常弹出并确认“发现新版本”' ($sel -and $inv.ok -and $confirm2) $(if ($cfm.Count -gt 0) { (([string]$cfm[0].message -split "`n")[0]) } else { $inv.detail })
         $noBusy2 = @(Get-DialogByPid -ProcessId $i2.Pid -MessageRegex '另一个 GTBox 进程正在更新').Count -eq 0
         Add-Check $checks '崩溃后实例2没有收到任何 update.lock 占用提示' $noBusy2 ("实例2占用提示数=" + @(Get-DialogByPid -ProcessId $i2.Pid -MessageRegex '另一个 GTBox 进程正在更新').Count)
         $got2 = Wait-For -Condition { (@(Get-ServerEventsNamed $script:Scn 'download_started' | Where-Object { $_.ordinal -eq 2 }).Count -gt 0) -and (@(Get-AttemptDirs $script:Scn.Instances[1]).Count -eq 2) -and ((Get-AttemptBytes $script:Scn.Instances[1]) -gt 0) } -TimeoutSec 15 -DialogPids @($i2.Pid)
@@ -878,7 +883,7 @@ function Invoke-ScenarioD {
     $checks = New-Object System.Collections.ArrayList
     $script:DialogLog = New-Object System.Collections.ArrayList
     $script:SeenDialogs = @{}
-    $scn = New-ScenarioEnv -Name 'D_independent_data_gap' -Title '独立副本+各自独立 data 的双实例同时更新：update.lock 路径不同，未互斥（真实范围缺口，预期 FAIL）' -Version $script:TargetVersion
+    $scn = New-ScenarioEnv -Name 'D_independent_data_global_lock' -Title '独立安装副本+各自独立 data 的双实例同时更新（1.85.21 每用户全局锁）：共享 update-global.lock，互斥、不干扰，取消后可重新发起' -Version $script:TargetVersion
     $script:Scn = $scn
     $i1 = New-Instance -Scn $scn -DisplayName '独立副本1' -FolderName '副本一' -FeedUrl $scn.Server.FeedUrl -AutoCheck $true
     $i2 = New-Instance -Scn $scn -DisplayName '独立副本2' -FolderName '副本二' -FeedUrl $scn.Server.FeedUrl -AutoCheck $true
@@ -886,52 +891,98 @@ function Invoke-ScenarioD {
     $notes = ''
     $err = ''
     try {
-        # 两个独立安装副本、各自独立 data，几乎同时启动，均由 3 秒自动检查触发更新
-        [void](Start-Instance $i1)
-        [void](Start-Instance $i2)
-        $bothDownload = Wait-For -Condition {
-            $dl = @(Get-ServerEventsNamed $script:Scn 'download_started')
-            $st = @(Get-ServerEventsNamed $script:Scn 'download_stalled')
-            ($dl.Count -ge 2) -and ($st.Count -ge 2) -and (@(Get-AttemptDirs $script:Scn.Instances[0]).Count -eq 1) -and (@(Get-AttemptDirs $script:Scn.Instances[1]).Count -eq 1) -and ((Get-AttemptBytes $script:Scn.Instances[0]) -gt 0) -and ((Get-AttemptBytes $script:Scn.Instances[1]) -gt 0)
-        } -TimeoutSec 30 -DialogPids @($i1.Pid, $i2.Pid)
-        [void](Wait-For -Condition { $true } -TimeoutSec 1 -DialogPids @($i1.Pid, $i2.Pid))
-        if ($null -eq $i1.Win) { $i1.Win = Get-MainWindow -ProcessId $i1.Pid -TimeoutSec 5 }
-        if ($null -eq $i2.Win) { $i2.Win = Get-MainWindow -ProcessId $i2.Pid -TimeoutSec 5 }
-        $s1 = Get-InstanceStateSnapshot -Inst $i1
-        $s2 = Get-InstanceStateSnapshot -Inst $i2
-        $events = @(Get-ServerEvents -Scn $scn)
-        $dlEvents = @($events | Where-Object { $_.event -eq 'download_started' })
-        $manifestCount = @($events | Where-Object { $_.event -eq 'manifest_request' }).Count
-        $stallCount = @($events | Where-Object { $_.event -eq 'download_stalled' }).Count
-        $dlSummary = (@($dlEvents | ForEach-Object { "ordinal=$($_.ordinal)@$($_.ts) clientPort=$($_.client_port)" }) -join '; ')
-        Save-JsonFile -Path (Join-Path $scn.EvidenceDir 'state-D1-both-downloading-instance1.json') -Object $s1
-        Save-JsonFile -Path (Join-Path $scn.EvidenceDir 'state-D1-both-downloading-instance2.json') -Object $s2
-        Save-UiSnapshot -Scn $scn -Label 'D1-独立副本1下载中' -Inst $i1 | Out-Null
-        Save-UiSnapshot -Scn $scn -Label 'D1-独立副本2下载中' -Inst $i2 | Out-Null
-        Add-Check $checks '两副本使用各自独立 data，update.lock 是两把不同的文件（不共享同一锁文件）' ([string]::Compare($i1.LockPath, $i2.LockPath, $true) -ne 0) ("副本1=" + $i1.LockPath + " ; 副本2=" + $i2.LockPath)
-        Add-Check $checks '两个副本都从同一本地更新源取到清单（manifest_request=2）' ($manifestCount -ge 2) ("manifest_request数=$manifestCount")
-        $mutexOk = -not (($s1.alive -and $s2.alive) -and ($s1.attempts.Count -ge 1) -and ($s2.attempts.Count -ge 1) -and ($dlEvents.Count -ge 2))
-        Add-Check $checks '[互斥要求] 第一个实例持锁下载期间，第二个独立副本应提示等待且不得发起自己的下载' $mutexOk ("两实例均存活(实例1={0},实例2={1})；download_started数={2}，HTTP首块暂停数={3}；{4}；实例1 attemp/busy={5}/{6}；实例2 attemp/busy={7}/{8}" -f $s1.alive, $s2.alive, $dlEvents.Count, $stallCount, $dlSummary, ($s1.attempts -join ','), $s1.lockState, ($s2.attempts -join ','), $s2.lockState)
-        Add-Check $checks '[证据] 两个独立副本各自创建了 attempt 并并行下载，且各自持有自己 data 下的 update.lock' (($s1.attempts.Count -eq 1) -and ($s2.attempts.Count -eq 1) -and ($s1.lockState -eq 'busy') -and ($s2.lockState -eq 'busy') -and ($dlEvents.Count -ge 2)) ("实例1 attempts=[" + ($s1.attempts -join ',') + "] lockState=" + $s1.lockState + "；实例2 attempts=[" + ($s2.attempts -join ',') + "] lockState=" + $s2.lockState)
-        $busyDialogs = @($script:DialogLog | Where-Object { $_.message -match '另一个 GTBox 进程正在更新' })
-        Add-Check $checks '[证据] 两实例都没有收到任何“另一个 GTBox 进程正在更新”提示（自动检查直接弹确认并开始下载）' ($busyDialogs.Count -eq 0) ("占用提示数=" + $busyDialogs.Count + "；对话框=" + ((@($script:DialogLog | ForEach-Object { "pid=$($_.pid):$($_.title)/$($_.button)" })) -join ' | '))
+        $globalExpected = Join-Path $env:LOCALAPPDATA 'GTBox\update-global.lock'
+        Add-Check $checks '两独立安装副本/独立 data 解析到同一每用户全局锁 %LOCALAPPDATA%\GTBox\update-global.lock' (($i1.LockPath -eq $i2.LockPath) -and ($i1.LockPath -eq $globalExpected)) ("副本1锁=" + $i1.LockPath + " ; 副本2锁=" + $i2.LockPath + " ; 期望=" + $globalExpected)
+        $underData1 = $i1.LockPath.StartsWith($i1.DataDir.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)
+        $underData2 = $i2.LockPath.StartsWith($i2.DataDir.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)
+        Add-Check $checks '全局锁路径不在任一副本的 data 目录下（不受 install/data 目录影响）' ((-not $underData1) -and (-not $underData2)) ("underData1=$underData1 underData2=$underData2")
 
-        # 结束：分别切换到更新页并取消下载，释放门闩
-        foreach ($pair in @(@{ I = $i1; Gate = 1 }, @{ I = $i2; Gate = 2 })) {
-            $it = $pair.I
-            if ($null -ne $it.Win) {
-                [void](Select-UpdatePage -Win $it.Win)
-                $cancelInv = Invoke-UiButtonByName -Win $it.Win -Name '取消下载'
-                $cancelled = Wait-For -Condition { (@(Get-UiTexts -Win $it.Win) -contains '已取消下载更新') } -TimeoutSec 12 -DialogPids @($i1.Pid, $i2.Pid)
-                Write-Host ("   D 清理: {0} 取消下载 invoked={1} cancelled={2}" -f $it.Name, $cancelInv.ok, $cancelled)
-            } else { Write-Host ("   D 清理: {0} 未取得主窗口，直接结束进程" -f $it.Name) }
-            try { Write-Utf8File -Path (Join-Path $scn.ServerDir ("release.{0}" -f $pair.Gate)) -Text 'release' } catch { }
-        }
-        $notes = '缺陷（跨安装互斥范围缺口）：同一源码版本的两个独立安装副本、各自独立 data 时，update.lock 分别位于各自 data\updates 下，不是同一文件；两实例几乎同时自动检查后均弹出“发现新版本 1.85.21”，各自确认后同时创建 attempt 并并行下载（HTTP 两次 download_started 均进入慢速门闩），双方都没有任何占用/等待提示。同一 data 目录的双进程互斥/崩溃恢复见场景 A/B（成立）；本场景说明锁的作用域没有覆盖不同安装副本/独立 data，违背“不同安装副本同时更新也必须互斥”的目标要求。'
+        # 副本1：自动检查→确认→下载并持有全局锁（慢速门闩暂停）
+        [void](Start-Instance $i1)
+        $i1.Win = Get-MainWindow -ProcessId $i1.Pid -TimeoutSec 20
+        $started1 = Wait-For -Condition { (@(Get-ServerEventsNamed $script:Scn 'download_started').Count -ge 1) -and (@(Get-AttemptDirs $script:Scn.Instances[0]).Count -eq 1) } -TimeoutSec 30 -DialogPids @($i1.Pid)
+        $stalled1 = Wait-For -Condition { @(Get-ServerEventsNamed $script:Scn 'download_stalled' | Where-Object { $_.ordinal -eq 1 }).Count -gt 0 } -TimeoutSec 12 -DialogPids @($i1.Pid)
+        [void](Wait-For -Condition { (Get-AttemptBytes $script:Scn.Instances[0]) -gt 0 } -TimeoutSec 6 -DialogPids @($i1.Pid))
+        [void](Select-UpdatePage -Win $i1.Win)
+        $s1 = Get-InstanceStateSnapshot -Inst $i1
+        Save-JsonFile -Path (Join-Path $scn.EvidenceDir 'state-D1-instance1-downloading.json') -Object $s1
+        Save-UiSnapshot -Scn $scn -Label 'D1-独立副本1下载持锁' -Inst $i1 | Out-Null
+        $cfm1 = @(Get-DialogByPid -ProcessId $i1.Pid -MessageRegex '发现新版本' -Action 'invoked')
+        Add-Check $checks '副本1自动检查→确认“发现新版本”→进入下载并在自身 data 下创建 attempts/.part' ($started1 -and $stalled1 -and ($cfm1.Count -gt 0) -and ($s1.attempts.Count -eq 1)) ("attempts1=[" + ($s1.attempts -join ',') + "] bytes=" + $s1.attemptBytes + " stalled=" + $stalled1 + " confirmCount=" + $cfm1.Count)
+        Add-Check $checks '副本1持锁期间全局锁文件存在且独占探测=busy' (($s1.lockState -eq 'busy') -and $s1.updateLockExists) ("lockState=" + $s1.lockState + " exists=" + $s1.updateLockExists + " advanceBytes=" + $s1.attemptBytes)
+
+        # 副本1下载期间启动副本2（独立目录/独立 data），自动检查应静默跳过
+        [void](Start-Instance $i2)
+        $i2.Win = Get-MainWindow -ProcessId $i2.Pid -TimeoutSec 20
+        Wait-ForDialogs -Seconds 6 -DialogPids @($i1.Pid, $i2.Pid)
+        $d2auto = @(Get-DialogByPid -ProcessId $i2.Pid)
+        Add-Check $checks '副本2自动检查遇到全局锁静默跳过：无任何对话框' ($d2auto.Count -eq 0) ("副本2对话框数=" + $d2auto.Count)
+        $evAuto = @(Get-ServerEvents -Scn $scn)
+        $manAuto = @($evAuto | Where-Object { $_.event -eq 'manifest_request' }).Count
+        $dlAuto = @($evAuto | Where-Object { $_.event -eq 'download_started' }).Count
+        $s2auto = Get-InstanceStateSnapshot -Inst $i2
+        Add-Check $checks '副本2自动检查被提前拦截：清单/下载请求仍只有副本1的1次' (($manAuto -eq 1) -and ($dlAuto -eq 1)) ("manifest_request=$manAuto download_started=$dlAuto")
+        Add-Check $checks '副本2自动检查后没有创建 attempt/pending（独立 data 下无自己的下载痕迹）' (($s2auto.attempts.Count -eq 0) -and (-not $s2auto.pendingExists)) ("attempts=[" + ($s2auto.attempts -join ',') + "] pending=" + $s2auto.pendingExists)
+        Add-Check $checks '从副本2视角全局锁文件同样存在且独占探测=busy' (($s2auto.lockState -eq 'busy') -and $s2auto.updateLockExists) ("lockState=" + $s2auto.lockState + " exists=" + $s2auto.updateLockExists)
+
+        # 副本2手动检查：应提示全局锁占用
+        [void](Select-UpdatePage -Win $i2.Win)
+        Save-UiSnapshot -Scn $scn -Label 'D2-副本2手动检查前' -Inst $i2 | Out-Null
+        $inv = Invoke-UiButtonByName -Win $i2.Win -Name '检查更新'
+        $busy2 = Wait-For -Condition { @(Get-DialogByPid -ProcessId $script:Scn.Instances[1].Pid -MessageRegex '另一个 GTBox 进程正在更新，请稍候' -Action 'invoked').Count -gt 0 } -TimeoutSec 12 -DialogPids @($i1.Pid, $i2.Pid)
+        $busyMsg = @(Get-DialogByPid -ProcessId $i2.Pid -MessageRegex '另一个 GTBox 进程正在更新，请稍候')
+        Add-Check $checks '副本2手动点“检查更新”收到全局锁占用提示“另一个 GTBox 进程正在更新，请稍候”' ($inv.ok -and $busy2) $(if ($busyMsg.Count -gt 0) { [string]$busyMsg[0].message } else { $inv.detail })
+        Save-UiSnapshot -Scn $scn -Label 'D2-副本2手动检查被全局锁拒绝后' -Inst $i2 | Out-Null
+        Wait-ForDialogs -Seconds 1.5 -DialogPids @($i1.Pid, $i2.Pid)
+        $evAfter = @(Get-ServerEvents -Scn $scn)
+        $manNow = @($evAfter | Where-Object { $_.event -eq 'manifest_request' }).Count
+        $dlNow = @($evAfter | Where-Object { $_.event -eq 'download_started' }).Count
+        $s2after = Get-InstanceStateSnapshot -Inst $i2
+        Add-Check $checks '副本2被拒后没有请求清单/开始自己的下载（清单、下载各仍为1次）' (($manNow -eq 1) -and ($dlNow -eq 1)) ("manifest_request=$manNow download_started=$dlNow")
+        Add-Check $checks '副本2被拒后仍无 attempt/pending（未触碰副本1下载文件，也未启动第二个安装器）' (($s2after.attempts.Count -eq 0) -and (-not $s2after.pendingExists) -and ($s2after.attemptBytes -eq 0)) ("attempts=[" + ($s2after.attempts -join ',') + "] pending=" + $s2after.pendingExists + " bytes=" + $s2after.attemptBytes)
+        $s1after = Get-InstanceStateSnapshot -Inst $i1
+        $stalled1Still = (@(Get-ServerEventsNamed $scn 'download_resumed' | Where-Object { $_.ordinal -eq 1 }).Count -eq 0)
+        Add-Check $checks '副本1进程仍存活、下载仍在门闩上（未 resumed）；自身 attempt 仍在且 .part 未被截断/缩小/改变' (($s1after.alive -eq $true) -and ($s1after.attempts.Count -eq 1) -and ($s1after.attempts -join ',') -eq ($s1.attempts -join ',') -and ($s1after.attemptBytes -ge $s1.attemptBytes) -and ($s1after.attemptBytes -gt 0) -and $stalled1Still) ("副本1 alive=" + $s1after.alive + " attempts=[" + ($s1after.attempts -join ',') + "] bytes前=" + $s1.attemptBytes + " bytes后=" + $s1after.attemptBytes + " resumed(1)=" + (-not $stalled1Still))
+        Save-JsonFile -Path (Join-Path $scn.EvidenceDir 'state-D2-after-busy-instance1.json') -Object $s1after
+        Save-JsonFile -Path (Join-Path $scn.EvidenceDir 'state-D2-after-busy-instance2.json') -Object $s2after
+
+        # 副本1取消下载 → 全局锁释放 → 副本2可重新检查并开始自己的下载
+        $invC1 = Invoke-UiButtonByName -Win $i1.Win -Name '取消下载'
+        $cancel1 = Wait-For -Condition { (@(Get-UiTexts -Win $script:Scn.Instances[0].Win) -contains '已取消下载更新') -and (@(Get-AttemptDirs $script:Scn.Instances[0]).Count -eq 0) } -TimeoutSec 15 -DialogPids @($i1.Pid, $i2.Pid)
+        Add-Check $checks '副本1点击“取消下载”：状态文本=已取消下载更新，自身 attempt 已清理' ($invC1.ok -and $cancel1) ("{0}; cancelled={1}" -f $invC1.detail, $cancel1)
+        Save-UiSnapshot -Scn $scn -Label 'D3-副本1取消后' -Inst $i1 | Out-Null
+        Write-Utf8File -Path (Join-Path $scn.ServerDir 'release.1') -Text 'release'
+        $free1 = Wait-For -Condition { (Get-LockState $script:Scn.Instances[0].LockPath) -eq 'free' } -TimeoutSec 8 -DialogPids @($i1.Pid, $i2.Pid)
+        $lockText1 = ''
+        try { $lockText1 = Read-SharedText -Path $i1.LockPath } catch { $lockText1 = '<read-failed>' }
+        Add-Check $checks '副本1取消后全局锁句柄由 OS 释放（独占探测=free），update-global.lock 保留并记录副本1 PID' ($free1 -and ($lockText1 -match "pid=$($i1.Pid);") -and (Test-Path -LiteralPath $i1.LockPath)) ("lockState=free? $free1; lockText=" + ($lockText1 -replace "`r?`n", ' '))
+
+        $inv3 = Invoke-UiButtonByName -Win $i2.Win -Name '检查更新'
+        $confirm2 = Wait-For -Condition { @(Get-DialogByPid -ProcessId $script:Scn.Instances[1].Pid -MessageRegex ('发现新版本 ' + [regex]::Escape($script:TargetVersion)) -Action 'invoked').Count -gt 0 } -TimeoutSec 12 -DialogPids @($i1.Pid, $i2.Pid)
+        $cfm2 = @(Get-DialogByPid -ProcessId $i2.Pid -MessageRegex '发现新版本')
+        Add-Check $checks '副本1取消后，副本2再次点“检查更新”不再提示等待，而是弹出并确认“发现新版本”' ($inv3.ok -and $confirm2) $(if ($cfm2.Count -gt 0) { (([string]$cfm2[0].message -split "`n")[0]) } else { $inv3.detail })
+        # 注意：慢速门闩下 .part 长度可能暂时为 0（数据还在缓冲），不能用“已刷新字节>0”作为开始下载的判定；以 HTTP download_started + 新 attempt 目录 + stalled 为准。
+        $got2 = Wait-For -Condition { (@(Get-ServerEventsNamed $script:Scn 'download_started' | Where-Object { $_.ordinal -eq 2 }).Count -gt 0) -and (@(Get-AttemptDirs $script:Scn.Instances[1]).Count -eq 1) } -TimeoutSec 15 -DialogPids @($i1.Pid, $i2.Pid)
+        $stalled2 = Wait-For -Condition { @(Get-ServerEventsNamed $script:Scn 'download_stalled' | Where-Object { $_.ordinal -eq 2 }).Count -gt 0 } -TimeoutSec 8 -DialogPids @($i1.Pid, $i2.Pid)
+        $s2dl = Get-InstanceStateSnapshot -Inst $i2
+        Add-Check $checks '副本2随后取得同一全局锁并开始自己的下载：HTTP 第2次 download_started 并到达门闩、在副本2 data 下建独立 attempt/.part、全局锁=busy' ($got2 -and $stalled2 -and ($s2dl.lockState -eq 'busy') -and ($s2dl.attempts.Count -eq 1) -and ($s2dl.attempts -join ',') -ne ($s1.attempts -join ',') -and ($stalled2)) ("download_started total=" + @(Get-ServerEventsNamed $scn 'download_started').Count + " stalled(2)=" + $stalled2 + "; 副本2 attempts=[" + ($s2dl.attempts -join ',') + "] bytes=" + $s2dl.attemptBytes + "; lockState=" + $s2dl.lockState)
+        Save-UiSnapshot -Scn $scn -Label 'D4-副本2重新发起下载中' -Inst $i2 | Out-Null
+        Save-JsonFile -Path (Join-Path $scn.EvidenceDir 'state-D4-instance2-downloading.json') -Object $s2dl
+
+        $invC2 = Invoke-UiButtonByName -Win $i2.Win -Name '取消下载'
+        $cancel2 = Wait-For -Condition { (@(Get-UiTexts -Win $script:Scn.Instances[1].Win) -contains '已取消下载更新') -and (@(Get-AttemptDirs $script:Scn.Instances[1]).Count -eq 0) } -TimeoutSec 15 -DialogPids @($i1.Pid, $i2.Pid)
+        Add-Check $checks '副本2取消下载：状态=已取消下载更新，自身 attempt 已清理' ($invC2.ok -and $cancel2) ("{0}; cancelled={1}" -f $invC2.detail, $cancel2)
+        Write-Utf8File -Path (Join-Path $scn.ServerDir 'release.2') -Text 'release'
+        $free2 = Wait-For -Condition { (Get-LockState $script:Scn.Instances[1].LockPath) -eq 'free' } -TimeoutSec 8 -DialogPids @($i1.Pid, $i2.Pid)
+        $lockText2 = ''
+        try { $lockText2 = Read-SharedText -Path $i2.LockPath } catch { $lockText2 = '<read-failed>' }
+        Add-Check $checks '副本2取消后全局锁再次释放，update-global.lock 内容记录副本2 PID（两独立副本先后复用同一全局锁）' ($free2 -and ($lockText2 -match "pid=$($i2.Pid);")) ("lockState=free? $free2; lockText=" + ($lockText2 -replace "`r?`n", ' '))
+        Save-UiSnapshot -Scn $scn -Label 'D5-副本2取消后' -Inst $i2 | Out-Null
+        $notes = '1.85.21 全局锁修复验证：两个独立安装副本（各自独立 data）均解析到 %LOCALAPPDATA%\GTBox\update-global.lock（不在任一 data 下）。副本1下载持锁时，副本2自动检查静默跳过、手动检查收到全局锁占用提示，未创建自己的 attempt/pending、未请求清单或发起下载，副本1 .part 不受干扰；副本1取消后全局锁释放，副本2重新检查→确认→取得同一全局锁并开始自己的下载（HTTP 第2次下载、独立 data 下独立 attempt）；副本2取消后锁再次释放，锁文件内容由实例1 PID 更新为实例2 PID。全程在下载阶段取消，未启动安装器。'
     } catch {
         $err = "$($_.Exception.Message) @ $($_.InvocationInfo.ScriptLineNumber)"
     } finally {
-        foreach ($g in @('release.1', 'release.2', 'release.3', 'release.4')) { try { Write-Utf8File -Path (Join-Path $scn.ServerDir $g) -Text 'release' } catch { } }
+        foreach ($g in @('release.1', 'release.2')) { try { Write-Utf8File -Path (Join-Path $scn.ServerDir $g) -Text 'release' } catch { } }
         Wait-ForDialogs -Seconds 0.3 -DialogPids @($i1.Pid, $i2.Pid)
         Stop-ScenarioProcesses -Scn $scn
         Start-Sleep -Milliseconds 600
@@ -958,10 +1009,14 @@ $script:AppSourceExe = $AppSourceExe
 $script:TargetVersion = $TargetVersion
 $script:PendingTargetVersion = $PendingTargetVersion
 $script:RunDir = $RunDir
+if (-not $GlobalLockPath) { $GlobalLockPath = Join-Path $env:LOCALAPPDATA 'GTBox\update-global.lock' }
+$GlobalLockPath = [IO.Path]::GetFullPath($GlobalLockPath)
+$script:GlobalLockPath = $GlobalLockPath
 $script:RunState = @{ Processes = (New-Object System.Collections.ArrayList) }
 
 Write-Host "运行目录: $RunDir"
 Write-Host "被测程序: $($exeInfo.path) | FileVersion=$($exeInfo.fileVersion) | SHA256=$($exeInfo.sha256)"
+Write-Host "全局锁观测路径: $GlobalLockPath | 运行前状态=$(Get-LockState $GlobalLockPath)"
 $results = New-Object System.Collections.ArrayList
 $fatal = ''
 try {
@@ -982,7 +1037,7 @@ try {
 $finishedAt = Get-Date
 $summary = [ordered]@{
     runId = $runId; startedAt = $startedAt.ToString('o'); finishedAt = $finishedAt.ToString('o'); durationSec = [math]::Round(($finishedAt - $startedAt).TotalSeconds, 1)
-    appSource = $exeInfo; targetVersion = $TargetVersion; pendingTargetVersion = $PendingTargetVersion; workRoot = $WorkRoot
+    appSource = $exeInfo; targetVersion = $TargetVersion; pendingTargetVersion = $PendingTargetVersion; workRoot = $WorkRoot; globalLockPath = $GlobalLockPath
     fatal = $fatal; scenarios = @($results.ToArray())
 }
 Save-JsonFile -Path (Join-Path $RunDir 'result.json') -Object $summary -Depth 25

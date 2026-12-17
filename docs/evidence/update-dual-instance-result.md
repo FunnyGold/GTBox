@@ -1,5 +1,25 @@
 # 更新双实例互斥 / 崩溃恢复 / 升级窗口保护 隔离测试结果
 
+## 1.85.21 全局锁修复后复测（2026-12-18 04:14–04:17，当前结论）
+
+- 被测程序：`E:\Downloads\DeepSeek\GTBox-1.85.21-installtest\GTBox.exe`，FileVersion `1.85.21.0`，ProductVersion `1.85.21+80d57bc1ef70e2caeec969dc9a765bafcaa8ce19`，SHA256 `e1cd558c315e7db6b2f8002c963de2169acd92a89cb54036daeb79268a576a97`。
+- 脚本已更新：锁观测路径为每用户全局 `%LOCALAPPDATA%\GTBox\update-global.lock`（`C:\Users\Administrator\AppData\Local\GTBox\update-global.lock`，支持 `-GlobalLockPath` 显式覆盖）；默认 `AppSourceDir` 改为 `GTBox-1.85.21-installtest`，默认清单目标版本改为 `1.85.22`（高于当前 1.85.21）。
+- 新证据目录：
+  - A/B/D 同次回归：`E:\Downloads\DeepSeek\update-dual-e2e\run-20261218-041405\`（控制台日志 `run-1.85.21-ABD-console.log`）
+  - D 修正轮询竞态后单跑：`E:\Downloads\DeepSeek\update-dual-e2e\run-20261218-041631\`（控制台日志 `run-1.85.21-D-console.log`）
+- 结果：
+  - **A 同 data 双进程：PASS**（18/18，58.1s，`run-20261218-041405\A_same_data_dual_process`）。第二进程自动检查静默跳过、手动检查弹“另一个 GTBox 进程正在更新，请稍候”，无新 attempt/pending、无清单/下载；第一进程取消后全局锁释放，第二进程再次检查确认“发现新版本 1.85.22（约 2.0 MB）”，开始 HTTP 第2次下载，取消后全局锁内容更新为第二进程 PID。
+  - **B 同 data 持锁进程被杀：PASS**（10/10，24.2s，`run-20261218-041405\B_same_data_lock_holder_killed`）。实例1下载持锁（pid 5004）被 `Stop-Process -Force` 后，全局锁文件保留且文本 `pid=5004`，独占探测=`free`；实例2无占用提示、确认“发现新版本 1.85.22”并取得全局锁开始下载（`download_started total=2`、新 attempt=`95e6423ab626458ba32b64960e772bf4`、孤儿 attempt=`0e76cce123ed4139a44d11963a4eee2a` 保留）；取消后锁文本 `pid=13092`（实例2），自身 attempt 清理、孤儿保留。
+  - **D 独立安装副本 + 各自独立 data：PASS**（19/19，41.5s，`run-20261218-041631\D_independent_data_global_lock`）。两副本（`副本一`/`副本二`，各自独立 data）解析到同一 `C:\Users\Administrator\AppData\Local\GTBox\update-global.lock`，且锁路径不在任一 data 目录下（`underData1=False underData2=False`）。副本1自动确认后下载持锁（attempt=`17755ddf6ccf4b02bc9db371323b8f6d`，全局锁 busy）；期间启动副本2，其自动检查 0 对话框、清单/下载仍各 1 次、attempt 为空、pending=false、从副本2视角全局锁同样 busy；副本2手动“检查更新”弹“另一个 GTBox 进程正在更新，请稍候”，仍无新清单/下载/attempt/pending；副本1 `.part` 未被截断（bytes 0→16384，`resumed(1)=False`）。副本1取消后全局锁释放（lockText `pid=43728`，实例1），副本2再次检查 → 确认“发现新版本 1.85.22（约 2.0 MB）” → HTTP 第2次 `download_started` 并到达门闩、在副本2 data 下建独立 attempt=`3e81ebb5dec34ccb88eac9355a59b591`、全局锁 busy。副本2取消后全局锁再次释放，`update-global.lock` 文本 `pid=52268`（实例2）。
+  - C 窗口保护/FAIL 5：本轮未重跑（沿用 1.85.20 的 PASS 记录，见下方历史部分）；非本轮回归重点。
+- D 首轮（`run-20261218-041405`）18/19 PASS，唯一 FAIL 为脚本在 `download_started ordinal=2` 刚发生瞬间即要求 `.part` 长度 >0，实际当时 `attemptBytes=0` 但 `stalled(2)=True`、`lockState=busy`、download_started total=2；已修正为以 HTTP 事件+attempt 目录+门闩判定，`run-20261218-041631` 19/19 PASS。属测试轮询竞态，不是产品缺陷。
+- 命令与退出码：
+  - `powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:\Downloads\DeepSeek\GTBox\tools\update-dual-instance-test.ps1 -Only A,B,D` → 退出码 `1`（A、B PASS；D 因上述脚本瞬时字节断言 FAIL）
+  - 同上 `-Only D` → 退出码 `0`（D PASS，`run-20261218-041631`）
+- 结论：1.85.20 发现的“独立 data 副本不共享 update.lock”范围缺口在 **1.85.21 已修复并实测通过**；同 data 双进程互斥与强杀恢复回归通过。全程仅下载阶段取消，未真正执行安装器；未 build、未改生产源码、未动 H:。
+
+## 以下为修复前 1.85.20 的历史测试记录（缺陷复现证据）
+
 - 时间：2026-12-18 04:00–04:05（Asia/Shanghai）
 - 被测程序：`E:\Downloads\DeepSeek\GTBox-1.85.20-installtest\GTBox.exe`（SHA256 `b325bbd4acf20d33203a4fb886d521cf04d4e4c6cdafa601db381db670ef1df8`，FileVersion 1.85.20.0）
 - 测试脚本：`tools\update-dual-instance-test.ps1`（只测试；未修改生产源码、未 build、未访问 H:）
