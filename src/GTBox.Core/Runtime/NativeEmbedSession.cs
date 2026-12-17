@@ -476,7 +476,19 @@ public sealed class NativeEmbedSession : IDisposable
     {
         if (killGame)
         {
-            try { if (!Process.HasExited) { Process.Kill(true); Process.WaitForExit(5000); } } catch { }
+            try
+            {
+                if (!Process.HasExited)
+                {
+                    // 先请游戏自己正常退出/落盘；等 2.5 秒仍不退出才强杀进程树，降低存档写到一半被终止的风险。
+                    try { if (GameHwnd != IntPtr.Zero && IsWindow(GameHwnd)) PostMessage(GameHwnd, 0x0010, IntPtr.Zero, IntPtr.Zero); } catch { }
+                    if (!Process.WaitForExit(2500))
+                    {
+                        try { if (!Process.HasExited) { Process.Kill(true); Process.WaitForExit(5000); } } catch { }
+                    }
+                }
+            }
+            catch { }
         }
         else
         {
@@ -490,7 +502,7 @@ public sealed class NativeEmbedSession : IDisposable
         if (_disposed) return;
         _disposed = true;
         try { Detach(); } catch { }
-        try { if (!Process.HasExited) Process.Kill(true); } catch { }
+        try { if (!Process.HasExited) Stop(true); } catch { }
         try { Process.Dispose(); } catch { }
     }
 
@@ -521,6 +533,7 @@ public sealed class NativeEmbedSession : IDisposable
     private delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
     [DllImport("user32.dll")] private static extern bool EnumWindows(EnumWindowsProc cb, IntPtr lParam);
     [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr hWnd);
+    [DllImport("user32.dll", SetLastError = true)] private static extern bool PostMessage(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
     private const int GWL_STYLE = -16, GWL_EXSTYLE = -20;
     private const long WS_CAPTION = 0x00C00000, WS_THICKFRAME = 0x00040000, WS_MINIMIZEBOX = 0x00020000,
         WS_MAXIMIZEBOX = 0x00010000, WS_SYSMENU = 0x00080000, WS_POPUP = unchecked((int)0x80000000),
