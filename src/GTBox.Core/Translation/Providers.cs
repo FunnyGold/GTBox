@@ -47,6 +47,15 @@ public sealed class ProviderContext
         AccumulatedTotalTokens += src.AccumulatedTotalTokens;
         UsageResponseCount += src.UsageResponseCount;
     }
+
+    /// <summary>重试克隆回写：用克隆的完整累计值覆盖当前上下文，避免漏记或重复计数。</summary>
+    public void ReplaceAccumulatedFrom(ProviderContext src)
+    {
+        AccumulatedPromptTokens = src.AccumulatedPromptTokens;
+        AccumulatedCompletionTokens = src.AccumulatedCompletionTokens;
+        AccumulatedTotalTokens = src.AccumulatedTotalTokens;
+        UsageResponseCount = src.UsageResponseCount;
+    }
 }
 
 public interface ITranslationProvider

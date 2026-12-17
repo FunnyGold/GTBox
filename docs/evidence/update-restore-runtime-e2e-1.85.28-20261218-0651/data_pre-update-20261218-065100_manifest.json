@@ -1,0 +1,19 @@
+﻿{
+    "Schema":  1,
+    "Kind":  "gtbox-pre-update",
+    "CreatedAt":  "2026-12-18T06:50:23.8881495+08:00",
+    "FromVersion":  "1.85.27",
+    "SourceAppDir":  "E:\\Downloads\\DeepSeek\\GTBox-1.85.27-installtest",
+    "Files":  [
+                  {
+                      "RelativePath":  "bin/GTBox.exe",
+                      "Size":  69513184,
+                      "Sha256":  "93b2608c58e3bd88a0d80c31ebba11be800d54bf9ea662e13b28904b9cc3fca0"
+                  },
+                  {
+                      "RelativePath":  "bin/gtbox-cli.exe",
+                      "Size":  75246505,
+                      "Sha256":  "c82a7c2334779e6276c346711518287d00f50cdc8d1f20120318c1aea49fbef3"
+                  }
+              ]
+}

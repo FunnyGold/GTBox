@@ -822,6 +822,11 @@ public sealed class TranslationService
 {
     private HttpClient? _http;
 
+    public TranslationService() { }
+
+    /// <summary>自测/宿主注入用：复用给定 HttpClient（生产默认按设置自行创建）。</summary>
+    internal TranslationService(HttpClient http) { _http = http; }
+
     /// <summary>本次运行里每个请求的耗时（按请求顺序）。</summary>
     public List<ChunkTiming> ChunkTimings { get; } = new();
 
@@ -1335,77 +1340,90 @@ public sealed class TranslationService
         ITranslationProvider provider, List<PendingItem> pending, string source, string target,
         ProviderContext ctx, string? hint, int retries, CancellationToken ct)
     {
-        Exception? lastError = null;
-        for (int attempt = 0; attempt <= Math.Max(0, retries); attempt++)
+        // 自动关思考 / 放大 max_tokens 重试会克隆上下文；无论成功、失败还是取消，
+        // 都把克隆里累计的全部 usage 回写到调用方的 chunkCtx（重试用完即写，避免丢最终响应）。
+        var rootContext = ctx;
+        try
         {
-            try
+            Exception? lastError = null;
+            for (int attempt = 0; attempt <= Math.Max(0, retries); attempt++)
             {
-                var r = await provider.TranslateBatchAsync(pending.Select(p => p.ProtectedText).ToList(),
-                    source, target, ctx, ct, hint);
-                return (r, null);
-            }
-            catch (OperationCanceledException) { throw; }
-            catch (Exception ex)
-            {
-                lastError = ex;
-                // 模型在思考、正文为空：这类模型每批 1 条还行，一批多条直接报废。
-                // 自动用 /no_think 再试一次，用户不用去改设置。
-                if (!ctx.Settings.DisableThinking && IsThinkingOnlyError(ex))
+                try
                 {
-                    try
+                    var r = await provider.TranslateBatchAsync(pending.Select(p => p.ProtectedText).ToList(),
+                        source, target, ctx, ct, hint);
+                    return (r, null);
+                }
+                catch (OperationCanceledException) { throw; }
+                catch (Exception ex)
+                {
+                    lastError = ex;
+                    // 模型在思考、正文为空：这类模型每批 1 条还行，一批多条直接报废。
+                    // 自动用 /no_think 再试一次，用户不用去改设置。
+                    if (!ctx.Settings.DisableThinking && IsThinkingOnlyError(ex))
                     {
                         var quiet = WithoutThinking(ctx);
-                        var r2 = await provider.TranslateBatchAsync(pending.Select(p => p.ProtectedText).ToList(),
-                            source, target, quiet, ct, hint);
-                        UsedThinkingFallback = true;
-                        Log.Warn("模型只输出思考内容，已自动改用 /no_think 重试（这批 " + pending.Count + " 条）");
-                        return (r2, null);
-                    }
-                    catch (OperationCanceledException) { throw; }
-                    catch (Exception ex2) { lastError = ex2; }
-                }
-                // 思考模型：思考内容把 max_tokens 吃光 → 加大输出额度再试（每批 8 条比 1 条更容易撞上）
-                if (LooksTruncated(ex))
-                {
-                    var current = ctx.Settings.MaxTokens <= 0 ? 1024 : ctx.Settings.MaxTokens;
-                    var bigger = Math.Min(8192, Math.Max(2048, current * 2));
-                    if (bigger > current)
-                    {
                         try
                         {
-                            var roomy = WithMoreTokens(ctx, bigger);
-                            var r3 = await provider.TranslateBatchAsync(pending.Select(p => p.ProtectedText).ToList(),
-                                source, target, roomy, ct, hint);
-                            EscalatedTokens = bigger;
-                            ctx = roomy;
-                            Log.Warn($"输出被截断，已自动把 max_tokens 提到 {bigger} 重试（这批 {pending.Count} 条）");
-                            return (r3, null);
+                            try
+                            {
+                                var r2 = await provider.TranslateBatchAsync(pending.Select(p => p.ProtectedText).ToList(),
+                                    source, target, quiet, ct, hint);
+                                UsedThinkingFallback = true;
+                                Log.Warn("模型只输出思考内容，已自动改用 /no_think 重试（这批 " + pending.Count + " 条）");
+                                ctx = quiet;
+                                return (r2, null);
+                            }
+                            catch (OperationCanceledException) { throw; }
+                            catch (Exception ex2) { lastError = ex2; }
                         }
-                        catch (OperationCanceledException) { throw; }
-                        catch (Exception ex3)
+                        finally { ctx.ReplaceAccumulatedFrom(quiet); }
+                    }
+                    // 思考模型：思考内容把 max_tokens 吃光 → 加大输出额度再试（每批 8 条比 1 条更容易撞上）
+                    if (LooksTruncated(ex))
+                    {
+                        var current = ctx.Settings.MaxTokens <= 0 ? 1024 : ctx.Settings.MaxTokens;
+                        var bigger = Math.Min(8192, Math.Max(2048, current * 2));
+                        if (bigger > current)
                         {
-                            lastError = ex3;
-                            var roomy2 = WithMoreTokens(ctx, bigger);
-                            ctx = roomy2;
+                            var roomy = WithMoreTokens(ctx, bigger);
+                            try
+                            {
+                                try
+                                {
+                                    var r3 = await provider.TranslateBatchAsync(pending.Select(p => p.ProtectedText).ToList(),
+                                        source, target, roomy, ct, hint);
+                                    EscalatedTokens = bigger;
+                                    ctx = roomy;
+                                    Log.Warn($"输出被截断，已自动把 max_tokens 提到 {bigger} 重试（这批 {pending.Count} 条）");
+                                    return (r3, null);
+                                }
+                                catch (OperationCanceledException) { throw; }
+                                catch (Exception ex3) { lastError = ex3; }
+                            }
+                            finally { ctx.ReplaceAccumulatedFrom(roomy); }
+                            // 保留原有行为：放大额度重试仍失败后，后续普通重试继续使用更大的 max_tokens。
+                            ctx = WithMoreTokens(ctx, bigger);
                         }
                     }
+                    if (attempt < retries) await Task.Delay(400 * (attempt + 1), ct);
                 }
-                if (attempt < retries) await Task.Delay(400 * (attempt + 1), ct);
             }
-        }
 
-        if (pending.Count > 1)
-        {
-            var mid = pending.Count / 2;
-            var (left, leftError) = await TranslatePendingAsync(provider, pending.Take(mid).ToList(),
-                source, target, ctx, hint, 0, ct);
-            if (left is null) return (null, leftError);
-            var (right, rightError) = await TranslatePendingAsync(provider, pending.Skip(mid).ToList(),
-                source, target, ctx, hint, 0, ct);
-            if (right is null) return (null, rightError);
-            return (left.Concat(right).ToList(), null);
+            if (pending.Count > 1)
+            {
+                var mid = pending.Count / 2;
+                var (left, leftError) = await TranslatePendingAsync(provider, pending.Take(mid).ToList(),
+                    source, target, ctx, hint, 0, ct);
+                if (left is null) return (null, leftError);
+                var (right, rightError) = await TranslatePendingAsync(provider, pending.Skip(mid).ToList(),
+                    source, target, ctx, hint, 0, ct);
+                if (right is null) return (null, rightError);
+                return (left.Concat(right).ToList(), null);
+            }
+            return (null, lastError);
         }
-        return (null, lastError);
+        finally { rootContext.ReplaceAccumulatedFrom(ctx); }
     }
     private sealed class ChunkItem
     {

@@ -1,0 +1,31 @@
+真实运行期恢复回归（1.85.28 → 备份的 1.85.27，隔离中文路径副本；含 restore-pending.flag 首次展示/一次性消费验证）
+总体结论：PASS
+
+初始版本：1.85.28.0；GTBox.exe SHA256=1f51c0d43157b1ee5e85783fe9c90117056e23c0dfa70f74f396efe7e9d95bec；gtbox-cli.exe SHA256=92a6253e9e1cf9b4513f02600477a80476653c4fe21389989ee13a8a88558a25。
+真实备份：1.85.27-installtest 的 GTBox.exe/gtbox-cli.exe 复制到 data\pre-update-20261218-065100\bin，manifest FromVersion=1.85.27 且两文件 SHA-256/大小一致。
+
+[PASS] 打开前 UIA：RestoreLastVersionButton enabled=True；RestoreBackupStatusText=可恢复上次版本 v1.85.27（备份时间 2026-12-18 06:50:23，已通过 SHA-256 校验）；初始 UpdateLastResultText=暂无自动升级记录，版本 v1.85.28。
+[PASS] UIA 点击恢复上次版本 → 确认框正文将恢复到备份的旧版本 v1.85.27 → 点击确定 → 通知框即将关闭 GTBox → 点击知道了。
+[PASS] 恢复脚本日志（本机时间）：6:50:47.65 restore requested: v1.85.27 → waiting for GTBox to exit (install dir only: <隔离>\GTBox.exe; pid=30676) → staging v1.85.27 binaries → backing up current binaries → replacing installed binaries with v1.85.27 → 6:50:54.71 restored to v1.85.27, relaunching GTBox；约7秒完成。
+[PASS] 恢复脚本写出 restore-result.txt=OK v1.85.27，并写 restore-pending.flag 供新版本首次启动消费。
+[PASS] 两 exe 恢复：GTBox.exe SHA256=93b2608c58e3bd88a0d80c31ebba11be800d54bf9ea662e13b28904b9cc3fca0（与1.85.27一致） FileVersion=1.85.27.0；gtbox-cli.exe SHA256=c82a7c2334779e6276c346711518287d00f50cdc8d1f20120318c1aea49fbef3（与旧版一致） FileVersion=1.85.27.0。
+[PASS] 自动重启：恢复后目标路径出现新进程 PID 43720（已非原 PID 30676），UIA 窗口 GTBox — 游戏翻译工作台（hwnd=33623658），首次重启可见文本节点81个。
+
+[PASS] 首次自动重启的 1.85.27 页面实际 UIA 文本：
+       - UPDATE REPORT 区域：上次恢复结果：成功（OK v1.85.27）
+       - 恢复状态文本：可恢复上次版本 v1.85.27（备份时间 2026-12-18 06:50:23，已通过 SHA-256 校验）；上次恢复结果：成功（OK v1.85.27）
+       - 精确包含「上次恢复结果：成功（OK v1.85.27）」的文本节点共2个（启动报告 + 恢复状态）。
+[PASS] 首次启动消费 marker：稳定后检查 restore-pending.flag 不存在。
+[PASS] 首次启动后 restore-result.txt 仍存在，内容 OK v1.85.27。
+[PASS] 无事务临时文件残留：隔离根目录无 .gtbox-restore / .gtbox-current；data\updates 仅 restore-last.cmd、restore-last.vbs、restore-result.txt。
+
+关闭首次自动重启的本次自有进程 PID 43720，目标路径进程数归零；以同一隔离 exe/data 与 GTBOX_NEWFRONT_PAGE=5 再次启动 1.85.27（PID 47316，窗口 GTBox — 游戏翻译工作台，hwnd=47256724，UIA 文本节点81个）：
+[PASS] 第二次启动不再显示旧恢复结果：含「上次恢复结果」的文本节点数=0；UPDATE REPORT 区域正文回到「暂无自动升级记录」。
+[PASS] 第二次启动恢复状态文本仅为：可恢复上次版本 v1.85.27（备份时间 2026-12-18 06:50:23，已通过 SHA-256 校验），不再拼接恢复结果。
+[PASS] 第二次启动后 restore-pending.flag 仍不存在，restore-result.txt 仍存在且内容 OK v1.85.27。
+[PASS] 第二次启动后两 exe 哈希仍为上述 1.85.27 值，FileVersion 均为 1.85.27.0；事务临时文件残留仍为0。
+
+结论：1.85.28→1.85.27 真实 UIA 恢复全流程成功；恢复后的 1.85.27 含 marker 消费逻辑，首次自动重启展示「上次恢复结果：成功（OK v1.85.27）」一次并消费 flag，保留 result；再次启动不显示旧结果。
+证据仅小文本/日志，无 exe。
+
+清理：仅终止本次测试自有的隔离进程（首次重启 PID 43720 已先关闭；第二次启动 PID 47316 在采集后停止）；隔离临时目录已删除；未改源码、未构建、未动 H:。
