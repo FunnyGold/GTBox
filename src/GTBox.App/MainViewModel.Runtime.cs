@@ -39,7 +39,17 @@ public sealed partial class MainViewModel
         }
     }
 
-    private async Task RunInHostAsync()
+    private Task RunInHostAsync() => RunInHostCoreAsync(false);
+
+    /// <summary>游戏库卡片「注入运行」：不要求已有译文，不写回译文、不弹翻译提示，直接走运行时注入/嵌入。</summary>
+    public async Task InjectRunAsync(GameEntry game)
+    {
+        if (game is null || Busy) return;
+        SelectedGame = game;
+        await RunInHostCoreAsync(true);
+    }
+
+    private async Task RunInHostCoreAsync(bool injectOnly)
     {
         if (SelectedGame is null) return;
         var game = SelectedGame;
@@ -71,7 +81,7 @@ public sealed partial class MainViewModel
 
         var project = Project ?? ProjectStore.Load(game.Id);
         var translated = project?.Segments.Count(s => !string.IsNullOrWhiteSpace(s.Translated)) ?? 0;
-        if (translated == 0)
+        if (!injectOnly && translated == 0)
         {
             var go = Ui.Confirm($"「{game.DisplayTitle}」还没有已翻译的条目。\n\n" +
                                 "现在打开宿主只会显示原文；先「提取 → 翻译/导入」再来，翻译会自动生效。\n\n仍然打开吗？");
@@ -80,7 +90,7 @@ public sealed partial class MainViewModel
 
         if (plan.Mode == RuntimeHostMode.Embed)
         {
-            if (translated > 0)
+            if (!injectOnly && translated > 0)
             {
                 var applyFirst = Ui.Confirm(
                     $"「{game.DisplayTitle}」有 {translated:N0} 条已翻译。\n\n" +

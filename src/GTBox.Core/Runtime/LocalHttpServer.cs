@@ -48,6 +48,23 @@ public sealed class LocalHttpServer : IDisposable
         return new LocalHttpServer(root, port);
     }
 
+    /// <summary>
+    /// WebView2 的 localStorage/存档按 origin（含端口）隔离：为同一游戏稳定选一个优先端口，
+    /// 避免每次随机端口导致上次会话的存档“消失”。端口被占用时顺序试探，最后回退随机端口。
+    /// </summary>
+    public static LocalHttpServer StartForGame(string root, string gameId)
+    {
+        uint h = 2166136261;
+        foreach (var ch in gameId ?? "") { h ^= ch; h *= 16777619; }
+        var preferred = 37000 + (int)(h % 18000);
+        for (var i = 0; i < 24; i++)
+        {
+            try { return Start(root, preferred + i); }
+            catch (SocketException) { }
+        }
+        return Start(root);
+    }
+
     private async Task LoopAsync()
     {
         while (!_cts.IsCancellationRequested)

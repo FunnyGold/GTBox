@@ -5,6 +5,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Threading;
 using GTBox.Core.Models;
 using GTBox.Core.NativeMemory;
 using GTBox.Core.Storage;
@@ -17,6 +18,13 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     private readonly MainViewModel _vm;
     private int _libraryFilter; // 0 全部 / 1 已译完 / 2 翻译中 / 3 未翻译 / 4 不可运行
     private int _translateFilter; // 0 全部 / 1 待翻译 / 2 已翻译 / 3 失败
+    private sealed record ProjectCardStats(int Total, int Done, long Stamp);
+    private readonly Dictionary<string, ProjectCardStats> _projectStats = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, LibraryCard> _libraryCardCache = new(StringComparer.OrdinalIgnoreCase);
+    private bool _libraryRefreshQueued;
+    private bool _translateRefreshQueued;
+    private bool _statsWorkerRunning;
+    private readonly DispatcherTimer _translateSearchDebounce = new() { Interval = TimeSpan.FromMilliseconds(180) };
     public ObservableCollection<Segment> TranslateRows { get; } = new();
     public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
     public string PendingText => Math.Max(0, (_vm.Project?.Total ?? 0) - (_vm.Project?.DoneCount ?? 0)).ToString("N0");
@@ -34,6 +42,7 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         public double Progress { get; init; }
         public string ActionLabel { get; init; } = "";
         public bool IsRunAction { get; init; }
+        public bool CanInjectRun => Game.Exists && GTBox.Core.Runtime.RuntimeHostPlanner.Plan(Game).Supported;
         public Brush ActionBackground => IsRunAction ? new SolidColorBrush(Color.FromRgb(0xC8, 0x25, 0x1C)) : new SolidColorBrush(Color.FromRgb(0x17, 0x14, 0x0F));
         public Brush ActionForeground => IsRunAction ? Brushes.White : new SolidColorBrush(Color.FromRgb(0xF5, 0xEE, 0xE0));
     }
@@ -61,8 +70,10 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         InitializeComponent();
         _vm = new MainViewModel(this);
         DataContext = _vm;
+        Closed += (_, _) => { try { _vm.OnClosing(); } catch { } };
         PreviewKeyDown += OnGlobalKeyDown;
-        _vm.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(MainViewModel.SearchText)) RefreshLibraryCards(); };
+        _translateSearchDebounce.Tick += (_, _) => { _translateSearchDebounce.Stop(); RefreshTranslateRows(); };
+        _vm.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(MainViewModel.SearchText)) ScheduleLibraryRefresh(); };
         _vm.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName is nameof(MainViewModel.Project) or nameof(MainViewModel.SelectedGame))
@@ -71,8 +82,8 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
                 RefreshTranslateRows();
             }
         };
-        _vm.FilteredGames.CollectionChanged += (_, _) => RefreshLibraryCards();
-        _vm.Segments.CollectionChanged += (_, _) => RefreshTranslateRows();
+        _vm.FilteredGames.CollectionChanged += (_, _) => ScheduleLibraryRefresh();
+        _vm.Segments.CollectionChanged += (_, _) => ScheduleTranslateRefresh();
         RefreshLibraryCards();
         RefreshTranslateRows();
         // 新前端进入时默认选中第一项，保证翻译中心能直接显示真实项目/进度（旧窗口的选择仍可被用户点击替换）。
@@ -101,46 +112,129 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
 
     private void OnOpenCommandPaletteClick(object sender, RoutedEventArgs e) => OpenCommandPalette();
 
+    /// <summary>把一次批量重建中的大量 CollectionChanged 合并成一次 UI 刷新，避免 O(N²) 卡顿。</summary>
+    private void ScheduleLibraryRefresh()
+    {
+        if (_libraryRefreshQueued) return;
+        _libraryRefreshQueued = true;
+        Dispatcher.BeginInvoke(new Action(() => { _libraryRefreshQueued = false; RefreshLibraryCards(); }), DispatcherPriority.Background);
+    }
+
+    private void ScheduleTranslateRefresh()
+    {
+        if (_translateRefreshQueued) return;
+        _translateRefreshQueued = true;
+        Dispatcher.BeginInvoke(new Action(() => { _translateRefreshQueued = false; RefreshTranslateRows(); }), DispatcherPriority.Background);
+    }
+
     private void OpenCommandPalette() => new CommandPalette(_vm) { Owner = this }.ShowDialog();
 
     private void RefreshLibraryCards()
     {
         try
         {
-            var cards = new List<LibraryCard>();
+            var wanted = new List<LibraryCard>();
             foreach (var g in _vm.FilteredGames.ToList())
             {
-                TranslationProject p;
-                try { p = ProjectStore.Load(g.Id) ?? new TranslationProject { GameId = g.Id }; }
-                catch { p = new TranslationProject { GameId = g.Id }; }
-                var total = p.Total;
-                var done = p.DoneCount;
+                var stats = TryGetProjectStats(g.Id);
+                var known = stats is not null;
+                var total = stats?.Total ?? 0;
+                var done = stats?.Done ?? 0;
                 var pct = total > 0 ? Math.Round(done * 100.0 / total, 1) : 0;
                 var runnable = g.Exists;
                 var translated = total > 0 && done > 0;
                 var bucket = !runnable ? 4 : (total > 0 && done >= total ? 1 : (translated ? 2 : 3));
                 if (_libraryFilter != 0 && bucket != _libraryFilter) continue;
-                var meta = total > 0 ? $"{total:N0} 条 · 已译 {pct:0.#}%" : "尚未提取 · 可扫描";
+                var meta = !known ? "正在读取项目统计…" : (total > 0 ? $"{total:N0} 条 · 已译 {pct:0.#}%" : "尚未提取 · 可扫描");
                 var status = !runnable ? "不可运行" : (translated ? "可运行" : "待翻译");
                 var brush = !runnable || !translated ? new SolidColorBrush(Color.FromRgb(0xC8, 0x25, 0x1C)) : new SolidColorBrush(Color.FromRgb(0x35, 0x58, 0x3F));
-                cards.Add(new LibraryCard
+                if (_libraryCardCache.TryGetValue(g.Id, out var old) && old.Meta == meta && old.StatusText == status && old.Progress == pct && old.Game.Exists == runnable)
+                    wanted.Add(old);
+                else
                 {
-                    Game = g, Meta = meta, StatusText = status, StatusBrush = brush, Progress = pct,
-                    ActionLabel = translated && runnable ? "注入运行" : "开始翻译",
-                    IsRunAction = translated && runnable
-                });
+                    var fresh = new LibraryCard
+                    {
+                        Game = g, Meta = meta, StatusText = status, StatusBrush = brush, Progress = pct,
+                        ActionLabel = translated && runnable ? "注入运行" : "开始翻译",
+                        IsRunAction = translated && runnable
+                    };
+                    _libraryCardCache[g.Id] = fresh;
+                    wanted.Add(fresh);
+                }
             }
-            LibraryCards.Clear();
-            foreach (var c in cards) LibraryCards.Add(c);
+            // 保留已有卡片对象与封面，只做最小增删/移动；避免搜索时每按一键重建全部卡片和图片。
+            for (var i = 0; i < wanted.Count; i++)
+            {
+                if (i < LibraryCards.Count && ReferenceEquals(LibraryCards[i], wanted[i])) continue;
+                var existingIndex = -1;
+                for (var j = i + 1; j < LibraryCards.Count; j++)
+                    if (ReferenceEquals(LibraryCards[j], wanted[i])) { existingIndex = j; break; }
+                if (existingIndex >= 0) LibraryCards.Move(existingIndex, i);
+                else LibraryCards.Insert(i, wanted[i]);
+            }
+            while (LibraryCards.Count > wanted.Count) LibraryCards.RemoveAt(LibraryCards.Count - 1);
             if (ChipAllText is not null)
             {
-                ChipAllText.Text = $"全部 {_vm.DesignTotalGamesText}";
-                ChipDoneText.Text = $"已译完 {_vm.DesignCompletedProjectsText}";
-                ChipUntranslatedText.Text = $"未翻译 {_vm.FilteredGames.Count(c => { try { return c.Exists && (ProjectStore.Load(c.Id)?.DoneCount ?? 0) == 0; } catch { return false; } })}";
-                ChipBrokenText.Text = $"不可运行 {_vm.DesignTotalGames - _vm.DesignRunnableGames}";
+                var runnable = 0; var completed = 0; var untranslated = 0; var translatedTotal = 0; var statsKnown = 0;
+                foreach (var g in _vm.Games)
+                {
+                    if (g.Exists) runnable++;
+                    var st = TryGetProjectStats(g.Id);
+                    if (st is null) continue;
+                    statsKnown++;
+                    translatedTotal += st.Done;
+                    if (st.Total > 0 && st.Done >= st.Total) completed++;
+                    if (g.Exists && st.Done == 0) untranslated++;
+                }
+                ChipAllText.Text = $"全部 {_vm.Games.Count}";
+                ChipDoneText.Text = $"已译完 {completed}";
+                ChipUntranslatedText.Text = $"未翻译 {untranslated}";
+                ChipBrokenText.Text = $"不可运行 {_vm.Games.Count - runnable}";
+                if (LibraryCompletedText is not null) LibraryCompletedText.Text = statsKnown == _vm.Games.Count ? completed.ToString() : "…";
+                if (LibraryTranslatedText is not null) LibraryTranslatedText.Text = statsKnown == _vm.Games.Count ? translatedTotal.ToString("N0") : "…";
             }
         }
         catch { }
+    }
+
+    private ProjectCardStats? TryGetProjectStats(string gameId)
+    {
+        long stamp = 0;
+        try
+        {
+            var path = ProjectStore.PathFor(gameId);
+            if (File.Exists(path)) stamp = File.GetLastWriteTimeUtc(path).Ticks;
+        }
+        catch { }
+        if (_projectStats.TryGetValue(gameId, out var hit) && hit.Stamp == stamp) return hit;
+        // 项目 JSON 很大（部分数万条）：绝不在 UI 线程同步解析；单个后台工作线程顺序读取，全部完成后只刷新一次卡片。
+        StartProjectStatsWorker();
+        return null;
+    }
+
+    private void StartProjectStatsWorker()
+    {
+        if (_statsWorkerRunning) return;
+        _statsWorkerRunning = true;
+        var ids = _vm.Games.Select(g => g.Id).ToList();
+        _ = Task.Run(() =>
+        {
+            var results = new List<(string Id, ProjectCardStats Stats)>();
+            foreach (var id in ids)
+            {
+                long stamp = 0;
+                try { var path = ProjectStore.PathFor(id); if (File.Exists(path)) stamp = File.GetLastWriteTimeUtc(path).Ticks; } catch { }
+                var total = 0; var done = 0;
+                try { var p = ProjectStore.Load(id); if (p is not null) { total = p.Total; done = p.DoneCount; } } catch { }
+                results.Add((id, new ProjectCardStats(total, done, stamp)));
+            }
+            Dispatcher.BeginInvoke(new Action(() =>
+            {
+                foreach (var r in results) _projectStats[r.Id] = r.Stats;
+                _statsWorkerRunning = false;
+                ScheduleLibraryRefresh();
+            }), DispatcherPriority.Background);
+        });
     }
 
     private void OnLibraryFilterClick(object sender, RoutedEventArgs e)
@@ -217,7 +311,11 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         }
     }
 
-    private void OnTranslateSearchChanged(object sender, TextChangedEventArgs e) => RefreshTranslateRows();
+    private void OnTranslateSearchChanged(object sender, TextChangedEventArgs e)
+    {
+        _translateSearchDebounce.Stop();
+        _translateSearchDebounce.Start();
+    }
 
     private void OnTranslationEditorLostFocus(object sender, RoutedEventArgs e)
     {
@@ -266,6 +364,21 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
                 if (_vm.RunInHostCommand.CanExecute(null)) _vm.RunInHostCommand.Execute(null);
             }
             else _vm.PageIndex = 1;
+        }
+    }
+
+    private async void OnCardInjectRunClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: LibraryCard card })
+            await _vm.InjectRunAsync(card.Game);
+    }
+
+    private void OnCardTranslateClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: LibraryCard card })
+        {
+            _vm.SelectedGame = card.Game;
+            _vm.PageIndex = 1;
         }
     }
 

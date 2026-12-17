@@ -469,7 +469,7 @@ public partial class RuntimeHostWindow : Window
         {
             if (_plan.Mode == RuntimeHostMode.StaticHttp)
             {
-                _server = LocalHttpServer.Start(_plan.ServeRoot!);
+                _server = LocalHttpServer.StartForGame(_plan.ServeRoot!, _game.Id);
                 // 词典走本地服务下发：78k 条用分块 Object.assign 要好几分钟，页面 fetch 一次只要 1~2 秒
                 try
                 {

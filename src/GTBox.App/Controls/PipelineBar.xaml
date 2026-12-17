@@ -1,4 +1,4 @@
-<UserControl x:Class="GTBox.App.Controls.PipelineBar"
+﻿<UserControl x:Class="GTBox.App.Controls.PipelineBar"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Border Style="{StaticResource CardBorder}" Padding="14,11">
@@ -23,7 +23,7 @@
                                     Command="{Binding Command}" ToolTip="{Binding ToolTip}"
                                     Background="{Binding StepBackground}" BorderBrush="{Binding StepBorderBrush}">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Border Width="22" Height="22" CornerRadius="11" BorderThickness="1"
+                                    <Border Width="22" Height="22" CornerRadius="0" BorderThickness="1"
                                             Background="{Binding DotBackground}"
                                             BorderBrush="{Binding DotBorder}">
                                         <TextBlock Text="{Binding DotText}" FontSize="11" FontWeight="Bold"

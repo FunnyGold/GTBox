@@ -56,8 +56,8 @@ public partial class RuntimeHostView : UserControl
         try
         {
             if (plan.Mode == RuntimeHostMode.StaticHttp)
-                _server = LocalHttpServer.Start(plan.ServeRoot!);
-            var udf = Path.Combine(AppPaths.DataDir, "webview2");
+                _server = LocalHttpServer.StartForGame(plan.ServeRoot!, game.Id);
+            var udf = Path.Combine(AppPaths.DataDir, "webview2", game.Id);
             Directory.CreateDirectory(udf);
             var env = await CoreWebView2Environment.CreateAsync(null, udf);
             await _web.EnsureCoreWebView2Async(env);

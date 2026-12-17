@@ -287,7 +287,7 @@ public static class EngineDetector
             .ToList();
     }
 
-    public static List<DetectedEngine> ScanFolder(string dir, int maxDepth = 2)
+    public static List<DetectedEngine> ScanFolder(string dir, int maxDepth = int.MaxValue)
     {
         var found = new List<DetectedEngine>();
         void Walk(string path, int depth)
@@ -306,7 +306,15 @@ public static class EngineDetector
                 foreach (var sub in Directory.EnumerateDirectories(path))
                 {
                     var name = Path.GetFileName(sub);
-                    if (name.StartsWith('.') || name.Equals("node_modules", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (name.StartsWith('.') || name.Equals("node_modules", StringComparison.OrdinalIgnoreCase)
+                        || name.Equals("__pycache__", StringComparison.OrdinalIgnoreCase)
+                        || name.Equals("$RECYCLE.BIN", StringComparison.OrdinalIgnoreCase)
+                        || name.Equals("System Volume Information", StringComparison.OrdinalIgnoreCase)) continue;
+                    try
+                    {
+                        if ((File.GetAttributes(sub) & FileAttributes.ReparsePoint) != 0) continue; // 避免符号链接循环
+                    }
+                    catch { continue; }
                     Walk(sub, depth + 1);
                 }
             }

@@ -62,6 +62,10 @@ public sealed class EmptyToVisibilityConverter : IValueConverter
 
 public sealed class CoverConverter : IValueConverter
 {
+    private sealed record Entry(DateTime WriteUtc, object? Image);
+    private static readonly Dictionary<string, Entry> Cache = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly object Sync = new();
+
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
         var path = value as string;
@@ -69,6 +73,11 @@ public sealed class CoverConverter : IValueConverter
         {
             try
             {
+                var writeUtc = System.IO.File.GetLastWriteTimeUtc(path);
+                lock (Sync)
+                {
+                    if (Cache.TryGetValue(path, out var hit) && hit.WriteUtc == writeUtc) return hit.Image!;
+                }
                 var bmp = new System.Windows.Media.Imaging.BitmapImage();
                 bmp.BeginInit();
                 bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
@@ -76,6 +85,7 @@ public sealed class CoverConverter : IValueConverter
                 bmp.UriSource = new Uri(path, UriKind.Absolute);
                 bmp.EndInit();
                 bmp.Freeze();
+                lock (Sync) Cache[path] = new Entry(writeUtc, bmp);
                 return bmp;
             }
             catch { }

@@ -26,6 +26,12 @@ public class ResidueWindow : Window
         Title = $"漏翻检查 · {game.DisplayTitle}";
         Height = 640; Width = 860;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        WindowStyle = WindowStyle.None;
+        ResizeMode = ResizeMode.NoResize;
+        Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xEF, 0xE6, 0xD4));
+        Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x17, 0x14, 0x0F));
+        FontFamily = new System.Windows.Media.FontFamily("Microsoft YaHei UI");
+        Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/GTBox;component/Themes/Constructivist.xaml") });
 
         var root = new Grid();
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
@@ -37,7 +43,9 @@ public class ResidueWindow : Window
         var title = new TextBlock
         {
             Text = $"漏翻检查报告 · {game.DisplayTitle}",
-            FontSize = 20, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 6)
+            Foreground = (System.Windows.Media.Brush)FindResource("CInk"),
+            FontFamily = (System.Windows.Media.FontFamily)FindResource("CDisplayFont"),
+            FontSize = 22, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 6)
         };
         root.Children.Add(title);
         Grid.SetRow(title, 0);
@@ -47,7 +55,7 @@ public class ResidueWindow : Window
             Text = $"项目 {report.ProjectSegments} 段（已译 {report.ProjectTranslated}） · " +
                    $"重新提取 {report.FreshExtracted} 段/{report.FilesScanned} 文件 · " +
                    $"未提取 {report.UnExtractedCount} · 未翻译 {report.UntranslatedCount} · 解析失败 {report.ParseFailedCount}",
-            Foreground = (System.Windows.Media.Brush)FindResource("Muted"),
+            Foreground = (System.Windows.Media.Brush)FindResource("CMuted"),
             FontSize = 12, Margin = new Thickness(0, 0, 0, 10), TextWrapping = TextWrapping.Wrap
         };
         root.Children.Add(counts);
@@ -56,8 +64,10 @@ public class ResidueWindow : Window
         var list = new ListBox
         {
             ItemsSource = null,
-            Background = (System.Windows.Media.Brush)FindResource("Card"),
-            BorderBrush = (System.Windows.Media.Brush)FindResource("Border"),
+            Background = (System.Windows.Media.Brush)FindResource("CCard"),
+            Foreground = (System.Windows.Media.Brush)FindResource("CInk"),
+            BorderBrush = (System.Windows.Media.Brush)FindResource("CInk"),
+            BorderThickness = new Thickness(2),
             Padding = new Thickness(6)
         };
         list.ItemTemplate = BuildTemplate();
@@ -88,16 +98,16 @@ public class ResidueWindow : Window
             HorizontalAlignment = HorizontalAlignment.Right,
             Margin = new Thickness(0, 10, 0, 0)
         };
-        var addButton = new Button { Content = "把「未提取」加入项目", Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 0, 8, 0) };
+        var addButton = new Button { Content = "把「未提取」加入项目", Style = (Style)FindResource("CButtonInk"), Margin = new Thickness(0, 0, 8, 0) };
         addButton.Click += (_, _) => AddToProject();
         addButton.IsEnabled = report.UnExtractedCount > 0;
-        var copyButton = new Button { Content = "复制清单", Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 0, 8, 0) };
+        var copyButton = new Button { Content = "复制清单", Style = (Style)FindResource("CButtonPaper"), Foreground = (System.Windows.Media.Brush)FindResource("CInk"), Margin = new Thickness(0, 0, 8, 0) };
         copyButton.Click += (_, _) =>
         {
             try { Clipboard.SetText(report.Summary() + Environment.NewLine + string.Join(Environment.NewLine, report.Items.Take(500).Select(i => $"[{i.Kind}] {i.Text}"))); }
             catch { }
         };
-        var closeButton = new Button { Content = "关闭", Padding = new Thickness(16, 5, 16, 5), IsCancel = true };
+        var closeButton = new Button { Content = "关闭", Style = (Style)FindResource("CButtonSignal"), IsCancel = true };
         closeButton.Click += (_, _) => Close();
         bar.Children.Add(addButton);
         bar.Children.Add(copyButton);

@@ -183,9 +183,10 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         CloudPerfPresetCommand = new RelayCommand(ApplyCloudPreset);
         LocalGpuPresetCommand = new RelayCommand(ApplyLocalGpuPreset);
 
-        _timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(700) };
-        _timer.Tick += (_, _) => RefreshStats();
-        _timer.Start();
+        // 旧版每700ms在 UI 线程重算流程/探测游戏目录（Twine 还会读文件头），持续造成卡顿。
+        // 现在状态变化时由具体操作主动 RefreshStats/RefreshPipeline，不再后台轮询。
+        _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(10) };
+        _timer.Tick += (_, _) => { if (Busy) OnPropertyChanged(nameof(StatsText)); };
 
         Log.Message += OnLog;
         StatusText = $"已加载 {Games.Count} 个游戏 · 数据目录 {AppPaths.DataDir}";
@@ -636,7 +637,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             OnPropertyChanged(nameof(GamePath));
             OnPropertyChanged(nameof(CoverImagePath));
             Settings.LastGameId = value?.Id ?? "";
-            SettingsStore.Save(Settings);
+            SaveSettingsDebounced();
             LoadProjectForSelected();
             RefreshCommands();
             _ = RefreshFontInfoAsync();
@@ -1263,7 +1264,23 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         Cache.Save(true);
     }
 
-    private void SaveSettingsDebounced() => SettingsStore.Save(Settings);
+    private DispatcherTimer? _settingsSaveTimer;
+    private void SaveSettingsDebounced()
+    {
+        var app = System.Windows.Application.Current;
+        if (app is null) { SettingsStore.Save(Settings); return; }
+        if (_settingsSaveTimer is null)
+        {
+            _settingsSaveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(450) };
+            _settingsSaveTimer.Tick += (_, _) =>
+            {
+                _settingsSaveTimer!.Stop();
+                try { SettingsStore.Save(Settings); } catch { }
+            };
+        }
+        _settingsSaveTimer.Stop();
+        _settingsSaveTimer.Start();
+    }
 
     // ───────────── 游戏库操作 ─────────────
 
@@ -1338,10 +1355,11 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                     Title = det.Title,
                     AddedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
                 };
-                var added = Library.AddOrUpdate(entry);
+                var added = Library.AddOrUpdate(entry, save: false);
                 if (!Games.Any(g => g.Id == added.Id)) Games.Add(added);
                 count++;
             }
+            if (count > 0) Library.Save();
             RebuildFilteredGames();
             OnPropertyChanged(nameof(GameCountText));
             StatusText = $"扫描完成，新增/更新 {count} 个游戏";
@@ -3446,6 +3464,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public void OnClosing()
     {
         _timer.Stop();
+        _settingsSaveTimer?.Stop();
         Log.Message -= OnLog;
         SaveSettings();
     }

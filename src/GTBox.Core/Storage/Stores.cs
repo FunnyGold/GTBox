@@ -58,7 +58,7 @@ public sealed class LibraryStore
     public GameEntry? FindByRoot(string root)
         => Games.FirstOrDefault(g => string.Equals(Normalize(g.RootDir), Normalize(root), StringComparison.OrdinalIgnoreCase));
 
-    public GameEntry AddOrUpdate(GameEntry entry)
+    public GameEntry AddOrUpdate(GameEntry entry, bool save = true)
     {
         var existing = Games.FirstOrDefault(g => g.Id == entry.Id)
                        ?? Games.FirstOrDefault(g => string.Equals(Normalize(g.RootDir), Normalize(entry.RootDir), StringComparison.OrdinalIgnoreCase));
@@ -70,12 +70,12 @@ public sealed class LibraryStore
             existing.EngineName = entry.EngineName;
             if (string.IsNullOrWhiteSpace(existing.Title)) existing.Title = entry.Title;
             if (string.IsNullOrWhiteSpace(existing.CoverPath)) existing.CoverPath = entry.CoverPath;
-            Save();
+            if (save) Save();
             return existing;
         }
         if (entry.AddedAt == 0) entry.AddedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
         Games.Add(entry);
-        Save();
+        if (save) Save();
         return entry;
     }
 
