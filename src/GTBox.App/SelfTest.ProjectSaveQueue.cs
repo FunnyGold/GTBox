@@ -177,6 +177,29 @@ public static partial class SelfTest
                 restoredOk && revBase > revBefore && afterRestore.Revision > revBase && afterRestore.Segments[0].Translated == "ABA-BASE"
                 && !abaOk && diskAfterAba == "ABA-BASE",
                 $"restored={restoredOk} revBefore={revBefore} revBase={revBase} afterRestore={afterRestore.Revision} abaOk={abaOk} disk={diskAfterAba}");
+
+            // 12) 小写 revision / 属性重排仍必须被结构化解析；损坏 JSON/负 revision 必须拒绝读取并不覆盖
+            var lowerPath = ProjectStore.PathFor(gameId);
+            var lowerRaw = File.ReadAllText(lowerPath).Replace("\"Revision\":", "\"revision\":");
+            var lowerProj = System.Text.Json.JsonSerializer.Serialize(
+                System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, System.Text.Json.JsonElement>>(lowerRaw),
+                new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
+            File.WriteAllText(lowerPath, lowerProj);
+            var lowerLoaded = ProjectStore.Load(gameId);
+            var lowerOk = lowerLoaded is not null && lowerLoaded.Revision == afterRestore.Revision
+                && ProjectSaveQueue.Enqueue(lowerLoaded!, "lower-revision-unchanged").GetAwaiter().GetResult();
+            Check("结构化JSON：小写 revision 仍正确读取，内容不变保存为技能跳过而不误判冲突",
+                lowerOk && ProjectStore.Load(gameId)?.Revision == afterRestore.Revision,
+                $"lowerOk={lowerOk} rev={(lowerLoaded?.Revision)} expected={afterRestore.Revision}");
+
+            var corruptRaw = "{\"GameId\":\"" + gameId + "\",\"Revision\":-1}";
+            File.WriteAllText(lowerPath, corruptRaw);
+            var corruptLoaded = ProjectStore.Load(gameId);
+            var corruptNoBase = Make("NO-BASELINE-CORRUPT"); corruptNoBase.AllowLegacyOverwrite = false;
+            var corruptOk = ProjectSaveQueue.Enqueue(corruptNoBase, "corrupt").GetAwaiter().GetResult();
+            Check("结构化JSON：负 Revision/损坏内容拒绝读取；无基线新对象不覆盖且原文件字节保留",
+                corruptLoaded is null && !corruptOk && File.ReadAllText(lowerPath) == corruptRaw,
+                $"loaded={(corruptLoaded is null ? "null" : "obj")} ok={corruptOk} preserved={File.ReadAllText(lowerPath) == corruptRaw}");
         }
         catch (Exception ex)
         {

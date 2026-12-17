@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using GTBox.Core.Models;
 
@@ -118,12 +119,17 @@ public sealed class ProjectStore
         try
         {
             var raw = ReadAllTextShared(f);
+            if (!TryReadProjectState(raw, out var hash, out var rev))
+            {
+                Log.Warn("读取翻译项目失败：JSON 损坏或 Revision 非法，未加载且原文件保留");
+                return null;
+            }
             var loaded = JsonSerializer.Deserialize<TranslationProject>(raw, Options);
             if (loaded is not null)
             {
-                loaded.Revision = ReadRevision(raw);
+                loaded.Revision = rev;
                 loaded.BaselineRevision = loaded.Revision;
-                loaded.BaselineHash = NormalizedHash(raw);
+                loaded.BaselineHash = hash;
                 loaded.WriteOwnerId = Guid.NewGuid().ToString("N");
             }
             return loaded;
@@ -207,27 +213,88 @@ public sealed class ProjectStore
         catch { return null; }
     }
 
-    private static readonly Regex UpdatedAtRegex = new("\"UpdatedAt\"\\s*:\\s*\\d+", RegexOptions.Compiled);
-    private static readonly Regex RevisionRegex = new("\"Revision\"\\s*:\\s*\\d+", RegexOptions.Compiled);
-
-    private static string NormalizedHash(string json)
+    private static readonly JsonDocumentOptions StrictJsonOptions = new()
     {
-        var s = UpdatedAtRegex.Replace(json, "\"UpdatedAt\":0", 1);
-        s = RevisionRegex.Replace(s, "\"Revision\":0", 1);
-        return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(s)));
-    }
+        AllowTrailingCommas = false,
+        CommentHandling = JsonCommentHandling.Disallow
+    };
 
-    private static long ReadRevision(string json)
+    /// <summary>严格解析项目 JSON 并计算结构化规范化哈希：根必须是对象；Revision 大小写不敏感且必须为非负整数；
+    /// 仅忽略根 UpdatedAt/Revision，对象键递归排序、数组保持原顺序，不再用文本正则替换。</summary>
+    private static bool TryReadProjectState(string json, out string? hash, out long revision)
     {
+        hash = null; revision = 0;
         try
         {
-            using var doc = JsonDocument.Parse(json);
-            if (doc.RootElement.ValueKind == JsonValueKind.Object
-                && doc.RootElement.TryGetProperty("Revision", out var rp) && rp.TryGetInt64(out var rev))
-                return Math.Max(0, rev);
+            var node = JsonNode.Parse(json, documentOptions: StrictJsonOptions);
+            if (node is not JsonObject root) return false;
+            bool sawRevision = false;
+            foreach (var kv in root)
+            {
+                if (!string.Equals(kv.Key, "Revision", StringComparison.OrdinalIgnoreCase)) continue;
+                if (sawRevision || kv.Value is not JsonValue rv || !rv.TryGetValue<long>(out var r) || r < 0) return false;
+                sawRevision = true; revision = r;
+            }
+            hash = CanonicalHash(root);
+            return true;
         }
-        catch { }
-        return 0;
+        catch { return false; }
+    }
+
+    private static string CanonicalHash(JsonObject root)
+    {
+        var sb = new StringBuilder();
+        WriteCanonical(root, sb, true);
+        return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(sb.ToString())));
+    }
+
+    private static void WriteCanonical(JsonNode? node, StringBuilder sb, bool isRoot)
+    {
+        switch (node)
+        {
+            case null: sb.Append("null"); break;
+            case JsonObject obj:
+                sb.Append('{');
+                bool first = true;
+                foreach (var kv in obj.OrderBy(k => k.Key, StringComparer.Ordinal))
+                {
+                    if (isRoot && (string.Equals(kv.Key, "UpdatedAt", StringComparison.OrdinalIgnoreCase)
+                                   || string.Equals(kv.Key, "Revision", StringComparison.OrdinalIgnoreCase))) continue;
+                    if (!first) sb.Append(',');
+                    first = false;
+                    sb.Append(JsonSerializer.Serialize(kv.Key));
+                    sb.Append(':');
+                    WriteCanonical(kv.Value, sb, false);
+                }
+                sb.Append('}');
+                break;
+            case JsonArray arr:
+                sb.Append('[');
+                for (int i = 0; i < arr.Count; i++)
+                {
+                    if (i > 0) sb.Append(',');
+                    WriteCanonical(arr[i], sb, false);
+                }
+                sb.Append(']');
+                break;
+            default:
+                sb.Append(node.ToJsonString());
+                break;
+        }
+    }
+
+    private static string CandidateHash(ProjectSnapshot candidate)
+    {
+        var node = JsonSerializer.SerializeToNode(candidate with { UpdatedAt = 0, Revision = 0 }, Options);
+        if (node is not JsonObject root) throw new InvalidOperationException("候选项目序列化结果不是对象");
+        return CanonicalHash(root);
+    }
+
+    private static long NextRevision(params long[] revisions)
+    {
+        var max = revisions.Length == 0 ? 0 : revisions.Max();
+        if (max == long.MaxValue) throw new OverflowException("项目修订号已达到上限");
+        return max + 1;
     }
 
     /// <summary>
@@ -248,11 +315,15 @@ public sealed class ProjectStore
             string? diskHash = null; long diskRev = 0; bool diskCorrupt = false;
             if (diskExists)
             {
-                try { var raw = ReadAllTextShared(f); diskHash = NormalizedHash(raw); diskRev = ReadRevision(raw); }
+                try
+                {
+                    var raw = ReadAllTextShared(f);
+                    if (TryReadProjectState(raw, out diskHash, out diskRev)) { }
+                    else diskCorrupt = true;
+                }
                 catch { diskCorrupt = true; }
             }
-            var candidateForHash = snapshot with { UpdatedAt = 0, Revision = 0 };
-            var candidateHash = NormalizedHash(JsonSerializer.Serialize(candidateForHash, Options));
+            var candidateHash = CandidateHash(snapshot);
             var baselineHash = snapshot.BaselineHash;
             var baselineRev = snapshot.BaselineRevision;
             bool hasBaseline = baselineHash is not null;
@@ -282,7 +353,7 @@ public sealed class ProjectStore
                 bool sameAsOwn = ownLastHash is not null && !diskCorrupt && diskHash == ownLastHash && diskRev == ownLastRevision;
                 if (sameAsOwn)
                 {
-                    long nextRevOwn = Math.Max(diskRev, ownLastRevision) + 1;
+                    long nextRevOwn = NextRevision(diskRev, ownLastRevision);
                     long nowOwn = DateTimeOffset.Now.ToUnixTimeMilliseconds();
                     var finalOwn = snapshot with { UpdatedAt = nowOwn, Revision = nextRevOwn };
                     var jsonOwn = JsonSerializer.Serialize(finalOwn, Options);
@@ -293,13 +364,13 @@ public sealed class ProjectStore
                     return new(ProjectWriteResult.Written, diskHash, null, null, candidateHash, nextRevOwn, nowOwn);
                 }
                 // 无基线的新对象第一次写时磁盘上已经有同名项目：默认判冲突，不再静默覆盖外部版本。
-                var diskCopy = diskCorrupt ? null : PreserveConflictCopy(gameId, f);
-                var localJson = JsonSerializer.Serialize(snapshot with { UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds(), Revision = diskRev + 1 }, Options);
+                var diskCopy = diskExists ? PreserveConflictCopy(gameId, f) : null;
+                var localJson = JsonSerializer.Serialize(snapshot with { UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds(), Revision = NextRevision(diskRev) }, Options);
                 var localCopy = PreserveConflictCandidate(gameId, localJson);
                 Log.Warn($"新对象无加载基线但磁盘已有项目，拒绝覆盖：{gameId}（外部副本 {diskCopy ?? "未生成"}；本地候选 {localCopy ?? "未生成"}）");
                 return new(ProjectWriteResult.Conflict, diskHash, diskCopy, localCopy, null, diskRev);
             }
-            long newRevision = Math.Max(Math.Max(diskRev, baselineRev), ownLastRevision) + 1;
+            long newRevision = NextRevision(diskRev, baselineRev, ownLastRevision);
             long now = DateTimeOffset.Now.ToUnixTimeMilliseconds();
             var finalSnap = snapshot with { UpdatedAt = now, Revision = newRevision };
             var finalJson = JsonSerializer.Serialize(finalSnap, Options);
@@ -419,20 +490,28 @@ public sealed class ProjectStore
 
             var current = PathFor(gameId);
             long currentRev = 0;
-            try { if (File.Exists(current)) currentRev = ReadRevision(ReadAllTextShared(current)); } catch { }
+            if (File.Exists(current))
+            {
+                if (!TryReadProjectState(ReadAllTextShared(current), out _, out currentRev))
+                    return (false, "当前项目文件 JSON 损坏或 Revision 非法，已中止恢复（原文件保留）", null);
+            }
             var backupRaw = ReadAllTextShared(pick.path);
+            if (!TryReadProjectState(backupRaw, out _, out var backupRev))
+                return (false, "备份文件 JSON 损坏或 Revision 非法，已中止恢复", null);
             var restored = JsonSerializer.Deserialize<TranslationProject>(backupRaw, Options);
             if (restored is null) return (false, "备份内容无法解析，已中止恢复", null);
             BackupBeforeSave(gameId, current);      // 先保住现状
             // 恢复等同于一次真实写入：分配比当前和备份都更大的新修订，旧租约即使内容碰巧等于旧基线也会因 Revision 不同被判冲突（防 ABA）。
-            restored.Revision = Math.Max(currentRev, restored.Revision) + 1;
+            restored.Revision = NextRevision(currentRev, Math.Max(backupRev, restored.Revision));
             restored.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
             var restoredJson = JsonSerializer.Serialize(restored, Options);
             var tmp = current + ".tmp";
             File.WriteAllText(tmp, restoredJson, new UTF8Encoding(false));
             File.Move(tmp, current, true);
             restored.BaselineRevision = restored.Revision;
-            restored.BaselineHash = NormalizedHash(restoredJson);
+            if (!TryReadProjectState(restoredJson, out var restoredHash, out _) || restoredHash is null)
+                return (false, "恢复写入后的项目校验失败", null);
+            restored.BaselineHash = restoredHash;
             restored.WriteOwnerId = Guid.NewGuid().ToString("N");
             return (true, $"已恢复到 {Path.GetFileName(pick.path)}（覆盖前的版本也备份了）", restored);
         }
