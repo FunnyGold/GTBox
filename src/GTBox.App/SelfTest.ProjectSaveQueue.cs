@@ -15,6 +15,7 @@ public static partial class SelfTest
             {
                 GameId = gameId, GameTitle = "QueueGame", EngineId = "mv",
                 SourceLang = "ja", TargetLang = "zh-CN", ProviderId = "echo",
+                WriteOwnerId = "selftest-owner-" + gameId,
                 Segments = new List<Segment>
                 {
                     new() { Id = "1", File = "x", Locator = "1", Original = "A", Translated = translated, Kind = "message" }
@@ -151,6 +152,23 @@ public static partial class SelfTest
             Check("跨进程冲突：同步 ProjectStore.Save 也拒绝覆盖外部修改",
                 !syncOk && ProjectStore.Load(gameId)?.Segments[0].Translated == "EXTERNAL-2",
                 $"syncOk={syncOk} disk={ProjectStore.Load(gameId)?.Segments[0].Translated}");
+
+            // 11) Revision 单调递增 + 恢复备份产生新修订：旧基线同内容的 ABA 也必须冲突
+            var revBefore = ProjectStore.Load(gameId)!.Revision;
+            var baseProj = Make("ABA-BASE");
+            ProjectStore.Save(baseProj);
+            var revBase = ProjectStore.Load(gameId)!.Revision;
+            var staleAba = ProjectStore.Load(gameId)!; // 持有旧基线：内容 ABA-BASE、修订 revBase
+            ProjectStore.Save(Make("ABA-OTHER"));       // 外部版本：revBase+1，并备份 ABA-BASE
+            var (restoredOk, _, _) = ProjectStore.RestoreBackup(gameId); // 显式恢复成 ABA-BASE 内容，但新 Revision
+            var afterRestore = ProjectStore.Load(gameId)!;
+            staleAba.Segments[0].Translated = "ABA-STALE";
+            var abaOk = ProjectSaveQueue.Enqueue(staleAba, "aba-stale").GetAwaiter().GetResult();
+            var diskAfterAba = ProjectStore.Load(gameId)?.Segments[0].Translated;
+            Check("Revision/ABA：恢复备份递增修订；旧基线遇到同内容但新修订的恢复版本仍判冲突不覆盖",
+                restoredOk && revBase > revBefore && afterRestore.Revision > revBase && afterRestore.Segments[0].Translated == "ABA-BASE"
+                && !abaOk && diskAfterAba == "ABA-BASE",
+                $"restored={restoredOk} revBefore={revBefore} revBase={revBase} afterRestore={afterRestore.Revision} abaOk={abaOk} disk={diskAfterAba}");
         }
         catch (Exception ex)
         {

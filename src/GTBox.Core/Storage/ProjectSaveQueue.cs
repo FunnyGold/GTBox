@@ -1,6 +1,5 @@
-using System.Text;
 using System.Text.Json;
-using System.Text.RegularExpressions;
+using System.Text.Json.Serialization;
 using GTBox.Core.Models;
 
 namespace GTBox.Core.Storage;
@@ -22,29 +21,34 @@ public sealed record ProjectSnapshot
     public string ProviderId { get; init; } = "";
     public long CreatedAt { get; init; }
     public long UpdatedAt { get; init; }
-    public string? BaselineHash { get; init; }
+    public long Revision { get; init; }
     public List<SegmentSnapshot> Segments { get; init; } = new();
+
+    [JsonIgnore] public string? BaselineHash { get; init; }
+    [JsonIgnore] public long BaselineRevision { get; init; }
+    [JsonIgnore] public string? OwnerId { get; init; }
 
     public static ProjectSnapshot Capture(TranslationProject p)
     {
         var segs = new List<SegmentSnapshot>(p.Segments.Count);
         foreach (var s in p.Segments)
             segs.Add(new SegmentSnapshot(s.Id, s.File, s.Locator, s.Original, s.Translated, s.Kind, s.Speaker, s.Excluded, s.Failed, s.Error));
+        p.WriteOwnerId ??= Guid.NewGuid().ToString("N");
         return new ProjectSnapshot
         {
             LastPatchBackupId = p.LastPatchBackupId, GameId = p.GameId, GameTitle = p.GameTitle,
             EngineId = p.EngineId, SourceLang = p.SourceLang, TargetLang = p.TargetLang,
-            ProviderId = p.ProviderId, CreatedAt = p.CreatedAt, UpdatedAt = p.UpdatedAt, BaselineHash = p.BaselineHash, Segments = segs
+            ProviderId = p.ProviderId, CreatedAt = p.CreatedAt, UpdatedAt = p.UpdatedAt, Revision = p.Revision,
+            Segments = segs, BaselineHash = p.BaselineHash, BaselineRevision = p.BaselineRevision, OwnerId = p.WriteOwnerId
         };
     }
 }
 
-/// <summary>后台检测到项目文件被其他进程修改：本次保存未覆盖磁盘，ConflictCopyPath 是保留的外部版本副本。</summary>
+/// <summary>后台检测到项目版本冲突/被外部修改或删除：本次保存未覆盖磁盘，ConflictCopyPath/LocalCopyPath 是保留的双副本。</summary>
 public sealed record ProjectSaveConflict(string GameId, string? DiskHash, string? BaselineHash, string? ConflictCopyPath, string? LocalCopyPath = null);
 
 /// <summary>
-/// 进程内项目后台单写队列：同 GameId 连续保存合并为最新快照，后台串行原子写；
-/// 语义内容未变（忽略 UpdatedAt）跳过备份与写盘；跳过/写入成功后只唤醒已真正持久化的等待者。
+/// 进程内项目后台单写队列：同一写入租约（ownerId）的连续保存才合并为最新 Pending；不同副本/不同游戏各自建槽但由同一后台单写线程串行提交。
 /// </summary>
 public static class ProjectSaveQueue
 {
@@ -54,7 +58,6 @@ public static class ProjectSaveQueue
         Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
         PropertyNameCaseInsensitive = true
     };
-    private static readonly Regex UpdatedAtRegex = new("\"UpdatedAt\"\\s*:\\s*\\d+", RegexOptions.Compiled);
 
     private sealed class Waiter
     {
@@ -64,14 +67,15 @@ public static class ProjectSaveQueue
 
     private sealed class Slot
     {
+        public string GameId = "";
+        public string OwnerId = "";
         public ProjectSnapshot? Pending;
         public long PendingGen;
         public long RunningGen;
         public long LastDoneGen;
         public long LastEnqueuedGen;
         public string? LastHash;
-        public long LastWriteTicks;
-        public long LastLength;
+        public long LastRevision;
         public bool Queued;
         public bool Running;
         public readonly List<Waiter> Waiters = new();
@@ -91,21 +95,7 @@ public static class ProjectSaveQueue
     /// <summary>发生跨进程旧内容覆盖冲突时在工作线程触发；UI 层需自行 Dispatcher 到 UI 线程提示用户。</summary>
     public static event Action<ProjectSaveConflict>? ConflictDetected;
 
-    private static string NormalizedHash(string json)
-        => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(UpdatedAtRegex.Replace(json, "\"UpdatedAt\":0", 1))));
-
-    private static bool TryFileInfo(string path, out long ticks, out long length)
-    {
-        ticks = 0; length = 0;
-        try
-        {
-            if (!File.Exists(path)) return false;
-            var fi = new FileInfo(path);
-            ticks = fi.LastWriteTimeUtc.Ticks; length = fi.Length;
-            return true;
-        }
-        catch { return false; }
-    }
+    private static string KeyFor(string gameId, string? ownerId) => gameId.ToLowerInvariant() + "\u0001" + (ownerId ?? "");
 
     private static void EnsureWorker()
     {
@@ -127,10 +117,15 @@ public static class ProjectSaveQueue
             || snapshot.GameId.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
             return Task.FromResult(false);
         EnsureWorker();
+        var key = KeyFor(snapshot.GameId, snapshot.OwnerId);
         lock (Gate)
         {
             var gen = ++_nextGen;
-            if (!Slots.TryGetValue(snapshot.GameId, out var s)) { s = new Slot(); Slots[snapshot.GameId] = s; }
+            if (!Slots.TryGetValue(key, out var s))
+            {
+                s = new Slot { GameId = snapshot.GameId, OwnerId = snapshot.OwnerId ?? "" };
+                Slots[key] = s;
+            }
             s.Pending = snapshot;
             s.PendingGen = gen;
             s.LastEnqueuedGen = gen;
@@ -139,35 +134,43 @@ public static class ProjectSaveQueue
             if (!s.Queued)
             {
                 s.Queued = true;
-                Ready.Enqueue(snapshot.GameId);
+                Ready.Enqueue(key);
                 Signal.Release();
             }
             return waiter.Tcs.Task;
         }
     }
 
-    /// <summary>等待某游戏截至当前已入队/正在写的内容全部落盘。</summary>
-    public static Task<bool> FlushAsync(string gameId)
+    private static Task<bool> FlushSlotLocked(Slot s)
     {
-        if (string.IsNullOrWhiteSpace(gameId)) return Task.FromResult(true);
+        if (!s.Running && s.Pending is null)
+            return Task.FromResult(s.LastEnqueuedGen > 0 && s.LastDoneGen >= s.LastEnqueuedGen);
+        var target = Math.Max(s.Pending is not null ? s.PendingGen : 0, s.Running ? s.RunningGen : 0);
+        if (target <= s.LastDoneGen && !s.Running && s.Pending is null) return Task.FromResult(true);
+        var waiter = new Waiter { Gen = target };
+        s.Waiters.Add(waiter);
+        return waiter.Tcs.Task;
+    }
+
+    /// <summary>等待某游戏所有写入租约截至当前已入队/正在写的内容全部落盘；任一租约最新一代失败则返回 false。</summary>
+    public static async Task<bool> FlushAsync(string gameId)
+    {
+        if (string.IsNullOrWhiteSpace(gameId)) return true;
+        List<Task<bool>> tasks;
         lock (Gate)
         {
-            if (!Slots.TryGetValue(gameId, out var s)) return Task.FromResult(true);
-            if (!s.Running && s.Pending is null)
-                return Task.FromResult(s.LastEnqueuedGen > 0 && s.LastDoneGen >= s.LastEnqueuedGen);
-            var target = Math.Max(s.Pending is not null ? s.PendingGen : 0, s.Running ? s.RunningGen : 0);
-            if (target <= s.LastDoneGen) return Task.FromResult(true);
-            var waiter = new Waiter { Gen = target };
-            s.Waiters.Add(waiter);
-            return waiter.Tcs.Task;
+            var matched = Slots.Values.Where(s => string.Equals(s.GameId, gameId, StringComparison.OrdinalIgnoreCase)).ToList();
+            if (matched.Count == 0) return true;
+            tasks = matched.Select(FlushSlotLocked).ToList();
         }
+        var results = await Task.WhenAll(tasks).ConfigureAwait(false);
+        return results.All(x => x);
     }
 
     public static async Task<bool> FlushAllAsync()
     {
         List<Task<bool>> tasks;
-        lock (Gate)
-            tasks = Slots.Keys.Select(FlushAsync).ToList();
+        lock (Gate) tasks = Slots.Values.Select(FlushSlotLocked).ToList();
         var results = await Task.WhenAll(tasks).ConfigureAwait(false);
         return results.All(x => x);
     }
@@ -179,12 +182,12 @@ public static class ProjectSaveQueue
             Signal.Wait();
             while (true)
             {
-                string? id = null; ProjectSnapshot? snap = null; long gen = 0;
+                string? key = null; ProjectSnapshot? snap = null; long gen = 0;
                 lock (Gate)
                 {
                     if (Ready.Count == 0) break;
-                    id = Ready.Dequeue();
-                    var s0 = Slots[id];
+                    key = Ready.Dequeue();
+                    var s0 = Slots[key];
                     s0.Queued = false;
                     if (s0.Pending is null) continue;
                     snap = s0.Pending;
@@ -193,38 +196,34 @@ public static class ProjectSaveQueue
                     s0.Running = true;
                     s0.RunningGen = gen;
                 }
-
-                bool ok = false; string? hash = null; ProjectSaveConflict? conflict = null;
+                var gameId = snap!.GameId;
+                bool ok = false; ProjectSaveConflict? conflict = null; string? newHash = null; long newRevision = 0;
                 try
                 {
-                    TestBeforeWrite?.Invoke(id!);
-                    var withTime = snap! with { UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds() };
-                    var json = JsonSerializer.Serialize(withTime, SnapshotOptions);
-                    hash = NormalizedHash(json);
-                    var file = ProjectStore.PathFor(id!);
-                    // 不在锁外做 skip 判定：是否无变化/是否冲突/是否写入必须在 ProjectFileGate 内统一决定。
+                    TestBeforeWrite?.Invoke(gameId);
                     var writeOverride = TestWriteOverride;
-                    string? ownLastHash;
-                    lock (Gate) ownLastHash = Slots[id!].LastHash;
                     if (writeOverride is not null)
                     {
-                        ok = writeOverride(id!, json);
+                        var json = JsonSerializer.Serialize(snap, SnapshotOptions);
+                        ok = writeOverride(gameId, json);
+                        newHash = null; newRevision = 0;
                     }
                     else
                     {
-                        var outcome = ProjectStore.WriteSnapshotJsonGuarded(id!, json, hash, snap!.BaselineHash, ownLastHash);
-                        if (outcome.Result is ProjectStore.ProjectWriteResult.Written or ProjectStore.ProjectWriteResult.SkippedUnchanged)
-                            ok = true;
-                        else if (outcome.Result == ProjectStore.ProjectWriteResult.Conflict)
-                            conflict = new ProjectSaveConflict(id!, outcome.DiskHash, snap!.BaselineHash, outcome.ConflictCopyPath,
-                                ProjectStore.PreserveConflictCandidate(id!, json));
-                    }
-                    if (ok && TryFileInfo(file, out var ticks, out var length))
-                    {
+                        string? ownLastHash; long ownLastRevision;
                         lock (Gate)
                         {
-                            var s2 = Slots[id!];
-                            s2.LastWriteTicks = ticks; s2.LastLength = length;
+                            var s1 = Slots[key!];
+                            ownLastHash = s1.LastHash; ownLastRevision = s1.LastRevision;
+                        }
+                        var outcome = ProjectStore.WriteSnapshotJsonGuarded(gameId, snap!, ownLastHash, ownLastRevision);
+                        if (outcome.Result is ProjectStore.ProjectWriteResult.Written or ProjectStore.ProjectWriteResult.SkippedUnchanged)
+                        {
+                            ok = true; newHash = outcome.Hash; newRevision = outcome.Revision;
+                        }
+                        else if (outcome.Result == ProjectStore.ProjectWriteResult.Conflict)
+                        {
+                            conflict = new ProjectSaveConflict(gameId, outcome.DiskHash, snap!.BaselineHash, outcome.ConflictCopyPath, outcome.LocalCopyPath);
                         }
                     }
                 }
@@ -236,17 +235,16 @@ public static class ProjectSaveQueue
                     try { ConflictDetected?.Invoke(conflict); } catch { }
                 }
 
-                List<Waiter> completed;
                 lock (Gate)
                 {
-                    var s = Slots[id!];
+                    var s = Slots[key!];
                     s.Running = false;
                     if (ok)
                     {
                         s.LastDoneGen = gen;
-                        if (hash is not null) s.LastHash = hash;
+                        if (newHash is not null) { s.LastHash = newHash; s.LastRevision = newRevision; }
                     }
-                    completed = new List<Waiter>();
+                    var completed = new List<Waiter>();
                     foreach (var w in s.Waiters)
                         if ((ok && w.Gen <= s.LastDoneGen) || (!ok && w.Gen <= gen))
                         {
@@ -257,7 +255,7 @@ public static class ProjectSaveQueue
                     if (s.Pending is not null && !s.Queued)
                     {
                         s.Queued = true;
-                        Ready.Enqueue(id!);
+                        Ready.Enqueue(key!);
                         Signal.Release();
                     }
                 }

@@ -117,12 +117,25 @@ public sealed class ProjectStore
         if (!File.Exists(f)) return null;
         try
         {
-            var raw = File.ReadAllText(f);
+            var raw = ReadAllTextShared(f);
             var loaded = JsonSerializer.Deserialize<TranslationProject>(raw, Options);
-            if (loaded is not null) loaded.BaselineHash = NormalizedHash(raw);
+            if (loaded is not null)
+            {
+                loaded.Revision = ReadRevision(raw);
+                loaded.BaselineRevision = loaded.Revision;
+                loaded.BaselineHash = NormalizedHash(raw);
+                loaded.WriteOwnerId = Guid.NewGuid().ToString("N");
+            }
             return loaded;
         }
         catch (Exception ex) { Log.Warn("读取翻译项目失败：" + ex.Message); return null; }
+    }
+
+    private static string ReadAllTextShared(string path)
+    {
+        using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        using var sr = new StreamReader(fs, Encoding.UTF8, true);
+        return sr.ReadToEnd();
     }
 
     /// <summary>每个项目保留几份历史备份（轮转，最旧的删掉）。</summary>
@@ -156,9 +169,10 @@ public sealed class ProjectStore
     }
 
     internal enum ProjectWriteResult { Written, SkippedUnchanged, Conflict, Failed }
-    internal sealed record ProjectWriteOutcome(ProjectWriteResult Result, string? DiskHash = null, string? ConflictCopyPath = null);
+    internal sealed record ProjectWriteOutcome(ProjectWriteResult Result, string? DiskHash = null, string? ConflictCopyPath = null,
+        string? LocalCopyPath = null, string? Hash = null, long Revision = 0, long UpdatedAt = 0);
 
-    /// <summary>把当前磁盘版本（外部进程刚写入的内容）复制到备份目录，绝不覆盖已有文件。</summary>
+    /// <summary>把当前磁盘版本（外部进程刚写入的内容）复制到 .conflicts 目录，绝不覆盖已有文件。</summary>
     internal static string? PreserveConflictCopy(string gameId, string currentFile)
     {
         try
@@ -193,11 +207,36 @@ public sealed class ProjectStore
         catch { return null; }
     }
 
+    private static readonly Regex UpdatedAtRegex = new("\"UpdatedAt\"\\s*:\\s*\\d+", RegexOptions.Compiled);
+    private static readonly Regex RevisionRegex = new("\"Revision\"\\s*:\\s*\\d+", RegexOptions.Compiled);
+
+    private static string NormalizedHash(string json)
+    {
+        var s = UpdatedAtRegex.Replace(json, "\"UpdatedAt\":0", 1);
+        s = RevisionRegex.Replace(s, "\"Revision\":0", 1);
+        return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(s)));
+    }
+
+    private static long ReadRevision(string json)
+    {
+        try
+        {
+            using var doc = JsonDocument.Parse(json);
+            if (doc.RootElement.ValueKind == JsonValueKind.Object
+                && doc.RootElement.TryGetProperty("Revision", out var rp) && rp.TryGetInt64(out var rev))
+                return Math.Max(0, rev);
+        }
+        catch { }
+        return 0;
+    }
+
     /// <summary>
-    /// 后台单写队列专用：在跨进程项目锁内读取当前磁盘规范哈希，判断是否被其他进程改成非本次基线/非本队列上次写入；
-    /// 冲突时绝不覆盖磁盘外部版本，并复制一份 conflict-*.json 到项目备份目录。
+    /// 统一受保护提交原语（同步 Save 与后台队列共用）：在 ProjectFileGate 跨进程锁内完成
+    /// 读磁盘版本 -> 无变化跳过/基线+租约冲突判断 -> 分配新 Revision -> 序列化 -> 备份 -> 原子替换。
+    /// 同一副本以 BaselineRevision+BaselineHash 和本租约上次成功写出的版本为认可来源；
+    /// 文件缺失/损坏/修订不符/内容不符一律判冲突，不静默覆盖；冲突时保留磁盘外部版本与本候选双副本。
     /// </summary>
-    internal static ProjectWriteOutcome WriteSnapshotJsonGuarded(string gameId, string json, string hash, string? baselineHash, string? ownLastHash)
+    internal static ProjectWriteOutcome WriteSnapshotJsonGuarded(string gameId, ProjectSnapshot snapshot, string? ownLastHash, long ownLastRevision)
     {
         if (string.IsNullOrWhiteSpace(gameId) || gameId.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
             return new(ProjectWriteResult.Failed);
@@ -205,22 +244,43 @@ public sealed class ProjectStore
         {
             using var fileGate = ProjectFileGate.Enter(gameId);
             var f = PathFor(gameId);
-            string? diskHash = null;
-            try { if (File.Exists(f)) diskHash = NormalizedHash(File.ReadAllText(f, Encoding.UTF8)); } catch { }
-            if (diskHash is not null && diskHash == hash)
-                return new(ProjectWriteResult.SkippedUnchanged, diskHash);
-            if (diskHash is not null && baselineHash is not null && diskHash != baselineHash
-                && (ownLastHash is null || diskHash != ownLastHash))
+            bool diskExists = File.Exists(f);
+            string? diskHash = null; long diskRev = 0; bool diskCorrupt = false;
+            if (diskExists)
             {
-                var copy = PreserveConflictCopy(gameId, f);
-                Log.Warn($"项目文件已被其他进程修改，拒绝静默覆盖：{gameId}（外部版本已保留 {copy ?? "备份副本生成失败"}）");
-                return new(ProjectWriteResult.Conflict, diskHash, copy);
+                try { var raw = ReadAllTextShared(f); diskHash = NormalizedHash(raw); diskRev = ReadRevision(raw); }
+                catch { diskCorrupt = true; }
             }
+            var candidateForHash = snapshot with { UpdatedAt = 0, Revision = 0 };
+            var candidateHash = NormalizedHash(JsonSerializer.Serialize(candidateForHash, Options));
+            if (diskExists && !diskCorrupt && diskHash == candidateHash)
+                return new(ProjectWriteResult.SkippedUnchanged, diskHash, null, null, diskHash, diskRev, 0);
+
+            var baselineHash = snapshot.BaselineHash;
+            var baselineRev = snapshot.BaselineRevision;
+            bool hasBaseline = baselineHash is not null;
+            if (hasBaseline)
+            {
+                bool sameAsBaseline = diskExists && !diskCorrupt && diskHash == baselineHash && diskRev == baselineRev;
+                bool sameAsOwn = ownLastHash is not null && diskExists && !diskCorrupt && diskHash == ownLastHash && diskRev == ownLastRevision;
+                if (!sameAsBaseline && !sameAsOwn)
+                {
+                    var diskCopy = diskExists ? PreserveConflictCopy(gameId, f) : null;
+                    var localJson = JsonSerializer.Serialize(snapshot with { Revision = Math.Max(baselineRev, ownLastRevision) }, Options);
+                    var localCopy = PreserveConflictCandidate(gameId, localJson);
+                    Log.Warn($"项目版本冲突/被外部修改或删除，拒绝覆盖：{gameId}（磁盘版本 r{diskRev}，基线 r{baselineRev}；外部副本 {diskCopy ?? "未生成"}；本地候选 {localCopy ?? "未生成"}）");
+                    return new(ProjectWriteResult.Conflict, diskHash, diskCopy, localCopy, null, diskRev);
+                }
+            }
+            long newRevision = Math.Max(Math.Max(diskRev, baselineRev), ownLastRevision) + 1;
+            long now = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+            var finalSnap = snapshot with { UpdatedAt = now, Revision = newRevision };
+            var finalJson = JsonSerializer.Serialize(finalSnap, Options);
             BackupBeforeSave(gameId, f);
             var tmp = f + ".tmp";
-            File.WriteAllText(tmp, json, new UTF8Encoding(false));
+            File.WriteAllText(tmp, finalJson, new UTF8Encoding(false));
             File.Move(tmp, f, true);
-            return new(ProjectWriteResult.Written, hash);
+            return new(ProjectWriteResult.Written, diskHash, null, null, candidateHash, newRevision, now);
         }
         catch (Exception ex)
         {
@@ -229,98 +289,30 @@ public sealed class ProjectStore
         }
     }
 
-    private sealed record SavedSignature(string Hash, long WriteTicks, long Length);
-    private static readonly Dictionary<string, SavedSignature> SavedSignatures = new(StringComparer.OrdinalIgnoreCase);
-    private static readonly object SaveGate = new();
-    private static readonly Regex UpdatedAtRegex = new("\"UpdatedAt\"\\s*:\\s*\\d+", RegexOptions.Compiled);
-
-    private static string NormalizedHash(string json)
-        => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(UpdatedAtRegex.Replace(json, "\"UpdatedAt\":0", 1))));
-
-    private static bool TryCurrentFileInfo(string path, out long ticks, out long length)
-    {
-        ticks = 0; length = 0;
-        try
-        {
-            if (!File.Exists(path)) return false;
-            var fi = new FileInfo(path);
-            ticks = fi.LastWriteTimeUtc.Ticks;
-            length = fi.Length;
-            return true;
-        }
-        catch { return false; }
-    }
-
     public static bool Save(TranslationProject project)
     {
-        var previousUpdatedAt = project.UpdatedAt;
-        var newUpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
-        project.UpdatedAt = newUpdatedAt;
         try
         {
-            using var fileGate = ProjectFileGate.Enter(project.GameId);
-            var json = JsonSerializer.Serialize(project, Options);
-            var f = PathFor(project.GameId);
-            var hash = NormalizedHash(json);
-            lock (SaveGate)
+            project.WriteOwnerId ??= Guid.NewGuid().ToString("N");
+            var snapshot = ProjectSnapshot.Capture(project);
+            var outcome = WriteSnapshotJsonGuarded(project.GameId, snapshot, null, 0);
+            if (outcome.Result is ProjectWriteResult.Written or ProjectWriteResult.SkippedUnchanged)
             {
-                // 同一进程内语义内容没变（只有 UpdatedAt 变化）：不更新时间戳、不备份、不写盘。
-                if (SavedSignatures.TryGetValue(project.GameId, out var last) && last.Hash == hash
-                    && TryCurrentFileInfo(f, out var ticks, out var len) && ticks == last.WriteTicks && len == last.Length)
-                {
-                    project.UpdatedAt = previousUpdatedAt;
-                    project.BaselineHash = hash;
-                    return true;
-                }
-                // 首次（如 Load 后）也对照磁盘旧内容，语义相同则不产生无意义备份。
-                var sameAsDisk = false;
-                try
-                {
-                    if (File.Exists(f))
-                    {
-                        var oldJson = File.ReadAllText(f, Encoding.UTF8);
-                        string? oldHash = null;
-                        if (string.Equals(oldJson, json, StringComparison.Ordinal)) sameAsDisk = true;
-                        else if (oldJson.Contains("\"UpdatedAt\"", StringComparison.Ordinal))
-                        {
-                            oldHash = NormalizedHash(oldJson);
-                            sameAsDisk = oldHash == hash;
-                        }
-                        if (!sameAsDisk && oldHash is not null && project.BaselineHash is not null && oldHash != project.BaselineHash)
-                        {
-                            var copy = PreserveConflictCopy(project.GameId, f);
-                            var localCopy = PreserveConflictCandidate(project.GameId, json);
-                            project.UpdatedAt = previousUpdatedAt;
-                            Log.Warn($"项目文件已被其他进程修改，拒绝静默覆盖：{project.GameId}（外部版本已保留 {copy ?? "备份副本生成失败"}；本地候选 {localCopy ?? "备份失败"}）");
-                            return false;
-                        }
-                    }
-                }
-                catch { }
-                if (sameAsDisk)
-                {
-                    project.UpdatedAt = previousUpdatedAt;
-                    if (TryCurrentFileInfo(f, out var st, out var sl)) SavedSignatures[project.GameId] = new(hash, st, sl);
-                    project.BaselineHash = hash;
-                    return true;
-                }
-                // 保存前先留一份旧版本
-                BackupBeforeSave(project.GameId, f);
-                var tmp = f + ".tmp";
-                File.WriteAllText(tmp, json, new UTF8Encoding(false));
-                File.Move(tmp, f, true);
-                if (TryCurrentFileInfo(f, out var nt, out var nl)) SavedSignatures[project.GameId] = new(hash, nt, nl);
-                project.BaselineHash = hash;
+                project.BaselineHash = outcome.Hash ?? snapshot.BaselineHash;
+                project.BaselineRevision = outcome.Revision;
+                project.Revision = outcome.Revision;
+                if (outcome.Result == ProjectWriteResult.Written && outcome.UpdatedAt > 0) project.UpdatedAt = outcome.UpdatedAt;
                 return true;
             }
+            return false;
         }
         catch (Exception ex)
         {
-            project.UpdatedAt = previousUpdatedAt;
             Log.Warn("保存翻译项目失败：" + ex.Message);
+            return false;
         }
-        return false;
     }
+
 
     /// <summary>
     /// 把当前文件复制到 .backups\&lt;gameId&gt;\&lt;时间戳&gt;.json，并轮转只留 <see cref="KeepBackups"/> 份。
@@ -381,9 +373,22 @@ public sealed class ProjectStore
             if (pick.path is null) return (false, $"没找到备份 {which}（用 --backups 看列表）", null);
 
             var current = PathFor(gameId);
+            long currentRev = 0;
+            try { if (File.Exists(current)) currentRev = ReadRevision(ReadAllTextShared(current)); } catch { }
+            var backupRaw = ReadAllTextShared(pick.path);
+            var restored = JsonSerializer.Deserialize<TranslationProject>(backupRaw, Options);
+            if (restored is null) return (false, "备份内容无法解析，已中止恢复", null);
             BackupBeforeSave(gameId, current);      // 先保住现状
-            File.Copy(pick.path, current, true);
-            var restored = Load(gameId);
+            // 恢复等同于一次真实写入：分配比当前和备份都更大的新修订，旧租约即使内容碰巧等于旧基线也会因 Revision 不同被判冲突（防 ABA）。
+            restored.Revision = Math.Max(currentRev, restored.Revision) + 1;
+            restored.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+            var restoredJson = JsonSerializer.Serialize(restored, Options);
+            var tmp = current + ".tmp";
+            File.WriteAllText(tmp, restoredJson, new UTF8Encoding(false));
+            File.Move(tmp, current, true);
+            restored.BaselineRevision = restored.Revision;
+            restored.BaselineHash = NormalizedHash(restoredJson);
+            restored.WriteOwnerId = Guid.NewGuid().ToString("N");
             return (true, $"已恢复到 {Path.GetFileName(pick.path)}（覆盖前的版本也备份了）", restored);
         }
         catch (Exception ex) { return (false, "恢复失败：" + ex.Message, null); }

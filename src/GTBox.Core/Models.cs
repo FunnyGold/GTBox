@@ -118,9 +118,14 @@ public sealed class TranslationProject
     public string ProviderId { get; set; } = "";
     public long CreatedAt { get; set; }
     public long UpdatedAt { get; set; }
+    /// <summary>每次真实覆盖写入递增的修订号（旧文件缺省为0）；用于识别恢复/ABA 与并发写入先后。</summary>
+    public long Revision { get; set; }
     public List<Segment> Segments { get; set; } = new();
     /// <summary>加载/上次成功保存时的规范内容哈希（忽略 UpdatedAt），用于检测其他进程是否已修改磁盘项目；不写入 JSON。</summary>
     [JsonIgnore] public string? BaselineHash { get; set; }
+    [JsonIgnore] public long BaselineRevision { get; set; }
+    /// <summary>仅内存：这个项目副本对应的写入租约（每次 Load/新建对象不同）；不写入 JSON。</summary>
+    [JsonIgnore] public string? WriteOwnerId { get; set; }
 
     [JsonIgnore] public int Total => Segments.Count;
     [JsonIgnore] public int DoneCount => Segments.Count(s => s.HasTranslation);
