@@ -1292,7 +1292,7 @@ function Invoke-ScenarioInsecureFeed {
         $dlg3 = Wait-Dialog $ctx.CurrentPid '发现新版本 .*安装包地址不是 HTTPS' 8
         $sUnavail = Save-Snapshot $ctx 'insecure-package-unavailable-with-dialog' $win
         $unavailAll = Join-Text $sUnavail
-        Add-Check $ctx '二次手动检查点确定后发出清单请求：解析到新版 1.85.25，但安装包地址非 HTTPS/非回环 → 页面显示“发现新版但不可下载：安装包地址不是 HTTPS，无法下载”、状态“发现新版 1.85.25，但安装包地址不是 HTTPS，无法下载”、阶段“阶段：无法下载（安装包地址不是 HTTPS，无法下载）”' ($clicked2 -and $unavailableSeen -and ($unavailAll -match '发现新版但不可下载：安装包地址不是 HTTPS，无法下载') -and ($unavailAll -match '发现新版 1\.85\.25，但安装包地址不是 HTTPS，无法下载') -and ($unavailAll -match '阶段：无法下载（安装包地址不是 HTTPS，无法下载）')) ("stage=$(Get-StageText $sUnavail); unavailableSeen=$unavailableSeen")
+        Add-Check $ctx ('二次手动检查点确定后发出清单请求：解析到新版 ' + $Version + '，但安装包地址非 HTTPS/非回环 → 页面显示“发现新版但不可下载：安装包地址不是 HTTPS，无法下载”、状态“发现新版 ' + $Version + '，但安装包地址不是 HTTPS，无法下载”、阶段“阶段：无法下载（安装包地址不是 HTTPS，无法下载）”') ($clicked2 -and $unavailableSeen -and ($unavailAll -match '发现新版但不可下载：安装包地址不是 HTTPS，无法下载') -and ($unavailAll -match ('发现新版 ' + [regex]::Escape($Version) + '，但安装包地址不是 HTTPS，无法下载')) -and ($unavailAll -match '阶段：无法下载（安装包地址不是 HTTPS，无法下载）')) ("stage=$(Get-StageText $sUnavail); unavailableSeen=$unavailableSeen")
         Add-Check $ctx '不可下载时弹出 Ui.Info 说明清单源/安装包地址并提示安装包下载只允许 HTTPS（本地回环测试除外）' ($null -ne $dlg3 -and $dlg3.Message -match '安装包地址不是 HTTPS，无法下载' -and $dlg3.Message -match '安装包下载只允许 HTTPS（本地回环测试除外）') $(if ($dlg3) { "title=[$($dlg3.Title)]; message=$(($dlg3.Message -replace "`r?`n", ' / '))" } else { '未出现不可下载提示框' })
         if ($null -ne $dlg3) {
             Save-DialogEvidence $ctx 'insecure-package-unavailable-notice' $dlg3

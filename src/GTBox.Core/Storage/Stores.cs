@@ -495,6 +495,55 @@ public sealed class ProjectStore
     }
 
     /// <summary>
+    /// 把完整文本写入同目录的 .tmp 后原子替换到目标文件。目标存在时优先使用 File.Replace：
+    /// 与 File.Move(overwrite:true) 不同，它在其他句柄以 FileShare.ReadWrite|FileShare.Delete 共享读打开期间仍可完成替换。
+    /// 仅在平台/文件系统明确不支持原子替换时回退 Move；真正的权限/共享冲突/IO 错误原样抛出，由调用方报告失败。
+    /// finally 保证本次 .tmp 无论成功失败都不残留（失败时尽力删除、忽略清理异常）。
+    /// </summary>
+    private static void WriteTextAtomic(string target, string content)
+    {
+        var tmp = target + ".tmp";
+        try
+        {
+            File.WriteAllText(tmp, content, new UTF8Encoding(false));
+            if (File.Exists(target))
+            {
+                try
+                {
+                    File.Replace(tmp, target, null, ignoreMetadataErrors: true);
+                    return;
+                }
+                catch (FileNotFoundException) { /* 目标在检查后消失：按不存在走不覆盖 Move */ }
+                catch (DirectoryNotFoundException) { /* 交给后面 Move 抛出并清理 tmp */ }
+                catch (Exception ex) when (IsReplaceUnsupported(ex))
+                {
+                    // 平台/特殊文件系统不支持替换：仅这种情况允许回退到 Move。
+                }
+            }
+            if (!File.Exists(target)) File.Move(tmp, target);
+            else File.Move(tmp, target, true);
+        }
+        finally
+        {
+            try { if (File.Exists(tmp)) File.Delete(tmp); } catch { }
+        }
+    }
+
+    private static bool IsReplaceUnsupported(Exception ex)
+    {
+        if (ex is NotSupportedException) return true; // 含 PlatformNotSupportedException
+        if (ex is not IOException io) return false;
+        var code = io.HResult & 0xFFFF;
+        // 仅把明确表示“替换操作不受支持”的错误视为可回退：
+        // Windows: ERROR_INVALID_FUNCTION(1)/ERROR_NOT_SUPPORTED(50)/ERROR_INVALID_PARAMETER(87)/ERROR_CALL_NOT_IMPLEMENTED(120)；
+        // Unix 原始 errno: ENOSYS(38)/EOPNOTSUPP(95)。
+        // 共享冲突、磁盘满、权限不足等其余 IOException 不回退，避免吞掉真实写入故障。
+        return OperatingSystem.IsWindows()
+            ? code is 1 or 50 or 87 or 120
+            : code is 38 or 95;
+    }
+
+    /// <summary>
     /// 统一受保护提交原语（同步 Save 与后台队列共用）：在 ProjectFileGate 跨进程锁内完成
     /// 读磁盘版本 -> 无变化跳过/基线+租约冲突判断 -> 分配新 Revision -> 序列化 -> 备份 -> 原子替换。
     /// 认可来源只有两个：本快照的 BaselineHash+BaselineRevision，或同一进程内租约表记录的
@@ -583,9 +632,7 @@ public sealed class ProjectStore
             var finalSnap = snapshot with { UpdatedAt = now, Revision = newRevision };
             var finalJson = JsonSerializer.Serialize(finalSnap, Options);
             BackupBeforeSave(gameId, f);
-            var tmp = f + ".tmp";
-            File.WriteAllText(tmp, finalJson, new UTF8Encoding(false));
-            File.Move(tmp, f, true);
+            WriteTextAtomic(f, finalJson);
             CommitLease(gameId, snapshot.OwnerId, snapshot.LeaseSeq, candidateHash, newRevision);
             return new(ProjectWriteResult.Written, diskHash, null, null, candidateHash, newRevision, now);
         }
@@ -744,9 +791,7 @@ public sealed class ProjectStore
             restored.Revision = NextRevision(currentRev, Math.Max(backupRev, restored.Revision));
             restored.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
             var restoredJson = JsonSerializer.Serialize(restored, Options);
-            var tmp = current + ".tmp";
-            File.WriteAllText(tmp, restoredJson, new UTF8Encoding(false));
-            File.Move(tmp, current, true);
+            WriteTextAtomic(current, restoredJson);
             restored.BaselineRevision = restored.Revision;
             if (!TryReadProjectState(restoredJson, out var restoredHash, out _) || restoredHash is null)
                 return (false, "恢复写入后的项目校验失败", null);

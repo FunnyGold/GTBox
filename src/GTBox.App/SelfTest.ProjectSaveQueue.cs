@@ -435,6 +435,79 @@ public static partial class SelfTest
             Check("H1 回归：只读 Load 后同一 owner 租约仍保留（即使基线滞后也能凭 sameAsOwn 保存成功且落盘新内容）",
                 leasePrimeOk && roLease is not null && leaseOnlySaveOk && leaseOnlyDisk == "H1-LEASE-ONLY-SAVE",
                 $"prime={leasePrimeOk} save={leaseOnlySaveOk} disk={leaseOnlyDisk}");
+
+            // 16) F2 回归：另一句柄以 FileShare.ReadWrite|FileShare.Delete 宽松共享读打开项目文件期间，
+            //     同步 Save 优先走 File.Replace 原子替换，必须成功落盘新内容、可解析、修订递增且不残留 .tmp。
+            var sharedPath = ProjectStore.PathFor(gameId);
+            var sharedTmp = sharedPath + ".tmp";
+            var sharedSave = ProjectStore.Load(gameId)!;
+            var sharedRevBefore = sharedSave.Revision;
+            const string sharedSaveText = "SHARED-READ-SAVE-OK";
+            sharedSave.Segments[0].Translated = sharedSaveText;
+            bool sharedSaveOk;
+            using (var sharedReader = new FileStream(sharedPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+            {
+                sharedReader.ReadByte(); // 保持句柄打开并真实读取，模拟其他进程/线程的共享读
+                sharedSaveOk = ProjectStore.Save(sharedSave);
+            }
+            var sharedDisk = ProjectStore.Load(gameId);
+            var sharedDiskRaw = File.ReadAllText(sharedPath);
+            Check("F2 回归：共享读句柄(FileShare.ReadWrite|FileShare.Delete)打开期间 Save 成功、磁盘内容更新可解析且无 .tmp 残留",
+                sharedSaveOk && sharedDisk is not null
+                && sharedDisk.Segments[0].Translated == sharedSaveText
+                && sharedDisk.Revision == sharedSave.Revision && sharedSave.Revision > sharedRevBefore
+                && sharedDiskRaw.Contains(sharedSaveText, StringComparison.Ordinal)
+                && !File.Exists(sharedTmp),
+                $"save={sharedSaveOk} rev={sharedRevBefore}->{sharedSave.Revision} diskRev={sharedDisk?.Revision} diskText={sharedDisk?.Segments[0].Translated} tmpLeft={File.Exists(sharedTmp)} rawLen={sharedDiskRaw.Length}");
+
+            // 17) F2 回归：同样的共享读句柄期间 RestoreBackup 也走原子替换，恢复最新备份、修订递增、无 .tmp 残留。
+            var backupsBeforeSharedRestore = ProjectStore.ListBackups(gameId);
+            var expectedRestoreNode = backupsBeforeSharedRestore.Count > 0
+                ? System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(backupsBeforeSharedRestore[0].path))!
+                : null;
+            var restoreExpectedText = (string?)expectedRestoreNode?["Segments"]![0]!["Translated"];
+            var restoreExpectedRev = (long?)expectedRestoreNode?["Revision"] ?? 0;
+            var restoreRevBefore = sharedSave.Revision;
+            bool sharedRestoreOk;
+            TranslationProject? sharedRestored;
+            using (var sharedReader = new FileStream(sharedPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+            {
+                sharedReader.ReadByte();
+                (sharedRestoreOk, _, sharedRestored) = ProjectStore.RestoreBackup(gameId);
+            }
+            var sharedRestoreDisk = ProjectStore.Load(gameId);
+            Check("F2 回归：共享读句柄期间 RestoreBackup 成功、恢复最新备份、修订递增且无 .tmp 残留",
+                backupsBeforeSharedRestore.Count > 0 && sharedRestoreOk && sharedRestored is not null && sharedRestoreDisk is not null
+                && sharedRestoreDisk.Segments[0].Translated == restoreExpectedText
+                && sharedRestored.Segments[0].Translated == restoreExpectedText
+                && sharedRestoreDisk.Revision == sharedRestored.Revision
+                && sharedRestored.Revision > Math.Max(restoreRevBefore, restoreExpectedRev)
+                && !File.Exists(sharedTmp),
+                $"backup={backupsBeforeSharedRestore.FirstOrDefault().path} ok={sharedRestoreOk} expected={restoreExpectedText} diskText={sharedRestoreDisk?.Segments[0].Translated} rev={restoreRevBefore}/{restoreExpectedRev}->{sharedRestoreDisk?.Revision} tmpLeft={File.Exists(sharedTmp)}");
+
+            // 18) 失败路径：目标被 FileShare.Read（只允许其他读者，拒绝写/删除）句柄阻塞时，
+            //     File.Replace 必须失败并向上返回 false，不能误报成功或损坏原文件，且本次 .tmp 必须清理；释放句柄后可恢复保存。
+            var lockedBeforeBytes = File.ReadAllBytes(sharedPath);
+            var lockedBeforeRev = sharedRestoreDisk!.Revision;
+            var lockedP = ProjectStore.Load(gameId)!;
+            lockedP.Segments[0].Translated = "LOCKED-WRITE-MUST-FAIL";
+            bool lockedSaveOk;
+            using (var blockingReader = new FileStream(sharedPath, FileMode.Open, FileAccess.Read, FileShare.Read))
+            {
+                blockingReader.ReadByte();
+                lockedSaveOk = ProjectStore.Save(lockedP);
+                var lockedAfterBytes = File.ReadAllBytes(sharedPath);
+                Check("写入失败：目标被 FileShare.Read 句柄阻塞时 Save 返回 false、不破坏原文件且无 .tmp 残留",
+                    !lockedSaveOk && lockedAfterBytes.AsSpan().SequenceEqual(lockedBeforeBytes) && !File.Exists(sharedTmp),
+                    $"save={lockedSaveOk} bytesPreserved={lockedAfterBytes.AsSpan().SequenceEqual(lockedBeforeBytes)} diskRev={lockedBeforeRev} tmpLeft={File.Exists(sharedTmp)}");
+            }
+            lockedP.Segments[0].Translated = "LOCKED-RELEASED-SAVE-OK";
+            var lockedRetryOk = ProjectStore.Save(lockedP);
+            var lockedRetryDisk = ProjectStore.Load(gameId);
+            Check("写入失败后恢复：阻塞句柄释放后同一对象 Save 成功、磁盘为新内容且无 .tmp 残留",
+                lockedRetryOk && lockedRetryDisk?.Segments[0].Translated == "LOCKED-RELEASED-SAVE-OK"
+                && lockedRetryDisk!.Revision > lockedBeforeRev && !File.Exists(sharedTmp),
+                $"save={lockedRetryOk} disk={lockedRetryDisk?.Segments[0].Translated} rev={lockedBeforeRev}->{lockedRetryDisk?.Revision} tmpLeft={File.Exists(sharedTmp)}");
         }
         catch (Exception ex)
         {
