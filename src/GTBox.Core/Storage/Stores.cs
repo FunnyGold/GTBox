@@ -235,7 +235,7 @@ public sealed class ProjectStore
     private static readonly Regex UpdatedAtRegex = new("\"UpdatedAt\"\\s*:\\s*\\d+", RegexOptions.Compiled);
 
     private static string NormalizedHash(string json)
-        => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(UpdatedAtRegex.Replace(json, "\"UpdatedAt\":0"))));
+        => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(UpdatedAtRegex.Replace(json, "\"UpdatedAt\":0", 1))));
 
     private static bool TryCurrentFileInfo(string path, out long ticks, out long length)
     {

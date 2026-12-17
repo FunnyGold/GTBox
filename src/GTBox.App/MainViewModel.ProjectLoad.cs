@@ -202,6 +202,7 @@ public partial class MainViewModel
     {
         var game = SelectedGame;
         if (game is null || !string.Equals(game.Id, gameId, StringComparison.Ordinal)) return;
+        try { Ui.DiscardPendingProjectEdits(); } catch { }
         var version = ++_projectLoadVersion;
         try { _projectLoadCts?.Cancel(); _projectLoadCts?.Dispose(); } catch { }
         var cts = new CancellationTokenSource();

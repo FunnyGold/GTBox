@@ -29,6 +29,8 @@ public interface IUiService
         Confirm(string.Join("\n", preview.ChangedPaths.Concat(preview.Warnings).Concat(skipped)), scope);
     void Info(string message);
     void Error(string message);
+    /// <summary>冲突后用户明确选择重新加载外部版本时，丢弃旧副本尚未触发的编辑防抖快照。</summary>
+    void DiscardPendingProjectEdits() { }
     void OpenFolder(string path);
     void OpenUrl(string url);
 }

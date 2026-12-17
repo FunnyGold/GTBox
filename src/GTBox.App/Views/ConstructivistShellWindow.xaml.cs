@@ -407,6 +407,12 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         try { _ = ProjectSaveQueue.Enqueue(project, "editor-lostfocus"); } catch { }
     }
 
+    public void DiscardPendingProjectEdits()
+    {
+        _editSaveDebounce.Stop();
+        _pendingEditProject = null;
+    }
+
     private static void UpdateChipGroup(Button clicked, string activeTag)
     {
         if (clicked.Parent is not Panel panel) return;

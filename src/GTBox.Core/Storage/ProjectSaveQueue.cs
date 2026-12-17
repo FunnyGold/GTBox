@@ -92,7 +92,7 @@ public static class ProjectSaveQueue
     public static event Action<ProjectSaveConflict>? ConflictDetected;
 
     private static string NormalizedHash(string json)
-        => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(UpdatedAtRegex.Replace(json, "\"UpdatedAt\":0"))));
+        => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(UpdatedAtRegex.Replace(json, "\"UpdatedAt\":0", 1))));
 
     private static bool TryFileInfo(string path, out long ticks, out long length)
     {
