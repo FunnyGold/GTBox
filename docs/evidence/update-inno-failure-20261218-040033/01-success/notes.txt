@@ -1,0 +1,1 @@
+正常成功路径对照：安装到 C:\Users\Administrator\AppData\Local\Temp\GTBox-Inno故障测试-51340-b2c8863d\01-success\中文 路径\GTBox 安装；sha256=b325bbd4acf20d33203a4fb886d521cf04d4e4c6cdafa601db381db670ef1df8；version=1.85.20.0；--version Output=GTBox 1.85.20；证据含 update.log / update.install.log / update-result.txt

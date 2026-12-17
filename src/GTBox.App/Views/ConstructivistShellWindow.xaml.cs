@@ -90,6 +90,8 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         _vm.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(MainViewModel.SearchText)) ScheduleLibraryRefresh(); };
         _vm.PropertyChanged += (_, e) =>
         {
+            if (e.PropertyName == nameof(MainViewModel.PageIndex) && _vm.PageIndex == 5)
+                RefreshRestoreBackupState();
             if (e.PropertyName == nameof(MainViewModel.PageIndex) && _vm.PageIndex == 1 && _vm.SelectedGame is null && _vm.FilteredGames.Count > 0)
             {
                 _vm.SelectedGame = _vm.FilteredGames[0];
@@ -108,6 +110,7 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         RefreshLibraryCards();
         RefreshTranslateRows();
         UpdateTranslateMetrics();
+        RefreshRestoreBackupState();
         if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_PAGE"), out var startPage))
             _vm.PageIndex = Math.Clamp(startPage, 0, 5);
         if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_SETTINGS_SECTION"), out var settingsSection))
@@ -639,6 +642,60 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     private void OnRestoreBackupInfoClick(object sender, RoutedEventArgs e)
     {
         Info("恢复项目备份可在命令行执行：\nGTBox.exe --cli project --game <游戏目录或exe> --restore 最新\n\n写前会自动备份项目；译文清洗只回滚项目数据，不改游戏文件。");
+    }
+
+    // ── 更新与关于 · 旧版本恢复 ──
+    /// <summary>刷新“恢复上次版本”按钮可用性与状态；只有 manifest 完整且所有 SHA-256 校验通过时才启用。</summary>
+    private void RefreshRestoreBackupState()
+    {
+        try
+        {
+            if (RestoreLastVersionButton is null || RestoreBackupStatusText is null) return;
+            var text = UpdateService.GetRestoreStatusText(out var canRestore);
+            RestoreBackupStatusText.Text = text;
+            RestoreLastVersionButton.IsEnabled = canRestore;
+        }
+        catch (Exception ex)
+        {
+            try { RestoreLastVersionButton.IsEnabled = false; RestoreBackupStatusText.Text = "检查旧版本备份失败：" + ex.Message; } catch { }
+        }
+    }
+
+    /// <summary>
+    /// 显式恢复上次版本：先确认，再由 UpdateService 校验备份并生成延迟恢复脚本；
+    /// 当前进程不直接覆盖正在运行的自身 exe，安排成功后正常关闭，脚本等待退出后替换并重启。
+    /// </summary>
+    private void OnRestoreLastVersionClick(object sender, RoutedEventArgs e)
+    {
+        RefreshRestoreBackupState();
+        var backup = UpdateService.FindLatestValidBackup();
+        if (backup is null)
+        {
+            Info("没有找到完整且校验通过的旧版本备份。每次开始更新前会自动备份当前程序；备份缺失或损坏时不会执行恢复。");
+            return;
+        }
+        if (_vm.UpdateDownloading || _vm.UpdateInstalling || _vm.UpdateBusy || UpdateService.IsUpdateInProgress())
+        {
+            Info("当前正在下载、安装或检查更新，请等更新流程结束后再恢复旧版本。");
+            return;
+        }
+        var when = DateTime.TryParse(backup.Manifest.CreatedAt, out var t) ? t.ToString("yyyy-MM-dd HH:mm:ss") : backup.Manifest.CreatedAt;
+        var ok = Confirm(
+            $"将恢复到备份的旧版本 v{backup.Manifest.FromVersion}（备份时间 {when}）。\n\n" +
+            $"备份位置：{backup.DirectoryPath}\n" +
+            "GTBox 会先关闭，随后等待进程退出，把备份中的 GTBox.exe / gtbox-cli.exe 复制回当前安装目录并要求 SHA-256 校验一致，成功后自动重启旧版本。\n\n" +
+            "恢复期间请勿启动其他 GTBox。若恢复失败，过程会记录到 data\\logs\\restore.log。\n\n是否继续？",
+            "恢复上次版本");
+        if (!ok) return;
+
+        if (!UpdateService.TryScheduleRestoreLastBackup(out var message))
+        {
+            RefreshRestoreBackupState();
+            ThemedDialog.Error(this, "无法恢复上次版本：\n" + message);
+            return;
+        }
+        Info(message);
+        System.Windows.Application.Current?.Shutdown();
     }
 
     private void OnGlossaryTabClick(object sender, RoutedEventArgs e)

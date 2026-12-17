@@ -485,7 +485,7 @@ public partial class MainViewModel
                 if (!acceptingProgress || generation != _updateGeneration || cts.IsCancellationRequested) return;
                 var percent = Math.Clamp(p * 100, 0, 100);
                 UpdateProgressPercent = percent;
-                ProgressPercent = percent;
+                ReportProgress(percent);
                 var text = $"正在下载 {info.VersionText}… {percent:0}%";
                 UpdateStageText = $"阶段：正在下载 {percent:0}%";
                 UpdateStatusText = text;

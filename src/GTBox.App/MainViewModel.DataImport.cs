@@ -46,7 +46,7 @@ public partial class MainViewModel
             return;
         }
 
-        Busy = true;
+        using var importBusy = AcquireBusy("导入旧数据");
         BusyText = "正在导入旧数据…";
         try
         {
@@ -72,11 +72,6 @@ public partial class MainViewModel
         catch (Exception ex)
         {
             Ui.Error("导入失败：" + ex.Message);
-        }
-        finally
-        {
-            Busy = false;
-            BusyText = "";
         }
     }
 }

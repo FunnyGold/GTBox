@@ -1,0 +1,1 @@
+生产 UpdateService.cs 包含 FAIL/OK/FAIL_NOBINARY 标记与 certutil 恢复校验：True

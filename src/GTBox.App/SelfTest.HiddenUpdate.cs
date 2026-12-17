@@ -56,10 +56,168 @@ public static partial class SelfTest
                 "");
 
             TestUpdateConcurrencyGuards();
+            TestUpdateBackupRollbackGuards();
         }
         catch (Exception ex)
         {
             Check("v1.69.10 修复：自测不崩", false, ex.GetType().Name + ": " + ex.Message);
+        }
+    }
+
+    /// <summary>
+    /// P0-2 旧版本备份与恢复守卫：manifest 时间/原版本/文件 SHA-256、同秒不覆盖、
+    /// 保留最近 3 次、中文路径、缺失/损坏/路径越界拒绝、恢复脚本与隐藏启动器静态断言。
+    /// 只在自测临时目录做备份/校验，不启动任何真实安装器或恢复脚本。
+    /// </summary>
+    private static void TestUpdateBackupRollbackGuards()
+    {
+        var root = Path.Combine(AppPaths.DataDir, "selftest-update-rollback-中文路径");
+        try
+        {
+            if (Directory.Exists(root)) Directory.Delete(root, true);
+            var dataDir = Path.Combine(root, "用户 数据");
+            var appDir = Path.Combine(root, "旧版 安装目录");
+            Directory.CreateDirectory(dataDir);
+            Directory.CreateDirectory(appDir);
+            var exeBytes = Enumerable.Range(0, 4096).Select(i => (byte)(i * 31 % 251)).ToArray();
+            var cliBytes = Enumerable.Range(0, 2048).Select(i => (byte)(i * 17 % 241)).ToArray();
+            File.WriteAllBytes(Path.Combine(appDir, "GTBox.exe"), exeBytes);
+            File.WriteAllBytes(Path.Combine(appDir, "gtbox-cli.exe"), cliBytes);
+            File.WriteAllText(Path.Combine(dataDir, "settings.json"), "{\"ok\":true}");
+            var t0 = new DateTime(2026, 12, 18, 10, 0, 0);
+
+            var first = UpdateService.BackupBeforeUpdate(dataDir, appDir, "1.85.20", t0);
+            var manifestOk = first is not null &&
+                             File.Exists(UpdateService.BackupManifestPath(first)) &&
+                             first.StartsWith(dataDir, StringComparison.OrdinalIgnoreCase) &&
+                             Path.GetFileName(first).StartsWith(UpdateService.BackupDirectoryPrefix, StringComparison.Ordinal);
+            Check("旧版备份：在数据目录创建 pre-update-* 并落地 manifest.json（中文路径）", manifestOk, first ?? "null");
+            UpdateService.BackupManifest? m1 = null;
+            var m1Valid = first is not null && UpdateService.TryValidateBackup(first, out m1, out _) && m1 is not null;
+            Check("旧版备份：manifest 含创建时间、原版本、GTBox.exe 与 gtbox-cli.exe 及 SHA-256",
+                m1Valid &&
+                DateTime.TryParse(m1.CreatedAt, out _) && m1.FromVersion == "1.85.20" &&
+                m1.Files.Any(f => f.RelativePath == "bin/GTBox.exe" && f.Sha256 == UpdateService.ComputeFileSha256(Path.Combine(first!, "bin", "GTBox.exe"))) &&
+                m1.Files.Any(f => f.RelativePath == "bin/gtbox-cli.exe" && f.Size == cliBytes.Length) &&
+                m1.Files.Any(f => f.RelativePath == "settings.json"),
+                first is null ? "null" : $"{m1?.CreatedAt} v{m1?.FromVersion} files={m1?.Files.Count}");
+
+            // 同一秒再备份必须换名，不覆盖旧备份。
+            var second = UpdateService.BackupBeforeUpdate(dataDir, appDir, "1.85.20", t0);
+            var preserved = first is not null && second is not null &&
+                            !string.Equals(first, second, StringComparison.OrdinalIgnoreCase) &&
+                            File.Exists(UpdateService.BackupManifestPath(first)) &&
+                            UpdateService.TryValidateBackup(second, out var m2, out _) && m2 is not null;
+            Check("旧版备份：同秒重复备份自动加后缀，不覆盖已有备份", preserved,
+                $"first={Path.GetFileName(first ?? "null")} second={Path.GetFileName(second ?? "null")}");
+
+            // 再做 5 次不同时间的备份；带 manifest 的备份轮转后只留最近 3 份。
+            var backups = new List<string>();
+            for (int i = 1; i <= 5; i++)
+            {
+                var b = UpdateService.BackupBeforeUpdate(dataDir, appDir, "1.85." + (20 + i), t0.AddSeconds(i));
+                if (b is not null) backups.Add(b);
+            }
+            var manifestDirs = Directory.GetDirectories(dataDir, UpdateService.BackupDirectoryPrefix + "*")
+                .Where(d => File.Exists(UpdateService.BackupManifestPath(d))).ToList();
+            Check("旧版备份：只保留最近 3 份带 manifest 的备份，旧备份被清理",
+                backups.Count == 5 && manifestDirs.Count == UpdateService.BackupRetentionCount &&
+                backups.Take(2).All(b => !Directory.Exists(b)) &&
+                backups.Skip(2).All(b => Directory.Exists(b)),
+                $"dirs={manifestDirs.Count} backups={backups.Count}");
+
+            var latest = UpdateService.FindLatestValidBackup(dataDir);
+            Check("旧版备份：FindLatestValidBackup 选中最新且校验通过的备份",
+                latest is not null && string.Equals(latest.DirectoryPath, backups[4], StringComparison.OrdinalIgnoreCase) &&
+                latest.Manifest.FromVersion == "1.85.25",
+                latest?.DirectoryPath ?? "null");
+            UpdateService.TryValidateBackup(backups[4], out var validManifest, out _);
+
+            // 损坏/缺失：最新备份的 exe 改一个字节 → 校验失败并回退到上一份有效备份。
+            var newestExe = Path.Combine(backups[4], "bin", "GTBox.exe");
+            var corrupted = File.ReadAllBytes(newestExe);
+            corrupted[100] ^= 0xFF;
+            File.WriteAllBytes(newestExe, corrupted);
+            var corruptRejected = !UpdateService.TryValidateBackup(backups[4], out _, out var corruptError) &&
+                                  corruptError.Contains("校验失败");
+            var fallback = UpdateService.FindLatestValidBackup(dataDir);
+            Check("旧版备份：损坏文件被 SHA-256 校验拒绝，不会当作可恢复备份",
+                corruptRejected, corruptError);
+            Check("旧版备份：最新损坏时回退选择上一份有效备份",
+                fallback is not null && string.Equals(fallback.DirectoryPath, backups[3], StringComparison.OrdinalIgnoreCase),
+                fallback?.DirectoryPath ?? "null");
+
+            // 缺失文件与缺失 manifest 都拒绝。
+            File.Delete(Path.Combine(backups[3], "bin", "GTBox.exe"));
+            var missingRejected = !UpdateService.TryValidateBackup(backups[3], out _, out var missingError) && missingError.Contains("缺失");
+            File.Delete(Path.Combine(backups[2], "bin", "gtbox-cli.exe"));
+            var missingCliRejected = !UpdateService.TryValidateBackup(backups[2], out _, out var missingCliError) && missingCliError.Contains("缺失");
+            Check("旧版备份：缺少 GTBox.exe 或 gtbox-cli.exe 的备份拒绝恢复",
+                missingRejected && missingCliRejected, missingError + " / " + missingCliError);
+            // backups[0]/[1] 已被轮转删除；在仍保留的 backups[2] 上制造 manifest 缺失。
+            File.Delete(UpdateService.BackupManifestPath(backups[2]));
+            File.Delete(Path.Combine(backups[2], "bin", "GTBox.exe"));
+            var missingManifestRejected = !UpdateService.TryValidateBackup(backups[2], out _, out var manifestError);
+            Check("旧版备份：缺少 manifest 拒绝恢复；全部无效时没有可恢复候选",
+                missingManifestRejected && UpdateService.FindLatestValidBackup(dataDir) is null,
+                manifestError);
+
+            // manifest 路径越界（../）必须拒绝，不能读取备份目录之外文件。
+            var evilDir = Path.Combine(dataDir, "pre-update-19700101-000000");
+            Directory.CreateDirectory(evilDir);
+            Directory.CreateDirectory(Path.Combine(evilDir, "bin"));
+            File.WriteAllBytes(Path.Combine(evilDir, "bin", "GTBox.exe"), exeBytes);
+            var settingsPath = Path.Combine(dataDir, "settings.json");
+            var evil = new UpdateService.BackupManifest
+            {
+                CreatedAt = DateTime.Now.ToString("O"), FromVersion = "1.85.20", SourceAppDir = appDir,
+                Files = new List<UpdateService.BackupFileEntry>
+                {
+                    new() { RelativePath = "bin/GTBox.exe", Size = exeBytes.Length, Sha256 = UpdateService.ComputeFileSha256(Path.Combine(evilDir, "bin", "GTBox.exe")) },
+                    new() { RelativePath = "../用户 数据/settings.json", Size = new FileInfo(settingsPath).Length, Sha256 = UpdateService.ComputeFileSha256(settingsPath) }
+                }
+            };
+            File.WriteAllText(UpdateService.BackupManifestPath(evilDir), JsonSerializer.Serialize(evil), new UTF8Encoding(false));
+            var evilRejected = !UpdateService.TryValidateBackup(evilDir, out _, out var evilError) && evilError.Contains("非法路径");
+            Check("旧版备份：manifest 含 ../ 越界路径时拒绝校验", evilRejected, evilError);
+
+            // 恢复脚本静态断言（用损坏前捕获的有效 manifest，不实际执行）。
+            var script = UpdateService.BuildRestoreScript(@"C:\用户\数据\pre-update-20261218-100005", @"C:\程序\GTBox", @"C:\日志\restore.log", @"C:\结果\restore-result.txt", validManifest!);
+            var vbs = UpdateService.BuildRestoreLauncherVbs(@"C:\用户\数据\updates\restore-last.cmd", @"C:\用户\数据\pre-update-20261218-100005", @"C:\程序\GTBox", @"C:\日志\restore.log", @"C:\结果\restore-result.txt");
+            var main = validManifest!.Files.First(f => f.RelativePath == "bin/GTBox.exe");
+            var cli = validManifest.Files.First(f => f.RelativePath == "bin/gtbox-cli.exe");
+            var scriptOk = script.All(c => c < 128) &&
+                           script.Contains("certutil -hashfile \"%BACKUP%\\bin\\GTBox.exe\" SHA256") &&
+                           script.Contains("certutil -hashfile \"%APP%\\GTBox.exe\" SHA256") &&
+                           script.Contains(main.Sha256) && script.Contains(cli.Sha256) &&
+                           script.Contains("tasklist /FI \"IMAGENAME eq GTBox.exe\"") &&
+                           script.Contains("copy /Y /B \"%BACKUP%\\bin\\GTBox.exe\" \"%APP%\\GTBox.exe.gtbox-restore\"") &&
+                           script.Contains("if errorlevel 1 goto source_bad") &&
+                           script.Contains("if errorlevel 1 goto stage_fail") &&
+                           script.Contains("if errorlevel 1 goto verify_fail") &&
+                           script.Contains("echo OK v1.85.25>\"%RESULT%\"") &&
+                           script.Contains("echo FAIL_SOURCE_HASH>\"%RESULT%\"") &&
+                           script.Contains("start \"\" \"%APP%\\GTBox.exe\"");
+            Check("恢复脚本：先验源哈希→等退出→全量暂存→替换→再验目标哈希→写结果并重启（纯 ASCII）", scriptOk,
+                $"len={script.Length} mainHash={main.Sha256[..12]}…");
+            Check("恢复启动器：wscript 隐藏运行，Unicode 环境变量传备份/安装/日志/结果路径",
+                vbs.Contains("env(\"GTBOX_RESTORE_BACKUP\")") && vbs.Contains("env(\"GTBOX_RESTORE_APP\")") &&
+                vbs.Contains("env(\"GTBOX_RESTORE_LOG\")") && vbs.Contains("env(\"GTBOX_RESTORE_RESULT\")") &&
+                vbs.Contains("sh.Run \"cmd /c \"\"" + @"C:\用户\数据\updates\restore-last.cmd" + "\"\"\", 0, False"),
+                "Unicode env + window style 0");
+
+            var invalidScriptRejected = false;
+            try { UpdateService.BuildRestoreScript(@"C:\备份", @"C:\程序", @"C:\日志", @"C:\结果", new UpdateService.BackupManifest()); }
+            catch (InvalidDataException) { invalidScriptRejected = true; }
+            Check("恢复脚本：manifest 缺少 GTBox.exe 或不含有效哈希时拒绝生成", invalidScriptRejected, invalidScriptRejected ? "抛 InvalidDataException" : "未拒绝");
+        }
+        catch (Exception ex)
+        {
+            Check("旧版备份/恢复守卫：自测不崩", false, ex.GetType().Name + ": " + ex.Message);
+        }
+        finally
+        {
+            try { if (Directory.Exists(root)) Directory.Delete(root, true); } catch { }
         }
     }
 
@@ -77,9 +235,11 @@ public static partial class SelfTest
 
             // ── 1) 文件锁：默认路径 + 同一进程两个独占句柄互斥 + 等待预算 + 释放后可再获取 ──
             var defaultLock = UpdateRunLock.ResolveLockPath();
-            Check("更新锁：默认锁文件在 data\\updates 下",
-                string.Equals(defaultLock, Path.Combine(UpdateService.DownloadDirectory, "update.lock"), StringComparison.OrdinalIgnoreCase) &&
-                string.Equals(Path.GetDirectoryName(defaultLock), UpdateService.DownloadDirectory, StringComparison.OrdinalIgnoreCase),
+            var globalLockDir = UpdateRunLock.GlobalLockDirectory;
+            Check("更新锁：默认锁文件在每用户全局目录 GTBox 下（不随 data/安装目录变化）",
+                string.Equals(defaultLock, Path.Combine(globalLockDir, "update-global.lock"), StringComparison.OrdinalIgnoreCase) &&
+                string.Equals(Path.GetDirectoryName(defaultLock), globalLockDir, StringComparison.OrdinalIgnoreCase) &&
+                !defaultLock.StartsWith(Path.GetFullPath(UpdateService.DownloadDirectory), StringComparison.OrdinalIgnoreCase),
                 defaultLock);
 
             var first = UpdateRunLock.TryAcquire(TimeSpan.Zero, lockDir);

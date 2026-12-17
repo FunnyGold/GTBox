@@ -87,15 +87,12 @@ public sealed partial class MainViewModel
                 Ui.Info("这个游戏还没有译文。先「提取 → 翻译/导入」，再回来写回。");
                 return;
             }
-            Busy = true; BusyText = "正在写回…";
-            try
-            {
-                var (fallbackOk, fallbackMsg) = await ApplyForHostAsync(game, fallback);
-                StatusText = fallbackMsg;
-                if (!fallbackOk) Ui.Error("写回失败：" + fallbackMsg);
-                else Ui.Info("已写回译文：" + fallbackMsg);
-            }
-            finally { Busy = false; BusyText = ""; }
+            using var fallbackBusy = AcquireBusy("宿主回退写回");
+            BusyText = "正在写回…";
+            var (fallbackOk, fallbackMsg) = await ApplyForHostAsync(game, fallback);
+            StatusText = fallbackMsg;
+            if (!fallbackOk) Ui.Error("写回失败：" + fallbackMsg);
+            else Ui.Info("已写回译文：" + fallbackMsg);
             return;
         }
 
@@ -125,15 +122,12 @@ public sealed partial class MainViewModel
                       "现在先在游戏文件里应用译文，再启动并嵌入窗口？\n（选“取消”就直接启动，游戏文件保持原样）");
                 if (applyFirst)
                 {
-                    Busy = true; BusyText = "正在应用译文…";
-                    try
-                    {
-                        var (ok, msg) = await ApplyForHostAsync(game, project!);
-                        StatusText = msg;
-                        if (!ok) Ui.Error("写回失败：" + msg);
-                        else Ui.Info("已应用译文：" + msg);
-                    }
-                    finally { Busy = false; BusyText = ""; }
+                    using var applyFirstBusy = AcquireBusy("宿主应用译文");
+                    BusyText = "正在应用译文…";
+                    var (ok, msg) = await ApplyForHostAsync(game, project!);
+                    StatusText = msg;
+                    if (!ok) Ui.Error("写回失败：" + msg);
+                    else Ui.Info("已应用译文：" + msg);
                 }
             }
 

@@ -184,7 +184,8 @@ public partial class MainViewModel
     {
         var game = SelectedGame;
         if (game is null) return;
-        Busy = true; BusyText = "正在体检…";
+        using var assessBusy = AcquireBusy("游戏体检");
+        BusyText = "正在体检…";
         try
         {
             var report = await Task.Run(() => GTBox.Core.CommandLine.AssessCommand.Probe(game.ExePath, 180));
@@ -210,7 +211,6 @@ public partial class MainViewModel
             Ui.Error("体检失败：" + ex.Message);
             StatusText = "体检失败：" + ex.Message;
         }
-        finally { Busy = false; BusyText = ""; }
     }
 
     private async Task BuildGodotOverlayAsync()
@@ -240,7 +240,8 @@ public partial class MainViewModel
                         $"项目 {project.Total} 条，已翻译 {project.DoneCount} 条。\n继续生成？"))
             return;
 
-        Busy = true; BusyText = "生成 Godot 覆盖包…";
+        using var buildOverlayBusy = AcquireBusy("生成 Godot 覆盖包");
+        BusyText = "生成 Godot 覆盖包…";
         try
         {
             var progress = new Progress<string>(m => { BusyText = "生成覆盖包：" + m; GodotOverlayStatus = m; });
@@ -254,7 +255,6 @@ public partial class MainViewModel
             GodotOverlayStatus = "生成失败：" + ex.Message;
             Ui.Error("生成覆盖包失败：" + ex.Message);
         }
-        finally { Busy = false; BusyText = ""; }
     }
 
     private async Task LaunchGodotOverlayAsync()
@@ -289,7 +289,8 @@ public partial class MainViewModel
             try { Directory.Delete(dir, true); } catch { }
         }
 
-        Busy = true; BusyText = "解包 Godot pck…";
+        using var unpackPckBusy = AcquireBusy("解包 Godot pck");
+        BusyText = "解包 Godot pck…";
         try
         {
             var (count, godot, ver) = await Task.Run(() =>
@@ -307,7 +308,6 @@ public partial class MainViewModel
             PckStatus = "解包失败：" + ex.Message;
             Ui.Error("解包失败：" + ex.Message);
         }
-        finally { Busy = false; BusyText = ""; }
     }
 
     private static string pck_status_detail(string dir)
@@ -328,7 +328,8 @@ public partial class MainViewModel
         var outPath = Ui.SaveFile("Godot 包|*.pck", Path.GetFileName(dir.TrimEnd('\\', '/')) + ".pck", "保存为 pck");
         if (string.IsNullOrEmpty(outPath)) return;
 
-        Busy = true; BusyText = "打包 Godot pck…";
+        using var packPckBusy = AcquireBusy("打包 Godot pck");
+        BusyText = "打包 Godot pck…";
         try
         {
             var (count, size) = await Task.Run(() =>
@@ -351,6 +352,5 @@ public partial class MainViewModel
             PckStatus = "打包失败：" + ex.Message;
             Ui.Error("打包失败：" + ex.Message);
         }
-        finally { Busy = false; BusyText = ""; }
     }
 }

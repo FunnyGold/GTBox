@@ -20,14 +20,13 @@ public partial class MainViewModel
         var game = SelectedGame;
         if (_loadProjectsInBackground && IsProjectLoading) await WaitForProjectLoadAsync();
         if (!ReferenceEquals(SelectedGame, game)) return;
-        Busy = true;
+        using var auditBusy = AcquireBusy("漏翻检查");
         BusyText = "检查漏翻与未提取文本…";
         try
         {
             await ProjectSaveQueue.FlushAsync(game.Id);
             var project = await Task.Run(() => ProjectStore.Load(game.Id));
             var report = await Task.Run(() => ResidueScanner.Scan(game, project));
-            Busy = false;
             var win = new ResidueWindow(game, project, report) { Owner = Application.Current?.MainWindow };
             win.ShowDialog();
             if (project is not null)
@@ -41,11 +40,6 @@ public partial class MainViewModel
         catch (Exception ex)
         {
             Ui.Error("漏翻检查失败：" + ex.Message);
-        }
-        finally
-        {
-            Busy = false;
-            BusyText = "";
         }
     }
 }

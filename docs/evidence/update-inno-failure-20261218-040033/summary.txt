@@ -1,0 +1,8 @@
+GTBox 真实 Inno 更新失败场景测试 · 20261218-040033
+Setup：E:\Downloads\DeepSeek\GTBox\dist\GTBox-1.85.20-Setup.exe
+隔离工作目录：C:\Users\Administrator\AppData\Local\Temp\GTBox-Inno故障测试-51340-b2c8863d
+生产脚本标记/恢复关键字静态断言：True
+[PASS] success_control：exit=0，标记 'OK'，GTBox.exe v1.85.20.0，--version 可运行=True
+[PASS] readonly_acl：exit=5，结果标记 'FAIL 5'，旧 GTBox.exe 哈希未变（v1.85.20.0），旧 exe --version 可运行
+[PASS] locked_exe：本场景使用 /NOCLOSEAPPLICATIONS（防止 Restart Manager 终止持锁的测试进程；其余参数与生产一致）；exit=5，结果标记 'FAIL 5'，旧 GTBox.exe 哈希未变（v1.85.20.0），旧 exe --version 可运行
+[UNVERIFIED] disk_full：未执行：当前环境未提供可安全耗尽的小卷/目录配额；不伪造结果。可在一次性隔离卷上用磁盘配额或小 VHD 复测。

@@ -58,7 +58,7 @@ public partial class MainViewModel
         }
         pkg.Save();
 
-        Busy = true;
+        using var overlayBusy = AcquireBusy("注入外挂字幕");
         BusyText = "正在注入外挂字幕…";
         try
         {
@@ -97,11 +97,6 @@ public partial class MainViewModel
         {
             StatusText = "外挂字幕失败";
             Ui.Error("外挂字幕失败：" + ex.Message);
-        }
-        finally
-        {
-            Busy = false;
-            BusyText = "";
         }
     }
 

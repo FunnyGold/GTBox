@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 using System.IO;
 using System.Reflection;
+using System.Security.Cryptography;
 using GTBox.Core;
 using GTBox.Core.Updates;
 
@@ -35,33 +36,257 @@ public static class UpdateService
     /// <summary>下载目录：放在 data\updates 里，避免临时目录被拦。</summary>
     public static string DownloadDirectory => Path.Combine(AppPaths.DataDir, "updates");
 
-    /// <summary>
-    /// 升级前把关键配置另存一份（settings.json / library.json / glossary.json）。
-    /// 返回备份目录；失败返回 null（不阻断升级）。
-    /// </summary>
-    public static string? BackupBeforeUpdate()
+    /// <summary>旧版本二进制备份目录名前缀；目录里同时放配置副本与 manifest.json。</summary>
+    public const string BackupDirectoryPrefix = "pre-update-";
+    public const string BackupManifestFileName = "manifest.json";
+    /// <summary>带有效 manifest 的旧版本备份最多保留几份（按目录名/时间从新到旧）。</summary>
+    public const int BackupRetentionCount = 3;
+
+    /// <summary>可回滚的旧版本二进制（只备份安装目录顶层这两个文件；其余文件由安装包管理）。</summary>
+    public static readonly string[] RollbackBinaryNames = { "GTBox.exe", "gtbox-cli.exe" };
+
+    /// <summary>备份 manifest 里的一个文件条目；RelativePath 相对备份目录，使用正斜杠。</summary>
+    public sealed class BackupFileEntry
     {
+        public string RelativePath { get; set; } = "";
+        public long Size { get; set; }
+        public string Sha256 { get; set; } = "";
+    }
+
+    /// <summary>旧版本备份 manifest（schema=1）：时间、原版本、源目录与全部文件的大小/SHA-256。</summary>
+    public sealed class BackupManifest
+    {
+        public int Schema { get; set; } = 1;
+        public string Kind { get; set; } = "gtbox-pre-update";
+        public string CreatedAt { get; set; } = "";
+        public string FromVersion { get; set; } = "";
+        public string SourceAppDir { get; set; } = "";
+        public List<BackupFileEntry> Files { get; set; } = new();
+    }
+
+    /// <summary>通过完整性校验的备份候选；DirectoryPath 是 pre-update-* 目录。</summary>
+    public sealed class BackupCandidate
+    {
+        public string DirectoryPath { get; init; } = "";
+        public BackupManifest Manifest { get; init; } = new();
+    }
+
+    public static string BackupManifestPath(string backupDir) => Path.Combine(backupDir, BackupManifestFileName);
+
+    /// <summary>计算文件 SHA-256（小写十六进制）；调用方负责处理 IO 异常。</summary>
+    public static string ComputeFileSha256(string path)
+    {
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 1024 * 128, FileOptions.SequentialScan);
+        return Convert.ToHexString(SHA256.HashData(stream)).ToLowerInvariant();
+    }
+
+    /// <summary>在 dataDir 下为给定时间创建唯一备份目录；同秒冲突时追加 -2、-3…，避免覆盖已有备份。</summary>
+    public static string CreateBackupDirectory(string dataDir, DateTime now)
+    {
+        var stamp = now.ToString("yyyyMMdd-HHmmss");
+        for (int i = 1; i <= 999; i++)
+        {
+            var name = i == 1 ? BackupDirectoryPrefix + stamp : BackupDirectoryPrefix + stamp + "-" + i;
+            var dir = Path.Combine(dataDir, name);
+            if (Directory.Exists(dir) || File.Exists(dir)) continue;
+            Directory.CreateDirectory(dir);
+            return dir;
+        }
+        throw new IOException("无法创建唯一的升级前备份目录（同名目录过多）");
+    }
+
+    /// <summary>
+    /// 升级前把关键配置与当前安装目录的 GTBox.exe / gtbox-cli.exe 另存一份，
+    /// 并写入带 SHA-256 的 manifest.json。返回备份目录；失败记录警告并返回 null（不阻断升级）。
+    /// 重载参数供自测在隔离目录验证：dataDir=数据目录，appDir=当前安装目录，version=原版本。
+    /// </summary>
+    public static string? BackupBeforeUpdate() => BackupBeforeUpdate(AppPaths.DataDir, AppDirectory, CurrentVersion.ToString(3), DateTime.Now);
+
+    public static string? BackupBeforeUpdate(string dataDir, string appDir, string version, DateTime now)
+    {
+        string? dir = null;
         try
         {
-            var stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
-            var dir = Path.Combine(AppPaths.DataDir, "pre-update-" + stamp);
-            Directory.CreateDirectory(dir);
-            int n = 0;
+            dir = CreateBackupDirectory(dataDir, now);
+            var entries = new List<BackupFileEntry>();
+
+            // 1) 关键配置（存在才备份，不改变原有行为）。
             foreach (var name in new[] { "settings.json", "library.json", "glossary.json" })
             {
-                var src = Path.Combine(AppPaths.DataDir, name);
-                if (File.Exists(src)) { File.Copy(src, Path.Combine(dir, name), overwrite: true); n++; }
+                var src = Path.Combine(dataDir, name);
+                if (!File.Exists(src)) continue;
+                var dst = Path.Combine(dir, name);
+                File.Copy(src, dst, overwrite: false);
+                entries.Add(new BackupFileEntry { RelativePath = name, Size = new FileInfo(dst).Length, Sha256 = ComputeFileSha256(dst) });
             }
-            if (n == 0) { Directory.Delete(dir, true); return null; }
-            Log.Info($"升级前已备份 {n} 个配置文件 → {dir}");
+
+            // 2) 旧版本二进制：GTBox.exe 必须备份；gtbox-cli.exe 存在才备份。
+            var binDir = Path.Combine(dir, "bin");
+            foreach (var exe in RollbackBinaryNames)
+            {
+                var src = Path.Combine(appDir, exe);
+                if (!File.Exists(src)) continue;
+                Directory.CreateDirectory(binDir);
+                var dst = Path.Combine(binDir, exe);
+                File.Copy(src, dst, overwrite: false);
+                entries.Add(new BackupFileEntry { RelativePath = "bin/" + exe, Size = new FileInfo(dst).Length, Sha256 = ComputeFileSha256(dst) });
+            }
+
+            if (entries.Count == 0)
+            {
+                Directory.Delete(dir, true);
+                Log.Warn("升级前备份：没有可备份的配置文件或程序文件，已跳过");
+                return null;
+            }
+
+            var hasMainExe = entries.Any(e => IsRollbackRelativePath(e.RelativePath, "GTBox.exe"));
+            if (!hasMainExe)
+                Log.Warn("升级前备份：当前安装目录未找到 GTBox.exe，仅备份了配置；该次备份不能用于恢复旧版本");
+
+            var manifest = new BackupManifest
+            {
+                CreatedAt = now.ToString("O"),
+                FromVersion = version ?? "",
+                SourceAppDir = appDir ?? "",
+                Files = entries
+            };
+            var manifestPath = BackupManifestPath(dir);
+            var manifestTmp = manifestPath + ".tmp";
+            File.WriteAllText(manifestTmp, JsonSerializer.Serialize(manifest, JsonOptions), new UTF8Encoding(false));
+            File.Move(manifestTmp, manifestPath, true);
+
+            // 3) 只轮转我们带 manifest 的备份；旧的仅配置备份/无 manifest 目录不动，避免误删。
+            try { PruneOldBackups(dataDir, BackupRetentionCount, dir); }
+            catch (Exception ex) { Log.Warn("升级前备份轮转失败（不影响本次备份）：" + ex.Message); }
+
+            Log.Info($"升级前已备份 {entries.Count} 个文件（原版本 v{version}）→ {dir}");
             return dir;
         }
         catch (Exception ex)
         {
             Log.Warn("升级前备份失败（不影响升级）：" + ex.Message);
+            if (dir is not null)
+            {
+                try { if (Directory.Exists(dir)) Directory.Delete(dir, true); } catch { }
+            }
             return null;
         }
     }
+
+    private static bool IsRollbackRelativePath(string? relativePath, string exeName)
+        => string.Equals((relativePath ?? "").Replace('\\', '/'), "bin/" + exeName, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// 只轮转带 manifest.json 的 pre-update-* 备份，按目录名从新到旧保留 keep 份（时间戳格式保证字典序=时间序）。
+    /// 返回删除的目录数；单个目录删除失败只记警告，不抛出。
+    /// </summary>
+    public static int PruneOldBackups(string dataDir, int keep = BackupRetentionCount, string? protectedDir = null)
+    {
+        if (keep < 1) keep = 1;
+        if (!Directory.Exists(dataDir)) return 0;
+        var protectedFull = string.IsNullOrEmpty(protectedDir) ? null : Path.GetFullPath(protectedDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        var dirs = Directory.GetDirectories(dataDir, BackupDirectoryPrefix + "*")
+            .Where(d => File.Exists(BackupManifestPath(d)))
+            .OrderByDescending(d => Path.GetFileName(d), StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        int validSeen = 0, deleted = 0;
+        foreach (var d in dirs)
+        {
+            validSeen++;
+            if (validSeen <= keep) continue;
+            var full = Path.GetFullPath(d).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            if (protectedFull is not null && string.Equals(full, protectedFull, StringComparison.OrdinalIgnoreCase)) continue;
+            try
+            {
+                Directory.Delete(d, recursive: true);
+                deleted++;
+            }
+            catch (Exception ex)
+            {
+                Log.Warn("清理旧升级备份失败：" + d + "：" + ex.Message);
+            }
+        }
+        return deleted;
+    }
+
+    /// <summary>
+    /// 校验备份目录：manifest 可解析、版本号合法、路径不越界、每个条目存在且大小/SHA-256 一致，
+    /// 并且至少包含可用于回滚的 bin/GTBox.exe。
+    /// </summary>
+    public static bool TryValidateBackup(string backupDir, out BackupManifest? manifest, out string error)
+    {
+        manifest = null;
+        error = "";
+        try
+        {
+            if (string.IsNullOrWhiteSpace(backupDir) || !Directory.Exists(backupDir)) { error = "备份目录不存在"; return false; }
+            var root = Path.GetFullPath(backupDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            var manifestPath = BackupManifestPath(root);
+            if (!File.Exists(manifestPath)) { error = "缺少备份清单 manifest.json"; return false; }
+            BackupManifest? m;
+            try { m = JsonSerializer.Deserialize<BackupManifest>(File.ReadAllText(manifestPath, Encoding.UTF8), JsonOptions); }
+            catch (Exception ex) { error = "备份清单损坏：" + ex.Message; return false; }
+            if (m is null || m.Schema != 1 || !string.Equals(m.Kind, "gtbox-pre-update", StringComparison.Ordinal)) { error = "备份清单格式或版本不受支持"; return false; }
+            if (!DateTime.TryParse(m.CreatedAt, out _)) { error = "备份清单缺少有效时间"; return false; }
+            if (!Version.TryParse(m.FromVersion, out var parsedVersion) || parsedVersion.Major < 0) { error = "备份清单缺少有效原版本号"; return false; }
+            if (m.Files is null || m.Files.Count == 0) { error = "备份清单没有任何文件"; return false; }
+
+            var rootWithSep = root + Path.DirectorySeparatorChar;
+            bool hasMainExe = false;
+            foreach (var f in m.Files)
+            {
+                var rel = (f.RelativePath ?? "").Replace('\\', '/');
+                if (rel.Length == 0 || rel.StartsWith('/') || rel.Contains(':') || rel.Split('/').Any(seg => seg is "" or "." or "..") || Path.IsPathRooted(rel))
+                { error = "备份清单包含非法路径：" + f.RelativePath; return false; }
+                var full = Path.GetFullPath(Path.Combine(root, rel.Replace('/', Path.DirectorySeparatorChar)));
+                if (!full.StartsWith(rootWithSep, StringComparison.OrdinalIgnoreCase)) { error = "备份文件越出备份目录：" + f.RelativePath; return false; }
+                if (!File.Exists(full)) { error = "备份文件缺失：" + f.RelativePath; return false; }
+                var info = new FileInfo(full);
+                if (info.Length != f.Size) { error = "备份文件大小不一致：" + f.RelativePath; return false; }
+                if (string.IsNullOrWhiteSpace(f.Sha256) || f.Sha256.Length != 64) { error = "备份清单哈希无效：" + f.RelativePath; return false; }
+                string actual;
+                try { actual = ComputeFileSha256(full); }
+                catch (Exception ex) { error = "备份文件无法读取：" + f.RelativePath + "（" + ex.Message + "）"; return false; }
+                if (!string.Equals(actual, f.Sha256, StringComparison.OrdinalIgnoreCase))
+                { error = "备份文件校验失败（已损坏或被修改）：" + f.RelativePath; return false; }
+                if (IsRollbackRelativePath(rel, "GTBox.exe")) hasMainExe = true;
+            }
+            if (!hasMainExe) { error = "备份中没有可回滚的 bin/GTBox.exe"; return false; }
+            manifest = m;
+            return true;
+        }
+        catch (Exception ex)
+        {
+            error = "校验备份失败：" + ex.Message;
+            return false;
+        }
+    }
+
+    /// <summary>在指定数据目录的 pre-update-* 中找最新且完整校验通过的旧版本备份；不启动任何恢复动作。</summary>
+    public static BackupCandidate? FindLatestValidBackup(string? dataDir = null)
+    {
+        try
+        {
+            var root = dataDir ?? AppPaths.DataDir;
+            if (!Directory.Exists(root)) return null;
+            foreach (var dir in Directory.GetDirectories(root, BackupDirectoryPrefix + "*")
+                         .OrderByDescending(d => Path.GetFileName(d), StringComparer.OrdinalIgnoreCase))
+            {
+                if (TryValidateBackup(dir, out var manifest, out _) && manifest is not null)
+                    return new BackupCandidate { DirectoryPath = dir, Manifest = manifest };
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("查找旧版本备份失败：" + ex.Message);
+        }
+        return null;
+    }
+
+    public static string RestoreScriptPath => Path.Combine(DownloadDirectory, "restore-last.cmd");
+    public static string RestoreLauncherPath => Path.Combine(DownloadDirectory, "restore-last.vbs");
+    public static string RestoreLogPath => Path.Combine(AppPaths.DataDir, "logs", "restore.log");
+    public static string RestoreResultPath => Path.Combine(DownloadDirectory, "restore-result.txt");
 
     /// <summary>
     /// 当前程序所在目录（更新时要装回这里）。
@@ -243,6 +468,249 @@ if "%RC%"=="0" (
 endlocal
 """;
     }
+
+    /// <summary>
+    /// 生成“恢复上次版本”的隐藏启动器：通过进程级 Unicode 环境变量传路径（兼容中文路径），
+    /// 恢复脚本自身只含 ASCII。沿用 wscript 隐藏 cmd 的无窗口模式。
+    /// </summary>
+    public static string BuildRestoreLauncherVbs(string scriptPath, string backupDir, string appDir, string logPath, string resultPath)
+    {
+        static string Q(string s) => "\"" + (s ?? "").Replace("\"", "\"\"") + "\"";
+        return "Set sh = CreateObject(\"WScript.Shell\")\r\n" +
+               "Set env = sh.Environment(\"Process\")\r\n" +
+               "env(\"GTBOX_RESTORE_BACKUP\") = " + Q(backupDir) + "\r\n" +
+               "env(\"GTBOX_RESTORE_APP\") = " + Q(appDir) + "\r\n" +
+               "env(\"GTBOX_RESTORE_LOG\") = " + Q(logPath) + "\r\n" +
+               "env(\"GTBOX_RESTORE_RESULT\") = " + Q(resultPath) + "\r\n" +
+               "sh.Run \"cmd /c \"\"" + scriptPath + "\"\"\", 0, False\r\n";
+    }
+
+    /// <summary>
+    /// 生成实际恢复脚本（纯 ASCII，路径经环境变量传入）：预校验备份源哈希 → 等 GTBox 退出 →
+    /// 全部暂存到 *.gtbox-restore → 逐个替换 exe → 再校验目标哈希 → 写 restore-result 并重启。
+    /// 任一预检失败都不会改动现有文件；失败时尽量重新拉起当前 exe，日志写入 restore.log。
+    /// 单独拆出便于自测检查内容，不真的执行复制。
+    /// </summary>
+    public static string BuildRestoreScript(string backupDir, string appDir, string logPath, string resultPath, BackupManifest manifest)
+    {
+        static string Ascii(string s) => s.All(c => c < 128) ? s : "";
+        var version = new string((manifest.FromVersion ?? "").Where(c => char.IsDigit(c) || c == '.').ToArray());
+        if (version.Length == 0) version = "unknown";
+
+        // 固定顺序：先主程序再 CLI；只接受已通过校验的固定回滚文件名，且哈希必须是 64 位十六进制。
+        var files = new List<BackupFileEntry>();
+        foreach (var exe in RollbackBinaryNames)
+        {
+            var entry = manifest.Files?.FirstOrDefault(f => IsRollbackRelativePath(f.RelativePath, exe));
+            if (entry is null) continue;
+            if (string.IsNullOrWhiteSpace(entry.Sha256) || entry.Sha256.Length != 64 || !entry.Sha256.All(Uri.IsHexDigit))
+                throw new InvalidDataException("恢复清单哈希无效：" + exe);
+            files.Add(entry);
+        }
+        if (files.Count == 0 || !IsRollbackRelativePath(files[0].RelativePath, "GTBox.exe"))
+            throw new InvalidDataException("恢复清单缺少 GTBox.exe");
+
+        var sb = new StringBuilder();
+        sb.AppendLine("@echo off");
+        sb.AppendLine("setlocal EnableExtensions DisableDelayedExpansion");
+        sb.AppendLine("set \"BACKUP=%GTBOX_RESTORE_BACKUP%\"");
+        sb.AppendLine("set \"APP=%GTBOX_RESTORE_APP%\"");
+        sb.AppendLine("set \"LOG=%GTBOX_RESTORE_LOG%\"");
+        sb.AppendLine("set \"RESULT=%GTBOX_RESTORE_RESULT%\"");
+        sb.AppendLine("if not defined BACKUP set \"BACKUP=" + Ascii(backupDir) + "\"");
+        sb.AppendLine("if not defined APP set \"APP=" + Ascii(appDir) + "\"");
+        sb.AppendLine("if not defined LOG set \"LOG=" + Ascii(logPath) + "\"");
+        sb.AppendLine("if not defined RESULT set \"RESULT=" + Ascii(resultPath) + "\"");
+        sb.AppendLine($"echo [%date% %time%] restore requested: v{version} >> \"%LOG%\"");
+        sb.AppendLine("if not exist \"%APP%\\GTBox.exe\" goto app_missing");
+        sb.AppendLine("if not exist \"%BACKUP%\\bin\\GTBox.exe\" goto backup_missing");
+
+        // 1) 替换前先校验备份源，防止拿损坏的备份做“恢复”。
+        foreach (var f in files)
+        {
+            var name = Path.GetFileName(f.RelativePath.Replace('\\', '/'));
+            sb.AppendLine($"if not exist \"%BACKUP%\\bin\\{name}\" goto backup_missing");
+            sb.AppendLine($"certutil -hashfile \"%BACKUP%\\bin\\{name}\" SHA256 | findstr /I /C:\"{f.Sha256}\" >nul");
+            sb.AppendLine("if errorlevel 1 goto source_bad");
+        }
+
+        // 2) 等本程序的 GTBox 进程全部退出（与更新脚本相同的 tasklist 判定；只观察进程名，不杀其他进程）。
+        sb.AppendLine("set TRIES=0");
+        sb.AppendLine("echo [%date% %time%] waiting for GTBox to exit >> \"%LOG%\"");
+        sb.AppendLine(":waitapp");
+        sb.AppendLine("tasklist /FI \"IMAGENAME eq GTBox.exe\" 2>nul | find /I \"GTBox.exe\" >nul");
+        sb.AppendLine("if errorlevel 1 goto app_exited");
+        sb.AppendLine("set /a TRIES+=1");
+        sb.AppendLine("if %TRIES% GEQ 120 goto timeout");
+        sb.AppendLine("timeout /t 1 /nobreak >nul");
+        sb.AppendLine("goto waitapp");
+        sb.AppendLine(":app_exited");
+
+        // 3) 全部先复制到同目录暂存文件，任一失败都不动现有 exe。
+        foreach (var f in files)
+        {
+            var name = Path.GetFileName(f.RelativePath.Replace('\\', '/'));
+            sb.AppendLine($"if exist \"%APP%\\{name}.gtbox-restore\" del /F /Q \"%APP%\\{name}.gtbox-restore\" >nul 2>nul");
+            sb.AppendLine($"copy /Y /B \"%BACKUP%\\bin\\{name}\" \"%APP%\\{name}.gtbox-restore\" >nul");
+            sb.AppendLine("if errorlevel 1 goto stage_fail");
+        }
+
+        // 4) 逐个替换；最后再做一次目标文件哈希校验。
+        foreach (var f in files)
+        {
+            var name = Path.GetFileName(f.RelativePath.Replace('\\', '/'));
+            sb.AppendLine($"move /Y \"%APP%\\{name}.gtbox-restore\" \"%APP%\\{name}\" >nul");
+            sb.AppendLine("if errorlevel 1 goto move_fail");
+        }
+        foreach (var f in files)
+        {
+            var name = Path.GetFileName(f.RelativePath.Replace('\\', '/'));
+            sb.AppendLine($"certutil -hashfile \"%APP%\\{name}\" SHA256 | findstr /I /C:\"{f.Sha256}\" >nul");
+            sb.AppendLine("if errorlevel 1 goto verify_fail");
+        }
+
+        sb.AppendLine($"echo [%date% %time%] restored to v{version}, relaunching GTBox >> \"%LOG%\"");
+        sb.AppendLine($"echo OK v{version}>\"%RESULT%\"");
+        sb.AppendLine("start \"\" \"%APP%\\GTBox.exe\"");
+        sb.AppendLine("exit /b 0");
+
+        sb.AppendLine(":backup_missing");
+        sb.AppendLine("echo [%date% %time%] FAIL_MISSING: backup binary missing, nothing changed >> \"%LOG%\"");
+        sb.AppendLine("echo FAIL_MISSING>\"%RESULT%\"");
+        sb.AppendLine("goto relaunch_current");
+        sb.AppendLine(":source_bad");
+        sb.AppendLine("echo [%date% %time%] FAIL_SOURCE_HASH: backup binary checksum mismatch, nothing changed >> \"%LOG%\"");
+        sb.AppendLine("echo FAIL_SOURCE_HASH>\"%RESULT%\"");
+        sb.AppendLine("goto relaunch_current");
+        sb.AppendLine(":app_missing");
+        sb.AppendLine("echo [%date% %time%] FAIL_APP_MISSING: current GTBox.exe not found >> \"%LOG%\"");
+        sb.AppendLine("echo FAIL_APP_MISSING>\"%RESULT%\"");
+        sb.AppendLine("exit /b 1");
+        sb.AppendLine(":timeout");
+        sb.AppendLine("echo [%date% %time%] FAIL_TIMEOUT: GTBox still running after 120s, nothing changed >> \"%LOG%\"");
+        sb.AppendLine("echo FAIL_TIMEOUT>\"%RESULT%\"");
+        sb.AppendLine("exit /b 1");
+        sb.AppendLine(":stage_fail");
+        sb.AppendLine("echo [%date% %time%] FAIL_STAGE: staging backup copy failed, nothing replaced >> \"%LOG%\"");
+        foreach (var f in files)
+        {
+            var name = Path.GetFileName(f.RelativePath.Replace('\\', '/'));
+            sb.AppendLine($"del /F /Q \"%APP%\\{name}.gtbox-restore\" >nul 2>nul");
+        }
+        sb.AppendLine("echo FAIL_STAGE>\"%RESULT%\"");
+        sb.AppendLine("goto relaunch_current");
+        sb.AppendLine(":move_fail");
+        sb.AppendLine("echo [%date% %time%] FAIL_MOVE: replacing installed binary failed, see restore.log >> \"%LOG%\"");
+        foreach (var f in files)
+        {
+            var name = Path.GetFileName(f.RelativePath.Replace('\\', '/'));
+            sb.AppendLine($"if exist \"%APP%\\{name}.gtbox-restore\" del /F /Q \"%APP%\\{name}.gtbox-restore\" >nul 2>nul");
+        }
+        sb.AppendLine("echo FAIL_MOVE>\"%RESULT%\"");
+        sb.AppendLine("goto relaunch_current");
+        sb.AppendLine(":verify_fail");
+        sb.AppendLine("echo [%date% %time%] FAIL_VERIFY: restored binary checksum mismatch >> \"%LOG%\"");
+        sb.AppendLine("echo FAIL_VERIFY>\"%RESULT%\"");
+        sb.AppendLine("goto relaunch_current");
+        sb.AppendLine(":relaunch_current");
+        sb.AppendLine("if exist \"%APP%\\GTBox.exe\" start \"\" \"%APP%\\GTBox.exe\"");
+        sb.AppendLine("exit /b 1");
+        sb.AppendLine("endlocal");
+        return sb.ToString();
+    }
+
+    private static UpdateRunLock? _restoreLock;
+
+    /// <summary>
+    /// 显式恢复入口：重新校验最新备份 → 取得跨进程更新锁 → 写 restore-last.cmd/.vbs 并以 wscript 隐藏启动。
+    /// 成功返回 true 后调用方应关闭当前 GTBox，让脚本等待进程退出后替换 exe 并重启；锁由进程退出自动释放。
+    /// 不直接覆盖正在运行的 exe，失败只返回原因、不改变任何已安装文件。
+    /// </summary>
+    public static bool TryScheduleRestoreLastBackup(out string message)
+    {
+        message = "";
+        if (IsUpdateInProgress()) { message = UpdateInProgressMessage; return false; }
+        if (UpdateRunLock.IsBusy()) { message = UpdateRunLock.BusyMessage; return false; }
+        var candidate = FindLatestValidBackup();
+        if (candidate is null) { message = "没有找到完整且校验通过的旧版本备份。"; return false; }
+        if (!TryValidateBackup(candidate.DirectoryPath, out var manifest, out var error) || manifest is null)
+        { message = "旧版本备份校验失败：" + error; return false; }
+
+        var restoreLock = UpdateRunLock.TryAcquire(TimeSpan.Zero);
+        if (restoreLock is null) { message = UpdateRunLock.BusyMessage; return false; }
+        try
+        {
+            if (IsUpdateInProgress()) { message = UpdateInProgressMessage; return false; }
+            var updatesDir = DownloadDirectory;
+            Directory.CreateDirectory(updatesDir);
+            Directory.CreateDirectory(Path.GetDirectoryName(RestoreLogPath)!);
+            var script = RestoreScriptPath;
+            var vbs = RestoreLauncherPath;
+            var log = RestoreLogPath;
+            var result = RestoreResultPath;
+            var scriptText = BuildRestoreScript(candidate.DirectoryPath, AppDirectory, log, result, manifest);
+            File.WriteAllText(script, scriptText, new UTF8Encoding(false));
+            File.WriteAllText(vbs, BuildRestoreLauncherVbs(script, candidate.DirectoryPath, AppDirectory, log, result), new UnicodeEncoding(false, true));
+            try { if (File.Exists(result)) File.Delete(result); } catch { }
+            Process? launcher;
+            try { launcher = Process.Start(BuildLauncher(vbs)); }
+            catch (Exception ex)
+            {
+                Log.Error("恢复脚本启动失败：" + ex.Message);
+                message = "恢复脚本启动失败：" + ex.Message;
+                return false;
+            }
+            if (launcher is null)
+            {
+                Log.Error("恢复脚本启动失败（wscript 没有启动）");
+                message = "恢复脚本启动失败（wscript 没有启动）。";
+                return false;
+            }
+            _restoreLock = restoreLock;
+            restoreLock = null; // 锁交给进程生命周期持有，不能在这里释放给更新流程并发写入。
+            Log.Info($"已安排恢复上次版本 v{manifest.FromVersion}：{candidate.DirectoryPath} → {AppDirectory}（脚本 {script}）");
+            message = $"即将关闭 GTBox，等待进程退出后把 v{manifest.FromVersion} 复制回安装目录并自动重启。详细过程见 {log}";
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Log.Error("安排恢复上次版本失败：" + ex.Message);
+            message = "安排恢复失败：" + ex.Message;
+            return false;
+        }
+        finally
+        {
+            restoreLock?.Dispose();
+        }
+    }
+
+    /// <summary>更新与关于页的状态文本；canRestore 表示当前是否有完整且校验通过的备份。</summary>
+    public static string GetRestoreStatusText(out bool canRestore)
+    {
+        var candidate = FindLatestValidBackup();
+        canRestore = candidate is not null;
+        var text = candidate is null
+            ? "暂无可恢复的旧版本：每次开始更新前会自动备份当前程序，校验通过后这里才可恢复。"
+            : $"可恢复上次版本 v{candidate.Manifest.FromVersion}（备份时间 {FormatBackupTime(candidate.Manifest.CreatedAt)}，已通过 SHA-256 校验）";
+        try
+        {
+            if (File.Exists(RestoreResultPath))
+            {
+                var raw = (File.ReadAllText(RestoreResultPath) ?? "").Trim();
+                if (raw.Length > 0)
+                {
+                    text += raw.StartsWith("OK", StringComparison.OrdinalIgnoreCase)
+                        ? "；上次恢复结果：成功（" + raw + "）"
+                        : "；上次恢复结果：未完成（" + raw + "），请查看日志 " + RestoreLogPath;
+                }
+            }
+        }
+        catch { }
+        return text;
+    }
+
+    private static string FormatBackupTime(string createdAt)
+        => DateTime.TryParse(createdAt, out var dt) ? dt.ToString("yyyy-MM-dd HH:mm:ss") : createdAt;
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {

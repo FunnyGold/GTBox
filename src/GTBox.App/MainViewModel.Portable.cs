@@ -35,7 +35,7 @@ public partial class MainViewModel
         var path = Ui.SaveFile("还原包 (*.zip)|*.zip", defaultName, "导出便携还原包");
         if (string.IsNullOrWhiteSpace(path)) return;
 
-        Busy = true;
+        using var exportKitBusy = AcquireBusy("导出还原包");
         BusyText = "正在导出还原包…";
         try
         {
@@ -54,7 +54,6 @@ public partial class MainViewModel
         {
             Ui.Error("导出还原包失败：" + ex.Message);
         }
-        finally { Busy = false; BusyText = ""; }
     }
 
     private async Task ImportRestoreKitAsync()
@@ -75,7 +74,7 @@ public partial class MainViewModel
         msg += "继续吗？";
         if (!Ui.Confirm(msg, "从还原包复原")) return;
 
-        Busy = true;
+        using var importKitBusy = AcquireBusy("从还原包复原");
         BusyText = "正在从还原包复原…";
         try
         {
@@ -93,6 +92,5 @@ public partial class MainViewModel
         {
             Ui.Error("复原失败：" + ex.Message);
         }
-        finally { Busy = false; BusyText = ""; }
     }
 }

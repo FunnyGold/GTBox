@@ -580,10 +580,41 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         get => _progressPercent;
         set
         {
-            _progressPercent = value;
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(ProgressIndeterminate));
+            // 忙碌中若还有其它持有者，忽略“清零”写入：先结束的操作（尤其旧 partial 的 finally 清理）
+            // 不能把仍在运行的下载/翻译进度清零。唯一持有者仍可正常清零（如队列切换到下一条）；
+            // 最后一个持有者释放时 Busy 已为 false，由 OnBusyLeaseStateChanged(false) 统一归零。
+            // 多持有者并存时确需开启新进度，或进度回调需回退到 0，分别调用 ResetProgress()/ReportProgress()。
+            if (value == 0 && HasConcurrentBusyHolder) return;
+            ApplyProgressPercent(value);
         }
+    }
+
+    /// <summary>
+    /// 是否仍有除当前写进度者之外的忙碌持有者（具名租约或旧式 Busy 计数）。
+    /// 仅一个持有者时允许写 0（如队列换下一条从头开始）；多个持有者并存时禁止互相清零。
+    /// </summary>
+    private bool HasConcurrentBusyHolder
+    {
+        get
+        {
+            lock (_busySync) return _busyLeases.Count + _legacyBusyDepth > 1;
+        }
+    }
+
+    /// <summary>显式把全局进度重置为 0，供已确认开始新进度的操作绕过并发忙碌清零保护。</summary>
+    public void ResetProgress() => ApplyProgressPercent(0);
+
+    /// <summary>
+    /// 进度回调专用写入：允许在忙碌中把进度回退/重置为 0（例如下载重试），
+    /// 不受 <see cref="ProgressPercent"/> setter 的并发清零保护拦截。
+    /// </summary>
+    public void ReportProgress(double value) => ApplyProgressPercent(value);
+
+    private void ApplyProgressPercent(double value)
+    {
+        _progressPercent = value;
+        OnPropertyChanged(nameof(ProgressPercent));
+        OnPropertyChanged(nameof(ProgressIndeterminate));
     }
 
     /// <summary>最新一行运行日志：翻译过程中在进度条下面滚动显示。</summary>

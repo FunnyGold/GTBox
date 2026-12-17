@@ -239,7 +239,8 @@ public partial class MainViewModel
         }
         catch (Exception ex) { Log.Warn("备份项目失败：" + ex.Message); }
 
-        Busy = true; BusyText = "正在替换旧译法…";
+        using var replaceGlossaryBusy = AcquireBusy("替换旧译法");
+        BusyText = "正在替换旧译法…";
         var undo = new List<(string, string)>();
         int changed = 0, touched = 0;
         try
@@ -271,7 +272,6 @@ public partial class MainViewModel
             Ui.Error("替换失败：" + ex.Message);
             return;
         }
-        finally { Busy = false; BusyText = ""; }
 
         _replaceUndo = undo;
         UndoReplaceOldTermsCommand.RaiseCanExecuteChanged();
