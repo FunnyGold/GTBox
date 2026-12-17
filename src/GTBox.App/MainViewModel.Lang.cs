@@ -152,7 +152,7 @@ public partial class MainViewModel
     {
         if (Project is null) return;
         var (filled, groups, stillEmpty) = DuplicateScan.FillFromExisting(Project.Segments);
-        GTBox.Core.Storage.ProjectStore.Save(Project);
+        _ = GTBox.Core.Storage.ProjectSaveQueue.Enqueue(Project, "duplicates");
         ApplyFilter();
         RefreshLanguageHistogram();
         DuplicateStatus = filled == 0

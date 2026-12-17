@@ -39,10 +39,10 @@ public partial class MainViewModel
     public string DataDirText => AppPaths.DataDir;
 
     public double ProjectProgressPercent =>
-        Project is null || Project.Total == 0 ? 0 : Math.Round(Project.DoneCount * 100.0 / Project.Total, 1);
+        IsProjectLoading || Project is null || Project.Total == 0 ? 0 : Math.Round(Project.DoneCount * 100.0 / Project.Total, 1);
 
     public string ProjectProgressText =>
-        Project is null || Project.Total == 0 ? "还没有提取文本" : $"已译 {Project.DoneCount} / {Project.Total}（{ProjectProgressPercent:0.#}%）";
+        IsProjectLoading ? "正在读取项目…" : Project is null || Project.Total == 0 ? "还没有提取文本" : $"已译 {Project.DoneCount} / {Project.Total}（{ProjectProgressPercent:0.#}%）";
 
     /// <summary>运行页进度变化时刷新两个绑定。</summary>
     public void RefreshProjectProgress()

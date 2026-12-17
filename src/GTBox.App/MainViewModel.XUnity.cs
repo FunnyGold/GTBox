@@ -71,7 +71,7 @@ public partial class MainViewModel
                 Ui.Info("这个目录里没读到译文（XUnity 的译文表是「原文=译文」一行一条的 .txt）。");
                 return;
             }
-            ProjectStore.Save(project);
+            await ProjectSaveQueue.Enqueue(project, "xunity-import");
             MarkTranslationsEdited();
             RefreshPipeline();
             RefreshCommands();

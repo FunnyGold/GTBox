@@ -72,12 +72,13 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     public ConstructivistShellWindow()
     {
         InitializeComponent();
-        _vm = new MainViewModel(this);
+        _vm = new MainViewModel(this, loadProjectsInBackground: true);
         DataContext = _vm;
         _editSaveDebounce.Tick += (_, _) => FlushPendingProjectSave();
         Closed += (_, _) =>
         {
             FlushPendingProjectSave();
+            try { ProjectSaveQueue.FlushAllAsync().GetAwaiter().GetResult(); } catch { }
             try { _vm.OnClosing(); } catch { }
         };
         PreviewKeyDown += OnGlobalKeyDown;
@@ -385,7 +386,7 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         var project = _pendingEditProject;
         if (project is null) return;
         _pendingEditProject = null;
-        try { ProjectStore.Save(project); } catch { }
+        try { _ = ProjectSaveQueue.Enqueue(project, "editor-lostfocus"); } catch { }
     }
 
     private static void UpdateChipGroup(Button clicked, string activeTag)

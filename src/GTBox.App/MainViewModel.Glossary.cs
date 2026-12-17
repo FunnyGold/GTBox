@@ -263,7 +263,7 @@ public partial class MainViewModel
                     changed++;
                 }
                 touched = map.Count;
-                ProjectStore.Save(Project);
+                _ = ProjectSaveQueue.Enqueue(Project, "glossary-replace");
             });
         }
         catch (Exception ex)
@@ -294,7 +294,7 @@ public partial class MainViewModel
             seg.Translated = oldText;
             n++;
         }
-        ProjectStore.Save(Project);
+        _ = ProjectSaveQueue.Enqueue(Project, "glossary-undo");
         _replaceUndo = null;
         UndoReplaceOldTermsCommand.RaiseCanExecuteChanged();
         ApplyFilter();
@@ -372,7 +372,7 @@ public partial class MainViewModel
             s.Failed = false;
             s.Error = "";
         }
-        ProjectStore.Save(Project);
+        await ProjectSaveQueue.Enqueue(Project, "glossary-retranslate");
         ApplyFilter();
 
         try
@@ -455,7 +455,7 @@ public partial class MainViewModel
             s.Failed = false;
             s.Error = "";
         }
-        ProjectStore.Save(Project);
+        await ProjectSaveQueue.Enqueue(Project, "glossary-retranslate");
         ApplyFilter();
 
         try

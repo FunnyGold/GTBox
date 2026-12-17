@@ -1,0 +1,160 @@
+using System.Windows.Threading;
+using GTBox.Core.Models;
+using GTBox.Core.Storage;
+using GTBox.Core.Translation;
+
+namespace GTBox.App;
+
+public partial class MainViewModel
+{
+    private readonly bool _loadProjectsInBackground;
+    private readonly Dispatcher? _uiDispatcher;
+    private int _projectLoadVersion;
+    private CancellationTokenSource? _projectLoadCts;
+    private Task _projectLoadTask = Task.CompletedTask;
+    private bool _isProjectLoading;
+
+    /// <summary>异步模式下正在后台读取项目；此期间 Project 为 null，旧项目已立即从 UI 状态移除。</summary>
+    public bool IsProjectLoading => _isProjectLoading;
+
+    private void SetProjectLoading(bool value)
+    {
+        if (_isProjectLoading == value) return;
+        _isProjectLoading = value;
+        OnPropertyChanged(nameof(IsProjectLoading));
+        OnPropertyChanged(nameof(ProjectProgressPercent));
+        OnPropertyChanged(nameof(ProjectProgressText));
+    }
+
+    /// <summary>等待当前选择版本的项目加载完成（若期间再次切换，等到最新版本完成）。UI 线程请 await，不要 .Wait()。</summary>
+    public async Task WaitForProjectLoadAsync()
+    {
+        while (true)
+        {
+            var version = _projectLoadVersion;
+            var task = _projectLoadTask;
+            try { await task.ConfigureAwait(false); } catch { }
+            if (version == _projectLoadVersion && !_isProjectLoading) return;
+        }
+    }
+
+    /// <summary>
+    /// 两阶段异步加载的第一阶段（必须在 UI 线程）：立即更新选择/清空旧项目显示态/禁用依赖项目的命令，
+    /// 然后仅把纯数据文件读取与反序列化放到后台；第二阶段回 UI 线程一次性提交。
+    /// </summary>
+    private void BeginBackgroundSelect(GameEntry? value)
+    {
+        var version = ++_projectLoadVersion;
+        try { _projectLoadCts?.Cancel(); _projectLoadCts?.Dispose(); } catch { }
+        var cts = new CancellationTokenSource();
+        _projectLoadCts = cts;
+
+        _selectedGame = value;
+        _project = null;
+        _justApplied = false;
+        Segments.Clear();
+        Backups.Clear();
+        SaveBackups.Clear();
+        OnPropertyChanged(nameof(Project));
+        OnPropertyChanged(nameof(HasPatchBackup));
+        OnPropertyChanged(nameof(SelectedGame));
+        OnPropertyChanged(nameof(HasGame));
+        OnPropertyChanged(nameof(GameTitle));
+        OnPropertyChanged(nameof(GameEngineText));
+        OnPropertyChanged(nameof(GamePath));
+        OnPropertyChanged(nameof(CoverImagePath));
+        Settings.LastGameId = value?.Id ?? "";
+        SaveSettingsDebounced();
+        SetProjectLoading(value is not null);
+        RefreshStats();
+        RefreshCommands();
+        RefreshCheatStatus();
+        ApplyGlossaryFilter();
+        OnPropertyChanged(nameof(CoverStatus));
+        OnPropertyChanged(nameof(CoverSourceText));
+        OnPropertyChanged(nameof(RunHostLabel));
+
+        if (value is null)
+        {
+            SetProjectLoading(false);
+            _projectLoadTask = Task.CompletedTask;
+            RefreshCommands();
+            return;
+        }
+        var srcSnap = Settings.SourceLang;
+        var tgtSnap = Settings.TargetLang;
+        var gameId = value.Id;
+        _projectLoadTask = LoadProjectCoreAsync(gameId, version, cts, srcSnap, tgtSnap);
+    }
+
+    private async Task LoadProjectCoreAsync(string gameId, int version, CancellationTokenSource cts, string srcSnap, string tgtSnap)
+    {
+        TranslationProject? loaded = null;
+        try
+        {
+            // 若该游戏还有后台排队/正在写的保存（A→B→A），先等它落盘再读，避免读到旧版本。
+            await ProjectSaveQueue.FlushAsync(gameId).ConfigureAwait(false);
+            // 后台只做纯文件读取 + JSON 反序列化到全新对象图；不触碰任何 WPF 绑定/集合/Dispatcher。
+            loaded = await Task.Run(() => ProjectStore.Load(gameId), cts.Token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) { return; }
+        catch (Exception ex) { GTBox.Core.Log.Warn("后台读取翻译项目失败：" + ex.Message); }
+        if (cts.IsCancellationRequested || version != _projectLoadVersion) return;
+        var dispatcher = _uiDispatcher;
+        if (dispatcher is null) return;
+        try
+        {
+            await dispatcher.InvokeAsync(() =>
+            {
+                if (version != _projectLoadVersion || cts.IsCancellationRequested || !string.Equals(SelectedGame?.Id, gameId, StringComparison.Ordinal))
+                    return;
+                CommitLoadedProject(loaded, srcSnap, tgtSnap, cts);
+            }, DispatcherPriority.Background);
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex) { GTBox.Core.Log.Warn("提交后台加载项目失败：" + ex.Message); }
+    }
+
+    /// <summary>翻译周期/结束的轻量保存回调：只在当前线程捕获不可变快照入队，重活交给后台单写线程。</summary>
+    private void RequestTranslationSave(TranslationProject project, TranslationCache cache, string reason)
+    {
+        _ = ProjectSaveQueue.Enqueue(project, "translation:" + reason);
+        try { cache.Save(reason == "final"); } catch { }
+    }
+
+    private void CommitLoadedProject(TranslationProject? loaded, string srcSnap, string tgtSnap, CancellationTokenSource cts)
+    {
+        if (loaded is not null && loaded.Segments.Count == 0) loaded = null;
+        _project = loaded;
+        if (_project is not null)
+        {
+            // 加载期间用户若主动改了语言设置，不拿旧项目的值覆盖用户新选择。
+            if (Settings.SourceLang == srcSnap) Settings.SourceLang = _project.SourceLang;
+            if (Settings.TargetLang == tgtSnap) Settings.TargetLang = _project.TargetLang;
+            OnPropertyChanged(nameof(SelectedSourceLang));
+            OnPropertyChanged(nameof(SelectedTargetLang));
+        }
+        OnPropertyChanged(nameof(Project));
+        ApplyFilter();
+        RefreshBackupList();
+
+        QueueHistory.Clear();
+        foreach (var h in QueueHistoryStore.Load().Take(50)) QueueHistory.Add(h);
+        RebuildHistoryFilter();
+        TranslationQueue.Clear();
+        foreach (var e in QueueStore.Load())
+            TranslationQueue.Add(new QueueItem
+            {
+                GameId = e.GameId, GameName = e.GameName, Label = e.Label, Mode = e.Mode, MapIds = e.MapIds, Enabled = e.Enabled
+            });
+
+        RefreshStats();
+        SetProjectLoading(false);
+        RefreshCommands();
+        RefreshProjectProgress();
+        _ = RefreshFontInfoAsync();
+        _ = RefreshSavesAsync();
+        _ = RefreshMapsAsync();
+        try { _projectLoadCts?.Dispose(); if (ReferenceEquals(_projectLoadCts, cts)) _projectLoadCts = null; } catch { }
+    }
+}

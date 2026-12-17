@@ -185,7 +185,7 @@ public partial class MainViewModel
 
             var service = new TranslationService();
             await service.RunAsync(project, Settings, glossary, cache,
-                s => !s.Excluded && !s.HasTranslation, progress, _cts.Token);
+                s => !s.Excluded && !s.HasTranslation, progress, _cts.Token, checkpoint: (_, _, _) => { });
 
             foreach (var seg in project.Segments)
                 if (seg.HasTranslation && byId.TryGetValue(seg.Id, out var entry))

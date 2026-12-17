@@ -716,7 +716,8 @@ public sealed class TranslationService
         TranslationCache cache,
         Func<Segment, bool> selector,
         IProgress<TranslationProgress>? progress,
-        CancellationToken ct, bool preview = false)
+        CancellationToken ct, bool preview = false,
+        Action<TranslationProject, TranslationCache, string>? checkpoint = null)
     {
         ArgumentNullException.ThrowIfNull(project);
         ArgumentNullException.ThrowIfNull(settings);
@@ -935,9 +936,13 @@ public sealed class TranslationService
                     {
                         sinceSave = 0;
                         lastSaveAt = nowSave;
-                        project.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
-                        Storage.ProjectStore.Save(project);
-                        cache.Save();
+                        if (checkpoint is not null) checkpoint(project, cache, "periodic");
+                        else
+                        {
+                            project.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+                            Storage.ProjectStore.Save(project);
+                            cache.Save();
+                        }
                     }
                 }
             }
@@ -949,23 +954,21 @@ public sealed class TranslationService
         }
         catch (Exception ex)
         {
-            // 任何请求级异常都不能让已翻好的成果丢掉：先落盘再抛给上层
-            Log.Warn($"翻译中断（{ex.GetType().Name}：{ex.Message}），已保存当前进度");
-            if (!preview)
-            {
-                project.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
-                Storage.ProjectStore.Save(project);
-                try { cache.Save(); } catch { }
-            }
+            // finally 会统一落盘当前进度；这里不再重复保存，原异常继续抛给上层。
+            Log.Warn($"翻译中断（{ex.GetType().Name}：{ex.Message}），正在保存当前进度");
             throw;
         }
         finally
         {
             if (!preview)
             {
-                project.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
-                Storage.ProjectStore.Save(project);
-                try { cache.Save(true); } catch { }
+                if (checkpoint is not null) checkpoint(project, cache, "final");
+                else
+                {
+                    project.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+                    Storage.ProjectStore.Save(project);
+                    try { cache.Save(true); } catch { }
+                }
             }
         }
         // 每个请求的耗时按顺序收好，慢的排前面方便定位

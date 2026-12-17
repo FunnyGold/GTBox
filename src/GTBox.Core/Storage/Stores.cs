@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using GTBox.Core.Models;
 
 namespace GTBox.Core.Storage;
@@ -125,20 +126,99 @@ public sealed class ProjectStore
     public static string BackupDirFor(string gameId) =>
         Path.Combine(AppPaths.ProjectsDir, ".backups", gameId);
 
+    /// <summary>后台单写队列专用：JSON 已由快照在工作线程生成，这里只做备份+原子替换（不触碰活项目对象）。</summary>
+    internal static bool WriteSnapshotJson(string gameId, string json)
+    {
+        if (string.IsNullOrWhiteSpace(gameId) || gameId.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) return false;
+        try
+        {
+            var f = PathFor(gameId);
+            BackupBeforeSave(gameId, f);
+            var tmp = f + ".tmp";
+            File.WriteAllText(tmp, json, new UTF8Encoding(false));
+            File.Move(tmp, f, true);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("保存翻译项目失败：" + ex.Message);
+            return false;
+        }
+    }
+
+    private sealed record SavedSignature(string Hash, long WriteTicks, long Length);
+    private static readonly Dictionary<string, SavedSignature> SavedSignatures = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly object SaveGate = new();
+    private static readonly Regex UpdatedAtRegex = new("\"UpdatedAt\"\\s*:\\s*\\d+", RegexOptions.Compiled);
+
+    private static string NormalizedHash(string json)
+        => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(UpdatedAtRegex.Replace(json, "\"UpdatedAt\":0"))));
+
+    private static bool TryCurrentFileInfo(string path, out long ticks, out long length)
+    {
+        ticks = 0; length = 0;
+        try
+        {
+            if (!File.Exists(path)) return false;
+            var fi = new FileInfo(path);
+            ticks = fi.LastWriteTimeUtc.Ticks;
+            length = fi.Length;
+            return true;
+        }
+        catch { return false; }
+    }
+
     public static void Save(TranslationProject project)
     {
-        project.UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+        var previousUpdatedAt = project.UpdatedAt;
+        var newUpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+        project.UpdatedAt = newUpdatedAt;
         try
         {
             var json = JsonSerializer.Serialize(project, Options);
             var f = PathFor(project.GameId);
-            // 保存前先留一份旧版本（内容没变就不留，避免刷出无意义备份）
-            BackupBeforeSave(project.GameId, f);
-            var tmp = f + ".tmp";
-            File.WriteAllText(tmp, json, new UTF8Encoding(false));
-            File.Move(tmp, f, true);
+            var hash = NormalizedHash(json);
+            lock (SaveGate)
+            {
+                // 同一进程内语义内容没变（只有 UpdatedAt 变化）：不更新时间戳、不备份、不写盘。
+                if (SavedSignatures.TryGetValue(project.GameId, out var last) && last.Hash == hash
+                    && TryCurrentFileInfo(f, out var ticks, out var len) && ticks == last.WriteTicks && len == last.Length)
+                {
+                    project.UpdatedAt = previousUpdatedAt;
+                    return;
+                }
+                // 首次（如 Load 后）也对照磁盘旧内容，语义相同则不产生无意义备份。
+                var sameAsDisk = false;
+                try
+                {
+                    if (File.Exists(f))
+                    {
+                        var oldJson = File.ReadAllText(f, Encoding.UTF8);
+                        if (string.Equals(oldJson, json, StringComparison.Ordinal)) sameAsDisk = true;
+                        else if (oldJson.Contains("\"UpdatedAt\"", StringComparison.Ordinal)) sameAsDisk = NormalizedHash(oldJson) == hash;
+                        else sameAsDisk = false;
+                    }
+                }
+                catch { }
+                if (sameAsDisk)
+                {
+                    project.UpdatedAt = previousUpdatedAt;
+                    if (TryCurrentFileInfo(f, out var st, out var sl)) SavedSignatures[project.GameId] = new(hash, st, sl);
+                    return;
+                }
+                // 保存前先留一份旧版本
+                BackupBeforeSave(project.GameId, f);
+                var tmp = f + ".tmp";
+                File.WriteAllText(tmp, json, new UTF8Encoding(false));
+                File.Move(tmp, f, true);
+                if (TryCurrentFileInfo(f, out var nt, out var nl)) SavedSignatures[project.GameId] = new(hash, nt, nl);
+            }
         }
-        catch (Exception ex) { Log.Warn("保存翻译项目失败：" + ex.Message); }
+        catch (Exception ex)
+        {
+            project.UpdatedAt = previousUpdatedAt;
+            Log.Warn("保存翻译项目失败：" + ex.Message);
+        }
     }
 
     /// <summary>
@@ -154,7 +234,9 @@ public sealed class ProjectStore
             Directory.CreateDirectory(dir);
             var stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss-fff");
             var dest = Path.Combine(dir, stamp + ".json");
-            File.Copy(currentFile, dest, true);
+            var suffix = 0;
+            while (File.Exists(dest)) dest = Path.Combine(dir, stamp + "-" + (++suffix) + ".json");
+            File.Copy(currentFile, dest, false);
 
             // 轮转：按名字（含时间戳）排序，删掉超出的最旧备份
             var all = Directory.GetFiles(dir, "*.json").OrderBy(p => Path.GetFileName(p), StringComparer.Ordinal).ToList();

@@ -518,9 +518,16 @@ public partial class RuntimeHostWindow : Window
                 try
                 {
                     await _web.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(MvSaveBridge.BuildDocumentScript(_plan.ServeRoot!));
-                    _web.CoreWebView2.WebMessageReceived += (_, e) =>
+                    var bridgeCore = _web.CoreWebView2;
+                    var bridgeRoot = _plan.ServeRoot!;
+                    bridgeCore.WebMessageReceived += (_, e) =>
                     {
-                        try { MvSaveBridge.HandleMessage(e.WebMessageAsJson, _plan.ServeRoot!); } catch { }
+                        try
+                        {
+                            var reply = MvSaveBridge.HandleBridgeMessage(e.WebMessageAsJson, bridgeRoot, msg => Log(msg));
+                            if (reply is not null) bridgeCore.PostWebMessageAsJson(reply);
+                        }
+                        catch (Exception ex) { Log("处理存档桥消息失败：" + ex.Message); }
                     };
                     Log("MV 存档桥已挂接：本地 save\\*.rpgsave ↔ WebView2 localStorage");
                 }

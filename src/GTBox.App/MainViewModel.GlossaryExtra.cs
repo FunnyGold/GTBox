@@ -150,7 +150,7 @@ public partial class MainViewModel
                 return (c, r);
             });
 
-            ProjectStore.Save(Project);
+            await ProjectSaveQueue.Enqueue(Project, "glossary-enforce");
             RefreshStats();
             ApplyFilter();
             StatusText = $"术语强制覆盖：{changed} 条译文，共替换 {replaced} 处";

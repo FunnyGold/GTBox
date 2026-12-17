@@ -17,8 +17,6 @@ public partial class RuntimeHostView : UserControl
     private RuntimeDictionary _dict = RuntimeDictionary.FromSegments(Array.Empty<Segment>());
     private RuntimeHostPlan? _plan;
     private bool _injected;
-    private bool _mvSaveBridgeHooked;
-    private string _mvSaveBridgeRoot = "";
 
     public RuntimeHostView()
     {
@@ -57,7 +55,6 @@ public partial class RuntimeHostView : UserControl
         if (_web is null) { _web = new Microsoft.Web.WebView2.Wpf.WebView2(); WebHost.Children.Add(_web); }
         try
         {
-            _mvSaveBridgeRoot = plan.ServeRoot ?? "";
             if (plan.Mode == RuntimeHostMode.StaticHttp)
             {
                 _server = LocalHttpServer.StartForGame(plan.ServeRoot!, game.Id);
@@ -76,16 +73,23 @@ public partial class RuntimeHostView : UserControl
             Directory.CreateDirectory(udf);
             var env = await CoreWebView2Environment.CreateAsync(null, udf);
             await _web.EnsureCoreWebView2Async(env);
-            if (!_mvSaveBridgeHooked && plan.Mode == RuntimeHostMode.StaticHttp && !string.IsNullOrWhiteSpace(plan.ServeRoot))
+            if (plan.Mode == RuntimeHostMode.StaticHttp && !string.IsNullOrWhiteSpace(plan.ServeRoot))
             {
                 try
                 {
-                    await _web.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(MvSaveBridge.BuildDocumentScript(plan.ServeRoot!));
-                    _web.CoreWebView2.WebMessageReceived += (_, e) =>
+                    // 每次 Start 都可能是 Stop 后新建的 WebView/CoreWebView2：必须为本次实例重新挂脚本与事件。
+                    var core = _web.CoreWebView2;
+                    var bridgeRoot = plan.ServeRoot!;
+                    await core.AddScriptToExecuteOnDocumentCreatedAsync(MvSaveBridge.BuildDocumentScript(bridgeRoot));
+                    core.WebMessageReceived += (_, e) =>
                     {
-                        try { if (_mvSaveBridgeRoot.Length > 0) MvSaveBridge.HandleMessage(e.WebMessageAsJson, _mvSaveBridgeRoot); } catch { }
+                        try
+                        {
+                            var reply = MvSaveBridge.HandleBridgeMessage(e.WebMessageAsJson, bridgeRoot, msg => Log(msg));
+                            if (reply is not null) core.PostWebMessageAsJson(reply);
+                        }
+                        catch (Exception ex) { Log("处理存档桥消息失败：" + ex.Message); }
                     };
-                    _mvSaveBridgeHooked = true;
                     Log("MV 存档桥已挂接：本地 save\\*.rpgsave ↔ WebView2 localStorage");
                 }
                 catch (Exception ex) { Log("MV 存档桥挂接失败（继续运行）：" + ex.Message); }

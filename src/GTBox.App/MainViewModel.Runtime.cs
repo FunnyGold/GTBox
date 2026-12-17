@@ -46,11 +46,23 @@ public sealed partial class MainViewModel
     {
         if (game is null || Busy) return;
         SelectedGame = game;
+        // 异步项目加载模式下：等当前选择的项目读取完成再启动宿主（加载中先不弹旧/空项目）。
+        if (_loadProjectsInBackground)
+        {
+            await WaitForProjectLoadAsync();
+            if (!ReferenceEquals(SelectedGame, game) || IsProjectLoading) return;
+        }
         await RunInHostCoreAsync(true);
     }
 
     private async Task RunInHostCoreAsync(bool injectOnly)
     {
+        var initialGame = SelectedGame;
+        if (_loadProjectsInBackground && IsProjectLoading)
+        {
+            await WaitForProjectLoadAsync();
+            if (!ReferenceEquals(SelectedGame, initialGame)) return;
+        }
         if (SelectedGame is null) return;
         var game = SelectedGame;
         var plan = RuntimeHostPlanner.Plan(game);

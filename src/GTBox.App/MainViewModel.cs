@@ -49,9 +49,11 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     private bool _retryFailed = true;
     private string _logText = "";
 
-    public MainViewModel(IUiService ui)
+    public MainViewModel(IUiService ui, bool loadProjectsInBackground = false)
     {
         Ui = ui;
+        _loadProjectsInBackground = loadProjectsInBackground;
+        _uiDispatcher = loadProjectsInBackground ? System.Windows.Application.Current?.Dispatcher : null;
         Settings = SettingsStore.Load();
         Backup.KeepCount = Math.Max(0, Settings.BackupKeepCount);
         Library.Load();
@@ -640,6 +642,11 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         set
         {
             if (ReferenceEquals(_selectedGame, value)) return;
+            if (_loadProjectsInBackground && _uiDispatcher is not null)
+            {
+                BeginBackgroundSelect(value);
+                return;
+            }
             _selectedGame = value;
             OnPropertyChanged();
             OnPropertyChanged(nameof(HasGame));
@@ -1516,7 +1523,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             project.SourceLang = Settings.SourceLang;
             project.TargetLang = Settings.TargetLang;
             project.ProviderId = Settings.ProviderId;
-            ProjectStore.Save(project);
+            await ProjectSaveQueue.Enqueue(project, "extract");
             Project = project;
 
             ApplyFilter();
@@ -1622,7 +1629,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                         original.Failed = false;
                         original.Error = "";
                     }
-                ProjectStore.Save(project);
+                await ProjectSaveQueue.Enqueue(project, "trial");
                 ApplyFilter();
                 RefreshStats();
             }
@@ -1878,10 +1885,9 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                         _cts.Cancel();
                     }
                 });
-                await service.RunAsync(project, Settings, Glossary, Cache, selector, progress, _cts.Token);
+                await service.RunAsync(project, Settings, Glossary, Cache, selector, progress, _cts.Token, checkpoint: RequestTranslationSave);
                 var queueUsage = RecordTranslationUsage(service, Settings.GetProvider(Settings.ProviderId));
                 item.Status = $"完成（{project.Segments.Count(s => InFiles(s) && s.HasTranslation)} 条已译）" + (queueUsage.Length > 0 ? " · " + queueUsage : "");
-                ProjectStore.Save(project);
 
                 if (item.GameId == Project?.GameId)
                 {
@@ -1971,10 +1977,9 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 RefreshProjectProgress();
             });
 
-            await service.RunAsync(project, Settings, Glossary, Cache, selector, progress, _cts.Token);
+            await service.RunAsync(project, Settings, Glossary, Cache, selector, progress, _cts.Token, checkpoint: RequestTranslationSave);
             var usageText = RecordTranslationUsage(service, Settings.GetProvider(Settings.ProviderId));
 
-            ProjectStore.Save(project);
             if (project.DoneCount > 0) _lastTranslationCompleted = true;
             RefreshStats();
             RefreshProjectProgress();
@@ -2106,7 +2111,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         if (manifest.Files.Count != preview.ChangedPaths.Count)
             throw new IOException("预览后部分文件已消失，请重新预览。");
         project.LastPatchBackupId = manifest.Id;
-        ProjectStore.Save(project);
+        if (!await ProjectSaveQueue.Enqueue(project, "before-patch"))
+            throw new IOException("保存项目回写备份标记失败，已中止写回（未改游戏文件）。");
         if (SelectedGame == game) RefreshBackupList();
         var result = await Task.Run(() => adapter.Apply(game, target, new PatchOptions
         {
@@ -2182,7 +2188,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             if (ok && project?.LastPatchBackupId != null)
             {
                 project.LastPatchBackupId = null;
-                ProjectStore.Save(project);
+                await ProjectSaveQueue.Enqueue(project, "restore-patch");
                 _justApplied = false;
                 RefreshBackupList();
                 RefreshPipeline();
@@ -2314,7 +2320,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         try
         {
             var res = await Task.Run(() => PortableText.Import(Project, path));
-            ProjectStore.Save(Project);
+            await ProjectSaveQueue.Enqueue(Project, "import");
             ApplyFilter();
             RefreshStats();
             StatusText = "导入：" + res.Summary;
@@ -3483,6 +3489,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         _timer.Stop();
         _settingsSaveTimer?.Stop();
+        try { _projectLoadCts?.Cancel(); _projectLoadCts?.Dispose(); _projectLoadCts = null; } catch { }
         Log.Message -= OnLog;
         SaveSettings();
     }

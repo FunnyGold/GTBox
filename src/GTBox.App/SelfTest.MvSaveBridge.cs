@@ -46,7 +46,9 @@ public static partial class SelfTest
 
             Check("MZ存档桥：脚本提供同步__gtbMZInstall并覆写StorageManager键契约",
                 script.Contains("__gtbMZInstall", StringComparison.Ordinal) && script.Contains("saveToForage", StringComparison.Ordinal)
-                && script.Contains("S.forageKey", StringComparison.Ordinal) && script.Contains("gtbox-mzsave:", StringComparison.Ordinal), "ok");
+                && script.Contains("S.forageKey", StringComparison.Ordinal) && script.Contains("gtbox-mzsave:", StringComparison.Ordinal)
+                && script.Contains("gtbox-mz-ack", StringComparison.Ordinal) && script.Contains("pagehide", StringComparison.Ordinal)
+                && script.Contains("ACK_TIMEOUT", StringComparison.Ordinal) && script.Contains("BRIDGE_UNCERTAIN", StringComparison.Ordinal), "ok");
             var mzSaved = MvSaveBridge.HandleMessage("{\"source\":\"gtbox-mz-save\",\"saveName\":\"file1\",\"value\":\"MZ-SAVED\"}", root);
             Check("MZ存档桥：页面保存原子回写 file1.rmmzsave",
                 mzSaved && File.ReadAllText(Path.Combine(dir, "file1.rmmzsave")) == "MZ-SAVED", "ok");
@@ -61,6 +63,31 @@ public static partial class SelfTest
             Check("MZ存档桥：拒绝路径穿越/Windows保留设备名",
                 !MvSaveBridge.HandleMessage("{\"source\":\"gtbox-mz-save\",\"saveName\":\"../evil\",\"value\":\"X\"}", root)
                 && !MvSaveBridge.HandleMessage("{\"source\":\"gtbox-mz-save\",\"saveName\":\"CON\",\"value\":\"X\"}", root), "ok");
+
+            var ackReq = "{\"source\":\"gtbox-mz\",\"v\":1,\"sessionId\":\"s1\",\"requestId\":\"r1\",\"op\":\"mz.save\",\"saveName\":\"file7\",\"value\":\"ACK-DATA\"}";
+            var ackReply = MvSaveBridge.HandleBridgeMessage(ackReq, root);
+            using (var ackDoc = JsonDocument.Parse(ackReply ?? "{}"))
+            {
+                var ar = ackDoc.RootElement;
+                Check("MZ写入回执：宿主写盘成功后返回gtbox-mz-ack ok=true，并真实落盘",
+                    ar.GetProperty("source").GetString() == "gtbox-mz-ack" && ar.GetProperty("sessionId").GetString() == "s1"
+                    && ar.GetProperty("requestId").GetString() == "r1" && ar.GetProperty("ok").GetBoolean()
+                    && File.ReadAllText(Path.Combine(dir, "file7.rmmzsave")) == "ACK-DATA", "ok");
+            }
+            var badReply = MvSaveBridge.HandleBridgeMessage("{\"source\":\"gtbox-mz\",\"v\":1,\"sessionId\":\"s1\",\"requestId\":\"r2\",\"op\":\"mz.save\",\"saveName\":\"file7\",\"value\":null}", root);
+            using (var badDoc = JsonDocument.Parse(badReply ?? "{}"))
+            {
+                var br = badDoc.RootElement;
+                Check("MZ写入回执：value=null拒绝且不截断已有存档，返回INVALID_VALUE",
+                    !br.GetProperty("ok").GetBoolean() && br.GetProperty("error").GetProperty("code").GetString() == "INVALID_VALUE"
+                    && File.ReadAllText(Path.Combine(dir, "file7.rmmzsave")) == "ACK-DATA", "ok");
+            }
+            var rmReply = MvSaveBridge.HandleBridgeMessage("{\"source\":\"gtbox-mz\",\"v\":1,\"sessionId\":\"s1\",\"requestId\":\"r3\",\"op\":\"mz.remove\",\"saveName\":\"file7\"}", root);
+            using (var rmDoc = JsonDocument.Parse(rmReply ?? "{}"))
+            {
+                Check("MZ写入回执：mz.remove成功回执并删除本地文件",
+                    rmDoc.RootElement.GetProperty("ok").GetBoolean() && !File.Exists(Path.Combine(dir, "file7.rmmzsave")), "ok");
+            }
 
             Directory.CreateDirectory(Path.Combine(root, "js"));
             File.WriteAllText(Path.Combine(root, "js", "rmmz_managers.js"), "var StorageManager = {};");
