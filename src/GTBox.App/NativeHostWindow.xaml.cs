@@ -38,6 +38,7 @@ public partial class NativeHostWindow : Window
     private string _lastError = "";
     private RuntimeMapSnapshot? _mapSnapshot;
     private System.Windows.Threading.DispatcherTimer? _rgssMapTimer;
+    private string[] _boundaryHints = Array.Empty<string>();
 
     public NativeHostWindow(GameEntry game, Func<Task<(bool ok, string message)>>? apply,
         Func<Task<(bool ok, string message)>>? restore, bool autoTest = false)
@@ -179,13 +180,8 @@ public partial class NativeHostWindow : Window
         var rgssCheatCap = rgssInjected ? "运行时注入 ✓（F8）" : rgssWillInject ? "运行时注入（等待游戏就绪）" : rgssPatched ? "补丁脚本（F8）" : CheatInstallButton.Visibility == Visibility.Visible ? "脚本（需安装）" : "—";
         var rgssMapCap = rgssInjected ? "✓ RGSS 运行时注入" : rgssWillInject ? "等待注入就绪" : rgssPatched ? "✓ RGSS（补丁脚本）" : RgssCheats.Supports(_game) ? "需安装脚本" : "—";
         sb.AppendLine($"能力：运行 ✓ · 翻译 {(_apply is not null ? "写回" : "不适用")} · 作弊 {rgssCheatCap} · 实时地图 {rgssMapCap}");
-        try
-        {
-            var project = GTBox.Core.Storage.ProjectStore.Load(_game.Id);
-            foreach (var hint in GTBox.Core.Runtime.EngineBoundaryPreflight.Build(_game, project))
-                sb.AppendLine("边界提示：" + hint);
-        }
-        catch { }
+        foreach (var hint in _boundaryHints)
+            sb.AppendLine("边界提示：" + hint);
         sb.AppendLine($"目录：{_game.RootDir}");
         if (!string.IsNullOrWhiteSpace(InfoText.Text)) sb.AppendLine(InfoText.Text);
         return sb.ToString().TrimEnd();
@@ -389,18 +385,59 @@ public partial class NativeHostWindow : Window
                 _mapSnapshot = null;
             }
             // 按引擎准备翻译：Unity 导出 + 本地后端；Godot 生成覆盖包（不改原文件）
-        _prep?.Dispose();
-        _prep = null;
-        var project = GTBox.Core.Storage.ProjectStore.Load(_game.Id);
-        try
-        {
-            _prep = GTBox.Core.Runtime.RuntimeTranslationPrep.Prepare(_game, project);
-            Log("翻译准备：" + _prep.Summary);
-            if (!string.IsNullOrWhiteSpace(_prep.Hint)) Log("  → " + _prep.Hint);
-            if (_prep.Failure != GTBox.Core.Runtime.RuntimeTranslationPrep.GodotFailure.None)
-                Log($"  （失败原因：{_prep.Failure}）");
-        }
-        catch (Exception ex) { Log("翻译准备失败（照常启动）：" + ex.Message); }
+            _prep?.Dispose();
+            _prep = null;
+            // 读盘、边界预检和运行时准备都可能很慢：先等排队中的项目保存落盘，再放到后台线程；
+            // 后台不碰 WPF 控件，只处理项目数据与运行时文件；await 回到 UI 线程并复核窗口有效后才提交结果/启动游戏。
+            await GTBox.Core.Storage.ProjectSaveQueue.FlushAsync(_game.Id);
+            if (_hostClosed || !IsLoaded || !IsVisible) return;
+            var prepared = await Task.Run(() =>
+            {
+                var project = GTBox.Core.Storage.ProjectStore.Load(_game.Id);
+                string[] hints;
+                Exception? hintError = null;
+                try
+                {
+                    hints = GTBox.Core.Runtime.EngineBoundaryPreflight.Build(_game, project).ToArray();
+                }
+                catch (Exception ex)
+                {
+                    hints = Array.Empty<string>();
+                    hintError = ex;
+                }
+
+                GTBox.Core.Runtime.RuntimeTranslationPrep.Result? prep = null;
+                Exception? prepError = null;
+                try
+                {
+                    prep = GTBox.Core.Runtime.RuntimeTranslationPrep.Prepare(_game, project);
+                }
+                catch (Exception ex)
+                {
+                    prepError = ex;
+                }
+                return (Prep: prep, PrepError: prepError, Hints: hints, HintError: hintError);
+            });
+            // 后台准备期间窗口可能已关闭：回收刚创建的运行时后端，不再启动游戏或赋字段。
+            if (_hostClosed || !IsLoaded || !IsVisible)
+            {
+                try { prepared.Prep?.Dispose(); } catch { }
+                return;
+            }
+
+            _boundaryHints = prepared.Hints;
+            if (prepared.HintError is not null)
+                Log("边界提示生成失败（照常启动）：" + prepared.HintError.Message);
+            if (prepared.PrepError is not null)
+                Log("翻译准备失败（照常启动）：" + prepared.PrepError.Message);
+            else if (prepared.Prep is not null)
+            {
+                _prep = prepared.Prep;
+                Log("翻译准备：" + _prep.Summary);
+                if (!string.IsNullOrWhiteSpace(_prep.Hint)) Log("  → " + _prep.Hint);
+                if (_prep.Failure != GTBox.Core.Runtime.RuntimeTranslationPrep.GodotFailure.None)
+                    Log($"  （失败原因：{_prep.Failure}）");
+            }
 
         // 启动分辨率：默认跟随宿主面板（物理像素），也可在设置里钉死。
         var settings = GTBox.Core.SettingsStore.Load();
@@ -430,6 +467,7 @@ public partial class NativeHostWindow : Window
                 OnCollapseLeft(this, new RoutedEventArgs());
                 OnCollapseRight(this, new RoutedEventArgs());
                 await Task.Delay(350);   // 等布局把面板撑开
+                if (_hostClosed || !IsLoaded || !IsVisible) return;
                 var dpiPre = System.Windows.Media.VisualTreeHelper.GetDpi(this);
                 panelW = (int)Math.Round(HostArea.ActualWidth * dpiPre.DpiScaleX);
                 panelH = (int)Math.Round(HostArea.ActualHeight * dpiPre.DpiScaleY);
@@ -456,12 +494,19 @@ public partial class NativeHostWindow : Window
             if (_session is not { IsEmbedded: true }) Log($"仍在等待游戏窗口…（已 {waited} 秒，大引擎首启动可能较慢）");
         };
         waitingTimer.Start();
+        NativeEmbedSession session;
         try
         {
-            _session = await NativeEmbedSession.StartAsync(_game, TimeSpan.FromSeconds(120), default,
+            session = await NativeEmbedSession.StartAsync(_game, TimeSpan.FromSeconds(120), default,
                 _prep?.ExtraArgs ?? "", launchW, launchH);
         }
         finally { waitingTimer.Stop(); }
+        if (_hostClosed || !IsLoaded || !IsVisible)
+        {
+            try { await Task.Run(() => session.Stop(true)); } catch { }
+            return;
+        }
+        _session = session;
         Log("游戏主窗口 HWND=0x" + _session.GameHwnd.ToString("X"));
             await TryEmbedAsync();
             if (_session.IsEmbedded)

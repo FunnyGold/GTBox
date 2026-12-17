@@ -112,6 +112,82 @@ public sealed class ProjectStore
 
     public static string PathFor(string gameId) => Path.Combine(AppPaths.ProjectsDir, gameId + ".project.json");
 
+    private sealed class LeaseState
+    {
+        public string? Hash;
+        public long Revision;
+        public long LastSeq;
+        public long IssuedSeq;
+    }
+
+    private readonly record struct LeaseInfo(string Hash, long Revision, long LastSeq);
+
+    /// <summary>进程内写入租约表：键为 gameId+ownerId，值为该租约最近一次成功写出/确认的磁盘版本与写意图序号。</summary>
+    private static readonly object LeaseGate = new();
+    private static readonly Dictionary<string, LeaseState> LeaseStates = new(StringComparer.OrdinalIgnoreCase);
+
+    private static string LeaseKey(string gameId, string? ownerId) =>
+        gameId.ToLowerInvariant() + "\u0001" + (ownerId ?? "");
+
+    /// <summary>Capture/Save 每次形成写意图时分配一个按 gameId+ownerId 单调递增的序号（同一对象也单调，且不依赖是否写成功）。</summary>
+    internal static long ReserveWriteIntent(string gameId, string? ownerId, long objectSeq)
+    {
+        if (string.IsNullOrWhiteSpace(gameId) || gameId.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+            return 0;
+        lock (LeaseGate)
+        {
+            var key = LeaseKey(gameId, ownerId);
+            if (!LeaseStates.TryGetValue(key, out var state))
+            {
+                state = new LeaseState();
+                LeaseStates[key] = state;
+            }
+            var baseline = Math.Max(state.IssuedSeq, objectSeq);
+            if (baseline == long.MaxValue) throw new InvalidOperationException("写入意图序号已达到上限");
+            state.IssuedSeq = baseline + 1;
+            return state.IssuedSeq;
+        }
+    }
+
+    /// <summary>清理某游戏的全部旧租约（删除/恢复/加载产生新租约时调用），避免旧 owner 条目无限累积。</summary>
+    internal static void ClearProjectLeases(string gameId)
+    {
+        if (string.IsNullOrWhiteSpace(gameId)) return;
+        var prefix = gameId.ToLowerInvariant() + "\u0001";
+        lock (LeaseGate)
+        {
+            var stale = LeaseStates.Keys.Where(k => k.StartsWith(prefix, StringComparison.Ordinal)).ToList();
+            foreach (var key in stale) LeaseStates.Remove(key);
+        }
+    }
+
+    private static LeaseInfo? GetLeaseInfo(string gameId, string? ownerId)
+    {
+        lock (LeaseGate)
+        {
+            if (LeaseStates.TryGetValue(LeaseKey(gameId, ownerId), out var state) && state.Hash is not null)
+                return new LeaseInfo(state.Hash, state.Revision, state.LastSeq);
+            return null;
+        }
+    }
+
+    private static void CommitLease(string gameId, string? ownerId, long seq, string hash, long revision)
+    {
+        lock (LeaseGate)
+        {
+            var key = LeaseKey(gameId, ownerId);
+            if (!LeaseStates.TryGetValue(key, out var state))
+            {
+                state = new LeaseState();
+                LeaseStates[key] = state;
+            }
+            state.Hash = hash;
+            state.Revision = revision;
+            state.LastSeq = Math.Max(state.LastSeq, seq);
+            state.IssuedSeq = Math.Max(state.IssuedSeq, seq);
+        }
+    }
+
     public static TranslationProject? Load(string gameId)
     {
         var f = PathFor(gameId);
@@ -131,6 +207,7 @@ public sealed class ProjectStore
                 loaded.BaselineRevision = loaded.Revision;
                 loaded.BaselineHash = hash;
                 loaded.WriteOwnerId = Guid.NewGuid().ToString("N");
+                ClearProjectLeases(gameId);
             }
             return loaded;
         }
@@ -300,10 +377,12 @@ public sealed class ProjectStore
     /// <summary>
     /// 统一受保护提交原语（同步 Save 与后台队列共用）：在 ProjectFileGate 跨进程锁内完成
     /// 读磁盘版本 -> 无变化跳过/基线+租约冲突判断 -> 分配新 Revision -> 序列化 -> 备份 -> 原子替换。
-    /// 同一副本以 BaselineRevision+BaselineHash 和本租约上次成功写出的版本为认可来源；
-    /// 文件缺失/损坏/修订不符/内容不符一律判冲突，不静默覆盖；冲突时保留磁盘外部版本与本候选双副本。
+    /// 认可来源只有两个：本快照的 BaselineHash+BaselineRevision，或同一进程内租约表记录的
+    /// 该 owner 上次成功写出/确认的磁盘版本（还要求 snapshot.LeaseSeq 不早于租约最后序号）。
+    /// 文件缺失/损坏/修订不符/内容不符/旧序号晚到一律判冲突，不静默覆盖；冲突时保留磁盘外部版本与本候选双副本。
+    /// 成功（写入或确认无变化跳过）后在同一 ProjectFileGate 临界区内更新租约。
     /// </summary>
-    internal static ProjectWriteOutcome WriteSnapshotJsonGuarded(string gameId, ProjectSnapshot snapshot, string? ownLastHash, long ownLastRevision)
+    internal static ProjectWriteOutcome WriteSnapshotJsonGuarded(string gameId, ProjectSnapshot snapshot)
     {
         if (string.IsNullOrWhiteSpace(gameId) || gameId.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
             return new(ProjectWriteResult.Failed);
@@ -327,50 +406,59 @@ public sealed class ProjectStore
             var baselineHash = snapshot.BaselineHash;
             var baselineRev = snapshot.BaselineRevision;
             bool hasBaseline = baselineHash is not null;
+
+            // 租约表是“本副本上次成功写出的磁盘版本”的唯一权威来源；在跨进程文件锁内读取并校验。
+            var lease = GetLeaseInfo(gameId, snapshot.OwnerId);
+            bool sameAsOwn = lease is { } ownLease && diskExists && !diskCorrupt
+                && diskHash == ownLease.Hash && diskRev == ownLease.Revision
+                && snapshot.LeaseSeq >= ownLease.LastSeq;
+
             if (hasBaseline)
             {
                 bool sameAsBaseline = diskExists && !diskCorrupt && diskHash == baselineHash && diskRev == baselineRev;
-                bool sameAsOwn = ownLastHash is not null && diskExists && !diskCorrupt && diskHash == ownLastHash && diskRev == ownLastRevision;
                 if (!sameAsBaseline && !sameAsOwn)
                 {
                     var diskCopy = diskExists ? PreserveConflictCopy(gameId, f) : null;
-                    var localJson = JsonSerializer.Serialize(snapshot with { Revision = Math.Max(baselineRev, ownLastRevision) }, Options);
+                    var localJson = JsonSerializer.Serialize(snapshot with { Revision = Math.Max(baselineRev, lease?.Revision ?? 0) }, Options);
                     var localCopy = PreserveConflictCandidate(gameId, localJson);
                     Log.Warn($"项目版本冲突/被外部修改或删除，拒绝覆盖：{gameId}（磁盘版本 r{diskRev}，基线 r{baselineRev}；外部副本 {diskCopy ?? "未生成"}；本地候选 {localCopy ?? "未生成"}）");
                     return new(ProjectWriteResult.Conflict, diskHash, diskCopy, localCopy, null, diskRev);
                 }
-                // 只有磁盘版本仍属于本副本基线或本租约上次写出时才允许“无变化跳过”；
+                // 只有磁盘版本仍属于本副本基线或本租约认可的当前版本时才允许“无变化跳过”；
                 // 旧租约遇到同内容但新修订的恢复版本（ABA）必须已在上面判冲突，不能把恢复版本记成自己的当前版本。
                 if (diskExists && !diskCorrupt && diskHash == candidateHash)
-                    return new(ProjectWriteResult.SkippedUnchanged, diskHash, null, null, diskHash, diskRev, 0);
-            }
-            else if (diskExists && !diskCorrupt && diskHash == candidateHash)
-            {
-                return new(ProjectWriteResult.SkippedUnchanged, diskHash, null, null, diskHash, diskRev, 0);
-            }
-            else if (diskExists && !snapshot.AllowLegacyOverwrite)
-            {
-                bool sameAsOwn = ownLastHash is not null && !diskCorrupt && diskHash == ownLastHash && diskRev == ownLastRevision;
-                if (sameAsOwn)
                 {
-                    long nextRevOwn = NextRevision(diskRev, ownLastRevision);
-                    long nowOwn = DateTimeOffset.Now.ToUnixTimeMilliseconds();
-                    var finalOwn = snapshot with { UpdatedAt = nowOwn, Revision = nextRevOwn };
-                    var jsonOwn = JsonSerializer.Serialize(finalOwn, Options);
-                    BackupBeforeSave(gameId, f);
-                    var tmpOwn = f + ".tmp";
-                    File.WriteAllText(tmpOwn, jsonOwn, new UTF8Encoding(false));
-                    File.Move(tmpOwn, f, true);
-                    return new(ProjectWriteResult.Written, diskHash, null, null, candidateHash, nextRevOwn, nowOwn);
+                    CommitLease(gameId, snapshot.OwnerId, snapshot.LeaseSeq, diskHash!, diskRev);
+                    return new(ProjectWriteResult.SkippedUnchanged, diskHash, null, null, diskHash, diskRev, 0);
                 }
-                // 无基线的新对象第一次写时磁盘上已经有同名项目：默认判冲突，不再静默覆盖外部版本。
-                var diskCopy = diskExists ? PreserveConflictCopy(gameId, f) : null;
-                var localJson = JsonSerializer.Serialize(snapshot with { UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds(), Revision = NextRevision(diskRev) }, Options);
-                var localCopy = PreserveConflictCandidate(gameId, localJson);
-                Log.Warn($"新对象无加载基线但磁盘已有项目，拒绝覆盖：{gameId}（外部副本 {diskCopy ?? "未生成"}；本地候选 {localCopy ?? "未生成"}）");
-                return new(ProjectWriteResult.Conflict, diskHash, diskCopy, localCopy, null, diskRev);
             }
-            long newRevision = NextRevision(diskRev, baselineRev, ownLastRevision);
+            else
+            {
+                if (diskExists && !diskCorrupt && diskHash == candidateHash)
+                {
+                    CommitLease(gameId, snapshot.OwnerId, snapshot.LeaseSeq, diskHash!, diskRev);
+                    return new(ProjectWriteResult.SkippedUnchanged, diskHash, null, null, diskHash, diskRev, 0);
+                }
+                if (diskExists && !snapshot.AllowLegacyOverwrite && !sameAsOwn)
+                {
+                    // 无基线的新对象第一次写时磁盘上已经有同名项目：默认判冲突，不再静默覆盖外部版本。
+                    var diskCopy = diskExists ? PreserveConflictCopy(gameId, f) : null;
+                    var localJson = JsonSerializer.Serialize(snapshot with { UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds(), Revision = NextRevision(diskRev) }, Options);
+                    var localCopy = PreserveConflictCandidate(gameId, localJson);
+                    Log.Warn($"新对象无加载基线但磁盘已有项目，拒绝覆盖：{gameId}（外部副本 {diskCopy ?? "未生成"}；本地候选 {localCopy ?? "未生成"}）");
+                    return new(ProjectWriteResult.Conflict, diskHash, diskCopy, localCopy, null, diskRev);
+                }
+                // 显式兼容覆盖也不能绕过同一租约的写意图顺序：已有更高序号成功写入后，旧快照不得回退覆盖。
+                if (lease is { } leaseOrder && snapshot.LeaseSeq < leaseOrder.LastSeq)
+                {
+                    var diskCopy = diskExists ? PreserveConflictCopy(gameId, f) : null;
+                    var localJson = JsonSerializer.Serialize(snapshot with { UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds(), Revision = Math.Max(leaseOrder.Revision, snapshot.Revision) }, Options);
+                    var localCopy = PreserveConflictCandidate(gameId, localJson);
+                    Log.Warn($"旧写意图晚到，拒绝覆盖同一租约的更新版本：{gameId}（快照序号 {snapshot.LeaseSeq} < 租约序号 {leaseOrder.LastSeq}；外部副本 {diskCopy ?? "未生成"}；本地候选 {localCopy ?? "未生成"}）");
+                    return new(ProjectWriteResult.Conflict, diskHash, diskCopy, localCopy, null, diskRev);
+                }
+            }
+            long newRevision = NextRevision(diskRev, baselineRev, sameAsOwn ? lease.GetValueOrDefault().Revision : 0);
             long now = DateTimeOffset.Now.ToUnixTimeMilliseconds();
             var finalSnap = snapshot with { UpdatedAt = now, Revision = newRevision };
             var finalJson = JsonSerializer.Serialize(finalSnap, Options);
@@ -378,6 +466,7 @@ public sealed class ProjectStore
             var tmp = f + ".tmp";
             File.WriteAllText(tmp, finalJson, new UTF8Encoding(false));
             File.Move(tmp, f, true);
+            CommitLease(gameId, snapshot.OwnerId, snapshot.LeaseSeq, candidateHash, newRevision);
             return new(ProjectWriteResult.Written, diskHash, null, null, candidateHash, newRevision, now);
         }
         catch (Exception ex)
@@ -391,10 +480,8 @@ public sealed class ProjectStore
     {
         try
         {
-            project.WriteOwnerId ??= Guid.NewGuid().ToString("N");
             var snapshot = ProjectSnapshot.Capture(project);
-            ProjectSaveQueue.TryGetAccepted(project.GameId, project.WriteOwnerId, out var acceptedHash, out var acceptedRev);
-            var outcome = WriteSnapshotJsonGuarded(project.GameId, snapshot, acceptedHash, acceptedRev);
+            var outcome = WriteSnapshotJsonGuarded(project.GameId, snapshot);
             if (outcome.Result is ProjectWriteResult.Written or ProjectWriteResult.SkippedUnchanged)
             {
                 project.BaselineHash = outcome.Hash ?? snapshot.BaselineHash;
@@ -513,6 +600,7 @@ public sealed class ProjectStore
                 return (false, "恢复写入后的项目校验失败", null);
             restored.BaselineHash = restoredHash;
             restored.WriteOwnerId = Guid.NewGuid().ToString("N");
+            ClearProjectLeases(gameId);
             return (true, $"已恢复到 {Path.GetFileName(pick.path)}（覆盖前的版本也备份了）", restored);
         }
         catch (Exception ex) { return (false, "恢复失败：" + ex.Message, null); }
@@ -520,6 +608,12 @@ public sealed class ProjectStore
 
     public static void Delete(string gameId)
     {
-        try { using var fileGate = ProjectFileGate.Enter(gameId); File.Delete(PathFor(gameId)); } catch { }
+        try
+        {
+            using var fileGate = ProjectFileGate.Enter(gameId);
+            File.Delete(PathFor(gameId));
+            ClearProjectLeases(gameId);
+        }
+        catch { }
     }
 }

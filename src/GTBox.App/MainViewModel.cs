@@ -200,6 +200,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         // 上次自动升级的结果：失败要明确告诉用户（而不是让人以为"更新失效了"）；
         // 成功也提示一下，让人知道确实升级了。放到窗口显示之后再弹。
         var pending = UpdateService.TakePendingReport();
+        SetPendingReport(pending);
         if (!string.IsNullOrWhiteSpace(pending.Failure))
         {
             StatusText = "上次自动升级没有成功";
@@ -1848,7 +1849,9 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                            (SelectedGame?.Id == item.GameId ? SelectedGame : null);
                 if (game is null) { item.Status = "游戏不在库中"; Record(item.Status); continue; }
 
-                var project = Project is not null && Project.GameId == item.GameId ? Project : ProjectStore.Load(item.GameId);
+                var project = Project is not null && Project.GameId == item.GameId
+                    ? Project
+                    : await Task.Run(() => ProjectStore.Load(item.GameId));
                 if (project is null) { item.Status = "还没有提取文本"; Record(item.Status); continue; }
 
                 var files = item.MapIds.Select(MapCatalog.FileNameOf).ToHashSet(StringComparer.OrdinalIgnoreCase);

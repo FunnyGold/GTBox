@@ -10,13 +10,94 @@ public partial class MainViewModel
 {
     public AsyncRelayCommand CheckUpdateCommand { get; private set; } = null!;
 
-    /// <summary>最近一次检查的结论（显示在设置页）。</summary>
+    /// <summary>立即更新：已发现新版且可用时，走与确认框「确定」相同的流程（安装版下载安装，绿色版打开下载页）。</summary>
+    public AsyncRelayCommand InstallUpdateNowCommand { get; private set; } = null!;
+
+    /// <summary>取消当前下载（只取消下载令牌，不改代次；结束后可重新检查更新）。</summary>
+    public RelayCommand CancelUpdateDownloadCommand { get; private set; } = null!;
+
+    /// <summary>最近一次检查/下载/安装的结论（显示在更新页）。</summary>
     public string UpdateStatusText
     {
         get => _updateStatusText;
         private set { _updateStatusText = value; OnPropertyChanged(); }
     }
     private string _updateStatusText = "可手动检查更新";
+
+    /// <summary>当前更新阶段：检查 / 下载 / 二次校验 / 启动安装程序 / 失败 / 取消等（显示在更新页）。</summary>
+    public string UpdateStageText
+    {
+        get => _updateStageText;
+        private set { _updateStageText = value; OnPropertyChanged(); }
+    }
+    private string _updateStageText = "阶段：空闲";
+
+    /// <summary>是否已发现且可用的新版（决定「立即更新」按钮是否可用）。</summary>
+    public bool UpdateAvailable => _availableUpdate is not null;
+    private UpdateInfo? _availableUpdate;
+
+    /// <summary>更新页可用性提示：当前有没有可用更新。</summary>
+    public string UpdateAvailableText
+    {
+        get => _updateAvailableText;
+        private set { _updateAvailableText = value; OnPropertyChanged(); }
+    }
+    private string _updateAvailableText = "暂无可用更新";
+
+    /// <summary>安装包下载/校验进度（0–100），独立于全局 ProgressPercent，避免被其它任务覆盖。</summary>
+    public double UpdateProgressPercent
+    {
+        get => _updateProgressPercent;
+        private set
+        {
+            var v = Math.Clamp(value, 0, 100);
+            if (Math.Abs(_updateProgressPercent - v) < 0.001) return;
+            _updateProgressPercent = v;
+            OnPropertyChanged();
+        }
+    }
+    private double _updateProgressPercent;
+
+    /// <summary>是否正在下载/校验安装包（可取消下载）。</summary>
+    public bool UpdateDownloading
+    {
+        get => _updateDownloading;
+        private set
+        {
+            if (_updateDownloading == value) return;
+            _updateDownloading = value;
+            OnPropertyChanged();
+            RaiseUpdateCommands();
+        }
+    }
+    private bool _updateDownloading;
+
+    /// <summary>是否已进入启动安装程序阶段（此时不再允许取消下载）。</summary>
+    public bool UpdateInstalling
+    {
+        get => _updateInstalling;
+        private set
+        {
+            if (_updateInstalling == value) return;
+            _updateInstalling = value;
+            OnPropertyChanged();
+            RaiseUpdateCommands();
+        }
+    }
+    private bool _updateInstalling;
+
+    /// <summary>上次自动升级结果（成功版本或失败原因），由 SetPendingReport 写入并显示在更新页。</summary>
+    public string UpdateLastResultText
+    {
+        get => _updateLastResultText;
+        private set
+        {
+            if (_updateLastResultText == value) return;
+            _updateLastResultText = value;
+            OnPropertyChanged();
+        }
+    }
+    private string _updateLastResultText = "暂无自动升级记录";
 
     public string CurrentVersionText => UpdateService.VersionText;
 
@@ -37,8 +118,16 @@ public partial class MainViewModel
         get => Settings.UpdateFeedUrl;
         set
         {
-            if (Settings.UpdateFeedUrl != (value ?? "")) CancelUpdateWork();
-            Settings.UpdateFeedUrl = value ?? "";
+            var next = value ?? "";
+            if (Settings.UpdateFeedUrl != next)
+            {
+                // 换了更新源：作废旧代次的检查/下载，清掉旧源发现的新版，避免拿旧清单继续“立即更新”。
+                CancelUpdateWork();
+                SetAvailableUpdate(null);
+                UpdateStatusText = "更新源已更改，请重新检查更新";
+                UpdateStageText = "阶段：空闲";
+            }
+            Settings.UpdateFeedUrl = next;
             OnPropertyChanged();
             OnPropertyChanged(nameof(EffectiveFeedUrl));
             SaveSettingsDebounced();
@@ -52,8 +141,39 @@ public partial class MainViewModel
 
     private void InitUpdateCommands()
     {
-        CheckUpdateCommand = new AsyncRelayCommand(() => CheckUpdateAsync(manual: true),
-            () => !Busy && !UpdateBusy);
+        CheckUpdateCommand = new AsyncRelayCommand(() => CheckUpdateAsync(manual: true), CanCheckUpdate);
+        InstallUpdateNowCommand = new AsyncRelayCommand(InstallAvailableUpdateAsync, CanInstallUpdateNow);
+        CancelUpdateDownloadCommand = new RelayCommand(CancelUpdateDownload, () => UpdateDownloading);
+    }
+
+    private bool CanCheckUpdate() => !Busy && !UpdateBusy && !UpdateDownloading && !UpdateInstalling;
+    private bool CanInstallUpdateNow() => UpdateAvailable && !Busy && !UpdateBusy && !UpdateDownloading && !UpdateInstalling;
+
+    /// <summary>刷新更新相关命令的可用状态（Busy setter 通过 RefreshCommands 也会反射刷新）。</summary>
+    private void RaiseUpdateCommands()
+    {
+        CheckUpdateCommand?.RaiseCanExecuteChanged();
+        InstallUpdateNowCommand?.RaiseCanExecuteChanged();
+        CancelUpdateDownloadCommand?.RaiseCanExecuteChanged();
+    }
+
+    /// <summary>
+    /// 设置启动时取得的上次自动升级报告（由 MainViewModel 构造函数在 TakePendingReport() 之后调用）。
+    /// 空报告（没有待确认的升级）不会清掉页面已显示的预览结果。
+    /// </summary>
+    public void SetPendingReport(UpdateService.PendingReport? report)
+    {
+        if (report is null) return;
+        if (!string.IsNullOrWhiteSpace(report.Failure))
+        {
+            UpdateLastResultText = report.Failure.Trim();
+        }
+        else if (!string.IsNullOrWhiteSpace(report.Success))
+        {
+            var version = report.Success.Trim().TrimStart('v', 'V');
+            UpdateLastResultText = $"上次自动升级成功：已升级到 v{version}";
+        }
+        // Failure / Success 都为空：没有待确认的结果，保留当前显示（可能是 Peek 预览或默认文案）。
     }
 
     private bool _updateBusy;
@@ -76,14 +196,44 @@ public partial class MainViewModel
             _updateBusy = value;
             OnPropertyChanged();
             OnPropertyChanged(nameof(NotUpdateBusy));
-            CheckUpdateCommand?.RaiseCanExecuteChanged();
+            RaiseUpdateCommands();
         }
     }
     public bool NotUpdateBusy => !_updateBusy;
 
+    /// <summary>更新是否可用：安装版需要有效的 HTTPS(回环例外)/SHA-256 校验信息，绿色版走下载页。</summary>
+    private static bool IsUsableUpdate(UpdateInfo? info)
+    {
+        if (info is null || string.IsNullOrWhiteSpace(info.Url)) return false;
+        if (!UpdateService.IsInstalled) return true; // 绿色版：与确认框一致，打开下载页由用户手动安装
+        var sha = (info.Sha256 ?? "").Trim();
+        return sha.Length == 64 && sha.All(Uri.IsHexDigit)
+            && UpdateChecker.IsAllowedDownloadUri(info.Url)
+            && info.Size <= UpdateChecker.MaxDownloadBytes;
+    }
+
+    private void SetAvailableUpdate(UpdateInfo? info, bool deferred = false)
+    {
+        if (!IsUsableUpdate(info)) info = null; // 清单信息不完整/不安全时不启用「立即更新」
+        var changed = !ReferenceEquals(_availableUpdate, info);
+        _availableUpdate = info;
+        if (changed) OnPropertyChanged(nameof(UpdateAvailable));
+        UpdateAvailableText = info is null
+            ? "暂无可用更新"
+            : deferred
+                ? $"有可用更新 · v{info.VersionText}（已跳过自动提示）"
+                : $"有可用更新 · v{info.VersionText}";
+        RaiseUpdateCommands();
+    }
+
     /// <summary>启动后静默检查一次（3 秒后，不影响启动）。</summary>
     public void ScheduleAutoUpdateCheck()
     {
+        // 构造函数随后会调用 TakePendingReport() 消费 pending 标记。这里先只读预览一次，
+        // 让更新页在报告被消费前就能显示上次升级结果；SetPendingReport 之后会用正式结果覆盖。
+        try { SetPendingReport(UpdateService.PeekPendingReport()); }
+        catch { /* 只读预览失败不影响启动 */ }
+
         if (!Settings.UpdateAutoCheck) return;
         var app = System.Windows.Application.Current;
         if (app is null) return;
@@ -100,13 +250,15 @@ public partial class MainViewModel
 
     private async Task CheckUpdateAsync(bool manual)
     {
-        if (UpdateBusy) return;
+        if (UpdateBusy || UpdateDownloading || UpdateInstalling) return;
         var generation = ++_updateGeneration;
         try { _updateCheckCts?.Cancel(); _updateCheckCts?.Dispose(); } catch { }
         var cts = new CancellationTokenSource();
         _updateCheckCts = cts;
         UpdateBusy = true;
-        if (manual) UpdateStatusText = "正在检查…";
+        // 自动检查也要让更新页看得到“正在检查”，不再只有手动检查才更新状态。
+        UpdateStatusText = "正在检查…";
+        UpdateStageText = "阶段：正在检查更新";
         try
         {
             var feed = UpdateService.FeedUrl(Settings);
@@ -119,6 +271,7 @@ public partial class MainViewModel
             if (info is null)
             {
                 UpdateStatusText = "检查失败：清单格式不对或网络不通";
+                UpdateStageText = "阶段：检查失败";
                 if (manual) Ui.Error("检查更新失败。\n\n清单地址：" + feed +
                                       "\n\n如果是内网或代理环境，可以在设置里换一个清单地址。");
                 return;
@@ -127,7 +280,9 @@ public partial class MainViewModel
             var current = UpdateService.CurrentVersion;
             if (!UpdateChecker.IsNewer(info.Version, current))
             {
+                SetAvailableUpdate(null);
                 UpdateStatusText = $"已是最新（{current.ToString(3)}）";
+                UpdateStageText = "阶段：已是最新";
                 if (manual) Ui.Info($"已经是最新版本 {current.ToString(3)}。");
                 return;
             }
@@ -135,25 +290,45 @@ public partial class MainViewModel
             if (!manual && Settings.UpdateSkippedVersion == info.VersionText)
             {
                 UpdateStatusText = $"已跳过 {info.VersionText}（自动检查不再提示）";
+                UpdateStageText = "阶段：已跳过此版本";
+                SetAvailableUpdate(info, deferred: true); // 用户仍可在更新页手动点「立即更新」
                 Log.Info($"更新：{info.VersionText} 已被跳过，不再提示");
                 return;
             }
+
+            SetAvailableUpdate(info);
             UpdateStatusText = $"发现新版 {info.VersionText}";
+            UpdateStageText = "阶段：等待确认";
             await PromptUpdateAsync(info);
         }
         catch (OperationCanceledException) when (cts.IsCancellationRequested)
         {
-            if (generation == _updateGeneration) UpdateStatusText = "已取消检查更新";
+            if (generation == _updateGeneration)
+            {
+                UpdateStatusText = "已取消检查更新";
+                UpdateStageText = "阶段：已取消检查";
+            }
         }
         catch (Exception ex)
         {
-            UpdateStatusText = "检查失败：" + ex.Message;
+            if (generation == _updateGeneration)
+            {
+                UpdateStatusText = "检查失败：" + ex.Message;
+                UpdateStageText = "阶段：检查失败";
+            }
             Log.Warn("检查更新失败：" + ex.Message);
             if (manual) Ui.Error("检查更新失败：" + ex.Message);
         }
         finally
         {
-            if (generation == _updateGeneration) UpdateBusy = false;
+            // 同一时刻只允许一个检查（开头有 UpdateBusy 守卫），所以无论代次如何都由本次负责复位，
+            // 否则换更新源取消旧检查后 UpdateBusy 会永远为 true、检查按钮再也不能点。
+            UpdateBusy = false;
+            if (ReferenceEquals(_updateCheckCts, cts))
+            {
+                _updateCheckCts = null;
+                cts.Dispose();
+            }
         }
     }
 
@@ -171,34 +346,86 @@ public partial class MainViewModel
             Settings.UpdateSkippedVersion = info.VersionText;
             SaveSettingsDebounced();
             UpdateStatusText = $"已跳过 {info.VersionText}";
+            UpdateStageText = "阶段：已跳过此版本";
+            SetAvailableUpdate(info, deferred: true); // 仍允许在更新页手动「立即更新」
             return;
         }
 
         if (!UpdateService.IsInstalled)
         {
             UpdateService.OpenReleasePage(info.PageUrl);
+            UpdateStatusText = $"已打开发布页，请手动下载并安装 {info.VersionText}";
+            UpdateStageText = "阶段：等待手动下载";
             return;
         }
 
+        UpdateStatusText = $"准备下载 {info.VersionText}…";
+        UpdateStageText = "阶段：准备下载";
         await DownloadAndInstallAsync(info);
+    }
+
+    /// <summary>「立即更新」按钮：复用确认框「确定」后的下载安装流程；点击时重新核对状态，不能重入。</summary>
+    private async Task InstallAvailableUpdateAsync()
+    {
+        if (UpdateBusy || Busy || UpdateDownloading || UpdateInstalling) return;
+        var info = _availableUpdate;
+        if (info is null || !IsUsableUpdate(info))
+        {
+            SetAvailableUpdate(null);
+            return;
+        }
+
+        if (!UpdateService.IsInstalled)
+        {
+            UpdateService.OpenReleasePage(info.PageUrl);
+            UpdateStatusText = $"已打开发布页，请手动下载并安装 {info.VersionText}";
+            UpdateStageText = "阶段：等待手动下载";
+            return;
+        }
+
+        UpdateStatusText = $"准备下载 {info.VersionText}…";
+        UpdateStageText = "阶段：准备下载";
+        await DownloadAndInstallAsync(info);
+    }
+
+    private void CancelUpdateDownload()
+    {
+        if (!UpdateDownloading) return;
+        // 只取消下载令牌，不改代次；取消后的收尾由 DownloadAndInstallAsync 的取消分支统一完成。
+        UpdateStatusText = "正在取消下载…";
+        UpdateStageText = "阶段：正在取消下载…";
+        try { _updateDownloadCts?.Cancel(); } catch { }
     }
 
     private async Task DownloadAndInstallAsync(UpdateInfo info)
     {
+        if (UpdateDownloading || UpdateInstalling) return; // 与「立即更新」命令双重防重入
         var generation = _updateGeneration;
         try { _updateDownloadCts?.Cancel(); _updateDownloadCts?.Dispose(); } catch { }
         var cts = new CancellationTokenSource();
         _updateDownloadCts = cts;
         var dir = UpdateService.DownloadDirectory;
         var file = Path.Combine(dir, $"GTBox-{info.VersionText}-Setup.exe");
+        UpdateProgressPercent = 0;
+        UpdateDownloading = true;
+        UpdateInstalling = false;
+        UpdateStageText = "阶段：正在下载 0%";
+        UpdateStatusText = $"正在下载 {info.VersionText}…";
         Busy = true;
         BusyText = $"正在下载 {info.VersionText}…";
+        var acceptingProgress = true; // 下载循环结束后丢弃迟到的进度回调，避免覆盖“正在校验/安装”状态
         try
         {
             var progress = new Progress<double>(p =>
             {
-                ProgressPercent = p * 100;
-                BusyText = $"正在下载 {info.VersionText}… {p * 100:0}%";
+                if (!acceptingProgress || generation != _updateGeneration || cts.IsCancellationRequested) return;
+                var percent = Math.Clamp(p * 100, 0, 100);
+                UpdateProgressPercent = percent;
+                ProgressPercent = percent;
+                var text = $"正在下载 {info.VersionText}… {percent:0}%";
+                UpdateStageText = $"阶段：正在下载 {percent:0}%";
+                UpdateStatusText = text;
+                BusyText = text;
             });
 
             // 下载失败重试一次（GitHub 下载在国内经常断一下）
@@ -219,44 +446,83 @@ public partial class MainViewModel
                     if (attempt == 1) await Task.Delay(1500, cts.Token);
                 }
             }
+            acceptingProgress = false;
+            if (generation != _updateGeneration || cts.IsCancellationRequested) return;
             if (!ok)
             {
                 var reason = lastError?.Message ?? "SHA-256 或文件大小校验不通过（可能下载被代理改写或文件不完整）";
                 UpdateStatusText = "更新失败：" + reason;
+                UpdateStageText = "阶段：下载失败";
                 Log.Warn($"更新失败（{info.VersionText}）：{reason}；URL={info.Url}");
                 Ui.Error($"下载/校验 {info.VersionText} 失败：\n{reason}\n\n" +
                          "可以稍后重试；如果一直失败，用浏览器打开下面的地址手动下载安装包：\n" + info.Url);
                 return;
             }
 
-            UpdateStatusText = $"已下载 {info.VersionText}，准备安装";
-            Ui.Info("下载并校验完成，程序会关闭并自动安装新版本，装完自动打开。");
+            // 下载完成先进入二次校验；校验通过前不提示“即将安装”，也不启动安装器。
+            UpdateProgressPercent = 100;
+            UpdateStatusText = $"已下载 {info.VersionText}，正在校验安装包…";
+            UpdateStageText = "阶段：二次校验安装包";
             // 执行安装包前再次校验文件哈希，缩小“校验后到真正执行前”的本地替换窗口。
             var recheck = await UpdateChecker.ComputeSha256Async(file, cts.Token);
             if (generation != _updateGeneration || cts.IsCancellationRequested) return;
             if (!string.Equals(recheck, info.Sha256.Trim(), StringComparison.OrdinalIgnoreCase))
             {
                 UpdateStatusText = "更新失败：安装包二次校验不一致";
+                UpdateStageText = "阶段：校验失败，已阻止安装";
                 Ui.Error("安装包在下载后发生了变化（SHA-256 不一致），已取消安装。请重新检查更新。");
                 return;
             }
+
+            UpdateInstalling = true;
+            UpdateDownloading = false; // 已进入安装阶段：进度条收起、取消下载禁用
+            UpdateStageText = $"阶段：正在启动安装程序（{info.VersionText}）";
+            UpdateStatusText = "校验通过，正在启动安装程序…";
+            Ui.Info("下载并校验完成，程序会关闭并自动安装新版本，装完自动打开。");
+            // 提示期间若更新源变更/窗口关闭导致取消，则不再启动安装包。
+            if (generation != _updateGeneration || cts.IsCancellationRequested) return;
             UpdateService.RunInstaller(file, info.VersionText);
+            UpdateStageText = "阶段：安装程序已启动，等待自动重启";
+            UpdateStatusText = $"已启动 {info.VersionText} 的安装程序，安装完成后会自动打开新版本";
             System.Windows.Application.Current?.Shutdown();
         }
         catch (OperationCanceledException) when (cts.IsCancellationRequested)
         {
-            UpdateStatusText = "已取消下载更新";
+            if (generation == _updateGeneration)
+            {
+                UpdateStatusText = "已取消下载更新";
+                UpdateStageText = "阶段：已取消下载";
+            }
         }
         catch (Exception ex)
         {
-            UpdateStatusText = "更新失败：" + ex.Message;
-            Ui.Error("更新失败：" + ex.Message);
+            Log.Warn("更新失败：" + ex.Message);
+            if (generation == _updateGeneration)
+            {
+                UpdateStatusText = "更新失败：" + ex.Message;
+                UpdateStageText = "阶段：更新失败";
+                Ui.Error("更新失败：" + ex.Message);
+            }
         }
         finally
         {
+            acceptingProgress = false;
             Busy = false;
             BusyText = "";
+            UpdateInstalling = false;
+            UpdateDownloading = false;
             ProgressPercent = 0;
+            UpdateProgressPercent = 0;
+            try
+            {
+                if (ReferenceEquals(_updateDownloadCts, cts))
+                {
+                    _updateDownloadCts = null;
+                    cts.Dispose();
+                }
+            }
+            catch { }
+            RaiseUpdateCommands(); // 取消/失败后恢复「检查更新」「立即更新」可用
         }
     }
 }

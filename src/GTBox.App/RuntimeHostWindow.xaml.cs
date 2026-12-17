@@ -33,6 +33,7 @@ public partial class RuntimeHostWindow : Window
     private bool _mapBusy;
     private bool _gameSpeedReplayAttempted;
     private System.Windows.Threading.DispatcherTimer? _mapTimer;
+    private readonly string[] _boundaryHints;
 
     /// <summary>当前打开着的独立宿主窗口（同一游戏只允许一个，避免多开抢注入）。</summary>
     public static readonly List<RuntimeHostWindow> OpenWindows = new();
@@ -49,6 +50,10 @@ public partial class RuntimeHostWindow : Window
         _dict = project is null
             ? RuntimeDictionary.FromSegments(Array.Empty<Segment>())
             : RuntimeDictionary.FromSegments(project.Segments);
+        string[] boundaryHints;
+        try { boundaryHints = EngineBoundaryPreflight.Build(game, project).ToArray(); }
+        catch { boundaryHints = Array.Empty<string>(); }
+        _boundaryHints = boundaryHints;
 
         _web = new Microsoft.Web.WebView2.Wpf.WebView2();
         WebHost.Children.Add(_web);
@@ -152,12 +157,8 @@ public partial class RuntimeHostWindow : Window
         var isMvMz = string.Equals(_game.EngineId, "mv", StringComparison.OrdinalIgnoreCase)
                      || string.Equals(_game.EngineId, "mz", StringComparison.OrdinalIgnoreCase);
         sb.AppendLine($"能力：运行 ✓ · 翻译 {(_dict.Count > 0 ? "✓" : "—")} · 作弊 {(isMvMz && _plan.Mode == RuntimeHostMode.StaticHttp ? "✓ F8" : "—")} · 实时地图 {(isMvMz && _plan.Mode == RuntimeHostMode.StaticHttp ? "✓ 04D/04E" : "—")}");
-        try
-        {
-            foreach (var hint in EngineBoundaryPreflight.Build(_game, ProjectStore.Load(_game.Id)))
-                sb.AppendLine("边界提示：" + hint);
-        }
-        catch { }
+        foreach (var hint in _boundaryHints)
+            sb.AppendLine("边界提示：" + hint);
         sb.AppendLine($"词典：{_dict.Count:N0} 条 · 运行时翻译：{(_dict.Count == 0 ? "无可用译文" : (TranslateToggle.IsChecked == true ? "开" : "关"))}");
         if (!string.IsNullOrWhiteSpace(StatsText.Text)) sb.AppendLine(StatsText.Text);
         sb.AppendLine($"目录：{_game.RootDir}");

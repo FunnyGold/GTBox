@@ -131,6 +131,8 @@ public sealed class TranslationProject
     [JsonIgnore] internal bool AllowLegacyOverwrite { get; set; }
     /// <summary>仅内存：这个项目副本对应的写入租约（每次 Load/新建对象不同）；不写入 JSON。</summary>
     [JsonIgnore] public string? WriteOwnerId { get; set; }
+    /// <summary>仅内存：本对象最近一次形成写意图（Capture/Save/Enqueue）时分配的递增序号；不写入 JSON。</summary>
+    [JsonIgnore] public long OwnerSeq { get; set; }
     /// <summary>未知扩展字段原样保留，避免旧/未来版本字段被静默丢弃。</summary>
     [JsonExtensionData] public Dictionary<string, JsonElement>? Extra { get; set; }
 

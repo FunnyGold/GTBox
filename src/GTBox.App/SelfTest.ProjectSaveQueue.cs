@@ -156,6 +156,8 @@ public static partial class SelfTest
 
             var diskBeforeNoBase = ProjectStore.Load(gameId)?.Segments[0].Translated;
             var noBase = Make("NO-BASELINE-OVERWRITE"); noBase.AllowLegacyOverwrite = false;
+            // 模拟真正的“无基线新对象/新租约”：不复用 Make 的旧 owner，避免把同租约已认可的版本误当成自己的上次写入。
+            noBase.WriteOwnerId = "selftest-owner-nobase-" + gameId;
             var noBaseOk = ProjectSaveQueue.Enqueue(noBase, "no-base").GetAwaiter().GetResult();
             Check("跨进程冲突：无基线新对象遇磁盘已有项目默认冲突不覆盖",
                 !noBaseOk && ProjectStore.Load(gameId)?.Segments[0].Translated == diskBeforeNoBase,
@@ -180,15 +182,15 @@ public static partial class SelfTest
 
             // 12) 小写 revision / 属性重排仍必须被结构化解析；损坏 JSON/负 revision 必须拒绝读取并不覆盖
             var lowerPath = ProjectStore.PathFor(gameId);
-            var lowerRaw = File.ReadAllText(lowerPath).Replace("\"Revision\":", "\"revision\":");
-            var lowerProj = System.Text.Json.JsonSerializer.Serialize(
-                System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, System.Text.Json.JsonElement>>(lowerRaw),
-                new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
-            File.WriteAllText(lowerPath, lowerProj);
+            var lowerNode = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(lowerPath))!.AsObject();
+            var lowerRevValue = lowerNode["Revision"];
+            lowerNode.Remove("Revision");
+            lowerNode["revision"] = lowerRevValue;
+            File.WriteAllText(lowerPath, lowerNode.ToJsonString());
             var lowerLoaded = ProjectStore.Load(gameId);
             var lowerOk = lowerLoaded is not null && lowerLoaded.Revision == afterRestore.Revision
                 && ProjectSaveQueue.Enqueue(lowerLoaded!, "lower-revision-unchanged").GetAwaiter().GetResult();
-            Check("结构化JSON：小写 revision 仍正确读取，内容不变保存为技能跳过而不误判冲突",
+            Check("结构化JSON：小写 revision 仍正确读取，内容不变保存为跳过而不误判冲突",
                 lowerOk && ProjectStore.Load(gameId)?.Revision == afterRestore.Revision,
                 $"lowerOk={lowerOk} rev={(lowerLoaded?.Revision)} expected={afterRestore.Revision}");
 
@@ -207,6 +209,44 @@ public static partial class SelfTest
                 && (string?)extSaved["Segments"]![0]!["Translated"] == "UNKNOWN-EDIT",
                 $"ok={extOk} root={(string?)extSaved["FutureField"]} seg={(int?)extSaved["Segments"]![0]!["futureSeg"]}");
 
+            // 13) 同一对象确定性竞态：入队快照 S1 卡住 -> 同步 Save 写入 C2 -> 放行后旧 S1 不得回退覆盖；
+            //     反过来队列成功后同对象紧接着同步 Save（修改内容）也必须成功。
+            var raceP = ProjectStore.Load(gameId)!;
+            using (var raceEntered = new ManualResetEventSlim(false))
+            using (var raceRelease = new ManualResetEventSlim(false))
+            {
+                int raceCalls = 0;
+                ProjectSaveQueue.TestBeforeWrite = id =>
+                {
+                    if (id == gameId && System.Threading.Interlocked.Increment(ref raceCalls) == 1)
+                    {
+                        raceEntered.Set();
+                        raceRelease.Wait(5000);
+                    }
+                };
+                raceP.Segments[0].Translated = "RACE-S1";
+                var staleRace = ProjectSaveQueue.Enqueue(raceP, "race-stale");
+                var raceEnteredOk = raceEntered.Wait(3000);
+                raceP.Segments[0].Translated = "RACE-C2";
+                var syncRaceOk = ProjectStore.Save(raceP);
+                raceRelease.Set();
+                var staleRaceDone = staleRace.Wait(5000);
+                var raceDisk = ProjectStore.Load(gameId)?.Segments[0].Translated;
+                Check("同对象竞态：旧入队快照卡住时同步 Save 新内容成功，放行后旧快照判冲突且不回退覆盖",
+                    raceEnteredOk && syncRaceOk && staleRaceDone && !staleRace.Result && raceDisk == "RACE-C2",
+                    $"entered={raceEnteredOk} sync={syncRaceOk} staleDone={staleRaceDone} staleOk={(staleRace.IsCompleted ? staleRace.Result.ToString() : "pending")} disk={raceDisk}");
+            }
+            ProjectSaveQueue.TestBeforeWrite = null;
+
+            var queueThenSyncP = ProjectStore.Load(gameId)!;
+            queueThenSyncP.Segments[0].Translated = "QUEUE-THEN-SYNC-1";
+            var queueFirstOk = ProjectSaveQueue.Enqueue(queueThenSyncP, "queue-first").GetAwaiter().GetResult();
+            queueThenSyncP.Segments[0].Translated = "QUEUE-THEN-SYNC-2";
+            var syncAfterQueueOk = ProjectStore.Save(queueThenSyncP);
+            Check("同对象顺序：队列成功写盘后，同一对象随后同步 Save 新内容必须成功",
+                queueFirstOk && syncAfterQueueOk && ProjectStore.Load(gameId)?.Segments[0].Translated == "QUEUE-THEN-SYNC-2",
+                $"queueOk={queueFirstOk} syncOk={syncAfterQueueOk} disk={ProjectStore.Load(gameId)?.Segments[0].Translated}");
+
             var corruptRaw = "{\"GameId\":\"" + gameId + "\",\"Revision\":-1}";
             File.WriteAllText(lowerPath, corruptRaw);
             var corruptLoaded = ProjectStore.Load(gameId);
@@ -215,10 +255,43 @@ public static partial class SelfTest
             Check("结构化JSON：负 Revision/损坏内容拒绝读取；无基线新对象不覆盖且原文件字节保留",
                 corruptLoaded is null && !corruptOk && File.ReadAllText(lowerPath) == corruptRaw,
                 $"loaded={(corruptLoaded is null ? "null" : "obj")} ok={corruptOk} preserved={File.ReadAllText(lowerPath) == corruptRaw}");
+
+            // Revision 溢出：long.MaxValue 不得回绕；Guard 必须返回失败且原文件字节保留
+            var overflowPath = ProjectStore.PathFor(gameId);
+            File.WriteAllText(overflowPath, System.Text.Json.JsonSerializer.Serialize(Make("OVERFLOW-BASE")));
+            var overflowNode = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(overflowPath))!;
+            overflowNode["Revision"] = long.MaxValue;
+            var overflowRaw = overflowNode.ToJsonString();
+            File.WriteAllText(overflowPath, overflowRaw);
+            var overflowLoaded = ProjectStore.Load(gameId);
+            var overflowLoadedOk = overflowLoaded is not null && overflowLoaded.Revision == long.MaxValue;
+            bool overflowGuardFailed = false, overflowSaveFalse = false;
+            if (overflowLoaded is not null)
+            {
+                overflowLoaded.Segments[0].Translated = "OVERFLOW-EDIT";
+                var overflowSnap = ProjectSnapshot.Capture(overflowLoaded);
+                var overflowOutcome = ProjectStore.WriteSnapshotJsonGuarded(gameId, overflowSnap);
+                overflowGuardFailed = overflowOutcome.Result == ProjectStore.ProjectWriteResult.Failed;
+                overflowSaveFalse = !ProjectStore.Save(overflowLoaded);
+            }
+            Check("Revision 溢出：long.MaxValue 不回绕，Guard 返回失败且原文件原样保留",
+                overflowLoadedOk && overflowGuardFailed && overflowSaveFalse && File.ReadAllText(overflowPath) == overflowRaw,
+                $"loaded={overflowLoadedOk} guardFailed={overflowGuardFailed} saveFalse={overflowSaveFalse} preserved={File.ReadAllText(overflowPath) == overflowRaw}");
+
+            // 损坏 JSON（语法错误）：拒绝读取，无基线写意图不能覆盖且原文件保留
+            var brokenRaw = "{\"GameId\":\"" + gameId + "\",\"Revision\":1,\"Segments\":[ BROKEN";
+            File.WriteAllText(overflowPath, brokenRaw);
+            var brokenLoaded = ProjectStore.Load(gameId);
+            var brokenNoBase = Make("NO-BASELINE-BROKEN-JSON"); brokenNoBase.AllowLegacyOverwrite = false;
+            brokenNoBase.WriteOwnerId = "selftest-owner-broken-" + gameId;
+            var brokenOk = ProjectSaveQueue.Enqueue(brokenNoBase, "broken-json").GetAwaiter().GetResult();
+            Check("损坏JSON：语法损坏拒绝读取，无基线写入失败且原文件字节保留",
+                brokenLoaded is null && !brokenOk && File.ReadAllText(overflowPath) == brokenRaw,
+                $"loaded={(brokenLoaded is null ? "null" : "obj")} ok={brokenOk} preserved={File.ReadAllText(overflowPath) == brokenRaw}");
         }
         catch (Exception ex)
         {
-            Check("后台保存队列：自测不崩", false, ex.GetType().Name + ": " + ex.Message);
+            Check("后台保存队列：自测不崩", false, ex.GetType().Name + ": " + ex.Message + " @ " + ex.StackTrace);
         }
         finally
         {

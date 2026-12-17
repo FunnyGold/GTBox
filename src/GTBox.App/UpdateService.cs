@@ -279,6 +279,27 @@ endlocal
             ClearPending();
             return new PendingReport(null, null);
         }
+        var report = EvaluatePendingReport(pending, target, out var shouldClear);
+        if (shouldClear) ClearPending();
+        return report;
+    }
+
+    /// <summary>
+    /// 只读查看待确认的上次自动升级结果（不消费 pending / result 标记）。
+    /// 供更新页在构造函数 TakePendingReport() 之前先展示；版本比较、结果标记与 10 分钟等待窗口的判定与 TakePendingReport 一致。
+    /// </summary>
+    public static PendingReport PeekPendingReport()
+    {
+        var pending = ReadPending();
+        if (pending is null || string.IsNullOrWhiteSpace(pending.Version)) return new PendingReport(null, null);
+        if (!Version.TryParse(pending.Version.TrimStart('v', 'V'), out var target)) return new PendingReport(null, null);
+        return EvaluatePendingReport(pending, target, out _);
+    }
+
+    /// <summary>根据 pending.json、升级结果标记与当前版本计算报告；shouldClear 表示 TakePendingReport 应清掉标记。</summary>
+    private static PendingReport EvaluatePendingReport(PendingUpdate pending, Version target, out bool shouldClear)
+    {
+        shouldClear = false;
         var current = CurrentVersion;
         var targetVersion = new Version(target.Major, target.Minor, Math.Max(target.Build, 0));
         // 安装脚本结果标记优先于“当前版本已达到目标”：即使安装器已替换 exe 后返回非零，也应按 FAIL 报告而不是误报成功。
@@ -286,7 +307,7 @@ endlocal
         try { if (File.Exists(UpdateResultPath)) marker = File.ReadAllText(UpdateResultPath, Encoding.UTF8).Trim(); } catch { }
         if (marker.Length > 0)
         {
-            ClearPending();
+            shouldClear = true;
             if (marker.Equals("OK", StringComparison.OrdinalIgnoreCase) && current.CompareTo(targetVersion) >= 0)
                 return new PendingReport(null, pending.Version);
             if (marker.Equals("OK", StringComparison.OrdinalIgnoreCase))
@@ -295,14 +316,14 @@ endlocal
         }
         if (current.CompareTo(targetVersion) >= 0)
         {
-            ClearPending();          // 已经更新到位
+            shouldClear = true;          // 已经更新到位
             return new PendingReport(null, pending.Version);
         }
 
         var age = DateTimeOffset.Now.ToUnixTimeMilliseconds() - pending.StartedAt;
         if (age >= 0 && age < 10 * 60 * 1000) return new PendingReport(null, null);   // 还在升级窗口内
 
-        ClearPending();
+        shouldClear = true;
 
         var log = Path.Combine(AppPaths.DataDir, "logs", "update.log");
         var installLog = log + ".install.log";

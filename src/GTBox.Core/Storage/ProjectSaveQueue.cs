@@ -30,6 +30,8 @@ public sealed record ProjectSnapshot
     [JsonIgnore] public string? BaselineHash { get; init; }
     [JsonIgnore] public long BaselineRevision { get; init; }
     [JsonIgnore] public string? OwnerId { get; init; }
+    /// <summary>仅内存：本快照写意图在 gameId+ownerId 租约内单调递增的序号；不写入 JSON。</summary>
+    [JsonIgnore] public long LeaseSeq { get; init; }
     [JsonIgnore] internal bool AllowLegacyOverwrite { get; init; }
     [JsonExtensionData] public Dictionary<string, JsonElement>? Extra { get; init; }
 
@@ -41,13 +43,21 @@ public sealed record ProjectSnapshot
             {
                 Extra = s.Extra is null ? null : new Dictionary<string, JsonElement>(s.Extra)
             });
-        p.WriteOwnerId ??= Guid.NewGuid().ToString("N");
+        if (p.WriteOwnerId is null)
+        {
+            // 新对象即新租约：清掉该游戏旧租约，避免已失效的 owner 条目长期累积。
+            p.WriteOwnerId = Guid.NewGuid().ToString("N");
+            ProjectStore.ClearProjectLeases(p.GameId);
+        }
+        var leaseSeq = ProjectStore.ReserveWriteIntent(p.GameId, p.WriteOwnerId, p.OwnerSeq);
+        p.OwnerSeq = leaseSeq;
         return new ProjectSnapshot
         {
             LastPatchBackupId = p.LastPatchBackupId, GameId = p.GameId, GameTitle = p.GameTitle,
             EngineId = p.EngineId, SourceLang = p.SourceLang, TargetLang = p.TargetLang,
             ProviderId = p.ProviderId, CreatedAt = p.CreatedAt, UpdatedAt = p.UpdatedAt, Revision = p.Revision,
             Segments = segs, BaselineHash = p.BaselineHash, BaselineRevision = p.BaselineRevision, OwnerId = p.WriteOwnerId,
+            LeaseSeq = leaseSeq,
             AllowLegacyOverwrite = p.AllowLegacyOverwrite,
             Extra = p.Extra is null ? null : new Dictionary<string, JsonElement>(p.Extra)
         };
@@ -84,8 +94,6 @@ public static class ProjectSaveQueue
         public long RunningGen;
         public long LastDoneGen;
         public long LastEnqueuedGen;
-        public string? LastHash;
-        public long LastRevision;
         public bool Queued;
         public bool Running;
         public bool Abandoned;
@@ -94,7 +102,6 @@ public static class ProjectSaveQueue
 
     private static readonly object Gate = new();
     private static readonly Dictionary<string, Slot> Slots = new(StringComparer.OrdinalIgnoreCase);
-    private static readonly Dictionary<string, (string Hash, long Revision)> Accepted = new(StringComparer.OrdinalIgnoreCase);
     private static readonly Queue<string> Ready = new();
     private static readonly SemaphoreSlim Signal = new(0);
     private static Task? _worker;
@@ -194,15 +201,6 @@ public static class ProjectSaveQueue
         return results.All(x => x);
     }
 
-    internal static bool TryGetAccepted(string gameId, string? ownerId, out string? hash, out long revision)
-    {
-        lock (Gate)
-        {
-            if (Accepted.TryGetValue(KeyFor(gameId, ownerId), out var v)) { hash = v.Hash; revision = v.Revision; return true; }
-        }
-        hash = null; revision = 0; return false;
-    }
-
     private static void WorkerLoop()
     {
         while (true)
@@ -225,7 +223,7 @@ public static class ProjectSaveQueue
                     s0.RunningGen = gen;
                 }
                 var gameId = snap!.GameId;
-                bool ok = false; ProjectSaveConflict? conflict = null; string? newHash = null; long newRevision = 0;
+                bool ok = false; ProjectSaveConflict? conflict = null;
                 try
                 {
                     TestBeforeWrite?.Invoke(gameId);
@@ -234,20 +232,13 @@ public static class ProjectSaveQueue
                     {
                         var json = JsonSerializer.Serialize(snap, SnapshotOptions);
                         ok = writeOverride(gameId, json);
-                        newHash = null; newRevision = 0;
                     }
                     else
                     {
-                        string? ownLastHash; long ownLastRevision;
-                        lock (Gate)
-                        {
-                            var s1 = Slots[key!];
-                            ownLastHash = s1.LastHash; ownLastRevision = s1.LastRevision;
-                        }
-                        var outcome = ProjectStore.WriteSnapshotJsonGuarded(gameId, snap!, ownLastHash, ownLastRevision);
+                        var outcome = ProjectStore.WriteSnapshotJsonGuarded(gameId, snap!);
                         if (outcome.Result is ProjectStore.ProjectWriteResult.Written or ProjectStore.ProjectWriteResult.SkippedUnchanged)
                         {
-                            ok = true; newHash = outcome.Hash; newRevision = outcome.Revision;
+                            ok = true;
                         }
                         else if (outcome.Result == ProjectStore.ProjectWriteResult.Conflict)
                         {
@@ -270,11 +261,6 @@ public static class ProjectSaveQueue
                     if (ok)
                     {
                         s.LastDoneGen = gen;
-                        if (newHash is not null)
-                        {
-                            s.LastHash = newHash; s.LastRevision = newRevision;
-                            Accepted[key!] = (newHash, newRevision);
-                        }
                     }
                     var completed = new List<Waiter>();
                     foreach (var w in s.Waiters)
