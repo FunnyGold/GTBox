@@ -91,48 +91,84 @@ public static class UpdateChecker
     private static Version Normalize(Version v)
         => new(v.Major, v.Minor, Math.Max(v.Build, 0), Math.Max(v.Revision, 0));
 
-    /// <summary>下载到 destPath；清单给了 sha256 就必须一致，否则返回 false（并删除坏文件）。</summary>
+    /// <summary>更新包最大允许大小（512MB）；防止异常清单/慢速超大响应无限写入。</summary>
+    public const long MaxDownloadBytes = 512L * 1024 * 1024;
+    public static readonly TimeSpan ReadStallTimeout = TimeSpan.FromSeconds(60);
+
+    /// <summary>只允许 HTTPS 下载；自测回环 HTTP 例外。避免自定义源/重定向把执行文件降级为明文。</summary>
+    public static bool IsAllowedDownloadUri(string? raw)
+    {
+        if (!Uri.TryCreate(raw, UriKind.Absolute, out var uri)) return false;
+        if (uri.Scheme.Equals(Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)) return true;
+        return uri.Scheme.Equals(Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase) && uri.IsLoopback;
+    }
+
+    /// <summary>下载到 destPath（先写 .part，校验通过后原子改名）；支持取消与读取停滞超时，失败/取消清理半成品。</summary>
     public static async Task<bool> DownloadAsync(UpdateInfo info, string destPath,
         IProgress<double>? progress = null, CancellationToken ct = default)
     {
         // 更新包必须带有效 SHA-256；缺失/格式错误时拒绝下载，不能把“没有哈希”当成校验通过。
         var expectedSha = (info.Sha256 ?? "").Trim();
         if (expectedSha.Length != 64 || !expectedSha.All(Uri.IsHexDigit)) return false;
+        if (!IsAllowedDownloadUri(info.Url)) return false;
+        if (info.Size > MaxDownloadBytes) return false;
+        var partPath = destPath + ".part";
+        try { if (File.Exists(partPath)) File.Delete(partPath); } catch { }
         using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(20) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
 
         var dir = Path.GetDirectoryName(destPath);
         if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
 
-        using var response = await http.GetAsync(info.Url, HttpCompletionOption.ResponseHeadersRead, ct);
-        response.EnsureSuccessStatusCode();
-
-        var total = response.Content.Headers.ContentLength ?? info.Size;
-        long received = 0;
-        await using (var output = File.Create(destPath))
-        await using (var input = await response.Content.ReadAsStreamAsync(ct))
+        try
         {
-            var buffer = new byte[81920];
-            int read;
-            while ((read = await input.ReadAsync(buffer, ct)) > 0)
+            using var response = await http.GetAsync(info.Url, HttpCompletionOption.ResponseHeadersRead, ct);
+            response.EnsureSuccessStatusCode();
+            var headerLen = response.Content.Headers.ContentLength;
+            if (headerLen > MaxDownloadBytes) throw new IOException("更新包超过安全大小上限");
+            var total = headerLen ?? info.Size;
+            long received = 0;
+            await using (var output = File.Create(partPath))
+            await using (var input = await response.Content.ReadAsStreamAsync(ct))
             {
-                await output.WriteAsync(buffer.AsMemory(0, read), ct);
-                received += read;
-                if (total > 0) progress?.Report(Math.Clamp((double)received / total, 0, 1));
+                var buffer = new byte[81920];
+                while (true)
+                {
+                    using var readCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                    readCts.CancelAfter(ReadStallTimeout);
+                    int read;
+                    try { read = await input.ReadAsync(buffer, readCts.Token); }
+                    catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+                    { throw new TimeoutException($"下载读取超过 {ReadStallTimeout.TotalSeconds:0} 秒无数据"); }
+                    if (read == 0) break;
+                    received += read;
+                    if (received > MaxDownloadBytes) throw new IOException("更新包超过安全大小上限");
+                    await output.WriteAsync(buffer.AsMemory(0, read), ct);
+                    if (total > 0) progress?.Report(Math.Clamp((double)received / total, 0, 1));
+                }
             }
-        }
 
-        if (info.Size > 0 && received != info.Size)
-        {
-            try { File.Delete(destPath); } catch { }
+            if (info.Size > 0 && received != info.Size)
+            {
+                try { File.Delete(partPath); } catch { }
+                return false;
+            }
+
+            var hash = await ComputeSha256Async(partPath, ct);
+            if (string.Equals(hash, expectedSha, StringComparison.OrdinalIgnoreCase))
+            {
+                File.Move(partPath, destPath, true);
+                return true;
+            }
+
+            try { File.Delete(partPath); } catch { }
             return false;
         }
-
-        var hash = await ComputeSha256Async(destPath, ct);
-        if (string.Equals(hash, expectedSha, StringComparison.OrdinalIgnoreCase)) return true;
-
-        try { File.Delete(destPath); } catch { }
-        return false;
+        catch
+        {
+            try { if (File.Exists(partPath)) File.Delete(partPath); } catch { }
+            throw;
+        }
     }
 
     public static async Task<string> ComputeSha256Async(string path, CancellationToken ct = default)

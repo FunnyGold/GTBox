@@ -22,6 +22,7 @@ public static partial class SelfTest
             {
                 GameId = gameId, GameTitle = "BackupGame", EngineId = "renpy",
                 SourceLang = "en", TargetLang = "zh-CN", ProviderId = "echo",
+                AllowLegacyOverwrite = true,
                 Segments = new List<Segment>
                 {
                     new() { Id = "1", File = "x", Locator = "1", Original = "A", Translated = first, Kind = "message" }

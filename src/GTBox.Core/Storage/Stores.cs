@@ -277,6 +277,28 @@ public sealed class ProjectStore
             {
                 return new(ProjectWriteResult.SkippedUnchanged, diskHash, null, null, diskHash, diskRev, 0);
             }
+            else if (diskExists && !snapshot.AllowLegacyOverwrite)
+            {
+                bool sameAsOwn = ownLastHash is not null && !diskCorrupt && diskHash == ownLastHash && diskRev == ownLastRevision;
+                if (sameAsOwn)
+                {
+                    long nextRevOwn = Math.Max(diskRev, ownLastRevision) + 1;
+                    long nowOwn = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+                    var finalOwn = snapshot with { UpdatedAt = nowOwn, Revision = nextRevOwn };
+                    var jsonOwn = JsonSerializer.Serialize(finalOwn, Options);
+                    BackupBeforeSave(gameId, f);
+                    var tmpOwn = f + ".tmp";
+                    File.WriteAllText(tmpOwn, jsonOwn, new UTF8Encoding(false));
+                    File.Move(tmpOwn, f, true);
+                    return new(ProjectWriteResult.Written, diskHash, null, null, candidateHash, nextRevOwn, nowOwn);
+                }
+                // 无基线的新对象第一次写时磁盘上已经有同名项目：默认判冲突，不再静默覆盖外部版本。
+                var diskCopy = diskCorrupt ? null : PreserveConflictCopy(gameId, f);
+                var localJson = JsonSerializer.Serialize(snapshot with { UpdatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds(), Revision = diskRev + 1 }, Options);
+                var localCopy = PreserveConflictCandidate(gameId, localJson);
+                Log.Warn($"新对象无加载基线但磁盘已有项目，拒绝覆盖：{gameId}（外部副本 {diskCopy ?? "未生成"}；本地候选 {localCopy ?? "未生成"}）");
+                return new(ProjectWriteResult.Conflict, diskHash, diskCopy, localCopy, null, diskRev);
+            }
             long newRevision = Math.Max(Math.Max(diskRev, baselineRev), ownLastRevision) + 1;
             long now = DateTimeOffset.Now.ToUnixTimeMilliseconds();
             var finalSnap = snapshot with { UpdatedAt = now, Revision = newRevision };
@@ -300,7 +322,8 @@ public sealed class ProjectStore
         {
             project.WriteOwnerId ??= Guid.NewGuid().ToString("N");
             var snapshot = ProjectSnapshot.Capture(project);
-            var outcome = WriteSnapshotJsonGuarded(project.GameId, snapshot, null, 0);
+            ProjectSaveQueue.TryGetAccepted(project.GameId, project.WriteOwnerId, out var acceptedHash, out var acceptedRev);
+            var outcome = WriteSnapshotJsonGuarded(project.GameId, snapshot, acceptedHash, acceptedRev);
             if (outcome.Result is ProjectWriteResult.Written or ProjectWriteResult.SkippedUnchanged)
             {
                 project.BaselineHash = outcome.Hash ?? snapshot.BaselineHash;

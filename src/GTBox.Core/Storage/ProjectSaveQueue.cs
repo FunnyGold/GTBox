@@ -27,6 +27,7 @@ public sealed record ProjectSnapshot
     [JsonIgnore] public string? BaselineHash { get; init; }
     [JsonIgnore] public long BaselineRevision { get; init; }
     [JsonIgnore] public string? OwnerId { get; init; }
+    [JsonIgnore] internal bool AllowLegacyOverwrite { get; init; }
 
     public static ProjectSnapshot Capture(TranslationProject p)
     {
@@ -39,13 +40,14 @@ public sealed record ProjectSnapshot
             LastPatchBackupId = p.LastPatchBackupId, GameId = p.GameId, GameTitle = p.GameTitle,
             EngineId = p.EngineId, SourceLang = p.SourceLang, TargetLang = p.TargetLang,
             ProviderId = p.ProviderId, CreatedAt = p.CreatedAt, UpdatedAt = p.UpdatedAt, Revision = p.Revision,
-            Segments = segs, BaselineHash = p.BaselineHash, BaselineRevision = p.BaselineRevision, OwnerId = p.WriteOwnerId
+            Segments = segs, BaselineHash = p.BaselineHash, BaselineRevision = p.BaselineRevision, OwnerId = p.WriteOwnerId,
+            AllowLegacyOverwrite = p.AllowLegacyOverwrite
         };
     }
 }
 
 /// <summary>后台检测到项目版本冲突/被外部修改或删除：本次保存未覆盖磁盘，ConflictCopyPath/LocalCopyPath 是保留的双副本。</summary>
-public sealed record ProjectSaveConflict(string GameId, string? DiskHash, string? BaselineHash, string? ConflictCopyPath, string? LocalCopyPath = null);
+public sealed record ProjectSaveConflict(string GameId, string? DiskHash, string? BaselineHash, string? ConflictCopyPath, string? LocalCopyPath = null, string? OwnerId = null);
 
 /// <summary>
 /// 进程内项目后台单写队列：同一写入租约（ownerId）的连续保存才合并为最新 Pending；不同副本/不同游戏各自建槽但由同一后台单写线程串行提交。
@@ -78,11 +80,13 @@ public static class ProjectSaveQueue
         public long LastRevision;
         public bool Queued;
         public bool Running;
+        public bool Abandoned;
         public readonly List<Waiter> Waiters = new();
     }
 
     private static readonly object Gate = new();
     private static readonly Dictionary<string, Slot> Slots = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly Dictionary<string, (string Hash, long Revision)> Accepted = new(StringComparer.OrdinalIgnoreCase);
     private static readonly Queue<string> Ready = new();
     private static readonly SemaphoreSlim Signal = new(0);
     private static Task? _worker;
@@ -124,6 +128,11 @@ public static class ProjectSaveQueue
             if (!Slots.TryGetValue(key, out var s))
             {
                 s = new Slot { GameId = snapshot.GameId, OwnerId = snapshot.OwnerId ?? "" };
+                // 同游戏新租约开始写入时，旧租约若已空闲（含历史失败）则标记作废，避免旧失败永久污染该游戏的 Flush。
+                foreach (var old in Slots.Values)
+                    if (!ReferenceEquals(old, s) && string.Equals(old.GameId, snapshot.GameId, StringComparison.OrdinalIgnoreCase)
+                        && !old.Running && old.Pending is null)
+                        old.Abandoned = true;
                 Slots[key] = s;
             }
             s.Pending = snapshot;
@@ -143,6 +152,7 @@ public static class ProjectSaveQueue
 
     private static Task<bool> FlushSlotLocked(Slot s)
     {
+        if (s.Abandoned && !s.Running && s.Pending is null) return Task.FromResult(true);
         if (!s.Running && s.Pending is null)
             return Task.FromResult(s.LastEnqueuedGen > 0 && s.LastDoneGen >= s.LastEnqueuedGen);
         var target = Math.Max(s.Pending is not null ? s.PendingGen : 0, s.Running ? s.RunningGen : 0);
@@ -173,6 +183,15 @@ public static class ProjectSaveQueue
         lock (Gate) tasks = Slots.Values.Select(FlushSlotLocked).ToList();
         var results = await Task.WhenAll(tasks).ConfigureAwait(false);
         return results.All(x => x);
+    }
+
+    internal static bool TryGetAccepted(string gameId, string? ownerId, out string? hash, out long revision)
+    {
+        lock (Gate)
+        {
+            if (Accepted.TryGetValue(KeyFor(gameId, ownerId), out var v)) { hash = v.Hash; revision = v.Revision; return true; }
+        }
+        hash = null; revision = 0; return false;
     }
 
     private static void WorkerLoop()
@@ -223,7 +242,7 @@ public static class ProjectSaveQueue
                         }
                         else if (outcome.Result == ProjectStore.ProjectWriteResult.Conflict)
                         {
-                            conflict = new ProjectSaveConflict(gameId, outcome.DiskHash, snap!.BaselineHash, outcome.ConflictCopyPath, outcome.LocalCopyPath);
+                            conflict = new ProjectSaveConflict(gameId, outcome.DiskHash, snap!.BaselineHash, outcome.ConflictCopyPath, outcome.LocalCopyPath, snap!.OwnerId);
                         }
                     }
                 }
@@ -242,7 +261,11 @@ public static class ProjectSaveQueue
                     if (ok)
                     {
                         s.LastDoneGen = gen;
-                        if (newHash is not null) { s.LastHash = newHash; s.LastRevision = newRevision; }
+                        if (newHash is not null)
+                        {
+                            s.LastHash = newHash; s.LastRevision = newRevision;
+                            Accepted[key!] = (newHash, newRevision);
+                        }
                     }
                     var completed = new List<Waiter>();
                     foreach (var w in s.Waiters)

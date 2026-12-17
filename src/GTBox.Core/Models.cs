@@ -124,6 +124,8 @@ public sealed class TranslationProject
     /// <summary>加载/上次成功保存时的规范内容哈希（忽略 UpdatedAt），用于检测其他进程是否已修改磁盘项目；不写入 JSON。</summary>
     [JsonIgnore] public string? BaselineHash { get; set; }
     [JsonIgnore] public long BaselineRevision { get; set; }
+    /// <summary>仅供明确的兼容/测试路径：无基线的新对象允许覆盖已有磁盘文件；正常新建项目默认 false（冲突）。</summary>
+    [JsonIgnore] internal bool AllowLegacyOverwrite { get; set; }
     /// <summary>仅内存：这个项目副本对应的写入租约（每次 Load/新建对象不同）；不写入 JSON。</summary>
     [JsonIgnore] public string? WriteOwnerId { get; set; }
 

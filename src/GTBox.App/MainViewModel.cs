@@ -3551,6 +3551,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         _timer.Stop();
         _settingsSaveTimer?.Stop();
         try { _projectLoadVersion++; _projectLoadCts?.Cancel(); _projectLoadCts?.Dispose(); _projectLoadCts = null; } catch { }
+        CancelUpdateWork();
         _isProjectLoading = false;
         ProjectSaveQueue.ConflictDetected -= OnProjectSaveConflict;
         Log.Message -= OnLog;

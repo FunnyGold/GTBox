@@ -16,6 +16,7 @@ public static partial class SelfTest
                 GameId = gameId, GameTitle = "QueueGame", EngineId = "mv",
                 SourceLang = "ja", TargetLang = "zh-CN", ProviderId = "echo",
                 WriteOwnerId = "selftest-owner-" + gameId,
+                AllowLegacyOverwrite = true,
                 Segments = new List<Segment>
                 {
                     new() { Id = "1", File = "x", Locator = "1", Original = "A", Translated = translated, Kind = "message" }
@@ -152,6 +153,13 @@ public static partial class SelfTest
             Check("跨进程冲突：同步 ProjectStore.Save 也拒绝覆盖外部修改",
                 !syncOk && ProjectStore.Load(gameId)?.Segments[0].Translated == "EXTERNAL-2",
                 $"syncOk={syncOk} disk={ProjectStore.Load(gameId)?.Segments[0].Translated}");
+
+            var diskBeforeNoBase = ProjectStore.Load(gameId)?.Segments[0].Translated;
+            var noBase = Make("NO-BASELINE-OVERWRITE"); noBase.AllowLegacyOverwrite = false;
+            var noBaseOk = ProjectSaveQueue.Enqueue(noBase, "no-base").GetAwaiter().GetResult();
+            Check("跨进程冲突：无基线新对象遇磁盘已有项目默认冲突不覆盖",
+                !noBaseOk && ProjectStore.Load(gameId)?.Segments[0].Translated == diskBeforeNoBase,
+                $"ok={noBaseOk} disk={ProjectStore.Load(gameId)?.Segments[0].Translated}");
 
             // 11) Revision 单调递增 + 恢复备份产生新修订：旧基线同内容的 ABA 也必须冲突
             var revBefore = ProjectStore.Load(gameId)!.Revision;

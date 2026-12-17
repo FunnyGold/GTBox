@@ -182,6 +182,15 @@ public partial class MainViewModel
 
     private void ShowProjectSaveConflict(ProjectSaveConflict conflict)
     {
+        // 旧租约（例如冲突重载前的旧翻译）迟到的事件不再打扰当前项目。
+        if (string.Equals(SelectedGame?.Id, conflict.GameId, StringComparison.Ordinal)
+            && Project?.WriteOwnerId is { Length: > 0 } currentOwner
+            && !string.IsNullOrEmpty(conflict.OwnerId)
+            && !string.Equals(conflict.OwnerId, currentOwner, StringComparison.Ordinal))
+        {
+            GTBox.Core.Log.Warn($"忽略旧租约的存档冲突事件：{conflict.GameId} owner={conflict.OwnerId} current={currentOwner}");
+            return;
+        }
         var backup = string.IsNullOrWhiteSpace(conflict.ConflictCopyPath) ? "（外部版本备份副本未生成）" : conflict.ConflictCopyPath;
         var local = string.IsNullOrWhiteSpace(conflict.LocalCopyPath) ? "（本地候选备份未生成）" : conflict.LocalCopyPath;
         bool reload;
@@ -203,6 +212,7 @@ public partial class MainViewModel
         var game = SelectedGame;
         if (game is null || !string.Equals(game.Id, gameId, StringComparison.Ordinal)) return;
         try { Ui.DiscardPendingProjectEdits(); } catch { }
+        try { _cts?.Cancel(); } catch { } // 停止仍以旧租约运行的翻译/提取，避免继续生成冲突快照
         var version = ++_projectLoadVersion;
         try { _projectLoadCts?.Cancel(); _projectLoadCts?.Dispose(); } catch { }
         var cts = new CancellationTokenSource();

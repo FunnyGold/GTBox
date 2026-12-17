@@ -419,7 +419,11 @@ public static class Cli
                      (limit == int.MaxValue || selectedIds.Contains(s.Id)),
                 progress, CancellationToken.None)
             .GetAwaiter().GetResult();
-        ProjectStore.Save(project);
+        if (!ProjectStore.Save(project))
+        {
+            Console.WriteLine("✗ 翻译结果保存失败或被外部版本冲突拒绝；磁盘未被覆盖，请检查 data\\projects\\.conflicts\\。");
+            return 2;
+        }
         Console.WriteLine($"完成：已翻译 {project.DoneCount}/{project.Total}，失败 {project.FailedCount}");
         return 0;
     }

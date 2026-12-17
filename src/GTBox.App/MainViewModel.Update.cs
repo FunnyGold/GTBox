@@ -37,6 +37,7 @@ public partial class MainViewModel
         get => Settings.UpdateFeedUrl;
         set
         {
+            if (Settings.UpdateFeedUrl != (value ?? "")) CancelUpdateWork();
             Settings.UpdateFeedUrl = value ?? "";
             OnPropertyChanged();
             OnPropertyChanged(nameof(EffectiveFeedUrl));
@@ -56,6 +57,16 @@ public partial class MainViewModel
     }
 
     private bool _updateBusy;
+    private int _updateGeneration;
+    private CancellationTokenSource? _updateCheckCts;
+    private CancellationTokenSource? _updateDownloadCts;
+
+    public void CancelUpdateWork()
+    {
+        _updateGeneration++;
+        try { _updateCheckCts?.Cancel(); } catch { }
+        try { _updateDownloadCts?.Cancel(); } catch { }
+    }
     public bool UpdateBusy
     {
         get => _updateBusy;
@@ -90,12 +101,17 @@ public partial class MainViewModel
     private async Task CheckUpdateAsync(bool manual)
     {
         if (UpdateBusy) return;
+        var generation = ++_updateGeneration;
+        try { _updateCheckCts?.Cancel(); _updateCheckCts?.Dispose(); } catch { }
+        var cts = new CancellationTokenSource();
+        _updateCheckCts = cts;
         UpdateBusy = true;
         if (manual) UpdateStatusText = "正在检查…";
         try
         {
             var feed = UpdateService.FeedUrl(Settings);
-            var info = await Task.Run(() => UpdateChecker.CheckAsync(feed));
+            var info = await Task.Run(() => UpdateChecker.CheckAsync(feed, cts.Token), cts.Token);
+            if (generation != _updateGeneration || cts.IsCancellationRequested) return;
             Settings.UpdateLastCheck = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
             OnPropertyChanged(nameof(UpdateLastCheckText));
             SaveSettingsDebounced();
@@ -125,6 +141,10 @@ public partial class MainViewModel
             UpdateStatusText = $"发现新版 {info.VersionText}";
             await PromptUpdateAsync(info);
         }
+        catch (OperationCanceledException) when (cts.IsCancellationRequested)
+        {
+            if (generation == _updateGeneration) UpdateStatusText = "已取消检查更新";
+        }
         catch (Exception ex)
         {
             UpdateStatusText = "检查失败：" + ex.Message;
@@ -133,7 +153,7 @@ public partial class MainViewModel
         }
         finally
         {
-            UpdateBusy = false;
+            if (generation == _updateGeneration) UpdateBusy = false;
         }
     }
 
@@ -165,6 +185,10 @@ public partial class MainViewModel
 
     private async Task DownloadAndInstallAsync(UpdateInfo info)
     {
+        var generation = _updateGeneration;
+        try { _updateDownloadCts?.Cancel(); _updateDownloadCts?.Dispose(); } catch { }
+        var cts = new CancellationTokenSource();
+        _updateDownloadCts = cts;
         var dir = UpdateService.DownloadDirectory;
         var file = Path.Combine(dir, $"GTBox-{info.VersionText}-Setup.exe");
         Busy = true;
@@ -185,13 +209,14 @@ public partial class MainViewModel
                 lastError = null;
                 try
                 {
-                    ok = await Task.Run(() => UpdateChecker.DownloadAsync(info, file, progress));
+                    ok = await Task.Run(() => UpdateChecker.DownloadAsync(info, file, progress, cts.Token), cts.Token);
                 }
+                catch (OperationCanceledException) when (cts.IsCancellationRequested) { throw; }
                 catch (Exception ex)
                 {
                     lastError = ex;
                     Log.Warn($"下载 {info.VersionText} 第 {attempt} 次失败：{ex.Message}");
-                    if (attempt == 1) await Task.Delay(1500);
+                    if (attempt == 1) await Task.Delay(1500, cts.Token);
                 }
             }
             if (!ok)
@@ -206,8 +231,21 @@ public partial class MainViewModel
 
             UpdateStatusText = $"已下载 {info.VersionText}，准备安装";
             Ui.Info("下载并校验完成，程序会关闭并自动安装新版本，装完自动打开。");
+            // 执行安装包前再次校验文件哈希，缩小“校验后到真正执行前”的本地替换窗口。
+            var recheck = await UpdateChecker.ComputeSha256Async(file, cts.Token);
+            if (generation != _updateGeneration || cts.IsCancellationRequested) return;
+            if (!string.Equals(recheck, info.Sha256.Trim(), StringComparison.OrdinalIgnoreCase))
+            {
+                UpdateStatusText = "更新失败：安装包二次校验不一致";
+                Ui.Error("安装包在下载后发生了变化（SHA-256 不一致），已取消安装。请重新检查更新。");
+                return;
+            }
             UpdateService.RunInstaller(file, info.VersionText);
             System.Windows.Application.Current?.Shutdown();
+        }
+        catch (OperationCanceledException) when (cts.IsCancellationRequested)
+        {
+            UpdateStatusText = "已取消下载更新";
         }
         catch (Exception ex)
         {
