@@ -77,6 +77,11 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         _vm.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(MainViewModel.SearchText)) ScheduleLibraryRefresh(); };
         _vm.PropertyChanged += (_, e) =>
         {
+            if (e.PropertyName == nameof(MainViewModel.PageIndex) && _vm.PageIndex == 1 && _vm.SelectedGame is null && _vm.FilteredGames.Count > 0)
+            {
+                _vm.SelectedGame = _vm.FilteredGames[0];
+                return;
+            }
             if (e.PropertyName is nameof(MainViewModel.Project) or nameof(MainViewModel.SelectedGame))
             {
                 UpdateTranslateMetrics();
@@ -88,8 +93,6 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         LoadProjectStatsCache();
         RefreshLibraryCards();
         RefreshTranslateRows();
-        // 新前端进入时默认选中第一项，保证翻译中心能直接显示真实项目/进度（旧窗口的选择仍可被用户点击替换）。
-        if (_vm.SelectedGame is null && _vm.FilteredGames.Count > 0) _vm.SelectedGame = _vm.FilteredGames[0];
         UpdateTranslateMetrics();
         if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_NEWFRONT_PAGE"), out var startPage))
             _vm.PageIndex = Math.Clamp(startPage, 0, 4);

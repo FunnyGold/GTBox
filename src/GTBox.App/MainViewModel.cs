@@ -206,7 +206,14 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             Log.Info($"自动升级成功：v{pending.Success}");
         }
         if (!string.IsNullOrEmpty(Settings.LastGameId))
-            SelectedGame = Games.FirstOrDefault(g => g.Id == Settings.LastGameId);
+        {
+            var lastId = Settings.LastGameId;
+            // 大项目 JSON 同步解析可达数十 MB，不放在窗口构造前阻塞首帧；窗口显示后再恢复上次选中。
+            void RestoreLast() => SelectedGame = Games.FirstOrDefault(g => g.Id == lastId);
+            var dispatcher = System.Windows.Application.Current?.Dispatcher;
+            if (dispatcher is null) RestoreLast();
+            else dispatcher.BeginInvoke(new Action(RestoreLast), DispatcherPriority.ApplicationIdle);
+        }
     }
 
     public IUiService Ui { get; }
