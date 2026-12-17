@@ -107,8 +107,9 @@ public static class UpdateService
             File.WriteAllText(pendingTmp, JsonSerializer.Serialize(pending, JsonOptions), new UTF8Encoding(false));
             File.Move(pendingTmp, PendingPath, true);
             File.WriteAllText(script, BuildUpdateScript(setupPath, targetVersion, appDir, log), new UTF8Encoding(false));
-            // 用 wscript 跑 VBS 无窗口启动 cmd；VBS 以 Unicode 环境变量传递路径，避免中文/特殊字符乱码。
-            File.WriteAllText(vbs, BuildUpdateLauncherVbs(script, setupPath, appDir, log, UpdateResultPath), new UTF8Encoding(false));
+            // 用 wscript 跑 VBS 无窗口启动 cmd；WSH 按 ANSI/UTF-16 BOM 读脚本，不能用 UTF-8 无 BOM。
+            // 必须写 UTF-16 LE + BOM，VBS 里的中文路径/环境变量赋值才不会被按 GBK 误解码。
+            File.WriteAllText(vbs, BuildUpdateLauncherVbs(script, setupPath, appDir, log, UpdateResultPath), new UnicodeEncoding(false, true));
         }
         catch (Exception ex)
         {
