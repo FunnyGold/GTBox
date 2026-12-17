@@ -7,7 +7,10 @@ namespace GTBox.Core.Storage;
 /// <summary>单条文本的不可变快照（字段与 Segment 持久化契约一致）。</summary>
 public sealed record SegmentSnapshot(
     string Id, string File, string Locator, string Original, string Translated,
-    string Kind, string Speaker, bool Excluded, bool Failed, string Error);
+    string Kind, string Speaker, bool Excluded, bool Failed, string Error)
+{
+    [JsonExtensionData] public Dictionary<string, JsonElement>? Extra { get; init; }
+}
 
 /// <summary>项目不可变快照（调用线程只做引用复制；JSON 序列化/备份/写盘都在后台单写线程）。</summary>
 public sealed record ProjectSnapshot
@@ -28,12 +31,16 @@ public sealed record ProjectSnapshot
     [JsonIgnore] public long BaselineRevision { get; init; }
     [JsonIgnore] public string? OwnerId { get; init; }
     [JsonIgnore] internal bool AllowLegacyOverwrite { get; init; }
+    [JsonExtensionData] public Dictionary<string, JsonElement>? Extra { get; init; }
 
     public static ProjectSnapshot Capture(TranslationProject p)
     {
         var segs = new List<SegmentSnapshot>(p.Segments.Count);
         foreach (var s in p.Segments)
-            segs.Add(new SegmentSnapshot(s.Id, s.File, s.Locator, s.Original, s.Translated, s.Kind, s.Speaker, s.Excluded, s.Failed, s.Error));
+            segs.Add(new SegmentSnapshot(s.Id, s.File, s.Locator, s.Original, s.Translated, s.Kind, s.Speaker, s.Excluded, s.Failed, s.Error)
+            {
+                Extra = s.Extra is null ? null : new Dictionary<string, JsonElement>(s.Extra)
+            });
         p.WriteOwnerId ??= Guid.NewGuid().ToString("N");
         return new ProjectSnapshot
         {
@@ -41,7 +48,8 @@ public sealed record ProjectSnapshot
             EngineId = p.EngineId, SourceLang = p.SourceLang, TargetLang = p.TargetLang,
             ProviderId = p.ProviderId, CreatedAt = p.CreatedAt, UpdatedAt = p.UpdatedAt, Revision = p.Revision,
             Segments = segs, BaselineHash = p.BaselineHash, BaselineRevision = p.BaselineRevision, OwnerId = p.WriteOwnerId,
-            AllowLegacyOverwrite = p.AllowLegacyOverwrite
+            AllowLegacyOverwrite = p.AllowLegacyOverwrite,
+            Extra = p.Extra is null ? null : new Dictionary<string, JsonElement>(p.Extra)
         };
     }
 }

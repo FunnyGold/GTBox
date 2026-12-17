@@ -192,6 +192,21 @@ public static partial class SelfTest
                 lowerOk && ProjectStore.Load(gameId)?.Revision == afterRestore.Revision,
                 $"lowerOk={lowerOk} rev={(lowerLoaded?.Revision)} expected={afterRestore.Revision}");
 
+            // 未知扩展字段：加载后编辑保存必须原样保留根与 Segment 的未知字段
+            var extNode = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(lowerPath))!;
+            extNode["FutureField"] = "keep-root";
+            extNode["Segments"]![0]!["futureSeg"] = 123;
+            File.WriteAllText(lowerPath, extNode.ToJsonString());
+            var extLoaded = ProjectStore.Load(gameId)!;
+            extLoaded.Segments[0].Translated = "UNKNOWN-EDIT";
+            var extOk = ProjectSaveQueue.Enqueue(extLoaded, "unknown-fields").GetAwaiter().GetResult();
+            var extSaved = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(lowerPath))!;
+            Check("结构化JSON：根与 Segment 未知扩展字段在编辑保存后原样保留",
+                extOk && (string?)extSaved["FutureField"] == "keep-root"
+                && (int?)extSaved["Segments"]![0]!["futureSeg"] == 123
+                && (string?)extSaved["Segments"]![0]!["Translated"] == "UNKNOWN-EDIT",
+                $"ok={extOk} root={(string?)extSaved["FutureField"]} seg={(int?)extSaved["Segments"]![0]!["futureSeg"]}");
+
             var corruptRaw = "{\"GameId\":\"" + gameId + "\",\"Revision\":-1}";
             File.WriteAllText(lowerPath, corruptRaw);
             var corruptLoaded = ProjectStore.Load(gameId);

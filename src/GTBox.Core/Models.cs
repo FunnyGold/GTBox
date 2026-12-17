@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace GTBox.Core.Models;
@@ -50,6 +51,8 @@ public sealed class Segment : INotifyPropertyChanged
         get => _error;
         set { if (_error == value) return; _error = value; OnPropertyChanged(); }
     }
+    /// <summary>未知扩展字段原样保留（不参与已知业务逻辑，但保存/哈希不丢字段）。</summary>
+    [JsonExtensionData] public Dictionary<string, JsonElement>? Extra { get; set; }
 
     [JsonIgnore] public bool HasTranslation => !string.IsNullOrWhiteSpace(Translated);
     [JsonIgnore] public string Status => Failed ? "失败" : HasTranslation ? "已翻译" : Excluded ? "已跳过" : "待翻译";
@@ -128,6 +131,8 @@ public sealed class TranslationProject
     [JsonIgnore] internal bool AllowLegacyOverwrite { get; set; }
     /// <summary>仅内存：这个项目副本对应的写入租约（每次 Load/新建对象不同）；不写入 JSON。</summary>
     [JsonIgnore] public string? WriteOwnerId { get; set; }
+    /// <summary>未知扩展字段原样保留，避免旧/未来版本字段被静默丢弃。</summary>
+    [JsonExtensionData] public Dictionary<string, JsonElement>? Extra { get; set; }
 
     [JsonIgnore] public int Total => Segments.Count;
     [JsonIgnore] public int DoneCount => Segments.Count(s => s.HasTranslation);
