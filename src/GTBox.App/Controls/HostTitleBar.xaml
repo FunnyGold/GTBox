@@ -4,72 +4,85 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
              Height="28" MinHeight="28" MaxHeight="28"
-             Background="#17140F"
              UseLayoutRounding="True" SnapsToDevicePixels="True">
     <UserControl.Resources>
-        <Style x:Key="HostTitleFocusVisual">
-            <Setter Property="Control.Template">
-                <Setter.Value>
-                    <ControlTemplate>
-                        <Border BorderBrush="#6C8CFF" BorderThickness="1" Margin="1"
-                                SnapsToDevicePixels="True"/>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/GTBox;component/Themes/Constructivist.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
 
-        <Style x:Key="HostTitleButton" TargetType="{x:Type Button}">
-            <Setter Property="Width" Value="44"/>
-            <Setter Property="Height" Value="28"/>
-            <Setter Property="MinWidth" Value="44"/>
-            <Setter Property="MinHeight" Value="28"/>
-            <Setter Property="Padding" Value="0"/>
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="#EFE6D4"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="FocusVisualStyle" Value="{StaticResource HostTitleFocusVisual}"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type Button}">
-                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                SnapsToDevicePixels="True">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
-                                              RecognizesAccessKey="False"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Bd" Property="Opacity" Value="0.68"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="Opacity" Value="0.45"/>
-                                <Setter Property="Cursor" Value="Arrow"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#2C251B"/>
-                    <Setter Property="Foreground" Value="#FFFFFF"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
+            <Style x:Key="HostTitleFocusVisual">
+                <Setter Property="Control.Template">
+                    <Setter.Value>
+                        <ControlTemplate>
+                            <Border BorderBrush="{StaticResource CSignal}" BorderThickness="2" Margin="1"
+                                    SnapsToDevicePixels="True"/>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
 
-        <Style x:Key="HostCloseButton" TargetType="{x:Type Button}" BasedOn="{StaticResource HostTitleButton}">
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#C8251C"/>
-                    <Setter Property="Foreground" Value="#FFFFFF"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
+            <!-- 标题条按钮高度必须压在28 DIP标题行内，不能继承 CButtonBase 的 MinHeight=34。 -->
+            <Style x:Key="HostTitleButton" TargetType="{x:Type Button}">
+                <Setter Property="Width" Value="42"/>
+                <Setter Property="Height" Value="26"/>
+                <Setter Property="MinWidth" Value="42"/>
+                <Setter Property="MinHeight" Value="26"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="Background" Value="{StaticResource CPaper}"/>
+                <Setter Property="Foreground" Value="{StaticResource CInk}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource CInk}"/>
+                <Setter Property="BorderThickness" Value="0,0,2,0"/>
+                <Setter Property="FontFamily" Value="{StaticResource CBodyFont}"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource HostTitleFocusVisual}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    SnapsToDevicePixels="True">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                  RecognizesAccessKey="False"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Bd" Property="Opacity" Value="0.65"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.38"/>
+                                    <Setter Property="Cursor" Value="Arrow"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="{StaticResource CPaperDark}"/>
+                        <Setter Property="Foreground" Value="{StaticResource CInk}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="HostCloseButton" TargetType="{x:Type Button}" BasedOn="{StaticResource HostTitleButton}">
+                <Setter Property="Background" Value="{StaticResource CSignal}"/>
+                <Setter Property="Foreground" Value="#FFFFFF"/>
+                <Setter Property="BorderBrush" Value="{StaticResource CSignal}"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="{StaticResource CSignal}"/>
+                        <Setter Property="Foreground" Value="#FFFFFF"/>
+                        <Setter Property="Opacity" Value="0.82"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
     </UserControl.Resources>
 
-    <Border Background="#17140F" BorderBrush="#2C251B" BorderThickness="0,0,0,1"
+    <Border Background="{StaticResource CPaper}" BorderBrush="{StaticResource CInk}" BorderThickness="0,0,0,2"
             SnapsToDevicePixels="True">
         <Grid Margin="10,0,0,0">
             <Grid.ColumnDefinitions>
@@ -78,9 +91,9 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <Border Width="16" Height="16" Background="#C8251C"
+            <Border Width="16" Height="16" Background="{StaticResource CSignal}"
                     HorizontalAlignment="Left" VerticalAlignment="Center">
-                <TextBlock Text="GT" Foreground="#EFE6D4" FontFamily="Arial Black" FontWeight="Black"
+                <TextBlock Text="GT" Foreground="#FFFFFF" FontFamily="{StaticResource CDisplayFont}" FontWeight="Black"
                            FontSize="8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
 
@@ -91,12 +104,12 @@
                 </Grid.ColumnDefinitions>
                 <TextBlock x:Name="HeadingText" Grid.Column="0"
                            Text="{Binding Heading, ElementName=Root}"
-                           Foreground="#EFE6D4" FontSize="12" FontWeight="Bold"
+                           Foreground="{StaticResource CInk}" FontFamily="{StaticResource CDisplayFont}" FontSize="12" FontWeight="Bold"
                            VerticalAlignment="Center" TextWrapping="NoWrap"
                            TextTrimming="CharacterEllipsis" SnapsToDevicePixels="True"/>
                 <TextBlock x:Name="SubheadingText" Grid.Column="1" Margin="10,0,0,0"
                            Text="{Binding Subheading, ElementName=Root}"
-                           Foreground="#B9AD96" FontSize="11" MaxWidth="360"
+                           Foreground="{StaticResource CMuted}" FontFamily="{StaticResource CBodyFont}" FontSize="11" MaxWidth="360"
                            VerticalAlignment="Center" TextWrapping="NoWrap"
                            TextTrimming="CharacterEllipsis" SnapsToDevicePixels="True"/>
             </Grid>

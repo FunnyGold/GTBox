@@ -470,6 +470,16 @@ public partial class RuntimeHostWindow : Window
             if (_plan.Mode == RuntimeHostMode.StaticHttp)
             {
                 _server = LocalHttpServer.StartForGame(_plan.ServeRoot!, _game.Id);
+                try
+                {
+                    _server.SetSaveSnapshotProvider(() => MvSaveBridge.BuildSnapshotPayload(_plan.ServeRoot!));
+                    if (string.Equals(_game.EngineId, "mz", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var patched = MvSaveBridge.BuildPatchedManagersJs(_plan.ServeRoot!);
+                        if (patched is not null) _server.AddVirtualFile("/js/rmmz_managers.js", patched);
+                    }
+                }
+                catch (Exception ex) { Log("存档快照服务挂接失败（继续运行）：" + ex.Message); }
                 // 词典走本地服务下发：78k 条用分块 Object.assign 要好几分钟，页面 fetch 一次只要 1~2 秒
                 try
                 {

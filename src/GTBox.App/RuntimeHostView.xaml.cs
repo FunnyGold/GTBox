@@ -59,7 +59,19 @@ public partial class RuntimeHostView : UserControl
         {
             _mvSaveBridgeRoot = plan.ServeRoot ?? "";
             if (plan.Mode == RuntimeHostMode.StaticHttp)
+            {
                 _server = LocalHttpServer.StartForGame(plan.ServeRoot!, game.Id);
+                try
+                {
+                    _server.SetSaveSnapshotProvider(() => MvSaveBridge.BuildSnapshotPayload(plan.ServeRoot!));
+                    if (string.Equals(game.EngineId, "mz", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var patched = MvSaveBridge.BuildPatchedManagersJs(plan.ServeRoot!);
+                        if (patched is not null) _server.AddVirtualFile("/js/rmmz_managers.js", patched);
+                    }
+                }
+                catch (Exception ex) { Log("存档快照服务挂接失败（继续运行）：" + ex.Message); }
+            }
             var udf = Path.Combine(AppPaths.DataDir, "webview2", game.Id);
             Directory.CreateDirectory(udf);
             var env = await CoreWebView2Environment.CreateAsync(null, udf);

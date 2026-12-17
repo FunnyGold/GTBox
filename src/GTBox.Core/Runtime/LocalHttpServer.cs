@@ -16,6 +16,7 @@ public sealed class LocalHttpServer : IDisposable
     private readonly string _root;
     private readonly Task _loop;
     private readonly Dictionary<string, byte[]> _virtualFiles = new(StringComparer.OrdinalIgnoreCase);
+    private Func<byte[]>? _saveSnapshotProvider;
     private bool _disposed;
 
     public int Port { get; }
@@ -40,6 +41,9 @@ public sealed class LocalHttpServer : IDisposable
         var key = urlPath.StartsWith('/') ? urlPath : "/" + urlPath;
         _virtualFiles[key] = content;
     }
+
+    /// <summary>每次页面导航请求 /__gtbox_save_snapshot 时实时生成存档快照（读磁盘最新文件，避免旧快照回放覆盖新进度）。</summary>
+    public void SetSaveSnapshotProvider(Func<byte[]> provider) => _saveSnapshotProvider = provider;
 
     /// <summary>启动；port=0 表示随机可用端口。</summary>
     public static LocalHttpServer Start(string root, int port = 0)
@@ -96,9 +100,20 @@ public sealed class LocalHttpServer : IDisposable
                 var q = target.IndexOf('?');
                 if (q >= 0) target = target[..q];
 
+                if (target.Equals("/__gtbox_save_snapshot", StringComparison.OrdinalIgnoreCase) && _saveSnapshotProvider is not null)
+                {
+                    var snap = _saveSnapshotProvider();
+                    var sHead = $"HTTP/1.1 200 OK\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: {snap.Length}\r\n" +
+                                "Cache-Control: no-store\r\nAccess-Control-Allow-Origin: *\r\nConnection: close\r\n\r\n";
+                    var sHeadBytes = Encoding.ASCII.GetBytes(sHead);
+                    await stream.WriteAsync(sHeadBytes);
+                    if (!method.Equals("HEAD", StringComparison.Ordinal)) await stream.WriteAsync(snap);
+                    await stream.FlushAsync();
+                    return;
+                }
                 if (_virtualFiles.TryGetValue(target, out var virtualBytes))
                 {
-                    var vHead = $"HTTP/1.1 200 OK\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: {virtualBytes.Length}\r\n" +
+                    var vHead = $"HTTP/1.1 200 OK\r\nContent-Type: {Mime(target)}\r\nContent-Length: {virtualBytes.Length}\r\n" +
                                 "Cache-Control: no-store\r\nAccess-Control-Allow-Origin: *\r\nConnection: close\r\n\r\n";
                     var vHeadBytes = Encoding.ASCII.GetBytes(vHead);
                     await stream.WriteAsync(vHeadBytes);

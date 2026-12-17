@@ -26,6 +26,8 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     private bool _translateRefreshQueued;
     private bool _statsWorkerRunning;
     private readonly DispatcherTimer _translateSearchDebounce = new() { Interval = TimeSpan.FromMilliseconds(180) };
+    private readonly DispatcherTimer _editSaveDebounce = new() { Interval = TimeSpan.FromMilliseconds(650) };
+    private TranslationProject? _pendingEditProject;
     public ObservableCollection<Segment> TranslateRows { get; } = new();
     public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
     public string PendingText => Math.Max(0, (_vm.Project?.Total ?? 0) - (_vm.Project?.DoneCount ?? 0)).ToString("N0");
@@ -71,7 +73,12 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         InitializeComponent();
         _vm = new MainViewModel(this);
         DataContext = _vm;
-        Closed += (_, _) => { try { _vm.OnClosing(); } catch { } };
+        _editSaveDebounce.Tick += (_, _) => FlushPendingProjectSave();
+        Closed += (_, _) =>
+        {
+            FlushPendingProjectSave();
+            try { _vm.OnClosing(); } catch { }
+        };
         PreviewKeyDown += OnGlobalKeyDown;
         _translateSearchDebounce.Tick += (_, _) => { _translateSearchDebounce.Stop(); RefreshTranslateRows(); };
         _vm.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(MainViewModel.SearchText)) ScheduleLibraryRefresh(); };
@@ -84,6 +91,7 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
             }
             if (e.PropertyName is nameof(MainViewModel.Project) or nameof(MainViewModel.SelectedGame))
             {
+                if (e.PropertyName == nameof(MainViewModel.SelectedGame)) FlushPendingProjectSave();
                 UpdateTranslateMetrics();
                 RefreshTranslateRows();
             }
@@ -359,12 +367,24 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     private void OnTranslationEditorLostFocus(object sender, RoutedEventArgs e)
     {
         if (_vm.Project is null) return;
-        try { ProjectStore.Save(_vm.Project); } catch { }
+        // 失焦不立刻同步写整个项目 JSON（大项目可达40MB）；合并650ms防抖，切游戏/关窗时兜底落盘。
+        _pendingEditProject = _vm.Project;
+        _editSaveDebounce.Stop();
+        _editSaveDebounce.Start();
         _vm.MarkTranslationsEdited();
         Dispatcher.BeginInvoke(new Action(() =>
         {
             try { UpdateTranslateMetrics(); RefreshTranslateRows(); } catch { }
         }), System.Windows.Threading.DispatcherPriority.Background);
+    }
+
+    private void FlushPendingProjectSave()
+    {
+        _editSaveDebounce.Stop();
+        var project = _pendingEditProject;
+        if (project is null) return;
+        _pendingEditProject = null;
+        try { ProjectStore.Save(project); } catch { }
     }
 
     private static void UpdateChipGroup(Button clicked, string activeTag)

@@ -209,7 +209,11 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         {
             var lastId = Settings.LastGameId;
             // 大项目 JSON 同步解析可达数十 MB，不放在窗口构造前阻塞首帧；窗口显示后再恢复上次选中。
-            void RestoreLast() => SelectedGame = Games.FirstOrDefault(g => g.Id == lastId);
+            void RestoreLast()
+            {
+                // 延后恢复期间用户可能已经自己点了别的游戏：绝不覆盖用户的新选择。
+                if (SelectedGame is null) SelectedGame = Games.FirstOrDefault(g => g.Id == lastId);
+            }
             var dispatcher = System.Windows.Application.Current?.Dispatcher;
             if (dispatcher is null) RestoreLast();
             else dispatcher.BeginInvoke(new Action(RestoreLast), DispatcherPriority.ApplicationIdle);
@@ -1948,17 +1952,23 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         try
         {
             var service = new TranslationService();
+            var lastUiProgress = 0L;
             var progress = new Progress<TranslationProgress>(p =>
             {
-                ProgressPercent = p.Percent;
-                BusyText = $"{p.Message} — {p.Done}/{p.Total}" + (p.Failed > 0 ? $"（失败 {p.Failed}）" : "");
-                StatsTextRefresh();
                 if (IsUsageBudgetReached(Settings.UsagePromptTokensTotal + Settings.UsageCompletionTokensTotal + service.RunTotalTokens, Settings.UsageBudgetTokens) &&
                     _cts is { IsCancellationRequested: false })
                 {
                     budgetStopped = true;
                     _cts.Cancel();
                 }
+                // 极速缓存命中/本地模型会短时间回报大量 chunk：UI 刷新合并到约 120ms 一次，末尾必刷新。
+                var now = Environment.TickCount64;
+                if (now - lastUiProgress < 120 && p.Done < p.Total) return;
+                lastUiProgress = now;
+                ProgressPercent = p.Percent;
+                BusyText = $"{p.Message} — {p.Done}/{p.Total}" + (p.Failed > 0 ? $"（失败 {p.Failed}）" : "");
+                StatsTextRefresh();
+                RefreshProjectProgress();
             });
 
             await service.RunAsync(project, Settings, Glossary, Cache, selector, progress, _cts.Token);
@@ -1967,6 +1977,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             ProjectStore.Save(project);
             if (project.DoneCount > 0) _lastTranslationCompleted = true;
             RefreshStats();
+            RefreshProjectProgress();
             // 每个请求的耗时：慢的排前面，方便看出是哪个文件把模型卡住了
             var timings = service.ChunkTimings;
             var slowest = timings.OrderByDescending(x => x.Ms).FirstOrDefault();
