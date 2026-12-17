@@ -194,6 +194,30 @@ public partial class MainViewModel
             message = UpdateRunLock.BusyMessage;
             stage = "阶段：另一个更新正在进行";
         }
+        else if (manual)
+        {
+            // 手动入口先短暂探测能否真正拿到锁（探测后立即释放，不跨网络检查/确认框持锁）：
+            // 锁目录不可写时提前明确提示；自动检查不在此弹窗，仍可只读查询清单，真正下载前由 DownloadAndInstallAsync 阻断。
+            using var probe = UpdateRunLock.TryAcquire(TimeSpan.Zero);
+            if (probe is null)
+            {
+                message = UpdateRunLock.BusyMessage;
+                stage = "阶段：另一个更新正在进行";
+            }
+            else if (probe.Degraded)
+            {
+                UpdateStatusText = "更新失败：" + UpdateRunLock.UnavailableMessage;
+                UpdateStageText = "阶段：更新不可用（无法创建更新互斥锁）";
+                Log.Warn("更新未开始：更新互斥锁不可用；锁路径=" + probe.LockPath +
+                         (string.IsNullOrWhiteSpace(probe.LastError) ? "" : "；" + probe.LastError));
+                Ui.Error(UpdateRunLock.UnavailableMessage);
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
         else
         {
             return false;
@@ -496,6 +520,16 @@ public partial class MainViewModel
             Ui.Info(UpdateRunLock.BusyMessage);
             return;
         }
+        // 锁目录不可写/不可用：绝不静默降级继续下载或写 attempt；在设置任何下载状态前明确阻断并返回。
+        if (updateLock.Degraded)
+        {
+            Log.Warn("更新未开始：更新互斥锁不可用；锁路径=" + updateLock.LockPath +
+                     (string.IsNullOrWhiteSpace(updateLock.LastError) ? "" : "；" + updateLock.LastError));
+            UpdateStatusText = "更新失败：" + UpdateRunLock.UnavailableMessage;
+            UpdateStageText = "阶段：更新不可用（无法创建更新互斥锁）";
+            Ui.Error(UpdateRunLock.UnavailableMessage);
+            return; // using 释放 Busy 租约；尚未创建 CTS/attempt，也未开始下载
+        }
         // 拿到锁后再核对一次：可能在“检查更新/确认框”期间，另一个实例已经安排好安装并进入升级窗口。
         if (UpdateService.IsUpdateInProgress())
         {
@@ -504,6 +538,8 @@ public partial class MainViewModel
             Ui.Info(UpdateService.UpdateInProgressMessage);
             return;
         }
+        // 此刻已持有全局锁且确认不在升级窗口内；创建新 attempt 前清理超龄孤儿目录（默认 24 小时，清理失败只记日志）。
+        UpdateService.CleanupOrphanAttempts();
 
         var generation = _updateGeneration;
         try { _updateDownloadCts?.Cancel(); _updateDownloadCts?.Dispose(); } catch { }

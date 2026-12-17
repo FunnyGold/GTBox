@@ -20,6 +20,9 @@ public sealed class UpdateRunLock : IDisposable
     /// <summary>另一个 GTBox 进程持有更新锁时给用户的明确提示。</summary>
     public const string BusyMessage = "另一个 GTBox 进程正在更新，请稍候";
 
+    /// <summary>锁目录不可写/不可用、无法创建更新互斥锁时给用户的明确提示。</summary>
+    public const string UnavailableMessage = "无法创建更新互斥锁，请检查 %LOCALAPPDATA%\\GTBox 目录写权限后重试；本次未开始下载";
+
     /// <summary>即时拿锁也至少重试这么久，避开另一个实例短暂探测锁文件造成的瞬时 sharing violation。</summary>
     private static readonly TimeSpan MinimumRetryWindow = TimeSpan.FromMilliseconds(80);
     private const int RetryIntervalMs = 40;
@@ -36,11 +39,15 @@ public sealed class UpdateRunLock : IDisposable
     /// <summary>是否处于降级（未真正持锁）状态。仅用于诊断/测试。</summary>
     public bool Degraded => !Held;
 
-    private UpdateRunLock(FileStream? stream, string path, bool held)
+    /// <summary>最近一次获取失败的原因（降级时用于日志/诊断）；持锁或 Busy 返回 null 时为空。</summary>
+    public string? LastError { get; }
+
+    private UpdateRunLock(FileStream? stream, string path, bool held, string? lastError = null)
     {
         _stream = stream;
         LockPath = path;
         Held = held;
+        LastError = lastError;
     }
 
     /// <summary>
@@ -71,7 +78,7 @@ public sealed class UpdateRunLock : IDisposable
     /// <summary>
     /// 尝试获取更新操作锁，最多等待 wait（内部至少重试 MinimumRetryWindow）。
     /// 返回 null 表示锁正被另一个进程/实例持有，调用方应提示 BusyMessage 并直接放弃本次更新（不碰任何更新文件）。
-    /// 锁目录不可写等异常不会抛出：降级返回 Held=false 的实例，保证“锁不可用不阻断更新、不崩”。
+    /// 锁目录不可写等异常不会抛出：降级返回 Held=false 的实例并记录 LastError，由调用方在开始下载/写文件前明确阻止。
     /// </summary>
     public static UpdateRunLock? TryAcquire(TimeSpan wait, string? directory = null)
     {
@@ -105,9 +112,9 @@ public sealed class UpdateRunLock : IDisposable
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException or NotSupportedException or ArgumentException)
             {
-                // 全局锁目录不可写、路径非法等：降级为不加锁运行（不崩溃，后续真实文件操作失败会按原逻辑提示）。
+                // 全局锁目录不可写、路径非法等：返回 Held=false 的 Degraded 实例并记录 LastError（不崩溃，由调用方在下载前明确阻止）。
                 try { Log.Warn("更新互斥锁不可用，已降级为不加锁运行：" + ex.Message + "；锁路径=" + path); } catch { }
-                return new UpdateRunLock(null, path, held: false);
+                return new UpdateRunLock(null, path, held: false, lastError: ex.Message);
             }
         }
     }

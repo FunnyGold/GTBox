@@ -89,7 +89,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.85.22" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.85.23" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -1146,6 +1146,25 @@
                                             </Border>
                                         </UniformGrid>
                                         <TextBlock Text="GTBox 不替你决定游戏该怎么改；它只把每次改动放在明面上，并尽量让它可撤回。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                        <!-- 已知边界（静态说明）：保存链路的可靠性边界与引擎样本覆盖范围，不承诺全引擎完美兼容 -->
+                                        <Border Height="1" Background="#C9BFA9" Margin="0,10,0,8"/>
+                                        <TextBlock Text="KNOWN LIMITS · 已知边界" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
+                                        <TextBlock Text="保存链路与引擎兼容的已知边界，请按实际样本理解能力范围。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                        <Grid Margin="0,7,0,0">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <TextBlock Text="01" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11" Margin="0,2,0,0"/>
+                                            <TextBlock Grid.Column="1" Foreground="#17140F" FontSize="11.5" LineHeight="18" TextWrapping="Wrap"><Run FontWeight="Bold" Text="MV 同步存档："/><Run Text="localStorage 钩子尽力而为，无法等待或感知宿主的异步落盘失败。"/></TextBlock>
+                                        </Grid>
+                                        <Grid Margin="0,6,0,0">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <TextBlock Text="02" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11" Margin="0,2,0,0"/>
+                                            <TextBlock Grid.Column="1" Foreground="#17140F" FontSize="11.5" LineHeight="18" TextWrapping="Wrap"><Run FontWeight="Bold" Text="MZ 保存："/><Run Text="原版调用方对 global/config 不 await；退出、崩溃或关闭窗口时，不等待在途保存。"/></TextBlock>
+                                        </Grid>
+                                        <Grid Margin="0,6,0,0">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <TextBlock Text="03" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11" Margin="0,2,0,0"/>
+                                            <TextBlock Grid.Column="1" Foreground="#17140F" FontSize="11.5" LineHeight="18" TextWrapping="Wrap"><Run FontWeight="Bold" Text="引擎与样本："/><Run Text="旧 RuntimeHostView 已无生产入口；游戏/引擎兼容性以现有样本为限，TMP、Godot、Ren'Py、XP/VX 等部分场景尚未完整验证。"/></TextBlock>
+                                        </Grid>
                                     </StackPanel>
                                 </Border>
 

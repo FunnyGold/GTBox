@@ -324,12 +324,23 @@ public static partial class SelfTest
             // ── 2) 锁目录不可用（路径中间是文件）时降级放行、不抛异常 ──
             var blocker = Path.Combine(lockDir, "not-a-directory");
             File.WriteAllText(blocker, "x");
-            var degraded = UpdateRunLock.TryAcquire(TimeSpan.Zero, Path.Combine(blocker, "nested"));
+            var blockedLockDir = Path.Combine(blocker, "nested");
+            var degraded = UpdateRunLock.TryAcquire(TimeSpan.Zero, blockedLockDir);
             try
             {
                 Check("更新锁：锁目录不可写/不可用时降级为不加锁运行、不崩",
                     degraded is not null && !degraded.Held && degraded.Degraded,
                     degraded is null ? "null" : $"Held={degraded.Held} Degraded={degraded.Degraded}");
+                Check("更新锁：降级实例保留 LockPath 与 LastError 诊断信息",
+                    degraded is not null && degraded.Degraded && !degraded.Held &&
+                    string.Equals(degraded.LockPath, UpdateRunLock.ResolveLockPath(blockedLockDir), StringComparison.OrdinalIgnoreCase) &&
+                    !string.IsNullOrWhiteSpace(degraded.LastError),
+                    degraded is null ? "null" : $"LockPath={degraded.LockPath} LastError={degraded.LastError ?? "null"}");
+                Check("更新锁：不可用提示明确要求检查 GTBox 目录写权限并说明本次未开始下载",
+                    UpdateRunLock.UnavailableMessage.Contains("无法创建更新互斥锁") &&
+                    UpdateRunLock.UnavailableMessage.Contains("%LOCALAPPDATA%\\GTBox") &&
+                    UpdateRunLock.UnavailableMessage.Contains("本次未开始下载"),
+                    UpdateRunLock.UnavailableMessage);
             }
             finally
             {
@@ -528,6 +539,127 @@ public static partial class SelfTest
                     Directory.Exists(UpdateService.AttemptsDirectory) &&
                     string.Equals(UpdateService.ResolveResultPath(weird), legacyResultPath, StringComparison.OrdinalIgnoreCase),
                     $"outside={Directory.Exists(outsideDir)} attemptsRoot={Directory.Exists(UpdateService.AttemptsDirectory)} resolved={UpdateService.ResolveResultPath(weird)}");
+
+                // ── 4h) 孤儿 attempt 安全 GC：只删超龄且不受保护的 attempts 直接子目录 ──
+                // 使用整秒的本机当前时间并显式传入 now，阈值边界可确定性验证；默认保留窗口仍为 24 小时。
+                var gcNowTicks = DateTime.Now.Ticks;
+                var gcNow = new DateTime(gcNowTicks - gcNowTicks % TimeSpan.TicksPerSecond, DateTimeKind.Local);
+                var gcRetention = TimeSpan.FromHours(1);
+                string MakeGcDir(string name, DateTime lastWrite, bool nested = false)
+                {
+                    var dir = Path.Combine(UpdateService.AttemptsDirectory, name + "-" + Guid.NewGuid().ToString("N"));
+                    Directory.CreateDirectory(dir);
+                    File.WriteAllText(Path.Combine(dir, "payload.txt"), "payload");
+                    if (nested)
+                    {
+                        Directory.CreateDirectory(Path.Combine(dir, "nested"));
+                        File.WriteAllText(Path.Combine(dir, "nested", "deep.bin"), "deep");
+                    }
+                    Directory.SetLastWriteTime(dir, lastWrite);
+                    createdAttempts.Add(dir);
+                    return dir;
+                }
+
+                var gcOldOrphan = MakeGcDir("gc-old", gcNow.AddHours(-2), nested: true);
+                var gcRecent = MakeGcDir("gc-recent", gcNow.AddMinutes(-30));
+                var gcKeep = MakeGcDir("gc-keep", gcNow.AddHours(-2));
+                var gcBoundaryKeep = MakeGcDir("gc-boundary-keep", gcNow - gcRetention);
+                var gcBoundaryOld = MakeGcDir("gc-boundary-old", gcNow - gcRetention - TimeSpan.FromSeconds(1));
+                var gcPendingA = MakeGcDir("gc-pending-a", gcNow.AddHours(-2));
+                var gcPendingB = MakeGcDir("gc-pending-b", gcNow.AddHours(-2));
+                var gcLocked = MakeGcDir("gc-locked", gcNow.AddHours(-2));
+
+                var gcCurrent = UpdateService.CurrentVersion;
+                var gcTarget = new Version(gcCurrent.Major, gcCurrent.Minor, gcCurrent.Build + 1).ToString(3);
+                File.WriteAllText(pendingPath, JsonSerializer.Serialize(new UpdateService.PendingUpdate
+                {
+                    Version = gcTarget, SetupPath = "x", AppDir = "y",
+                    StartedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds(),
+                    AttemptDir = gcPendingA, ResultPath = Path.Combine(gcPendingB, "update-result.txt")
+                }));
+
+                var gcOutside = Path.Combine(lockDir, "gc-outside-" + Guid.NewGuid().ToString("N"));
+                Directory.CreateDirectory(gcOutside);
+                File.WriteAllText(Path.Combine(gcOutside, "outside.txt"), "outside");
+                Directory.SetLastWriteTime(gcOutside, gcNow.AddHours(-2));
+                var gcRootFile = Path.Combine(UpdateService.AttemptsDirectory, "gc-stray-" + Guid.NewGuid().ToString("N") + ".txt");
+                File.WriteAllText(gcRootFile, "not a directory");
+                Directory.SetLastWriteTime(UpdateService.AttemptsDirectory, gcNow.AddHours(-2));
+
+                // 可选 junction：环境允许时验证不会跟随重解析点删到外部目标。
+                var gcJunction = Path.Combine(UpdateService.AttemptsDirectory, "gc-junction-" + Guid.NewGuid().ToString("N"));
+                var gcJunctionTarget = Path.Combine(lockDir, "gc-junction-target-" + Guid.NewGuid().ToString("N"));
+                Directory.CreateDirectory(gcJunctionTarget);
+                File.WriteAllText(Path.Combine(gcJunctionTarget, "outside.txt"), "outside");
+                bool gcJunctionCreated = false;
+                try
+                {
+                    var psi = new ProcessStartInfo("cmd.exe", "/c mklink /J \"" + gcJunction + "\" \"" + gcJunctionTarget + "\"")
+                    { CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true };
+                    using var proc = Process.Start(psi);
+                    if (proc is not null)
+                    {
+                        proc.WaitForExit(5000);
+                        gcJunctionCreated = proc.HasExited && proc.ExitCode == 0 && Directory.Exists(gcJunction);
+                    }
+                }
+                catch { }
+                if (gcJunctionCreated) { try { Directory.SetLastWriteTime(gcJunction, gcNow.AddHours(-2)); } catch { } }
+
+                int gcRemoved;
+                using (var hold = new FileStream(Path.Combine(gcLocked, "payload.txt"), FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+                {
+                    gcRemoved = UpdateService.CleanupOrphanAttempts(gcRetention, gcKeep, gcNow);
+                }
+
+                Check("孤儿 attempt GC：只删超龄孤儿（含嵌套文件），返回删除数量且不夸大失败项",
+                    gcRemoved >= 2 && !Directory.Exists(gcOldOrphan) && !Directory.Exists(gcBoundaryOld),
+                    $"removed={gcRemoved} old={Directory.Exists(gcOldOrphan)} boundaryOld={Directory.Exists(gcBoundaryOld)}");
+                Check("孤儿 attempt GC：保留 keepDir、最近目录与“LastWriteTime 等于阈值”的边界目录",
+                    Directory.Exists(gcKeep) && Directory.Exists(gcRecent) && Directory.Exists(gcBoundaryKeep),
+                    $"keep={Directory.Exists(gcKeep)} recent={Directory.Exists(gcRecent)} boundaryKeep={Directory.Exists(gcBoundaryKeep)}");
+                Check("孤儿 attempt GC：保留当前 pending 的 AttemptDir 与 ResultPath 所在目录（升级窗口内）",
+                    Directory.Exists(gcPendingA) && Directory.Exists(gcPendingB) && UpdateService.IsUpdateInProgress(),
+                    $"pendingA={Directory.Exists(gcPendingA)} pendingB={Directory.Exists(gcPendingB)} inProgress={UpdateService.IsUpdateInProgress()}");
+                Check("孤儿 attempt GC：不删 attempts 根、根外目录/文件或根下非目录",
+                    Directory.Exists(UpdateService.AttemptsDirectory) &&
+                    Directory.Exists(gcOutside) && File.Exists(Path.Combine(gcOutside, "outside.txt")) &&
+                    File.Exists(gcRootFile),
+                    $"root={Directory.Exists(UpdateService.AttemptsDirectory)} outside={Directory.Exists(gcOutside)} rootFile={File.Exists(gcRootFile)}");
+                Check("孤儿 attempt GC：单个目录被占用导致删除失败不抛出、其余候选继续，目录保留待下次清理",
+                    Directory.Exists(gcLocked) && File.Exists(Path.Combine(gcLocked, "payload.txt")),
+                    $"locked={Directory.Exists(gcLocked)} payload={File.Exists(Path.Combine(gcLocked, "payload.txt"))} removed={gcRemoved}");
+                if (gcJunctionCreated)
+                {
+                    Check("孤儿 attempt GC：跳过 junction/符号链接，不跟随进入外部目标",
+                        Directory.Exists(gcJunction) && Directory.Exists(gcJunctionTarget) &&
+                        File.Exists(Path.Combine(gcJunctionTarget, "outside.txt")),
+                        $"junction={Directory.Exists(gcJunction)} target={Directory.Exists(gcJunctionTarget)}");
+                    try { Directory.Delete(gcJunction, false); } catch { }
+                }
+
+                var gcAfterUnlock = UpdateService.CleanupOrphanAttempts(gcRetention, gcKeep, gcNow);
+                Check("孤儿 attempt GC：占用解除后失败目录可被后续清理",
+                    gcAfterUnlock >= 1 && !Directory.Exists(gcLocked),
+                    $"removed={gcAfterUnlock} locked={Directory.Exists(gcLocked)}");
+
+                // 启动确认路径：TakePendingReport 会顺带 GC，但升级窗口内仍必须保留 pending 及其 attempt。
+                var gcStartupOld = MakeGcDir("gc-startup-old", DateTime.Now.AddHours(-48));
+                var gcStartupReport = UpdateService.TakePendingReport();
+                Check("孤儿 attempt GC 启动入口：TakePendingReport 清理超龄孤儿，但保留窗口内 pending 与其 attempt",
+                    gcStartupReport.Failure is null && gcStartupReport.Success is null &&
+                    !Directory.Exists(gcStartupOld) && Directory.Exists(gcPendingA) && Directory.Exists(gcPendingB) &&
+                    File.Exists(pendingPath) && UpdateService.IsUpdateInProgress(),
+                    $"startupOld={Directory.Exists(gcStartupOld)} pendingA={Directory.Exists(gcPendingA)} pendingB={Directory.Exists(gcPendingB)} pending={File.Exists(pendingPath)}");
+
+                // 异常输入不抛异常：keepDir 指向 attempts 外、负阈值（回落默认 24 小时）都只按安全边界处理。
+                var gcInvalidKeepResult = UpdateService.CleanupOrphanAttempts(TimeSpan.FromHours(1), gcOutside, gcNow);
+                var gcNegativeRetentionResult = UpdateService.CleanupOrphanAttempts(TimeSpan.FromSeconds(-5), gcOutside, gcNow);
+                Check("孤儿 attempt GC：非法 keepDir/负数阈值不抛出且不误删受保护或新近目录",
+                    gcInvalidKeepResult >= 0 && gcNegativeRetentionResult >= 0 &&
+                    Directory.Exists(gcOutside) && Directory.Exists(gcRecent) &&
+                    Directory.Exists(gcPendingA) && Directory.Exists(gcPendingB),
+                    $"invalidKeep={gcInvalidKeepResult} negative={gcNegativeRetentionResult}");
             }
             finally
             {

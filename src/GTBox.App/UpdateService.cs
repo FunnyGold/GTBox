@@ -804,6 +804,9 @@ exit /b 1
     /// <summary>每次更新独占 attempt 目录的根：data\updates\attempts（pending.json 仍固定在 updates 根目录）。</summary>
     public static string AttemptsDirectory => Path.Combine(DownloadDirectory, "attempts");
 
+    /// <summary>孤儿 attempt 默认保留时长：最近 24 小时内的目录一律不清理，避免误删其他实例刚创建、尚未写入 pending 的 attempt。</summary>
+    public static readonly TimeSpan OrphanAttemptRetention = TimeSpan.FromHours(24);
+
     /// <summary>
     /// 升级窗口（毫秒）：pending.json 存在、StartedAt 在这个窗口内、当前版本仍低于目标版本且还没有结果标记时，
     /// 视为安装/升级正在进行（<see cref="IsUpdateInProgress()"/>）；超窗仍按原来的失败报告逻辑处理。
@@ -942,6 +945,149 @@ exit /b 1
         }
     }
 
+    /// <summary>
+    /// 安全清理 attempts 根下超龄的孤儿 attempt 目录，返回实际删除的目录数量。
+    /// 边界与保守策略：
+    /// 1) 只枚举 attempts 根的直接子目录；永不删除 attempts 根自身、根外目录或根下的普通文件；
+    /// 2) 当前 pending.json 的 AttemptDir 与 ResultPath 所在 attempt 一律保留；pending 存在但读不出时整轮放弃，宁可不清理；
+    /// 3) keepDir（仅接受 attempts 根的直接子目录）与最近（LastWriteTime &gt;= now - olderThan）的目录保留；
+    /// 4) 跳过重解析点/符号链接/junction（根自身是重解析点时整轮放弃；候选目录或其子树含重解析点时跳过该候选）；
+    /// 5) 清理失败只记日志，继续处理其他候选，绝不抛出异常影响更新流程。
+    /// olderThan 省略或为负数时使用 <see cref="OrphanAttemptRetention"/>（24 小时）；now 仅用于确定性测试，默认本机当前时间。
+    /// </summary>
+    public static int CleanupOrphanAttempts(TimeSpan? olderThan = null, string? keepDir = null, DateTime? now = null)
+    {
+        var removed = 0;
+        try
+        {
+            var retention = olderThan is { } requested && requested >= TimeSpan.Zero ? requested : OrphanAttemptRetention;
+            var cutOff = (now ?? DateTime.Now) - retention;
+            var root = Path.GetFullPath(AttemptsDirectory)
+                .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            if (!Directory.Exists(root)) return 0;
+            if ((File.GetAttributes(root) & FileAttributes.ReparsePoint) != 0)
+            {
+                try { Log.Warn("跳过孤儿更新尝试目录清理：attempts 根是重解析点/符号链接：" + root); } catch { }
+                return 0;
+            }
+
+            // 受保护目录集合（均为规范化后的 attempts 直接子目录）。
+            var protectedDirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (File.Exists(PendingPath))
+            {
+                var pending = ReadPending();
+                if (pending is null)
+                {
+                    // pending.json 存在但解析失败：无法确认它引用的 attempt，整轮放弃，避免误删可能仍要用的目录。
+                    try { Log.Warn("跳过孤儿更新尝试目录清理：pending.json 无法解析，无法确认受保护的 attempt"); } catch { }
+                    return 0;
+                }
+                AddProtectedAttemptDir(protectedDirs, pending.AttemptDir);
+                AddProtectedAttemptDir(protectedDirs, GetAttemptDirForPendingResult(pending.ResultPath));
+            }
+            AddProtectedAttemptDir(protectedDirs, keepDir);
+
+            foreach (var raw in Directory.EnumerateDirectories(root))
+            {
+                string? candidate = null;
+                try
+                {
+                    candidate = NormalizeAttemptDir(raw);
+                    if (candidate is null) continue;
+                    if (protectedDirs.Contains(candidate)) continue;
+
+                    var info = new DirectoryInfo(candidate);
+                    // 候选自身是符号链接/junction：绝不递归跟随。
+                    if ((info.Attributes & FileAttributes.ReparsePoint) != 0) continue;
+                    // 只清理“LastWriteTime 早于阈值”的目录；等于阈值边界仍保留。
+                    if (info.LastWriteTime >= cutOff) continue;
+                    // 子树里若有任何重解析点则整个候选跳过，避免部分删除或跟随到外部。
+                    if (ContainsReparsePoint(info)) continue;
+
+                    if (TryDeleteAttemptTree(candidate))
+                    {
+                        removed++;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    try { Log.Warn("清理孤儿更新尝试目录失败（继续处理其他目录）：" + (candidate ?? raw) + "；" + ex.Message); } catch { }
+                }
+            }
+            if (removed > 0)
+            {
+                try { Log.Info("已清理超龄孤儿更新尝试目录：" + removed + " 个"); } catch { }
+            }
+            return removed;
+        }
+        catch (Exception ex)
+        {
+            try { Log.Warn("扫描孤儿更新尝试目录失败（不影响更新流程）：" + ex.Message); } catch { }
+            return removed;
+        }
+    }
+
+    private static void AddProtectedAttemptDir(HashSet<string> protectedDirs, string? path)
+    {
+        var dir = NormalizeAttemptDir(path);
+        if (dir is not null) protectedDirs.Add(dir);
+    }
+
+    /// <summary>从 pending.ResultPath 取出它所属的 attempts 直接子目录（支持下层子目录）；越界/非法返回 null。</summary>
+    private static string? GetAttemptDirForPendingResult(string? resultPath)
+    {
+        if (string.IsNullOrWhiteSpace(resultPath)) return null;
+        try
+        {
+            var full = Path.GetFullPath(resultPath.Trim());
+            var root = Path.GetFullPath(AttemptsDirectory)
+                .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            var prefix = root + Path.DirectorySeparatorChar;
+            if (!full.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) return null;
+            var relative = full.Substring(prefix.Length);
+            var separator = relative.IndexOfAny(new[] { Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar });
+            if (separator <= 0) return null;
+            return NormalizeAttemptDir(Path.Combine(root, relative.Substring(0, separator)));
+        }
+        catch { return null; }
+    }
+
+    /// <summary>只读扫描子树是否含重解析点（不跟随符号链接/junction）；访问失败向上抛出，由调用方跳过该候选。</summary>
+    private static bool ContainsReparsePoint(DirectoryInfo dir)
+    {
+        foreach (var entry in dir.EnumerateFileSystemInfos())
+        {
+            if ((entry.Attributes & FileAttributes.ReparsePoint) != 0) return true;
+            if (entry is DirectoryInfo sub && ContainsReparsePoint(sub)) return true;
+        }
+        return false;
+    }
+
+    /// <summary>不跟随重解析点地递归删除候选目录；每层都复核属性，失败返回 false 并交给调用方记日志。</summary>
+    private static bool TryDeleteAttemptTree(string dir)
+    {
+        var info = new DirectoryInfo(dir);
+        if ((info.Attributes & FileAttributes.ReparsePoint) != 0) return false;
+        foreach (var entry in info.EnumerateFileSystemInfos())
+        {
+            if ((entry.Attributes & FileAttributes.ReparsePoint) != 0) return false;
+            if (entry is DirectoryInfo sub)
+            {
+                if (!TryDeleteAttemptTree(sub.FullName)) return false;
+            }
+            else
+            {
+                if ((entry.Attributes & FileAttributes.ReadOnly) != 0) entry.Attributes &= ~FileAttributes.ReadOnly;
+                entry.Delete();
+            }
+        }
+        info.Refresh();
+        if (!info.Exists) return !Directory.Exists(dir);
+        if ((info.Attributes & FileAttributes.ReparsePoint) != 0) return false;
+        info.Delete(false); // 只删已清空的目录自身，不再递归。
+        return !Directory.Exists(dir);
+    }
+
     /// <summary>一次升级的结果：失败原因 / 成功后的新版本（二者最多一个非空）。</summary>
     public sealed record PendingReport(string? Failure, string? Success);
 
@@ -956,15 +1102,25 @@ exit /b 1
     public static PendingReport TakePendingReport()
     {
         var pending = ReadPending();
-        if (pending is null || string.IsNullOrWhiteSpace(pending.Version)) return new PendingReport(null, null);
-
-        if (!Version.TryParse(pending.Version.TrimStart('v', 'V'), out var target))
+        PendingReport report;
+        if (pending is null || string.IsNullOrWhiteSpace(pending.Version))
+        {
+            report = new PendingReport(null, null);
+        }
+        else if (!Version.TryParse(pending.Version.TrimStart('v', 'V'), out var target))
         {
             ClearPending(pending);
-            return new PendingReport(null, null);
+            report = new PendingReport(null, null);
         }
-        var report = EvaluatePendingReport(pending, target, out var shouldClear);
-        if (shouldClear) ClearPending(pending);
+        else
+        {
+            report = EvaluatePendingReport(pending, target, out var shouldClear);
+            if (shouldClear) ClearPending(pending);
+        }
+        // 启动确认路径顺带清理超龄孤儿 attempt（默认保留最近 24 小时）。
+        // 若 pending 仍在升级窗口内则尚未被清除，CleanupOrphanAttempts 会依据当前 pending.json 保留其 AttemptDir/ResultPath 所在目录；
+        // pending 存在但无法解析时清理内部也会整轮放弃；任何清理失败只记日志，不影响升级报告。
+        try { CleanupOrphanAttempts(); } catch { }
         return report;
     }
 
