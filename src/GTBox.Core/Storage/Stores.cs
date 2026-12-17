@@ -253,9 +253,6 @@ public sealed class ProjectStore
             }
             var candidateForHash = snapshot with { UpdatedAt = 0, Revision = 0 };
             var candidateHash = NormalizedHash(JsonSerializer.Serialize(candidateForHash, Options));
-            if (diskExists && !diskCorrupt && diskHash == candidateHash)
-                return new(ProjectWriteResult.SkippedUnchanged, diskHash, null, null, diskHash, diskRev, 0);
-
             var baselineHash = snapshot.BaselineHash;
             var baselineRev = snapshot.BaselineRevision;
             bool hasBaseline = baselineHash is not null;
@@ -271,6 +268,14 @@ public sealed class ProjectStore
                     Log.Warn($"项目版本冲突/被外部修改或删除，拒绝覆盖：{gameId}（磁盘版本 r{diskRev}，基线 r{baselineRev}；外部副本 {diskCopy ?? "未生成"}；本地候选 {localCopy ?? "未生成"}）");
                     return new(ProjectWriteResult.Conflict, diskHash, diskCopy, localCopy, null, diskRev);
                 }
+                // 只有磁盘版本仍属于本副本基线或本租约上次写出时才允许“无变化跳过”；
+                // 旧租约遇到同内容但新修订的恢复版本（ABA）必须已在上面判冲突，不能把恢复版本记成自己的当前版本。
+                if (diskExists && !diskCorrupt && diskHash == candidateHash)
+                    return new(ProjectWriteResult.SkippedUnchanged, diskHash, null, null, diskHash, diskRev, 0);
+            }
+            else if (diskExists && !diskCorrupt && diskHash == candidateHash)
+            {
+                return new(ProjectWriteResult.SkippedUnchanged, diskHash, null, null, diskHash, diskRev, 0);
             }
             long newRevision = Math.Max(Math.Max(diskRev, baselineRev), ownLastRevision) + 1;
             long now = DateTimeOffset.Now.ToUnixTimeMilliseconds();

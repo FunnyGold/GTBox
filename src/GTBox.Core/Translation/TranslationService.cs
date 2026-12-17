@@ -511,8 +511,18 @@ public sealed class TranslationCache
                 var json = JsonSerializer.Serialize(_map, Options);
                 var tmp = AppPaths.CacheFile + ".tmp";
                 Directory.CreateDirectory(Path.GetDirectoryName(AppPaths.CacheFile)!);
-                File.WriteAllText(tmp, json, new UTF8Encoding(false));
-                File.Move(tmp, AppPaths.CacheFile, true);
+                // GUI 与 CLI 共用同一缓存文件时也用命名互斥锁保护 .tmp 替换，避免抢同一个 .tmp。
+                var cacheLock = "Local\\GTBox_Cache_" + Convert.ToHexString(SHA1.HashData(Encoding.UTF8.GetBytes(AppPaths.CacheFile)))[..24];
+                using var mutex = new Mutex(false, cacheLock);
+                bool held = false;
+                try
+                {
+                    held = mutex.WaitOne(TimeSpan.FromSeconds(10));
+                    if (!held) throw new TimeoutException("等待其他 GTBox 进程释放翻译缓存文件锁超时");
+                    File.WriteAllText(tmp, json, new UTF8Encoding(false));
+                    File.Move(tmp, AppPaths.CacheFile, true);
+                }
+                finally { if (held) { try { mutex.ReleaseMutex(); } catch { } } }
                 _dirty = false;          // 只有在原子替换成功后才清脏，失败下次还会重试
                 _lastSave = DateTime.UtcNow;
             }

@@ -181,7 +181,9 @@ public sealed partial class MainViewModel
         if (g is null) { Ui.Info("上次运行的游戏已经不在游戏库里。"); return; }
         var plan = RuntimeHostPlanner.Plan(g);
         if (!plan.Supported) { Ui.Info(plan.Reason); return; }
-        var project = ProjectStore.Load(g.Id);
+        if (_loadProjectsInBackground && IsProjectLoading && SelectedGame?.Id == g.Id) await WaitForProjectLoadAsync();
+        await ProjectSaveQueue.FlushAsync(g.Id);
+        var project = await Task.Run(() => ProjectStore.Load(g.Id));
         await ShowHostWindowAsync(g, project, plan);
     }
 

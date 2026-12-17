@@ -226,7 +226,8 @@ public partial class MainViewModel
             return;
         }
 
-        var project = ProjectStore.Load(game.Id);
+        await ProjectSaveQueue.FlushAsync(game.Id);
+        var project = await Task.Run(() => ProjectStore.Load(game.Id));
         if (project is null || project.DoneCount == 0)
         {
             Ui.Error("这个游戏还没有译文。先在翻译页提取并翻译，再来生成覆盖包。");

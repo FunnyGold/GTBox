@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
 using GTBox.Core.Storage;
@@ -74,7 +74,11 @@ public static class ProjectCommand
         if (o.ContainsKey("touch"))
         {
             if (proj is null) { Console.WriteLine("这个游戏还没有翻译项目，没什么可快照的。"); return 0; }
-            ProjectStore.Save(proj);   // Save 会先把当前文件复制进备份目录
+            if (!ProjectStore.Save(proj))
+            {
+                Console.WriteLine("✗ 快照保存失败或被外部版本冲突拒绝；磁盘外部版本未被覆盖，冲突双副本见 data\\projects\\.conflicts\\。");
+                return 2;
+            }
             var n = ProjectStore.ListBackups(id).Count;
             Console.WriteLine($"✓ 已拍快照：{proj.Segments.Count} 条（现有历史备份 {n} 份）");
             Console.WriteLine($"  恢复：project --game <游戏> --restore 最新");

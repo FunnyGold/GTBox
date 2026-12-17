@@ -344,7 +344,7 @@ public static class Cli
         project.Segments = result.Segments;
         foreach (var s in project.Segments)
             if (previous.TryGetValue(s.Original, out var t) && !string.IsNullOrWhiteSpace(t)) s.Translated = t;
-        ProjectStore.Save(project);
+        if (!ProjectStore.Save(project)) { Console.WriteLine("✗ 提取结果保存失败或被外部版本冲突拒绝；磁盘未被覆盖。"); return 2; }
         return 0;
     }
 
@@ -533,7 +533,7 @@ public static class Cli
         if (project is null) { Console.WriteLine("没有翻译项目。"); return 1; }
         if (!o.TryGetValue("in", out var inPath)) { Console.WriteLine("缺少 --in"); return 1; }
         var res = PortableText.Import(project, inPath);
-        ProjectStore.Save(project);
+        if (!ProjectStore.Save(project)) { Console.WriteLine("✗ 导入结果保存失败或被外部版本冲突拒绝；磁盘未被覆盖。"); return 2; }
         Console.WriteLine("导入完成：" + res.Summary);
         if (res.Updated == 0 && res.Matched == 0)
             Console.WriteLine("提示：一行都没匹配到。检查文件里的 id 或原文列是否和项目一致。");

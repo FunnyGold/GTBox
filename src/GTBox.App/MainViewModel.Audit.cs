@@ -24,6 +24,7 @@ public partial class MainViewModel
         BusyText = "检查漏翻与未提取文本…";
         try
         {
+            await ProjectSaveQueue.FlushAsync(game.Id);
             var project = await Task.Run(() => ProjectStore.Load(game.Id));
             var report = await Task.Run(() => ResidueScanner.Scan(game, project));
             Busy = false;
@@ -31,6 +32,7 @@ public partial class MainViewModel
             win.ShowDialog();
             if (project is not null)
             {
+                await ProjectSaveQueue.FlushAsync(game.Id);
                 var reloaded = await Task.Run(() => ProjectStore.Load(game.Id));
                 if (reloaded is not null && ReferenceEquals(SelectedGame, game)) Project = reloaded;
             }

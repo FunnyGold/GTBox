@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using GTBox.Core.Engines;
 using GTBox.Core.Storage;
 using GTBox.Core.Translation;
@@ -58,7 +58,11 @@ public static class CleanCommand
         {
             applied = CleanPlanner.ApplyTo(project, plan);
             // ProjectStore.Save 会先把旧版本备份进 data\projects\.backups（可用 project --restore 回滚）
-            ProjectStore.Save(project);
+            if (!ProjectStore.Save(project))
+            {
+                Console.WriteLine("✗ 保存失败或被外部版本冲突拒绝；本次清洗未覆盖磁盘，冲突双副本见 data\\projects\\.conflicts\\。");
+                return 2;
+            }
         }
         // 再看一眼剩余（apply 之后应该是 0；dry-run 时等于 plan.Count）
         var remaining = apply ? CleanPlanner.Build(project) : plan;

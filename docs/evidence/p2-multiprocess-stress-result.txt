@@ -1,0 +1,144 @@
+﻿===== GTBox.Core 多进程提交协议压力测试 =====
+INFO | 开始时间=2026-12-18 01:08:10 +08:00; 脚本PID=25308; 压力轮次=3; SkipBuild=False; KeepTemp=False
+INFO | 仓库=E:\Downloads\DeepSeek\GTBox
+INFO | 探针项目=E:\Downloads\DeepSeek\p2-stress-probe\p2-stress-probe.csproj
+INFO | 探针可执行文件=E:\Downloads\DeepSeek\p2-stress-probe\bin\Release\net10.0\p2-stress-probe.exe
+INFO | 构建探针 Release：E:\Downloads\DeepSeek\p2-stress-probe\p2-stress-probe.csproj
+    正在确定要还原的项目…
+    已还原 E:\Downloads\DeepSeek\p2-stress-probe\p2-stress-probe.csproj (用时 620 毫秒)。
+    1 个项目(共 2 个)是最新的，无法还原。
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\CommandLine\XUnityInstallCommand.cs(215,29): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.OpenSubKey(string)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\CommandLine\XUnityInstallCommand.cs(215,29): warning CA1416: 可在所有平台上访问此调用站点。"Registry.LocalMachine" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\CommandLine\XUnityInstallCommand.cs(219,43): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.GetValueNames()" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Saves\GodotPck.cs(62,35): warning CA2200: 再次引发捕获到的异常会更改堆栈信息 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2200) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Storage\DataMigration.cs(120,24): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.GetValue(string?)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Storage\DataMigration.cs(118,29): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.OpenSubKey(string)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Storage\DataMigration.cs(118,29): warning CA1416: 可在所有平台上访问此调用站点。"Registry.CurrentUser" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Runtime\EmbedDisplay.cs(215,25): warning CA1416: 可在所有平台上访问此调用站点。"Registry.CurrentUser" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Runtime\EmbedDisplay.cs(218,17): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.GetValue(string?)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Runtime\EmbedDisplay.cs(217,17): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.GetValue(string?)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Runtime\EmbedDisplay.cs(215,25): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.OpenSubKey(string)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+    GTBox.Core -> E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\bin\Release\net10.0\GTBox.Core.dll
+    p2-stress-probe -> E:\Downloads\DeepSeek\p2-stress-probe\bin\Release\net10.0\p2-stress-probe.dll
+  已成功生成。
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\CommandLine\XUnityInstallCommand.cs(215,29): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.OpenSubKey(string)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\CommandLine\XUnityInstallCommand.cs(215,29): warning CA1416: 可在所有平台上访问此调用站点。"Registry.LocalMachine" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\CommandLine\XUnityInstallCommand.cs(219,43): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.GetValueNames()" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Saves\GodotPck.cs(62,35): warning CA2200: 再次引发捕获到的异常会更改堆栈信息 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2200) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Storage\DataMigration.cs(120,24): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.GetValue(string?)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Storage\DataMigration.cs(118,29): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.OpenSubKey(string)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Storage\DataMigration.cs(118,29): warning CA1416: 可在所有平台上访问此调用站点。"Registry.CurrentUser" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Runtime\EmbedDisplay.cs(215,25): warning CA1416: 可在所有平台上访问此调用站点。"Registry.CurrentUser" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Runtime\EmbedDisplay.cs(218,17): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.GetValue(string?)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Runtime\EmbedDisplay.cs(217,17): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.GetValue(string?)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+  E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Runtime\EmbedDisplay.cs(215,25): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.OpenSubKey(string)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+      11 个警告
+      0 个错误
+  已用时间 00:00:05.84
+INFO | 被测 GTBox.Core.dll=E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\bin\Release\net10.0\GTBox.Core.dll
+INFO | GTBox.Core.dll SHA256=a9043c48ce574f96256e2306bc519506794b60381680606b42badc25b0668606
+INFO | 探针 p2-stress-probe.exe SHA256=6cc4f9e31640c660b9667f83102f4df1c319e727b53a3e880f5904578933e614
+INFO | 探针 p2-stress-probe.dll SHA256=f10a82733ba173011502f2d873e35962262950136849a21478729208b1549e13
+INFO | Stores.cs SHA256=08f6d3fc297c927c876f337f6ce4625e24c3105f4a72125ec1ca7b6d642b07ab
+INFO | ProjectSaveQueue.cs SHA256=b41784a2f01b2353567733d80e71a73996a98fb0d4b49126b6062a1419d8d1af
+INFO | 证据目录=E:\Downloads\DeepSeek\p2-stress-probe\artifacts\run-20261218-010810-25308
+INFO | 临时数据目录=E:\Downloads\DeepSeek\p2-stress-probe\tmp\run-20261218-010810-25308
+
+----- 提交路径：同步Save（sync） -----
+CHECK PASS | 场景1 双进程旧基线冲突[同步Save] | 初始化 BASE 为 Revision=1 且可读 | Revision=1 Content=BASE
+CHECK PASS | 场景1 双进程旧基线冲突[同步Save] | A/B 同时加载同一 BASE(R1)，租约不同 | A: rev=1, baselineRev=1, owner=898451c173844632a655a9deef80deeb; B: rev=1, baselineRev=1, owner=2f2bcd0e63984e1fa4e16105286f3b97; hash=04A463716A2596E5A141C130D335231262261FD8E19720D662AFD631FC1BC373
+CHECK PASS | 场景1 双进程旧基线冲突[同步Save] | B 先保存成功，生成 B 内容且 Revision=2 | SaveResult=True; FlushResult=; DiskAfter.Content=B-新内容; Revision=2
+CHECK PASS | 场景1 双进程旧基线冲突[同步Save] | A 使用旧基线保存必须返回冲突(False) | SaveResult=False; FlushResult=; AttemptedContent=A-本地候选; DiskBefore.Revision=2
+CHECK PASS | 场景1 双进程旧基线冲突[同步Save] | 磁盘保持 B 的内容且 Revision 递增，文件可解析 | Disk: parsed=True, Revision=2, Content=B-新内容, sha256=d863e463fb0a44fc0ab2dfd2cb9485e105aff3d4b2f4a362b8b4ff3b358cc362
+CHECK PASS | 场景1 双进程旧基线冲突[同步Save] | .conflicts/<gameId> 同时保留 disk-*(B) 与 local-*(A) 双副本 | conflictDir=E:\Downloads\DeepSeek\p2-stress-probe\tmp\run-20261218-010810-25308\s1-sync\data\projects\.conflicts\p2-s1sync-01081025308; disk-*=1(B-新内容/r2); local-*=1(A-本地候选/r1)
+SCENARIO PASS | 场景1 双进程旧基线冲突[同步Save] | 6/6 项检查通过
+CHECK PASS | 场景2 同一副本连续保存与去重[同步Save] | 初始化 BASE 为 Revision=1 | Revision=1 Content=BASE
+CHECK PASS | 场景2 同一副本连续保存与去重[同步Save] | 同一进程副本加载旧基线 BASE(R1) | rev=1, baselineRev=1, owner=000c4afd4413484683dbf74c518224de
+CHECK PASS | 场景2 同一副本连续保存与去重[同步Save] | 连续三次写入自己的新内容均成功，Revision 递增且各产生一份备份 | 步骤1: OWN-V1, SaveResult=True, FlushResult=, 修订1->2, 备份0->1, 冲突副本+0；步骤3: OWN-V2, SaveResult=True, FlushResult=, 修订2->3, 备份1->2, 冲突副本+0；步骤5: OWN-V3, SaveResult=True, FlushResult=, 修订3->4, 备份2->3, 冲突副本+0
+CHECK PASS | 场景2 同一副本连续保存与去重[同步Save] | 相同内容重复保存返回成功(True)，Revision、写盘时间和备份均不变 | 步骤2: OWN-V1 重复, Save=True, 修订2->2, 写盘时间不变=True, 备份列表不变=True(n=1), 冲突副本+0；步骤4: OWN-V2 重复, Save=True, 修订3->3, 写盘时间不变=True, 备份列表不变=True(n=2), 冲突副本+0
+CHECK PASS | 场景2 同一副本连续保存与去重[同步Save] | 最终磁盘为第三个新内容，Revision=4，仅保留三次真实写入的备份 | Disk parsed=True, Revision=4, Content=OWN-V3; 备份数=3; 冲突副本数=0; 初始租约基线修订=1
+SCENARIO PASS | 场景2 同一副本连续保存与去重[同步Save] | 5/5 项检查通过
+CHECK PASS | 场景3 RestoreBackup后旧租约同内容ABA[同步Save] | 初始化 BASE 为 Revision=1 | Revision=1 Content=BASE
+CHECK PASS | 场景3 RestoreBackup后旧租约同内容ABA[同步Save] | A 持有旧基线 BASE(R1)，B 也加载同一版本 | A rev=1/baselineRev=1/content=BASE/hash=E1FEAA3C346D4A4004DE5562421770501B097F7A5169747F7BBAF2C373FCE634; B rev=1
+CHECK PASS | 场景3 RestoreBackup后旧租约同内容ABA[同步Save] | B 外部保存成功，生成可恢复的 BASE 备份 | SaveResult=True; FlushResult=; DiskAfter.Revision=2; Content=EXTERNAL-新版本
+CHECK PASS | 场景3 RestoreBackup后旧租约同内容ABA[同步Save] | RestoreBackup 恢复旧内容但 Revision 递增，规范哈希仍等于 A 的旧基线 | restoreOk=True; 旧基线 r1 E1FEAA3C346D4A4004DE5562421770501B097F7A5169747F7BBAF2C373FCE634; 恢复后 r3 7e69dca37bf84d454529b352d812dc9fcbc73d809c47379a230a80db7649491a; 恢复后 baselineHash=E1FEAA3C346D4A4004DE5562421770501B097F7A5169747F7BBAF2C373FCE634; msg=已恢复到 20261218-010822-200.json（覆盖前的版本也备份了）
+CHECK PASS | 场景3 RestoreBackup后旧租约同内容ABA[同步Save] | ABA：旧租约保存即使内容等于旧基线也必须返回冲突(False) | 期望 SaveResult=False；实际 SaveResult=False, FlushResult=; A尝试内容=BASE, A旧基线内容=BASE, 磁盘已恢复内容=BASE; 旧基线修订=1, 恢复后修订=3; NewConflicts=2
+CHECK PASS | 场景3 RestoreBackup后旧租约同内容ABA[同步Save] | ABA 首次尝试被拒绝且磁盘保持已恢复版本(Revision 不变) | 期望拒绝并保持 r3; 首次尝试后 r3, content=BASE, sha256=7e69dca37bf84d454529b352d812dc9fcbc73d809c47379a230a80db7649491a, A.SaveResult=False
+CHECK PASS | 场景3 RestoreBackup后旧租约同内容ABA[同步Save] | 补充：旧租约未重载继续修改，后续保存也不得接受或覆盖恢复版本 | 旧租约第二笔尝试内容=ABA-未重载继续修改; 期望 SecondSaveResult=False 且保持 r3/BASE; 实际 SecondSaveResult=False, SecondFlushResult=, 第二笔后 r3, content=BASE, sha256=7e69dca37bf84d454529b352d812dc9fcbc73d809c47379a230a80db7649491a, SecondNewConflicts=2
+SCENARIO PASS | 场景3 RestoreBackup后旧租约同内容ABA[同步Save] | 7/7 项检查通过
+CHECK PASS | 场景4 ABA后全新进程加载并保存[同步Save] | 全新进程加载当前磁盘修订，新租约基线等于当前 Revision 并生成新哈希 | Loaded: rev=3, baselineRev=3, content=BASE, baselineHash=E1FEAA3C346D4A4004DE5562421770501B097F7A5169747F7BBAF2C373FCE634; 当前磁盘 rev=3, content=BASE, sha256=7e69dca37bf84d454529b352d812dc9fcbc73d809c47379a230a80db7649491a
+CHECK PASS | 场景4 ABA后全新进程加载并保存[同步Save] | 全新进程保存成功，Revision=加载时修订+1，无冲突副本 | SaveResult=True; FlushResult=; DiskBefore rev=3/sha=7e69dca37bf84d454529b352d812dc9fcbc73d809c47379a230a80db7649491a; DiskAfter rev=4/content=FRESH-新内容/sha=d845169b5e396f82c75d84933cf49e8508661b273f991c202a0ff0b4b8296b73; NewConflicts=0
+SCENARIO PASS | 场景4 ABA后全新进程加载并保存[同步Save] | 2/2 项检查通过
+CHECK PASS | 场景5 三进程争抢同一旧基线[同步Save] | 第1轮：初始化 BASE 为 Revision=1 | Revision=1 Content=BASE
+CHECK PASS | 场景5 三进程争抢同一旧基线[同步Save] | 第1轮：3 个独立进程均在放行前加载旧基线 BASE(R1) | A: r1/base r1/BASE/延迟0ms；B: r1/base r1/BASE/延迟150ms；C: r1/base r1/BASE/延迟300ms
+CHECK PASS | 场景5 三进程争抢同一旧基线[同步Save] | 第1轮：三进程竞争最多/恰好一个成功，其余两个冲突 | A: Save=True, Flush=, 内容=WIN-A-r1；B: Save=False, Flush=, 内容=WIN-B-r1；C: Save=False, Flush=, 内容=WIN-C-r1
+CHECK PASS | 场景5 三进程争抢同一旧基线[同步Save] | 第1轮：最终磁盘内容等于成功者且 JSON 可解析（胜者 A） | Winner=A, content=WIN-A-r1, Revision=2, parsed=True, sha256=31481b35b073b045171b2eff1e2213ceb72585ca733c6db6affd9b75f9a0b9c4
+CHECK PASS | 场景5 三进程争抢同一旧基线[同步Save] | 第1轮：冲突目录保留 2 份 disk-*（胜者内容）与 2 份 local-*（败者内容） | dir=E:\Downloads\DeepSeek\p2-stress-probe\tmp\run-20261218-010810-25308\s5-sync-r1\data\projects\.conflicts\p2-s5syncr1-01081025308; disk-*=2(WIN-A-r1,WIN-A-r1); local-*=2(WIN-B-r1,WIN-C-r1); 期望local内容=WIN-B-r1|WIN-C-r1
+CHECK PASS | 场景5 三进程争抢同一旧基线[同步Save] | 第2轮：初始化 BASE 为 Revision=1 | Revision=1 Content=BASE
+CHECK PASS | 场景5 三进程争抢同一旧基线[同步Save] | 第2轮：3 个独立进程均在放行前加载旧基线 BASE(R1) | A: r1/base r1/BASE/延迟0ms；B: r1/base r1/BASE/延迟150ms；C: r1/base r1/BASE/延迟300ms
+CHECK PASS | 场景5 三进程争抢同一旧基线[同步Save] | 第2轮：三进程竞争最多/恰好一个成功，其余两个冲突 | A: Save=True, Flush=, 内容=WIN-A-r2；B: Save=False, Flush=, 内容=WIN-B-r2；C: Save=False, Flush=, 内容=WIN-C-r2
+CHECK PASS | 场景5 三进程争抢同一旧基线[同步Save] | 第2轮：最终磁盘内容等于成功者且 JSON 可解析（胜者 A） | Winner=A, content=WIN-A-r2, Revision=2, parsed=True, sha256=47ad6d41682db2736fea35194684f3955ad46f1501fec324632f7fd2d9275731
+CHECK PASS | 场景5 三进程争抢同一旧基线[同步Save] | 第2轮：冲突目录保留 2 份 disk-*（胜者内容）与 2 份 local-*（败者内容） | dir=E:\Downloads\DeepSeek\p2-stress-probe\tmp\run-20261218-010810-25308\s5-sync-r2\data\projects\.conflicts\p2-s5syncr2-01081025308; disk-*=2(WIN-A-r2,WIN-A-r2); local-*=2(WIN-B-r2,WIN-C-r2); 期望local内容=WIN-B-r2|WIN-C-r2
+CHECK PASS | 场景5 三进程争抢同一旧基线[同步Save] | 第3轮：初始化 BASE 为 Revision=1 | Revision=1 Content=BASE
+CHECK PASS | 场景5 三进程争抢同一旧基线[同步Save] | 第3轮：3 个独立进程均在放行前加载旧基线 BASE(R1) | A: r1/base r1/BASE/延迟0ms；B: r1/base r1/BASE/延迟150ms；C: r1/base r1/BASE/延迟300ms
+CHECK PASS | 场景5 三进程争抢同一旧基线[同步Save] | 第3轮：三进程竞争最多/恰好一个成功，其余两个冲突 | A: Save=True, Flush=, 内容=WIN-A-r3；B: Save=False, Flush=, 内容=WIN-B-r3；C: Save=False, Flush=, 内容=WIN-C-r3
+CHECK PASS | 场景5 三进程争抢同一旧基线[同步Save] | 第3轮：最终磁盘内容等于成功者且 JSON 可解析（胜者 A） | Winner=A, content=WIN-A-r3, Revision=2, parsed=True, sha256=0ccab761445aa7705e81ec9723182c02d504392fcb7b76a4b30d480eacb6a717
+CHECK PASS | 场景5 三进程争抢同一旧基线[同步Save] | 第3轮：冲突目录保留 2 份 disk-*（胜者内容）与 2 份 local-*（败者内容） | dir=E:\Downloads\DeepSeek\p2-stress-probe\tmp\run-20261218-010810-25308\s5-sync-r3\data\projects\.conflicts\p2-s5syncr3-01081025308; disk-*=2(WIN-A-r3,WIN-A-r3); local-*=2(WIN-B-r3,WIN-C-r3); 期望local内容=WIN-B-r3|WIN-C-r3
+SCENARIO PASS | 场景5 三进程争抢同一旧基线[同步Save] | 15/15 项检查通过
+
+----- 提交路径：后台队列Enqueue（queue） -----
+CHECK PASS | 场景1 双进程旧基线冲突[后台队列Enqueue] | 初始化 BASE 为 Revision=1 且可读 | Revision=1 Content=BASE
+CHECK PASS | 场景1 双进程旧基线冲突[后台队列Enqueue] | A/B 同时加载同一 BASE(R1)，租约不同 | A: rev=1, baselineRev=1, owner=346f20be9d1e4dc59dea38591f24667e; B: rev=1, baselineRev=1, owner=c54c659857644546a0643fcf92a8772c; hash=436152CEFAD247EA2406A38BDBEE0ECD60700A6E4E4E1521BF5A1A88B983CBF5
+CHECK PASS | 场景1 双进程旧基线冲突[后台队列Enqueue] | B 先保存成功，生成 B 内容且 Revision=2 | SaveResult=True; FlushResult=True; DiskAfter.Content=B-新内容; Revision=2
+CHECK PASS | 场景1 双进程旧基线冲突[后台队列Enqueue] | A 使用旧基线保存必须返回冲突(False) | SaveResult=False; FlushResult=False; AttemptedContent=A-本地候选; DiskBefore.Revision=2
+CHECK PASS | 场景1 双进程旧基线冲突[后台队列Enqueue] | 磁盘保持 B 的内容且 Revision 递增，文件可解析 | Disk: parsed=True, Revision=2, Content=B-新内容, sha256=400c2201554937524e746d969d3c716ca1bc81415bb77f137462ecaab0c2ac36
+CHECK PASS | 场景1 双进程旧基线冲突[后台队列Enqueue] | .conflicts/<gameId> 同时保留 disk-*(B) 与 local-*(A) 双副本 | conflictDir=E:\Downloads\DeepSeek\p2-stress-probe\tmp\run-20261218-010810-25308\s1-queue\data\projects\.conflicts\p2-s1queue-01081025308; disk-*=1(B-新内容/r2); local-*=1(A-本地候选/r1)
+SCENARIO PASS | 场景1 双进程旧基线冲突[后台队列Enqueue] | 6/6 项检查通过
+CHECK PASS | 场景2 同一副本连续保存与去重[后台队列Enqueue] | 初始化 BASE 为 Revision=1 | Revision=1 Content=BASE
+CHECK PASS | 场景2 同一副本连续保存与去重[后台队列Enqueue] | 同一进程副本加载旧基线 BASE(R1) | rev=1, baselineRev=1, owner=7834e412c3444339aa49e0db09b9deab
+CHECK PASS | 场景2 同一副本连续保存与去重[后台队列Enqueue] | 连续三次写入自己的新内容均成功，Revision 递增且各产生一份备份 | 步骤1: OWN-V1, SaveResult=True, FlushResult=True, 修订1->2, 备份0->1, 冲突副本+0；步骤3: OWN-V2, SaveResult=True, FlushResult=True, 修订2->3, 备份1->2, 冲突副本+0；步骤5: OWN-V3, SaveResult=True, FlushResult=True, 修订3->4, 备份2->3, 冲突副本+0
+CHECK PASS | 场景2 同一副本连续保存与去重[后台队列Enqueue] | 相同内容重复保存返回成功(True)，Revision、写盘时间和备份均不变 | 步骤2: OWN-V1 重复, Save=True, 修订2->2, 写盘时间不变=True, 备份列表不变=True(n=1), 冲突副本+0；步骤4: OWN-V2 重复, Save=True, 修订3->3, 写盘时间不变=True, 备份列表不变=True(n=2), 冲突副本+0
+CHECK PASS | 场景2 同一副本连续保存与去重[后台队列Enqueue] | 最终磁盘为第三个新内容，Revision=4，仅保留三次真实写入的备份 | Disk parsed=True, Revision=4, Content=OWN-V3; 备份数=3; 冲突副本数=0; 初始租约基线修订=1
+SCENARIO PASS | 场景2 同一副本连续保存与去重[后台队列Enqueue] | 5/5 项检查通过
+CHECK PASS | 场景3 RestoreBackup后旧租约同内容ABA[后台队列Enqueue] | 初始化 BASE 为 Revision=1 | Revision=1 Content=BASE
+CHECK PASS | 场景3 RestoreBackup后旧租约同内容ABA[后台队列Enqueue] | A 持有旧基线 BASE(R1)，B 也加载同一版本 | A rev=1/baselineRev=1/content=BASE/hash=69CCF5103B9F233BC709395D68123C4D585E542B19A2886DB4F95CFA77EBCD7D; B rev=1
+CHECK PASS | 场景3 RestoreBackup后旧租约同内容ABA[后台队列Enqueue] | B 外部保存成功，生成可恢复的 BASE 备份 | SaveResult=True; FlushResult=True; DiskAfter.Revision=2; Content=EXTERNAL-新版本
+CHECK PASS | 场景3 RestoreBackup后旧租约同内容ABA[后台队列Enqueue] | RestoreBackup 恢复旧内容但 Revision 递增，规范哈希仍等于 A 的旧基线 | restoreOk=True; 旧基线 r1 69CCF5103B9F233BC709395D68123C4D585E542B19A2886DB4F95CFA77EBCD7D; 恢复后 r3 320db609f2f3c56b8db2df1ddf94a3dc2e43a32f3ac7522746b71b3a664ab3da; 恢复后 baselineHash=69CCF5103B9F233BC709395D68123C4D585E542B19A2886DB4F95CFA77EBCD7D; msg=已恢复到 20261218-010831-758.json（覆盖前的版本也备份了）
+CHECK PASS | 场景3 RestoreBackup后旧租约同内容ABA[后台队列Enqueue] | ABA：旧租约保存即使内容等于旧基线也必须返回冲突(False) | 期望 SaveResult=False；实际 SaveResult=False, FlushResult=False; A尝试内容=BASE, A旧基线内容=BASE, 磁盘已恢复内容=BASE; 旧基线修订=1, 恢复后修订=3; NewConflicts=2
+CHECK PASS | 场景3 RestoreBackup后旧租约同内容ABA[后台队列Enqueue] | ABA 首次尝试被拒绝且磁盘保持已恢复版本(Revision 不变) | 期望拒绝并保持 r3; 首次尝试后 r3, content=BASE, sha256=320db609f2f3c56b8db2df1ddf94a3dc2e43a32f3ac7522746b71b3a664ab3da, A.SaveResult=False
+CHECK PASS | 场景3 RestoreBackup后旧租约同内容ABA[后台队列Enqueue] | 补充：旧租约未重载继续修改，后续保存也不得接受或覆盖恢复版本 | 旧租约第二笔尝试内容=ABA-未重载继续修改; 期望 SecondSaveResult=False 且保持 r3/BASE; 实际 SecondSaveResult=False, SecondFlushResult=False, 第二笔后 r3, content=BASE, sha256=320db609f2f3c56b8db2df1ddf94a3dc2e43a32f3ac7522746b71b3a664ab3da, SecondNewConflicts=2
+SCENARIO PASS | 场景3 RestoreBackup后旧租约同内容ABA[后台队列Enqueue] | 7/7 项检查通过
+CHECK PASS | 场景4 ABA后全新进程加载并保存[后台队列Enqueue] | 全新进程加载当前磁盘修订，新租约基线等于当前 Revision 并生成新哈希 | Loaded: rev=3, baselineRev=3, content=BASE, baselineHash=69CCF5103B9F233BC709395D68123C4D585E542B19A2886DB4F95CFA77EBCD7D; 当前磁盘 rev=3, content=BASE, sha256=320db609f2f3c56b8db2df1ddf94a3dc2e43a32f3ac7522746b71b3a664ab3da
+CHECK PASS | 场景4 ABA后全新进程加载并保存[后台队列Enqueue] | 全新进程保存成功，Revision=加载时修订+1，无冲突副本 | SaveResult=True; FlushResult=True; DiskBefore rev=3/sha=320db609f2f3c56b8db2df1ddf94a3dc2e43a32f3ac7522746b71b3a664ab3da; DiskAfter rev=4/content=FRESH-新内容/sha=8ff6fd38f06163033f67083c0a8abe7f9ce525c93318506f077433831d783dc4; NewConflicts=0
+SCENARIO PASS | 场景4 ABA后全新进程加载并保存[后台队列Enqueue] | 2/2 项检查通过
+CHECK PASS | 场景5 三进程争抢同一旧基线[后台队列Enqueue] | 第1轮：初始化 BASE 为 Revision=1 | Revision=1 Content=BASE
+CHECK PASS | 场景5 三进程争抢同一旧基线[后台队列Enqueue] | 第1轮：3 个独立进程均在放行前加载旧基线 BASE(R1) | A: r1/base r1/BASE/延迟0ms；B: r1/base r1/BASE/延迟150ms；C: r1/base r1/BASE/延迟300ms
+CHECK PASS | 场景5 三进程争抢同一旧基线[后台队列Enqueue] | 第1轮：三进程竞争最多/恰好一个成功，其余两个冲突 | A: Save=True, Flush=True, 内容=WIN-A-r1；B: Save=False, Flush=False, 内容=WIN-B-r1；C: Save=False, Flush=False, 内容=WIN-C-r1
+CHECK PASS | 场景5 三进程争抢同一旧基线[后台队列Enqueue] | 第1轮：最终磁盘内容等于成功者且 JSON 可解析（胜者 A） | Winner=A, content=WIN-A-r1, Revision=2, parsed=True, sha256=b343a2dd94a7c88e726539163e585771a325ff0354c86ae6a4630b6f450b39bb
+CHECK PASS | 场景5 三进程争抢同一旧基线[后台队列Enqueue] | 第1轮：冲突目录保留 2 份 disk-*（胜者内容）与 2 份 local-*（败者内容） | dir=E:\Downloads\DeepSeek\p2-stress-probe\tmp\run-20261218-010810-25308\s5-queue-r1\data\projects\.conflicts\p2-s5queuer1-01081025308; disk-*=2(WIN-A-r1,WIN-A-r1); local-*=2(WIN-B-r1,WIN-C-r1); 期望local内容=WIN-B-r1|WIN-C-r1
+CHECK PASS | 场景5 三进程争抢同一旧基线[后台队列Enqueue] | 第2轮：初始化 BASE 为 Revision=1 | Revision=1 Content=BASE
+CHECK PASS | 场景5 三进程争抢同一旧基线[后台队列Enqueue] | 第2轮：3 个独立进程均在放行前加载旧基线 BASE(R1) | A: r1/base r1/BASE/延迟0ms；B: r1/base r1/BASE/延迟150ms；C: r1/base r1/BASE/延迟300ms
+CHECK PASS | 场景5 三进程争抢同一旧基线[后台队列Enqueue] | 第2轮：三进程竞争最多/恰好一个成功，其余两个冲突 | A: Save=True, Flush=True, 内容=WIN-A-r2；B: Save=False, Flush=False, 内容=WIN-B-r2；C: Save=False, Flush=False, 内容=WIN-C-r2
+CHECK PASS | 场景5 三进程争抢同一旧基线[后台队列Enqueue] | 第2轮：最终磁盘内容等于成功者且 JSON 可解析（胜者 A） | Winner=A, content=WIN-A-r2, Revision=2, parsed=True, sha256=3c195d4443406f9ad3bd41cc8f8d30f2df88d9d4ada6338d645d58bfcdcb8943
+CHECK PASS | 场景5 三进程争抢同一旧基线[后台队列Enqueue] | 第2轮：冲突目录保留 2 份 disk-*（胜者内容）与 2 份 local-*（败者内容） | dir=E:\Downloads\DeepSeek\p2-stress-probe\tmp\run-20261218-010810-25308\s5-queue-r2\data\projects\.conflicts\p2-s5queuer2-01081025308; disk-*=2(WIN-A-r2,WIN-A-r2); local-*=2(WIN-B-r2,WIN-C-r2); 期望local内容=WIN-B-r2|WIN-C-r2
+CHECK PASS | 场景5 三进程争抢同一旧基线[后台队列Enqueue] | 第3轮：初始化 BASE 为 Revision=1 | Revision=1 Content=BASE
+CHECK PASS | 场景5 三进程争抢同一旧基线[后台队列Enqueue] | 第3轮：3 个独立进程均在放行前加载旧基线 BASE(R1) | A: r1/base r1/BASE/延迟0ms；B: r1/base r1/BASE/延迟150ms；C: r1/base r1/BASE/延迟300ms
+CHECK PASS | 场景5 三进程争抢同一旧基线[后台队列Enqueue] | 第3轮：三进程竞争最多/恰好一个成功，其余两个冲突 | A: Save=True, Flush=True, 内容=WIN-A-r3；B: Save=False, Flush=False, 内容=WIN-B-r3；C: Save=False, Flush=False, 内容=WIN-C-r3
+CHECK PASS | 场景5 三进程争抢同一旧基线[后台队列Enqueue] | 第3轮：最终磁盘内容等于成功者且 JSON 可解析（胜者 A） | Winner=A, content=WIN-A-r3, Revision=2, parsed=True, sha256=4fc5f4057aa2a03e06b57d88de3f026709f76a4f8477bc33ccc0bff83cb15b2b
+CHECK PASS | 场景5 三进程争抢同一旧基线[后台队列Enqueue] | 第3轮：冲突目录保留 2 份 disk-*（胜者内容）与 2 份 local-*（败者内容） | dir=E:\Downloads\DeepSeek\p2-stress-probe\tmp\run-20261218-010810-25308\s5-queue-r3\data\projects\.conflicts\p2-s5queuer3-01081025308; disk-*=2(WIN-A-r3,WIN-A-r3); local-*=2(WIN-B-r3,WIN-C-r3); 期望local内容=WIN-B-r3|WIN-C-r3
+SCENARIO PASS | 场景5 三进程争抢同一旧基线[后台队列Enqueue] | 15/15 项检查通过
+INFO | 已清理本次临时数据目录：E:\Downloads\DeepSeek\p2-stress-probe\tmp\run-20261218-010810-25308
+
+===== 压力测试摘要 =====
+RESULT PASS | 场景1 双进程旧基线冲突[同步Save] | 6/6
+RESULT PASS | 场景2 同一副本连续保存与去重[同步Save] | 5/5
+RESULT PASS | 场景3 RestoreBackup后旧租约同内容ABA[同步Save] | 7/7
+RESULT PASS | 场景4 ABA后全新进程加载并保存[同步Save] | 2/2
+RESULT PASS | 场景5 三进程争抢同一旧基线[同步Save] | 15/15
+RESULT PASS | 场景1 双进程旧基线冲突[后台队列Enqueue] | 6/6
+RESULT PASS | 场景2 同一副本连续保存与去重[后台队列Enqueue] | 5/5
+RESULT PASS | 场景3 RestoreBackup后旧租约同内容ABA[后台队列Enqueue] | 7/7
+RESULT PASS | 场景4 ABA后全新进程加载并保存[后台队列Enqueue] | 2/2
+RESULT PASS | 场景5 三进程争抢同一旧基线[后台队列Enqueue] | 15/15
+SUMMARY | 场景=10 通过=10 失败=0 环境失败=0 总体=PASS
+INFO | 证据保留目录=E:\Downloads\DeepSeek\p2-stress-probe\artifacts\run-20261218-010810-25308

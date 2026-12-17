@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using GTBox.Core.Storage;
 using GTBox.Core.Translation;
 
@@ -104,7 +104,11 @@ public static class XUnityCommand
         if (o.TryGetValue("import", out var importDir))
         {
             var (matched, entries, files) = UnityXUnity.Import(project, importDir);
-            ProjectStore.Save(project);
+            if (!ProjectStore.Save(project))
+            {
+                Console.WriteLine("✗ 保存失败或被外部版本冲突拒绝；本次导入未覆盖磁盘。");
+                return 2;
+            }
             Console.WriteLine($"读了 {files.Count} 个文件、{entries} 条译文，匹配到 {matched} 条片段（已保存项目）。");
             return 0;
         }

@@ -109,6 +109,12 @@ public sealed class CoverConverter : IValueConverter
                         {
                             // 失败也缓存 null（同一 mtime 不反复重试）；文件更新后 writeUtc 变化会重新排队。
                             Cache[path] = new Entry(writeUtc, image);
+                            // 静态缓存有界：最多保留256项，超限淘汰最早修改时间的旧封面，避免长期大量换封面内存增长。
+                            if (Cache.Count > 256)
+                            {
+                                foreach (var oldKey in Cache.OrderBy(kv => kv.Value.WriteUtc).Take(Cache.Count - 192).Select(kv => kv.Key).ToList())
+                                    Cache.Remove(oldKey);
+                            }
                             Pending.Remove(path);
                         }
                         DecodeSlots.Release();
