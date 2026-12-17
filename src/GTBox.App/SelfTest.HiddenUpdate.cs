@@ -35,6 +35,8 @@ public static partial class SelfTest
             var cnResult = @"C:\用户\应用\GTBox\data\updates\update-result.txt";
             var cnScript = UpdateService.BuildUpdateScript(cnSetup, "1.2.3", cnApp, cnLog);
             var cnVbs = UpdateService.BuildUpdateLauncherVbs(script, cnSetup, cnApp, cnLog, cnResult);
+            var cnScriptWithPid = UpdateService.BuildUpdateScript(cnSetup, "1.2.3", cnApp, cnLog, 4242);
+            var cnVbsWithPid = UpdateService.BuildUpdateLauncherVbs(script, cnSetup, cnApp, cnLog, cnResult, 4242);
             Check("更新：中文路径由 VBS Unicode 环境变量传入，cmd 脚本本身保持纯 ASCII",
                 cnScript.All(c => c < 128) && cnScript.Contains("GTBOX_UPD_SETUP") && cnScript.Contains("GTBOX_UPD_RESULT")
                 && cnVbs.Contains("GTBOX_UPD_SETUP") && cnVbs.Contains("GTBOX_UPD_APP") && cnVbs.Contains("GTBOX_UPD_RESULT")
@@ -42,6 +44,29 @@ public static partial class SelfTest
                 $"ascii={cnScript.All(c => c < 128)} scriptEnv={cnScript.Contains("GTBOX_UPD_SETUP")}/{cnScript.Contains("GTBOX_UPD_RESULT")} vbsEnv={cnVbs.Contains("GTBOX_UPD_SETUP")}/{cnVbs.Contains("GTBOX_UPD_APP")}/{cnVbs.Contains("GTBOX_UPD_RESULT")} vbsSetup={cnVbs.Contains("C:\\用户\\下载\\GTBox-1.2.3-Setup.exe")} vbsApp={cnVbs.Contains("C:\\用户\\应用\\GTBox")}");
             Check("更新：安装失败回写 RC 标记时数字与重定向符之间有空格，避免 5> 被 cmd 当句柄重定向",
                 cnScript.Contains("echo FAIL %RC% >\"%RESULT%\"") && !cnScript.Contains("echo FAIL %RC%>\"%RESULT%\""), "rc-echo-spacing");
+            // 1.85.21：等待只针对本安装目录（路径经环境变量交给 PowerShell Win32_Process.ExecutablePath 精确比较），
+            // 不再出现按进程名等全机 GTBox.exe 的 tasklist；兜底等待也只按当前 PID。
+            var updateWaitOk = cnScriptWithPid.All(c => c < 128) &&
+                               cnScriptWithPid.Contains("Get-CimInstance Win32_Process") &&
+                               cnScriptWithPid.Contains("$_.ExecutablePath -ieq $target") &&
+                               cnScriptWithPid.Contains("set \"GTBOX_WAIT_TARGET=%APP%\\GTBox.exe\"") &&
+                               cnScriptWithPid.Contains("set \"WAIT_PID=%GTBOX_UPD_PID%\"") &&
+                               cnScriptWithPid.Contains("if not defined WAIT_PID set \"WAIT_PID=4242\"") &&
+                               cnScriptWithPid.Contains("tasklist /FI \"PID eq %WAIT_PID%\" /FO CSV /NH") &&
+                               !cnScriptWithPid.Contains("tasklist /FI \"IMAGENAME eq GTBox.exe\"") &&
+                               cnScript.Contains("Get-CimInstance Win32_Process") &&
+                               cnVbsWithPid.Contains("env(\"GTBOX_UPD_PID\") = \"4242\"") &&
+                               !cnVbs.Contains("GTBOX_UPD_PID");
+            Check("更新等待：只等当前 PID 与 %APP%\\GTBox.exe 完整路径，不按进程名等全机同名进程（旧调用兼容）",
+                updateWaitOk,
+                $"cim={cnScriptWithPid.Contains("Get-CimInstance Win32_Process")} pathEq={cnScriptWithPid.Contains("$_.ExecutablePath -ieq $target")} globalNameWait={cnScriptWithPid.Contains("tasklist /FI \"IMAGENAME eq GTBox.exe\"")} pidEnv={cnVbsWithPid.Contains("GTBOX_UPD_PID")}");
+            Check("更新等待：超时写 FAIL_TIMEOUT 结果标记并返回非零，不误报成功",
+                cnScript.Contains("echo FAIL_TIMEOUT>\"%RESULT%\"") &&
+                cnScript.Contains("if \"%WAIT_RC%\"==\"10\" goto wait_timeout") &&
+                cnScript.Contains("if \"%WAIT_RC%\"==\"0\" goto app_exited") &&
+                cnScript.Contains("WARN: path-aware wait unavailable") &&
+                cnScript.Contains("if %TRIES% GEQ %WAIT_SECONDS% goto wait_timeout"),
+                "timeout-marker + rc10 + pid-fallback");
 
             // 2) 提取防呆用的语言判断
             Check("提取防呆：源语言判断正确",
@@ -184,27 +209,47 @@ public static partial class SelfTest
             // 恢复脚本静态断言（用损坏前捕获的有效 manifest，不实际执行）。
             var script = UpdateService.BuildRestoreScript(@"C:\用户\数据\pre-update-20261218-100005", @"C:\程序\GTBox", @"C:\日志\restore.log", @"C:\结果\restore-result.txt", validManifest!);
             var vbs = UpdateService.BuildRestoreLauncherVbs(@"C:\用户\数据\updates\restore-last.cmd", @"C:\用户\数据\pre-update-20261218-100005", @"C:\程序\GTBox", @"C:\日志\restore.log", @"C:\结果\restore-result.txt");
+            var scriptWithPid = UpdateService.BuildRestoreScript(@"C:\用户\数据\pre-update-20261218-100005", @"C:\程序\GTBox", @"C:\日志\restore.log", @"C:\结果\restore-result.txt", validManifest!, 4242);
+            var vbsWithPid = UpdateService.BuildRestoreLauncherVbs(@"C:\用户\数据\updates\restore-last.cmd", @"C:\用户\数据\pre-update-20261218-100005", @"C:\程序\GTBox", @"C:\日志\restore.log", @"C:\结果\restore-result.txt", 4242);
             var main = validManifest!.Files.First(f => f.RelativePath == "bin/GTBox.exe");
             var cli = validManifest.Files.First(f => f.RelativePath == "bin/gtbox-cli.exe");
             var scriptOk = script.All(c => c < 128) &&
                            script.Contains("certutil -hashfile \"%BACKUP%\\bin\\GTBox.exe\" SHA256") &&
                            script.Contains("certutil -hashfile \"%APP%\\GTBox.exe\" SHA256") &&
                            script.Contains(main.Sha256) && script.Contains(cli.Sha256) &&
-                           script.Contains("tasklist /FI \"IMAGENAME eq GTBox.exe\"") &&
+                           script.Contains("Get-CimInstance Win32_Process") &&
+                           script.Contains("$_.ExecutablePath -ieq $target") &&
+                           script.Contains("set \"GTBOX_WAIT_TARGET=%APP%\\GTBox.exe\"") &&
+                           script.Contains("set \"WAIT_PID=%GTBOX_RESTORE_PID%\"") &&
+                           script.Contains("tasklist /FI \"PID eq %WAIT_PID%\" /FO CSV /NH") &&
+                           !script.Contains("tasklist /FI \"IMAGENAME eq GTBox.exe\"") &&
                            script.Contains("copy /Y /B \"%BACKUP%\\bin\\GTBox.exe\" \"%APP%\\GTBox.exe.gtbox-restore\"") &&
                            script.Contains("if errorlevel 1 goto source_bad") &&
                            script.Contains("if errorlevel 1 goto stage_fail") &&
                            script.Contains("if errorlevel 1 goto verify_fail") &&
                            script.Contains("echo OK v1.85.25>\"%RESULT%\"") &&
                            script.Contains("echo FAIL_SOURCE_HASH>\"%RESULT%\"") &&
+                           script.Contains("echo FAIL_TIMEOUT>\"%RESULT%\"") &&
+                           script.Contains("echo FAIL_MOVE>\"%RESULT%\"") &&
                            script.Contains("start \"\" \"%APP%\\GTBox.exe\"");
-            Check("恢复脚本：先验源哈希→等退出→全量暂存→替换→再验目标哈希→写结果并重启（纯 ASCII）", scriptOk,
+            Check("恢复脚本：先验源哈希→只等本目录 GTBox 退出→全量暂存→替换→再验目标哈希→写结果并重启（纯 ASCII）", scriptOk,
                 $"len={script.Length} mainHash={main.Sha256[..12]}…");
             Check("恢复启动器：wscript 隐藏运行，Unicode 环境变量传备份/安装/日志/结果路径",
                 vbs.Contains("env(\"GTBOX_RESTORE_BACKUP\")") && vbs.Contains("env(\"GTBOX_RESTORE_APP\")") &&
                 vbs.Contains("env(\"GTBOX_RESTORE_LOG\")") && vbs.Contains("env(\"GTBOX_RESTORE_RESULT\")") &&
                 vbs.Contains("sh.Run \"cmd /c \"\"" + @"C:\用户\数据\updates\restore-last.cmd" + "\"\"\", 0, False"),
                 "Unicode env + window style 0");
+            Check("恢复等待：按 %APP%\\GTBox.exe 完整路径与当前 PID 过滤（不按进程名等全机），超时/替换失败写 FAIL_* 标记",
+                scriptWithPid.All(c => c < 128) &&
+                scriptWithPid.Contains("if not defined WAIT_PID set \"WAIT_PID=4242\"") &&
+                scriptWithPid.Contains("if \"%WAIT_RC%\"==\"10\" goto timeout") &&
+                scriptWithPid.Contains("WARN: path-aware wait unavailable") &&
+                scriptWithPid.Contains("echo FAIL_TIMEOUT>\"%RESULT%\"") &&
+                scriptWithPid.Contains("echo FAIL_MOVE>\"%RESULT%\"") &&
+                scriptWithPid.Contains("echo FAIL_VERIFY>\"%RESULT%\"") &&
+                vbsWithPid.Contains("env(\"GTBOX_RESTORE_PID\") = \"4242\"") &&
+                !vbs.Contains("GTBOX_RESTORE_PID"),
+                $"cim={scriptWithPid.Contains("Get-CimInstance Win32_Process")} pathEq={scriptWithPid.Contains("$_.ExecutablePath -ieq $target")} pidFallback={scriptWithPid.Contains("WAIT_PID=4242")} vbsPid={vbsWithPid.Contains("GTBOX_RESTORE_PID")}");
 
             var invalidScriptRejected = false;
             try { UpdateService.BuildRestoreScript(@"C:\备份", @"C:\程序", @"C:\日志", @"C:\结果", new UpdateService.BackupManifest()); }

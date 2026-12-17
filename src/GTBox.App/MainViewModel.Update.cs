@@ -149,6 +149,31 @@ public partial class MainViewModel
     private bool CanCheckUpdate() => !Busy && !UpdateBusy && !UpdateDownloading && !UpdateInstalling;
     private bool CanInstallUpdateNow() => UpdateAvailable && !Busy && !UpdateBusy && !UpdateDownloading && !UpdateInstalling;
 
+    private const string InsecureFeedTitle = "不安全更新源";
+    private const string InsecureFeedCancelText = "已取消：更新源不是 HTTPS";
+
+    /// <summary>HTTP 且非回环的更新源属于明文自定义源；HTTPS 与本地回环 HTTP（自测）不算。</summary>
+    private static bool IsInsecureHttpFeed(string? url)
+    {
+        if (!Uri.TryCreate(url?.Trim(), UriKind.Absolute, out var uri)) return false;
+        return uri.Scheme.Equals(Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase) && !uri.IsLoopback;
+    }
+
+    /// <summary>手动检查/立即更新前：不安全 HTTP 源必须由用户明确确认；取消则不发起任何后续动作。</summary>
+    private bool ConfirmInsecureFeed(string feed, string cancelStage)
+    {
+        if (!IsInsecureHttpFeed(feed)) return true;
+        if (Ui.Confirm(
+                "当前更新源使用不安全的 HTTP，传输内容可能被窃听或篡改。\n\n更新源：" + feed +
+                "\n\n建议改用 HTTPS。点「确定」仍继续，点「取消」放弃。",
+                InsecureFeedTitle))
+            return true;
+        UpdateStatusText = InsecureFeedCancelText;
+        UpdateStageText = cancelStage;
+        Log.Info("更新：用户已取消：更新源不是 HTTPS");
+        return false;
+    }
+
     /// <summary>
     /// 进入任何“检查/更新”动作前先看是否已有更新在进行：
     /// 1) 上次升级仍在窗口内（pending.json 在、当前版本低于目标、尚无结果标记）→ 不重新启动安装器；
@@ -285,6 +310,21 @@ public partial class MainViewModel
         if (Busy || UpdateBusy || UpdateDownloading || UpdateInstalling) return;
         // 上次升级还在进行 / 另一个 GTBox 进程正在更新：自动检查静默跳过，手动检查提示等待，均不再弹更新确认。
         if (BlockUpdateStart(manual)) return;
+        var feed = UpdateService.FeedUrl(Settings);
+        var allowInsecureHttp = false;
+        if (IsInsecureHttpFeed(feed))
+        {
+            if (!manual)
+            {
+                // 自动检查绝不弹确认、绝不明文请求不安全 HTTP 源；只记录状态与日志，交给用户手动决定。
+                UpdateStatusText = "自动检查已跳过：更新源不是 HTTPS，请手动检查并确认或改用 HTTPS";
+                UpdateStageText = "阶段：自动检查已跳过（不安全更新源）";
+                Log.Info("更新：" + UpdateStatusText);
+                return;
+            }
+            if (!ConfirmInsecureFeed(feed, "阶段：已取消检查")) return;
+            allowInsecureHttp = true; // 仅本次用户已明确确认的清单检查放开；下载仍由 DownloadAsync 强制 HTTPS/回环
+        }
         var generation = ++_updateGeneration;
         try { _updateCheckCts?.Cancel(); _updateCheckCts?.Dispose(); } catch { }
         var cts = new CancellationTokenSource();
@@ -296,8 +336,8 @@ public partial class MainViewModel
         UpdateStageText = "阶段：正在检查更新";
         try
         {
-            var feed = UpdateService.FeedUrl(Settings);
-            var info = await Task.Run(() => UpdateChecker.CheckAsync(feed, cts.Token), cts.Token);
+            var info = await Task.Run(
+                () => UpdateChecker.CheckAsync(feed, cts.Token, allowInsecureHttp: allowInsecureHttp), cts.Token);
             if (generation != _updateGeneration || cts.IsCancellationRequested) return;
             Settings.UpdateLastCheck = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
             OnPropertyChanged(nameof(UpdateLastCheckText));
@@ -415,6 +455,9 @@ public partial class MainViewModel
 
         // 手动「立即更新」：升级窗口内或另一个进程持锁时明确提示等待，不打开下载页/不再次启动安装器。
         if (BlockUpdateStart(manual: true)) return;
+
+        // 当前更新源仍是不安全 HTTP 时，手动立即更新前再次明确确认（避免检查后残留的可用更新绕过警告）。
+        if (!ConfirmInsecureFeed(UpdateService.FeedUrl(Settings), "阶段：已取消更新")) return;
 
         if (!UpdateService.IsInstalled)
         {

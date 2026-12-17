@@ -31,6 +31,46 @@ public static partial class SelfTest
                 !UpdateChecker.IsNewer(new Version(1, 47, 0), new Version(1, 48, 0)),
                 "1.48.0>1.47.9 = true");
 
+            // ── 1b. 更新清单源安全：只允许 HTTPS；回环 HTTP 仅本地自测；非回环 HTTP 默认拒绝 ──
+            Check("更新源：HTTPS 允许",
+                UpdateChecker.IsAllowedFeedUri("https://example.com/gtbox-update.json") &&
+                UpdateChecker.IsAllowedFeedUri(UpdateChecker.DefaultFeedUrl) &&
+                UpdateChecker.IsAllowedFeedUri("HTTPS://example.com/feed.json"),
+                "https / 默认官方源 / 大写 HTTPS");
+            Check("更新源：回环 HTTP 默认允许（仅本地自测）",
+                UpdateChecker.IsAllowedFeedUri("http://127.0.0.1:5000/feed.json") &&
+                UpdateChecker.IsAllowedFeedUri("http://localhost:5000/feed.json") &&
+                UpdateChecker.IsAllowedFeedUri("http://[::1]:5000/feed.json"),
+                "127.0.0.1 / localhost / ::1");
+            Check("更新源：非回环 HTTP 默认拒绝，allowInsecureHttp=true 才允许检查",
+                !UpdateChecker.IsAllowedFeedUri("http://example.com/gtbox-update.json") &&
+                !UpdateChecker.IsAllowedFeedUri("http://192.168.1.10/feed.json") &&
+                UpdateChecker.IsAllowedFeedUri("http://example.com/gtbox-update.json", allowInsecureHttp: true) &&
+                UpdateChecker.IsAllowedFeedUri("http://192.168.1.10/feed.json", allowInsecureHttp: true),
+                "example.com / 内网 IP 默认拒绝；显式允许才通过");
+            Check("更新源：非 HTTP(S) 或非法地址始终拒绝",
+                !UpdateChecker.IsAllowedFeedUri("ftp://example.com/feed.json", allowInsecureHttp: true) &&
+                !UpdateChecker.IsAllowedFeedUri("file:///C:/gtbox-update.json", allowInsecureHttp: true) &&
+                !UpdateChecker.IsAllowedFeedUri("/feed.json", allowInsecureHttp: true) &&
+                !UpdateChecker.IsAllowedFeedUri("", allowInsecureHttp: true) &&
+                !UpdateChecker.IsAllowedFeedUri(null, allowInsecureHttp: true),
+                "ftp/file/相对/空/null");
+            Check("更新源：CheckAsync 默认拒绝非回环 HTTP（返回 null，不发请求）",
+                UpdateChecker.CheckAsync("http://example.com/gtbox-update.json").GetAwaiter().GetResult() is null,
+                "http://example.com 默认返回 null，不联网");
+            var insecureTarget = Path.Combine(AppPaths.DataDir, "selftest-update", "insecure-http.exe");
+            try { if (File.Exists(insecureTarget)) File.Delete(insecureTarget); } catch { }
+            var insecureDownloadOk = UpdateChecker.DownloadAsync(new UpdateInfo
+            {
+                Version = new Version(9, 9, 9),
+                Url = "http://example.com/GTBox-Setup.exe",
+                Sha256 = new string('a', 64),
+                Size = 1
+            }, insecureTarget).GetAwaiter().GetResult();
+            Check("更新源：清单显式允许不安全 HTTP 也不放开安装包下载",
+                !insecureDownloadOk && !File.Exists(insecureTarget),
+                "非回环 HTTP 安装包下载仍被拒绝，未落盘");
+
             // ── 2. 清单解析 ──
             var manifestJson = """
             {"version":"1.48.1","url":"https://example.com/GTBox-Setup.exe",
@@ -70,6 +110,40 @@ public static partial class SelfTest
             var remote = UpdateChecker.CheckAsync(feedUrl).GetAwaiter().GetResult();
             Check("更新：从本地服务器取到清单", remote is not null && remote.VersionText == "9.9.9",
                 remote?.Url ?? "(null)");
+            var remoteAllowed = UpdateChecker.CheckAsync(feedUrl, allowInsecureHttp: true).GetAwaiter().GetResult();
+            Check("更新：本地服务器清单显式传入 allowInsecureHttp=true 仍可取到",
+                remoteAllowed is not null && remoteAllowed.VersionText == "9.9.9",
+                remoteAllowed?.Url ?? "(null)");
+
+            // 重定向安全：本地回环清单若 302 到非回环 HTTP，默认必须拒绝且不跟随（不发外部请求）。
+            server.SetRedirect("GET /redirect-insecure.json", "http://example.com/feed.json");
+            var redirectRejected = false;
+            try
+            {
+                _ = UpdateChecker.CheckAsync($"http://127.0.0.1:{server.Port}/redirect-insecure.json")
+                    .GetAwaiter().GetResult();
+            }
+            catch (InvalidOperationException) { redirectRejected = true; }
+            Check("更新源：清单重定向到非回环 HTTP 要拒绝且不跟随",
+                redirectRejected, "回环 HTTP → http://example.com 被拦截");
+
+            server.SetRedirect("GET /redirect-pkg.exe", "http://example.com/GTBox-Setup.exe");
+            var redirectPkg = Path.Combine(dir, "redirect.exe");
+            var redirectDownloadRejected = false;
+            try
+            {
+                _ = UpdateChecker.DownloadAsync(new UpdateInfo
+                {
+                    Version = new Version(9, 9, 9),
+                    Url = $"http://127.0.0.1:{server.Port}/redirect-pkg.exe",
+                    Sha256 = goodSha,
+                    Size = payload.Length
+                }, redirectPkg).GetAwaiter().GetResult();
+            }
+            catch (InvalidOperationException) { redirectDownloadRejected = true; }
+            Check("更新源：安装包重定向到非回环 HTTP 要拒绝并清理半成品",
+                redirectDownloadRejected && !File.Exists(redirectPkg) && !File.Exists(redirectPkg + ".part"),
+                "回环 HTTP → http://example.com 安装包被拦截，无残留文件");
 
             var target = Path.Combine(dir, "pkg.exe");
             var okDownload = UpdateChecker.DownloadAsync(remote!, target).GetAwaiter().GetResult();
@@ -134,6 +208,7 @@ internal sealed class MiniHttp : IDisposable
 {
     private readonly TcpListener _listener;
     private readonly Dictionary<string, byte[]> _routes = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, string> _redirects = new(StringComparer.OrdinalIgnoreCase);
     private readonly CancellationTokenSource _cts = new();
 
     public int Port { get; }
@@ -148,6 +223,7 @@ internal sealed class MiniHttp : IDisposable
     }
 
     public void SetBody(string route, byte[] body) => _routes[route] = body;
+    public void SetRedirect(string route, string location) => _redirects[route] = location;
 
     private async Task LoopAsync()
     {
@@ -179,6 +255,14 @@ internal sealed class MiniHttp : IDisposable
                 var requestLine = sb.ToString().Split("\r\n")[0];
                 var parts = requestLine.Split(' ');
                 var route = parts.Length >= 2 ? $"{parts[0]} {parts[1]}" : "";
+
+                if (_redirects.TryGetValue(route, out var location))
+                {
+                    var redirect = Encoding.ASCII.GetBytes(
+                        $"HTTP/1.1 302 Found\r\nLocation: {location}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+                    await stream.WriteAsync(redirect);
+                    return;
+                }
 
                 if (!_routes.TryGetValue(route, out var body))
                 {

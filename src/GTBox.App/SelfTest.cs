@@ -133,6 +133,7 @@ public static partial class SelfTest
             TestMapOnly(root);
             TestGlossarySuggest(root);
             TestCommandRefresh();
+            TestBusyLeases();
             TestTrialDemo();
             TestPatchPreview(root);
             TestRgssCheat(root);

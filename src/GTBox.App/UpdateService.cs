@@ -348,10 +348,10 @@ public static class UpdateService
             var pendingTmp = PendingPath + ".tmp";
             File.WriteAllText(pendingTmp, JsonSerializer.Serialize(pending, JsonOptions), new UTF8Encoding(false));
             File.Move(pendingTmp, PendingPath, true);
-            File.WriteAllText(script, BuildUpdateScript(setupPath, targetVersion, appDir, log), new UTF8Encoding(false));
+            File.WriteAllText(script, BuildUpdateScript(setupPath, targetVersion, appDir, log, Environment.ProcessId), new UTF8Encoding(false));
             // 用 wscript 跑 VBS 无窗口启动 cmd；WSH 按 ANSI/UTF-16 BOM 读脚本，不能用 UTF-8 无 BOM。
             // 必须写 UTF-16 LE + BOM，VBS 里的中文路径/环境变量赋值才不会被按 GBK 误解码。
-            File.WriteAllText(vbs, BuildUpdateLauncherVbs(script, setupPath, appDir, log, resultPath), new UnicodeEncoding(false, true));
+            File.WriteAllText(vbs, BuildUpdateLauncherVbs(script, setupPath, appDir, log, resultPath, Environment.ProcessId), new UnicodeEncoding(false, true));
         }
         catch (Exception ex)
         {
@@ -391,16 +391,20 @@ public static class UpdateService
     /// 通过进程级 Unicode 环境变量把路径交给 cmd 脚本，避免 UTF-8 批处理在中文路径/用户名下按 OEM 代码页乱码。
     /// VBS 本身由 wscript 按 Unicode 读取；保留与单参数版本相同的隐藏启动方式。
     /// </summary>
-    public static string BuildUpdateLauncherVbs(string scriptPath, string setupPath, string appDir, string logPath, string resultPath)
+    public static string BuildUpdateLauncherVbs(string scriptPath, string setupPath, string appDir, string logPath, string resultPath, int? currentPid = null)
     {
         static string Q(string s) => "\"" + (s ?? "").Replace("\"", "\"\"") + "\"";
-        return "Set sh = CreateObject(\"WScript.Shell\")\r\n" +
+        var sb = new StringBuilder();
+        sb.Append("Set sh = CreateObject(\"WScript.Shell\")\r\n" +
                "Set env = sh.Environment(\"Process\")\r\n" +
                "env(\"GTBOX_UPD_SETUP\") = " + Q(setupPath) + "\r\n" +
                "env(\"GTBOX_UPD_APP\") = " + Q(appDir) + "\r\n" +
                "env(\"GTBOX_UPD_LOG\") = " + Q(logPath) + "\r\n" +
-               "env(\"GTBOX_UPD_RESULT\") = " + Q(resultPath) + "\r\n" +
-               "sh.Run \"cmd /c \"\"" + scriptPath + "\"\"\", 0, False\r\n";
+               "env(\"GTBOX_UPD_RESULT\") = " + Q(resultPath) + "\r\n");
+        // 当前 PID 只用于精准等待发起更新的那个进程；不传则脚本退回只按安装目录路径等待（兼容旧调用）。
+        if (currentPid is > 0) sb.Append("env(\"GTBOX_UPD_PID\") = " + Q(currentPid.Value.ToString()) + "\r\n");
+        sb.Append("sh.Run \"cmd /c \"\"" + scriptPath + "\"\"\", 0, False\r\n");
+        return sb.ToString();
     }
 
     /// <summary>wscript.exe 是 GUI 子系统程序，启动它本身不会弹控制台窗口。</summary>
@@ -412,18 +416,60 @@ public static class UpdateService
             WindowStyle = ProcessWindowStyle.Hidden
         };
 
+    /// <summary>更新脚本等待目标进程退出的默认上限（秒）；1.85.20 之前写死为 300。</summary>
+    public const int UpdateWaitTimeoutSeconds = 300;
+
+    /// <summary>恢复脚本等待目标进程退出的默认上限（秒）；1.85.20 之前写死为 120。</summary>
+    public const int RestoreWaitTimeoutSeconds = 120;
+
     /// <summary>
-    /// 生成更新脚本：等 GTBox 退出 → 静默安装（带日志）→ 重新启动。
+    /// 只等待“本安装目录”的 GTBox.exe 退出（同时覆盖调用方当前 PID），不等待其他安装目录的同名进程。
+    ///
+    /// 路径与 PID 全部经进程环境变量传入，命令文本本身固定且纯 ASCII：不拼接任何路径，不经过 cmd 的
+    /// 二次解析，也不存在单引号/百分号/引号注入；中文、空格、&amp;、括号等路径原样保留。
+    /// 返回码约定：0 = 目标进程（当前 PID 或目标路径上的 GTBox.exe）已全部退出；10 = 超时；
+    /// 其他/异常 = PowerShell 或 CIM 不可用，由 cmd 侧决定仅等当前 PID 的降级路径。
+    /// -Get-Process 检查当前 PID 时要求进程名仍是 GTBox，避免 PID 被复用后误等无关进程；
+    /// -Win32_Process.ExecutablePath 为空（无权限读取的进程）时不会把它当作目标目录实例，不会退化成全机等待。
+    /// </summary>
+    private const string WaitForTargetProcessPowerShell =
+        "$ErrorActionPreference='Stop'; " +
+        "$target=[System.IO.Path]::GetFullPath($env:GTBOX_WAIT_TARGET); " +
+        "$pid0=0; [void][int]::TryParse($env:GTBOX_WAIT_PID,[ref]$pid0); " +
+        "$secs=0; [void][int]::TryParse($env:GTBOX_WAIT_SECONDS,[ref]$secs); " +
+        "if($secs -le 0){$secs=120}; " +
+        "$deadline=(Get-Date).AddSeconds($secs); " +
+        "while($true){ " +
+        "$alive=$false; " +
+        "if($pid0 -gt 0){ $p=Get-Process -Id $pid0 -ErrorAction SilentlyContinue; if($p -and ($p.ProcessName -ieq 'GTBox')){ $alive=$true } }; " +
+        "if(-not $alive){ $hits=@(Get-CimInstance Win32_Process -Filter 'Name=''GTBox.exe''' -ErrorAction Stop | Where-Object { $_.ExecutablePath -and ($_.ExecutablePath -ieq $target) }); if($hits.Count -gt 0){ $alive=$true } }; " +
+        "if(-not $alive){ exit 0 }; " +
+        "if((Get-Date) -ge $deadline){ exit 10 }; " +
+        "Start-Sleep -Milliseconds 500 " +
+        "}";
+
+    /// <summary>
+    /// 生成更新脚本：等本安装目录的 GTBox 退出 → 静默安装（带日志）→ 重新启动。
     /// 单独拆出来是为了能在自测里检查脚本内容，不用真的跑安装。
     /// </summary>
-    public static string BuildUpdateScript(string setupPath, string targetVersion, string appDir, string logPath)
+    /// <param name="currentPid">
+    /// 本次更新发起进程 PID（<see cref="RunInstaller"/> 传 <see cref="Environment.ProcessId"/>）。脚本会先等它退出，
+    /// 再针对 <paramref name="appDir"/>\GTBox.exe 的完整路径等待同目录其他实例；不传则只按路径等待（兼容旧调用）。
+    /// </param>
+    /// <param name="timeoutSeconds">等待上限（秒），默认 300；仅自测会用较小值验证超时标记。</param>
+    public static string BuildUpdateScript(string setupPath, string targetVersion, string appDir, string logPath, int? currentPid = null, int timeoutSeconds = UpdateWaitTimeoutSeconds)
     {
         // 兼容直接运行脚本的调试：ASCII 路径作为 fallback；正常由 VBS 通过 Unicode 环境变量覆盖（支持中文路径）。
         static string Ascii(string s) => s.All(c => c < 128) ? s : "";
+        if (timeoutSeconds <= 0) timeoutSeconds = UpdateWaitTimeoutSeconds;
         var resultPath = Path.Combine(Path.GetDirectoryName(logPath) ?? "", "..", "updates", "update-result.txt");
+        // 常量 PowerShell 片段经插值占位符写入，片段自身的 { } 不会被 C# 当成插值。
+        var waitCommand = WaitForTargetProcessPowerShell;
+        // 直接调试脚本时可能没有经过 VBS 的进程环境：把生成脚本时的当前 PID 作为兜底（生产由 GTBOX_UPD_PID 覆盖，值相同）。
+        var pidFallback = currentPid is > 0 ? $"if not defined WAIT_PID set \"WAIT_PID={currentPid.Value}\"" : "";
         return $"""
 @echo off
-setlocal enabledelayedexpansion
+setlocal EnableExtensions DisableDelayedExpansion
 set "LOG=%GTBOX_UPD_LOG%"
 set "SETUP=%GTBOX_UPD_SETUP%"
 set "APP=%GTBOX_UPD_APP%"
@@ -432,20 +478,29 @@ if not defined LOG set "LOG={Ascii(logPath)}"
 if not defined SETUP set "SETUP={Ascii(setupPath)}"
 if not defined APP set "APP={Ascii(appDir)}"
 if not defined RESULT set "RESULT={Ascii(resultPath)}"
+set "WAIT_PID=%GTBOX_UPD_PID%"
+{pidFallback}
+set "WAIT_SECONDS={timeoutSeconds}"
+set "GTBOX_WAIT_TARGET=%APP%\GTBox.exe"
+set "GTBOX_WAIT_PID=%WAIT_PID%"
+set "GTBOX_WAIT_SECONDS=%WAIT_SECONDS%"
+echo [%date% %time%] waiting for GTBox to exit (install dir only: "%APP%\GTBox.exe"; pid=%WAIT_PID%) >> "%LOG%"
+powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "{waitCommand}" 2>>"%LOG%"
+set "WAIT_RC=%ERRORLEVEL%"
+if "%WAIT_RC%"=="0" goto app_exited
+if "%WAIT_RC%"=="10" goto wait_timeout
+echo [%date% %time%] WARN: path-aware wait unavailable (rc=%WAIT_RC%), falling back to current PID only >> "%LOG%"
+if not defined WAIT_PID goto app_exited
 set TRIES=0
-echo [%date% %time%] waiting for GTBox to exit >> "%LOG%"
-:waitapp
-tasklist /FI "IMAGENAME eq GTBox.exe" 2>nul | find /I "GTBox.exe" >nul
-if not errorlevel 1 (
-  set /a TRIES+=1
-  if !TRIES! GEQ 300 (
-    echo [%date% %time%] waited 5 minutes, GTBox still running, abort update >> "%LOG%"
-    exit /b 1
-  )
-  timeout /t 1 /nobreak >nul
-  goto waitapp
-)
-echo [%date% %time%] installing {targetVersion} >> "%LOG%"
+:waitpid
+tasklist /FI "PID eq %WAIT_PID%" /FO CSV /NH 2>nul | find /I "GTBox.exe" >nul
+if errorlevel 1 goto app_exited
+set /a TRIES+=1
+if %TRIES% GEQ %WAIT_SECONDS% goto wait_timeout
+timeout /t 1 /nobreak >nul
+goto waitpid
+:app_exited
+echo [%date% %time%] target GTBox exited, installing {targetVersion} >> "%LOG%"
 "%SETUP%" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /FORCECLOSEAPPLICATIONS /DIR="%APP%" /LOG="%LOG%.install.log"
 set "RC=%ERRORLEVEL%"
 echo [%date% %time%] installer exit code %RC% >> "%LOG%"
@@ -457,7 +512,7 @@ if "%RC%"=="0" (
     start "" "%APP%\GTBox.exe"
   ) else (
     echo FAIL_NOBINARY>"%RESULT%"
-    echo [%date% %time%] GTBox.exe not found in %APP% >> "%LOG%"
+    echo [%date% %time%] GTBox.exe not found in "%APP%" >> "%LOG%"
   )
 ) else (
   echo FAIL %RC% >"%RESULT%"
@@ -466,6 +521,11 @@ if "%RC%"=="0" (
   if exist "%APP%\GTBox.exe" start "" "%APP%\GTBox.exe"
 )
 endlocal
+exit /b 0
+:wait_timeout
+echo [%date% %time%] FAIL_TIMEOUT: waited %WAIT_SECONDS%s for GTBox in "%APP%" to exit, abort update >> "%LOG%"
+echo FAIL_TIMEOUT>"%RESULT%"
+exit /b 1
 """;
     }
 
@@ -473,16 +533,20 @@ endlocal
     /// 生成“恢复上次版本”的隐藏启动器：通过进程级 Unicode 环境变量传路径（兼容中文路径），
     /// 恢复脚本自身只含 ASCII。沿用 wscript 隐藏 cmd 的无窗口模式。
     /// </summary>
-    public static string BuildRestoreLauncherVbs(string scriptPath, string backupDir, string appDir, string logPath, string resultPath)
+    public static string BuildRestoreLauncherVbs(string scriptPath, string backupDir, string appDir, string logPath, string resultPath, int? currentPid = null)
     {
         static string Q(string s) => "\"" + (s ?? "").Replace("\"", "\"\"") + "\"";
-        return "Set sh = CreateObject(\"WScript.Shell\")\r\n" +
+        var sb = new StringBuilder();
+        sb.Append("Set sh = CreateObject(\"WScript.Shell\")\r\n" +
                "Set env = sh.Environment(\"Process\")\r\n" +
                "env(\"GTBOX_RESTORE_BACKUP\") = " + Q(backupDir) + "\r\n" +
                "env(\"GTBOX_RESTORE_APP\") = " + Q(appDir) + "\r\n" +
                "env(\"GTBOX_RESTORE_LOG\") = " + Q(logPath) + "\r\n" +
-               "env(\"GTBOX_RESTORE_RESULT\") = " + Q(resultPath) + "\r\n" +
-               "sh.Run \"cmd /c \"\"" + scriptPath + "\"\"\", 0, False\r\n";
+               "env(\"GTBOX_RESTORE_RESULT\") = " + Q(resultPath) + "\r\n");
+        // 当前 PID 用于精准等待发起恢复的进程；不传则脚本只按安装目录路径等待（兼容旧调用）。
+        if (currentPid is > 0) sb.Append("env(\"GTBOX_RESTORE_PID\") = " + Q(currentPid.Value.ToString()) + "\r\n");
+        sb.Append("sh.Run \"cmd /c \"\"" + scriptPath + "\"\"\", 0, False\r\n");
+        return sb.ToString();
     }
 
     /// <summary>
@@ -491,9 +555,12 @@ endlocal
     /// 任一预检失败都不会改动现有文件；失败时尽量重新拉起当前 exe，日志写入 restore.log。
     /// 单独拆出便于自测检查内容，不真的执行复制。
     /// </summary>
-    public static string BuildRestoreScript(string backupDir, string appDir, string logPath, string resultPath, BackupManifest manifest)
+    /// <param name="currentPid">发起恢复的当前进程 PID（<see cref="TryScheduleRestoreLastBackup"/> 传 <see cref="Environment.ProcessId"/>）；不传则仅按路径等待。</param>
+    /// <param name="timeoutSeconds">等待上限（秒），默认 120；仅自测会用较小值验证超时标记。</param>
+    public static string BuildRestoreScript(string backupDir, string appDir, string logPath, string resultPath, BackupManifest manifest, int? currentPid = null, int timeoutSeconds = RestoreWaitTimeoutSeconds)
     {
         static string Ascii(string s) => s.All(c => c < 128) ? s : "";
+        if (timeoutSeconds <= 0) timeoutSeconds = RestoreWaitTimeoutSeconds;
         var version = new string((manifest.FromVersion ?? "").Where(c => char.IsDigit(c) || c == '.').ToArray());
         if (version.Length == 0) version = "unknown";
 
@@ -534,16 +601,29 @@ endlocal
             sb.AppendLine("if errorlevel 1 goto source_bad");
         }
 
-        // 2) 等本程序的 GTBox 进程全部退出（与更新脚本相同的 tasklist 判定；只观察进程名，不杀其他进程）。
+        // 2) 只等本安装目录的 GTBox.exe 退出：先等发起恢复的当前 PID，再按完整路径过滤同目录的其他实例；
+        //    其他安装目录的同名进程不参与等待（旧实现按进程名 tasklist 会等全机，恢复会被外部实例阻塞）。
+        sb.AppendLine("set \"WAIT_PID=%GTBOX_RESTORE_PID%\"");
+        if (currentPid is > 0) sb.AppendLine("if not defined WAIT_PID set \"WAIT_PID=" + currentPid.Value.ToString() + "\"");
+        sb.AppendLine("set \"WAIT_SECONDS=" + timeoutSeconds + "\"");
+        sb.AppendLine("set \"GTBOX_WAIT_TARGET=%APP%\\GTBox.exe\"");
+        sb.AppendLine("set \"GTBOX_WAIT_PID=%WAIT_PID%\"");
+        sb.AppendLine("set \"GTBOX_WAIT_SECONDS=%WAIT_SECONDS%\"");
+        sb.AppendLine("echo [%date% %time%] waiting for GTBox to exit (install dir only: \"%APP%\\GTBox.exe\"; pid=%WAIT_PID%) >> \"%LOG%\"");
+        sb.AppendLine("powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \"" + WaitForTargetProcessPowerShell + "\" 2>>\"%LOG%\"");
+        sb.AppendLine("set \"WAIT_RC=%ERRORLEVEL%\"");
+        sb.AppendLine("if \"%WAIT_RC%\"==\"0\" goto app_exited");
+        sb.AppendLine("if \"%WAIT_RC%\"==\"10\" goto timeout");
+        sb.AppendLine("echo [%date% %time%] WARN: path-aware wait unavailable (rc=%WAIT_RC%), falling back to current PID only >> \"%LOG%\"");
+        sb.AppendLine("if not defined WAIT_PID goto app_exited");
         sb.AppendLine("set TRIES=0");
-        sb.AppendLine("echo [%date% %time%] waiting for GTBox to exit >> \"%LOG%\"");
-        sb.AppendLine(":waitapp");
-        sb.AppendLine("tasklist /FI \"IMAGENAME eq GTBox.exe\" 2>nul | find /I \"GTBox.exe\" >nul");
+        sb.AppendLine(":waitpid");
+        sb.AppendLine("tasklist /FI \"PID eq %WAIT_PID%\" /FO CSV /NH 2>nul | find /I \"GTBox.exe\" >nul");
         sb.AppendLine("if errorlevel 1 goto app_exited");
         sb.AppendLine("set /a TRIES+=1");
-        sb.AppendLine("if %TRIES% GEQ 120 goto timeout");
+        sb.AppendLine("if %TRIES% GEQ %WAIT_SECONDS% goto timeout");
         sb.AppendLine("timeout /t 1 /nobreak >nul");
-        sb.AppendLine("goto waitapp");
+        sb.AppendLine("goto waitpid");
         sb.AppendLine(":app_exited");
 
         // 3) 全部先复制到同目录暂存文件，任一失败都不动现有 exe。
@@ -587,7 +667,7 @@ endlocal
         sb.AppendLine("echo FAIL_APP_MISSING>\"%RESULT%\"");
         sb.AppendLine("exit /b 1");
         sb.AppendLine(":timeout");
-        sb.AppendLine("echo [%date% %time%] FAIL_TIMEOUT: GTBox still running after 120s, nothing changed >> \"%LOG%\"");
+        sb.AppendLine("echo [%date% %time%] FAIL_TIMEOUT: GTBox in install dir still running after %WAIT_SECONDS%s, nothing changed >> \"%LOG%\"");
         sb.AppendLine("echo FAIL_TIMEOUT>\"%RESULT%\"");
         sb.AppendLine("exit /b 1");
         sb.AppendLine(":stage_fail");
@@ -648,9 +728,9 @@ endlocal
             var vbs = RestoreLauncherPath;
             var log = RestoreLogPath;
             var result = RestoreResultPath;
-            var scriptText = BuildRestoreScript(candidate.DirectoryPath, AppDirectory, log, result, manifest);
+            var scriptText = BuildRestoreScript(candidate.DirectoryPath, AppDirectory, log, result, manifest, Environment.ProcessId);
             File.WriteAllText(script, scriptText, new UTF8Encoding(false));
-            File.WriteAllText(vbs, BuildRestoreLauncherVbs(script, candidate.DirectoryPath, AppDirectory, log, result), new UnicodeEncoding(false, true));
+            File.WriteAllText(vbs, BuildRestoreLauncherVbs(script, candidate.DirectoryPath, AppDirectory, log, result, Environment.ProcessId), new UnicodeEncoding(false, true));
             try { if (File.Exists(result)) File.Delete(result); } catch { }
             Process? launcher;
             try { launcher = Process.Start(BuildLauncher(vbs)); }

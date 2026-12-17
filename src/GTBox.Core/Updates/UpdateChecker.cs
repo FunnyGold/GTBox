@@ -26,13 +26,33 @@ public static class UpdateChecker
     public const string DefaultFeedUrl =
         "https://github.com/FunnyGold/GTBox/releases/latest/download/gtbox-update.json";
 
-    public static async Task<UpdateInfo?> CheckAsync(string feedUrl, CancellationToken ct = default)
+    /// <summary>最多跟随的安全重定向次数（每一跳都先校验，避免被重定向到明文地址）。</summary>
+    private const int MaxSafeRedirects = 10;
+
+    private const string UnsafeRedirectMessage =
+        "更新地址重定向到了不被允许的地址：仅允许 HTTPS（回环 HTTP 仅限本地自测）";
+
+    /// <summary>
+    /// 检查更新清单。默认只允许 HTTPS；回环 HTTP（127.0.0.1 / localhost / ::1）仅用于本地自测。
+    /// 非回环 HTTP 在默认参数下直接返回 null（不发请求）；只有调用方在用户明确确认后传入
+    /// allowInsecureHttp=true 才允许检查。重定向逐跳校验，不允许从 HTTPS 降级到非回环 HTTP。
+    /// 该开关只影响清单检查，安装包下载始终由 <see cref="DownloadAsync"/> 强制 HTTPS/回环。
+    /// </summary>
+    public static async Task<UpdateInfo?> CheckAsync(string feedUrl, CancellationToken ct = default, bool allowInsecureHttp = false)
     {
         if (string.IsNullOrWhiteSpace(feedUrl)) return null;
-        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
+        var trimmed = feedUrl.Trim();
+        if (!IsAllowedFeedUri(trimmed, allowInsecureHttp)) return null;
+
+        using var handler = new HttpClientHandler { AllowAutoRedirect = false };
+        using var http = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(20) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
 
-        var json = await http.GetStringAsync(feedUrl.Trim(), ct);
+        using var response = await GetWithSafeRedirectsAsync(
+            http, new Uri(trimmed, UriKind.Absolute), HttpCompletionOption.ResponseHeadersRead,
+            uri => IsAllowedFeedUri(uri.AbsoluteUri, allowInsecureHttp), ct);
+        response.EnsureSuccessStatusCode();
+        var json = await response.Content.ReadAsStringAsync(ct);
         return Parse(json);
     }
 
@@ -95,6 +115,20 @@ public static class UpdateChecker
     public const long MaxDownloadBytes = 512L * 1024 * 1024;
     public static readonly TimeSpan ReadStallTimeout = TimeSpan.FromSeconds(60);
 
+    /// <summary>
+    /// 检查更新清单源是否允许：仅 HTTPS；回环 HTTP（127.0.0.1 / localhost / ::1）仅用于本地自测。
+    /// 默认拒绝非回环 HTTP（公网/内网自定义源）；allowInsecureHttp=true 时仅放开清单检查的 HTTP 限制，
+    /// 仍拒绝 ftp/file/相对地址等非 HTTP(S) 地址。
+    /// </summary>
+    public static bool IsAllowedFeedUri(string? url, bool allowInsecureHttp = false)
+    {
+        if (string.IsNullOrWhiteSpace(url)) return false;
+        if (!Uri.TryCreate(url.Trim(), UriKind.Absolute, out var uri)) return false;
+        if (uri.Scheme.Equals(Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)) return true;
+        if (!uri.Scheme.Equals(Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase)) return false;
+        return allowInsecureHttp || uri.IsLoopback;
+    }
+
     /// <summary>只允许 HTTPS 下载；自测回环 HTTP 例外。避免自定义源/重定向把执行文件降级为明文。</summary>
     public static bool IsAllowedDownloadUri(string? raw)
     {
@@ -114,7 +148,8 @@ public static class UpdateChecker
         if (info.Size > MaxDownloadBytes) return false;
         var partPath = destPath + ".part";
         try { if (File.Exists(partPath)) File.Delete(partPath); } catch { }
-        using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(20) };
+        using var handler = new HttpClientHandler { AllowAutoRedirect = false };
+        using var http = new HttpClient(handler) { Timeout = TimeSpan.FromMinutes(20) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
 
         var dir = Path.GetDirectoryName(destPath);
@@ -122,7 +157,10 @@ public static class UpdateChecker
 
         try
         {
-            using var response = await http.GetAsync(info.Url, HttpCompletionOption.ResponseHeadersRead, ct);
+            // 逐跳校验重定向：即使初始 URL 是 HTTPS，也不允许被重定向到明文 HTTP 安装包地址。
+            using var response = await GetWithSafeRedirectsAsync(
+                http, new Uri(info.Url, UriKind.Absolute), HttpCompletionOption.ResponseHeadersRead,
+                uri => IsAllowedDownloadUri(uri.AbsoluteUri), ct);
             response.EnsureSuccessStatusCode();
             var headerLen = response.Content.Headers.ContentLength;
             if (headerLen > MaxDownloadBytes) throw new IOException("更新包超过安全大小上限");
@@ -176,6 +214,58 @@ public static class UpdateChecker
         await using var fs = File.OpenRead(path);
         var hash = await SHA256.HashDataAsync(fs, ct);
         return Convert.ToHexString(hash).ToLowerInvariant();
+    }
+
+    /// <summary>
+    /// 手动跟随重定向（HttpClient 关闭自动重定向）：每一跳在发请求前先用 isAllowed 校验，
+    /// 最终响应再核对 RequestMessage.RequestUri；任何一跳不被允许立即抛出明确异常，不读取其响应体。
+    /// </summary>
+    private static async Task<HttpResponseMessage> GetWithSafeRedirectsAsync(
+        HttpClient http, Uri start, HttpCompletionOption completion,
+        Func<Uri, bool> isAllowed, CancellationToken ct)
+    {
+        var current = start;
+        for (var hop = 0; ; hop++)
+        {
+            if (!isAllowed(current)) throw new InvalidOperationException(UnsafeRedirectMessage);
+            var response = await http.GetAsync(current, completion, ct);
+            var code = (int)response.StatusCode;
+            if (code is 301 or 302 or 303 or 307 or 308)
+            {
+                var location = response.Headers.Location;
+                if (location is null)
+                {
+                    try { EnsureFinalUriAllowed(response, isAllowed); }
+                    catch { response.Dispose(); throw; }
+                    return response;
+                }
+                response.Dispose();
+                if (hop >= MaxSafeRedirects) throw new InvalidOperationException("更新地址重定向次数过多，已中止");
+                Uri next;
+                try { next = location.IsAbsoluteUri ? location : new Uri(current, location); }
+                catch { throw new InvalidOperationException("更新地址重定向目标无效，已中止"); }
+                // 下一跳在发请求前即校验：非回环 HTTP / 非 HTTP(S) 直接拒绝，绝不向其发送请求。
+                if (!isAllowed(next)) throw new InvalidOperationException(UnsafeRedirectMessage);
+                current = next;
+                continue;
+            }
+            try
+            {
+                EnsureFinalUriAllowed(response, isAllowed);
+            }
+            catch
+            {
+                response.Dispose();
+                throw;
+            }
+            return response;
+        }
+    }
+
+    private static void EnsureFinalUriAllowed(HttpResponseMessage response, Func<Uri, bool> isAllowed)
+    {
+        var finalUri = response.RequestMessage?.RequestUri;
+        if (finalUri is null || !isAllowed(finalUri)) throw new InvalidOperationException(UnsafeRedirectMessage);
     }
 
     private static string? GetString(JsonElement root, string name)
