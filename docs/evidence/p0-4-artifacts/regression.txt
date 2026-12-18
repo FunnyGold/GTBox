@@ -1,0 +1,38 @@
+﻿PASS 有效内嵌 PCK v1：Detect 识别为 godot | godot/80 exe 里嵌了 Godot 资源包（GDPC）
+PASS 有效内嵌 PCK v1：ScanFolder 收录 1 条 | count=1
+PASS 有效内嵌 PCK v2：Detect 识别为 godot | godot/80 exe 里嵌了 Godot 资源包（GDPC）
+PASS 有效内嵌 PCK v2：ScanFolder 收录 1 条 | count=1
+PASS 有效内嵌 PCK v3：Detect 识别为 godot | godot/80 exe 里嵌了 Godot 资源包（GDPC）
+PASS 有效内嵌 PCK v3：ScanFolder 收录 1 条 | count=1
+PASS 有效内嵌 PCK v4：Detect 识别为 godot | godot/80 exe 里嵌了 Godot 资源包（GDPC）
+PASS 有效内嵌 PCK v4：ScanFolder 收录 1 条 | count=1
+PASS GTBox 自有名 GTBox.exe：不进入候选 | candidates=
+PASS GTBox 自有名 GTBox.exe：Detect 也不判 Godot 游戏（只做结构校验）
+PASS GTBox 自有名 gtbox-cli.exe：不进入候选 | candidates=
+PASS GTBox 自有名 gtbox-cli.exe：Detect 也不判 Godot 游戏（只做结构校验）
+PASS GTBox 自有名 backup-gtbox-cli.exe：不进入候选 | candidates=
+PASS GTBox 自有名 backup-gtbox-cli.exe：Detect 也不判 Godot 游戏（只做结构校验）
+PASS GTBox 自有名 backup-GTBox.exe：不进入候选 | candidates=
+PASS GTBox 自有名 backup-GTBox.exe：Detect 也不判 Godot 游戏（只做结构校验）
+PASS GTBox 自有名全部排除，仅保留同字节的普通 Game.exe | count=1 hit=C:\Users\Administrator\AppData\Local\Temp\gtbox-p04-gdpc-5d57617089ab42bbb22e3862429256ee\own-names\control-game\Game.exe
+PASS pre-update-*/webview2/node_modules/点目录被跳过，普通子目录保留 | count=1 hit=C:\Users\Administrator\AppData\Local\Temp\gtbox-p04-gdpc-5d57617089ab42bbb22e3862429256ee\skip-dirs\data\real-game
+PASS 非 Godot 样本 absurd-version：不识别为 godot且不入库 | detect=generic/10 scan=0
+PASS 非 Godot 样本 bad-format：不识别为 godot且不入库 | detect=generic/10 scan=0
+PASS 非 Godot 样本 bad-start-magic：不识别为 godot且不入库 | detect=generic/10 scan=0
+PASS 非 Godot 样本 harmless：不识别为 godot且不入库 | detect=generic/10 scan=0
+PASS 非 Godot 样本 mid-pck-no-footer：不识别为 godot且不入库 | detect=generic/10 scan=0
+PASS 非 Godot 样本 size-overflow：不识别为 godot且不入库 | detect=generic/10 scan=0
+PASS 非 Godot 样本 trailer-only：不识别为 godot且不入库 | detect=generic/10 scan=0
+PASS 非 Godot 样本 zero-size：不识别为 godot且不入库 | detect=generic/10 scan=0
+PASS 非 Godot 样本 zero-version：不识别为 godot且不入库 | detect=generic/10 scan=0
+PASS 外部 .pck：仍识别为 godot(88) | godot/88 scan=1 检测到 .pck 资源包
+PASS 真实内嵌样本 Going Flat (v2)：Detect=godot 且页脚起点可解析 | godot/80 size=682295936 pckStart=97528320
+PASS 真实内嵌样本 InterdimensionalTFRogueWIN (v3)：Detect=godot 且页脚起点可解析 | godot/80 size=204292256 pckStart=104887296
+PASS 真实内嵌样本 ZombieSurvivalGame (v4)：Detect=godot 且页脚起点可解析 | godot/80 size=98556872 pckStart=84874240
+PASS 真实内嵌样本 Project Hadal V0.3141：Detect=godot 且页脚起点可解析 | godot/80 size=262593976 pckStart=96684032
+PASS 真实外部样本 Succ.pck：目录识别为 godot(88) | godot/88 检测到 .pck 资源包
+PASS H 自有 exe backup-gtbox-cli.exe：Detect 非 godot 且扫描目录不收录 | detect=generic/0 listed=False
+PASS H 自有 exe gtbox-cli.exe：Detect 非 godot 且扫描目录不收录 | detect=generic/0 listed=False
+PASS H 自有 exe GTBox.exe：Detect 非 godot 且扫描目录不收录 | detect=generic/0 listed=False
+PASS H 自有 exe backup-GTBox.exe：Detect 非 godot 且扫描目录不收录 | detect=generic/0 listed=False
+SUMMARY pass=37 fail=0 skip=0

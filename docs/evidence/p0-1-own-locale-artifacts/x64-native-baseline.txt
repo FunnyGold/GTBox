@@ -1,0 +1,32 @@
+== gtbox_locale_probe ==
+pid=28468
+arch=x64
+getAcp=936
+getOemCp=936
+userDefaultLCID=0x0804
+systemDefaultLCID=0x0804
+userDefaultLangID=0x0804
+userDefaultUILanguage=0x0804
+localeInfoW_nativeLangName=中文(简体)
+localeInfoW_dayName1=星期一
+localeInfoW_0409_currency=$
+localeInfoW_0409_shortDate=M/d/yyyy
+localeInfoA_0409_dayName1Hex=4d6f6e646179
+wc2mbAcp_日本語_hex=c8d5b1bed55a
+mb2wcAcp_roundtrip=日本語
+getTimeZoneInformation_rc=0
+tzBias=-480
+tzStandardName=中国标准时间
+tzDaylightName=中国夏令时
+getLocalTime=2026-12-19T00:33:17
+getSystemTime=2026-12-18T16:33:17
+getDateFormatW_user_shortDate=2026/12/19
+getDateFormatW_user_longDate=2026年12月19日
+getTimeFormatW_user_time=0:33:17
+getCurrencyFormatW_0409_1234_5=$1,234.50
+createDirectoryA_sjis_rc=1
+createDirectoryA_sjis_lastError=6
+createFileA_sjis_ok=1
+getFileAttributesW_unicode_ok=0
+readBack_via_CreateFileW=
+== probe end ==

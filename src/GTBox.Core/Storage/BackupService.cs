@@ -901,35 +901,55 @@ public sealed class BackupService
             return (false, bad);
         }
 
-        // 第二步：预检全部通过后才落盘。每个文件先复制到同目录临时文件并再次校验 SHA-256/大小，
-        // 通过后才原子替换目标，绝不把坏数据盖进存档目录。
-        int copied = 0, added = 0, replaced = 0;
+        // 第二步：P0-6 事务提交。先把全部文件复制到目标卷上的独立暂存目录并校验 SHA-256/大小，
+        // 全部通过后才提交；提交时把将被覆盖的原文件移到回滚目录，任何一步失败都逆序恢复已改文件。
+        string targetRoot;
+        try { targetRoot = Path.TrimEndingDirectorySeparator(Path.GetFullPath(targetDir)); }
+        catch (Exception ex) { return (false, "还原目标目录路径非法，拒绝还原：" + ex.Message); }
+        var stageParent = Path.GetDirectoryName(targetRoot);
+        if (string.IsNullOrEmpty(stageParent)) stageParent = targetRoot;
+        var stageDir = Path.Combine(stageParent, ".gtbox-restore-stage-" + Guid.NewGuid().ToString("N"));
+        var staged = new List<(string Rel, string Stage, string Dst)>();
+        int copied, added, replaced;
         try
         {
-            foreach (var (entry, src, dst) in plan)
+            Directory.CreateDirectory(stageDir);
+            for (var i = 0; i < plan.Count; i++)
             {
-                var existed = File.Exists(dst);
-                Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
-                if (existed) File.SetAttributes(dst, FileAttributes.Normal);
-                var tmp = dst + ".gtbox-restore-" + Guid.NewGuid().ToString("N")[..6];
-                try
-                {
-                    File.Copy(src, tmp, true);
-                    var (sha, length) = HashFile(tmp);
-                    if (length != entry.Size || !string.Equals(sha, entry.Sha256, StringComparison.OrdinalIgnoreCase))
-                        throw new IOException($"{entry.Path}：复制后校验失败（SHA-256/大小不符），未覆盖目标");
-                    File.Move(tmp, dst, true);
-                }
-                finally { try { if (File.Exists(tmp)) File.Delete(tmp); } catch { } }
-                copied++;
-                if (existed) replaced++; else added++;
+                var (entry, src, dst) = plan[i];
+                if (Directory.Exists(dst)) throw new IOException($"{entry.Path}：目标位置是目录，无法写入文件");
+                var tmp = Path.Combine(stageDir, "f-" + i + "-" + Guid.NewGuid().ToString("N") + ".tmp");
+                File.Copy(src, tmp, true);
+                var (sha, length) = HashFile(tmp);
+                if (length != entry.Size || !string.Equals(sha, entry.Sha256, StringComparison.OrdinalIgnoreCase))
+                    throw new IOException($"{entry.Path}：暂存副本校验失败（SHA-256/大小不符）");
+                staged.Add((entry.Path, tmp, dst));
             }
         }
         catch (Exception ex)
         {
-            var fail = $"还原存档失败：{ex.Message}（已成功还原 {copied} 个，其余未动）";
+            try { if (Directory.Exists(stageDir)) Directory.Delete(stageDir, true); } catch { }
+            var fail = $"还原存档失败：{ex.Message}（未改动任何目标文件）";
             Log.Warn(fail);
             return (false, fail);
+        }
+
+        try
+        {
+            var commit = CommitStagedFiles(staged, targetRoot, stageParent);
+            if (!commit.ok)
+            {
+                var fail = "还原存档失败：" + commit.message;
+                Log.Warn(fail);
+                return (false, fail);
+            }
+            copied = commit.copied;
+            added = commit.added;
+            replaced = commit.replaced;
+        }
+        finally
+        {
+            try { if (Directory.Exists(stageDir)) Directory.Delete(stageDir, true); } catch { }
         }
 
         var msg = $"已恢复 {copied} 个存档文件到 {targetDir}" +
@@ -937,6 +957,109 @@ public sealed class BackupService
                   "。注意：备份里没有的旧存档不会被删除。";
         Log.Info(msg);
         return (copied == plan.Count && copied > 0, msg);
+    }
+
+    /// <summary>
+    /// P0-6：把已校验的暂存文件作为一个事务提交到目标目录。提交前每个目标若存在先移到同卷回滚目录；
+    /// 任一替换失败，逆序恢复已覆盖的原文件、删除本次新增文件与新建的空目录。
+    /// 回滚本身失败时保留回滚目录（绝不清理原文件最后副本）并在消息中明确报告。
+    /// </summary>
+    private static (bool ok, string message, int copied, int added, int replaced) CommitStagedFiles(
+        IReadOnlyList<(string Rel, string Stage, string Dst)> staged, string targetRoot, string rollbackParent)
+    {
+        var rollbackDir = Path.Combine(rollbackParent, ".gtbox-restore-orig-" + Guid.NewGuid().ToString("N"));
+        var originals = new List<(string BackupPath, string Dst, bool Existed)>();
+        var createdDirs = new List<string>();
+        var copied = 0; var added = 0; var replaced = 0;
+        var keepRollbackDir = false;
+        try
+        {
+            foreach (var s in staged)
+                if (Directory.Exists(s.Dst)) throw new IOException($"{s.Rel}：目标位置是目录，无法写入文件");
+            Directory.CreateDirectory(rollbackDir);
+            var index = 0;
+            foreach (var s in staged)
+            {
+                EnsureTrackedDirectory(Path.GetDirectoryName(s.Dst)!, createdDirs);
+                var existed = File.Exists(s.Dst);
+                var backupPath = Path.Combine(rollbackDir, "orig-" + index++);
+                if (existed)
+                {
+                    // 保留原文件字节与属性：同卷 Move 到回滚目录，不重新编码。
+                    File.SetAttributes(s.Dst, FileAttributes.Normal);
+                    File.Move(s.Dst, backupPath);
+                }
+                originals.Add((backupPath, s.Dst, existed));
+                File.Move(s.Stage, s.Dst);
+                copied++;
+                if (existed) replaced++; else added++;
+            }
+            return (true, "", copied, added, replaced);
+        }
+        catch (Exception ex)
+        {
+            var rollbackErrors = new List<string>();
+            for (var i = originals.Count - 1; i >= 0; i--)
+            {
+                var o = originals[i];
+                try
+                {
+                    if (o.Existed)
+                    {
+                        if (File.Exists(o.Dst)) { File.SetAttributes(o.Dst, FileAttributes.Normal); File.Delete(o.Dst); }
+                        File.Move(o.BackupPath, o.Dst, true);
+                    }
+                    else if (File.Exists(o.Dst))
+                    {
+                        File.Delete(o.Dst);
+                    }
+                }
+                catch (Exception rex)
+                {
+                    rollbackErrors.Add(o.Dst + "：" + rex.Message);
+                }
+            }
+            // 只删除本次新建且现在为空的目录（最深优先）；已有目录/非空目录不动。
+            for (var i = createdDirs.Count - 1; i >= 0; i--)
+            {
+                try
+                {
+                    var dir = createdDirs[i];
+                    if (Directory.Exists(dir) && !Directory.EnumerateFileSystemEntries(dir).Any()) Directory.Delete(dir);
+                }
+                catch { }
+            }
+            if (rollbackErrors.Count == 0)
+            {
+                return (false, $"{ex.Message}（已回滚，目标文件保持还原前状态）", 0, 0, 0);
+            }
+            keepRollbackDir = true;
+            return (false, $"{ex.Message}；并且回滚未完全成功（{string.Join("；", rollbackErrors.Take(3))}）。原文件备份保留在 {rollbackDir}，请人工检查/恢复", 0, 0, 0);
+        }
+        finally
+        {
+            if (!keepRollbackDir)
+            {
+                try { if (Directory.Exists(rollbackDir)) Directory.Delete(rollbackDir, true); } catch { }
+            }
+        }
+    }
+
+    private static void EnsureTrackedDirectory(string dir, List<string> createdDirs)
+    {
+        if (Directory.Exists(dir)) return;
+        var missing = new Stack<string>();
+        var cur = Path.TrimEndingDirectorySeparator(dir);
+        while (!string.IsNullOrEmpty(cur) && !Directory.Exists(cur))
+        {
+            missing.Push(cur);
+            cur = Path.GetDirectoryName(cur);
+        }
+        foreach (var d in missing)
+        {
+            Directory.CreateDirectory(d);
+            createdDirs.Add(d);
+        }
     }
 
     /// <summary>区分“磁盘上存在 backup.json 这一项”与“完全不存在”。存在但不可读/是目录/悬空链接也必须走严格分支。</summary>
@@ -1140,7 +1263,7 @@ public sealed class BackupService
         if (string.IsNullOrEmpty(parent))
             return (false, "还原目标没有可用的上级目录，拒绝还原旧格式存档备份（未改动任何目标文件）");
         var stageDir = Path.Combine(parent, ".gtbox-restore-stage-" + Guid.NewGuid().ToString("N"));
-        var staged = new List<(string Temp, string Dst, string Rel)>();
+        var staged = new List<(string Rel, string Stage, string Dst)>();
         int copied = 0, added = 0, replaced = 0;
         try
         {
@@ -1162,24 +1285,24 @@ public sealed class BackupService
                 if (srcLen != copiedLen || !string.Equals(srcSha, p.Sha256, StringComparison.OrdinalIgnoreCase))
                     throw new IOException($"{p.Rel}：源文件在预检与复制期间发生变化");
                 Log.Info($"旧格式备份暂存校验通过 {p.Rel}：{copiedLen} 字节，SHA-256={copiedSha}（原备份无原始 SHA，仅记录源/副本一致性）");
-                staged.Add((tmp, p.Dst, p.Rel));
+                staged.Add((p.Rel, tmp, p.Dst));
             }
 
-            // 第三步：全部暂存成功后才提交。此时仅做同卷原子 Move；任何目标都不会在预检/暂存失败时被改动。
-            foreach (var s in staged)
+            // 第三步：全部暂存成功后才提交。事务提交带回滚：任一替换失败都恢复已覆盖原文件、删除本次新增文件。
+            var commit = CommitStagedFiles(staged, targetRoot, parent);
+            if (!commit.ok)
             {
-                Directory.CreateDirectory(Path.GetDirectoryName(s.Dst)!);
-                if (Directory.Exists(s.Dst)) throw new IOException($"{s.Rel}：目标位置是目录，无法写入文件");
-                var existed = File.Exists(s.Dst);
-                if (existed) File.SetAttributes(s.Dst, FileAttributes.Normal);
-                File.Move(s.Temp, s.Dst, true);
-                copied++;
-                if (existed) replaced++; else added++;
+                var fail = "还原旧格式存档失败：" + commit.message;
+                Log.Warn(fail);
+                return (false, fail);
             }
+            copied = commit.copied;
+            added = commit.added;
+            replaced = commit.replaced;
         }
         catch (Exception ex)
         {
-            var fail = $"还原旧格式存档失败：{ex.Message}（已成功还原 {copied} 个，其余未动）";
+            var fail = $"还原旧格式存档失败：{ex.Message}（预检/暂存阶段失败，未改动任何目标文件）";
             Log.Warn(fail);
             return (false, fail);
         }

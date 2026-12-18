@@ -97,9 +97,15 @@ public static partial class SelfTest
             archives = Directory.GetFiles(root, "tags.json.corrupt-*");
             var recheck = new LibraryTagStore(path);
             recheck.Load();
+            // P0-2：Load 损坏时留档一次，真正覆盖损坏文件前再唯一留档一次（防止读取后文件又被改坏/替换）。
+            // 两次留档必须互不覆盖，且每一份都仍是完整原损坏内容；重建后的 tags.json 只含新标签。
+            var allArchivesIntact = archives.Length >= 2
+                && archives.Distinct(StringComparer.OrdinalIgnoreCase).Count() == archives.Length
+                && archives.All(a => File.ReadAllText(a, Encoding.UTF8) == broken)
+                && damaged.LastCorruptArchivePath is not null && File.Exists(damaged.LastCorruptArchivePath);
             Check("标签库：损坏后仍可重建，不覆盖留档",
-                rebuild && archives.Length == 1 && recheck.Tags.Count == 1 && recheck.Tags[0].Name == "重建",
-                $"archives={archives.Length} / count={recheck.Tags.Count}");
+                rebuild && allArchivesIntact && recheck.Tags.Count == 1 && recheck.Tags[0].Name == "重建",
+                $"archives={archives.Length} / intact={allArchivesIntact} / count={recheck.Tags.Count}");
             Check("标签库：所有写入后均无 .tmp 残留", Directory.GetFiles(root, "*.tmp*").Length == 0,
                 string.Join(", ", Directory.GetFiles(root).Select(Path.GetFileName)));
 

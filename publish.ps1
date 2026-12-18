@@ -1,5 +1,5 @@
-﻿param(
-    [string]$Version = "1.85.33",
+param(
+    [string]$Version = "1.85.34",
     [switch]$SkipZip
 )
 
@@ -30,6 +30,16 @@ dotnet publish "src\GTBox.Cli\GTBox.Cli.csproj" -c Release -r win-x64 --self-con
 if ($LASTEXITCODE -ne 0) { throw "CLI dotnet publish 失败，退出码 $LASTEXITCODE" }
 Copy-Item (Join-Path $cliDir "gtbox-cli.exe") $outDir -Force
 Remove-Item $cliDir -Recurse -Force
+
+Write-Host "== 复制自研日区启动 Hook DLL ==" -ForegroundColor Cyan
+# P0-1：自研 GTBox.Locale 的 x64/x86 Hook 必须作为松散文件随包落地，不能在单文件 exe 内丢失。
+foreach ($arch in @("x64", "x86")) {
+    $hookSrc = Join-Path $root "native\locale\bin\$arch\gtbox_locale_hook.dll"
+    if (-not (Test-Path -LiteralPath $hookSrc)) { throw "缺少自研日区启动组件：$hookSrc" }
+    $hookDst = Join-Path $outDir "own-locale\$arch"
+    New-Item -ItemType Directory -Force -Path $hookDst | Out-Null
+    Copy-Item -LiteralPath $hookSrc -Destination (Join-Path $hookDst "gtbox_locale_hook.dll") -Force
+}
 
 Write-Host "== 附带文档 ==" -ForegroundColor Cyan
 Copy-Item "README.md" $outDir -Force

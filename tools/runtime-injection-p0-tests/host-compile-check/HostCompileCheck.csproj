@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <AssemblyName>RuntimeHostWindowCompileCheck</AssemblyName>
+    <RootNamespace>GTBox.App</RootNamespace>
+    <NoWarn>CS0436;CS8305</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 只做类型/语法编译检查：链接生产源文件与上次成功构建的 App 程序集（提供其它 App 类型与 XAML 生成成员）。
+         不构建 App 工程，也不产出可运行的 GTBox 安装包。 -->
+    <Compile Include="..\..\..\src\GTBox.App\RuntimeHostWindow.xaml.cs" Link="RuntimeHostWindow.xaml.cs" />
+    <Compile Include="..\..\..\src\GTBox.App\obj\Debug\net10.0-windows10.0.19041.0\RuntimeHostWindow.g.cs" Link="RuntimeHostWindow.g.cs" />
+    <Compile Include="..\..\..\src\GTBox.Core\Runtime\RuntimeInjection.cs" Link="RuntimeInjection.cs" />
+    <Compile Include="..\..\..\src\GTBox.Core\Runtime\RuntimeDictionary.cs" Link="RuntimeDictionary.cs" />
+    <Reference Include="GTBox">
+      <HintPath>..\..\..\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GTBox.Core">
+      <HintPath>..\..\..\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.Core">
+      <HintPath>..\..\..\third_party\webview2\Microsoft.Web.WebView2.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.Wpf">
+      <HintPath>..\..\..\third_party\webview2\Microsoft.Web.WebView2.Wpf.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

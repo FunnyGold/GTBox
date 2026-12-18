@@ -1,0 +1,36 @@
+== gtbox_locale_probe ==
+pid=55724
+arch=x64
+getAcp=932
+getOemCp=932
+userDefaultLCID=0x0411
+systemDefaultLCID=0x0411
+userDefaultLangID=0x0411
+userDefaultUILanguage=0x0411
+localeInfoW_nativeLangName=日本語
+localeInfoW_dayName1=月曜日
+localeInfoW_0409_currency=¥
+localeInfoW_0409_shortDate=yyyy/MM/dd
+localeInfoA_0409_dayName1Hex=8c8e976a93fa
+wc2mbAcp_日本語_hex=93fa967b8cea
+mb2wcAcp_roundtrip=日本語
+getTimeZoneInformation_rc=1
+tzBias=-540
+tzStandardName=東京 (標準時)
+tzDaylightName=東京 (夏時間)
+getLocalTime=2026-12-19T02:37:36
+getSystemTime=2026-12-18T17:37:36
+getDateFormatW_user_shortDate=2026/12/19
+getDateFormatW_user_longDate=2026年12月19日
+getTimeFormatW_user_time=2:37:36
+getCurrencyFormatW_0409_1234_5=¥1,235
+createDirectoryA_sjis_rc=1
+createDirectoryA_sjis_lastError=6
+createFileA_sjis_ok=1
+getFileAttributesW_unicode_ok=1
+readBack_via_CreateFileW=GTBox probe: ANSI(CreateFileA) で日本語パスを作成
+== probe end ==
+=== RESULT ===
+success=True stage=ok pid=55724 arch=x64 hookCount=59
+getAcp=932 getOemCp=932 LCID=0x0411 tzBias=-540
+hookFailures=

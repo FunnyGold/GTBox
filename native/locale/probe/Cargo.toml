@@ -1,0 +1,11 @@
+[package]
+name = "gtbox_locale_probe"
+version = "0.1.0"
+edition = "2021"
+description = "GTBox 自研日区启动原生探针（x86/x64 控制台程序）"
+
+[[bin]]
+name = "gtbox_locale_probe"
+path = "src/main.rs"
+
+[dependencies]

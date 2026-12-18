@@ -54,8 +54,19 @@ public partial class MainViewModel
 
     private void ApplyCover(GameEntry game, string path, string source)
     {
+        var oldCoverPath = game.CoverPath;
         game.CoverPath = path;
-        Library.Save();
+        if (!TrySaveLibrary("保存封面记录"))
+        {
+            game.CoverPath = oldCoverPath;
+            CoverStatus = "封面未能保存：游戏库原记录未被覆盖";
+            if (ReferenceEquals(game, SelectedGame))
+            {
+                OnPropertyChanged(nameof(CoverImagePath));
+                OnPropertyChanged(nameof(CoverSourceText));
+            }
+            return;
+        }
         if (ReferenceEquals(game, SelectedGame))
         {
             OnPropertyChanged(nameof(CoverImagePath));
@@ -141,9 +152,16 @@ public partial class MainViewModel
     {
         var game = SelectedGame;
         if (game is null) return;
-        CoverService.RemoveOld(game.Id);
+        var oldCoverPath = game.CoverPath;
         game.CoverPath = "";
-        Library.Save();
+        if (!TrySaveLibrary("清除封面记录"))
+        {
+            game.CoverPath = oldCoverPath;
+            CoverStatus = "清除封面失败：游戏库原记录未被覆盖";
+            return;
+        }
+        // 确认记录已落盘后才清理旧封面文件，避免保存失败时既丢记录又丢图片。
+        CoverService.RemoveOld(game.Id);
         OnPropertyChanged(nameof(CoverImagePath));
         OnPropertyChanged(nameof(CoverSourceText));
         CoverStatus = "已清除封面";
@@ -158,6 +176,7 @@ public partial class MainViewModel
 
         using var autoCoverBusy = AcquireBusy("批量封面");
         int ok = 0, skip = 0;
+        var changed = new List<(GameEntry Game, string OldCoverPath)>();
         try
         {
             for (int i = 0; i < pending.Count; i++)
@@ -166,10 +185,18 @@ public partial class MainViewModel
                 BusyText = $"封面 {i + 1}/{pending.Count}：{game.DisplayTitle}";
                 var result = await Task.Run(() => CoverService.FromAssets(game) ?? CoverService.FromExeIcon(game));
                 if (result is null) { skip++; continue; }
+                changed.Add((game, game.CoverPath));
                 game.CoverPath = result.Value.path;
                 ok++;
             }
-            Library.Save();
+            if (changed.Count > 0 && !TrySaveLibrary("保存批量封面记录"))
+            {
+                foreach (var item in changed) item.Game.CoverPath = item.OldCoverPath;
+                CoverStatus = "批量封面未能保存：已恢复原封面记录";
+                OnPropertyChanged(nameof(SelectedGame));
+                OnPropertyChanged(nameof(CoverImageText));
+                return;
+            }
             OnPropertyChanged(nameof(SelectedGame));
             OnPropertyChanged(nameof(CoverImageText));
             CoverStatus = $"批量封面：成功 {ok} 个，{skip} 个没找到素材";

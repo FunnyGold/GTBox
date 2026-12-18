@@ -197,6 +197,7 @@ public static partial class SelfTest
             TestUnityLiterals(root);
             TestGodotI18n(root);
             TestInjectionScripts(root);
+            TestRuntimeInjectionP0(root);
             TestNativeMemoryProduct();
             TestMvSaveBridge();
             TestScanFolderRecursion();
@@ -224,7 +225,7 @@ public static partial class SelfTest
             TestAssess();
             TestLibraryOps();
             TestLibraryTags();
-            TestLocaleEmulator();
+            TestOwnLocaleSupport();
             TestElectronI18nRule();
             TestGodotI18nSource();
             TestTextFilterCoverage();

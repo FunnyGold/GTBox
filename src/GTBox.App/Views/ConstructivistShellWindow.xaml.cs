@@ -12,6 +12,7 @@ using System.Windows.Threading;
 using GTBox.Core.Models;
 using GTBox.Core.NativeMemory;
 using GTBox.Core.Storage;
+using GTBox.Core.Launching;
 
 namespace GTBox.App.Views;
 
@@ -119,6 +120,11 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
             try { _vm.OnClosing(); } catch { }
         };
         PreviewKeyDown += OnGlobalKeyDown;
+        Loaded += (_, _) =>
+        {
+            if (_vm.HasStorageWarning && !string.IsNullOrWhiteSpace(_vm.StorageWarning))
+                ThemedDialog.Error(this, _vm.StorageWarning, "数据文件警告");
+        };
         _translateSearchDebounce.Tick += (_, _) => { _translateSearchDebounce.Stop(); RefreshTranslateRows(); };
         _vm.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(MainViewModel.SearchText)) ScheduleLibraryRefresh(); };
         _vm.PropertyChanged += (_, e) =>
@@ -385,8 +391,9 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     private List<CardTag> BuildCardTags(GameEntry game)
     {
         var tags = new List<CardTag>();
-        if (game.RunInJapanese)
-            tags.Add(new CardTag("日语区", "#17140F", "#F5EEE0"));
+        // 只有真正能走自研注入并回执成功的路线才显示徽标；MV/MZ/Twine 的内置宿主或未支持目标不冒充已生效。
+        if (game.RunInJapanese && OwnLocaleSupport.Evaluate(game).Capability == OwnLocaleCapability.OwnLocaleNativeHook)
+            tags.Add(new CardTag("日区启动", "#17140F", "#F5EEE0"));
         if (game.TagIds is not { } ids) return tags;
 
         var matched = 0;
@@ -498,10 +505,19 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         var edit = CreateCardMenuItem("打标签…", "CardMenuEditTags", "CLibraryMenuItem", card);
         edit.Click += OnCardTagEditClick;
 
-        var japanese = CreateCardMenuItem("日语区启动", "CardMenuJapanese", "CLibraryMenuItem", card);
+        var japanese = CreateCardMenuItem("日区启动", "CardMenuJapanese", "CLibraryMenuItem", card);
         japanese.IsCheckable = true;
         japanese.IsChecked = card.Game.RunInJapanese;
-        japanese.ToolTip = "通过 Locale Emulator 以日语区启动";
+        var localeSupport = OwnLocaleSupport.Evaluate(card.Game);
+        japanese.IsEnabled = localeSupport.Supported;
+        japanese.ToolTip = localeSupport.Supported
+            ? (localeSupport.Capability == OwnLocaleCapability.ElectronLanguageArgs
+                ? localeSupport.Hint
+                : localeSupport.Hint)
+            : (card.Game.RunInJapanese
+                ? "当前路线不支持，已勾选的旧设置不会生效：" + localeSupport.Reason
+                : localeSupport.Reason);
+        ToolTipService.SetShowOnDisabled(japanese, true);
         japanese.Click += OnCardJapaneseToggleClick;
 
         var remove = CreateCardMenuItem("删除", "CardMenuRemove", "CLibraryMenuItemDanger", card);
@@ -531,8 +547,21 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     private void OnCardJapaneseToggleClick(object sender, RoutedEventArgs e)
     {
         if (sender is not MenuItem { Tag: LibraryCard card }) return;
-        card.Game.RunInJapanese = !card.Game.RunInJapanese;
-        _vm.Library.Save();
+        var localeSupport = OwnLocaleSupport.Evaluate(card.Game);
+        if (!localeSupport.Supported)
+        {
+            ThemedDialog.Error(this, "当前游戏不能使用「日区启动」：\n" + localeSupport.Reason, "日区启动不可用");
+            return;
+        }
+        var oldValue = card.Game.RunInJapanese;
+        card.Game.RunInJapanese = !oldValue;
+        if (!_vm.Library.TrySave(out var error))
+        {
+            card.Game.RunInJapanese = oldValue;
+            RefreshLibraryCards();
+            ThemedDialog.Error(this, "未能保存「日区启动」设置，原设置保持不变。\n" + error, "保存失败");
+            return;
+        }
         RefreshLibraryCards();
     }
 
@@ -553,7 +582,12 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
             return;
         }
         // 只动库内 JSON 与集合，不调用任何文件/目录删除接口。
-        _vm.Library.Remove(id);
+        if (!_vm.Library.TryRemove(id, out var removeError))
+        {
+            RefreshLibraryCards();
+            ThemedDialog.Error(this, "未能从游戏库移除，游戏库记录保持不变。\n" + removeError, "保存失败");
+            return;
+        }
         foreach (var g in _vm.Games.Where(x => string.Equals(x.Id, id, StringComparison.OrdinalIgnoreCase)).ToList())
             _vm.Games.Remove(g);
         foreach (var g in _vm.FilteredGames.Where(x => string.Equals(x.Id, id, StringComparison.OrdinalIgnoreCase)).ToList())
@@ -574,6 +608,8 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         NewTagNameBox.Text = "";
         HideTagEditorMessage();
         RebuildTagEditorRows();
+        if (_tagStore.IsWriteBlocked)
+            ShowTagEditorMessage(_tagStore.LastLoadError ?? "标签库当前禁止写入：读取异常，原文件不会被覆盖。请稍后重试或重启。");
         TagEditorOverlay.Visibility = Visibility.Visible;
         Dispatcher.BeginInvoke(new Action(() =>
         {
@@ -698,10 +734,21 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     {
         if (sender is not CheckBox { Tag: LibraryTag tag } check || _tagEditorGame is not { } game) return;
         var ids = game.TagIds ??= new List<string>();
+        var wasTagged = ids.Any(id => string.Equals(id, tag.Id, StringComparison.OrdinalIgnoreCase));
+        var wantTagged = check.IsChecked == true;
+        if (wasTagged == wantTagged) return;
         ids.RemoveAll(id => string.Equals(id, tag.Id, StringComparison.OrdinalIgnoreCase));
-        if (check.IsChecked == true) ids.Add(tag.Id);
+        if (wantTagged) ids.Add(tag.Id);
         HideTagEditorMessage();
-        _vm.Library.Save();
+        if (!_vm.Library.TrySave(out var error))
+        {
+            ids.RemoveAll(id => string.Equals(id, tag.Id, StringComparison.OrdinalIgnoreCase));
+            if (wasTagged) ids.Add(tag.Id);
+            check.IsChecked = wasTagged;
+            RefreshLibraryCards();
+            ThemedDialog.Error(this, "未能保存标签勾选，原设置保持不变。\n" + error, "保存失败");
+            return;
+        }
         RefreshLibraryCards();
     }
 
@@ -737,15 +784,13 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     private void TryAddTagFromEditor()
     {
         if (_tagEditorGame is not { } game) return;
-        if (!_tagStore.TryCreate(NewTagNameBox.Text, _newTagColorHex, out var created, out var error) || created is null)
+        if (!LibraryTagCoordinator.TryCreateTagForGame(_vm.Library, _tagStore, game.Id, NewTagNameBox.Text, _newTagColorHex,
+                out var created, out var error) || created is null)
         {
             ShowTagEditorMessage(error);
             return;
         }
 
-        var ids = game.TagIds ??= new List<string>();
-        if (!ids.Any(id => string.Equals(id, created.Id, StringComparison.OrdinalIgnoreCase))) ids.Add(created.Id);
-        _vm.Library.Save();
         NewTagNameBox.Text = "";
         HideTagEditorMessage();
         _tagFilterSignature = "";
@@ -765,21 +810,12 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
                 $"从标签库删除标签「{tag.Name}」？\n会同时从所有游戏移除该标签，不影响游戏文件。",
                 "删除标签"))
             return;
-        if (!_tagStore.TryDelete(tag.Id, out var error))
+        if (!LibraryTagCoordinator.TryDeleteTag(_vm.Library, _tagStore, tag.Id, out var error))
         {
             ShowTagEditorMessage(error);
             return;
         }
 
-        var changed = false;
-        var seen = new HashSet<GameEntry>();
-        foreach (var game in _vm.Games.Concat(_vm.Library.Games))
-        {
-            if (!seen.Add(game) || game.TagIds is not { } ids) continue;
-            if (ids.RemoveAll(id => string.Equals(id, tag.Id, StringComparison.OrdinalIgnoreCase)) > 0)
-                changed = true;
-        }
-        if (changed) _vm.Library.Save();
         if (string.Equals(_tagFilterId, tag.Id, StringComparison.OrdinalIgnoreCase)) _tagFilterId = null;
         _tagFilterSignature = "";
         HideTagEditorMessage();

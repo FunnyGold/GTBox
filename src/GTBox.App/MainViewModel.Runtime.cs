@@ -96,6 +96,15 @@ public sealed partial class MainViewModel
             return;
         }
 
+        // P0-1：MV/MZ/Twine 的「注入运行」由 GTBox 内置运行时宿主（WebView2）加载，不启动游戏 exe，
+        // 自研日区启动无法通过进程注入生效。旧 library.json 可能残留 RunInJapanese=true：
+        // 这里明确记录并提示，但继续按普通宿主运行，绝不把“设置已开”当成日区已生效。
+        if (game.RunInJapanese && (plan.Mode == RuntimeHostMode.WebFile || plan.Mode == RuntimeHostMode.StaticHttp))
+        {
+            GTBox.Core.Log.Warn($"《{game.DisplayTitle}》的日区启动设置对内置运行时宿主（{plan.Mode}）不生效：该路线不启动游戏 exe。");
+            StatusText = "提示：内置运行时宿主不启动游戏 exe，日区启动设置对该路线不生效";
+        }
+
         var project = Project;
         if (project is null)
         {

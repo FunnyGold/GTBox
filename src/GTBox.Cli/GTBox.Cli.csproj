@@ -9,12 +9,25 @@
     <AssemblyName>gtbox-cli</AssemblyName>
     <RootNamespace>GTBox.CliHost</RootNamespace>
     <InvariantGlobalization>false</InvariantGlobalization>
-    <Version>1.85.33</Version>
-    <FileVersion>1.85.33.0</FileVersion>
+    <Version>1.85.34</Version>
+    <FileVersion>1.85.34.0</FileVersion>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\GTBox.Core\GTBox.Core.csproj" />
+  </ItemGroup>
+
+  <!--
+    P0-1 自研日区启动（GTBox.Locale）：CLI 独立输出/发布也必须带 GTBox 自己的 Hook DLL，
+    这样 `gtbox-cli inject` 对 RunInJapanese=true 的游戏才能走 OwnLocale（否则会报“自研日区启动组件缺失”）。
+    只复制 own-locale\{x64,x86}\gtbox_locale_hook.dll：libunwind 已静态链接进 DLL，无额外运行时 DLL；
+    不复制探针 exe，也不依赖/打包外部 Locale Emulator。
+    与 GTBox.App.csproj 相同的 None + Link + CopyToOutput/Publish (PreserveNewest) 写法；
+    发布时这些文件作为松散文件留在 gtbox-cli.exe 旁边，供 OwnLocaleSupport 按 <AppContext.BaseDirectory>\own-locale 加载。
+  -->
+  <ItemGroup>
+    <None Include="..\..\native\locale\bin\x64\gtbox_locale_hook.dll" Link="own-locale\x64\gtbox_locale_hook.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\native\locale\bin\x86\gtbox_locale_hook.dll" Link="own-locale\x86\gtbox_locale_hook.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

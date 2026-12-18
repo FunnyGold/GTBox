@@ -68,8 +68,12 @@ public class ResidueWindow : Window
             Foreground = (System.Windows.Media.Brush)FindResource("CInk"),
             BorderBrush = (System.Windows.Media.Brush)FindResource("CInk"),
             BorderThickness = new Thickness(2),
-            Padding = new Thickness(6)
+            Padding = new Thickness(6),
+            HorizontalContentAlignment = HorizontalAlignment.Stretch
         };
+        // 关闭整条横向滚动，启用按可用宽度换行；否则 TextWrapping=Wrap 会被无限宽度测量架空。
+        ScrollViewer.SetHorizontalScrollBarVisibility(list, ScrollBarVisibility.Disabled);
+        ScrollViewer.SetVerticalScrollBarVisibility(list, ScrollBarVisibility.Auto);
         list.ItemTemplate = BuildTemplate();
         _view = new ListCollectionView(report.Items.ToList());
         _view.GroupDescriptions.Add(new PropertyGroupDescription(nameof(ResidueItem.Kind)));
@@ -127,10 +131,13 @@ public class ResidueWindow : Window
         text.SetBinding(TextBlock.TextProperty, new Binding(nameof(ResidueItem.Text)) { Converter = new ShortTextConverter() });
         text.SetValue(TextBlock.TextWrappingProperty, TextWrapping.Wrap);
         text.SetValue(TextBlock.FontSizeProperty, 12.0);
+        // 动态模板不继承窗口 Foreground；显式墨色，防止旧全局浅色前景落到纸底上。
+        text.SetValue(TextBlock.ForegroundProperty, new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x17, 0x14, 0x0F)));
         var meta = new FrameworkElementFactory(typeof(TextBlock));
         meta.SetBinding(TextBlock.TextProperty, new Binding(nameof(ResidueItem.Note)));
         meta.SetValue(TextBlock.FontSizeProperty, 10.5);
-        meta.SetValue(TextBlock.OpacityProperty, 0.65);
+        meta.SetValue(TextBlock.ForegroundProperty, new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x6E, 0x67, 0x58)));
+        meta.SetValue(TextBlock.TextWrappingProperty, TextWrapping.Wrap);
         sp.AppendChild(text);
         sp.AppendChild(meta);
         template.VisualTree = sp;

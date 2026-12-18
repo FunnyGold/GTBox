@@ -9,8 +9,8 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>GTBox</AssemblyName>
     <RootNamespace>GTBox.App</RootNamespace>
-    <Version>1.85.33</Version>
-    <FileVersion>1.85.33.0</FileVersion>
+    <Version>1.85.34</Version>
+    <FileVersion>1.85.34.0</FileVersion>
     <ApplicationIcon>Assets\gtbox.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Product>GTBox</Product>
@@ -43,6 +43,21 @@
     <EmbeddedResource Include="Assets\rgss\GTBoxRgssProbe32.dll">
       <LogicalName>GTBoxRgssProbe32.dll</LogicalName>
     </EmbeddedResource>
+  </ItemGroup>
+
+  <!--
+    P0-1 自研日区启动（GTBox.Locale）：随包分发 GTBox 自己的 Hook DLL（libunwind 已静态链接进 DLL，
+    无额外运行时 DLL），只复制到输出的 own-locale\{x64,x86}\，不包含探针 exe，也不依赖/打包外部 Locale Emulator。
+    用 None + Link 保留目录结构，CopyToOutputDirectory/CopyToPublishDirectory 保证
+    WPF 单文件发布（PublishSingleFile=true）时这些文件作为松散文件留在 exe 旁边，
+    供 OwnLocaleLauncher 按 <AppContext.BaseDirectory>\own-locale 默认路径加载。
+    当前能力（以引擎方最终实测为准）：原生 x64 / x86 与 .NET Framework 4.8、.NET 8 的 x64 / x86 六项探针均已通过；
+    OwnLocaleSupport.X86InjectionEnabled=true（x86 已启用）；托管目标为实验性（ManagedInjectionEnabled=true）：
+    .NET Framework 走无闸门/降级注入路径、与 CLR 启动存在竞态，受加壳/自保护/TLS 回调等限制，Hint 会明确标注“实验性”。
+  -->
+  <ItemGroup>
+    <None Include="..\..\native\locale\bin\x64\gtbox_locale_hook.dll" Link="own-locale\x64\gtbox_locale_hook.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\native\locale\bin\x86\gtbox_locale_hook.dll" Link="own-locale\x86\gtbox_locale_hook.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

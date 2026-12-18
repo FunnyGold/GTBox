@@ -1,4 +1,5 @@
 using GTBox.Core.Models;
+using GTBox.Core.Saves;
 using GTBox.Core.Storage;
 
 namespace GTBox.Core.Engines;
@@ -56,6 +57,11 @@ public static class EngineDetector
         // 避免 ScanFolder 拿到 EngineId 却 ExePath/Title 为空，导致后续按 exe 计算游戏 Id 失败。
         DetectedEngine Make(string id, int confidence, string reason, string r)
             => EngineDetector.Make(id, confidence, reason, r, exePath);
+
+        // GTBox 自身/CLI/更新备份不是游戏：即使被直接传给 Detect/DetectInDirectory，也不按任何游戏引擎识别。
+        // ScanFolder 侧还会在 FindCandidateExesCore 中提前排除，避免这些 exe 进入候选或影响同级游戏主程序选择。
+        if (!string.IsNullOrWhiteSpace(exePath) && IsGtBoxOwnExecutable(exePath))
+            return Make("generic", 0, "GTBox 自身/CLI/更新备份，不是游戏", root);
 
         // Twine 单文件 HTML：直接认，不需要 exe
         if (!string.IsNullOrWhiteSpace(exePath) && exePath!.EndsWith(".html", StringComparison.OrdinalIgnoreCase) &&
@@ -169,8 +175,9 @@ public static class EngineDetector
         if (File.Exists(R(Path.Combine("resources", "app.asar"))) || Has(Path.Combine("app.asar")))
             return Make("electron", 92, "检测到 Electron 的 app.asar", root);
         if (HasFile("*.pck")) return Make("godot", 88, "检测到 .pck 资源包", root);
-        // 单独 exe 的 Godot：资源包嵌在 exe 末尾（GDPC 魔数），前面判断不到
-        if (exePath is not null && File.Exists(exePath) && HasGodotMagic(exePath))
+        // 单独 exe 的 Godot：只认标准内嵌包页脚 [pck 数据][u64 pckSize]["GDPC"]，
+        // 并核对 pck 起点头部；不再按头/尾 4MB 里任意 GDPC 子串判定（GTBox CLI 等会误报）。
+        if (exePath is not null && File.Exists(exePath) && TryFindEmbeddedGodotPack(exePath))
             return Make("godot", 80, "exe 里嵌了 Godot 资源包（GDPC）", root);
         if (Directory.Exists(R(Path.Combine("Data", "V2"))) || HasFile("*.dts"))
             return Make("srpg", 70, "检测到 SRPG Studio 数据", root);
@@ -218,39 +225,35 @@ public static class EngineDetector
         return new DetectedEngine { EngineId = "generic", EngineName = "通用文本", Confidence = 10, Reason = "未识别引擎，且没有可扫描的文本文件", RootDir = root, ExePath = exePath ?? "", Title = BuildTitle(root, exePath) };
     }
 
-    /// <summary>Godot 把 .pck 附在 exe 末尾，只看头尾各几 MB 就够（不整文件读 650MB）。</summary>
-    private static bool HasGodotMagic(string exePath)
+    /// <summary>
+    /// 判断 exe 是否带 Godot 标准内嵌资源包。格式为 [exe 前缀][pck 数据][uint64 pckSize]["GDPC"]；
+    /// 只读取文件尾部 12 字节、按 pckSize 定位起点，再读起点头部，不整文件读 650MB。
+    /// 必须同时满足：页脚魔数、pckSize 非零且不越界、起点处为 GDPC、pck 结构版本/Godot 版本字段合理。
+    /// </summary>
+    private static bool TryFindEmbeddedGodotPack(string exePath)
     {
         try
         {
-            using var fs = File.OpenRead(exePath);
+            // 与真正读取内嵌 pck 共用同一套页脚/起点/边界规则，避免“扫描认得出、解析找不到”。
+            var start = GodotPck.TryFindEmbedded(exePath);
+            if (start is null) return false;
+            using var fs = new FileStream(exePath, FileMode.Open, FileAccess.Read, FileShare.Read);
             var len = fs.Length;
-            var buf = new byte[Math.Min(4L * 1024 * 1024, len)];
-            // 头
-            var n = fs.Read(buf, 0, buf.Length);
-            if (IndexOf(buf, n, "GDPC"u8) >= 0) return true;
-            // 尾（Godot 的内嵌 pck 在文件末尾）
-            if (len > buf.Length)
-            {
-                fs.Seek(-buf.Length, SeekOrigin.End);
-                n = fs.Read(buf, 0, buf.Length);
-                if (IndexOf(buf, n, "GDPC"u8) >= 0) return true;
-            }
-            return false;
+            if (start.Value < 12 || start.Value + 12 > (ulong)len) return false;
+            fs.Seek((long)start.Value, SeekOrigin.Begin);
+            Span<byte> head = stackalloc byte[20];
+            if (fs.Read(head) != head.Length) return false;
+            // pck 头：magic(4) + format_version(4) + godot major/minor/patch(各4)。均为小端。
+            if (System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(head) != GodotPck.Magic) return false;
+            var formatVersion = System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(head[4..]);
+            // 结构版本范围与 GodotPck 读取器一致；随机垃圾即使碰巧带 GDPC 也极难同时命中合理版本。
+            if (formatVersion is < 1 or > 4) return false;
+            var major = System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(head[8..]);
+            var minor = System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(head[12..]);
+            var patch = System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(head[16..]);
+            return major is >= 1 and <= 99 && minor <= 999 && patch <= 999;
         }
         catch { return false; }
-    }
-
-    private static int IndexOf(byte[] hay, int len, ReadOnlySpan<byte> needle)
-    {
-        for (int i = 0; i + needle.Length <= len; i++)
-        {
-            var ok = true;
-            for (int j = 0; j < needle.Length; j++)
-                if (hay[i + j] != needle[j]) { ok = false; break; }
-            if (ok) return i;
-        }
-        return -1;
     }
 
     private static DetectedEngine Make(string id, int confidence, string reason, string root, string? exePath = null) => new()
@@ -325,6 +328,7 @@ public static class EngineDetector
     private static List<string> FindCandidateExesCore(string dir, List<string>? fileSnapshot)
     {
         var bad = new[] { "unins", "setup", "config", "tool", "维持", "updater", "crash", "vcredist", "dxsetup", "redist" };
+        var selfExe = CurrentProcessExecutable();
         var result = new List<string>();
         try
         {
@@ -339,6 +343,10 @@ public static class EngineDetector
                 }
                 else if (f.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
                 {
+                    // GTBox 自身/CLI/更新备份不是游戏：即使内容碰巧满足 Godot 包结构也不进入候选。
+                    // 版本化备份如 gtbox-cli.exe.1.85.32.bak 本就不是 .exe 候选；这里按首个点号前的产品名统一排除。
+                    if (IsGtBoxOwnExecutable(f)) continue;
+                    if (selfExe is not null && string.Equals(Path.GetFullPath(f), selfExe, StringComparison.OrdinalIgnoreCase)) continue;
                     var name = Path.GetFileNameWithoutExtension(f).ToLowerInvariant();
                     if (bad.Any(b => name.Contains(b))) continue;
                     exes.Add(f);
@@ -357,6 +365,31 @@ public static class EngineDetector
                 return score;
             })
             .ToList();
+    }
+
+    /// <summary>当前进程的可执行文件（App 宿主下即正在运行的 GTBox），避免扫描到自身。</summary>
+    private static string? CurrentProcessExecutable()
+    {
+        try { return Environment.ProcessPath is { } p ? Path.GetFullPath(p) : null; }
+        catch { return null; }
+    }
+
+    /// <summary>
+    /// 按文件名识别 GTBox 自有程序：gtbox.exe / gtbox-cli.exe / backup-gtbox(.exe|-cli) /
+    /// 版本化备份 gtbox-cli.exe.1.85.32.bak 等。只认首个点号前的完整产品名，不按子串匹配，
+    /// 避免误伤名字里只是含 gtbox 的普通游戏 exe。
+    /// </summary>
+    private static bool IsGtBoxOwnExecutable(string path)
+    {
+        var fileName = Path.GetFileName(path);
+        var hasExeMarker = fileName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)
+            || fileName.Contains(".exe.", StringComparison.OrdinalIgnoreCase);
+        if (!hasExeMarker) return false;
+        var product = fileName.Split('.')[0];
+        return product.Equals("gtbox", StringComparison.OrdinalIgnoreCase)
+            || product.Equals("gtbox-cli", StringComparison.OrdinalIgnoreCase)
+            || product.Equals("backup-gtbox", StringComparison.OrdinalIgnoreCase)
+            || product.Equals("backup-gtbox-cli", StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>旧签名兼容：无进度、不可取消、不限深度。</summary>
@@ -452,7 +485,10 @@ public static class EngineDetector
            || name.Equals("node_modules", StringComparison.OrdinalIgnoreCase)
            || name.Equals("__pycache__", StringComparison.OrdinalIgnoreCase)
            || name.Equals("$RECYCLE.BIN", StringComparison.OrdinalIgnoreCase)
-           || name.Equals("System Volume Information", StringComparison.OrdinalIgnoreCase);
+           || name.Equals("System Volume Information", StringComparison.OrdinalIgnoreCase)
+           // GTBox 更新回滚备份（data\pre-update-*）与 WebView2 运行时缓存，都不是游戏目录。
+           || name.StartsWith("pre-update-", StringComparison.OrdinalIgnoreCase)
+           || name.Equals("webview2", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     /// 供 ScanFolder 使用的“可扫描文本文件数”缓存计数器。

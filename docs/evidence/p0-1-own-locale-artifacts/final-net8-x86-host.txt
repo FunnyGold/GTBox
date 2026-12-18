@@ -1,0 +1,25 @@
+=== RESULT ===
+success=True stage=ok pid=53704 arch=x86 hookCount=59
+getAcp=932 getOemCp=932 LCID=0x0411 tzBias=-540
+hookFailures=
+runtime=.NET 8.0.14
+is64bitProcess=False
+currentCulture=ja-JP
+currentUICulture=ja-JP
+defaultEncodingCodePage=65001
+getAcp=932
+getOemCp=932
+getUserDefaultLCID=0x0411
+shortDatePattern=yyyy/MM/dd
+longDatePattern=yyyy'年'M'月'd'日'
+currencySymbolCodePoints=00a5
+timeZoneInfoLocalId=Tokyo Standard Time
+timeZoneInfoBaseUtcOffset=09:00:00
+getTimeZoneInformation_bias=-540 stdNameCodePoints=6771 4eac 0020 0028 6a19 6e96 6642 0029
+getLocaleInfoW_dayName1CodePoints=6708 66dc 65e5
+getLocalTime=2026-12-19T02:37
+getDateFormatW_user_shortDate=2026/12/19
+encoding932_japaneseHex=93fa967b8cea
+encoding932_decoded=日本語
+unicodeFilePathWrite=True
+== probe end ==
