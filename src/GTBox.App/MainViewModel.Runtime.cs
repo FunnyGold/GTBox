@@ -123,7 +123,13 @@ public sealed partial class MainViewModel
 
         if (plan.Mode == RuntimeHostMode.Embed)
         {
-            if (!injectOnly && translated > 0)
+            // P1-A（M-3）：只有真正靠“启动前写回”的传统原生引擎才在启动前询问/应用写回。
+            //  - Unity：走 XUnity 运行时导出 + 本地后端（改长度会破坏 Unity 资源序列化，不该引导写回）；
+            //  - Godot：优先运行时覆盖包（不改原文件）；失败时由 NativeHostWindow 可见提示并询问是否写回降级；
+            //  - Ren'Py：写官方 translate 覆盖层，无需改游戏文件（失败时准备结果里会说明）。
+            var engineId = (game.EngineId ?? "").ToLowerInvariant();
+            var usesWritebackFirst = engineId is not ("unity" or "godot" or "renpy");
+            if (!injectOnly && translated > 0 && usesWritebackFirst)
             {
                 var applyFirst = Ui.Confirm(
                     $"「{game.DisplayTitle}」有 {translated:N0} 条已翻译。\n\n" +

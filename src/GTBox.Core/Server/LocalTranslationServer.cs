@@ -17,6 +17,7 @@ public sealed class LocalTranslationServer : IDisposable
 {
     private readonly AppSettings _settings;
     private readonly GlossaryStore _glossary;
+    private readonly Action<AppSettings>? _onUsageChanged;
 
     /// <summary>本游戏 ID：让「本游戏」术语也生效；null 表示只用全局术语。</summary>
     public string? GameId { get; set; }
@@ -47,12 +48,14 @@ public sealed class LocalTranslationServer : IDisposable
 
     public string Url => $"http://127.0.0.1:{Port}";
 
-    public LocalTranslationServer(int port, AppSettings settings, GlossaryStore glossary, TranslationCache cache)
+    public LocalTranslationServer(int port, AppSettings settings, GlossaryStore glossary, TranslationCache cache,
+        Action<AppSettings>? onUsageChanged = null)
     {
         Port = port;
         _settings = settings;
         _glossary = glossary;
         _cache = cache;
+        _onUsageChanged = onUsageChanged;
     }
 
     public (bool ok, string message) Start()
@@ -209,10 +212,10 @@ public sealed class LocalTranslationServer : IDisposable
         }
 
         var input = texts[^1];
-        var (ok, translated, error) = await TranslateOneAsync(input, _settings.SourceLang, _settings.TargetLang, ct);
-        if (!ok)
+        var result = await TranslateOneWithUsageAsync(input, _settings.SourceLang, _settings.TargetLang, ct);
+        if (!result.Ok)
         {
-            await WriteJsonAsync(stream, 502, ErrorJson(error));
+            await WriteJsonAsync(stream, 502, ErrorJson(result.Error));
             return;
         }
 
@@ -231,25 +234,45 @@ public sealed class LocalTranslationServer : IDisposable
                     ["message"] = new JsonObject
                     {
                         ["role"] = "assistant",
-                        ["content"] = translated
+                        ["content"] = result.Text
                     }
                 }
             },
             ["usage"] = new JsonObject
             {
-                ["prompt_tokens"] = 0,
-                ["completion_tokens"] = 0,
-                ["total_tokens"] = 0
+                ["prompt_tokens"] = result.PromptTokens,
+                ["completion_tokens"] = result.CompletionTokens,
+                ["total_tokens"] = result.TotalTokens
             }
         };
         await WriteJsonAsync(stream, 200, payload.ToJsonString(JsonOpts));
     }
 
+    /// <summary>单条翻译结果 + 本次真实 usage（供 /v1/chat/completions 回给调用方）。</summary>
+    public sealed record ServerTranslationResult(
+        bool Ok, string Text, string Error,
+        long PromptTokens, long CompletionTokens, long TotalTokens);
+
     /// <summary>单条翻译：先查缓存，再走 provider。</summary>
     public async Task<(bool ok, string text, string error)> TranslateOneAsync(
         string text, string from, string to, CancellationToken ct)
     {
-        if (string.IsNullOrWhiteSpace(text)) return (true, text, "");
+        var r = await TranslateOneWithUsageAsync(text, from, to, ct);
+        return (r.Ok, r.Text, r.Error);
+    }
+
+    /// <summary>
+    /// P1-B：单条翻译完整结果。先按文件时间戳刷新术语表/查缓存，再走 provider；
+    /// 真实 usage 统一记入共享 AppSettings 总账并受预算约束（缓存命中不计费）。
+    /// </summary>
+    public async Task<ServerTranslationResult> TranslateOneWithUsageAsync(
+        string text, string from, string to, CancellationToken ct)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+            return new ServerTranslationResult(true, text, "", 0, 0, 0);
+
+        // 本机服务启动时加载的术语表只是快照；每次请求前按文件时间戳刷新，用户改完术语无需重启服务。
+        if (_settings.UseGlossary) _glossary.RefreshIfChanged();
 
         // 先保护控制码，再保护术语（两者用不同括号，互不干扰）
         var (step1, codeMap) = _settings.ProtectControlCodes
@@ -267,7 +290,16 @@ public sealed class LocalTranslationServer : IDisposable
         if (_settings.CacheEnabled && _cache.TryGet(key, out var hit) && !string.IsNullOrWhiteSpace(hit))
         {
             Interlocked.Increment(ref _cacheHits);
-            return (true, hit, "");
+            return new ServerTranslationResult(true, hit, "", 0, 0, 0);
+        }
+
+        // 预算检查放在真正发请求前的最后一步（缓存命中不消耗 token，不受限制）。
+        if (UsageLedger.IsBudgetReached(_settings))
+        {
+            var used = UsageLedger.CumulativeTokens(_settings);
+            return new ServerTranslationResult(false, "",
+                $"累计 token 已达到预算上限（{used:N0} / {_settings.UsageBudgetTokens:N0}），已阻止本机翻译服务继续请求。" +
+                "请到「设置」页提高预算上限或清零累计。", 0, 0, 0);
         }
 
         var provider = TranslationProviders.Create(_settings.ProviderId);
@@ -280,10 +312,23 @@ public sealed class LocalTranslationServer : IDisposable
             TimeoutSeconds = _settings.TimeoutSeconds,
             GlossaryHint = _settings.UseGlossary ? _glossary.Hint(GameId) : ""
         };
+        long up = 0, uc = 0, ut = 0;
 
         try
         {
-            var result = await provider.TranslateBatchAsync(new[] { protectedText }, from, to, ctx, ct);
+            IReadOnlyList<string> result;
+            try
+            {
+                result = await provider.TranslateBatchAsync(new[] { protectedText }, from, to, ctx, ct);
+            }
+            finally
+            {
+                // 失败/取消时已产生的 usage 也要入账（例如服务端返回错误但已计费）；成功后回给调用方的也是同一份真实值。
+                up = ctx.AccumulatedPromptTokens;
+                uc = ctx.AccumulatedCompletionTokens;
+                ut = ctx.AccumulatedTotalTokens;
+                RecordServerUsage(ctx);
+            }
             var translated = result.FirstOrDefault() ?? "";
             if (translated.Length > 0 && _settings.UseGlossary)
                 translated = _glossary.Restore(translated, map, GameId);
@@ -304,13 +349,23 @@ public sealed class LocalTranslationServer : IDisposable
                 _cache.Set(key, translated);
                 _cache.Save();
             }
-            return (true, translated, "");
+            return new ServerTranslationResult(true, translated, "", up, uc, ut);
         }
         catch (Exception ex)
         {
             Interlocked.Increment(ref _errors);
-            return (false, "", ex.Message);
+            return new ServerTranslationResult(false, "", ex.Message, up, uc, ut);
         }
+    }
+
+    /// <summary>把一次本机服务请求的真实 usage 累加进共享设置总账，并通知宿主/落盘。</summary>
+    private void RecordServerUsage(ProviderContext ctx)
+    {
+        if (!UsageLedger.Accumulate(_settings, ctx)) return;
+        try { _onUsageChanged?.Invoke(_settings); }
+        catch (Exception ex) { Log.Warn("本机翻译服务写入 usage 总账回调失败：" + ex.Message); }
+        // 命令行 serve 没有 UI 回调：自行安全落盘（SettingsStore 有三方合并 + 锁，失败只记日志）。
+        if (_onUsageChanged is null) UsageLedger.TryPersist(_settings, "本机翻译服务保存 usage 总账");
     }
 
     private string HealthJson()

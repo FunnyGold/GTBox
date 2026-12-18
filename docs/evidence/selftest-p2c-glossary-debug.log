@@ -1,0 +1,1385 @@
+未知 native-memory 子命令: gtbox-invalid-subcommand
+GTBox native-memory（P2-5 运行时内存工具，产品命令）
+  native-memory probe <pid> [--no-modules|--locate-pair <gold> <steps>|--locate-names <goldKey> <stepsKey>]
+      只读侦察进程/扫描候选地址（不申请写权限）
+  native-memory agent <ping|read32|roundtrip-smi32|hook-qpc|hook-qpc-offset|hook-key|hook-peek|...> <pid> [额外参数...]
+      使用内置 GTBoxAgent32.dll：注入→调用→恢复/卸载；受控写入带旧值校验/Undo
+  native-memory agent-dll-path
+      输出内置 agent 释放路径（按哈希命名，便于诊断）
+  native-memory roundtrip-auto <pid> <gold> <steps> <newGold>
+      先只读重定位金币地址→受控写入新值→读回→Undo 恢复；失败拒绝写入
+用法: gtbox-cli native-memory roundtrip-auto <pid> <gold> <steps> <newGold>
+BYUwNmD2AEgG8ovppA==
+这个文件看起来是二进制（含 NUL 字节），不是文本；lz 只处理文本。
+文件太大（16 MB）：lz 只用来对照 LZString 的小段文本。
+  要看存档/归档里的内容，请用 save / pck / rpa 等专用命令。
+找不到文件：E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\LzGuard\nope.txt
+GTBox 自测  2026-12-19 02:35:32
+工作目录：E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work
+========================================================================
+[PASS] MV 引擎识别  — 检测到 www/data/System.json
+[PASS] MV 文本提取  — 扫描 6 个数据文件，提取 28 条文本（对白 5，选项 2，名称/说明 21）
+[PASS] MV 对白提取
+[PASS] MV 选项提取
+[PASS] MV 系统用语提取
+[PASS] MV 插件注释标签提取  — <Mini Label: 温室>
+[PASS] MV 变量台词提取（去掉 JS 引号）  — 勇者の叫び
+[PASS] MV 控制码包着的正文不被当纯控制码丢弃  — \n<\c[4]男>
+[PASS] MV 翻译（回显引擎）  — 28/28
+[PASS] MV 回写  — 已更新 6 个文件、30 处文本（备份：20261219-023533-ea3132）
+[PASS] MV 回写内容正确
+[PASS] MV 回写保留结构
+[PASS] MV 变量台词回写仍带 JS 引号  — 已写成 "台词" 形态
+[PASS] MV 插件注释标签回写  — 标签值已随整串翻译
+[PASS] MV 备份已创建  — 20261219-023533-ea3132
+[PASS] MV 还原备份  — 已还原 6 个文件
+[PASS] MV 运行时覆盖安装  — 已安装运行时覆盖：28 条译文，启动游戏即生效（不改 data）
+[PASS] MV 运行时覆盖卸载  — 已卸载运行时覆盖
+[PASS] D：MV 上「写插件」是备选（注入可用，写前先劝）  — MV/MZ 用本地静态服务加载
+[PASS] MZ 引擎识别  — 检测到 data/System.json 与 js/rmmz_core.js
+[PASS] MZ 文本提取  — 扫描 2 个数据文件，提取 4 条文本（对白 1，选项 0，名称/说明 3）
+[PASS] MZ 回写  — 已更新 2 个文件、4 处文本
+[PASS] MZ 回写内容正确
+[PASS] Ren'Py 引擎识别  — 检测到 game/ 与 Ren'Py 脚本/运行时
+[PASS] Ren'Py 提取  — 提取 5 条（期望 5）
+[PASS] Ren'Py 不误抓 define
+[PASS] Ren'Py 回写  — 已更新 1 个文件、5 处文本（备份：20261219-023533-95f276）
+[PASS] Ren'Py 回写保留语法  — 菜单项保留
+[PASS] Ren'Py 还原
+[PASS] Tyrano 引擎识别  — 检测到 data/scenario/ 剧本目录
+[PASS] Tyrano 提取  — 提取 2 条（期望 2）
+[PASS] Tyrano 回写并保留标签  — 已更新 1 个文件、2 处文本
+[PASS] Marshal 已知字节解析  — strings=1
+[PASS] Ace 引擎识别  — 检测到 Data/*.rvdata2
+[PASS] RGSS 适配器可回写
+[PASS] Ace 文本提取  — 扫描 4 个 RGSS 数据文件，提取 16 条文本（可回写）
+[PASS] Ace 对白提取
+[PASS] Ace 选项提取  — choice=2
+[PASS] Ace 角色名提取
+[PASS] Ace 回写  — 已更新 4 个文件、16 处文本（备份：20261219-023533-8df2bc）
+[PASS] 回写后仍可解析
+[PASS] 回写内容正确  — 译アリス / 译アリス / 译見習い魔法使い。 / 译ボブ
+[PASS] 回写保留结构  — Actor 字符串 6 条（期望 6）
+[PASS] 回写只改字符串负载  — 长度差 18（期望 18 = 6 个字符串各 +3 字节）
+[PASS] Ace 还原  — 已还原 4 个文件
+[PASS] XP Shift-JIS 编码识别  — shift_jis
+[PASS] XP 提取  — 扫描 1 个 RGSS 数据文件，提取 1 条文本（可回写）
+[PASS] XP 回写（SJIS）  — 已更新 1 个文件、1 处文本 | 
+[PASS] XP 不可编码字符被跳过  — Data/Actors.rxdata#0 含 shift_jis 无法表示的字符，跳过
+[PASS] 不完整流被标记  — complete=False strings=1
+[PASS] 字体覆盖：woff 无法判断  — 游戏字体是 woff/woff2（压缩格式），无法直接检查字形覆盖。若游戏里中文显示为方块，请用「字体修复」换字体。
+[PASS] 字体覆盖：Arial 缺中文  — 缺 22 字：爱丽丝勇者魔
+[PASS] 字体覆盖：中文字体不缺字  — 游戏自带字体里有中文字体（cjk.ttf），通常够用；如果游戏里仍出现方块，用「字体修复」强制指定它即可。
+[PASS] 字体修复：安装  — 已安装字体修复，字体：gtbox-font.ttf，字号：30，启动游戏生效；点「还原字体」可完全恢复
+[PASS] 字体修复：插件内容正确  — 873 字节
+[PASS] 字体修复：字体已复制并改名  — E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\FontMv\www\fonts\gtbox-font.ttf
+[PASS] 字体修复：卸载  — 已还原字体设置（插件与字体文件已删除）
+[PASS] 字体修复：MZ 安装  — 已安装字体修复，字体：gtbox-font.ttf，缩放：115%，启动游戏生效；点「还原字体」可完全恢复
+[PASS] 字体修复：缩放写法  — 1.15
+[PASS] XP3 读取（自建归档）  — scenario/start.ks / image/readme.txt
+[PASS] XP3 读取内容正确
+[PASS] XP3 引擎识别  — 检测到 .xp3 封包
+[PASS] XP3 提取  — 扫描 1 个 Kirikiri 资源，提取 2 条文本
+[PASS] XP3 行号定位  — 3,6
+[PASS] XP3 回写（重打包）  — 已更新 1 个文件、2 处文本（备份：20261219-023533-5e770b）
+[PASS] XP3 重打包后可解析
+[PASS] XP3 译文写入正确  — *start\n#アリス\n译:こんにちは[p]\n[l]\n[cm]\n译:さようなら[p]\n
+[PASS] XP3 控制标签保留
+[PASS] XP3 未修改条目字节不变
+[PASS] XP3 压缩条目  — 12600 → 136 字节，flags=1
+[PASS] XP3 还原  — 已还原 1 个文件
+[PASS] XP3 损坏文件报错
+[PASS] XP3 适配器兼容散装脚本  — 扫描 2 个 Kirikiri 资源，提取 3 条文本
+[PASS] 存档：MV 解压  — 571 字符
+[PASS] 存档：快捷满钱  — 9999999
+[PASS] 存档：快捷满级  — 1 个等级
+[PASS] 存档：快捷道具×99  — 3 个道具
+[PASS] 存档：字段扫描  — 19 个字段
+[PASS] 存档：金钱
+[PASS] 存档：道具名称  — やくそう / 聖水
+[PASS] 存档：只列非零数量  — 数量 0 的道具不应出现
+[PASS] 存档：角色字段
+[PASS] 存档：经验（职业 id）
+[PASS] 存档：只列已开启的开关  — switches._data[1],switches._data[4]
+[PASS] 存档：只列非空变量  — variables._data[2],variables._data[3]
+[PASS] 存档：位置
+[PASS] 存档：改金钱
+[PASS] 存档：只改目标字节  — 长度 571 → 569
+[PASS] 存档：非法数字被拒  — party._gold：不是合法数字
+[PASS] 存档：不存在的路径被拒  — 找不到路径 party._nothing
+[PASS] 存档：开关可改
+[PASS] 存档：备份
+[PASS] 存档：写入并回读  — gold=777
+[PASS] 存档：备份还原  — 已还原存档：E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\SaveGame\www\save\file1.rpgsave
+[PASS] 存档：MZ 读取
+[PASS] 存档：MZ 修改
+[PASS] 存档：MZ 明文写回  — 写回后仍是明文 JSON
+[PASS] 存档：默认不列自定义字段  — party._gold
+[PASS] 存档：全部字段列出自定义值  — 4 个字段
+[PASS] 存档：猜游戏根目录  — E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\SaveGame
+[PASS] RGSS 存档：解析完整  — complete=True scalars=15
+[PASS] RGSS 存档：字段扫描  — 13 个字段：金钱 / 步数 / 道具 #1 / アリス · 等级 / アリス · HP / アリス · 名字
+[PASS] RGSS 存档：金钱
+[PASS] RGSS 存档：角色等级  — アリス · 等级=7 / アリス · HP=120 / アリス · 名字=アリス / アリス · 经验=1500
+[PASS] RGSS 存档：只列已开启开关  — 开关 #1,开关 #3
+[PASS] RGSS 存档：只列非零变量
+[PASS] RGSS 存档：道具（非零）  — items[2]=0 不应出现
+[PASS] RGSS 存档：经验
+[PASS] RGSS 存档：位置
+[PASS] RGSS 存档：应用修改
+[PASS] RGSS 存档：文件长度不变  — 312 → 312
+[PASS] RGSS 存档：只改目标字节  — 应只有金钱那 3 个字节不同
+[PASS] RGSS 存档：批量修改
+[PASS] RGSS 存档：写入并回读  — 金钱=999 / 步数=88 / 开关 #3=true
+[PASS] RGSS 存档：长文本与负数
+[PASS] RGSS 存档：长文本回读  — 长度 80
+[PASS] RGSS 存档：负数回读  — -5
+[PASS] RGSS 存档：备份还原  — 已还原存档：E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\SaveGame\SaveData\Save1.rvdata2
+[PASS] 作弊插件：安装  — 已安装作弊插件：无敌、不遇敌、始终冲刺、移速×2、面板 Ctrl+F9（启动游戏生效，可一键卸载）
+[PASS] 作弊插件：配置写入  — cfg
+[PASS] 作弊插件：注入点完整  — hook
+[PASS] 作弊插件：游戏内面板  — panel
+[PASS] 作弊插件：运行时开关  — live
+[PASS] 作弊插件：道具/技能添加  — items
+[PASS] 作弊插件：函数提升正确  — itemData/fillMaps 必须在 build 之外
+[PASS] 作弊插件：面板增强  — item/skill/coord/persist
+[PASS] 作弊插件：战斗与地图传送  — battle/map
+[PASS] 作弊插件：更新配置  — 只应注册一次
+[PASS] 作弊插件：卸载  — 已卸载作弊插件
+[PASS] 作弊插件：空配置拒绝  — 没有勾选任何作弊项
+[PASS] 上下文：同事件合并  — 3:以下 3 行是同一事件/同一场景里的连续文本，请保持人称、语气、称呼与术语一致，按原顺序输出。 / 1:
+[PASS] 上下文：关闭后不分段  — 1 批
+[PASS] 上下文：整张地图合并  — 3:以下 3 行来自同一张地图（Map001.json），已按游戏内出现顺序排列；请保持上下文连贯、人称/称呼/术语一致，并按原顺序逐行输出。 / 1:
+[PASS] 上下文：提示词进入请求  — 419 字节请求体
+[PASS] 上下文：批量结果解析  — 译:おはよう / 译:いい天気だね
+[PASS] 地图：MapInfos 解析  — 1：始まりの村 / 2：魔王城
+[PASS] 地图：文件名规则
+[PASS] 地图：从存档读当前地图  — 2
+[PASS] 地图：只翻指定地图  — 1/1
+[PASS] 地图：不碰其它地图  — 0/2
+[PASS] 地图：其它地图仍可后续翻译  — 状态干净
+[PASS] 地图：连翻范围  — 1,2
+[PASS] 地图：连翻跳过缺号  — 2,5
+[PASS] 地图：翻到地图尾  — 2,5
+[PASS] 地图：尾部之后为空
+[PASS] 队列：持久化往返（跨游戏）  — 第一组 / 第二组
+[PASS] 队列：删除持久化
+[PASS] 队列：拖拽排序  — 2,3,1,4
+[PASS] 队列：排序越界夹取  — 2,3,1,4
+[PASS] 队列：启用状态持久化
+[PASS] 队列：组内上移  — A2,A1,B1
+[PASS] 队列：组内置顶  — A2,A1,B1,A3
+[PASS] 队列：组内置底  — A1,B1,A3,A2
+[PASS] 队列历史：追加与读取  — T2,T1
+[PASS] 队列历史：显示来源  —   [手动] G · T1（回写）→ 完成
+[PASS] 队列历史：清空
+[PASS] 队列：组内边界
+[PASS] 备份：清理旧份  — 3->2 删除1
+[PASS] 队列：分组标签
+[PASS] 队列：重命名  — 改名后 · 翻译（3 张）
+[PASS] 队列：显示与状态  — 改名后 · 翻译（3 张） / 待处理
+[PASS] 地图：只回写单张地图  — 已更新 1 个文件、1 处文本（备份：20261219-023534-ec0f1d）
+[PASS] 地图：单图回写可还原  — 已还原 1 个文件
+[PASS] 术语提取：片假名人名  — 魔王城:2:地名:地名 · 出现 2 次 · 译文中仍保留 / アリス:3:人名:人名 · 出现 3 次 / ギルド:1:专有名词:专有名词 · 出现 1 次 · 译文中仍保留 / 王都:1:地名:地名 · 出现 1 次 · 译文中仍保留
+[PASS] 术语提取：汉字地名  — 魔王城 / アリス / ギルド / 王都
+[PASS] 术语提取：译文中残留  — 专有名词 · 出现 1 次 · 译文中仍保留
+[PASS] 术语提取：过滤常用词  — 魔王城 / アリス / ギルド / 王都
+[PASS] 术语提取：去重包含项  — 魔王城 / アリス / ギルド / 王都
+[PASS] 术语提取：空输入
+[PASS] 术语搜索：按原文
+[PASS] 术语搜索：按译文忽略大小写
+[PASS] 术语搜索：空串显示全部
+[PASS] 术语筛选：范围  — global=1
+[PASS] 术语筛选：状态
+[PASS] 术语筛选：叠加搜索
+[PASS] 导入范围：全局
+[PASS] 导入范围：本游戏
+[PASS] 术语：批量改范围
+[PASS] 术语：批量启用
+[PASS] 设置：筛选持久化  — game/disabled
+[PASS] 术语导入：计划统计  — 新增1 更新0 无变化1 错误1
+[PASS] 术语导入：更新识别
+[PASS] 术语导入：只新增模式  — 新增1 跳过1
+[PASS] 术语 CSV：导出导入往返  — 勇者→Hero | 魔王, 大人→"Demon" King
+[PASS] 术语 CSV：跳过坏行  — 第 3 行：列数不足（至少要原文/译文）
+[PASS] 术语提取：排除已在术语表  — 魔王城 / ギルド / 王都
+[PASS] 术语提取：预扫描单次专名  — normal=0 pre=1
+[PASS] 术语表：按游戏生效  — 勇者
+[PASS] 术语表：保护范围  — A=2 B=1 textB=?1?と魔王
+[PASS] 命令刷新：MV 游戏可安装作弊  — mv → enabled
+[PASS] 命令刷新：非 MV 游戏禁用作弊  — generic → disabled
+[PASS] 命令刷新：切换游戏触发 CanExecuteChanged  — 事件次数 1
+[PASS] 命令刷新：切回 MV 再启用  — mv again → enabled
+[PASS] 忙碌租约：初始无持有者且状态归零  — Busy=False，BusyOwners=0，LegacyBusyDepth=0
+[PASS] 忙碌租约：同名 owner 重入得到两枚独立持有  — BusyOwners=[x、x]
+[PASS] 忙碌租约：释放第一枚仍忙且只剩一枚  — Busy=True，BusyOwners=[x]
+[PASS] 忙碌租约：重复 Dispose 幂等，不影响剩余持有  — Busy=True，BusyOwners=[x]
+[PASS] 忙碌租约：最后一枚释放后 Busy=false、NotBusy=true、不确定进度与文案收起  — Busy=False，NotBusy=True，ProgressIndeterminate=False，BusyText=""
+[PASS] 租约兼容：持租约时旧式 Busy=false 不清租约  — Busy=True，BusyOwners=1，BusyText="租约文案"
+[PASS] 租约兼容：旧式 Busy true→false 后租约仍为 true  — Busy=True，BusyOwners=1，LegacyBusyDepth=0
+[PASS] 租约兼容：旧式 BusyText="" 不清租约非空文案  — Busy=True，BusyText="租约文案"
+[PASS] 租约兼容：租约最后释放后才清空文案并归零  — Busy=False，BusyText=""
+[PASS] 旧式嵌套：两层退一层仍忙且保留文案与进度  — Busy=True，LegacyBusyDepth=1，BusyText="A"，ProgressPercent=42
+[PASS] 旧式嵌套：最后一层退出后 Busy 归零、文案清空、进度归零  — Busy=False，LegacyBusyDepth=0，ProgressPercent=0
+[PASS] 进度保护：唯一持有者可写入 55  — ProgressPercent=55，ProgressIndeterminate=False
+[PASS] 进度保护：两位持有者并存时写 0 保持 55  — ProgressPercent=55，持有者=2
+[PASS] 进度保护：后取租约先释放仍保持 55  — ProgressPercent=55，持有者=1
+[PASS] 进度保护：最后一个租约释放后 Busy=false、ProgressPercent=0  — Busy=False，ProgressPercent=0
+[PASS] 进度保护：唯一持有者写 0 可归零且仍忙  — ProgressPercent=0，Busy=True，ProgressIndeterminate=True
+[PASS] 进度保护：唯一持有者释放后恢复非忙  — Busy=False，ProgressPercent=0
+[PASS] 进度保护：多持有者时非 0 进度正常生效  — ProgressPercent=63
+[PASS] 进度保护：多持有者时 ResetProgress() 显式置 0  — ProgressPercent=0，ProgressIndeterminate=True
+[PASS] 进度保护：重置后释放一枚仍忙且进度为 0  — ProgressPercent=0，持有者=1
+[PASS] 进度保护：重置场景全部释放后归零  — Busy=False，ProgressPercent=0
+[PASS] 进度保护：多持有者时 ReportProgress(50) 生效  — ProgressPercent=50
+[PASS] 进度保护：ReportProgress(50) 后 setter 写 0 仍被拦截  — ProgressPercent=50
+[PASS] 进度保护：多持有者时 ReportProgress(0) 允许回退到 0  — ProgressPercent=0，ProgressIndeterminate=True
+[PASS] 进度保护：报告场景全部释放后归零  — Busy=False，ProgressPercent=0
+[PASS] 更新模拟：检查租约激活且更新专用进度独立为 0  — BusyOwners=[更新检查]，UpdateProgressPercent=0
+[PASS] 更新模拟：检查与下载两租约并存  — BusyOwners=[更新下载安装、更新检查]
+[PASS] 更新模拟：下载回调 ReportProgress(50) 生效且不串改进度专用字段  — ProgressPercent=50，UpdateProgressPercent=0
+[PASS] 更新模拟：两租约并存时旧清理写 0 不清下载进度  — ProgressPercent=50
+[PASS] 更新模拟：下载重试回调可回退 0 并转为不确定进度  — ProgressPercent=0，ProgressIndeterminate=True
+[PASS] 更新模拟：重试后再次 ReportProgress(50) 恢复确定进度  — ProgressPercent=50，ProgressIndeterminate=False
+[PASS] 更新模拟：旧式 Busy=false 不清租约和下载进度  — Busy=True，ProgressPercent=50，持有者=2
+[PASS] 更新模拟：下载租约先释放，检查租约继续持有进度  — Busy=True，ProgressPercent=50，BusyOwners=[更新检查]
+[PASS] 更新模拟：检查租约最后释放，进度归零、持有者清空  — Busy=False，ProgressPercent=0，BusyOwners=0
+[PASS] 命令刷新：空闲时普通 !Busy 命令可用、Stop 禁用  — CheckUpdate=True，FetchModels=True，Stop=False
+[PASS] 命令刷新：租约激活后普通 !Busy 命令禁用、Stop 启用  — CheckUpdate=False，FetchModels=False，Stop=True，事件=1
+[PASS] 命令刷新：计数 1→2 不重复刷新也不恢复命令  — 事件=1，持有者=2
+[PASS] 命令刷新：计数 2→1 仍禁用且不重复刷新  — 事件=1，持有者=1
+[PASS] 命令刷新：最后释放恢复普通 !Busy 命令可用并禁用 Stop  — 事件=2，持有者=0
+[PASS] 忙碌租约：用例结束后无持有者残留且状态归零  — Busy=False，BusyOwners=0，LegacyBusyDepth=0，BusyText=""，ProgressPercent=0
+[PASS] DemoMv 试翻预览  — 旅の人、ようこそ。
+【译】旅の人、ようこそ。
+
+この村には勇者が住んでいる。
+【译】この村には勇士が住んでいる。
+
+話を聞く
+【译】話を聞く
+
+立ち去る
+【译】立ち去る
+
+将成功的译文填入项目中的空白项？
+[PASS] DemoMv 采用同事件译文  — 试翻一段 · Map001.json · 4/4
+[PASS] DemoMv 预览与取消
+[PASS] DemoMv 本次备份与写回  — 已更新 1 个文件、3 处文本（备份：20261219-023535-677c13）
+[PASS] DemoMv 撤销绑定本次备份
+[PASS] DemoMv 撤销后逐文件比对  — 11 个文件
+[PASS] RGSS 脚本：读取段  — 2 段
+[PASS] RGSS 脚本：插到 Main 之前  — Intro,GTBoxCheats,Main
+[PASS] RGSS 脚本：源码可解压
+[PASS] RGSS 作弊：安装  — 已安装 RGSS 作弊脚本：GTBoxCheats（F8 呼出面板）
+[PASS] RGSS 作弊：脚本内容  — 面板/列表/开关/传送
+[PASS] RGSS 作弊：卸载还原  — Game.ini 已从备份还原
+[PASS] RGSS 加密包：v3 读写  — 2 个文件
+[PASS] RGSS 加密包：安装  — 已安装 RGSS 作弊脚本（加密包 v3）：Data\Scripts.gtbox.rvdata2（F8 呼出面板）
+[PASS] RGSS 加密包：原脚本不变
+[PASS] RGSS 加密包：卸载还原  — 加密包已从备份还原；Game.ini 已从备份还原
+[PASS] RGSS 作弊：重复安装后卸载仍能还原  — 加密包已从备份还原；Game.ini 已从备份还原
+[PASS] RGSS XP：脚本安装  — 已安装 RGSS 作弊脚本：GTBoxCheats（F8 呼出面板）
+[PASS] RGSS XP：面板脚本
+[PASS] RGSS XP：卸载还原
+[PASS] RGSS v1 加密包：读写
+[PASS] RGSS VX：加密包安装  — 已安装 RGSS 作弊脚本（加密包 v1）：Data\Scripts.gtbox.rvdata（F8 呼出面板）
+[PASS] RGSS VX：加密包卸载还原
+[PASS] 外部文件：CSV 识别  — Csv 3 条 列=source/translation
+[PASS] 外部文件：CSV 引号内逗号  — a, b
+[PASS] 外部文件：CSV 回写往返  — 往返一致
+[PASS] 外部文件：CSV 未改动行保留
+[PASS] 外部文件：CSV 自动加译文列  — key,text,译文
+[PASS] 外部文件：TSV  — key→text→译文
+k1→テスト→测试
+[PASS] 外部文件：JSON 递归取字符串值  — 2 条
+[PASS] 外部文件：JSON 回写保留数字与嵌套  — { "a": "你好", "b": 42, "c": { "d": "さようなら" } }
+[PASS] 外部文件：JSON 嵌套字段回写  — 嵌套 /c/d 已替换
+[PASS] 外部文件：JSON 对象数组  — 2 条 key=n1
+[PASS] 外部文件：JSON 数组回写  — [   {     "id": "n1",     "text": "早上好"   },   {     "id": "n2",     "text": "こんばんは"   } ]
+[PASS] 外部文件：JSON Lines  — {"text":"一"} | {"text":"に"} | 
+[PASS] 外部文件：PO 解析  — 2 条
+[PASS] 外部文件：PO 回写  — 保留注释与已有译文
+[PASS] 外部文件：纯文本跳过空行  — 2 条
+[PASS] 外部文件：纯文本回写保持行号  — 行序一致
+[PASS] 外部文件：Shift-JIS 自动识别  — こんにちは
+[PASS] 外部文件：空文件不崩
+[PASS] 外部文件页：载入表格  — 3 行
+[PASS] 外部文件页：信息栏  — 格式 Csv · 3 条 · 原文列「source」 · 译文列「translation」
+[PASS] 外部文件页：有文件后按钮可用
+[PASS] 外部文件页：保存后重新读取  — 只写有译文的行，空译文保持原样
+[PASS] Godot pck：v3 往返  — 3 个文件 · Godot 4.6.0
+[PASS] Godot pck：v3 读内容  — msgid "hello" msgstr "" 
+[PASS] Godot pck：v3 md5 正确  — MD5 一致
+[PASS] Godot pck：替换条目并重打包  — count=3 icon=7B [icon.png@0+7; locale/zh.po@16+30; project.binary@48+10]
+[PASS] Godot pck：v1 往返  — 3 个文件 · 偏移基准 绝对
+[PASS] Godot pck：v2 往返  — 3 个文件 · 偏移基准 相对
+[PASS] Godot pck：解包  — 3 个文件
+[PASS] Godot pck：Godot3 的 res:// 前缀能正常解包（不建非法目录）
+[PASS] Godot pck：重打包会还原 res:// 前缀  — res://sub/a.txt
+[PASS] Godot pck：真实样本读取（跳过：样本不存在）  — E:\Other\Game\F95Zon\未玩\ponedec-pinkie\pone.pck
+[PASS] 本机翻译服务：启动  — 已启动：http://127.0.0.1:62080
+[PASS] 本机翻译服务：/health  — 167 字节
+[PASS] 本机翻译服务：GET /translate 返回纯文本  — 【译】こんにちは
+[PASS] 本机翻译服务：/v1/chat/completions  — 200 · {"id":"gtbox-3","object":"chat.completion","created":1797618936,"model":"gtbox-echo","choi…
+[PASS] 本机翻译服务：/v1/models  — 47 字节
+[PASS] 本机翻译服务：缺参数返回 400  — 400
+[PASS] 本机翻译服务：未知路径 404  — 404
+[PASS] 本机翻译服务：计数  — 请求数 6
+[PASS] 本机翻译服务：停止
+[PASS] 语言识别：日语（含假名）
+[PASS] 语言识别：日语（汉字+假名）
+[PASS] 语言识别：中文（纯汉字）
+[PASS] 语言识别：英语
+[PASS] 语言识别：俄语
+[PASS] 语言识别：韩语
+[PASS] 语言识别：纯符号/数字
+[PASS] 语言识别：代码码
+[PASS] 语言识别：分布统计  — 日语 2 · 英语 1 · 中文 1
+[PASS] 重复扫描：找组  — 2 组，最大 3 条
+[PASS] 重复扫描：组内信息  — 已有译文 1/3 · 文件 Map001.json、Map007.json、Map009.json
+[PASS] 重复扫描：统计  — 组 2 · 多余副本 3 · 可补 2
+[PASS] 重复扫描：补齐译文  — 补了 2 条，涉及 1 组，1 组没译文
+[PASS] 重复扫描：空格差异也补上  — 你好 / 你好
+[PASS] 重复扫描：幂等  — 第二次补 0 条
+[PASS] 重复扫描：只看未翻译  — 1 组
+[PASS] 翻译中心：语言分布  — 日语 3 · 英语 2 · 中文 1
+[PASS] 翻译中心：不限语言显示全部  — 6 条
+[PASS] 翻译中心：只看英语  — 2 条
+[PASS] 翻译中心：只看中文  — 1 条
+[PASS] 翻译中心：批量翻译语言门  — 日语通过，英语不通过
+[PASS] 翻译中心：取消限制后不影响翻译  — 英语也放行
+[PASS] 翻译中心：扫描重复原文  — 1 组重复 · 多出 1 条 · 可补齐 0 条（列表按重复次数排序，最多显示 200 组）
+[PASS] 翻译中心：补齐重复译文  — 重复项已有译文 0 条（组里原本都没译文）
+[PASS] 翻译中心：补齐生效  — 补了 1 条 / 1 组
+[PASS] 翻译中心：2 万条性能  — 载入 63ms · 筛日语 14ms · 取消 11ms · 显示 3000 条（上限 3000）
+[PASS] 重复扫描：2 万条性能  — 37ms · 450 组
+[PASS] 审查修复：PO 多行条目跳过  — 1 条（只应剩 single）
+[PASS] 审查修复：PO 只改目标行  — 多行条目原样保留
+[PASS] 审查修复：缓存并发安全  — 4000 条，异常 0 次
+[PASS] 缓存合并：两实例交错保存保留双方新增  — a-1,b-1
+[PASS] 缓存合并：后保存实例回填磁盘新增  — A
+[PASS] 缓存合并：旧实例再次保存仍保留对方条目  — a-1,a-2,b-1
+[PASS] 缓存合并：同 key 未改动内存不覆盖磁盘新值  — shared=second-by-A keys=5
+[PASS] 缓存合并：同 key 本次改动方胜出且不被旧实例回退  — shared=third-by-B keys=6
+[PASS] 缓存损坏：Load 不崩且原样留档  — 副本 1 个
+[PASS] 缓存损坏：后续保存产生新有效缓存且保留留档  — 恢复 1 条，坏档副本 2 份
+[PASS] 缓存损坏：结构异常（值类型不对）不崩且留档  — 累计副本 3 份，内存 0 条
+[PASS] 审查修复：MV plugins.js 保留 BOM 且只注册一次  — BOM=True 注册=1
+[PASS] 审查修复：MV 卸载后仍保留 BOM  — BOM=True
+[PASS] 审查修复：还原被占用文件不崩  — 已还原 0 个文件，1 个还原失败（www/data/Map001.json：Access to the path is denied.）
+[PASS] 术语表：缺译文的条目不生效  — 生效 0 条
+[PASS] 术语表：缺译文不会把原文词删掉  — 勇者の剣
+[PASS] 术语表：长词优先  — 英雄王が来た
+[PASS] 术语表：本游戏优先于全局  — 本作英雄
+[PASS] 术语表：保存原子化且留备份  — bak=True 回读 2 条
+[PASS] 术语表：坏档不覆盖原文件  — 副本 2 个，条目 0
+[PASS] 术语表：启动即加载到界面  — 列表 1 条
+[PASS] 术语表：缺译文提示文案
+[PASS] 术语表：撞车时自动换占位符  — 原文里本来就有?1?这样的括号：〖1〗
+[PASS] 术语表：占位符丢失能被发现  — 丢失 1 个：英雄
+[PASS] 术语表：兜底不重复替换  — 英雄王が来た
+[PASS] 术语表：自映射不套娃  — 勇者だ
+[PASS] 术语表：缓存签名随命中术语变化  — 1dcb1ea9 / c6db4cd6 / 568bc64f
+[PASS] 术语表：冲突检测  — 勇者 → 英雄/勇士
+[PASS] 术语表：命中判断  — 勇者命中 / 村人不命中
+[PASS] 术语表：按术语表重译只动命中的条目  — 命中项 【译】英雄が来た / 未命中项 旧译文二
+[PASS] 术语表：重译前备份项目  — 1 个备份
+[PASS] 术语表：改译文记录旧译法  — 1 条，最近旧译法「勇士」
+[PASS] 术语表：历史最多留 5 条  — 5 条
+[PASS] 术语表：改回原值不重复记历史  — 1 条
+[PASS] 术语表：能发现旧译法命中  — 有 2 条译文还在用旧译法，可以点「替换旧译法」一次性改掉（不花翻译额度）
+[PASS] 术语表：批量替换旧译法  — 英雄来了 / 英雄很强，英雄万岁 / 村民
+[PASS] 术语表：替换前备份项目  — 1 个备份
+[PASS] 术语表：替换后提示消失  — 「」
+[PASS] 术语表：替换可撤销  — 勇士来了 / 勇士很强，勇士万岁
+[PASS] 控制码：保护后原文控制码消失  — ?G1?は?G2?に?G3?攻撃した?G4??G5?！
+[PASS] 控制码：还原成原文  — \N[1]は%2に<br>攻撃した&#160;\C[3]！
+[PASS] 控制码：识别有多少个  — 5 个
+[PASS] 控制码：丢失能被发现  — 丢失 1 个
+[PASS] 控制码：丢失时按原位置回填  — 回填 1 处，位置 0 → 0
+[PASS] 控制码：普通文本不动  — こんにちは、勇者よ。
+[PASS] 控制码：HasControlCode
+[PASS] 控制码：和术语表叠加还原  — 英雄が\N[1]を守る
+[PASS] 控制码：翻译后控制码原样保留  — 【译】英雄が\N[1]に%2した
+[PASS] 术语表：巡检只挑没落实的  — 1 条，首条 u1→英雄
+[PASS] 术语表：命中一次就记一次  — 命中 1，token 1 个
+[PASS] 术语表：别名一起命中  — 英雄と英雄と英雄
+[PASS] 术语表：别名不算冲突  — 0 组
+[PASS] 术语表：别名/本游戏冲突能检出  — 1 组
+[PASS] 术语表：修正冲突保留本游戏那条  — 启用 1 条，保留的是「英雄」
+[PASS] 术语表：生效预览可逆  — 保护后 〖1〗が?G1?に攻撃｜还原 英雄が\N[1]に攻撃｜术语 1｜控制码 1
+[PASS] 术语表：界面显示巡检结果  — 1 条译文的术语没落实（涉及 1 个术语）
+[PASS] 术语表：只重译未落实项  — 【译】英雄が来た / 英雄很强 / 村民来了
+[PASS] 术语提取：人名/地名分类  — アリス=人名，魔王城=地名，共 3 个候选
+[PASS] 术语提取：理由里带类型和次数  — 人名 · 出现 2 次 · 2 次跟敬称
+[PASS] 术语翻译：走引擎填译文  — 翻译术语 2 条，跳过 1 条（已有译文/已锁定）｜勇者→【译】勇者｜王都→王城
+[PASS] 术语翻译：overwrite 会重翻已有译文  — 翻译术语 3 条｜王都→【译】王都
+[PASS] 术语强制覆盖：替换原文  — 英雄が魔王大人を倒した、王都へ｜替换 2 处
+[PASS] 术语强制覆盖：没命中就不动  — 这里没有术语
+[PASS] 术语强制覆盖：翻译管线里也生效  — 【译】英雄が来た
+[PASS] 术语强制覆盖：开关文案  — 强制覆盖：关 / 强制覆盖：开
+[PASS] 扫描名词：出候选  — 3 个，示例 エリクサー(专有名词)、アリス(人名)、魔王城(地名)
+[PASS] 扫描名词：自动展开候选区  — IsExpanded=True
+[PASS] 扫描名词：工具栏显示数量  — 候选：3 个
+[PASS] 扫描名词：候选带类型  — エリクサー=专有名词、アリス=人名、魔王城=地名
+[PASS] 术语表：新增术语会清掉搜索（不然新行被过滤掉，看着像没反应）  — 搜索=""，列表 0 → 1
+[PASS] 术语表：新增行默认启用（只有原文没译文时不会生效）  — Enabled=True
+[PASS] 术语表：新增后通知界面去滚动+编辑  — 事件触发 1 次
+[PASS] 术语表：只有原文没译文时不参与替换  — ActiveFor 里没有这条空条目
+[PASS] 术语表：清单不为空  — 1 条
+[PASS] 术语表：两个作用域各自只显示自己的条目  — 本游戏=[勇者] 通用=[魔王]
+[PASS] 术语表：tab 上有条数  — 本游戏术语（1） / 通用术语（1）
+[PASS] 术语表：在哪个页新增就存成哪个作用域  — 本游戏页→'selftest-tabs'，通用页→''
+[PASS] rpa：读出索引  — 版本 3.0，8 个条目
+[PASS] rpa：按扩展名过滤  — game/script.rpy，game/extra.rpy，game/split.rpy
+[PASS] rpa：能读出条目内容（偏移要异或 key）  — label start:
+[PASS] rpa：解包到目录  — 解出 2 个文件，跳过 1 个
+[PASS] rpa：分片条目标记为不可解包  — Split=True CanExtract=False
+[PASS] rpa：读分片条目会明确报错（不返回残片）  — 抛 NotSupportedException
+[PASS] rpa：穿越/绝对路径条目标记为不可解包  — ../evil.txt，/abs-evil.txt，C:/drive-evil.txt，game/../../evil2.txt
+[PASS] rpa：解包会跳过这些条目（不写到目录外）  — 跳过：game/split.rpy，../evil.txt，/abs-evil.txt，C:/drive-evil.txt，game/../../evil2.txt
+[PASS] rpa：坏包会明确报错  — 抛 InvalidDataException
+[PASS] Ren'Py：散装 .rpy 没有时从 .rpa 里提取  — 3 条，含「魔王」1 条
+[PASS] Ren'Py：归档来的条目路径带 |（回写会被跳过，不会写坏 .rpa）  — archive.rpa|game/script.rpy
+[PASS] Ren'Py：明确提示归档只读  — 有 1 个脚本在归档里分了多段存储，GTBox 只支持单段，已跳过（可先解包成散装 .rpy 再提取）。
+[PASS] Ren'Py：能列出归档里的 .rpyc  — 3 个 .rpy / 1 个 .rpyc
+[PASS] asar：读出索引  — 5 个文件：package.json，main.js，game/levels/test.json，game/ranch/scenes.json，game/i18n/zh/levels/test.json
+[PASS] asar：能读出条目内容  — {
+[PASS] asar：解包到目录  — 解出 3 个文件
+[PASS] asar：重打包后条目数不变、内容已改  — 5 个条目，含新译文=True
+[PASS] asar：未替换的条目逐字节保留  — package.json 长度 55
+[PASS] asar：识别为 Electron  — electron / 检测到 Electron 的 app.asar
+[PASS] asar：只提取 game/**/*.json（跳过 i18n 与 package.json）  — 2 个文件 → 6 条；样例：The lamp is turned down low. | She lies on her side. | A quiet morning in the valley.
+[PASS] asar：可写回（CanPatch=true）  — CanPatch=True
+[PASS] asar：写回成功且游戏文件已更新  — 已更新 1 个文件、1 处文本（备份：20261219-023541-7dae6c）；含新译文=True
+[PASS] asar：写回前有备份  — 备份 20261219-023541-7dae6c
+[PASS] asar：写回后仍是合法 asar 且 i18n 未被改  — i18n 条目仍在
+[PASS] Godot：能写出并读回 .pck  — 4 个条目
+[PASS] Godot：文件表加密的 pck 会明确说明原因  — 这个 pck 的文件表是加密的（导出时用了加密密钥）。GTBox 没有密钥，读不了里面的文件列表；只有游戏作者能提供。这不是格式版本问题，是作者主动加密。
+[PASS] Godot：能认出 exe 末尾内嵌的 pck  — embedded=True, 条目 4
+[PASS] Godot：提取到 JSON 对白与二进制句子  — The lamp is turned down low. | She lies on her side. | Start Game | Resume control of the player.
+[PASS] Godot：跳过 i18n 译文表与语言目录  — pck|game/dialogue.json，pck|game/strings.res
+[PASS] Godot：不把类名当文案  — The lamp is turned down low. | She lies on her side. | Start Game | Resume control of the player. | Short UI
+[PASS] Godot：文本条目可写回（CanPatch=true）  — CanPatch=True
+[PASS] Godot：识别为 godot  — godot
+[PASS] Godot：JSON 条目写回成功  — 已更新 2 个文件、2 处文本（备份：20261219-023541-1aaa96）
+[PASS] Godot：.scn/.res 定长替换成功（长度不变）  — 含译文，长度 64/64
+[PASS] Godot：超长译文会被跳过并提醒  — 有 1 条 .scn/.res 译文比原文长（UTF-8 字节），定长替换放不下，已跳过（这些只能靠重建资源，风险太高，暂不做）。 | 已用定长替换改写 .scn/.res 里的 1 条文本（长度不变，多余部分补空格）。 | 已重打包 game.pck，改了 2 个文本文件。（备份：20261219-023541-1aaa96）
+[PASS] Godot：写回前有备份  — 备份 20261219-023541-1aaa96
+[PASS] 还原包：备份能建出来  — 备份 2 个文件
+[PASS] 还原包：能导出 zip  — 2 个文件，1307 字节
+[PASS] 还原包：在新目录能恢复全部原文件  — 恢复 2 个文件，内容一致=True
+[PASS] 还原包：里面带游戏名与时间  — 便携测试 / 2 个文件
+[PASS] 还原包：拿错文件会明确报错  — 抛 InvalidDataException
+[PASS] Unity：LZ4 块解码（纯字面量）  — 11 字节
+[PASS] Unity：UnityFS 头与块表  — 2 块，压缩=0，Unity 6000.0.71f1
+[PASS] Unity：块能解出来  — 38/25
+[PASS] Unity：提取到剧情句、丢掉引擎类名  — The rain falls on the old station.
+[PASS] Unity：识别为 unity  — unity
+[PASS] Unity：只读（应用不改游戏文件）  — Unity 的写回还没实现：这次没有改动任何游戏文件。（改序列化资源要重算对象偏移，风险很高）
+[PASS] Ren'Py：.rpyc 容器能解析并解出文本段  — 3 段
+[PASS] Ren'Py：中文对白能提取  — 你终于来了。 | 雨点落在青石街面上，发出了清脆悦耳的声响。 | The rain falls on the old station.
+[PASS] Ren'Py：英文对白能提取
+[PASS] Ren'Py：代码和路径被过滤  — 你终于来了。 | 雨点落在青石街面上，发出了清脆悦耳的声响。 | The rain falls on the old station.
+[PASS] Ren'Py：适配器能从散装 .rpyc 提取  — 3 条
+[PASS] Ren'Py：.rpyc 提取标为只读来源  — 脚本是 .rpyc（编译产物）：只读提取，译文不会写回。
+[PASS] 迁移：旧目录能被识别为 data  — E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-migration\旧电脑\data
+[PASS] 迁移：空目录判定正确
+[PASS] 迁移：配置/书库/项目都补上了  — 3 个文件，76 字节
+[PASS] 迁移：日志和升级缓存不搬
+[PASS] 迁移：不覆盖已有文件（重复导入 0 个）  — 第二次导入 0 个；settings 仍是 {"ProviderId":"openai","Concurrency":6}
+[PASS] 升级前会备份配置文件  — (当前没有 settings.json，跳过)
+[PASS] 体检：识别原文=译文  — 共 23 个问题
+[PASS] 体检：识别完全重复
+[PASS] 体检：识别同原文多译文冲突  — SameAsSource，Unused，SuspiciousModelOutput，TooLong，NoLetters，EmptyTarget，ControlChars，DuplicateSame，DuplicateConflict，ShadowedByLonger
+[PASS] 体检：识别没有译文
+[PASS] 体检：识别太长
+[PASS] 体检：识别控制符
+[PASS] 体检：识别疑似模型输出
+[PASS] 体检：识别纯数字/符号
+[PASS] 体检：识别被长术语覆盖
+[PASS] 体检：空白原文被忽略  — 不应该出现空原文的问题项
+[PASS] 体检：汇总能读  — 共发现 23 个问题：
+[PASS] CSV：导出带新列并能读回  — 1 条，错误 0
+[PASS] CSV：旧 5 列文件仍能导入  — 1 条，错误 0
+[PASS] 体检：界面命令已存在  — AuditGlossaryCommand
+[PASS] 体检：报告 CSV 有表头与行  — 原文,译文,问题,严重度,说明,作用范围,启用,锁定,命中
+[PASS] 词边界：Cat 不误伤 Category，但命中独立的 Cat  — Category and 猫.
+[PASS] 词边界：默认不区分大小写，独立的 cat 也会命中  — 猫
+[PASS] CJK：不需要词边界，勇者在句中也命中  — 勇士が来た
+[PASS] 归一化：全角术语能命中半角文本  — 甲乙丙
+[PASS] 优先级：本游戏条目优先于全局（旧实现是反的）  — 勇者
+[PASS] 优先级：别的游戏仍用全局条目  — 英雄
+[PASS] 优先级：锁定的条目优先于命中更多的未锁定条目  — 君王
+[PASS] 原文=译文：不参与强制覆盖  — Sword
+[PASS] 清理：同范围重复/原文=译文/空译文被停用，跨范围与锁定保留  — Empty→，Hero→英雄，King→国王，Sword→Sword
+[PASS] 清理：可撤销（重新启用）  — 4 条已恢复
+[PASS] 导入：锁定条目不被覆盖  — 跳过锁定 1，更新 0
+[PASS] 清理与锁定：界面命令都在  — CleanupGlossaryCommand,UndoCleanupGlossaryCommand,SetGlossaryLocked
+[PASS] 护栏：正常术语通过
+[PASS] 护栏：整句/解释被拒
+[PASS] 护栏：换行被拒
+[PASS] 候选：minCount=1 能列出只出现 1 次的词  — 1 次门槛 4 个，2 次门槛 2 个；アリス×3，キャロル×1，ゼフィル×1，ボブ×2
+[PASS] 候选：minCount=2 只留出现 ≥2 次的  — アリス×3，ボブ×2
+[PASS] 候选：加入时译文为空、默认停用、来源=候选、分类=人名  — Target=「」Enabled=False Origin=候选 Category=人名
+[PASS] 候选：填了译文就启用  — Enabled=True Target=鲍勃
+[PASS] 候选：同名不重复加入  — 2 条
+[PASS] 候选：分类映射
+[PASS] 候选：本游戏页加入 → 归本游戏、且立刻显示在本游戏页  — GameId=「selftest-candidates-game」可见=True
+[PASS] 候选：通用页加入 → 存成全局  — GameId=「」
+[PASS] 外挂：归一化（全角/多空格/零宽）  — Hello world!
+[PASS] 外挂：只收有效译文，且归一化去重  — 1 条：Press any key
+[PASS] 外挂：包能存能读  — 1 条
+[PASS] 外挂：注入脚本内容正确  — 2092 字符
+[PASS] 外挂：启动参数带调试端口、且去掉了 ELECTRON_RUN_AS_NODE  — --remote-debugging-port=12345
+[PASS] 外挂：能挑到空闲端口  — 62093 / 62094
+[PASS] 外挂：界面命令都在  — LaunchOverlayCommand,ExportOverlayPackageCommand,StopOverlaySession
+[PASS] 路线B：能按 textKeys 配对译出 units  — units 3 / 原文 3 / 未匹配 0
+[PASS] 路线B：表 JSON 结构正确（format/version/units 配对）  — 350 字符
+[PASS] 路线B：index.json 能注册我们的表（重复注册不重复加）  — 2 张表
+[PASS] Twine：JS 词法能跨过正则/模板串  — hello there | second one
+[PASS] Twine：JS 字符串转义往返  — 引号\"和'斜杠\\换行\n
+[PASS] Twine：提取 passage 文案与脚本字符串  — 5 条：The Depot / You made it through the night. / Go north / Welcome to the wastes, traveler. / This line comes after a regex.
+[PASS] Twine：正文含内联 <script> 的段落会跳过并提醒  — 段落 Inline 里含内联 <script>/<style>，为安全起见没有改写
+[PASS] Twine：写回后结构完好、译文落盘  — 3 处 / 已更新 1 个文件、3 处文本（备份：20261219-023542-f3cc83）
+[PASS] Twine：检测能认出单文件 HTML  — 检测到 Twine/SugarCube 单文件 HTML
+[PASS] Twine：控件字符串（选择器/class/事件/键名/枚举）不进提取  — 2 条：Safe prose here. / Welcome to the wastes, traveler.
+[PASS] Twine：提取摘要会说明跳过了代码字符串  — Twine（SugarCube 2.37.3）：passage 文案 1 条、脚本字符串 1 条、属性 0 条、片段文本 0 条，跳过 4 条控件/代码字符串（选择器/class/事件/键名），共 2 条
+[PASS] Twine：写回时跳过控件字符串（旧项目也安全）  — 替换 1 处
+[PASS] Twine守卫2：$qa(...) 选择器不进提取  — Safe prose. / The road is long, traveler.
+[PASS] Twine守卫2：共享常量（别处作为对象键）整条都不翻  — Safe prose. / The road is long, traveler.
+[PASS] Twine守卫2：真正的文案仍然提取  — Safe prose. / The road is long, traveler.
+[PASS] Twine守卫2：写回跳过控件串，只替换真文案  — 替换 1 处
+[PASS] Twine 片段：文本节点进提取，但不含标记  — Safe prose. / Got it / A real sentence to translate.
+[PASS] Twine 片段：真文案仍然提取  — Safe prose. / Got it / A real sentence to translate.
+[PASS] Twine 片段：只替换文本，标记与属性不动  — 替换 2 处
+[PASS] 备份去重：内容没变就复用同一份（不新建目录）  — m1=20261219-023542-c168c2 m2=20261219-023542-c168c2 复用=True 份数=1
+[PASS] 备份去重：blob 只存一份  — blob 数=1
+[PASS] 备份：内容变了会新建一份、旧 blob 保留  — 份数=2 blob=2
+[PASS] 备份去重：去重后的备份仍能正确还原  — 已还原 1 个文件 | 内容=hello
+[PASS] 备份统计：份数与去重大小正确  — 2 份 · 去重后 13 B（含清单 768 B）
+[PASS] 备份删除：未被引用的 blob 被回收，其它份仍可用  — 删除=True 份数=1 blob=1
+[PASS] 备份删除：剩下的备份还原正常  — 已还原 1 个文件
+[PASS] 备份兼容：旧格式（files/ 目录）能列出并还原  — 已列出 | 已还原 1 个文件
+[PASS] 备份清空：整目录删除  — cleared=True
+[PASS] 备份安全：正常还原仍然成功  — 已还原 1 个文件
+[PASS] 备份安全：blob 缺失时还原必须判失败  — ok=False | 已还原 0 个文件，1 个备份文件缺失
+[PASS] 备份安全：blob 长度与清单不符时重新写入  — blob 长度=8 期望=8 新备份=20261219-023542-e83882
+[PASS] 备份安全：同长度损坏 blob 不被去重复用，重写后备份可还原  — 重写=True 新备份=20261219-023542-f6aa2e ok=True | 已还原 1 个文件
+[PASS] 备份安全：新清单复用同长度损坏 blob 前会校验并重写  — m5=20261219-023542-59f376 m6=20261219-023542-84d9ec ok=True | 已还原 2 个文件
+[PASS] 备份安全：清单损坏时不回收 blob  — 回收前=2 回收后=2
+[PASS] 备份安全：清单 Id 与目录不一致的条目被列表忽略（不会露出空 Id）  — 列表 Id=[20261219-023542-84d9ec,20261219-023542-59f376,20261219-023542-f6aa2e,20261219-023542-e83882,20261219-023542-2911fb] rogue 仍在=True
+[PASS] 备份安全：非法 backupId 的删除/还原全部拒绝且目录树不变  — delete 接受=[] restore 接受=[] 树不变=True
+[PASS] 备份安全：保留名 blobs（及大小写变体）不能删除/还原，blob 目录与备份树完整  — delete 接受=[] restore 接受=[] blob 目录=True blob 数=2 树不变=True
+[PASS] 备份并发：并行创建 + 清理循环全部无异常完成  — 成功创建 60/60，异常 0 条
+[PASS] 备份并发：清理循环后清单只保留创建成功的备份（旧备份已删除、锁文件不混入）  — 清单 60 份，成功创建 60 份
+[PASS] 备份并发：每个返回成功的备份随后都能还原且内容与当时一致  — 逐个还原验证通过 60 份
+[PASS] 备份并发：跨进程锁文件位于备份根且不进入备份列表  — 锁文件=True
+[PASS] MZ 提取：101 的说话人名（parameters[4]）被提取  — 片段数=6 说话人名=True
+[PASS] MZ 提取：406 滚动文字行被提取  — 滚动文字=True
+[PASS] MZ 提取：405 的速度数字不会被当成文案  — 是否出现数字片段=False
+[PASS] MZ 提取：只有 4 个参数的 101（MV 形态）不产生说话人名  — MV 形态未误提取=True
+[PASS] MZ 回写：说话人名与滚动文字都写进去了  — 已更新 2 个文件、6 处文本
+[PASS] MZ 回写：405 的参数保持数字/布尔不变  — parameters=2,false
+[PASS] 运行时词典：只收已翻译的条目  — 条数=3
+[PASS] 运行时词典：整条精确匹配  — 你好，旅人。
+[PASS] 运行时词典：空白/全角归一化后仍匹配  — ok
+[PASS] 运行时词典：句子级兜底（逐句翻译再拼）  — 第一句。第二句。
+[PASS] 运行时词典：没命中就保持原文  — ok
+[PASS] 运行时词典：中文句子被页面拆开时按包含替换  — 系统：欢迎回来，冒险者。继续
+[PASS] 运行时词典：换行分段逐行匹配  — 第一行（译）。\n第二行。
+[PASS] 运行时词典：带空格的键不做包含匹配（避免误伤）  — xx Skip hint yy
+[PASS] 注入脚本：包含词典、开关、MutationObserver  — 脚本 19874 字符
+[PASS] 注入脚本：MV/MZ 引擎补丁只在需要时挂上（drawText/drawTextEx）  — 补丁脚本 19873 字符
+[PASS] 注入脚本：MV 消息窗整句/raw/bySentences 包装与解包恢复入口存在  — 消息窗包装 ok
+[PASS] 静态服务：能返回 index.html 与子目录文件  — index=34B js=10B
+[PASS] 静态服务：不存在的文件返回 404  — NotFound
+[PASS] 静态服务：端口随机且只监听本机  — http://127.0.0.1:62097/
+[PASS] 宿主规划：Twine 走 file:// 直开  — WebFile file:///E:/Downloads/DeepSeek/GTBox/src/GTBox.App/bin/Debug/net10.0-windows10.0.19041.0/data/selftest-runtime/twine/g.html
+[PASS] 宿主规划：MV 找到 www 目录走静态服务  — StaticHttp E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-runtime\mv\www
+[PASS] 宿主规划：Unity 缺 exe 时明确报缺 exe（而不是说不支持引擎）  — 找不到游戏 exe，无法启动与嵌入
+[PASS] 宿主规划：Electron 走 CDP 附加（不是嵌入）  — CdPAttach Electron：由 GTBox 启动后 CDP 附加注入（游戏窗口独立）
+[PASS] Electron：能拿到 1024~65535 的空闲端口  — 62101
+[PASS] 运行页签：右栏折叠宽度切换 170 ? 0  — 0 / 170
+[PASS] 运行页签：左栏折叠宽度 220 ? 34  — 34 / 220
+[PASS] 运行页签：WebView2 不可用时有可读回退文案  — WebView2 不可用：初始化失败 （仍可用「提取 → 翻译 → 回写」）
+[PASS] 宿主规划：原生引擎走窗口嵌入（翻译走写回）  — Embed 原生引擎：窗口嵌进 GTBox（Ren'Py 走官方覆盖层，其它走启动前写回）
+[PASS] 导入：能预览文件条目数与样例 key  — 2 条，样例 Hello there, traveler. / The road is long.
+[PASS] 导入：原文一致时全部匹配  — 更新 2 条
+[PASS] 导入：空白/全半角差异也能匹配（归一化兜底）  — 更新 2 条 | 你好，旅人。 / 路很长。
+[PASS] 导入：对不上时如实报告 Unmatched  — 更新 0 条，1 行没匹配到（原文被改过？）
+[PASS] 更新：VBS 启动器用窗口样式 0 隐藏 cmd  — Set sh = CreateObject("WScript.Shell") / sh.Run "cmd /c ""H:\Game\Other\GTBox\data\updates\apply-update.cmd""", 0, False / 
+[PASS] 更新：用 wscript.exe 启动（不产生控制台窗口）  — wscript.exe //nologo "H:\Game\Other\GTBox\data\updates\apply-update.vbs"
+[PASS] 更新：中文路径由 VBS Unicode 环境变量传入，cmd 脚本本身保持纯 ASCII  — ascii=True scriptEnv=True/True vbsEnv=True/True/True vbsSetup=True vbsApp=True
+[PASS] 更新：安装失败回写 RC 标记时数字与重定向符之间有空格，避免 5> 被 cmd 当句柄重定向  — rc-echo-spacing
+[PASS] 更新等待：只等当前 PID 与 %APP%\GTBox.exe 完整路径，不按进程名等全机同名进程（旧调用兼容）  — cim=True pathEq=True globalNameWait=False pidEnv=True
+[PASS] 更新等待：超时写 FAIL_TIMEOUT 结果标记并返回非零，不误报成功  — timeout-marker + rc10 + pid-fallback
+[PASS] 提取防呆：源语言判断正确  — ja/zh/ko = CJK，en/ru = 非 CJK
+[PASS] 提取防呆：能识别原文里的中日韩字符
+[PASS] 更新锁：未设置测试模式/覆盖变量时 GlobalLockDirectory 为 %LOCALAPPDATA%\GTBox  — actual=C:\Users\Administrator\AppData\Local\GTBox expected=C:\Users\Administrator\AppData\Local\GTBox
+[PASS] 更新锁：默认无 env 时 ResolveLockPath() 为 GlobalLockDirectory\update-global.lock（不随 data/安装目录变化）  — C:\Users\Administrator\AppData\Local\GTBox\update-global.lock
+[PASS] 更新锁：仅设置 GTBOX_TEST_UPDATE_LOCK_DIR 而未设置 GTBOX_TEST_MODE=1 时忽略并回落默认目录  — resolved=C:\Users\Administrator\AppData\Local\GTBox\update-global.lock
+[PASS] 更新锁：GTBOX_TEST_MODE 不是精确的 1（0/true/yes/空/带空格）时覆盖不生效、回落默认目录  — last= 1 → C:\Users\Administrator\AppData\Local\GTBox\update-global.lock
+[PASS] 更新锁：GTBOX_TEST_MODE=1 时旧变量 GTBOX_UPDATE_LOCK_DIR 仍不生效（回落默认目录）  — legacy=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-lock\env-lock-override resolved=C:\Users\Administrator\AppData\Local\GTBox\update-global.lock
+[PASS] 更新锁：测试模式下 GTBOX_TEST_UPDATE_LOCK_DIR 为相对路径时忽略并回落默认目录  — relative-lock-dir → C:\Users\Administrator\AppData\Local\GTBox\update-global.lock
+[PASS] 更新锁：测试模式下 GTBOX_TEST_UPDATE_LOCK_DIR 为非法绝对路径时忽略并回落默认目录  — invalid-absolute → C:\Users\Administrator\AppData\Local\GTBox\update-global.lock
+[PASS] 更新锁：仅 GTBOX_TEST_MODE=1 且 GTBOX_TEST_UPDATE_LOCK_DIR 为隔离绝对目录时默认解析使用隔离目录，显式 directory 不受影响  — mode=1 env=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-lock\env-lock-override resolved=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-lock\env-lock-override\update-global.lock explicit=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-lock\explicit-dir-lock\update-global.lock
+[PASS] 更新锁：测试覆盖下默认 TryAcquire 在隔离目录创建并持有 update-global.lock，IsBusy 默认探测同一把锁  — Held=True Path=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-lock\env-lock-override\update-global.lock
+[PASS] 更新锁：测试覆盖释放后 IsBusy=false 且可再次取得同一隔离锁  — Held=True Path=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-lock\env-lock-override\update-global.lock
+[PASS] 更新锁：第一个句柄能拿到独占锁  — Held=True Path=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-lock\update-global.lock
+[PASS] 更新锁：持锁期间第二个实例拿不到锁（不会进入下载/安装）  — 返回 null
+[PASS] 更新锁：IsBusy 能探测到另一个实例占用
+[PASS] 更新锁：等待预算内仍拿不到（超时返回 null，不无限阻塞）  — waited=False elapsed=204ms
+[PASS] 更新锁：释放后 IsBusy=false
+[PASS] 更新锁：释放后另一个实例能立即拿到（无残留死锁）  — Held=True
+[PASS] 更新锁：锁目录不可写/不可用时降级为不加锁运行、不崩  — Held=False Degraded=True
+[PASS] 更新锁：降级实例保留 LockPath 与 LastError 诊断信息  — LockPath=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-lock\not-a-directory\nested\update-global.lock LastError=Cannot create 'E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-lock\not-a-directory' because a file or directory with the same name already exists.
+[PASS] 更新锁：不可用提示明确要求检查 GTBox 目录写权限并说明本次未开始下载  — 无法创建更新互斥锁，请检查 %LOCALAPPDATA%\GTBox 目录写权限后重试；本次未开始下载
+[PASS] 更新窗口：刚安排（0 秒）且当前低于目标 → 进行中
+[PASS] 更新窗口：9 分 59.999 秒内 → 进行中
+[PASS] 更新窗口：正好 10 分钟 → 不再视为进行中（交回旧失败逻辑）
+[PASS] 更新窗口：超过 10 分钟的旧 pending → 不再视为进行中
+[PASS] 更新窗口：目标版本已等于/低于当前 → 不视为进行中
+[PASS] 更新窗口：StartedAt 在未来/为 0/版本非法/pending 为空 → 不视为进行中
+[PASS] 更新窗口：结果标记（即时 FAIL/OK）已落盘 → 不算进行中，交回 TakePendingReport 立即报告
+[PASS] 新 pending：ReadPending 读回 AttemptDir/ResultPath  — AttemptDir=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\updates\attempts\258d7a214c134baeb57643208271222e ResultPath=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\updates\attempts\258d7a214c134baeb57643208271222e\update-result.txt
+[PASS] 新 pending：窗口内文件版判定为升级进行中
+[PASS] 更新窗口：进行中的 pending 与 attempt（Setup/脚本）不被 Peek/Take 清理，也不误报  — pending=True setup=True
+[PASS] 新 ResultPath：即时 FAIL 落盘后不算进行中（交回报告）
+[PASS] 新 ResultPath：即时 FAIL 仍按原规则立即报告失败（不吞报告）  — 上次自动升级到 1.85.35 失败（安装脚本结果：FAIL 7，当前仍是 v1.85.34）。
+[PASS] attempt 清理：报告后清理 pending 与对应 attempt（大 Setup/脚本/结果），不碰其他 attempt  — pending=False own=False other=True
+[PASS] 新 ResultPath/AttemptDir：从 attempt 内读取 OK，Peek 不消费标记  — 1.85.34
+[PASS] 新 ResultPath/AttemptDir：Take 报告成功并清理 pending + attempt（含 Setup）  — success=1.85.34 pending=False attempt=False
+[PASS] 旧 pending 兼容：缺 AttemptDir/ResultPath 字段可读取，并回落旧固定结果路径  — AttemptDir='' ResultPath='' resolved=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\updates\update-result.txt
+[PASS] 旧 pending 兼容：旧格式窗口内仍视为升级进行中
+[PASS] 旧 pending 兼容：固定路径里的即时 FAIL 不算进行中
+[PASS] 旧 pending 兼容：仍从固定 update-result.txt 读取即时失败并清除  — 上次自动升级到 1.85.35 失败（安装脚本结果：FAIL 9，当前仍是 v1.85.34）。
+[PASS] 旧 pending 兼容：固定路径 OK 仍报告成功并清除  — 1.85.34
+[PASS] 旧 pending：超窗后不再判定为进行中
+[PASS] 旧 pending：超窗仍按原失败逻辑报告并清除  — 上次自动升级到 1.85.35 没有成功（当前仍是 v1.85.34）。
+[PASS] 新 pending：只有 AttemptDir 没有 ResultPath 时回落到 attempt 内 update-result.txt  — E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\updates\attempts\b4506bbbbf8a4b249446449d7c65e749\update-result.txt
+[PASS] 新 pending：AttemptDir-only 仍能读取失败标记并清理 attempt  — 上次自动升级到 1.85.35 失败（安装脚本结果：FAIL 2，当前仍是 v1.85.34）。
+[PASS] 更新清理：ClearPending 删除 pending 与本次 attempt（含 Setup/脚本）  — pending=False attempt=False
+[PASS] 更新清理边界：只接受 attempts 根下的直接子目录，外部目录/attempts 根自身不删  — outside=True attemptsRoot=True resolved=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\updates\update-result.txt
+[PASS] 孤儿 attempt GC：只删超龄孤儿（含嵌套文件），返回删除数量且不夸大失败项  — removed=2 old=False boundaryOld=False
+[PASS] 孤儿 attempt GC：保留 keepDir、最近目录与“LastWriteTime 等于阈值”的边界目录  — keep=True recent=True boundaryKeep=True
+[PASS] 孤儿 attempt GC：保留当前 pending 的 AttemptDir 与 ResultPath 所在目录（升级窗口内）  — pendingA=True pendingB=True inProgress=True
+[PASS] 孤儿 attempt GC：不删 attempts 根、根外目录/文件或根下非目录  — root=True outside=True rootFile=True
+[PASS] 孤儿 attempt GC：单个目录被占用导致删除失败不抛出、其余候选继续，目录保留待下次清理  — locked=True payload=True removed=2
+[PASS] 孤儿 attempt GC：跳过 junction/符号链接，不跟随进入外部目标  — junction=True target=True
+[PASS] 孤儿 attempt GC：占用解除后失败目录可被后续清理  — removed=1 locked=False
+[PASS] 孤儿 attempt GC 启动入口：TakePendingReport 清理超龄孤儿，但保留窗口内 pending 与其 attempt  — startupOld=False pendingA=True pendingB=True pending=True
+[PASS] 孤儿 attempt GC：非法 keepDir/负数阈值不抛出且不误删受保护或新近目录  — invalidKeep=1 negative=0
+[PASS] 旧版备份：在数据目录创建 pre-update-* 并落地 manifest.json（中文路径）  — E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-rollback-中文路径\用户 数据\pre-update-20261218-100000
+[PASS] 旧版备份：manifest 含创建时间、原版本、GTBox.exe 与 gtbox-cli.exe 及 SHA-256  — 2026-12-18T10:00:00.0000000 v1.85.20 files=3
+[PASS] 旧版备份：同秒重复备份自动加后缀，不覆盖已有备份  — first=pre-update-20261218-100000 second=pre-update-20261218-100000-2
+[PASS] 旧版备份：当前安装目录缺 gtbox-cli.exe 时不成对，不生成可恢复备份/manifest 并返回 null  — backup=null dirs=0
+[PASS] 升级前备份：缺 gtbox-cli.exe 时调用处经 BackupBeforeUpdateOrWarn 明确告警“未创建可恢复旧版本备份（缺少 GTBox.exe/gtbox-cli.exe…）”，仍返回 null 不阻断且不残留备份目录  — warned=null warns=1 text=未创建可恢复旧版本备份（缺少 GTBox.exe/gtbox-cli.exe 或备份写入失败）；本次升级仍继续，但升级后无法通过“恢复上次版本”回滚
+[PASS] 旧版备份：只保留最近 3 份带 manifest 的备份，旧备份被清理  — dirs=3 backups=5
+[PASS] 旧版备份：FindLatestValidBackup 选中最新且校验通过的备份  — E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-rollback-中文路径\用户 数据\pre-update-20261218-100005
+[PASS] 旧版备份：损坏文件被 SHA-256 校验拒绝，不会当作可恢复备份  — 备份文件校验失败（已损坏或被修改）：bin/GTBox.exe
+[PASS] 旧版备份：最新损坏时回退选择上一份有效备份  — E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-rollback-中文路径\用户 数据\pre-update-20261218-100004
+[PASS] 旧版备份：manifest 未列 bin/gtbox-cli.exe 时即使 CLI 文件仍在也拒绝（必须成对）  — 备份中没有可回滚的 bin/gtbox-cli.exe（必须与 GTBox.exe 成对备份）
+[PASS] 旧版备份：缺少 GTBox.exe 或 gtbox-cli.exe 的备份拒绝恢复  — 备份文件缺失：bin/GTBox.exe / 备份文件缺失：bin/gtbox-cli.exe
+[PASS] 旧版备份：缺少 manifest 拒绝恢复；全部无效时没有可恢复候选  — 缺少备份清单 manifest.json
+[PASS] 备份轮转：只把通过 TryValidateBackup 的备份计入配额，新建后最新 3 份有效备份仍全在且可校验（最旧有效备份被轮转）  — oldValid=3 newest=pre-update-20261218-110020 survivingValid=3 oldestStillExists=False
+[PASS] 备份轮转：损坏 manifest / 缺文件 / 缺主程序的备份不占配额也不被当作有效备份删除，旧式无 manifest 目录保持原策略  — damagedKept=3/3 legacyKept=True
+[PASS] 旧版备份：manifest 含 ../ 越界路径时拒绝校验  — 备份清单包含非法路径：../用户 数据/settings.json
+[PASS] 恢复脚本：先验源哈希→等本目录 GTBox 退出→暂存并验大小/哈希→备份当前双 EXE→成对替换→再验目标→失败按标记回滚并清理→写结果重启（纯 ASCII）  — len=11324 mainHash=3110f7587108… resultWrites=10 markerWrites=10
+[PASS] 恢复脚本：每个成功/失败结果写出后都同步写 restore-pending.flag（同目录，直接执行脚本也能一次性展示）  — resultWrites=10 markerWrites=10
+[PASS] 恢复启动器：wscript 隐藏运行，Unicode 环境变量传备份/安装/日志/结果路径  — Unicode env + window style 0
+[PASS] 恢复等待：按 %APP%\GTBox.exe 完整路径与当前 PID 过滤（不按进程名等全机），超时/替换/回滚失败写 FAIL_* 标记  — cim=True pathEq=True pidFallback=True vbsPid=True
+[PASS] 恢复脚本：manifest 缺少 GTBox.exe 或不含有效哈希时拒绝生成  — 抛 InvalidDataException
+[PASS] 恢复脚本：manifest 只有 bin/GTBox.exe、缺 gtbox-cli.exe 时拒绝生成（成对替换）  — 抛 InvalidDataException 含 gtbox-cli.exe
+[PASS] 备份：要备份的文件不存在时必须报错（不能静默跳过）  — 抛异常
+[PASS] 备份：存在的文件确实复制且能在列表里看到  — 备份 20261219-023550-880203，1 个文件
+[PASS] 更新：目标版本更高时提示上次升级失败  — 上次自动升级到 1.85.35 没有成功（当前仍是 v1.85.34）。
+[PASS] 更新：刚安排完不到 10 分钟不误报  — null
+[PASS] 更新：目标版本等于当前时静默清掉标记  — null
+[PASS] 更新：升级成功后报告新版本号  — 1.85.34
+[PASS] 更新：脚本会静默安装并重新启动 GTBox  — iss重启=True 脚本=True
+[PASS] 更新：安装目录取程序所在目录（不是上一级）  — H:\Game\Other\GTBox
+[PASS] 前端清理：旧 MainWindow 已删除，新 Shell 文件存在  — 旧窗口存在=False 新Shell存在=True
+[PASS] 恢复展示：无 pending 标记时忽略长期残留的旧 restore-result（旧成功不展示）  — 暂无可恢复的旧版本：每次开始更新前会自动备份当前程序，校验通过后这里才可恢复。
+[PASS] 恢复标记：内容含目标版本与写入时间  — v1.85.20 2026-12-18 09:30:00
+[PASS] 恢复展示：有 pending 标记时展示本次 restore-result（OK v1.85.20）  — 暂无可恢复的旧版本：每次开始更新前会自动备份当前程序，校验通过后这里才可恢复。；上次恢复结果：成功（OK v1.85.20）
+[PASS] 恢复展示：展示后清除 pending 标记但保留 restore-result 证据文件  — marker=False result=True
+[PASS] 恢复展示：同一次恢复结果消费后再次读取不重复展示  — 暂无可恢复的旧版本：每次开始更新前会自动备份当前程序，校验通过后这里才可恢复。
+[PASS] 恢复展示：失败结果在有标记时展示一次并提示 restore.log，随后消费标记  — 暂无可恢复的旧版本：每次开始更新前会自动备份当前程序，校验通过后这里才可恢复。；上次恢复结果：未完成（FAIL_REPLACE），请查看日志 E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\logs\restore.log
+[PASS] 恢复展示：旧失败结果消费后即使 result 仍残留也不再展示  — 暂无可恢复的旧版本：每次开始更新前会自动备份当前程序，校验通过后这里才可恢复。
+[PASS] 恢复展示：标记存在但结果为空时消费标记且不展示  — 暂无可恢复的旧版本：每次开始更新前会自动备份当前程序，校验通过后这里才可恢复。
+[PASS] 启动恢复报告：启动时读取标记对应结果并消费标记、保留 result 文件  — 上次恢复结果：成功（OK v1.85.20）
+[PASS] 启动恢复报告：本次进程内反复刷新 About 状态仍能看到同一次结果  — 暂无可恢复的旧版本：每次开始更新前会自动备份当前程序，校验通过后这里才可恢复。；上次恢复结果：成功（OK v1.85.20）
+[PASS] 启动恢复报告：再次重启（无 marker、无内存快照）不再展示上次成功结果  — 暂无可恢复的旧版本：每次开始更新前会自动备份当前程序，校验通过后这里才可恢复。
+[PASS] 恢复标记：TryScheduleRestoreLastBackup 成功启动脚本前写 restore-pending.flag，启动失败时撤销  — regionLen=3543
+[PASS] 性能：2000 条术语 × 500 段强制覆盖 < 10 秒  — 2313 ms，替换 20000 处
+[PASS] 性能：5000 段名词扫描 < 10 秒  — 23 ms，4 个候选
+[PASS] 术语翻译：没有项目也能用  — 勇者→【译】勇者、魔王→【译】魔王
+[PASS] 自愈：截断时自动放大 max_tokens  — 译了 4/4，提到 2048 tokens
+[PASS] 自愈：只吐思考时自动关思考  — 译了 4/4，UsedThinkingFallback=True
+[PASS] 自愈：思考型模型名识别  — thinking/reasoner 命中，instruct 不命中
+[PASS] 诊断：发现多个模型同时加载  — 2 个提醒
+[PASS] 诊断：上下文过大会提醒  — 「m-a」的上下文分配了 81920，KV cache 会吃掉大量显存。
+[PASS] 诊断：配置的模型已加载就不报警  — 2 个提醒
+[PASS] 诊断：选中向量模型要报错  — 发现 1 个问题、2 个提醒
+[PASS] 诊断：非 LM Studio 端点能退化识别  — 一切正常
+[PASS] 诊断：模型名不存在要报错  — 发现 1 个问题
+[PASS] 诊断：公共服务会明说没有加载状态  — 当前引擎是「mymemory」（公共服务），它没有本地加载状态，诊断只能验证能不能连上。
+[PASS] 诊断：云端地址不用本地提示  — 发现 1 个问题
+[PASS] 诊断：本地地址判定  — 127.0.0.1 / 192.168 算本地，api.deepseek.com 不算
+[PASS] 诊断：连不上要明确报错  — 发现 1 个问题
+[PASS] 导出：只导英语（CSV）  — 2 条 / 表头 带BOM
+[PASS] 导入：按 id 回填同原文的多条  — 更新 2 条
+[PASS] 导入：兼容老格式 CSV（按原文）  — 更新 1 条
+[PASS] 导出/导入：JSONL 带 id 且还原控制码  — 更新 1 条，3 条内容没变，还原控制码 1 处｜英雄守着\N[1]
+[PASS] 导出/导入：控制码保护往返  — 导出含占位符｜导入后 英雄守护\N[1]｜还原 1 处
+[PASS] 导出：术语表随包  — E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-export\withgloss.glossary.tsv
+[PASS] 导出：只导未翻译  — 0 条
+[PASS] 导入：越界占位符要计入残留提示（不阻断导入）  — 更新 1 条，1 条残留占位符（?G1? 之类没被还原，会原样进游戏；检查是否手写了占位符，示例：?G9?）
+[PASS] 分片导出：每份数据文件一个 CSV  — 3 个文件 / 磁盘上 3 个 CSV
+[PASS] 分片导出：同名文件不撞名且内容正确  — www_data_Map002.csv / www_data_Map001.csv、www_data_Map002.csv、其它_Map002.csv
+[PASS] 分片导入：只影响本分片  — 更新 2 条
+[PASS] 审查：CSV 原文含换行/引号能往返  — 更新 3 条
+[PASS] 审查：预览不计入命中次数  — 预览 5 次后命中 0（之前 0）
+[PASS] 审查：分片导出保留无文件归属的条目  — Map001.csv、_index.csv、未分类.csv
+[PASS] 审查：没有匹配的导入不改数据  — 更新 0 条，1 行没匹配到（原文被改过？）
+[PASS] 审查：\% 转义受保护  — 確率は100?G1?です → 確率は100\%です
+[PASS] 审查：JSON 导出忽略控制码保护且能回填  — meta=False｜更新 1 条
+[PASS] 审查：关窗前保存未落盘的术语编辑  — 读回：守门人=看守
+[PASS] 审查：实时日志行  — [02:35:59] INFO  自测：日志行 自测标记
+[PASS] 整包：一份文件一个请求  — 2 个请求 / 首个 30 条（地图模式是 3 个请求）
+[PASS] 整包：带「同一份数据文件」的上下文提示  — 以下 30 行来自同一份数据文件（Map001.json），按游戏内出现顺序排列；它们属于同一段剧情/同一批数据，请保持上下文连贯、人称/称呼/术语一致，并按原顺序逐行输出。
+[PASS] 整包：翻译后全部落库  — 31/31 条
+[PASS] 整包：跑完还原上下文设置  — event
+[PASS] 整包：命令可执行  — CanExecute=True
+[PASS] 整包：自动回写流程信息  — Project=48 | 扫描 8 个数据文件，提取 48 条文本（对白 6，选项 2，名称/说明 40）  提示： 已合并 6 条重复句（同一句只翻一次；回写时会按原文匹配写入所有出现位置）
+[PASS] 整包：产生了请求耗时记录  — 请求 1：25 条 / 0.0s / www/data/System.json
+[PASS] 整包：翻完询问回写并落盘  — 文件已变=True，备份 1 个
+[PASS] 进度：每个请求出发都上报  — 请求 1 个，上报 5 次（出发 1 次），最后 Done=24
+[PASS] 进度：单调不减  — 0,0,1,24,24
+[PASS] 进度：请求序号出现在消息里  — 请求 1/1 出发（24 条）
+[PASS] 参数：每批条数生效  — 4 个请求（每批 5 条、共 20 条）
+[PASS] 参数：每批条数跑完都译了  — 20/20
+[PASS] 参数：恢复旧版预设  — 并发3 / 批12 / 2500 字符
+[PASS] 参数：云端推荐预设  — 并发10 / 批16 / 12000 字符
+[PASS] 更新：版本号解析  — 1.48.0.0 / 1.48.0.0 / 1.48.0.0; 非法版本全部拒绝=True
+[PASS] 更新：新旧判断  — 1.48.0>1.47.9 = true
+[PASS] 更新源：HTTPS 允许  — https / 默认官方源 / 大写 HTTPS
+[PASS] 更新源：回环 HTTP 默认允许（仅本地自测）  — 127.0.0.1 / localhost / ::1
+[PASS] 更新源：非回环 HTTP 默认拒绝，allowInsecureHttp=true 才允许检查  — example.com / 内网 IP 默认拒绝；显式允许才通过
+[PASS] 更新源：非 HTTP(S) 或非法地址始终拒绝  — ftp/file/相对/空/null
+[PASS] 更新源：CheckAsync 默认拒绝非回环 HTTP（返回 null，不发请求）  — http://example.com 默认返回 null，不联网
+[PASS] 更新源：清单显式允许不安全 HTTP 也不放开安装包下载  — 非回环 HTTP 安装包下载仍被拒绝，未落盘
+[PASS] 更新源：非回环 HTTP 手动确认文案只承诺继续检查清单，明确安装包下载仍强制 HTTPS/回环且不安全地址会被拒  — 当前清单源使用不安全的 HTTP。仅允许继续检查清单；安装包下载仍强制 HTTPS（回环除外），若清单中的安装包地址不是 HTTPS 将被拒绝。建议改用 HTTPS。点「确定」仅继续检查，点「取消」放弃。
+[PASS] 更新源：立即更新再次确认文案说明安装包仍强制 HTTPS/回环，不承诺放开明文下载  — 当前清单源使用不安全的 HTTP。安装包下载仍强制 HTTPS（回环除外），仅当清单中的安装包地址为 HTTPS（本地回环测试除外）时才允许继续。建议改用 HTTPS。点「确定」继续更新，点「取消」放弃。
+[PASS] 更新可用性：安装版要求安装包为 HTTPS/回环且 SHA-256 有效、大小不超限；绿色版无 SHA/HTTPS URL 也应可用  — secure=True loopback=True/True noSha=True badSha=True huge=True greenPage=True
+[PASS] 更新可用性：非回环 HTTP 安装包对安装版仍拒绝，原因明确为“安装包地址不是 HTTPS，无法下载”；绿色版不看安装包地址  — installed(True)=安装包地址不是 HTTPS，无法下载；greenBlankPage=True
+[PASS] 更新可用性：绿色版只校验发布页 PageUrl——HTTPS 或回环 HTTP 可用，与安装包 Url/SHA 无关；http 安装包 + https PageUrl 可用  — default=True httpsPage=True httpPkgHttpsPage=True emptyDefault=True whitespaceDefault=True loopbackPage=True installedStillStrict=True
+[PASS] 更新可用性：绿色版发布页 http 非回环 / javascript: / file: 一律拒绝，原因为“发布页地址不是 HTTPS，无法打开”  — http=True(发布页地址不是 HTTPS，无法打开) js=True(发布页地址不是 HTTPS，无法打开) file=True(发布页地址不是 HTTPS，无法打开)
+[PASS] 更新可用性：安装版拒绝 size<=0（缺失/非法大小），绿色版仍只校验发布页  — zero=True(更新清单缺少有效的安装包大小，无法自动更新) negative=True(更新清单缺少有效的安装包大小，无法自动更新) green=True
+[PASS] 更新：清单解析  — 1.48.1 / 50.2 MB
+[PASS] 更新：坏清单不崩  — 非法 JSON / 缺字段都返回 null
+[PASS] 更新：清单严格解析拒绝 size<=0/超限/缺失、短或非十六进制 sha256、畸形版本与缺失 url  — 坏清单样例 16 个全部返回 null=True
+[PASS] 更新：本地假服务器可启动  — 端口 62141
+[PASS] 更新：从本地服务器取到清单  — http://127.0.0.1:62141/pkg.exe
+[PASS] 更新：本地服务器清单显式传入 allowInsecureHttp=true 仍可取到  — http://127.0.0.1:62141/pkg.exe
+[PASS] 更新源：清单重定向到非回环 HTTP 要拒绝且不跟随  — 回环 HTTP → http://example.com 被拦截
+[PASS] 更新源：安装包重定向到非回环 HTTP 要拒绝并清理半成品  — 回环 HTTP → http://example.com 安装包被拦截，无残留文件
+[PASS] 更新：下载并校验成功  — 4021 字节，sha 一致=True
+[PASS] 更新：SHA 不符要拒绝并删除  — 返回 False，文件还在=False
+[PASS] 更新：清单缺失/非法 SHA 必须拒绝下载  — 返回 False
+[PASS] 更新：下载字节数与清单 size 不符要拒绝并删除  — 返回 False
+[PASS] 更新：直接构造的 UpdateInfo size<=0/超限必须拒绝下载（不落盘）  — zero=False negative=False overMax=False
+[PASS] 更新：当前版本可读  — v1.85.34
+[PASS] 更新：安装形态识别正确  — IsInstalled=False，目录里有卸载器=False
+[PASS] 更新：默认清单地址是本仓库  — https://github.com/FunnyGold/GTBox/releases/latest/download/gtbox-update.json
+[PASS] 封面：MV 找到标题画面  — E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\CoverMv\www\img\titles1\MyTitle.png
+[PASS] 封面：能读出图片字节  — 标题画面 2088 字节
+[PASS] 封面：素材存成 jpg  — cover-mv-20261219023601992.jpg
+[PASS] 封面：超宽自动缩到 960  — 960x144
+[PASS] 封面：Godot 从 pck 取图标  — icon.png 450 字节
+[PASS] 封面：exe 图标可用  — cover-icon-20261219023602077.png
+[PASS] 截图：能找到自己的窗口  — hwnd=2B07F0
+[PASS] 截图：抓到非黑画面  — 408x294 亮度 106 细节 2.7 变化 0%
+[PASS] 截图：画面稳定后取帧  — 稳定（6 次采样，1578 ms）；
+[PASS] 截图：存成封面文件  — cover-shot-20261219023604915.jpg
+[PASS] 截图：纯黑判为空白  — 100x50 亮度 0 细节 0.0 变化 0%
+[PASS] 局域网：GET /v1/models  — qwen2.5-7b-instruct,llama-3.1-8b
+[PASS] 局域网：POST /v1/chat/completions  — 你好
+[PASS] 局域网：关闭思考参数  — 含 /no_think + seed
+[PASS] 局域网：重复输出检测（提示不含接口字段）
+[PASS] 局域网：max_tokens 已发送
+[PASS] 局域网：思考吃光输出额度时明确报错且保留截断标记
+[PASS] 局域网：对象元素解析  — 你好
+[PASS] 导出 JSON  — 2 条
+[PASS] 导入 JSON  — 更新 1 条，1 条内容没变
+[PASS] 导出 CSV（带 BOM）
+[PASS] 未知引擎不误判  — 未识别引擎，且没有可扫描的文本文件
+[PASS] Kirikiri 识别  — 检测到 .xp3 封包
+[PASS] WOLF 识别  — 检测到 Data.wolf
+[PASS] BISHOP 引擎被点名（不再静默当通用文本）  — BISHOP 引擎（暂不支持）｜检测到 BISHOP 引擎的特征文件（.bsa/.bsx/scene.dat 或 GameData/）。GTBox 还没有这个引擎的解析器，只能扫到零散的 txt/json，所以提取会很少——不是提取坏了，是引擎不支持。
+[PASS] pygame 引擎被点名  — pygame / Python（暂不支持）
+[PASS] 残翻：扫出 JS 片段里的标题（Bathroom）  — 共 2 条未提取
+[PASS] 残翻：扫出标签属性文案（Dog tags）
+[PASS] 残翻：项目里未翻译的段被列出  — 未翻译 1 条
+[PASS] 残翻：报告能生成摘要  — 漏翻检查报告：Residue（twine）
+[PASS] Twine 提取：属性文案进项目  — 共 3 条
+[PASS] Twine 提取：片段文本进项目
+[PASS] Twine 回写：属性值被替换
+[PASS] Twine 回写：片段标题被替换
+[PASS] Twine 回写：标签结构完好
+[PASS] BSScript 引擎识别  — 检测到 bsx.dat（BISHOP BSScript 脚本）
+[PASS] BSScript 提取 GBK 文本  — 扫描 1 个 BSScript，提取 3 条文本（可回写：译文不能比原文长）
+[PASS] BSScript 提到全部三行  — 男子学生１ / 不知为何，今天比平时睡得更难受。 / 原来是在这种地方啊……
+[PASS] BSScript 回写成功（等长+更短）  — 已更新 1 个文件、1 处文本
+[PASS] BSScript 更长译文被跳过并提示  — bsx.dat：有 1 条译文比原文长，未写入（BSScript 是定长槽，写长会覆盖后面的数据和偏移表）。可以把这几条改短一些再回写。
+[PASS] BSScript 文件大小不变（定长槽未被撑开）  — 117 -> 117
+[PASS] BSScript 更短译文写入正确  — 不知为何，今天睡得更难受。
+[PASS] BSScript 更长译文保持原文  — 原来是在这种地方啊……
+[PASS] BSScript 头部完好
+[PASS] BSScript 能读整份取反的变体  — 「唔、唔唔……」
+[PASS] XUnity 导出条数正确（只导已翻译）  — 导出 2 条 → GTBox.txt
+[PASS] XUnity 导出格式为 原文=译文  — 含 Start New Game=开始新游戏
+[PASS] XUnity 导出不包含未翻译条目
+[PASS] XUnity 导入匹配数正确  — 匹配 2 / 条目 2 / 文件 1
+[PASS] XUnity 导入还原译文  — 开始新游戏
+[PASS] XUnity 导入不会误填未知原文
+[PASS] XUnity 多行文本往返  — 第一行\n第二行
+[PASS] Unity 字面量默认不扫（避免灌入引擎噪音）  — 默认提取 0 条
+[PASS] Unity 字面量可开启（--literals）  — 收下 2 条
+[PASS] Unity 字面量能读出完整句子  — Start New Game / Would you like to load your save?
+[PASS] Unity 字面量过滤掉单词碎片  — Start New Game / Would you like to load your save?
+[PASS] Godot i18n 表被当作文本源提取  — i18n 条目 3 条
+[PASS] Godot i18n 取的是源语言（en）  — Start New Game / Would you like to load your save? / GPS
+[PASS] Godot i18n 不会把译文当原文  — Start New Game / Would you like to load your save? / GPS
+[PASS] Godot i18n 的 Locator 是哈希键  — a1
+[PASS] Godot i18n 写回成功  — 已更新 1 个文件、2 处文本
+[PASS] Godot i18n 生成了目标语言表  — i18n/zh_CN.json
+[PASS] Godot i18n 表内容是译文  — {"a1":"开始新游戏","a2":"要读取存档吗？"}
+[PASS] Godot i18n 表保留原键
+[PASS] Godot 内嵌 pck 的 exe 可写回  — 已更新 1 个文件、1 处文本
+[PASS] Godot 内嵌 exe 重写后仍能解析  — 内嵌=True，条目 2
+[PASS] Godot 内嵌 exe 的前缀字节未被改动
+[PASS] 注入脚本：MV/MZ 引擎补丁挂上 Bitmap.prototype.drawText  — 19770 字符
+[PASS] 注入脚本：Bitmap 补丁保留原始 drawText 以便还原
+[PASS] 注入脚本：Window_Base 补丁仍在（菜单/状态窗走它）
+[PASS] 注入脚本：非引擎模式不含引擎补丁调用  — 仍出现 enginePatch
+[PASS] 注入脚本：MV/MZ CDP 版同样 hook Bitmap
+[PASS] 注入脚本：两套脚本都带统计出口
+[PASS] 作弊注入：幂等守卫（重复注入不会二次包裹原型）  — 17088 字符
+[PASS] 作弊注入：带游戏内面板与热键
+[PASS] 作弊注入：核心功能都在（无敌/穿墙/不遇敌/移速/金钱/传送/开关/变量）
+[PASS] 作弊注入：默认所有作弊项关闭、只带面板（不擅改游戏行为）
+[PASS] 作弊注入：面板默认收起，按热键呼出
+[PASS] P0-3 注入回执：ok 分类为成功  — ok
+[PASS] P0-3 注入回执：already 绝不算成功  — 页面报告 already（旧注入仍在，未真正重装；请重新加载页面）
+[PASS] P0-3 注入回执：timeout / exceptionDetails / isError 分类为失败  — timeout/error 分类
+[PASS] P0-3 注入回执：无法识别/空结果不默认为成功  — unknown/reinstalled 分类
+[PASS] P0-3 统计回执：双层 JSON 字符串可解析出真实能力  — ok
+[PASS] P0-3 统计回执：installed/能力为 false 时不得当成功  — installed=false
+[PASS] P0-3 统计回执：空/缺失/非 JSON 一律判失败  — 缺失/损坏回执拒绝
+[PASS] P0-3 注入脚本：有 __gtboxDispose 拆除入口，且不再以 already 提前返回  — dispose/re-patch
+[PASS] P0-3 注入脚本：开启时无条件尝试重挂引擎补丁并带 installed 回执字段  — toggle/installed
+[PASS] P0-3 注入脚本：非引擎宿主模板内联 enginePatch=false  — enginePatch=false
+[PASS] P2-5 产品化：内置 native agent 资源可释放且为 PE32 DLL  — path=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\native\ADA34F8ACC17\GTBoxAgent32.dll, bytes=42496
+[PASS] P2-5 产品化：native-memory 命令未知子命令安全返回码2  — ok
+[PASS] P2-5 产品化：roundtrip-auto 缺少参数拒绝写入并返回2  — ok
+[PASS] MV/MZ存档桥：文档脚本改为每次导航同步XHR取磁盘最新快照，无内嵌旧快照  — ok
+[PASS] MV存档桥：快照包含主档与.bak备份键  — ok
+[PASS] MZ存档桥：快照包含config.rmmzsave原始字节Base64，且使用严格UTF-8解码  — ok
+[PASS] MV存档桥：只存在.bak时仍能导入RPG File1bak  — ok
+[PASS] MV存档桥：页面保存原子回写本地 file1.rpgsave  — ok
+[PASS] MV存档桥：页面删除同步删除本地 file1.rpgsave  — ok
+[PASS] MZ存档桥：脚本提供同步__gtbMZInstall并覆写StorageManager键契约  — ok
+[PASS] MZ存档桥：页面保存原子回写 file1.rmmzsave  — ok
+[PASS] MZ存档桥：页面删除同步删除 file1.rmmzsave  — ok
+[PASS] MZ存档桥：0-255全码点+中文保存名 UTF-8 无损往返  — ok
+[PASS] MZ存档桥：拒绝路径穿越/Windows保留设备名  — ok
+[PASS] MZ写入回执：宿主写盘成功后返回gtbox-mz-ack ok=true，并真实落盘  — ok
+[PASS] MZ写入回执：value=null拒绝且不截断已有存档，返回INVALID_VALUE  — ok
+[PASS] MZ写入回执：mz.remove成功回执并删除本地文件  — ok
+[PASS] MZ存档桥：可服务端确定性补丁rmmz_managers.js末尾同步安装  — ok
+[PASS] MZ存档桥：重复补丁幂等只追加一次  — ok
+[PASS] 递归扫描：默认 ScanFolder 能发现第5层子目录里的 MV 游戏  — ok
+[PASS] 递归扫描：忽略 node_modules 里的伪游戏目录  — ok
+[PASS] 递归扫描：显式 maxDepth=2 仍被尊重，不返回深层结果  — ok
+[PASS] 递归扫描：同一目录多个候选 exe 只产出一条去重结果  — 1 条
+[PASS] 扫描结果字段：ScanFolder 每条结果的 ExePath 与 Title 都非空  — mv|C:\Users\Administrator\AppData\Local\Temp\gtbox-scan-rec-63a6455598f3414e976dab9d554bc6a4\层1\层2\层3\层4\深层MV游戏\Game.exe|深层MV游戏
+[PASS] 扫描结果字段：深层 MV 的 EngineId/ExePath/Title/RootDir 与 Detect(主程序) 一致  — mv|C:\Users\Administrator\AppData\Local\Temp\gtbox-scan-rec-63a6455598f3414e976dab9d554bc6a4\层1\层2\层3\层4\深层MV游戏\Game.exe|深层MV游戏|C:\Users\Administrator\AppData\Local\Temp\gtbox-scan-rec-63a6455598f3414e976dab9d554bc6a4\层1\层2\层3\层4\深层MV游戏
+[PASS] 递归扫描：FindCandidateExes 仍按评分把 Game.exe 排在前面且返回两个候选  — Game.exe、Launcher.exe
+[PASS] 扫描结果字段：Twine HTML 的 EngineId/ExePath/Title/RootDir 与 Detect(html) 一致  — twine|C:\Users\Administrator\AppData\Local\Temp\gtbox-scan-twine-b7a875c7c34f4e8796e9ec60a5500cad\Story.html|gtbox-scan-twine-b7a875c7c34f4e8796e9ec60a5500cad
+[PASS] 新重载限深：maxDepth=4 不含第5层、maxDepth=5 含第5层  — depth4=0 depth5=1
+[PASS] 扫描进度：收到多条进度且最后一条为 100  — 3 条，最后 100.0% / 扫描完成 · 共扫描 8 个目录 · 找到 1 个游戏
+[PASS] 扫描进度：除最终条外 Percent 均 <100、数值与目录数单调不降  — ok
+[PASS] 扫描进度：最终计数与实际扫描目录数一致（根+5层+www/data=8），结果与无进度调用一致  — dirs=8 games=1
+[PASS] 扫描进度：最终文案为扫描完成  — 扫描完成 · 共扫描 8 个目录 · 找到 1 个游戏
+[PASS] 取消：预取消令牌立即抛 OperationCanceledException、无进度产出  — threw=True reports=0
+[PASS] 取消：中途取消抛 OperationCanceledException 且不返回结果  — threw=True result=null
+[PASS] 取消：中途取消不补发 100，已扫描目录数小于总数  — 1 条，最后已扫描 1
+[PASS] 大目录：160 层嵌套候选目录 6 秒内完成且扫描计数为 161  — 453ms，12 条进度，最后 扫描完成 · 共扫描 161 个目录 · 找到 0 个游戏
+[PASS] CountScannable 兼容：未识别引擎仍按递归文本数给 generic/30 置信度  — generic/30 未识别引擎，发现 7 个可扫描文本文件
+[PASS] 扫描 VM：初始非扫描态，CancelScanCommand 禁用  — ok
+[PASS] 扫描 VM：扫描中 IsScanInProgress/Busy 立即为 true，取消可用、重复扫描被禁用  — scan=True busy=True
+[PASS] 扫描 VM：完成后状态复位、Percent=100、文案完成、取消命令禁用、添加命令恢复  — pct=100 text=扫描完成，未发现可识别的游戏
+[PASS] 扫描 VM：取消后 StatusText=已取消扫描，状态与命令复位，不添加任何游戏  — status=已取消扫描 text=已取消扫描 pct=0 games=45
+[PASS] Ren'Py 作弊：认得出 Ren'Py 引擎  — renpy
+[PASS] Ren'Py 作弊：找到 game 目录  — E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\RenpyCheatGame\game
+[PASS] Ren'Py 作弊：安装写出 gtbox_cheats.rpy  — 已写入 E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\RenpyCheatGame\game\gtbox_cheats.rpy（重启游戏后按 F8 呼出面板）
+[PASS] Ren'Py 作弊：IsInstalled 为真
+[PASS] Ren'Py 作弊：脚本带 F8 键位与面板 screen  — 3904 字符
+[PASS] Ren'Py 作弊：脚本没被 C# 三引号截断
+[PASS] Ren'Py 作弊：脚本开了控制台
+[PASS] Ren'Py 作弊：面板能改写数值（变量名 + 值 + 写入）
+[PASS] Ren'Py 作弊：改写按原类型转换、名字不存在就不动
+[PASS] Ren'Py 作弊：带环境变量触发的自检钩子
+[PASS] Ren'Py 作弊：卸载删掉脚本  — 已删除 gtbox_cheats.rpy、gtbox_cheats.rpyc
+[PASS] Ren'Py 作弊：卸载同时删掉 Ren'Py 编译出的 .rpyc  — 已删
+[PASS] Ren'Py 作弊：卸载不动游戏原有脚本
+[PASS] Ren'Py 作弊：IsInstalled 变假
+[PASS] 打包文件：提取后给出「主要内容在打包文件里」警告  — ? 这个游戏的主要内容在打包文件里：data0.pack（2 MB），合计 2 MB。GTBox 读不了这种格式，所以现在这些条目（2 条）几乎肯定不是全部正文。如果这类包能解密/解开（例如 Kirikiri 的 additional.xp
+[PASS] 打包文件：警告里带总大小 M
+[PASS] 打包文件：没有打包文件的游戏不误报
+[PASS] FilePack：识别出 FilePackVer3.0 与条目数  — FilePackVer3.0（1,258 个条目，索引在 37,003,622）
+[PASS] FilePack：识别出 KeyFile 密钥文件  — KeyFile ver1.0 密钥文件
+[PASS] FilePack：头部带 KeyFile、尾部只有 FilePackVer 时仍判为 KeyFile  — FilePackVer1.0 密钥文件
+[PASS] FilePack：目录级描述包含条目数与「哈希/加密」说明  — 能认出这是 FilePackVer3.0 归档：1 个包、约 3 MB，合计 1,258 个条目，另有 1 个 KeyFile（密钥文件）。索引是加密的（内部可见 HashVer1.3 标记），而且文件名只存哈希、不存明文名字，payload 也基本加密/压缩
+[PASS] FilePack：提取警告里带出格式说明  — ? 能认出这是 FilePackVer3.0 归档：1 个包、约 3 MB，合计 1,258 个条目，另有 1 个 KeyFile（密钥文件）。索引是加密的（内部可见 HashVer1.3 标记），而且文件名只存哈希、不存明文名字，payl
+[PASS] Godot 加密 pck：提示里说明「文件表加密」而不是笼统没找到  — ? 找到了 Godot 数据包，但读不了：enc.pck：这个 pck 的文件表是加密的（导出时用了加密密钥）。GTBox 没有密钥，读不了里面的文件列表；只有游戏作者能提供。这不
+[PASS] Godot 加密 pck：不谎报提取到内容  — 片段 0
+[PASS] Godot 覆盖包：正常构建判定为支持 --main-pack  — E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\GodotOverlay\support.exe
+[PASS] Godot 覆盖包：含 disable_path_overrides 报错文本的构建判定为不支持  — E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\GodotOverlay\disabled.exe
+[PASS] Godot 覆盖包：i18n 就地替换（改 en.json 的值、保留未译项）  — {"Hello":"你好","Bye":"再见","Keep":"Keep me"}
+[PASS] Godot 覆盖包：就地替换会计入已改文本数  — 改了 2 处
+[PASS] Godot 覆盖包：卸载只删 gtbox_overlay.pck  — 已删除 gtbox_overlay.pck
+[PASS] 覆盖包安全闸：Godot 3（pck v1）被拦下  — 这是 Godot 3.3.2（pck v1）的构建：`.gdc` 是 Godot 3 的字节码格式，GTBox 的定长替换会把它改坏（实测启动报 `Cannot get class`）。建议改用常规回写，或等 Godot 3 专用方案。
+[PASS] 覆盖包安全闸：Godot 4.5 且要改 .gdc 被拦下  — 这是 Godot 4.5.1：`.gdc/.scn/.res` 的格式与 4.4 不同，覆盖包重新压缩后 Godot 会报 `p_buffer[0] != 'G'`（实测 4.5.1）。建议改用常规回写，或只翻译不含这些二进制的条目。
+[PASS] 覆盖包安全闸：Godot 4.5 只改文本时放行
+[PASS] 覆盖包安全闸：Godot 4.4 改 .gdc 放行
+[PASS] 覆盖包安全闸：禁用路径覆盖被拦下  — 这个游戏的导出构建禁用了路径覆盖（disable_path_overrides=yes），`--main-pack` 会被 Godot 直接拒绝。请改用常规「提取 → 翻译 → 回写」。
+[PASS] OCR：本机有可用识别语言  — en-US,ja,zh-Hans-CN
+[PASS] OCR：能创建引擎  — ok
+[PASS] OCR：细节分能认出「有内容的画面」  — score=38.6
+[PASS] OCR：纯色画面细节分接近 0（能识别黑屏）  — score=0.00
+[PASS] OCR：能把图上的中英文认回来  — 你 好 世 界HELLO 123
+[PASS] OCR：文件不存在时返回空列表  — 0
+[PASS] XUnity 导出：只写已翻译且非原样照搬的条目  — 2 条
+[PASS] XUnity 导出：格式是 原文=译文  — 8 行
+[PASS] XUnity 导出：没译/原样/被排除的都不写  — ok
+[PASS] XUnity 导出：能读出配置里的 Language  — zh
+[PASS] XUnity 导出：没有配置时返回 null（上层兜底 zh）  — (null)
+[PASS] Unity 设置：IL2CPP 自动安装默认关闭  — AllowIl2CppAutoInstall=False
+[PASS] Unity 设置：内嵌自动重排默认开启  — EmbedAutoRelayout=True
+[PASS] Unity 设置：内嵌自动重排能落盘  — 重读为 false
+[PASS] Unity 设置：内嵌默认隐藏系统箭头  — EmbedHideSystemCursor=True
+[PASS] Unity 设置：内嵌隐藏系统箭头能落盘  — 重读为 false
+[PASS] Unity 设置：开关能落盘  — 重读为 true
+[PASS] Unity 设置：字体路径能落盘  — C:\Windows\Fonts\msyh.ttc
+[PASS] Unity 设置：自测会恢复原值  — allow=False font=
+[PASS] 运行时准备：Godot 会生成覆盖包并带上 --main-pack  — Godot：已生成覆盖包（原文件不动），启动时带 --main-pack
+[PASS] 运行时准备：Godot 成功时不要求写回文件  — Godot：已生成覆盖包（原文件不动），启动时带 --main-pack
+[PASS] 运行时准备：没有译文时退回写回  — Godot：还没有译文，本次只是启动（先 extract → translate）
+[PASS] 运行时准备：Godot3 被安全闸拦下时原因是 GateBlocked  — GateBlocked / Godot：覆盖包被兼容性保护拦下（避免生成会崩溃的包）—— 这是 Godot 3.3.2（pck v1）的构建：`.gdc` 是 Godot 3 的字节码格式，GTBox 的定长替换会把它改坏（实测启动报 `Cannot get class`）。建议改用常规回写，或等 Godot 3 专用方案。
+[PASS] 运行时准备：禁用路径覆盖时原因是 PathOverridesDisabled  — PathOverridesDisabled / Godot：这个导出版本**禁用了路径覆盖**，覆盖包这条路走不通，改用写回
+[PASS] 运行时准备：Ren'Py 有译文时写覆盖层、不要求整套写回  — Ren'Py：已写覆盖层 game\gtbox_translations.rpy（1 条，重启游戏生效）
+[PASS] 运行时准备：Ren'Py 覆盖层的说明里给出卸载方式  — 卸载：删 game\gtbox_translations.rpy，或 renpyoverlay --game <游戏> --remove
+[PASS] 运行时准备：Unity 没装 XUnity 时给提示而不是崩  — Unity：没装 BepInEx/XUnity，本次只启动不翻译。装好后再来：xunity --install --game "E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-runtimeprep\unity-game"
+[PASS] 内嵌校准：没存过就回落全局默认  — 5,-7 90%
+[PASS] 内嵌校准：按游戏存的不影响别的游戏  — A=12,13,110%  B=5,90%
+[PASS] 内嵌校准：按游戏存的能落盘  — 重读 A.OffsetX=12
+[PASS] 内嵌校准：清除后回落全局  — 清除后 A.OffsetX=5
+[PASS] 译文清洗：剥掉 ["..."] 外壳  — 开始新游戏 / 1 处
+[PASS] 译文清洗：剥掉中文引号外壳  — 开始新游戏
+[PASS] 译文清洗：正常引号台词不动  — 他说「走吧」
+[PASS] 译文清洗：去掉 /no_think 尾巴  — 开始新游戏
+[PASS] 译文清洗：删掉残缺控制码  — 开始
+[PASS] 译文清洗：删掉裸控制码碎片 \V  — 开始
+[PASS] 译文清洗：合法控制码 \V[2] 保留  — \V[2]开始
+[PASS] 译文清洗：改坏的占位符修成 ?G1?  — 英雄守着?G1?
+[PASS] 译文清洗：合法占位符原样保留  — 英雄守护?G1?
+[PASS] 译文清洗：去掉「译文：」前缀  — 开始新游戏
+[PASS] 译文清洗：非空输入永不返回空串  — [""]
+[PASS] 译文清洗：清成原文时放弃清洗  — "Start"
+[PASS] 译文清洗：成对引号的台词原样保留  — 『我仍然梦见营地，』{n}说。『醒来时，我得确认是你的声音。
+[PASS] 译文清洗：引号不配平的台词不会被继续弄坏  — “总算等到你了，”{n}说，但语气里没有温度。”
+[PASS] 译文清洗：标记/脚本串不洗  — <路径 class="火焰" d="M"]
+[PASS] 译文清洗：含转义引号的拼接串不洗  — 保持不变
+[PASS] 译文清洗：剥掉半边数组开头碎片  — 开始新游戏
+[PASS] 译文清洗：LooksDirty 能认出脏串  — ok
+[PASS] 译文清洗：LooksDirty 不误报干净串  — ok
+[PASS] 译文清洗：扫描出可清洗条目（引号外壳 + no_think 尾巴）  — 2 条 / 共 5
+[PASS] 译文清洗：扫描是只读的（译文一个都没改）  — ["开始"]
+[PASS] 译文清洗：正常中文引号不会被误判  — ok
+[PASS] 译文清洗：候选里有"改前→改后"和原因  — ["开始"]  →  开始
+[PASS] 译文清洗：候选的展示文本会把换行压成 ?  — ["开始"]  →  开始
+[PASS] 译文清洗：应用只改扫描时未变动的条目  — 改了 1 条
+[PASS] 译文清洗：应用后引号被剥掉  — 开始
+[PASS] 译文清洗：扫描后被手改过的条目不会被覆盖  — 退出（我刚手改的）
+[PASS] 译文清洗：应用后再扫描没有新可清洗项  — 剩 0 条
+[PASS] 译文清洗：清成空/清成原文的条目不会出现在候选里  — 0 条
+[PASS] 译文清洗：引号不配平会被体检计数  — unbalanced=1
+[PASS] 译文清洗：没有项目时返回空计划  — ok
+[PASS] 译文清洗：空计划应用返回 0  — ok
+[PASS] 项目备份：首次保存不产生备份  — 0 份
+[PASS] 项目备份：再次保存会留下一份旧版本  — 1 份
+[PASS] 项目备份：备份里是**旧**内容（第一版）  — 含第一版
+[PASS] 项目备份：轮转只保留 5 份  — 5 份
+[PASS] 项目备份：能恢复到最新备份  — 已恢复到 20261219-023610-524.json（覆盖前的版本也备份了）
+[PASS] 项目备份：恢复后内容确实回退了  — 第10版 → 第9版
+[PASS] 项目备份：恢复前也备份了现状（可回退）  — 5 份
+[PASS] 项目备份：恢复到不存在的备份会明确报错  — 没找到备份 不存在的备份.json（用 --backups 看列表）
+[PASS] 项目备份排序：同毫秒 stamp/-1/-2/-10 按数值序号新→旧，恢复默认选 -10（最新）  — order=20260102-030405-006-10.json,20260102-030405-006-2.json,20260102-030405-006-1.json,20260102-030405-006.json restore=True(已恢复到 20260102-030405-006-10.json（当前项目原先不存在，无需备份）) restored=排序-10 disk=排序-10
+[PASS] 项目备份轮转：同毫秒数值序号下仅删最旧 stamp.json/-1，保留 -2/-10/-11/-12 且新备份为旧内容  — count=5 names=20261219-023611-056.json,20000101-000000-000-12.json,20000101-000000-000-11.json,20000101-000000-000-10.json,20000101-000000-000-2.json newest=20261219-023611-056.json
+[PASS] 备份恢复歧义：短前缀/同 stamp 前缀命中多份必须明确报错、列出候选、不写盘不新增备份  — short=False:备份名“2026”不唯一，匹配到 4 份：20260305-060708-009.json、20260304-050607-008-2.json、20260304-050607-008-1.json、20260304-050607-008.json；请给出完整文件名或更具体的前缀（未改动当前项目） stamp=False:备份名“20260304-050607-008”不唯一，匹配到 3 份：20260304-050607-008-2.json、20260304-050607-008-1.json、20260304-050607-008.json；请给出完整文件名或更具体的前缀（未改动当前项目）
+[PASS] 备份恢复精确名：精确文件名优先于同前缀的更新备份（stamp.json 不被 stamp-1/-2 抢走）  — ok=True msg=已恢复到 20260304-050607-008.json（覆盖前的版本也备份了） disk=恢复-基础
+[PASS] 备份恢复唯一前缀：仅命中一份前缀时正常恢复  — ok=True msg=已恢复到 20260305-060708-009.json（覆盖前的版本也备份了） disk=恢复-唯一前缀
+[PASS] 备份恢复 null：which=null 仍选最新一份备份（不受多候选前缀规则影响）  — ok=True msg=已恢复到 20261219-023611-474.json（覆盖前的版本也备份了） disk=恢复-基础 expected=恢复-基础 latest=20261219-023611-474.json
+[PASS] 保存去重：内容未变重复 Save 不更新 UpdatedAt/不写无意义备份  — stamp=1797618971890/1797618971890
+[PASS] 后台保存队列：快照入队/合并/Flush 后磁盘为最新内容  — V4
+[PASS] 后台保存队列：语义未变快照跳过备份/写盘  — skip
+[PASS] 后台保存队列：非法 GameId 不入队不落盘且返回失败  — reject
+[PASS] 队列压力：慢写卡住首份时连续入队合并，最终磁盘为最新且等待到真正写盘完成  — entered=True early=True done=True slow=True/True/True flush=True/True all=True/True final=S3
+[PASS] 队列失败：写盘返回 false 时 Enqueue/Flush 均回报失败，旧内容保留  — done=True write=RanToCompletion flush=False disk=S3
+[PASS] 队列失败：写入抛异常被捕获且等待者收到 false，worker 不死  — done=True result=False
+[PASS] 队列失败：空闲后再次 Flush 不被历史失败永久污染（当次失败已由当次 Enqueue/Flush 返回）  — flush-idle-true
+[PASS] 队列恢复：故障后 worker 仍能保存成功，该游戏 FlushAsync 返回 true  — recover=True disk=RECOVER perGameFlush=True
+[PASS] 跨进程冲突：队列检测到外部修改，拒绝覆盖并保留外部版本副本/事件  — done=True disk=EXTERNAL diskCopy=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\projects\.conflicts\selftest-queue-3ef68d9c\disk-20261219-023612-275.json localCopy=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\projects\.conflicts\selftest-queue-3ef68d9c\local-20261219-023612-277.json
+[PASS] 跨进程冲突：重新加载外部版本后保存可成功，不被误判冲突  — ok=True disk=GUI-AFTER-RELOAD
+[PASS] 跨进程冲突：同步 ProjectStore.Save 也拒绝覆盖外部修改  — syncOk=False disk=EXTERNAL-2
+[PASS] 跨进程冲突：无基线新对象遇磁盘已有项目默认冲突不覆盖  — ok=False disk=EXTERNAL-2
+[PASS] Revision/ABA：恢复备份递增修订；旧基线遇到同内容但新修订的恢复版本仍判冲突不覆盖  — restored=True revBefore=9 revBase=10 afterRestore=12 abaOk=False disk=ABA-BASE
+[PASS] 结构化JSON：小写 revision 仍正确读取，内容不变保存为跳过而不误判冲突  — lowerOk=True rev=12 expected=12
+[PASS] 结构化JSON：根与 Segment 未知扩展字段在编辑保存后原样保留  — ok=True root=keep-root seg=123
+[PASS] 同对象竞态：旧入队快照卡住时同步 Save 新内容成功，放行后旧快照判冲突且不回退覆盖  — entered=True sync=True staleDone=True staleOk=False disk=RACE-C2
+[PASS] 同对象顺序：队列成功写盘后，同一对象随后同步 Save 新内容必须成功  — queueOk=True syncOk=True disk=QUEUE-THEN-SYNC-2
+[PASS] 结构化JSON：负 Revision/损坏内容拒绝读取；无基线新对象不覆盖且原文件字节保留  — loaded=null ok=False preserved=True
+[PASS] Revision 溢出：long.MaxValue 不回绕，Guard 返回失败且原文件原样保留  — loaded=True guardFailed=True saveFalse=True preserved=True
+[PASS] 损坏JSON：语法损坏拒绝读取，无基线写入失败且原文件字节保留  — loaded=null ok=False preserved=True
+[PASS] 期望版本令牌解析：大小写/trim 合法，裸 true/空/负修订/短hash/多冒号/非十六进制/溢出/等号写法全部拒绝  — valid=True rev=1 invalidAccepted=0 states=Valid/Invalid/Absent/Invalid
+[PASS] 期望版本加载：正确令牌（hash 小写）LoadExactVersion 成功并绑定新基线/新租约，磁盘字节不变  — ok=True status=Ok rev=1 baseline=1
+[PASS] 期望版本加载：hash 错/revision 错均失败并回报当前磁盘 r{rev}:{hash}，Project 为空且磁盘字节不变  — hash=HashMismatch/r1 rev=RevisionMismatch/r1
+[PASS] 期望版本加载：令牌匹配但文件损坏时仍失败、Project 为空且磁盘原字节保留  — status=Corrupt project=null preserved=True
+[PASS] 期望版本加载后第三方修改：普通 Save 仍冲突不覆盖（令牌不残留为永久强制标志）  — viaToken=True third=True disk=r2 save=False content=THIRD-PARTY
+[PASS] 期望版本重试：用冲突提示给出的当前 r{rev}:{hash} 重新加载后可正常保存，且旧令牌此时已失效  — ok=True save=True content=TOKEN-RETRY-OK oldToken=RevisionMismatch
+[PASS] H1 修复：队列成功写出后把 owner 最新基线/修订同步回 live 项目  — queueOk=True baseRev=3 disk=r4 liveRev=4 liveBaseRev=4 hashSame=True
+[PASS] H1 回归：队列保存成功后同进程只读 Load/LoadExactVersion 多次，再修改并同步 ProjectStore.Save 必须成功且磁盘为新内容  — roOk=True saveOk=True disk=H1-SYNC-SAVE-2 diskRev=r5 liveRev=5
+[PASS] H1 回归：只读 Load 后再次修改 live 项目并 Enqueue 必须成功，磁盘到达最新内容且 live 基线同步  — queueOk=True disk=H1-QUEUE-3 diskRev=r6 liveRev=6 liveBaseRev=6
+[PASS] H1 回归：只读 Load 后同一 owner 租约仍保留（即使基线滞后也能凭 sameAsOwn 保存成功且落盘新内容）  — prime=True save=True disk=H1-LEASE-ONLY-SAVE
+[PASS] F2 回归：共享读句柄(FileShare.ReadWrite|FileShare.Delete)打开期间 Save 成功、磁盘内容更新可解析且无 .tmp 残留  — save=True rev=8->9 diskRev=9 diskText=SHARED-READ-SAVE-OK tmpLeft=False rawLen=548
+[PASS] F2 回归：共享读句柄期间 RestoreBackup 成功、恢复最新备份、修订递增且无 .tmp 残留  — backup=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\projects\.backups\selftest-queue-3ef68d9c\20261219-023613-251.json ok=True expected=H1-LEASE-ONLY-SAVE diskText=H1-LEASE-ONLY-SAVE rev=9/8->10 tmpLeft=False
+[PASS] 写入失败：目标被 FileShare.Read 句柄阻塞时 Save 返回 false、不破坏原文件且无 .tmp 残留  — save=False bytesPreserved=True diskRev=10 tmpLeft=False
+[PASS] 写入失败后恢复：阻塞句柄释放后同一对象 Save 成功、磁盘为新内容且无 .tmp 残留  — save=True disk=LOCKED-RELEASED-SAVE-OK rev=10->11 tmpLeft=False
+[PASS] F1 回归：RestoreBackup 遇 maxrev 备份在产生任何备份/轮转前失败，当前文件与备份列表/数量不变  — ok=False msg=恢复失败：项目修订号已达到上限 bytesPreserved=True backupsBefore=6 backupsAfter=6 namesSame=True tmpLeft=False
+[PASS] High2：checkpoint 返回 false → 抛 ProjectSaveFailedException 且不上报翻译完成  — ex=ProjectSaveFailedException done=False
+[PASS] High2：取消 + checkpoint=false → ProjectSaveFailedException 优先（不被取消掩盖）  — ProjectSaveFailedException
+[PASS] High2：正常取消 + checkpoint=true 仍走原取消路径  — OperationCanceledException
+[PASS] High2：真实队列写盘失败 → 翻译抛出 ProjectSaveFailedException，旧磁盘内容不被覆盖  — seed=True ex=ProjectSaveFailedException disk=OLD-DISK flush=True
+[PASS] High2：写盘故障恢复后同一队列可成功保存翻译结果  — ok=True disk=【译】セリフ 0
+[PASS] M1 回归：满备份恢复最旧备份遇目标写入失败 → 失败、当前文件不变、所有原备份仍在（被选备份未被删）、无新增备份残留、无 .tmp 残留  — ok=False msg=恢复失败：The process cannot access the file because it is being used by another process. backupsBefore=5 backupsAfter=5 namesSame=True originalAllStillThere=True oldestStillThere=True oldestIntact=True bytesPreserved=True tmpLeft=False
+[PASS] M1 回归：正常恢复成功仍先备份当前状态，并在成功后轮转至 KeepBackups、无 .tmp  — ok=True msg=已恢复到 20261219-023614-434.json（覆盖前的版本也备份了） diskTitle=QueueGame rev=6->7 backupsAfter=5 preRestoreBackedUp=True oldestRotatedOut=True tmpLeft=False
+[PASS] 运行方式：Unity 用嵌入模式（不是拒绝）  — Embed / Unity：窗口嵌进 GTBox，翻译由 XUnity 在运行时生效（需先 xunity --install）
+[PASS] 运行方式：Godot 用嵌入模式  — Godot：窗口嵌进 GTBox，翻译走覆盖包（构建受限时退回写回）
+[PASS] 运行方式：Ren'Py 用嵌入模式  — 原生引擎：窗口嵌进 GTBox（Ren'Py 走官方覆盖层，其它走启动前写回）
+[PASS] 运行方式：未知引擎只要有 exe 也能兼容嵌入  — Embed / 某引擎：窗口嵌入（兼容模式，翻译走写回）
+[PASS] 运行方式：没有 exe 才算不支持  — 某引擎 找不到可执行文件，无法启动；请用「提取 → 翻译 → 回写」
+[PASS] 运行方式：Twine 没 HTML 时明确报缺文件  — 这个 Twine 游戏里没找到 HTML 文件（可能需要先解包）
+[PASS] lz：正常小文本仍能压缩  — exit=0
+[PASS] lz：二进制文件被拒绝（不再卡死）  — exit=1
+[PASS] lz：超过 8MB 的文件被拒绝  — exit=1
+[PASS] lz：不存在的文件明确报错  — exit=1
+[PASS] 原生比例：16:9 放进 802×749 面板 → 802×451  — 802×451
+[PASS] 原生比例：4:3 放进 1920×700 → 933×700  — 933×700
+[PASS] 原生比例：名字解析 16:9 / 4:3 / 16:10 / 21:9  — ok
+[PASS] 原生比例：未知名字返回 0（调用方回落 16:9）  — 0
+[PASS] 原生比例：MV 从 package.json 读到 816×624  — 1.308
+[PASS] 原生比例：没有 package.json 时返回 0  — 0
+[PASS] 原生比例：其它引擎默认返回 0  — 0
+[PASS] 游戏日志：能读到游戏目录里的 log.txt，并带上文件名  — （游戏自己的日志 log.txt 末尾）
+line2
+line3
+最后一行：Could not open user da
+[PASS] 游戏日志：只取最后 N 行（不把整份日志倒出来）  — 4 行
+[PASS] 游戏日志：找不到日志时返回 null  — null
+[PASS] 内嵌尺寸：Unity 参数带窗口模式与分辨率  — -screen-fullscreen 0 -screen-width 1600 -screen-height 900
+[PASS] 内嵌尺寸：Godot 参数带 --resolution 与 --windowed  — --resolution 1600x900 --windowed
+[PASS] 内嵌尺寸：其它引擎不加参数  — 空串
+[PASS] 内嵌尺寸：跟随面板时用面板尺寸  — 1366×768
+[PASS] 内嵌尺寸：固定策略时用钉死的尺寸  — 1280×720
+[PASS] 内嵌尺寸：面板还没布局时退回固定值  — 1280×720
+[PASS] 内嵌尺寸：等比时保持宽高比并居中  — (0,219) 1000×562
+[PASS] 内嵌尺寸：铺满时填满面板  — 1000×1000
+[PASS] 内嵌尺寸：重排序列 6 次，抖动后回到目标尺寸  — 6 次，末次 802×749
+[PASS] 内嵌尺寸：极小窗口重排不会算出 <64  — 64x64,64x64
+[PASS] 内嵌尺寸：DPI 感知进程保持物理像素  — 1334×1000
+[PASS] 内嵌尺寸：非 DPI 感知进程按 1/dpi 换算  — 889×667
+[PASS] 内嵌尺寸：100% 缩放时不做换算  — 1334×1000
+[PASS] 内嵌尺寸：校准偏移作用在中心  — (10,180) 1000×500
+[PASS] 内嵌尺寸：校准缩放围绕中心（50% → 500×250 居中）  — (250,125) 500×250
+[PASS] 内嵌尺寸：16:9 窗口的比例可信  — ok
+[PASS] 内嵌尺寸：等于启动比例时不可信（那是我们摆的）  — ok
+[PASS] 内嵌尺寸：接近方形的窗口比例不可信  — ok
+[PASS] 内嵌尺寸：离谱比例不可信  — ok
+[PASS] 内嵌尺寸：极端比例下宽高不为 0  — 178×100
+[PASS] 压缩 .gdc：能解压出明文、头保留  — 72 字节
+[PASS] 压缩 .gdc：能扫出里面的文案（z 前缀定位符）  — z8:20
+[PASS] 压缩 .gdc：写回后仍是合法 zstd 且明文长度不变  — 72 字节
+[PASS] 压缩 .gdc：译文已写入明文  — 已更新 1 个文件、1 处文本
+[PASS] 体检：识别出 MV 引擎  — mv / RPG Maker MV
+[PASS] 体检：能提取且条数 > 0  — 3 条 / 2 文件
+[PASS] 体检：MV 判定有运行时注入与作弊  — 宿主作弊面板（F8，GTBox 里运行游戏）、CDP 注入（仅新版 NW.js）
+[PASS] 体检：打包信息与能力文案非空  — data/*.json · 2 个文件 · 0.0 MB
+[PASS] 体检：批量扫描能扫到多个游戏且识别引擎  — 3 个：mv,mv,mv
+[PASS] 体检：--no-extract 不跑提取（条数为 0 且有说明）  — 未实测提取（--no-extract）
+[PASS] 体检：分类目录用 exe 名当标题  — SomeGame
+[PASS] 体检：路径不存在时报错
+[PASS] 体检：各引擎作弊映射  — mz 2 / vxace 1 / godot 0
+[PASS] 库维护：失效检测认得出旧路径  — 旧路径失效
+[PASS] 库维护：按标题把失效条目重连到新路径  — 1 个，RootDir=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-libops\NewPlace
+[PASS] 库维护：重连保留原 Id（翻译项目/备份不丢）  — old-id-keep-me
+[PASS] 库维护：重连后不再算失效
+[PASS] 库维护：批量加入按目录去重  — 1/0
+[PASS] 库维护：标题归一化去掉 [..] 前缀与空白  — demoquest
+[PASS] 标签库：缺文件时安全默认空  — count=0
+[PASS] 标签库：拒绝空名称且不新增  — count=0
+[PASS] 标签库：创建合法标签并规范十六进制颜色  — d81ed310b9974ddb9cee5fc0152c57b1 / #12ABEF
+[PASS] 标签库：保存后无 .tmp 残留  — tags.json, tags.json.lock
+[PASS] 标签库：忽略大小写拒绝重名  — count=1
+[PASS] 标签库：拒绝超过长度上限的名称  — count=1
+[PASS] 标签库：颜色校验只接受 #RRGGBB  — #A1B2C3
+[PASS] 标签库：非法颜色回退默认色  — #C8251C
+[PASS] 标签库：新建时非法颜色用默认色且名称去空白  — #C8251C
+[PASS] 标签库：保存/读取往返保留 Id、名称、颜色  — count=2
+[PASS] 标签库：删除后持久化且不误删其他标签  — count=1 / 
+[PASS] 标签库：删除不存在标签安全空操作  — count=1
+[PASS] 标签库：容忍注释/尾逗号并补默认颜色  — count=1
+[PASS] 标签库：损坏文件留档 .corrupt-* 并安全默认空  — count=0 / archives=1
+[PASS] 标签库：损坏后仍可重建，不覆盖留档  — archives=2 / intact=True / count=1
+[PASS] 标签库：所有写入后均无 .tmp 残留  — tags.json, tags.json.corrupt-20261219-023615-501-1e826875, tags.json.corrupt-20261219-023615-572-8a43f180, tags.json.lock
+[PASS] 标签库编辑：空名/超20字/不存在 Id 明确拒绝且不改内存/磁盘  — empty=标签名称不能为空。 / long=标签名称不能超过 20 个字符。 / missing=标签不存在或已被删除。
+[PASS] 标签库编辑：非法颜色明确拒绝（不回退默认色），联合修改任一非法则两者都不改  — 标签颜色必须是 #RRGGBB 格式（例如 #2563EB）。
+[PASS] 标签库编辑：忽略大小写的重名明确拒绝，联合修改被拒时不偷偷改颜色  — second= / dup=标签「colortag」已存在（不区分大小写）。 / combo=标签「COLORTAG」已存在（不区分大小写）。
+[PASS] 标签库编辑：名称/颜色规范化后未变化时不写盘  — name= / color= / combo=
+[PASS] 标签库编辑：重命名去首尾空白并持久化，Id 与颜色不变、其它标签保留
+[PASS] 标签库编辑：改色规范为大写并持久化，Id 与名称不变
+[PASS] 标签库编辑：统一 API 同时更新名称与颜色，Id 稳定
+[PASS] 标签库编辑：多实例合并保留另一实例并发新增的标签与本次重命名  — add= / rename= / count=3
+[PASS] 标签库编辑：两实例同改一标签的不同字段（名称 vs 颜色）都保留  — name= / color=
+[PASS] 标签库编辑：保存失败返回 false/明确错误，内存与磁盘字段均回滚（不显示假成功）  — rename=写入标签库失败：The process cannot access the file because it is being used by another process.。原标签库未被覆盖，请检查 data 目录写入权限或磁盘空间。 / color=写入标签库失败：The process cannot access the file because it is being used by another process.。原标签库未被覆盖，请检查 data 目录写入权限或磁盘空间。
+[PASS] 标签库编辑：以上操作后无 .tmp 残留  — tags.json, tags.json.corrupt-20261219-023615-501-1e826875, tags.json.corrupt-20261219-023615-572-8a43f180, tags.json.lock
+[PASS] 标签库：GameEntry.TagIds 与标签库解耦（初始为空，不触碰磁盘）  — TagIds=0
+[PASS] own-locale：RunInJapanese 默认 false  — RunInJapanese=False
+[PASS] own-locale：切换 RunInJapanese 发出属性通知且 LaunchLocaleText 为「日区启动」  — changed=RunInJapanese,LaunchLocaleText
+[PASS] own-locale：RunInJapanese=true 可 JSON 往返  — JSON 含 RunInJapanese:true
+[PASS] own-locale：Core 中已不存在 LocaleEmulator（LEProc/LEConfig）类型  — GTBox.Core.Launching.LocaleEmulator = null
+[PASS] own-locale：AppSettings 不再有 LocaleEmulatorPath 属性  — AppSettings.LocaleEmulatorPath = null
+[PASS] own-locale：旧 settings.json 含已删除的 LocaleEmulatorPath 仍可反序列化（未知字段被忽略）  — Concurrency=3, SourceLang=ja
+[PASS] own-locale：重新序列化不再写出 LocaleEmulatorPath  — 已不含旧字段
+[PASS] own-locale：Hook 根目录位于程序目录下 own-locale  — E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\own-locale
+[PASS] own-locale：输出 own-locale\x64 含 gtbox_locale_hook.dll（libunwind 已静态链接，无 libunwind.dll 依赖）  — 已随包落地
+[PASS] own-locale：输出 own-locale\x86 含 gtbox_locale_hook.dll（x86 已启用；libunwind 已静态链接）  — 已随包落地
+[PASS] own-locale：own-locale 目录不含探针 exe（gtbox_locale_probe.exe）  — E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\own-locale
+[PASS] own-locale：合成原生 x64 PE 被 OwnLocaleLauncher 判为 X64  — PE32+ x64
+[PASS] own-locale：原生 x64 判读：IsPe/非托管/有入口点/Arch=X64  — machine=0x8664, entry=0x1000, managed=False
+[PASS] own-locale：原生 x64 + Hook 已随包 → 预检支持（OwnLocaleNativeHook），提示写明回执与 x64  — supported=True capability=OwnLocaleNativeHook hint=自研日区启动：注入 GTBox 自带 Hook，收到目标进程内回执（ACP=932、LCID=0x0411）后才算成功；当前目标：原生 x64。
+[PASS] own-locale：原生 x86 + Hook 已随包 → 预检支持（OwnLocaleNativeHook），Arch=X86，提示写明原生 x86 与回执  — supported=True capability=OwnLocaleNativeHook hint=自研日区启动：注入 GTBox 自带 Hook，收到目标进程内回执（ACP=932、LCID=0x0411）后才算成功；当前目标：原生 x86。
+[PASS] own-locale：.NET AnyCPU（IL-only，判为 x64）预检支持但属实验性，IsManaged=true，Hint 标实验性/.NET  — IsManaged=True; hint=自研日区启动（实验性）：.NET/CLR 托管目标（x64，.NET 8 / .NET Framework / AnyCPU）；注入 GTBox 自带 Hook，收到目标进程内回执（ACP=932、LCID=0x0411）后才算成功。.NET Framework 走无闸门/降级注入路径、与 CLR 启动存在竞态，托管目标还受加壳、自保护、TLS 回调等限制；未对所有真实游戏验证，遇到失败会明确报错而不会假成功。
+[PASS] own-locale：.NET x64（CLR 头、入口 RVA=0）预检支持（实验性，不再以入口 RVA=0 拒绝托管）  — 自研日区启动（实验性）：.NET/CLR 托管目标（x64，.NET 8 / .NET Framework / AnyCPU）；注入 GTBox 自带 Hook，收到目标进程内回执（ACP=932、LCID=0x0411）后才算成功。.NET Framework 走无闸门/降级注入路径、与 CLR 启动存在竞态，托管目标还受加壳、自保护、TLS 回调等限制；未对所有真实游戏验证，遇到失败会明确报错而不会假成功。
+[PASS] own-locale：.NET apphost 形态（原生 x64 但含 hostfxr.dll 特征）按托管「实验性」支持（不误判成普通原生 x64）  — IsManaged=True; hint=自研日区启动（实验性）：.NET/CLR 托管目标（x64，.NET 8 / .NET Framework / AnyCPU）；注入 GTBox 自带 Hook，收到目标进程内回执（ACP=932、LCID=0x0411）后才算成功。.NET Framework 走无闸门/降级注入路径、与 CLR 启动存在竞态，托管目标还受加壳、自保护、TLS 回调等限制；未对所有真实游戏验证，遇到失败会明确报错而不会假成功。
+[PASS] own-locale：ARM64 等非 x86/x64 目标预检不支持并说明位数  — 不支持的目标程序位数（不支持的机器类型 0xAA64）：自研日区启动仅支持 x86 / x64（含 .NET 托管目标），不支持 ARM64 等其它架构。
+[PASS] own-locale：非 PE 文件预检不支持（不抛异常）  — 目标不是有效的 Windows PE 可执行文件，无法以日区启动：文件过小，不是 PE 可执行文件
+[PASS] own-locale：空 exe 路径预检不支持  — 游戏主程序路径为空，无法以日区启动。
+[PASS] own-locale：找不到 exe 预检不支持并给出路径  — 找不到游戏主程序：E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\own-locale-tests-14776699\missing.exe
+[PASS] own-locale：Twine 路线预检不支持，原因说明内置宿主不启动 exe  — Twine 单 HTML 由 GTBox 内置运行时宿主（WebView2）直接加载，不启动游戏 exe，自研日区启动无法通过进程注入生效。
+[PASS] own-locale：Twine 的 TryGetUnavailableReason 返回 true 且原因非空  — Twine 单 HTML 由 GTBox 内置运行时宿主（WebView2）直接加载，不启动游戏 exe，自研日区启动无法通过进程注入生效。
+[PASS] own-locale：MV 路线预检不支持（内置 WebView2 宿主不启动 exe，即使 exe 是原生 x64）  — MV/MZ 在 GTBox 内置运行时宿主中由本地静态服务 + WebView2 加载，不启动游戏 exe，自研日区启动无法生效。
+[PASS] own-locale：MZ 路线预检不支持（内置 WebView2 宿主不启动 exe，即使 exe 是原生 x64）  — MV/MZ 在 GTBox 内置运行时宿主中由本地静态服务 + WebView2 加载，不启动游戏 exe，自研日区启动无法生效。
+[PASS] own-locale：原生引擎（renpy）路线 + 原生 x64 → 预检支持，且 TryGetSupportedHint 给出回执提示  — 自研日区启动：注入 GTBox 自带 Hook，收到目标进程内回执（ACP=932、LCID=0x0411）后才算成功；当前目标：原生 x64。
+[PASS] own-locale：原生引擎 + x86 exe 路线预检支持（x86 已启用），Hint 写明原生 x86  — 自研日区启动：注入 GTBox 自带 Hook，收到目标进程内回执（ACP=932、LCID=0x0411）后才算成功；当前目标：原生 x86。
+[PASS] own-locale：LaunchProcess 对 ARM64 目标快速失败（Result=null，未尝试启动）  — 不支持的目标程序位数（不支持的机器类型 0xAA64）：自研日区启动仅支持 x86 / x64（含 .NET 托管目标），不支持 ARM64 等其它架构。
+[PASS] own-locale：LaunchProcess 找不到 exe 时明确失败  — 找不到游戏主程序：E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\own-locale-tests-14776699\none.exe
+[PASS] own-locale：Electron 预检支持，能力为 ElectronLanguageArgs，提示只改界面语言、不改 ANSI 代码页  — Electron：由 GTBox 启动时附加 --lang=ja-JP --accept-lang=ja-JP,ja（日语界面语言）；不改变系统 ANSI 代码页，也没有进程内注入回执。
+[PASS] own-locale：Electron exe 缺失时预检不支持  — 找不到游戏主程序：E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\own-locale-tests-14776699\missing-electron.exe
+[PASS] own-locale：Electron 日区启动附加 --remote-debugging-port 与 --lang=ja-JP/--accept-lang=ja-JP,ja  — --remote-debugging-port=9444 --lang=ja-JP --accept-lang=ja-JP,ja
+[PASS] own-locale：Electron 启动信息直接指向游戏 exe（不再出现 LEProc），UseShellExecute=false  — E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\own-locale-tests-14776699\NativeX64.exe
+[PASS] own-locale：Electron 启动环境移除 ELECTRON_RUN_AS_NODE
+[PASS] own-locale：Electron 普通启动不带 --lang 语言参数，仍带调试端口  — --remote-debugging-port=9444
+[PASS] own-locale：MvMzInjector.BuildStartInfo 只返回游戏 exe 的普通启动（FileName=exe、带调试端口、无 LEProc）  — FileName=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\own-locale-tests-14776699\NativeX64.exe; Args=--remote-debugging-port=9555
+[PASS] own-locale：MvMzInjector 普通启动信息移除 NW_JS_AS_NODE/ELECTRON_RUN_AS_NODE
+[PASS] own-locale：MvMzInjector 日区启动对不支持的 ARM64 目标在启动前返回明确错误（Process=null，不退化普通启动）  — 不支持的目标程序位数（不支持的机器类型 0xAA64）：自研日区启动仅支持 x86 / x64（含 .NET 托管目标），不支持 ARM64 等其它架构。
+[PASS] own-locale：MvMzInjector 日区启动对非 PE 目标在启动前返回明确错误（Process=null）  — 目标不是有效的 Windows PE 可执行文件，无法以日区启动：文件过小，不是 PE 可执行文件
+[PASS] Electron i18n：源语言 en 的单文件语言包要提取（不是译文表）  — game/i18n/en.json
+[PASS] Electron i18n：源语言 en 的目录语言包要提取  — game/i18n/en/levels/a.json
+[PASS] Electron i18n：源语言带地区 en_US 要提取  — game/i18n/en_US/a.json
+[PASS] Electron i18n：非源语言 ja 要跳过  — game/i18n/ja/levels/a.json
+[PASS] Electron i18n：区域标签 zh_CN 要跳过  — game/i18n/zh_CN/a.json
+[PASS] Electron i18n：没有语言段的 index.json 跳过  — game/i18n/index.json
+[PASS] Electron i18n：源语言可配置（--from ja 时 en 就算译文表）  — --from ja
+[PASS] Electron i18n：普通游戏 JSON 不受这条规则影响  — game/levels/starfall.json
+[PASS] Godot i18n：显式 --from ja 时选 ja 表
+[PASS] Godot i18n：--from es 这类非默认语言也能选（以前直接整表跳过）
+[PASS] Godot i18n：--from 支持带地区（pt-BR → pt_BR 表）
+[PASS] Godot i18n：没给 --from 时按 en 兜底
+[PASS] Godot i18n：en 缺失时按 ja/jp/ru/ko 兜底
+[PASS] Godot i18n：只有 zh 表时宁可不提（不把译文当原文）
+[PASS] Godot i18n：全是未知语言时也不瞎猜
+[PASS] 文本过滤：中文正文要提取
+[PASS] 文本过滤：日文正文要提取
+[PASS] 文本过滤：英文正文要提取
+[PASS] 文本过滤：韩文正文要提取
+[PASS] 文本过滤：俄文正文要提取（原实现只认 CJK/拉丁，会丢）  — ru
+[PASS] 文本过滤：泰文正文要提取  — th
+[PASS] 文本过滤：阿拉伯文正文要提取  — ar
+[PASS] 文本过滤：纯符号不要
+[PASS] 文本过滤：纯数字不要
+[PASS] 文本过滤：URL 不要
+[PASS] 文本过滤：空串不要
+[PASS] 文本过滤：单个字母不要
+[PASS] 语言判定：俄语判为 Russian  — ru
+[PASS] 语言判定：泰语判为 Thai  — th
+[PASS] 语言判定：阿拉伯语判为 Arabic  — ar
+[PASS] 自动识别：整组俄文样本应猜成 ru  — ru
+[PASS] 自动识别：整组泰文样本应猜成 th  — th
+[PASS] 残翻扫描：纯假名的标签属性要报「未提取」  — Привет мир | そうですね
+[PASS] 残翻扫描：西里尔文的 JS 片段要报「未提取」  — Привет мир | そうですね
+[PASS] 残翻扫描：原文已是中文的条目不算「未翻译」  — 未翻译 1 条（应为 1，只有英文那条）
+[PASS] 残翻扫描：会提示有多少条原文已是中文  — 项目里有 2 段原文已是中文（多半已应用过译文），不计入「未翻译」。
+[PASS] 回写失败：文件被占用时报错，不静默成功
+[PASS] 回写失败：原文件一个字节都没变
+[PASS] 回写失败：不留 .gtbox-tmp 临时文件
+[PASS] 回写重试：占用解除后能正常写回  — 已更新 1 个文件、1 处文本
+[PASS] 回写重试：写回后没有残留临时文件
+[PASS] 备份还原：内容校验失败时拒绝还原（不把人造损坏盖到游戏上）  — 已还原 1 个文件，1 个备份文件缺失（a.json：备份内容校验失败（SHA-256 不符），已跳过）
+[PASS] 备份还原：只还原指定文件（a 回原文，b 保持不动）  — 已还原 1 个文件
+[PASS] 备份还原：整份还原仍正常  — 已还原 2 个文件
+[PASS] 存档备份：清单里记了每个文件的 SHA-256  — 2
+[PASS] 存档备份：backup.json 已落盘且内容与返回信息一致  — 已写入 E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\save-backups\selftest-savebk2-2204-639332157786216791\20261219-023618\backup.json
+[PASS] 存档备份：列表从 backup.json 读回名称与完整条目  — unit / 2 条 / 30 B
+[PASS] 存档还原：两个存档回到原样  — 已恢复 2 个存档文件到 E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-savebk2-2204-639332157786216791\www\save（新增 0、覆盖 2）。注意：备份里没有的旧存档不会被删除。
+[PASS] 存档还原：恢复后文件哈希与清单期望一致  — file1.rpgsave=9b8d4a7dbffe; file2.rpgsave=5b85e5e232c8
+[PASS] 存档还原：备份之后产生的存档不会被删（只提示）  — 已恢复 2 个存档文件到 E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-savebk2-2204-639332157786216791\www\save（新增 0、覆盖 2）。注意：备份里没有的旧存档不会被删除。
+[PASS] 存档还原：提示里带新增/覆盖统计  — 已恢复 2 个存档文件到 E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-savebk2-2204-639332157786216791\www\save（新增 0、覆盖 2）。注意：备份里没有的旧存档不会被删除。
+[PASS] 存档还原：备份内容校验失败时拒绝还原  — 存档备份不完整或已损坏，拒绝还原（未改动任何目标文件）（file1.rpgsave：备份内容校验失败（SHA-256 不符））
+[PASS] 存档备份：第二份备份正常创建并列出  — 2 条
+[PASS] 存档备份：新格式缺文件时在列表标注不完整，不走旧格式回退  — 完整-v2（不完整：file2.rpgsave：备份文件缺失）
+[PASS] 存档还原：备份文件缺失时整体拒绝且不覆盖当前存档  — 存档备份不完整或已损坏，拒绝还原（未改动任何目标文件）（file2.rpgsave：备份文件缺失）
+[PASS] 存档还原：缺失消息指出缺失的具体文件  — 存档备份不完整或已损坏，拒绝还原（未改动任何目标文件）（file2.rpgsave：备份文件缺失）
+[PASS] 存档还原：清单大小不符时拒绝还原且不覆盖  — 存档备份不完整或已损坏，拒绝还原（未改动任何目标文件）（file1.rpgsave：备份文件大小不符（11 / 12 字节））
+[PASS] 存档备份：单文件失败时返回 null、清理半成品且不列入备份列表  — info=null 备份目录数 3→3
+[PASS] 存档还原：空 Entries 清单标注不完整并拒绝恢复  — 备份清单没有文件条目（旧格式或不完整），拒绝还原
+[PASS] 存档还原：清单路径越界（../）拒绝且不写目标外文件  — 存档备份不完整或已损坏，拒绝还原（未改动任何目标文件）（../evil.txt：路径越界或非法）
+[PASS] 存档还原：清单绝对路径拒绝还原  — 存档备份不完整或已损坏，拒绝还原（未改动任何目标文件）（E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-savebk2-2204-639332157786216791\abs-evil.txt：路径越界或非法）
+[PASS] 存档还原：不信任调用方传入的 Entries（以磁盘清单为准，缺文件仍拒绝）  — 存档备份不完整或已损坏，拒绝还原（未改动任何目标文件）（file2.rpgsave：备份文件缺失）
+[PASS] 存档还原：备份目录不在存档备份根下时拒绝  — 备份目录不在该游戏的存档备份目录下，拒绝还原
+[PASS] 存档还原：恢复 A 后回到状态 A，且恢复前创建的 B 备份保留在列表中  — 已恢复 2 个存档文件到 E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-savebk2-2204-639332157786216791\www\save（新增 0、覆盖 2）。注意：备份里没有的旧存档不会被删除。
+[PASS] 存档还原：状态 A 的文件哈希与 A 清单一致  — file1.rpgsave=3a3de8e8995f; file2.rpgsave=ef2cfb7e1d25
+[PASS] 存档还原：可用恢复前状态备份 B 回到 B  — 已恢复 2 个存档文件到 E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-savebk2-2204-639332157786216791\www\save（新增 0、覆盖 2）。注意：备份里没有的旧存档不会被删除。
+[PASS] 存档兼容：无 backup.json 的旧格式备份被列为“旧格式备份”而非不完整  — 20200101-000000-legacy（旧格式备份）
+[PASS] 存档兼容：旧格式备份可恢复，根文件与子目录结果正确且当前额外存档保留  — 已恢复 3 个存档文件到 E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-savebk2-2204-639332157786216791\www\save（新增 1、覆盖 2）（旧格式备份：原备份没有 backup.json 与原始 SHA-256，已逐文件校验源与暂存副本大小一致并记录副本 SHA-256 后才替换）。注意：备份里没有的旧存档不会被删除。
+[PASS] 存档兼容：旧格式还原后源备份文件完整保留、不生成清单，提示不含原始 SHA  — 源文件 3→3；已恢复 3 个存档文件到 E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-savebk2-2204-639332157786216791\www\save（新增 1、覆盖 2）（旧格式备份：原备份没有 backup.json 与原始 SHA-256，已逐文件校验源与暂存副本大小一致并记录副本 SHA-256 后才替换）。注意：备份里没有的旧存档不会被删除。
+[PASS] 存档兼容：旧格式通过 ../ 指向备份根外时拒绝且不写目标  — 备份目录不在该游戏的存档备份目录下，拒绝还原
+[PASS] 存档兼容：backup.json 存在但损坏仍标不完整并拒绝，不回退旧格式  — corrupt-new-manifest（不完整：清单损坏） | 备份清单损坏，拒绝还原：'0xE8' is an invalid start of a property name. Expected a '"'. Path: $ | LineNumber: 0 | BytePositionInLine: 2.
+[PASS] 存档兼容：无清单空目录标不完整并拒绝恢复，目标不变  — legacy-empty-dir（不完整：旧格式备份为空目录） | 拒绝还原旧格式存档备份（未改动任何目标文件）：旧格式备份为空目录
+[PASS] 存档兼容：旧格式含联接点/重解析点时标不完整并拒绝，目标与外部文件不变  — 联接点=True（exit=0 为 E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\save-backups\selftest-savebk2-2204-639332157786216791\legacy-reparse\linked-outside <<===>> E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-savebk2-2204-639332157786216791\junction-target 创建的联接）| legacy-reparse（不完整：linked-outside：旧格式备份包含符号链接或重解析点） | 拒绝还原旧格式存档备份（未改动任何目标文件）：linked-outside：旧格式备份包含符号链接或重解析点
+[PASS] 存档兼容：旧格式任一文件读取失败时整体中止、当前存档不变  — 旧格式存档备份不完整或不可读，拒绝还原（未改动任何目标文件）（file2.rpgsave：读取备份文件失败（The process cannot access the file 'E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\save-backups\selftest-savebk2-2204-639332157786216791\legacy-read-failure\file2.rpgsave' because it is being used by another process.））
+[PASS] rpyc：pickle 操作码解析取到字符串  — hello world this is a test | Second line of dialogue here
+[PASS] rpyc：pickle 解析能走完整个流
+[PASS] rpyc：未知 opcode 时不谎报完成
+[PASS] rpyc：过滤掉条件表达式与语句关键字、保留正文  — It was a dark and stormy night.
+[PASS] rpyc：真实大脚本能解出上万个 pickle 字符串  — 槽 2 个，pickle 串 126133 个，完整=True
+[PASS] rpyc：Scanner 从真实大脚本里给出上千条对白  — Scanner 52648 条，例：This scene is not available as a replay.
+[PASS] Ren'Py 覆盖层：生成官方 translate None strings 块  — 136 字符
+[PASS] Ren'Py 覆盖层：同一句去重、原文==译文的跳过
+[PASS] Ren'Py 覆盖层：引号与换行被转义
+[PASS] Ren'Py 覆盖层：写入 game\gtbox_translations.rpy  — 已生成 gtbox_translations.rpy（2 条译文，重启游戏生效）
+[PASS] Ren'Py 覆盖层：卸载删掉 .rpy 与 .rpyc  — 已删除 gtbox_translations.rpy、gtbox_translations.rpyc
+[PASS] Ren'Py 覆盖层：卸载不动游戏原有脚本
+[PASS] Ren'Py 语言块：默认写 translate None  — 5 行
+[PASS] Ren'Py 语言块：指定语言时写 translate <lang> 并切 config.language  — 8 行
+[PASS] Ren'Py 语言块：能从 game\tl 列出语言  — japanese,schinese
+[PASS] Ren'Py 语言块：zh-CN 能匹配到 schinese  — schinese
+[PASS] Ren'Py 语言块：匹配不到时返回 null  — null
+[PASS] MZ 去重：同一句只保留一条  — 命中 1 条，总片段 3，locator=events[0].pages[0].list[0].parameters[0]，all=[gameTitle=Dedupe ; terms.commands[0]=New Game ; events[0].pages[0].list[0].parameters[0]=Hello there friend]
+[PASS] MZ 去重：给出合并提示  — 已合并 1 条重复句（同一句只翻一次；回写时会按原文匹配写入所有出现位置）
+[PASS] MZ 去重：回写把译文展开到所有出现位置  — 改了 2 处，文件里出现 2 次；警告：
+[PASS] RGSS Marshal：float 按长度解析（不再扫  ）  — 解析成功
+[PASS] P0 悬浮按钮：默认快捷键 Alt+G（与作弊 F8 分开）  — Alt+G / F8
+[PASS] P0 悬浮按钮：默认 75% 不透明、中号、自动淡出、吸附开  — opacity=0.75, size=medium
+[PASS] P0 悬浮按钮：设置序列化往返（外观/快捷键/开关）  — opacity=0.42, hotkey=Ctrl+Shift+G
+[PASS] P0 悬浮按钮：每游戏位置照常序列化往返  — 123.45,67.89
+[PASS] P0 悬浮按钮：缺字段的旧设置仍能得到默认按钮字段  — ok
+[PASS] P1 地图探针：脚本只读 $gameMap/$dataMap/$gamePlayer/checkPassage  — ok
+[PASS] P1 地图探针：解析 WebView2 外层引号 + 地图/玩家/事件  — id=12, 3×2, events=2, err=
+[PASS] P1 地图探针：逐格通行性索引 cells[y*width+x]  — 101110
+[PASS] P1 地图探针：直接 JSON 对象（未加引号）也能解析
+[PASS] P1-3 事件页：旧快照缺 pages/trigger/canTrigger 字段时安全回落默认值  — ok
+[PASS] P1-3 事件页：解析 pages/pageIndex/trigger/canTrigger  — pages=2, idx=1, trigger=0, can=True
+[PASS] P1-3 事件页：出现条件转中文摘要（开关/变量/独立开关）  — 开关 12 = ON · 变量 5 ≥ 3 · 独立开关 A = ON
+[PASS] P1-3 事件页：RGSS 字符串 conditions 原样解析（中文摘要，不要求对象）  — 2: 变量 113 ≥ 3 · 开关 12 = ON / 无条件
+[PASS] P1 地图探针：标题/战斗无 $dataMap → waiting，不报错也不显示假地图  — waiting=True
+[PASS] P1 地图探针：cells 长度不一致拒绝（不画出错位地图）  — cells 长度与地图宽高不一致
+[PASS] P1 地图探针：非法响应不抛异常  — ok
+[PASS] P1 隐藏路径（估算）：玩家可达区之外的 2 格小连通块被标为候选  — 20,21
+[PASS] P1 隐藏路径（估算）：不是把普通可达区标出来
+[PASS] P1 隐藏路径（估算）：超过 maxComponentSize 的候选被过滤
+[PASS] P1 隐藏路径（估算）：等待地图/玩家不在可通行格时不猜测
+[PASS] P1-3 事件类型（按名称估算）：宝箱/敌人/NPC/传送点/其它  — 宝箱/敌人/NPC/传送点/其它
+[PASS] P1-3 事件筛选：全部包含、指定类别只含对应事件
+[PASS] P1-3 事件分类：空名称/空事件不抛异常，归其它
+[PASS] P1-2 RGSS 地图：快照写到 GTBox live-map/<gameId>.json  — E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\live-map\game-a.json
+[PASS] P1-2 RGSS 地图：传送命令文件是独立 .cmd（不覆盖快照）  — E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\live-map\game-a.cmd
+[PASS] P1-2 RGSS 地图：Ruby 只读探针读 $game_map/$game_player/passable? 并写 OUT  — ok
+[PASS] P1-2 RGSS 地图：Ruby 探针消费 teleport 命令并用 reserve_transfer  — ok
+[PASS] P1-2 RGSS 地图：安装的脚本包含 MapProbe + Scene_Map 每次 update 调 tick  — ok
+[PASS] P1-2 RGSS 地图：XP/VX 的 legacy 模板也挂 MapProbe.tick（保持 Ruby 1.8 兼容写法）  — ok
+[PASS] P1-2 RGSS 地图：输出路径中的反斜杠/单引号被转义成 Ruby 单引号字符串  — ok
+[PASS] P1-4 修改器：状态脚本只读队伍首位/等级/经验/游戏变速/战斗态  — ok
+[PASS] P1-4 修改器：一键满级走 changeLevel(maxLevel)，经验+1000 走 gainExp(1000)  — ok
+[PASS] P1-4 修改器：游戏变速包 SceneManager.updateScene（不再重复调用 updateMain 导致 RAF 指数增长卡死）  — ok
+[PASS] P1-4 修改器：战斗失败走 BattleManager.processDefeat 并先判断 Scene_Battle  — ok
+[PASS] P1-4 修改器：未知动作返回错误不抛异常  — ok
+[PASS] P1-4 预设：金币+满血走 gainGold(10000)+recoverAll；全开点击 god/noclip/noencounter/alwaysdash  — ok
+[PASS] P1-4 预设：我的日常★ 用 localStorage 'gtbox-daily-preset' 保存/套用（+新建与我的日常成对）  — ok
+[PASS] P1-4 高级：切换全部独立开关读 $gameSelfSwitches._data 并 setValue 翻转  — ok
+[PASS] P1-4 全部关闭 vs 全部恢复默认：都关 cheat+速度×1，但恢复默认额外还原原始等级/经验  — ok
+[PASS] P1-4 恢复默认：无原始等级记录时有可读 OK 后备返回（防止恢复默认解析失败回归）  — fallback ok
+[PASS] P1-4 修改器：解析真实 WebView2 风格（带引号）状态  — Lv.12 speed=2
+[PASS] P1-4 修改器：解析动作成功消息/失败原因  — 当前不在战斗中
+[PASS] P1-4 每游戏 UI 偏好：HostOverlayPrefs 可序列化往返（tab/缩放/跟随/不可通行/隐藏路径）  — {"LastTab":"cheat","MapZoom":1.5,"MapFollow":false,"MapShowImpassable":false,"MapShowHidden":false,"GameSpeed":1}
+[PASS] P1-4 每游戏 UI 偏好：默认值 run / 100% / 跟随/不可通行/隐藏路径开  — ok
+[PASS] P1-5 边界：MV/MZ 明确提示插件/画布自绘 UI 不走 DOM 注入、可用 OCR 兜底  — MV/MZ 自绘 UI 边界：插件/画布自绘文字不经过 DOM 注入层；如界面仍为原文，可用屏幕文字识别（OCR）尝试识别。
+[PASS] P1-5 边界：Unity 状态页给出 TMP CJK 字体提示（未配置时说明中文方块与处理路径）  — Unity TMP 字体：未配置 TMP bundle；TextMeshPro 中文可能显示方块 → 设置页选 TMP 字体 bundle，再重新安装 XUnity。
+[PASS] P1-5 边界：Godot 前置预检提示无译文只启动、等待反馈 40–80 秒/每 10 秒日志  — Godot 覆盖包预检：还没有译文，本次只启动（先 extract → translate 才会生成覆盖包）。
+Godot 等待反馈：大包首次启动可能 40–80 秒，状态日志每 10 秒显示等待进度。
+[PASS] P1-5 边界：RGSS XP/VX 明确提示实验性支持与替代路线  — RGSS RPG Maker XP：作弊与实时地图为实验性支持，部分游戏可能不生效；如遇异常，请改用「提取 → 翻译 → 回写」。
+[PASS] P1-5 边界：VX Ace 提示实时地图需安装/更新作弊脚本  — RGSS VX Ace：作弊/地图已真机验证；实时地图需先安装/更新作弊脚本（写 Scripts.gtbox.rvdata2）。
+[PASS] P1-6 用量：ProviderContext 累计多次 prompt/completion/total 与带 usage 响应数  — 300/150/450/2
+[PASS] P1-6 用量：上下文克隆（重试/关思考）保留已累计 usage  — ok
+[PASS] P1-6 用量：未配单价时只显示本轮 token/输入输出/响应数，不算费用  — Token 本轮 450（输入 300 / 输出 150，2 次带 usage）
+[PASS] P1-6 用量：配置单价后给出估算费用（300*2 + 150*8）/1M = 0.0018  — Token 本轮 450（输入 300 / 输出 150，2 次带 usage） · 估算费用 0.0018
+[PASS] P1-6 用量：total=0 时不显示任何用量文本  — ok
+[PASS] P1-6 用量：AppSettings 累计字段默认 0  — ok
+[PASS] P1-6 预算：未达阈值/预算为0不提醒，累计达到或超过预算给出 ? 文案  — ok
+[PASS] P1-6 预算硬上限：0=不限，累计达到或超过预算才阻止继续翻译  — ok
+[PASS] P1-6 接口集成：OpenAI 兼容响应真实解析 choices + usage 并累计  — result=你好 usage=11/7/18
+[PASS] P1-6 重试 usage：自动 /no_think 重试累计首次与最终两次 usage  — total=270 p=220 c=50 n=2
+[PASS] P1-6 重试 usage：预算提醒使用含重试的累计值（首次 140 未达，两次 270 达预算）  — total=270
+[PASS] P1-6 重试 usage：普通单次请求仍只计一次 usage  — total=18 n=1
+[PASS] P1-6 重试 usage：放大 max_tokens 重试累计两次 usage  — escalated=2048 total=1150 n=2
+[PASS] P1-6 重试 usage：重试失败仍保留首次 usage  — total=140 n=1 translated=False
+[PASS] P1-6 重试 usage：重试失败时第二次已产生的 usage 也计入  — total=210 n=2 translated=False
+[PASS] M2 usage 账本：最终保存失败抛 ProjectSaveFailedException，已产生的 100+40 仍入账且只记一次  — error=ProjectSaveFailedException calls=1 prompt=100 completion=40 total=140 requests=1
+[PASS] M2 usage 账本：成功一次 100+40 只入账一次，Settings 累计 140 且摘要为“本轮+累计”  — calls=1 result=1 prompt=100 completion=40 requests=1 text=Token 本轮 140（输入 100 / 输出 40，1 次带 usage） · 累计 140 tokens（1 次带 usage）
+[PASS] M2 usage 账本：同一 service 连续两次（保存失败 100+40 → 成功 30+20）累计 130/60/190、2 次且不重复  — first=ProjectSaveFailedException calls=2 prompt=130 completion=60 total=190 requests=2 text=Token 本轮 50（输入 30 / 输出 20，1 次带 usage） · 累计 190 tokens（2 次带 usage）
+[PASS] M2 usage 账本：真实 RunAsync 取消（已产生 100+40）仍入账且只记一次，第二次请求未发出  — cancelled=True error=TaskCanceledException calls=1 requests=1 prompt=100 completion=40 total=140
+[PASS] P1-B usage：total=0/缺字段用 prompt+completion 兜底，全 0 不计次数  — 110/62/177/3
+[PASS] P1-B Extra：不覆盖协议字段，/no_think 与放大后的 max_tokens=2048 真实生效  — req=2 esc=2048 total=1150
+[PASS] P1-B 预算：preview 服务层在首个 chunk 达预算后叫停（只发 1 次）且本轮 usage 可入账  — error=TaskCanceledException req=1 total=140
+[PASS] P1-B 队列诊断：同一 service 下一次 run 重置 EscalatedTokens/UsedThinkingFallback/ChunkTimings  — firstEsc=True error=TaskCanceledException esc=0 timings=0
+[PASS] P1-B 术语并发：UI 增删时后台 Protect/Enforce/HitsAny 不抛集合已修改  — errors=0
+[PASS] P2-3 命令面板：空查询返回全部，标题/提示子串匹配（大小写不敏感），无匹配为空  — ok
+[PASS] P2-3 命令面板：上下移动索引夹在首尾，空列表返回 -1  — ok
+========================================================================
+结果：通过 1344 / 1344  ? 全部通过
+· 已清理本次自测新建的 12 个项目文件
+
+日志：E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\logs\selftest-20261219-023621.log

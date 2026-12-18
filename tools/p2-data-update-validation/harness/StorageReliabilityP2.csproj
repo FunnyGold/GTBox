@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>StorageReliabilityP2</AssemblyName>
+    <RootNamespace>GTBox.P2C.Validation</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1965,15 +1965,20 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         using var trialBusy = AcquireBusy("试翻");
         BusyText = $"正在试翻 {sample.Total} 条文本…";
         _cts = new CancellationTokenSource();
+        var trialService = new TranslationService();
         try
         {
-            await new TranslationService().RunAsync(sample, Settings, Glossary, Cache, _ => true, null, _cts.Token, preview: true);
+            // P1-B：试翻是真实模型请求（preview 只是不读写缓存/不计术语命中），必须与手动/队列一样进 usage 总账。
+            var (_, trialUsage) = await RunTranslationWithUsageAccountingAsync(
+                () => trialService.RunAsync(sample, Settings, Glossary, Cache, _ => true, null, _cts.Token, preview: true),
+                () => RecordRunTranslationUsage(trialService));
             if (_cts.IsCancellationRequested || Project != project) return;
             var pairs = string.Join("\n\n", sample.Segments.Select(s => s.Original + "\n" +
                 (s.Failed ? "失败 · " + s.Error : s.Translated)));
             var title = $"试翻一段 · {first.ShortFile} · {sample.DoneCount}/{sample.Total}";
+            var titleWithUsage = title + (trialUsage.Length > 0 ? " · " + trialUsage : "");
             if (sample.DoneCount == 0 || originals.All(s => s.HasTranslation))
-                Ui.Info(title + "\n\n" + pairs);
+                Ui.Info(titleWithUsage + "\n\n" + pairs);
             else if (Ui.Confirm(pairs + "\n\n将成功的译文填入项目中的空白项？", title))
             {
                 foreach (var (original, trial) in originals.Zip(sample.Segments))
@@ -1987,9 +1992,17 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 ApplyFilter();
                 RefreshStats();
             }
-            StatusText = title;
+            StatusText = titleWithUsage;
         }
-        catch (OperationCanceledException) { StatusText = "已停止试翻"; }
+        catch (OperationCanceledException)
+        {
+            if (trialService.BudgetStopped)
+            {
+                StatusText = "已达 token 预算上限，已停止试翻";
+                Ui.Info($"累计 token 已达到预算上限（预算 {Settings.UsageBudgetTokens:N0}），试翻已停止；已产生的 usage 已记入累计。");
+            }
+            else StatusText = "已停止试翻";
+        }
         finally { _cts.Dispose(); _cts = null; }
     }
 
@@ -2170,13 +2183,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     /// 是否落盘/生成摘要由调用方统一处理。纯设置操作，便于自测直接断言 Settings.Usage*Total。
     /// </summary>
     internal static bool AccumulateRunTranslationUsage(AppSettings settings, TranslationService service)
-    {
-        if (!service.RunHasTokenUsage) return false;
-        settings.UsagePromptTokensTotal += service.RunPromptTokens;
-        settings.UsageCompletionTokensTotal += service.RunCompletionTokens;
-        settings.UsageRequestsTotal += service.RunUsageResponses;
-        return true;
-    }
+        => UsageLedger.Accumulate(settings, service);
 
     /// <summary>Medium2：一次 run 入账后的“本轮 + 累计”摘要；无 usage 时返回空串（与旧 RecordTranslationUsage 文案一致）。</summary>
     internal static string FormatRunTranslationUsageSummary(AppSettings settings, TranslationService service, ProviderSettings ps)
@@ -2239,6 +2246,12 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             foreach (var item in pending)
             {
                 _cts.Token.ThrowIfCancellationRequested();
+                // P1-B：队列每项开始前重新做预算预检，避免下一项先发出至少一批请求才发现已超预算。
+                if (UsageLedger.IsBudgetReached(Settings))
+                {
+                    budgetStopped = true;
+                    throw new OperationCanceledException("累计 token 已达到预算上限，队列停止。");
+                }
                 index++;
                 var sw = System.Diagnostics.Stopwatch.StartNew();
                 void Record(string result) => RecordQueueHistory(item, result, sw);
@@ -2339,6 +2352,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
         catch (OperationCanceledException)
         {
+            if (service.BudgetStopped) budgetStopped = true;
             foreach (var q in pending.Where(q => q.Status.StartsWith("翻译中") || q.Status.StartsWith("回写") || q.Status == "待处理"))
                 q.Status = "已取消";
             if (budgetStopped)
@@ -2378,9 +2392,9 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         project.SourceLang = Settings.SourceLang;
         project.TargetLang = Settings.TargetLang;
         project.ProviderId = Settings.ProviderId;
+        var service = new TranslationService();
         try
         {
-            var service = new TranslationService();
             var lastUiProgress = 0L;
             var progress = new Progress<TranslationProgress>(p =>
             {
@@ -2433,6 +2447,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
         catch (OperationCanceledException)
         {
+            if (service.BudgetStopped) budgetStopped = true;
             if (budgetStopped)
             {
                 StatusText = "已达 token 预算上限，已停止翻译（已完成的部分已保存）";
@@ -3299,8 +3314,16 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             Ui.Info("请先填写 API Key。");
             return;
         }
+        // P1-B：测试连接同样会真实请求模型并计费：预算已达上限时先拦截，成功/失败产生的 usage 在 finally 入总账。
+        if (UsageLedger.IsBudgetReached(Settings))
+        {
+            Ui.Info($"累计 token 已达到预算上限（{UsageLedger.CumulativeTokens(Settings):N0} / {Settings.UsageBudgetTokens:N0}），已阻止测试请求。\n请到「设置」页提高预算上限或清零累计后再试。");
+            PageIndex = 4;
+            return;
+        }
         using var testProviderBusy = AcquireBusy("测试翻译引擎");
         BusyText = "正在测试翻译引擎…";
+        ProviderContext? testCtx = null;
         try
         {
             using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(Math.Max(10, Settings.TimeoutSeconds)) };
@@ -3310,6 +3333,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 Settings = ps, Http = http, TimeoutSeconds = Settings.TimeoutSeconds,
                 GlossaryHint = UseGlossary ? Glossary.Hint(SelectedGame?.Id) : ""
             };
+            testCtx = ctx;
             var sample = Settings.SourceLang == "ja" ? "こんにちは、勇者よ。" : "Hello, hero.";
             var result = await provider.TranslateBatchAsync(new[] { sample }, Settings.SourceLang == "auto" ? "ja" : Settings.SourceLang,
                 Settings.TargetLang, ctx, CancellationToken.None);
@@ -3327,6 +3351,14 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         {
             StatusText = "测试失败";
             Ui.Error($"引擎「{provider.Name}」测试失败：\n{ex.Message}");
+        }
+        finally
+        {
+            if (testCtx is not null && UsageLedger.Accumulate(Settings, testCtx))
+            {
+                try { SaveSettingsDebounced(); RefreshStats(); }
+                catch (Exception ex) { Log.Warn("测试连接 usage 入账后刷新失败：" + ex.Message); }
+            }
         }
     }
 

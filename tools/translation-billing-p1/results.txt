@@ -1,0 +1,35 @@
+﻿DATA=E:\Downloads\DeepSeek\GTBox\tools\translation-billing-p1\_data
+[PASS] usage 边角：total_tokens=0/缺字段不丢用量，全 0 不计次数 :: 110/62/177/3
+[PASS] usage 边角：OpenAI 返回 total_tokens=0 时本轮仍计 140、1 次响应 :: total=140 n=1
+[PASS] Extra 保护：max_tokens/model/messages/stream 不覆盖显式协议字段，合法 seed 保留 :: first={"model":"test-model","temperature":0.9,"messages":[{"role":"system","content":"你是资深的日式游戏本地化译者。把用户给出的每一行文本翻译成目标语言，要求：1) 保持原有换行、转义符（如 \\N[1]、\\V[2]、\\C[3]）、占位符（如 {0}、%s、⟦1⟧）原样不变；2) 人名、术语按上下文统一；3) 口语化、符合角色语气，不要解释、不要加引号；4) …
+[PASS] Extra 保护：放大 max_tokens 重试真实发出 2048 且 /no_think 仍在 :: escalated=2048 total=1150 second={"model":"test-model","temperature":0.9,"messages":[{"role":"system","content":"你是资深的日式游戏本地化译者。把用户给出的每一行文本翻译成目标语言，要求：1) 保持原有换行、转义符（如 \\N[1]、\\V[2]、\\C[3]）、占位符（如 {0}、%s、⟦1⟧）原样不变；2) 人名、术语按上下文统一；3) 口语化、符合角色语气，不要解释、不要加引号；4) …
+[PASS] Extra 保护：自动 /no_think 重试不被 Extra.messages 覆盖 :: count=2 fallback=True total=240
+[PASS] 队列诊断：同一 service 第二次 run 不带出上次 EscalatedTokens，且本轮 fallback 正确 :: firstOk=True esc=0 fallback=True total=240 timings=1
+[PASS] 队列诊断：异常退出 run 后不残留上次 UsedThinkingFallback/ChunkTimings :: err=TaskCanceledException fallback=False timings=0 total=15
+[PASS] 预算：preview 试翻在第一 chunk 达预算后取消后续请求（只发 1 次） :: err=TaskCanceledException stopped=True req=1 total=140
+[PASS] 预算：取消后本轮 usage 仍入总账 100/40/140、1 次 :: 100/40/1
+[PASS] 预算：已有累计达上限时服务层入口直接取消、0 请求 :: err=OperationCanceledException stopped=True req=1
+[PASS] 预算：未达上限时正常完成两批且不误取消 :: req=2 total=155
+[PASS] 术语并发：UI 边增删、后台 Protect/Restore/Enforce 不抛集合已修改 :: errors=0
+[PASS] 术语动态刷新：文件被另一实例改后 RefreshIfChanged 重载最新术语，未变时不重读 :: before=True changed=True after=True again=False
+[PASS] 术语合并：两实例并发各新增一条 → 双方新增都保留、旧条目不变 :: count=4 keys=Hero,Keep,FromA,FromB
+[PASS] 术语合并：同一条目不同字段并发修改都保留（Target + Note/Enabled） :: Target=勇者 Note=B备注 Enabled=False
+[PASS] 术语合并：同字段冲突后写者胜且不丢其它字段 :: Target=B值 Note=B备注 Enabled=False
+[PASS] 术语合并：删除 vs 修改时保留修改方；双方都未改的删除生效 :: keys=Hero,FromA,FromB
+[PASS] 术语合并：未 Load 的新实例直接 Save 保持旧的全量写出语义 :: count=1
+[PASS] 缓存兼容：无代次旁路文件的旧格式纯字典可读 :: count=1
+[PASS] 缓存 Clear：A 清空后旧实例 B 保存不再复活 old，且保留 B 的新键 :: keys=new
+[PASS] 缓存 Clear：新实例加载后也看不到 old（文件+代次一致） :: count=1
+[PASS] 缓存 Clear：旧实例 TryGet 立即不再命中旧键（观察代次） :: count=0
+[PASS] 缓存回归：跨实例合并/同 key 未改不覆盖/本次改动方胜出 :: merged=True backA=True keepBoth=True share=True shared=third-by-B
+[PASS] 缓存容量：首次保存同一轮新写入全部保留（不为上限误删本轮结果） :: count=20050
+[PASS] 缓存容量：后续保存把总量淘汰到 MaxEntries，保留最新条目 :: count=20000 has0=False has49=False has50=True
+[PASS] 缓存容量：新一轮 100 个新键全部保留，淘汰的是最旧的 100 个旧键 :: count=20000 newKept=True
+[PASS] 本机服务：启动 :: 已启动：http://127.0.0.1:62748
+[PASS] 本机服务：/v1/chat/completions 返回真实 usage 11/7/18 并记入共享总账 :: status=200 usage={"prompt_tokens":11,"completion_tokens":7,"total_tokens":18} ledger=11/7/1 cb=1
+[PASS] 本机服务：术语表文件更新后动态读取最新术语（无需重启） :: plain=勇士 hintOk=True reqs=2
+[PASS] 本机服务：provider total_tokens=0 时返回并计入 p+c=17 :: ok=True usage=12/5/17 ledger=35/17/3
+[PASS] 本机服务：预算达上限时拒绝新请求且不调用 provider、总账不变 :: ok=False err=累计 token 已达到预算上限（52 / 52），已阻止本机翻译服务继续请求。请到「设置」页提高预算上限或清零累计。 providerCalls=0
+[PASS] 本机服务：预算拦截经 HTTP 返回 502 与预算提示 :: status=502
+[PASS] 本机服务：停止
+SUMMARY passed=33 failed=0

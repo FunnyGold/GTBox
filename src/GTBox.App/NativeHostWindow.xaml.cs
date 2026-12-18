@@ -35,9 +35,11 @@ public partial class NativeHostWindow : Window
     private GTBox.Core.Runtime.RuntimeTranslationPrep.Result? _prep;
     private ConstructivistHostOverlayWindow? _overlay;
     private bool _hostClosed;
+    private bool _userDetached;
     private string _lastError = "";
     private RuntimeMapSnapshot? _mapSnapshot;
     private System.Windows.Threading.DispatcherTimer? _rgssMapTimer;
+    private System.Windows.Threading.DispatcherTimer? _hwndWatch;
     private string[] _boundaryHints = Array.Empty<string>();
 
     public NativeHostWindow(GameEntry game, Func<Task<(bool ok, string message)>>? apply,
@@ -64,7 +66,7 @@ public partial class NativeHostWindow : Window
         Topmost = autoTest;
         _autoShot = Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_SHOT");
         TitleText.Text = game.DisplayTitle;
-        ModeText.Text = "原生窗口嵌入（翻译走启动前写回）";
+        ModeText.Text = "原生窗口嵌入（按引擎准备运行时翻译）";
         InfoText.Text = $"引擎：{game.EngineName}\n目录：{game.RootDir}\n{game.ExePath}";
         SetupCheatPanel();
         _host = new HostChild();
@@ -85,6 +87,23 @@ public partial class NativeHostWindow : Window
         Closed += (_, _) => { try { _rgssMapTimer?.Stop(); } catch { } };
         // 有些引擎启动后会自己改窗口尺寸/样式：前几秒持续顶到宿主大小
         FitTimer.Start();
+        // P1-A（M-9）：游戏运行中重建窗口（切分辨率/全屏切换）后旧 HWND 失效 —— 每 1.5 秒复核一次并重找、重新嵌入。
+        _hwndWatch = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(1500) };
+        _hwndWatch.Tick += (_, _) =>
+        {
+            if (_hostClosed || _session is not { IsEmbedded: true } || _actionBusy) return;
+            try
+            {
+                if (_session.TryRecoverGameWindow())
+                {
+                    ResizeSessionToHost();
+                    Log("游戏窗口句柄已失效：已按同一 PID 重新拾取并嵌入，面板尺寸已重排。");
+                }
+            }
+            catch { }
+        };
+        _hwndWatch.Start();
+        Closed += (_, _) => { try { _hwndWatch?.Stop(); } catch { } };
     }
 
     private async Task InitRgssInjectionAsync()
@@ -164,7 +183,9 @@ public partial class NativeHostWindow : Window
     private string OverlaySummary()
     {
         if (_session is null) return "正在启动…";
-        return _session.IsEmbedded ? "运行中 · 已嵌入" : "运行中 · 已脱离（独立窗口）";
+        // P1-A（M-6）：用户主动“脱离窗口”与嵌入失败/超时是两回事，不能都写成“已脱离”。
+        if (_session.IsEmbedded) return "运行中 · 已嵌入";
+        return _userDetached ? "运行中 · 已脱离（独立窗口）" : "运行中 · 未嵌入（嵌入失败/超时，游戏在独立窗口）";
     }
 
     private string OverlayDetails()
@@ -436,7 +457,37 @@ public partial class NativeHostWindow : Window
                 Log("翻译准备：" + _prep.Summary);
                 if (!string.IsNullOrWhiteSpace(_prep.Hint)) Log("  → " + _prep.Hint);
                 if (_prep.Failure != GTBox.Core.Runtime.RuntimeTranslationPrep.GodotFailure.None)
+                {
                     Log($"  （失败原因：{_prep.Failure}）");
+                    // P1-A（H-3/M-3）：运行时准备失败不能只写日志。把原因放进边界提示（覆盖层状态页可见），
+                    // 对“已装译文但 Godot 覆盖包被拦/构建失败”的情况直接询问是否先写回再启动。
+                    var godotNeedsFallback = string.Equals(_game.EngineId, "godot", StringComparison.OrdinalIgnoreCase) &&
+                        _prep.Failure is GTBox.Core.Runtime.RuntimeTranslationPrep.GodotFailure.PathOverridesDisabled
+                            or GTBox.Core.Runtime.RuntimeTranslationPrep.GodotFailure.GateBlocked
+                            or GTBox.Core.Runtime.RuntimeTranslationPrep.GodotFailure.BuildFailed;
+                    var hint = "⚠ 运行时翻译未生效：" + _prep.Summary +
+                               (string.IsNullOrWhiteSpace(_prep.Hint) ? "" : " —— " + _prep.Hint);
+                    _boundaryHints = _boundaryHints.Append(hint).ToArray();
+                    if (godotNeedsFallback && _apply is not null)
+                    {
+                        var applyNow = ThemedDialog.Confirm(this,
+                            $"「{_game.DisplayTitle}」的运行时翻译准备没有成功：\n\n{_prep.Summary}\n\n{_prep.Hint}\n\n" +
+                            "现在先「应用写回」把译文写进游戏文件（写前自动备份，可一键还原），再启动游戏吗？\n" +
+                            "（选“取消”就按原文启动，游戏文件保持原样；之后仍可在侧栏点「应用译文」）",
+                            "运行时翻译未生效");
+                        if (applyNow)
+                        {
+                            Log("开始应用译文（运行时准备失败后的写回降级，写前自动备份）…");
+                            try
+                            {
+                                var (ok, msg) = await _apply();
+                                Log(msg);
+                                _boundaryHints = _boundaryHints.Append(ok ? "已应用写回：" + msg : "应用写回失败：" + msg).ToArray();
+                            }
+                            catch (Exception ex) { Log("应用写回失败：" + ex.Message); }
+                        }
+                    }
+                }
             }
 
         // 启动分辨率：默认跟随宿主面板（物理像素），也可在设置里钉死。
@@ -503,7 +554,8 @@ public partial class NativeHostWindow : Window
         finally { waitingTimer.Stop(); }
         if (_hostClosed || !IsLoaded || !IsVisible)
         {
-            try { await Task.Run(() => session.Stop(true)); } catch { }
+            // P1-A（M-4）：接管的是用户先启动的既存游戏，关闭宿主只断开，不得杀掉它。
+            try { await Task.Run(() => session.Stop(!session.AdoptedExisting)); } catch { }
             return;
         }
         _session = session;
@@ -634,6 +686,7 @@ public partial class NativeHostWindow : Window
         }
         var (ok, msg) = await task;
         Log(msg);
+        if (ok) _userDetached = false;
         ModeText.Text = ok
             ? "已嵌入（父窗口 0x" + _host.Hwnd.ToString("X") + "）"
             : "未能嵌入：" + msg;
@@ -739,6 +792,24 @@ public partial class NativeHostWindow : Window
         try { _session.FocusGame(); } catch { }
     }
 
+    /// <summary>
+    /// P1-A（M-7）：覆盖层关闭后把键盘焦点还给嵌入的游戏。嵌入后游戏窗口盖满 HwndHost，
+    /// WPF 层的 MouseEnter/MouseDown 收不到，所以由覆盖层通过锚点 ActivateHost 显式调用。
+    /// </summary>
+    public void FocusGameFromOverlay()
+    {
+        try
+        {
+            if (!IsActive) Activate();
+            if (_session is { IsEmbedded: true })
+            {
+                _session.FocusGame();
+                Log("覆盖层已收起，焦点归还游戏。");
+            }
+        }
+        catch { }
+    }
+
     /// <summary>强制重排：游戏自己存了分辨率偏好、嵌入后画面尺寸/清晰度不对时用。</summary>
     private async void OnForceRelayout(object sender, RoutedEventArgs e)
     {
@@ -834,6 +905,7 @@ public partial class NativeHostWindow : Window
     private void OnDetachClick(object sender, RoutedEventArgs e)
     {
         _session?.Detach();
+        _userDetached = true;
         ModeText.Text = "已脱离（游戏变成独立窗口）";
         Log("已解除父子关系，游戏在独立窗口继续运行");
         Notify("已脱离窗口：游戏在独立窗口继续运行");
@@ -1003,7 +1075,10 @@ public partial class NativeHostWindow : Window
         if (s is null) return;
         // 关掉宿主窗口就该把游戏一起关掉；但用户先点过「脱离窗口」的话，那是他有意让游戏独立继续跑，
         // 这时只做清理、不杀进程。
-        var killGame = s.IsEmbedded;
+        // P1-A（M-4）：“直接接管”的是用户在 GTBox 启动前就已在运行的游戏（可能已游玩很久），
+        // 关闭宿主只解除嵌入/断开，绝不代为结束进程（避免未保存进度被强杀）。
+        var killGame = s.IsEmbedded && !s.AdoptedExisting;
+        if (s.AdoptedExisting) Log("该游戏是 GTBox 启动前已在运行的既存进程：关闭宿主只解除嵌入，不结束游戏。");
         // 同步等清理做完再让窗口销毁：async void 的话窗口会先没，清理在后台跑，
         // 停不掉游戏进程时用户已经看不到任何提示
         try { Task.Run(() => s.Stop(killGame)).Wait(TimeSpan.FromSeconds(8)); } catch { }

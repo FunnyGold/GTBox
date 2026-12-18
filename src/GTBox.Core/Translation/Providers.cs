@@ -32,7 +32,10 @@ public sealed class ProviderContext
     {
         var p = Math.Max(0, prompt ?? 0);
         var c = Math.Max(0, completion ?? 0);
-        var t = total ?? (p + c);
+        // P1-B：total_tokens 显式为 0 或缺字段时，只要 prompt/completion 有值就用它们兜底，
+        // 避免兼容服务把真实用量吞掉（旧实现 total=0 时三项全不计、次数也不加）。
+        var t = Math.Max(0, total ?? 0);
+        if (t <= 0) t = p + c;
         if (t <= 0) return;
         AccumulatedPromptTokens += p;
         AccumulatedCompletionTokens += c;
@@ -320,6 +323,12 @@ public sealed class OpenAiProvider : ITranslationProvider
         => Log.Warn($"模型响应异常（{kind}）：finish={ctx.LastFinishReason}，max_tokens={ctx.Settings.MaxTokens}，" +
                     $"正文 {contentChars} 字符，思考 {reasoningChars} 字符。");
 
+    /// <summary>P1-B：额外参数 JSON 不得覆盖协议关键键，否则 /no_think（messages）与自动放大 max_tokens 会被静默架空。</summary>
+    private static readonly HashSet<string> ProtectedExtraKeys = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "model", "messages", "max_tokens", "stream"
+    };
+
     private static void MergeExtra(JsonObject payload, string extra)
     {
         if (string.IsNullOrWhiteSpace(extra)) return;
@@ -327,7 +336,10 @@ public sealed class OpenAiProvider : ITranslationProvider
         {
             if (JsonNode.Parse(extra) is JsonObject obj)
                 foreach (var kv in obj.ToList())
+                {
+                    if (ProtectedExtraKeys.Contains(kv.Key)) continue;
                     payload[kv.Key] = kv.Value?.DeepClone();
+                }
         }
         catch
         {

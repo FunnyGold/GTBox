@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.85.34" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.85.35" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -247,7 +247,11 @@
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,30,0,0">
                             <TextBox Width="190" Style="{StaticResource CSearchBox}" Margin="0,0,10,0"
-                                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" ToolTip="按标题 / 引擎搜索" Tag="搜索游戏名或引擎"/>
+                                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" ToolTip="按标题 / 引擎搜索" Tag="搜索游戏名或引擎"
+                                     AutomationProperties.Name="搜索游戏名或引擎"/>
+                            <Button Click="OnOpenTagLibraryClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,10,0" ToolTip="管理自定义标签库（可空库新建/重命名/改色/删除）">
+                                <TextBlock Text="标签管理" Foreground="#17140F"/>
+                            </Button>
                             <Button Command="{Binding AddFolderCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,10,0"><TextBlock Text="扫描文件夹" Foreground="#17140F"/></Button>
                             <Button Command="{Binding AddGameCommand}" Style="{StaticResource CButtonInk}"><TextBlock Text="＋ 添加游戏" Foreground="#FFFFFF"/></Button>
                         </StackPanel>
@@ -507,6 +511,19 @@
                         </ListBox.ItemTemplate>
                     </ListBox>
 
+                    <!-- 无搜索结果/筛选为空时的明确空态与解除按钮；不改变正常卡片列表布局。 -->
+                    <Border x:Name="LibraryEmptyState" Grid.Row="6" Margin="0,16,0,0" Background="#F5EEE0"
+                            BorderBrush="#17140F" BorderThickness="2" Padding="28" Visibility="Collapsed"
+                            AutomationProperties.AutomationId="LibraryEmptyState" AutomationProperties.Name="游戏库无结果">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="没有匹配的游戏" Foreground="#17140F" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
+                            <TextBlock Text="当前搜索或筛选条件下没有游戏，可清除条件后查看全部。" Foreground="#6E6758" FontSize="12" Margin="0,8,0,16" HorizontalAlignment="Center"/>
+                            <Button Click="OnClearLibraryFiltersClick" Style="{StaticResource CButtonSignal}" Padding="18,6">
+                                <TextBlock Text="清除搜索与筛选" Foreground="#FFFFFF" FontWeight="Bold"/>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+
                     <TextBlock Grid.Row="7" Text="拖入游戏文件夹或 Game.exe 即添加 · Ctrl+K 命令面板" Foreground="#6E6758" FontSize="10.5" Margin="0,6,0,0"/>
 
                     <!-- 标签编辑弹层：只覆盖游戏库区域；扫描完成导致卡片刷新时不会重建或隐藏此层。 -->
@@ -749,7 +766,8 @@
                                             <Button Tag="2" Click="OnTranslateFilterClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="26" Margin="0,0,5,0"><TextBlock x:Name="TranslateDoneChipText" Text="已翻译" Foreground="#17140F" FontSize="10.5"/></Button>
                                             <Button Tag="3" Click="OnTranslateFilterClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="26"><TextBlock x:Name="TranslateFailedChipText" Text="失败" Foreground="#17140F" FontSize="10.5"/></Button>
                                         </StackPanel>
-                            <TextBox x:Name="TranslateSearchBox" HorizontalAlignment="Right" Width="200" Style="{StaticResource CSearchBox}" TextChanged="OnTranslateSearchChanged" ToolTip="搜索原文 / 译文"/>
+                            <TextBox x:Name="TranslateSearchBox" HorizontalAlignment="Right" Width="200" Style="{StaticResource CSearchBox}" TextChanged="OnTranslateSearchChanged" ToolTip="搜索原文 / 译文" Tag="搜索原文或译文"
+                                     AutomationProperties.Name="搜索原文或译文"/>
                         </Grid>
                         <TextBlock x:Name="TranslateLimitHint" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,4" Foreground="#C8251C" FontSize="10" FontWeight="Bold"/>
                                     <Grid Grid.Row="2" Margin="0,4,0,4">
@@ -790,6 +808,17 @@
                                         </DataTemplate>
                                     </ListBox.ItemTemplate>
                                 </ListBox>
+                                <Border x:Name="TranslateEmptyState" Grid.Row="3" Margin="0,6,0,0" Background="#F5EEE0"
+                                        BorderBrush="#17140F" BorderThickness="2" Padding="24" Visibility="Collapsed"
+                                        AutomationProperties.AutomationId="TranslateEmptyState" AutomationProperties.Name="翻译列表无结果">
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock Text="没有匹配的条目" Foreground="#17140F" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="当前搜索或筛选条件下没有译文条目，可清除条件后查看全部。" Foreground="#6E6758" FontSize="11.5" Margin="0,8,0,14" HorizontalAlignment="Center"/>
+                                        <Button Click="OnClearTranslateFiltersClick" Style="{StaticResource CButtonSignal}" Padding="18,6">
+                                            <TextBlock Text="清除搜索与筛选" Foreground="#FFFFFF" FontWeight="Bold"/>
+                                        </Button>
+                                    </StackPanel>
+                                </Border>
                             </Grid>
                         </Grid>
                         <!-- 右侧进度卡 -->
@@ -1133,7 +1162,8 @@
                             <TextBlock Text="统一专有名词译法：本游戏术语只对当前游戏生效，通用术语对所有游戏生效。" Foreground="#6E6758" FontSize="12" Margin="0,2,0,0"/>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,30,0,0">
-                            <TextBox Width="190" Style="{StaticResource CSearchBox}" Margin="0,0,10,0" Text="{Binding GlossarySearch, UpdateSourceTrigger=PropertyChanged}" ToolTip="搜索原文/译文"/>
+                            <TextBox Width="190" Style="{StaticResource CSearchBox}" Margin="0,0,10,0" Text="{Binding GlossarySearch, UpdateSourceTrigger=PropertyChanged}" ToolTip="搜索原文/译文" Tag="搜索原文或译文"
+                                     AutomationProperties.Name="搜索术语原文或译文"/>
                             <Button Command="{Binding SuggestGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,10,0"><TextBlock Text="扫描名词…" Foreground="#17140F"/></Button>
                             <Button Command="{Binding AddGlossaryCommand}" Style="{StaticResource CButtonInk}"><TextBlock Text="＋ 新增术语" Foreground="#FFFFFF"/></Button>
                         </StackPanel>
@@ -1147,11 +1177,11 @@
                     <StackPanel Grid.Row="3" Margin="0,8,0,0">
                         <TextBlock Text="{Binding GlossaryIncompleteText}" Foreground="#C8251C" FontSize="11" FontWeight="Bold"/>
                         <WrapPanel Margin="0,5,0,0">
-                            <Button Click="OnGlossaryDeleteSelected" Style="{StaticResource CButtonSignal}" Margin="0,0,6,4"><TextBlock Text="删除选中" Foreground="#FFFFFF" FontWeight="Bold" FontSize="10.5"/></Button>
-                            <Button Click="OnGlossaryEnableSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="启用" Foreground="#17140F" FontSize="10.5"/></Button>
-                            <Button Click="OnGlossaryDisableSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="停用" Foreground="#17140F" FontSize="10.5"/></Button>
-                            <Button Click="OnGlossaryLockSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="锁定" Foreground="#17140F" FontSize="10.5"/></Button>
-                            <Button Click="OnGlossaryUnlockSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="解锁" Foreground="#17140F" FontSize="10.5"/></Button>
+                            <Button x:Name="GlossaryDeleteSelectedButton" Click="OnGlossaryDeleteSelected" Style="{StaticResource CButtonSignal}" Margin="0,0,6,4" AutomationProperties.Name="删除选中的术语"><TextBlock Text="删除选中" Foreground="#FFFFFF" FontWeight="Bold" FontSize="10.5"/></Button>
+                            <Button x:Name="GlossaryEnableSelectedButton" Click="OnGlossaryEnableSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" AutomationProperties.Name="启用选中的术语"><TextBlock Text="启用" Foreground="#17140F" FontSize="10.5"/></Button>
+                            <Button x:Name="GlossaryDisableSelectedButton" Click="OnGlossaryDisableSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" AutomationProperties.Name="停用选中的术语"><TextBlock Text="停用" Foreground="#17140F" FontSize="10.5"/></Button>
+                            <Button x:Name="GlossaryLockSelectedButton" Click="OnGlossaryLockSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" AutomationProperties.Name="锁定选中的术语"><TextBlock Text="锁定" Foreground="#17140F" FontSize="10.5"/></Button>
+                            <Button x:Name="GlossaryUnlockSelectedButton" Click="OnGlossaryUnlockSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" AutomationProperties.Name="解锁选中的术语"><TextBlock Text="解锁" Foreground="#17140F" FontSize="10.5"/></Button>
                             <TextBlock Text="批量操作仅作用于表格选中行（可按 Ctrl/Shift 多选）" Foreground="#6E6758" FontSize="10" VerticalAlignment="Center" Margin="4,0,0,0"/>
                         </WrapPanel>
                         <WrapPanel Margin="0,3,0,0">
@@ -1165,7 +1195,7 @@
                             <Button Command="{Binding UndoReplaceOldTermsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4"><TextBlock Text="撤销替换" Foreground="#17140F" FontSize="10"/></Button>
                         </WrapPanel>
                     </StackPanel>
-                    <DataGrid x:Name="GlossaryDataGrid" Grid.Row="4" Margin="0,8,0,0" ItemsSource="{Binding FilteredGlossary}" ColumnHeaderStyle="{StaticResource CGridHeader}" CellStyle="{StaticResource CGridCell}" RowStyle="{StaticResource CGridRow}" AutoGenerateColumns="False" IsReadOnly="False"
+                    <DataGrid x:Name="GlossaryDataGrid" Grid.Row="4" Margin="0,8,0,0" ItemsSource="{Binding FilteredGlossary}" ColumnHeaderStyle="{StaticResource CGridHeader}" CellStyle="{StaticResource CGridCell}" RowStyle="{StaticResource CGridRow}" AutoGenerateColumns="False" IsReadOnly="False" SelectionChanged="OnGlossarySelectionChanged"
                               SelectionMode="Extended" SelectionUnit="FullRow"
                               CellEditEnding="OnGlossaryCellEditEnding"
                               CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal"

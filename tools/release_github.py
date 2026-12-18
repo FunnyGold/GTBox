@@ -2,14 +2,21 @@
 """把 GTBox 安装包、绿色版和更新清单发布到 GitHub Release（全程不使用 force push）。
 
 用法：
-    python tools\\release_github.py <version> <notes-file> [commit-sha]
-    python tools\\release_github.py <version> <notes-file> --dry-run [--allow-dirty] [--manifest-out PATH]
+    python tools\\release_github.py <version> [notes-file] [commit-sha]
+    python tools\\release_github.py <version> [notes-file] --dry-run [--allow-dirty] [--manifest-out PATH]
+
+发布说明只允许来自版本受控的 docs/release-notes-<version>.md；notes-file 可省略，
+显式给出时也必须指向该文件。PowerShell 发布脚本通过 --emit-manifest-out 复用本文件的
+规范化 notes 与清单序列化，不再自行拼 JSON。
 
 安全约束：
     * 目标版本只允许 2–3 段数字，与客户端 UpdateChecker.ParseVersion 一致；
     * Setup 的 ProductVersion、ZIP 内 GTBox.exe 的 FileVersion/ProductVersion 必须先与目标
       版本一致，之后才计算产物哈希；
     * 默认要求工作区和提交干净，以当前 HEAD（或显式指定的同一 SHA）作为 target_commitish；
+    * 绿色版 ZIP 内 GTBox.exe / gtbox-cli.exe 的 ProductVersion 必须带 +<目标 commit>，
+      build-info.json 的 version/sourceCommit/sourceTreeClean 必须与目标一致；旧提交构建的产物
+      即使版本数字相同也会被拒绝。提交必须先于构建，构建产物不得回写进同一提交，避免哈希自指；
     * 先准备 draft=true 的 Release，上传并回查全部资产成功后才公开；已公开的同 tag 拒绝覆盖；
     * --dry-run 只在本地（默认系统临时目录）写清单、打印计划，不读取令牌、不访问网络。
 """
@@ -40,6 +47,8 @@ VERSION_RE = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-
 COMMIT_RE = re.compile(r"[0-9a-f]{40}")
 # Windows 版本资源可为 1.85.11 / 1.85.11.0 / 1.85.11+构建标识。
 EMBEDDED_VERSION_RE = re.compile(r"([0-9]+(?:\.[0-9]+){1,3})(?:\+[0-9A-Za-z._-]+)?")
+SHA256_RE = re.compile(r"[0-9a-f]{64}")
+RELEASE_NOTES_PREFIX = "docs/release-notes-"
 
 
 class ReleaseError(RuntimeError):
@@ -68,7 +77,8 @@ def parse_args(argv=None):
         allow_abbrev=False,
     )
     parser.add_argument("version", help="目标版本，只允许 2–3 段数字，例如 1.85.11 或 1.85")
-    parser.add_argument("notes_file", help="非空的 UTF-8 发布说明文件")
+    parser.add_argument("notes_file", nargs="?", default=None,
+                        help="可选：只能指向 docs/release-notes-<version>.md（唯一发布说明源）；省略即使用该文件")
     parser.add_argument("commit", nargs="?", default=None,
                         help="可选：完整 40 位 commit SHA；必须与当前 HEAD 一致（默认自动读取 HEAD）")
     parser.add_argument("--commit", dest="commit_option", default=None,
@@ -79,12 +89,22 @@ def parse_args(argv=None):
                         help="显式允许脏工作区（仅用于本地测试；正式发布不要使用）")
     parser.add_argument("--manifest-out", default=None,
                         help="仅 --dry-run：清单输出路径（默认在系统临时目录，不覆盖 dist 正式清单）")
+    # 以下参数只供 dist/setup_pkg/publish_release.ps1 调用，保证两套入口使用同一份 notes 规范化
+    # 与同一套 JSON 序列化（ensure_ascii=False, indent=2, 末尾 LF）。
+    parser.add_argument("--emit-manifest-out", default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--setup-sha256", default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--setup-size", type=int, default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--zip-sha256", default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--zip-size", type=int, default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--source-commit", default=None, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if args.commit and args.commit_option:
         if args.commit.strip().lower() != args.commit_option.strip().lower():
             parser.error("位置参数 commit 与 --commit 不一致")
     if args.manifest_out and not args.dry_run:
         parser.error("--manifest-out 只允许与 --dry-run 一起使用；正式清单固定写入 dist\\gtbox-update.json")
+    if args.emit_manifest_out and (args.dry_run or args.manifest_out or args.allow_dirty):
+        parser.error("--emit-manifest-out 仅供发布脚本内部调用，不能与 --dry-run/--manifest-out/--allow-dirty 同时使用")
     return args
 
 
@@ -159,20 +179,34 @@ def require_file(path, label):
     return size
 
 
-def load_notes(notes_file):
-    if not notes_file:
-        raise ReleaseError("发布说明文件路径不能为空")
-    path = os.path.abspath(notes_file)
+def canonical_notes_path(version):
+    """唯一发布说明源：仓库内 docs/release-notes-<version>.md。"""
+    return os.path.join(ROOT, "docs", f"release-notes-{version}.md")
+
+
+def _same_path(a, b):
+    return os.path.normcase(os.path.realpath(os.path.abspath(a))) == os.path.normcase(
+        os.path.realpath(os.path.abspath(b)))
+
+
+def load_notes(notes_file, version):
+    """读取唯一 notes 源并规范化为 UTF-8、LF、单个末尾换行；返回 (规范文本, 规范路径)。"""
+    canonical = canonical_notes_path(version)
+    path = canonical if not notes_file else os.path.abspath(notes_file)
+    if notes_file and not _same_path(path, canonical):
+        raise ReleaseError(
+            f"发布说明只允许来自 {os.path.relpath(canonical, ROOT)}；拒绝使用其他 notes 文件：{path}")
     if not os.path.isfile(path):
-        raise ReleaseError(f"发布说明文件不存在：{path}")
+        raise ReleaseError(f"发布说明唯一来源文件不存在：{canonical}")
     try:
         with open(path, "r", encoding="utf-8-sig") as f:
-            notes = f.read()
+            raw = f.read()
     except (OSError, UnicodeError) as exc:
         raise ReleaseError(f"无法按 UTF-8 读取发布说明文件：{path}：{exc}") from exc
-    if not notes.strip():
+    notes = raw.replace("\r\n", "\n").replace("\r", "\n").strip()
+    if not notes:
         raise ReleaseError(f"发布说明文件为空：{path}")
-    return notes
+    return notes + "\n", path
 
 
 def read_version_info(path):
@@ -241,6 +275,51 @@ def read_zip_main_version_info(zip_path):
         raise ReleaseError(f"读取绿色版 ZIP/GTBox.exe 失败：{zip_path}：{exc}") from exc
 
 
+def read_zip_release_info(zip_path):
+    """从绿色版 ZIP 读取两个主程序版本资源与根目录 build-info.json；读完清理临时文件。"""
+    names = ("GTBox.exe", "gtbox-cli.exe")
+    try:
+        with tempfile.TemporaryDirectory(prefix="gtbox-release-verify-") as tmp:
+            with zipfile.ZipFile(zip_path, "r") as zf:
+                infos = [i for i in zf.infolist() if not i.is_dir()]
+                entries = {}
+                for name in names:
+                    candidates = [i for i in infos if os.path.basename(i.filename.replace("\\", "/")).casefold() == name.casefold()]
+                    if not candidates:
+                        raise ReleaseError(f"绿色版 ZIP 内缺少 {name}：{zip_path}")
+                    top = [i for i in candidates if i.filename.replace("\\", "/").lstrip("/").casefold() == name.casefold()]
+                    if len(top) == 1:
+                        entries[name] = top[0]
+                    elif not top and len(candidates) == 1:
+                        entries[name] = candidates[0]
+                    else:
+                        raise ReleaseError(f"绿色版 ZIP 内 {name} 不唯一，无法确定主程序：{zip_path}")
+                build_entries = [i for i in infos if i.filename.replace("\\", "/").lstrip("/").casefold() == "build-info.json"]
+                if len(build_entries) != 1:
+                    raise ReleaseError(f"绿色版 ZIP 根目录必须恰有一个 build-info.json（实际 {len(build_entries)} 个）：{zip_path}")
+                versions = {}
+                for name in names:
+                    dest = os.path.join(tmp, name)
+                    with zf.open(entries[name], "r") as src, open(dest, "wb") as dst:
+                        shutil.copyfileobj(src, dst, 1 << 20)
+                    versions[name] = read_version_info(dest)
+                with zf.open(build_entries[0], "r") as src:
+                    raw = src.read(1024 * 1024 + 1)
+            if len(raw) > 1024 * 1024:
+                raise ReleaseError(f"绿色版 ZIP 内 build-info.json 超过 1 MiB 安全上限：{zip_path}")
+            try:
+                build_info = json.loads(raw.decode("utf-8-sig"))
+            except (UnicodeError, json.JSONDecodeError) as exc:
+                raise ReleaseError(f"绿色版 ZIP 内 build-info.json 不是合法 UTF-8 JSON：{zip_path}：{exc}") from exc
+            if not isinstance(build_info, dict):
+                raise ReleaseError(f"绿色版 ZIP 内 build-info.json 必须是 JSON 对象：{zip_path}")
+            return {"exe": versions, "buildInfo": build_info}
+    except ReleaseError:
+        raise
+    except (OSError, zipfile.BadZipFile, zipfile.LargeZipFile, RuntimeError) as exc:
+        raise ReleaseError(f"读取绿色版 ZIP 版本/构建信息失败：{zip_path}：{exc}") from exc
+
+
 def embedded_version_matches(raw, target_parts):
     match = EMBEDDED_VERSION_RE.fullmatch((raw or "").strip())
     if not match:
@@ -276,8 +355,79 @@ def validate_embedded_versions(setup_info, zip_info, target_parts, version):
     return setup_product, setup_file, zip_file, zip_product
 
 
-def build_manifest(version, notes, setup_sha, setup_size, zip_sha, zip_size):
+def embedded_commit(raw, label):
+    """取版本资源 ProductVersion 的 +<commit>，不接受缺失、短 SHA、非十六进制或附加后缀。"""
+    text = (raw or "").strip()
+    base, sep, suffix = text.partition("+")
+    if not sep or not base:
+        raise ReleaseError(
+            f"{label} 缺少构建提交元数据（实际 {text!r}）；期望 {base or '<version>'}+<40位 commit>，"
+            "请先提交再从干净提交运行 publish.ps1 重新构建")
+    suffix = suffix.lower()
+    if not COMMIT_RE.fullmatch(suffix):
+        raise ReleaseError(f"{label} 的构建提交元数据非法：{text!r}（+ 后必须是完整 40 位 commit SHA）")
+    return suffix
+
+
+def assert_embedded_commit(raw, label, commit):
+    actual = embedded_commit(raw, label)
+    expected = commit.lower()
+    if actual != expected:
+        raise ReleaseError(
+            f"{label} 对应构建提交 {actual}，与发布目标提交 {expected} 不一致；"
+            "该产物不是从当前 HEAD 构建的，请先提交再从干净 HEAD 重新构建，禁止用旧二进制发布")
+    return actual
+
+
+def validate_build_info(info, version, commit):
+    """校验构建清单：版本、提交一致，且构建时工作树干净（脏构建永不可发布）。"""
+    if not isinstance(info, dict):
+        raise ReleaseError("build-info.json 必须是 JSON 对象")
+    if info.get("schemaVersion") != 1:
+        raise ReleaseError(f"build-info.json schemaVersion 必须为 1，实际 {info.get('schemaVersion')!r}")
+    if info.get("product") != "GTBox":
+        raise ReleaseError(f"build-info.json product 必须为 GTBox，实际 {info.get('product')!r}")
+    if info.get("version") != version:
+        raise ReleaseError(f"build-info.json version={info.get('version')!r}，与目标版本 {version} 不一致")
+    actual = str(info.get("sourceCommit") or "").lower()
+    if actual != commit.lower():
+        raise ReleaseError(
+            f"build-info.json sourceCommit={actual or '(空)'}，与发布目标提交 {commit} 不一致；请重新构建")
+    if info.get("sourceTreeClean") is not True:
+        raise ReleaseError(
+            "build-info.json sourceTreeClean 不是 true：该产物来自未提交/脏工作树构建，不能发布；"
+            "请先提交，再从干净提交运行 publish.ps1 重新构建")
+    built = info.get("builtAtUtc")
+    if not isinstance(built, str) or not built.strip():
+        raise ReleaseError("build-info.json 缺少 builtAtUtc")
+    return actual
+
+
+def validate_sha256_text(value, label):
+    text = str(value or "")
+    if not SHA256_RE.fullmatch(text):
+        raise ReleaseError(f"{label} 必须是 64 位小写十六进制 SHA-256，实际 {value!r}")
+    return text
+
+
+def validate_positive_size(value, label, limit=None):
+    if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
+        raise ReleaseError(f"{label} 必须是正整数，实际 {value!r}")
+    if limit is not None and value > limit:
+        raise ReleaseError(f"{label} 超过安全上限 {limit}：{value}")
+    return value
+
+
+def build_manifest(version, notes, setup_sha, setup_size, zip_sha, zip_size, commit):
     tag = f"v{version}"
+    if not COMMIT_RE.fullmatch(commit or ""):
+        raise ReleaseError(f"清单 sourceCommit 必须是 40 位小写 commit SHA：{commit!r}")
+    setup_sha = validate_sha256_text(setup_sha, "Setup SHA-256")
+    zip_sha = validate_sha256_text(zip_sha, "ZIP SHA-256")
+    setup_size = validate_positive_size(setup_size, "Setup 大小")
+    zip_size = validate_positive_size(zip_size, "ZIP 大小")
+    if not isinstance(notes, str) or not notes.strip():
+        raise ReleaseError("清单 notes 不能为空")
     manifest = {
         "version": version,
         "url": f"https://github.com/{OWNER}/{REPO}/releases/download/{tag}/GTBox-{version}-Setup.exe",
@@ -288,6 +438,7 @@ def build_manifest(version, notes, setup_sha, setup_size, zip_sha, zip_size):
         "portableUrl": f"https://github.com/{OWNER}/{REPO}/releases/download/{tag}/GTBox-{version}-win-x64.zip",
         "portableSha256": zip_sha,
         "portableSize": zip_size,
+        "sourceCommit": commit,
     }
     encoded = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     if json.loads(encoded.decode("utf-8")) != manifest:
@@ -550,6 +701,27 @@ def print_manifest_summary(manifest_path, manifest_sha, manifest_size, setup_sha
     print(f"Setup：{setup_size} 字节，SHA-256 {setup_sha}")
     print(f"zip：{zip_size} 字节，SHA-256 {zip_sha}")
     print(f"target_commitish：{commit}（脚本不会执行 git push）")
+    print(f"产物来源提交：{commit}（需与 zip 内两个 EXE 的 ProductVersion +<commit>、build-info.json 一致）")
+
+
+def emit_manifest_command(args):
+    """发布脚本内部入口：只做 notes 规范化 + 清单生成，任何字节都不触碰 GitHub/网络。"""
+    version = args.version
+    validate_version(version)
+    commit = (args.source_commit or "").strip().lower()
+    if not COMMIT_RE.fullmatch(commit):
+        raise ReleaseError("--source-commit 必须是 40 位小写 commit SHA")
+    notes, _ = load_notes(args.notes_file, version)
+    setup_sha = validate_sha256_text(args.setup_sha256, "--setup-sha256")
+    zip_sha = validate_sha256_text(args.zip_sha256, "--zip-sha256")
+    setup_size = validate_positive_size(args.setup_size, "--setup-size")
+    zip_size = validate_positive_size(args.zip_size, "--zip-size")
+    manifest, data = build_manifest(version, notes, setup_sha, setup_size, zip_sha, zip_size, commit)
+    written = write_bytes_atomic(args.emit_manifest_out, data)
+    if os.path.getsize(written) != len(data) or sha256(written) != hashlib.sha256(data).hexdigest():
+        raise ReleaseError("生成清单后回读校验失败")
+    print(f"Python 单一序列化器已生成清单：{written}（{len(data)} 字节，sourceCommit={manifest['sourceCommit']}）")
+    return 0
 
 
 def run(args):
@@ -564,21 +736,30 @@ def run(args):
 
     setup_size = require_file(setup, "安装包")
     zip_size = require_file(zip_path, "绿色版 ZIP")
-    notes = load_notes(args.notes_file)
+    notes, _notes_path = load_notes(args.notes_file, version)
 
-    # 顺序很重要：先校验内嵌版本，再计算任何发布哈希并生成清单。
+    # 顺序很重要：先校验内嵌版本与来源提交，再计算任何发布哈希并生成清单。
     setup_info = read_version_info(setup)
-    zip_info = read_zip_main_version_info(zip_path)
+    zip_release = read_zip_release_info(zip_path)
+    zip_info = zip_release["exe"]["GTBox.exe"]
+    cli_info = zip_release["exe"]["gtbox-cli.exe"]
     setup_pv, setup_fv, zip_fv, zip_pv = validate_embedded_versions(setup_info, zip_info, target_parts, version)
+    assert_embedded_version(cli_info.get("fileVersion") or "", "zip 内 gtbox-cli.exe FileVersion", target_parts, version, required=True)
+    assert_embedded_version(cli_info.get("productVersion") or "", "zip 内 gtbox-cli.exe ProductVersion", target_parts, version, required=True)
+    assert_embedded_commit(zip_pv, "zip 内 GTBox.exe ProductVersion", commit)
+    assert_embedded_commit(cli_info.get("productVersion") or "", "zip 内 gtbox-cli.exe ProductVersion", commit)
+    validate_build_info(zip_release["buildInfo"], version, commit)
     print(f"内嵌版本校验通过：Setup ProductVersion={setup_pv}"
           + (f"，FileVersion={setup_fv}" if setup_fv else "（未写入 FileVersion，按安装器格式跳过）"))
     print(f"内嵌版本校验通过：zip/GTBox.exe FileVersion={zip_fv}，ProductVersion={zip_pv}")
+    print(f"内嵌版本校验通过：zip/gtbox-cli.exe ProductVersion={cli_info.get('productVersion')}")
+    print(f"来源可追溯性校验通过：zip 内 GTBox.exe / gtbox-cli.exe ProductVersion 与 build-info.json 均指向 {commit}")
 
     setup_sha = sha256(setup)
     zip_sha = sha256(zip_path)
     if os.path.getsize(setup) != setup_size or os.path.getsize(zip_path) != zip_size:
         raise ReleaseError("计算哈希期间发布产物大小发生变化，已中止")
-    manifest, manifest_bytes = build_manifest(version, notes, setup_sha, setup_size, zip_sha, zip_size)
+    manifest, manifest_bytes = build_manifest(version, notes, setup_sha, setup_size, zip_sha, zip_size, commit)
     manifest_sha = hashlib.sha256(manifest_bytes).hexdigest()
     manifest_size = len(manifest_bytes)
 
@@ -659,6 +840,8 @@ def main(argv=None):
                 pass
     args = parse_args(argv)
     try:
+        if args.emit_manifest_out:
+            return emit_manifest_command(args)
         return run(args)
     except ReleaseError as exc:
         print(f"错误：{exc}", file=sys.stderr)

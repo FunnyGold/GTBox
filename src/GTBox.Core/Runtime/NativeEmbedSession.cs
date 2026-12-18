@@ -115,6 +115,18 @@ public sealed class NativeEmbedSession : IDisposable
         else
         {
             // Process.Start 在杀软扫描大 exe 时可能阻塞几十秒；放后台线程，避免卡死界面
+            var exeName = Path.GetFileNameWithoutExtension(game.ExePath);
+            // P1-A（M-5）：记下启动前已存在的同名 PID，慢启动兜底只接受“本次新出现 + 完整 exe 路径一致”的进程。
+            var preExisting = new HashSet<int>();
+            try
+            {
+                foreach (var old in Process.GetProcessesByName(exeName))
+                {
+                    preExisting.Add(old.Id);
+                    try { old.Dispose(); } catch { }
+                }
+            }
+            catch { }
             var startTask = Task.Run(() =>
             {
                 try { return Process.Start(psi); }
@@ -139,27 +151,41 @@ public sealed class NativeEmbedSession : IDisposable
             else
             {
                 // Process.Start 迟迟不返回：多半是大 exe / 杀软首次扫描（新拷贝的游戏常见）。
-                // 不要再杀那个"迟到的进程"（它可能就是游戏本体），改为按 exe 名接管已经在跑的那个。
-                var exeName = Path.GetFileNameWithoutExtension(game.ExePath);
-                for (var i = 0; i < 30 && proc is null; i++)
+                // 旧实现用 GetProcessesByName 任取一个同名进程 → 会认错别的目录的进程并把它当本会话杀掉。
+                // 现在：只在有限的“迟到吸收窗口”内等 startTask 返回，或接受完整路径一致且 PID 为本次新增的进程。
+                for (var i = 0; i < 40 && proc is null; i++)
                 {
                     ct.ThrowIfCancellationRequested();
-                    try
+                    if (startTask.IsCompleted)
                     {
-                        proc = Process.GetProcessesByName(exeName)
-                            .FirstOrDefault(p => !p.HasExited);
+                        try
+                        {
+                            var completed = startTask.Status == TaskStatus.RanToCompletion ? startTask.Result : null;
+                            if (completed is not null) { proc = completed; break; }
+                        }
+                        catch { }
                     }
-                    catch { }
+                    proc = TryPickNewlyLaunched(game, exeName, preExisting);
                     if (proc is null) await Task.Delay(500, ct);
                 }
-                // 迟到的启动任务以后成功了也别乱杀：只在接管失败（真没起来）时兜底清理
-                _ = startTask.ContinueWith(t =>
-                {
-                    try { if (t.Status == TaskStatus.Faulted) { /* 失败无需清理 */ } }
-                    catch { }
-                }, TaskScheduler.Default);
                 if (proc is null)
+                {
+                    // 明确超时：之后若这个启动任务才返回真实进程（它可能是本次创建的游戏本体），显式结束并释放，避免留下无人跟踪的孤儿。
+                    _ = startTask.ContinueWith(t =>
+                    {
+                        try
+                        {
+                            if (t.Status == TaskStatus.RanToCompletion && t.Result is { } late)
+                            {
+                                try { if (!late.HasExited) { late.Kill(true); late.WaitForExit(3000); } } catch { }
+                                try { late.Dispose(); } catch { }
+                                Log.Warn("启动任务迟到返回：已结束该迟到进程，避免留下孤儿（PID=" + SafePid(late) + "）");
+                            }
+                        }
+                        catch { }
+                    }, TaskScheduler.Default);
                     throw new TimeoutException("启动游戏进程超时（可能被安全软件扫描），请稍后重试");
+                }
             }
         }
 
@@ -366,6 +392,37 @@ public sealed class NativeEmbedSession : IDisposable
         return false;
     }
 
+    private static int SafePid(Process p) { try { return p.Id; } catch { return -1; } }
+
+    /// <summary>
+    /// P1-A（M-5）：慢启动兜底用——只接受同一完整 exe 路径、且不在启动前 PID 快照里的进程（本次新启动）。
+    /// </summary>
+    private static Process? TryPickNewlyLaunched(GameEntry game, string exeName, HashSet<int> preExisting)
+    {
+        try
+        {
+            var full = Path.GetFullPath(game.ExePath);
+            foreach (var p in Process.GetProcessesByName(exeName))
+            {
+                if (preExisting.Contains(p.Id)) { try { p.Dispose(); } catch { } continue; }
+                try
+                {
+                    var path = p.MainModule?.FileName;
+                    if (path is null || !string.Equals(Path.GetFullPath(path), full, StringComparison.OrdinalIgnoreCase))
+                    {
+                        try { p.Dispose(); } catch { }
+                        continue;
+                    }
+                    if (p.HasExited) { try { p.Dispose(); } catch { } continue; }
+                    return p;
+                }
+                catch { try { p.Dispose(); } catch { } }
+            }
+        }
+        catch { }
+        return null;
+    }
+
     /// <summary>
     /// 读游戏进程的 DPI 感知级别（Win10 1703+ 的 GetProcessDpiAwareness）。
     /// 返回 0=Unaware（会被系统虚拟化）、1=System aware、2=PerMonitor aware；拿不到时返回 -1。
@@ -548,17 +605,22 @@ public sealed class NativeEmbedSession : IDisposable
         if (_disposed) return;
         _disposed = true;
         try { Detach(); } catch { }
-        try { if (!Process.HasExited) Stop(true); } catch { }
+        // P1-A（M-4）：接管来的既存进程不归宿主所有，Dispose 也只断开不结束。
+        try { if (!Process.HasExited) Stop(!AdoptedExisting); } catch { }
         try { Process.Dispose(); } catch { }
     }
 
     // ── Win32 ──
 
-    /// <summary>枚举该进程的可见窗口，挑面积最大的那个（有些引擎的 MainWindowHandle 指向隐藏外壳）。</summary>
+    /// <summary>
+    /// 枚举该进程的可见窗口，挑面积最大的那个（有些引擎的 MainWindowHandle 指向隐藏外壳）。
+    /// P1-A（M-9）：排除 owner/工具窗口，优先带标题的窗口；启动画面/Media 子窗不再压过真正主窗。
+    /// </summary>
     private static IntPtr PickGameWindow(Process proc)
     {
         IntPtr best = IntPtr.Zero;
         long bestArea = 0;
+        var bestScore = long.MinValue;
         try
         {
             EnumWindows((h, _) =>
@@ -566,9 +628,15 @@ public sealed class NativeEmbedSession : IDisposable
                 GetWindowThreadProcessId(h, out var pid);
                 if (pid != (uint)proc.Id) return true;
                 if (!IsWindowVisible(h)) return true;
+                if (GetWindow(h, GW_OWNER) != IntPtr.Zero) return true;
+                var ex = GetWindowLongPtr(h, GWL_EXSTYLE).ToInt64();
+                if ((ex & WS_EX_TOOLWINDOW) != 0) return true;
                 if (!GetWindowRect(h, out var r)) return true;
                 long area = (long)(r.Right - r.Left) * (r.Bottom - r.Top);
-                if (area > bestArea) { bestArea = area; best = h; }
+                var titleLen = GetWindowTextLength(h);
+                // 有标题的主窗口加权；面积仍是主因子（阈值仍是 >10000 像素²）。
+                var score = area * (titleLen > 0 ? 2 : 1);
+                if (score > bestScore) { bestScore = score; bestArea = area; best = h; }
                 return true;
             }, IntPtr.Zero);
         }
@@ -576,11 +644,45 @@ public sealed class NativeEmbedSession : IDisposable
         return bestArea > 10000 ? best : IntPtr.Zero;
     }
 
+    /// <summary>
+    /// P1-A（M-9）：运行中游戏重建窗口（切分辨率/全屏切换/Launcher→主进程）后旧 HWND 会失效。
+    /// 若当前 GameHwnd 已不是有效窗口，按同一 PID 重新 PickGameWindow 并重新嵌入（回到原宿主子窗口）。
+    /// 返回是否发生了重找并成功重新嵌入。可在 UI 定时检查里调用。
+    /// </summary>
+    public bool TryRecoverGameWindow()
+    {
+        if (!IsEmbedded || _disposed) return false;
+        if (GameHwnd != IntPtr.Zero && IsWindow(GameHwnd)) return false;
+        var host = HostHwnd;
+        if (host == IntPtr.Zero || !IsWindow(host)) return false;
+        IntPtr fresh = IntPtr.Zero;
+        try
+        {
+            fresh = PickGameWindow(Process);
+            if (fresh == IntPtr.Zero) fresh = Process.MainWindowHandle;
+            if (fresh == IntPtr.Zero) return false;
+            _styleBefore = GetWindowLongPtr(fresh, GWL_STYLE).ToInt64();
+            _exStyleBefore = GetWindowLongPtr(fresh, GWL_EXSTYLE).ToInt64();
+            GameHwnd = fresh;
+            IsEmbedded = false;
+            var (ok, msg) = Embed(host);
+            Log.Info($"游戏窗口句柄失效：已重找 HWND=0x{fresh.ToInt64():X} 并重新嵌入 → {msg}");
+            return ok;
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("重找游戏窗口失败：" + ex.Message);
+            return false;
+        }
+    }
+
     private delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
     [DllImport("user32.dll")] private static extern bool EnumWindows(EnumWindowsProc cb, IntPtr lParam);
     [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr hWnd);
     [DllImport("user32.dll", SetLastError = true)] private static extern bool PostMessage(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
     private const int GWL_STYLE = -16, GWL_EXSTYLE = -20;
+    private const uint GW_OWNER = 4;
+    private const long WS_EX_TOOLWINDOW = 0x00000080;
     private const long WS_CAPTION = 0x00C00000, WS_THICKFRAME = 0x00040000, WS_MINIMIZEBOX = 0x00020000,
         WS_MAXIMIZEBOX = 0x00010000, WS_SYSMENU = 0x00080000, WS_POPUP = unchecked((int)0x80000000),
         WS_BORDER = 0x00800000, WS_DLGFRAME = 0x00400000,
@@ -612,6 +714,8 @@ public sealed class NativeEmbedSession : IDisposable
     [DllImport("user32.dll")] private static extern bool ShowWindow(IntPtr hWnd, int cmd);
     [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr hWnd);
     [DllImport("user32.dll")] private static extern bool IsWindow(IntPtr hWnd);
+    [DllImport("user32.dll")] private static extern IntPtr GetWindow(IntPtr hWnd, uint uCmd);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetWindowTextLength(IntPtr hWnd);
     [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
     [DllImport("user32.dll")] private static extern IntPtr MonitorFromWindow(IntPtr hWnd, uint flags);
     [DllImport("user32.dll")] private static extern bool GetMonitorInfo(IntPtr monitor, ref MONITORINFO info);

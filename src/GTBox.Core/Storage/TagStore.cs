@@ -225,8 +225,27 @@ public sealed class LibraryTagStore
                 if (!(b.TryGetValue(l.Id, out var bv) && Same(bv, l))) result.Add(l);
                 continue;
             }
-            // 本地相对基线没改 → 用磁盘（保留别的实例的修改）；否则本地改动生效。
-            result.Add(b.TryGetValue(l.Id, out var baseTag) && Same(baseTag, l) ? dv : l);
+            if (!b.TryGetValue(l.Id, out var baseTag) || Same(baseTag, l))
+            {
+                // 本地相对基线没改 → 用磁盘（保留别的实例的修改）。
+                result.Add(dv);
+            }
+            else if (Same(baseTag, dv))
+            {
+                // 只有本地相对基线改了 → 本地改动生效。
+                result.Add(l);
+            }
+            else
+            {
+                // 两端都改了同一标签：按字段合并（本地改过的字段用本地，否则接受磁盘），
+                // 避免“本实例改颜色”覆盖“另一实例刚重命名”。同一字段两边同时改仍为本地最后写入。
+                result.Add(new LibraryTag
+                {
+                    Id = l.Id,
+                    Name = !string.Equals(l.Name, baseTag.Name, StringComparison.Ordinal) ? l.Name : dv.Name,
+                    Color = !string.Equals(l.Color, baseTag.Color, StringComparison.OrdinalIgnoreCase) ? l.Color : dv.Color
+                });
+            }
         }
         foreach (var dv in disk)
         {
@@ -325,5 +344,98 @@ public sealed class LibraryTagStore
             }
             return true;
         }
+    }
+
+    /// <summary>
+    /// P1-D：重命名标签（仅改 tags.json 的 Name；Id 与游戏 TagIds 引用保持不变）。
+    /// 空名称、超过 20 字、忽略大小写的其它标签重名、不存在 Id 或禁写状态均明确拒绝且不改内存/磁盘。
+    /// 名称（去首尾空白后）与原名称完全一致时不写盘；保存失败回滚内存名称。成功时返回 true、error 为空。
+    /// </summary>
+    public bool TryRename(string? id, string? name, out string error)
+        => TryUpdateCore(id, updateName: true, name: name, updateColor: false, color: null, out error);
+
+    /// <summary>
+    /// P1-D：改标签颜色（必须是 #RRGGBB，规范成大写后仅写入 tags.json；不改 Id/引用）。
+    /// 非法颜色（空、red、#12345、#GGGGGG 等）明确拒绝且不改内存/磁盘；规范化后颜色未变时不写盘；保存失败回滚内存颜色。
+    /// </summary>
+    public bool TryUpdateColor(string? id, string? color, out string error)
+        => TryUpdateCore(id, updateName: false, name: null, updateColor: true, color: color, out error);
+
+    /// <summary>
+    /// P1-D：一次调用同时更新名称与颜色（先完整校验两者，全部通过后一次原子保存；任一非法则两者都不改）。
+    /// 名称规则同 <see cref="TryRename"/>，颜色规则同 <see cref="TryUpdateColor"/>；两者规范化后都未变化时不写盘。
+    /// </summary>
+    public bool TryUpdate(string? id, string? name, string? color, out string error)
+        => TryUpdateCore(id, updateName: true, name: name, updateColor: true, color: color, out error);
+
+    private bool TryUpdateCore(string? id, bool updateName, string? name, bool updateColor, string? color, out string error)
+    {
+        lock (_gate)
+        {
+            error = "";
+            // 与 TryCreate/TryDelete 一致：读失败/损坏留档失败后的禁写状态先尝试安全重读，仍失败则拒绝。
+            if (_blocked) Load();
+            if (_blocked)
+            {
+                error = LastLoadError ?? "标签库尚未成功读取，已禁止写入以避免覆盖原文件。请稍后重试。";
+                return false;
+            }
+            var tag = FindById(id);
+            if (tag is null)
+            {
+                error = "标签不存在或已被删除。";
+                return false;
+            }
+
+            var newName = tag.Name;
+            var newColor = tag.Color;
+            if (updateName)
+            {
+                var cleanName = (name ?? "").Trim();
+                if (cleanName.Length == 0) { error = "标签名称不能为空。"; return false; }
+                if (cleanName.Length > MaxNameLength) { error = $"标签名称不能超过 {MaxNameLength} 个字符。"; return false; }
+                if (ContainsName(cleanName, tag.Id)) { error = $"标签「{cleanName}」已存在（不区分大小写）。"; return false; }
+                newName = cleanName;
+            }
+            if (updateColor)
+            {
+                var rawColor = (color ?? "").Trim();
+                if (!IsValidColor(rawColor))
+                {
+                    error = "标签颜色必须是 #RRGGBB 格式（例如 #2563EB）。";
+                    return false;
+                }
+                newColor = rawColor.ToUpperInvariant();
+            }
+
+            var nameChanged = updateName && !string.Equals(tag.Name, newName, StringComparison.Ordinal);
+            var colorChanged = updateColor && !string.Equals(tag.Color, newColor, StringComparison.OrdinalIgnoreCase);
+            if (!nameChanged && !colorChanged)
+            {
+                // 未改名也未改色：成功空操作，不触碰文件（不产生新的临时文件/时间戳变化）。
+                return true;
+            }
+
+            var oldName = tag.Name;
+            var oldColor = tag.Color;
+            tag.Name = newName;
+            tag.Color = newColor;
+            if (!Save())
+            {
+                // Save 失败时 Tags 仍是本次内存对象（未进入成功替换）：恢复旧字段，磁盘保持原样。
+                RestoreFields(tag.Id, oldName, oldColor);
+                error = LastWriteError ?? "无法写入标签库，请检查 data 目录的写入权限。";
+                return false;
+            }
+            return true;
+        }
+    }
+
+    private void RestoreFields(string id, string oldName, string oldColor)
+    {
+        var current = Tags.FirstOrDefault(t => string.Equals(t.Id, id, StringComparison.OrdinalIgnoreCase));
+        if (current is null) return;
+        current.Name = oldName;
+        current.Color = oldColor;
     }
 }

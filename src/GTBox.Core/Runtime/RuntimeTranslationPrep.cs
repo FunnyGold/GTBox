@@ -51,6 +51,13 @@ public static class RuntimeTranslationPrep
         /// <summary>Unity 后端（有的话，关闭宿主时要 Dispose）。</summary>
         public XUnityBackendServer? Server { get; init; }
 
+        /// <summary>P1-A：Unity 当前生效（或复用）的本地后端地址；未启用时为空。</summary>
+        public string BackendUrl { get; init; } = "";
+        /// <summary>P1-A：是否用一次真实查询验证了“配置地址 → 当前项目译文”这条链路。</summary>
+        public bool BackendVerified { get; init; }
+        /// <summary>P1-A：AutoTranslatorConfig.ini 的 ServiceUrl/Url 是否已指向可用后端（写回或复用）。</summary>
+        public bool ServiceUrlWritten { get; init; }
+
         public void Dispose() => Server?.Dispose();
     }
 
@@ -90,16 +97,76 @@ public static class RuntimeTranslationPrep
         var trRoot = Path.Combine(root, "BepInEx", "Translation", lang);
         var (count, path) = UnityXUnity.Export(project, trRoot);
 
-        var server = new XUnityBackendServer { MissStatus = 503 };
-        server.Load(project);
-        var started = server.Start(0);
-
+        // P1-A（H-2）：XUnity 只会访问 AutoTranslatorConfig.ini 里写的 ServiceUrl/Url，
+        // 以前这里固定 Start(0) 起随机端口且从不写回配置 → 内嵌后端没人访问。
+        // 现在：优先用配置里的端口；端口已被可复用的 GTBox 后端占用就直接复用；
+        // 否则在配置端口或随机端口起服务后，把实际地址写回 [Google] ServiceUrl 与 [Custom] Url，
+        // 并用一次真实查询（原文 → 期望译文）自证配置地址确实能用。
+        var sample = project.Segments.FirstOrDefault(s =>
+            !string.IsNullOrWhiteSpace(s.Original) && !string.IsNullOrWhiteSpace(s.Translated) && !s.Excluded);
+        var preferred = XUnityBackendServer.ReadConfiguredPort(root);
+        XUnityBackendServer? server = null;
+        var verified = false;
+        var reused = false;
+        var configWritten = false;
+        var triedPreferred = false;
         var summary = $"Unity：已导出 {count} 条到 {Path.GetFileName(path)}（{lang}）";
-        summary += started
-            ? $"；后端已起 {server.Url}（没翻的串会现查，不缓存）"
-            : "；后端端口没起来（只用文件里的译文）";
-        return new Result { Summary = summary, Server = started ? server : null };
+
+        if (preferred is > 0 && sample is not null &&
+            XUnityBackendServer.Probe($"http://127.0.0.1:{preferred}/", sample.Original!.Trim(), sample.Translated!, 800))
+        {
+            // 配置端口上已经有一个能返回本项目译文的本地后端（另一实例 / 常驻 xunity-serve）：直接复用，不抢端口。
+            verified = true;
+            reused = true;
+            summary += $"；复用已在运行的后端 http://127.0.0.1:{preferred}/（配置端口一致，实时查询命中）";
+        }
+        else
+        {
+            server = new XUnityBackendServer { MissStatus = 503 };
+            server.Load(project);
+            var started = false;
+            if (preferred is > 0)
+            {
+                triedPreferred = true;
+                started = server.Start(preferred.Value);
+            }
+            // 配置端口被别的程序占用（或没配置）→ 退回随机端口；随后写回配置，避免指向别人的服务。
+            if (!started) started = server.Start(0);
+            if (started)
+            {
+                configWritten = XUnityBackendServer.WriteConfiguredPort(root, server.Port);
+                // 写回被权限拦下时，若原配置端口恰好等于实际端口（preferred == Port）仍算一致。
+                var configPort = XUnityBackendServer.ReadConfiguredPort(root);
+                if (sample is not null)
+                    verified = XUnityBackendServer.Probe(server.Url, sample.Original!.Trim(), sample.Translated!);
+                summary += $"；后端已起 {server.Url}（没翻的串会现查，不缓存）";
+                if (configPort == server.Port)
+                    summary += $"，ServiceUrl 已写回并校验；实时查询{(verified ? "命中" : "未命中")}";
+                else
+                    summary += triedPreferred
+                        ? $"；⚠ 配置端口 {preferred} 被占用，实际端口 {server.Port} 未能写回 AutoTranslatorConfig.ini（XUnity 仍会访问旧端口）"
+                        : $"；⚠ 未能写回 AutoTranslatorConfig.ini（XUnity 仍会访问旧端口），实时查询{(verified ? "命中" : "未命中")}";
+                summary += "；若游戏进程在本次准备前已启动，需重启游戏才会读取新端口";
+                Log.Info($"XUnity 内嵌后端：url={server.Url} port={server.Port} preferred={preferred?.ToString() ?? "none"} " +
+                         $"configWritten={configWritten} configPort={configPort?.ToString() ?? "none"} probeHit={verified} hits={server.Hits} misses={server.Misses}");
+            }
+            else
+            {
+                summary += "；后端端口没起来（只用文件里的译文）";
+            }
+        }
+        return new Result
+        {
+            Summary = summary,
+            Server = server is not null && server.Running ? server : null,
+            BackendUrl = server is not null && server.Running ? server.Url : (reused ? $"http://127.0.0.1:{preferred}/" : ""),
+            BackendVerified = verified,
+            ServiceUrlWritten = configWritten || reused,
+        };
     }
+
+    /// <summary>读取 AutoTranslatorConfig.ini 里已配置的本地服务端口（无则 null）。</summary>
+    public static int? ReadConfiguredServicePort(string gameRoot) => XUnityBackendServer.ReadConfiguredPort(gameRoot);
 
     /// <summary>
     /// Ren'Py：不动游戏原有脚本，往 game\ 写一个官方 <c>translate None strings</c> 覆盖层，

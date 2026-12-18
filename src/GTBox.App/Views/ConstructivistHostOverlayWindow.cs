@@ -104,6 +104,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
     private string _hotkeyLabel = "";
     private bool _hotkeyRegistered;
     private bool _modifierStateRunning;
+    private bool _modifierBusy;
     private bool _guideOpen;
     private bool _guideShownThisProcess;
     private ConstructivistMiniMapWindow? _miniMapWindow;
@@ -311,6 +312,8 @@ public sealed class ConstructivistHostOverlayWindow : Window
         {
             _anchor.Attach(this);
             _anchor.AreaChanged += (_, _) => Dispatcher.BeginInvoke(new Action(FollowHost), DispatcherPriority.Background);
+            // P1-A（M-2）：锚点报告宿主/游戏已退出时自动关闭覆盖层（以前全仓库没有任何 Closed 订阅者）。
+            _anchor.Closed += (_, _) => Dispatcher.BeginInvoke(new Action(() => { try { Close(); } catch { } }));
         }
         catch { }
         UpdateTabs();
@@ -756,6 +759,11 @@ public sealed class ConstructivistHostOverlayWindow : Window
         Width = open ? 430 : (_hideButton ? 1 : _buttonWidth);
         Height = open ? 560 : (_hideButton ? 1 : _buttonHeight);
         FollowHost();
+        // P1-A（M-7）：收起面板后把焦点还给宿主/游戏（Electron 独立窗口 → 游戏窗口；原生宿主 → 嵌入的游戏子窗口）。
+        if (!open)
+        {
+            try { _anchor.ActivateHost(); } catch { }
+        }
     }
 
     public void FollowHost()
@@ -1109,15 +1117,31 @@ public sealed class ConstructivistHostOverlayWindow : Window
 
     private async Task RunModifierActionAsync(string action)
     {
-        if (_modifierExecute is null) return;
+        if (_modifierExecute is null || _modifierBusy) return;
+        // P1-A（M-8）：修改器动作（经验 +1000、+ 新建、独立开关切换…）非幂等，必须串行；
+        // 执行期间禁用按钮，快速双击/多点只会执行一次。
+        _modifierBusy = true;
+        SetModifierButtonsEnabled(false);
         try
         {
             var (ok, msg) = await _modifierExecute(action);
             ShowToast(string.IsNullOrWhiteSpace(msg) ? (ok ? "已执行" : "操作失败") : msg, !ok);
+            // 若恰有一次“读状态”在进行，等它结束后再刷新，避免 UI 显示执行前的旧值。
+            for (var i = 0; i < 20 && _modifierStateRunning; i++) await Task.Delay(50);
             await RefreshModifierStateAsync();
             RefreshActions();
         }
         catch (Exception ex) { ShowToast("修改器操作失败：" + ex.Message, true); }
+        finally
+        {
+            SetModifierButtonsEnabled(true);
+            _modifierBusy = false;
+        }
+    }
+
+    private void SetModifierButtonsEnabled(bool enabled)
+    {
+        try { _modifierButtons.IsEnabled = enabled; } catch { }
     }
 
     private async Task RefreshModifierStateAsync()

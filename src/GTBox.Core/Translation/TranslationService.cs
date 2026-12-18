@@ -109,13 +109,238 @@ public sealed class GlossaryStore
     // 同一进程内 GUI 线程保存与后台读取串行；跨进程由 glossary.json 路径派生的命名锁串行。
     private readonly object _gate = new();
 
-    // 上次保存时的译文快照：用来发现"改了哪条译文"，并把旧译法记进 History
-    private readonly Dictionary<GlossaryEntry, string> _snapshot = new();
+    // P1-B：磁盘术语表的最近一次观察值；本机翻译服务用 RefreshIfChanged 在每次请求前检查用户是否改过术语。
+    private long _diskStampTicks = long.MinValue;
+    private long _diskLength = -1;
+
+    private void RememberDiskStamp(string path)
+    {
+        try
+        {
+            var fi = new FileInfo(path);
+            if (fi.Exists) { _diskStampTicks = fi.LastWriteTimeUtc.Ticks; _diskLength = fi.Length; }
+            else { _diskStampTicks = 0; _diskLength = -1; }
+        }
+        catch { /* 只是刷新提示，失败时下次仍会重读 */ }
+    }
+
+    /// <summary>
+    /// P1-B：术语表文件被其它实例/UI 保存后重新加载（本机翻译服务每个请求前调用；文件没变时不读盘）。
+    /// 读锁超时/读取失败时保留旧表，下一次请求继续重试。
+    /// </summary>
+    public bool RefreshIfChanged()
+    {
+        var path = AppPaths.GlossaryFile;
+        long ticks, len;
+        try
+        {
+            var fi = new FileInfo(path);
+            if (fi.Exists) { ticks = fi.LastWriteTimeUtc.Ticks; len = fi.Length; }
+            else { ticks = 0; len = -1; }
+        }
+        catch { return false; }
+        if (ticks == _diskStampTicks && len == _diskLength) return false;
+        Load();
+        return true;
+    }
+
+    /// <summary>读取端快照：后台 Protect/Restore 遍历时 UI 仍可增删 Entries，不能直接枚举同一个 List。</summary>
+    private List<GlossaryEntry> SnapshotEntries()
+    {
+        lock (_gate)
+        {
+            // 直接复制正在被 UI Add/Remove 的 List，可能遇到数组扩容/缩容的中间态：
+            // ArgumentException（长度在 Count 后变化）或复制出空槽（RemoveAt 先减 Count 再清槽）。
+            // 逐个校验非空并在短时间内重试，直到拿到完整快照；UI 持续修改超过 3 秒才放弃。
+            var deadline = Environment.TickCount64 + 3000;
+            Exception? lastError = null;
+            while (true)
+            {
+                try
+                {
+                    var copy = new GlossaryEntry[Entries.Count];
+                    Entries.CopyTo(copy, 0);
+                    var complete = true;
+                    for (var i = 0; i < copy.Length; i++)
+                    {
+                        if (copy[i] is null) { complete = false; break; }
+                    }
+                    if (complete) return new List<GlossaryEntry>(copy);
+                }
+                catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or NullReferenceException or IndexOutOfRangeException)
+                {
+                    lastError = ex;
+                }
+                if (Environment.TickCount64 >= deadline)
+                    throw new InvalidOperationException("术语表正在被其它线程修改，暂时无法取得一致快照", lastError);
+                Thread.Sleep(1);   // UI 正在 Add/Remove：稍等后重试快照
+            }
+        }
+    }
+
+    // P2-C：跨进程三方合并的本地基线 = 最近一次 Load / 成功 Save 时全部条目的深拷贝。
+    // 用内容键（Source 去空白 + GameId）匹配、同键按出现顺序配对，兼容没有 Id 的旧数据；不改 GlossaryEntry/JSON 结构。
+    private List<GlossaryEntry> _baseline = new();
+    private List<string> _baselineKeys = new();
+    // 基线时本地 Entries 里的对象引用：同一对象才算“同一条目被编辑”；Clear 后重新 Add 的新对象按新增处理。
+    private HashSet<GlossaryEntry> _baselineRefs = new();
+    private bool _baselineLoaded;
 
     private void ResetSnapshot()
     {
-        _snapshot.Clear();
-        foreach (var e in Entries) _snapshot[e] = e.Target;
+        _baseline = CloneEntries(Entries);
+        _baselineKeys = _baseline.Select(EntryKey).ToList();
+        _baselineRefs = new HashSet<GlossaryEntry>(Entries);
+        _baselineLoaded = true;
+    }
+
+    private static List<GlossaryEntry> CloneEntries(IEnumerable<GlossaryEntry> entries)
+        => JsonSerializer.Deserialize<List<GlossaryEntry>>(JsonSerializer.Serialize(entries, Options), Options) ?? new();
+
+    private static string EntryKey(GlossaryEntry e)
+        => (e.Source ?? "").Trim() + "\u0001" + (e.GameId ?? "").Trim();
+
+    /// <summary>新增去重/是否改动的比较键：忽略 Hits/LastHitAt 这类统计字段。</summary>
+    private static string EntryContentKey(GlossaryEntry e) => JsonSerializer.Serialize(new
+    {
+        s = e.Source ?? "", t = e.Target ?? "", cs = e.CaseSensitive, en = e.Enabled, g = e.GameId ?? "",
+        a = e.Aliases ?? "", c = e.Category ?? "", n = e.Note ?? "", l = e.Locked, o = e.Origin ?? "",
+        h = (e.History ?? new List<GlossaryHistoryItem>()).Select(h => (h.OldTarget ?? "") + "@" + h.ChangedAt).ToArray()
+    }, Options);
+
+    private static bool EntryContentEquals(GlossaryEntry a, GlossaryEntry b)
+        => string.Equals(EntryContentKey(a), EntryContentKey(b), StringComparison.Ordinal);
+
+    /// <summary>把 list 中每条映射到基线条目下标（同键按出现顺序配对）；-1 表示相对基线是新增。</summary>
+    private static int[] MapToBaseline(IReadOnlyList<GlossaryEntry> list, List<string> baseKeys,
+        HashSet<GlossaryEntry>? knownLocal = null)
+    {
+        var next = new Dictionary<string, Queue<int>>(StringComparer.Ordinal);
+        for (var i = 0; i < baseKeys.Count; i++)
+        {
+            if (!next.TryGetValue(baseKeys[i], out var q)) next[baseKeys[i]] = q = new Queue<int>();
+            q.Enqueue(i);
+        }
+        var map = new int[list.Count];
+        for (var i = 0; i < list.Count; i++)
+        {
+            // 本地列表：不在基线的对象（Clear 后重新 Add / 导入的新条目）一律视为新增，不冒充旧条目的修改。
+            if (knownLocal is not null && !knownLocal.Contains(list[i])) { map[i] = -1; continue; }
+            map[i] = next.TryGetValue(EntryKey(list[i]), out var q) && q.Count > 0 ? q.Dequeue() : -1;
+        }
+        return map;
+    }
+
+    private static string MergeField(string b, string? d, string? l)
+        => string.Equals(l ?? "", b ?? "", StringComparison.Ordinal) ? (d ?? "") : (l ?? "");
+
+    private static bool MergeField(bool b, bool d, bool l) => l == b ? d : l;
+
+    private static bool HistoryEquals(List<GlossaryHistoryItem>? a, List<GlossaryHistoryItem>? b)
+    {
+        var x = a ?? new List<GlossaryHistoryItem>();
+        var y = b ?? new List<GlossaryHistoryItem>();
+        if (x.Count != y.Count) return false;
+        for (var i = 0; i < x.Count; i++)
+            if (!string.Equals(x[i]?.OldTarget ?? "", y[i]?.OldTarget ?? "", StringComparison.Ordinal) || x[i]?.ChangedAt != y[i]?.ChangedAt)
+                return false;
+        return true;
+    }
+
+    private static List<GlossaryHistoryItem> CloneHistory(List<GlossaryHistoryItem>? h)
+        => (h ?? new List<GlossaryHistoryItem>()).Where(x => x is not null)
+            .Select(x => new GlossaryHistoryItem { OldTarget = x.OldTarget ?? "", ChangedAt = x.ChangedAt }).ToList();
+
+    private static void RecordTargetChange(GlossaryEntry b, GlossaryEntry l, long now)
+    {
+        if (string.Equals(b.Target ?? "", l.Target ?? "", StringComparison.Ordinal) || string.IsNullOrWhiteSpace(b.Target)) return;
+        l.History ??= new List<GlossaryHistoryItem>();
+        l.History.RemoveAll(h => h.OldTarget == l.Target);   // 改回来了就不留重复
+        // 双方并发改成同一个新译文时，磁盘方已记过这条旧译法：不重复追加。
+        if (!l.History.Any(h => h.OldTarget == b.Target))
+            l.History.Add(new GlossaryHistoryItem { OldTarget = b.Target, ChangedAt = now });
+        while (l.History.Count > 5) l.History.RemoveAt(0);
+        Log.Info($"术语「{l.Source}」译文改动：{b.Target} → {l.Target}（旧译法已记录，可用于替换已有译文）");
+    }
+
+    /// <summary>
+    /// P2-C：同一条目双方都改了 → 逐字段三方合并。本地未改的字段取磁盘；本地改过的字段以本地为准
+    /// （同一字段双方改成不同值时后写者胜，非冲突字段双方修改都保留）。
+    /// </summary>
+    private static GlossaryEntry MergeEntry(GlossaryEntry b, GlossaryEntry d, GlossaryEntry l, long now)
+    {
+        l.Source = MergeField(b.Source, d.Source, l.Source);
+        l.Target = MergeField(b.Target, d.Target, l.Target);
+        l.CaseSensitive = MergeField(b.CaseSensitive, d.CaseSensitive, l.CaseSensitive);
+        l.Enabled = MergeField(b.Enabled, d.Enabled, l.Enabled);
+        l.GameId = MergeField(b.GameId, d.GameId, l.GameId);
+        l.Aliases = MergeField(b.Aliases, d.Aliases, l.Aliases);
+        l.Category = MergeField(b.Category, d.Category, l.Category);
+        l.Note = MergeField(b.Note, d.Note, l.Note);
+        l.Locked = MergeField(b.Locked, d.Locked, l.Locked);
+        l.Origin = MergeField(b.Origin, d.Origin, l.Origin);
+
+        // History 按整体字段处理（与 Target 同理）：本地没改过就取磁盘（含对方新记的旧译法），本地改过以本地为准。
+        l.History = HistoryEquals(b.History, l.History) ? CloneHistory(d.History) : CloneHistory(l.History);
+        RecordTargetChange(b, l, now);
+
+        // 命中次数是统计量：把双方相对基线的增量相加，LastHitAt 取较新值；不因并发保存丢命中。
+        var bh = b.Hits; var dh = d.Hits; var lh = l.Hits;
+        l.Hits = bh + Math.Max(0, lh - bh) + Math.Max(0, dh - bh);
+        l.LastHitAt = lh == bh ? (dh == bh ? l.LastHitAt : d.LastHitAt) : Math.Max(l.LastHitAt, d.LastHitAt);
+        return l;
+    }
+
+    /// <summary>合并用本地列表 = 本地当前 Entries 的当前引用（保留 UI 里的对象引用），不含基线之外的“凭空删除”。</summary>
+    private List<GlossaryEntry> MergeWithDisk(List<GlossaryEntry> disk, long now)
+    {
+        var local = Entries.ToList();
+        var localSlots = MapToBaseline(local, _baselineKeys, _baselineRefs);
+        var diskSlots = MapToBaseline(disk, _baselineKeys);
+        var lBySlot = new GlossaryEntry?[_baseline.Count];
+        var dBySlot = new GlossaryEntry?[_baseline.Count];
+        for (var i = 0; i < local.Count; i++) if (localSlots[i] >= 0) lBySlot[localSlots[i]] = local[i];
+        for (var i = 0; i < disk.Count; i++) if (diskSlots[i] >= 0) dBySlot[diskSlots[i]] = disk[i];
+
+        var result = new List<GlossaryEntry>();
+        for (var s = 0; s < _baseline.Count; s++)
+        {
+            var b = _baseline[s]; var l = lBySlot[s]; var d = dBySlot[s];
+            if (l is null && d is null) continue;                       // 双方都删了 → 删除
+            if (l is null)
+            {
+                // 本地删除：磁盘未改则删除生效；磁盘改过则保留磁盘版本（改胜过删，不静默丢对方修改）
+                if (!EntryContentEquals(d!, b)) result.Add(d!);
+                continue;
+            }
+            if (d is null)
+            {
+                // 磁盘删除：本地未改则删除生效；本地改过则保留本地版本
+                if (!EntryContentEquals(l, b))
+                {
+                    RecordTargetChange(b, l, now);
+                    result.Add(l);
+                }
+                continue;
+            }
+            result.Add(MergeEntry(b, d, l, now));
+        }
+        // 新增：两边都保留（先磁盘后本地）；只有“内容完全相同”的并发重复新增才去重，绝不把不同新增合成一条。
+        var seenAdditions = new HashSet<string>(StringComparer.Ordinal);
+        for (var i = 0; i < disk.Count; i++)
+            if (diskSlots[i] < 0 && seenAdditions.Add(EntryContentKey(disk[i]))) result.Add(disk[i]);
+        for (var i = 0; i < local.Count; i++)
+            if (localSlots[i] < 0 && seenAdditions.Add(EntryContentKey(local[i]))) result.Add(local[i]);
+        return result;
+    }
+
+    /// <summary>不合并的旧路径（首次保存/磁盘文件缺失/损坏留档后恢复）也照旧记录本地改译文的历史。</summary>
+    private void RecordLocalTargetChanges(IReadOnlyList<GlossaryEntry> list, long now)
+    {
+        if (_baseline.Count == 0) return;
+        var slots = MapToBaseline(list, _baselineKeys, _baselineRefs);
+        for (var i = 0; i < list.Count; i++)
+            if (slots[i] >= 0) RecordTargetChange(_baseline[slots[i]], list[i], now);
     }
 
     /// <summary>把所有条目的原文写法摊平（Source + Aliases）。</summary>
@@ -161,6 +386,7 @@ public sealed class GlossaryStore
                         Entries = new List<GlossaryEntry>();
                     }
                     ResetSnapshot();
+                    RememberDiskStamp(path);
                 });
             }
             catch (Exception ex)
@@ -210,32 +436,45 @@ public sealed class GlossaryStore
                 Directory.CreateDirectory(Path.GetDirectoryName(path)!);
                 var acquired = TranslationFileIo.RunLocked("Glossary", path, () =>
                 {
-                    // 写前若磁盘文件损坏（例如 Load 之后被外部改坏），先留档；留档失败就放弃覆盖，绝不丢证据。
+                    var now = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+                    // P2-C：在跨进程命名锁内重读磁盘 → 与本地基线/本地当前表三方合并 → 原子写。
+                    // 旧实例/旧格式/磁盘缺失/损坏留档后的路径都保留原语义，不做破坏性重写。
+                    List<GlossaryEntry>? disk = null;
                     if (File.Exists(path))
                     {
-                        string? bad = null;
-                        try { ReadEntries(path); }
-                        catch (Exception ex) { bad = ex.Message; }
-                        if (bad is not null && QuarantineCorrupt(path, "保存前发现损坏：" + bad) is null)
-                            throw new IOException("术语表损坏且留档失败，保留原文件不覆盖");
-                    }
-
-                    // 先记历史：谁改了译文，旧译法存进去（最多留 5 条）
-                    var now = DateTimeOffset.Now.ToUnixTimeMilliseconds();
-                    foreach (var e in Entries)
-                    {
-                        if (_snapshot.TryGetValue(e, out var old) && old != e.Target && !string.IsNullOrWhiteSpace(old))
+                        try { disk = ReadEntries(path); }
+                        catch (Exception ex)
                         {
-                            e.History.RemoveAll(h => h.OldTarget == e.Target);   // 改回来了就不留重复
-                            e.History.Add(new GlossaryHistoryItem { OldTarget = old, ChangedAt = now });
-                            while (e.History.Count > 5) e.History.RemoveAt(0);
-                            Log.Info($"术语「{e.Source}」译文改动：{old} → {e.Target}（旧译法已记录，可用于替换已有译文）");
+                            // 损坏：先留档；留档失败就放弃覆盖，绝不丢证据。留档成功后按本地表恢复写出（不做合并）。
+                            if (QuarantineCorrupt(path, "保存前发现损坏：" + ex.Message) is null)
+                                throw new IOException("术语表损坏且留档失败，保留原文件不覆盖");
+                            disk = null;
                         }
-                        _snapshot[e] = e.Target;
                     }
 
-                    var json = JsonSerializer.Serialize(Entries, Options);
+                    List<GlossaryEntry> final;
+                    var merged = disk is not null && _baselineLoaded;
+                    if (merged)
+                    {
+                        final = MergeWithDisk(disk!, now);
+                    }
+                    else
+                    {
+                        // 首次保存（未 Load）/ 磁盘文件不存在：按原行为写本地表；仍记录本地译文改动历史。
+                        final = Entries.ToList();
+                        RecordLocalTargetChanges(final, now);
+                    }
+
+                    var json = JsonSerializer.Serialize(final, Options);
                     TranslationFileIo.WriteTextAtomic(path, json, backupOld: true);
+                    RememberDiskStamp(path);
+                    if (merged)
+                    {
+                        // 写盘成功后再替换内存列表（保留本地对象引用，UI 的条目绑定不失效），然后更新基线。
+                        Entries.Clear();
+                        Entries.AddRange(final);
+                    }
+                    ResetSnapshot();
                 });
                 if (!acquired) Log.Warn("保存术语表失败：等待其他 GTBox 进程释放术语表文件锁超时");
             }
@@ -243,7 +482,7 @@ public sealed class GlossaryStore
         }
     }
 
-    public IReadOnlyList<GlossaryEntry> ActiveFor(string? gameId) => Entries
+    public IReadOnlyList<GlossaryEntry> ActiveFor(string? gameId) => SnapshotEntries()
         .Where(e => e.Enabled
                     && !string.IsNullOrWhiteSpace(e.Source)
                     && !string.IsNullOrWhiteSpace(e.Target)   // 只填了原文的半成品不能生效，否则译文里这个词会直接消失
@@ -513,7 +752,7 @@ public sealed class GlossaryStore
     public List<(string source, List<string> targets)> FindConflicts()
     {
         var groups = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
-        foreach (var e in Entries.Where(e => e.Enabled && !string.IsNullOrWhiteSpace(e.Target)))
+        foreach (var e in SnapshotEntries().Where(e => e.Enabled && !string.IsNullOrWhiteSpace(e.Target)))
         {
             foreach (var src in SourcesOf(e))
             {
@@ -608,6 +847,67 @@ public sealed class TranslationCache
     // 翻译是并发的（批量 + 本机 HTTP 服务），Dictionary 不是线程安全的，必须加锁
     private readonly object _gate = new();
 
+    // P1-B：容量上限。条目数或总字符数超限时在 Save 内淘汰最旧的条目；本轮尚未落盘的新条目（_pendingWrites）不淘汰。
+    internal const int MaxEntries = 20000;
+    internal const long MaxChars = 8_000_000;
+    // P1-B：缓存代次（旁路文件 translation-cache.json.gen，旧格式缓存文件仍是纯 JSON 字典）。
+    // Clear 在命名锁内把代次 +1；其它实例 Save 时发现磁盘代次比自己认识的新，就丢掉旧内存（只保留本次待写的新 key），不再复活旧键。
+    private long _generation;
+    // Clear 时若拿不到命名锁：记住“待清空”，下次 Save 拿到锁后先推进代次并删文件，避免旧条目被合并回来。
+    private bool _clearPending;
+    private static string GenerationPath => AppPaths.CacheFile + ".gen";
+
+    private static bool TryReadGeneration(out long generation)
+    {
+        generation = 0;
+        try
+        {
+            var p = GenerationPath;
+            if (!File.Exists(p)) return true;   // 老格式：没有代次旁路文件 = 第 0 代
+            generation = long.TryParse(File.ReadAllText(p, Encoding.UTF8).Trim(), out var g) && g > 0 ? g : 0;
+            return true;
+        }
+        catch { return false; }   // 瞬时读失败：不要误判成代次回退到 0
+    }
+
+    private static void WriteGeneration(long generation)
+        => TranslationFileIo.WriteTextAtomic(GenerationPath, generation.ToString(System.Globalization.CultureInfo.InvariantCulture));
+
+    /// <summary>换代（Clear）后丢掉本实例的旧内存，只保留本次 Set 过、尚未落盘的新 key。</summary>
+    private void DropStaleAfterGenerationChange()
+    {
+        if (_pendingWrites.Count == 0)
+        {
+            _map.Clear();
+            return;
+        }
+        foreach (var key in _map.Keys.Where(k => !_pendingWrites.Contains(k)).ToList()) _map.Remove(key);
+    }
+
+    /// <summary>读写入口顺手观察清空代次：发现别的实例 Clear 过就立刻作废旧内存（避免旧实例继续命中/写回旧键）。</summary>
+    private void ObserveGeneration()
+    {
+        if (!TryReadGeneration(out var diskGen)) return;
+        if (diskGen == _generation) return;
+        DropStaleAfterGenerationChange();
+        _generation = diskGen;
+    }
+
+    /// <summary>容量淘汰（FIFO，依赖 Dictionary 插入顺序）：优先删最旧的、非本轮写入的条目；本轮新写入一条不删。</summary>
+    private void EvictOverflow(Dictionary<string, string> merged)
+    {
+        long chars = 0;
+        foreach (var kv in merged) chars += kv.Key.Length + kv.Value.Length;
+        if (merged.Count <= MaxEntries && chars <= MaxChars) return;
+        foreach (var key in merged.Keys.ToList())
+        {
+            if (merged.Count <= MaxEntries && chars <= MaxChars) break;
+            if (_pendingWrites.Contains(key)) continue;
+            chars -= key.Length + merged[key].Length;
+            merged.Remove(key);
+        }
+    }
+
     public int Count { get { lock (_gate) return _map.Count; } }
 
     private static Dictionary<string, string> ParseCache(string text)
@@ -647,12 +947,20 @@ public sealed class TranslationCache
         lock (_gate)
         {
             var path = AppPaths.CacheFile;
-            if (!File.Exists(path)) return;   // 首次运行：保持内存现状（新实例为空）
             bool acquired;
             try
             {
                 acquired = TranslationFileIo.RunLocked("Cache", path, () =>
                 {
+                    // 先看代次：别的实例 Clear 过（或本机服务持有的旧实例）→ 旧内存作废，不能继续当缓存命中/写回。
+                    if (TryReadGeneration(out var diskGen) && diskGen != _generation)
+                    {
+                        _map.Clear();
+                        _pendingWrites.Clear();
+                        _dirty = false;
+                        _generation = diskGen;
+                    }
+                    if (!File.Exists(path)) return;   // 首次运行或刚被清空：保持（已按代次清理过的）内存现状
                     string text;
                     try { text = File.ReadAllText(path, Encoding.UTF8); }
                     catch (Exception ex)
@@ -693,8 +1001,8 @@ public sealed class TranslationCache
     {
         lock (_gate)
         {
-            if (!_dirty && !force) return;
-            if (!force && (DateTime.UtcNow - _lastSave).TotalSeconds < 5) return;
+            if (!_dirty && !force && !_clearPending) return;
+            if (!force && !_clearPending && (DateTime.UtcNow - _lastSave).TotalSeconds < 5) return;
             try
             {
                 var path = AppPaths.CacheFile;
@@ -702,6 +1010,20 @@ public sealed class TranslationCache
                 // GUI 与 CLI 共用同一缓存文件：命名互斥锁内“读磁盘最新有效表 → 按 key 合并 → 原子替换”。
                 var acquired = TranslationFileIo.RunLocked("Cache", path, () =>
                 {
+                    if (_clearPending)
+                    {
+                        var clearGen = Math.Max(TryReadGeneration(out var seenGen) ? seenGen : 0, _generation) + 1;
+                        WriteGeneration(clearGen);
+                        _generation = clearGen;
+                        if (File.Exists(path)) File.Delete(path);
+                        _clearPending = false;
+                    }
+                    if (TryReadGeneration(out var diskGen) && diskGen != _generation)
+                    {
+                        // 其它实例已 Clear：本实例内存里的旧键全部作废（只保留本次新 Set 的待写 key），避免旧键复活。
+                        DropStaleAfterGenerationChange();
+                        _generation = diskGen;
+                    }
                     var merged = new Dictionary<string, string>(_map, StringComparer.Ordinal);
                     if (File.Exists(path))
                     {
@@ -725,6 +1047,7 @@ public sealed class TranslationCache
                         }
                     }
                     // 磁盘有而内存没有的条目已在 merged；内存新增的条目也已在 merged；合并后回填内存。
+                    EvictOverflow(merged);
                     TranslationFileIo.WriteTextAtomic(path, JsonSerializer.Serialize(merged, Options));
                     _map = merged;
                     _pendingWrites.Clear();
@@ -746,16 +1069,25 @@ public sealed class TranslationCache
             _dirty = false;
             try
             {
-                // Clear 是显式清空：删除缓存文件，不能走合并保存（否则刚清掉的内存会被磁盘旧条目补回来）。
+                // Clear 是显式清空：先推进代次（让其它仍持有旧内存的实例在下次 Load/Save 时作废旧键），再删除缓存文件。
                 var path = AppPaths.CacheFile;
                 var acquired = TranslationFileIo.RunLocked("Cache", path, () =>
                 {
+                    var next = Math.Max(TryReadGeneration(out var seenGen) ? seenGen : 0, _generation) + 1;
+                    try { WriteGeneration(next); }
+                    catch (Exception ex) { Log.Warn("写入翻译缓存清空代次失败（仍会删除缓存文件）：" + ex.Message); }
+                    _generation = next;
                     if (File.Exists(path)) File.Delete(path);
                 });
                 if (!acquired)
                 {
-                    _dirty = true;
+                    _clearPending = true;
                     Log.Warn("清空翻译缓存失败：等待其他 GTBox 进程释放翻译缓存文件锁超时");
+                }
+                else
+                {
+                    _dirty = false;
+                    _clearPending = false;
                 }
             }
             catch (Exception ex)
@@ -774,13 +1106,18 @@ public sealed class TranslationCache
 
     public bool TryGet(string key, out string value)
     {
-        lock (_gate) return _map.TryGetValue(key, out value!);
+        lock (_gate)
+        {
+            ObserveGeneration();
+            return _map.TryGetValue(key, out value!);
+        }
     }
 
     public void Set(string key, string value)
     {
         lock (_gate)
         {
+            ObserveGeneration();
             _map[key] = value;
             _pendingWrites.Add(key);
             _dirty = true;
@@ -835,6 +1172,9 @@ public sealed class TranslationService
 
     /// <summary>本次运行是否自动放大过 max_tokens（思考模型把额度吃光时）。</summary>
     public int EscalatedTokens { get; private set; }
+
+    /// <summary>P1-B：本次 run 是否因达到 usage 预算上限而被服务内部叫停（调用方据此显示预算文案）。</summary>
+    public bool BudgetStopped { get; private set; }
 
     // P1-6：本轮 token 用量（仅在 provider 返回 usage 时累计；每次 RunAsync 重置）。
     private long _runPromptTokens, _runCompletionTokens, _runTotalTokens;
@@ -1005,10 +1345,17 @@ public sealed class TranslationService
         ArgumentNullException.ThrowIfNull(cache);
         // 捕获进 lambda 之后，可空分析不再认前面的断言，这里换成明确的非空局部变量
         var gl = glossary ?? throw new ArgumentNullException(nameof(glossary));
+        // P1-B：诊断状态按 run 重置（队列复用同一个 service 时，后一项不能带出前一项的提示/耗时）。
+        UsedThinkingFallback = false;
+        EscalatedTokens = 0;
+        BudgetStopped = false;
+        ChunkTimings.Clear();
         Interlocked.Exchange(ref _runPromptTokens, 0);
         Interlocked.Exchange(ref _runCompletionTokens, 0);
         Interlocked.Exchange(ref _runTotalTokens, 0);
         Interlocked.Exchange(ref _runUsageResponses, 0);
+        using var budgetCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        var runCt = budgetCts.Token;
 
         var targets = project.Segments.Where(selector).ToList();
         if (targets.Count == 0)
@@ -1019,6 +1366,12 @@ public sealed class TranslationService
 
         var provider = TranslationProviders.Create(settings.ProviderId);
         var providerSettings = settings.GetProvider(settings.ProviderId);
+        // P1-B：预算预检下沉到服务层（试翻/外部/本机服务等都绕不过）；达到预算时不发任何请求。
+        if (UsageLedger.IsBudgetReached(settings))
+        {
+            BudgetStopped = true;
+            throw new OperationCanceledException("累计 token 已达到预算上限，已阻止继续翻译。");
+        }
         var ctx = new ProviderContext
         {
             Settings = providerSettings,
@@ -1057,6 +1410,15 @@ public sealed class TranslationService
         int totalChunks = chunks.Count;
         int saveFailed = 0;
         Exception? saveFailure = null;
+        // P1-B：每个 chunk 完成后在服务层比较“历史累计 + 本轮已用”；达到预算就取消 linked token，
+        // 不再依赖 UI Progress 回调（Post 到 UI 线程有延迟，试翻/外部/服务此前甚至没有该回调）。
+        void CheckBudgetAfterUsage()
+        {
+            if (BudgetStopped || !UsageLedger.IsBudgetReached(settings, RunTotalTokens)) return;
+            BudgetStopped = true;
+            Log.Warn($"翻译达到 token 预算上限（累计 {UsageLedger.CumulativeTokens(settings, RunTotalTokens):N0} / {settings.UsageBudgetTokens:N0}），已停止后续请求");
+            try { budgetCts.Cancel(); } catch { }
+        }
         // 周期/最终保存串行执行，避免多个 chunk 同时触发 checkpoint 让快照/队列次序错乱。
         var saveGate = new SemaphoreSlim(1, 1);
 
@@ -1101,7 +1463,7 @@ public sealed class TranslationService
         var tasks = chunks.Select(async chunk =>
         {
             var chunkNo = System.Threading.Interlocked.Increment(ref chunkCounter);
-            await gate.WaitAsync(ct);
+            await gate.WaitAsync(runCt);
             var chunkSw = System.Diagnostics.Stopwatch.StartNew();
             progress?.Report(new TranslationProgress
             {
@@ -1110,7 +1472,7 @@ public sealed class TranslationService
             });
             try
             {
-                ct.ThrowIfCancellationRequested();
+                runCt.ThrowIfCancellationRequested();
                 var pending = new List<PendingItem>();
 
                 foreach (var seg in chunk.Segments)
@@ -1146,6 +1508,7 @@ public sealed class TranslationService
                     return;
                 }
 
+                runCt.ThrowIfCancellationRequested();
                 var chunkCtx = new ProviderContext
                 {
                     Settings = ctx.Settings, Http = ctx.Http, TimeoutSeconds = ctx.TimeoutSeconds,
@@ -1156,9 +1519,13 @@ public sealed class TranslationService
                 try
                 {
                     (results, lastError) = await TranslatePendingAsync(provider, pending,
-                        project.SourceLang, project.TargetLang, chunkCtx, chunk.Hint, settings.RetryCount, ct);
+                        project.SourceLang, project.TargetLang, chunkCtx, chunk.Hint, settings.RetryCount, runCt);
                 }
-                finally { AccumulateUsage(chunkCtx); }
+                finally
+                {
+                    AccumulateUsage(chunkCtx);
+                    CheckBudgetAfterUsage();
+                }
 
                 if (results is null || results.Count != pending.Count)
                 {

@@ -18,11 +18,18 @@ public static partial class SelfTest
             var v1 = UpdateChecker.ParseVersion("1.48.0");
             var v2 = UpdateChecker.ParseVersion("v1.48.0");
             var v3 = UpdateChecker.ParseVersion("1.48");
+            var badVersions = new[]
+            {
+                "1..2", "1.+2", "1.2.", ".1.2", "01.2", "1.02", " 1.2", "1.2 ", "+1.2", "-1.2",
+                "1.2+build", "1.2.3.4", "1", "v", "vv1.2", "1.2.-3", "1.2.3 "
+            };
+            var badVersionsRejected = badVersions.All(v => UpdateChecker.ParseVersion(v) is null);
             Check("更新：版本号解析",
                 v1 == new Version(1, 48, 0, 0) && v2 == v1 && v3 == new Version(1, 48, 0, 0) &&
                 UpdateChecker.ParseVersion("abc") is null && UpdateChecker.ParseVersion("") is null &&
-                UpdateChecker.ParseVersion("1") is null,
-                $"{v1} / {v2} / {v3}");
+                UpdateChecker.ParseVersion("1") is null && UpdateChecker.ParseVersion(null) is null &&
+                badVersionsRejected,
+                $"{v1} / {v2} / {v3}; 非法版本全部拒绝={badVersionsRejected}");
 
             Check("更新：新旧判断",
                 UpdateChecker.IsNewer(new Version(1, 48, 0), new Version(1, 47, 9)) &&
@@ -114,6 +121,8 @@ public static partial class SelfTest
             var noShaPkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "https://example.com/GTBox-Setup.exe", Sha256 = "", Size = 1024 };
             var badShaPkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "https://example.com/GTBox-Setup.exe", Sha256 = new string('z', 64), Size = 1024 };
             var hugePkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "https://example.com/GTBox-Setup.exe", Sha256 = goodShaForUsability, Size = UpdateChecker.MaxDownloadBytes + 1 };
+            var zeroSizePkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "https://example.com/GTBox-Setup.exe", Sha256 = goodShaForUsability, Size = 0 };
+            var negativeSizePkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "https://example.com/GTBox-Setup.exe", Sha256 = goodShaForUsability, Size = -1 };
             var emptyUrlPkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "", Sha256 = goodShaForUsability, Size = 1024 };
             // 绿色版只看真正会打开的发布页 PageUrl；安装包 Url/SHA/大小都不参与绿色版可用性判断。
             var greenHttpsPagePkg = new UpdateInfo { Version = new Version(9, 9, 9), Url = "", Sha256 = "", Size = 0, PageUrl = "https://example.com/releases" };
@@ -188,16 +197,24 @@ public static partial class SelfTest
             Check("更新可用性：绿色版发布页 http 非回环 / javascript: / file: 一律拒绝，原因为“发布页地址不是 HTTPS，无法打开”",
                 greenInsecurePageRejected && greenJavascriptRejected && greenFileRejected && greenBadPageReasonsOk,
                 $"http={greenInsecurePageRejected}({greenInsecurePageReason}) js={greenJavascriptRejected}({greenJavascriptReason}) file={greenFileRejected}({greenFileReason})");
+            var zeroInstalledRejected = !MainViewModel.IsUsableUpdate(zeroSizePkg, installed: true, out var zeroSizeReason);
+            var negativeInstalledRejected = !MainViewModel.IsUsableUpdate(negativeSizePkg, installed: true, out var negativeSizeReason);
+            var zeroGreenStillUsable = MainViewModel.IsUsableUpdate(zeroSizePkg, installed: false, out _);
+            Check("更新可用性：安装版拒绝 size<=0（缺失/非法大小），绿色版仍只校验发布页",
+                zeroInstalledRejected && negativeInstalledRejected && zeroGreenStillUsable &&
+                zeroSizeReason.Contains("大小") && negativeSizeReason.Contains("大小"),
+                $"zero={zeroInstalledRejected}({zeroSizeReason}) negative={negativeInstalledRejected}({negativeSizeReason}) green={zeroGreenStillUsable}");
 
             // ── 2. 清单解析 ──
-            var manifestJson = """
+            var validManifestSha = new string('a', 64);
+            var manifestJson = $$"""
             {"version":"1.48.1","url":"https://example.com/GTBox-Setup.exe",
-             "sha256":"ABC123","size":52608075,"notes":"修了点东西","page":"https://example.com/releases"}
+             "sha256":"{{validManifestSha}}","size":52608075,"notes":"修了点东西","page":"https://example.com/releases"}
             """;
             var info = UpdateChecker.Parse(manifestJson);
             Check("更新：清单解析",
                 info is not null && info.VersionText == "1.48.1" && info.Size == 52608075 &&
-                info.Sha256 == "ABC123" && info.Notes.Contains("修了") && info.SizeMb > 50,
+                info.Sha256 == validManifestSha && info.Notes.Contains("修了") && info.SizeMb > 50,
                 $"{info?.VersionText} / {info?.SizeMb:0.0} MB");
 
             Check("更新：坏清单不崩",
@@ -205,6 +222,32 @@ public static partial class SelfTest
                 UpdateChecker.Parse("""{"version":"","url":"x"}""") is null &&
                 UpdateChecker.Parse("""{"version":"1.0.0"}""") is null,
                 "非法 JSON / 缺字段都返回 null");
+
+            var strictBadManifests = new[]
+            {
+                // size 缺失 / 0 / 负数 / 非整数 / 字符串 / 超过 512MB 上限
+                $$"""{"version":"1.48.1","url":"https://example.com/GTBox-Setup.exe","sha256":"{{validManifestSha}}"}""",
+                $$"""{"version":"1.48.1","url":"https://example.com/GTBox-Setup.exe","sha256":"{{validManifestSha}}","size":0}""",
+                $$"""{"version":"1.48.1","url":"https://example.com/GTBox-Setup.exe","sha256":"{{validManifestSha}}","size":-1}""",
+                $$"""{"version":"1.48.1","url":"https://example.com/GTBox-Setup.exe","sha256":"{{validManifestSha}}","size":1024.5}""",
+                $$"""{"version":"1.48.1","url":"https://example.com/GTBox-Setup.exe","sha256":"{{validManifestSha}}","size":"1024"}""",
+                $$"""{"version":"1.48.1","url":"https://example.com/GTBox-Setup.exe","sha256":"{{validManifestSha}}","size":{{UpdateChecker.MaxDownloadBytes + 1}}}""",
+                // sha256 缺失 / 过短 / 非十六进制 / 带空白
+                """{"version":"1.48.1","url":"https://example.com/GTBox-Setup.exe","size":1024}""",
+                """{"version":"1.48.1","url":"https://example.com/GTBox-Setup.exe","sha256":"ABC123","size":1024}""",
+                $$"""{"version":"1.48.1","url":"https://example.com/GTBox-Setup.exe","sha256":"{{new string('z', 64)}}","size":1024}""",
+                $$"""{"version":"1.48.1","url":"https://example.com/GTBox-Setup.exe","sha256":" {{validManifestSha}} ","size":1024}""",
+                // 畸形版本 / url 缺失或空白
+                $$"""{"version":"1..2","url":"https://example.com/GTBox-Setup.exe","sha256":"{{validManifestSha}}","size":1024}""",
+                $$"""{"version":"1.+2","url":"https://example.com/GTBox-Setup.exe","sha256":"{{validManifestSha}}","size":1024}""",
+                $$"""{"version":"01.2.3","url":"https://example.com/GTBox-Setup.exe","sha256":"{{validManifestSha}}","size":1024}""",
+                $$"""{"version":"1.2.3.4","url":"https://example.com/GTBox-Setup.exe","sha256":"{{validManifestSha}}","size":1024}""",
+                $$"""{"version":"1.48.1","sha256":"{{validManifestSha}}","size":1024}""",
+                $$"""{"version":"1.48.1","url":"   ","sha256":"{{validManifestSha}}","size":1024}"""
+            };
+            var strictRejected = strictBadManifests.All(m => UpdateChecker.Parse(m) is null);
+            Check("更新：清单严格解析拒绝 size<=0/超限/缺失、短或非十六进制 sha256、畸形版本与缺失 url",
+                strictRejected, $"坏清单样例 {strictBadManifests.Length} 个全部返回 null={strictRejected}");
 
             // ── 3. 本地假服务器：清单 + 安装包 + 校验 ──
             var dir = Path.Combine(AppPaths.DataDir, "selftest-update");
@@ -296,6 +339,24 @@ public static partial class SelfTest
                 Version = remote.Version, Url = remote.Url, Sha256 = goodSha, Size = payload.Length + 100
             }, badSizeTarget).GetAwaiter().GetResult();
             Check("更新：下载字节数与清单 size 不符要拒绝并删除", !badSizeOk && !File.Exists(badSizeTarget), $"返回 {badSizeOk}");
+
+            // size<=0 / 超过上限：即使 sha 合法、URL 是回环可访问地址，也必须在发请求/落盘前拒绝。
+            var zeroSizeTarget = Path.Combine(dir, "zerosize.exe");
+            var zeroSizeOk = UpdateChecker.DownloadAsync(new UpdateInfo
+            {
+                Version = remote.Version, Url = remote.Url, Sha256 = goodSha, Size = 0
+            }, zeroSizeTarget).GetAwaiter().GetResult();
+            var negativeSizeOk = UpdateChecker.DownloadAsync(new UpdateInfo
+            {
+                Version = remote.Version, Url = remote.Url, Sha256 = goodSha, Size = -1
+            }, zeroSizeTarget).GetAwaiter().GetResult();
+            var overMaxSizeOk = UpdateChecker.DownloadAsync(new UpdateInfo
+            {
+                Version = remote.Version, Url = remote.Url, Sha256 = goodSha, Size = UpdateChecker.MaxDownloadBytes + 1
+            }, zeroSizeTarget).GetAwaiter().GetResult();
+            Check("更新：直接构造的 UpdateInfo size<=0/超限必须拒绝下载（不落盘）",
+                !zeroSizeOk && !negativeSizeOk && !overMaxSizeOk && !File.Exists(zeroSizeTarget) && !File.Exists(zeroSizeTarget + ".part"),
+                $"zero={zeroSizeOk} negative={negativeSizeOk} overMax={overMaxSizeOk}");
 
             // ── 4. 当前版本 / 安装形态 ──
             Check("更新：当前版本可读", UpdateService.CurrentVersion.Major >= 1,

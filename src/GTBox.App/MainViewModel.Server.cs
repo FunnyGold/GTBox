@@ -83,7 +83,8 @@ public partial class MainViewModel
             glossary.Load();
             var cache = new TranslationCache();
             cache.Load();
-            _server = new LocalTranslationServer(Settings.LocalServerPort, Settings, glossary, cache);
+            // P1-B：本机服务与界面共用同一个 Settings 实例；服务后台线程累计 usage 后通过回调切回 UI 线程去抖落盘。
+            _server = new LocalTranslationServer(Settings.LocalServerPort, Settings, glossary, cache, OnServerUsageChanged);
             var (ok, message) = _server.Start();
             if (!ok)
             {
@@ -119,6 +120,22 @@ public partial class MainViewModel
         {
             LocalServerStatus = "停止失败：" + ex.Message;
         }
+    }
+
+    /// <summary>P1-B：本机翻译服务的 usage 回调（可能来自后台线程）；只做去抖落盘与统计刷新，失败只记日志。</summary>
+    private void OnServerUsageChanged(AppSettings settings)
+    {
+        try
+        {
+            var dispatcher = System.Windows.Application.Current?.Dispatcher;
+            if (dispatcher is null) { TrySaveSettings("保存本机翻译服务 usage", showDialog: false); return; }
+            dispatcher.BeginInvoke(new Action(() =>
+            {
+                try { SaveSettingsDebounced(); RefreshStats(); }
+                catch (Exception ex) { Log.Warn("刷新本机翻译服务 usage 失败：" + ex.Message); }
+            }));
+        }
+        catch (Exception ex) { Log.Warn("本机翻译服务 usage 回调失败：" + ex.Message); }
     }
 
     // ───────────── Godot pck（在「外部文件」页）─────────────

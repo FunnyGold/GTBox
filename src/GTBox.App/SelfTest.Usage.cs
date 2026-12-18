@@ -67,6 +67,172 @@ public static partial class SelfTest
 
         TestRetryUsageAccumulation();
         TestRunUsageAccounting();
+        TestP1BBillingAndDiagnostics();
+    }
+
+    /// <summary>P1-B：usage 边角 / Extra 保护 / 服务层预算 / 诊断按 run 重置 / 术语并发读取。</summary>
+    private static void TestP1BBillingAndDiagnostics()
+    {
+        try
+        {
+            var pctx = new ProviderContext { Settings = new ProviderSettings(), Http = new HttpClient() };
+            pctx.AddUsage(100, 50, 0);
+            pctx.AddUsage(10, 5, null);
+            pctx.AddUsage(null, 7, 12);
+            pctx.AddUsage(0, 0, 0);
+            Check("P1-B usage：total=0/缺字段用 prompt+completion 兜底，全 0 不计次数",
+                pctx.AccumulatedPromptTokens == 110 && pctx.AccumulatedCompletionTokens == 62
+                && pctx.AccumulatedTotalTokens == 177 && pctx.UsageResponseCount == 3,
+                $"{pctx.AccumulatedPromptTokens}/{pctx.AccumulatedCompletionTokens}/{pctx.AccumulatedTotalTokens}/{pctx.UsageResponseCount}");
+
+            static AppSettings S(bool disableThinking = false, int maxTokens = 1024)
+            {
+                var s = new AppSettings
+                {
+                    ProviderId = "openai", SourceLang = "ja", TargetLang = "zh-CN", ContextScope = "off",
+                    Concurrency = 1, CacheEnabled = false, UseGlossary = false, ProtectControlCodes = false,
+                    BatchOverride = 1, RetryCount = 0
+                };
+                var p = s.GetProvider("openai");
+                p.ApiKey = "test-key"; p.BaseUrl = "http://localhost/v1"; p.Model = "test-model";
+                p.MaxCharsPerRequest = 2000; p.MaxTokens = maxTokens; p.DisableThinking = disableThinking;
+                return s;
+            }
+            static TranslationProject P(string id, int count = 1)
+            {
+                var p = new TranslationProject
+                {
+                    GameId = id, GameTitle = id, EngineId = "mv", SourceLang = "ja", TargetLang = "zh-CN", ProviderId = "openai"
+                };
+                for (var i = 0; i < count; i++)
+                    p.Segments.Add(new Segment
+                    {
+                        Id = id + i, File = "Map001.json", Locator = i.ToString(), Kind = "message", Original = "こんにちは"
+                    });
+                return p;
+            }
+
+            // Extra 不得覆盖 max_tokens/model/messages/stream；放大重试必须真发 2048。
+            {
+                var s = S(disableThinking: true, maxTokens: 1024);
+                s.GetProvider("openai").Extra =
+                    "{\"max_tokens\":32,\"model\":\"evil-model\",\"messages\":[],\"stream\":true,\"seed\":42}";
+                var h = new ScriptedUsageHandler(
+                    (HttpStatusCode.OK, UsageJson("", "length", 100, 900, 0, "思考把额度吃光")),
+                    (HttpStatusCode.OK, UsageJson("[\"你好\"]", "stop", 100, 50, 150)));
+                var svc = new TranslationService(new HttpClient(h));
+                svc.RunAsync(P("p1b-extra"), s, new GlossaryStore(), new TranslationCache(), _ => true, null, default,
+                    (_, _, _) => true, preview: true).GetAwaiter().GetResult();
+                var first = h.RequestBodies.Count > 0 ? h.RequestBodies[0] : "";
+                var second = h.RequestBodies.Count > 1 ? h.RequestBodies[1] : "";
+                Check("P1-B Extra：不覆盖协议字段，/no_think 与放大后的 max_tokens=2048 真实生效",
+                    h.RequestBodies.Count == 2 && first.Contains("\"seed\":42") && first.Contains("/no_think")
+                    && first.Contains("\"model\":\"test-model\"") && !first.Contains("evil-model")
+                    && first.Contains("\"max_tokens\":1024") && !first.Contains("\"stream\"")
+                    && second.Contains("\"max_tokens\":2048") && second.Contains("/no_think")
+                    && svc.EscalatedTokens == 2048 && svc.RunTotalTokens == 1150 && svc.RunUsageResponses == 2,
+                    $"req={h.RequestBodies.Count} esc={svc.EscalatedTokens} total={svc.RunTotalTokens}");
+            }
+
+            // 服务层预算：preview 在首个 chunk 达预算后取消后续请求；本轮已产生 usage 仍由 ledger 入账。
+            {
+                var s = S();
+                s.UsageBudgetTokens = 100;
+                var h = new ScriptedUsageHandler(
+                    (HttpStatusCode.OK, UsageJson("[\"你好\"]", "stop", 100, 40, 140)),
+                    (HttpStatusCode.OK, UsageJson("[\"你好\"]", "stop", 10, 5, 15)));
+                var svc = new TranslationService(new HttpClient(h));
+                Exception? error = null;
+                try
+                {
+                    svc.RunAsync(P("p1b-budget", 2), s, new GlossaryStore(), new TranslationCache(), _ => true, null, default,
+                        (_, _, _) => true, preview: true).GetAwaiter().GetResult();
+                }
+                catch (Exception ex) { error = ex; }
+                Check("P1-B 预算：preview 服务层在首个 chunk 达预算后叫停（只发 1 次）且本轮 usage 可入账",
+                    error is OperationCanceledException && svc.BudgetStopped && h.RequestBodies.Count == 1
+                    && svc.RunTotalTokens == 140 && UsageLedger.Accumulate(s, svc)
+                    && s.UsagePromptTokensTotal == 100 && s.UsageCompletionTokensTotal == 40 && s.UsageRequestsTotal == 1,
+                    $"error={error?.GetType().Name} req={h.RequestBodies.Count} total={svc.RunTotalTokens}");
+            }
+
+            // 队列复用同一 service：下一次 run 重置 EscalatedTokens / UsedThinkingFallback / ChunkTimings。
+            {
+                var s = S(disableThinking: true, maxTokens: 1024);
+                var h = new ScriptedUsageHandler(
+                    (HttpStatusCode.OK, UsageJson("", "length", 100, 900, 1000, "思考把额度吃光")),
+                    (HttpStatusCode.OK, UsageJson("[\"你好\"]", "stop", 100, 50, 150)),
+                    (HttpStatusCode.OK, UsageJson("[\"你好\"]", "stop", 10, 5, 15)),
+                    (HttpStatusCode.OK, UsageJson("[\"你好\"]", "stop", 10, 5, 15)));
+                var svc = new TranslationService(new HttpClient(h));
+                svc.RunAsync(P("p1b-diag"), s, new GlossaryStore(), new TranslationCache(), _ => true, null, default,
+                    (_, _, _) => true, preview: true).GetAwaiter().GetResult();
+                var firstEsc = svc.EscalatedTokens == 2048;
+                var s2 = S();
+                s2.UsageBudgetTokens = 1;
+                Exception? error = null;
+                try
+                {
+                    svc.RunAsync(P("p1b-diag2", 2), s2, new GlossaryStore(), new TranslationCache(), _ => true, null, default,
+                        (_, _, _) => true, preview: true).GetAwaiter().GetResult();
+                }
+                catch (Exception ex) { error = ex; }
+                Check("P1-B 队列诊断：同一 service 下一次 run 重置 EscalatedTokens/UsedThinkingFallback/ChunkTimings",
+                    firstEsc && error is OperationCanceledException && svc.EscalatedTokens == 0 && !svc.UsedThinkingFallback
+                    && svc.ChunkTimings.Count == 0 && svc.RunTotalTokens == 15,
+                    $"firstEsc={firstEsc} error={error?.GetType().Name} esc={svc.EscalatedTokens} timings={svc.ChunkTimings.Count}");
+            }
+
+            // 术语读取端快照：UI 直接增删 Entries 时后台 Protect/Enforce/HitsAny 不抛“集合已修改”。
+            {
+                var g = new GlossaryStore();
+                g.Entries.Clear();
+                for (var i = 0; i < 20; i++)
+                    g.Entries.Add(new GlossaryEntry { Source = "Term" + i, Target = "术语" + i, Enabled = true });
+                var errors = 0;
+                var firstError = "";
+                var readers = Enumerable.Range(0, 4).Select(_ => Task.Run(() =>
+                {
+                    try
+                    {
+                        for (var i = 0; i < 400; i++)
+                        {
+                            g.Protect("Term1 和 Term5", "g");
+                            g.HitsAny("Term2");
+                            g.Enforce("Term1 / Term3", "g", out _);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Interlocked.Increment(ref errors);
+                        if (firstError.Length == 0) firstError = ex.GetType().Name + ": " + ex.Message;
+                    }
+                })).ToArray();
+                var writer = Task.Run(() =>
+                {
+                    try
+                    {
+                        for (var i = 0; i < 300; i++)
+                        {
+                            g.Entries.Add(new GlossaryEntry { Source = "Tmp" + i, Target = "临时" + i, Enabled = true });
+                            if (g.Entries.Count > 30) g.Entries.RemoveAt(g.Entries.Count - 1);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Interlocked.Increment(ref errors);
+                        if (firstError.Length == 0) firstError = ex.GetType().Name + ": " + ex.Message;
+                    }
+                });
+                Task.WaitAll(readers.Append(writer).ToArray());
+                Check("P1-B 术语并发：UI 增删时后台 Protect/Enforce/HitsAny 不抛集合已修改", errors == 0,
+                    "errors=" + errors + (firstError.Length > 0 ? " first=" + firstError : ""));
+            }
+        }
+        catch (Exception ex)
+        {
+            Check("P1-B 计费/诊断自测不崩", false, ex.GetType().Name + ": " + ex.Message);
+        }
     }
 
     /// <summary>自动关思考 / 放大 max_tokens 重试时，所有实际请求的 usage 都应回写并累计到本轮统计。</summary>

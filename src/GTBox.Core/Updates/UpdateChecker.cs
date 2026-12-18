@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Security.Cryptography;
 using System.Text.Json;
 
@@ -65,6 +66,11 @@ public static class UpdateChecker
     }
 
     /// <summary>解析清单文本（单独拆出来，方便自测）。格式不对返回 null，不抛异常。</summary>
+    /// <remarks>
+    /// 严格契约：version 必须是 2–3 段规范十进制（每段无符号、无前导零，允许单个 v/V 前缀兼容旧源）；
+    /// url 必须非空；sha256 必须是恰好 64 位十六进制；size 必须存在且为 (0, MaxDownloadBytes] 的整数。
+    /// 缺失/非法 sha256 或 size 直接视为坏清单，绝不默认 0 后继续提供下载。
+    /// </remarks>
     public static UpdateInfo? Parse(string json)
     {
         if (string.IsNullOrWhiteSpace(json)) return null;
@@ -83,12 +89,21 @@ public static class UpdateChecker
             var url = GetString(root, "url");
             if (string.IsNullOrWhiteSpace(url)) return null;
 
+            var sha256 = GetString(root, "sha256");
+            if (!IsValidSha256(sha256)) return null;
+
+            if (!root.TryGetProperty("size", out var sizeElement) ||
+                sizeElement.ValueKind != JsonValueKind.Number ||
+                !sizeElement.TryGetInt64(out var size) ||
+                size <= 0 || size > MaxDownloadBytes)
+                return null;
+
             return new UpdateInfo
             {
                 Version = version,
                 Url = url!,
-                Sha256 = GetString(root, "sha256") ?? "",
-                Size = GetLong(root, "size"),
+                Sha256 = sha256!,
+                Size = size,
                 Notes = GetString(root, "notes") ?? "",
                 PageUrl = GetString(root, "page") ?? ""
             };
@@ -99,17 +114,29 @@ public static class UpdateChecker
         }
     }
 
-    /// <summary>把 "1.48.0" / "v1.48.0" / "1.48" 都归一成三段 Version；四段或非法返回 null（避免显示/下载/pending 版本不一致）。</summary>
+    /// <summary>
+    /// 把 "1.48.0" / "v1.48.0" / "1.48" 归一成三段 Version；空段（1..2）、符号/加号（1.+2）、
+    /// 空白、前导零、非数字、四段或溢出都返回 null（避免显示/下载/pending 版本不一致）。
+    /// v/V 前缀仅作为旧清单兼容保留，发布脚本本身只生成不带前缀的 2–3 段版本。
+    /// </summary>
     public static Version? ParseVersion(string? text)
     {
-        if (string.IsNullOrWhiteSpace(text)) return null;
-        var s = text.Trim().TrimStart('v', 'V');
-        var parts = s.Split('.', StringSplitOptions.RemoveEmptyEntries);
+        if (string.IsNullOrEmpty(text)) return null;
+        var s = text.Length > 1 && (text[0] == 'v' || text[0] == 'V') ? text.Substring(1) : text;
+        var parts = s.Split('.');
         if (parts.Length is < 2 or > 3) return null;
 
         var nums = new int[4];
         for (int i = 0; i < parts.Length; i++)
-            if (!int.TryParse(parts[i], out nums[i]) || nums[i] < 0) return null;
+        {
+            var part = parts[i];
+            if (part.Length == 0) return null;
+            if (part.Length > 1 && part[0] == '0') return null;
+            foreach (var ch in part)
+                if (ch < '0' || ch > '9') return null;
+            if (!int.TryParse(part, NumberStyles.None, CultureInfo.InvariantCulture, out nums[i]) || nums[i] < 0)
+                return null;
+        }
         return new Version(nums[0], nums[1], nums[2], nums[3]);
     }
 
@@ -170,7 +197,8 @@ public static class UpdateChecker
         var expectedSha = (info.Sha256 ?? "").Trim();
         if (expectedSha.Length != 64 || !expectedSha.All(Uri.IsHexDigit)) return false;
         if (!IsAllowedDownloadUri(info.Url)) return false;
-        if (info.Size > MaxDownloadBytes) return false;
+        // 直接构造的 UpdateInfo 也要独立拒绝缺失/非法 size；不能依赖 Parse 的校验。
+        if (info.Size <= 0 || info.Size > MaxDownloadBytes) return false;
         var partPath = destPath + ".part";
         try { if (File.Exists(partPath)) File.Delete(partPath); } catch { }
         using var handler = new HttpClientHandler { AllowAutoRedirect = false };
@@ -296,6 +324,6 @@ public static class UpdateChecker
     private static string? GetString(JsonElement root, string name)
         => root.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
 
-    private static long GetLong(JsonElement root, string name)
-        => root.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetInt64(out var n) ? n : 0;
+    public static bool IsValidSha256(string? value)
+        => value is { Length: 64 } && value.All(Uri.IsHexDigit);
 }

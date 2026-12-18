@@ -94,7 +94,17 @@ public sealed class WpfHostAnchor : IHostOverlayAnchor
         return pt;
     }
 
-    public void ActivateHost() => _host.Activate();
+    // P1-A（M-7）：原生宿主里把焦点直接还给嵌入的游戏子窗口（WPF 层的鼠标事件被子窗口遮住收不到）；
+    // 其它 WPF 宿主（WebView2 运行时）恢复宿主窗口本身即可。
+    public void ActivateHost()
+    {
+        try
+        {
+            if (_host is NativeHostWindow native) native.FocusGameFromOverlay();
+            else _host.Activate();
+        }
+        catch { }
+    }
 
     public void Dispose()
     {

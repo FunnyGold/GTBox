@@ -141,10 +141,13 @@ public partial class MainViewModel
             .Where(e => string.IsNullOrWhiteSpace(e.Target) && !string.IsNullOrWhiteSpace(e.Source))
             .ToList();
         if (pending.Count == 0) { Ui.Info("所有条目都已有译文。"); return; }
+        // P1-B：外部文件与手动翻译共用同一预算预检（引擎/Key + 历史累计），超预算时不启动请求。
+        if (!PrepareProvider()) return;
 
         using var translateExternalBusy = AcquireBusy("翻译外部文件");
         BusyText = "翻译外部文件…";
         _cts = new CancellationTokenSource();
+        var service = new TranslationService();
         try
         {
             var glossary = new GlossaryStore();
@@ -184,9 +187,11 @@ public partial class MainViewModel
                 BusyText = $"翻译中 {p.Done}/{p.Total}";
             });
 
-            var service = new TranslationService();
-            await service.RunAsync(project, Settings, glossary, cache,
-                s => !s.Excluded && !s.HasTranslation, progress, _cts.Token, checkpoint: (_, _, _) => { });
+            // P1-B：外部文件的真实模型请求同样进 usage 总账（成功/取消/异常都在 finally 只记一次）。
+            var (_, usageText) = await RunTranslationWithUsageAccountingAsync(
+                () => service.RunAsync(project, Settings, glossary, cache,
+                    s => !s.Excluded && !s.HasTranslation, progress, _cts.Token, checkpoint: (_, _, _) => { }),
+                () => RecordRunTranslationUsage(service));
 
             foreach (var seg in project.Segments)
                 if (seg.HasTranslation && byId.TryGetValue(seg.Id, out var entry))
@@ -194,14 +199,20 @@ public partial class MainViewModel
 
             foreach (var row in ExternalRows) row.Refresh();
             var done = _externalDoc.Entries.Count(e => !string.IsNullOrWhiteSpace(e.Target));
-            ExternalStatus = $"已翻译 {project.DoneCount}，失败 {project.FailedCount}，共 {_externalDoc.Count} 条（{done} 条有译文）";
+            ExternalStatus = $"已翻译 {project.DoneCount}，失败 {project.FailedCount}，共 {_externalDoc.Count} 条（{done} 条有译文）"
+                             + (usageText.Length > 0 ? " · " + usageText : "");
             StatusText = ExternalStatus;
             RecordExternalHistory("外部文件 " + Path.GetFileName(ExternalPath), "manual",
                 project.FailedCount > 0, project.DoneCount, project.Total, 0);
         }
         catch (OperationCanceledException)
         {
-            ExternalStatus = "已停止";
+            if (service.BudgetStopped)
+            {
+                ExternalStatus = "已达 token 预算上限，已停止";
+                Ui.Info($"累计 token 已达到预算上限（预算 {Settings.UsageBudgetTokens:N0}），外部文件翻译已停止；已产生的 usage 已记入累计。");
+            }
+            else ExternalStatus = "已停止";
         }
         catch (Exception ex)
         {

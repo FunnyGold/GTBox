@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -50,16 +51,29 @@ public class CommandPalette : Window
 
         _search = new TextBox
         {
-            Height = 40, FontSize = 14, Padding = new Thickness(10, 7, 10, 7), Margin = new Thickness(16, 14, 16, 0),
+            Height = 40, FontSize = 14, Padding = new Thickness(10, 7, 10, 7), Margin = new Thickness(0),
             Background = B("#F5EEE0"), Foreground = B("#17140F"), CaretBrush = B("#17140F"),
             BorderBrush = B("#17140F"), BorderThickness = new Thickness(2),
-            VerticalContentAlignment = VerticalAlignment.Center,
-            ToolTip = "输入页面名或动作"
+            VerticalContentAlignment = VerticalAlignment.Center
         };
-        _search.TextChanged += (_, _) => Refresh();
+        AutomationProperties.SetName(_search, "搜索页面或动作");
+        var searchWrap = new Grid { Margin = new Thickness(16, 14, 16, 0), Height = 40 };
+        var placeholder = new TextBlock
+        {
+            Text = "搜索页面或动作…", Foreground = B("#8A8170"), FontSize = 13,
+            Margin = new Thickness(13, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
+            IsHitTestVisible = false
+        };
+        _search.TextChanged += (_, _) =>
+        {
+            placeholder.Visibility = string.IsNullOrEmpty(_search.Text) ? Visibility.Visible : Visibility.Collapsed;
+            Refresh();
+        };
         _search.KeyDown += OnSearchKey;
-        root.Children.Add(_search);
-        Grid.SetRow(_search, 1);
+        searchWrap.Children.Add(_search);
+        searchWrap.Children.Add(placeholder);
+        root.Children.Add(searchWrap);
+        Grid.SetRow(searchWrap, 1);
 
         _list = new ListBox
         {
@@ -74,7 +88,9 @@ public class CommandPalette : Window
         };
         var itemStyle = new Style(typeof(ListBoxItem));
         itemStyle.Setters.Add(new Setter(ForegroundProperty, B("#17140F")));
+        itemStyle.Setters.Add(new Setter(AutomationProperties.NameProperty, new System.Windows.Data.Binding("Title")));
         itemStyle.Setters.Add(new Setter(PaddingProperty, new Thickness(12, 8, 12, 8)));
+        itemStyle.Setters.Add(new Setter(MinHeightProperty, 36.0));
         itemStyle.Setters.Add(new Setter(HorizontalContentAlignmentProperty, HorizontalAlignment.Stretch));
         itemStyle.Setters.Add(new Setter(FocusVisualStyleProperty, null));
         var itemTemplate = new ControlTemplate(typeof(ListBoxItem));
