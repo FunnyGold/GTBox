@@ -49,6 +49,12 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     private int _filterIndex;
     private bool _retryFailed = true;
     private string _logText = "";
+    // ── 目录扫描状态（仅扫描使用；与全局 Busy/ProgressPercent 分离）──
+    private bool _isScanInProgress;
+    private double _scanProgressPercent;
+    private string _scanProgressText = "";
+    private CancellationTokenSource? _scanCts;
+    private long _scanGeneration;
 
     public MainViewModel(IUiService ui, bool loadProjectsInBackground = false)
     {
@@ -68,7 +74,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         RebuildFilteredGames();
 
         AddGameCommand = new AsyncRelayCommand(AddGameAsync);
-        AddFolderCommand = new AsyncRelayCommand(AddFolderAsync);
+        AddFolderCommand = new AsyncRelayCommand(AddFolderAsync, () => !IsScanInProgress);
+        CancelScanCommand = new RelayCommand(CancelScan, () => IsScanInProgress);
         RefreshCommand = new RelayCommand(Refresh);
         LaunchCommand = new RelayCommand(LaunchGame, () => SelectedGame != null);
         RemoveGameCommand = new AsyncRelayCommand(RemoveGameAsync, () => SelectedGame != null);
@@ -222,6 +229,93 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             var dispatcher = System.Windows.Application.Current?.Dispatcher;
             if (dispatcher is null) RestoreLast();
             else dispatcher.BeginInvoke(new Action(RestoreLast), DispatcherPriority.ApplicationIdle);
+        }
+    }
+
+    /// <summary>扫描进行中（不包含其它 Busy 操作）；取消按钮与重复扫描限制都跟它联动。</summary>
+    public bool IsScanInProgress
+    {
+        get => _isScanInProgress;
+        private set
+        {
+            if (_isScanInProgress == value) return;
+            _isScanInProgress = value;
+            OnPropertyChanged();
+            CancelScanCommand?.RaiseCanExecuteChanged();
+            AddFolderCommand?.RaiseCanExecuteChanged();
+        }
+    }
+
+    /// <summary>扫描代次：进度回调与收尾逻辑用它丢弃过期回调。</summary>
+    public long ScanGeneration => Interlocked.Read(ref _scanGeneration);
+
+    /// <summary>0–100，供 ProgressBar Value 绑定；结束前小于 100，成功收尾后为 100。</summary>
+    public double ScanProgressPercent
+    {
+        get => _scanProgressPercent;
+        private set
+        {
+            if (Math.Abs(_scanProgressPercent - value) < 0.0001) return;
+            _scanProgressPercent = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>供扫描进度文本绑定，例如“扫描中 12/48 个目录 · 已发现 3 个游戏 · 当前: …”。</summary>
+    public string ScanProgressText
+    {
+        get => _scanProgressText;
+        private set
+        {
+            if (_scanProgressText == value) return;
+            _scanProgressText = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>取消当前目录扫描；非扫描期间 CanExecute 为 false。</summary>
+    public RelayCommand CancelScanCommand { get; }
+
+    private void CancelScan()
+    {
+        var cts = _scanCts;
+        if (cts is null || !IsScanInProgress) return;
+        try { cts.Cancel(); }
+        catch (ObjectDisposedException) { /* 扫描刚好收尾 */ }
+        ScanProgressText = "正在取消扫描…";
+    }
+
+    private void ApplyScanProgress(ScanProgress p)
+    {
+        ScanProgressPercent = Math.Clamp(p.Percent, 0, 100);
+        if (p.Percent >= 100)
+        {
+            ScanProgressText = p.Message;
+            return;
+        }
+        var current = string.IsNullOrEmpty(p.CurrentDir) ? "" : " · 当前: " + p.CurrentDir;
+        ScanProgressText = $"扫描中 {p.DirectoriesScanned}/{p.DirectoriesScanned + p.PendingDirectories} 个目录 · 已发现 {p.GamesFound} 个游戏{current}";
+    }
+
+    /// <summary>
+    /// 扫描进度转发：有 UI 同步上下文时 Post 回 UI 线程（不阻塞后台扫描）；
+    /// 无同步上下文（命令行/无界面自测）时同步应用，保证回调顺序且收尾状态不会被迟到回调覆盖。
+    /// </summary>
+    private sealed class ScanProgressSink : IProgress<ScanProgress>
+    {
+        private readonly SynchronizationContext? _sync;
+        private readonly Action<ScanProgress> _apply;
+
+        public ScanProgressSink(SynchronizationContext? sync, Action<ScanProgress> apply)
+        {
+            _sync = sync;
+            _apply = apply;
+        }
+
+        public void Report(ScanProgress value)
+        {
+            if (_sync is null) _apply(value);
+            else _sync.Post(_ => _apply(value), null);
         }
     }
 
@@ -1368,6 +1462,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
     private async Task AddFolderAsync()
     {
+        if (IsScanInProgress) return;
         var dir = Ui.PickFolder("选择游戏根目录（包含 Game.exe 的目录）");
         if (string.IsNullOrWhiteSpace(dir)) return;
         await AddFolderByPathAsync(dir);
@@ -1376,35 +1471,112 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public async Task AddFolderByPathAsync(string dir)
     {
         if (!Directory.Exists(dir)) return;
+        if (IsScanInProgress) return; // 扫描期间忽略重复触发，禁止并发扫描同一/另一目录
         using var scanBusy = AcquireBusy("扫描目录");
+        var cts = new CancellationTokenSource();
+        var generation = Interlocked.Increment(ref _scanGeneration);
+        _scanCts = cts;
         BusyText = "正在扫描目录…";
+        ScanProgressPercent = 0;
+        ScanProgressText = "正在扫描目录…";
+        IsScanInProgress = true;
+        var canceled = false;
+        var completed = false;
+        var completionText = "";
         try
         {
-            var found = await Task.Run(() => EngineDetector.ScanFolder(dir));
-            if (found.Count == 0) { Ui.Info("没有在这个目录里识别到支持的游戏。可以试试直接拖入 Game.exe。"); return; }
-            var count = 0;
-            foreach (var det in found)
+            // 捕获当前（UI）同步上下文：回调 Post 回 UI 线程更新属性；扫描本身在后台线程。
+            var progress = new ScanProgressSink(SynchronizationContext.Current, p =>
             {
-                var entry = new GameEntry
-                {
-                    Id = LibraryStore.ComputeId(det.ExePath),
-                    ExePath = det.ExePath,
-                    RootDir = det.RootDir,
-                    EngineId = det.EngineId,
-                    EngineName = det.EngineName,
-                    Title = det.Title,
-                    AddedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
-                };
-                var added = Library.AddOrUpdate(entry, save: false);
-                if (!Games.Any(g => g.Id == added.Id)) Games.Add(added);
-                count++;
+                if (generation != Interlocked.Read(ref _scanGeneration) || !IsScanInProgress) return;
+                ApplyScanProgress(p);
+            });
+            var found = await Task.Run(() => EngineDetector.ScanFolder(dir, int.MaxValue, progress, cts.Token), cts.Token);
+            // 取消只在扫描阶段生效：一旦开始合并就完整合并，避免留下半截结果；这里先拒绝“扫描已结束但请求过取消”的情况。
+            cts.Token.ThrowIfCancellationRequested();
+            if (found.Count == 0)
+            {
+                completionText = "扫描完成，未发现可识别的游戏";
+                StatusText = completionText;
+                Ui.Info("没有在这个目录里识别到支持的游戏。可以试试直接拖入 Game.exe。");
             }
-            if (count > 0) Library.Save();
-            RebuildFilteredGames();
-            OnPropertyChanged(nameof(GameCountText));
-            StatusText = $"扫描完成，新增/更新 {count} 个游戏";
+            else
+            {
+                var count = 0;
+                var skipped = 0;
+                var processed = 0;
+                foreach (var det in found)
+                {
+                    processed++;
+                    // 防御：单个结果缺少主程序路径时只跳过它并记日志，不让 ComputeId("") 抛异常拖垮整批合并。
+                    if (string.IsNullOrWhiteSpace(det.ExePath))
+                    {
+                        skipped++;
+                        Log.Warn($"扫描结果缺少 ExePath，已跳过：{det.EngineId} / {det.RootDir}");
+                        if (processed % 20 == 0) await Task.Yield();
+                        continue;
+                    }
+                    var entry = new GameEntry
+                    {
+                        Id = LibraryStore.ComputeId(det.ExePath),
+                        ExePath = det.ExePath,
+                        RootDir = det.RootDir,
+                        EngineId = det.EngineId,
+                        EngineName = det.EngineName,
+                        Title = det.Title,
+                        AddedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
+                    };
+                    var added = Library.AddOrUpdate(entry, save: false);
+                    if (!Games.Any(g => g.Id == added.Id)) Games.Add(added);
+                    count++;
+                    // 分批让出 UI：大量结果时 Library/Games 的集合通知不会连续霸占调度队列。
+                    if (processed % 20 == 0) await Task.Yield();
+                }
+                if (skipped > 0) Log.Warn($"扫描合并共跳过 {skipped} 条缺少 ExePath 的无效结果");
+                if (count > 0) Library.Save();
+                RebuildFilteredGames();
+                OnPropertyChanged(nameof(GameCountText));
+                var suffix = skipped > 0 ? $"，跳过 {skipped} 条无效结果" : "";
+                StatusText = $"扫描完成，新增/更新 {count} 个游戏{suffix}";
+                completionText = StatusText;
+            }
+            completed = true;
         }
-        catch { throw; } // 原 try/finally 的 finally 只负责释放 Busy；租约由 using 统一释放，异常原样上抛
+        catch (OperationCanceledException) when (cts.IsCancellationRequested)
+        {
+            // 用户取消：不弹错误、不添加任何结果，由 finally 复位状态并写入“已取消扫描”。
+            canceled = true;
+        }
+        catch (Exception)
+        {
+            if (generation == Interlocked.Read(ref _scanGeneration))
+            {
+                ScanProgressPercent = 0;
+                ScanProgressText = "扫描失败";
+            }
+            throw; // 其它异常仍交给 AsyncRelayCommand 记录/提示；finally 保证扫描状态复位
+        }
+        finally
+        {
+            if (generation == Interlocked.Read(ref _scanGeneration))
+            {
+                _scanCts = null;
+                IsScanInProgress = false;
+                if (canceled)
+                {
+                    ScanProgressPercent = 0;
+                    ScanProgressText = "已取消扫描";
+                    StatusText = "已取消扫描";
+                }
+                else if (completed)
+                {
+                    // 不依赖异步排队的最后一条进度回调：这里直接把最终状态落定。
+                    ScanProgressPercent = 100;
+                    ScanProgressText = completionText;
+                }
+            }
+            cts.Dispose();
+        }
     }
 
     public void Refresh()
@@ -1432,6 +1604,16 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     private void LaunchGame()
     {
         if (SelectedGame is null) return;
+        if (SelectedGame.RunInJapanese)
+        {
+            if (!TryLaunchGameInJapanese(SelectedGame, out var localeMessage))
+            {
+                Ui.Error(localeMessage);
+                return;
+            }
+            StatusText = localeMessage;
+            return;
+        }
         try
         {
             if (!File.Exists(SelectedGame.ExePath)) { Ui.Error("找不到游戏主程序：" + SelectedGame.ExePath); return; }

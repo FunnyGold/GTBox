@@ -223,6 +223,8 @@ public static partial class SelfTest
             TestGodotGdcZstd();
             TestAssess();
             TestLibraryOps();
+            TestLibraryTags();
+            TestLocaleEmulator();
             TestElectronI18nRule();
             TestGodotI18nSource();
             TestTextFilterCoverage();

@@ -1,0 +1,538 @@
+{
+    "schemaVersion":  1,
+    "generatedAt":  "2026-12-18T19:41:36.8194302+08:00",
+    "startedAt":  "2026-12-18T19:39:50.6691100+08:00",
+    "finishedAt":  "2026-12-18T19:41:36.8194302+08:00",
+    "durationSec":  106.2,
+    "overall":  "FAIL",
+    "summary":  {
+                    "PASS":  23,
+                    "FAIL":  2,
+                    "UNVERIFIED":  0
+                },
+    "scenario":  "All",
+    "repoRoot":  "E:\\Downloads\\DeepSeek\\GTBox",
+    "debugExe":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+    "debugExeSha256":  "8827be42f500c19ef2b93b82280c7b6c33bacd684124ba88568ba4cc8438444d",
+    "sourceData":  "H:\\Game\\Other\\GTBox\\data",
+    "workRoot":  "E:\\Downloads\\DeepSeek\\library-ui-test",
+    "runDir":  "E:\\Downloads\\DeepSeek\\library-ui-test\\runs\\20261218-193950",
+    "evidenceDir":  "E:\\Downloads\\DeepSeek\\GTBox\\docs\\evidence\\library-ui-e2e-20261218-193950",
+    "script":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\library-ui-test.ps1",
+    "scanFillDirs":  1800,
+    "fatal":  "",
+    "results":  [
+                    {
+                        "id":  "M01",
+                        "group":  "1-初始库与更多菜单",
+                        "name":  "初始库 45 张卡且 CardMoreButton 为可见方框",
+                        "status":  "PASS",
+                        "detail":  "library=45 UIA卡=45 可见更多按钮=45 非方框=0 宽=38~38 高=38~38",
+                        "evidence":  [
+                                         "core-00-initial-library.json",
+                                         "01-initial-library-window.png",
+                                         "01-initial-library-desktop.png"
+                                     ]
+                    },
+                    {
+                        "id":  "M02",
+                        "group":  "1-初始库与更多菜单",
+                        "name":  "首卡更多菜单三项顺序、文案、可见启用",
+                        "status":  "PASS",
+                        "detail":  "顺序=CardMenuEditTags/CardMenuJapanese/CardMenuRemove y=459/490/521 文案=打标签…/日语区启动/删除 可见可启用=True",
+                        "evidence":  [
+                                         "core-01-first-menu.json",
+                                         "02-first-card-menu-desktop.png"
+                                     ]
+                    },
+                    {
+                        "id":  "M03",
+                        "group":  "1-初始库与更多菜单",
+                        "name":  "CardMenuJapanese 可勾选（TogglePattern）且初始 Off",
+                        "status":  "PASS",
+                        "detail":  "CardMenuJapanese ToggleState=Off（WPF 仅 IsCheckable 才暴露 TogglePattern）",
+                        "evidence":  [
+                                         "core-01-first-menu.json",
+                                         "02-first-card-menu-desktop.png"
+                                     ]
+                    },
+                    {
+                        "id":  "M04",
+                        "group":  "1-初始库与更多菜单",
+                        "name":  "初始无旧遗留模态框",
+                        "status":  "PASS",
+                        "detail":  "标签编辑层可见=False; 确认弹窗=False; 顶层窗口数=1",
+                        "evidence":  [
+                                         "core-00-initial-library.json"
+                                     ]
+                    },
+                    {
+                        "id":  "T01",
+                        "group":  "2-标签库",
+                        "name":  "打开标签编辑层且 TagEditorTitle 含首卡游戏名",
+                        "status":  "PASS",
+                        "detail":  "TagEditorTitle=给《Ashfall RPG v0.6.4》打标签",
+                        "evidence":  [
+                                         "02-first-card-menu-desktop.png"
+                                     ]
+                    },
+                    {
+                        "id":  "T02",
+                        "group":  "2-标签库",
+                        "name":  "新建绿色 RPG：TagCheck 勾选、tags.json 与 library.json 写入",
+                        "status":  "PASS",
+                        "detail":  "id=041970669c784ba791a057703eb60407 color=#2F6B45 TagCheck=On tags.json=存在 library.TagIds含=True 颜色提示=已选颜色：绿 #2F6B45",
+                        "evidence":  [
+                                         "core-02-tag-after-add.json",
+                                         "03-tag-editor-rpg-window.png"
+                                     ]
+                    },
+                    {
+                        "id":  "T03",
+                        "group":  "2-标签库",
+                        "name":  "空名与重名提示且不写入",
+                        "status":  "PASS",
+                        "detail":  "空名提示=«标签名称不能为空。» 重名提示=«标签「rpg」已存在（不区分大小写）。» tags=1 TagIds=1",
+                        "evidence":  [
+                                         "core-03-tag-validation.json",
+                                         "04-tag-empty-error-window.png",
+                                         "05-tag-duplicate-error-window.png"
+                                     ]
+                    },
+                    {
+                        "id":  "T04",
+                        "group":  "2-标签库",
+                        "name":  "完成关闭弹层，首卡显示 RPG chip",
+                        "status":  "PASS",
+                        "detail":  "弹层消失=True 卡数=45 chip可见=True bounds=543",
+                        "evidence":  [
+                                         "core-04-tagged-library.json",
+                                         "06-tagged-library-window.png"
+                                     ]
+                    },
+                    {
+                        "id":  "T05",
+                        "group":  "2-标签库",
+                        "name":  "TagFilter_RPG 仅 1 张卡，TagFilterAll 恢复 45 卡",
+                        "status":  "PASS",
+                        "detail":  "筛选中=True; 筛选后=1; 唯一卡标题匹配=True; 全部标签后=45",
+                        "evidence":  [
+                                         "core-05-tag-filter.json",
+                                         "07-tag-filter-one-window.png"
+                                     ]
+                    },
+                    {
+                        "id":  "T06",
+                        "group":  "2-标签库",
+                        "name":  "删除临时标签后定义/关联/筛选/chip 均清除",
+                        "status":  "PASS",
+                        "detail":  "确认文案含两项承诺=True; tags剩余=0; 仍引用=False; 卡数=45; chip仍在=False; 筛选仍在=False",
+                        "evidence":  [
+                                         "core-06-tag-delete.json",
+                                         "09-tag-after-delete-window.png",
+                                         "08-delete-tag-dialog-desktop.png"
+                                     ]
+                    },
+                    {
+                        "id":  "J01",
+                        "group":  "3-日语区",
+                        "name":  "开启后 library=true、首卡显示日语区徽标、重开菜单为 On",
+                        "status":  "PASS",
+                        "detail":  "点击前=Off; 点击=True; library=true:True; 首卡徽标可见=True; 重开菜单=On",
+                        "evidence":  [
+                                         "core-07-japanese.json",
+                                         "10-japanese-menu-off-desktop.png",
+                                         "11-japanese-on-library-window.png",
+                                         "12-japanese-checked-menu-desktop.png"
+                                     ]
+                    },
+                    {
+                        "id":  "J02",
+                        "group":  "3-日语区",
+                        "name":  "再次切换关闭后 false 且徽标消失",
+                        "status":  "PASS",
+                        "detail":  "再次点击=True; library RunInJapanese=false:True; 徽标仍可见=False",
+                        "evidence":  [
+                                         "core-08-japanese-off.json",
+                                         "13-japanese-off-library-window.png"
+                                     ]
+                    },
+                    {
+                        "id":  "D01",
+                        "group":  "4-只移库删除",
+                        "name":  "第二卡删除确认弹窗文案与取消/确定按钮",
+                        "status":  "FAIL",
+                        "detail":  "标题=«从游戏库移除» 文案=«从游戏库移除《[汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）》？\n只移除库内记录，不删除游戏本体/文件夹；翻译记录会保留。» 按钮=«确定»/«取消»",
+                        "evidence":  [
+                                         "core-10-delete-dialog.json",
+                                         "14-delete-game-confirm-desktop.png"
+                                     ]
+                    },
+                    {
+                        "id":  "D02",
+                        "group":  "4-只移库删除",
+                        "name":  "取消后 UI/library 仍 45、文件仍在、无残留弹窗",
+                        "status":  "PASS",
+                        "detail":  "确认取消=True; library=45 UI=45; Exe存在=True; 目录存在=True 文件1-\u003e1; 残留弹窗=False",
+                        "evidence":  [
+                                         "core-11-delete-cancel.json",
+                                         "15-delete-cancelled-library-window.png"
+                                     ]
+                    },
+                    {
+                        "id":  "D03",
+                        "group":  "4-只移库删除",
+                        "name":  "确认后 library/UI 减为 44、Id 删除、标题与计数更新",
+                        "status":  "FAIL",
+                        "detail":  "library=44; UI=44; 被删Id仍在库=True; \u0027全部 44\u0027存在=True; 第二卡标题更新为«[RPG.AI汉化.NTR] 亨特里亚编年史3 v20 part 1 Henteria Chronicles 3»:False",
+                        "evidence":  [
+                                         "core-12-delete-after.json",
+                                         "16-delete-confirmed-library-window.png"
+                                     ]
+                    },
+                    {
+                        "id":  "D04",
+                        "group":  "4-只移库删除",
+                        "name":  "确认后 RootDir/Exe/文件元信息与项目记录仍在、无残留弹窗",
+                        "status":  "PASS",
+                        "detail":  "RootDir存在=True; Exe存在=True; 文件数=1-\u003e1; 总字节=2344659759-\u003e2344659759; 项目记录=80-\u003e80 完全一致=True; 残留弹窗=False",
+                        "evidence":  [
+                                         "core-12-delete-after.json",
+                                         "core-09-delete-before.json",
+                                         "16-delete-confirmed-library-window.png"
+                                     ]
+                    },
+                    {
+                        "id":  "S01",
+                        "group":  "5-扫描夹具",
+                        "name":  "scan-demo 扫描中可见进度文本/进度条/可用取消按钮",
+                        "status":  "PASS",
+                        "detail":  "进度面板出现=True; 文本=True; 进度条=True; 取消按钮可用=True; 采样数=1; 首条=«扫描中 1346/1810 个目录 · 已发现 1 个游戏 · 当前: E:\\Downloads\\DeepSeek\\library-ui-test\\scan-demo\\_progress_filler\\d01339» 100?=74.3646408839779%; 末条=«扫描中 1346/1810 个目录 · 已发现 1 个游戏 · 当前: E:\\Downloads\\DeepSeek\\library-ui-test\\scan-demo\\_progress_filler\\d01339» 74.3646408839779%",
+                        "evidence":  [
+                                         "scan-observations.json",
+                                         "17-scan-progress-window.png"
+                                     ]
+                    },
+                    {
+                        "id":  "S02",
+                        "group":  "5-扫描夹具",
+                        "name":  "扫描进行中取得窗口截图证据",
+                        "status":  "PASS",
+                        "detail":  "截图=17-scan-progress-window.png 字节=172616",
+                        "evidence":  [
+                                         "17-scan-progress-window.png"
+                                     ]
+                    },
+                    {
+                        "id":  "S03",
+                        "group":  "5-扫描夹具",
+                        "name":  "扫描结束面板消失、按钮恢复、进程有响应",
+                        "status":  "PASS",
+                        "detail":  "面板消失=True; 扫描文件夹按钮可用=True; 取消按钮消失=True; Responding=True; UIA卡=46; library=46:True; 总耗时=17594ms",
+                        "evidence":  [
+                                         "scan-observations.json",
+                                         "18-scan-complete-library-window.png"
+                                     ]
+                    },
+                    {
+                        "id":  "S04",
+                        "group":  "5-扫描夹具",
+                        "name":  "库仅新增 DemoMv（+1）且 ExePath 非空存在",
+                        "status":  "PASS",
+                        "detail":  "library 45-\u003e46; 新增=1; 标题=«DemoMv»; EngineId=mv; ExePath=«E:\\Downloads\\DeepSeek\\library-ui-test\\scan-demo\\DemoMv\\Game.exe» 非空存在=True",
+                        "evidence":  [
+                                         "scan-observations.json",
+                                         "18-scan-complete-library-window.png"
+                                     ]
+                    },
+                    {
+                        "id":  "X01",
+                        "group":  "6-扫描取消",
+                        "name":  "H:\\Game\\Other 扫描中可见进度且取消按钮可用",
+                        "status":  "PASS",
+                        "detail":  "进度出现=True; 文本=True; 进度条=True; 取消可用=True; 采样数=1; 首条=«扫描中 4/29 个目录 · 已发现 2 个游戏 · 当前: H:\\Game\\Other\\GTBox»; 末条=«扫描中 4/29 个目录 · 已发现 2 个游戏 · 当前: H:\\Game\\Other\\GTBox» 13.7931034482759%; 点击取消=True @4005ms",
+                        "evidence":  [
+                                         "cancel-observations.json",
+                                         "19-cancel-scan-progress-window.png"
+                                     ]
+                    },
+                    {
+                        "id":  "X02",
+                        "group":  "6-扫描取消",
+                        "name":  "取消后进度面板消失、按钮恢复、进程有响应",
+                        "status":  "PASS",
+                        "detail":  "面板消失=True; 扫描文件夹按钮可用=True; 取消按钮消失=True; Responding=True; 取消操作到恢复=5929ms",
+                        "evidence":  [
+                                         "cancel-observations.json",
+                                         "20-after-cancel-library-window.png"
+                                     ]
+                    },
+                    {
+                        "id":  "X03",
+                        "group":  "6-扫描取消",
+                        "name":  "取消后 UI/library 仍 45 且无 H:\\Game\\Other 条目",
+                        "status":  "PASS",
+                        "detail":  "library=45:True; UI卡=45; RootDir/ExePath 指向 H:\\game\\Other 的条目=0",
+                        "evidence":  [
+                                         "cancel-observations.json",
+                                         "20-after-cancel-library-window.png"
+                                     ]
+                    },
+                    {
+                        "id":  "G01",
+                        "group":  "7-收尾",
+                        "name":  "原 H 数据关键文件哈希全程未变",
+                        "status":  "PASS",
+                        "detail":  "library/settings/glossary/tags 指纹前后一致=True",
+                        "evidence":  [
+                                         "source-fingerprints.json"
+                                     ]
+                    },
+                    {
+                        "id":  "G02",
+                        "group":  "7-收尾",
+                        "name":  "仅关闭本次启动的 Debug 进程，证据保留",
+                        "status":  "PASS",
+                        "detail":  "本次启动并关闭的进程数=3；全部已退出=True",
+                        "evidence":  [
+                                         "result.json"
+                                     ]
+                    }
+                ],
+    "screenshots":  [
+                        {
+                            "file":  "01-initial-library-window.png",
+                            "kind":  "window",
+                            "capturedAt":  "2026-12-18T19:39:58.0466285+08:00",
+                            "x":  320,
+                            "y":  110,
+                            "width":  1280,
+                            "height":  860,
+                            "bytes":  171217
+                        },
+                        {
+                            "file":  "01-initial-library-desktop.png",
+                            "kind":  "desktop",
+                            "capturedAt":  "2026-12-18T19:39:58.1980762+08:00",
+                            "width":  1920,
+                            "height":  1080,
+                            "bytes":  297327
+                        },
+                        {
+                            "file":  "02-first-card-menu-desktop.png",
+                            "kind":  "desktop",
+                            "capturedAt":  "2026-12-18T19:40:09.8445114+08:00",
+                            "width":  1920,
+                            "height":  1080,
+                            "bytes":  283980
+                        },
+                        {
+                            "file":  "03-tag-editor-rpg-window.png",
+                            "kind":  "window",
+                            "capturedAt":  "2026-12-18T19:40:16.9010186+08:00",
+                            "x":  320,
+                            "y":  110,
+                            "width":  1280,
+                            "height":  860,
+                            "bytes":  123212
+                        },
+                        {
+                            "file":  "04-tag-empty-error-window.png",
+                            "kind":  "window",
+                            "capturedAt":  "2026-12-18T19:40:18.8301695+08:00",
+                            "x":  320,
+                            "y":  110,
+                            "width":  1280,
+                            "height":  860,
+                            "bytes":  124332
+                        },
+                        {
+                            "file":  "05-tag-duplicate-error-window.png",
+                            "kind":  "window",
+                            "capturedAt":  "2026-12-18T19:40:20.6945508+08:00",
+                            "x":  320,
+                            "y":  110,
+                            "width":  1280,
+                            "height":  860,
+                            "bytes":  124958
+                        },
+                        {
+                            "file":  "06-tagged-library-window.png",
+                            "kind":  "window",
+                            "capturedAt":  "2026-12-18T19:40:24.1961671+08:00",
+                            "x":  320,
+                            "y":  110,
+                            "width":  1280,
+                            "height":  860,
+                            "bytes":  177869
+                        },
+                        {
+                            "file":  "07-tag-filter-one-window.png",
+                            "kind":  "window",
+                            "capturedAt":  "2026-12-18T19:40:25.1920938+08:00",
+                            "x":  320,
+                            "y":  110,
+                            "width":  1280,
+                            "height":  860,
+                            "bytes":  52539
+                        },
+                        {
+                            "file":  "08-delete-tag-dialog-desktop.png",
+                            "kind":  "desktop",
+                            "capturedAt":  "2026-12-18T19:40:31.0759102+08:00",
+                            "width":  1920,
+                            "height":  1080,
+                            "bytes":  244916
+                        },
+                        {
+                            "file":  "09-tag-after-delete-window.png",
+                            "kind":  "window",
+                            "capturedAt":  "2026-12-18T19:40:39.1811075+08:00",
+                            "x":  320,
+                            "y":  110,
+                            "width":  1280,
+                            "height":  860,
+                            "bytes":  175317
+                        },
+                        {
+                            "file":  "10-japanese-menu-off-desktop.png",
+                            "kind":  "desktop",
+                            "capturedAt":  "2026-12-18T19:40:40.6984552+08:00",
+                            "width":  1920,
+                            "height":  1080,
+                            "bytes":  284139
+                        },
+                        {
+                            "file":  "11-japanese-on-library-window.png",
+                            "kind":  "window",
+                            "capturedAt":  "2026-12-18T19:40:42.1974555+08:00",
+                            "x":  320,
+                            "y":  110,
+                            "width":  1280,
+                            "height":  860,
+                            "bytes":  177373
+                        },
+                        {
+                            "file":  "12-japanese-checked-menu-desktop.png",
+                            "kind":  "desktop",
+                            "capturedAt":  "2026-12-18T19:40:43.5488123+08:00",
+                            "width":  1920,
+                            "height":  1080,
+                            "bytes":  286055
+                        },
+                        {
+                            "file":  "13-japanese-off-library-window.png",
+                            "kind":  "window",
+                            "capturedAt":  "2026-12-18T19:40:45.1146942+08:00",
+                            "x":  320,
+                            "y":  110,
+                            "width":  1280,
+                            "height":  860,
+                            "bytes":  175317
+                        },
+                        {
+                            "file":  "14-delete-game-confirm-desktop.png",
+                            "kind":  "desktop",
+                            "capturedAt":  "2026-12-18T19:40:46.8652334+08:00",
+                            "width":  1920,
+                            "height":  1080,
+                            "bytes":  280124
+                        },
+                        {
+                            "file":  "15-delete-cancelled-library-window.png",
+                            "kind":  "window",
+                            "capturedAt":  "2026-12-18T19:40:49.3621703+08:00",
+                            "x":  320,
+                            "y":  110,
+                            "width":  1280,
+                            "height":  860,
+                            "bytes":  175317
+                        },
+                        {
+                            "file":  "16-delete-confirmed-library-window.png",
+                            "kind":  "window",
+                            "capturedAt":  "2026-12-18T19:40:58.3955369+08:00",
+                            "x":  320,
+                            "y":  110,
+                            "width":  1280,
+                            "height":  860,
+                            "bytes":  145421
+                        },
+                        {
+                            "file":  "17-scan-progress-window.png",
+                            "kind":  "window",
+                            "capturedAt":  "2026-12-18T19:41:09.8443733+08:00",
+                            "x":  320,
+                            "y":  110,
+                            "width":  1280,
+                            "height":  860,
+                            "bytes":  172616
+                        },
+                        {
+                            "file":  "18-scan-complete-library-window.png",
+                            "kind":  "window",
+                            "capturedAt":  "2026-12-18T19:41:23.5514524+08:00",
+                            "x":  320,
+                            "y":  110,
+                            "width":  1280,
+                            "height":  860,
+                            "bytes":  175297
+                        },
+                        {
+                            "file":  "19-cancel-scan-progress-window.png",
+                            "kind":  "window",
+                            "capturedAt":  "2026-12-18T19:41:28.1635108+08:00",
+                            "x":  320,
+                            "y":  110,
+                            "width":  1280,
+                            "height":  860,
+                            "bytes":  170766
+                        },
+                        {
+                            "file":  "20-after-cancel-library-window.png",
+                            "kind":  "window",
+                            "capturedAt":  "2026-12-18T19:41:36.3196585+08:00",
+                            "x":  320,
+                            "y":  110,
+                            "width":  1280,
+                            "height":  860,
+                            "bytes":  171217
+                        }
+                    ],
+    "cleanup":  [
+                    {
+                        "label":  "core",
+                        "pid":  45852,
+                        "closeRequested":  true,
+                        "forced":  false,
+                        "exited":  true,
+                        "exitCode":  0
+                    },
+                    {
+                        "label":  "scan",
+                        "pid":  40268,
+                        "closeRequested":  true,
+                        "forced":  false,
+                        "exited":  true,
+                        "exitCode":  0
+                    },
+                    {
+                        "label":  "cancel",
+                        "pid":  32636,
+                        "closeRequested":  true,
+                        "forced":  false,
+                        "exited":  true,
+                        "exitCode":  0
+                    }
+                ],
+    "notes":  [
+                  "源数据关键文件指纹：source-fingerprints.json",
+                  "Debug EXE SHA256=8827be42f500c19ef2b93b82280c7b6c33bacd684124ba88568ba4cc8438444d，mtime=2026-12-18T19:26:35.1415324+08:00",
+                  "核心隔离数据：E:\\Downloads\\DeepSeek\\library-ui-test\\runs\\20261218-193950\\core\\data（仅复制 library/settings/glossary/covers/projects）",
+                  "扫描夹具：E:\\Downloads\\DeepSeek\\library-ui-test\\scan-demo（DemoMv + DemoNet + 1800 个生成的非游戏进度压力目录 _progress_filler）",
+                  "取消场景仅只读扫描 H:\\Game\\Other，GTBOX_DATA_DIR 指向隔离副本 E:\\Downloads\\DeepSeek\\library-ui-test\\runs\\20261218-193950\\cancel\\data"
+              ],
+    "findings":  [
+
+                 ]
+}

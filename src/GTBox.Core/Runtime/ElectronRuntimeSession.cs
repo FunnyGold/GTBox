@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
 using System.Text.Json.Nodes;
+using GTBox.Core.Launching;
 using GTBox.Core.Models;
 
 namespace GTBox.Core.Runtime;
@@ -65,64 +66,93 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
         if (string.IsNullOrWhiteSpace(game.ExePath) || !File.Exists(game.ExePath))
             throw new FileNotFoundException("找不到游戏 exe：" + game.ExePath);
 
-        var psi = new ProcessStartInfo
+        var useLocale = game.RunInJapanese;
+        ProcessStartInfo psi;
+        if (useLocale)
         {
-            FileName = game.ExePath,
-            WorkingDirectory = Path.GetDirectoryName(game.ExePath)!,
-            UseShellExecute = false,
-            Arguments = $"--remote-debugging-port={port}"
-        };
-        // 本机环境可能继承了 ELECTRON_RUN_AS_NODE：会让 Electron 以 Node 模式启动（窗口都不出来）
-        psi.EnvironmentVariables.Remove("ELECTRON_RUN_AS_NODE");
-        var proc = Process.Start(psi) ?? throw new InvalidOperationException("启动游戏失败");
+            // 日语区：用 Locale Emulator 启动；Process.Start 得到的是 LEProc（等待游戏退出），
+            // 这里把它作为监视进程：HasExited 近似等于目标退出，Kill(true) 会连同目标进程树一起结束。
+            string configuredPath;
+            try { configuredPath = SettingsStore.Load().LocaleEmulatorPath ?? ""; }
+            catch { configuredPath = ""; }
+            psi = LocaleEmulator.BuildStartInfo(game, configuredPath, $"--remote-debugging-port={port}", out var leError)
+                  ?? throw new InvalidOperationException(leError);
+            // 兜底再清一次：本机会话继承的 ELECTRON_RUN_AS_NODE 会让 Electron 以 Node 模式启动（窗口都不出来）。
+            psi.Environment.Remove("ELECTRON_RUN_AS_NODE");
+        }
+        else
+        {
+            psi = new ProcessStartInfo
+            {
+                FileName = game.ExePath,
+                WorkingDirectory = Path.GetDirectoryName(game.ExePath)!,
+                UseShellExecute = false,
+                Arguments = $"--remote-debugging-port={port}"
+            };
+            // 本机环境可能继承了 ELECTRON_RUN_AS_NODE：会让 Electron 以 Node 模式启动（窗口都不出来）
+            psi.EnvironmentVariables.Remove("ELECTRON_RUN_AS_NODE");
+        }
+
+        Process proc;
+        try { proc = Process.Start(psi) ?? throw new InvalidOperationException("启动游戏失败"); }
+        catch (Exception ex) when (ex is not InvalidOperationException)
+        {
+            throw new InvalidOperationException("启动游戏失败：" + ex.Message, ex);
+        }
 
         var deadline = DateTime.UtcNow + (timeout ?? TimeSpan.FromSeconds(90));
         string? wsUrl = null;
         string? pageUrl = null;
-        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(3) };
-        while (DateTime.UtcNow < deadline)
-        {
-            ct.ThrowIfCancellationRequested();
-            if (proc.HasExited) throw new InvalidOperationException("游戏启动后退出了（exit=" + proc.ExitCode + "）");
-            try
-            {
-                var json = await http.GetStringAsync($"http://127.0.0.1:{port}/json/list", ct);
-                if (JsonNode.Parse(json) is JsonArray arr)
-                {
-                    foreach (var t in arr)
-                    {
-                        if (t?["type"]?.GetValue<string>() != "page") continue;
-                        var url = t["url"]?.GetValue<string>() ?? "";
-                        if (url.StartsWith("devtools://", StringComparison.OrdinalIgnoreCase)) continue;
-                        wsUrl = t["webSocketDebuggerUrl"]?.GetValue<string>();
-                        pageUrl = url;
-                        if (wsUrl is not null) break;
-                    }
-                }
-            }
-            catch (HttpRequestException) { }
-            catch (TaskCanceledException) { }
-            if (wsUrl is not null) break;
-            await Task.Delay(600, ct);
-        }
-
-        if (wsUrl is null)
-        {
-            try { proc.Kill(true); } catch { }
-            throw new TimeoutException("等不到游戏的调试端口（可能游戏不支持 --remote-debugging-port，或被安全软件拦截）");
-        }
-
-        // 连不上或握手失败时游戏进程已经起来了，不杀掉就会变成没人管的孤儿
         CdpClient cdp;
         try
         {
+            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(3) };
+            while (DateTime.UtcNow < deadline)
+            {
+                ct.ThrowIfCancellationRequested();
+                if (proc.HasExited)
+                {
+                    throw new InvalidOperationException(useLocale
+                        ? "Locale Emulator 启动器退出了（exit=" + proc.ExitCode + "）：游戏可能未启动或已退出，请检查 LEConfig.xml 中的日语区配置"
+                        : "游戏启动后退出了（exit=" + proc.ExitCode + "）");
+                }
+                try
+                {
+                    var json = await http.GetStringAsync($"http://127.0.0.1:{port}/json/list", ct);
+                    if (JsonNode.Parse(json) is JsonArray arr)
+                    {
+                        foreach (var t in arr)
+                        {
+                            if (t?["type"]?.GetValue<string>() != "page") continue;
+                            var url = t["url"]?.GetValue<string>() ?? "";
+                            if (url.StartsWith("devtools://", StringComparison.OrdinalIgnoreCase)) continue;
+                            wsUrl = t["webSocketDebuggerUrl"]?.GetValue<string>();
+                            pageUrl = url;
+                            if (wsUrl is not null) break;
+                        }
+                    }
+                }
+                catch (HttpRequestException) { }
+                catch (TaskCanceledException) { }
+                if (wsUrl is not null) break;
+                await Task.Delay(600, ct);
+            }
+
+            if (wsUrl is null)
+                throw new TimeoutException(useLocale
+                    ? "等不到游戏的调试端口（可能 Locale Emulator 未能启动游戏，或游戏不支持 --remote-debugging-port / 被安全软件拦截）"
+                    : "等不到游戏的调试端口（可能游戏不支持 --remote-debugging-port，或被安全软件拦截）");
+
+            // 连不上或握手失败时游戏进程已经起来了，不杀掉就会变成没人管的孤儿
             cdp = await CdpClient.ConnectAsync(new Uri(wsUrl), ct);
             await cdp.SendAsync("Runtime.enable");
             try { await cdp.SendAsync("Page.enable"); } catch { }
         }
         catch
         {
-            try { proc.Kill(true); } catch { }
+            // 超时、取消、启动器早退、CDP 连接失败统一走这里：结束本次启动的进程（LEProc 用 Kill(true) 连目标进程树一起清）。
+            try { if (!proc.HasExited) { proc.Kill(true); proc.WaitForExit(3000); } } catch { }
+            try { proc.Dispose(); } catch { }
             throw;
         }
         return new ElectronRuntimeSession(game, proc, port, cdp, pageUrl ?? "");

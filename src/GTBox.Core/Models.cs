@@ -96,6 +96,22 @@ public sealed class GameEntry : INotifyPropertyChanged
     public long LastLaunchAt { get; set; }
     public string Notes { get; set; } = "";
     public bool Favorite { get; set; }
+    private bool _runInJapanese;
+    /// <summary>通过 Locale Emulator 以日语区（ja-JP/东京时区）启动本游戏。</summary>
+    public bool RunInJapanese
+    {
+        get => _runInJapanese;
+        set
+        {
+            if (_runInJapanese == value) return;
+            _runInJapanese = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(LaunchLocaleText));
+        }
+    }
+    /// <summary>游戏库自定义标签 ID 列表（标签定义存 data\tags.json）。</summary>
+    public List<string> TagIds { get; set; } = new();
+    [JsonIgnore] public string LaunchLocaleText => RunInJapanese ? "日语区" : "";
 
     [JsonIgnore] public string DisplayTitle => string.IsNullOrWhiteSpace(TitleTranslated) ? Title : TitleTranslated;
     [JsonIgnore] public bool Exists => Directory.Exists(RootDir);
@@ -108,6 +124,14 @@ public sealed class GameEntry : INotifyPropertyChanged
 
     private void OnPropertyChanged([CallerMemberName] string? name = null)
         => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+}
+
+/// <summary>游戏库自定义标签：Id 稳定，Name 为显示名，Color 为十六进制色（#RRGGBB）。</summary>
+public sealed class LibraryTag
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Color { get; set; } = "#C8251C";
 }
 
 public sealed class TranslationProject

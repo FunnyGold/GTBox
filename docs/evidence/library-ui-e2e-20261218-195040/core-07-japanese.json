@@ -1,0 +1,14 @@
+{
+    "beforeState":  "Off",
+    "clickOn":  true,
+    "libraryTrue":  true,
+    "badgeVisible":  true,
+    "badgeBounds":  {
+                        "x":  714,
+                        "y":  505,
+                        "width":  30,
+                        "height":  13
+                    },
+    "reopenedMenuReady":  true,
+    "reopenedToggleState":  "On"
+}

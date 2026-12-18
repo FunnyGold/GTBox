@@ -1,0 +1,15 @@
+{
+    "tagId":  "4aff69ecef4f4557a1e81442a86b8cfa",
+    "dialogMessage":  "从标签库删除标签「RPG」？\n会同时从所有游戏移除该标签，不影响游戏文件。",
+    "dialogOk":  true,
+    "dialogGone":  true,
+    "tagsAfter":  [
+
+                  ],
+    "libraryCount":  45,
+    "anyGameStillReferences":  false,
+    "cardCount":  45,
+    "chipStillPresent":  false,
+    "filterStillPresent":  false,
+    "tagFilterAllPresent":  false
+}

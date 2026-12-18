@@ -14,6 +14,7 @@ public static class AppPaths
     public static string ProjectsDir => Path.Combine(DataDir, "projects");
     public static string LogsDir => Path.Combine(DataDir, "logs");
     public static string LibraryFile => Path.Combine(DataDir, "library.json");
+    public static string TagsFile => Path.Combine(DataDir, "tags.json");
     public static string SettingsFile => Path.Combine(DataDir, "settings.json");
     public static string GlossaryFile => Path.Combine(DataDir, "glossary.json");
     public static string CacheFile => Path.Combine(DataDir, "translation-cache.json");
@@ -145,6 +146,8 @@ public sealed class AppSettings
     public int TimeoutSeconds { get; set; } = 120;
     /// <summary>启动游戏后自动生成封面（素材优先，没有再截图）。</summary>
     public bool AutoCoverOnLaunch { get; set; } = true;
+    /// <summary>Locale Emulator 安装目录（留空则自动探测参考目录/常见位置，也可用 GTBOX_LOCALE_EMULATOR_DIR 覆盖）。</summary>
+    public string LocaleEmulatorPath { get; set; } = "";
     /// <summary>送翻前保护控制码（\N[1]、%1、&lt;br&gt; 之类），翻完还原。</summary>
     public bool ProtectControlCodes { get; set; } = true;
     /// <summary>更新清单地址（默认 GitHub Release 的 latest/download）。</summary>

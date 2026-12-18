@@ -16,6 +16,91 @@
                 <ResourceDictionary Source="pack://application:,,,/GTBox;component/Themes/Constructivist.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             <local:CoverConverter x:Key="Cover"/>
+            <!-- 游戏库卡片「更多」下拉：纸底、粗黑边、悬停反色，危险项红字。 -->
+            <Style x:Key="CLibraryContextMenu" TargetType="ContextMenu">
+                <Setter Property="Background" Value="#F5EEE0"/>
+                <Setter Property="BorderBrush" Value="#17140F"/>
+                <Setter Property="BorderThickness" Value="2"/>
+                <Setter Property="Padding" Value="4"/>
+                <Setter Property="HasDropShadow" Value="False"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ContextMenu">
+                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+                                <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="CLibraryMenuItem" TargetType="MenuItem">
+                <Setter Property="Foreground" Value="#17140F"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="FontFamily" Value="Microsoft YaHei UI"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="MenuItem">
+                            <Border x:Name="bd" MinWidth="176" Background="{TemplateBinding Background}" Padding="12,8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="18"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="check" Text="✓" Foreground="#C8251C" FontFamily="Segoe UI Symbol, Microsoft YaHei UI"
+                                               FontWeight="Bold" FontSize="12" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                    <TextBlock Grid.Column="1" Text="{TemplateBinding Header}" Foreground="{TemplateBinding Foreground}"
+                                               FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}"
+                                               FontWeight="{TemplateBinding FontWeight}" VerticalAlignment="Center" TextWrapping="NoWrap"/>
+                                </Grid>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="check" Property="Visibility" Value="Visible"/>
+                                </Trigger>
+                                <Trigger Property="IsHighlighted" Value="True">
+                                    <Setter TargetName="bd" Property="Background" Value="#E4D8BF"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="CLibraryMenuItemDanger" TargetType="MenuItem" BasedOn="{StaticResource CLibraryMenuItem}">
+                <Setter Property="Foreground" Value="#C8251C"/>
+            </Style>
+            <!-- 扫描进度条：自绘红色填充与粗黑边，避免系统默认细条与构成主义脱节。 -->
+            <Style x:Key="ScanProgressBarStyle" TargetType="ProgressBar">
+                <Setter Property="Height" Value="14"/>
+                <Setter Property="Background" Value="#E4D8BF"/>
+                <Setter Property="Foreground" Value="#C8251C"/>
+                <Setter Property="BorderBrush" Value="#17140F"/>
+                <Setter Property="BorderThickness" Value="2"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ProgressBar">
+                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}">
+                                <Grid ClipToBounds="True">
+                                    <Rectangle x:Name="PART_Track" Fill="Transparent"/>
+                                    <Rectangle x:Name="PART_Indicator" HorizontalAlignment="Left" Fill="{TemplateBinding Foreground}"/>
+                                </Grid>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="TagColorButtonStyle" TargetType="Button" BasedOn="{StaticResource CButtonPaper}">
+                <Setter Property="Width" Value="28"/>
+                <Setter Property="Height" Value="28"/>
+                <Setter Property="MinHeight" Value="0"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="Margin" Value="0,0,5,0"/>
+                <Setter Property="BorderThickness" Value="2"/>
+            </Style>
         </ResourceDictionary>
     </Window.Resources>
 
@@ -89,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.85.31" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.85.32" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -138,6 +223,8 @@
                         </Style>
                     </Grid.Style>
                     <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
@@ -220,8 +307,71 @@
                         <TextBlock Text="排序：最近添加 ↓" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="18,3,0,0"/>
                     </StackPanel>
 
+                    <!-- 自定义标签筛选（有标签时才显示；横向滚动，不改变原有 5 个状态 chip 的布局）。 -->
+                    <Grid x:Name="TagFilterBar" Grid.Row="4" Margin="0,12,0,0" Visibility="Collapsed"
+                          AutomationProperties.AutomationId="TagFilterBar" AutomationProperties.Name="标签筛选">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="标签筛选：" Foreground="#6E6758" FontSize="10.5" FontWeight="Bold"
+                                   VerticalAlignment="Center" Margin="0,0,8,0"
+                                   AutomationProperties.AutomationId="TagFilterLabel" AutomationProperties.Name="标签筛选说明"/>
+                        <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                            <StackPanel x:Name="TagFilterPanel" Orientation="Horizontal"
+                                        AutomationProperties.AutomationId="TagFilterPanel" AutomationProperties.Name="标签筛选按钮组"/>
+                        </ScrollViewer>
+                    </Grid>
+
+                    <!-- 扫描进度：仅在 IsScanInProgress=True 时显示；折叠后整行高度为 0，卡片列表保留自己的滚动区。 -->
+                    <Border x:Name="ScanProgressPanel" Grid.Row="5" Margin="0,12,0,0" Background="#F5EEE0"
+                            BorderBrush="#17140F" BorderThickness="2" Padding="14,10"
+                            AutomationProperties.AutomationId="ScanProgressPanel" AutomationProperties.Name="扫描进度">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsScanInProgress}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid VerticalAlignment="Center" Margin="0,0,10,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="扫描进度" Foreground="#C8251C" FontFamily="Arial Black, Microsoft YaHei UI"
+                                           FontWeight="Bold" FontSize="12" Margin="0,0,10,0"
+                                           AutomationProperties.AutomationId="ScanProgressLabel" AutomationProperties.Name="扫描进度标题"/>
+                                <TextBlock Grid.Column="1" x:Name="ScanProgressStatusText" Text="{Binding ScanProgressText}" Foreground="#17140F"
+                                           FontSize="11.5" FontWeight="Bold" VerticalAlignment="Center"
+                                           TextTrimming="CharacterEllipsis" ToolTip="{Binding ScanProgressText}"
+                                           AutomationProperties.AutomationId="ScanProgressStatusText"
+                                           AutomationProperties.Name="{Binding ScanProgressText}"/>
+                            </Grid>
+                            <Button Grid.Column="1" x:Name="CancelScanButton" Command="{Binding CancelScanCommand}"
+                                    Style="{StaticResource CButtonSignal}" Padding="12,4" MinHeight="0" FontSize="11"
+                                    Content="取消扫描" ToolTip="取消当前游戏库扫描"
+                                    AutomationProperties.AutomationId="CancelScanButton" AutomationProperties.Name="取消扫描"/>
+                            <ProgressBar Grid.Row="1" Grid.ColumnSpan="2" Margin="0,8,0,0" Style="{StaticResource ScanProgressBarStyle}"
+                                         Minimum="0" Maximum="100" Value="{Binding ScanProgressPercent, Mode=OneWay}"
+                                         AutomationProperties.AutomationId="ScanProgressBar" AutomationProperties.Name="扫描进度条"/>
+                        </Grid>
+                    </Border>
+
                     <!-- 3 列游戏卡片 -->
-                    <ListBox Grid.Row="4" Margin="0,16,0,0" ItemsSource="{Binding LibraryCards, ElementName=Root}"
+                    <ListBox Grid.Row="6" Margin="0,16,0,0" ItemsSource="{Binding LibraryCards, ElementName=Root}"
                              SelectionChanged="OnCardSelectionChanged" Background="Transparent" BorderThickness="0"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto">
                         <ListBox.ItemsPanel>
@@ -264,8 +414,9 @@
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="100"/>
-                                                <ColumnDefinition Width="14"/>
+                                                <ColumnDefinition Width="12"/>
                                                 <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
                                             <Border Width="100" Height="100" Background="#E4D8BF" ClipToBounds="True">
                                                 <Grid>
@@ -285,7 +436,55 @@
                                                     <Rectangle Width="6" Height="6" Fill="{Binding StatusBrush}" VerticalAlignment="Center" Margin="0,0,5,0"/>
                                                     <TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontSize="10.5" FontWeight="Bold"/>
                                                 </StackPanel>
+                                                <!-- 自定义标签与「日语区」徽标：无标签时整体折叠，不占额外高度。 -->
+                                                <ItemsControl ItemsSource="{Binding Tags}" Margin="0,6,0,0" Background="Transparent"
+                                                              AutomationProperties.AutomationId="CardTags" AutomationProperties.Name="卡片标签">
+                                                    <ItemsControl.Style>
+                                                        <Style TargetType="ItemsControl">
+                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding HasTags}" Value="True">
+                                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </ItemsControl.Style>
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <WrapPanel Orientation="Horizontal"/>
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Border Background="{Binding Background}" BorderBrush="#17140F" BorderThickness="1"
+                                                                    Padding="6,2" Margin="0,0,4,4" CornerRadius="2">
+                                                                <TextBlock Text="{Binding Name}" Foreground="{Binding Foreground}" FontSize="10"
+                                                                           FontWeight="Bold" TextTrimming="CharacterEllipsis" MaxWidth="100"/>
+                                                            </Border>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
                                             </StackPanel>
+                                            <!-- 卡片右上角正方形「更多」；标题与徽标都在第 3 列内截断，不与按钮重叠。 -->
+                                            <Button Grid.Column="3" Content="更多" Width="38" Height="38" MinHeight="0" Padding="0"
+                                                    VerticalAlignment="Top" HorizontalAlignment="Right" Margin="4,0,0,0"
+                                                    Tag="{Binding}" Click="OnCardMoreClick" ToolTip="更多操作：标签、日语区启动、从游戏库移除"
+                                                    FontSize="10.5" FontWeight="Bold"
+                                                    AutomationProperties.Name="更多操作" AutomationProperties.AutomationId="CardMoreButton">
+                                                <Button.Style>
+                                                    <Style TargetType="Button" BasedOn="{StaticResource CButtonPaper}">
+                                                        <Setter Property="Background" Value="#EFE6D4"/>
+                                                        <Setter Property="BorderBrush" Value="#17140F"/>
+                                                        <Setter Property="Foreground" Value="#17140F"/>
+                                                        <Style.Triggers>
+                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                <Setter Property="BorderBrush" Value="#C8251C"/>
+                                                                <Setter Property="Foreground" Value="#C8251C"/>
+                                                            </Trigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
                                         </Grid>
                                         <ProgressBar Grid.Row="1" Height="6" Margin="0,12,0,0" Minimum="0" Maximum="100" Value="{Binding Progress}"
                                                      Foreground="#C8251C" Background="#E4D8BF" BorderThickness="0"/>
@@ -306,7 +505,135 @@
                         </ListBox.ItemTemplate>
                     </ListBox>
 
-                    <TextBlock Grid.Row="5" Text="拖入游戏文件夹或 Game.exe 即添加 · Ctrl+K 命令面板" Foreground="#6E6758" FontSize="10.5" Margin="0,6,0,0"/>
+                    <TextBlock Grid.Row="7" Text="拖入游戏文件夹或 Game.exe 即添加 · Ctrl+K 命令面板" Foreground="#6E6758" FontSize="10.5" Margin="0,6,0,0"/>
+
+                    <!-- 标签编辑弹层：只覆盖游戏库区域；扫描完成导致卡片刷新时不会重建或隐藏此层。 -->
+                    <Grid x:Name="TagEditorOverlay" Grid.Row="0" Grid.RowSpan="8" Panel.ZIndex="20" Background="#99000000"
+                          Visibility="Collapsed" MouseLeftButtonDown="OnTagEditorBackdropMouseDown"
+                          AutomationProperties.AutomationId="TagEditorOverlay" AutomationProperties.Name="标签编辑">
+                        <Border x:Name="TagEditorPanel" Width="640" MaxHeight="610" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="3" Padding="24,20"
+                                MouseLeftButtonDown="OnTagEditorPanelMouseDown"
+                                AutomationProperties.AutomationId="TagEditorPanel" AutomationProperties.Name="标签编辑面板">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="LIBRARY · 自定义标签" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="10.5"
+                                                   AutomationProperties.AutomationId="TagEditorEyebrow" AutomationProperties.Name="自定义标签库"/>
+                                        <TextBlock x:Name="TagEditorTitle" Text="给游戏打标签" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei UI"
+                                                   FontWeight="Bold" FontSize="22" Margin="0,4,0,0" TextWrapping="Wrap"
+                                                   AutomationProperties.AutomationId="TagEditorTitle"
+                                                   AutomationProperties.Name="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" x:Name="TagEditorDoneButton" Content="完成" Style="{StaticResource CButtonSignal}"
+                                            VerticalAlignment="Top" Padding="16,6" MinHeight="30" Margin="12,0,0,0"
+                                            Click="OnTagEditorDoneClick" ToolTip="关闭标签编辑（Esc）"
+                                            AutomationProperties.AutomationId="TagEditorDoneButton" AutomationProperties.Name="完成"/>
+                                </Grid>
+
+                                <Border Grid.Row="1" Height="2" Background="#17140F" Margin="0,10,0,12"/>
+
+                                <TextBlock Grid.Row="2" Text="标签库保存在 data\tags.json，可自定义颜色/名称；勾选或取消会立即保存并刷新卡片预览。"
+                                           Foreground="#6E6758" FontSize="11.5" TextWrapping="Wrap"
+                                           AutomationProperties.AutomationId="TagEditorIntro"
+                                           AutomationProperties.Name="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+
+                                <StackPanel Grid.Row="3" Margin="0,12,0,0">
+                                    <TextBlock Text="标签库 · 勾选即分配给当前游戏" Foreground="#17140F" FontSize="11" FontWeight="Bold" Margin="0,0,0,6"
+                                               AutomationProperties.AutomationId="TagEditorLibraryLabel"
+                                               AutomationProperties.Name="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                                    <ScrollViewer x:Name="TagEditorTagScroll" MaxHeight="204" VerticalScrollBarVisibility="Auto"
+                                                  HorizontalScrollBarVisibility="Disabled" Visibility="Collapsed"
+                                                  AutomationProperties.AutomationId="TagEditorTagScroll" AutomationProperties.Name="标签列表">
+                                        <StackPanel x:Name="TagEditorTagList"
+                                                    AutomationProperties.AutomationId="TagEditorTagList" AutomationProperties.Name="标签行容器"/>
+                                    </ScrollViewer>
+                                    <Border x:Name="TagEditorEmptyHint" Background="#EFE6D4" BorderBrush="#17140F" BorderThickness="1"
+                                            Padding="12,10" Visibility="Collapsed"
+                                            AutomationProperties.AutomationId="TagEditorEmptyHint" AutomationProperties.Name="标签库为空">
+                                        <TextBlock Text="标签库还是空的。在下方输入名称并添加第一个标签，新标签会自动勾选给当前游戏。"
+                                                   Foreground="#6E6758" FontSize="11.5" TextWrapping="Wrap"
+                                                   AutomationProperties.AutomationId="TagEditorEmptyHintText"
+                                                   AutomationProperties.Name="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                                    </Border>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="4" Margin="0,12,0,0">
+                                    <Border Height="1" Background="#D6CBB5" Margin="0,0,0,10"/>
+                                    <TextBlock Text="新建标签" Foreground="#17140F" FontSize="11" FontWeight="Bold" Margin="0,0,0,6"
+                                               AutomationProperties.AutomationId="TagEditorNewLabel" AutomationProperties.Name="新建标签"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="NewTagNameBox" Style="{StaticResource CSearchBox}" MinWidth="140" Height="34"
+                                                 MaxLength="20" VerticalAlignment="Center" KeyDown="OnNewTagNameKeyDown"
+                                                 ToolTip="新标签名称（最多 20 个字符）"
+                                                 AutomationProperties.AutomationId="NewTagNameBox" AutomationProperties.Name="新标签名称"/>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="10,0,0,0" VerticalAlignment="Center">
+                                            <Button x:Name="NewTagColorRed" Tag="#C8251C" Style="{StaticResource TagColorButtonStyle}"
+                                                    Click="OnNewTagColorClick" ToolTip="红色 #C8251C" AutomationProperties.Name="标签颜色：红"
+                                                    AutomationProperties.AutomationId="NewTagColorRed"><Border Width="14" Height="14" Background="#C8251C"/></Button>
+                                            <Button x:Name="NewTagColorOrange" Tag="#D97706" Style="{StaticResource TagColorButtonStyle}"
+                                                    Click="OnNewTagColorClick" ToolTip="橙色 #D97706" AutomationProperties.Name="标签颜色：橙"
+                                                    AutomationProperties.AutomationId="NewTagColorOrange"><Border Width="14" Height="14" Background="#D97706"/></Button>
+                                            <Button x:Name="NewTagColorGreen" Tag="#2F6B45" Style="{StaticResource TagColorButtonStyle}"
+                                                    Click="OnNewTagColorClick" ToolTip="绿色 #2F6B45" AutomationProperties.Name="标签颜色：绿"
+                                                    AutomationProperties.AutomationId="NewTagColorGreen"><Border Width="14" Height="14" Background="#2F6B45"/></Button>
+                                            <Button x:Name="NewTagColorBlue" Tag="#2563EB" Style="{StaticResource TagColorButtonStyle}"
+                                                    Click="OnNewTagColorClick" ToolTip="蓝色 #2563EB" AutomationProperties.Name="标签颜色：蓝"
+                                                    AutomationProperties.AutomationId="NewTagColorBlue"><Border Width="14" Height="14" Background="#2563EB"/></Button>
+                                            <Button x:Name="NewTagColorPurple" Tag="#7C3AED" Style="{StaticResource TagColorButtonStyle}"
+                                                    Click="OnNewTagColorClick" ToolTip="紫色 #7C3AED" AutomationProperties.Name="标签颜色：紫"
+                                                    AutomationProperties.AutomationId="NewTagColorPurple"><Border Width="14" Height="14" Background="#7C3AED"/></Button>
+                                            <Button x:Name="NewTagColorGray" Tag="#6B7280" Style="{StaticResource TagColorButtonStyle}"
+                                                    Click="OnNewTagColorClick" ToolTip="灰色 #6B7280" AutomationProperties.Name="标签颜色：灰"
+                                                    AutomationProperties.AutomationId="NewTagColorGray"><Border Width="14" Height="14" Background="#6B7280"/></Button>
+                                        </StackPanel>
+                                        <Button Grid.Column="2" x:Name="AddTagButton" Content="添加标签" Style="{StaticResource CButtonSignal}"
+                                                Height="34" MinHeight="0" Padding="13,5" FontSize="11.5" Margin="10,0,0,0"
+                                                Click="OnTagEditorAddClick" ToolTip="新建并保存标签，同时勾选给当前游戏"
+                                                AutomationProperties.AutomationId="AddTagButton" AutomationProperties.Name="添加标签"/>
+                                    </Grid>
+                                    <TextBlock x:Name="NewTagColorHint" Text="已选颜色：红 #C8251C" Foreground="#6E6758" FontSize="10.5" Margin="0,7,0,0"
+                                               AutomationProperties.AutomationId="NewTagColorHint"
+                                               AutomationProperties.Name="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                                </StackPanel>
+
+                                <TextBlock Grid.Row="5" x:Name="TagEditorMessage" Foreground="#C8251C" FontSize="11.5" FontWeight="Bold"
+                                           TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"
+                                           AutomationProperties.AutomationId="TagEditorMessage"
+                                           AutomationProperties.Name="{Binding Text, RelativeSource={RelativeSource Self}}"
+                                           AutomationProperties.LiveSetting="Assertive"/>
+
+                                <Grid Grid.Row="6" Margin="0,12,0,0">
+                                    <TextBlock Text="点击遮罩、按 Esc 或点「完成」关闭；标签变更已即时保存。" Foreground="#6E6758" FontSize="10.5"
+                                               VerticalAlignment="Center" AutomationProperties.AutomationId="TagEditorFooterLeft"
+                                               AutomationProperties.Name="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                                    <TextBlock Text="标签只关联库内记录，不修改游戏文件" Foreground="#6E6758" FontSize="10.5"
+                                               HorizontalAlignment="Right" VerticalAlignment="Center"
+                                               AutomationProperties.AutomationId="TagEditorFooterRight" AutomationProperties.Name="标签只关联库内记录，不修改游戏文件"/>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </Grid>
                 </Grid>
 
                 <!-- 03 翻译中心（从零按 03 画板搭建；数据接现有 MainViewModel/Project/Segments 只读） -->

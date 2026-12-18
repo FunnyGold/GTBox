@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+using GTBox.Core.Launching;
 using GTBox.Core.Models;
 
 namespace GTBox.Core.Runtime;
@@ -60,15 +61,6 @@ public sealed class NativeEmbedSession : IDisposable
         if (string.IsNullOrWhiteSpace(game.ExePath) || !File.Exists(game.ExePath))
             throw new FileNotFoundException("找不到游戏 exe：" + game.ExePath);
 
-        // 默认 UseShellExecute=false：实测 shell 启动在本机会卡几十秒（新拷贝的大 exe 尤其明显），
-        // 直接 CreateProcess 秒开。只有直接启动失败（如需要提权）才退回 shell。
-        var psi = new ProcessStartInfo
-        {
-            FileName = game.ExePath,
-            WorkingDirectory = Path.GetDirectoryName(game.ExePath)!,
-            UseShellExecute = false
-        };
-
         // 嵌入的前提是"窗口模式"：Unity/Godot 默认可能是独占全屏，SetParent 进去会显示异常。
         // 这两个引擎都认命令行窗口化参数，启动时带上就不会以全屏跑。
         var embedArgs = EmbedDisplay.UnitArgs(game.EngineId,
@@ -77,7 +69,7 @@ public sealed class NativeEmbedSession : IDisposable
         var launchSize = (launchWidth > 0 ? launchWidth : 1280, launchHeight > 0 ? launchHeight : 720);
         if (!string.IsNullOrWhiteSpace(extraArgs))
             embedArgs = string.IsNullOrWhiteSpace(embedArgs) ? extraArgs : embedArgs + " " + extraArgs;
-        if (embedArgs.Length > 0) psi.Arguments = embedArgs;
+
         // 已经在跑？直接接管，别再起第二个。
         // 实测：A Small Village 这类单实例 Unity 游戏，第二次启动会立刻 exit=0，
         // 宿主只会报"游戏启动后退出了（exit=0）"，看着像 GTBox 坏了。
@@ -92,116 +84,292 @@ public sealed class NativeEmbedSession : IDisposable
             };
         }
 
-        // Process.Start 在杀软扫描大 exe 时可能阻塞几十秒；放后台线程，避免卡死界面
-        var startTask = Task.Run(() =>
+        var useLocale = game.RunInJapanese;
+        string? localeConfig = null;
+        ProcessStartInfo psi;
+        if (useLocale)
         {
-            try { return Process.Start(psi); }
-            catch
-            {
-                // 少数游戏要求 shell 启动（提权/关联），退回老方式
-                var shellPsi = new ProcessStartInfo
-                {
-                    FileName = psi.FileName,
-                    WorkingDirectory = psi.WorkingDirectory,
-                    Arguments = psi.Arguments,
-                    UseShellExecute = true
-                };
-                return Process.Start(shellPsi);
-            }
-        });
-        var started = await Task.WhenAny(startTask, Task.Delay(TimeSpan.FromSeconds(45), ct));
-        Process? proc = null;
-        if (started == startTask && startTask.Result is { } direct)
-        {
-            proc = direct;
+            // 日语区：走 Locale Emulator。Process.Start 返回的是 LEProc（它会等待游戏退出），不是游戏本体，
+            // 因此下面必须轮询找到新启动的真实游戏进程；窗口、嵌入与退避重试全部针对该目标进程。
+            localeConfig = LoadLocaleEmulatorPath();
+            psi = LocaleEmulator.BuildStartInfo(game, localeConfig, embedArgs, out var leError)
+                  ?? throw new InvalidOperationException(leError);
         }
         else
         {
-            // Process.Start 迟迟不返回：多半是大 exe / 杀软首次扫描（新拷贝的游戏常见）。
-            // 不要再杀那个"迟到的进程"（它可能就是游戏本体），改为按 exe 名接管已经在跑的那个。
-            var exeName = Path.GetFileNameWithoutExtension(game.ExePath);
-            for (var i = 0; i < 30 && proc is null; i++)
+            // 默认 UseShellExecute=false：实测 shell 启动在本机会卡几十秒（新拷贝的大 exe 尤其明显），
+            // 直接 CreateProcess 秒开。只有直接启动失败（如需要提权）才退回 shell。
+            psi = new ProcessStartInfo
             {
-                ct.ThrowIfCancellationRequested();
-                try
-                {
-                    proc = Process.GetProcessesByName(exeName)
-                        .FirstOrDefault(p => !p.HasExited);
-                }
-                catch { }
-                if (proc is null) await Task.Delay(500, ct);
-            }
-            // 迟到的启动任务以后成功了也别乱杀：只在接管失败（真没起来）时兜底清理
-            _ = startTask.ContinueWith(t =>
-            {
-                try { if (t.Status == TaskStatus.Faulted) { /* 失败无需清理 */ } }
-                catch { }
-            }, TaskScheduler.Default);
-            if (proc is null)
-                throw new TimeoutException("启动游戏进程超时（可能被安全软件扫描），请稍后重试");
+                FileName = game.ExePath,
+                WorkingDirectory = Path.GetDirectoryName(game.ExePath)!,
+                UseShellExecute = false
+            };
+            if (embedArgs.Length > 0) psi.Arguments = embedArgs;
         }
+
+        Process? proc = null;
+        Process? launcher = null;
+        if (useLocale)
+        {
+            (proc, launcher) = await StartViaLocaleEmulatorAsync(game, localeConfig, embedArgs, TimeSpan.FromSeconds(30), ct);
+        }
+        else
+        {
+            // Process.Start 在杀软扫描大 exe 时可能阻塞几十秒；放后台线程，避免卡死界面
+            var startTask = Task.Run(() =>
+            {
+                try { return Process.Start(psi); }
+                catch
+                {
+                    // 少数游戏要求 shell 启动（提权/关联），退回老方式
+                    var shellPsi = new ProcessStartInfo
+                    {
+                        FileName = psi.FileName,
+                        WorkingDirectory = psi.WorkingDirectory,
+                        Arguments = psi.Arguments,
+                        UseShellExecute = true
+                    };
+                    return Process.Start(shellPsi);
+                }
+            });
+            var started = await Task.WhenAny(startTask, Task.Delay(TimeSpan.FromSeconds(45), ct));
+            if (started == startTask && startTask.Result is { } direct)
+            {
+                proc = direct;
+            }
+            else
+            {
+                // Process.Start 迟迟不返回：多半是大 exe / 杀软首次扫描（新拷贝的游戏常见）。
+                // 不要再杀那个"迟到的进程"（它可能就是游戏本体），改为按 exe 名接管已经在跑的那个。
+                var exeName = Path.GetFileNameWithoutExtension(game.ExePath);
+                for (var i = 0; i < 30 && proc is null; i++)
+                {
+                    ct.ThrowIfCancellationRequested();
+                    try
+                    {
+                        proc = Process.GetProcessesByName(exeName)
+                            .FirstOrDefault(p => !p.HasExited);
+                    }
+                    catch { }
+                    if (proc is null) await Task.Delay(500, ct);
+                }
+                // 迟到的启动任务以后成功了也别乱杀：只在接管失败（真没起来）时兜底清理
+                _ = startTask.ContinueWith(t =>
+                {
+                    try { if (t.Status == TaskStatus.Faulted) { /* 失败无需清理 */ } }
+                    catch { }
+                }, TaskScheduler.Default);
+                if (proc is null)
+                    throw new TimeoutException("启动游戏进程超时（可能被安全软件扫描），请稍后重试");
+            }
+        }
+
         var deadline = DateTime.UtcNow + (timeout ?? TimeSpan.FromSeconds(90));
         var gameHwnd = IntPtr.Zero;
         var retriedAfterQuickExit = false;
-        while (DateTime.UtcNow < deadline)
+        try
         {
-            ct.ThrowIfCancellationRequested();
-            if (proc.HasExited)
+            while (DateTime.UtcNow < deadline)
             {
-                // 实测：刚关掉游戏就立刻再点「运行」，单实例/带锁的游戏会立刻 exit=0（锁还没释放）。
-                // 等 3 秒重试一次，能救掉这类"用户手快了"的情况。
-                if (proc.ExitCode == 0 && !retriedAfterQuickExit)
+                ct.ThrowIfCancellationRequested();
+                if (proc.HasExited)
                 {
-                    retriedAfterQuickExit = true;
-                    Log.Warn("游戏启动后立刻退出（exit=0）：可能是上一个实例还没完全释放，等 3 秒重试一次");
-                    await Task.Delay(3000, ct);
-                    try
+                    // 实测：刚关掉游戏就立刻再点「运行」，单实例/带锁的游戏会立刻 exit=0（锁还没释放）。
+                    // 等 3 秒重试一次，能救掉这类"用户手快了"的情况。
+                    if (proc.ExitCode == 0 && !retriedAfterQuickExit)
                     {
-                        var retry = Process.Start(psi);
-                        if (retry is not null && !retry.HasExited)
+                        retriedAfterQuickExit = true;
+                        Log.Warn("游戏启动后立刻退出（exit=0）：可能是上一个实例还没完全释放，等 3 秒重试一次");
+                        await Task.Delay(3000, ct);
+                        try
                         {
-                            proc = retry;
-                            deadline = DateTime.UtcNow + TimeSpan.FromSeconds(60);
-                            continue;
+                            if (useLocale)
+                            {
+                                // 旧 LEProc 等的是旧目标；先收掉它，再按同一套流程启动并找到新的真实目标。
+                                CleanupProcessTree(launcher);
+                                launcher = null;
+                                (proc, launcher) = await StartViaLocaleEmulatorAsync(game, localeConfig, embedArgs, TimeSpan.FromSeconds(30), ct);
+                                deadline = DateTime.UtcNow + TimeSpan.FromSeconds(60);
+                                continue;
+                            }
+                            var retry = Process.Start(psi);
+                            if (retry is not null && !retry.HasExited)
+                            {
+                                proc = retry;
+                                deadline = DateTime.UtcNow + TimeSpan.FromSeconds(60);
+                                continue;
+                            }
                         }
+                        catch (OperationCanceledException) { throw; }
+                        catch (Exception ex) { Log.Warn("重试启动失败：" + ex.Message); }
                     }
-                    catch (Exception ex) { Log.Warn("重试启动失败：" + ex.Message); }
+                    var tail = GameLogTail.Read(game);
+                    if (!string.IsNullOrWhiteSpace(tail)) Log.Warn("游戏日志：\n" + tail);
+                    var exitMessage = proc.ExitCode == 0
+                        ? "游戏启动后自己退出了（exit=0）：常见原因是它已经在跑（单实例游戏会直接退出），" +
+                          "或需要先在本机正常跑通一次（缺运行库/要过登入器）"
+                        : "游戏启动后退出了（exit=" + proc.ExitCode + "），可能缺运行库或被安全软件拦下";
+                    if (useLocale) exitMessage = "Locale Emulator 启动的" + exitMessage;
+                    throw new InvalidOperationException(exitMessage + (string.IsNullOrWhiteSpace(tail) ? "" : "\n\n" + tail));
                 }
-                var tail = GameLogTail.Read(game);
-                if (!string.IsNullOrWhiteSpace(tail)) Log.Warn("游戏日志：\n" + tail);
-                throw new InvalidOperationException((proc.ExitCode == 0
-                    ? "游戏启动后自己退出了（exit=0）：常见原因是它已经在跑（单实例游戏会直接退出），" +
-                      "或需要先在本机正常跑通一次（缺运行库/要过登入器）"
-                    : "游戏启动后退出了（exit=" + proc.ExitCode + "），可能缺运行库或被安全软件拦下") +
-                    (string.IsNullOrWhiteSpace(tail) ? "" : "\n\n" + tail));
+                proc.Refresh();
+                // RGSS / 部分引擎的 MainWindowHandle 可能指向隐藏外壳：优先枚举真实可见窗口
+                gameHwnd = PickGameWindow(proc);
+                if (gameHwnd == IntPtr.Zero) gameHwnd = proc.MainWindowHandle;
+                if (gameHwnd != IntPtr.Zero) break;
+                await Task.Delay(400, ct);
             }
-            proc.Refresh();
-            // RGSS / 部分引擎的 MainWindowHandle 可能指向隐藏外壳：优先枚举真实可见窗口
-            gameHwnd = PickGameWindow(proc);
-            if (gameHwnd == IntPtr.Zero) gameHwnd = proc.MainWindowHandle;
-            if (gameHwnd != IntPtr.Zero) break;
-            await Task.Delay(400, ct);
+            if (gameHwnd == IntPtr.Zero)
+            {
+                try { proc.Kill(true); } catch { }
+                throw new TimeoutException("等不到游戏主窗口（可能启动很慢或被安全软件拦截）");
+            }
+            // RGSS VX Ace 的窗口会早于引擎首帧初始化出现；若宿主立刻 SetParent/改窗口样式，实测偶发停在黑屏。
+            // 等引擎把首帧/标题画面初始化稳定后再把窗口交给宿主嵌入。
+            if (game.EngineId == "vxace")
+            {
+                await Task.Delay(6000, ct);
+                if (proc.HasExited) throw new InvalidOperationException("游戏在初始化期间退出了");
+                if (!IsWindow(gameHwnd)) throw new InvalidOperationException("游戏窗口在初始化期间消失");
+            }
+            return new NativeEmbedSession(game, proc, gameHwnd)
+            {
+                LastLaunchSize = launchSize,
+                DesignAspect = launchSize.Item2 > 0 ? (double)launchSize.Item1 / launchSize.Item2 : 0
+            };
         }
-        if (gameHwnd == IntPtr.Zero)
+        catch
         {
-            try { proc.Kill(true); } catch { }
-            throw new TimeoutException("等不到游戏主窗口（可能启动很慢或被安全软件拦截）");
+            // 失败/超时/取消：清理本会话启动的真实目标，以及仍存活的 LEProc（连同其进程树），不留孤儿。
+            try { if (!proc.HasExited) { proc.Kill(true); proc.WaitForExit(3000); } } catch { }
+            CleanupProcessTree(launcher);
+            throw;
         }
-        // RGSS VX Ace 的窗口会早于引擎首帧初始化出现；若宿主立刻 SetParent/改窗口样式，实测偶发停在黑屏。
-        // 等引擎把首帧/标题画面初始化稳定后再把窗口交给宿主嵌入。
-        if (game.EngineId == "vxace")
-        {
-            await Task.Delay(6000, ct);
-            if (proc.HasExited) throw new InvalidOperationException("游戏在初始化期间退出了");
-            if (!IsWindow(gameHwnd)) throw new InvalidOperationException("游戏窗口在初始化期间消失");
-        }
-        return new NativeEmbedSession(game, proc, gameHwnd)
-        {
-            LastLaunchSize = launchSize,
-            DesignAspect = launchSize.Item2 > 0 ? (double)launchSize.Item1 / launchSize.Item2 : 0
-        };
     }
 
+    private static string LoadLocaleEmulatorPath()
+    {
+        try { return SettingsStore.Load().LocaleEmulatorPath ?? ""; }
+        catch { return ""; }
+    }
+
+    /// <summary>结束并释放一个由本会话启动的进程；kill=true 时连同子进程树。已退出或已释放的进程忽略。</summary>
+    private static void CleanupProcessTree(Process? proc)
+    {
+        if (proc is null) return;
+        try
+        {
+            if (!proc.HasExited)
+            {
+                proc.Kill(true);
+                proc.WaitForExit(3000);
+            }
+        }
+        catch { }
+        try { proc.Dispose(); } catch { }
+    }
+
+    private static HashSet<int> SnapshotPids()
+    {
+        var set = new HashSet<int>();
+        try
+        {
+            foreach (var p in Process.GetProcesses())
+            {
+                try { set.Add(p.Id); }
+                finally { try { p.Dispose(); } catch { } }
+            }
+        }
+        catch { }
+        return set;
+    }
+
+    /// <summary>
+    /// 用 LEProc 启动游戏，并轮询找到本次新出现的真实目标进程。
+    /// 匹配规则：优先可执行文件完整路径等于 game.ExePath；路径读不到时退化为进程名（不含扩展名）相同；
+    /// 启动前已拍下 PID 快照，旧进程、LEProc 自己与当前宿主一律排除。失败/超时/取消时清理本次启动的 LEProc 进程树。
+    /// </summary>
+    private static async Task<(Process Target, Process Launcher)> StartViaLocaleEmulatorAsync(
+        GameEntry game, string? configuredPath, string extraArguments, TimeSpan waitTimeout, CancellationToken ct)
+    {
+        var exeFull = Path.GetFullPath(game.ExePath);
+        var exeName = Path.GetFileNameWithoutExtension(game.ExePath);
+        var before = SnapshotPids();
+        var psi = LocaleEmulator.BuildStartInfo(game, configuredPath, extraArguments, out var leError)
+                  ?? throw new InvalidOperationException(leError);
+
+        Process? launcher;
+        try { launcher = Process.Start(psi); }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException(
+                "以日语区启动失败：" + ex.Message + "（请确认 Locale Emulator 安装完整并检查 LEProc.exe 的权限）", ex);
+        }
+        if (launcher is null)
+            throw new InvalidOperationException("以日语区启动失败：系统未返回 Locale Emulator 进程信息。");
+
+        try
+        {
+            var deadline = DateTime.UtcNow + waitTimeout;
+            while (DateTime.UtcNow < deadline)
+            {
+                ct.ThrowIfCancellationRequested();
+                Process? exact = null;
+                Process? fallback = null;
+                try
+                {
+                    foreach (var p in Process.GetProcesses())
+                    {
+                        if (p.Id == launcher.Id || p.Id == Environment.ProcessId || before.Contains(p.Id))
+                        {
+                            p.Dispose();
+                            continue;
+                        }
+                        string? path = null;
+                        try { path = p.MainModule?.FileName; } catch { }
+                        if (!string.IsNullOrEmpty(path))
+                        {
+                            var matched = false;
+                            try { matched = string.Equals(Path.GetFullPath(path), exeFull, StringComparison.OrdinalIgnoreCase); }
+                            catch { }
+                            if (matched) exact = p;
+                            else p.Dispose();
+                            continue;
+                        }
+                        // 路径不可读：先记一个按进程名匹配的候选；同一轮里若另有完整路径匹配则优先用它。
+                        if (fallback is null && string.Equals(p.ProcessName, exeName, StringComparison.OrdinalIgnoreCase))
+                            fallback = p;
+                        else
+                            p.Dispose();
+                    }
+                }
+                catch { }
+                if (exact is not null)
+                {
+                    try { fallback?.Dispose(); } catch { }
+                    return (exact, launcher);
+                }
+                if (fallback is not null) return (fallback, launcher);
+                if (launcher.HasExited)
+                {
+                    var code = -1;
+                    try { code = launcher.ExitCode; } catch { }
+                    throw new InvalidOperationException(
+                        "Locale Emulator 启动器已退出（exit=" + code + "），未能找到新启动的游戏进程。"
+                        + "请检查 LE 的 Run in Japanese 配置（LEConfig.xml）、游戏路径与安全软件拦截。");
+                }
+                await Task.Delay(120, ct);
+            }
+            throw new TimeoutException("Locale Emulator 未能在 " + (int)waitTimeout.TotalSeconds
+                + " 秒内启动游戏进程（LEProc 可能弹出了配置/错误窗口，或游戏被安全软件拦截）。");
+        }
+        catch
+        {
+            CleanupProcessTree(launcher);
+            throw;
+        }
+    }
     /// <summary>嵌到宿主的子窗口里。宿主窗口要做成 WS_CHILD 才能被正确合成。</summary>
     public (bool ok, string message) Embed(IntPtr host)
     {

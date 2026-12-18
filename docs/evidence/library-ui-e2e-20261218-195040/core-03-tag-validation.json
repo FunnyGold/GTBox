@@ -1,0 +1,17 @@
+{
+    "emptyVisible":  true,
+    "emptyMessage":  "标签名称不能为空。",
+    "duplicateVisible":  true,
+    "duplicateMessage":  "标签「rpg」已存在（不区分大小写）。",
+    "tagsCountAfter":  1,
+    "firstGameTagIdsAfter":  [
+                                 "4aff69ecef4f4557a1e81442a86b8cfa"
+                             ],
+    "tagsAfter":  [
+                      {
+                          "Id":  "4aff69ecef4f4557a1e81442a86b8cfa",
+                          "Name":  "RPG",
+                          "Color":  "#2F6B45"
+                      }
+                  ]
+}
