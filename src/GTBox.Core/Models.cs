@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace GTBox.Core.Models;
@@ -50,6 +51,8 @@ public sealed class Segment : INotifyPropertyChanged
         get => _error;
         set { if (_error == value) return; _error = value; OnPropertyChanged(); }
     }
+    /// <summary>未知扩展字段原样保留（不参与已知业务逻辑，但保存/哈希不丢字段）。</summary>
+    [JsonExtensionData] public Dictionary<string, JsonElement>? Extra { get; set; }
 
     [JsonIgnore] public bool HasTranslation => !string.IsNullOrWhiteSpace(Translated);
     [JsonIgnore] public string Status => Failed ? "失败" : HasTranslation ? "已翻译" : Excluded ? "已跳过" : "待翻译";
@@ -93,6 +96,22 @@ public sealed class GameEntry : INotifyPropertyChanged
     public long LastLaunchAt { get; set; }
     public string Notes { get; set; } = "";
     public bool Favorite { get; set; }
+    private bool _runInJapanese;
+    /// <summary>通过 Locale Emulator 以日语区（ja-JP/东京时区）启动本游戏。</summary>
+    public bool RunInJapanese
+    {
+        get => _runInJapanese;
+        set
+        {
+            if (_runInJapanese == value) return;
+            _runInJapanese = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(LaunchLocaleText));
+        }
+    }
+    /// <summary>游戏库自定义标签 ID 列表（标签定义存 data\tags.json）。</summary>
+    public List<string> TagIds { get; set; } = new();
+    [JsonIgnore] public string LaunchLocaleText => RunInJapanese ? "日语区" : "";
 
     [JsonIgnore] public string DisplayTitle => string.IsNullOrWhiteSpace(TitleTranslated) ? Title : TitleTranslated;
     [JsonIgnore] public bool Exists => Directory.Exists(RootDir);
@@ -107,6 +126,14 @@ public sealed class GameEntry : INotifyPropertyChanged
         => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 }
 
+/// <summary>游戏库自定义标签：Id 稳定，Name 为显示名，Color 为十六进制色（#RRGGBB）。</summary>
+public sealed class LibraryTag
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Color { get; set; } = "#C8251C";
+}
+
 public sealed class TranslationProject
 {
     public string? LastPatchBackupId { get; set; }
@@ -118,7 +145,20 @@ public sealed class TranslationProject
     public string ProviderId { get; set; } = "";
     public long CreatedAt { get; set; }
     public long UpdatedAt { get; set; }
+    /// <summary>每次真实覆盖写入递增的修订号（旧文件缺省为0）；用于识别恢复/ABA 与并发写入先后。</summary>
+    public long Revision { get; set; }
     public List<Segment> Segments { get; set; } = new();
+    /// <summary>加载/上次成功保存时的规范内容哈希（忽略 UpdatedAt），用于检测其他进程是否已修改磁盘项目；不写入 JSON。</summary>
+    [JsonIgnore] public string? BaselineHash { get; set; }
+    [JsonIgnore] public long BaselineRevision { get; set; }
+    /// <summary>仅供明确的兼容/测试路径：无基线的新对象允许覆盖已有磁盘文件；正常新建项目默认 false（冲突）。</summary>
+    [JsonIgnore] internal bool AllowLegacyOverwrite { get; set; }
+    /// <summary>仅内存：这个项目副本对应的写入租约（每次 Load/新建对象不同）；不写入 JSON。</summary>
+    [JsonIgnore] public string? WriteOwnerId { get; set; }
+    /// <summary>仅内存：本对象最近一次形成写意图（Capture/Save/Enqueue）时分配的递增序号；不写入 JSON。</summary>
+    [JsonIgnore] public long OwnerSeq { get; set; }
+    /// <summary>未知扩展字段原样保留，避免旧/未来版本字段被静默丢弃。</summary>
+    [JsonExtensionData] public Dictionary<string, JsonElement>? Extra { get; set; }
 
     [JsonIgnore] public int Total => Segments.Count;
     [JsonIgnore] public int DoneCount => Segments.Count(s => s.HasTranslation);

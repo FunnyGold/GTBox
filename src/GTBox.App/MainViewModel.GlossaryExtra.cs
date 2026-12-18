@@ -57,9 +57,9 @@ public partial class MainViewModel
             return;
         }
 
-        Busy = true;
+        using var translateGlossaryBusy = AcquireBusy("翻译术语");
         BusyText = "正在翻译术语…";
-        ProgressPercent = 0;
+        ResetProgress();
         try
         {
             var ps = Settings.GetProvider(Settings.ProviderId);
@@ -70,7 +70,7 @@ public partial class MainViewModel
             var overwrite = need == 0;
             var progress = new Progress<(int done, int total)>(p =>
             {
-                ProgressPercent = p.total == 0 ? 0 : p.done * 100.0 / p.total;
+                ReportProgress(p.total == 0 ? 0 : p.done * 100.0 / p.total);
                 BusyText = $"正在翻译术语 {p.done}/{p.total}";
             });
             var result = await GlossaryTranslator.TranslateAsync(
@@ -91,12 +91,6 @@ public partial class MainViewModel
         {
             StatusText = "术语翻译失败：" + ex.Message;
             Ui.Error("术语翻译失败：" + ex.Message);
-        }
-        finally
-        {
-            Busy = false;
-            BusyText = "";
-            ProgressPercent = 0;
         }
     }
 
@@ -130,7 +124,7 @@ public partial class MainViewModel
     {
         if (Project is null) return;
         var segments = Project.Segments.Where(x => x.HasTranslation).ToList();
-        Busy = true;
+        using var enforceGlossaryBusy = AcquireBusy("术语强制覆盖");
         BusyText = "正在用术语覆盖译文…";
         try
         {
@@ -150,7 +144,7 @@ public partial class MainViewModel
                 return (c, r);
             });
 
-            ProjectStore.Save(Project);
+            await ProjectSaveQueue.Enqueue(Project, "glossary-enforce");
             RefreshStats();
             ApplyFilter();
             StatusText = $"术语强制覆盖：{changed} 条译文，共替换 {replaced} 处";
@@ -161,11 +155,6 @@ public partial class MainViewModel
         catch (Exception ex)
         {
             Ui.Error("强制覆盖失败：" + ex.Message);
-        }
-        finally
-        {
-            Busy = false;
-            BusyText = "";
         }
     }
 }

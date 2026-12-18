@@ -84,7 +84,7 @@ public partial class MainViewModel
             return;
 
         var applied = CleanPlanner.ApplyTo(project, _cleanPlan);
-        ProjectStore.Save(project);      // Save 内部会把旧版本备份进 data\projects\.backups
+        _ = ProjectSaveQueue.Enqueue(project, "clean"); // 后台队列会先把旧版本备份进 data\projects\.backups
         _cleanPlan = null;
         CleanCandidates.Clear();
         ApplyFilter();                   // 让明细列表显示清洗后的内容

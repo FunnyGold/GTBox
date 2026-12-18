@@ -1,0 +1,20 @@
+{
+    "capturedAt":  "2026-12-18T19:42:22.4426125+08:00",
+    "title":  "给《Ashfall RPG v0.6.4》打标签",
+    "hint":  "已选颜色：绿 #2F6B45",
+    "nameBoxSet":  true,
+    "colorClicked":  true,
+    "addClicked":  true,
+    "tagId":  "4aff69ecef4f4557a1e81442a86b8cfa",
+    "tag":  {
+                "Id":  "4aff69ecef4f4557a1e81442a86b8cfa",
+                "Name":  "RPG",
+                "Color":  "#2F6B45"
+            },
+    "tagCheckToggleState":  "On",
+    "libraryCount":  45,
+    "firstGameId":  "6491e4d96d1e22c555b4f48249b057c3",
+    "firstGameTagIds":  [
+                            "4aff69ecef4f4557a1e81442a86b8cfa"
+                        ]
+}

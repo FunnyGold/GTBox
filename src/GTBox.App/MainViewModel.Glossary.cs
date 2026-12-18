@@ -239,7 +239,8 @@ public partial class MainViewModel
         }
         catch (Exception ex) { Log.Warn("备份项目失败：" + ex.Message); }
 
-        Busy = true; BusyText = "正在替换旧译法…";
+        using var replaceGlossaryBusy = AcquireBusy("替换旧译法");
+        BusyText = "正在替换旧译法…";
         var undo = new List<(string, string)>();
         int changed = 0, touched = 0;
         try
@@ -263,7 +264,7 @@ public partial class MainViewModel
                     changed++;
                 }
                 touched = map.Count;
-                ProjectStore.Save(Project);
+                _ = ProjectSaveQueue.Enqueue(Project, "glossary-replace");
             });
         }
         catch (Exception ex)
@@ -271,7 +272,6 @@ public partial class MainViewModel
             Ui.Error("替换失败：" + ex.Message);
             return;
         }
-        finally { Busy = false; BusyText = ""; }
 
         _replaceUndo = undo;
         UndoReplaceOldTermsCommand.RaiseCanExecuteChanged();
@@ -294,7 +294,7 @@ public partial class MainViewModel
             seg.Translated = oldText;
             n++;
         }
-        ProjectStore.Save(Project);
+        _ = ProjectSaveQueue.Enqueue(Project, "glossary-undo");
         _replaceUndo = null;
         UndoReplaceOldTermsCommand.RaiseCanExecuteChanged();
         ApplyFilter();
@@ -327,6 +327,7 @@ public partial class MainViewModel
     private async Task RetranslateByGlossaryAsync()
     {
         if (Project is null) { Ui.Info("先选一个游戏并提取文本。"); return; }
+        var projectAtStart = Project;
         if (!PrepareTranslation()) return;
 
         var affected = Project.Segments
@@ -372,7 +373,8 @@ public partial class MainViewModel
             s.Failed = false;
             s.Error = "";
         }
-        ProjectStore.Save(Project);
+        var clearedSaved = await ProjectSaveQueue.Enqueue(projectAtStart, "glossary-retranslate");
+        if (!clearedSaved || !ReferenceEquals(Project, projectAtStart)) return;
         ApplyFilter();
 
         try
@@ -426,6 +428,7 @@ public partial class MainViewModel
     private async Task RetranslateUnfulfilledAsync()
     {
         if (Project is null || _unfulfilled.Count == 0) return;
+        var projectAtStart = Project;
         if (!PrepareTranslation()) return;
 
         var ids = _unfulfilled.Select(h => h.Id).Distinct(StringComparer.Ordinal).ToHashSet();
@@ -455,7 +458,8 @@ public partial class MainViewModel
             s.Failed = false;
             s.Error = "";
         }
-        ProjectStore.Save(Project);
+        var clearedSaved = await ProjectSaveQueue.Enqueue(projectAtStart, "glossary-retranslate");
+        if (!clearedSaved || !ReferenceEquals(Project, projectAtStart)) return;
         ApplyFilter();
 
         try

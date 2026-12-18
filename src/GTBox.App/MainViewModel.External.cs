@@ -108,7 +108,8 @@ public partial class MainViewModel
     /// <summary>载入外部文件（自测直接调用，绕过文件对话框）。</summary>
     public async Task LoadExternalAsync(string path)
     {
-        Busy = true; BusyText = "读取外部文件…";
+        using var loadExternalBusy = AcquireBusy("读取外部文件");
+        BusyText = "读取外部文件…";
         try
         {
             var doc = await Task.Run(() => ExternalDocument.Load(path));
@@ -131,7 +132,6 @@ public partial class MainViewModel
             ExternalStatus = "读取失败";
             Ui.Error("读取失败：" + ex.Message);
         }
-        finally { Busy = false; BusyText = ""; }
     }
 
     private async Task TranslateExternalAsync()
@@ -142,7 +142,8 @@ public partial class MainViewModel
             .ToList();
         if (pending.Count == 0) { Ui.Info("所有条目都已有译文。"); return; }
 
-        Busy = true; BusyText = "翻译外部文件…";
+        using var translateExternalBusy = AcquireBusy("翻译外部文件");
+        BusyText = "翻译外部文件…";
         _cts = new CancellationTokenSource();
         try
         {
@@ -185,7 +186,7 @@ public partial class MainViewModel
 
             var service = new TranslationService();
             await service.RunAsync(project, Settings, glossary, cache,
-                s => !s.Excluded && !s.HasTranslation, progress, _cts.Token);
+                s => !s.Excluded && !s.HasTranslation, progress, _cts.Token, checkpoint: (_, _, _) => { });
 
             foreach (var seg in project.Segments)
                 if (seg.HasTranslation && byId.TryGetValue(seg.Id, out var entry))
@@ -211,7 +212,6 @@ public partial class MainViewModel
         {
             _cts?.Dispose();
             _cts = null;
-            Busy = false; BusyText = "";
         }
     }
 

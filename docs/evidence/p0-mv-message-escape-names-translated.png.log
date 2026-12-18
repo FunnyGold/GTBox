@@ -1,0 +1,14 @@
+OK
+交互：场景 Scene_Title → Scene_Map（CDP 点击第 2 轮，命中=CANVAS#UpperCanvas 画布=1280x720 坐标=(640,515)，探针 {\"p\":{\"down\":2,\"up\":2,\"key\":0,\"last\":{\"x\":640,\"y\":515,\"target\":\"CANVAS\"}},\"ti\":{\"pressed\":false,\"x\":640,\"y\":462}}）
+统计：{"hits":0,"sentenceHits":0,"subHits":0,"attrHits":0,"enNodes":1,"enHits":0,"uiHits":0,"looked":2336,"misses":2336,"enabled":true,"nodes":1300,"enginePatched":true,"windowBasePatched":true,"bitmapPatched":true,"messageWrapped":true,"messageHits":0,"engineHits":0,"cheatInstalled":true,"cheatPanelOpened":false}
+[22:39:30] 词典已下发：/__gtbox_dict.json（0 KB）
+[22:39:30] 静态服务已启动：http://127.0.0.1:64880/
+[22:39:31] WebView2 159.0.4402.55
+[22:39:31] 加载 http://127.0.0.1:64880/
+[22:39:32] 导航完成 success=True
+[22:39:33] fetch 词典：6 条
+[22:39:33] 注入完成："ok"
+[22:39:33] 作弊面板已注入（游戏内按 F8 呼出，不写游戏文件）：null
+[22:39:37] 交互回归：场景 Scene_Title → Scene_Map（CDP 点击第 2 轮，命中=CANVAS#UpperCanvas 画布=1280x720 坐标=(640,515)，探针 {\"p\":{\"down\":2,\"up\":2,\"key\":0,\"last\":{\"x\":640,\"y\":515,\"target\":\"CANVAS\"}},\"ti\":{\"pressed\":false,\"x\":640,\"y\":462}}）
+[22:39:41] 作弊探针："{\"panelInDom\":true,\"panelOpen\":false,\"cheatInstalled\":true,\"noclipHook\":true,\"noEncounterHook\":true,\"dashHook\":true,\"godHook\":true,\"speedHook\":true,\"bitmapWrapped\":true,\"gold\":0}"
+[22:39:41] 评测结果："advance initial message to Scene_Name, confirm once, then stop input"

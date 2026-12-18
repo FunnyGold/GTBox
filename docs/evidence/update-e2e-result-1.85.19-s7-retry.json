@@ -1,0 +1,177 @@
+{
+    "runId":  "20261218-033102",
+    "overall":  "UNVERIFIED",
+    "exitCode":  2,
+    "startedAt":  "2026-12-18T03:31:02.2648538+08:00",
+    "finishedAt":  "2026-12-18T03:32:06.0114606+08:00",
+    "meta":  {
+                 "runId":  "20261218-033102",
+                 "startedAt":  "2026-12-18T03:31:02.2648538+08:00",
+                 "finishedAt":  "2026-12-18T03:32:06.0114606+08:00",
+                 "computer":  "M910X",
+                 "user":  "M910X\\Administrator",
+                 "psVersion":  "5.1.22621.4249",
+                 "culture":  "zh-CN",
+                 "oemCodePage":  936,
+                 "repoRoot":  "E:\\Downloads\\DeepSeek\\GTBox",
+                 "repoHead":  "601ee0e8616f7b25e1a08d47e3cf056fcc2ba656",
+                 "repoDirtyPorcelain":  " M README.md\r\n M dist/setup_pkg/GTBox.iss\r\n M \"docs/P0\\347\\234\\237\\346\\234\\272\\351\\252\\214\\346\\224\\266-2026-12-16.md\"\r\n M docs/evidence/selftest-boundary-plan.log\r\n M \"docs/\\344\\272\\244\\346\\216\\245-2026-12-17-\\345\\201\\234\\346\\255\\242\\345\\267\\245\\344\\275\\234\\345\\277\\253\\347\\205\\247.md\"\r\n M publish.ps1\r\n M src/GTBox.App/GTBox.App.csproj\r\n M src/GTBox.App/MainViewModel.Update.cs\r\n M src/GTBox.App/SelfTest.HiddenUpdate.cs\r\n M src/GTBox.App/UpdateService.cs\r\n M src/GTBox.App/Views/ConstructivistShellWindow.xaml\r\n M src/GTBox.Cli/GTBox.Cli.csproj\r\n M src/GTBox.Core/GTBox.Core.csproj\r\n?? docs/release-notes-1.85.20.md\r\n?? src/GTBox.App/UpdateRunLock.cs\r\n",
+                 "oldInstallSource":  "E:\\Downloads\\DeepSeek\\GTBox-1.85.10-installtest",
+                 "oldVersion":  "1.85.10",
+                 "targetSetupPath":  "E:\\Downloads\\DeepSeek\\GTBox\\dist\\GTBox-1.85.19-Setup.exe",
+                 "targetVersion":  "1.85.19",
+                 "targetSetupSize":  195173337,
+                 "targetSetupSha256":  "ea78930f226aeb39be84956c8b726e18ca96e1594410f6625cf9d84429745f87",
+                 "targetSetupMtime":  "2026-12-18T03:20:46.2712404+08:00",
+                 "distTargetExeVersion":  "1.85.19",
+                 "python":  "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+                 "dotnet":  "C:\\Program Files\\dotnet\\dotnet.exe",
+                 "foreignGtboxAtStart":  [
+
+                                         ]
+             },
+    "newUpdaterBaseBuild":  null,
+    "officialNewExe":  "E:\\Downloads\\DeepSeek\\GTBox\\dist\\GTBox-1.85.19-win-x64\\GTBox.exe",
+    "scenarios":  [
+                      {
+                          "name":  "S1_old_ascii_update",
+                          "title":  "旧版 1.85.10 更新器：ASCII 路径真实自动更新",
+                          "status":  "UNVERIFIED",
+                          "checks":  [
+
+                                     ],
+                          "notes":  "调用方传入 -SkipOldAscii，未执行",
+                          "evidenceDir":  "",
+                          "durationSec":  0
+                      },
+                      {
+                          "name":  "S2_old_chinese_path_update",
+                          "title":  "旧版 1.85.10 更新器：中文和空格路径真实自动更新",
+                          "status":  "UNVERIFIED",
+                          "checks":  [
+
+                                     ],
+                          "notes":  "调用方传入 -SkipOldChinese，未执行",
+                          "evidenceDir":  "",
+                          "durationSec":  0
+                      },
+                      {
+                          "name":  "S3_new_updater_chinese_success",
+                          "title":  "当前源码构建的新更新器（降版本基线）：中文路径真实自动更新成功",
+                          "status":  "UNVERIFIED",
+                          "checks":  [
+
+                                     ],
+                          "notes":  "调用方传入 -SkipNewUpdatedBuild，未执行",
+                          "evidenceDir":  "",
+                          "durationSec":  0
+                      },
+                      {
+                          "name":  "S4_new_updater_version_mismatch",
+                          "title":  "新版失败/错配路径",
+                          "status":  "UNVERIFIED",
+                          "checks":  [
+
+                                     ],
+                          "notes":  "调用方传入 -SkipNewFailurePaths，未执行",
+                          "evidenceDir":  "",
+                          "durationSec":  0
+                      },
+                      {
+                          "name":  "S5_new_updater_installer_nonzero",
+                          "title":  "新版失败/错配路径",
+                          "status":  "UNVERIFIED",
+                          "checks":  [
+
+                                     ],
+                          "notes":  "调用方传入 -SkipNewFailurePaths，未执行",
+                          "evidenceDir":  "",
+                          "durationSec":  0
+                      },
+                      {
+                          "name":  "S6_new_updater_bad_sha256",
+                          "title":  "新版失败/错配路径",
+                          "status":  "UNVERIFIED",
+                          "checks":  [
+
+                                     ],
+                          "notes":  "调用方传入 -SkipNewFailurePaths，未执行",
+                          "evidenceDir":  "",
+                          "durationSec":  0
+                      },
+                      {
+                          "name":  "S7_official_1.85.18_to_1.85.19",
+                          "title":  "官方构建 1.85.18 → 1.85.19：中文路径真实自动更新",
+                          "status":  "PASS",
+                          "checks":  [
+                                         {
+                                             "name":  "运行基线为官方构建 1.85.18",
+                                             "ok":  true,
+                                             "detail":  "oldVer=1.85.18 exe=E:\\Downloads\\DeepSeek\\GTBox\\dist\\GTBox-1.85.18-win-x64\\GTBox.exe"
+                                         },
+                                         {
+                                             "name":  "发现新版并点击“确定”",
+                                             "ok":  true,
+                                             "detail":  "发现新版本 1.85.19（约 186.1 MB）\n\nE2E S7 官方 1.85.18\n\n点「确定」下载并静默升级，装完自动重启（升级前会自动备份 settings.json 等配置）。点「取消」将跳过此版本。\n\n现在更新吗？"
+                                         },
+                                         {
+                                             "name":  "点击“知道了”确认下载并校验完成",
+                                             "ok":  true,
+                                             "detail":  "下载并校验完成，程序会关闭并自动安装新版本，装完自动打开。"
+                                         },
+                                         {
+                                             "name":  "HTTP 更新源真实返回 Setup 200",
+                                             "ok":  true,
+                                             "detail":  "GET /GTBox-1.85.19-Setup.exe 200=True"
+                                         },
+                                         {
+                                             "name":  "旧进程退出并出现重启后的新版进程",
+                                             "ok":  true,
+                                             "detail":  "oldExited=True newPid=40656"
+                                         },
+                                         {
+                                             "name":  "update.log 位于中文预期路径且记录 installer exit code 0",
+                                             "ok":  true,
+                                             "detail":  "exists=True log=[2026/12/18 ����  3:31:26.38] waiting for GTBox to exit  | [2026/12/18 ����  3:31:26.87] installing 1.85.19  | [2026/12/18 ����  3:31:50.83] installer exit code 0  | [2026/12/18 ����  3:31:50.83] relaunching GTBox  | "
+                                         },
+                                         {
+                                             "name":  "Inno 安装日志记录 Installation process succeeded",
+                                             "ok":  true,
+                                             "detail":  "exists=True size=228981"
+                                         },
+                                         {
+                                             "name":  "安装目录 GTBox.exe 版本已变为目标版本",
+                                             "ok":  true,
+                                             "detail":  "installed=1.85.19 expected=1.85.19"
+                                         },
+                                         {
+                                             "name":  "重启后的新版 GTBox 进程在运行",
+                                             "ok":  true,
+                                             "detail":  "newPid=40656 alive=True"
+                                         },
+                                         {
+                                             "name":  "安装脚本结果标记 update-result.txt 捕获到 OK",
+                                             "ok":  true,
+                                             "detail":  "capturedMarker=[OK]"
+                                         },
+                                         {
+                                             "name":  "新版启动后报告升级成功且 pending.json 已清除",
+                                             "ok":  true,
+                                             "detail":  "pendingExists=False appLogHasSuccess=True"
+                                         },
+                                         {
+                                             "name":  "升级后用户设置保留",
+                                             "ok":  true,
+                                             "detail":  "settings.after.selected.json"
+                                         }
+                                     ],
+                          "notes":  "官方构建基线 1.85.18（来自 dist）在中文+空格路径下自动更新到 1.85.19 成功。",
+                          "evidenceDir":  "E:\\Downloads\\DeepSeek\\update-e2e\\runs\\20261218-033102\\S7_official_1.85.18_to_1.85.19\\evidence",
+                          "durationSec":  60.2
+                      }
+                  ],
+    "notes":  [
+                  "本报告只基于 UI Automation 文本/按钮操作、HTTP 访问日志、进程观测、安装日志、文件版本/哈希/标记文件；未做截图或视觉验收，未启动真实游戏，未读写 H:\\Game\\Other\\GTBox。",
+                  "S1/S3/S4/S7 的安装器为 dist 中真实 Inno Setup；S2 同样调用真实 Inno，但旧版 1.85.10 的 cmd 脚本在中文路径下未能定位安装器（故预期 FAIL，属于旧版真实缺陷，已在当前源码通过 VBS Unicode 环境变量修复并由 S3 验证）。S5 使用真实可执行假安装器返回 5，只验证非零退出处理；S6 校验失败未调用安装器。"
+              ]
+}

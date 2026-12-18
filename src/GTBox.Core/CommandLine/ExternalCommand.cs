@@ -122,7 +122,8 @@ public static class ExternalCommand
             });
 
             service.RunAsync(project, settings, glossary, cache,
-                    s => !s.Excluded && !s.HasTranslation, progress, CancellationToken.None)
+                    s => !s.Excluded && !s.HasTranslation, progress, CancellationToken.None,
+                    checkpoint: (_, _, _) => { })
                 .GetAwaiter().GetResult();
 
             var byId = pending.ToDictionary(e => e.Index.ToString(), e => e);

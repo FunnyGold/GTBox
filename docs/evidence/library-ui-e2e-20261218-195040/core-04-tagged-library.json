@@ -1,0 +1,13 @@
+{
+    "overlayGone":  true,
+    "uiaCardCount":  45,
+    "chipFound":  true,
+    "chipVisible":  true,
+    "chipBounds":  {
+                       "x":  714,
+                       "y":  543,
+                       "width":  21,
+                       "height":  13
+                   },
+    "chipName":  "RPG"
+}

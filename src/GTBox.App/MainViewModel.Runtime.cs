@@ -39,8 +39,30 @@ public sealed partial class MainViewModel
         }
     }
 
-    private async Task RunInHostAsync()
+    private Task RunInHostAsync() => RunInHostCoreAsync(false);
+
+    /// <summary>游戏库卡片「注入运行」：不要求已有译文，不写回译文、不弹翻译提示，直接走运行时注入/嵌入。</summary>
+    public async Task InjectRunAsync(GameEntry game)
     {
+        if (game is null || Busy) return;
+        SelectedGame = game;
+        // 异步项目加载模式下：等当前选择的项目读取完成再启动宿主（加载中先不弹旧/空项目）。
+        if (_loadProjectsInBackground)
+        {
+            await WaitForProjectLoadAsync();
+            if (!ReferenceEquals(SelectedGame, game) || IsProjectLoading) return;
+        }
+        await RunInHostCoreAsync(true);
+    }
+
+    private async Task RunInHostCoreAsync(bool injectOnly)
+    {
+        var initialGame = SelectedGame;
+        if (_loadProjectsInBackground && IsProjectLoading)
+        {
+            await WaitForProjectLoadAsync();
+            if (!ReferenceEquals(SelectedGame, initialGame)) return;
+        }
         if (SelectedGame is null) return;
         var game = SelectedGame;
         var plan = RuntimeHostPlanner.Plan(game);
@@ -51,27 +73,39 @@ public sealed partial class MainViewModel
             var doApply = Ui.Confirm($"「{game.DisplayTitle}」不能运行宿主：\n{plan.Reason}\n\n" +
                                      "要改用「写回游戏文件」吗？（会把译文写进游戏文件；写前自动备份，可一键还原）");
             if (!doApply) return;
-            var fallback = Project ?? ProjectStore.Load(game.Id);
+            if (!ReferenceEquals(SelectedGame, game)) return;
+            var fallback = Project;
+            if (fallback is null)
+            {
+                await ProjectSaveQueue.FlushAsync(game.Id);
+                if (!ReferenceEquals(SelectedGame, game)) return;
+                fallback = await Task.Run(() => ProjectStore.Load(game.Id));
+                if (!ReferenceEquals(SelectedGame, game)) return;
+            }
             if (fallback is null || fallback.Segments.Count(s => !string.IsNullOrWhiteSpace(s.Translated)) == 0)
             {
                 Ui.Info("这个游戏还没有译文。先「提取 → 翻译/导入」，再回来写回。");
                 return;
             }
-            Busy = true; BusyText = "正在写回…";
-            try
-            {
-                var (fallbackOk, fallbackMsg) = await ApplyForHostAsync(game, fallback);
-                StatusText = fallbackMsg;
-                if (!fallbackOk) Ui.Error("写回失败：" + fallbackMsg);
-                else Ui.Info("已写回译文：" + fallbackMsg);
-            }
-            finally { Busy = false; BusyText = ""; }
+            using var fallbackBusy = AcquireBusy("宿主回退写回");
+            BusyText = "正在写回…";
+            var (fallbackOk, fallbackMsg) = await ApplyForHostAsync(game, fallback);
+            StatusText = fallbackMsg;
+            if (!fallbackOk) Ui.Error("写回失败：" + fallbackMsg);
+            else Ui.Info("已写回译文：" + fallbackMsg);
             return;
         }
 
-        var project = Project ?? ProjectStore.Load(game.Id);
+        var project = Project;
+        if (project is null)
+        {
+            await ProjectSaveQueue.FlushAsync(game.Id);
+            if (!ReferenceEquals(SelectedGame, game)) return;
+            project = await Task.Run(() => ProjectStore.Load(game.Id));
+            if (!ReferenceEquals(SelectedGame, game)) return;
+        }
         var translated = project?.Segments.Count(s => !string.IsNullOrWhiteSpace(s.Translated)) ?? 0;
-        if (translated == 0)
+        if (!injectOnly && translated == 0)
         {
             var go = Ui.Confirm($"「{game.DisplayTitle}」还没有已翻译的条目。\n\n" +
                                 "现在打开宿主只会显示原文；先「提取 → 翻译/导入」再来，翻译会自动生效。\n\n仍然打开吗？");
@@ -80,29 +114,40 @@ public sealed partial class MainViewModel
 
         if (plan.Mode == RuntimeHostMode.Embed)
         {
-            if (translated > 0)
+            if (!injectOnly && translated > 0)
             {
                 var applyFirst = Ui.Confirm(
                     $"「{game.DisplayTitle}」有 {translated:N0} 条已翻译。\n\n" +
                     "原生引擎的翻译靠「启动前写回」生效（写前自动备份，可一键还原）。\n\n" +
-                    "现在先在游戏文件里应用译文，再启动并嵌入窗口？\n（选“否”就直接启动，游戏文件保持原样）");
+                      "现在先在游戏文件里应用译文，再启动并嵌入窗口？\n（选“取消”就直接启动，游戏文件保持原样）");
                 if (applyFirst)
                 {
-                    Busy = true; BusyText = "正在应用译文…";
-                    try
-                    {
-                        var (ok, msg) = await ApplyForHostAsync(game, project!);
-                        StatusText = msg;
-                        if (!ok) Ui.Error("写回失败：" + msg);
-                        else Ui.Info("已应用译文：" + msg);
-                    }
-                    finally { Busy = false; BusyText = ""; }
+                    using var applyFirstBusy = AcquireBusy("宿主应用译文");
+                    BusyText = "正在应用译文…";
+                    var (ok, msg) = await ApplyForHostAsync(game, project!);
+                    StatusText = msg;
+                    if (!ok) Ui.Error("写回失败：" + msg);
+                    else Ui.Info("已应用译文：" + msg);
                 }
             }
 
             var native = new NativeHostWindow(
                 game,
-                () => ApplyForHostAsync(game, project ?? ProjectStore.Load(game.Id) ?? new TranslationProject { GameId = game.Id, GameTitle = game.DisplayTitle, EngineId = game.EngineId }),
+                async () =>
+                {
+                    var loaded = project;
+                    if (loaded is null)
+                    {
+                        await ProjectSaveQueue.FlushAsync(game.Id);
+                        if (!ReferenceEquals(SelectedGame, game))
+                            return (false, "当前选择的游戏已变化，已取消写回");
+                        loaded = await Task.Run(() => ProjectStore.Load(game.Id));
+                        if (!ReferenceEquals(SelectedGame, game))
+                            return (false, "当前选择的游戏已变化，已取消写回");
+                    }
+                    loaded ??= new TranslationProject { GameId = game.Id, GameTitle = game.DisplayTitle, EngineId = game.EngineId };
+                    return await ApplyForHostAsync(game, loaded);
+                },
                 () => RestoreLatestForHostAsync(game))
             { Owner = Application.Current?.MainWindow };
             native.Show();
@@ -159,7 +204,9 @@ public sealed partial class MainViewModel
         if (g is null) { Ui.Info("上次运行的游戏已经不在游戏库里。"); return; }
         var plan = RuntimeHostPlanner.Plan(g);
         if (!plan.Supported) { Ui.Info(plan.Reason); return; }
-        var project = ProjectStore.Load(g.Id);
+        if (_loadProjectsInBackground && IsProjectLoading && SelectedGame?.Id == g.Id) await WaitForProjectLoadAsync();
+        await ProjectSaveQueue.FlushAsync(g.Id);
+        var project = await Task.Run(() => ProjectStore.Load(g.Id));
         await ShowHostWindowAsync(g, project, plan);
     }
 
@@ -190,7 +237,14 @@ public sealed partial class MainViewModel
         var game = SelectedGame;
         var plan = RuntimeHostPlanner.Plan(game);
         if (!plan.Supported) { Ui.Info(plan.Reason); return; }
-        var project = Project ?? ProjectStore.Load(game.Id);
+        var project = Project;
+        if (project is null)
+        {
+            await ProjectSaveQueue.FlushAsync(game.Id);
+            if (!ReferenceEquals(SelectedGame, game)) return;
+            project = await Task.Run(() => ProjectStore.Load(game.Id));
+            if (!ReferenceEquals(SelectedGame, game)) return;
+        }
         await ShowHostWindowAsync(game, project, plan);
     }
 

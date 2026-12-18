@@ -1,0 +1,61 @@
+{
+    "opened":  true,
+    "ready":  true,
+    "items":  [
+                  {
+                      "automationId":  "CardMenuEditTags",
+                      "present":  true,
+                      "name":  "打标签…",
+                      "controlType":  "ControlType.MenuItem",
+                      "offscreen":  false,
+                      "enabled":  true,
+                      "bounds":  {
+                                     "x":  829,
+                                     "y":  459,
+                                     "width":  176,
+                                     "height":  31
+                                 },
+                      "toggleState":  "UNSUPPORTED"
+                  },
+                  {
+                      "automationId":  "CardMenuJapanese",
+                      "present":  true,
+                      "name":  "日语区启动",
+                      "controlType":  "ControlType.MenuItem",
+                      "offscreen":  false,
+                      "enabled":  true,
+                      "bounds":  {
+                                     "x":  829,
+                                     "y":  490,
+                                     "width":  176,
+                                     "height":  31
+                                 },
+                      "toggleState":  "Off"
+                  },
+                  {
+                      "automationId":  "CardMenuRemove",
+                      "present":  true,
+                      "name":  "删除",
+                      "controlType":  "ControlType.MenuItem",
+                      "offscreen":  false,
+                      "enabled":  true,
+                      "bounds":  {
+                                     "x":  829,
+                                     "y":  521,
+                                     "width":  176,
+                                     "height":  32
+                                 },
+                      "toggleState":  "UNSUPPORTED"
+                  }
+              ],
+    "topWindows":  [
+                       {
+                           "name":  "GTBox — 游戏翻译工作台",
+                           "automationId":  "Root",
+                           "controlType":  "ControlType.Window",
+                           "className":  "Window",
+                           "hwnd":  42864368,
+                           "offscreen":  false
+                       }
+                   ]
+}

@@ -1,0 +1,48 @@
+{
+    "target":  "H:\\Game\\Other",
+    "isolatedDataDir":  "E:\\Downloads\\DeepSeek\\library-ui-test\\runs\\20261218-194154\\cancel\\data",
+    "autoScanDelayMs":  600,
+    "progressObserved":  true,
+    "firstProgress":  {
+                          "tMs":  3767,
+                          "panelVisible":  true,
+                          "textVisible":  true,
+                          "text":  "扫描中 4/29 个目录 · 已发现 2 个游戏 · 当前: H:\\Game\\Other\\GTBox",
+                          "progressBarPresent":  true,
+                          "progressPercent":  13.793103448275861,
+                          "cancelPresent":  true,
+                          "cancelEnabled":  true
+                      },
+    "lastProgress":  {
+                         "tMs":  3767,
+                         "panelVisible":  true,
+                         "textVisible":  true,
+                         "text":  "扫描中 4/29 个目录 · 已发现 2 个游戏 · 当前: H:\\Game\\Other\\GTBox",
+                         "progressBarPresent":  true,
+                         "progressPercent":  13.793103448275861,
+                         "cancelPresent":  true,
+                         "cancelEnabled":  true
+                     },
+    "samples":  [
+                    {
+                        "tMs":  3767,
+                        "panelVisible":  true,
+                        "textVisible":  true,
+                        "text":  "扫描中 4/29 个目录 · 已发现 2 个游戏 · 当前: H:\\Game\\Other\\GTBox",
+                        "progressBarPresent":  true,
+                        "progressPercent":  13.793103448275861,
+                        "cancelPresent":  true,
+                        "cancelEnabled":  true
+                    }
+                ],
+    "cancelClicked":  true,
+    "cancelAtMs":  4007,
+    "finishedAtMs":  10324,
+    "panelGone":  true,
+    "scanButtonEnabled":  true,
+    "cancelButtonGone":  true,
+    "processResponding":  true,
+    "libraryCount":  45,
+    "uiaCardCount":  45,
+    "hRootEntries":  0
+}

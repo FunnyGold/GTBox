@@ -1,0 +1,15 @@
+<Window x:Class="GTBox.App.Views.ConstructivistOverlayModifierPreviewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:GTBox.App.Views"
+        Title="GTBox 新前端 · 04H 修改器完整页预览" Width="860" Height="860" WindowStartupLocation="CenterScreen" Background="#14110D">
+    <Grid Margin="24">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel VerticalAlignment="Center" Margin="20,0,24,0">
+            <TextBlock Text="04H · 修改器完整页" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="12"/>
+            <TextBlock Text="修改器 · 运行时生效" Foreground="#F5EEE0" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="25" Margin="0,8,0,0" TextWrapping="Wrap"/>
+            <TextBlock Text="从零按 04H 画板搭建的新修改器页（静态预览；后续接实际 modifierExecute/state）。" Foreground="#B9AD96" FontSize="12" Margin="0,10,0,0" TextWrapping="Wrap" MaxWidth="300"/>
+        </StackPanel>
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" MaxHeight="800"><views:ConstructivistOverlayModifierView/></ScrollViewer>
+    </Grid>
+</Window>

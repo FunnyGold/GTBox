@@ -1,5 +1,5 @@
-param(
-    [string]$Version = "1.84.75",
+﻿param(
+    [string]$Version = "1.85.33",
     [switch]$SkipZip
 )
 
@@ -18,13 +18,16 @@ Start-Sleep -Milliseconds 400
 
 Write-Host "== 构建并发布 GUI（自包含单文件）==" -ForegroundColor Cyan
 dotnet publish "src\GTBox.App\GTBox.App.csproj" -c Release -r win-x64 --self-contained true `
+    -p:Version=$Version -p:FileVersion=$Version.0 `
     -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none `
     -p:EnableCompressionInSingleFile=true -o $outDir | Out-Host
+if ($LASTEXITCODE -ne 0) { throw "GUI dotnet publish 失败，退出码 $LASTEXITCODE" }
 
 Write-Host "== 构建并发布 CLI ==" -ForegroundColor Cyan
 $cliDir = Join-Path $root "dist\_cli"
 dotnet publish "src\GTBox.Cli\GTBox.Cli.csproj" -c Release -r win-x64 --self-contained true -p:Version=$Version `
     -p:PublishSingleFile=true -p:DebugType=none -o $cliDir | Out-Host
+if ($LASTEXITCODE -ne 0) { throw "CLI dotnet publish 失败，退出码 $LASTEXITCODE" }
 Copy-Item (Join-Path $cliDir "gtbox-cli.exe") $outDir -Force
 Remove-Item $cliDir -Recurse -Force
 
@@ -32,8 +35,10 @@ Write-Host "== 附带文档 ==" -ForegroundColor Cyan
 Copy-Item "README.md" $outDir -Force
 New-Item -ItemType Directory -Force -Path (Join-Path $outDir "docs") | Out-Null
 Copy-Item "docs\*" (Join-Path $outDir "docs") -Recurse -Force
-New-Item -ItemType Directory -Force -Path (Join-Path $outDir "_analysis") | Out-Null
-Copy-Item "_analysis\*.md" (Join-Path $outDir "_analysis") -Force
+if (Test-Path "_analysis") {
+    New-Item -ItemType Directory -Force -Path (Join-Path $outDir "_analysis") | Out-Null
+    Copy-Item "_analysis\*.md" (Join-Path $outDir "_analysis") -Force
+}
 New-Item -ItemType Directory -Force -Path (Join-Path $outDir "tests\fixtures") | Out-Null
 Get-ChildItem "tests\fixtures" -Directory | ForEach-Object {
     Copy-Item $_.FullName (Join-Path $outDir "tests\fixtures") -Recurse -Force

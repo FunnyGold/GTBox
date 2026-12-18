@@ -24,9 +24,10 @@ public partial class MainViewModel
         new() { Title = "工具", IsGroup = true, PageIndex = -1 },
         new() { Title = "工具箱", PageIndex = 3 },
         new() { Title = "设置", PageIndex = 4 },
+        new() { Title = "更新与关于", PageIndex = 5 },
     };
 
-    /// <summary>设置页左侧子导航：0 翻译引擎 / 1 运行参数 / 2 数据与备份 / 3 外观与字体 / 4 本地服务 / 5 更新与关于。</summary>
+    /// <summary>设置页左侧子导航：0 翻译引擎 / 1 运行参数 / 2 数据与备份 / 3 外观与字体 / 4 本地服务。</summary>
     public int SettingsSectionIndex
     {
         get => _settingsSectionIndex;
@@ -38,10 +39,10 @@ public partial class MainViewModel
     public string DataDirText => AppPaths.DataDir;
 
     public double ProjectProgressPercent =>
-        Project is null || Project.Total == 0 ? 0 : Math.Round(Project.DoneCount * 100.0 / Project.Total, 1);
+        IsProjectLoading || Project is null || Project.Total == 0 ? 0 : Math.Round(Project.DoneCount * 100.0 / Project.Total, 1);
 
     public string ProjectProgressText =>
-        Project is null || Project.Total == 0 ? "还没有提取文本" : $"已译 {Project.DoneCount} / {Project.Total}（{ProjectProgressPercent:0.#}%）";
+        IsProjectLoading ? "正在读取项目…" : Project is null || Project.Total == 0 ? "还没有提取文本" : $"已译 {Project.DoneCount} / {Project.Total}（{ProjectProgressPercent:0.#}%）";
 
     /// <summary>运行页进度变化时刷新两个绑定。</summary>
     public void RefreshProjectProgress()
@@ -69,7 +70,7 @@ public partial class MainViewModel
             Invoke = () => PageIndex = index
         });
         Page("游戏库", 0); Page("翻译中心", 1); Page("术语表", 2);
-        Page("工具箱", 3); Page("设置", 4);
+        Page("工具箱", 3); Page("设置", 4); Page("更新与关于", 5);
 
         void Cmd(string title, string hint, ICommand? cmd, Func<bool>? ok = null) => items.Add(new PaletteItem
         {

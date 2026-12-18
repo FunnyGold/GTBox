@@ -1,0 +1,8 @@
+{
+    "dialogTitle":  "从游戏库移除",
+    "message":  "从游戏库移除《[汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）》？\n只移除库内记录，不删除游戏本体/文件夹；翻译记录会保留。",
+    "okName":  "确定",
+    "cancelName":  "取消",
+    "hasOnlyRemovePromise":  true,
+    "mentionsTitle":  true
+}

@@ -1,0 +1,16 @@
+﻿HeNTeRia save53 load test (2026-12-17, runtime injection only):
+- Save53 (map84 Woodcutter's Forest, has 2 battle event command 301) was copied to Save01 in Downloads test copy; x/y exposed and set both to 10 via gtbox-cli save --write; readback map_id=84, X=10.
+- Runtime-injection host loaded this save successfully: live-map appeared with map221 Skip Intro (player10,13), proving modified Save53 is loadable (unlike Save20 map220 attempt which hung at faded title).
+- After 105 Enter presses and F8, F8 panel opened and bottom status showed 金钱：0 地图：221 X10 Y13 (background black/Skip Intro). This save is still gated by update6 Skip Intro event before map84. Pressing Esc+Enter then host auto-test window expired/killed before mapping completed; no actual battle triggered yet.
+- All saves restored afterwards (Save01 from Save01.orig; other saves moved back from _hidden2); original game untouched. No plugin used.
+
+Round138 additional HeNTeRia Save53 update6 intro path (runtime injection only):
+- Modified Save53 (map84) copied to Save01 x/y=10; injected host loaded it -> live map221 Skip Intro.
+- 105 Enters -> F8 panel opened at map221 x10 y13. Esc+Enter then wait5s -> live map59 Casio's Room (player12,7 events15) = update6 intro/tutorial.
+- 120 more Enters -> room59 dialogue cleared (normal room59 controllable). F8 map-list teleport attempt did not leave map59 before host window ended; map84 battle still not reached.
+- Saves restored; original game untouched; no plugin used.
+
+Round139 room59 movement (runtime injection only):
+- After Save53 modified load and tutorial clear, room59 controllable; 35 Down moved player from 12,7 to 12,11 (live-map confirmed).
+- Left4+Down15 moved to 10,11 but Down blocked by furniture/wall; did not exit room59 or trigger map84 battle before host window ended.
+- All saves restored; original game untouched; no plugin.

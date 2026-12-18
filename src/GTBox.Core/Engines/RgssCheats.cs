@@ -586,7 +586,7 @@ end
 class Window_GTBoxCommand < Window_Selectable
   def initialize
     @items = []
-    super(0, 0, 300, 12 * 28)
+    super(0, 0, 300, 12 * 28 + 32)
     build
     refresh
     select(0)
@@ -599,6 +599,27 @@ class Window_GTBoxCommand < Window_Selectable
 
   def item_max
     (@items || []).size
+  end
+
+  # 防止同一帧/连续两帧的重复方向事件让光标一次跳两格（高速连发按键仍可正常移动）。
+  def cursor_down(wrap = false)
+    return if gtbox_cursor_locked?
+    super
+  end
+
+  def cursor_up(wrap = false)
+    return if gtbox_cursor_locked?
+    super
+  end
+
+  def gtbox_cursor_locked?
+    now = Time.now.to_f
+    if @gtbox_last_cursor && now - @gtbox_last_cursor < 0.18
+      true
+    else
+      @gtbox_last_cursor = now
+      false
+    end
   end
 
   def current_symbol
@@ -689,7 +710,10 @@ class Scene_GTBox < Scene_MenuBase
     @status.contents.draw_text(0, 24, 300, 24, "地图：" + $game_map.map_id.to_s +
                                "  X " + $game_player.x.to_s + "  Y " + $game_player.y.to_s)
     @status.contents.draw_text(0, 48, 300, 24, "GTBox " + GTBoxCheats::VERSION)
-    @cmd.refresh if @cmd
+    if @cmd
+      @cmd.build
+      @cmd.refresh
+    end
   end
 
   def update

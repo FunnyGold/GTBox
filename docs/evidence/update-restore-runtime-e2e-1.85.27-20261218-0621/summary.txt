@@ -1,0 +1,19 @@
+真实运行期恢复回归（1.85.27 → 备份的 1.85.20，隔离中文路径副本；restore-pending.flag 一次性消费验证）
+总体结论：FAIL（恢复脚本/二进制恢复本身 PASS；要求「恢复后首次启动显示上次恢复结果一次并消费 marker」失败）
+
+[PASS] 打开前 UIA：RestoreLastVersionButton enabled=True；RestoreBackupStatusText=可恢复上次版本 v1.85.20（备份时间 2026-12-18 06:20:44，已通过 SHA-256 校验）；初始 UpdateLastResultText 显示「暂无自动升级记录」与当前版本 v1.85.27。
+[PASS] 点击恢复上次版本 → 确认框点击确定 → 通知框即将关闭 GTBox 点击知道了。
+[PASS] 恢复脚本日志：restore requested: v1.85.20 → waiting for GTBox to exit (install dir only: <隔离>\GTBox.exe; pid=53016) → staging v1.85.20 binaries → backing up current binaries → replacing installed binaries with v1.85.20 → restored to v1.85.20, relaunching GTBox。
+[PASS] 恢复脚本同时写出 restore-result.txt=OK v1.85.20 与 restore-pending.flag（内容 v1.85.20 + 本地时间）；两者在恢复后均存在。
+[PASS] 两 exe 恢复：GTBox.exe SHA256=b325bbd4acf20d33203a4fb886d521cf04d4e4c6cdafa601db381db670ef1df8（与 1.85.20 一致） FileVersion=1.85.20.0；gtbox-cli.exe SHA256=f00b2f0b5499f58f5a6a5a0fc2ffd6b3aecd6d1aff0b553e0cf56f4050c74711（与旧版一致） FileVersion=1.85.20.0。
+[PASS] 自动重启：目标路径出现新进程 PID 28788，UIA 窗口 GTBox — 游戏翻译工作台（hwnd=19601646）。事务临时文件残留 0（无 .gtbox-restore / .gtbox-current）。
+
+[FAIL] 恢复后首次启动页面未显示本次恢复结果：自动重启的是旧版 1.85.20 二进制（FileVersion 1.85.20.0），UIA 实时可见文本中 UPDATE REPORT 区域为「暂无自动升级记录」，含「上次恢复结果」的节点数=0；测试期望「上次恢复结果：成功（OK v1.85.20）」。
+[FAIL] restore-pending.flag 未被消费：首次启动并稳定 3 秒后 flag 仍存在，restore-result.txt 仍存在（OK v1.85.20）。
+[PASS] restore-result.txt 保留：两次启动后仍存在且内容不变。
+[PASS(受限)] 关闭首次重启进程后，以同一隔离目录/强制 GTBOX_DATA_DIR 再次启动恢复后的 1.85.20（PID 25224）：UIA 文本节点 70，仍无「上次恢复结果」文案，UPDATE REPORT 仍为「暂无自动升级记录」。但因首次即未显示，且 flag 仍存在，这只是旧二进制不识别 marker 的重复观察，不能证明一次性消费后不再显示在旧版目标上成立。
+
+根因判断：备份/恢复目标是 1.85.20 旧二进制；restore-pending.flag 的启动捕获与消费逻辑是本轮在 1.85.27 才新增的，旧版 1.85.20 不读取该标记，因此既不会显示本次恢复结果，也不会删除 flag。脚本侧写 marker/result 正常，新二进制消费逻辑未在 1.85.27→1.85.20 路径被执行。
+UNVERIFIED：未在本轮执行「恢复到含消费逻辑的新版本（如 1.85.27）+ 首次展示 + 再重启不展示」的补充路径；如需要可由主代理用可消费 marker 的目标版本验证，或调整产品设计以兼容降级到旧版时的一次性提示。
+
+清理：仅停止本次测试自有的隔离进程（首次重启 PID 28788、第二次启动 PID 25224）；隔离临时目录已删除；未改源码、未构建、未动 H:。证据目录不含大 exe。

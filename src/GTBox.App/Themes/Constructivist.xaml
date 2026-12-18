@@ -1,0 +1,214 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- 新前端专用：构成主义设计真源 docs/design-constructivist/（不从旧 Theme.xaml 复用） -->
+    <SolidColorBrush x:Key="CPaper" Color="#EFE6D4"/>
+    <SolidColorBrush x:Key="CPaperDark" Color="#E4D8BF"/>
+    <SolidColorBrush x:Key="CCard" Color="#F5EEE0"/>
+    <SolidColorBrush x:Key="CInk" Color="#17140F"/>
+    <SolidColorBrush x:Key="CSignal" Color="#C8251C"/>
+    <SolidColorBrush x:Key="COchre" Color="#D8A03A"/>
+    <SolidColorBrush x:Key="CMuted" Color="#6E6758"/>
+    <SolidColorBrush x:Key="CSuccess" Color="#35583F"/>
+    <SolidColorBrush x:Key="CSteel" Color="#B9AD96"/>
+    <FontFamily x:Key="CBodyFont">Microsoft YaHei UI, Microsoft YaHei</FontFamily>
+    <FontFamily x:Key="CDisplayFont">Arial Black, Microsoft YaHei UI, Microsoft YaHei</FontFamily>
+    <FontFamily x:Key="CMonoFont">Consolas</FontFamily>
+
+    <Style x:Key="CButtonBase" TargetType="Button">
+        <Setter Property="FontFamily" Value="{StaticResource CBodyFont}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Padding" Value="14,7"/>
+        <Setter Property="MinHeight" Value="34"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="BorderThickness" Value="2"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}"
+                            TextElement.Foreground="{TemplateBinding Foreground}" TextElement.FontFamily="{TemplateBinding FontFamily}"
+                            TextElement.FontSize="{TemplateBinding FontSize}" TextElement.FontWeight="{TemplateBinding FontWeight}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                          TextElement.Foreground="{TemplateBinding Foreground}"
+                                          TextElement.FontFamily="{TemplateBinding FontFamily}"
+                                          TextElement.FontSize="{TemplateBinding FontSize}"
+                                          TextElement.FontWeight="{TemplateBinding FontWeight}">
+                            <ContentPresenter.Resources>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                                </Style>
+                            </ContentPresenter.Resources>
+                        </ContentPresenter>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <!-- 整件降低透明度会同时冲淡纸底与文字；0.90 仍保留悬停反馈，且 Signal 白字对比度约 4.9:1。 -->
+                            <Setter TargetName="bd" Property="Opacity" Value="0.90"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bd" Property="Opacity" Value="0.86"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <!-- 禁用态仍要有可读的按钮文案（尤其“立即更新”“重新扫描”），不要再用 0.38 的近乎消隐。 -->
+                            <Setter TargetName="bd" Property="Opacity" Value="0.84"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="CButtonSignal" TargetType="Button" BasedOn="{StaticResource CButtonBase}">
+        <Setter Property="Background" Value="{StaticResource CSignal}"/>
+        <Setter Property="Foreground" Value="#FFFFFF"/>
+        <Setter Property="BorderBrush" Value="{StaticResource CSignal}"/>
+    </Style>
+    <Style x:Key="CButtonInk" TargetType="Button" BasedOn="{StaticResource CButtonBase}">
+        <Setter Property="Background" Value="{StaticResource CInk}"/>
+        <Setter Property="Foreground" Value="{StaticResource CCard}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource CInk}"/>
+    </Style>
+    <Style x:Key="CButtonPaper" TargetType="Button" BasedOn="{StaticResource CButtonBase}">
+        <Setter Property="Background" Value="{StaticResource CPaper}"/>
+        <Setter Property="Foreground" Value="{StaticResource CInk}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource CInk}"/>
+    </Style>
+    <Style x:Key="CSearchBox" TargetType="TextBox">
+        <Setter Property="Background" Value="{StaticResource CCard}"/>
+        <Setter Property="Foreground" Value="{StaticResource CInk}"/>
+        <Setter Property="CaretBrush" Value="{StaticResource CInk}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource CInk}"/>
+        <Setter Property="BorderThickness" Value="2"/>
+        <Setter Property="Padding" Value="10,6"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="CGridHeader" TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="{StaticResource CInk}"/>
+        <Setter Property="Foreground" Value="{StaticResource CCard}"/>
+        <Setter Property="FontFamily" Value="{StaticResource CBodyFont}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Padding" Value="10,6"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridColumnHeader">
+                    <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter VerticalAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}">
+                            <ContentPresenter.Resources>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=DataGridColumnHeader}}"/>
+                                </Style>
+                            </ContentPresenter.Resources>
+                        </ContentPresenter>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- 新壳表格的选中/悬停态保持浅纸底 + 墨字；避免系统深色主题或旧主题的深底墨字低对比。 -->
+    <Style x:Key="CGridCell" TargetType="DataGridCell">
+        <Setter Property="Foreground" Value="#17140F"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="8,0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridCell">
+                    <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter VerticalAlignment="Center">
+                            <ContentPresenter.Resources>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=DataGridCell}}"/>
+                                </Style>
+                            </ContentPresenter.Resources>
+                        </ContentPresenter>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="#E4D8BF"/>
+                <Setter Property="Foreground" Value="#17140F"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="CGridRow" TargetType="DataGridRow">
+        <Setter Property="Foreground" Value="#17140F"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#FFF8E8"/>
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="#E4D8BF"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="CCombo" TargetType="ComboBox">
+        <Setter Property="Background" Value="{StaticResource CCard}"/>
+        <Setter Property="Foreground" Value="{StaticResource CInk}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource CInk}"/>
+        <Setter Property="BorderThickness" Value="2"/>
+        <Setter Property="MinHeight" Value="34"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid>
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="10,0">
+                            <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}">
+                                <ContentPresenter.Resources>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ComboBox}}"/>
+                                    </Style>
+                                </ContentPresenter.Resources>
+                            </ContentPresenter>
+                        </Border>
+                        <ToggleButton IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" ClickMode="Press" Focusable="False" Background="Transparent" BorderThickness="0">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton"><Grid Background="Transparent"><TextBlock Text="▾" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="#17140F"/></Grid></ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+                        <Popup IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+                            <Border Background="{StaticResource CCard}" BorderBrush="{StaticResource CInk}" BorderThickness="2" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="280">
+                                <ScrollViewer><ItemsPresenter/></ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="CCheck" TargetType="CheckBox">
+        <Setter Property="Foreground" Value="{StaticResource CInk}"/>
+        <Setter Property="FontFamily" Value="{StaticResource CBodyFont}"/>
+        <Setter Property="FontSize" Value="11.5"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <StackPanel Orientation="Horizontal" Background="Transparent">
+                        <Border x:Name="box" Width="16" Height="16" Background="{StaticResource CCard}" BorderBrush="{StaticResource CInk}" BorderThickness="2">
+                            <Rectangle x:Name="mark" Fill="{StaticResource CInk}" Margin="3" Visibility="Collapsed"/>
+                        </Border>
+                        <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}">
+                            <ContentPresenter.Resources>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=CheckBox}}"/>
+                                </Style>
+                            </ContentPresenter.Resources>
+                        </ContentPresenter>
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True"><Setter TargetName="mark" Property="Visibility" Value="Visible"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

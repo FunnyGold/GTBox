@@ -90,7 +90,8 @@ public static partial class SelfTest
                 vm.GlossaryOldTargetHint);
 
             vm.ReplaceOldTermsCommand.Execute(null);
-            for (int i = 0; i < 100 && vm.Busy; i++) Thread.Sleep(100);
+            // 等命令自身完成（IsRunning 同步置位），避免 Busy 尚未置位时误以为完成导致撤销过早执行。
+            for (int i = 0; i < 300 && (vm.ReplaceOldTermsCommand.IsRunning || vm.Busy); i++) Thread.Sleep(100);
             Thread.Sleep(300);
 
             var p1 = project.Segments.First(s => s.Id == "p1");
@@ -107,7 +108,9 @@ public static partial class SelfTest
 
             // ── 3. 撤销 ──
             vm.UndoReplaceOldTermsCommand.Execute(null);
-            Thread.Sleep(200);
+            // 撤销可能写项目/刷新缓存，固定 200ms 在慢机上不够；轮询等待目标文本恢复（最多 5 秒）。
+            for (int i = 0; i < 50 && !(p1.Translated == "勇士来了" && p2.Translated == "勇士很强，勇士万岁"); i++)
+                Thread.Sleep(100);
             Check("术语表：替换可撤销",
                 p1.Translated == "勇士来了" && p2.Translated == "勇士很强，勇士万岁",
                 p1.Translated + " / " + p2.Translated);

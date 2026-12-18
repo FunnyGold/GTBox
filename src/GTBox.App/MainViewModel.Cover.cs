@@ -74,7 +74,8 @@ public partial class MainViewModel
     {
         var game = SelectedGame;
         if (game is null) return;
-        Busy = true; BusyText = "正在读取游戏素材…";
+        using var assetCoverBusy = AcquireBusy("读取游戏素材");
+        BusyText = "正在读取游戏素材…";
         try
         {
             var result = await Task.Run(() => CoverService.FromAssets(game));
@@ -94,14 +95,14 @@ public partial class MainViewModel
             CoverStatus = "读取素材失败：" + ex.Message;
             Ui.Error("读取素材失败：" + ex.Message);
         }
-        finally { Busy = false; BusyText = ""; }
     }
 
     private async Task CaptureCoverAsync()
     {
         var game = SelectedGame;
         if (game is null) return;
-        Busy = true; BusyText = "正在等游戏窗口，画面稳定后自动截图…";
+        using var captureCoverBusy = AcquireBusy("截图封面");
+        BusyText = "正在等游戏窗口，画面稳定后自动截图…";
         CoverStatus = "等待游戏窗口…";
         try
         {
@@ -118,7 +119,6 @@ public partial class MainViewModel
         {
             CoverStatus = "截图失败：" + ex.Message;
         }
-        finally { Busy = false; BusyText = ""; }
     }
 
     private void PickCover()
@@ -156,7 +156,7 @@ public partial class MainViewModel
         if (!Ui.Confirm($"给 {pending.Count} 个还没有封面的游戏自动找封面？\n只用游戏素材和程序图标，不截图。"))
             return;
 
-        Busy = true;
+        using var autoCoverBusy = AcquireBusy("批量封面");
         int ok = 0, skip = 0;
         try
         {
@@ -179,7 +179,6 @@ public partial class MainViewModel
         {
             Ui.Error("批量封面失败：" + ex.Message);
         }
-        finally { Busy = false; BusyText = ""; }
     }
 
     public string CoverImageText => SelectedGame is null ? "" : CoverImagePath;

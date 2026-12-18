@@ -31,7 +31,7 @@ public partial class MainViewModel
             return;
         }
 
-        Busy = true;
+        using var diagBusy = AcquireBusy("诊断本机引擎");
         BusyText = "正在诊断本机引擎…";
         try
         {
@@ -48,11 +48,6 @@ public partial class MainViewModel
         {
             DiagText = "诊断失败：" + ex.Message;
             if (!silent) Ui.Error("诊断失败：" + ex.Message);
-        }
-        finally
-        {
-            Busy = false;
-            BusyText = "";
         }
     }
 }

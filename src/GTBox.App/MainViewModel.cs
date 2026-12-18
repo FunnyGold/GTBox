@@ -29,6 +29,8 @@ public interface IUiService
         Confirm(string.Join("\n", preview.ChangedPaths.Concat(preview.Warnings).Concat(skipped)), scope);
     void Info(string message);
     void Error(string message);
+    /// <summary>冲突后用户明确选择重新加载外部版本时，丢弃旧副本尚未触发的编辑防抖快照。</summary>
+    void DiscardPendingProjectEdits() { }
     void OpenFolder(string path);
     void OpenUrl(string url);
 }
@@ -39,7 +41,6 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     private CancellationTokenSource? _cts;
     private string _statusText = "就绪";
     private double _progressPercent;
-    private bool _busy;
     private string _busyText = "";
     private int _pageIndex;
     private GameEntry? _selectedGame;
@@ -48,10 +49,18 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     private int _filterIndex;
     private bool _retryFailed = true;
     private string _logText = "";
+    // ── 目录扫描状态（仅扫描使用；与全局 Busy/ProgressPercent 分离）──
+    private bool _isScanInProgress;
+    private double _scanProgressPercent;
+    private string _scanProgressText = "";
+    private CancellationTokenSource? _scanCts;
+    private long _scanGeneration;
 
-    public MainViewModel(IUiService ui)
+    public MainViewModel(IUiService ui, bool loadProjectsInBackground = false)
     {
         Ui = ui;
+        _loadProjectsInBackground = loadProjectsInBackground;
+        _uiDispatcher = loadProjectsInBackground ? System.Windows.Application.Current?.Dispatcher : null;
         Settings = SettingsStore.Load();
         Backup.KeepCount = Math.Max(0, Settings.BackupKeepCount);
         Library.Load();
@@ -65,7 +74,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         RebuildFilteredGames();
 
         AddGameCommand = new AsyncRelayCommand(AddGameAsync);
-        AddFolderCommand = new AsyncRelayCommand(AddFolderAsync);
+        AddFolderCommand = new AsyncRelayCommand(AddFolderAsync, () => !IsScanInProgress);
+        CancelScanCommand = new RelayCommand(CancelScan, () => IsScanInProgress);
         RefreshCommand = new RelayCommand(Refresh);
         LaunchCommand = new RelayCommand(LaunchGame, () => SelectedGame != null);
         RemoveGameCommand = new AsyncRelayCommand(RemoveGameAsync, () => SelectedGame != null);
@@ -101,8 +111,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             }
         });
         ClearUnityTmpFontCommand = new RelayCommand(() => UnityTmpFontPath = "");
-        ExtractCommand = new AsyncRelayCommand(ExtractAsync, () => SelectedGame != null && !Busy);
-        TrialCommand = new AsyncRelayCommand(TrialAsync, () => SelectedGame != null && !Busy);
+        ExtractCommand = new AsyncRelayCommand(ExtractAsync, () => SelectedGame != null && !Busy && !IsProjectLoading);
+        TrialCommand = new AsyncRelayCommand(TrialAsync, () => SelectedGame != null && !Busy && !IsProjectLoading);
         TranslateCommand = new AsyncRelayCommand(TranslateAsync, () => Project != null && !Busy);
         TranslateMapCommand = new AsyncRelayCommand(TranslateMapAsync, () => Project != null && SelectedMap != null && !Busy);
         TranslateMapRangeCommand = new AsyncRelayCommand(TranslateMapRangeAsync, () => Project != null && SelectedMap != null && !Busy);
@@ -123,6 +133,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         InstallOverlayCommand = new AsyncRelayCommand(InstallOverlayAsync, () => Project != null && !Busy);
         UninstallOverlayCommand = new AsyncRelayCommand(UninstallOverlayAsync, () => SelectedGame != null && !Busy);
         ExportJsonCommand = new AsyncRelayCommand(ExportJsonAsync, () => Project != null);
+        TranslateAndExportJsonCommand = new AsyncRelayCommand(TranslateAndExportJsonAsync, () => Project != null && !Busy);
+        ExportTranslatedJsonCommand = new AsyncRelayCommand(ExportAllTranslatedJsonAsync, () => Project != null);
         ExportCsvCommand = new AsyncRelayCommand(ExportCsvAsync, () => Project != null);
     ExportJsonLinesCommand = new AsyncRelayCommand(ExportJsonLinesAsync, () => Project != null);
     ExportSplitCommand = new AsyncRelayCommand(ExportSplitAsync, () => Project != null);
@@ -181,17 +193,20 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         CloudPerfPresetCommand = new RelayCommand(ApplyCloudPreset);
         LocalGpuPresetCommand = new RelayCommand(ApplyLocalGpuPreset);
 
-        _timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(700) };
-        _timer.Tick += (_, _) => RefreshStats();
-        _timer.Start();
+        // 旧版每700ms在 UI 线程重算流程/探测游戏目录（Twine 还会读文件头），持续造成卡顿。
+        // 现在状态变化时由具体操作主动 RefreshStats/RefreshPipeline，不再后台轮询。
+        _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(10) };
+        _timer.Tick += (_, _) => { if (Busy) OnPropertyChanged(nameof(StatsText)); };
 
         Log.Message += OnLog;
+        ProjectSaveQueue.ConflictDetected += OnProjectSaveConflict;
         StatusText = $"已加载 {Games.Count} 个游戏 · 数据目录 {AppPaths.DataDir}";
 
         ScheduleAutoUpdateCheck();
         // 上次自动升级的结果：失败要明确告诉用户（而不是让人以为"更新失效了"）；
         // 成功也提示一下，让人知道确实升级了。放到窗口显示之后再弹。
         var pending = UpdateService.TakePendingReport();
+        SetPendingReport(pending);
         if (!string.IsNullOrWhiteSpace(pending.Failure))
         {
             StatusText = "上次自动升级没有成功";
@@ -203,7 +218,105 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             Log.Info($"自动升级成功：v{pending.Success}");
         }
         if (!string.IsNullOrEmpty(Settings.LastGameId))
-            SelectedGame = Games.FirstOrDefault(g => g.Id == Settings.LastGameId);
+        {
+            var lastId = Settings.LastGameId;
+            // 大项目 JSON 同步解析可达数十 MB，不放在窗口构造前阻塞首帧；窗口显示后再恢复上次选中。
+            void RestoreLast()
+            {
+                // 延后恢复期间用户可能已经自己点了别的游戏：绝不覆盖用户的新选择。
+                if (SelectedGame is null) SelectedGame = Games.FirstOrDefault(g => g.Id == lastId);
+            }
+            var dispatcher = System.Windows.Application.Current?.Dispatcher;
+            if (dispatcher is null) RestoreLast();
+            else dispatcher.BeginInvoke(new Action(RestoreLast), DispatcherPriority.ApplicationIdle);
+        }
+    }
+
+    /// <summary>扫描进行中（不包含其它 Busy 操作）；取消按钮与重复扫描限制都跟它联动。</summary>
+    public bool IsScanInProgress
+    {
+        get => _isScanInProgress;
+        private set
+        {
+            if (_isScanInProgress == value) return;
+            _isScanInProgress = value;
+            OnPropertyChanged();
+            CancelScanCommand?.RaiseCanExecuteChanged();
+            AddFolderCommand?.RaiseCanExecuteChanged();
+        }
+    }
+
+    /// <summary>扫描代次：进度回调与收尾逻辑用它丢弃过期回调。</summary>
+    public long ScanGeneration => Interlocked.Read(ref _scanGeneration);
+
+    /// <summary>0–100，供 ProgressBar Value 绑定；结束前小于 100，成功收尾后为 100。</summary>
+    public double ScanProgressPercent
+    {
+        get => _scanProgressPercent;
+        private set
+        {
+            if (Math.Abs(_scanProgressPercent - value) < 0.0001) return;
+            _scanProgressPercent = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>供扫描进度文本绑定，例如“扫描中 12/48 个目录 · 已发现 3 个游戏 · 当前: …”。</summary>
+    public string ScanProgressText
+    {
+        get => _scanProgressText;
+        private set
+        {
+            if (_scanProgressText == value) return;
+            _scanProgressText = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>取消当前目录扫描；非扫描期间 CanExecute 为 false。</summary>
+    public RelayCommand CancelScanCommand { get; }
+
+    private void CancelScan()
+    {
+        var cts = _scanCts;
+        if (cts is null || !IsScanInProgress) return;
+        try { cts.Cancel(); }
+        catch (ObjectDisposedException) { /* 扫描刚好收尾 */ }
+        ScanProgressText = "正在取消扫描…";
+    }
+
+    private void ApplyScanProgress(ScanProgress p)
+    {
+        ScanProgressPercent = Math.Clamp(p.Percent, 0, 100);
+        if (p.Percent >= 100)
+        {
+            ScanProgressText = p.Message;
+            return;
+        }
+        var current = string.IsNullOrEmpty(p.CurrentDir) ? "" : " · 当前: " + p.CurrentDir;
+        ScanProgressText = $"扫描中 {p.DirectoriesScanned}/{p.DirectoriesScanned + p.PendingDirectories} 个目录 · 已发现 {p.GamesFound} 个游戏{current}";
+    }
+
+    /// <summary>
+    /// 扫描进度转发：有 UI 同步上下文时 Post 回 UI 线程（不阻塞后台扫描）；
+    /// 无同步上下文（命令行/无界面自测）时同步应用，保证回调顺序且收尾状态不会被迟到回调覆盖。
+    /// </summary>
+    private sealed class ScanProgressSink : IProgress<ScanProgress>
+    {
+        private readonly SynchronizationContext? _sync;
+        private readonly Action<ScanProgress> _apply;
+
+        public ScanProgressSink(SynchronizationContext? sync, Action<ScanProgress> apply)
+        {
+            _sync = sync;
+            _apply = apply;
+        }
+
+        public void Report(ScanProgress value)
+        {
+            if (_sync is null) _apply(value);
+            else _sync.Post(_ => _apply(value), null);
+        }
     }
 
     public IUiService Ui { get; }
@@ -274,7 +387,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public string GlossarySearch
     {
         get => _glossarySearch;
-        set { _glossarySearch = value; OnPropertyChanged(); ApplyGlossaryFilter(); }
+        set { _glossarySearch = value; OnPropertyChanged(); ScheduleGlossarySearchFilter(); }
     }
 
     public string[] GlossaryScopeFilterOptions { get; } = { "全部范围", "全局", "本游戏" };
@@ -463,6 +576,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public AsyncRelayCommand InstallOverlayCommand { get; }
     public AsyncRelayCommand UninstallOverlayCommand { get; }
     public AsyncRelayCommand ExportJsonCommand { get; }
+    public AsyncRelayCommand TranslateAndExportJsonCommand { get; private set; } = null!;
+    public AsyncRelayCommand ExportTranslatedJsonCommand { get; private set; } = null!;
     public AsyncRelayCommand ExportCsvCommand { get; }
     public AsyncRelayCommand ExportJsonLinesCommand { get; }
     public AsyncRelayCommand ExportSplitCommand { get; }
@@ -506,21 +621,6 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         set { _statusText = value; OnPropertyChanged(); }
     }
 
-    public bool Busy
-    {
-        get => _busy;
-        set
-        {
-            if (_busy == value) return;
-            _busy = value;
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(NotBusy));
-            RefreshCommands();
-            OnPropertyChanged(nameof(ProgressIndeterminate));
-            if (value) StartBusyHeartbeat(); else StopBusyHeartbeat();
-        }
-    }
-
     private readonly System.Diagnostics.Stopwatch _busyWatch = new();
     private System.Windows.Threading.DispatcherTimer? _busyTimer;
 
@@ -556,12 +656,17 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         BusyElapsedText = s < 60 ? $"已用时 {s:0} 秒" : $"已用时 {(int)s / 60} 分 {s % 60:0} 秒";
     }
 
-    public bool NotBusy => !_busy;
-
     public string BusyText
     {
         get => _busyText;
-        set { _busyText = value; OnPropertyChanged(); }
+        set
+        {
+            // 仍有租约/旧式持有者时忽略清空：旧代码“先结束者”的 BusyText="" 不应覆盖
+            // 仍活跃的更新/翻译等操作的进度文案；最后一个持有者释放时会统一清空。
+            if (string.IsNullOrEmpty(value) && Busy) return;
+            _busyText = value;
+            OnPropertyChanged();
+        }
     }
 
     public double ProgressPercent
@@ -569,14 +674,42 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         get => _progressPercent;
         set
         {
-            _progressPercent = value;
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(ProgressIndeterminate));
+            // 忙碌中若还有其它持有者，忽略“清零”写入：先结束的操作（尤其旧 partial 的 finally 清理）
+            // 不能把仍在运行的下载/翻译进度清零。唯一持有者仍可正常清零（如队列切换到下一条）；
+            // 最后一个持有者释放时 Busy 已为 false，由 OnBusyLeaseStateChanged(false) 统一归零。
+            // 多持有者并存时确需开启新进度，或进度回调需回退到 0，分别调用 ResetProgress()/ReportProgress()。
+            if (value == 0 && HasConcurrentBusyHolder) return;
+            ApplyProgressPercent(value);
         }
     }
 
-    /// <summary>进度还是 0 的时候让进度条跑动画，别让人以为卡死。</summary>
-    public bool ProgressIndeterminate => _busy && _progressPercent < 0.5;
+    /// <summary>
+    /// 是否仍有除当前写进度者之外的忙碌持有者（具名租约或旧式 Busy 计数）。
+    /// 仅一个持有者时允许写 0（如队列换下一条从头开始）；多个持有者并存时禁止互相清零。
+    /// </summary>
+    private bool HasConcurrentBusyHolder
+    {
+        get
+        {
+            lock (_busySync) return _busyLeases.Count + _legacyBusyDepth > 1;
+        }
+    }
+
+    /// <summary>显式把全局进度重置为 0，供已确认开始新进度的操作绕过并发忙碌清零保护。</summary>
+    public void ResetProgress() => ApplyProgressPercent(0);
+
+    /// <summary>
+    /// 进度回调专用写入：允许在忙碌中把进度回退/重置为 0（例如下载重试），
+    /// 不受 <see cref="ProgressPercent"/> setter 的并发清零保护拦截。
+    /// </summary>
+    public void ReportProgress(double value) => ApplyProgressPercent(value);
+
+    private void ApplyProgressPercent(double value)
+    {
+        _progressPercent = value;
+        OnPropertyChanged(nameof(ProgressPercent));
+        OnPropertyChanged(nameof(ProgressIndeterminate));
+    }
 
     /// <summary>最新一行运行日志：翻译过程中在进度条下面滚动显示。</summary>
     public string LastLogLine
@@ -624,6 +757,11 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         set
         {
             if (ReferenceEquals(_selectedGame, value)) return;
+            if (_loadProjectsInBackground && _uiDispatcher is not null)
+            {
+                BeginBackgroundSelect(value);
+                return;
+            }
             _selectedGame = value;
             OnPropertyChanged();
             OnPropertyChanged(nameof(HasGame));
@@ -632,7 +770,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             OnPropertyChanged(nameof(GamePath));
             OnPropertyChanged(nameof(CoverImagePath));
             Settings.LastGameId = value?.Id ?? "";
-            SettingsStore.Save(Settings);
+            SaveSettingsDebounced();
             LoadProjectForSelected();
             RefreshCommands();
             _ = RefreshFontInfoAsync();
@@ -1259,7 +1397,23 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         Cache.Save(true);
     }
 
-    private void SaveSettingsDebounced() => SettingsStore.Save(Settings);
+    private DispatcherTimer? _settingsSaveTimer;
+    private void SaveSettingsDebounced()
+    {
+        var app = System.Windows.Application.Current;
+        if (app is null) { SettingsStore.Save(Settings); return; }
+        if (_settingsSaveTimer is null)
+        {
+            _settingsSaveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(450) };
+            _settingsSaveTimer.Tick += (_, _) =>
+            {
+                _settingsSaveTimer!.Stop();
+                try { SettingsStore.Save(Settings); } catch { }
+            };
+        }
+        _settingsSaveTimer.Stop();
+        _settingsSaveTimer.Start();
+    }
 
     // ───────────── 游戏库操作 ─────────────
 
@@ -1308,6 +1462,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
     private async Task AddFolderAsync()
     {
+        if (IsScanInProgress) return;
         var dir = Ui.PickFolder("选择游戏根目录（包含 Game.exe 的目录）");
         if (string.IsNullOrWhiteSpace(dir)) return;
         await AddFolderByPathAsync(dir);
@@ -1316,33 +1471,112 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public async Task AddFolderByPathAsync(string dir)
     {
         if (!Directory.Exists(dir)) return;
-        Busy = true; BusyText = "正在扫描目录…";
+        if (IsScanInProgress) return; // 扫描期间忽略重复触发，禁止并发扫描同一/另一目录
+        using var scanBusy = AcquireBusy("扫描目录");
+        var cts = new CancellationTokenSource();
+        var generation = Interlocked.Increment(ref _scanGeneration);
+        _scanCts = cts;
+        BusyText = "正在扫描目录…";
+        ScanProgressPercent = 0;
+        ScanProgressText = "正在扫描目录…";
+        IsScanInProgress = true;
+        var canceled = false;
+        var completed = false;
+        var completionText = "";
         try
         {
-            var found = await Task.Run(() => EngineDetector.ScanFolder(dir));
-            if (found.Count == 0) { Ui.Info("没有在这个目录里识别到支持的游戏。可以试试直接拖入 Game.exe。"); return; }
-            var count = 0;
-            foreach (var det in found)
+            // 捕获当前（UI）同步上下文：回调 Post 回 UI 线程更新属性；扫描本身在后台线程。
+            var progress = new ScanProgressSink(SynchronizationContext.Current, p =>
             {
-                var entry = new GameEntry
-                {
-                    Id = LibraryStore.ComputeId(det.ExePath),
-                    ExePath = det.ExePath,
-                    RootDir = det.RootDir,
-                    EngineId = det.EngineId,
-                    EngineName = det.EngineName,
-                    Title = det.Title,
-                    AddedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
-                };
-                var added = Library.AddOrUpdate(entry);
-                if (!Games.Any(g => g.Id == added.Id)) Games.Add(added);
-                count++;
+                if (generation != Interlocked.Read(ref _scanGeneration) || !IsScanInProgress) return;
+                ApplyScanProgress(p);
+            });
+            var found = await Task.Run(() => EngineDetector.ScanFolder(dir, int.MaxValue, progress, cts.Token), cts.Token);
+            // 取消只在扫描阶段生效：一旦开始合并就完整合并，避免留下半截结果；这里先拒绝“扫描已结束但请求过取消”的情况。
+            cts.Token.ThrowIfCancellationRequested();
+            if (found.Count == 0)
+            {
+                completionText = "扫描完成，未发现可识别的游戏";
+                StatusText = completionText;
+                Ui.Info("没有在这个目录里识别到支持的游戏。可以试试直接拖入 Game.exe。");
             }
-            RebuildFilteredGames();
-            OnPropertyChanged(nameof(GameCountText));
-            StatusText = $"扫描完成，新增/更新 {count} 个游戏";
+            else
+            {
+                var count = 0;
+                var skipped = 0;
+                var processed = 0;
+                foreach (var det in found)
+                {
+                    processed++;
+                    // 防御：单个结果缺少主程序路径时只跳过它并记日志，不让 ComputeId("") 抛异常拖垮整批合并。
+                    if (string.IsNullOrWhiteSpace(det.ExePath))
+                    {
+                        skipped++;
+                        Log.Warn($"扫描结果缺少 ExePath，已跳过：{det.EngineId} / {det.RootDir}");
+                        if (processed % 20 == 0) await Task.Yield();
+                        continue;
+                    }
+                    var entry = new GameEntry
+                    {
+                        Id = LibraryStore.ComputeId(det.ExePath),
+                        ExePath = det.ExePath,
+                        RootDir = det.RootDir,
+                        EngineId = det.EngineId,
+                        EngineName = det.EngineName,
+                        Title = det.Title,
+                        AddedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
+                    };
+                    var added = Library.AddOrUpdate(entry, save: false);
+                    if (!Games.Any(g => g.Id == added.Id)) Games.Add(added);
+                    count++;
+                    // 分批让出 UI：大量结果时 Library/Games 的集合通知不会连续霸占调度队列。
+                    if (processed % 20 == 0) await Task.Yield();
+                }
+                if (skipped > 0) Log.Warn($"扫描合并共跳过 {skipped} 条缺少 ExePath 的无效结果");
+                if (count > 0) Library.Save();
+                RebuildFilteredGames();
+                OnPropertyChanged(nameof(GameCountText));
+                var suffix = skipped > 0 ? $"，跳过 {skipped} 条无效结果" : "";
+                StatusText = $"扫描完成，新增/更新 {count} 个游戏{suffix}";
+                completionText = StatusText;
+            }
+            completed = true;
         }
-        finally { Busy = false; BusyText = ""; }
+        catch (OperationCanceledException) when (cts.IsCancellationRequested)
+        {
+            // 用户取消：不弹错误、不添加任何结果，由 finally 复位状态并写入“已取消扫描”。
+            canceled = true;
+        }
+        catch (Exception)
+        {
+            if (generation == Interlocked.Read(ref _scanGeneration))
+            {
+                ScanProgressPercent = 0;
+                ScanProgressText = "扫描失败";
+            }
+            throw; // 其它异常仍交给 AsyncRelayCommand 记录/提示；finally 保证扫描状态复位
+        }
+        finally
+        {
+            if (generation == Interlocked.Read(ref _scanGeneration))
+            {
+                _scanCts = null;
+                IsScanInProgress = false;
+                if (canceled)
+                {
+                    ScanProgressPercent = 0;
+                    ScanProgressText = "已取消扫描";
+                    StatusText = "已取消扫描";
+                }
+                else if (completed)
+                {
+                    // 不依赖异步排队的最后一条进度回调：这里直接把最终状态落定。
+                    ScanProgressPercent = 100;
+                    ScanProgressText = completionText;
+                }
+            }
+            cts.Dispose();
+        }
     }
 
     public void Refresh()
@@ -1370,6 +1604,16 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     private void LaunchGame()
     {
         if (SelectedGame is null) return;
+        if (SelectedGame.RunInJapanese)
+        {
+            if (!TryLaunchGameInJapanese(SelectedGame, out var localeMessage))
+            {
+                Ui.Error(localeMessage);
+                return;
+            }
+            StatusText = localeMessage;
+            return;
+        }
         try
         {
             if (!File.Exists(SelectedGame.ExePath)) { Ui.Error("找不到游戏主程序：" + SelectedGame.ExePath); return; }
@@ -1414,6 +1658,9 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         var game = SelectedGame;
         if (game is null) return;
+        if (_loadProjectsInBackground && IsProjectLoading) await WaitForProjectLoadAsync();
+        if (!ReferenceEquals(SelectedGame, game)) return;
+        var loadVersionAtStart = _projectLoadVersion;
         var adapter = EngineRegistry.Get(game.EngineId);
         if (!adapter.CanExtract)
         {
@@ -1427,7 +1674,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 return;
         }
 
-        Busy = true; BusyText = "正在提取游戏文本…"; ProgressPercent = 0;
+        using var extractBusy = AcquireBusy("提取文本");
+        BusyText = "正在提取游戏文本…"; ProgressPercent = 0;
         _cts = new CancellationTokenSource();
         try
         {
@@ -1483,7 +1731,10 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             project.SourceLang = Settings.SourceLang;
             project.TargetLang = Settings.TargetLang;
             project.ProviderId = Settings.ProviderId;
-            ProjectStore.Save(project);
+            var saved = await ProjectSaveQueue.Enqueue(project, "extract");
+            if (!saved || !ReferenceEquals(SelectedGame, game) || loadVersionAtStart != _projectLoadVersion
+                || (Project is not null && !ReferenceEquals(Project, project)))
+                return;
             Project = project;
 
             ApplyFilter();
@@ -1502,7 +1753,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
         finally
         {
-            Busy = false; BusyText = ""; RefreshStats(); _cts?.Dispose(); _cts = null;
+            RefreshStats(); _cts?.Dispose(); _cts = null;
         }
     }
 
@@ -1530,6 +1781,13 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             PageIndex = 4;
             return false;
         }
+        var usedTokens = Settings.UsagePromptTokensTotal + Settings.UsageCompletionTokensTotal;
+        if (IsUsageBudgetReached(usedTokens, Settings.UsageBudgetTokens))
+        {
+            Ui.Info($"累计 token 已达到预算上限（{usedTokens:N0} / {Settings.UsageBudgetTokens:N0}），已阻止继续翻译。\n请到「设置」页提高预算上限或清零累计后再翻译。");
+            PageIndex = 4;
+            return false;
+        }
         return true;
     }
 
@@ -1540,6 +1798,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         var game = SelectedGame;
         if (game is null || Busy) return;
+        if (_loadProjectsInBackground && IsProjectLoading) await WaitForProjectLoadAsync();
+        if (!ReferenceEquals(SelectedGame, game)) return;
         PageIndex = 1;
         if (Project is null || Project.Total == 0) await ExtractAsync();
         var project = Project;
@@ -1561,7 +1821,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             Segments = originals.Select(s => new Segment { Id = s.Id, Original = s.Original,
                 File = s.File, Locator = s.Locator, Kind = s.Kind, Speaker = s.Speaker }).ToList()
         };
-        Busy = true;
+        using var trialBusy = AcquireBusy("试翻");
         BusyText = $"正在试翻 {sample.Total} 条文本…";
         _cts = new CancellationTokenSource();
         try
@@ -1582,18 +1842,19 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                         original.Failed = false;
                         original.Error = "";
                     }
-                ProjectStore.Save(project);
+                await ProjectSaveQueue.Enqueue(project, "trial");
                 ApplyFilter();
                 RefreshStats();
             }
             StatusText = title;
         }
         catch (OperationCanceledException) { StatusText = "已停止试翻"; }
-        finally { Busy = false; BusyText = ""; _cts.Dispose(); _cts = null; }
+        finally { _cts.Dispose(); _cts = null; }
     }
 
     private async Task TranslateAsync()
     {
+        _lastTranslationCompleted = false;
         if (!PrepareTranslation()) return;
         await RunTranslationAsync(seg => IsPending(seg, RetryFailed), "全部未翻译");
     }
@@ -1763,6 +2024,60 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         else
             StatusText = "已加入队列：" + item.Display;
     }
+    /// <summary>
+    /// Medium2：把本次 RunAsync 已累计的 usage 累加进设置账本。只要本次 run 产生了 usage（total&gt;0）就记一次；
+    /// 是否落盘/生成摘要由调用方统一处理。纯设置操作，便于自测直接断言 Settings.Usage*Total。
+    /// </summary>
+    internal static bool AccumulateRunTranslationUsage(AppSettings settings, TranslationService service)
+    {
+        if (!service.RunHasTokenUsage) return false;
+        settings.UsagePromptTokensTotal += service.RunPromptTokens;
+        settings.UsageCompletionTokensTotal += service.RunCompletionTokens;
+        settings.UsageRequestsTotal += service.RunUsageResponses;
+        return true;
+    }
+
+    /// <summary>Medium2：一次 run 入账后的“本轮 + 累计”摘要；无 usage 时返回空串（与旧 RecordTranslationUsage 文案一致）。</summary>
+    internal static string FormatRunTranslationUsageSummary(AppSettings settings, TranslationService service, ProviderSettings ps)
+    {
+        if (!service.RunHasTokenUsage) return "";
+        var one = service.BuildUsageSummary(ps);
+        if (string.IsNullOrEmpty(one)) return "";
+        var cumulative = settings.UsagePromptTokensTotal + settings.UsageCompletionTokensTotal;
+        var summary = one + $" · 累计 {cumulative:N0} tokens（{settings.UsageRequestsTotal} 次带 usage）";
+        summary += TranslationService.FormatBudgetWarning(cumulative, settings.UsageBudgetTokens);
+        return summary;
+    }
+
+    /// <summary>
+    /// Medium2：用 try/finally 包住一次 RunAsync，无论成功、ProjectSaveFailedException、取消还是其他异常，
+    /// 退出时都只调用一次 recordUsage；成功时返回退出时生成的摘要供 UI 使用，失败时原异常继续向上抛。
+    /// </summary>
+    internal static async Task<(int Result, string UsageText)> RunTranslationWithUsageAccountingAsync(
+        Func<Task<int>> run, Func<string> recordUsage)
+    {
+        var result = 0;
+        var usageText = "";
+        try
+        {
+            result = await run();
+        }
+        finally
+        {
+            try { usageText = recordUsage(); }
+            catch (Exception ex) { Log.Error("记录翻译 usage 失败（不覆盖原翻译结果/异常）：" + ex); }
+        }
+        return (result, usageText);
+    }
+
+    /// <summary>Medium2：一次 run 结束后统一入账（设置累加 + 去抖落盘 + 返回摘要），只供 RunTranslationWithUsageAccountingAsync 的 finally 调用。</summary>
+    private string RecordRunTranslationUsage(TranslationService service)
+    {
+        if (!AccumulateRunTranslationUsage(Settings, service)) return "";
+        SaveSettingsDebounced();
+        return FormatRunTranslationUsageSummary(Settings, service, Settings.GetProvider(Settings.ProviderId));
+    }
+
     private async Task StartQueueAsync()
     {
         var pending = TranslationQueue.Where(q => q.Enabled && q.Status is "待处理" or "失败" or "已取消").ToList();
@@ -1772,9 +2087,11 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         if (!Ui.Confirm($"开始执行队列：{pending.Count} 个任务（{pending.Count(q => q.Mode != "apply")} 个翻译 / " +
                         $"{pending.Count(q => q.Mode == "apply")} 个回写）。\n可随时点「停止」中断。")) return;
 
-        Busy = true; BusyText = "队列执行中…"; ProgressPercent = 0;
+        using var queueBusy = AcquireBusy("翻译队列");
+        BusyText = "队列执行中…"; ProgressPercent = 0;
         _cts = new CancellationTokenSource();
         var service = new TranslationService();
+        var budgetStopped = false;
         int index = 0;
         try
         {
@@ -1788,7 +2105,9 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                            (SelectedGame?.Id == item.GameId ? SelectedGame : null);
                 if (game is null) { item.Status = "游戏不在库中"; Record(item.Status); continue; }
 
-                var project = Project is not null && Project.GameId == item.GameId ? Project : ProjectStore.Load(item.GameId);
+                var project = Project is not null && Project.GameId == item.GameId
+                    ? Project
+                    : await Task.Run(() => ProjectStore.Load(item.GameId));
                 if (project is null) { item.Status = "还没有提取文本"; Record(item.Status); continue; }
 
                 var files = item.MapIds.Select(MapCatalog.FileNameOf).ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -1829,11 +2148,18 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                     item.Status = $"翻译中 {p.Done}/{p.Total}" + (p.Failed > 0 ? $"（失败 {p.Failed}）" : "");
                     ProgressPercent = p.Percent;
                     BusyText = $"[{index}/{pending.Count}] {item.GameName} {item.Label} {p.Done}/{p.Total}";
+                    if (IsUsageBudgetReached(Settings.UsagePromptTokensTotal + Settings.UsageCompletionTokensTotal + service.RunTotalTokens, Settings.UsageBudgetTokens) &&
+                        _cts is { IsCancellationRequested: false })
+                    {
+                        budgetStopped = true;
+                        _cts.Cancel();
+                    }
                 });
-                await service.RunAsync(project, Settings, Glossary, Cache, selector, progress, _cts.Token);
-                var queueUsage = RecordTranslationUsage(service, Settings.GetProvider(Settings.ProviderId));
+                // Medium2：保存失败/取消/异常时本次 run 已产生的 usage 也必须在退出时入账且只入账一次。
+                var (_, queueUsage) = await RunTranslationWithUsageAccountingAsync(
+                    () => service.RunAsync(project, Settings, Glossary, Cache, selector, progress, _cts.Token, checkpoint: RequestTranslationSave),
+                    () => RecordRunTranslationUsage(service));
                 item.Status = $"完成（{project.Segments.Count(s => InFiles(s) && s.HasTranslation)} 条已译）" + (queueUsage.Length > 0 ? " · " + queueUsage : "");
-                ProjectStore.Save(project);
 
                 if (item.GameId == Project?.GameId)
                 {
@@ -1860,11 +2186,26 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             }
             StatusText = "队列执行完成";
         }
+        catch (ProjectSaveFailedException ex)
+        {
+            // 保存失败/外部版本冲突：绝不能让队列显示“完成/已完成的部分已保存”。
+            foreach (var q in pending.Where(q => q.Status.StartsWith("翻译中") || q.Status.StartsWith("回写") || q.Status == "待处理"))
+                q.Status = "保存失败";
+            Log.Error(ex.ToString());
+            StatusText = "队列已停止：翻译结果保存失败或被外部版本冲突拒绝，磁盘未被覆盖";
+            BusyText = "保存失败";
+            Ui.Error("翻译结果保存失败：" + ex.Message);
+        }
         catch (OperationCanceledException)
         {
             foreach (var q in pending.Where(q => q.Status.StartsWith("翻译中") || q.Status.StartsWith("回写") || q.Status == "待处理"))
                 q.Status = "已取消";
-            StatusText = "队列已停止（已完成的部分已保存）";
+            if (budgetStopped)
+            {
+                StatusText = "已达 token 预算上限，队列已停止（已完成的部分已保存）";
+                Ui.Info($"累计 token 已达到预算上限（预算 {Settings.UsageBudgetTokens:N0}），队列翻译已停止；已完成的部分已保存。");
+            }
+            else StatusText = "队列已停止（已完成的部分已保存）";
         }
         catch (Exception ex)
         {
@@ -1874,8 +2215,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         finally
         {
             SaveQueue();
-            Busy = false; BusyText = ""; _cts?.Dispose(); _cts = null; ProgressPercent = 0;
-            RefreshCommands();
+            _cts?.Dispose(); _cts = null;
         }
     }
 
@@ -1890,26 +2230,43 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
         var sw = System.Diagnostics.Stopwatch.StartNew();
         var failedBefore = project.FailedCount;
-        Busy = true; BusyText = "翻译中…"; ProgressPercent = 0;
+        using var translateBusy = AcquireBusy("翻译");
+        BusyText = "翻译中…"; ProgressPercent = 0;
         _cts = new CancellationTokenSource();
+        var budgetStopped = false;
         project.SourceLang = Settings.SourceLang;
         project.TargetLang = Settings.TargetLang;
         project.ProviderId = Settings.ProviderId;
         try
         {
             var service = new TranslationService();
+            var lastUiProgress = 0L;
             var progress = new Progress<TranslationProgress>(p =>
             {
+                if (IsUsageBudgetReached(Settings.UsagePromptTokensTotal + Settings.UsageCompletionTokensTotal + service.RunTotalTokens, Settings.UsageBudgetTokens) &&
+                    _cts is { IsCancellationRequested: false })
+                {
+                    budgetStopped = true;
+                    _cts.Cancel();
+                }
+                // 极速缓存命中/本地模型会短时间回报大量 chunk：UI 刷新合并到约 120ms 一次，末尾必刷新。
+                var now = Environment.TickCount64;
+                if (now - lastUiProgress < 120 && p.Done < p.Total) return;
+                lastUiProgress = now;
                 ProgressPercent = p.Percent;
                 BusyText = $"{p.Message} — {p.Done}/{p.Total}" + (p.Failed > 0 ? $"（失败 {p.Failed}）" : "");
                 StatsTextRefresh();
+                RefreshProjectProgress();
             });
 
-            await service.RunAsync(project, Settings, Glossary, Cache, selector, progress, _cts.Token);
-            var usageText = RecordTranslationUsage(service, Settings.GetProvider(Settings.ProviderId));
+            // Medium2：成功/保存失败/取消/异常退出时，本次 run 已产生的 usage 统一在 finally 入账且只记一次。
+            var (_, usageText) = await RunTranslationWithUsageAccountingAsync(
+                () => service.RunAsync(project, Settings, Glossary, Cache, selector, progress, _cts.Token, checkpoint: RequestTranslationSave),
+                () => RecordRunTranslationUsage(service));
 
-            ProjectStore.Save(project);
+            if (project.DoneCount > 0) _lastTranslationCompleted = true;
             RefreshStats();
+            RefreshProjectProgress();
             // 每个请求的耗时：慢的排前面，方便看出是哪个文件把模型卡住了
             var timings = service.ChunkTimings;
             var slowest = timings.OrderByDescending(x => x.Ms).FirstOrDefault();
@@ -1925,7 +2282,23 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             if (project.FailedCount > 0)
                 Ui.Info($"有 {project.FailedCount} 条翻译失败，可在列表中筛选“失败”查看原因。");
         }
-        catch (OperationCanceledException) { StatusText = "已停止翻译（已完成的部分已保存）"; }
+        catch (ProjectSaveFailedException ex)
+        {
+            // 保存失败/外部版本冲突：不得更新为“翻译完成”，也不得走取消分支的“已完成的部分已保存”。
+            Log.Error(ex.ToString());
+            StatusText = "翻译结果保存失败或被外部版本冲突拒绝，磁盘未被覆盖";
+            BusyText = "保存失败";
+            Ui.Error("翻译结果保存失败：" + ex.Message);
+        }
+        catch (OperationCanceledException)
+        {
+            if (budgetStopped)
+            {
+                StatusText = "已达 token 预算上限，已停止翻译（已完成的部分已保存）";
+                Ui.Info($"累计 token 已达到预算上限（预算 {Settings.UsageBudgetTokens:N0}），翻译已停止；已完成的部分已保存。");
+            }
+            else StatusText = "已停止翻译（已完成的部分已保存）";
+        }
         catch (Exception ex)
         {
             Log.Error(ex.ToString());
@@ -1933,8 +2306,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
         finally
         {
-            Busy = false; BusyText = ""; _cts?.Dispose(); _cts = null;
-            ProgressPercent = 0;
+            _cts?.Dispose(); _cts = null;
             ApplyFilter();
             // 翻译过程会累计术语命中次数，刷新一下表格（顺手把命中次数落盘）
             if (Settings.UseGlossary)
@@ -1978,8 +2350,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             return;
         }
 
-        var wasBusy = Busy;
-        Busy = true;
+        using var applyBusy = AcquireBusy("回写");
         BusyText = "正在检查游戏文件…";
         try
         {
@@ -1999,7 +2370,6 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             Log.Error(ex.ToString());
             Ui.Error("回写失败：" + ex.Message);
         }
-        finally { if (!wasBusy) { Busy = false; BusyText = ""; } }
     }
 
     private async Task<PatchResult?> PreviewAndApplyAsync(GameEntry game, TranslationProject project,
@@ -2030,7 +2400,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         if (manifest.Files.Count != preview.ChangedPaths.Count)
             throw new IOException("预览后部分文件已消失，请重新预览。");
         project.LastPatchBackupId = manifest.Id;
-        ProjectStore.Save(project);
+        if (!await ProjectSaveQueue.Enqueue(project, "before-patch"))
+            throw new IOException("保存项目回写备份标记失败，已中止写回（未改游戏文件）。");
         if (SelectedGame == game) RefreshBackupList();
         var result = await Task.Run(() => adapter.Apply(game, target, new PatchOptions
         {
@@ -2046,14 +2417,64 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     /// <summary>刷新回写备份列表 + 占用文案。</summary>
     public void RefreshBackupList()
     {
+        if (System.Windows.Application.Current is not null && _uiDispatcher is not null)
+        {
+            var game = SelectedGame;
+            var version = ++_backupRefreshVersion;
+            Backups.Clear();
+            SaveBackups.Clear();
+            if (game is null) { BackupUsageText = "暂无备份"; NotifyBackupMeta(); return; }
+            _ = RefreshBackupListAsync(game.Id, version);
+            return;
+        }
+        RefreshBackupListSync();
+    }
+
+    private int _backupRefreshVersion;
+
+    private async Task RefreshBackupListAsync(string gameId, int version)
+    {
+        try
+        {
+            var (manifests, saves, usage) = await Task.Run(() =>
+            {
+                var b = Backup.List(gameId);
+                var s = Backup.ListSaveBackups(gameId);
+                var u = Backup.Usage(gameId);
+                return (b, s, u);
+            }).ConfigureAwait(false);
+            var dispatcher = _uiDispatcher;
+            if (dispatcher is null) return;
+            await dispatcher.InvokeAsync(() =>
+            {
+                if (version != _backupRefreshVersion || !string.Equals(SelectedGame?.Id, gameId, StringComparison.Ordinal)) return;
+                Backups.Clear();
+                foreach (var b in manifests) Backups.Add(b);
+                SaveBackups.Clear();
+                foreach (var s in saves) SaveBackups.Add(s);
+                Backup.KeepCount = Math.Max(0, Settings.BackupKeepCount);
+                NotifyBackupMeta();
+                BackupUsageText = usage.Count == 0 ? "暂无备份" : usage.Summary;
+            }, DispatcherPriority.Background);
+        }
+        catch (Exception ex) { GTBox.Core.Log.Warn("后台刷新备份清单失败：" + ex.Message); }
+    }
+
+    private void NotifyBackupMeta()
+    {
+        OnPropertyChanged(nameof(HasPatchBackup));
+        UndoPatchCommand.RaiseCanExecuteChanged();
+    }
+
+    private void RefreshBackupListSync()
+    {
         Backups.Clear();
         SaveBackups.Clear();
         if (SelectedGame is null) { BackupUsageText = "暂无备份"; return; }
         foreach (var b in Backup.List(SelectedGame.Id)) Backups.Add(b);
         foreach (var s in Backup.ListSaveBackups(SelectedGame.Id)) SaveBackups.Add(s);
         Backup.KeepCount = Math.Max(0, Settings.BackupKeepCount);
-        OnPropertyChanged(nameof(HasPatchBackup));
-        UndoPatchCommand.RaiseCanExecuteChanged();
+        NotifyBackupMeta();
         var usage = Backup.Usage(SelectedGame.Id);
         BackupUsageText = usage.Count == 0 ? "暂无备份" : usage.Summary;
     }
@@ -2099,14 +2520,15 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         var game = SelectedGame;
         var project = Project;
         if (!Ui.Confirm($"还原到 {manifest.CreatedText} 的备份？\n将覆盖 {manifest.Files.Count} 个游戏文件。")) return;
-        Busy = true; BusyText = "正在还原…";
+        using var restoreBusy = AcquireBusy("备份还原");
+        BusyText = "正在还原…";
         try
         {
             var (ok, msg) = await Task.Run(() => Backup.Restore(game, manifest.Id));
             if (ok && project?.LastPatchBackupId != null)
             {
                 project.LastPatchBackupId = null;
-                ProjectStore.Save(project);
+                await ProjectSaveQueue.Enqueue(project, "restore-patch");
                 _justApplied = false;
                 RefreshBackupList();
                 RefreshPipeline();
@@ -2114,7 +2536,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             if (ok) Ui.Info(msg); else Ui.Error(msg);
             StatusText = msg;
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
     /// <summary>只还原备份里的一个文件（其它文件不动）。</summary>
@@ -2124,14 +2546,15 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         if (string.IsNullOrWhiteSpace(relativePath)) return;
         var game = SelectedGame;
         if (!Ui.Confirm($"只还原这一个文件？\n\n{relativePath}\n\n这份备份里其它文件不会动。")) return;
-        Busy = true; BusyText = "正在还原单个文件…";
+        using var restoreFileBusy = AcquireBusy("备份还原单文件");
+        BusyText = "正在还原单个文件…";
         try
         {
             var (ok, msg) = await Task.Run(() => Backup.Restore(game, manifest.Id, new[] { relativePath }));
             if (ok) Ui.Info(msg); else Ui.Error(msg);
             StatusText = msg;
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
 
@@ -2180,13 +2603,14 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
         if (!Ui.Confirm($"安装运行时覆盖（旧方式）：\n· 生成 GTBoxTranslations.json（{ready} 条）\n· 在 js/plugins 里放一个只读插件并注册\n· 不修改 data/*.json\n\n卸载时可完全还原。继续吗？")) return;
 
-        Busy = true; BusyText = "安装运行时覆盖…";
+        using var installOverlayBusy = AcquireBusy("安装运行时覆盖");
+        BusyText = "安装运行时覆盖…";
         try
         {
             var (ok, msg) = await Task.Run(() => overlay.InstallOverlay(SelectedGame, Project));
             if (ok) { Ui.Info(msg); StatusText = msg; } else { Ui.Error(msg); StatusText = msg; }
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
     private async Task UninstallOverlayAsync()
@@ -2194,14 +2618,14 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         if (SelectedGame is null) return;
         if (EngineRegistry.Get(SelectedGame.EngineId) is not IRuntimeOverlay overlay) { Ui.Info("当前引擎不支持运行时覆盖。"); return; }
         if (!Ui.Confirm("卸载运行时覆盖并还原 plugins.js？")) return;
-        Busy = true;
+        using var uninstallOverlayBusy = AcquireBusy("卸载运行时覆盖");
         try
         {
             var (ok, msg) = await Task.Run(() => overlay.UninstallOverlay(SelectedGame));
             if (ok) Ui.Info(msg); else Ui.Error(msg);
             StatusText = msg;
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
     // ───────────── 导出 / 导入 ─────────────
@@ -2238,7 +2662,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         try
         {
             var res = await Task.Run(() => PortableText.Import(Project, path));
-            ProjectStore.Save(Project);
+            await ProjectSaveQueue.Enqueue(Project, "import");
             ApplyFilter();
             RefreshStats();
             StatusText = "导入：" + res.Summary;
@@ -2288,7 +2712,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             dir = Ui.PickFolder("没有自动找到存档目录，请手动选择（通常是游戏目录下的 save / savedata）");
             if (string.IsNullOrWhiteSpace(dir)) return;
         }
-        Busy = true; BusyText = "正在备份存档…";
+        using var backupSaveBusy = AcquireBusy("备份存档");
+        BusyText = "正在备份存档…";
         try
         {
             var info = await Task.Run(() => Backup.CreateSaveBackup(SelectedGame, dir, $"手动备份 {DateTime.Now:MM-dd HH:mm}"));
@@ -2297,7 +2722,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             foreach (var s in Backup.ListSaveBackups(SelectedGame.Id)) SaveBackups.Add(s);
             StatusText = $"存档已备份（{info.SizeText}）";
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
     public async Task RestoreSaveAsync(SaveBackupInfo info)
@@ -2311,14 +2736,14 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             if (string.IsNullOrWhiteSpace(dir)) return;
         }
         if (!Ui.Confirm($"把 {info.CreatedText} 的存档恢复到：\n{dir}\n\n同名文件会被覆盖。")) return;
-        Busy = true;
+        using var restoreSaveBusy = AcquireBusy("恢复存档备份");
         try
         {
             var (ok, msg) = await Task.Run(() => Backup.RestoreSaveBackup(SelectedGame, info, dir));
             if (ok) Ui.Info(msg); else Ui.Error(msg);
             StatusText = msg;
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
     // ───────────── 术语表 / 设置 ─────────────
@@ -2473,12 +2898,13 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     private async Task SuggestGlossaryAsync()
     {
         if (Project is null) { Ui.Info("请先提取文本后再扫描。"); return; }
-        Busy = true; BusyText = "扫描候选术语…";
+        using var scanGlossaryBusy = AcquireBusy("扫描候选术语");
+        BusyText = "扫描候选术语…";
         try
         {
             await ScanGlossaryAsync(preScan: false);
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
     private async Task ScanGlossaryAsync(bool preScan)
@@ -2705,7 +3131,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
     private async Task FetchModelsAsync()
     {
-        Busy = true; BusyText = "获取模型列表…";
+        using var fetchModelsBusy = AcquireBusy("获取模型列表");
+        BusyText = "获取模型列表…";
         try
         {
             using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
@@ -2721,7 +3148,6 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             Ui.Error("获取模型失败：" + ex.Message +
                      "\n\n检查：Base URL 是否为 http://IP:1234/v1、LM Studio 是否开启 Local Server 并允许局域网、防火墙是否放行 1234。");
         }
-        finally { Busy = false; BusyText = ""; }
     }
     private async Task TestProviderAsync()
     {
@@ -2732,7 +3158,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             Ui.Info("请先填写 API Key。");
             return;
         }
-        Busy = true; BusyText = "正在测试翻译引擎…";
+        using var testProviderBusy = AcquireBusy("测试翻译引擎");
+        BusyText = "正在测试翻译引擎…";
         try
         {
             using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(Math.Max(10, Settings.TimeoutSeconds)) };
@@ -2760,7 +3187,6 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             StatusText = "测试失败";
             Ui.Error($"引擎「{provider.Name}」测试失败：\n{ex.Message}");
         }
-        finally { Busy = false; BusyText = ""; }
     }
 
     // ───────────── 字体修复（MV/MZ）─────────────
@@ -2838,7 +3264,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         if (!Ui.Confirm($"给《{SelectedGame.Title}》安装字体修复？\n\n· 会在 js/plugins 放一个只读插件\n· 字体复制为 fonts/gtbox-font.<ext>\n· 不改 data、不改 gamefont.css，可随时还原"))
             return;
 
-        Busy = true; BusyText = "安装字体修复…";
+        using var applyFontBusy = AcquireBusy("安装字体修复");
+        BusyText = "安装字体修复…";
         try
         {
             int? size = int.TryParse(FontSizeValue, out var s) && s > 0 ? s : null;
@@ -2851,14 +3278,14 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             if (ok) { Ui.Info(msg); StatusText = msg; } else { Ui.Error(msg); StatusText = msg; }
             await RefreshFontInfoAsync();
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
     private async Task RemoveFontAsync()
     {
         if (SelectedGame is null) return;
         if (!Ui.Confirm("还原字体设置（删除修复插件与字体文件）？")) return;
-        Busy = true;
+        using var removeFontBusy = AcquireBusy("还原字体修复");
         try
         {
             var (ok, msg) = await Task.Run(() => MvMzFontFix.Uninstall(SelectedGame));
@@ -2866,7 +3293,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             StatusText = msg;
             await RefreshFontInfoAsync();
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
     // ───────────── 修改器：存档 ─────────────
@@ -2886,7 +3313,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public string SaveFieldSearch
     {
         get => _saveFieldSearch;
-        set { _saveFieldSearch = value; OnPropertyChanged(); ApplySaveFieldFilter(); }
+        set { _saveFieldSearch = value; OnPropertyChanged(); ScheduleSaveFieldSearchFilter(); }
     }
 
     private SaveEditBackup? _selectedSaveBackup;
@@ -3119,7 +3546,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         if (changed.Count == 0) { Ui.Info("没有改动任何值。"); return; }
         if (!Ui.Confirm($"要修改 {changed.Count} 个值并写入：\n{SelectedSaveFile.Name}\n\n写入前会自动备份，出问题可以还原。")) return;
 
-        Busy = true; BusyText = "写入存档…";
+        using var applySaveBusy = AcquireBusy("写入存档");
+        BusyText = "写入存档…";
         try
         {
             var path = SelectedSaveFile.Path;
@@ -3147,7 +3575,6 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             Log.Error(ex.ToString());
             Ui.Error("写入失败：" + ex.Message);
         }
-        finally { Busy = false; BusyText = ""; }
     }
 
     private async Task RestoreSaveAsync()
@@ -3275,28 +3702,30 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             if (!Ui.Confirm($"给《{SelectedGame.Title}》安装 RGSS 作弊脚本：{options.Summary()}\n\n" +
                             "· 不改原脚本：生成 Data\\Scripts.gtbox.rvdata2 并让 Game.ini 指向它\n" +
                             "· 游戏里按 F8 呼出面板，可一键卸载还原\n· 只对单机游戏有效")) return;
-            Busy = true; BusyText = "安装 RGSS 脚本…";
+            using var rgssCheatBusy = AcquireBusy("安装RGSS作弊脚本");
+            BusyText = "安装 RGSS 脚本…";
             try
             {
                 var (ok, msg) = await Task.Run(() => RgssCheats.Install(SelectedGame, options));
                 if (ok) { Ui.Info(msg); StatusText = msg; } else { Ui.Error(msg); StatusText = msg; }
                 RefreshCheatStatus();
             }
-            finally { Busy = false; BusyText = ""; }
+            catch { throw; }
             return;
         }
 
         if (!Ui.Confirm($"给《{SelectedGame.Title}》安装/更新作弊插件：{options.Summary()}\n\n" +
                         "· 只往 js/plugins 放一个插件，可一键卸载\n" +
                         "· 只对单机游戏有效，请勿用于联机/竞技\n· 会改动游戏体验，注意存档")) return;
-        Busy = true; BusyText = "安装作弊插件…";
+        using var mvMzCheatBusy = AcquireBusy("安装作弊插件");
+        BusyText = "安装作弊插件…";
         try
         {
             var (ok, msg) = await Task.Run(() => MvMzCheats.Install(SelectedGame, options));
             if (ok) { Ui.Info(msg); StatusText = msg; } else { Ui.Error(msg); StatusText = msg; }
             RefreshCheatStatus();
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
     private async Task RemoveCheatAsync()
@@ -3305,7 +3734,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         if (RgssCheats.Supports(SelectedGame))
         {
             if (!Ui.Confirm("卸载 RGSS 作弊脚本并还原 Game.ini？")) return;
-            Busy = true;
+            using var rgssCheatRemoveBusy = AcquireBusy("卸载RGSS作弊脚本");
             try
             {
                 var (ok, msg) = await Task.Run(() => RgssCheats.Uninstall(SelectedGame));
@@ -3313,11 +3742,11 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 StatusText = msg;
                 RefreshCheatStatus();
             }
-            finally { Busy = false; BusyText = ""; }
+            catch { throw; }
             return;
         }
         if (!Ui.Confirm("卸载作弊插件并还原 plugins.js？")) return;
-        Busy = true;
+        using var mvMzCheatRemoveBusy = AcquireBusy("卸载作弊插件");
         try
         {
             var (ok, msg) = await Task.Run(() => MvMzCheats.Uninstall(SelectedGame));
@@ -3325,7 +3754,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             StatusText = msg;
             RefreshCheatStatus();
         }
-        finally { Busy = false; BusyText = ""; }
+        catch { throw; }
     }
 
     // ───────────── 过滤 / 统计 ─────────────
@@ -3406,6 +3835,13 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public void OnClosing()
     {
         _timer.Stop();
+        _settingsSaveTimer?.Stop();
+        try { _projectLoadVersion++; _projectLoadCts?.Cancel(); _projectLoadCts?.Dispose(); _projectLoadCts = null; } catch { }
+        _projectLoadBusyLease?.Dispose();
+        _projectLoadBusyLease = null;
+        CancelUpdateWork();
+        _isProjectLoading = false;
+        ProjectSaveQueue.ConflictDetected -= OnProjectSaveConflict;
         Log.Message -= OnLog;
         SaveSettings();
     }

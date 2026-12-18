@@ -6,13 +6,20 @@
         Title="GTBox · 原生嵌入宿主" Width="1280" Height="860" MinWidth="940" MinHeight="600"
         WindowStyle="None" ResizeMode="CanResize"
         UseLayoutRounding="True" SnapsToDevicePixels="True"
-        Background="{StaticResource Bg}" FontFamily="{StaticResource UiFont}"
+        Background="#EFE6D4" Foreground="#17140F" FontFamily="Microsoft YaHei UI"
         WindowStartupLocation="CenterOwner" Closing="OnClosing" SizeChanged="OnWindowSizeChanged">
     <shell:WindowChrome.WindowChrome>
         <shell:WindowChrome CaptionHeight="28" ResizeBorderThickness="6"
                             GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
     </shell:WindowChrome.WindowChrome>
-    <Grid>
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/GTBox;component/Themes/Constructivist.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid Background="#EFE6D4">
         <Grid.RowDefinitions>
             <RowDefinition Height="28"/>
             <RowDefinition Height="*"/>
@@ -22,20 +29,15 @@
                               Heading="{Binding Text, ElementName=TitleText}"
                               Subheading="{Binding Text, ElementName=ModeText}"/>
 
-        <!-- P0：旧顶栏/左右栏退场，独立宿主 + 悬浮覆盖层（HostOverlayWindow）接管。控件保留供旧逻辑/自测引用。 -->
-        <Border Grid.Row="0" Background="{StaticResource Card}" Padding="14,10" Visibility="Collapsed">
-            <DockPanel>
-                <TextBlock x:Name="TitleText" Style="{StaticResource H2}" VerticalAlignment="Center"/>
-                <TextBlock x:Name="ModeText" Style="{StaticResource MutedText}" Margin="12,0,0,0" VerticalAlignment="Center"/>
-                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                    <Button x:Name="ApplyButton" Content="应用译文" Click="OnApplyClick" Style="{StaticResource PrimaryButton}" Margin="6,0,0,0"
-                            ToolTip="把项目里的译文写回游戏文件（写前自动备份）"/>
-                    <Button x:Name="RestoreButton" Content="还原最近备份" Click="OnRestoreClick" Style="{StaticResource SubtleButton}" Margin="6,0,0,0"
-                            ToolTip="用最近一份回写备份把游戏文件还原回去"/>
-                    <Button Content="关闭" Click="OnCloseClick" Style="{StaticResource DangerButton}" Margin="6,0,0,0"/>
-                </StackPanel>
-            </DockPanel>
-        </Border>
+        <!-- 旧顶栏按钮仅供旧逻辑/自测 x:Name 引用，隐藏且已迁到新构造主义样式，不再显示旧深色面板。 -->
+        <StackPanel Grid.Row="0" Visibility="Collapsed" Orientation="Horizontal">
+            <TextBlock x:Name="TitleText" Foreground="#17140F" FontWeight="Bold"/>
+            <TextBlock x:Name="ModeText" Foreground="#6E6758" Margin="12,0,0,0"/>
+            <Button x:Name="ApplyButton" Content="应用译文" Click="OnApplyClick" Style="{StaticResource CButtonInk}" Margin="6,0,0,0"
+                    ToolTip="把项目里的译文写回游戏文件（写前自动备份）"/>
+            <Button x:Name="RestoreButton" Content="还原最近备份" Click="OnRestoreClick" Style="{StaticResource CButtonPaper}" Margin="6,0,0,0"
+                    ToolTip="用最近一份回写备份把游戏文件还原回去"/>
+        </StackPanel>
 
         <Grid Grid.Row="1" Margin="6,0,6,6">
             <Grid.ColumnDefinitions>
@@ -44,46 +46,47 @@
                 <ColumnDefinition x:Name="RightColumn" Width="0"/>
             </Grid.ColumnDefinitions>
 
-            <Border x:Name="LeftPanel" Grid.Column="0" Background="{StaticResource Card}" Padding="12,10" Margin="0,8,8,8" CornerRadius="8" Visibility="Collapsed">
+            <!-- 左：游戏信息 + 日志（默认折叠；新构造主义直角纸底，避免展开时回到旧深色皮肤） -->
+            <Border x:Name="LeftPanel" Grid.Column="0" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="12,10" Margin="0,8,8,8" Visibility="Collapsed">
                 <DockPanel>
-                    <TextBlock DockPanel.Dock="Top" Text="游戏信息" Style="{StaticResource H2}" FontSize="12"/>
-                    <TextBlock DockPanel.Dock="Top" x:Name="InfoText" Style="{StaticResource MutedText}" FontSize="11"
-                               Margin="0,6,0,0" TextWrapping="Wrap"/>
-                    <TextBlock DockPanel.Dock="Top" Text="日志" Style="{StaticResource H2}" FontSize="12" Margin="0,14,0,0"/>
+                    <TextBlock DockPanel.Dock="Top" Text="游戏信息" Foreground="#17140F" FontWeight="Bold" FontSize="13"/>
+                    <TextBlock DockPanel.Dock="Top" x:Name="InfoText" Foreground="#6E6758" FontSize="11" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                    <TextBlock DockPanel.Dock="Top" Text="日志" Foreground="#17140F" FontWeight="Bold" FontSize="13" Margin="0,14,0,0"/>
                     <Button x:Name="CollapseLeftButton" DockPanel.Dock="Bottom" Content="收起左侧" Click="OnCollapseLeft"
-                            Style="{StaticResource SubtleButton}" FontSize="11" Margin="0,8,0,0"/>
+                            Style="{StaticResource CButtonPaper}" FontSize="11" Margin="0,8,0,0"/>
                     <ScrollViewer Margin="0,6,0,0" VerticalScrollBarVisibility="Auto">
-                        <TextBlock x:Name="LogText" Style="{StaticResource MutedText}" FontSize="11" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="LogText" Foreground="#6E6758" FontSize="11" TextWrapping="Wrap"/>
                     </ScrollViewer>
                 </DockPanel>
             </Border>
 
-            <Border Grid.Column="1" Margin="0" Background="Black" BorderBrush="#222" BorderThickness="0">
-                <Grid x:Name="HostArea" Background="Black"
+            <Border Grid.Column="1" Background="#17140F" BorderBrush="#17140F" BorderThickness="2">
+                <Grid x:Name="HostArea" Background="#17140F"
                       MouseEnter="OnHostAreaMouseEnter" MouseLeave="OnHostAreaMouseLeave"
                       MouseDown="OnHostAreaMouseDown"/>
             </Border>
 
-            <Border x:Name="RightPanel" Grid.Column="2" Background="{StaticResource Card}" Padding="12,10" Margin="8,8,0,8" CornerRadius="8" Visibility="Collapsed">
+            <!-- 右：嵌入控制/作弊（默认折叠；新构造主义直角纸底，危险操作红色） -->
+            <Border x:Name="RightPanel" Grid.Column="2" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="12,10" Margin="8,8,0,8" Visibility="Collapsed">
                 <StackPanel>
-                    <TextBlock Text="工具栏" Style="{StaticResource H2}" FontSize="12"/>
-                    <Button Content="重新嵌入" Click="OnReEmbedClick" Style="{StaticResource SubtleButton}" Margin="0,12,0,0"/>
-                    <Button Content="脱离窗口" Click="OnDetachClick" Style="{StaticResource SubtleButton}" Margin="0,6,0,0"
+                    <TextBlock Text="工具栏" Foreground="#17140F" FontWeight="Bold" FontSize="13"/>
+                    <Button Content="重新嵌入" Click="OnReEmbedClick" Style="{StaticResource CButtonPaper}" Margin="0,12,0,0"/>
+                    <Button Content="脱离窗口" Click="OnDetachClick" Style="{StaticResource CButtonPaper}" Margin="0,6,0,0"
                             ToolTip="解除父子关系，游戏变成独立窗口继续跑"/>
-                    <Button Content="强制重排" Click="OnForceRelayout" Style="{StaticResource SubtleButton}" Margin="0,6,0,0"
+                    <Button Content="强制重排" Click="OnForceRelayout" Style="{StaticResource CButtonPaper}" Margin="0,6,0,0"
                             ToolTip="对游戏窗口连发几次尺寸变化，逼引擎按当前面板尺寸重建渲染目标。画面模糊/尺寸不对时点一下"/>
-                    <Button Content="截图" Click="OnScreenshot" Style="{StaticResource SubtleButton}" Margin="0,6,0,0"/>
-                    <Button Content="结束游戏" Click="OnStopGame" Style="{StaticResource DangerButton}" Margin="0,6,0,0"/>
+                    <Button Content="截图" Click="OnScreenshot" Style="{StaticResource CButtonPaper}" Margin="0,6,0,0"/>
+                    <Button Content="结束游戏" Click="OnStopGame" Style="{StaticResource CButtonSignal}" Margin="0,6,0,0"/>
 
-                    <Border Height="1" Background="#2a3346" Margin="0,12,0,8"/>
-                    <TextBlock Text="作弊" Style="{StaticResource H2}" FontSize="12"/>
-                    <TextBlock x:Name="CheatHintText" Style="{StaticResource MutedText}" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                    <Border Height="2" Background="#17140F" Margin="0,12,0,8"/>
+                    <TextBlock Text="作弊" Foreground="#17140F" FontWeight="Bold" FontSize="13"/>
+                    <TextBlock x:Name="CheatHintText" Foreground="#6E6758" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0"/>
                     <Button x:Name="CheatInstallButton" Content="安装作弊（F8 呼出）" Click="OnCheatInstall"
-                            Style="{StaticResource SubtleButton}" Margin="0,8,0,0"/>
+                            Style="{StaticResource CButtonPaper}" Margin="0,8,0,0"/>
                     <Button x:Name="CheatUninstallButton" Content="卸载作弊脚本" Click="OnCheatUninstall"
-                            Style="{StaticResource SubtleButton}" Margin="0,6,0,0"/>
+                            Style="{StaticResource CButtonPaper}" Margin="0,6,0,0"/>
                     <Button x:Name="CollapseRightButton" Content="收起右侧" Click="OnCollapseRight"
-                            Style="{StaticResource SubtleButton}" FontSize="11" Margin="0,14,0,0"/>
+                            Style="{StaticResource CButtonPaper}" FontSize="11" Margin="0,14,0,0"/>
                 </StackPanel>
             </Border>
         </Grid>

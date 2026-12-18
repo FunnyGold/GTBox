@@ -1,0 +1,15 @@
+﻿{
+    "action":  "save-values",
+    "success":  true,
+    "exitCode":  0,
+    "pid":  0,
+    "output":  [
+
+               ],
+    "slot":  3,
+    "savePath":  "E:\\Other\\Game\\RPG\\[RPG.AI汉化] 一个童谣故事 A Nursery Tale Story\\A Nursery Tale Story\\www\\save\\file3.rpgsave",
+    "gold":  847374,
+    "steps":  10950,
+    "mapId":  3,
+    "saveCount":  28
+}

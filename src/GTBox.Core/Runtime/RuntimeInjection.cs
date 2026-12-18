@@ -1,4 +1,4 @@
-﻿namespace GTBox.Core.Runtime;
+namespace GTBox.Core.Runtime;
 
 /// <summary>
 /// 运行时翻译注入脚本：把词典塞进页面，替换文本节点（保留原始文本，可随时关掉翻译）。
@@ -307,6 +307,53 @@ public static class RuntimeInjection
       BM.__gtboxPatched = true;
       touched = true;
     }
+    // MV 默认消息窗是逐字符调用 Bitmap.drawText（MPP_MessageEX 也走逐字/动画字符），整串词典永远匹配不到；
+    // 包装 startMessage：原函数完成 _textState 初始化后，把整段已转换文本替换为译文，后续逐字/翻页动画仍由原管线处理。
+    const WM = window.Window_Message;
+    if (WM && WM.prototype && typeof WM.prototype.startMessage === 'function' && !WM.__gtboxMsgPatched) {
+      const origStart = WM.prototype.startMessage;
+      WM.prototype.__gtboxOrigStartMessage = origStart;
+      WM.prototype.startMessage = function () {
+        let rawHit = null;
+        try {
+          if (stats.enabled && window.$gameMessage && typeof $gameMessage.allText === 'function') {
+            const rawText = $gameMessage.allText();
+            if (typeof rawText === 'string') {
+              let tr = trEngine(rawText);
+              if (tr === rawText) {
+                const byS = bySentences(rawText);
+                if (byS !== null) tr = byS;
+              }
+              if (tr !== rawText) rawHit = tr;
+            }
+          }
+        } catch (e) { }
+        const r = origStart.apply(this, arguments);
+        try {
+          // 优先匹配原始消息（含 \C[n]/\! 等转义序列，词典从事件参数原样提取），再走原版转义转换与分页计算。
+          if (rawHit !== null && this._textState) {
+            this._textState.text = this.convertEscapeCharacters(rawHit);
+            if (typeof this.newPage === 'function') this.newPage(this._textState);
+            stats.messageHits = (stats.messageHits || 0) + 1;
+            return r;
+          }
+          if (stats.enabled && this._textState && typeof this._textState.text === 'string') {
+            let translated = trEngine(this._textState.text);
+            if (translated === this._textState.text) {
+              const byS = bySentences(this._textState.text);
+              if (byS !== null) translated = byS;
+            }
+            if (translated !== this._textState.text) {
+              this._textState.text = translated;
+              stats.messageHits = (stats.messageHits || 0) + 1;
+            }
+          }
+        } catch (e) { }
+        return r;
+      };
+      WM.__gtboxMsgPatched = true;
+      touched = true;
+    }
     if (touched) { stats.enginePatched = true; refreshScene(); }
     return (WB && WB.__gtboxPatched) || (BM && BM.__gtboxPatched);
   };
@@ -324,6 +371,9 @@ public static class RuntimeInjection
         const w = sc._messageWindow || sc._goldWindow || null;
         if (w && typeof w.refresh === 'function') { try { w.refresh(); } catch (e) { } }
         if (w && typeof w.refreshContents === 'function') { try { w.refreshContents(); } catch (e) { } }
+        // 标题命令菜单在注入前就已画好；仅刷新消息窗不够，重新注入完成后要把标题命令窗重绘一次显示译文。
+        const cw = sc._commandWindow || sc._choiceWindow || null;
+        if (cw && typeof cw.refresh === 'function') { try { cw.refresh(); } catch (e) { } }
       } catch (e) { }
     }, 0);
   };
@@ -339,6 +389,11 @@ public static class RuntimeInjection
     if (BM && BM.__gtboxPatched) {
       if (BM.prototype.__gtboxOrigDraw) BM.prototype.drawText = BM.prototype.__gtboxOrigDraw;
       BM.__gtboxPatched = false;
+    }
+    const WM = window.Window_Message;
+    if (WM && WM.__gtboxMsgPatched) {
+      if (WM.prototype.__gtboxOrigStartMessage) WM.prototype.startMessage = WM.prototype.__gtboxOrigStartMessage;
+      WM.__gtboxMsgPatched = false;
     }
     stats.enginePatched = false;
   };
@@ -369,6 +424,8 @@ public static class RuntimeInjection
     // 分别暴露两层补丁，便于确认"对话文本（Bitmap）"是否真的挂上了，而不只是菜单（Window_Base）
     windowBasePatched: !!(window.Window_Base && window.Window_Base.__gtboxPatched),
     bitmapPatched: !!(window.Bitmap && window.Bitmap.__gtboxPatched),
+    messageWrapped: !!(window.Window_Message && window.Window_Message.__gtboxMsgPatched),
+    messageHits: stats.messageHits || 0,
     engineHits: stats.engineHits || 0,
     // 作弊面板是否已随注入挂上（MV/MZ 才有；面板本身默认不显示，热键呼出）
     cheatInstalled: !!window.__gtboxCheatInstalled,

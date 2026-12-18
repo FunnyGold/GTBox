@@ -133,6 +133,7 @@ public static partial class SelfTest
             TestMapOnly(root);
             TestGlossarySuggest(root);
             TestCommandRefresh();
+            TestBusyLeases();
             TestTrialDemo();
             TestPatchPreview(root);
             TestRgssCheat(root);
@@ -196,6 +197,9 @@ public static partial class SelfTest
             TestUnityLiterals(root);
             TestGodotI18n(root);
             TestInjectionScripts(root);
+            TestNativeMemoryProduct();
+            TestMvSaveBridge();
+            TestScanFolderRecursion();
             TestRenpyCheats(root);
             TestPackedDataWarning(root);
             TestFilePackProbe(root);
@@ -210,6 +214,7 @@ public static partial class SelfTest
             TestTranslationSanitizer();
             TestCleanPlanner();
             TestProjectBackup();
+            TestProjectSaveQueue();
             TestRuntimeHostPlanner(root);
             TestLzGuard(root);
             TestDesignAspect(root);
@@ -218,6 +223,8 @@ public static partial class SelfTest
             TestGodotGdcZstd();
             TestAssess();
             TestLibraryOps();
+            TestLibraryTags();
+            TestLocaleEmulator();
             TestElectronI18nRule();
             TestGodotI18nSource();
             TestTextFilterCoverage();

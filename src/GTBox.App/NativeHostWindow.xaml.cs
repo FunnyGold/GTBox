@@ -3,6 +3,7 @@ using System.Threading;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
+using GTBox.App.Views;
 using GTBox.Core;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
@@ -24,14 +25,20 @@ public partial class NativeHostWindow : Window
     private readonly string? _autoShot;
     private NativeEmbedSession? _session;
     private bool _actionBusy;
+    private RgssInjectionClient? _rgssInject;
+    private int _rgssInjectTick;
+    private bool _rgssInjectBusy;
+    private bool _rgssInjectHooked;
+    private string _rgssInjectHookScript = "";
     private readonly System.Windows.Threading.DispatcherTimer FitTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private HostChild? _host;
     private GTBox.Core.Runtime.RuntimeTranslationPrep.Result? _prep;
-    private HostOverlayWindow? _overlay;
+    private ConstructivistHostOverlayWindow? _overlay;
     private bool _hostClosed;
     private string _lastError = "";
     private RuntimeMapSnapshot? _mapSnapshot;
     private System.Windows.Threading.DispatcherTimer? _rgssMapTimer;
+    private string[] _boundaryHints = Array.Empty<string>();
 
     public NativeHostWindow(GameEntry game, Func<Task<(bool ok, string message)>>? apply,
         Func<Task<(bool ok, string message)>>? restore, bool autoTest = false)
@@ -80,6 +87,37 @@ public partial class NativeHostWindow : Window
         FitTimer.Start();
     }
 
+    private async Task InitRgssInjectionAsync()
+    {
+        try
+        {
+            await Task.Delay(4000);
+            var session = _session;
+            if (session is null || _hostClosed || _game.EngineId != "vxace") return;
+            var client = await Task.Run(() => RgssInjectionClient.TryAttachByGameWindow(session.GameHwnd, session.Process));
+            if (client is null) { Log("RGSS 注入桥加载失败（未找到 RGSS301/目标非 WOW64）；仍可使用补丁路径"); return; }
+            // 等游戏完成启动/进入标题事件循环后再执行 Ruby；sayoko 启动耗时不稳定，较早执行曾出现黑屏/失败。
+            // 注：后续对照证实禁用注入（GTBOX_RGSS_INJECT=0）也会偶发启动黑屏，不能都归因于注入时序。
+            await Task.Delay(30000);
+            if (_hostClosed || session.Process.HasExited) return;
+            // 直接把完整的 RGSS VX Ace 作弊/修改器 Ruby（F8 面板、无敌/穿墙/不遇敌/移速/物品技能开关变量/地图传送 + MapProbe）
+            // 经 RGSSEval 注入到游戏内存，不再安装到 Scripts.rvdata2/Game.ini；所有 class/module 显式挂根命名空间，
+            // 避免 RGSSEval 在 Scene_Base 调用栈内执行时被嵌套进 Scene_Base 下。
+            var ruby = RgssCheats.BuildRubyScript(new CheatOptions(), _game);
+            var snippet = System.Text.RegularExpressions.Regex.Replace(ruby, @"(?m)^(class|module) ([A-Za-z_][A-Za-z0-9_]*)", "$1 ::$2");
+            var r = await Task.Run(() => client.Eval(snippet));
+            if (r == 0)
+            {
+                _rgssInjectHookScript = "";
+                _rgssInjectHooked = true;
+                _rgssInject = client;
+                Log("RGSS 注入桥已加载（F8 修改器 + 实时地图，未修改游戏文件）");
+            }
+            else { Log("RGSS 注入初始化返回 " + r); client.Dispose(); }
+        }
+        catch (Exception ex) { Log("RGSS 注入不可用：" + ex.Message); }
+    }
+
     private void Log(string msg)
     {
         var line = $"[{DateTime.Now:HH:mm:ss}] {msg}\n";
@@ -103,7 +141,7 @@ public partial class NativeHostWindow : Window
         if (_overlay is not null) return;
         try
         {
-            _overlay = new HostOverlayWindow(
+            _overlay = new ConstructivistHostOverlayWindow(
                 this, HostArea, _game.Id, _game.DisplayTitle, $"原生嵌入 · {_game.EngineName}",
                 BuildOverlayActions, OverlaySummary, OverlayDetails, () => LogText.Text,
                 OverlayDiagnostics, OverlayCheatText,
@@ -136,14 +174,14 @@ public partial class NativeHostWindow : Window
         sb.AppendLine($"宿主：原生窗口嵌入 · {ModeText.Text}");
         sb.AppendLine($"状态：{OverlaySummary()}");
         sb.AppendLine("最后错误：" + (_lastError.Length > 0 ? _lastError : "无"));
-        sb.AppendLine($"能力：运行 ✓ · 翻译 {(_apply is not null ? "写回" : "不适用")} · 作弊 {(CheatInstallButton.Visibility == Visibility.Visible ? "脚本（需安装）" : "—")} · 实时地图 {(RgssCheats.Supports(_game) ? "✓ RGSS（需安装脚本）" : "—")}");
-        try
-        {
-            var project = GTBox.Core.Storage.ProjectStore.Load(_game.Id);
-            foreach (var hint in GTBox.Core.Runtime.EngineBoundaryPreflight.Build(_game, project))
-                sb.AppendLine("边界提示：" + hint);
-        }
-        catch { }
+        var rgssPatched = RgssCheats.IsInstalled(_game);
+        var rgssInjected = _rgssInject is not null;
+        var rgssWillInject = RgssCheats.Supports(_game) && _game.EngineId == "vxace" && !rgssPatched && Environment.GetEnvironmentVariable("GTBOX_RGSS_INJECT") != "0";
+        var rgssCheatCap = rgssInjected ? "运行时注入 ✓（F8）" : rgssWillInject ? "运行时注入（等待游戏就绪）" : rgssPatched ? "补丁脚本（F8）" : CheatInstallButton.Visibility == Visibility.Visible ? "脚本（需安装）" : "—";
+        var rgssMapCap = rgssInjected ? "✓ RGSS 运行时注入" : rgssWillInject ? "等待注入就绪" : rgssPatched ? "✓ RGSS（补丁脚本）" : RgssCheats.Supports(_game) ? "需安装脚本" : "—";
+        sb.AppendLine($"能力：运行 ✓ · 翻译 {(_apply is not null ? "写回" : "不适用")} · 作弊 {rgssCheatCap} · 实时地图 {rgssMapCap}");
+        foreach (var hint in _boundaryHints)
+            sb.AppendLine("边界提示：" + hint);
         sb.AppendLine($"目录：{_game.RootDir}");
         if (!string.IsNullOrWhiteSpace(InfoText.Text)) sb.AppendLine(InfoText.Text);
         return sb.ToString().TrimEnd();
@@ -162,15 +200,45 @@ public partial class NativeHostWindow : Window
         return sb.ToString();
     }
 
-    private string OverlayCheatText() => string.IsNullOrWhiteSpace(CheatHintText.Text)
-        ? "「" + _game.EngineName + "」暂无作弊支持。"
-        : CheatHintText.Text + "\n\n更多修改器功能以游戏内 F8 面板为准；RGSS 实时地图会在安装/更新作弊脚本后显示在下方。";
+    private string OverlayCheatText()
+    {
+        if (_game.EngineId == "vxace" && !RgssCheats.IsInstalled(_game))
+            return _rgssInject is not null
+                ? "RGSS VX Ace：已启用运行时注入，游戏内按 F8 呼出修改器/地图传送；实时地图自动显示，无需安装脚本、不改 Game.ini。\n\n下方“安装作弊脚本”仅作兼容备选。"
+                : "RGSS VX Ace：运行时注入正在等待游戏启动稳定（约需30秒）；就绪后游戏内按 F8 呼出修改器，实时地图自动显示。\n\n下方“安装作弊脚本”仅作兼容备选。";
+        return string.IsNullOrWhiteSpace(CheatHintText.Text)
+            ? "「" + _game.EngineName + "」暂无作弊支持。"
+            : CheatHintText.Text + "\n\n更多修改器功能以游戏内 F8 面板为准；RGSS 实时地图会在安装/更新作弊脚本后显示在下方。";
+    }
 
     /// <summary>P1-2：读 RGSS MapProbe 写出的 live-map\&lt;gameId&gt;.json；文件还没出现时给出可操作提示。</summary>
     private void PollRgssMap()
     {
         try
         {
+            if (_rgssInject is not null && !_rgssInjectHooked && !_rgssInjectBusy)
+            {
+                _rgssInjectBusy = true;
+                var inject = _rgssInject;
+                var hookScript = _rgssInjectHookScript;
+                _ = Task.Run(() =>
+                {
+                    try
+                    {
+                        var marker = Path.Combine(AppPaths.DataDir, "tmp", "rgss_scene_probe.txt");
+                        var markerRuby = marker.Replace("\\", "/").Replace("'", "\\'");
+                        var probe = $"begin; File.open('{markerRuby}','w'){{|f| f << SceneManager.scene.class.to_s}}; rescue Exception; end";
+                        inject.Eval(probe);
+                        if (File.Exists(marker) && File.ReadAllText(marker).Trim() == "Scene_Map")
+                        {
+                            var hr = inject.Eval(hookScript);
+                            if (hr == 0) _rgssInjectHooked = true;
+                        }
+                    }
+                    catch { }
+                    finally { _rgssInjectBusy = false; }
+                });
+            }
             var path = RgssMapProbe.OutputPath(_game);
             if (!File.Exists(path))
             {
@@ -196,6 +264,19 @@ public partial class NativeHostWindow : Window
         if (_mapSnapshot is not { HasMap: true } snap) return Task.FromResult((false, "当前没有地图"));
         if (x < 0 || y < 0 || x >= snap.Width || y >= snap.Height)
             return Task.FromResult((false, "坐标超出地图范围"));
+        var inject = _rgssInject;
+        if (inject is not null)
+        {
+            return Task.Run(() =>
+            {
+                try
+                {
+                    var res = inject.Eval($"$game_player.reserve_transfer($game_map.map_id, {x}, {y}, $game_player.direction)");
+                    return res == 0 ? (true, "已通过 RGSS 注入传送") : (false, "RGSS 注入传送失败：" + res);
+                }
+                catch (Exception ex) { return (false, ex.Message); }
+            });
+        }
         try
         {
             Directory.CreateDirectory(RgssMapProbe.OutputDir(_game));
@@ -232,6 +313,8 @@ public partial class NativeHostWindow : Window
             new() { Label = "截图", Category = "run", Enabled = _session is not null,
                     DisabledReason = "游戏尚未启动",
                     Execute = () => { OnScreenshot(this, new RoutedEventArgs()); return Task.CompletedTask; } },
+            new() { Label = "原生内存工具", Category = "cheat",
+                    Execute = () => { OpenNativeMemoryToolbox(); return Task.CompletedTask; } },
             new() { Label = "结束游戏", Category = "run", Visual = "danger", Enabled = _session is not null,
                     DisabledReason = "游戏尚未启动",
                     Confirm = "结束游戏进程？",
@@ -260,6 +343,24 @@ public partial class NativeHostWindow : Window
         return list;
     }
 
+    /// <summary>P2-5 产品化：从原生宿主覆盖层打开主窗口的工具箱「原生内存」页。</summary>
+    private void OpenNativeMemoryToolbox()
+    {
+        try
+        {
+            var shell = Owner as ConstructivistShellWindow
+                        ?? Application.Current?.Windows.OfType<ConstructivistShellWindow>().FirstOrDefault();
+            if (shell is null)
+            {
+                Log("找不到主窗口，无法打开原生内存工具箱");
+                return;
+            }
+            shell.OpenToolboxNativeMemoryTab();
+            Log("已从覆盖层打开 GTBox 工具箱 · 原生内存页");
+        }
+        catch (Exception ex) { Log("打开原生内存工具箱失败：" + ex.Message); }
+    }
+
     protected override void OnClosed(EventArgs e)
     {
         try
@@ -284,18 +385,59 @@ public partial class NativeHostWindow : Window
                 _mapSnapshot = null;
             }
             // 按引擎准备翻译：Unity 导出 + 本地后端；Godot 生成覆盖包（不改原文件）
-        _prep?.Dispose();
-        _prep = null;
-        var project = GTBox.Core.Storage.ProjectStore.Load(_game.Id);
-        try
-        {
-            _prep = GTBox.Core.Runtime.RuntimeTranslationPrep.Prepare(_game, project);
-            Log("翻译准备：" + _prep.Summary);
-            if (!string.IsNullOrWhiteSpace(_prep.Hint)) Log("  → " + _prep.Hint);
-            if (_prep.Failure != GTBox.Core.Runtime.RuntimeTranslationPrep.GodotFailure.None)
-                Log($"  （失败原因：{_prep.Failure}）");
-        }
-        catch (Exception ex) { Log("翻译准备失败（照常启动）：" + ex.Message); }
+            _prep?.Dispose();
+            _prep = null;
+            // 读盘、边界预检和运行时准备都可能很慢：先等排队中的项目保存落盘，再放到后台线程；
+            // 后台不碰 WPF 控件，只处理项目数据与运行时文件；await 回到 UI 线程并复核窗口有效后才提交结果/启动游戏。
+            await GTBox.Core.Storage.ProjectSaveQueue.FlushAsync(_game.Id);
+            if (_hostClosed || !IsLoaded || !IsVisible) return;
+            var prepared = await Task.Run(() =>
+            {
+                var project = GTBox.Core.Storage.ProjectStore.Load(_game.Id);
+                string[] hints;
+                Exception? hintError = null;
+                try
+                {
+                    hints = GTBox.Core.Runtime.EngineBoundaryPreflight.Build(_game, project).ToArray();
+                }
+                catch (Exception ex)
+                {
+                    hints = Array.Empty<string>();
+                    hintError = ex;
+                }
+
+                GTBox.Core.Runtime.RuntimeTranslationPrep.Result? prep = null;
+                Exception? prepError = null;
+                try
+                {
+                    prep = GTBox.Core.Runtime.RuntimeTranslationPrep.Prepare(_game, project);
+                }
+                catch (Exception ex)
+                {
+                    prepError = ex;
+                }
+                return (Prep: prep, PrepError: prepError, Hints: hints, HintError: hintError);
+            });
+            // 后台准备期间窗口可能已关闭：回收刚创建的运行时后端，不再启动游戏或赋字段。
+            if (_hostClosed || !IsLoaded || !IsVisible)
+            {
+                try { prepared.Prep?.Dispose(); } catch { }
+                return;
+            }
+
+            _boundaryHints = prepared.Hints;
+            if (prepared.HintError is not null)
+                Log("边界提示生成失败（照常启动）：" + prepared.HintError.Message);
+            if (prepared.PrepError is not null)
+                Log("翻译准备失败（照常启动）：" + prepared.PrepError.Message);
+            else if (prepared.Prep is not null)
+            {
+                _prep = prepared.Prep;
+                Log("翻译准备：" + _prep.Summary);
+                if (!string.IsNullOrWhiteSpace(_prep.Hint)) Log("  → " + _prep.Hint);
+                if (_prep.Failure != GTBox.Core.Runtime.RuntimeTranslationPrep.GodotFailure.None)
+                    Log($"  （失败原因：{_prep.Failure}）");
+            }
 
         // 启动分辨率：默认跟随宿主面板（物理像素），也可在设置里钉死。
         var settings = GTBox.Core.SettingsStore.Load();
@@ -325,6 +467,7 @@ public partial class NativeHostWindow : Window
                 OnCollapseLeft(this, new RoutedEventArgs());
                 OnCollapseRight(this, new RoutedEventArgs());
                 await Task.Delay(350);   // 等布局把面板撑开
+                if (_hostClosed || !IsLoaded || !IsVisible) return;
                 var dpiPre = System.Windows.Media.VisualTreeHelper.GetDpi(this);
                 panelW = (int)Math.Round(HostArea.ActualWidth * dpiPre.DpiScaleX);
                 panelH = (int)Math.Round(HostArea.ActualHeight * dpiPre.DpiScaleY);
@@ -351,18 +494,28 @@ public partial class NativeHostWindow : Window
             if (_session is not { IsEmbedded: true }) Log($"仍在等待游戏窗口…（已 {waited} 秒，大引擎首启动可能较慢）");
         };
         waitingTimer.Start();
+        NativeEmbedSession session;
         try
         {
-            _session = await NativeEmbedSession.StartAsync(_game, TimeSpan.FromSeconds(120), default,
+            session = await NativeEmbedSession.StartAsync(_game, TimeSpan.FromSeconds(120), default,
                 _prep?.ExtraArgs ?? "", launchW, launchH);
         }
         finally { waitingTimer.Stop(); }
+        if (_hostClosed || !IsLoaded || !IsVisible)
+        {
+            try { await Task.Run(() => session.Stop(true)); } catch { }
+            return;
+        }
+        _session = session;
         Log("游戏主窗口 HWND=0x" + _session.GameHwnd.ToString("X"));
             await TryEmbedAsync();
             if (_session.IsEmbedded)
             {
                 ResizeSessionToHost();
             }
+            // RGSS VX Ace 默认优先走运行时注入（不写 Scripts*.rvdata2/Game.ini）；已装补丁/XP/VX 或显式禁用时保留补丁路径。
+            if (RgssCheats.Supports(_game) && _game.EngineId == "vxace" && !RgssCheats.IsInstalled(_game) && Environment.GetEnvironmentVariable("GTBOX_RGSS_INJECT") != "0")
+                _ = InitRgssInjectionAsync();
             try
             {
                 var dpiNow = System.Windows.Media.VisualTreeHelper.GetDpi(this);
@@ -434,7 +587,12 @@ public partial class NativeHostWindow : Window
 
             if (_autoTest)
             {
-                await Task.Delay(9000);
+                // 回归钩子：允许真实宿主长流程测试延长自动退出等待（默认保持原 9 秒，避免影响既有自测）。
+                var waitMs = 9000;
+                if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_WAIT_MS"), out var parsedWait) &&
+                    parsedWait is >= 1000 and <= 120000)
+                    waitMs = parsedWait;
+                await Task.Delay(waitMs);
                 if (!string.IsNullOrWhiteSpace(_autoShot) && File.Exists(_autoShot + ".pending") == false)
                 {
                     try { ScreenCapture.SaveWindow(new WindowInteropHelper(this).Handle, _autoShot); }
@@ -717,7 +875,7 @@ public partial class NativeHostWindow : Window
 
     private void OnCollapseLeft(object sender, RoutedEventArgs e)
     {
-        // P0 起旧左右栏永久收起（新界面由 HostOverlayWindow 接管）；保留方法供旧自测钩子调用。
+        // P0 起旧左右栏永久收起（新界面由 ConstructivistHostOverlayWindow 接管）；保留方法供旧自测钩子调用。
         LeftColumn.Width = new GridLength(0);
         LeftPanel.Visibility = Visibility.Collapsed;
         Dispatcher.BeginInvoke(new Action(() => ResizeSessionToHost()),
@@ -746,9 +904,12 @@ public partial class NativeHostWindow : Window
             if (RgssCheats.Supports(_game))
             {
                 var installed = RgssCheats.IsInstalled(_game);
-                CheatHintText.Text = installed
-                    ? "已安装 RGSS 作弊脚本：游戏内按 F8 呼出（金钱/物品/技能/无敌/穿墙/移速…）。\n改的是脚本文件，所以每次改完要重启游戏才生效。"
-                    : "RGSS 引擎可装作弊脚本：生成 Data\\Scripts.gtbox.* 并让 Game.ini 指向它，游戏内 F8 呼出面板。";
+                if (_game.EngineId == "vxace" && !installed)
+                    CheatHintText.Text = "RGSS VX Ace 默认运行时注入：启动完成后游戏内按 F8 呼出修改器（无需安装脚本、不改 Game.ini）；下方安装按钮仅作补丁备选。";
+                else
+                    CheatHintText.Text = installed
+                        ? "已安装 RGSS 作弊脚本：游戏内按 F8 呼出（金钱/物品/技能/无敌/穿墙/移速…）。\n改的是脚本文件，所以每次改完要重启游戏才生效。"
+                        : "RGSS 引擎可装作弊脚本：生成 Data\\Scripts.gtbox.* 并让 Game.ini 指向它，游戏内 F8 呼出面板。";
                 Show(installed, visible: true);
                 return;
             }

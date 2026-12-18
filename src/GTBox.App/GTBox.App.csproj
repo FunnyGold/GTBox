@@ -9,8 +9,8 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>GTBox</AssemblyName>
     <RootNamespace>GTBox.App</RootNamespace>
-    <Version>1.84.75</Version>
-    <FileVersion>1.84.75.0</FileVersion>
+    <Version>1.85.33</Version>
+    <FileVersion>1.85.33.0</FileVersion>
     <ApplicationIcon>Assets\gtbox.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Product>GTBox</Product>
@@ -37,7 +37,12 @@
     <None Include="..\..\third_party\webview2\WebView2Loader.dll" Link="WebView2Loader.dll" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="System.Drawing.Common" Version="11.0.1" />
+    <PackageReference Include="System.Drawing.Common" Version="10.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\rgss\GTBoxRgssProbe32.dll">
+      <LogicalName>GTBoxRgssProbe32.dll</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
 
 </Project>

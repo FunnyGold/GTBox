@@ -1,0 +1,12 @@
+场景：locked_exe
+状态：PASS
+摘要：本场景使用 /NOCLOSEAPPLICATIONS（防止 Restart Manager 终止持锁的测试进程；其余参数与生产一致）；exit=5，结果标记 'FAIL 5'，旧 GTBox.exe 哈希未变（v1.85.20.0），旧 exe --version 可运行
+Inno exit code：5（cmd exited=True timedOut=False）
+update-result.txt：FAIL 5
+GTBox.exe 版本：before=1.85.20.0 after=1.85.20.0
+GTBox.exe SHA256：before=b325bbd4acf20d33203a4fb886d521cf04d4e4c6cdafa601db381db670ef1df8 after=b325bbd4acf20d33203a4fb886d521cf04d4e4c6cdafa601db381db670ef1df8
+旧 exe --version：Exited=True ExitCode=0 Output=GTBox 1.85.20
+自动回滚：Inno 非零退出后旧 exe 哈希是否保留=True（仅按文件结果认定，不推断 Inno 内部机制）
+显式回滚：本测试包为已提交 1.85.20，新恢复入口尚待主代理构建后验证；本次记为 UNVERIFIED
+update.log：C:\Users\Administrator\AppData\Local\Temp\GTBox-Inno故障测试-51340-b2c8863d\03-locked-exe\logs\update.log
+Inno LOG：C:\Users\Administrator\AppData\Local\Temp\GTBox-Inno故障测试-51340-b2c8863d\03-locked-exe\logs\update.log.install.log

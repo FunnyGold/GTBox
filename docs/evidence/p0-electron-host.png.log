@@ -1,0 +1,3 @@
+FAIL System.InvalidOperationException: 游戏启动后退出了（exit=-2147483645）
+   at GTBox.Core.Runtime.ElectronRuntimeSession.StartAsync(GameEntry game, Int32 port, Nullable`1 timeout, CancellationToken ct) in E:\LinShi\AI\DSH\软件\GTBox\src\GTBox.Core\Runtime\ElectronRuntimeSession.cs:line 86
+   at GTBox.App.Program.Main(String[] args) in E:\LinShi\AI\DSH\软件\GTBox\src\GTBox.App\Program.cs:line 212

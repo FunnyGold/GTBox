@@ -1,0 +1,66 @@
+{
+    "fixture":  "E:\\Downloads\\DeepSeek\\library-ui-test\\scan-demo",
+    "scanFillDirs":  1800,
+    "autoscanDelayMs":  600,
+    "elapsedMs":  17594,
+    "progressObserved":  true,
+    "firstProgress":  {
+                          "tMs":  3879,
+                          "panelVisible":  true,
+                          "textVisible":  true,
+                          "text":  "扫描中 1346/1810 个目录 · 已发现 1 个游戏 · 当前: E:\\Downloads\\DeepSeek\\library-ui-test\\scan-demo\\_progress_filler\\d01339",
+                          "progressBarPresent":  true,
+                          "progressPercent":  74.3646408839779,
+                          "cancelPresent":  true,
+                          "cancelEnabled":  true
+                      },
+    "lastProgress":  {
+                         "tMs":  3879,
+                         "panelVisible":  true,
+                         "textVisible":  true,
+                         "text":  "扫描中 1346/1810 个目录 · 已发现 1 个游戏 · 当前: E:\\Downloads\\DeepSeek\\library-ui-test\\scan-demo\\_progress_filler\\d01339",
+                         "progressBarPresent":  true,
+                         "progressPercent":  74.3646408839779,
+                         "cancelPresent":  true,
+                         "cancelEnabled":  true
+                     },
+    "samples":  [
+                    {
+                        "tMs":  3879,
+                        "panelVisible":  true,
+                        "textVisible":  true,
+                        "text":  "扫描中 1346/1810 个目录 · 已发现 1 个游戏 · 当前: E:\\Downloads\\DeepSeek\\library-ui-test\\scan-demo\\_progress_filler\\d01339",
+                        "progressBarPresent":  true,
+                        "progressPercent":  74.3646408839779,
+                        "cancelPresent":  true,
+                        "cancelEnabled":  true
+                    }
+                ],
+    "finalCount":  46,
+    "newCount":  1,
+    "newGame":  {
+                    "Id":  "fb88f92fc13d84ca2d21a2622d679e96",
+                    "ExePath":  "E:\\Downloads\\DeepSeek\\library-ui-test\\scan-demo\\DemoMv\\Game.exe",
+                    "RootDir":  "E:\\Downloads\\DeepSeek\\library-ui-test\\scan-demo\\DemoMv",
+                    "EngineId":  "mv",
+                    "EngineName":  "RPG Maker MV",
+                    "Title":  "DemoMv",
+                    "TitleTranslated":  "",
+                    "CoverPath":  "",
+                    "AddedAt":  1797594069832,
+                    "LastLaunchAt":  0,
+                    "Notes":  "",
+                    "Favorite":  false,
+                    "RunInJapanese":  false,
+                    "TagIds":  [
+
+                               ]
+                },
+    "newExePathNonEmptyAndExists":  true,
+    "newRootUnderFixture":  true,
+    "uiaCardCount":  46,
+    "panelGone":  true,
+    "scanButtonEnabled":  true,
+    "cancelButtonGone":  true,
+    "processResponding":  true
+}

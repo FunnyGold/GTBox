@@ -1,0 +1,18 @@
+﻿P2-5 native memory write-confirmation UI check (2026-12-17)
+GTBox new frontend Debug (Downloads source clone), Native memory page.
+Triggered by UIA InvokePattern on Button "受控写入并 Undo" with PID=21772, gold=78701, steps=44805, newGold=78702.
+Dialog top-level WPF window appended (ThemedDialog title):
+  原生内存 · 写入确认
+  NativeMemory · 受控写入确认
+  目标 PID：21772
+  金币：78701 → 78702（步数参考：44805）
+  将要执行：
+  ① 只读重定位金币地址
+  ② 校验旧值后写入新值
+  ③ 立即读回并自动 Undo 恢复原值
+  ④ 卸载内置 agent
+  不会写入存档文件。确认执行？
+  Buttons: 取消 / 确定
+Action: UIA InvokePattern on Button "取消"
+Result NativeMemoryOutputBox: 已取消受控写入，未修改目标进程。
+(No target process 21772 was running at this confirmation-only check; the previous round's full E2E verified actual write/readback/Undo.)

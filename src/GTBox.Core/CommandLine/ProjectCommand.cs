@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
 using GTBox.Core.Storage;
@@ -21,11 +21,16 @@ public static class ProjectCommand
             o[key] = i + 1 < args.Length && !args[i + 1].StartsWith("--") ? args[++i] : "true";
         }
 
+        // 先校验一次性令牌格式：裸参数/缺值/错格式一律 exit 2，绝不当作 true 或静默忽略。
+        var tokenState = OverwriteExternalOption.Parse(o, out _, out var tokenError);
+        if (tokenState == OverwriteExternalParse.Invalid) { ProjectCliAccess.PrintTokenError(tokenError); return 2; }
+
         if (!o.TryGetValue("game", out var path) || string.IsNullOrWhiteSpace(path))
         {
-            Console.WriteLine("用法：project --game <游戏目录或exe> [--info] [--forget] [--backups] [--restore <备份文件名|最新>] [--touch]");
+            Console.WriteLine("用法：project --game <游戏目录或exe> [--info] [--forget] [--backups] [--restore <备份文件名|最新>] [--touch] [--overwrite-external <revision>:<64位hex>]");
             Console.WriteLine("       --forget 只删这个游戏的翻译项目（游戏文件、备份都不动）");
             Console.WriteLine("       --touch  手动拍一份快照（做危险操作前先存一份）");
+            Console.WriteLine("       --overwrite-external  一次性期望版本令牌：仅当磁盘当前版本精确匹配时才加载，后续保存仍受冲突保护");
             return 1;
         }
 
@@ -39,7 +44,7 @@ public static class ProjectCommand
 
         var det = EngineDetector.Detect(path);
         var id = LibraryStore.ComputeId(path);
-        var proj = ProjectStore.Load(id);
+        if (!ProjectCliAccess.TryLoad(o, id, out var proj, out var loadExit)) return loadExit;
 
         // 历史备份：项目文件每次保存前都会自动留一份（轮转保留 5 份）
         if (o.ContainsKey("backups") || o.ContainsKey("restore"))
@@ -74,7 +79,11 @@ public static class ProjectCommand
         if (o.ContainsKey("touch"))
         {
             if (proj is null) { Console.WriteLine("这个游戏还没有翻译项目，没什么可快照的。"); return 0; }
-            ProjectStore.Save(proj);   // Save 会先把当前文件复制进备份目录
+            if (!ProjectStore.Save(proj))
+            {
+                ProjectCliAccess.PrintSaveFailureHint(id, "快照保存失败或被外部版本冲突拒绝；磁盘外部版本未被覆盖，冲突双副本见 data\\projects\\.conflicts\\。");
+                return 2;
+            }
             var n = ProjectStore.ListBackups(id).Count;
             Console.WriteLine($"✓ 已拍快照：{proj.Segments.Count} 条（现有历史备份 {n} 份）");
             Console.WriteLine($"  恢复：project --game <游戏> --restore 最新");

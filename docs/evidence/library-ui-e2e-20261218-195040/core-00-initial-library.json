@@ -1,0 +1,18 @@
+{
+    "capturedAt":  "2026-12-18T19:42:04.0462085+08:00",
+    "libraryCount":  45,
+    "uiaCardCount":  45,
+    "firstExpected":  "Ashfall RPG v0.6.4",
+    "secondExpected":  "[汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）",
+    "thirdExpected":  "[Gal.官中] 对魔忍风雪-対魔忍ユキカゼ",
+    "topWindows":  [
+                       {
+                           "name":  "GTBox — 游戏翻译工作台",
+                           "automationId":  "Root",
+                           "controlType":  "ControlType.Window",
+                           "className":  "Window",
+                           "hwnd":  42864368,
+                           "offscreen":  false
+                       }
+                   ]
+}

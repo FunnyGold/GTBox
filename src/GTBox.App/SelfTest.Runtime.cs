@@ -66,6 +66,10 @@ public static partial class SelfTest
                 jsPatch.Contains("drawTextEx") && jsPatch.Contains("enginePatched") &&
                 js.Contains("const enginePatch = false"),
                 "补丁脚本 " + jsPatch.Length + " 字符");
+            Check("注入脚本：MV 消息窗整句/raw/bySentences 包装与解包恢复入口存在",
+                jsPatch.Contains("window.Window_Message") && jsPatch.Contains("__gtboxOrigStartMessage")
+                && jsPatch.Contains("bySentences(rawText)") && jsPatch.Contains("messageWrapped")
+                && jsPatch.Contains("messageHits"), "消息窗包装 ok");
 
             // 3) 本地静态服务
             var web = Path.Combine(root, "www");

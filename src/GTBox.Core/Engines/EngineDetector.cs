@@ -14,13 +14,21 @@ public sealed class DetectedEngine
     public string Title { get; init; } = "";
 }
 
+/// <summary>目录扫描进度快照。Percent 在扫描结束前严格小于 100，最终一次回调为 100。</summary>
+public sealed record ScanProgress(
+    string CurrentDir,
+    int DirectoriesScanned,
+    int GamesFound,
+    int PendingDirectories,
+    double Percent,
+    string Message);
+
 public static class EngineDetector
 {
     public static DetectedEngine Detect(string exePath)
     {
         var exe = Path.GetFullPath(exePath);
         var root = Path.GetDirectoryName(exe) ?? exe;
-        var title = Path.GetFileName(root);
         var d = DetectInDirectory(root, exe);
         return new DetectedEngine
         {
@@ -30,24 +38,45 @@ public static class EngineDetector
             Reason = d.Reason,
             RootDir = root,
             ExePath = exe,
-            Title = string.IsNullOrWhiteSpace(title) ? Path.GetFileNameWithoutExtension(exe) : title
+            Title = BuildTitle(root, exe)
         };
     }
 
     public static DetectedEngine DetectInDirectory(string root, string? exePath = null)
+        => DetectInDirectoryCore(root, exePath, null);
+
+    /// <param name="countScannable">
+    /// ScanFolder 传入带缓存的计数器：同一棵子树只统计一次，避免每个候选目录都做一次全树递归。
+    /// 其它调用方传 null，保持原有 CountScannable 行为与置信度完全不变。
+    /// </param>
+    private static DetectedEngine DetectInDirectoryCore(
+        string root, string? exePath, Func<string, int>? countScannable, IReadOnlyList<string>? rootFiles = null)
     {
+        // 本方法所有分支都通过这个局部包装返回：统一带上调用方给出的 exePath 与目录标题，
+        // 避免 ScanFolder 拿到 EngineId 却 ExePath/Title 为空，导致后续按 exe 计算游戏 Id 失败。
+        DetectedEngine Make(string id, int confidence, string reason, string r)
+            => EngineDetector.Make(id, confidence, reason, r, exePath);
+
         // Twine 单文件 HTML：直接认，不需要 exe
         if (!string.IsNullOrWhiteSpace(exePath) && exePath!.EndsWith(".html", StringComparison.OrdinalIgnoreCase) &&
             TwineAdapter.LooksLikeTwine(exePath))
             return Make("twine", 95, "检测到 Twine/SugarCube 单文件 HTML", root);
-        foreach (var html in SafeHtmlFiles(root))
+        var htmlFiles = rootFiles is null
+            ? SafeHtmlFiles(root)
+            : rootFiles.Where(IsHtmlFile);
+        foreach (var html in htmlFiles)
             if (TwineAdapter.LooksLikeTwine(html))
-                return Make("twine", 85, "目录里有 Twine 单文件 HTML（" + Path.GetFileName(html) + "）", root);
+                return EngineDetector.Make("twine", 85, "目录里有 Twine 单文件 HTML（" + Path.GetFileName(html) + "）",
+                    root, string.IsNullOrWhiteSpace(exePath) ? html : exePath);
 
         string R(string rel) => Path.Combine(root, rel);
         bool Has(string rel) => File.Exists(R(rel)) || Directory.Exists(R(rel));
         bool HasFile(string pattern)
         {
+            // ScanFolder 已经枚举过当前目录的顶层文件：直接复用这份快照，避免 DetectInDirectory 每个通配符再枚举一次。
+            if (rootFiles is not null)
+                return rootFiles.Any(f => System.IO.Enumeration.FileSystemName.MatchesSimpleExpression(
+                    pattern, Path.GetFileName(f), ignoreCase: true));
             try { return Directory.EnumerateFiles(root, pattern, SearchOption.TopDirectoryOnly).Any(); }
             catch { return false; }
         }
@@ -157,21 +186,21 @@ public static class EngineDetector
                 EngineId = "generic", EngineName = "BISHOP 引擎（暂不支持）", Confidence = 20,
                 Reason = "检测到 BISHOP 引擎的特征文件（.bsa/.bsx/scene.dat 或 GameData/）。" +
                          "GTBox 还没有这个引擎的解析器，只能扫到零散的 txt/json，所以提取会很少——不是提取坏了，是引擎不支持。",
-                RootDir = root, ExePath = exePath ?? ""
+                RootDir = root, ExePath = exePath ?? "", Title = BuildTitle(root, exePath)
             };
         if (Directory.Exists(R("pygame")) && HasFile("python3*.dll"))
             return new DetectedEngine
             {
                 EngineId = "generic", EngineName = "pygame / Python（暂不支持）", Confidence = 20,
                 Reason = "检测到 pygame + python3 dll：这是 Python 写的游戏，剧情在 .pyc / 自定义资源里。GTBox 暂不支持。",
-                RootDir = root, ExePath = exePath ?? ""
+                RootDir = root, ExePath = exePath ?? "", Title = BuildTitle(root, exePath)
             };
         if (File.Exists(R("nscript.dat")) || HasFile("*.nsa") || HasFile("*.ns2") || HasFile("*.ns3"))
             return new DetectedEngine
             {
                 EngineId = "generic", EngineName = "NScripter（暂不支持）", Confidence = 20,
                 Reason = "检测到 NScripter 的封包（nscript.dat / .nsa / .ns2）。GTBox 暂不支持该引擎。",
-                RootDir = root, ExePath = exePath ?? ""
+                RootDir = root, ExePath = exePath ?? "", Title = BuildTitle(root, exePath)
             };
         // MV 的数据被塞进 exe（www 在但没有 www/data）：解包不了，提取只能扫到零散文件
         if (Directory.Exists(R("www")) && !Directory.Exists(mvData))
@@ -179,14 +208,14 @@ public static class EngineDetector
             {
                 EngineId = "generic", EngineName = "资料打进 exe 的游戏（暂不支持）", Confidence = 20,
                 Reason = "有 www/ 目录但没有 www/data/：数据被打包进 exe 里了，GTBox 解不开。提取会很少。",
-                RootDir = root, ExePath = exePath ?? ""
+                RootDir = root, ExePath = exePath ?? "", Title = BuildTitle(root, exePath)
             };
 
         // —— 兜底 ——
-        var scannable = CountScannable(root);
+        var scannable = countScannable is null ? CountScannable(root) : countScannable(root);
         if (scannable > 0)
-            return new DetectedEngine { EngineId = "generic", EngineName = "通用文本", Confidence = 30, Reason = $"未识别引擎，发现 {scannable} 个可扫描文本文件", RootDir = root, ExePath = exePath ?? "" };
-        return new DetectedEngine { EngineId = "generic", EngineName = "通用文本", Confidence = 10, Reason = "未识别引擎，且没有可扫描的文本文件", RootDir = root, ExePath = exePath ?? "" };
+            return new DetectedEngine { EngineId = "generic", EngineName = "通用文本", Confidence = 30, Reason = $"未识别引擎，发现 {scannable} 个可扫描文本文件", RootDir = root, ExePath = exePath ?? "", Title = BuildTitle(root, exePath) };
+        return new DetectedEngine { EngineId = "generic", EngineName = "通用文本", Confidence = 10, Reason = "未识别引擎，且没有可扫描的文本文件", RootDir = root, ExePath = exePath ?? "", Title = BuildTitle(root, exePath) };
     }
 
     /// <summary>Godot 把 .pck 附在 exe 末尾，只看头尾各几 MB 就够（不整文件读 650MB）。</summary>
@@ -224,13 +253,37 @@ public static class EngineDetector
         return -1;
     }
 
-    private static DetectedEngine Make(string id, int confidence, string reason, string root) => new()
+    private static DetectedEngine Make(string id, int confidence, string reason, string root, string? exePath = null) => new()
     {
         EngineId = id,
         EngineName = EngineCatalog.Get(id).Name,
         Confidence = confidence,
         Reason = reason,
-        RootDir = root
+        RootDir = root,
+        ExePath = exePath ?? "",
+        Title = BuildTitle(root, exePath)
+    };
+
+    /// <summary>
+    /// 与 Detect(exePath) 的标题规则一致：优先用游戏根目录名；根目录取不到名字（如盘符根）时退回 exe/HTML 文件名。
+    /// </summary>
+    private static string BuildTitle(string root, string? exePath)
+    {
+        var dirName = Path.GetFileName(Path.TrimEndingDirectorySeparator(root));
+        if (!string.IsNullOrWhiteSpace(dirName)) return dirName;
+        return string.IsNullOrWhiteSpace(exePath) ? "" : Path.GetFileNameWithoutExtension(exePath);
+    }
+
+    /// <summary>补全/校正扫描结果的 ExePath 与 Title；不改变 EngineId、置信度和原因。</summary>
+    private static DetectedEngine WithExecutable(DetectedEngine det, string exePath) => new()
+    {
+        EngineId = det.EngineId,
+        EngineName = det.EngineName,
+        Confidence = det.Confidence,
+        Reason = det.Reason,
+        RootDir = det.RootDir,
+        ExePath = exePath,
+        Title = string.IsNullOrWhiteSpace(det.Title) ? BuildTitle(det.RootDir, exePath) : det.Title
     };
 
     private static int CountScannable(string root)
@@ -251,28 +304,47 @@ public static class EngineDetector
         var list = new List<string>();
         try
         {
-            list.AddRange(Directory.EnumerateFiles(dir, "*.html", SearchOption.TopDirectoryOnly));
-            list.AddRange(Directory.EnumerateFiles(dir, "*.htm", SearchOption.TopDirectoryOnly));
+            // 一次枚举顶楼文件再按扩展名分流；旧实现每个通配符各枚举一遍。
+            foreach (var f in Directory.EnumerateFiles(dir, "*", SearchOption.TopDirectoryOnly))
+            {
+                if (IsHtmlFile(f))
+                    list.Add(f);
+            }
         }
         catch { }
         return list;
     }
 
+    private static bool IsHtmlFile(string path)
+        => path.EndsWith(".html", StringComparison.OrdinalIgnoreCase)
+           || path.EndsWith(".htm", StringComparison.OrdinalIgnoreCase);
+
     /// <summary>在目录里找候选游戏主程序。</summary>
-    public static List<string> FindCandidateExes(string dir)
+    public static List<string> FindCandidateExes(string dir) => FindCandidateExesCore(dir, null);
+
+    private static List<string> FindCandidateExesCore(string dir, List<string>? fileSnapshot)
     {
         var bad = new[] { "unins", "setup", "config", "tool", "维持", "updater", "crash", "vcredist", "dxsetup", "redist" };
         var result = new List<string>();
-        foreach (var html in SafeHtmlFiles(dir))
-            if (TwineAdapter.LooksLikeTwine(html)) result.Add(html);
         try
         {
-            foreach (var f in Directory.EnumerateFiles(dir, "*.exe", SearchOption.TopDirectoryOnly))
+            // 一次枚举完成 Twine HTML 与 exe 筛选；保持“HTML 在前、exe 在后”的旧顺序。
+            var exes = new List<string>();
+            foreach (var f in Directory.EnumerateFiles(dir, "*", SearchOption.TopDirectoryOnly))
             {
-                var name = Path.GetFileNameWithoutExtension(f).ToLowerInvariant();
-                if (bad.Any(b => name.Contains(b))) continue;
-                result.Add(f);
+                fileSnapshot?.Add(f);
+                if (IsHtmlFile(f))
+                {
+                    if (TwineAdapter.LooksLikeTwine(f)) result.Add(f);
+                }
+                else if (f.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+                {
+                    var name = Path.GetFileNameWithoutExtension(f).ToLowerInvariant();
+                    if (bad.Any(b => name.Contains(b))) continue;
+                    exes.Add(f);
+                }
             }
+            result.AddRange(exes);
         }
         catch { }
         return result
@@ -287,32 +359,184 @@ public static class EngineDetector
             .ToList();
     }
 
-    public static List<DetectedEngine> ScanFolder(string dir, int maxDepth = 2)
+    /// <summary>旧签名兼容：无进度、不可取消、不限深度。</summary>
+    public static List<DetectedEngine> ScanFolder(string dir, int maxDepth = int.MaxValue)
+        => ScanFolder(dir, maxDepth, null, CancellationToken.None);
+
+    /// <summary>
+    /// 迭代（队列 BFS）扫描目录，支持深度限制、进度与取消。
+    /// 旧实现每个候选目录都会调用 CountScannable 做四次全树递归，嵌套候选目录会 O(N²)；
+    /// 这里改用带后序缓存的 ScannableCounter：每个目录最多统计一次，整个扫描的统计成本降到 O(N)。
+    /// 进度百分比按 已扫描/(已扫描+队列待扫描) 估算并做单调钳制，结束前不报 100，结束后固定补报 100。
+    /// </summary>
+    public static List<DetectedEngine> ScanFolder(string dir, int maxDepth, IProgress<ScanProgress>? progress, CancellationToken ct)
     {
+        ct.ThrowIfCancellationRequested();
         var found = new List<DetectedEngine>();
-        void Walk(string path, int depth)
+        var queue = new Queue<(string Path, int Depth)>();
+        if (maxDepth >= 0) queue.Enqueue((dir, 0));
+        var counter = new ScannableCounter(ct);
+        var scanned = 0;
+        var lastPercent = 0.0;
+        var reportWatch = System.Diagnostics.Stopwatch.StartNew();
+        var firstReport = true;
+
+        while (queue.Count > 0)
         {
-            if (depth > maxDepth) return;
-            var exes = FindCandidateExes(path);
-            if (exes.Count > 0)
-            {
-                var det = DetectInDirectory(path, exes[0]);
-                if (det.Confidence >= 60 || det.EngineId != "generic")
-                    found.Add(det);
-            }
-            if (depth == maxDepth) return;
+            ct.ThrowIfCancellationRequested();
+            var (path, depth) = queue.Dequeue();
             try
             {
-                foreach (var sub in Directory.EnumerateDirectories(path))
+                var files = new List<string>();
+                var exes = FindCandidateExesCore(path, files);
+                if (exes.Count > 0)
                 {
-                    var name = Path.GetFileName(sub);
-                    if (name.StartsWith('.') || name.Equals("node_modules", StringComparison.OrdinalIgnoreCase)) continue;
-                    Walk(sub, depth + 1);
+                    var det = DetectInDirectoryCore(path, exes[0], counter.Count, files);
+                    // 双保险：无论 DetectInDirectoryCore 的哪个分支返回，扫描结果都带上候选主程序与标题。
+                    det = WithExecutable(det, exes[0]);
+                    if (det.Confidence >= 60 || det.EngineId != "generic")
+                        found.Add(det);
+                }
+            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
+            catch { /* 单个目录不可读/识别异常不应中断整次扫描 */ }
+
+            ct.ThrowIfCancellationRequested();
+            if (depth < maxDepth)
+            {
+                try
+                {
+                    foreach (var sub in Directory.EnumerateDirectories(path))
+                    {
+                        var name = Path.GetFileName(sub);
+                        if (ShouldSkipDirectoryName(name)) continue;
+                        try
+                        {
+                            if ((File.GetAttributes(sub) & FileAttributes.ReparsePoint) != 0) continue; // 避免符号链接循环
+                        }
+                        catch { continue; }
+                        queue.Enqueue((sub, depth + 1));
+                    }
+                }
+                catch { }
+            }
+
+            scanned++;
+            if (progress is not null)
+            {
+                var pending = queue.Count;
+                var raw = scanned * 100.0 / Math.Max(1, scanned + pending);
+                var percent = Math.Min(99.9, Math.Max(lastPercent, raw));
+                lastPercent = percent;
+                // 控件回调限流：首目录立即报告一次，之后最多约每 40ms 一次；队列清空时补报最后一条中间进度。
+                if (firstReport || reportWatch.ElapsedMilliseconds >= 40 || pending == 0)
+                {
+                    firstReport = false;
+                    reportWatch.Restart();
+                    progress.Report(new ScanProgress(
+                        path, scanned, found.Count, pending, percent,
+                        $"扫描中 {scanned}/{scanned + pending} 个目录 · 已发现 {found.Count} 个游戏 · 当前: {path}"));
+                }
+            }
+        }
+
+        var result = found.GroupBy(x => x.RootDir, StringComparer.OrdinalIgnoreCase).Select(g => g.First()).ToList();
+        progress?.Report(new ScanProgress(
+            "", scanned, result.Count, 0, 100,
+            $"扫描完成 · 共扫描 {scanned} 个目录 · 找到 {result.Count} 个游戏"));
+        return result;
+    }
+
+    private static bool ShouldSkipDirectoryName(string name)
+        => name.StartsWith('.')
+           || name.Equals("node_modules", StringComparison.OrdinalIgnoreCase)
+           || name.Equals("__pycache__", StringComparison.OrdinalIgnoreCase)
+           || name.Equals("$RECYCLE.BIN", StringComparison.OrdinalIgnoreCase)
+           || name.Equals("System Volume Information", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// 供 ScanFolder 使用的“可扫描文本文件数”缓存计数器。
+    /// 值为 min(20, 某扩展名文件数) 对四个扩展名（json/csv/txt/ks）的和，与旧实现四个 Take(20) 完全一致；
+    /// 四个 0..20 的计数压缩进一个 int。按后序计算整棵子树，之后的候选目录命中缓存，不再重复走树。
+    /// </summary>
+    private sealed class ScannableCounter
+    {
+        private readonly Dictionary<string, int> _cache = new(StringComparer.OrdinalIgnoreCase);
+        private readonly CancellationToken _ct;
+        private static readonly string[] Extensions = { ".json", ".csv", ".txt", ".ks" };
+        private const int Cap = 20;
+
+        public ScannableCounter(CancellationToken ct) => _ct = ct;
+
+        public int Count(string root)
+        {
+            if (_cache.TryGetValue(root, out var cached)) return DecodeTotal(cached);
+            var stack = new Stack<(string Path, bool Expanded)>();
+            stack.Push((root, false));
+            while (stack.Count > 0)
+            {
+                _ct.ThrowIfCancellationRequested();
+                var (path, expanded) = stack.Pop();
+                if (_cache.ContainsKey(path)) continue;
+                if (!expanded)
+                {
+                    stack.Push((path, true));
+                    foreach (var child in EnumerateChildDirectories(path))
+                        if (!_cache.ContainsKey(child)) stack.Push((child, false));
+                    continue;
+                }
+
+                var packed = 0;
+                try
+                {
+                    // 旧 CountScannable 每个扩展名各做一次 AllDirectories；这里每个目录只枚举一次顶楼文件。
+                    foreach (var file in Directory.EnumerateFiles(path, "*", SearchOption.TopDirectoryOnly))
+                    {
+                        var ext = Path.GetExtension(file);
+                        var index = -1;
+                        for (int i = 0; i < Extensions.Length; i++)
+                            if (ext.Equals(Extensions[i], StringComparison.OrdinalIgnoreCase)) { index = i; break; }
+                        if (index < 0) continue;
+                        var shift = index * 5;
+                        var c = ((packed >> shift) & 31) + 1;
+                        if (c > Cap) c = Cap;
+                        packed = (packed & ~(31 << shift)) | (c << shift);
+                    }
+                }
+                catch { }
+                foreach (var child in EnumerateChildDirectories(path))
+                {
+                    if (!_cache.TryGetValue(child, out var childPacked)) continue;
+                    for (int i = 0; i < Extensions.Length; i++)
+                    {
+                        var shift = i * 5;
+                        var sum = Math.Min(Cap, ((packed >> shift) & 31) + ((childPacked >> shift) & 31));
+                        packed = (packed & ~(31 << shift)) | (sum << shift);
+                    }
+                }
+                _cache[path] = packed;
+            }
+            return _cache.TryGetValue(root, out var value) ? DecodeTotal(value) : 0;
+        }
+
+        private static List<string> EnumerateChildDirectories(string path)
+        {
+            var result = new List<string>();
+            try
+            {
+                foreach (var child in Directory.EnumerateDirectories(path, "*", SearchOption.TopDirectoryOnly))
+                {
+                    // 与 ScanFolder 一样跳过重解析点，避免目录联接/符号链接造成的循环与重复计数。
+                    try { if ((File.GetAttributes(child) & FileAttributes.ReparsePoint) != 0) continue; }
+                    catch { continue; }
+                    result.Add(child);
                 }
             }
             catch { }
+            return result;
         }
-        Walk(dir, 0);
-        return found.GroupBy(x => x.RootDir, StringComparer.OrdinalIgnoreCase).Select(g => g.First()).ToList();
+
+        private static int DecodeTotal(int packed)
+            => (packed & 31) + ((packed >> 5) & 31) + ((packed >> 10) & 31) + ((packed >> 15) & 31);
     }
 }

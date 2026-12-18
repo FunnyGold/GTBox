@@ -18,30 +18,28 @@ public partial class MainViewModel
     {
         if (SelectedGame is null) return;
         var game = SelectedGame;
-        Busy = true;
+        if (_loadProjectsInBackground && IsProjectLoading) await WaitForProjectLoadAsync();
+        if (!ReferenceEquals(SelectedGame, game)) return;
+        using var auditBusy = AcquireBusy("漏翻检查");
         BusyText = "检查漏翻与未提取文本…";
         try
         {
-            var project = ProjectStore.Load(game.Id);
+            await ProjectSaveQueue.FlushAsync(game.Id);
+            var project = await Task.Run(() => ProjectStore.Load(game.Id));
             var report = await Task.Run(() => ResidueScanner.Scan(game, project));
-            Busy = false;
             var win = new ResidueWindow(game, project, report) { Owner = Application.Current?.MainWindow };
             win.ShowDialog();
             if (project is not null)
             {
-                var reloaded = ProjectStore.Load(game.Id);
-                if (reloaded is not null) Project = reloaded;
+                await ProjectSaveQueue.FlushAsync(game.Id);
+                var reloaded = await Task.Run(() => ProjectStore.Load(game.Id));
+                if (reloaded is not null && ReferenceEquals(SelectedGame, game)) Project = reloaded;
             }
             StatusText = $"漏翻检查：未提取 {report.UnExtractedCount}、未翻译 {report.UntranslatedCount}、解析失败 {report.ParseFailedCount}";
         }
         catch (Exception ex)
         {
             Ui.Error("漏翻检查失败：" + ex.Message);
-        }
-        finally
-        {
-            Busy = false;
-            BusyText = "";
         }
     }
 }

@@ -1,0 +1,29 @@
+{
+    "gameId":  "ecdbffdff35dbd86bc1b5abd0ee136ee",
+    "title":  "[汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）",
+    "exePath":  "E:\\Other\\Game\\合集\\New\\[汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）\\犯され勇者Ⅳ～ANOTHER STORY～.exe",
+    "reopenMenu":  true,
+    "menuReady":  true,
+    "removeClick":  true,
+    "secondDialogMessage":  "从游戏库移除《[汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）》？\n只移除库内记录，不删除游戏本体/文件夹；翻译记录会保留。",
+    "okClicked":  true,
+    "dialogGone":  true,
+    "libraryCount":  44,
+    "uiaCardCount":  44,
+    "removedIdStillInLibrary":  false,
+    "all44TextPresent":  true,
+    "expectedNextTitle":  "[Gal.官中] 对魔忍风雪-対魔忍ユキカゼ",
+    "nextTitlePresentInSecondCard":  true,
+    "rootAfter":  {
+                      "rootDir":  "E:\\Other\\Game\\合集\\New\\[汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）",
+                      "exists":  true,
+                      "fileCount":  1,
+                      "totalBytes":  642662921
+                  },
+    "exeStillExists":  true,
+    "projectsBefore":  80,
+    "projectsAfter":  80,
+    "projectsIdentical":  true,
+    "dialogPresentAfter":  false,
+    "overlayVisibleAfter":  false
+}

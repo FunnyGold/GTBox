@@ -1,0 +1,70 @@
+<UserControl x:Class="GTBox.App.Views.ConstructivistOverlayLiveMapView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="430" Background="#EFE6D4" FontFamily="Microsoft YaHei UI">
+    <UserControl.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries><ResourceDictionary Source="pack://application:,,,/GTBox;component/Themes/Constructivist.xaml"/></ResourceDictionary.MergedDictionaries></ResourceDictionary></UserControl.Resources>
+    <Border BorderBrush="#17140F" BorderThickness="2" Background="#F5EEE0">
+        <StackPanel>
+            <Grid Margin="10,8,10,6"><StackPanel Orientation="Horizontal"><Border Background="#C8251C" Width="26" Height="26"><TextBlock Text="GT" Foreground="White" FontFamily="Arial Black" FontWeight="Bold" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Text="GTBox" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="15" VerticalAlignment="Center" Margin="8,0,0,0"/></StackPanel><TextBlock Text="?  ×" Foreground="#17140F" FontSize="14" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
+            <UniformGrid Columns="3" Height="44">
+                <Border Background="#F5EEE0"><TextBlock Text="状态" Foreground="#17140F" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                <Border Background="#F5EEE0"><TextBlock Text="运行" Foreground="#17140F" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                <Border Background="#C8251C"><TextBlock Text="修改器" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+            </UniformGrid>
+            <StackPanel Margin="14,10,14,12">
+                <TextBlock Text="亨特里亚编年史3" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="17"/>
+                <Grid Margin="0,2,0,0"><TextBlock Text="RPG MAKER MV · 已注入 · 修改器运行时生效" Foreground="#6E6758" FontFamily="Consolas" FontSize="9.5"/><TextBlock Text="■ 已注入" Foreground="#35583F" FontWeight="Bold" FontSize="10" HorizontalAlignment="Right"/></Grid>
+                <Border Height="2" Background="#17140F" Margin="0,8,0,0"/>
+                <TextBlock Text="LIVE MAP · 实时地图" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="10" Margin="0,9,0,0"/>
+                <Grid Margin="0,2,0,0"><TextBlock Text="王都" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="20"/><TextBlock Text="实时刷新 · 250ms" Foreground="#6E6758" FontSize="9.5" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
+                <TextBlock Text="地图 012 · 16 × 11 · 4 个事件" Foreground="#6E6758" FontSize="10" Margin="0,2,0,8"/>
+                <Border Background="#17140F" Padding="10" Height="214">
+                    <Grid Margin="8,8">
+                        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="*"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border Grid.Row="0" Grid.Column="0" Background="#EFE6D4" Margin="2,2,18,16"/>
+                        <Border Grid.Row="0" Grid.Column="1" Background="#EFE6D4" Margin="2,2,0,16"/>
+                        <Border Grid.Row="0" Grid.Column="2" Background="#EFE6D4" Margin="2,2,2,16"/>
+                        <Border Grid.Row="1" Grid.Column="0" Background="#EFE6D4" Margin="2,2,18,2"/>
+                        <Border Grid.Row="1" Grid.Column="1" Background="#6E6758" Margin="2,2,0,2"/>
+                        <Border Grid.Row="1" Grid.Column="2" Background="#EFE6D4" Margin="2,2,2,2"/>
+                        <Border Grid.Row="2" Grid.Column="0" Background="#EFE6D4" Margin="2,2,18,2"/>
+                        <Border Grid.Row="2" Grid.Column="2" Background="#EFE6D4" Margin="2,2,2,2"/>
+                        <Border Grid.Row="0" Grid.Column="1" Width="12" Height="12" Background="#D8A03A" BorderBrush="#17140F" BorderThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Border Grid.Row="0" Grid.Column="2" Width="16" Height="16" Background="#6E6758" BorderBrush="#C8251C" BorderThickness="2" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Border Grid.Row="0" Grid.Column="2" Width="38" Height="38" Background="#5E7D7E" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,16,0"/>
+                        <Border Grid.Row="1" Grid.Column="1" Width="12" Height="12" Background="#D8A03A" BorderBrush="#17140F" BorderThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="▶" Foreground="#C8251C" FontWeight="Bold" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="28,20,0,0"/>
+                        <Border Grid.Row="2" Grid.Column="0" Width="12" Height="12" Background="#D8A03A" BorderBrush="#17140F" BorderThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Border Grid.Row="2" Grid.Column="2" Width="12" Height="12" Background="#D8A03A" BorderBrush="#17140F" BorderThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="┄┄┄" Foreground="#D8A03A" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,24,0,0"/>
+                    </Grid>
+                </Border>
+                <UniformGrid Columns="4" Margin="0,7,0,6">
+                    <StackPanel Orientation="Horizontal"><Border Width="8" Height="8" Background="#C8251C" Margin="0,0,4,0"/><TextBlock Text="玩家" Foreground="#17140F" FontSize="9.5"/></StackPanel>
+                    <StackPanel Orientation="Horizontal"><Border Width="8" Height="8" Background="#D8A03A" BorderBrush="#17140F" BorderThickness="1" Margin="0,0,4,0"/><TextBlock Text="事件" Foreground="#17140F" FontSize="9.5"/></StackPanel>
+                    <StackPanel Orientation="Horizontal"><Border Width="8" Height="8" Background="#17140F" Margin="0,0,4,0"/><TextBlock Text="不可通行" Foreground="#17140F" FontSize="9.5"/></StackPanel>
+                    <StackPanel Orientation="Horizontal"><TextBlock Text="--- 隐藏路径" Foreground="#6E6758" FontSize="9.5"/></StackPanel>
+                </UniformGrid>
+                <StackPanel Orientation="Horizontal" Margin="0,2,0,4">
+                    <Border BorderBrush="#17140F" BorderThickness="1" Padding="8,2"><TextBlock Text="−" Foreground="#17140F" FontWeight="Bold"/></Border>
+                    <Border BorderBrush="#17140F" BorderThickness="1" Padding="8,2" Margin="3,0,0,0"><TextBlock Text="+" Foreground="#17140F" FontWeight="Bold"/></Border>
+                    <TextBlock Text="100%" Foreground="#17140F" FontSize="10" VerticalAlignment="Center" Margin="7,0,10,0"/>
+                    <CheckBox Style="{StaticResource CCheck}" IsChecked="True" Margin="0,0,12,0"><TextBlock Text="跟随玩家" Foreground="#17140F" FontSize="10"/></CheckBox>
+                    <CheckBox Style="{StaticResource CCheck}" IsChecked="True"><TextBlock Text="自动更新事件" Foreground="#17140F" FontSize="10"/></CheckBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                    <CheckBox Style="{StaticResource CCheck}" IsChecked="True" Margin="0,0,18,0"><TextBlock Text="不可通行" Foreground="#17140F" FontSize="10"/></CheckBox>
+                    <CheckBox Style="{StaticResource CCheck}" IsChecked="True"><TextBlock Text="可能的隐藏路径" Foreground="#17140F" FontSize="10"/></CheckBox>
+                </StackPanel>
+                <Grid Margin="0,2,0,6"><TextBlock Text="玩家 X 5 · Y 7 · 朝右" Foreground="#17140F" FontFamily="Consolas" FontSize="10"/><TextBlock Text="目标 (12, 3) · 可通行" Foreground="#35583F" FontWeight="Bold" FontSize="10" HorizontalAlignment="Right"/></Grid>
+                <UniformGrid Columns="2" Margin="0,0,0,4">
+                    <Border Background="#C8251C" Padding="0,7" Margin="0,0,4,0"><TextBlock Text="传送到 (12, 3)" Foreground="White" FontWeight="Bold" FontSize="11" HorizontalAlignment="Center"/></Border>
+                    <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="0,6" Margin="4,0,0,0"><TextBlock Text="弹出小地图" Foreground="#17140F" FontWeight="Bold" FontSize="11" HorizontalAlignment="Center"/></Border>
+                </UniformGrid>
+                <Border Height="2" Background="#17140F" Margin="0,8,0,6"/>
+                <Grid><TextBlock Text="EVENTS · 事件 4" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="10"/><TextBlock Text="点击标记定位 · 刷新 250ms" Foreground="#6E6758" FontSize="9.5" HorizontalAlignment="Right"/></Grid>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

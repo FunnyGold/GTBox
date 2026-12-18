@@ -4,6 +4,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using GTBox.Core.Launching;
 using GTBox.Core.Models;
 
 namespace GTBox.Core.Runtime;
@@ -38,15 +39,30 @@ public static class MvMzInjector
 
     public static ProcessStartInfo BuildStartInfo(GameEntry game, int port)
     {
-        var exe = game.ExePath;
-        var psi = new ProcessStartInfo(exe)
+        var portArgument = $"--remote-debugging-port={port}";
+        ProcessStartInfo psi;
+        if (game.RunInJapanese)
         {
-            WorkingDirectory = Path.GetDirectoryName(exe) ?? game.RootDir,
-            UseShellExecute = false,
-            RedirectStandardOutput = false,
-            RedirectStandardError = false,
-            Arguments = $"--remote-debugging-port={port}"
-        };
+            // 日语区：由 Locale Emulator 的 LEProc 启动 NW.js 游戏，并把调试端口参数原样带给游戏；
+            // 返回的 ProcessStartInfo 的 FileName 是 LEProc.exe，调用方拿到的 Process 是 LEProc（等待游戏退出）。
+            string configuredPath;
+            try { configuredPath = SettingsStore.Load().LocaleEmulatorPath ?? ""; }
+            catch { configuredPath = ""; }
+            psi = LocaleEmulator.BuildStartInfo(game, configuredPath, portArgument, out var leError)
+                  ?? throw new InvalidOperationException(leError);
+        }
+        else
+        {
+            var exe = game.ExePath;
+            psi = new ProcessStartInfo(exe)
+            {
+                WorkingDirectory = Path.GetDirectoryName(exe) ?? game.RootDir,
+                UseShellExecute = false,
+                RedirectStandardOutput = false,
+                RedirectStandardError = false,
+                Arguments = portArgument
+            };
+        }
         // 本机会话注入 ELECTRON_RUN_AS_NODE；MV/MZ 跑在 NW.js 上，带着它会以 Node 模式启动然后直接退出
         var toRemove = new List<string>();
         foreach (string key in psi.EnvironmentVariables.Keys)
@@ -92,14 +108,32 @@ public static class MvMzInjector
         var port = PickFreePort();
         result.Port = port;
         log?.Invoke($"启动游戏（调试端口 {port}，词典 {dict.Entries.Count} 条）…");
-        var process = Process.Start(BuildStartInfo(game, port));
+        Process? process;
+        try
+        {
+            process = Process.Start(BuildStartInfo(game, port));
+        }
+        catch (Exception ex)
+        {
+            result.Error = "启动游戏失败：" + ex.Message;
+            return result;
+        }
         if (process is null) { result.Error = "启动游戏失败"; return result; }
         result.Process = process;
 
         var wsUrl = await WaitForTargetAsync(port, readyTimeoutSeconds, ct);
         if (wsUrl is null)
         {
-            result.Error = "游戏没有开放调试端口（NW.js 版本过旧或被禁用）";
+            if (game.RunInJapanese)
+            {
+                // 日语区路径：收掉本次启动的 LEProc 进程树（含它启动的游戏），普通路径保持原有行为不变。
+                try { if (!process.HasExited) { process.Kill(true); process.WaitForExit(3000); } } catch { }
+                result.Error = "游戏没有开放调试端口（NW.js 版本过旧或被禁用；也可能 Locale Emulator 未能启动游戏）";
+            }
+            else
+            {
+                result.Error = "游戏没有开放调试端口（NW.js 版本过旧或被禁用）";
+            }
             return result;
         }
         log?.Invoke("CDP 已连接：" + wsUrl);

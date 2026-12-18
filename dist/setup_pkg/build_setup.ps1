@@ -5,9 +5,14 @@ $ErrorActionPreference = 'Stop'
 $here  = Split-Path -Parent $MyInvocation.MyCommand.Path
 $dist  = Split-Path -Parent $here
 $root  = Split-Path -Parent $dist
-$version = '1.84.75'
+$issText = Get-Content (Join-Path $here 'GTBox.iss') -Raw -Encoding UTF8
+if ($issText -match '#define AppVersion "([^"]+)"') { $version = $Matches[1] } else { throw '读不到 GTBox.iss 的 AppVersion' }
 $appDir = Join-Path $dist "GTBox-$version-win-x64"
-$iscc   = 'E:\LinShi\AI\DSH\软件\DMaster\.tools\toolsinno\tools\ISCC.exe'
+$isccSrc = 'E:\LinShi\AI\DSH\软件\DMaster\.tools\toolsinno\tools'
+$isccTools = Join-Path $env:TEMP 'gtbox-iscc-tools'
+if (Test-Path $isccTools) { Remove-Item $isccTools -Recurse -Force }
+if (Test-Path $isccSrc) { Copy-Item $isccSrc $isccTools -Recurse -Force }
+$iscc = Join-Path $isccTools 'ISCC.exe'
 $payload = Join-Path $here 'payload'
 
 if (-not (Test-Path $appDir)) { throw "找不到发布目录：$appDir（先跑 publish.ps1）" }
@@ -30,3 +35,4 @@ Write-Host ("安装包： {0}  ({1:N1} MB)" -f $setup, ((Get-Item $setup).Length
 
 # 3. 清掉中间产物（下次还能重新生成）
 Remove-Item $payload -Recurse -Force
+if (Test-Path $isccTools) { Remove-Item $isccTools -Recurse -Force }
