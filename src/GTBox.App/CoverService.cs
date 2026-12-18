@@ -18,22 +18,56 @@ namespace GTBox.App;
 public static class CoverService
 {
     public const int MaxWidth = 960;
+    // Save / 清理文件串行化：同一游戏的两次封面写入不会互相删掉刚生成的文件。
+    private static readonly object FileGate = new();
 
     public static string Dir => Path.Combine(AppPaths.DataDir, "covers");
 
     /// <summary>文件名带时间戳：换封面时路径会变，界面绑定才会刷新（不会被 WPF 的位图缓存卡住）。</summary>
     public static string FileFor(string gameId, string ext)
-        => Path.Combine(Dir, gameId + "-" + DateTime.Now.ToString("yyyyMMddHHmmssfff") + ext);
+        => Path.Combine(Dir, gameId + "-" + DateTime.Now.ToString("yyyyMMddHHmmssfff") + "-" +
+                         Guid.NewGuid().ToString("N")[..8] + ext);
+
+    private static bool IsSafeGameId(string? gameId)
+    {
+        if (string.IsNullOrWhiteSpace(gameId) || gameId is "." or "..") return false;
+        if (gameId.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) return false;
+        return gameId.IndexOf(Path.DirectorySeparatorChar) < 0 && gameId.IndexOf(Path.AltDirectorySeparatorChar) < 0;
+    }
 
     /// <summary>清掉这个游戏以前的封面文件（换封面时避免留垃圾）。</summary>
     public static void RemoveOld(string gameId)
     {
+        if (!IsSafeGameId(gameId)) return;
         try
         {
-            if (!Directory.Exists(Dir)) return;
-            foreach (var f in Directory.EnumerateFiles(Dir, gameId + "-*"))
+            lock (FileGate)
             {
-                try { File.Delete(f); } catch { }
+                if (!Directory.Exists(Dir)) return;
+                foreach (var f in Directory.EnumerateFiles(Dir, gameId + "-*"))
+                {
+                    try { File.Delete(f); } catch { }
+                }
+            }
+        }
+        catch { }
+    }
+
+    /// <summary>
+    /// 删除已提交的某个封面文件（只限 covers 目录内）。用于“新记录已成功保存后”清理被替换的旧图，
+    /// 不按通配符整批删除，避免误删另一个并发操作刚生成但尚未提交的新图。
+    /// </summary>
+    public static void DeleteCoverFile(string? path)
+    {
+        if (string.IsNullOrWhiteSpace(path)) return;
+        try
+        {
+            lock (FileGate)
+            {
+                var root = Path.GetFullPath(Dir).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+                var full = Path.GetFullPath(path);
+                if (!full.StartsWith(root, StringComparison.OrdinalIgnoreCase)) return;
+                if (File.Exists(full)) File.Delete(full);
             }
         }
         catch { }
@@ -163,37 +197,59 @@ public static class CoverService
     /// <summary>缩放（最宽 960）+ 存盘，返回最终路径。</summary>
     public static string? Save(string gameId, BitmapSource source, string ext = ".jpg")
     {
-        try
+        if (!IsSafeGameId(gameId)) return null;
+        lock (FileGate)
         {
-            Directory.CreateDirectory(Dir);
-            RemoveOld(gameId);
-
-            BitmapSource output = source;
-            if (source.PixelWidth > MaxWidth)
+            string? path = null;
+            try
             {
-                var scale = (double)MaxWidth / source.PixelWidth;
-                output = new TransformedBitmap(source, new ScaleTransform(scale, scale));
-                output.Freeze();
+                Directory.CreateDirectory(Dir);
+
+                BitmapSource output = source;
+                if (source.PixelWidth > MaxWidth)
+                {
+                    var scale = (double)MaxWidth / source.PixelWidth;
+                    output = new TransformedBitmap(source, new ScaleTransform(scale, scale));
+                    output.Freeze();
+                }
+
+                BitmapEncoder encoder = ext.Equals(".png", StringComparison.OrdinalIgnoreCase)
+                    ? new PngBitmapEncoder()
+                    : new JpegBitmapEncoder { QualityLevel = 85 };
+                encoder.Frames.Add(BitmapFrame.Create(output));
+
+                // 先完整编码到内存，再一次性写入一个全新的唯一文件。
+                // 这里不再预先 RemoveOld：旧记录可能仍指向旧图，必须等游戏库保存成功后再由 ViewModel 清理旧图。
+                // 若在落盘阶段失败，只删除本次新建的临时成品，旧封面与旧记录保持可用。
+                using var buffer = new MemoryStream();
+                encoder.Save(buffer);
+                if (buffer.Length < 512)
+                {
+                    Log.Warn("保存封面失败：编码结果为空");
+                    return null;
+                }
+
+                path = FileFor(gameId, ext);
+                File.WriteAllBytes(path, buffer.ToArray());
+
+                var info = new FileInfo(path);
+                if (!info.Exists || info.Length < 512)
+                {
+                    try { File.Delete(path); } catch { }
+                    return null;
+                }
+                Log.Info($"封面已保存：{path}（{output.PixelWidth}x{output.PixelHeight}，{info.Length / 1024} KB）");
+                return path;
             }
-
-            BitmapEncoder encoder = ext.Equals(".png", StringComparison.OrdinalIgnoreCase)
-                ? new PngBitmapEncoder()
-                : new JpegBitmapEncoder { QualityLevel = 85 };
-            encoder.Frames.Add(BitmapFrame.Create(output));
-
-            var path = FileFor(gameId, ext);
-            using (var fs = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None))
-                encoder.Save(fs);
-
-            var info = new FileInfo(path);
-            if (!info.Exists || info.Length < 512) return null;
-            Log.Info($"封面已保存：{path}（{output.PixelWidth}x{output.PixelHeight}，{info.Length / 1024} KB）");
-            return path;
-        }
-        catch (Exception ex)
-        {
-            Log.Warn("保存封面失败：" + ex.Message);
-            return null;
+            catch (Exception ex)
+            {
+                if (path is not null)
+                {
+                    try { if (File.Exists(path)) File.Delete(path); } catch { }
+                }
+                Log.Warn("保存封面失败：" + ex.Message);
+                return null;
+            }
         }
     }
 

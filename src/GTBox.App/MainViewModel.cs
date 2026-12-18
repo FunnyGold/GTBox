@@ -1509,39 +1509,76 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
         if (!File.Exists(path)) return;
 
-        await Task.Run(() =>
+        await Task.Run(async () =>
         {
-            var det = EngineDetector.Detect(path);
-            var entry = new GameEntry
-            {
-                Id = LibraryStore.ComputeId(path),
-                ExePath = det.ExePath,
-                RootDir = det.RootDir,
-                EngineId = det.EngineId,
-                EngineName = det.EngineName,
-                Title = det.Title,
-                AddedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
-            };
-            GameEntry added;
+            await _coverMutationGate.WaitAsync().ConfigureAwait(false);
+            string? generatedCover = null;
+            var keepGeneratedCover = false;
             try
             {
-                added = Library.AddOrUpdate(entry);
+                var det = EngineDetector.Detect(path);
+                var entry = new GameEntry
+                {
+                    Id = LibraryStore.ComputeId(path),
+                    ExePath = det.ExePath,
+                    RootDir = det.RootDir,
+                    EngineId = det.EngineId,
+                    EngineName = det.EngineName,
+                    Title = det.Title,
+                    AddedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
+                };
+                try
+                {
+                    // 自动封面在后台线程生成（此处已是 Task.Run），且先于入库：新条目一次保存就带“素材封面”。
+                    // 已存在的记录只要 CoverPath 非空就完全跳过，避免重新生成覆盖/删除用户已有封面。
+                    // 生成失败或无可用素材/图标时安静保持无封面，绝不挡住入库。
+                    var existing = Library.Get(entry.Id) ?? Library.FindByRoot(entry.RootDir);
+                    var needsCover = existing is null || string.IsNullOrWhiteSpace(existing.CoverPath);
+                    if (needsCover && !Library.IsWriteBlocked)
+                    {
+                        var cover = TryGenerateAutoCover(entry);
+                        if (cover is not null)
+                        {
+                            generatedCover = cover.Value.path;
+                            entry.CoverPath = generatedCover;
+                        }
+                    }
+
+                    GameEntry added;
+                    try
+                    {
+                        added = Library.AddOrUpdate(entry);
+                        keepGeneratedCover = true;
+                    }
+                    catch (StorageWriteException ex)
+                    {
+                        // Core 已回滚本次内存新增/修改；在 UI 线程显示可读错误，不进入“已添加”成功状态。
+                        await RunOnUiAsync(() => ReportStorageError("添加游戏并保存游戏库", ex)).ConfigureAwait(false);
+                        return;
+                    }
+                    await RunOnUiAsync(() =>
+                    {
+                        if (!Games.Any(g => g.Id == added.Id)) Games.Add(added);
+                        RebuildFilteredGames();
+                        SelectedGame = added;
+                        PageIndex = 0;
+                        OnPropertyChanged(nameof(GameCountText));
+                        StatusText = $"已添加《{added.Title}》· 识别为 {added.EngineName}（{det.Reason}）";
+                        RefreshCoverPresentation(added);
+                    }).ConfigureAwait(false);
+                }
+                finally
+                {
+                    // 只有入库未成功、且内存/记录中没有任何条目引用这张新图时才删除本次生成的文件。
+                    if (!keepGeneratedCover && generatedCover is not null &&
+                        !Library.Games.Any(g => string.Equals(g.CoverPath, generatedCover, StringComparison.OrdinalIgnoreCase)))
+                        CoverService.DeleteCoverFile(generatedCover);
+                }
             }
-            catch (StorageWriteException ex)
+            finally
             {
-                // Core 已回滚本次内存新增/修改；在 UI 线程显示可读错误，不进入“已添加”成功状态。
-                App.Current.Dispatcher.Invoke(() => ReportStorageError("添加游戏并保存游戏库", ex));
-                return;
+                _coverMutationGate.Release();
             }
-            App.Current.Dispatcher.Invoke(() =>
-            {
-                if (!Games.Any(g => g.Id == added.Id)) Games.Add(added);
-                RebuildFilteredGames();
-                SelectedGame = added;
-                PageIndex = 0;
-                OnPropertyChanged(nameof(GameCountText));
-                StatusText = $"已添加《{added.Title}》· 识别为 {added.EngineName}（{det.Reason}）";
-            });
         });
     }
 
@@ -1590,6 +1627,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 var count = 0;
                 var skipped = 0;
                 var processed = 0;
+                // 只为合并前没有封面记录的条目排后台补图；已有封面（含用户手动设置的）一律不排、不覆盖。
+                var pendingCoverIds = new List<string>();
                 try
                 {
                     foreach (var det in found)
@@ -1613,7 +1652,10 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                             Title = det.Title,
                             AddedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
                         };
+                        var existing = Library.Get(entry.Id) ?? Library.FindByRoot(entry.RootDir);
+                        var needsCover = existing is null || string.IsNullOrWhiteSpace(existing.CoverPath);
                         var added = Library.AddOrUpdate(entry, save: false);
+                        if (needsCover) pendingCoverIds.Add(added.Id);
                         if (!Games.Any(g => g.Id == added.Id)) Games.Add(added);
                         count++;
                         // 分批让出 UI：大量结果时 Library/Games 的集合通知不会连续霸占调度队列。
@@ -1622,7 +1664,14 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                     if (skipped > 0) Log.Warn($"扫描合并共跳过 {skipped} 条缺少 ExePath 的无效结果");
                     if (count > 0)
                     {
-                        try { Library.Save(); RefreshStorageWarning(); }
+                        try
+                        {
+                            Library.Save();
+                            RefreshStorageWarning();
+                            // 合并与保存全部成功后，才在后台且不等待地补封面；不改变扫描完成/取消语义。
+                            // 若保存失败会在下面 return，不会启动补图，也不会出现“库里没有却生成封面”的情况。
+                            if (pendingCoverIds.Count > 0) StartAutoCoverBackfill(pendingCoverIds);
+                        }
                         catch (StorageWriteException ex)
                         {
                             // 保存失败：重新读取磁盘已成功落盘的库，丢弃本次尚未保存的扫描合并结果，避免界面显示半状态。

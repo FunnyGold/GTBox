@@ -111,11 +111,13 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         InitializeComponent();
         _vm = new MainViewModel(this, loadProjectsInBackground: true);
         _tagStore.Load();
+        _vm.CoverChanged += OnCoverChanged;
         DataContext = _vm;
         _editSaveDebounce.Tick += (_, _) => FlushPendingProjectSave();
         CoverConverter.CoverReady += OnCoverReady;
         Closed += (_, _) =>
         {
+            _vm.CoverChanged -= OnCoverChanged;
             CoverConverter.CoverReady -= OnCoverReady;
             FlushPendingProjectSave();
             try { ProjectSaveQueue.FlushAllAsync().GetAwaiter().GetResult(); } catch { }
@@ -182,6 +184,19 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
                 catch { }
             };
         }
+    }
+
+    private void OnCoverChanged(GameEntry game)
+    {
+        if (Dispatcher is null) return;
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            foreach (var card in LibraryCards.ToList())
+            {
+                if (string.Equals(card.Game.Id, game.Id, StringComparison.OrdinalIgnoreCase))
+                    card.NotifyCoverChanged();
+            }
+        }));
     }
 
     private void OnCoverReady(string path)
@@ -536,11 +551,15 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         ToolTipService.SetShowOnDisabled(japanese, true);
         japanese.Click += OnCardJapaneseToggleClick;
 
+        var cover = CreateCardMenuItem(string.IsNullOrWhiteSpace(card.Game.CoverPath) ? "添加封面…" : "更换封面…", "CardMenuCover", "CLibraryMenuItem", card);
+        cover.Click += OnCardCoverClick;
+
         var remove = CreateCardMenuItem("删除", "CardMenuRemove", "CLibraryMenuItemDanger", card);
         remove.Click += OnCardDeleteClick;
 
         menu.Items.Add(edit);
         menu.Items.Add(japanese);
+        menu.Items.Add(cover);
         menu.Items.Add(remove);
         button.ContextMenu = menu;
         menu.IsOpen = true;
@@ -579,6 +598,28 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
             return;
         }
         RefreshLibraryCards();
+    }
+
+    private async void OnCardCoverClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not MenuItem { Tag: LibraryCard card }) return;
+        var file = PickFile("图片|*.png;*.jpg;*.jpeg;*.webp;*.bmp;*.gif|所有文件|*.*", "选择封面图片");
+        if (string.IsNullOrWhiteSpace(file)) return;
+        try
+        {
+            var (ok, error) = await _vm.ApplyCoverFromFileAsync(card.Game, file);
+            if (!ok)
+            {
+                ThemedDialog.Error(this, "封面没有更新：" + error, "封面设置失败");
+                return;
+            }
+            card.NotifyCoverChanged();
+            RefreshLibraryCards();
+        }
+        catch (Exception ex)
+        {
+            ThemedDialog.Error(this, "封面没有更新：" + ex.Message, "封面设置失败");
+        }
     }
 
     private void OnCardDeleteClick(object sender, RoutedEventArgs e)
