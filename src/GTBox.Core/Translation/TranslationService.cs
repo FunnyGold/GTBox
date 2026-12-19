@@ -1158,11 +1158,24 @@ public sealed class TranslationProgress
 public sealed class TranslationService
 {
     private HttpClient? _http;
+    private long _runTmHits;
+
+    /// <summary>人工翻译记忆库（独立于机翻缓存，绝不把机翻缓存当人工 TM）。默认进程共享库；置 null 或 Enabled=false 即关闭命中。</summary>
+    public GTBox.Core.Assets.TranslationMemoryStore? MemoryStore { get; set; } = GTBox.Core.Assets.TranslationMemoryStore.Shared;
+
+    /// <summary>本次 run 命中人工 TM 的段数（每次 RunAsync 重置）。</summary>
+    public long TmHitCount => Interlocked.Read(ref _runTmHits);
 
     public TranslationService() { }
 
     /// <summary>自测/宿主注入用：复用给定 HttpClient（生产默认按设置自行创建）。</summary>
     internal TranslationService(HttpClient http) { _http = http; }
+
+    // H5：暂停/任务协调钩子（默认 null = 旧行为完全不变；仅由 MainViewModel.TaskControl 注入）。
+    /// <summary>H5：每个批次开始处理（缓存/TM 扫描与发请求）之前的可等待闸门；实现方可在此挂起暂停，必须响应 ct。</summary>
+    public Func<CancellationToken, Task>? BeforeBatchAsync { get; set; }
+    /// <summary>H5：已通过闸门的批次彻底收尾（结果写回/缓存更新/耗时记录完毕）后回调；用于暂停时保存已译结果。</summary>
+    public Action? AfterBatch { get; set; }
 
     /// <summary>本次运行里每个请求的耗时（按请求顺序）。</summary>
     public List<ChunkTiming> ChunkTimings { get; } = new();
@@ -1382,6 +1395,7 @@ public sealed class TranslationService
         Interlocked.Exchange(ref _runCompletionTokens, 0);
         Interlocked.Exchange(ref _runTotalTokens, 0);
         Interlocked.Exchange(ref _runUsageResponses, 0);
+        Interlocked.Exchange(ref _runTmHits, 0);
         using var budgetCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
         var runCt = budgetCts.Token;
 
@@ -1503,18 +1517,46 @@ public sealed class TranslationService
             var chunkNo = System.Threading.Interlocked.Increment(ref chunkCounter);
             await gate.WaitAsync(runCt);
             var chunkSw = System.Diagnostics.Stopwatch.StartNew();
-            progress?.Report(new TranslationProgress
-            {
-                Done = Volatile.Read(ref done), Total = total, Failed = Volatile.Read(ref failed),
-                Message = $"请求 {chunkNo}/{totalChunks} 出发（{chunk.Segments.Count} 条）"
-            });
+            bool passedBatchGate = false;
             try
             {
+                // H5：暂停点——尚未开始处理的新批在这里等待“继续/取消”；在途批（含内部重试/回退）不受影响。
+                if (BeforeBatchAsync is { } beforeBatch)
+                {
+                    await beforeBatch(runCt).ConfigureAwait(false);
+                    passedBatchGate = true;
+                    runCt.ThrowIfCancellationRequested();
+                    // 暂停期间预算可能被其它途径耗尽（或用户调低了上限）：恢复后先按最新账本预检，禁止再发新批。
+                    if (UsageLedger.IsBudgetReached(settings, RunTotalTokens))
+                    {
+                        BudgetStopped = true;
+                        Log.Warn($"恢复后预检达到 token 预算上限（累计 {UsageLedger.CumulativeTokens(settings, RunTotalTokens):N0} / {settings.UsageBudgetTokens:N0}），已阻止后续请求");
+                        try { budgetCts.Cancel(); } catch { }
+                        throw new OperationCanceledException("累计 token 已达到预算上限，已阻止继续翻译。");
+                    }
+                }
+                progress?.Report(new TranslationProgress
+                {
+                    Done = Volatile.Read(ref done), Total = total, Failed = Volatile.Read(ref failed),
+                    Message = $"请求 {chunkNo}/{totalChunks} 出发（{chunk.Segments.Count} 条）"
+                });
                 runCt.ThrowIfCancellationRequested();
                 var pending = new List<PendingItem>();
 
                 foreach (var seg in chunk.Segments)
                 {
+                    // TM：只对待翻集合里的段落、在缓存查询之前做精确匹配；命中直接采用人工/导入译文并 continue，
+                    // 不调用 provider、不累计 usage、不写机翻缓存、不对已含控制码的 TM 译文再做保护/清洗。
+                    if (!preview && MemoryStore is { } tmStore &&
+                        tmStore.TryLookup(project.GameId, project.SourceLang, project.TargetLang, seg.Original, out var tmHit))
+                    {
+                        seg.Translated = tmHit.Translated;
+                        seg.Failed = false;
+                        seg.Error = "";
+                        Interlocked.Increment(ref _runTmHits);
+                        done++;
+                        continue;
+                    }
                     // 先保护控制码（\N[1] 之类），再保护术语：两者用不同的括号，互不干扰
                     var (step1, controlMap) = settings.ProtectControlCodes
                         ? ControlCodeGuard.Protect(seg.Original)
@@ -1765,6 +1807,12 @@ public sealed class TranslationService
                     await saveGate.WaitAsync().ConfigureAwait(false);
                     try { await SaveCheckpointAsync("periodic").ConfigureAwait(false); }
                     finally { saveGate.Release(); }
+                }
+                // H5：结果/缓存/耗时全部写完后通知“本批已收尾”；暂停中且无在途批时会触发调用方落盘。
+                if (passedBatchGate)
+                {
+                    try { AfterBatch?.Invoke(); }
+                    catch (Exception ex) { Log.Warn("翻译批次结束回调异常：" + ex.Message); }
                 }
             }
         });

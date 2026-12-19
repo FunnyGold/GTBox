@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.85.43" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.85.44" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -718,6 +718,11 @@
                                 ToolTip="停止正在进行的翻译/提取等耗时操作（只在忙碌时可点）" AutomationProperties.Name="停止翻译">
                             <TextBlock Text="停止" Foreground="#C8251C" FontWeight="Bold"/>
                         </Button>
+                        <Button Command="{Binding TogglePauseTranslationCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="12,6" Margin="0,0,6,0"
+                                ToolTip="翻译/队列运行中：当前在途请求收尾后暂停发起新批，已译结果保存；再次点击从剩余条目继续（不重译已完成，不重复扣费）。与“停止”不同，暂停不会取消可继续的任务。" AutomationProperties.Name="暂停或继续翻译">
+                            <TextBlock Text="暂停 / 继续" Foreground="#17140F" FontWeight="Bold"/>
+                        </Button>
+                        <TextBlock Text="{Binding TranslationTaskStateText}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,8,0" MaxWidth="250" TextTrimming="CharacterEllipsis" ToolTip="{Binding TranslationTaskStateText}" AutomationProperties.Name="翻译任务状态"/>
                         <Border Width="2" Background="#17140F" Margin="6,2,10,2"/>
                         <Button Command="{Binding ImportCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="12,6" Margin="0,0,8,0"
                                 ToolTip="把修改后的 JSON / CSV / JSONL 译文文件导回当前项目" AutomationProperties.Name="导入译文">
@@ -776,6 +781,22 @@
                                 ToolTip="展开/收起校对安全网（查找替换预览、应用、撤销；撤销上条译文编辑）" AutomationProperties.Name="展开查找替换面板">
                             <TextBlock Text="查找替换…" Foreground="#17140F" FontSize="10.5"/>
                         </Button>
+                        <Button Command="{Binding EstimateTranslationCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                                ToolTip="开跑前预估本轮请求数/tokens/费用/耗时（只读本地计算：不调用模型、不产生费用、不改项目/设置；按当前主引擎单价，0 单价显示费用未知）" AutomationProperties.Name="预估翻译费用">
+                            <TextBlock Text="预估费用…" Foreground="#17140F" FontSize="10.5"/>
+                        </Button>
+                        <TextBlock Text="{Binding TranslationEstimateText}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,8,2" MaxWidth="300" TextTrimming="CharacterEllipsis" ToolTip="{Binding TranslationEstimateDetailText}" AutomationProperties.Name="翻译费用预估结果"/>
+                        <Button Command="{Binding ExportAssetPackCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                                ToolTip="把当前项目的术语 + 已译句子导出为 .gtbpack 资产包（只含术语/译文，不含 API Key、缓存、路径或设置）" AutomationProperties.Name="导出翻译记忆术语资产包">
+                            <TextBlock Text="导出资产包…" Foreground="#17140F" FontSize="10.5"/>
+                        </Button>
+                        <Button Command="{Binding ImportAssetPackCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                                ToolTip="导入 .gtbpack 资产包：校验完整后合并术语（只新增不覆盖，锁定保护）并导入人工翻译记忆到当前游戏" AutomationProperties.Name="导入翻译记忆术语资产包">
+                            <TextBlock Text="导入资产包…" Foreground="#17140F" FontSize="10.5"/>
+                        </Button>
+                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding TmEnabled, Mode=TwoWay}" Margin="2,0,6,2" VerticalAlignment="Center" ToolTip="{Binding TmStatusText}">
+                            <TextBlock Text="启用翻译记忆" Foreground="#17140F" FontSize="10.5"/>
+                        </CheckBox>
                         <TextBlock Text="{Binding QueueSummaryText}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,0,2" MaxWidth="220" TextTrimming="CharacterEllipsis" ToolTip="{Binding QueueSummaryText}"/>
                     </WrapPanel>
                     <!-- 地图与队列面板：新 Shell 曾无入口；直接复用已有 Maps/TranslationQueue/命令，不新增后端。 -->

@@ -1,0 +1,18 @@
+[
+  {
+    "Id": "h5-fixture",
+    "ExePath": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\task-control-test\\work\\game\\Game.exe",
+    "RootDir": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\task-control-test\\work\\game",
+    "EngineId": "mv",
+    "EngineName": "RPG Maker MV",
+    "Title": "H5 Fixture",
+    "TitleTranslated": "",
+    "CoverPath": "",
+    "AddedAt": 1797667728928,
+    "LastLaunchAt": 0,
+    "Notes": "",
+    "Favorite": false,
+    "RunInJapanese": false,
+    "TagIds": []
+  }
+]

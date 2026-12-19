@@ -2293,6 +2293,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         BusyText = "队列执行中…"; ProgressPercent = 0;
         _cts = new CancellationTokenSource();
         var service = new TranslationService();
+        BeginTaskControl(service, null);
         var budgetStopped = false;
         int index = 0;
         try
@@ -2300,6 +2301,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             foreach (var item in pending)
             {
                 _cts.Token.ThrowIfCancellationRequested();
+                await WaitTaskControlGateAsync(_cts.Token);
                 // P1-B：队列每项开始前重新做预算预检，避免下一项先发出至少一批请求才发现已超预算。
                 if (UsageLedger.IsBudgetReached(Settings))
                 {
@@ -2318,6 +2320,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                     : await Task.Run(() => ProjectStore.Load(item.GameId));
                 if (project is null) { item.Status = "还没有提取文本"; Record(item.Status); continue; }
 
+                SetTaskControlProject(project);
                 var files = item.MapIds.Select(MapCatalog.FileNameOf).ToHashSet(StringComparer.OrdinalIgnoreCase);
                 bool InFiles(Segment s) => files.Any(f => s.File.EndsWith(f, StringComparison.OrdinalIgnoreCase));
 
@@ -2423,6 +2426,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
         finally
         {
+            EndTaskControl();
             SaveQueue();
             _cts?.Dispose(); _cts = null;
         }
@@ -2447,6 +2451,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         project.TargetLang = Settings.TargetLang;
         project.ProviderId = Settings.ProviderId;
         var service = new TranslationService();
+        BeginTaskControl(service, project);
         try
         {
             var lastUiProgress = 0L;
@@ -2516,6 +2521,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
         finally
         {
+            EndTaskControl();
             _cts?.Dispose(); _cts = null;
             ApplyFilter();
             // 翻译过程会累计术语命中次数，刷新一下表格（顺手把命中次数落盘）
@@ -2533,6 +2539,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
     private void Stop()
     {
+        OnTaskControlStopRequested();
         _cts?.Cancel();
         StatusText = "正在停止…";
     }

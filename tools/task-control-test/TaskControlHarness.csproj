@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>TaskControlHarness</AssemblyName>
+    <RootNamespace>TaskControlHarness</RootNamespace>
+    <GTBoxBinDir>..\..\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0</GTBoxBinDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GTBox">
+      <HintPath>$(GTBoxBinDir)\GTBox.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GTBox.Core">
+      <HintPath>$(GTBoxBinDir)\GTBox.Core.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
