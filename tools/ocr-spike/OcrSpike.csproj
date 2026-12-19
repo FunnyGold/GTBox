@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- H1 OCR/剪贴板取词技术验证 Spike 的独立控制台；不引用 GTBox.App，不修改生产源码。 -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>OcrSpike</AssemblyName>
+    <RootNamespace>OcrSpike</RootNamespace>
+    <NuGetAudit>false</NuGetAudit>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <NoWarn>$(NoWarn);CA1416;WFO1000;WFO5001</NoWarn>
+    <!-- 默认用工作副本已有 Release 产物；建议用 -p:GTBoxCoreDll=<从 HEAD 重新构建到审计目录的 GTBox.Core.dll> 覆盖。 -->
+    <GTBoxCoreDll Condition="'$(GTBoxCoreDll)' == ''">$(MSBuildThisFileDirectory)..\..\src\GTBox.App\bin\Release\net10.0-windows10.0.19041.0\GTBox.Core.dll</GTBoxCoreDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Drawing.Common" Version="10.0.0" />
+    <Reference Include="GTBox.Core">
+      <HintPath>$(GTBoxCoreDll)</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

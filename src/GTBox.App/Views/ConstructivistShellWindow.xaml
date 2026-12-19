@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.85.44" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.85.45" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -793,6 +793,14 @@
                         <Button Command="{Binding ImportAssetPackCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
                                 ToolTip="导入 .gtbpack 资产包：校验完整后合并术语（只新增不覆盖，锁定保护）并导入人工翻译记忆到当前游戏" AutomationProperties.Name="导入翻译记忆术语资产包">
                             <TextBlock Text="导入资产包…" Foreground="#17140F" FontSize="10.5"/>
+                        </Button>
+                        <Button Command="{Binding ExportGamePatchCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                                ToolTip="导出可分享的汉化补丁包 .gtboxpatch：只含当前项目已译句子与元数据（不含游戏资源/存档/密钥/绝对路径）；别人可导入到相同原文的项目后写回自己的游戏" AutomationProperties.Name="导出可分享汉化补丁包">
+                            <TextBlock Text="导出汉化补丁…" Foreground="#17140F" FontSize="10.5"/>
+                        </Button>
+                        <Button Command="{Binding ImportGamePatchCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                                ToolTip="导入 .gtboxpatch 汉化补丁：先校验并预览匹配情况→确认后只把译文合并到当前项目（默认不覆盖已有译文，控制码结构不一致跳过），不改游戏文件" AutomationProperties.Name="导入可分享汉化补丁包">
+                            <TextBlock Text="导入汉化补丁…" Foreground="#17140F" FontSize="10.5"/>
                         </Button>
                         <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding TmEnabled, Mode=TwoWay}" Margin="2,0,6,2" VerticalAlignment="Center" ToolTip="{Binding TmStatusText}">
                             <TextBlock Text="启用翻译记忆" Foreground="#17140F" FontSize="10.5"/>
