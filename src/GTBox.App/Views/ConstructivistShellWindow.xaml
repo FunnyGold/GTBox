@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.85.39" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.85.40" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -740,6 +740,35 @@
                             <TextBlock Text="导出 JSON" Foreground="#17140F"/>
                         </Button>
                     </StackPanel>
+                    <!-- 翻译辅助与安全操作：整包/重复原文/写回/撤销/还原（此前只存在于 VM 命令或命令面板）。 -->
+                    <WrapPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button Command="{Binding WholePackTranslateCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                                ToolTip="整包翻译：一份数据文件的文本合并成较少请求，模型能看到整段上下文；失败会自动二分重试（会先确认，再调用翻译引擎并在翻完询问是否回写）" AutomationProperties.Name="整包翻译">
+                            <TextBlock Text="整包翻译…" Foreground="#17140F" FontSize="10.5"/>
+                        </Button>
+                        <Button Command="{Binding ScanDuplicatesCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                                ToolTip="扫描当前项目里原文相同的重复条目，已有译文可用于补齐" AutomationProperties.Name="扫描重复原文">
+                            <TextBlock Text="扫描重复原文" Foreground="#17140F" FontSize="10.5"/>
+                        </Button>
+                        <Button Command="{Binding FillDuplicatesCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                                ToolTip="把重复原文里已有的译文补齐到同原文的空译文条目（不调用模型）" AutomationProperties.Name="补齐重复译文">
+                            <TextBlock Text="补齐重复译文" Foreground="#17140F" FontSize="10.5"/>
+                        </Button>
+                        <TextBlock Text="{Binding DuplicateStatus}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="2,0,12,2" MaxWidth="310" TextTrimming="CharacterEllipsis" ToolTip="{Binding DuplicateStatus}"/>
+                        <Border Width="2" Background="#17140F" Margin="0,1,10,3"/>
+                        <Button Command="{Binding ApplyCommand}" Style="{StaticResource CButtonInk}" Padding="12,4" MinHeight="0" Margin="0,0,6,2"
+                                ToolTip="把当前项目译文写回游戏文件（会先确认并自动备份；写回后是改文件，不是运行时注入）" AutomationProperties.Name="写回游戏文件">
+                            <TextBlock Text="写回游戏文件…" Foreground="#FFFFFF" FontSize="10.5" FontWeight="Bold"/>
+                        </Button>
+                        <Button Command="{Binding UndoPatchCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                                ToolTip="撤销最近一次写回（使用写回前自动备份；只在存在写回备份时可用）" AutomationProperties.Name="撤销上次写回">
+                            <TextBlock Text="撤销上次写回" Foreground="#17140F" FontSize="10.5"/>
+                        </Button>
+                        <Button Command="{Binding RestoreLatestCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                                ToolTip="用最近一次备份还原游戏文件（会先确认）" AutomationProperties.Name="还原最近备份">
+                            <TextBlock Text="还原最近备份…" Foreground="#17140F" FontSize="10.5"/>
+                        </Button>
+                    </WrapPanel>
                     <!-- 4 步流水线（01 提取黑 / 02 翻译红 / 03 导出 JSON / 04 运行注入） -->
                     <UniformGrid Columns="4" Margin="0,12,0,0">
                         <Border Background="#17140F" Height="72" Margin="0,0,8,0" Padding="14,10">
