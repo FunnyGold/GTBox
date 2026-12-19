@@ -554,12 +554,16 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         var cover = CreateCardMenuItem(string.IsNullOrWhiteSpace(card.Game.CoverPath) ? "添加封面…" : "更换封面…", "CardMenuCover", "CLibraryMenuItem", card);
         cover.Click += OnCardCoverClick;
 
+        var assess = CreateCardMenuItem("体检这个游戏…", "CardMenuAssess", "CLibraryMenuItem", card);
+        assess.Click += OnCardAssessClick;
+
         var remove = CreateCardMenuItem("删除", "CardMenuRemove", "CLibraryMenuItemDanger", card);
         remove.Click += OnCardDeleteClick;
 
         menu.Items.Add(edit);
         menu.Items.Add(japanese);
         menu.Items.Add(cover);
+        menu.Items.Add(assess);
         menu.Items.Add(remove);
         button.ContextMenu = menu;
         menu.IsOpen = true;
@@ -620,6 +624,13 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         {
             ThemedDialog.Error(this, "封面没有更新：" + ex.Message, "封面设置失败");
         }
+    }
+
+    private void OnCardAssessClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not MenuItem { Tag: LibraryCard card }) return;
+        _vm.SelectedGame = card.Game;
+        if (_vm.AssessGameCommand.CanExecute(null)) _vm.AssessGameCommand.Execute(null);
     }
 
     private void OnCardDeleteClick(object sender, RoutedEventArgs e)

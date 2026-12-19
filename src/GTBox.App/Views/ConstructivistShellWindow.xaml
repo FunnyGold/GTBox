@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.85.37" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.85.38" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -703,8 +703,45 @@
                     </Grid>
                     <Border Grid.Row="1" Height="2" Background="#17140F" Margin="0,16,0,0"/>
 
+                    <StackPanel Grid.Row="2" Margin="0,14,0,0">
+                    <!-- 主流程操作栏：新主壳必须提供实际入口（提取/翻译/停止/导入/导出），不能只留在命令面板。 -->
+                    <StackPanel Orientation="Horizontal">
+                        <Button Command="{Binding ExtractCommand}" Style="{StaticResource CButtonInk}" Padding="16,6" Margin="0,0,8,0"
+                                ToolTip="从游戏文件提取文本到当前项目（已有项目会先确认；保留已有译文）" AutomationProperties.Name="提取文本">
+                            <TextBlock Text="提取文本" Foreground="#FFFFFF" FontWeight="Bold"/>
+                        </Button>
+                        <Button Command="{Binding TranslateCommand}" Style="{StaticResource CButtonSignal}" Padding="16,6" Margin="0,0,8,0"
+                                ToolTip="把当前项目里待翻译的条目交给翻译队列" AutomationProperties.Name="开始翻译">
+                            <TextBlock Text="开始翻译" Foreground="#FFFFFF" FontWeight="Bold"/>
+                        </Button>
+                        <Button Command="{Binding StopCommand}" Style="{StaticResource CButtonPaper}" Padding="12,6" Margin="0,0,8,0"
+                                ToolTip="停止正在进行的翻译/提取等耗时操作（只在忙碌时可点）" AutomationProperties.Name="停止翻译">
+                            <TextBlock Text="停止" Foreground="#C8251C" FontWeight="Bold"/>
+                        </Button>
+                        <Border Width="2" Background="#17140F" Margin="6,2,10,2"/>
+                        <Button Command="{Binding ImportCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="12,6" Margin="0,0,8,0"
+                                ToolTip="把修改后的 JSON / CSV / JSONL 译文文件导回当前项目" AutomationProperties.Name="导入译文">
+                            <TextBlock Text="导入译文…" Foreground="#17140F" FontWeight="Bold"/>
+                        </Button>
+                        <Button Command="{Binding ExportCsvCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,6" Margin="0,0,6,0"
+                                ToolTip="导出 CSV（可用 Excel 或 AI 校对后通过“导入译文…”回填）" AutomationProperties.Name="导出CSV">
+                            <TextBlock Text="导出 CSV" Foreground="#17140F"/>
+                        </Button>
+                        <Button Command="{Binding ExportJsonLinesCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,6" Margin="0,0,6,0"
+                                ToolTip="导出 JSON Lines（每行一个条目）" AutomationProperties.Name="导出JSONL">
+                            <TextBlock Text="导出 JSONL" Foreground="#17140F"/>
+                        </Button>
+                        <Button Command="{Binding ExportSplitCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,6" Margin="0,0,6,0"
+                                ToolTip="按大小拆分导出多个文件，适合大批量人工或 AI 校对" AutomationProperties.Name="导出分片">
+                            <TextBlock Text="导出分片" Foreground="#17140F"/>
+                        </Button>
+                        <Button Command="{Binding ExportJsonCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,6"
+                                ToolTip="导出完整项目 JSON（含原文/译文/元数据）" AutomationProperties.Name="导出完整JSON">
+                            <TextBlock Text="导出 JSON" Foreground="#17140F"/>
+                        </Button>
+                    </StackPanel>
                     <!-- 4 步流水线（01 提取黑 / 02 翻译红 / 03 导出 JSON / 04 运行注入） -->
-                    <UniformGrid Grid.Row="2" Columns="4" Margin="0,14,0,0">
+                    <UniformGrid Columns="4" Margin="0,12,0,0">
                         <Border Background="#17140F" Height="72" Margin="0,0,8,0" Padding="14,10">
                             <StackPanel>
                                 <TextBlock Text="01 提取" Foreground="#F5EEE0" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="18"/>
@@ -730,6 +767,7 @@
                             </StackPanel>
                         </Border>
                     </UniformGrid>
+                    </StackPanel>
 
                     <Grid Grid.Row="3" Margin="0,18,0,0">
                         <Grid.ColumnDefinitions>
