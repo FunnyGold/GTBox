@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.85.36" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.85.37" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -251,6 +251,11 @@
                                      AutomationProperties.Name="搜索游戏名或引擎"/>
                             <Button Click="OnOpenTagLibraryClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,10,0" ToolTip="管理自定义标签库（可空库新建/重命名/改色/删除）">
                                 <TextBlock Text="标签管理" Foreground="#17140F"/>
+                            </Button>
+                            <Button x:Name="FillCoversButton" Command="{Binding AutoCoverAllCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,10,0"
+                                    ToolTip="给列表里所有缺封面的游戏补封面：用游戏素材或程序图标，不启动游戏、不截图；已有封面不会被覆盖"
+                                    AutomationProperties.Name="补全缺失封面">
+                                <TextBlock Text="补全封面" Foreground="#17140F"/>
                             </Button>
                             <Button Command="{Binding AddFolderCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,10,0"><TextBlock Text="扫描文件夹" Foreground="#17140F"/></Button>
                             <Button Command="{Binding AddGameCommand}" Style="{StaticResource CButtonInk}"><TextBlock Text="＋ 添加游戏" Foreground="#FFFFFF"/></Button>
@@ -1401,12 +1406,12 @@
                                     </StackPanel>
                                     <Border Height="2" Background="#17140F" Margin="0,14,0,12"/>
                                     <TextBlock Text="游戏库封面" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
-                                    <TextBlock Text="封面优先用游戏自己的标题画面 / 包内图标；没有就等游戏画面稳定后截一张。启动游戏时会自动补，也可以在游戏详情里手动换。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                    <TextBlock Text="封面优先用游戏自己的标题画面 / 包内图标 / 程序图标；自动补全只读游戏素材，不启动游戏、不截图、不覆盖已有封面。也可在卡片“更多 → 添加/更换封面…”手动选图。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap"/>
                                     <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding AutoCoverOnLaunch, Mode=TwoWay}" VerticalAlignment="Center">
-                                            <TextBlock Text="启动游戏后自动生成封面" Foreground="#17140F"/>
+                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding AutoCoverOnLaunch, Mode=TwoWay}" VerticalAlignment="Center" ToolTip="开启后启动/刷新游戏库时在后台用素材或程序图标补齐缺失封面，不启动游戏、不截图、不覆盖已有封面；关闭只影响已有条目，不影响新添加游戏的自动封面">
+                                            <TextBlock Text="启动时自动为缺封面的游戏补素材封面" Foreground="#17140F"/>
                                         </CheckBox>
-                                        <Button Command="{Binding AutoCoverAllCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="16,0,0,0" ToolTip="给库里所有没有封面的游戏自动生成封面（会逐个启动游戏截图）"><TextBlock Text="给所有缺封面的游戏批量生成" Foreground="#17140F"/></Button>
+                                        <Button Command="{Binding AutoCoverAllCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="16,0,0,0" ToolTip="为所有还缺封面的游戏后台补齐素材/程序图标封面（不启动游戏、不截图、不覆盖已有封面，含重试以前没找到的条目）"><TextBlock Text="给所有缺封面的游戏批量生成" Foreground="#17140F"/></Button>
                                     </StackPanel>
                                 </StackPanel>
                             </Border>

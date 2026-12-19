@@ -231,6 +231,9 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             if (dispatcher is null) RestoreLast();
             else dispatcher.BeginInvoke(new Action(RestoreLast), DispatcherPriority.ApplicationIdle);
         }
+        // 封面收尾：库加载完成后，按设置自动在后台为已有但缺封面的条目补素材/图标封面（不阻塞首帧、不启动游戏）。
+        // 候选与失败/已清除记忆由 Cover.cs 统一处理；默认 AutoCoverOnLaunch=true，关闭则完全不排启动补全。
+        ScheduleStartupCoverBackfill();
     }
 
     /// <summary>扫描进行中（不包含其它 Busy 操作）；取消按钮与重复扫描限制都跟它联动。</summary>
@@ -1750,6 +1753,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         StatusText = Library.IsWriteBlocked
             ? "游戏库读取失败，已禁止写入并保留原文件；请稍后重试"
             : $"已刷新，共 {Games.Count} 个游戏";
+        // 手动刷新/目录变化后同样补缺：已失败或用户清除过的条目由轻量记忆跳过，不会每次刷新重复读素材。
+        ScheduleStartupCoverBackfill();
     }
 
     private async Task RemoveGameAsync()

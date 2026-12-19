@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using GTBox.Core;
 using GTBox.Core.Covers;
 using GTBox.Core.Models;
 using GTBox.Core.Saves;
@@ -161,6 +162,8 @@ public static partial class SelfTest
 
             // P1.1：自动封面（添加/扫描）+ 手动选图 + 失败回滚/旧图清理，整套用独立数据目录验证。
             TestCoverAutoAndManual();
+            // P1.2：已有缺封面条目的启动/刷新后台补全、记忆防重试、清除意愿、开关与手动补全按钮。
+            TestCoverStartupBackfill();
         }
         catch (Exception ex)
         {
@@ -420,6 +423,215 @@ public static partial class SelfTest
         catch (Exception ex)
         {
             Check("封面P11：自动/手动封面自测不崩", false, ex.GetType().Name + ": " + ex.Message);
+        }
+        finally
+        {
+            SynchronizationContext.SetSynchronizationContext(previousContext);
+            try { GTBox.Core.AppPaths.Initialize(originalDataDir); } catch { }
+            try { if (Directory.Exists(tempRoot)) Directory.Delete(tempRoot, true); } catch { }
+        }
+    }
+
+    private static void TestCoverStartupBackfill()
+    {
+        var tempRoot = Path.Combine(Path.GetTempPath(), "gtbox-cover-p12-" + Guid.NewGuid().ToString("N"));
+        var dataDir = Path.Combine(tempRoot, "data");
+        var gamesRoot = Path.Combine(tempRoot, "games");
+        var originalDataDir = GTBox.Core.AppPaths.DataDir;
+        var previousContext = SynchronizationContext.Current;
+        var run = Guid.NewGuid().ToString("N")[..8];
+        try
+        {
+            Directory.CreateDirectory(gamesRoot);
+            GTBox.Core.AppPaths.Initialize(dataDir);
+            if (System.Windows.Application.Current is null)
+                _ = new System.Windows.Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+            SynchronizationContext.SetSynchronizationContext(
+                new DispatcherSynchronizationContext(Dispatcher.CurrentDispatcher));
+
+            string Hash(string path) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(path)));
+            string MakeTitleGame(string name, int w, int h)
+            {
+                var dir = Path.Combine(gamesRoot, name);
+                Directory.CreateDirectory(Path.Combine(dir, "www", "data"));
+                Directory.CreateDirectory(Path.Combine(dir, "www", "img", "titles1"));
+                var jsonTitle = name.Replace('\\', '_').Replace('/', '_');
+                File.WriteAllText(Path.Combine(dir, "www", "data", "System.json"),
+                    "{\"gameTitle\":\"" + jsonTitle + "\",\"title1Name\":\"Title\"}");
+                File.WriteAllBytes(Path.Combine(dir, "www", "img", "titles1", "Title.png"), MakePng(w, h));
+                File.WriteAllText(Path.Combine(dir, "Game.exe"), "not a real pe");
+                return Path.Combine(dir, "Game.exe");
+            }
+            string MakePlainGame(string name)
+            {
+                var dir = Path.Combine(gamesRoot, name);
+                Directory.CreateDirectory(dir);
+                var exe = Path.Combine(dir, "Game.exe");
+                File.WriteAllText(exe, "plain text without icon");
+                return exe;
+            }
+            GameEntry Seed(string id, string exe, string title, string cover = "")
+            {
+                var store = new LibraryStore();
+                store.Load();
+                return store.AddOrUpdate(new GameEntry
+                {
+                    Id = id, ExePath = exe, RootDir = Path.GetDirectoryName(exe)!, EngineId = "mv",
+                    EngineName = "RPG Maker MV", Title = title, CoverPath = cover,
+                    AddedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
+                });
+            }
+            bool Fired(List<string> events, string id) { lock (events) return events.Contains(id); }
+
+            // ── 已有库（模拟上一次启动留下）：缺封面有素材/无素材/幽灵条目 + 已有封面的条目 ──
+            var exe1 = MakeTitleGame("AssetOne", 330, 190);
+            var exe2 = MakeTitleGame("KeepCover", 310, 180);
+            var exe3 = MakePlainGame("NoArtOne");
+            var ghostRoot = Path.Combine(tempRoot, "ghost-does-not-exist");
+            var ghostExe = Path.Combine(ghostRoot, "Ghost.exe");
+            var id1 = LibraryStore.ComputeId(exe1);
+            var id2 = LibraryStore.ComputeId(exe2);
+            var id3 = LibraryStore.ComputeId(exe3);
+            var idGhost = LibraryStore.ComputeId(ghostExe);
+            var sentinel = CoverService.Save("cover-p12-sentinel-" + run, MakeBitmap(117, 73), ".png");
+            var hashSentinel = sentinel is not null ? Hash(sentinel) : "";
+            Seed(id1, exe1, "已有缺封面-有素材");
+            Seed(id2, exe2, "已有封面", sentinel ?? "");
+            Seed(id3, exe3, "已有缺封面-无素材");
+            Seed(idGhost, ghostExe, "幽灵条目");
+            var settings = SettingsStore.Load();
+            settings.AutoCoverOnLaunch = true;
+            SettingsStore.Save(settings);
+            var statePath = Path.Combine(dataDir, "cover-backfill-state.json");
+
+            // 1) 模拟应用启动加载库：默认开启时在后台自动补全已有缺封面；不阻塞构造，不启动游戏/截图。
+            var vm1 = new MainViewModel(new NullUi());
+            var events1 = new List<string>();
+            vm1.CoverChanged += g => { lock (events1) events1.Add(g.Id); };
+            WaitWithDispatcher(vm1.AutoCoverBackfillTask);
+            var g1 = vm1.Library.Get(id1);
+            var g2 = vm1.Library.Get(id2);
+            var g3 = vm1.Library.Get(id3);
+            var gGhost = vm1.Library.Get(idGhost);
+            Check("封面P12：启动后后台自动为已有缺封面条目补到素材封面",
+                g1 is not null && g1.CoverPath.Length > 0 && g1.CoverPath.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase) &&
+                File.Exists(g1.CoverPath) && Fired(events1, id1),
+                g1?.CoverPath ?? "无记录");
+            var diskAfterStartup = new LibraryStore();
+            diskAfterStartup.Load();
+            Check("封面P12：启动补全的封面已落盘，且已有封面条目/旧图原样保留",
+                diskAfterStartup.Get(id1)?.CoverPath == g1?.CoverPath && g1?.CoverPath is { Length: > 0 } &&
+                g2 is not null && sentinel is not null && g2.CoverPath == sentinel &&
+                File.Exists(sentinel) && Hash(sentinel) == hashSentinel && !Fired(events1, id2),
+                g2?.CoverPath ?? "无记录");
+            Check("封面P12：无素材条目安静保持无封面，幽灵条目/缺失目录不参与、不生成文件",
+                g3 is not null && g3.CoverPath == "" && gGhost is not null && gGhost.CoverPath == "" &&
+                Directory.GetFiles(CoverService.Dir, id3 + "-*").Length == 0 &&
+                Directory.GetFiles(CoverService.Dir, idGhost + "-*").Length == 0,
+                $"noArt={g3?.CoverPath ?? "无记录"} ghost={gGhost?.CoverPath ?? "无记录"}");
+            var stateAfterFirst = File.Exists(statePath) ? File.ReadAllText(statePath) : "";
+            Check("封面P12：启动尝试记忆落盘（失败/无素材记 failed，成功项不保留，幽灵不记）",
+                stateAfterFirst.Length > 0 && stateAfterFirst.Contains(id3) && stateAfterFirst.Contains("failed") &&
+                !stateAfterFirst.Contains(id1) && !stateAfterFirst.Contains(idGhost),
+                stateAfterFirst.Length > 300 ? stateAfterFirst[..300] : stateAfterFirst);
+
+            // 2) 再次启动（新 VM 重新读库/读状态）：上次没找到素材的条目不重复读素材；已有封面不动。
+            var vm2 = new MainViewModel(new NullUi());
+            var events2 = new List<string>();
+            vm2.CoverChanged += g => { lock (events2) events2.Add(g.Id); };
+            Check("封面P12：再次启动对已失败/已有封面条目不排队、不无休止重试",
+                ReferenceEquals(vm2.AutoCoverBackfillTask, Task.CompletedTask) &&
+                vm2.Library.Get(id3)?.CoverPath == "" && !Fired(events2, id3) && !Fired(events2, id1),
+                "tail=" + (vm2.AutoCoverBackfillTask.Status));
+
+            // ── 设置关闭：新出现的已有缺封面条目不自动补（必须显式打开或手动补全） ──
+            var exe4 = MakeTitleGame("DisabledAsset", 350, 210);
+            var id4 = LibraryStore.ComputeId(exe4);
+            Seed(id4, exe4, "设置关闭时已有缺封面");
+            var disabledSettings = SettingsStore.Load();
+            disabledSettings.AutoCoverOnLaunch = false;
+            SettingsStore.Save(disabledSettings);
+            var vm3 = new MainViewModel(new NullUi());
+            var events3 = new List<string>();
+            vm3.CoverChanged += g => { lock (events3) events3.Add(g.Id); };
+            WaitWithDispatcher(Task.Delay(120));
+            Check("封面P12：关闭 AutoCoverOnLaunch 后启动不排队、不自动补全已有缺封面",
+                !vm3.AutoCoverOnLaunch && ReferenceEquals(vm3.AutoCoverBackfillTask, Task.CompletedTask) &&
+                vm3.Library.Get(id4)?.CoverPath == "" && Directory.GetFiles(CoverService.Dir, id4 + "-*").Length == 0 &&
+                !Fired(events3, id4),
+                "task=" + vm3.AutoCoverBackfillTask.Status);
+
+            // 3) 扫描补图与设置解耦：关闭“启动自动补全”时，扫描新游戏仍沿用 P1.1 自动补素材封面机制。
+            var scanDir = Path.Combine(gamesRoot, "BatchDisabled");
+            var scanExe = MakeTitleGame(Path.Combine("BatchDisabled", "NewScan"), 340, 200);
+            var id5 = LibraryStore.ComputeId(scanExe);
+            WaitWithDispatcher(vm3.AddFolderByPathAsync(scanDir));
+            WaitWithDispatcher(vm3.AutoCoverBackfillTask);
+            var g5 = vm3.Games.FirstOrDefault(g => g.Id == id5);
+            Check("封面P12：关闭启动自动补全时扫描新条目仍兼容自动补素材封面",
+                g5 is not null && g5.CoverPath.Length > 0 && File.Exists(g5.CoverPath) &&
+                Fired(events3, id5) && vm3.Library.Get(id4)?.CoverPath == "",
+                g5?.CoverPath ?? "扫描后无记录");
+
+            // 4) 用户把设置重新打开：立即为当前仍缺封面的已有条目（id4）安排后台补全，不用重启。
+            vm3.AutoCoverOnLaunch = true;
+            SettingsStore.Save(vm3.Settings);
+            WaitWithDispatcher(vm3.AutoCoverBackfillTask);
+            var g4 = vm3.Library.Get(id4);
+            Check("封面P12：关闭→开启设置后立即后台补全仍缺封面的已有条目",
+                g4 is not null && g4.CoverPath.Length > 0 && File.Exists(g4.CoverPath) && Fired(events3, id4),
+                g4?.CoverPath ?? "仍无封面");
+
+            // 5) 用户清除封面：清除记录成功落盘后记 cleared；随后刷新与下次启动都不得擅自重补。
+            var target1 = vm3.Library.Get(id1)!;
+            vm3.SelectedGame = target1;
+            var clearedOldPath = target1.CoverPath;
+            vm3.ClearCoverCommand.Execute(null);
+            var stateAfterClear = File.Exists(statePath) ? File.ReadAllText(statePath) : "";
+            Check("封面P12：清除封面后记录清空/旧图删除并持久记为 cleared",
+                target1.CoverPath == "" && clearedOldPath.Length > 0 && !File.Exists(clearedOldPath) &&
+                stateAfterClear.Contains(id1) && stateAfterClear.Contains("cleared"),
+                "cleared=" + target1.CoverPath + " oldExists=" + File.Exists(clearedOldPath));
+            var tailBeforeRefresh = vm3.AutoCoverBackfillTask;
+            vm3.Refresh();
+            var tailAfterRefresh = vm3.AutoCoverBackfillTask;
+            Check("封面P12：清除后手动 Refresh 不立即重补（不新增后台任务、CoverPath 仍空）",
+                ReferenceEquals(tailBeforeRefresh, tailAfterRefresh) &&
+                vm3.Library.Get(id1)?.CoverPath == "" && !File.Exists(clearedOldPath),
+                "tailSame=" + ReferenceEquals(tailBeforeRefresh, tailAfterRefresh));
+            var vm4 = new MainViewModel(new NullUi());
+            var events4 = new List<string>();
+            vm4.CoverChanged += g => { lock (events4) events4.Add(g.Id); };
+            Check("封面P12：清除后的下次启动不违背用户意愿重补（已失败条目同样跳过）",
+                ReferenceEquals(vm4.AutoCoverBackfillTask, Task.CompletedTask) &&
+                vm4.Library.Get(id1)?.CoverPath == "" && vm4.Library.Get(id3)?.CoverPath == "" &&
+                !File.Exists(clearedOldPath) && !Fired(events4, id1),
+                "task=" + vm4.AutoCoverBackfillTask.Status);
+
+            // 6) 用户明确点“补全缺失封面”/按钮：强制重试所有仍缺封面有效条目（包括 failed/cleared），旧图清理正确且不覆盖已有封面。
+            var summary = WaitWithDispatcher(vm4.BackfillAllMissingCoversAsync());
+            var forced1 = vm4.Library.Get(id1);
+            var stateAfterForce = File.Exists(statePath) ? File.ReadAllText(statePath) : "";
+            var diskAfterForce = new LibraryStore();
+            diskAfterForce.Load();
+            Check("封面P12：公开补全接口强制重试 cleared+failed，返回准确计数并落盘新封面",
+                summary.Total == 2 && summary.Succeeded == 1 && summary.NotFound == 1 &&
+                summary.Failed == 0 && summary.Skipped == 0 &&
+                forced1 is not null && forced1.CoverPath.Length > 0 && File.Exists(forced1.CoverPath) &&
+                forced1.CoverPath != clearedOldPath && !File.Exists(clearedOldPath) &&
+                Fired(events4, id1) && diskAfterForce.Get(id1)?.CoverPath == forced1.CoverPath &&
+                vm4.Library.Get(id3)?.CoverPath == "" &&
+                stateAfterForce.Contains(id3) && !stateAfterForce.Contains(id1),
+                $"total={summary.Total} ok={summary.Succeeded} nf={summary.NotFound} skip={summary.Skipped} fail={summary.Failed}");
+            Check("封面P12：启动/清除/强制重试全程不覆盖已有封面旧图",
+                sentinel is not null && vm4.Library.Get(id2)?.CoverPath == sentinel &&
+                File.Exists(sentinel) && Hash(sentinel) == hashSentinel &&
+                Directory.GetFiles(CoverService.Dir, id2 + "-*").Length == 0,
+                sentinel ?? "无");
+        }
+        catch (Exception ex)
+        {
+            Check("封面P12：启动后台补全自测不崩", false, ex.GetType().Name + ": " + ex.Message);
         }
         finally
         {
