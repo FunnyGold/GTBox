@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.86.0" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.86.1" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -1525,6 +1525,9 @@
                                         </UniformGrid>
                                         <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding ProviderDisableThinking, Mode=TwoWay}" Margin="0,12,0,0">
                                             <TextBlock Text="关闭模型的思考过程（并非所有模型都支持）" Foreground="#17140F"/>
+                                        </CheckBox>
+                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding ProviderEnabled, Mode=TwoWay}" Margin="0,7,0,0" ToolTip="仅控制该引擎是否允许被 H4 备用回退链选用：关闭后回退时会跳过它（仍可手动选为主引擎）；已停用条目会在回退计划摘要中显示跳过原因">
+                                            <TextBlock Text="允许此引擎参与备用回退链（取消勾选则回退时跳过它）" Foreground="#17140F"/>
                                         </CheckBox>
                                         <TextBlock Text="额外参数（JSON，可留空）" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding ProviderExtra, Mode=TwoWay}" Margin="0,4,0,0"/>
                                         <TextBlock Text="备用引擎回退链（按尝试顺序；引擎 ID 用逗号分隔，如 echo, mymemory；留空=不回退）" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0"/>

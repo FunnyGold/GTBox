@@ -1,0 +1,300 @@
+== H1-M2 OCR 取词后端隔离 harness  2026-12-19 20:20:34 ==
+root=E:\Downloads\DeepSeek\GTBox\tools\ocr-m2-test
+work=E:\Downloads\DeepSeek\GTBox\tools\ocr-m2-test\work
+AppPaths.DataDir=E:\Downloads\DeepSeek\GTBox\tools\ocr-m2-test\work\data (isolated=True) warning=(none)
+samples=E:\Downloads\DeepSeek\gtbox-audit-20261218\ocr-spike\samples (composited synthetic images; not game captures)
+MockOpenAI=http://127.0.0.1:49861/v1 (loopback only; mock usage prompt=30 completion=12 total=42; mock text is not real translation quality)
+sample ja_dialog_white.png bytes=15880 sha256=4dfe4b423346d8c2b2b0992079d1b1b79e0d0cdffc2e354ef37ee54f36a6ea19
+sample ja_dialog_dark.png bytes=15004 sha256=a7187d21fbc71840ef70e6120df45989e26f72dce169d2fc5c1b6d4757a1c3e1
+sample ja_small.png bytes=4934 sha256=9da6cd773abdb0b54a37f00f7487d153aca56a4ee3cb4cbd585a1b25c962966d
+sample ja_vertical.png bytes=7573 sha256=4de6484dd126ae6873e6bec123d2e1c09cb35c7213e3cc5be4dcbde789c77c1b
+sample en_dialog.png bytes=12376 sha256=ed21b9e1225f1e4ffc0fe4993693297e8f96e7a45e97478a9eb7145a1e6d4332
+sample zh_dialog.png bytes=11100 sha256=6fabbccea67cb60fa74953a4f07e0bf960bf8a68edaadef300741b9ee521c5ec
+sample mixed_ja_en.png bytes=14242 sha256=52d724bc6b51d1d511e772be645b49ff3d3088cae456f2f560e233fc89a3c11c
+
+=== A. OcrTextNormalizer 纯规则（不需要 OCR） ===
+NormalizeLine(ja#1) = <<<勇者よ、目を覚ませ。>>>
+[PASS] 日文假名/汉字/全角标点间空格去掉：勇 者 よ 、 目 を 覚 ま せ 。 → 勇者よ、目を覚ませ。 | 勇者よ、目を覚ませ。
+[PASS] 日文句尾与 ASCII '?' 之间空格去掉且标点保留：→ 宿屋で休んでいくかい? | 宿屋で休んでいくかい?
+NormalizeLine(en) = The quick brown fox jumps over the lazy dog. | Press any key to continue. | HP 120 / MP 45 / Gold 300
+[PASS] 英文行原样保留单词间空格与标点（3 行逐字不变） | The quick brown fox jumps over the lazy dog. | Press any key to continue. | HP 120 / MP 45 / Gold 300
+[PASS] 中文全角标点间空格去掉：→ 勇者，你终于醒了。 | 勇者，你终于醒了。
+NormalizeLines(mixed) = <<<勇者よ、目を覚ませ。
+WeIcome to the village.
+薬草を三つ持っている。
+Press any key tO continue.>>>
+[PASS] 混排：日文行去空格，夹在其中的 ASCII 行（含 WeIcome/tO 原样）空格保留，空行丢弃 | 勇者よ、目を覚ませ。\nWeIcome to the village.\n薬草を三つ持っている。\nPress any key tO continue.
+[PASS] 全角空格/制表符位于 CJK 之间同样去掉：勇　者\tよ → 勇者よ | 勇者よ
+[PASS] CJK 与 ASCII 边界保留空格且两端 Trim：日本語 English 単語（不被粘连） | 日本語 English 単語
+[PASS] NormalizeText 空/空白返回空串，不抛异常
+
+=== B. 显式语言解析（不静默回退） ===
+AvailableWindowsLanguages=en-US,ja,zh-Hans-CN | OcrService.AvailableLanguages=en-US,ja,zh-Hans-CN | SupportedRequest=ja,ja-JP,en,en-US,zh-CN,zh-Hans-CN,zh-Hans
+[PASS] AvailableWindowsLanguages 直接委托现有 OcrService.AvailableLanguages
+[PASS] 支持标签包含 ja-JP/en-US/zh-CN（及 ja/en/zh-Hans-CN） | ja/ja-JP/en/en-US/zh-CN/zh-Hans-CN/zh-Hans
+Resolve(ja-JP, en-US/ja/zh-Hans-CN) => Ok=True Known=True tag=ja err=<<<>>>
+[PASS] 显式映射 ja-JP → 本机实际可用标签 ja（Ok=true, Known=true） | ja
+Resolve(zh-CN, en-US/ja/zh-Hans-CN) => Ok=True Known=True tag=zh-Hans-CN err=<<<>>>
+[PASS] 显式映射 zh-CN → 本机实际可用标签 zh-Hans-CN | zh-Hans-CN
+[PASS] 显式映射 en → 本机实际可用标签 en-US | en-US
+Resolve(zh-TW, en-US/ja/zh-Hans-CN) => Ok=False Known=False tag=(null) err=<<<不支持的语言标签「zh-TW」；仅支持：ja(ja-JP)、en(en-US)、zh-CN(zh-Hans-CN/zh-Hans)。不会猜测或回退到其它语言。>>>
+[PASS] 不支持的标签 zh-TW 被拒绝（Known=false, Ok=false, 无 WindowsTag，不映射成 zh-Hans-CN） | 不支持的语言标签「zh-TW」；仅支持：ja(ja-JP)、en(en-US)、zh-CN(zh-Hans-CN/zh-Hans)。不会猜测或回退到其它语言。
+[PASS] 未知标签 fr-FR 被拒绝（LanguageUnsupported 路径） | 不支持的语言标签「fr-FR」；仅支持：ja(ja-JP)、en(en-US)、zh-CN(zh-Hans-CN/zh-Hans)。不会猜测或回退到其它语言。
+[PASS] 空语言被拒绝（不猜测使用系统默认语言） | 未指定 OCR 语言；请显式选择：ja(ja-JP)、en(en-US)、zh-CN(zh-Hans-CN/zh-Hans)。不会猜测或回退到其它语言。
+Resolve(ja-JP, en-US/zh-Hans-CN) => Ok=False Known=True tag=(null) err=<<<本机没有可用的「ja-JP」OCR 语言包／识别引擎（尝试标签：ja-JP、ja）。本机已安装：en-US、zh-Hans-CN。不会回退到其它语言，请安装对应语言包或显式选择其它语言。>>>
+[PASS] 缺失 ja 语言包：Known=true, Ok=false, WindowsTag=null，错误提示不会回退（不回退到 zh/en） | 本机没有可用的「ja-JP」OCR 语言包／识别引擎（尝试标签：ja-JP、ja）。本机已安装：en-US、zh-Hans-CN。不会回退到其它语言，请安装对应语言包或显式选择其它语言。
+[PASS] 只装了繁体 zh-Hant-TW 时 zh-CN 仍明确失败（不跨脚本回退） | 本机没有可用的「zh-CN」OCR 语言包／识别引擎（尝试标签：zh-Hans-CN、zh-CN）。本机已安装：en-US、zh-Hant-TW。不会回退到其它语言，请安装对应语言包或显式选择其它语言。
+Resolve real (ja-JP) => Ok=True tag=ja available=[en-US,ja,zh-Hans-CN] err=<<<>>>
+[PASS] 真实机器：显式请求 ja-JP 能解析到已安装 OCR 标签 | ja
+Resolve real (ja) => Ok=True tag=ja available=[en-US,ja,zh-Hans-CN] err=<<<>>>
+[PASS] 真实机器：显式请求 ja 能解析到已安装 OCR 标签 | ja
+Resolve real (en-US) => Ok=True tag=en-US available=[en-US,ja,zh-Hans-CN] err=<<<>>>
+[PASS] 真实机器：显式请求 en-US 能解析到已安装 OCR 标签 | en-US
+Resolve real (en) => Ok=True tag=en-US available=[en-US,ja,zh-Hans-CN] err=<<<>>>
+[PASS] 真实机器：显式请求 en 能解析到已安装 OCR 标签 | en-US
+Resolve real (zh-CN) => Ok=True tag=zh-Hans-CN available=[en-US,ja,zh-Hans-CN] err=<<<>>>
+[PASS] 真实机器：显式请求 zh-CN 能解析到已安装 OCR 标签 | zh-Hans-CN
+Resolve real (zh-Hans-CN) => Ok=True tag=zh-Hans-CN available=[en-US,ja,zh-Hans-CN] err=<<<>>>
+[PASS] 真实机器：显式请求 zh-Hans-CN 能解析到已安装 OCR 标签 | zh-Hans-CN
+[PASS] 真实机器存在 ja / en / zh-Hans 三种 OCR 引擎（未漂移到其它语言） | ja=ja, en=en-US, zh=zh-Hans-CN
+
+=== C. 真实 Windows.Media.Ocr（合成样本，不是游戏实拍） ===
+  [ja_dialog_white.png lang=ja-JP] Ok=True Code=None IsEmpty=False req=ja-JP used=ja lines=4 ms=182 captureMs=0 ocrMs=153 image=780x300 region=(png)
+    raw=<<<勇 者 よ 、 目 を 覚 ま せ 。
+こ は 始 ま り の 村 だ 。
+宿 屋 で 休 ん で い く か い ?
+薬 草 を 三 つ 持 っ て い る 。>>>
+    norm=<<<勇者よ、目を覚ませ。
+こは始まりの村だ。
+宿屋で休んでいくかい?
+薬草を三つ持っている。>>>
+    line raw=<<<勇 者 よ 、 目 を 覚 ま せ 。>>> norm=<<<勇者よ、目を覚ませ。>>> rect=(35.0,24.0,380.0,37.0)
+    line raw=<<<こ は 始 ま り の 村 だ 。>>> norm=<<<こは始まりの村だ。>>> rect=(79.0,90.0,336.0,37.0)
+    line raw=<<<宿 屋 で 休 ん で い く か い ?>>> norm=<<<宿屋で休んでいくかい?>>> rect=(33.0,156.0,435.0,37.0)
+    line raw=<<<薬 草 を 三 つ 持 っ て い る 。>>> norm=<<<薬草を三つ持っている。>>> rect=(33.0,222.0,422.0,37.0)
+[PASS] 日文白底样本 zh/ja 显式引擎：Ok=true、ErrorCode=None、UsedLanguage 为解析到的真实标签、非空 Lines≥1 | Ok=True used=ja lines=4 error=<<<>>>
+[PASS] 日文原始输出保留 OCR 插入空格（RawText 含『目 を 覚 ま せ』），归一化后不含『目 を』 | raw=<<<勇 者 よ 、 目 を 覚 ま せ 。\nこ は 始 ま り の 村 だ 。\n宿 屋 で 休 ん で い く か い ?\n薬 草 を 三 つ 持 っ て い る 。>>>
+[PASS] 日文归一化全文与逐条规则输出一致（去 CJK 空格、清点保留、空行无） | 勇者よ、目を覚ませ。\nこは始まりの村だ。\n宿屋で休んでいくかい?\n薬草を三つ持っている。
+[PASS] 日文行级结果：RawText→Text 逐行等于 NormalizeLine(RawText)，坐标为有限正包围盒 | [勇者よ、目を覚ませ。] (35,24,380,37); [こは始まりの村だ。] (79,90,336,37); [宿屋で休んでいくかい?] (33,156,435,37); [薬草を三つ持っている。] (33,222,422,37)
+[PASS] ElapsedMs/RecognitionElapsedMs 为实际测量值且非负；ImageWidth×Height=780×300 | elapsed=182 ocrMs=153 image=780x300
+  [en_dialog.png lang=en-US] Ok=True Code=None IsEmpty=False req=en-US used=en-US lines=3 ms=24 captureMs=0 ocrMs=22 image=780x240 region=(png)
+    raw=<<<The quick brown fox jumps over the lazy dog.
+Press any key to continue.
+HP 120 / MP 45 / Gold 300>>>
+    norm=<<<The quick brown fox jumps over the lazy dog.
+Press any key to continue.
+HP 120 / MP 45 / Gold 300>>>
+    line raw=<<<The quick brown fox jumps over the lazy dog.>>> norm=<<<The quick brown fox jumps over the lazy dog.>>> rect=(30.0,26.0,699.0,32.0)
+    line raw=<<<Press any key to continue.>>> norm=<<<Press any key to continue.>>> rect=(32.0,96.0,405.0,32.0)
+    line raw=<<<HP 120 / MP 45 / Gold 300>>> norm=<<<HP 120 / MP 45 / Gold 300>>> rect=(31.0,165.0,365.0,22.0)
+[PASS] 英文 en-US：Ok=true、UsedLanguage=en-US、归一化文本与原文完全一致（ASCII 空格不被吞） | The quick brown fox jumps over the lazy dog.\nPress any key to continue.\nHP 120 / MP 45 / Gold 300
+[PASS] 英文识别结果逐行边界：Lines.Count=3 且每行 NormalizeLine 不变 | The quick brown fox jumps over the lazy dog.; Press any key to continue.; HP 120 / MP 45 / Gold 300
+  [zh_dialog.png lang=zh-CN] Ok=True Code=None IsEmpty=False req=zh-CN used=zh-Hans-CN lines=2 ms=69 captureMs=0 ocrMs=66 image=780x220 region=(png)
+    raw=<<<勇 者 ， 你 终 于 醒 了 。
+这 里 是 起 始 之 村 ， 先 休 息 一 下 吧 。>>>
+    norm=<<<勇者，你终于醒了。
+这里是起始之村，先休息一下吧。>>>
+    line raw=<<<勇 者 ， 你 终 于 醒 了 。>>> norm=<<<勇者，你终于醒了。>>> rect=(32.0,32.0,341.0,39.0)
+    line raw=<<<这 里 是 起 始 之 村 ， 先 休 息 一 下 吧 。>>> norm=<<<这里是起始之村，先休息一下吧。>>> rect=(31.0,111.0,589.0,40.0)
+[PASS] 中文 zh-CN：映射到 zh-Hans-CN、Ok=true、RawText 含 OCR 空格、NormalizedText 等于预期 | 勇者，你终于醒了。\n这里是起始之村，先休息一下吧。
+[PASS] 中文行级 Lines.Count=2，行文本等于『勇者，你终于醒了。』『这里是起始之村，先休息一下吧。』 | 勇者，你终于醒了。; 这里是起始之村，先休息一下吧。
+  [mixed_ja_en.png lang=ja-JP] Ok=True Code=None IsEmpty=False req=ja-JP used=ja lines=4 ms=48 captureMs=0 ocrMs=45 image=780x280 region=(png)
+    raw=<<<勇 者 よ 、 目 を 覚 ま せ 。
+WeIcome to the village.
+薬 草 を 三 つ 持 っ て い る 。
+Press any key tO continue.>>>
+    norm=<<<勇者よ、目を覚ませ。
+WeIcome to the village.
+薬草を三つ持っている。
+Press any key tO continue.>>>
+    line raw=<<<勇 者 よ 、 目 を 覚 ま せ 。>>> norm=<<<勇者よ、目を覚ませ。>>> rect=(34.0,24.0,361.0,35.0)
+    line raw=<<<WeIcome to the village.>>> norm=<<<WeIcome to the village.>>> rect=(30.0,94.0,359.0,32.0)
+    line raw=<<<薬 草 を 三 つ 持 っ て い る 。>>> norm=<<<薬草を三つ持っている。>>> rect=(32.0,160.0,401.0,35.0)
+    line raw=<<<Press any key tO continue.>>> norm=<<<Press any key tO continue.>>> rect=(32.0,222.0,405.0,32.0)
+[PASS] 日英混排 ja-JP：4 行；日文行去空格、英文行（WeIcome to the village. / Press any key tO continue.）空格原样 | 勇者よ、目を覚ませ。\nWeIcome to the village.\n薬草を三つ持っている。\nPress any key tO continue.
+  [ja_vertical.png lang=ja-JP] Ok=True Code=None IsEmpty=False req=ja-JP used=ja lines=2 ms=16 captureMs=0 ocrMs=14 image=380x400 region=(png)
+    raw=<<<勇 者 よ 目 を 覚 ま せ
+こ こ は 始 ま り の 村 だ>>>
+    norm=<<<勇者よ目を覚ませ
+ここは始まりの村だ>>>
+    line raw=<<<勇 者 よ 目 を 覚 ま せ>>> norm=<<<勇者よ目を覚ませ>>> rect=(308.0,15.0,32.0,330.0)
+    line raw=<<<こ こ は 始 ま り の 村 だ>>> norm=<<<ここは始まりの村だ>>> rect=(243.0,20.0,33.0,368.0)
+[PASS] 竖排样本 ja-JP：尽力而为——引擎返回纵向列行并保留坐标（至少 1 行，高显著大于宽），不做不可靠重排 | lines=2 norm=<<<勇者よ目を覚ませ | ここは始まりの村だ>>>
+  [ja_dialog_white.png lang=zh-TW (unsupported)] Ok=False Code=LanguageUnsupported IsEmpty=False req=zh-TW used=(null) lines=0 ms=1 captureMs=0 ocrMs=0 image=0x0 region=(png)
+    raw=<<<>>>
+    norm=<<<>>>
+    error=<<<不支持的语言标签「zh-TW」；仅支持：ja(ja-JP)、en(en-US)、zh-CN(zh-Hans-CN/zh-Hans)。不会猜测或回退到其它语言。>>>
+[PASS] 不支持的 zh-TW：识别前即失败 LanguageUnsupported、Lines 为空、Error 含『不支持』『不会猜测或回退』 | 不支持的语言标签「zh-TW」；仅支持：ja(ja-JP)、en(en-US)、zh-CN(zh-Hans-CN/zh-Hans)。不会猜测或回退到其它语言。
+[PASS] 未知 ko-KR：LanguageUnsupported、不产生任何识别文本
+  [blank_640x200.png lang=en-US] Ok=True Code=None IsEmpty=True req=en-US used=en-US lines=0 ms=5 captureMs=0 ocrMs=3 image=640x200 region=(png)
+    raw=<<<>>>
+    norm=<<<>>>
+[PASS] 纯白合法图片（空图）：Ok=true、ErrorCode=None、IsEmpty=true、Lines=0、Raw/Normalized 空串、不报错 | Ok=True empty=True image=640x200
+  [garbage bytes lang=en-US] Ok=False Code=InvalidImage IsEmpty=False req=en-US used=(null) lines=0 ms=1 captureMs=0 ocrMs=0 image=0x0 region=(png)
+    raw=<<<>>>
+    norm=<<<>>>
+    error=<<<图片数据无效或已损坏，无法解码为 PNG：ArgumentException：Parameter is not valid.>>>
+[PASS] 坏图（随机字节）：Ok=false、ErrorCode=InvalidImage、Error 非空、Lines 为空 | 图片数据无效或已损坏，无法解码为 PNG：ArgumentException：Parameter is not valid.
+  [truncated PNG lang=ja-JP] Ok=False Code=InvalidImage IsEmpty=False req=ja-JP used=(null) lines=0 ms=0 captureMs=0 ocrMs=0 image=0x0 region=(png)
+    raw=<<<>>>
+    norm=<<<>>>
+    error=<<<图片数据无效或已损坏，无法解码为 PNG：PNG 数据不完整（IDAT 块被截断）。>>>
+[PASS] 坏图（截断 PNG）：Ok=false、ErrorCode=InvalidImage、不返回半截文本 | 图片数据无效或已损坏，无法解码为 PNG：PNG 数据不完整（IDAT 块被截断）。
+[PASS] 空字节数组：Ok=false、ErrorCode=InvalidImage、Error 含『输入为空』 | OCR 输入为空：没有可识别的 PNG 图片。
+[PASS] null PNG：Ok=false、ErrorCode=InvalidImage、不抛异常 | OCR 输入为空：没有可识别的 PNG 图片。
+  [ja_dialog_white.png lang=ja-JP timeout=0] Ok=False Code=Timeout IsEmpty=False req=ja-JP used=ja lines=0 ms=1 captureMs=0 ocrMs=0 image=780x300 region=(png)
+    raw=<<<>>>
+    norm=<<<>>>
+    error=<<<OCR 识别超时（超时时间为 0）。>>>
+[PASS] 超时（TimeSpan.Zero 确定性立即超时）：Ok=false、ErrorCode=Timeout、Error 含『超时』、无文本 | OCR 识别超时（超时时间为 0）。
+  [ja_dialog_white.png lang=ja-JP pre-canceled] Ok=False Code=Canceled IsEmpty=False req=ja-JP used=(null) lines=0 ms=0 captureMs=0 ocrMs=0 image=0x0 region=(png)
+    raw=<<<>>>
+    norm=<<<>>>
+    error=<<<已取消 OCR 识别。>>>
+[PASS] 取消（已取消 CancellationToken）：Ok=false、ErrorCode=Canceled、IsCanceled=true、Error 含『取消』 | 已取消 OCR 识别。
+
+=== D. OCR→归一化→翻译编排（注入字符串委托 mock） ===
+  [ja_dialog_white.png -> string delegate] Ok=True Code=None Canceled=False BudgetBlocked=False CacheHit=False req=ja-JP used=ja tokens=0/0/0 ms=35 translateMs=4 provider=<<<>>>
+    raw=<<<勇 者 よ 、 目 を 覚 ま せ 。
+こ は 始 ま り の 村 だ 。
+宿 屋 で 休 ん で い く か い ?
+薬 草 を 三 つ 持 っ て い る 。>>>
+    norm=<<<勇者よ、目を覚ませ。
+こは始まりの村だ。
+宿屋で休んでいくかい?
+薬草を三つ持っている。>>>
+    translated=<<<MOCK[勇者よ、目を覚ませ。
+こは始まりの村だ。
+宿屋で休んでいくかい?
+薬草を三つ持っている。]>>>
+[PASS] 字符串委托：Ok=true、委托恰好调用 1 次、Error 为空、UsedLanguage 正确 | Ok=True calls=1 error=<<<>>>
+[PASS] 委托收到的是归一化全文（等于 recJa.NormalizedText，无 CJK 插入空格、多行用 '\n'） | 勇者よ、目を覚ませ。\nこは始まりの村だ。\n宿屋で休んでいくかい?\n薬草を三つ持っている。
+[PASS] 返回 RawText 保留 OCR 原始空格、TranslatedText=MOCK[归一化全文]、Lines 透传 | tx=<<<MOCK[勇者よ、目を覚ませ。\nこは始まりの村だ。\n宿屋で休んでいくかい?\n薬草を三つ持っている。]>>>
+  [blank_640x200.png -> string delegate] Ok=False Code=NoText Canceled=False BudgetBlocked=False CacheHit=False req=en-US used=en-US tokens=0/0/0 ms=6 translateMs=0 provider=<<<>>>
+    raw=<<<>>>
+    norm=<<<>>>
+    translated=<<<>>>
+    error=<<<未识别到可翻译的文字。>>>
+[PASS] 空图 OCR 成功但未识别到文字：Ok=false、ErrorCode=NoText、Error=未识别到可翻译的文字、翻译委托调用 0 次 | code=NoText calls=0 error=<<<未识别到可翻译的文字。>>>
+[PASS] 坏图：识别失败直接透传 InvalidImage，翻译委托调用 0 次 | 图片数据无效或已损坏，无法解码为 PNG：ArgumentException：Parameter is not valid.
+[PASS] 语言不支持：透传 LanguageUnsupported，翻译委托调用 0 次（不拿错误引擎文本去翻译） | 不支持的语言标签「zh-TW」；仅支持：ja(ja-JP)、en(en-US)、zh-CN(zh-Hans-CN/zh-Hans)。不会猜测或回退到其它语言。
+  [ja_dialog_white.png -> delegate throws] Ok=False Code=TranslationFailed Canceled=False BudgetBlocked=False CacheHit=False req=ja-JP used=ja tokens=0/0/0 ms=29 translateMs=0 provider=<<<>>>
+    raw=<<<勇 者 よ 、 目 を 覚 ま せ 。
+こ は 始 ま り の 村 だ 。
+宿 屋 で 休 ん で い く か い ?
+薬 草 を 三 つ 持 っ て い る 。>>>
+    norm=<<<勇者よ、目を覚ませ。
+こは始まりの村だ。
+宿屋で休んでいくかい?
+薬草を三つ持っている。>>>
+    translated=<<<>>>
+    error=<<<翻译调用失败：InvalidOperationException：boom-from-translator>>>
+[PASS] 翻译委托抛异常：Ok=false、ErrorCode=TranslationFailed、Error 含异常信息、保留 Raw/Normalized 供重试 | 翻译调用失败：InvalidOperationException：boom-from-translator
+[PASS] 翻译委托返回空白译文：Ok=false、ErrorCode=TranslationFailed、Error 含『没有返回可用译文』 | 翻译服务没有返回可用译文，请稍后重试或更换模型。
+  [ja_dialog_white.png -> delegate cancels] Ok=False Code=Canceled Canceled=True BudgetBlocked=False CacheHit=False req=ja-JP used=ja tokens=0/0/0 ms=82 translateMs=0 provider=<<<>>>
+    raw=<<<勇 者 よ 、 目 を 覚 ま せ 。
+こ は 始 ま り の 村 だ 。
+宿 屋 で 休 ん で い く か い ?
+薬 草 を 三 つ 持 っ て い る 。>>>
+    norm=<<<勇者よ、目を覚ませ。
+こは始まりの村だ。
+宿屋で休んでいくかい?
+薬草を三つ持っている。>>>
+    translated=<<<>>>
+    error=<<<已取消翻译。>>>
+[PASS] 翻译阶段取消：Ok=false、ErrorCode=Canceled、IsCanceled=true、Error=已取消翻译。、保留识别文本（委托确实被调用 1 次） | code=Canceled calls=1 error=<<<已取消翻译。>>>
+[PASS] 预取消：识别即返回 Canceled，翻译委托调用 0 次 | 已取消 OCR 识别。
+[PASS] 翻译委托为 null：Ok=false、ErrorCode=InvalidArgument、Error=翻译委托为空。、未产生副作用 | 翻译委托为空。
+  [recZh -> TranslateRecognizedAsync] Ok=True Code=None Canceled=False BudgetBlocked=False CacheHit=False req=zh-CN used=zh-Hans-CN tokens=0/0/0 ms=69 translateMs=0 provider=<<<>>>
+    raw=<<<勇 者 ， 你 终 于 醒 了 。
+这 里 是 起 始 之 村 ， 先 休 息 一 下 吧 。>>>
+    norm=<<<勇者，你终于醒了。
+这里是起始之村，先休息一下吧。>>>
+    translated=<<<ZH_MOCK[勇者，你终于醒了。
+这里是起始之村，先休息一下吧。]>>>
+[PASS] TranslateRecognizedAsync 复用识别结果：传入中文归一化文本、Ok=true、RawText/Lines/UsedLanguage 透传 | ZH_MOCK[勇者，你终于醒了。\n这里是起始之村，先休息一下吧。]
+[PASS] TranslateRecognizedAsync(null)：Ok=false、ErrorCode=InvalidArgument、Error=识别结果为空。 | 识别结果为空。
+[PASS] TranslateRecognizedAsync(空识别结果)：ErrorCode=NoText 且不调用委托 | 未识别到可翻译的文字。
+
+=== E. 屏幕指定区域截图→OCR→归一化→翻译（真实 GDI CopyFromScreen，短暂显示本进程测试窗口） ===
+[PASS] PixelRect.FromDip(10,20,100,50, 1.25,1.5) 向外取整得到物理像素 (12,30,126,75) | PixelRect { X = 12, Y = 30, Width = 126, Height = 75, Right = 138, Bottom = 105, IsEmpty = False }
+PrimaryScreen=PixelRect { X = 0, Y = 0, Width = 1920, Height = 1080, Right = 1920, Bottom = 1080, IsEmpty = False } | VirtualScreen=PixelRect { X = 0, Y = 0, Width = 1920, Height = 1080, Right = 1920, Bottom = 1080, IsEmpty = False }
+[PASS] 主屏/虚拟桌面物理像素边界有效（宽高 > 0） | primary=PixelRect { X = 0, Y = 0, Width = 1920, Height = 1080, Right = 1920, Bottom = 1080, IsEmpty = False } virtual=PixelRect { X = 0, Y = 0, Width = 1920, Height = 1080, Right = 1920, Bottom = 1080, IsEmpty = False }
+[PASS] 非法截图区域（宽=0）：Ok=false、ErrorCode=InvalidArgument、Error 含『截图区域无效』 | 截图区域无效：宽高必须为正（收到 0×50）。
+[PASS] 超大截图区域（宽 10001>上限 10000）：Ok=false、ErrorCode=InvalidArgument、Error 含『截图区域过大』 | 截图区域过大（10001×100），单边不得超过 10000 像素。
+[PASS] 预取消截图：Ok=false、ErrorCode=Canceled、Error=已取消截图。 | 已取消截图。
+test window: ActualW/H=920.0x420.0 dpiScale=1.00x1.00 PointToScreen=(160,120)-(1080,540) full=PixelRect { X = 160, Y = 120, Width = 920, Height = 420, Right = 1080, Bottom = 540, IsEmpty = False } topRegion=PixelRect { X = 168, Y = 128, Width = 904, Height = 198, Right = 1072, Bottom = 326, IsEmpty = False }
+  [capture full] Ok=True Code=None bytes=15317 ms=26 region=PixelRect { X = 160, Y = 120, Width = 920, Height = 420, Right = 1080, Bottom = 540, IsEmpty = False } error=<<<>>>
+[PASS] 真实区域截图（本进程测试窗口 920×420 物理像素）：Ok=true、PNG 魔数 89 50 4E 47、字节非空、Region=请求区域 | Ok=True bytes=15317 region=PixelRect { X = 160, Y = 120, Width = 920, Height = 420, Right = 1080, Bottom = 540, IsEmpty = False } error=<<<>>>
+  [capture full window -> RecognizeRegionAsync(en-US)] Ok=True Code=None IsEmpty=False req=en-US used=en-US lines=2 ms=53 captureMs=27 ocrMs=20 image=920x420 region=(160,120,920,420)
+    raw=<<<REGION OCR 2468
+OUTSIDE OMEGA 9753>>>
+    norm=<<<REGION OCR 2468
+OUTSIDE OMEGA 9753>>>
+    line raw=<<<REGION OCR 2468>>> norm=<<<REGION OCR 2468>>> rect=(47.0,38.0,407.0,35.0)
+    line raw=<<<OUTSIDE OMEGA 9753>>> norm=<<<OUTSIDE OMEGA 9753>>> rect=(46.0,245.0,457.0,30.0)
+[PASS] 截图整窗→OCR：Ok=true、UsedLanguage=en-US、Region=full、识别包含上下两段文字 REGION/OCR/2468 与 OUTSIDE/OMEGA/9753 | REGION OCR 2468\nOUTSIDE OMEGA 9753
+  [capture TOP half only -> RecognizeRegionAsync(en-US)] Ok=True Code=None IsEmpty=False req=en-US used=en-US lines=1 ms=30 captureMs=17 ocrMs=9 image=904x198 region=(168,128,904,198)
+    raw=<<<REGION OCR 2468>>>
+    norm=<<<REGION OCR 2468>>>
+    line raw=<<<REGION OCR 2468>>> norm=<<<REGION OCR 2468>>> rect=(39.0,30.0,407.0,35.0)
+[PASS] 指定子区域截图→OCR：只识别选区内的 REGION/OCR/2468，不包含选区外（下半窗）的 OUTSIDE/OMEGA/9753 | REGION OCR 2468
+  [capture TOP half -> RecognizeRegionAndTranslateAsync(en-US,string delegate)] Ok=True Code=None Canceled=False BudgetBlocked=False CacheHit=False req=en-US used=en-US tokens=0/0/0 ms=37 translateMs=0 provider=<<<>>>
+    raw=<<<REGION OCR 2468>>>
+    norm=<<<REGION OCR 2468>>>
+    translated=<<<EN_MOCK[REGION OCR 2468]>>>
+[PASS] 区域→OCR→归一化→翻译 一行编排：Ok=true、委托收到仅选区英文（保留 ASCII 空格、无 OMEGA）、译文=MOCK、OcrElapsedMs≥0 | seen=<<<REGION OCR 2468>>> translated=<<<EN_MOCK[REGION OCR 2468]>>>
+[PASS] 区域识别不支持的 zh-TW：LanguageUnsupported，不截屏（CaptureElapsedMs=0）也不回退 | code=LanguageUnsupported captureMs=0 error=<<<不支持的语言标签「zh-TW」；仅支持：ja(ja-JP)、en(en-US)、zh-CN(zh-Hans-CN/zh-Hans)。不会猜测或回退到其它语言。>>>
+
+=== F. 翻译复用真实 MainViewModel.TranslateClipboardTextAsync → GTBox.Core → 127.0.0.1 Mock（隔离数据目录） ===
+VM settings snapshot: ProviderId=openai SourceLang=ja TargetLang=zh-CN BaseUrl=http://127.0.0.1:49861/v1 Glossary=True Cache=True Budget=1000000 DataDir=E:\Downloads\DeepSeek\GTBox\tools\ocr-m2-test\work\data
+[PASS] 隔离环境：AppPaths.DataDir 位于 harness work/data 下，provider 指向 127.0.0.1 本地 Mock（非外网） | data=E:\Downloads\DeepSeek\GTBox\tools\ocr-m2-test\work\data baseUrl=http://127.0.0.1:49861/v1
+[PASS] VM 未启动本机翻译服务监听（TranslateClipboardTextAsync 单条管线） | LocalServerRunning=False
+  [REAL VM ja_dialog_white.png -> vm.TranslateClipboardTextAsync] Ok=True Code=None Canceled=False BudgetBlocked=False CacheHit=False req=ja-JP used=ja tokens=30/12/42 ms=262 translateMs=226 provider=<<<OpenAI 兼容接口（推荐）>>>
+    raw=<<<勇 者 よ 、 目 を 覚 ま せ 。
+こ は 始 ま り の 村 だ 。
+宿 屋 で 休 ん で い く か い ?
+薬 草 を 三 つ 持 っ て い る 。>>>
+    norm=<<<勇者よ、目を覚ませ。
+こは始まりの村だ。
+宿屋で休んでいくかい?
+薬草を三つ持っている。>>>
+    translated=<<<〔模拟译文〕勇士よ、目を覚ませ。
+こは始まりの村だ。
+宿屋で休んでいくかい?
+药草を三つ持っている。>>>
+Mock received (protected text sent to provider): {⟦1⟧よ、目を覚ませ。
+こは始まりの村だ。
+宿屋で休んでいくかい?
+⟦2⟧を三つ持っている。}
+[PASS] 真实 VM 委托：Ok=true、Error 为空、TranslatedText 非空、UsedLanguage 为 ja 实际标签、题头 Raw 保留 OCR 空格 | Ok=True UsedLanguage=ja Error=<<<>>>
+[PASS] OCR→归一化→VM→Core→Mock：发往 provider 恰好 1 次请求，真实 usage 30/12/42 与出参一致且已入账 +42 | requests 0->1 tokens=30/12/42 usage 0->42
+[PASS] 术语/占位保护复用：provider 收到的是含 ⟦…⟧ 占位符的受保护文本（不含原始『勇者』），最终译文恢复并强制为『勇士』且无残留占位符 | translated=<<<〔模拟译文〕勇士よ、目を覚ませ。\nこは始まりの村だ。\n宿屋で休んでいくかい?\n药草を三つ持っている。>>>
+[PASS] 真实 VM 返回元数据透传：ProviderName 非空、IsBudgetBlocked=false、TranslateElapsedMs≥0、ElapsedMs≥OcrElapsedMs | provider=<<<OpenAI 兼容接口（推荐）>>> translateMs=226 totalMs=262 ocrMs=29
+  [REAL VM second identical OCR (cache expected) -> vm.TranslateClipboardTextAsync] Ok=True Code=None Canceled=False BudgetBlocked=False CacheHit=True req=ja-JP used=ja tokens=0/0/0 ms=30 translateMs=0 provider=<<<OpenAI 兼容接口（推荐）>>>
+    raw=<<<勇 者 よ 、 目 を 覚 ま せ 。
+こ は 始 ま り の 村 だ 。
+宿 屋 で 休 ん で い く か い ?
+薬 草 を 三 つ 持 っ て い る 。>>>
+    norm=<<<勇者よ、目を覚ませ。
+こは始まりの村だ。
+宿屋で休んでいくかい?
+薬草を三つ持っている。>>>
+    translated=<<<〔模拟译文〕勇士よ、目を覚ませ。
+こは始まりの村だ。
+宿屋で休んでいくかい?
+药草を三つ持っている。>>>
+[PASS] 二次相同 OCR：共享缓存命中（CacheHit=true、tokens=0/0/0），provider 请求数不变、usage 不重复入账、译文与首轮相同 | CacheHit=True requests=1 usage=42 translated=<<<〔模拟译文〕勇士よ、目を覚ませ。\nこは始まりの村だ。\n宿屋で休んでいくかい?\n药草を三つ持っている。>>>
+[PASS] 隔离数据目录已落盘共享翻译缓存文件（AppPaths.CacheFile），且缓存位于 harness work 下 | CacheFile=E:\Downloads\DeepSeek\GTBox\tools\ocr-m2-test\work\data\translation-cache.json cacheCount=1
+  [REAL VM ja_small.png under exhausted budget -> vm.TranslateClipboardTextAsync] Ok=False Code=BudgetBlocked Canceled=False BudgetBlocked=True CacheHit=False req=ja-JP used=ja tokens=0/0/0 ms=20 translateMs=1 provider=<<<OpenAI 兼容接口（推荐）>>>
+    raw=<<<小 さ い 文 字 は 読 め る で し よ う か 。
+宿 屋 で 休 ん で い く か い ?>>>
+    norm=<<<小さい文字は読めるでしようか。
+宿屋で休んでいくかい?>>>
+    translated=<<<>>>
+    error=<<<累计 token 已达到预算上限（42 / 42），已阻止本机翻译服务继续请求。请到「设置」页提高预算上限或清零累计。>>>
+[PASS] 预算熔断复用：预算用尽时新 OCR 文本被拒绝（Ok=false、ErrorCode=BudgetBlocked、IsBudgetBlocked=true、Error 含『预算上限』、无译文） | code=BudgetBlocked blocked=True error=<<<累计 token 已达到预算上限（42 / 42），已阻止本机翻译服务继续请求。请到「设置」页提高预算上限或清零累计。>>> norm=<<<小さい文字は読めるでしようか。\n宿屋で休んでいくかい?>>>
+[PASS] 预算熔断时 provider 请求数不变、usage 不增加（未发外呼/未计费），OCR 识别结果仍保留供界面展示原文 | requests=1 usage=42 usedNow=42 used=ja lines=2
+[PASS] 接真实 VM 时空图仍为 NoText，不触发 provider 请求且不产生翻译计费 | code=NoText requests=1 error=<<<未识别到可翻译的文字。>>>
+
+汇总：通过 80 / 80，失败 0，跳过 0（PASS+FAIL 断言 80）

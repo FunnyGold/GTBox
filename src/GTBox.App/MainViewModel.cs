@@ -902,6 +902,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             OnPropertyChanged(nameof(MaxTokens));
             OnPropertyChanged(nameof(PromptPricePerMillion));
             OnPropertyChanged(nameof(CompletionPricePerMillion));
+            OnPropertyChanged(nameof(ProviderEnabled));
+            OnPropertyChanged(nameof(FallbackChainSummaryText));
             SaveSettingsDebounced();
         }
     }
@@ -915,6 +917,20 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         get => Settings.GetProvider(Settings.ProviderId).ApiKey;
         set { Settings.GetProvider(Settings.ProviderId).ApiKey = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    /// <summary>该引擎是否允许作为备用回退引擎（H4 FallbackProvider.BuildPlan 会跳过 Enabled=false 的引擎；不影响手动选为主引擎）。</summary>
+    public bool ProviderEnabled
+    {
+        get => Settings.GetProvider(Settings.ProviderId).Enabled;
+        set
+        {
+            if (Settings.GetProvider(Settings.ProviderId).Enabled == value) return;
+            Settings.GetProvider(Settings.ProviderId).Enabled = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(FallbackChainSummaryText));
+            SaveSettingsDebounced();
+        }
     }
 
     public string BaseUrl
@@ -1391,12 +1407,6 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         get => Settings.AutoBackupBeforePatch;
         set { Settings.AutoBackupBeforePatch = value; OnPropertyChanged(); SaveSettingsDebounced(); }
-    }
-
-    public bool InstallRuntimePlugin
-    {
-        get => Settings.InstallRuntimePlugin;
-        set { Settings.InstallRuntimePlugin = value; OnPropertyChanged(); SaveSettingsDebounced(); }
     }
 
     public string CacheStats => $"缓存 {Cache.Count} 条译文";

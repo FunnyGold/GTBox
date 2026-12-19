@@ -173,7 +173,6 @@ public sealed class AppSettings
     public ExtractionOptions Extraction { get; set; } = new();
     public bool AutoBackupBeforePatch { get; set; } = true;
     public int BackupKeepCount { get; set; } = 20;
-    public bool InstallRuntimePlugin { get; set; } = true;
     public string CheatHotkey { get; set; } = "F8";
     public bool CheatPanel { get; set; } = true;
     /// <summary>队列跑完后自动回写队列涉及的、已翻译的地图文件。</summary>
@@ -296,7 +295,6 @@ public sealed class AppSettings
         if (value is null) EmbedCalibrationPerGame.Remove(gameId);
         else EmbedCalibrationPerGame[gameId] = value;
     }
-    public string FontName { get; set; } = "Microsoft YaHei";
     public string LastGameId { get; set; } = "";
 
     /// <summary>上次在「运行」页签/窗口里跑过的游戏（用于「继续上次」）。</summary>
@@ -305,8 +303,6 @@ public sealed class AppSettings
     /// <summary>上下文范围：off / event（同一事件）/ map（整张地图）。</summary>
     public string ContextScope { get; set; } = "event";
     public bool CacheEnabled { get; set; } = true;
-    public double WindowWidth { get; set; } = 1200;
-    public double WindowHeight { get; set; } = 780;
     public List<ProviderSettings> Providers { get; set; } = new();
 
     public ProviderSettings GetProvider(string id)

@@ -1,0 +1,45 @@
+DATA=C:\Users\Administrator\AppData\Local\Temp\gtbox-h4-local-harness-8c133c2c06924e369ad973b70f5c3957 (isolated temp AppPaths)
+[PASS] 旧路径：空回退链主引擎成功，行为/文案/usage 与旧版一致 | ok=True text=<<<青：こんにちは>>> err=<<<>>> provider=openai/OpenAI 兼容接口 attempts=1 fbAttempts=0 fbUsed=False errors=0 tokens=11/7/18
+[PASS] 旧路径：主成功只发 1 次请求、总账只记一次、不调用备用端点 | 11/7/1 cumulative=18 hook=1 errors=0 req=1
+[PASS] 兼容：ServerTranslationResult 旧 6 参构造与解构保持可用，新字段仅 init 可选属性 | legacy=ok=True text=<<<t>>> err=<<<>>> provider=/ attempts=0 fbAttempts=0 fbUsed=False errors=0 tokens=1/2/3
+[PASS] 计划门控：唯一备用停用 → 计划无可用备用并标记原因 | 主引擎：OpenAI 兼容接口（推荐）（openai）；未配置可用的备用引擎；已跳过：libretranslate（该引擎已停用）
+[PASS] 旧路径：回退链全部被跳过时退回主引擎单次尝试，错误文案仍是旧版原文（不追加角色前缀） | ok=False text=<<<>>> err=<<<接口请求失败（HTTP 500）：翻译服务暂时出错，请稍后重试。 服务返回：{"error":"boom"}>>> provider=openai/OpenAI 兼容接口 attempts=1 fbAttempts=0 fbUsed=False errors=1 tokens=0/0/0
+[PASS] 旧路径：跳过链时只请求主引擎 1 次、备用 0 次、server.Errors=1、无 usage | chat=1 libre=0 errors=1
+[PASS] 回退：主 500 → 备用 LibreTranslate 成功，返回实际引擎/尝试次数/回退次数 | ok=True text=<<<备用译：こんにちは>>> err=<<<>>> provider=libretranslate/LibreTranslate attempts=2 fbAttempts=1 fbUsed=True errors=1 tokens=0/0/0 firstErr=主引擎「OpenAI 兼容接口」：接口请求失败（HTTP 500）：翻译服务暂时出错，请稍后重试。 服务返回：{"error":"boom"}
+[PASS] 回退：主/备各 1 次请求、备成功时 server.Errors 不增加、总账与回调不虚增 | reqs=[POST /v1/chat/completions,POST /translate] errors=0 ledger=0/0/0 cumulative=0
+[PASS] 回退：主 429 → 备用 Echo（免 HTTP）成功 | ok=True text=<<<【译】こんにちは>>> err=<<<>>> provider=echo/本地测试（回显） attempts=2 fbAttempts=1 fbUsed=True errors=1 tokens=0/0/0
+[PASS] 回退：429→Echo 只请求主 1 次，无 usage | reqs=[POST /v1/chat/completions] errors=0
+[PASS] 回退链：主 500 → 备用1 429 → 备用2 Echo 成功，按配置顺序继续且不回头 | ok=True text=<<<【译】チェーン>>> err=<<<>>> provider=echo/本地测试（回显） attempts=3 fbAttempts=2 fbUsed=True errors=2 tokens=0/0/0 reqs=[POST /v1/chat/completions,POST /translate]
+[PASS] 不可回退：主 HTTP 401 不尝试备用、错误写明原因且仅主 1 次请求 | ok=False text=<<<>>> err=<<<主引擎「OpenAI 兼容接口」：接口请求失败（HTTP 401）：请到「设置 → 翻译引擎」检查 API 密钥和接口地址。 服务返回：{"error":"boom"} （认证失败（401/403），请检查 API Key 与权限，未尝试后续备用引擎）>>> provider=openai/OpenAI 兼容接口 attempts=1 fbAttempts=0 fbUsed=False errors=2 tokens=0/0/0
+[PASS] 不可回退：主 HTTP 403 不尝试备用、错误写明原因且仅主 1 次请求 | ok=False text=<<<>>> err=<<<主引擎「OpenAI 兼容接口」：接口请求失败（HTTP 403）：请到「设置 → 翻译引擎」检查 API 密钥和接口地址。 服务返回：{"error":"boom"} （认证失败（401/403），请检查 API Key 与权限，未尝试后续备用引擎）>>> provider=openai/OpenAI 兼容接口 attempts=1 fbAttempts=0 fbUsed=False errors=2 tokens=0/0/0
+[PASS] 不可回退：主 HTTP 402 不尝试备用、错误写明原因且仅主 1 次请求 | ok=False text=<<<>>> err=<<<主引擎「OpenAI 兼容接口」：接口请求失败（HTTP 402）：请检查接口地址、模型名和请求参数后再试。 服务返回：{"error":"boom"} （额度或余额不足，请先处理账户额度，未尝试后续备用引擎）>>> provider=openai/OpenAI 兼容接口 attempts=1 fbAttempts=0 fbUsed=False errors=2 tokens=0/0/0
+[PASS] 不可回退：主 HTTP 456 不尝试备用、错误写明原因且仅主 1 次请求 | ok=False text=<<<>>> err=<<<主引擎「OpenAI 兼容接口」：接口请求失败（HTTP 456）：请检查接口地址、模型名和请求参数后再试。 服务返回：{"error":"boom"} （额度或余额不足，请先处理账户额度，未尝试后续备用引擎）>>> provider=openai/OpenAI 兼容接口 attempts=1 fbAttempts=0 fbUsed=False errors=2 tokens=0/0/0
+[PASS] 不可回退：主 HTTP 400 不尝试备用、错误写明原因且仅主 1 次请求 | ok=False text=<<<>>> err=<<<主引擎「OpenAI 兼容接口」：接口请求失败（HTTP 400）：请检查接口地址、模型名和请求参数后再试。 服务返回：{"error":"boom"} （请求或配置错误（4xx），请检查接口地址与模型名，未尝试后续备用引擎）>>> provider=openai/OpenAI 兼容接口 attempts=1 fbAttempts=0 fbUsed=False errors=2 tokens=0/0/0
+[PASS] 不可回退：主 HTTP 404 不尝试备用、错误写明原因且仅主 1 次请求 | ok=False text=<<<>>> err=<<<主引擎「OpenAI 兼容接口」：接口请求失败（HTTP 404）：请检查接口地址（Base URL）和模型名。 服务返回：{"error":"boom"} （请求或配置错误（4xx），请检查接口地址与模型名，未尝试后续备用引擎）>>> provider=openai/OpenAI 兼容接口 attempts=1 fbAttempts=0 fbUsed=False errors=2 tokens=0/0/0
+[PASS] 不可回退：主引擎缺 Key → 不回退、不发 HTTP、中文错误含配置缺失原因 | ok=False text=<<<>>> err=<<<主引擎「OpenAI 兼容接口」：未填写 API Key（设置 → 翻译引擎） （配置缺失（如 API Key），不属于可回退错误，未尝试后续备用引擎）>>> provider=openai/OpenAI 兼容接口 attempts=1 fbAttempts=0 fbUsed=False errors=2 tokens=0/0/0
+[PASS] 回退：主 200 非 JSON 无效响应 → 备用 Libre 成功 | ok=True text=<<<坏响应后：こんにちは>>> err=<<<>>> provider=libretranslate/LibreTranslate attempts=2 fbAttempts=1 fbUsed=True errors=1 tokens=0/0/0 firstErr=主引擎「OpenAI 兼容接口」：接口响应无法解析（返回内容不是 JSON）。 服务返回：这不是 JSON
+[PASS] 回退 usage：主空正文带 usage 60 → Echo 成功，结果 usage 回退成功那次（0），错误摘要保留 | ok=True text=<<<【译】こんにちは>>> err=<<<>>> provider=echo/本地测试（回显） attempts=2 fbAttempts=1 fbUsed=True errors=1 tokens=0/0/0 firstErr=主引擎「OpenAI 兼容接口」：模型没有返回译文。 请尝试调大「最大输出 tokens」，或更换模型后重试。
+[PASS] 回退 usage：失败尝试的 50/10 只入账一次，回调一次、UsageRequests=1 | 50/10/1 cumulative=60 hook=1 errors=0
+[PASS] 回退 usage：主空正文 60 → Libre 成功，只入账 60 一次（40+20）且结果 tokens=0 | ok=True text=<<<Libre：こんにちは>>> err=<<<>>> provider=libretranslate/LibreTranslate attempts=2 fbAttempts=1 fbUsed=True errors=1 tokens=0/0/0 40/20/1 cumulative=60 hook=1
+[PASS] 回退：主 HTTP 408（超时分类）→ 备用 Libre 成功 | ok=True text=<<<408后：こんにちは>>> err=<<<>>> provider=libretranslate/LibreTranslate attempts=2 fbAttempts=1 fbUsed=True errors=1 tokens=0/0/0
+[PASS] 回退：主连接拒绝（网络错误）→ 备用 Echo 成功，零 HTTP 请求、零 usage | ok=True text=<<<【译】こんにちは>>> err=<<<>>> provider=echo/本地测试（回显） attempts=2 fbAttempts=1 fbUsed=True errors=1 tokens=0/0/0 firstErr=主引擎「OpenAI 兼容接口」：无法连接翻译接口：由于目标计算机积极拒绝，无法连接。 (127.0.0.1:55946)
+[PASS] 回退：真实请求超时（约 10s）→ 备用 Echo 成功，错误摘要含超时 | ok=True text=<<<【译】タイムアウト>>> err=<<<>>> provider=echo/本地测试（回显） attempts=2 fbAttempts=1 fbUsed=True errors=1 tokens=0/0/0 elapsed=10005ms
+[PASS] 取消：进入时已取消 → 0 HTTP 请求、立即失败、不尝试备用、不记 usage | ok=False text=<<<>>> err=<<<A task was canceled.>>> provider=openai/OpenAI 兼容接口 attempts=1 fbAttempts=0 fbUsed=False errors=1 tokens=0/0/0 reqs=0
+[PASS] 取消：主请求在途取消 → 快速返回（<2s）、备用 0 请求、FallbackUsed=false、Errors=1 | ok=False text=<<<>>> err=<<<The operation was canceled.>>> provider=openai/OpenAI 兼容接口 attempts=1 fbAttempts=0 fbUsed=False errors=1 tokens=0/0/0 elapsed=1ms reqs=[POST /v1/chat/completions]
+[PASS] 预算：入口已达上限 → 中文预算提示、0 尝试、主/备均 0 请求、Errors 不增加 | ok=False text=<<<>>> err=<<<累计 token 已达到预算上限（100 / 100），已阻止本机翻译服务继续请求。请到「设置」页提高预算上限或清零累计。>>> provider=openai/OpenAI 兼容接口（推荐） attempts=0 fbAttempts=0 fbUsed=False errors=0 tokens=0/0/0 reqs=0 70/30/0 cumulative=100
+[PASS] 预算：主失败 usage 105 推过预算 100 → 回退前熔断，备用 0 请求、中文含预算上限/后续备用引擎 | ok=False text=<<<>>> err=<<<累计 token 已达到预算上限（105 / 100），已阻止本机翻译服务继续请求后续备用引擎。请到「设置」页提高预算上限或清零累计。>>> provider=openai/OpenAI 兼容接口 attempts=1 fbAttempts=0 fbUsed=False errors=1 tokens=80/25/105
+[PASS] 预算：熔断前失败尝试 usage 80/25 正常入账一次、回调一次、Errors 不增加 | 80/25/1 cumulative=105 hook=1 errors=0
+[PASS] 预算：主失败 usage 40 未达上限 100 → 仍回退 Libre 成功，总账 40/10 只记一次 | ok=True text=<<<予算内：まだ予算内>>> err=<<<>>> provider=libretranslate/LibreTranslate attempts=2 fbAttempts=1 fbUsed=True errors=1 tokens=0/0/0 30/10/1 cumulative=40
+[PASS] 门控：ProviderEnabled=false 的备用被跳过，后续已启用备用 Echo 接手成功 | ok=True text=<<<【译】こんにちは>>> err=<<<>>> provider=echo/本地测试（回显） attempts=2 fbAttempts=1 fbUsed=True errors=1 tokens=0/0/0 reqs=[POST /v1/chat/completions]
+[PASS] 付费保护：未开启 FallbackAllowPaidProviders 时 openai 备用被跳过并说明费用原因 | ok=False text=<<<>>> err=<<<LibreTranslate HTTP 500: {"error":"boom"}>>> provider=libretranslate/LibreTranslate attempts=1 fbAttempts=0 fbUsed=False errors=1 tokens=0/0/0 plan=主引擎：LibreTranslate（libretranslate）；未配置可用的备用引擎；已跳过：openai（可能产生额外费用，未开启「允许回退到付费/计价引擎」）
+[PASS] 付费保护：显式允许后付费备用 OpenAI 兼容接口接手成功，usage 5/5/10 入账一次 | ok=True text=<<<OpenAI：こんにちは>>> err=<<<>>> provider=openai/OpenAI 兼容接口 attempts=2 fbAttempts=1 fbUsed=True errors=1 tokens=5/5/10 5/5/1 cumulative=10
+[PASS] 保护/还原：主 500 → 备用 Libre 成功后仍按 GameId 还原术语与控制码（Hero→勇者、Guild→公会、\N[1]） | ok=True text=<<<备用：勇者 は \N[1] を 公会 に>>> err=<<<>>> provider=libretranslate/LibreTranslate attempts=2 fbAttempts=1 fbUsed=True errors=1 tokens=0/0/0
+[PASS] 保护/还原：发给备用引擎的是占位符文本（不含 Hero/Guild/\N[1]），术语与控制码互不干扰 | q=<<<〖2〗 は ⟦G1⟧ を 〖1〗 に>>>
+[PASS] 缓存：同一文本二次请求命中缓存 → 0 新请求/0 usage/0 回调，预算拦截前直接返回旧译文 | ok=True text=<<<备用：勇者 は \N[1] を 公会 に>>> err=<<<>>> provider=openai/OpenAI 兼容接口（推荐） attempts=0 fbAttempts=0 fbUsed=False errors=0 tokens=0/0/0 cacheHits=1 chat=1 libre=1
+[PASS] GameId 语义不变：未指定 GameId 时使用全局术语（Hero→英雄），回退成功后控制码仍还原 | ok=True text=<<<备用：英雄 は \N[1] を 公会 に>>> err=<<<>>> provider=libretranslate/LibreTranslate attempts=2 fbAttempts=1 fbUsed=True errors=1 tokens=0/0/0
+[PASS] HTTP 本机服务：启动 | 已启动：http://127.0.0.1:55973
+[PASS] HTTP /translate：主 500 → 备用 Libre 成功并返回 200 译文 | status=200 body=<<<HTTP备用：こんにちは>>>
+[PASS] HTTP /v1/chat/completions：经回退链返回 200、译文正确、model 仍为 gtbox-主引擎、usage=0 | status=200 body={"id":"gtbox-2","object":"chat.completion","created":1797682052,"model":"gtbox-openai","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","content":"HTTP备用：こんにちは"}}],"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}
+[PASS] HTTP 本机服务：两次请求各自主 1 次 + 备 1 次，无 usage、Errors=0、回调=0 | chat=2 libre=2 errors=0
+[PASS] HTTP 本机服务：停止
+SUMMARY: 43/43 passed
