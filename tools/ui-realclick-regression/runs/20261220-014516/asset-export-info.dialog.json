@@ -1,0 +1,10 @@
+{
+    "label":  "asset-export-info",
+    "at":  "2026-12-20T01:45:26.7803775+08:00",
+    "hwnd":  "0x17709E2",
+    "title":  "GTBox",
+    "message":  "GTBOX\n · 通知\nGTBox\n已导出翻译记忆+术语资产包：\nE:\\Downloads\\DeepSeek\\GTBox\\docs\\design-constructivist\\DemoMv 真实点击回归.gtbpack\n\n术语 3 条；翻译记忆 4 条（已译句子，未译/空译文不导出）\n大小 1,210 字节 · 格式版本 v1\n\n包内只含术语和已译句子，不包含 API Key、翻译缓存、项目路径或设置。\n导入到另一个项目后，同语言对、原文逐字相同的句子会直接复用译文，不再调用翻译引擎。\n知道了",
+    "okName":  "知道了",
+    "cancelName":  "",
+    "windowClass":  "HwndWrapper[GTBox;;1e99d0cf-82b1-4217-8c6d-ea7f54e0c6e3]"
+}

@@ -1,0 +1,15 @@
+{
+    "label":  "asset-import-open",
+    "at":  "2026-12-20T01:45:50.5892200+08:00",
+    "title":  "导入翻译记忆+术语资产包",
+    "path":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick\\out\\DemoMv-UR.gtbpack",
+    "pathSet":  true,
+    "setMethod":  "Win32.WM_SETTEXT(edit=0x8C09AE,id=1148,parentId=1148,w=511)",
+    "clicked":  true,
+    "clickMethod":  "Win32.PostMessage(BM_CLICK,name=打开(\u0026O),id=1)+WM_COMMAND(IDOK)",
+    "closed":  false,
+    "editHwnd":  "0x8C09AE",
+    "editId":  1148,
+    "buttonName":  "打开(\u0026O)",
+    "buttonId":  1
+}

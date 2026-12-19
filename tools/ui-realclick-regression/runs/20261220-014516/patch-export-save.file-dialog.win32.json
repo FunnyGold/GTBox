@@ -1,0 +1,758 @@
+{
+    "label":  "patch-export-save",
+    "at":  "2026-12-20T01:45:29.2432168+08:00",
+    "title":  "导出可分享汉化补丁包",
+    "hwnd":  "0x4A0A2C",
+    "children":  [
+                     {
+                         "hwnd":  "0x220A6A",
+                         "cls":  "DUIViewWndClassName",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      328,
+                                      197,
+                                      944,
+                                      386
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x320A16",
+                         "cls":  "DirectUIHWND",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      328,
+                                      197,
+                                      944,
+                                      386
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x180A8E",
+                         "cls":  "FloatNotifySink",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      453,
+                                      494,
+                                      814,
+                                      25
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x190AA4",
+                         "cls":  "ComboBox",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      453,
+                                      494,
+                                      814,
+                                      25
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0xCA09A2",
+                         "cls":  "Edit",
+                         "text":  "",
+                         "id":  1001,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      456,
+                                      497,
+                                      791,
+                                      19
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0xB0ABA",
+                         "cls":  "CtrlNotifySink",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      330,
+                                      229,
+                                      133,
+                                      254
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x9A0980",
+                         "cls":  "NamespaceTreeControl",
+                         "text":  "命名空间树状控制项",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      330,
+                                      229,
+                                      133,
+                                      254
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x14809FC",
+                         "cls":  "Static",
+                         "text":  "命名空间树状控制项",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  false,
+                         "enabled":  true,
+                         "rect":  [
+                                      330,
+                                      229,
+                                      0,
+                                      0
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0xDD097A",
+                         "cls":  "SysTreeView32",
+                         "text":  "导航窗格",
+                         "id":  100,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      330,
+                                      229,
+                                      133,
+                                      254
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0xA0ACA",
+                         "cls":  "CtrlNotifySink",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      467,
+                                      229,
+                                      805,
+                                      254
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0xC309BE",
+                         "cls":  "SHELLDLL_DefView",
+                         "text":  "ShellView",
+                         "id":  1121,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      467,
+                                      229,
+                                      805,
+                                      254
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x3B09C8",
+                         "cls":  "DirectUIHWND",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  1121,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      467,
+                                      229,
+                                      805,
+                                      254
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x7F0A52",
+                         "cls":  "CtrlNotifySink",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  false,
+                         "enabled":  true,
+                         "rect":  [
+                                      467,
+                                      229,
+                                      0,
+                                      0
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x11F0A06",
+                         "cls":  "ScrollBar",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  false,
+                         "enabled":  true,
+                         "rect":  [
+                                      467,
+                                      229,
+                                      0,
+                                      0
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x1F006B6",
+                         "cls":  "CtrlNotifySink",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  false,
+                         "enabled":  true,
+                         "rect":  [
+                                      467,
+                                      229,
+                                      0,
+                                      0
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0xC0ACC",
+                         "cls":  "ScrollBar",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  false,
+                         "enabled":  true,
+                         "rect":  [
+                                      467,
+                                      229,
+                                      0,
+                                      0
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0xF0AB4",
+                         "cls":  "FloatNotifySink",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  false,
+                         "enabled":  true,
+                         "rect":  [
+                                      328,
+                                      197,
+                                      0,
+                                      0
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0xC0AC8",
+                         "cls":  "Button",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  false,
+                         "enabled":  true,
+                         "rect":  [
+                                      328,
+                                      197,
+                                      0,
+                                      0
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0xD0AA0",
+                         "cls":  "FloatNotifySink",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      453,
+                                      521,
+                                      814,
+                                      25
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0xF40960",
+                         "cls":  "ComboBox",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      453,
+                                      521,
+                                      814,
+                                      25
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x1F509A6",
+                         "cls":  "ToolbarWindow32",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      338,
+                                      604,
+                                      100,
+                                      21
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x92091A",
+                         "cls":  "Button",
+                         "text":  "保存(\u0026S)",
+                         "id":  1,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      1067,
+                                      599,
+                                      88,
+                                      26
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x8B09AE",
+                         "cls":  "Button",
+                         "text":  "取消",
+                         "id":  2,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      1167,
+                                      599,
+                                      88,
+                                      26
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x4A0A7C",
+                         "cls":  "ScrollBar",
+                         "text":  "",
+                         "id":  -1,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      1255,
+                                      625,
+                                      17,
+                                      17
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0xD50A08",
+                         "cls":  "Static",
+                         "text":  "",
+                         "id":  1092,
+                         "parentId":  0,
+                         "visible":  false,
+                         "enabled":  true,
+                         "rect":  [
+                                      445,
+                                      152,
+                                      516,
+                                      19
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0xEE0A58",
+                         "cls":  "Static",
+                         "text":  "",
+                         "id":  1091,
+                         "parentId":  0,
+                         "visible":  false,
+                         "enabled":  true,
+                         "rect":  [
+                                      337,
+                                      156,
+                                      79,
+                                      34
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x5309CA",
+                         "cls":  "Static",
+                         "text":  "",
+                         "id":  1093,
+                         "parentId":  0,
+                         "visible":  false,
+                         "enabled":  true,
+                         "rect":  [
+                                      445,
+                                      177,
+                                      518,
+                                      26
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x1B50676",
+                         "cls":  "ListBox",
+                         "text":  "",
+                         "id":  1120,
+                         "parentId":  0,
+                         "visible":  false,
+                         "enabled":  true,
+                         "rect":  [
+                                      328,
+                                      197,
+                                      639,
+                                      422
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x460942",
+                         "cls":  "Static",
+                         "text":  "",
+                         "id":  1095,
+                         "parentId":  0,
+                         "visible":  false,
+                         "enabled":  true,
+                         "rect":  [
+                                      458,
+                                      141,
+                                      797,
+                                      0
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0xF0A9C",
+                         "cls":  "Button",
+                         "text":  "帮助(\u0026H)",
+                         "id":  1038,
+                         "parentId":  0,
+                         "visible":  false,
+                         "enabled":  false,
+                         "rect":  [
+                                      788,
+                                      632,
+                                      88,
+                                      30
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x4E0A0C",
+                         "cls":  "WorkerW",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      328,
+                                      141,
+                                      944,
+                                      56
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x2BF09F2",
+                         "cls":  "ReBarWindow32",
+                         "text":  "",
+                         "id":  40965,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      328,
+                                      141,
+                                      944,
+                                      56
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x9F09C0",
+                         "cls":  "TravelBand",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  40965,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      328,
+                                      150,
+                                      100,
+                                      34
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0xD80940",
+                         "cls":  "ToolbarWindow32",
+                         "text":  "导航按钮",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      332,
+                                      152,
+                                      96,
+                                      32
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x27309D6",
+                         "cls":  "UpBand",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  40965,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      428,
+                                      149,
+                                      36,
+                                      36
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0xCD0924",
+                         "cls":  "ToolbarWindow32",
+                         "text":  "上区段",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      428,
+                                      152,
+                                      36,
+                                      36
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x820A28",
+                         "cls":  "Address Band Root",
+                         "text":  "",
+                         "id":  41477,
+                         "parentId":  40965,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      464,
+                                      141,
+                                      583,
+                                      53
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x170A44",
+                         "cls":  "msctls_progress32",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  41477,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      466,
+                                      151,
+                                      579,
+                                      35
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x8708C2",
+                         "cls":  "Breadcrumb Parent",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      466,
+                                      151,
+                                      503,
+                                      35
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x11C09B4",
+                         "cls":  "ToolbarWindow32",
+                         "text":  "地址: E:\\Downloads\\DeepSeek\\GTBox\\docs\\design-constructivist",
+                         "id":  1001,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      472,
+                                      151,
+                                      497,
+                                      35
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x1650992",
+                         "cls":  "ToolbarWindow32",
+                         "text":  "地址区段",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      969,
+                                      151,
+                                      76,
+                                      35
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0xDF07E2",
+                         "cls":  "ComboBoxEx32",
+                         "text":  "",
+                         "id":  41477,
+                         "parentId":  0,
+                         "visible":  false,
+                         "enabled":  true,
+                         "rect":  [
+                                      466,
+                                      151,
+                                      503,
+                                      35
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x4B09BA",
+                         "cls":  "ComboBox",
+                         "text":  "",
+                         "id":  41477,
+                         "parentId":  41477,
+                         "visible":  false,
+                         "enabled":  true,
+                         "rect":  [
+                                      466,
+                                      151,
+                                      503,
+                                      35
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x1570A76",
+                         "cls":  "Edit",
+                         "text":  "",
+                         "id":  41477,
+                         "parentId":  41477,
+                         "visible":  false,
+                         "enabled":  true,
+                         "rect":  [
+                                      490,
+                                      160,
+                                      453,
+                                      17
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0xB0AC4",
+                         "cls":  "SeparatorBand",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  40965,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      1051,
+                                      167,
+                                      6,
+                                      1
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x1C6089E",
+                         "cls":  "UniversalSearchBand",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  40965,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      1057,
+                                      147,
+                                      204,
+                                      41
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x1F0860",
+                         "cls":  "Search Box",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      1057,
+                                      150,
+                                      204,
+                                      37
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x860A1C",
+                         "cls":  "SearchEditBoxWrapperClass",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      1062,
+                                      150,
+                                      194,
+                                      37
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0x1B09FE",
+                         "cls":  "DirectUIHWND",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  0,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      1062,
+                                      150,
+                                      194,
+                                      37
+                                  ]
+                     },
+                     {
+                         "hwnd":  "0xD60A4E",
+                         "cls":  "SeparatorBand",
+                         "text":  "",
+                         "id":  0,
+                         "parentId":  40965,
+                         "visible":  true,
+                         "enabled":  true,
+                         "rect":  [
+                                      1265,
+                                      167,
+                                      7,
+                                      1
+                                  ]
+                     }
+                 ]
+}

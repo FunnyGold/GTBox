@@ -1,0 +1,296 @@
+[
+    {
+        "hwnd":  "0xF0BAA",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "Auto-Suggest Dropdown"
+    },
+    {
+        "hwnd":  "0x60ACC",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "Auto-Suggest Dropdown"
+    },
+    {
+        "hwnd":  "0x130D6E",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "Auto-Suggest Dropdown"
+    },
+    {
+        "hwnd":  "0xD0B04",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0x20AEA",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0x2A0C20",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0x8B0A94",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0x240E78",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "Auto-Suggest Dropdown"
+    },
+    {
+        "hwnd":  "0x100B18",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0xF0D0C",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "ComboLBox"
+    },
+    {
+        "hwnd":  "0x2E0E50",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0xCB08F8",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "_SearchEditBoxFakeWindow"
+    },
+    {
+        "hwnd":  "0x20AD4",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0x20AB8",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0xC209A2",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0x2A0A16",
+        "visible":  true,
+        "enabled":  true,
+        "title":  "导出可分享汉化补丁包",
+        "cls":  "#32770"
+    },
+    {
+        "hwnd":  "0x60ABC",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0xDF0944",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "_SearchEditBoxFakeWindow"
+    },
+    {
+        "hwnd":  "0x17009E2",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0x19B0A04",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0x1AE0676",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0x3E0A2C",
+        "visible":  true,
+        "enabled":  true,
+        "title":  "导出翻译记忆+术语资产包",
+        "cls":  "#32770"
+    },
+    {
+        "hwnd":  "0x14109FC",
+        "visible":  true,
+        "enabled":  false,
+        "title":  "GTBox — 游戏翻译工作台",
+        "cls":  "HwndWrapper[GTBox;;2a5fd533-1cd9-4114-9b9b-ea299a08a96a]"
+    },
+    {
+        "hwnd":  "0x110E6E",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "ComboLBox"
+    },
+    {
+        "hwnd":  "0x670A54",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0xF0CB8",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "ComboLBox"
+    },
+    {
+        "hwnd":  "0x12D037A",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0x5308DC",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "ComboLBox"
+    },
+    {
+        "hwnd":  "0x580C1C",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "ComboLBox"
+    },
+    {
+        "hwnd":  "0x60ACE",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0x40AC4",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "ComboLBox"
+    },
+    {
+        "hwnd":  "0x7B0A28",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "WorkerW"
+    },
+    {
+        "hwnd":  "0x610702",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "GroupyListen33196",
+        "cls":  "Static"
+    },
+    {
+        "hwnd":  "0xA308CA",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "HwndWrapper[GTBox;;31dc7e1c-7b3f-42cc-bbd2-771896787603]"
+    },
+    {
+        "hwnd":  "0x180D36",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "HwndWrapper[GTBox;;57c30ac1-2159-4e20-9ad7-a48ca007b7e0]"
+    },
+    {
+        "hwnd":  "0x239077C",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "SystemResourceNotifyWindow",
+        "cls":  "HwndWrapper[GTBox;;f89cc2a3-23e4-417f-96b8-3371baccc920]"
+    },
+    {
+        "hwnd":  "0x920980",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "MediaContextNotificationWindow",
+        "cls":  "HwndWrapper[GTBox;;ecc60d74-992d-4361-bc71-fa7e83588139]"
+    },
+    {
+        "hwnd":  "0x4209BA",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "CiceroUIWndFrame",
+        "cls":  "CiceroUIWndFrame"
+    },
+    {
+        "hwnd":  "0xF00922",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "MSCTFIME UI",
+        "cls":  "MSCTFIME UI"
+    },
+    {
+        "hwnd":  "0x1EC09A6",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "Default IME",
+        "cls":  "IME"
+    },
+    {
+        "hwnd":  "0x162097C",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "CiceroUIWndFrame",
+        "cls":  "CiceroUIWndFrame"
+    },
+    {
+        "hwnd":  "0x12E0646",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "Default IME",
+        "cls":  "IME"
+    }
+]

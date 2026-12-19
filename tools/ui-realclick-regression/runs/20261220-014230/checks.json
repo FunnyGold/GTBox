@@ -1,0 +1,267 @@
+{
+    "stamp":  "20261220-014230",
+    "at":  "2026-12-20T01:44:46.7727318+08:00",
+    "checks":  [
+                   {
+                       "id":  "UI-01",
+                       "desc":  "真实 Debug GTBox 启动并进入新 Shell 主界面，加载隔离项目",
+                       "ok":  true,
+                       "detail":  "pid=29252；导出资产包/汉化补丁按钮可用",
+                       "at":  "2026-12-20T01:42:35.7840113+08:00"
+                   },
+                   {
+                       "id":  "ASSET-EXPORT-01",
+                       "desc":  "UIA 找到并点击「导出资产包…」",
+                       "ok":  true,
+                       "detail":  "buttonName=«导出翻译记忆术语资产包»",
+                       "at":  "2026-12-20T01:42:38.3720206+08:00"
+                   },
+                   {
+                       "id":  "ASSET-EXPORT-02",
+                       "desc":  "原生 SaveFileDialog(#32770) 出现，填入输出路径并点「保存」关闭",
+                       "ok":  false,
+                       "detail":  "title=«导出翻译记忆+术语资产包» edit=«»/aid= button=«» set= click= path=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick\\out\\DemoMv-UR.gtbpack",
+                       "at":  "2026-12-20T01:42:39.7594801+08:00"
+                   },
+                   {
+                       "id":  "ASSET-EXPORT-03",
+                       "desc":  "导出完成 Info 框弹出",
+                       "ok":  false,
+                       "detail":  "未等到 Info 框",
+                       "at":  "2026-12-20T01:42:57.8174724+08:00"
+                   },
+                   {
+                       "id":  "ASSET-EXPORT-05",
+                       "desc":  "审计目录存在 .gtbpack 成品文件且大小 \u003e 0",
+                       "ok":  false,
+                       "detail":  "path=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick\\out\\DemoMv-UR.gtbpack；size=0；bytes",
+                       "at":  "2026-12-20T01:42:57.8236896+08:00"
+                   },
+                   {
+                       "id":  "PATCH-EXPORT-01",
+                       "desc":  "UIA 找到并点击「导出汉化补丁…」",
+                       "ok":  true,
+                       "detail":  "",
+                       "at":  "2026-12-20T01:42:58.8378318+08:00"
+                   },
+                   {
+                       "id":  "PATCH-EXPORT-02",
+                       "desc":  "原生 SaveFileDialog(#32770) 出现，填入输出路径并点「保存」关闭",
+                       "ok":  false,
+                       "detail":  "title=«导出可分享汉化补丁包» edit=«»/aid= button=«» set= click= path=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick\\out\\DemoMv-UR.gtboxpatch",
+                       "at":  "2026-12-20T01:43:00.2837718+08:00"
+                   },
+                   {
+                       "id":  "PATCH-EXPORT-03",
+                       "desc":  "导出完成 Info 框弹出",
+                       "ok":  false,
+                       "detail":  "未等到 Info 框",
+                       "at":  "2026-12-20T01:43:18.4146481+08:00"
+                   },
+                   {
+                       "id":  "PATCH-EXPORT-05",
+                       "desc":  "审计目录存在 .gtboxpatch 成品文件且大小 \u003e 0",
+                       "ok":  false,
+                       "detail":  "path=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick\\out\\DemoMv-UR.gtboxpatch；size=0；bytes",
+                       "at":  "2026-12-20T01:43:18.4201394+08:00"
+                   },
+                   {
+                       "id":  "UI-02",
+                       "desc":  "接收方隔离数据启动成功，项目加载（导出按钮可用）",
+                       "ok":  true,
+                       "detail":  "pid=34144",
+                       "at":  "2026-12-20T01:43:22.8079573+08:00"
+                   },
+                   {
+                       "id":  "ASSET-IMPORT-01",
+                       "desc":  "UIA 找到并点击「导入资产包…」",
+                       "ok":  true,
+                       "detail":  "",
+                       "at":  "2026-12-20T01:43:24.8343052+08:00"
+                   },
+                   {
+                       "id":  "ASSET-IMPORT-02",
+                       "desc":  "原生 OpenFileDialog(#32770) 出现，填入资产包路径并点「打开」关闭",
+                       "ok":  false,
+                       "detail":  "title=«导入翻译记忆+术语资产包» edit=«»/aid= button=«» set= click=",
+                       "at":  "2026-12-20T01:43:26.3931806+08:00"
+                   },
+                   {
+                       "id":  "ASSET-IMPORT-03",
+                       "desc":  "资产包导入预检确认框弹出",
+                       "ok":  false,
+                       "detail":  "未等到确认框",
+                       "at":  "2026-12-20T01:43:46.4063787+08:00"
+                   },
+                   {
+                       "id":  "ASSET-DATA-01",
+                       "desc":  "glossary.json 落盘：新增 旅人→旅行者、魔王→魔王大人；锁定冲突 勇者→旧本地译名 保留；普通冲突 史莱姆→史莱姆旧译 保留（只新增不覆盖）",
+                       "ok":  false,
+                       "detail":  "disk=勇者→旧本地译名(locked=True)、史莱姆→史莱姆旧译(locked=False)",
+                       "at":  "2026-12-20T01:43:46.4287272+08:00"
+                   },
+                   {
+                       "id":  "ASSET-DATA-02",
+                       "desc":  "Data\\translation-memory.json 落盘：共 4 条人工 TM（含 おはよう→早上好 与 3 条项目已译），全部绑定当前游戏 ur-demo-mv",
+                       "ok":  false,
+                       "detail":  "count=0；gameIds=；originals=",
+                       "at":  "2026-12-20T01:43:46.4356712+08:00"
+                   },
+                   {
+                       "id":  "PATCH-IMPORT-01",
+                       "desc":  "UIA 找到并点击「导入汉化补丁…」",
+                       "ok":  true,
+                       "detail":  "",
+                       "at":  "2026-12-20T01:43:48.3207975+08:00"
+                   },
+                   {
+                       "id":  "PATCH-IMPORT-02",
+                       "desc":  "原生 OpenFileDialog(#32770) 出现，填入补丁包路径并点「打开」关闭",
+                       "ok":  false,
+                       "detail":  "title=«导入可分享汉化补丁包» edit=«»/aid= button=«» set= click=",
+                       "at":  "2026-12-20T01:43:49.6284268+08:00"
+                   },
+                   {
+                       "id":  "PATCH-IMPORT-03",
+                       "desc":  "补丁导入预检确认框弹出",
+                       "ok":  false,
+                       "detail":  "未等到确认框",
+                       "at":  "2026-12-20T01:44:09.7640276+08:00"
+                   },
+                   {
+                       "id":  "PATCH-DATA-01",
+                       "desc":  "隔离项目文件落盘：ur-1 空译→旅行者，欢迎。；ur-3 空译→竟能来到这里啊，勇者。；ur-2 旧译保留值 未被覆盖",
+                       "ok":  false,
+                       "detail":  "ur-1=«»；ur-2=«旧译保留值»；ur-3=«»",
+                       "at":  "2026-12-20T01:44:19.9614001+08:00"
+                   },
+                   {
+                       "id":  "PATCH-DATA-02",
+                       "desc":  "两次导入前后隔离游戏目录全部文件 SHA-256 完全一致（不改动游戏文件）",
+                       "ok":  true,
+                       "detail":  "files=11",
+                       "at":  "2026-12-20T01:44:20.0163553+08:00"
+                   },
+                   {
+                       "id":  "UI-03",
+                       "desc":  "应用重启成功，项目重新载入",
+                       "ok":  true,
+                       "detail":  "pid=36400",
+                       "at":  "2026-12-20T01:44:25.4054561+08:00"
+                   },
+                   {
+                       "id":  "RESTART-01",
+                       "desc":  "重启后翻译列表 TextBox 读回补丁写入结果：旅行者，欢迎。/旧译保留值/竟能来到这里啊，勇者。",
+                       "ok":  false,
+                       "detail":  "editors=«» ; «旧译保留值» ; «»",
+                       "at":  "2026-12-20T01:44:26.9696950+08:00"
+                   },
+                   {
+                       "id":  "RESTART-02",
+                       "desc":  "重启后隔离数据仍在：glossary.json 4 条、translation-memory.json 4 条",
+                       "ok":  false,
+                       "detail":  "glossary=2；tm=0",
+                       "at":  "2026-12-20T01:44:26.9844923+08:00"
+                   },
+                   {
+                       "id":  "EDIT-01",
+                       "desc":  "UIA 点击「查找替换…」展开面板，出现「撤销上条编辑」按钮且初始禁用",
+                       "ok":  true,
+                       "detail":  "enabled=False",
+                       "at":  "2026-12-20T01:44:28.8215468+08:00"
+                   },
+                   {
+                       "id":  "EDIT-02",
+                       "desc":  "第一行译文 TextBox 真实获得焦点，Ctrl+A/Ctrl+V 键盘输入新译文",
+                       "ok":  false,
+                       "detail":  "before=«» afterKey=«UI-EDIT-REPLACED-20261220» target=«UI-EDIT-REPLACED-20261220»",
+                       "at":  "2026-12-20T01:44:30.6268175+08:00"
+                   },
+                   {
+                       "id":  "EDIT-03",
+                       "desc":  "失焦触发保存：隔离项目文件 ur-1.Translated 变为键盘输入的新值",
+                       "ok":  true,
+                       "detail":  "disk ur-1.Translated=«UI-EDIT-REPLACED-20261220»；ur-2=«旧译保留值»",
+                       "at":  "2026-12-20T01:44:33.8762256+08:00"
+                   },
+                   {
+                       "id":  "EDIT-04",
+                       "desc":  "编辑后 UI：第一行显示新值，「撤销上条编辑」变为可用，面板显示撤销预览「撤销后：…」",
+                       "ok":  true,
+                       "detail":  "row1=«UI-EDIT-REPLACED-20261220»；undoEnabled=True；hint=«撤销后：UI-EDIT-REPLACED-2026122… → （内联编辑）»",
+                       "at":  "2026-12-20T01:44:33.8975376+08:00"
+                   },
+                   {
+                       "id":  "EDIT-05",
+                       "desc":  "UIA 点击「撤销上条编辑」成功",
+                       "ok":  true,
+                       "detail":  "",
+                       "at":  "2026-12-20T01:44:46.1246655+08:00"
+                   },
+                   {
+                       "id":  "EDIT-06",
+                       "desc":  "撤销落盘：隔离项目文件 ur-1.Translated 恢复旧值「旅行者，欢迎。」（其余条目未变）",
+                       "ok":  false,
+                       "detail":  "disk ur-1.Translated=«»",
+                       "at":  "2026-12-20T01:44:46.1309951+08:00"
+                   },
+                   {
+                       "id":  "EDIT-07",
+                       "desc":  "撤销后 UI 第一行 TextBox 读回旧值「旅行者，欢迎。」",
+                       "ok":  false,
+                       "detail":  "row1=«»；undoEnabled=False；提示=撤销上次写回 / 撤销替换 / 撤销上条编辑",
+                       "at":  "2026-12-20T01:44:46.1365731+08:00"
+                   }
+               ],
+    "timeline":  [
+                     "01:42:31.859 ===== 准备隔离目录 AuditRoot=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick Stamp=20261220-014230 =====",
+                     "01:42:32.152 DemoMv 副本已复制到 E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick\\games\\DemoMv-UR，文件数=11",
+                     "01:42:32.261 ===== 会话1：导出发送方项目（3 条已译；术语 3 条；人工 TM 1+3 条） =====",
+                     "01:42:32.270 [s1] 启动 E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe（GTBOX_DATA_DIR=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick\\data，GTBOX_NEWFRONT_PAGE=1）",
+                     "01:42:34.897 [s1] 主窗口就绪 pid=29252 title=«GTBox — 游戏翻译工作台» hwnd=0x5608DC",
+                     "01:42:37.284 点击「导出资产包…」",
+                     "01:42:39.455 文件对话框[asset-export-save] Win32 标题=«导出翻译记忆+术语资产包» 子控件=50（Edit=1，Button=2）",
+                     "01:42:39.737   候选 Edit 写入异常：Exception calling \"SendMessageSb\" with \"4\" argument(s): \"Unable to find an entry point named \u0027SendMessageSb\u0027 in DLL \u0027user32.dll\u0027.\"",
+                     "01:42:39.740   ! 文件名写入失败；可见 Edit 候选=0x170A7E/id=1001/pid=0/w=791",
+                     "01:42:57.839   清理残留文件对话框[导出翻译记忆+术语资产包] via WM_CLOSE",
+                     "01:42:58.192 点击「导出汉化补丁…」",
+                     "01:43:00.060 文件对话框[patch-export-save] Win32 标题=«导出可分享汉化补丁包» 子控件=50（Edit=1，Button=2）",
+                     "01:43:00.270   候选 Edit 写入异常：Exception calling \"SendMessageSb\" with \"4\" argument(s): \"Unable to find an entry point named \u0027SendMessageSb\u0027 in DLL \u0027user32.dll\u0027.\"",
+                     "01:43:00.273   ! 文件名写入失败；可见 Edit 候选=0x1B10676/id=1001/pid=0/w=791",
+                     "01:43:18.433   清理残留文件对话框[导出可分享汉化补丁包] via WM_CLOSE",
+                     "01:43:19.299 [s1] 已通过关闭主窗口正常退出 pid=29252",
+                     "01:43:19.305 ===== 改造隔离数据为接收方：本地术语仅 2 条（1 锁定冲突 + 1 普通冲突），人工 TM 清空，项目 3 条（2 空译 + 1 旧译） =====",
+                     "01:43:19.386 接收方初始 translation-memory.json 不存在=True",
+                     "01:43:19.420 ===== 会话2：接收方项目启动 =====",
+                     "01:43:19.422 [s2] 启动 E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe（GTBOX_DATA_DIR=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick\\data，GTBOX_NEWFRONT_PAGE=1）",
+                     "01:43:21.973 [s2] 主窗口就绪 pid=34144 title=«GTBox — 游戏翻译工作台» hwnd=0x132037A",
+                     "01:43:23.826 s2 loaded texts sample: GT | GTBox | 游戏翻译工作台 | 01 | 游戏库 | 02 | 翻译中心 | 03 | 术语表 | 04 | 工具箱 | 05 | 设置 | 06 | 更新与关于 | 本地优先 · 运行时注入 | v1.87.1 | 命令面板 Ctrl+K | GTBox — 游戏翻译工作台 | — | □ | ✕ | TRANSLATION · 翻译 | 翻译中心 | DemoMv 真实点击回归",
+                     "01:43:24.187 点击「导入资产包…」",
+                     "01:43:26.169 文件对话框[asset-import-open] Win32 标题=«导入翻译记忆+术语资产包» 子控件=50（Edit=1，Button=2）",
+                     "01:43:26.382   候选 Edit 写入异常：Exception calling \"SendMessageSb\" with \"4\" argument(s): \"Unable to find an entry point named \u0027SendMessageSb\u0027 in DLL \u0027user32.dll\u0027.\"",
+                     "01:43:26.384   ! 文件名写入失败；可见 Edit 候选=0x3A0A42/id=1148/pid=1148/w=511",
+                     "01:43:46.441 导入后 translation-cache.json 存在=True（资产包导入不应写入机翻缓存）",
+                     "01:43:47.322 导入后 TM CheckBox 状态：{\"name\":\"启用翻译记忆\",\"helpText\":\"翻译记忆：开 · 已存 0 条 · 命中 0 次\",\"toggle\":true,\"enabled\":true}",
+                     "01:43:47.325   清理残留文件对话框[导入翻译记忆+术语资产包] via WM_CLOSE",
+                     "01:43:47.677 点击「导入汉化补丁…」",
+                     "01:43:49.405 文件对话框[patch-import-open] Win32 标题=«导入可分享汉化补丁包» 子控件=50（Edit=1，Button=2）",
+                     "01:43:49.619   候选 Edit 写入异常：Exception calling \"SendMessageSb\" with \"4\" argument(s): \"Unable to find an entry point named \u0027SendMessageSb\u0027 in DLL \u0027user32.dll\u0027.\"",
+                     "01:43:49.622   ! 文件名写入失败；可见 Edit 候选=0x9C09C0/id=1148/pid=1148/w=511",
+                     "01:44:21.302   清理残留文件对话框[导入可分享汉化补丁包] via WM_CLOSE",
+                     "01:44:21.982 [s2] 已通过关闭主窗口正常退出 pid=34144",
+                     "01:44:21.988 ===== 会话3：重启验证持久化 + 真实编辑/撤销 =====",
+                     "01:44:21.990 [s3] 启动 E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe（GTBOX_DATA_DIR=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick\\data，GTBOX_NEWFRONT_PAGE=1）",
+                     "01:44:24.493 [s3] 主窗口就绪 pid=36400 title=«GTBox — 游戏翻译工作台» hwnd=0xBD057C",
+                     "01:44:26.980 重启后 TM 状态：checkbox={\"name\":\"启用翻译记忆\",\"helpText\":\"翻译记忆：开 · 已存 0 条 · 命中 0 次\",\"toggle\":true,\"enabled\":true}；texts命中=",
+                     "01:44:26.989 点击「查找替换…」展开校对面板",
+                     "01:44:29.325 找到译文编辑框 3 个，第一行值=«»",
+                     "01:44:33.903 点击「撤销上条编辑」",
+                     "01:44:46.770 [s3] 已通过关闭主窗口正常退出 pid=36400"
+                 ],
+    "pid":  36400,
+    "auditRoot":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick\\data",
+    "exe":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+    "exeMtime":  "2026-12-20T01:12:59.3194955+08:00",
+    "dllMtime":  "2026-12-20T01:12:59.3112207+08:00"
+}

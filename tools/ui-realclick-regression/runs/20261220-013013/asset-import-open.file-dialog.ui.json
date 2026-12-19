@@ -1,0 +1,848 @@
+{
+    "label":  "asset-import-open",
+    "at":  "2026-12-20T01:32:55.4781337+08:00",
+    "hwnd":  "0x350A42",
+    "title":  "导入翻译记忆+术语资产包",
+    "controls":  [
+                     {
+                         "ct":  "Pane",
+                         "name":  "",
+                         "aid":  "",
+                         "cls":  "DUIViewWndClassName",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      328,
+                                      197,
+                                      944,
+                                      360
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "ToolBar",
+                         "name":  "命令模块",
+                         "aid":  "FolderBandModuleInner",
+                         "cls":  "FolderBandModuleInner",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      328,
+                                      197,
+                                      944,
+                                      32
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "帮助(\u0026H)",
+                         "aid":  "HelpButton",
+                         "cls":  "Button3d",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      1235,
+                                      199,
+                                      28,
+                                      27
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "CheckBox",
+                         "name":  "预览窗格",
+                         "aid":  "PreviewButton",
+                         "cls":  "Button3d",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      1199,
+                                      199,
+                                      28,
+                                      27
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "SplitButton",
+                         "name":  "详细信息",
+                         "aid":  "ViewControl",
+                         "cls":  "ViewControl",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      1144,
+                                      199,
+                                      55,
+                                      27
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "视图滑块",
+                         "aid":  "SplitMenuButton",
+                         "cls":  "Button3d",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      1171,
+                                      199,
+                                      18,
+                                      27
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "组织​​",
+                         "aid":  "{7DDC1264-7E4D-4F74-BBC0-D191987C8D0F}",
+                         "cls":  "AJOSplitButton",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      331,
+                                      199,
+                                      68,
+                                      27
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "新建​​文件夹​​",
+                         "aid":  "{E44616AD-6DF1-4B94-85A4-E465AE8A19DB}",
+                         "cls":  "AJOSplitButton",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      399,
+                                      199,
+                                      90,
+                                      27
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "控制项宿主",
+                         "aid":  "ProperTreeHost",
+                         "cls":  "ProperTreeHost",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      330,
+                                      229,
+                                      154,
+                                      328
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "导航窗格",
+                         "aid":  "100",
+                         "cls":  "SysTreeView32",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      330,
+                                      229,
+                                      154,
+                                      328
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "Shell 文件夹视图",
+                         "aid":  "listview",
+                         "cls":  "DUIListView",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      488,
+                                      229,
+                                      784,
+                                      328
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "List",
+                         "name":  "项目视图",
+                         "aid":  "",
+                         "cls":  "UIItemsView",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      488,
+                                      229,
+                                      784,
+                                      328
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Header",
+                         "name":  "标题",
+                         "aid":  "",
+                         "cls":  "UIViewHeader",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      488,
+                                      229,
+                                      784,
+                                      27
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "SplitButton",
+                         "name":  "名称",
+                         "aid":  "System.ItemNameDisplay",
+                         "cls":  "UIColumnHeader",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      488,
+                                      229,
+                                      272,
+                                      27
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "筛选器下拉列表",
+                         "aid":  "DropDown",
+                         "cls":  "Button",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      744,
+                                      229,
+                                      15,
+                                      27
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "SplitButton",
+                         "name":  "修改日期",
+                         "aid":  "System.DateModified",
+                         "cls":  "UIColumnHeader",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      760,
+                                      229,
+                                      144,
+                                      27
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "筛选器下拉列表",
+                         "aid":  "DropDown",
+                         "cls":  "Button",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      888,
+                                      229,
+                                      15,
+                                      27
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "SplitButton",
+                         "name":  "类型",
+                         "aid":  "System.ItemTypeText",
+                         "cls":  "UIColumnHeader",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      904,
+                                      229,
+                                      120,
+                                      27
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "筛选器下拉列表",
+                         "aid":  "DropDown",
+                         "cls":  "Button",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      1008,
+                                      229,
+                                      15,
+                                      27
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "SplitButton",
+                         "name":  "大小",
+                         "aid":  "System.Size",
+                         "cls":  "UIColumnHeader",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      1024,
+                                      229,
+                                      80,
+                                      27
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "筛选器下拉列表",
+                         "aid":  "DropDown",
+                         "cls":  "Button",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      1088,
+                                      229,
+                                      15,
+                                      27
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Group",
+                         "name":  "本周早些时候",
+                         "aid":  "0",
+                         "cls":  "UIGroupItem",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      488,
+                                      262,
+                                      784,
+                                      55
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Group",
+                         "name":  "本周早些时候",
+                         "aid":  "UIGroupHeader",
+                         "cls":  "UIGroupHeader",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      488,
+                                      262,
+                                      784,
+                                      27
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "折叠组",
+                         "aid":  "UIGroupButton",
+                         "cls":  "UIExpandoButton",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      492,
+                                      264,
+                                      15,
+                                      21
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Edit",
+                         "name":  "名称",
+                         "aid":  "System.ItemNameDisplay",
+                         "cls":  "UIProperty",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      507,
+                                      264,
+                                      94,
+                                      21
+                                  ],
+                         "value":  "本周早些时候"
+                     },
+                     {
+                         "ct":  "ListItem",
+                         "name":  "covers",
+                         "aid":  "0",
+                         "cls":  "UIItem",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      502,
+                                      290,
+                                      598,
+                                      24
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Edit",
+                         "name":  "名称",
+                         "aid":  "System.ItemNameDisplay",
+                         "cls":  "UIProperty",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      524,
+                                      293,
+                                      236,
+                                      19
+                                  ],
+                         "value":  "covers"
+                     },
+                     {
+                         "ct":  "Edit",
+                         "name":  "修改日期",
+                         "aid":  "System.DateModified",
+                         "cls":  "UIProperty",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      760,
+                                      293,
+                                      144,
+                                      19
+                                  ],
+                         "value":  "‎2026/‎12/‎17 ‏‎1:16"
+                     },
+                     {
+                         "ct":  "Edit",
+                         "name":  "类型",
+                         "aid":  "System.ItemTypeText",
+                         "cls":  "UIProperty",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      904,
+                                      293,
+                                      120,
+                                      19
+                                  ],
+                         "value":  "文件夹"
+                     },
+                     {
+                         "ct":  "Edit",
+                         "name":  "大小",
+                         "aid":  "System.Size",
+                         "cls":  "UIProperty",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      1024,
+                                      293,
+                                      80,
+                                      19
+                                  ],
+                         "value":  ""
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "文件名(N):",
+                         "aid":  "1090",
+                         "cls":  "Static",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      458,
+                                      572,
+                                      57,
+                                      17
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "",
+                         "aid":  "1148",
+                         "cls":  "ComboBoxEx32",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      520,
+                                      568,
+                                      535,
+                                      26
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "",
+                         "aid":  "1148",
+                         "cls":  "ComboBox",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      520,
+                                      568,
+                                      535,
+                                      26
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "",
+                         "aid":  "1148",
+                         "cls":  "Edit",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      524,
+                                      573,
+                                      511,
+                                      17
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "GTBox 资产包 (*.gtbpack;*.zip)",
+                         "aid":  "1136",
+                         "cls":  "ComboBox",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      1067,
+                                      568,
+                                      188,
+                                      25
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "打开(O)",
+                         "aid":  "1",
+                         "cls":  "Button",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      1067,
+                                      599,
+                                      88,
+                                      26
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "取消",
+                         "aid":  "2",
+                         "cls":  "Button",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      1167,
+                                      599,
+                                      88,
+                                      26
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "",
+                         "aid":  "",
+                         "cls":  "ScrollBar",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      1255,
+                                      625,
+                                      17,
+                                      17
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "",
+                         "aid":  "",
+                         "cls":  "WorkerW",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      328,
+                                      141,
+                                      944,
+                                      56
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "",
+                         "aid":  "40965",
+                         "cls":  "ReBarWindow32",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      328,
+                                      141,
+                                      944,
+                                      56
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "",
+                         "aid":  "",
+                         "cls":  "TravelBand",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      328,
+                                      150,
+                                      100,
+                                      34
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "导航按钮",
+                         "aid":  "",
+                         "cls":  "ToolbarWindow32",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      332,
+                                      152,
+                                      96,
+                                      32
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "",
+                         "aid":  "",
+                         "cls":  "UpBand",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      428,
+                                      149,
+                                      36,
+                                      36
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "上区段",
+                         "aid":  "",
+                         "cls":  "ToolbarWindow32",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      428,
+                                      152,
+                                      36,
+                                      36
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "",
+                         "aid":  "41477",
+                         "cls":  "Address Band Root",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      464,
+                                      141,
+                                      583,
+                                      53
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "",
+                         "aid":  "",
+                         "cls":  "msctls_progress32",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      466,
+                                      151,
+                                      579,
+                                      35
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "",
+                         "aid":  "",
+                         "cls":  "Breadcrumb Parent",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      466,
+                                      151,
+                                      503,
+                                      35
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "地址: E:\\Downloads\\DeepSeek\\GTBox\\docs\\design-constructivist",
+                         "aid":  "1001",
+                         "cls":  "ToolbarWindow32",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      472,
+                                      151,
+                                      497,
+                                      35
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "地址区段",
+                         "aid":  "",
+                         "cls":  "ToolbarWindow32",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      969,
+                                      151,
+                                      76,
+                                      35
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "",
+                         "aid":  "",
+                         "cls":  "SeparatorBand",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      1051,
+                                      167,
+                                      6,
+                                      1
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "",
+                         "aid":  "",
+                         "cls":  "UniversalSearchBand",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      1057,
+                                      147,
+                                      204,
+                                      41
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "",
+                         "aid":  "",
+                         "cls":  "Search Box",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      1057,
+                                      150,
+                                      204,
+                                      37
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "",
+                         "aid":  "",
+                         "cls":  "SearchEditBoxWrapperClass",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      1062,
+                                      150,
+                                      194,
+                                      37
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Edit",
+                         "name":  "搜索框",
+                         "aid":  "SearchEditBox",
+                         "cls":  "SearchEditBox",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      1064,
+                                      160,
+                                      158,
+                                      17
+                                  ],
+                         "value":  ""
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "搜索",
+                         "aid":  "SearchBoxSearchButton",
+                         "cls":  "Button",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      1226,
+                                      150,
+                                      28,
+                                      37
+                                  ],
+                         "value":  null
+                     },
+                     {
+                         "ct":  "Pane",
+                         "name":  "",
+                         "aid":  "",
+                         "cls":  "SeparatorBand",
+                         "enabled":  true,
+                         "offscreen":  false,
+                         "rect":  [
+                                      1265,
+                                      167,
+                                      7,
+                                      1
+                                  ],
+                         "value":  null
+                     }
+                 ]
+}

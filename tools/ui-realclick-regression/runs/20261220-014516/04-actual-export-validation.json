@@ -1,0 +1,109 @@
+﻿{
+    "patch":  {
+                  "names":  [
+                                "manifest.json",
+                                "translations.jsonl"
+                            ],
+                  "manifest":  {
+                                   "format":  "gtbox-patch",
+                                   "formatVersion":  1,
+                                   "minReaderVersion":  1,
+                                   "createdAt":  1797702330068,
+                                   "app":  "GTBox",
+                                   "gameTitle":  "DemoMv 真实点击回归",
+                                   "gameId":  "ur-demo-mv",
+                                   "engine":  "mv",
+                                   "sourceLang":  "ja",
+                                   "targetLang":  "zh-CN",
+                                   "entryCount":  3,
+                                   "files":  [
+                                                 {
+                                                     "path":  "translations.jsonl",
+                                                     "size":  504,
+                                                     "sha256":  "1fda71e37fbf928a88a5d4a54b5a04d78b7e9c195a7d15baca7abf58341c4b5e"
+                                                 }
+                                             ]
+                               },
+                  "fileChecks":  [
+                                     {
+                                         "path":  "translations.jsonl",
+                                         "size":  504,
+                                         "declared":  504,
+                                         "shaOk":  true
+                                     }
+                                 ],
+                  "filesOk":  true,
+                  "noAbs":  true,
+                  "entries":  {
+                                  "translations":  "{\"original\":\"旅の人、ようこそ。\",\"translated\":\"旅行者，欢迎。\",\"file\":\"www/data/Map001.json\",\"locator\":\"ui-realclick/line-1\",\"kind\":\"message\"}\n{\"original\":\"よくぞここまで来たな、勇者よ。\",\"translated\":\"竟能来到这里啊，勇者。\",\"file\":\"www/data/Map002.json\",\"locator\":\"ui-realclick/line-2\",\"kind\":\"message\"}\n{\"original\":\"我が名は闇の王。\",\"translated\":\"吾乃暗黑之王。\",\"file\":\"www/data/Map002.json\",\"locator\":\"ui-realclick/line-3\",\"kind\":\"message\"}\n"
+                              },
+                  "rowCount":  3,
+                  "rows":  [
+                               "旅行者，欢迎。",
+                               "竟能来到这里啊，勇者。",
+                               "吾乃暗黑之王。"
+                           ]
+              },
+    "asset":  {
+                  "names":  [
+                                "manifest.json",
+                                "glossary.json",
+                                "tm.jsonl"
+                            ],
+                  "manifest":  {
+                                   "format":  "gtbox-asset-pack",
+                                   "formatVersion":  1,
+                                   "minReaderVersion":  1,
+                                   "createdAt":  1797702326499,
+                                   "app":  "GTBox",
+                                   "gameTitle":  "DemoMv 真实点击回归",
+                                   "glossaryCount":  3,
+                                   "tmCount":  4,
+                                   "files":  [
+                                                 {
+                                                     "path":  "glossary.json",
+                                                     "size":  516,
+                                                     "sha256":  "9046e30665e8a06e48c8377b84e3266e4191844fe8b81f2fde5b30c16c8bf2b4"
+                                                 },
+                                                 {
+                                                     "path":  "tm.jsonl",
+                                                     "size":  868,
+                                                     "sha256":  "70bf2a1e9a31bbdab694463ad6fa7022bbeaf7c328873f7a89a8bf9c78a4ebc4"
+                                                 }
+                                             ]
+                               },
+                  "fileChecks":  [
+                                     {
+                                         "path":  "glossary.json",
+                                         "size":  516,
+                                         "declared":  516,
+                                         "shaOk":  true
+                                     },
+                                     {
+                                         "path":  "tm.jsonl",
+                                         "size":  868,
+                                         "declared":  868,
+                                         "shaOk":  true
+                                     }
+                                 ],
+                  "filesOk":  true,
+                  "noAbs":  true,
+                  "entries":  {
+                                  "glossary":  "[{\"source\":\"勇者\",\"target\":\"勇士\",\"category\":\"\",\"enabled\":true,\"note\":\"锁定术语：导入不得覆盖\",\"caseSensitive\":false,\"aliases\":\"\",\"locked\":true,\"scope\":\"global\"},{\"source\":\"旅人\",\"target\":\"旅行者\",\"category\":\"\",\"enabled\":true,\"note\":\"应由资产包新增\",\"caseSensitive\":false,\"aliases\":\"\",\"locked\":false,\"scope\":\"global\"},{\"source\":\"魔王\",\"target\":\"魔王大人\",\"category\":\"\",\"enabled\":true,\"note\":\"应由资产包新增\",\"caseSensitive\":false,\"aliases\":\"\",\"locked\":false,\"scope\":\"global\"}]",
+                                  "tm":  "{\"original\":\"おはよう\",\"translated\":\"早上好\",\"sourceLang\":\"ja\",\"targetLang\":\"zh-CN\",\"scope\":\"project\",\"gameTitle\":\"DemoMv 真实点击回归\",\"engine\":\"mv\",\"createdAt\":1797702318219}\n{\"original\":\"旅の人、ようこそ。\",\"translated\":\"旅行者，欢迎。\",\"sourceLang\":\"ja\",\"targetLang\":\"zh-CN\",\"scope\":\"project\",\"gameTitle\":\"DemoMv 真实点击回归\",\"engine\":\"mv\",\"createdAt\":1797702318219}\n{\"original\":\"よくぞここまで来たな、勇者よ。\",\"translated\":\"竟能来到这里啊，勇者。\",\"sourceLang\":\"ja\",\"targetLang\":\"zh-CN\",\"scope\":\"project\",\"gameTitle\":\"DemoMv 真实点击回归\",\"engine\":\"mv\",\"createdAt\":1797702318219}\n{\"original\":\"我が名は闇の王。\",\"translated\":\"吾乃暗黑之王。\",\"sourceLang\":\"ja\",\"targetLang\":\"zh-CN\",\"scope\":\"project\",\"gameTitle\":\"DemoMv 真实点击回归\",\"engine\":\"mv\",\"createdAt\":1797702318219}\n"
+                              },
+                  "glossaryCount":  3,
+                  "glossary":  [
+                                   "勇者→勇士",
+                                   "旅人→旅行者",
+                                   "魔王→魔王大人"
+                               ],
+                  "tmCount":  4,
+                  "tmOriginals":  [
+                                      "おはよう",
+                                      "旅の人、ようこそ。",
+                                      "よくぞここまで来たな、勇者よ。",
+                                      "我が名は闇の王。"
+                                  ]
+              }
+}

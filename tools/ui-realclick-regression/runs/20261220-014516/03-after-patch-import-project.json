@@ -1,0 +1,50 @@
+{
+    "LastPatchBackupId":  null,
+    "GameId":  "ur-demo-mv",
+    "GameTitle":  "DemoMv 真实点击回归",
+    "EngineId":  "mv",
+    "SourceLang":  "ja",
+    "TargetLang":  "zh-CN",
+    "ProviderId":  "echo",
+    "CreatedAt":  1797702318219,
+    "UpdatedAt":  1797702318219,
+    "Revision":  0,
+    "Segments":  [
+                     {
+                         "Id":  "ur-1",
+                         "File":  "www/data/Map001.json",
+                         "Locator":  "ui-realclick/line-1",
+                         "Original":  "旅の人、ようこそ。",
+                         "Translated":  "",
+                         "Kind":  "message",
+                         "Speaker":  "",
+                         "Excluded":  false,
+                         "Failed":  false,
+                         "Error":  ""
+                     },
+                     {
+                         "Id":  "ur-2",
+                         "File":  "www/data/Map002.json",
+                         "Locator":  "ui-realclick/line-2",
+                         "Original":  "よくぞここまで来たな、勇者よ。",
+                         "Translated":  "旧译保留值",
+                         "Kind":  "message",
+                         "Speaker":  "",
+                         "Excluded":  false,
+                         "Failed":  false,
+                         "Error":  ""
+                     },
+                     {
+                         "Id":  "ur-3",
+                         "File":  "www/data/Map002.json",
+                         "Locator":  "ui-realclick/line-3",
+                         "Original":  "我が名は闇の王。",
+                         "Translated":  "",
+                         "Kind":  "message",
+                         "Speaker":  "",
+                         "Excluded":  false,
+                         "Failed":  false,
+                         "Error":  ""
+                     }
+                 ]
+}

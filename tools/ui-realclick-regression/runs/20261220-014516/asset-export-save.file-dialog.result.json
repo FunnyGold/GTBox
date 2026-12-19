@@ -1,0 +1,15 @@
+{
+    "label":  "asset-export-save",
+    "at":  "2026-12-20T01:45:26.3198107+08:00",
+    "title":  "导出翻译记忆+术语资产包",
+    "path":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick\\out\\DemoMv-UR.gtbpack",
+    "pathSet":  true,
+    "setMethod":  "Win32.WM_SETTEXT(edit=0x210A6A,id=1001,parentId=0,w=791)",
+    "clicked":  true,
+    "clickMethod":  "Win32.PostMessage(BM_CLICK,name=保存(\u0026S),id=1)",
+    "closed":  true,
+    "editHwnd":  "0x210A6A",
+    "editId":  1001,
+    "buttonName":  "保存(\u0026S)",
+    "buttonId":  1
+}

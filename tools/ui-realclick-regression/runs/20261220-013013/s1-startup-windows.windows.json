@@ -1,0 +1,79 @@
+[
+    {
+        "hwnd":  "0x290C86",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "GroupyListen34704",
+        "cls":  "Static"
+    },
+    {
+        "hwnd":  "0x237077C",
+        "visible":  true,
+        "enabled":  true,
+        "title":  "GTBox — 游戏翻译工作台",
+        "cls":  "HwndWrapper[GTBox;;584e428c-8c02-4b1a-b02e-cddf9752ec88]"
+    },
+    {
+        "hwnd":  "0x3F0C46",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "HwndWrapper[GTBox;;ddf7799c-aaab-4e27-9b5d-33269bff204e]"
+    },
+    {
+        "hwnd":  "0xB20916",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "HwndWrapper[GTBox;;c5618e77-5bd5-4e5f-9a22-c9a8f99f8daa]"
+    },
+    {
+        "hwnd":  "0xB30E34",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "SystemResourceNotifyWindow",
+        "cls":  "HwndWrapper[GTBox;;1184ec6b-b11b-4e7f-81ce-310be990a4f5]"
+    },
+    {
+        "hwnd":  "0xEE0922",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "MediaContextNotificationWindow",
+        "cls":  "HwndWrapper[GTBox;;3f2b955b-6790-4ce8-a8a1-035b5037b549]"
+    },
+    {
+        "hwnd":  "0x1E406B6",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "CiceroUIWndFrame",
+        "cls":  "CiceroUIWndFrame"
+    },
+    {
+        "hwnd":  "0x3E0C8C",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "CiceroUIWndFrame",
+        "cls":  "CiceroUIWndFrame"
+    },
+    {
+        "hwnd":  "0x380E72",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "MSCTFIME UI",
+        "cls":  "MSCTFIME UI"
+    },
+    {
+        "hwnd":  "0x14D0A76",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "Default IME",
+        "cls":  "IME"
+    },
+    {
+        "hwnd":  "0x2A0D1C",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "Default IME",
+        "cls":  "IME"
+    }
+]

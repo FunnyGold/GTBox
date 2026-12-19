@@ -1,0 +1,15 @@
+{
+    "label":  "patch-import-open",
+    "at":  "2026-12-20T01:46:26.5578052+08:00",
+    "title":  "导入可分享汉化补丁包",
+    "path":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick\\out\\DemoMv-UR.gtboxpatch",
+    "pathSet":  true,
+    "setMethod":  "Win32.WM_SETTEXT(edit=0xE80944,id=1148,parentId=1148,w=511)",
+    "clicked":  true,
+    "clickMethod":  "Win32.PostMessage(BM_CLICK,name=打开(\u0026O),id=1)+WM_COMMAND(IDOK)",
+    "closed":  false,
+    "editHwnd":  "0xE80944",
+    "editId":  1148,
+    "buttonName":  "打开(\u0026O)",
+    "buttonId":  1
+}
