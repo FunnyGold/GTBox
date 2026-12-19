@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.85.40" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.85.41" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -768,7 +768,56 @@
                                 ToolTip="用最近一次备份还原游戏文件（会先确认）" AutomationProperties.Name="还原最近备份">
                             <TextBlock Text="还原最近备份…" Foreground="#17140F" FontSize="10.5"/>
                         </Button>
+                        <Button x:Name="QueueMapToggleButton" Click="OnToggleQueueMapPanelClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="8,0,6,2"
+                                ToolTip="展开/收起地图选择与翻译队列面板（按地图翻译、入队、开始队列、自动回写）" AutomationProperties.Name="展开地图与队列面板">
+                            <TextBlock Text="地图与队列…" Foreground="#17140F" FontSize="10.5"/>
+                        </Button>
+                        <TextBlock Text="{Binding QueueSummaryText}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,0,2" MaxWidth="220" TextTrimming="CharacterEllipsis" ToolTip="{Binding QueueSummaryText}"/>
                     </WrapPanel>
+                    <!-- 地图与队列面板：新 Shell 曾无入口；直接复用已有 Maps/TranslationQueue/命令，不新增后端。 -->
+                    <Border x:Name="QueueMapPanel" Visibility="Collapsed" Margin="0,8,0,0" Background="#EFE6D4" BorderBrush="#17140F" BorderThickness="2" Padding="10,8"
+                            AutomationProperties.AutomationId="QueueMapPanel" AutomationProperties.Name="地图与队列面板">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="地图" Foreground="#17140F" FontWeight="Bold" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <ComboBox Style="{StaticResource CCombo}" Width="250" Height="30" ItemsSource="{Binding Maps}" SelectedItem="{Binding SelectedMap, Mode=TwoWay}" ToolTip="选择地图（默认是最近存档里的当前地图；翻/入队范围以它为准）" AutomationProperties.Name="选择地图">
+                                    <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Display}" Foreground="#17140F" TextTrimming="CharacterEllipsis"/></DataTemplate></ComboBox.ItemTemplate>
+                                </ComboBox>
+                                <ComboBox Style="{StaticResource CCombo}" Width="86" Height="30" Margin="6,0,0,0" ItemsSource="{Binding MapBatchOptions}" SelectedIndex="{Binding MapBatchCountIndex, Mode=TwoWay}" ToolTip="连翻几张" AutomationProperties.Name="连翻地图张数"/>
+                                <Button Command="{Binding TranslateMapCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="0" Margin="8,0,5,0" ToolTip="只翻当前选中的地图" AutomationProperties.Name="只翻当前地图"><TextBlock Text="只翻当前地图" Foreground="#17140F" FontSize="10.5"/></Button>
+                                <Button Command="{Binding TranslateMapRangeCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="0" Margin="0,0,5,0" ToolTip="从当前地图起按左上方张数连续翻译后续地图（会先确认并调用翻译引擎）" AutomationProperties.Name="连翻后续地图"><TextBlock Text="连翻后续…" Foreground="#17140F" FontSize="10.5"/></Button>
+                                <Button Command="{Binding TranslateToEndCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="0" ToolTip="从当前地图一直翻到最后一张（会先确认并调用翻译引擎）" AutomationProperties.Name="翻到地图尾"><TextBlock Text="翻到地图尾…" Foreground="#17140F" FontSize="10.5"/></Button>
+                            </StackPanel>
+                            <WrapPanel Orientation="Horizontal" Margin="0,7,0,0">
+                                <Button Command="{Binding EnqueueCurrentCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="9,3" MinHeight="0" Margin="0,0,5,4" ToolTip="把当前选中的地图加入翻译队列（不立即执行）" AutomationProperties.Name="加入当前地图"><TextBlock Text="加入当前地图" Foreground="#17140F" FontSize="10.5"/></Button>
+                                <Button Command="{Binding EnqueueRangeCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="9,3" MinHeight="0" Margin="0,0,5,4" ToolTip="把从当前地图起的 N 张加入翻译队列" AutomationProperties.Name="加入连翻N张"><TextBlock Text="加入连翻 N 张" Foreground="#17140F" FontSize="10.5"/></Button>
+                                <Button Command="{Binding EnqueueToEndCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="9,3" MinHeight="0" Margin="0,0,5,4" ToolTip="把当前地图到末尾的全部地图加入队列" AutomationProperties.Name="加入到地图尾"><TextBlock Text="加入到地图尾" Foreground="#17140F" FontSize="10.5"/></Button>
+                                <Button Command="{Binding EnqueueAllCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="9,3" MinHeight="0" Margin="0,0,5,4" ToolTip="把这个游戏所有有未译条目的地图加入队列" AutomationProperties.Name="全部加入队列"><TextBlock Text="全部加入" Foreground="#17140F" FontSize="10.5"/></Button>
+                                <Button Command="{Binding EnqueueApplyCurrentCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="9,3" MinHeight="0" Margin="0,0,5,4" ToolTip="把当前地图的回写任务加入队列" AutomationProperties.Name="加入回写当前"><TextBlock Text="加入回写（当前）" Foreground="#17140F" FontSize="10.5"/></Button>
+                                <Button Command="{Binding EnqueueApplyAllCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="9,3" MinHeight="0" Margin="0,0,5,4" ToolTip="把所有已翻译地图的回写任务加入队列" AutomationProperties.Name="加入回写全部已翻"><TextBlock Text="加入回写（全部已翻）" Foreground="#17140F" FontSize="10.5"/></Button>
+                                <Button Command="{Binding StartQueueCommand}" Style="{StaticResource CButtonSignal}" Padding="11,3" MinHeight="0" Margin="0,0,5,4" ToolTip="按顺序执行队列里的任务（翻译 / 回写）；先做完前面再跑队列" AutomationProperties.Name="开始队列"><TextBlock Text="开始队列" Foreground="#FFFFFF" FontWeight="Bold" FontSize="10.5"/></Button>
+                                <Button Command="{Binding ClearQueueCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="9,3" MinHeight="0" Margin="0,0,5,4" ToolTip="清空翻译队列（不影响已经翻好的内容）" AutomationProperties.Name="清空队列"><TextBlock Text="清空队列" Foreground="#17140F" FontSize="10.5"/></Button>
+                                <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding AutoApplyAfterQueue, Mode=TwoWay}" Margin="4,0,0,4" VerticalAlignment="Center" ToolTip="队列里的翻译全部结束后，自动把已翻内容写回（写前备份）">
+                                    <TextBlock Text="队列结束后自动回写" Foreground="#17140F" FontSize="10.5"/>
+                                </CheckBox>
+                            </WrapPanel>
+                            <ScrollViewer MaxHeight="86" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,2,0,0">
+                                <ItemsControl ItemsSource="{Binding TranslationQueue}" AutomationProperties.Name="翻译队列列表">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,0,0,3">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition Width="*"/><ColumnDefinition Width="72"/><ColumnDefinition Width="66"/></Grid.ColumnDefinitions>
+                                                <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding Enabled, Mode=TwoWay}" VerticalAlignment="Center" ToolTip="是否执行这一项"/>
+                                                <TextBlock Grid.Column="1" Text="{Binding Display}" Foreground="#17140F" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Display}"/>
+                                                <TextBlock Grid.Column="2" Text="{Binding Status}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="3" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center"><Run Text="{Binding Done, Mode=OneWay}"/><Run Text="/"/><Run Text="{Binding Total, Mode=OneWay}"/></TextBlock>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </StackPanel>
+                    </Border>
                     <!-- 4 步流水线（01 提取黑 / 02 翻译红 / 03 导出 JSON / 04 运行注入） -->
                     <UniformGrid Columns="4" Margin="0,12,0,0">
                         <Border Background="#17140F" Height="72" Margin="0,0,8,0" Padding="14,10">

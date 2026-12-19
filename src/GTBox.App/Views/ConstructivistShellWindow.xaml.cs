@@ -221,6 +221,12 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
             CloseTagEditor();
             return;
         }
+        if (e.Key == Key.Escape && QueueMapPanel is { Visibility: Visibility.Visible })
+        {
+            e.Handled = true;
+            QueueMapPanel.Visibility = Visibility.Collapsed;
+            return;
+        }
         if (e.Key == Key.K && (Keyboard.Modifiers & ModifierKeys.Control) != 0)
         {
             e.Handled = true;
@@ -670,6 +676,12 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     }
 
     private void OnOpenTagLibraryClick(object sender, RoutedEventArgs e) => OpenTagEditor(null);
+
+    private void OnToggleQueueMapPanelClick(object sender, RoutedEventArgs e)
+    {
+        if (QueueMapPanel is null) return;
+        QueueMapPanel.Visibility = QueueMapPanel.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+    }
 
     private void OpenTagEditor(GameEntry? game)
     {
