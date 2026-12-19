@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>GTBox H2 realtime spike harness</title>
+</head>
+<body>
+<pre id="log"></pre>
+<script>
+window.__H2_BOOT__ = {
+  trPort: __TRANSLATION_PORT__,
+  token: "__TOKEN__",
+  engine: new URLSearchParams(location.search).get("engine") || "stub",
+  mvAvailable: __MV_AVAILABLE__
+};
+window.__H2_LOGS__ = [];
+(function () {
+  var logEl = document.getElementById("log");
+  var origLog = console.log;
+  console.log = function () {
+    try {
+      var line = Array.prototype.map.call(arguments, function (a) { return typeof a === "string" ? a : JSON.stringify(a); }).join(" ");
+      window.__H2_LOGS__.push(line);
+      if (logEl) logEl.textContent += line + "\n";
+    } catch (e) { }
+    return origLog.apply(console, arguments);
+  };
+})();
+</script>
+<script src="/engine_adapter.js"></script>
+<script src="/harness.js"></script>
+</body>
+</html>

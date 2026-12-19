@@ -1,0 +1,600 @@
+{
+  "kind": "h2-harness-run",
+  "engine": "real-mv",
+  "mvJs": "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\h2-realtime-spike\\mv-sample\\www\\js\\rpg_windows.js",
+  "node": null,
+  "browser": "Microsoft Edge headless (Chromium) via CDP",
+  "translationPort": 52355,
+  "gamePort": 52356,
+  "page": {
+    "ok": true,
+    "engine": {
+      "engine": "real-mv",
+      "rpgWindowsVersion": "1.6.2",
+      "source": "/rpg_windows.js (isolated copy)"
+    },
+    "checks": [
+      {
+        "id": "engine.loaded",
+        "pass": true,
+        "detail": {
+          "engine": "real-mv",
+          "rpgWindowsVersion": "1.6.2",
+          "source": "/rpg_windows.js (isolated copy)"
+        }
+      },
+      {
+        "id": "runtimeInjection.installed",
+        "pass": true,
+        "detail": {
+          "reply": "ok",
+          "stats": {
+            "installed": true,
+            "enabled": true,
+            "enginePatchRequested": true,
+            "scriptVersion": "p0-3",
+            "hits": 0,
+            "sentenceHits": 0,
+            "subHits": 0,
+            "attrHits": 0,
+            "enNodes": 0,
+            "enHits": 0,
+            "uiHits": 0,
+            "looked": 1,
+            "misses": 1,
+            "nodes": 10,
+            "enginePatched": true,
+            "windowBasePatched": true,
+            "bitmapPatched": true,
+            "messageWrapped": true,
+            "messageHits": 0,
+            "engineHits": 0,
+            "cheatInstalled": false,
+            "cheatPanelOpened": false
+          }
+        }
+      },
+      {
+        "id": "runtimeInjection.enginePatched",
+        "pass": true,
+        "detail": {
+          "messageWrapped": true,
+          "statsEnginePatched": true
+        }
+      },
+      {
+        "id": "engine.window",
+        "pass": true,
+        "detail": {
+          "engine": "real-mv",
+          "rpgWindowsVersion": "1.6.2",
+          "source": "/rpg_windows.js (isolated copy)"
+        }
+      },
+      {
+        "id": "h2.library.boot.noop",
+        "pass": true,
+        "detail": {
+          "reply": "{\"ok\":true,\"enabled\":false,\"wrapped\":false,\"version\":\"h2-spike-0.1\",\"library\":true,\"error\":\"\"}",
+          "receipt": {
+            "ok": true,
+            "enabled": false,
+            "wrapped": false,
+            "version": "h2-spike-0.1",
+            "library": true,
+            "error": ""
+          }
+        }
+      },
+      {
+        "id": "h2.library.zero-behavior",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "id": "T1.off.install.receipt",
+        "pass": true,
+        "detail": {
+          "ok": true,
+          "enabled": false,
+          "wrapped": false,
+          "version": "h2-spike-0.1",
+          "error": ""
+        }
+      },
+      {
+        "id": "T1.off.no.api.no.wrap",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "id": "T1.off.displays.original",
+        "pass": true,
+        "detail": "Where did everyone go?"
+      },
+      {
+        "id": "T1.off.zero.network",
+        "pass": true,
+        "detail": {
+          "before": 0,
+          "after": 0
+        }
+      },
+      {
+        "id": "T2.on.receipt",
+        "pass": true,
+        "detail": {
+          "ok": true,
+          "enabled": true,
+          "wrapped": true,
+          "version": "h2-spike-0.1",
+          "error": ""
+        }
+      },
+      {
+        "id": "T2.on.wrapped",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "id": "T2.miss.sync.original-first",
+        "pass": true,
+        "detail": {
+          "text": "The old gate is locked from the inside.",
+          "requestsSent": 1,
+          "gtHits": 0
+        }
+      },
+      {
+        "id": "T2.miss.typing.english.visible.while.pending",
+        "pass": true,
+        "detail": "The"
+      },
+      {
+        "id": "T2.miss.response.restart",
+        "pass": true,
+        "detail": {
+          "ok": true,
+          "elapsed": 219
+        }
+      },
+      {
+        "id": "T2.miss.restart.state.translated",
+        "pass": true,
+        "detail": "这扇旧门从里面锁上了。"
+      },
+      {
+        "id": "T2.miss.final.drawn.chinese",
+        "pass": true,
+        "detail": "这扇旧门从里面锁上了。"
+      },
+      {
+        "id": "T2.miss.stats",
+        "pass": true,
+        "detail": {
+          "requestsSent": 1,
+          "responsesOk": 1,
+          "restarts": 1,
+          "applied": 1,
+          "cacheHits": 1
+        }
+      },
+      {
+        "id": "T2.miss.mock.single.provider.call",
+        "pass": true,
+        "detail": {
+          "mock": {
+            "requests": 1,
+            "providerCalls": 1,
+            "cacheHits": 0,
+            "tokensBilled": 47,
+            "blockedBudget": 0,
+            "authFailures": 0,
+            "originRejects": 0,
+            "preflights": 1,
+            "lastText": "The old gate is locked from the inside."
+          },
+          "stats": {
+            "cacheHits": 1,
+            "serverCacheHits": 0,
+            "providerTokens": 47
+          }
+        }
+      },
+      {
+        "id": "T2b.typing-done-then-restart",
+        "pass": true,
+        "detail": {
+          "finishedEnglish": "A soft breeze passes through the quiet village.",
+          "final": "微风拂过宁静的村庄。"
+        }
+      },
+      {
+        "id": "T3.cache.first-frame-chinese",
+        "pass": true,
+        "detail": "这扇旧门从里面锁上了。"
+      },
+      {
+        "id": "T3.cache.final-chinese",
+        "pass": true,
+        "detail": "这扇旧门从里面锁上了。"
+      },
+      {
+        "id": "T3.cache.no-http-no-billing",
+        "pass": true,
+        "detail": {
+          "mockBefore": 2,
+          "mockAfter": 2,
+          "requestsSent": 2,
+          "cacheHitsBefore": 2,
+          "cacheHitsAfter": 3
+        }
+      },
+      {
+        "id": "T4.dict.chinese-original-path",
+        "pass": true,
+        "detail": "欢迎来到村庄。"
+      },
+      {
+        "id": "T4.dict.messageHits.incremented",
+        "pass": true,
+        "detail": {
+          "before": 0,
+          "after": 1
+        }
+      },
+      {
+        "id": "T4.dict.no.h2.request.or.override",
+        "pass": true,
+        "detail": {
+          "requestsSent": 2,
+          "cacheHits": 3,
+          "applied": 3
+        }
+      },
+      {
+        "id": "T5.runtime-off.no.wrap",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "id": "T5.runtime-off.zero-behavior",
+        "pass": true,
+        "detail": {
+          "drawn": "Where did everyone go?",
+          "requestsBefore": 2,
+          "requestsAfter": 2
+        }
+      },
+      {
+        "id": "T5.runtime-on.works",
+        "pass": true,
+        "detail": {
+          "onRet": true,
+          "drawn": "大家都去哪儿了？",
+          "mockRequests": 3,
+          "wait": {
+            "ok": true,
+            "elapsed": 16
+          }
+        }
+      },
+      {
+        "id": "T5b.gtbox-off.zero-request",
+        "pass": true,
+        "detail": {
+          "wrapAfterGtOff": false,
+          "drawn": "The lantern flickers twice, then dies.",
+          "mockRequests": 3
+        }
+      },
+      {
+        "id": "T5b.reinstall-h2.restores",
+        "pass": true,
+        "detail": {
+          "reinstall": {
+            "ok": true,
+            "enabled": true,
+            "wrapped": true,
+            "version": "h2-spike-0.1",
+            "error": ""
+          },
+          "drawn": "提灯闪了两下，然后熄灭了。"
+        }
+      },
+      {
+        "id": "T6.client-budget.first-ok",
+        "pass": true,
+        "detail": {
+          "firstDrawn": "【机翻】Fresh line one for budget.",
+          "providerCalls": 1
+        }
+      },
+      {
+        "id": "T6.client-budget.second-blocked-no-request",
+        "pass": true,
+        "detail": {
+          "drawn": "Fresh line two must be blocked.",
+          "blockedBudget": 1,
+          "requestsSent": 1,
+          "mockRequests": 1
+        }
+      },
+      {
+        "id": "T6.client-budget.cache-still-served",
+        "pass": true,
+        "detail": {
+          "text": "【机翻】Fresh line one for budget.",
+          "cacheHits": 2
+        }
+      },
+      {
+        "id": "T7.fresh-session-cache-empty",
+        "pass": true,
+        "detail": 0
+      },
+      {
+        "id": "T7.server-cache-hit-not-billed",
+        "pass": true,
+        "detail": {
+          "drawn": "微风拂过宁静的村庄。",
+          "warmMock": {
+            "requests": 1,
+            "providerCalls": 1,
+            "cacheHits": 0,
+            "tokensBilled": 55,
+            "blockedBudget": 0,
+            "authFailures": 0,
+            "originRejects": 0,
+            "preflights": 1,
+            "lastText": "A soft breeze passes through the quiet village."
+          },
+          "h2": {
+            "serverCacheHits": 1,
+            "providerTokens": 0,
+            "responsesOk": 1
+          },
+          "mock": {
+            "requests": 1,
+            "providerCalls": 0,
+            "cacheHits": 1,
+            "tokensBilled": 0,
+            "blockedBudget": 0,
+            "authFailures": 0,
+            "originRejects": 0,
+            "preflights": 1,
+            "lastText": "A soft breeze passes through the quiet village."
+          },
+          "before7": {
+            "requests": 0,
+            "providerCalls": 0,
+            "cacheHits": 0,
+            "tokensBilled": 0,
+            "blockedBudget": 0,
+            "authFailures": 0,
+            "originRejects": 0,
+            "preflights": 0,
+            "lastText": null
+          }
+        }
+      },
+      {
+        "id": "T8.server-budget.429-keeps-original",
+        "pass": true,
+        "detail": {
+          "drawn": "Server budget should cut this line.",
+          "blockedBudget": 1,
+          "lastError": "budget_exhausted"
+        }
+      },
+      {
+        "id": "T8.server-budget.subsequent-zero-request",
+        "pass": true,
+        "detail": {
+          "drawn": "This line must never be requested because budget is spent.",
+          "mockBefore": {
+            "requests": 2,
+            "providerCalls": 1,
+            "cacheHits": 0,
+            "tokensBilled": 33,
+            "blockedBudget": 1,
+            "authFailures": 0,
+            "originRejects": 0,
+            "preflights": 2,
+            "lastText": "Server budget should cut this line."
+          },
+          "mockAfter": {
+            "requests": 2,
+            "providerCalls": 1,
+            "cacheHits": 0,
+            "tokensBilled": 33,
+            "blockedBudget": 1,
+            "authFailures": 0,
+            "originRejects": 0,
+            "preflights": 2,
+            "lastText": "Server budget should cut this line."
+          },
+          "requestsSent": 2
+        }
+      },
+      {
+        "id": "T9.timeout.original-intact",
+        "pass": true,
+        "detail": {
+          "drawn": "Retry me once after a timeout.",
+          "timeouts": 1,
+          "failures": 0,
+          "restarts": 0,
+          "requestsSent": 1
+        }
+      },
+      {
+        "id": "T9.timeout.cooldown-dedupe",
+        "pass": true,
+        "detail": {
+          "failedDedupe": 1,
+          "requestsSent": 1,
+          "mockRequests": 1,
+          "drawn": "Retry me once after a timeout."
+        }
+      },
+      {
+        "id": "T9.after-timeout.next-line-ok",
+        "pass": true,
+        "detail": {
+          "drawn": "【机翻】A fresh line after timeout works.",
+          "requestsSent": 2
+        }
+      },
+      {
+        "id": "T10.http500.original-intact",
+        "pass": true,
+        "detail": {
+          "drawn": "A 500 should leave the original text intact.",
+          "failures": 1,
+          "lastError": "500:mock_upstream_error"
+        }
+      },
+      {
+        "id": "T10.http500.cooldown-dedupe",
+        "pass": true,
+        "detail": {
+          "mockRequests": 1,
+          "stats": 1
+        }
+      },
+      {
+        "id": "T11.non-loopback.rejected",
+        "pass": true,
+        "detail": {
+          "ok": false,
+          "enabled": false,
+          "wrapped": false,
+          "version": "h2-spike-0.1",
+          "error": "endpoint-not-loopback-http"
+        }
+      },
+      {
+        "id": "T11.short-token.rejected",
+        "pass": true,
+        "detail": {
+          "ok": false,
+          "enabled": false,
+          "wrapped": false,
+          "version": "h2-spike-0.1",
+          "error": "token-too-short"
+        }
+      },
+      {
+        "id": "T11.401.fail-closed",
+        "pass": true,
+        "detail": {
+          "drawn": "Where is the inn?",
+          "h2": {
+            "authFailed": true,
+            "failures": 1,
+            "requestsSent": 1
+          },
+          "authFailuresBefore": 0,
+          "authFailuresAfter": 1
+        }
+      },
+      {
+        "id": "T11.after-401.no-more-requests",
+        "pass": true,
+        "detail": {
+          "drawn": "Another line after auth failure.",
+          "requestsSent": 1,
+          "mockRequests": 2
+        }
+      },
+      {
+        "id": "T12.dispose.restores-original",
+        "pass": true,
+        "detail": null
+      }
+    ],
+    "passCount": 48,
+    "total": 48,
+    "snapshots": {
+      "t2": {
+        "drawn": "这扇旧门从里面锁上了。",
+        "h2": {
+          "version": "h2-spike-0.1",
+          "enabled": true,
+          "wrapped": true,
+          "ready": true,
+          "looked": 1,
+          "cacheHits": 1,
+          "dedupeHits": 0,
+          "failedDedupe": 0,
+          "queued": 1,
+          "requestsSent": 1,
+          "responsesOk": 1,
+          "failures": 0,
+          "timeouts": 0,
+          "aborts": 0,
+          "blockedBudget": 0,
+          "blockedLength": 0,
+          "blockedPattern": 0,
+          "blockedQueue": 0,
+          "blockedNoState": 0,
+          "staleResponses": 0,
+          "restarts": 1,
+          "applied": 1,
+          "providerTokens": 47,
+          "serverCacheHits": 0,
+          "requestsInFlight": 0,
+          "charsSent": 39,
+          "clientBudgetExhausted": false,
+          "serverBudgetExhausted": false,
+          "authFailed": false,
+          "lastError": "",
+          "notReady": 0,
+          "misconfigured": false
+        },
+        "mock": {
+          "requests": 1,
+          "providerCalls": 1,
+          "cacheHits": 0,
+          "tokensBilled": 47,
+          "blockedBudget": 0,
+          "authFailures": 0,
+          "originRejects": 0,
+          "preflights": 1,
+          "lastText": "The old gate is locked from the inside."
+        }
+      },
+      "t5b": {
+        "wrapAfterGtOff": false,
+        "wrapAfterGtOn": false,
+        "note": "existing __gtboxSetEnabled(false) restores original startMessage; re-enable does not reinstall H2 outer wrapper (host must re-install H2)"
+      }
+    },
+    "logs": []
+  },
+  "mockServerStats": {
+    "providerCalls": 0,
+    "cacheHits": 0,
+    "tokensBilled": 0,
+    "blockedBudget": 0,
+    "authFailures": 1,
+    "originRejects": 0,
+    "preflights": 2,
+    "requests": [
+      {
+        "chars": 44,
+        "auth": "ok",
+        "text": "A 500 should leave the original text intact."
+      },
+      {
+        "auth": "rejected"
+      }
+    ],
+    "cacheKeys": [
+      "A fresh line after timeout works.",
+      "Retry me once after a timeout."
+    ]
+  },
+  "note": "mock 服务返回预置中文/【机翻】占位译文；仅验证管线/预算/缓存，不代表真实翻译质量。"
+}

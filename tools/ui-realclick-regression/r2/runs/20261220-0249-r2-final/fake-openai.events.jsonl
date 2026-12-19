@@ -1,0 +1,7 @@
+{"port":59734,"delayMs":950,"type":"ready","at":"2026-12-19T18:48:36.4096391+00:00","monoMs":90189125}
+{"seq":1,"path":"/v1/chat/completions","method":"POST","active":1,"texts":["おはよう、旅人。","今日もいい天気だね。"],"type":"request","at":"2026-12-19T18:48:44.2512819+00:00","monoMs":90196968}
+{"seq":1,"count":2,"completedAt":"2026-12-19T18:48:45.2434678+00:00","elapsedMs":993,"promptTokens":120,"completionTokens":60,"totalTokens":180,"type":"response","at":"2026-12-19T18:48:45.2434921+00:00","monoMs":90197953}
+{"seq":2,"path":"/v1/chat/completions","method":"POST","active":1,"texts":["この村には古い井戸がある。","魔王の城は北の山の向こうだ。"],"type":"request","at":"2026-12-19T18:48:48.8439349+00:00","monoMs":90201562}
+{"seq":2,"count":2,"completedAt":"2026-12-19T18:48:49.7944095+00:00","elapsedMs":950,"promptTokens":120,"completionTokens":60,"totalTokens":180,"type":"response","at":"2026-12-19T18:48:49.7944188+00:00","monoMs":90202500}
+{"seq":3,"path":"/v1/chat/completions","method":"POST","active":1,"texts":["準備ができたら出発しよう。","どうか無事でいてくれ。"],"type":"request","at":"2026-12-19T18:48:49.8003350+00:00","monoMs":90202515}
+{"seq":3,"count":2,"completedAt":"2026-12-19T18:48:50.7509860+00:00","elapsedMs":950,"promptTokens":120,"completionTokens":60,"totalTokens":180,"type":"response","at":"2026-12-19T18:48:50.7509921+00:00","monoMs":90203468}

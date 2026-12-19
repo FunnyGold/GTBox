@@ -1,0 +1,35 @@
+{
+    "label":  "patch-import-open",
+    "at":  "2026-12-20T02:42:45.7937127+08:00",
+    "title":  "导入可分享汉化补丁包",
+    "path":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2\\out\\DemoMv-UR.gtboxpatch",
+    "foregroundBefore":  "0x190B0A",
+    "foregroundAfter":  "0x190B0A",
+    "dialogHwnd":  "0x190B0A",
+    "altNKey":  "%n",
+    "method":  "SendKeys.SendWait: Alt+N -\u003e Ctrl+A -\u003e Clipboard.SetText -\u003e Ctrl+V",
+    "mouseFallbackUsed":  false,
+    "pasteReadbackMatched":  true,
+    "editReadback":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2\\out\\DemoMv-UR.gtboxpatch",
+    "editsAfterPaste":  [
+                            {
+                                "hwnd":  "0x160BAA",
+                                "id":  1148,
+                                "parentId":  1148,
+                                "rect":  [
+                                             524,
+                                             573,
+                                             511,
+                                             17
+                                         ],
+                                "text":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2\\out\\DemoMv-UR.gtboxpatch"
+                            }
+                        ],
+    "enterDispatched":  true,
+    "closed":  true,
+    "finalAttribute":  "id=1148;parentId=1148;w=511",
+    "buttonName":  "打开(\u0026O)",
+    "clipboardHadText":  true,
+    "clipboardOriginalLength":  7,
+    "clipboardRestored":  true
+}

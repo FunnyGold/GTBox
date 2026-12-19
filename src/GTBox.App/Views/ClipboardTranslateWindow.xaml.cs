@@ -9,6 +9,8 @@ public partial class ClipboardTranslateWindow : Window
     public event Action? RetryRequested;
     private string _lastSource = "";
     public bool IsOcrMode { get; private set; }
+    /// <summary>OCR 当前处于截图失败/无文字/识别失败等“重试应重新框选取词”的状态，而不是重译已有原文。</summary>
+    public bool OcrRetryNeedsReselect { get; private set; }
     public string SourceText => SourceBox.Text ?? "";
 
     public ClipboardTranslateWindow()
@@ -20,6 +22,7 @@ public partial class ClipboardTranslateWindow : Window
     public void ShowLoading(string source)
     {
         IsOcrMode = false;
+        OcrRetryNeedsReselect = false;
         SourceLabel.Text = "原文（读取自剪贴板，只读）";
         SourceBox.IsReadOnly = true;
         _lastSource = source;
@@ -34,6 +37,7 @@ public partial class ClipboardTranslateWindow : Window
     public void ShowResult(string source, string translated, string status)
     {
         IsOcrMode = false;
+        OcrRetryNeedsReselect = false;
         SourceLabel.Text = "原文（读取自剪贴板，只读）";
         SourceBox.IsReadOnly = true;
         _lastSource = source;
@@ -48,6 +52,7 @@ public partial class ClipboardTranslateWindow : Window
     public void ShowError(string source, string error)
     {
         IsOcrMode = false;
+        OcrRetryNeedsReselect = false;
         SourceLabel.Text = "原文（读取自剪贴板，只读）";
         SourceBox.IsReadOnly = true;
         _lastSource = source;
@@ -63,6 +68,7 @@ public partial class ClipboardTranslateWindow : Window
     public void ShowOcrLoading(string lang)
     {
         IsOcrMode = true;
+        OcrRetryNeedsReselect = false;
         SourceLabel.Text = "原文（OCR 识别中，可能漏字；识别完成后可直接修改再点“重新翻译”）";
         SourceBox.IsReadOnly = true;
         SourceBox.Text = "";
@@ -77,6 +83,7 @@ public partial class ClipboardTranslateWindow : Window
     public void ShowOcrBusy(string status)
     {
         IsOcrMode = true;
+        OcrRetryNeedsReselect = false;
         SourceBox.IsReadOnly = false;
         TargetBox.Text = "";
         StatusText.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x6E, 0x67, 0x58));
@@ -86,11 +93,12 @@ public partial class ClipboardTranslateWindow : Window
     }
 
     /// <summary>H1-M2：显示 OCR 结果；原文可编辑（修正漏字后点“重新翻译”只重译，不重新截图/OCR）。</summary>
-    public void ShowOcrResult(string source, string translated, string status)
+    public void ShowOcrResult(string source, string translated, string status, bool canRetranslate = true)
     {
         IsOcrMode = true;
+        OcrRetryNeedsReselect = !canRetranslate;
         SourceLabel.Text = "原文（OCR 可能有漏字/误读；可直接修改，再点“重新翻译”）";
-        SourceBox.IsReadOnly = false;
+        SourceBox.IsReadOnly = !canRetranslate;
         _lastSource = source;
         SourceBox.Text = source;
         TargetBox.Text = translated;

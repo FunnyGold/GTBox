@@ -70,6 +70,8 @@ public sealed class TranslationMemoryStore
     private long _stampLength = -1;
     private bool _enabled = true;
     private long _hitCount;
+    // 非空表示最近一次读取因瞬时 IO/权限错误失败：保留上次成功载入的内存表，拒绝写入以免用空表/旧表覆盖原库。
+    private string? _lastReadFailure;
 
     /// <summary>显式路径的独立库（测试/多数据目录用）。</summary>
     public TranslationMemoryStore(string? explicitPath) { _explicitPath = string.IsNullOrWhiteSpace(explicitPath) ? null : Path.GetFullPath(explicitPath); }
@@ -87,7 +89,7 @@ public sealed class TranslationMemoryStore
         {
             lock (_gate)
             {
-                EnsureFreshLocked();
+                EnsureWritableLocked();
                 if (_enabled == value) return;
                 _enabled = value;
                 try { PersistLocked(_map); }
@@ -157,23 +159,54 @@ public sealed class TranslationMemoryStore
         catch { return (false, 0, -1); }
     }
 
-    /// <summary>调用方必须持有 _gate。只有文件实际变化（路径/存在性/时间戳/长度）才重读。</summary>
-    private void EnsureFreshLocked()
+    /// <summary>读取文件状态；返回 false 表示连 FileInfo 都失败（瞬时 IO/权限），与“文件不存在”严格区分。</summary>
+    private static bool TryReadStamp(string path, out bool exists, out long ticks, out long length)
     {
-        var path = FilePath;
-        var (exists, ticks, length) = Stamp(path);
-        if (_loadedOnce && _loadedPath == path && _lastExists == exists && _stampTicks == ticks && _stampLength == length) return;
+        exists = false; ticks = 0; length = -1;
+        try
+        {
+            var fi = new FileInfo(path);
+            if (fi.Exists) { exists = true; ticks = fi.LastWriteTimeUtc.Ticks; length = fi.Length; }
+            return true;
+        }
+        catch { return false; }
+    }
 
+    private void CommitStamp(string path, bool exists, long ticks, long length)
+    {
         _loadedOnce = true;
         _loadedPath = path;
         _lastExists = exists;
         _stampTicks = ticks;
         _stampLength = length;
+    }
+
+    /// <summary>写路径专用：先确保读到最新库；若读取暂时失败则抛异常，绝不用空表/旧表覆盖磁盘。</summary>
+    private void EnsureWritableLocked()
+    {
+        EnsureFreshLocked();
+        if (_lastReadFailure is not null)
+            throw new IOException("翻译记忆库暂时无法读取，已拒绝写入以免覆盖原库：" + _lastReadFailure);
+    }
+
+    /// <summary>调用方必须持有 _gate。只有文件实际变化（路径/存在性/时间戳/长度）才重读。</summary>
+    private void EnsureFreshLocked()
+    {
+        var path = FilePath;
+        if (!TryReadStamp(path, out var exists, out var ticks, out var length))
+        {
+            _lastReadFailure = "无法读取翻译记忆库文件状态";
+            Log.Warn("读取翻译记忆库状态失败（保留内存现有内容，下次重试，本次拒绝写入覆盖）：" + path);
+            return;
+        }
+        if (_loadedOnce && _loadedPath == path && _lastExists == exists && _stampTicks == ticks && _stampLength == length) return;
 
         if (!exists)
         {
             _map = new Dictionary<string, TranslationMemoryEntry>(StringComparer.Ordinal);
             _enabled = true;
+            _lastReadFailure = null;
+            CommitStamp(path, exists, ticks, length);
             return;
         }
         try
@@ -195,13 +228,23 @@ public sealed class TranslationMemoryStore
             }
             _map = map;
             _enabled = dto.Enabled;
+            _lastReadFailure = null;
+            CommitStamp(path, exists, ticks, length);
         }
-        catch (Exception ex) when (ex is JsonException or InvalidDataException or IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException)
+        {
+            // 瞬时 IO/权限错误：绝不把内存清空成空库，也不提交新文件戳（下次调用继续重试）；写操作会被 EnsureWritableLocked 拒绝。
+            _lastReadFailure = ex.Message;
+            Log.Warn("读取翻译记忆库失败（保留内存现有内容，下次重试；本次拒绝写入覆盖）：" + ex.Message);
+        }
+        catch (Exception ex) when (ex is JsonException or InvalidDataException)
         {
             // 库损坏：按空库处理，不覆盖磁盘（留给用户/下次导入修复），绝不让翻译流程崩溃。
             Log.Warn("读取翻译记忆库失败（按空库处理，不修改磁盘）：" + ex.Message);
             _map = new Dictionary<string, TranslationMemoryEntry>(StringComparer.Ordinal);
             _enabled = true;
+            _lastReadFailure = null;
+            CommitStamp(path, exists, ticks, length);
         }
     }
 
@@ -277,7 +320,8 @@ public sealed class TranslationMemoryStore
         _map = map;
         LastSavedAt = now;
         var (exists, ticks, length) = Stamp(path);
-        _loadedOnce = true; _loadedPath = path; _lastExists = exists; _stampTicks = ticks; _stampLength = length;
+        CommitStamp(path, exists, ticks, length);
+        _lastReadFailure = null;
     }
 
     /// <summary>当前全部条目的深拷贝快照。</summary>
@@ -300,7 +344,7 @@ public sealed class TranslationMemoryStore
         var stats = new TranslationMemoryMergeResult();
         lock (_gate)
         {
-            EnsureFreshLocked();
+            if (dryRun) EnsureFreshLocked(); else EnsureWritableLocked();
             var map = new Dictionary<string, TranslationMemoryEntry>(_map, StringComparer.Ordinal);
             foreach (var raw in incoming)
             {
@@ -336,7 +380,7 @@ public sealed class TranslationMemoryStore
     {
         lock (_gate)
         {
-            EnsureFreshLocked();
+            EnsureWritableLocked();
             var map = new Dictionary<string, TranslationMemoryEntry>(StringComparer.Ordinal);
             foreach (var raw in entries ?? Enumerable.Empty<TranslationMemoryEntry>())
             {
@@ -354,7 +398,7 @@ public sealed class TranslationMemoryStore
     {
         lock (_gate)
         {
-            EnsureFreshLocked();
+            EnsureWritableLocked();
             PersistLocked(new Dictionary<string, TranslationMemoryEntry>(StringComparer.Ordinal));
         }
     }

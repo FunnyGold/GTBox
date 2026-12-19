@@ -1,0 +1,35 @@
+{
+    "label":  "asset-export-save",
+    "at":  "2026-12-20T02:48:07.1147305+08:00",
+    "title":  "导出翻译记忆+术语资产包",
+    "path":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2\\out\\DemoMv-UR.gtbpack",
+    "foregroundBefore":  "0x10E0922",
+    "foregroundAfter":  "0x10E0922",
+    "dialogHwnd":  "0x10E0922",
+    "altNKey":  "%n",
+    "method":  "SendKeys.SendWait: Alt+N -\u003e Ctrl+A -\u003e Clipboard.SetText -\u003e Ctrl+V",
+    "mouseFallbackUsed":  false,
+    "pasteReadbackMatched":  true,
+    "editReadback":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2\\out\\DemoMv-UR.gtbpack",
+    "editsAfterPaste":  [
+                            {
+                                "hwnd":  "0x26E09E6",
+                                "id":  1001,
+                                "parentId":  0,
+                                "rect":  [
+                                             456,
+                                             497,
+                                             791,
+                                             19
+                                         ],
+                                "text":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2\\out\\DemoMv-UR.gtbpack"
+                            }
+                        ],
+    "enterDispatched":  true,
+    "closed":  true,
+    "finalAttribute":  "id=1001;parentId=0;w=791",
+    "buttonName":  "保存(\u0026S)",
+    "clipboardHadText":  true,
+    "clipboardOriginalLength":  7,
+    "clipboardRestored":  true
+}

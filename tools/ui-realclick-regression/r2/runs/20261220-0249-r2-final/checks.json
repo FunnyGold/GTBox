@@ -1,0 +1,428 @@
+{
+    "stamp":  "20261220-0249-r2-final",
+    "at":  "2026-12-20T02:48:54.6094549+08:00",
+    "checks":  [
+                   {
+                       "id":  "UI-01",
+                       "desc":  "1.87.2 可执行文件真实启动并进入主界面，隔离项目加载、导出按钮可用",
+                       "ok":  true,
+                       "detail":  "pid=39028；exe=E:\\Downloads\\DeepSeek\\GTBox\\dist\\GTBox-1.87.2-win-x64\\GTBox.exe；FileVersion=1.87.2.0；界面版本文本v1.87.2=True",
+                       "at":  "2026-12-20T02:48:03.5727974+08:00"
+                   },
+                   {
+                       "id":  "ASSET-EXPORT-01",
+                       "desc":  "UIA 找到并点击「导出资产包…」",
+                       "ok":  true,
+                       "detail":  "buttonName=«导出翻译记忆术语资产包»",
+                       "at":  "2026-12-20T02:48:04.6081983+08:00"
+                   },
+                   {
+                       "id":  "ASSET-EXPORT-02",
+                       "desc":  "原生 SaveFileDialog 中 Alt+N/Ctrl+A/Ctrl+V 粘贴审计绝对路径，回读一致并由 Enter 关闭",
+                       "ok":  true,
+                       "detail":  "title=«导出翻译记忆+术语资产包» method=«SendKeys.SendWait: Alt+N -\u003e Ctrl+A -\u003e Clipboard.SetText -\u003e Ctrl+V» editAid=1001 button=«保存(\u0026S)» foregroundAfter=0x10E0922 clipRestored=True",
+                       "at":  "2026-12-20T02:48:07.1396735+08:00"
+                   },
+                   {
+                       "id":  "ASSET-EXPORT-03",
+                       "desc":  "导出完成 Info：术语 3、翻译记忆 4，显示的导出路径与指定审计 out 绝对路径完全一致",
+                       "ok":  true,
+                       "detail":  "GTBOX /  · 通知 / GTBox / 已导出翻译记忆+术语资产包： / E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2\\out\\DemoMv-UR.gtbpack /  / 术语 3 条；翻译记忆 4 条（已译句子，未译/空译文不导出） / 大小 1,210 字节 · 格式版本 v1 /  / 包内只含术语和已译句子，不包含 API Key、翻译缓存、项目路径或设置。 / 导入到另一个项目后，同语言对、原文逐字相同的句子会直接复用译文，不再调用翻译引擎。 / 知道了",
+                       "at":  "2026-12-20T02:48:07.6175281+08:00"
+                   },
+                   {
+                       "id":  "ASSET-EXPORT-04",
+                       "desc":  "点击 Info 框「知道了」关闭",
+                       "ok":  true,
+                       "detail":  "okName=«知道了»",
+                       "at":  "2026-12-20T02:48:07.6302802+08:00"
+                   },
+                   {
+                       "id":  "ASSET-EXPORT-05",
+                       "desc":  "审计 out 指定路径真实存在 .gtbpack 且大小 \u003e 0",
+                       "ok":  true,
+                       "detail":  "path=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2\\out\\DemoMv-UR.gtbpack；size=1210；bytes",
+                       "at":  "2026-12-20T02:48:07.6478228+08:00"
+                   },
+                   {
+                       "id":  "ASSET-PACK-01",
+                       "desc":  ".gtbpack 是合法 zip：仅 manifest.json / glossary.json / tm.jsonl",
+                       "ok":  true,
+                       "detail":  "entries=manifest.json,glossary.json,tm.jsonl",
+                       "at":  "2026-12-20T02:48:07.7454480+08:00"
+                   },
+                   {
+                       "id":  "ASSET-PACK-02",
+                       "desc":  "manifest 自洽：gtbox-asset-pack v1，计数 3/4，Files 大小+SHA-256 匹配",
+                       "ok":  true,
+                       "detail":  "format=gtbox-asset-pack version=1 glossary=3 tm=4 filesOk=True",
+                       "at":  "2026-12-20T02:48:07.7601989+08:00"
+                   },
+                   {
+                       "id":  "ASSET-PACK-03",
+                       "desc":  "glossary.json 3 条：勇者/旅人/魔王",
+                       "ok":  true,
+                       "detail":  "sources=勇者,旅人,魔王",
+                       "at":  "2026-12-20T02:48:07.7653209+08:00"
+                   },
+                   {
+                       "id":  "ASSET-PACK-04",
+                       "desc":  "tm.jsonl 4 条：3 条项目译文 + おはよう→早上好",
+                       "ok":  true,
+                       "detail":  "originals=おはよう | 旅の人、ようこそ。 | よくぞここまで来たな、勇者よ。 | 我が名は闇の王。",
+                       "at":  "2026-12-20T02:48:07.7705613+08:00"
+                   },
+                   {
+                       "id":  "ASSET-PACK-05",
+                       "desc":  "资产包内无绝对路径/API Key 等敏感内容",
+                       "ok":  true,
+                       "detail":  "",
+                       "at":  "2026-12-20T02:48:07.7765085+08:00"
+                   },
+                   {
+                       "id":  "PATCH-EXPORT-01",
+                       "desc":  "UIA 找到并点击「导出汉化补丁…」",
+                       "ok":  true,
+                       "detail":  "",
+                       "at":  "2026-12-20T02:48:08.8894758+08:00"
+                   },
+                   {
+                       "id":  "PATCH-EXPORT-02",
+                       "desc":  "原生 SaveFileDialog 真实键盘粘贴补丁审计路径，回读一致并由 Enter 关闭",
+                       "ok":  true,
+                       "detail":  "title=«导出可分享汉化补丁包» method=«SendKeys.SendWait: Alt+N -\u003e Ctrl+A -\u003e Clipboard.SetText -\u003e Ctrl+V» editAid=1001 button=«保存(\u0026S)» foregroundAfter=0x270AAE clipRestored=True",
+                       "at":  "2026-12-20T02:48:11.2266718+08:00"
+                   },
+                   {
+                       "id":  "PATCH-EXPORT-03",
+                       "desc":  "导出完成 Info：含 3 条已译文本，显示指定审计 out 绝对路径，声明不改游戏文件",
+                       "ok":  true,
+                       "detail":  "GTBOX /  · 通知 / GTBox / 已导出可分享汉化补丁包： / E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2\\out\\DemoMv-UR.gtboxpatch /  / 含 3 条已译文本（只导出原文/译文与定位元数据，825 字节）。 / 语言对：ja → zh-CN；引擎：mv /  / 包内不包含游戏资源、可执行文件、存档、API Key、翻译缓存或任何绝对路径。 / 导出不会修改游戏文件；接收方导入补丁后也需自行点「写回游戏文件…」。 / 知道了",
+                       "at":  "2026-12-20T02:48:11.6655885+08:00"
+                   },
+                   {
+                       "id":  "PATCH-EXPORT-04",
+                       "desc":  "点击 Info 框「知道了」关闭",
+                       "ok":  true,
+                       "detail":  "okName=«知道了»",
+                       "at":  "2026-12-20T02:48:11.6751623+08:00"
+                   },
+                   {
+                       "id":  "PATCH-EXPORT-05",
+                       "desc":  "审计 out 指定路径真实存在 .gtboxpatch 且大小 \u003e 0",
+                       "ok":  true,
+                       "detail":  "path=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2\\out\\DemoMv-UR.gtboxpatch；size=825；bytes",
+                       "at":  "2026-12-20T02:48:11.6889990+08:00"
+                   },
+                   {
+                       "id":  "PATCH-PACK-01",
+                       "desc":  ".gtboxpatch 是合法 zip 且严格白名单：仅 manifest.json + translations.jsonl",
+                       "ok":  true,
+                       "detail":  "entries=manifest.json,translations.jsonl",
+                       "at":  "2026-12-20T02:48:11.7144001+08:00"
+                   },
+                   {
+                       "id":  "PATCH-PACK-02",
+                       "desc":  "manifest 自洽：gtbox-patch，EntryCount=3，Files 大小+SHA-256 匹配",
+                       "ok":  true,
+                       "detail":  "format=gtbox-patch version=1 entryCount=3 filesOk=True",
+                       "at":  "2026-12-20T02:48:11.7224589+08:00"
+                   },
+                   {
+                       "id":  "PATCH-PACK-03",
+                       "desc":  "translations.jsonl 3 条已译译文且原文/译文正确",
+                       "ok":  true,
+                       "detail":  "translated=旅行者，欢迎。 | 竟能来到这里啊，勇者。 | 吾乃暗黑之王。",
+                       "at":  "2026-12-20T02:48:11.7274991+08:00"
+                   },
+                   {
+                       "id":  "PATCH-PACK-04",
+                       "desc":  "补丁包不含绝对路径/密钥/游戏资源条目",
+                       "ok":  true,
+                       "detail":  "noAbs=True",
+                       "at":  "2026-12-20T02:48:11.7320318+08:00"
+                   },
+                   {
+                       "id":  "UI-02",
+                       "desc":  "接收方隔离数据启动成功，项目初始 1/3、TM 0 条",
+                       "ok":  true,
+                       "detail":  "pid=36464；tmCheck=«翻译记忆：开 · 已存 0 条 · 命中 0 次»；texts含1/3=True",
+                       "at":  "2026-12-20T02:48:18.7457373+08:00"
+                   },
+                   {
+                       "id":  "ASSET-IMPORT-01",
+                       "desc":  "UIA 找到并点击「导入资产包…」",
+                       "ok":  true,
+                       "detail":  "",
+                       "at":  "2026-12-20T02:48:19.7704325+08:00"
+                   },
+                   {
+                       "id":  "ASSET-IMPORT-02",
+                       "desc":  "原生 OpenFileDialog 中真实键盘粘贴资产包审计路径，回读一致并由 Enter 关闭",
+                       "ok":  true,
+                       "detail":  "title=«导入翻译记忆+术语资产包» method=«SendKeys.SendWait: Alt+N -\u003e Ctrl+A -\u003e Clipboard.SetText -\u003e Ctrl+V» editAid=1148 button=«打开(\u0026O)» foregroundAfter=0x260AC0 clipRestored=True",
+                       "at":  "2026-12-20T02:48:22.1266014+08:00"
+                   },
+                   {
+                       "id":  "ASSET-IMPORT-03",
+                       "desc":  "真实导入预检框「导入资产包」：完整性通过、术语 3/TM 4、只新增不覆盖/锁定保护/绑定当前游戏/不调用服务",
+                       "ok":  true,
+                       "detail":  "title=«GTBox» ok=«确定» cancel=«取消»",
+                       "at":  "2026-12-20T02:48:22.4805169+08:00"
+                   },
+                   {
+                       "id":  "ASSET-IMPORT-04",
+                       "desc":  "真实点击预检框「确定」执行导入",
+                       "ok":  true,
+                       "detail":  "",
+                       "at":  "2026-12-20T02:48:22.4897160+08:00"
+                   },
+                   {
+                       "id":  "ASSET-IMPORT-05",
+                       "desc":  "导入完成 Info：术语新增 2、跳过冲突 1（含锁定冲突，默认 skip 先判冲突）、翻译记忆新增 4",
+                       "ok":  true,
+                       "detail":  "GTBOX /  · 通知 / GTBox / 已导入资产包：术语 新增 2、更新 0、无变化 0、跳过冲突 1、锁定跳过 0；翻译记忆 新增 4、替换 0、无变化 0、保留较新/跳过旧译 0 /  / 已导入的翻译记忆只在「翻译记忆」开启时生效（默认开启）；翻译时按当前项目 + 源/目标语言对 + 原文精确匹配，命中后不再请求翻译引擎。 / 知道了",
+                       "at":  "2026-12-20T02:48:22.8123767+08:00"
+                   },
+                   {
+                       "id":  "ASSET-IMPORT-06",
+                       "desc":  "点击 Info 框「知道了」关闭",
+                       "ok":  true,
+                       "detail":  "okName=«知道了»",
+                       "at":  "2026-12-20T02:48:22.8214428+08:00"
+                   },
+                   {
+                       "id":  "ASSET-DATA-01",
+                       "desc":  "glossary.json 落盘：新增 旅人→旅行者、魔王→魔王大人；锁定冲突 勇者→旧本地译名 与普通冲突 史莱姆→史莱姆旧译 均保留",
+                       "ok":  true,
+                       "detail":  "disk=勇者→旧本地译名(locked=True)、史莱姆→史莱姆旧译(locked=False)、旅人→旅行者(locked=False)、魔王→魔王大人(locked=False)",
+                       "at":  "2026-12-20T02:48:22.8585670+08:00"
+                   },
+                   {
+                       "id":  "ASSET-DATA-02",
+                       "desc":  "translation-memory.json 落盘：4 条人工 TM（含 おはよう→早上好 与 3 条项目译文），全部绑定当前游戏 ur-demo-mv",
+                       "ok":  true,
+                       "detail":  "count=4；gameIds=ur-demo-mv；originals=おはよう | よくぞここまで来たな、勇者よ。 | 我が名は闇の王。 | 旅の人、ようこそ。",
+                       "at":  "2026-12-20T02:48:22.8684488+08:00"
+                   },
+                   {
+                       "id":  "ASSET-DATA-03",
+                       "desc":  "资产包导入未写入 translation-cache.json（独立人工 TM，不碰机翻缓存）",
+                       "ok":  true,
+                       "detail":  "path=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2\\data\\translation-cache.json；exists=False",
+                       "at":  "2026-12-20T02:48:22.8746598+08:00"
+                   },
+                   {
+                       "id":  "ASSET-UI-01",
+                       "desc":  "导入后 UI 翻译记忆开关刷新为开/已存 4 条",
+                       "ok":  true,
+                       "detail":  "helpText=«翻译记忆：开 · 已存 4 条 · 命中 0 次»；toggle=True",
+                       "at":  "2026-12-20T02:48:23.8795713+08:00"
+                   },
+                   {
+                       "id":  "PATCH-IMPORT-01",
+                       "desc":  "UIA 找到并点击「导入汉化补丁…」",
+                       "ok":  true,
+                       "detail":  "",
+                       "at":  "2026-12-20T02:48:25.0076105+08:00"
+                   },
+                   {
+                       "id":  "PATCH-IMPORT-02",
+                       "desc":  "原生 OpenFileDialog 中真实键盘粘贴补丁审计路径，回读一致并由 Enter 关闭",
+                       "ok":  true,
+                       "detail":  "title=«导入可分享汉化补丁包» method=«SendKeys.SendWait: Alt+N -\u003e Ctrl+A -\u003e Clipboard.SetText -\u003e Ctrl+V» editAid=1148 button=«打开(\u0026O)» foregroundAfter=0x120AD8 clipRestored=True",
+                       "at":  "2026-12-20T02:48:27.1912143+08:00"
+                   },
+                   {
+                       "id":  "PATCH-IMPORT-03",
+                       "desc":  "补丁预检框「导入汉化补丁包」：3/3 匹配、将填充 2、保留旧译 1、不改游戏文件/不调服务、确定/取消",
+                       "ok":  true,
+                       "detail":  "title=«GTBox» ok=«确定» cancel=«取消»",
+                       "at":  "2026-12-20T02:48:27.5636941+08:00"
+                   },
+                   {
+                       "id":  "PATCH-IMPORT-04",
+                       "desc":  "真实点击预检框「确定」执行导入",
+                       "ok":  true,
+                       "detail":  "",
+                       "at":  "2026-12-20T02:48:27.5723587+08:00"
+                   },
+                   {
+                       "id":  "PATCH-IMPORT-05",
+                       "desc":  "导入完成 Info：新填充 2、覆盖 0、保留已有 1、已相同 0，已保存项目未改游戏文件",
+                       "ok":  true,
+                       "detail":  "GTBOX /  · 通知 / GTBox / 已导入汉化补丁：补丁匹配 3/3 行，未匹配忽略 0 行；新填充 2 条、覆盖 0 条、保留已有 1 条、已相同 0 条（已有译文不同共 1 条）；已保存到项目文件（未修改游戏文件） /  / 已保存到当前项目；需要时请点「写回游戏文件…」将译文应用到游戏。 / 知道了",
+                       "at":  "2026-12-20T02:48:27.8132477+08:00"
+                   },
+                   {
+                       "id":  "PATCH-IMPORT-06",
+                       "desc":  "点击 Info 框「知道了」关闭",
+                       "ok":  true,
+                       "detail":  "okName=«知道了»",
+                       "at":  "2026-12-20T02:48:27.8216781+08:00"
+                   },
+                   {
+                       "id":  "PATCH-DATA-01",
+                       "desc":  "项目落盘：ur-1→旅行者，欢迎。；ur-3→吾乃暗黑之王。；ur-2 旧译保留值 未被覆盖（skipExisting）",
+                       "ok":  true,
+                       "detail":  "ur-1=«旅行者，欢迎。»；ur-2=«旧译保留值»；ur-3=«吾乃暗黑之王。»",
+                       "at":  "2026-12-20T02:48:27.8489618+08:00"
+                   },
+                   {
+                       "id":  "PATCH-DATA-02",
+                       "desc":  "导出+两次导入前后隔离游戏目录全部 11 个文件 SHA-256 完全一致（不改游戏文件）",
+                       "ok":  true,
+                       "detail":  "files=11；allShaSame=True",
+                       "at":  "2026-12-20T02:48:27.8801994+08:00"
+                   },
+                   {
+                       "id":  "PATCH-UI-01",
+                       "desc":  "导入后 UI 译文列表即时刷新为 旅行者，欢迎。/旧译保留值/吾乃暗黑之王。",
+                       "ok":  true,
+                       "detail":  "editors=«旅行者，欢迎。» ; «旧译保留值» ; «吾乃暗黑之王。»",
+                       "at":  "2026-12-20T02:48:28.9566540+08:00"
+                   },
+                   {
+                       "id":  "RESTART-01",
+                       "desc":  "重启后 UI 译文编辑框读回补丁导入结果：旅行者，欢迎。/旧译保留值/吾乃暗黑之王。",
+                       "ok":  true,
+                       "detail":  "pid=11908；editors=«旅行者，欢迎。» ; «旧译保留值» ; «吾乃暗黑之王。»",
+                       "at":  "2026-12-20T02:48:35.2824671+08:00"
+                   },
+                   {
+                       "id":  "RESTART-02",
+                       "desc":  "重启后 UI 翻译记忆仍开启并加载 4 条人工 TM（已存 4 条）",
+                       "ok":  true,
+                       "detail":  "helpText=«翻译记忆：开 · 已存 4 条 · 命中 0 次»；toggle=True",
+                       "at":  "2026-12-20T02:48:35.2890519+08:00"
+                   },
+                   {
+                       "id":  "RESTART-03",
+                       "desc":  "重启后 UI 进度 3/3 100%，磁盘 glossary 4 条、translation-memory 4 条仍在",
+                       "ok":  true,
+                       "detail":  "glossary=4；tm=4；uiProgress100=True",
+                       "at":  "2026-12-20T02:48:35.3080151+08:00"
+                   },
+                   {
+                       "id":  "PAUSE-00",
+                       "desc":  "隔离 6 条未译项目启动，UI 进度 0/6，假服务请求数 0，暂停按钮初始禁用",
+                       "ok":  true,
+                       "detail":  "pid=34504；texts含0/6=True；pauseButtonEnabled=False；fakeRequests=0",
+                       "at":  "2026-12-20T02:48:43.3925723+08:00"
+                   },
+                   {
+                       "id":  "PAUSE-01",
+                       "desc":  "UIA 真实点击「开始翻译」按钮",
+                       "ok":  true,
+                       "detail":  "button=开始翻译；server=http://127.0.0.1:59734/v1",
+                       "at":  "2026-12-20T02:48:43.7617447+08:00"
+                   },
+                   {
+                       "id":  "PAUSE-02",
+                       "desc":  "点击后弹出翻译确认框：OpenAI 兼容接口将翻译 6 条，确定/取消",
+                       "ok":  true,
+                       "detail":  "title=«GTBox» ok=«确定» cancel=«取消»",
+                       "at":  "2026-12-20T02:48:44.0126211+08:00"
+                   },
+                   {
+                       "id":  "PAUSE-03",
+                       "desc":  "真实点击确认框「确定」启动翻译任务",
+                       "ok":  true,
+                       "detail":  "",
+                       "at":  "2026-12-20T02:48:44.0229630+08:00"
+                   },
+                   {
+                       "id":  "PAUSE-04",
+                       "desc":  "运行中 UIA 暂停按钮可用后真实点击「暂停或继续翻译」，点击时假服务已有在途请求",
+                       "ok":  true,
+                       "detail":  "pauseClicked=True；clickAt=02:48:44.864；requests=1；responses=0；active=1；maxActive=1",
+                       "at":  "2026-12-20T02:48:44.8731236+08:00"
+                   },
+                   {
+                       "id":  "PAUSE-05",
+                       "desc":  "暂停后状态文本含「已暂停」「已保存」，在途请求自然收尾，已译部分已落盘（0\u003c已译\u003c6）",
+                       "ok":  true,
+                       "detail":  "status=«翻译已暂停（在途请求已收尾，已译结果已保存）»；doneOnDisk=2/6；requests=1；responses=1；active=0；errors=0；uiProgress=«已译 2 / 6（33.3%） | 已译 2 / 6（33.3%） | 已译 2 / 6（33.3%）»",
+                       "at":  "2026-12-20T02:48:46.6090991+08:00"
+                   },
+                   {
+                       "id":  "PAUSE-06",
+                       "desc":  "暂停稳态 1.8s（\u003e950ms 延迟）无新请求/无新响应/无在途，已译落盘条数不再增长",
+                       "ok":  true,
+                       "detail":  "requests=1→1；responses=1→1；active=0；doneOnDisk=2→2",
+                       "at":  "2026-12-20T02:48:48.4327253+08:00"
+                   },
+                   {
+                       "id":  "PAUSE-07",
+                       "desc":  "再次真实点击「暂停或继续翻译」继续执行，状态离开已暂停",
+                       "ok":  true,
+                       "detail":  "resumeClicked=True；statusAfterResume=«翻译进行中»",
+                       "at":  "2026-12-20T02:48:48.9155694+08:00"
+                   },
+                   {
+                       "id":  "PAUSE-08",
+                       "desc":  "继续后自动从剩余条目接着翻并完成：6/6 均落盘且译文为假服务确定性结果【译】+原文",
+                       "ok":  true,
+                       "detail":  "doneOnDisk=6/6；allExpected=True；translated=«【译】おはよう、旅人。» ; «【译】今日もいい天気だね。» ; «【译】この村には古い井戸がある。» ; «【译】魔王の城は北の山の向こうだ。» ; «【译】準備ができたら出発しよう。» ; «【译】どうか無事でいてくれ。»",
+                       "at":  "2026-12-20T02:48:53.3276536+08:00"
+                   },
+                   {
+                       "id":  "PAUSE-09",
+                       "desc":  "假服务请求数合理：共 3 个请求×2 条、3 个响应、0 错误/取消；每条原文恰好请求一次（暂停不丢不重）",
+                       "ok":  true,
+                       "detail":  "requests=3；responses=3；errors=0；maxActive=1；batchSizes=2,2,2；flat=6；distinct=6",
+                       "at":  "2026-12-20T02:48:53.3446522+08:00"
+                   },
+                   {
+                       "id":  "PAUSE-10",
+                       "desc":  "usage 只入账一次且不重复：prompt=360、completion=180、total=540、requests=3（每请求 120/60/180）",
+                       "ok":  true,
+                       "detail":  "prompt=360；completion=180；total=540；requests=3；perRequestExpected=120/60/180",
+                       "at":  "2026-12-20T02:48:53.3531361+08:00"
+                   },
+                   {
+                       "id":  "PAUSE-11",
+                       "desc":  "完成后 UI 显示 6/6 100%、6 个译文编辑框均为【译】结果、任务状态空闲且暂停按钮禁用",
+                       "ok":  true,
+                       "detail":  "status=«空闲»；uiProgress100=True；editors=6；allPrefixed=True；pauseDisabled=True",
+                       "at":  "2026-12-20T02:48:53.7382661+08:00"
+                   }
+               ],
+    "timeline":  [
+                     "02:47:56.356 ===== r2 准备：Exe=E:\\Downloads\\DeepSeek\\GTBox\\dist\\GTBox-1.87.2-win-x64\\GTBox.exe Stamp=20261220-0249-r2-final =====",
+                     "02:47:57.324 被测程序版本：FileVersion=1.87.2.0 ProductVersion=1.87.2+c04141c03c074ee6ba678bb3019f263823772e75 mtime=2026-12-20T01:59:23.3773538+08:00 sha256=c7a2ad3a2225cba0ef29b82e14212c62bd3dff3c1e27c50f782a851716be1fe1",
+                     "02:47:57.490 DemoMv 仓库外副本：E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2\\games\\DemoMv-UR；文件数=11",
+                     "02:47:57.600 ===== 会话 1：发送方（3 条已译；术语 3 条；人工 TM 1+3 条）=====",
+                     "02:47:57.609 [s1] 启动 E:\\Downloads\\DeepSeek\\GTBox\\dist\\GTBox-1.87.2-win-x64\\GTBox.exe（GTBOX_DATA_DIR=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2\\data，GTBOX_NEWFRONT_PAGE=1）",
+                     "02:48:00.876 [s1] 主窗口就绪 pid=39028 title=«GTBox — 游戏翻译工作台» hwnd=0x240AC0",
+                     "02:48:07.122 文件对话框[asset-export-save] 标题=«导出翻译记忆+术语资产包» 方法=SendKeys.SendWait: Alt+N -\u003e Ctrl+A -\u003e Clipboard.SetText -\u003e Ctrl+V；回读匹配=True；Enter派发=True；已关闭=True；剪贴板恢复=True",
+                     "02:48:11.214 文件对话框[patch-export-save] 标题=«导出可分享汉化补丁包» 方法=SendKeys.SendWait: Alt+N -\u003e Ctrl+A -\u003e Clipboard.SetText -\u003e Ctrl+V；回读匹配=True；Enter派发=True；已关闭=True；剪贴板恢复=True",
+                     "02:48:11.769 导出后隔离游戏目录 SHA 未变=True",
+                     "02:48:12.634 [s1] 已通过关闭主窗口正常退出 pid=39028",
+                     "02:48:12.640 ===== 改造接收方隔离数据：术语 2 条（1 锁定冲突 + 1 普通冲突），TM 为空，项目 3 条（2 空译 + 1 旧译）=====",
+                     "02:48:12.738 接收方初始：translation-memory.json 不存在=True；translation-cache.json 不存在=True",
+                     "02:48:12.781 ===== 会话 2：接收方启动，真实 UI 导入 =====",
+                     "02:48:12.784 [s2] 启动 E:\\Downloads\\DeepSeek\\GTBox\\dist\\GTBox-1.87.2-win-x64\\GTBox.exe（GTBOX_DATA_DIR=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2\\data，GTBOX_NEWFRONT_PAGE=1）",
+                     "02:48:16.094 [s2] 主窗口就绪 pid=36464 title=«GTBox — 游戏翻译工作台» hwnd=0x6A08DC",
+                     "02:48:22.123 文件对话框[asset-import-open] 标题=«导入翻译记忆+术语资产包» 方法=SendKeys.SendWait: Alt+N -\u003e Ctrl+A -\u003e Clipboard.SetText -\u003e Ctrl+V；回读匹配=True；Enter派发=True；已关闭=True；剪贴板恢复=True",
+                     "02:48:27.188 文件对话框[patch-import-open] 标题=«导入可分享汉化补丁包» 方法=SendKeys.SendWait: Alt+N -\u003e Ctrl+A -\u003e Clipboard.SetText -\u003e Ctrl+V；回读匹配=True；Enter派发=True；已关闭=True；剪贴板恢复=True",
+                     "02:48:29.583 [s2] 已通过关闭主窗口正常退出 pid=36464",
+                     "02:48:29.590 ===== 会话 3：关闭后重启，验证导入结果仍加载 =====",
+                     "02:48:29.592 [s3] 启动 E:\\Downloads\\DeepSeek\\GTBox\\dist\\GTBox-1.87.2-win-x64\\GTBox.exe（GTBOX_DATA_DIR=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2\\data，GTBOX_NEWFRONT_PAGE=1）",
+                     "02:48:32.714 [s3] 主窗口就绪 pid=11908 title=«GTBox — 游戏翻译工作台» hwnd=0x600A0C",
+                     "02:48:36.067 [s3] 已通过关闭主窗口正常退出 pid=11908",
+                     "02:48:36.073 ===== 会话 4：启动本机假慢 OpenAI，准备 6 条未译小项目 =====",
+                     "02:48:36.491 假慢 OpenAI 服务已就绪：http://127.0.0.1:59734/v1（延迟 950ms，pid=36696）",
+                     "02:48:36.640 会话 4 设置：ProviderId=openai BaseUrl=http://127.0.0.1:59734/v1 Model=fake-local-model Concurrency=1 BatchOverride=2 Delay=950ms",
+                     "02:48:36.647 [s4] 启动 E:\\Downloads\\DeepSeek\\GTBox\\dist\\GTBox-1.87.2-win-x64\\GTBox.exe（GTBOX_DATA_DIR=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2\\data，GTBOX_NEWFRONT_PAGE=1）",
+                     "02:48:39.828 [s4] 主窗口就绪 pid=34504 title=«GTBox — 游戏翻译工作台» hwnd=0x1040A58",
+                     "02:48:54.556 [s4] 已通过关闭主窗口正常退出 pid=34504",
+                     "02:48:54.607 已停止本任务启动的假服务 pid=36696"
+                 ],
+    "pid":  34504,
+    "auditRoot":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2\\data",
+    "exe":  "E:\\Downloads\\DeepSeek\\GTBox\\dist\\GTBox-1.87.2-win-x64\\GTBox.exe",
+    "exeMtime":  "2026-12-20T01:59:23.3773538+08:00",
+    "dllMtime":  "single-file/n-a"
+}

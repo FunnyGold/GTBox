@@ -1,0 +1,10 @@
+{
+    "label":  "pause-start-confirm",
+    "at":  "2026-12-20T02:48:43.9362916+08:00",
+    "hwnd":  "0x1A0AC4",
+    "title":  "GTBox",
+    "message":  "GTBOX\n · 通知\n确认\n全部未翻译：将用「OpenAI 兼容接口」翻译 6 条文本（约 69 字符）。\n继续吗？\n取消\n确定",
+    "okName":  "确定",
+    "cancelName":  "取消",
+    "windowClass":  "HwndWrapper[GTBox;;309f2b4b-8d78-4f1c-b57d-890346512541]"
+}

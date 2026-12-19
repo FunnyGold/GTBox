@@ -1,0 +1,86 @@
+{
+    "LastPatchBackupId":  null,
+    "GameId":  "ur-demo-mv",
+    "GameTitle":  "DemoMv 真实点击回归",
+    "EngineId":  "mv",
+    "SourceLang":  "ja",
+    "TargetLang":  "zh-CN",
+    "ProviderId":  "openai",
+    "CreatedAt":  1797706077492,
+    "UpdatedAt":  1797706130758,
+    "Revision":  2,
+    "Segments":  [
+                     {
+                         "Id":  "tr-01",
+                         "File":  "www/data/Map001.json",
+                         "Locator":  "ui-realclick-r2/pause-01",
+                         "Original":  "おはよう、旅人。",
+                         "Translated":  "【译】おはよう、旅人。",
+                         "Kind":  "message",
+                         "Speaker":  "",
+                         "Excluded":  false,
+                         "Failed":  false,
+                         "Error":  ""
+                     },
+                     {
+                         "Id":  "tr-02",
+                         "File":  "www/data/Map001.json",
+                         "Locator":  "ui-realclick-r2/pause-02",
+                         "Original":  "今日もいい天気だね。",
+                         "Translated":  "【译】今日もいい天気だね。",
+                         "Kind":  "message",
+                         "Speaker":  "",
+                         "Excluded":  false,
+                         "Failed":  false,
+                         "Error":  ""
+                     },
+                     {
+                         "Id":  "tr-03",
+                         "File":  "www/data/Map001.json",
+                         "Locator":  "ui-realclick-r2/pause-03",
+                         "Original":  "この村には古い井戸がある。",
+                         "Translated":  "【译】この村には古い井戸がある。",
+                         "Kind":  "message",
+                         "Speaker":  "",
+                         "Excluded":  false,
+                         "Failed":  false,
+                         "Error":  ""
+                     },
+                     {
+                         "Id":  "tr-04",
+                         "File":  "www/data/Map002.json",
+                         "Locator":  "ui-realclick-r2/pause-04",
+                         "Original":  "魔王の城は北の山の向こうだ。",
+                         "Translated":  "【译】魔王の城は北の山の向こうだ。",
+                         "Kind":  "message",
+                         "Speaker":  "",
+                         "Excluded":  false,
+                         "Failed":  false,
+                         "Error":  ""
+                     },
+                     {
+                         "Id":  "tr-05",
+                         "File":  "www/data/Map002.json",
+                         "Locator":  "ui-realclick-r2/pause-05",
+                         "Original":  "準備ができたら出発しよう。",
+                         "Translated":  "【译】準備ができたら出発しよう。",
+                         "Kind":  "message",
+                         "Speaker":  "",
+                         "Excluded":  false,
+                         "Failed":  false,
+                         "Error":  ""
+                     },
+                     {
+                         "Id":  "tr-06",
+                         "File":  "www/data/Map002.json",
+                         "Locator":  "ui-realclick-r2/pause-06",
+                         "Original":  "どうか無事でいてくれ。",
+                         "Translated":  "【译】どうか無事でいてくれ。",
+                         "Kind":  "message",
+                         "Speaker":  "",
+                         "Excluded":  false,
+                         "Failed":  false,
+                         "Error":  ""
+                     }
+                 ]
+}

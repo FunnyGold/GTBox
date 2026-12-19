@@ -428,57 +428,64 @@ public sealed class GlossaryStore
 
     public void Save()
     {
+        try { SaveOrThrow(); }
+        catch (Exception ex) { Log.Warn("保存术语表失败：" + ex.Message); }
+    }
+
+    /// <summary>
+    /// 严格保存：锁超时、IO/权限错误、损坏留档失败等一律抛出，供资产包导入等需要“失败即回滚并报错”的事务使用。
+    /// 普通 UI 保存继续走 <see cref="Save"/>（只记录警告，不崩溃界面）。
+    /// </summary>
+    public void SaveOrThrow()
+    {
         lock (_gate)
         {
-            try
+            var path = AppPaths.GlossaryFile;
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            var acquired = TranslationFileIo.RunLocked("Glossary", path, () =>
             {
-                var path = AppPaths.GlossaryFile;
-                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-                var acquired = TranslationFileIo.RunLocked("Glossary", path, () =>
+                var now = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+                // P2-C：在跨进程命名锁内重读磁盘 → 与本地基线/本地当前表三方合并 → 原子写。
+                // 旧实例/旧格式/磁盘缺失/损坏留档后的路径都保留原语义，不做破坏性重写。
+                List<GlossaryEntry>? disk = null;
+                if (File.Exists(path))
                 {
-                    var now = DateTimeOffset.Now.ToUnixTimeMilliseconds();
-                    // P2-C：在跨进程命名锁内重读磁盘 → 与本地基线/本地当前表三方合并 → 原子写。
-                    // 旧实例/旧格式/磁盘缺失/损坏留档后的路径都保留原语义，不做破坏性重写。
-                    List<GlossaryEntry>? disk = null;
-                    if (File.Exists(path))
+                    try { disk = ReadEntries(path); }
+                    catch (Exception ex)
                     {
-                        try { disk = ReadEntries(path); }
-                        catch (Exception ex)
-                        {
-                            // 损坏：先留档；留档失败就放弃覆盖，绝不丢证据。留档成功后按本地表恢复写出（不做合并）。
-                            if (QuarantineCorrupt(path, "保存前发现损坏：" + ex.Message) is null)
-                                throw new IOException("术语表损坏且留档失败，保留原文件不覆盖");
-                            disk = null;
-                        }
+                        // 损坏：先留档；留档失败就放弃覆盖，绝不丢证据。留档成功后按本地表恢复写出（不做合并）。
+                        if (QuarantineCorrupt(path, "保存前发现损坏：" + ex.Message) is null)
+                            throw new IOException("术语表损坏且留档失败，保留原文件不覆盖");
+                        disk = null;
                     }
+                }
 
-                    List<GlossaryEntry> final;
-                    var merged = disk is not null && _baselineLoaded;
-                    if (merged)
-                    {
-                        final = MergeWithDisk(disk!, now);
-                    }
-                    else
-                    {
-                        // 首次保存（未 Load）/ 磁盘文件不存在：按原行为写本地表；仍记录本地译文改动历史。
-                        final = Entries.ToList();
-                        RecordLocalTargetChanges(final, now);
-                    }
+                List<GlossaryEntry> final;
+                var merged = disk is not null && _baselineLoaded;
+                if (merged)
+                {
+                    final = MergeWithDisk(disk!, now);
+                }
+                else
+                {
+                    // 首次保存（未 Load）/ 磁盘文件不存在：按原行为写本地表；仍记录本地译文改动历史。
+                    final = Entries.ToList();
+                    RecordLocalTargetChanges(final, now);
+                }
 
-                    var json = JsonSerializer.Serialize(final, Options);
-                    TranslationFileIo.WriteTextAtomic(path, json, backupOld: true);
-                    RememberDiskStamp(path);
-                    if (merged)
-                    {
-                        // 写盘成功后再替换内存列表（保留本地对象引用，UI 的条目绑定不失效），然后更新基线。
-                        Entries.Clear();
-                        Entries.AddRange(final);
-                    }
-                    ResetSnapshot();
-                });
-                if (!acquired) Log.Warn("保存术语表失败：等待其他 GTBox 进程释放术语表文件锁超时");
-            }
-            catch (Exception ex) { Log.Warn("保存术语表失败：" + ex.Message); }
+                var json = JsonSerializer.Serialize(final, Options);
+                TranslationFileIo.WriteTextAtomic(path, json, backupOld: true);
+                RememberDiskStamp(path);
+                if (merged)
+                {
+                    // 写盘成功后再替换内存列表（保留本地对象引用，UI 的条目绑定不失效），然后更新基线。
+                    Entries.Clear();
+                    Entries.AddRange(final);
+                }
+                ResetSnapshot();
+            });
+            if (!acquired)
+                throw new IOException("保存术语表失败：等待其他 GTBox 进程释放术语表文件锁超时");
         }
     }
 

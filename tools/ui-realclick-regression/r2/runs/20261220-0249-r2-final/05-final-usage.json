@@ -1,0 +1,18 @@
+{
+    "persisted":  true,
+    "promptTokens":  360,
+    "completionTokens":  180,
+    "totalTokens":  540,
+    "requests":  3,
+    "expected":  {
+                     "promptTokens":  360,
+                     "totalTokens":  540,
+                     "completionTokens":  180,
+                     "requests":  3
+                 },
+    "perRequest":  {
+                       "promptTokens":  120,
+                       "totalTokens":  180,
+                       "completionTokens":  60
+                   }
+}

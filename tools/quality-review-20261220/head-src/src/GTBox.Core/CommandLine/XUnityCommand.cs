@@ -1,0 +1,207 @@
+using System.IO;
+using GTBox.Core.Storage;
+using GTBox.Core.Translation;
+
+namespace GTBox.Core.CommandLine;
+
+/// <summary>XUnity.AutoTranslator 译文表的导出 / 导入（Unity 游戏运行时汉化用）。</summary>
+public static class XUnityCommand
+{
+    public static int Run(string[] args)
+    {
+        var o = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < args.Length; i++)
+        {
+            if (!args[i].StartsWith("--")) continue;
+            var key = args[i].TrimStart('-');
+            o[key] = i + 1 < args.Length && !args[i + 1].StartsWith("--") ? args[++i] : "true";
+        }
+
+        // --install 不要求 --game 之外的东西，且要在参数检查之前处理（否则只显示旧帮助）
+        if (o.ContainsKey("install")) return XUnityInstallCommand.Run(args);
+
+        // 一次性期望版本令牌：格式非法在任何加载/写盘前 exit 2；裸参数不能被通用解析器当成 true。
+        var tokenState = OverwriteExternalOption.Parse(o, out _, out var tokenError);
+        if (tokenState == OverwriteExternalParse.Invalid) { ProjectCliAccess.PrintTokenError(tokenError); return 2; }
+
+        if (!o.TryGetValue("game", out var gamePath) || string.IsNullOrWhiteSpace(gamePath))
+        {
+            Console.WriteLine("用法：");
+            Console.WriteLine("  xunity --install --game <游戏目录> [--port 8731]     一键装 BepInEx + XUnity 并写好配置");
+            Console.WriteLine("  xunity --check   --game <游戏目录>                    看环境（装没装、译文该放哪）");
+            Console.WriteLine("  xunity --export  --game <游戏目录> --export auto      导出译文表到游戏内 BepInEx\\Translation\\<语言>");
+            Console.WriteLine("                   --export <目录>                       或导出到指定目录");
+            Console.WriteLine("  xunity --import  --game <游戏目录> --import <目录>    导入 XUnity 已有的译文");
+            Console.WriteLine();
+            Console.WriteLine("运行时翻译还要起后端：GTBox.exe --cli xunity-serve --game <游戏> [--port 8731]");
+            return 1;
+        }
+
+        // 和 CLI 其它动词一样：目录 → 找主 exe → 识别引擎
+        var probe = gamePath;
+        if (Directory.Exists(probe))
+        {
+            var exes = GTBox.Core.Engines.EngineDetector.FindCandidateExes(probe);
+            if (exes.Count == 0) { Console.WriteLine("目录里没有找到 exe：" + probe); return 1; }
+            probe = exes[0];
+        }
+        if (!File.Exists(probe)) { Console.WriteLine("找不到文件：" + probe); return 1; }
+
+        var det = GTBox.Core.Engines.EngineDetector.Detect(probe);
+        var game = new GTBox.Core.Models.GameEntry
+        {
+            Id = GTBox.Core.Storage.LibraryStore.ComputeId(probe),
+            ExePath = det.ExePath, RootDir = det.RootDir,
+            EngineId = det.EngineId, EngineName = det.EngineName, Title = det.Title
+        };
+        if (game.EngineId != "unity")
+        {
+            // --check 是只读体检，给别的引擎跑只会输出一堆"没找到 *_Data / 没装 BepInEx"的噪音，
+            // 还会把 Godot 游戏显示成"Unity 游戏"（实测踩到）。这里直接说清该用哪个工具。
+            if (o.ContainsKey("check"))
+            {
+                Console.WriteLine($"✗ 这个游戏是 {game.EngineName}（{game.EngineId}），XUnity 只适用于 Unity。");
+                var engine = (game.EngineId ?? "").ToLowerInvariant();
+                Console.WriteLine(engine switch
+                {
+                    "godot" => "  Godot 请用：godotoverlay --game <游戏> --check（覆盖包）",
+                    "renpy" => "  Ren'Py 请用：renpyoverlay --game <游戏> --check（官方 translate 覆盖层）",
+                    "mv" or "mz" => "  该引擎直接用宿主注入：GTBox 里点「运行」，不需要 XUnity",
+                    "kirikiri" or "vxace" or "vx" or "xp" or "wolf" or "bsscript" or "tyrano"
+                        => "  该引擎走「提取 → 翻译 → 写回」，不需要 XUnity",
+                    _ => "  其它引擎请用「提取 → 翻译 → 写回/宿主注入」"
+                });
+                return 1;
+            }
+            Console.WriteLine($"提示：这个游戏识别为 {game.EngineName}，XUnity 只对 Unity 游戏有意义；仍按你的要求继续。");
+        }
+
+        // --install / --check 要在"项目是否存在"之前处理：没提取过也要能装/看环境
+        if (o.ContainsKey("check")) return Check(game, o);
+
+        if (!ProjectCliAccess.TryLoad(o, game.Id, out var project, out var loadExit)) return loadExit;
+        if (project is null || project.Segments.Count == 0)
+        {
+            Console.WriteLine("还没有项目：先跑一次 extract。");
+            return 1;
+        }
+
+        if (o.TryGetValue("export", out var exportDir))
+        {
+            // export=auto / default：直接写进游戏的 BepInEx\Translation\<语言>（XUnity 就读这里）
+            if (exportDir.Equals("auto", StringComparison.OrdinalIgnoreCase) ||
+                exportDir.Equals("default", StringComparison.OrdinalIgnoreCase))
+            {
+                // 目录名必须和 AutoTranslatorConfig.ini 里的 [General] Language 一致，
+                // 否则 XUnity 读不到（它按 Language 去找 Translation\<Language>\Text）。
+                var lang = ReadConfiguredLanguage(game.RootDir)
+                           ?? (string.IsNullOrWhiteSpace(project.TargetLang) ? "zh" : project.TargetLang!);
+                exportDir = Path.Combine(game.RootDir, "BepInEx", "Translation", lang);
+                Console.WriteLine("导出到游戏内的 XUnity 译文目录：" + exportDir);
+            }
+            var (count, path) = UnityXUnity.Export(project, exportDir);
+            Console.WriteLine($"已导出 {count} 条译文 → {path}");
+            Console.WriteLine("把 Translation 目录放到 BepInEx\\Translation\\ 下（或游戏根目录\\Translation\\），重启游戏即可。");
+            return count > 0 ? 0 : 2;
+        }
+
+        if (o.TryGetValue("import", out var importDir))
+        {
+            var (matched, entries, files) = UnityXUnity.Import(project, importDir);
+            if (!ProjectStore.Save(project))
+            {
+                ProjectCliAccess.PrintSaveFailureHint(game.Id, "保存失败或被外部版本冲突拒绝；本次导入未覆盖磁盘。");
+                return 2;
+            }
+            Console.WriteLine($"读了 {files.Count} 个文件、{entries} 条译文，匹配到 {matched} 条片段（已保存项目）。");
+            return 0;
+        }
+
+        Console.WriteLine("需要 --export <目录> 或 --import <目录>");
+        return 1;
+    }
+    /// <summary>读游戏里 AutoTranslatorConfig.ini 的 [General] Language；没有就返回 null。</summary>
+    private static string? ReadConfiguredLanguage(string gameRoot)
+    {
+        try
+        {
+            var cfg = Path.Combine(gameRoot, "BepInEx", "config", "AutoTranslatorConfig.ini");
+            if (!File.Exists(cfg)) return null;
+            var section = "";
+            foreach (var line in File.ReadAllLines(cfg))
+            {
+                var t = line.Trim();
+                if (t.StartsWith('[') && t.EndsWith(']')) { section = t[1..^1].Trim(); continue; }
+                if (section.Equals("General", StringComparison.OrdinalIgnoreCase) && t.StartsWith("Language="))
+                {
+                    var v = t["Language=".Length..].Trim();
+                    return string.IsNullOrWhiteSpace(v) ? null : v;
+                }
+            }
+        }
+        catch { }
+        return null;
+    }
+
+    /// <summary>
+    /// 检查 Unity 游戏能不能走 XUnity.AutoTranslator 路线（Unity 唯一不改包的中文化方式）。
+    /// 只读：不动游戏任何文件。
+    /// </summary>
+    private static int Check(GTBox.Core.Models.GameEntry game, IReadOnlyDictionary<string, string>? options = null)
+    {
+        var root = game.RootDir;
+        string? dataDir = null;
+        try
+        {
+            dataDir = Directory.EnumerateDirectories(root, "*_Data", SearchOption.TopDirectoryOnly).FirstOrDefault();
+        }
+        catch { }
+
+        var bep = Path.Combine(root, "BepInEx");
+        var doorstop = Directory.EnumerateFiles(root, "winhttp.dll", SearchOption.TopDirectoryOnly).FirstOrDefault()
+                       ?? Directory.EnumerateFiles(root, "version.dll", SearchOption.TopDirectoryOnly).FirstOrDefault();
+        var plugins = Path.Combine(bep, "plugins");
+        var xunity = Directory.Exists(plugins)
+            ? Directory.EnumerateFiles(plugins, "*XUnity*", SearchOption.AllDirectories).FirstOrDefault()
+            : null;
+
+        Console.WriteLine($"Unity 游戏：{game.Title}");
+        Console.WriteLine($"  目录：{root}");
+        Console.WriteLine($"  数据目录：{dataDir ?? "没找到 *_Data"}");
+        Console.WriteLine("  这是 Unity 游戏：GTBox 只能提取文本，**不能回写**；");
+        Console.WriteLine("  要显示中文请走 XUnity.AutoTranslator（运行时替换，不改包）。");
+        Console.WriteLine();
+        Console.WriteLine("  ① BepInEx 注入框架：" +
+            ((Directory.Exists(bep) || doorstop is not null) ? "已装" + (doorstop is not null ? $"，Doorstop={Path.GetFileName(doorstop)}" : "") : "没装"));
+        Console.WriteLine("  ② XUnity.AutoTranslator：" + (xunity is not null ? "已装 " + Path.GetFileName(xunity) : "没装"));
+
+        var trBep = Path.Combine(bep, "Translation");
+        var trRoot = Path.Combine(root, "Translation");
+        var tr = Directory.Exists(trBep) ? trBep : Directory.Exists(trRoot) ? trRoot : trBep;
+        Console.WriteLine("  ③ 译文表位置：" + tr + (Directory.Exists(tr) ? "" : "（不存在，装完 BepInEx 再创建）"));
+        Console.WriteLine();
+
+        if (!Directory.Exists(bep) || xunity is null)
+        {
+            Console.WriteLine("  下一步：");
+            Console.WriteLine("    1) 装 BepInEx（Mono 用 BepInEx 5 x64；IL2CPP 用 BepInEx 6 + Doorstop）");
+            Console.WriteLine("    2) 把 XUnity.AutoTranslator 解压到游戏根目录");
+            Console.WriteLine("    3) GTBox 导出译文：xunity --game <游戏> --export <BepInEx\\Translation>");
+            Console.WriteLine("    （GTBox 只生成译文表，不打包/不注入第三方 dll）");
+            return 3;
+        }
+
+        GTBox.Core.Models.TranslationProject? project;
+        if (options is not null)
+        {
+            // --check 只读；若提供了 --overwrite-external 也只做精确版本校验加载，绝不写盘。
+            if (!ProjectCliAccess.TryLoad(options, game.Id, out project, out var checkExit)) return checkExit;
+        }
+        else project = ProjectStore.Load(game.Id);
+        var done = project?.Segments.Count(sg => !string.IsNullOrWhiteSpace(sg.Translated)) ?? 0;
+        Console.WriteLine($"  项目：{(project is null ? "还没提取" : $"{done}/{project.Segments.Count} 条已译")}");
+        if (done > 0)
+            Console.WriteLine($"  可以导出：xunity --game \"{root}\" --export \"{tr}\"");
+        return 0;
+    }
+}

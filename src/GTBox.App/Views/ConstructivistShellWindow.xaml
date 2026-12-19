@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.87.2" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.87.3" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -1607,6 +1607,17 @@
                                             <Button Command="{Binding PickUnityTmpFontCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="6,0,0,0" Padding="9,3"><TextBlock Text="选择…" Foreground="#17140F" FontSize="10.5"/></Button>
                                             <Button Command="{Binding ClearUnityTmpFontCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="5,0,0,0" Padding="9,3"><TextBlock Text="清除" Foreground="#17140F" FontSize="10.5"/></Button>
                                         </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                            <Button Click="OnInstallXUnityClick" Style="{StaticResource CButtonInk}" Padding="11,4" MinHeight="0" IsEnabled="{Binding CanInstallXUnity}" ToolTip="给当前选中的 Unity 游戏安装/更新 BepInEx + XUnity.AutoTranslator 并写好配置（会先弹出确认框列出目标目录/写入内容/实际命令；IL2CPP 需先允许自动安装）。仅支持 Unity；其它引擎按钮禁用" AutomationProperties.Name="安装或更新XUnity汉化包">
+                                                <TextBlock Text="安装/更新 XUnity 汉化包…" Foreground="#FFFFFF" FontSize="10.5"/>
+                                            </Button>
+                                            <Button Command="{Binding CancelXUnityInstallCommand}" Style="{StaticResource CButtonPaper}" Padding="9,3" MinHeight="0" Margin="6,0,0,0" ToolTip="取消正在进行的 XUnity 安装（已下载/已写入的部分文件可能保留）">
+                                                <TextBlock Text="取消安装" Foreground="#17140F" FontSize="10.5"/>
+                                            </Button>
+                                            <TextBlock Text="{Binding XUnityInstallStatus}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="10,0,0,0" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding XUnityInstallBlockReason}" Foreground="#C8251C" FontSize="10" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding XUnityInstallLogTail}" Foreground="#6E6758" FontFamily="Consolas" FontSize="9.5" Margin="0,4,0,0" MaxHeight="110" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"/>
                                         <Border Height="2" Background="#17140F" Margin="0,10,0,10"/>
                                         <TextBlock Text="内嵌运行窗口行为与悬浮面板设置（04C）" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
                                         <TextBlock Text="仅影响内嵌运行窗口与覆盖面板，不影响翻译引擎。" Foreground="#6E6758" FontSize="10.5" Margin="0,3,0,8"/>

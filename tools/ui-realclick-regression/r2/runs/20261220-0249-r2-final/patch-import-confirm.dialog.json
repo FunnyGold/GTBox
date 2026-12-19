@@ -1,0 +1,10 @@
+{
+    "label":  "patch-import-confirm",
+    "at":  "2026-12-20T02:48:27.4972350+08:00",
+    "hwnd":  "0x180AC4",
+    "title":  "GTBox",
+    "message":  "GTBOX\n · 通知\n导入汉化补丁包\n补丁包已通过完整性校验（来源：DemoMv 真实点击回归，ja → zh-CN）。\n\n预检结果：\n· 补丁共 3 行，匹配当前项目 3 行；未匹配忽略 0 行\n· 未译将被填充：2 条\n· 已有译文不同、将被保留（默认 skipExisting）：1 条\n· 已有译文与补丁相同（无需改动）：0 条\n\n导入只合并到当前项目并保存项目文件（失败会自动回滚）；不会修改游戏文件、不会调用翻译服务或消耗额度。\n确认导入吗？（如需覆盖已有译文，请使用 overwriteExisting 策略）\n取消\n确定",
+    "okName":  "确定",
+    "cancelName":  "取消",
+    "windowClass":  "HwndWrapper[GTBox;;e1461d90-a43c-44de-812d-7dbef3054257]"
+}
