@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.85.38" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.85.39" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -1236,7 +1236,59 @@
                             <Button Command="{Binding CheckGlossaryConflictsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4"><TextBlock Text="冲突检查" Foreground="#17140F" FontSize="10"/></Button>
                             <Button Command="{Binding ReplaceOldTermsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="把已有译文里记录的旧译法批量替换成当前术语译法"><TextBlock Text="替换旧译法" Foreground="#17140F" FontSize="10"/></Button>
                             <Button Command="{Binding UndoReplaceOldTermsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4"><TextBlock Text="撤销替换" Foreground="#17140F" FontSize="10"/></Button>
+                            <Button Command="{Binding ToggleGlossaryEnforceCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="开启后翻译/重译时术语表译法优先；点一下切换开/关"><TextBlock Text="{Binding GlossaryEnforceText}" Foreground="#17140F" FontSize="10"/></Button>
+                            <Button Command="{Binding AuditGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="检查术语表的冲突、无效、未填写译文等问题"><TextBlock Text="术语表体检" Foreground="#17140F" FontSize="10"/></Button>
+                            <Button Command="{Binding RetranslateByGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="用当前术语表重新翻译已有译文，让新术语生效"><TextBlock Text="按术语重译…" Foreground="#17140F" FontSize="10"/></Button>
+                            <Button Command="{Binding RetranslateUnfulfilledCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="只重译没有正确落实术语表的条目"><TextBlock Text="重译未落实…" Foreground="#17140F" FontSize="10"/></Button>
+                            <Button Command="{Binding CleanupGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="合并重复术语并清理无效条目（会先确认，可撤销）"><TextBlock Text="合并清理" Foreground="#17140F" FontSize="10"/></Button>
+                            <Button Command="{Binding UndoCleanupGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="撤销最近一次术语合并清理"><TextBlock Text="撤销清理" Foreground="#17140F" FontSize="10"/></Button>
                         </WrapPanel>
+                        <!-- 术语候选区（“扫描名词…”结果）：新 Shell 曾丢失该区域，导致扫描后无法查看/加入候选。 -->
+                        <Border x:Name="GlossaryCandidatesPanel" Margin="0,8,0,0" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="10,7"
+                                AutomationProperties.AutomationId="GlossaryCandidatesPanel" AutomationProperties.Name="术语候选">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding GlossaryCandidatesOpen}" Value="True">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding GlossaryCandidatesText}" Foreground="#17140F" FontWeight="Bold" FontSize="11.5" VerticalAlignment="Center"/>
+                                    <CheckBox Grid.Column="1" Style="{StaticResource CCheck}" IsChecked="{Binding GlossaryScanOnlyFrequent, Mode=TwoWay}" Margin="18,0,0,0" VerticalAlignment="Center" ToolTip="只显示出现次数≥2的候选；关闭则显示全部扫描结果">
+                                        <TextBlock Text="只列常见词（次数≥2）" Foreground="#17140F" FontSize="10.5"/>
+                                    </CheckBox>
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                        <Button Command="{Binding AddAllSuggestionsCommand}" Style="{StaticResource CButtonSignal}" Padding="10,3" MinHeight="0" Margin="0,0,6,0" AutomationProperties.Name="全部加入术语候选"><TextBlock Text="全部加入" Foreground="#FFFFFF" FontWeight="Bold" FontSize="10.5"/></Button>
+                                        <Button Command="{Binding ClearSuggestionsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="0" AutomationProperties.Name="清空术语候选"><TextBlock Text="清空" Foreground="#17140F" FontSize="10.5"/></Button>
+                                    </StackPanel>
+                                </Grid>
+                                <ScrollViewer MaxHeight="150" Margin="0,6,0,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                    <ItemsControl ItemsSource="{Binding GlossarySuggestions}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="0,0,0,4">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="150"/><ColumnDefinition Width="56"/><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/><ColumnDefinition Width="150"/><ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Term}" Foreground="#17140F" FontWeight="Bold" FontSize="11.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Example}"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding Kind}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="2" Text="{Binding Count}" Foreground="#6E6758" FontFamily="Consolas" FontSize="10.5" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="3" Text="{Binding Reason}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="4,0,8,0"/>
+                                                    <TextBox Grid.Column="4" Style="{StaticResource CSearchBox}" Height="28" Padding="6,2" FontSize="11" Text="{Binding Target, UpdateSourceTrigger=PropertyChanged}" ToolTip="候选的译文（可先留空，加入后仍停用）" AutomationProperties.Name="候选译文"/>
+                                                    <Button Grid.Column="5" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="0" Tag="{Binding}" Click="OnGlossarySuggestionAddClick" ToolTip="把这个候选加入术语表"><TextBlock Text="{Binding AddText}" Foreground="#17140F" FontSize="10.5"/></Button>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </StackPanel>
+                        </Border>
                     </StackPanel>
                     <DataGrid x:Name="GlossaryDataGrid" Grid.Row="4" Margin="0,8,0,0" ItemsSource="{Binding FilteredGlossary}" ColumnHeaderStyle="{StaticResource CGridHeader}" CellStyle="{StaticResource CGridCell}" RowStyle="{StaticResource CGridRow}" AutoGenerateColumns="False" IsReadOnly="False" SelectionChanged="OnGlossarySelectionChanged"
                               SelectionMode="Extended" SelectionUnit="FullRow"

@@ -1449,6 +1449,11 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
 
     private void OnGlossarySelectionChanged(object sender, SelectionChangedEventArgs e) => UpdateGlossaryActionButtons();
 
+    private void OnGlossarySuggestionAddClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { Tag: GlossarySuggestionRow row }) _vm.AddSuggestion(row);
+    }
+
     private void UpdateGlossaryActionButtons()
     {
         var hasSelection = SelectedGlossary().Count > 0;
