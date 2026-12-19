@@ -1,0 +1,65 @@
+{
+    "path":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2\\out\\DemoMv-UR.gtbpack",
+    "size":  1210,
+    "sha256":  "d491cc74c5b88e115cc4431db90bdc339fe01ae326e4bc1e040bd4a5913454f5",
+    "names":  [
+                  "manifest.json",
+                  "glossary.json",
+                  "tm.jsonl"
+              ],
+    "manifest":  {
+                     "format":  "gtbox-asset-pack",
+                     "formatVersion":  1,
+                     "minReaderVersion":  1,
+                     "createdAt":  1797706087349,
+                     "app":  "GTBox",
+                     "gameTitle":  "DemoMv 真实点击回归",
+                     "glossaryCount":  3,
+                     "tmCount":  4,
+                     "files":  [
+                                   {
+                                       "path":  "glossary.json",
+                                       "size":  516,
+                                       "sha256":  "9046e30665e8a06e48c8377b84e3266e4191844fe8b81f2fde5b30c16c8bf2b4"
+                                   },
+                                   {
+                                       "path":  "tm.jsonl",
+                                       "size":  868,
+                                       "sha256":  "2d5f148e3c983d1755fbfb9abe5281299e33f215fd6157b46caaae76bfde2462"
+                                   }
+                               ]
+                 },
+    "fileChecks":  [
+                       {
+                           "path":  "glossary.json",
+                           "size":  516,
+                           "declaredSize":  516,
+                           "sha256":  "9046e30665e8a06e48c8377b84e3266e4191844fe8b81f2fde5b30c16c8bf2b4",
+                           "declaredSha256":  "9046e30665e8a06e48c8377b84e3266e4191844fe8b81f2fde5b30c16c8bf2b4",
+                           "ok":  true
+                       },
+                       {
+                           "path":  "tm.jsonl",
+                           "size":  868,
+                           "declaredSize":  868,
+                           "sha256":  "2d5f148e3c983d1755fbfb9abe5281299e33f215fd6157b46caaae76bfde2462",
+                           "declaredSha256":  "2d5f148e3c983d1755fbfb9abe5281299e33f215fd6157b46caaae76bfde2462",
+                           "ok":  true
+                       }
+                   ],
+    "glossaryCount":  3,
+    "glossarySources":  [
+                            "勇者",
+                            "旅人",
+                            "魔王"
+                        ],
+    "tmCount":  4,
+    "tmOriginals":  [
+                        "おはよう",
+                        "旅の人、ようこそ。",
+                        "よくぞここまで来たな、勇者よ。",
+                        "我が名は闇の王。"
+                    ],
+    "filesOk":  true,
+    "noSecrets":  true
+}

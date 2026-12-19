@@ -54,9 +54,9 @@
                 <Button Grid.Column="1" Style="{StaticResource FlatButton}" Background="#F5EEE0" Foreground="#17140F" Content="✕" FontSize="16" Padding="10,2" VerticalAlignment="Top" Click="OnCloseClick" ToolTip="关闭（Esc）" AutomationProperties.Name="关闭剪贴板翻译"/>
             </Grid>
             <StackPanel Grid.Row="1" Margin="0,10,0,0">
-                <TextBlock Text="原文（读取自剪贴板，只读）" Foreground="#6E6758" FontSize="11"/>
+                <TextBlock x:Name="SourceLabel" Text="原文（读取自剪贴板，只读）" Foreground="#6E6758" FontSize="11"/>
                 <TextBox x:Name="SourceBox" Style="{StaticResource DarkText}" Height="72" Margin="0,4,0,0" AutomationProperties.Name="剪贴板原文" ToolTip="复制文本后按 Ctrl+Alt+Shift+F9 或点“重新翻译”再次翻译"/>
-                <TextBlock Text="译文" Foreground="#6E6758" FontSize="11" Margin="0,8,0,0"/>
+                <TextBlock Text="译文 · 可选后按 Ctrl+C 复制，或点下方“复制译文”" Foreground="#6E6758" FontSize="11" Margin="0,8,0,0"/>
                 <TextBox x:Name="TargetBox" Style="{StaticResource DarkText}" Height="128" Margin="0,4,0,0" Background="#17140F" Foreground="#F5EEE0" BorderBrush="#17140F" FontSize="15" AutomationProperties.Name="剪贴板译文"/>
             </StackPanel>
             <TextBlock x:Name="StatusText" Grid.Row="3" Foreground="#6E6758" FontSize="11" Margin="0,8,0,0" TextWrapping="Wrap" AutomationProperties.Name="剪贴板翻译状态"/>
@@ -64,7 +64,7 @@
                 <Button x:Name="CopyButton" Style="{StaticResource FlatButton}" Content="复制译文" Click="OnCopyClick" AutomationProperties.Name="复制剪贴板译文"/>
                 <Button x:Name="RetryButton" Style="{StaticResource FlatButton}" Background="#C8251C" Content="重新翻译" Margin="8,0,0,0" Click="OnRetryClick" AutomationProperties.Name="重新翻译剪贴板"/>
                 <Button Style="{StaticResource FlatButton}" Background="#F5EEE0" Foreground="#17140F" Content="关闭" Margin="8,0,0,0" Click="OnCloseClick"/>
-                <TextBlock Text="全局热键 Ctrl+Alt+Shift+F9 · 只翻译剪贴板文本，不读取屏幕/不写文件" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="14,0,0,0" TextWrapping="Wrap"/>
+                <TextBlock Text="热键：剪贴板 Ctrl+Alt+Shift+F9 · 截图 OCR Ctrl+Alt+Shift+F8（只截你框选的区域，不自动保存；不写游戏文件）" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="14,0,0,14" TextWrapping="Wrap"/>
             </StackPanel>
         </Grid>
     </Border>

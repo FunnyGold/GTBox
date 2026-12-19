@@ -1,0 +1,686 @@
+using System.Text.Json;
+
+namespace GTBox.Core.Runtime;
+
+/// <summary>
+/// 运行时翻译注入脚本：把词典塞进页面，替换文本节点（保留原始文本，可随时关掉翻译）。
+/// 只动 DOM 文本，不碰 class/属性/事件，所以不会像回写那样把控件翻坏。
+/// 匹配顺序与 C# 侧 RuntimeDictionary 一致：整条 → 逐句（保留分隔符）→ 中文包含替换。
+/// </summary>
+public static class RuntimeInjection
+{
+    /// <summary>生成注入脚本（含归一化词典 + 原始键词典）。</summary>
+    public static string BuildScript(RuntimeDictionary dict, bool enginePatch = false)
+        => BuildScript(dict.ToJson(), dict.ToJsonRaw(), enginePatch);
+
+public static string BuildScript(string dictionaryJson, string rawJson = "{}", bool enginePatch = false) => $$"""
+(() => {
+  const raw = {{dictionaryJson}};
+  const rawDict = {{rawJson}};
+  const enginePatch = {{(enginePatch ? "true" : "false")}};
+
+  // —— P0-3：重新注入不是 already no-op ——
+  // 先拆除上一次安装（观察器、定时器、引擎原型补丁），再装新词典/新补丁。
+  // 旧版本没有 __gtboxDispose：只在确实存在补丁标记时做最小还原，避免半状态卡死。
+  const restoreStaleEngine = () => {
+    try {
+      const WB = window.Window_Base;
+      if (WB && WB.__gtboxPatched) {
+        const p = WB.prototype;
+        if (p.__gtboxOrigDraw) p.drawText = p.__gtboxOrigDraw;
+        if (p.__gtboxOrigEx) p.drawTextEx = p.__gtboxOrigEx;
+        WB.__gtboxPatched = false;
+      }
+      const BM = window.Bitmap;
+      if (BM && BM.__gtboxPatched) {
+        if (BM.prototype.__gtboxOrigDraw) BM.prototype.drawText = BM.prototype.__gtboxOrigDraw;
+        BM.__gtboxPatched = false;
+      }
+      const WM = window.Window_Message;
+      if (WM && WM.__gtboxMsgPatched) {
+        if (WM.prototype.__gtboxOrigStartMessage) WM.prototype.startMessage = WM.prototype.__gtboxOrigStartMessage;
+        WM.__gtboxMsgPatched = false;
+      }
+    } catch (e) { }
+  };
+  if (typeof window.__gtboxDispose === 'function') {
+    try { window.__gtboxDispose(); } catch (e) { }
+  } else if (window.__gtbox) {
+    restoreStaleEngine();
+  }
+
+  const norm = (s) => {
+    if (s == null) return '';
+    let t = String(s);
+    if (t.normalize) t = t.normalize('NFKC');
+    return t.replace(/\s+/g, ' ').trim();
+  };
+  const dict = Object.create(null);
+  for (const k of Object.keys(raw)) {
+    const n = norm(k);
+    if (n && dict[n] === undefined) dict[n] = raw[k];
+  }
+
+  // installed 只有整个脚本装完才置 true；主机以该回执（而不是日志/引擎名）判断注入成功。
+  const stats = window.__gtbox = {
+    hits: 0, sentenceHits: 0, subHits: 0, attrHits: 0, uiHits: 0, looked: 0, misses: 0, enNodes: 0, enHits: 0, enabled: true, nodes: 0, enginePatched: false,
+    installed: false, enginePatchRequested: enginePatch, scriptVersion: 'p0-3'
+  };
+  const orig = new WeakMap();
+  let domObserver = null;
+  let catchTimer = null;
+  let domTimer = null;
+  let engineTimer = null;
+  let engineTries = 0;
+
+  // 拆除入口：清观察器/定时器/引擎补丁并移除全局，供下一次注入或人工停用。
+  window.__gtboxDispose = () => {
+    try { if (domObserver) domObserver.disconnect(); } catch (e) { }
+    try { if (catchTimer !== null) clearInterval(catchTimer); } catch (e) { }
+    try { if (domTimer !== null) clearInterval(domTimer); } catch (e) { }
+    try { if (engineTimer !== null) clearInterval(engineTimer); } catch (e) { }
+    domObserver = null; catchTimer = null; domTimer = null; engineTimer = null;
+    // 先把 DOM 文本/属性还原成原文，新脚本才能用新词典重新翻译（否则旧译文不是词典键，会留在页面上）。
+    stats.enabled = false;
+    try { if (document.body) { walk(document.body); walkAttrs(document.body); } } catch (e) { }
+    restoreStaleEngine();
+    stats.enginePatched = false;
+    stats.installed = false;
+    try {
+      delete window.__gtbox;
+      delete window.__gtboxStats;
+      delete window.__gtboxSetEnabled;
+      delete window.__gtboxDict;
+      delete window.__gtboxNorm;
+      delete window.__gtboxDispose;
+    } catch (e) { }
+  };
+
+  // —— 引擎自带 UI 标签（SugarCube 等），词典里没有时兜底 ——
+  const uiDict = {
+    'story': '故事', 'saves': '存档', 'settings': '设置', 'restart': '重新开始', 'share': '分享', 'menu': '菜单',
+    'save': '保存', 'load': '读取', 'delete': '删除', 'yes': '是', 'no': '否', 'ok': '确定', 'cancel': '取消',
+    'close': '关闭', 'back': '返回', 'next': '下一页', 'previous': '上一页', 'history': '历史', 'jump': '跳转',
+    'autosave': '自动存档', 'quick save': '快速存档', 'quick load': '快速读取', 'save to disk': '保存到磁盘',
+    'delete all': '全部删除', 'yes, delete': '是，删除', 'volume': '音量', 'mute': '静音', 'autoplay': '自动播放',
+    'speed': '速度', 'text speed': '文字速度', 'transition': '转场', 'language': '语言', 'about': '关于',
+    'credits': '制作名单', 'new game': '新游戏', 'load game': '读取游戏', 'continue': '继续', 'quit': '退出',
+    'exit': '退出', 'apply': '应用', 'reset': '重置', 'default': '默认', 'export': '导出', 'import': '导入',
+    'fullscreen': '全屏', 'windowed': '窗口', 'overwrite': '覆盖', 'untitled': '未命名'
+  };
+
+  // 大小写/尾部标点不同也能命中（弱匹配）
+  const weakDict = Object.create(null);
+  for (const k of Object.keys(dict)) {
+    const w = k.toLowerCase().replace(/[\s:：!！?？.。,，]+$/, '');
+    if (w && weakDict[w] === undefined) weakDict[w] = dict[k];
+  }
+
+  // —— 中文键索引（首字 → 键，长键优先），用于"页面把一句话拆成多个节点"时的包含替换 ——
+  const hasCjk = (s) => /[\u3400-\u9fff]/.test(s);
+  const cjkKeys = Object.create(null);
+  for (const k of Object.keys(rawDict)) {
+    if (k.length < 2 || k.length > 120) continue;
+    if (/\s/.test(k) || !hasCjk(k)) continue;
+    (cjkKeys[k[0]] || (cjkKeys[k[0]] = [])).push(k);
+  }
+  for (const k in cjkKeys) cjkKeys[k].sort((a, b) => b.length - a.length);
+
+  const sentenceParts = (s) => {
+    const out = [];
+    let start = 0, i = 0;
+    while (i < s.length) {
+      const c = s[i];
+      if (c === '。' || c === '！' || c === '？' || c === '.' || c === '!' || c === '?') {
+        let end = i + 1;
+        while (end < s.length && (s[end] === ' ' || s[end] === '\t')) end++;
+        out.push([s.slice(start, i + 1), s.slice(i + 1, end)]);
+        start = end; i = end; continue;
+      }
+      if (c === '\n' || c === '\r') {
+        let end = i + 1;
+        if (c === '\r' && s[end] === '\n') end++;
+        out.push([s.slice(start, i), s.slice(i, end)]);
+        start = end; i = end; continue;
+      }
+      i++;
+    }
+    if (start < s.length) out.push([s.slice(start), '']);
+    return out;
+  };
+
+  const bySentences = (t) => {
+    const parts = sentenceParts(t);
+    if (parts.length <= 1) return null;
+    let out = '', changed = false;
+    for (const [p, sep] of parts) {
+      const h = dict[norm(p)];
+      if (h !== undefined) {
+        out += h; changed = true;
+        out += /[。！？，、；：）」』]$/.test(h) ? sep.replace(/^[ \t]+/, '') : sep;
+      } else { out += p + sep; }
+    }
+    return changed ? out : null;
+  };
+
+  const bySubstring = (t) => {
+    if (!hasCjk(t)) return null;
+    let out = '', changed = false, i = 0;
+    while (i < t.length) {
+      const ks = cjkKeys[t[i]];
+      let matched = null;
+      if (ks) {
+        for (const k of ks) {
+          if (i + k.length <= t.length && t.startsWith(k, i)) { matched = k; break; }
+        }
+      }
+      if (matched !== null) { out += rawDict[matched]; i += matched.length; changed = true; }
+      else { out += t[i]; i++; }
+    }
+    return changed ? out : null;
+  };
+
+  const translateText = (t) => {
+    if (!t || !t.trim()) return null;
+    const key = norm(t);
+    const hit = dict[key];
+    if (hit !== undefined) return t.replace(t.trim(), hit);
+    const wk = weakDict[key.toLowerCase()];
+    if (wk !== undefined) return t.replace(t.trim(), wk);
+    const trimmed = key.toLowerCase().replace(/[\s:：!！?？.。,，]+$/, '');
+    if (trimmed !== key.toLowerCase() && weakDict[trimmed] !== undefined) return t.replace(t.trim(), weakDict[trimmed]);
+    const ui = uiDict[trimmed] || uiDict[key.toLowerCase().trim()];
+    if (ui !== undefined) { stats.uiHits++; return t.replace(t.trim(), ui); }
+    // 动态拼接的常见样态（名字是变量，抽不出来）：按模式翻译
+    const rules = [
+      [/^created by (.+)$/i, (m) => '由 ' + m[1] + ' 制作'],
+      [/^made by (.+)$/i, (m) => '由 ' + m[1] + ' 制作'],
+      [/^written by (.+)$/i, (m) => '作者：' + m[1]]
+    ];
+    for (const [rx, fn] of rules) {
+      const m = trimmed.match(rx);
+      if (m) { stats.uiHits++; return t.replace(t.trim(), fn(m)); }
+    }
+    const s = bySentences(t);
+    if (s !== null) { stats.sentenceHits++; return s; }
+    const sub = bySubstring(t);
+    if (sub !== null) { stats.subHits++; return sub; }
+    return null;
+  };
+
+  const applyNode = (n) => {
+    const t = n.nodeValue;
+    if (!t || !t.trim()) return;
+    stats.looked++;
+    if (orig.has(n)) {
+
+      if (stats.enabled) {
+
+        const hit = translateText(orig.get(n));
+
+        // 关键：值相同就不要赋值。给 nodeValue 赋同样的值也会触发 characterData 变异，
+
+        // MutationObserver 再调 applyNode → 无限循环 → 主线程打满（实测宿主注入后所有脚本超时）。
+
+        if (hit !== null && n.nodeValue !== hit) n.nodeValue = hit;
+
+      } else {
+
+        const back = orig.get(n);
+
+        if (n.nodeValue !== back) n.nodeValue = back;
+
+      }
+
+      return;
+
+    }
+    if (!stats.enabled) return;
+    // 只统计用户看得见的文本（隐藏面板不计入覆盖率；position:fixed 的元素 offsetParent 为 null，要用矩形判断）
+    let visible = false;
+    try {
+      const el = n.parentElement;
+      if (el) {
+        const r = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        visible = r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden';
+      }
+    } catch (e) { visible = true; }
+    const isEn = visible && /[A-Za-z]{2,}/.test(t);
+    const hit = translateText(t);
+    if (hit === null) { stats.misses++; if (isEn) stats.enNodes++; return; }
+    if (isEn) { stats.enNodes++; stats.enHits++; }
+    orig.set(n, t);
+      if (n.nodeValue !== hit) n.nodeValue = hit;
+    stats.hits++;
+  };
+
+  const walk = (root) => {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n; while ((n = walker.nextNode())) applyNode(n);
+  };
+
+  // —— 属性文案：title / aria-label / placeholder / alt ——
+  const attrOrig = new WeakMap();
+  const ATTRS = ['title', 'aria-label', 'placeholder', 'alt'];
+  const applyAttr = (el) => {
+    if (!el || el.nodeType !== 1) return;
+    for (const name of ATTRS) {
+      const v = el.getAttribute && el.getAttribute(name);
+      if (!v || !v.trim()) continue;
+      let map = attrOrig.get(el);
+      if (!map) { map = Object.create(null); attrOrig.set(el, map); }
+      if (map[name] === undefined) map[name] = v;
+      if (!stats.enabled) { el.setAttribute(name, map[name]); continue; }
+      const hit = translateText(v);
+      const elVis = !!el.offsetParent;
+      if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enNodes++;
+      if (hit !== null) {
+        if (el.getAttribute(name) !== hit) el.setAttribute(name, hit);
+        stats.attrHits++; if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enHits++;
+      }
+    }
+  };
+  const walkAttrs = (root) => {
+    if (!root) return;
+    if (root.nodeType === 1) applyAttr(root);
+    if (root.querySelectorAll) root.querySelectorAll('[title],[aria-label],[placeholder],[alt]').forEach(applyAttr);
+  };
+
+  // document-start 注入（CDP 的 addScriptToEvaluateOnNewDocument）时 document.body 还是 null，
+  // 直接 observe 会抛 TypeError 让整个脚本中断（__gtboxStats 就挂不上了）。
+  // 所以 DOM 这部分延后到 body 出现再启动；MV/MZ 的 canvas 本来也不依赖它。
+  const startDom = () => {
+    walk(document.body);
+    walkAttrs(document.body);
+    domObserver = new MutationObserver((muts) => {
+      if (!stats.enabled) return;
+      for (const m of muts) {
+        // 引擎直接改写已有文本节点的内容（characterData）：childList 观察不到，要单独处理
+        if (m.type === 'characterData') { applyNode(m.target); continue; }
+        for (const a of m.addedNodes) {
+          if (a.nodeType === 1) { walk(a); walkAttrs(a); }
+          else if (a.nodeType === 3) applyNode(a);
+        }
+      }
+    });
+    domObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+
+    // 兜底补扫：MutationObserver 覆盖不到的情况（比如引擎整块换掉再塞回来）。
+    // 有 characterData 观察之后不需要再扫 40 轮全量 DOM（每轮都很贵），降到 8 轮。
+    let catchUp = 0;
+    catchTimer = setInterval(() => {
+      if (!stats.enabled) { clearInterval(catchTimer); return; }
+      walk(document.body);
+      walkAttrs(document.body);
+      if (++catchUp > 8) clearInterval(catchTimer);
+    }, 1500);
+  };
+  if (document.body) {
+    startDom();
+  } else {
+    let domTries = 0;
+    domTimer = setInterval(() => {
+      if (document.body) { clearInterval(domTimer); try { startDom(); } catch (e) { } }
+      else if (++domTries > 600) clearInterval(domTimer);   // 最多等 60 秒
+    }, 100);
+  }
+  stats.nodes = document.querySelectorAll('*').length;
+
+  // —— MV/MZ：文字画在 canvas 上，DOM 替换无效，挂引擎的绘制函数 ——
+  const trEngine = (t) => {
+    if (typeof t !== 'string' || !t) return t;
+    const hit = dict[norm(t)];
+    if (hit === undefined) return t;
+    stats.engineHits = (stats.engineHits || 0) + 1;
+    return hit;
+  };
+  // 真实查看原型上的补丁标记，而不是相信可能过期的 stats.enginePatched。
+  const engineHooksPresent = () => {
+    const WB = window.Window_Base;
+    const BM = window.Bitmap;
+    const WM = window.Window_Message;
+    return !!(WB && WB.__gtboxPatched) || !!(BM && BM.__gtboxPatched) || !!(WM && WM.__gtboxMsgPatched);
+  };
+  const patchEngine = () => {
+    let touched = false;
+    const WB = window.Window_Base;
+    if (WB && !WB.__gtboxPatched) {
+      const proto = WB.prototype;
+      if (typeof proto.drawText === 'function') {
+        proto.__gtboxOrigDraw = proto.drawText;
+        proto.drawText = function (text, x, y, maxWidth, align) {
+          return proto.__gtboxOrigDraw.call(this, stats.enabled ? trEngine(text) : text, x, y, maxWidth, align);
+        };
+      }
+      if (typeof proto.drawTextEx === 'function') {
+        proto.__gtboxOrigEx = proto.drawTextEx;
+        proto.drawTextEx = function (text, x, y) {
+          return proto.__gtboxOrigEx.call(this, stats.enabled ? trEngine(text) : text, x, y);
+        };
+      }
+      WB.__gtboxPatched = true;
+      touched = true;
+    }
+    // MV/MZ 的**消息窗、选项窗**是自己往 Bitmap 上画字（Window_Message.processNormalCharacter
+    // → this.contents.drawText），根本不走 Window_Base.drawText。
+    // 只挂 Window_Base 会漏掉最关键的对话文本，所以必须再挂 Bitmap 这一层。
+    const BM = window.Bitmap;
+    if (BM && BM.prototype && typeof BM.prototype.drawText === 'function' && !BM.__gtboxPatched) {
+      const bp = BM.prototype;
+      bp.__gtboxOrigDraw = bp.drawText;
+      bp.drawText = function (text, x, y, maxWidth, align) {
+        return bp.__gtboxOrigDraw.call(this, stats.enabled ? trEngine(text) : text, x, y, maxWidth, align);
+      };
+      BM.__gtboxPatched = true;
+      touched = true;
+    }
+    // MV 默认消息窗是逐字符调用 Bitmap.drawText（MPP_MessageEX 也走逐字/动画字符），整串词典永远匹配不到；
+    // 包装 startMessage：原函数完成 _textState 初始化后，把整段已转换文本替换为译文，后续逐字/翻页动画仍由原管线处理。
+    const WM = window.Window_Message;
+    if (WM && WM.prototype && typeof WM.prototype.startMessage === 'function' && !WM.__gtboxMsgPatched) {
+      const origStart = WM.prototype.startMessage;
+      WM.prototype.__gtboxOrigStartMessage = origStart;
+      WM.prototype.startMessage = function () {
+        let rawHit = null;
+        try {
+          if (stats.enabled && window.$gameMessage && typeof $gameMessage.allText === 'function') {
+            const rawText = $gameMessage.allText();
+            if (typeof rawText === 'string') {
+              let tr = trEngine(rawText);
+              if (tr === rawText) {
+                const byS = bySentences(rawText);
+                if (byS !== null) tr = byS;
+              }
+              if (tr !== rawText) rawHit = tr;
+            }
+          }
+        } catch (e) { }
+        const r = origStart.apply(this, arguments);
+        try {
+          // 优先匹配原始消息（含 \C[n]/\! 等转义序列，词典从事件参数原样提取），再走原版转义转换与分页计算。
+          if (rawHit !== null && this._textState) {
+            this._textState.text = this.convertEscapeCharacters(rawHit);
+            if (typeof this.newPage === 'function') this.newPage(this._textState);
+            stats.messageHits = (stats.messageHits || 0) + 1;
+            return r;
+          }
+          if (stats.enabled && this._textState && typeof this._textState.text === 'string') {
+            let translated = trEngine(this._textState.text);
+            if (translated === this._textState.text) {
+              const byS = bySentences(this._textState.text);
+              if (byS !== null) translated = byS;
+            }
+            if (translated !== this._textState.text) {
+              this._textState.text = translated;
+              stats.messageHits = (stats.messageHits || 0) + 1;
+            }
+          }
+        } catch (e) { }
+        return r;
+      };
+      WM.__gtboxMsgPatched = true;
+      touched = true;
+    }
+    if (touched) { stats.enginePatched = true; refreshScene(); }
+    return engineHooksPresent();
+  };
+
+  // 补丁打上时界面早就画好了：把当前场景的窗口重画一遍。
+  // 注意：插件多的 MV 工程里逐个 refresh() 可能长时间不返回（实测亨特里亚汉化版会把主线程卡死，
+  // 连注入脚本的返回值都拿不到）。所以这里放到 setTimeout 里延后执行，并给 300ms 时间预算。
+  const refreshScene = () => {
+    // 只刷当前消息窗口：整场景逐个 refresh() 在插件多的工程里会把主线程卡死
+    // （实测宿主注入后所有后续脚本调用都超时）。消息窗口才是对话文本所在。
+    setTimeout(() => {
+      try {
+        const sc = window.SceneManager && window.SceneManager._scene;
+        if (!sc) return;
+        const w = sc._messageWindow || sc._goldWindow || null;
+        if (w && typeof w.refresh === 'function') { try { w.refresh(); } catch (e) { } }
+        if (w && typeof w.refreshContents === 'function') { try { w.refreshContents(); } catch (e) { } }
+        // 标题命令菜单在注入前就已画好；仅刷新消息窗不够，重新注入完成后要把标题命令窗重绘一次显示译文。
+        const cw = sc._commandWindow || sc._choiceWindow || null;
+        if (cw && typeof cw.refresh === 'function') { try { cw.refresh(); } catch (e) { } }
+      } catch (e) { }
+    }, 0);
+  };
+  const unpatchEngine = () => {
+    restoreStaleEngine();
+    stats.enginePatched = false;
+    // 关闭后让当前画面立刻按原文重画：只恢复原型而不重绘，canvas 上会残留译文。
+    refreshScene();
+  };
+
+  // —— 引擎补丁重试：只在开启且已装好时运行；关闭/卸载即停 ——
+  const stopEngineRetry = () => {
+    if (engineTimer !== null) { clearInterval(engineTimer); engineTimer = null; }
+  };
+  const startEngineRetry = () => {
+    if (!enginePatch || engineTimer !== null) return;
+    engineTries = 0;
+    engineTimer = setInterval(() => {
+      if (!stats.enabled || !stats.installed) { stopEngineRetry(); return; }
+      if (patchEngine()) { stopEngineRetry(); return; }
+      if (++engineTries > 240) stopEngineRetry();
+    }, 250);
+  };
+  const ensureEnginePatch = () => {
+    if (!enginePatch || !stats.enabled) return false;
+    const ok = patchEngine();
+    if (!ok && !engineHooksPresent()) startEngineRetry(); else stopEngineRetry();
+    return ok || engineHooksPresent();
+  };
+  if (enginePatch) ensureEnginePatch();
+
+  window.__gtboxSetEnabled = (on) => {
+    if (!stats.installed) return false;
+    stats.enabled = !!on;
+    if (document.body) { walk(document.body); walkAttrs(document.body); }
+    if (stats.enabled) {
+      // 审计 High：关闭时 unpatchEngine 会把 enginePatched 置 false；
+      // 再开启必须重新挂 Window_Base/Bitmap/Window_Message，而不是只在 enginePatched==true 时才调用。
+      if (enginePatch) {
+        if (!engineHooksPresent()) ensureEnginePatch();
+        else refreshScene();
+      }
+    } else {
+      stopEngineRetry();
+      unpatchEngine();
+    }
+    return stats.enabled;
+  };
+  window.__gtboxStats = () => JSON.stringify({
+    installed: stats.installed === true,
+    enabled: stats.enabled,
+    enginePatchRequested: enginePatch,
+    scriptVersion: 'p0-3',
+    hits: stats.hits, sentenceHits: stats.sentenceHits, subHits: stats.subHits, attrHits: stats.attrHits,
+    enNodes: stats.enNodes, enHits: stats.enHits, uiHits: stats.uiHits,
+    looked: stats.looked, misses: stats.misses,
+    nodes: document.querySelectorAll('*').length,
+    enginePatched: engineHooksPresent(),
+    // 分别暴露两层补丁，便于确认"对话文本（Bitmap）"是否真的挂上了，而不只是菜单（Window_Base）
+    windowBasePatched: !!(window.Window_Base && window.Window_Base.__gtboxPatched),
+    bitmapPatched: !!(window.Bitmap && window.Bitmap.__gtboxPatched),
+    messageWrapped: !!(window.Window_Message && window.Window_Message.__gtboxMsgPatched),
+    messageHits: stats.messageHits || 0,
+    engineHits: stats.engineHits || 0,
+    // 作弊面板是否已随注入挂上（MV/MZ 才有；面板本身默认不显示，热键呼出）
+    cheatInstalled: !!window.__gtboxCheatInstalled,
+    cheatPanelOpened: !!(window.__gtboxCheatPanelOpen)
+  });
+  window.__gtboxDict = dict;
+  window.__gtboxNorm = norm;
+  stats.installed = true;
+  return 'ok';
+})()
+""";
+}
+
+/// <summary>注入脚本一次调用的返回类别；只有 Ok/Reinstalled 才可能算成功，最终仍以 __gtboxStats 回执为准。</summary>
+public enum RuntimeInjectionReplyKind
+{
+    Unknown,
+    Ok,
+    Reinstalled,
+    Already,
+    Timeout,
+    Error
+}
+
+/// <summary>P0-3：window.__gtboxStats() 的真实注入回执（解析后），主机 UI 能力以此为准，不按引擎名硬编码。</summary>
+public sealed class RuntimeInjectionStats
+{
+    public string Raw { get; init; } = "";
+    public string ScriptVersion { get; init; } = "";
+    public bool Installed { get; init; }
+    public bool Enabled { get; init; }
+    public bool EnginePatchRequested { get; init; }
+    public bool EnginePatched { get; init; }
+    public bool WindowBasePatched { get; init; }
+    public bool BitmapPatched { get; init; }
+    public bool MessageWrapped { get; init; }
+    public bool CheatInstalled { get; init; }
+    public bool CheatPanelOpened { get; init; }
+    public int Hits { get; init; }
+    public int SentenceHits { get; init; }
+    public int SubHits { get; init; }
+    public int AttrHits { get; init; }
+    public int EnNodes { get; init; }
+    public int EnHits { get; init; }
+    public int UiHits { get; init; }
+    public int Looked { get; init; }
+    public int Misses { get; init; }
+    public int Nodes { get; init; }
+    public int MessageHits { get; init; }
+    public int EngineHits { get; init; }
+}
+
+/// <summary>
+/// P0-3 注入回执解析：WebView2 的 ExecuteScriptAsync 会把 JS 字符串再包一层 JSON 引号/转义，
+/// 这里统一解包并解析，供宿主判定成功/失败、能力显示与翻译开关回滚共用。
+/// </summary>
+public static class RuntimeInjectionReceipt
+{
+    /// <summary>解开 WebView2 返回值的多层 JSON 字符串包装，得到脚本实际返回的文本。</summary>
+    public static string Unwrap(string? raw)
+    {
+        var text = (raw ?? string.Empty).Trim();
+        for (var i = 0; i < 3 && text.Length >= 2 && text[0] == '"' && text[^1] == '"'; i++)
+        {
+            try
+            {
+                var inner = JsonSerializer.Deserialize<string>(text);
+                if (inner is null) break;
+                text = inner.Trim();
+            }
+            catch (JsonException) { break; }
+        }
+        return text;
+    }
+
+    /// <summary>分类注入脚本返回值。already 表示页面里已有旧安装、脚本没有真正重装，绝不能当成功。</summary>
+    public static RuntimeInjectionReplyKind ClassifyReply(string? raw)
+    {
+        var text = Unwrap(raw);
+        if (text.Length == 0) return RuntimeInjectionReplyKind.Unknown;
+        if (text == "ok") return RuntimeInjectionReplyKind.Ok;
+        if (text == "reinstalled") return RuntimeInjectionReplyKind.Reinstalled;
+        if (text == "already") return RuntimeInjectionReplyKind.Already;
+        if (text == "timeout") return RuntimeInjectionReplyKind.Timeout;
+        var probe = text + "\n" + (raw ?? string.Empty);
+        if (probe.Contains("exceptionDetails", StringComparison.Ordinal) ||
+            probe.Contains("\"isError\":true", StringComparison.Ordinal) ||
+            probe.Contains("\"isError\": true", StringComparison.Ordinal) ||
+            text.StartsWith("err:", StringComparison.OrdinalIgnoreCase) ||
+            text.StartsWith("Error:", StringComparison.OrdinalIgnoreCase))
+            return RuntimeInjectionReplyKind.Error;
+        return RuntimeInjectionReplyKind.Unknown;
+    }
+
+    /// <summary>把脚本返回类别转成给用户/日志看的真实原因。</summary>
+    public static string DescribeReply(RuntimeInjectionReplyKind kind) => kind switch
+    {
+        RuntimeInjectionReplyKind.Ok => "ok",
+        RuntimeInjectionReplyKind.Reinstalled => "reinstalled",
+        RuntimeInjectionReplyKind.Already => "页面报告 already（旧注入仍在，未真正重装；请重新加载页面）",
+        RuntimeInjectionReplyKind.Timeout => "注入脚本执行超时（页面主线程可能被卡住）",
+        RuntimeInjectionReplyKind.Error => "注入脚本返回错误",
+        _ => "注入脚本返回了无法识别的结果"
+    };
+
+    /// <summary>解析 window.__gtboxStats() 的返回（兼容单层 JSON 对象或二次 JSON 字符串）。</summary>
+    public static bool TryParseStats(string? raw, out RuntimeInjectionStats stats, out string error)
+    {
+        stats = new RuntimeInjectionStats();
+        error = string.Empty;
+        var text = Unwrap(raw);
+        if (string.IsNullOrWhiteSpace(text) || text == "null" || text == "undefined" || text == "''")
+        {
+            error = "页面没有返回注入状态（__gtboxStats 不存在或尚未完成注入）";
+            return false;
+        }
+        try
+        {
+            using var doc = JsonDocument.Parse(text);
+            var root = doc.RootElement;
+            if (root.ValueKind != JsonValueKind.Object)
+            {
+                error = "注入状态不是 JSON 对象";
+                return false;
+            }
+            bool Flag(string name)
+            {
+                if (!root.TryGetProperty(name, out var v)) return false;
+                return v.ValueKind == JsonValueKind.True ||
+                       (v.ValueKind == JsonValueKind.String &&
+                        string.Equals(v.GetString(), "true", StringComparison.OrdinalIgnoreCase));
+            }
+            int Number(string name)
+            {
+                if (!root.TryGetProperty(name, out var v)) return 0;
+                if (v.ValueKind == JsonValueKind.Number && v.TryGetInt32(out var n)) return n;
+                if (v.ValueKind == JsonValueKind.String && int.TryParse(v.GetString(), out var s)) return s;
+                return 0;
+            }
+            string Text(string name) =>
+                root.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String
+                    ? (v.GetString() ?? string.Empty)
+                    : string.Empty;
+            stats = new RuntimeInjectionStats
+            {
+                Raw = text,
+                ScriptVersion = Text("scriptVersion"),
+                Installed = Flag("installed"),
+                Enabled = Flag("enabled"),
+                EnginePatchRequested = Flag("enginePatchRequested"),
+                EnginePatched = Flag("enginePatched"),
+                WindowBasePatched = Flag("windowBasePatched"),
+                BitmapPatched = Flag("bitmapPatched"),
+                MessageWrapped = Flag("messageWrapped"),
+                CheatInstalled = Flag("cheatInstalled"),
+                CheatPanelOpened = Flag("cheatPanelOpened"),
+                Hits = Number("hits"),
+                SentenceHits = Number("sentenceHits"),
+                SubHits = Number("subHits"),
+                AttrHits = Number("attrHits"),
+                EnNodes = Number("enNodes"),
+                EnHits = Number("enHits"),
+                UiHits = Number("uiHits"),
+                Looked = Number("looked"),
+                Misses = Number("misses"),
+                Nodes = Number("nodes"),
+                MessageHits = Number("messageHits"),
+                EngineHits = Number("engineHits")
+            };
+            return true;
+        }
+        catch (JsonException ex)
+        {
+            error = "注入状态 JSON 解析失败：" + ex.Message;
+            return false;
+        }
+    }
+}

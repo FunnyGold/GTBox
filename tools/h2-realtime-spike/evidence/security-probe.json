@@ -1,0 +1,123 @@
+{
+  "kind": "security-probe",
+  "translationPort": 62597,
+  "probes": {
+    "no_token": {
+      "status": 401,
+      "headers": {
+        "server": "BaseHTTP/0.6 Python/3.13.5",
+        "date": "Sat, 19 Dec 2026 18:39:05 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "38",
+        "cache-control": "no-store",
+        "access-control-allow-origin": "http://127.0.0.1:62599",
+        "vary": "Origin"
+      },
+      "body": "{\"ok\": false, \"error\": \"unauthorized\"}"
+    },
+    "wrong_token": {
+      "status": 401,
+      "headers": {
+        "server": "BaseHTTP/0.6 Python/3.13.5",
+        "date": "Sat, 19 Dec 2026 18:39:05 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "38",
+        "cache-control": "no-store",
+        "access-control-allow-origin": "http://127.0.0.1:62601",
+        "vary": "Origin"
+      },
+      "body": "{\"ok\": false, \"error\": \"unauthorized\"}"
+    },
+    "evil_origin_with_valid_token": {
+      "status": 403,
+      "headers": {
+        "server": "BaseHTTP/0.6 Python/3.13.5",
+        "date": "Sat, 19 Dec 2026 18:39:05 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "42",
+        "cache-control": "no-store"
+      },
+      "body": "{\"ok\": false, \"error\": \"origin_forbidden\"}"
+    },
+    "missing_origin_with_valid_token": {
+      "status": 403,
+      "headers": {
+        "server": "BaseHTTP/0.6 Python/3.13.5",
+        "date": "Sat, 19 Dec 2026 18:39:05 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "42",
+        "cache-control": "no-store"
+      },
+      "body": "{\"ok\": false, \"error\": \"origin_forbidden\"}"
+    },
+    "preflight_local": {
+      "status": 204,
+      "headers": {
+        "server": "BaseHTTP/0.6 Python/3.13.5",
+        "date": "Sat, 19 Dec 2026 18:39:05 GMT",
+        "access-control-allow-origin": "http://127.0.0.1:45678",
+        "vary": "Origin",
+        "access-control-allow-methods": "POST, OPTIONS",
+        "access-control-allow-headers": "Content-Type, X-GTBox-H2-Token",
+        "access-control-max-age": "60",
+        "content-length": "0"
+      },
+      "body": ""
+    },
+    "preflight_evil": {
+      "status": 403,
+      "headers": {
+        "server": "BaseHTTP/0.6 Python/3.13.5",
+        "date": "Sat, 19 Dec 2026 18:39:05 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "42",
+        "cache-control": "no-store"
+      },
+      "body": "{\"ok\": false, \"error\": \"origin_forbidden\"}"
+    },
+    "first_call": {
+      "status": 200,
+      "headers": {
+        "server": "BaseHTTP/0.6 Python/3.13.5",
+        "date": "Sat, 19 Dec 2026 18:39:05 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "141",
+        "cache-control": "no-store",
+        "access-control-allow-origin": "http://127.0.0.1:62612",
+        "vary": "Origin"
+      },
+      "body": "{\"ok\": true, \"text\": \"大家都去哪儿了？\", \"cached\": false, \"usage\": {\"prompt_tokens\": 22, \"completion_tokens\": 8, \"total_tokens\": 30}}"
+    },
+    "second_call_cache_hit": {
+      "status": 200,
+      "headers": {
+        "server": "BaseHTTP/0.6 Python/3.13.5",
+        "date": "Sat, 19 Dec 2026 18:39:05 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "138",
+        "cache-control": "no-store",
+        "access-control-allow-origin": "http://127.0.0.1:62614",
+        "vary": "Origin"
+      },
+      "body": "{\"ok\": true, \"text\": \"大家都去哪儿了？\", \"cached\": true, \"usage\": {\"prompt_tokens\": 0, \"completion_tokens\": 0, \"total_tokens\": 0}}"
+    },
+    "stats": {
+      "status": 200,
+      "headers": {
+        "server": "BaseHTTP/0.6 Python/3.13.5",
+        "date": "Sat, 19 Dec 2026 18:39:05 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "328",
+        "cache-control": "no-store",
+        "access-control-allow-origin": "http://127.0.0.1:62616",
+        "vary": "Origin"
+      },
+      "body": "{\"ok\": true, \"providerCalls\": 1, \"cacheHits\": 1, \"tokensBilled\": 30, \"blockedBudget\": 0, \"authFailures\": 2, \"originRejects\": 3, \"preflights\": 2, \"requests\": [{\"auth\": \"rejected\"}, {\"auth\": \"rejected\"}, {\"chars\": 22, \"auth\": \"ok\", \"text\": \"Where did everyone go?\"}, {\"chars\": 22, \"auth\": \"ok\", \"text\": \"Where did everyone go?\"}]}"
+    }
+  },
+  "mockStats": {
+    "providerCalls": 1,
+    "cacheHits": 1,
+    "blockedBudget": 0
+  }
+}

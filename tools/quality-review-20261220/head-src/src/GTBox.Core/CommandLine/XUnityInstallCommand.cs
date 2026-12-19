@@ -1,0 +1,444 @@
+﻿using System.IO;
+using System.IO.Compression;
+using System.Net.Http;
+using GTBox.Core;
+using GTBox.Core.Models;
+
+namespace GTBox.Core.CommandLine;
+
+/// <summary>
+/// Unity 中文化的一键安装：把 BepInEx + XUnity.AutoTranslator 装进游戏，并写好 AutoTranslator 配置。
+///
+/// 为什么要装这两个：Unity 的文本在托管代码里，改包会破坏序列化（GTBox 对 Unity 只做提取）。
+/// 社区标准方案是 BepInEx（注入框架）+ XUnity.AutoTranslator（运行时替换文本），再让 XUnity
+/// 把翻译请求打到 GTBox 的 <c>xunity-serve</c> 端点。
+///
+/// 第三方 dll **不在 GTBox 里分发**：默认从官方 GitHub Release 下载（BepInEx LGPL-2.1、
+/// XUnity MIT），也可以用 <c>--from</c> 指向本地已有的 BepInEx 目录（离线）。
+/// </summary>
+public static class XUnityInstallCommand
+{
+    private const string BepInEx5Url =
+        "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.2/BepInEx_win_x64_5.4.23.2.zip";
+    private const string XUnityBepInExUrl =
+        "https://github.com/bbepis/XUnity.AutoTranslator/releases/download/v5.6.1/XUnity.AutoTranslator-BepInEx-5.6.1.zip";
+
+    // IL2CPP 构建：BepInEx 6（BepInEx-Unity.IL2CPP-win-x64）+ XUnity 的 BepInEx-IL2CPP 版
+    // 注意：GitHub Release 的 v6.0.0-pre.2 太旧——它带的 Cpp2IL 只认 IL2CPP 元数据 23-29，
+    // 而 Unity 6 的元数据是 v31，会报 "Unsupported metadata version found! We support 23-29, got 31"。
+    // 所以用官方 nightly 构建站（builds.bepinex.dev）最新的 BE。
+    private const string BepInEx6Il2CppUrl =
+        "https://builds.bepinex.dev/projects/bepinex_be/793/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.793%2Bdbc82f0.zip";
+    private const string XUnityIl2CppUrl =
+        "https://github.com/bbepis/XUnity.AutoTranslator/releases/download/v5.6.1/XUnity.AutoTranslator-BepInEx-IL2CPP-5.6.1.zip";
+
+    public static int Run(string[] args)
+    {
+        var o = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < args.Length; i++)
+        {
+            if (!args[i].StartsWith("--")) continue;
+            var key = args[i].TrimStart('-');
+            o[key] = i + 1 < args.Length && !args[i + 1].StartsWith("--") ? args[++i] : "true";
+        }
+
+        if (!o.TryGetValue("game", out var path) || string.IsNullOrWhiteSpace(path))
+        {
+            Console.WriteLine("用法：xunity --install --game <游戏目录> [--port 8731] [--from <BepInEx目录>] [--font <字体族或ttf>] [--tmp-font <TMP bundle>] [--il2cpp-auto] [--force]");
+            Console.WriteLine("  字体：XUnity 只认**系统已装的字体族名**（如 Microsoft YaHei），GTBox 会自动挑一个中文字体");
+            Console.WriteLine();
+            Console.WriteLine("  装什么：BepInEx（注入框架）+ XUnity.AutoTranslator（运行时替换文本）");
+            Console.WriteLine("  第三方 dll 不在 GTBox 内分发：默认从官方 Release 下载，或 --from 指定本地目录");
+            Console.WriteLine("  安装后会自动写好 AutoTranslatorConfig.ini（Endpoint=GoogleTranslateCompat，指向 xunity-serve）");
+            return 1;
+        }
+
+        if (Directory.Exists(path))
+        {
+            var exes = GTBox.Core.Engines.EngineDetector.FindCandidateExes(path);
+            if (exes.Count == 0) { Console.WriteLine("目录里没有找到 exe：" + path); return 1; }
+            path = GTBox.Core.Engines.EngineDetector.Detect(exes[0]).RootDir;
+        }
+        if (!Directory.Exists(path)) { Console.WriteLine("找不到游戏目录：" + path); return 1; }
+
+        var force = o.ContainsKey("force");
+        var port = int.TryParse(o.GetValueOrDefault("port", "8731"), out var pt) && pt > 0 && pt < 65536 ? pt : 8731;
+        var fromDir = o.GetValueOrDefault("from");
+
+        // 判断 Unity 构建类型：Mono 用 BepInEx 5；IL2CPP 需要 BepInEx 6（BE），不在自动安装范围
+        var il2cpp = File.Exists(Path.Combine(path, "GameAssembly.dll"));
+        var mono = Directory.Exists(Path.Combine(path, "MonoBleedingEdge"))
+                   || Directory.EnumerateDirectories(path, "*_Data", SearchOption.TopDirectoryOnly)
+                       .Any(d => Directory.Exists(Path.Combine(d, "Managed")));
+        Console.WriteLine($"游戏：{path}");
+        Console.WriteLine($"构建：{(il2cpp ? "IL2CPP" : mono ? "Mono" : "未知")}");
+
+        // IL2CPP 是否允许自动装：设置页的开关（默认关）。命令行 --il2cpp-auto / --no-il2cpp-auto 可临时覆盖。
+        var allowIl2Cpp = o.ContainsKey("il2cpp-auto")
+                           || (!o.ContainsKey("no-il2cpp-auto") && SettingsStore.Load().AllowIl2CppAutoInstall);
+
+        if (il2cpp && !allowIl2Cpp)
+        {
+            Console.WriteLine();
+            Console.WriteLine("IL2CPP 构建需要 BepInEx 6（Unity.IL2CPP）——GTBox 的「IL2CPP 自动安装」开关是**关闭**的。");
+            Console.WriteLine("两种做法：");
+            Console.WriteLine("  A) 在 GTBox 设置里打开「允许自动安装 IL2CPP 修改器」（或本次加 --il2cpp-auto），重跑本命令；");
+            Console.WriteLine("  B) 手动装：");
+            Console.WriteLine("     1) 下载 BepInEx 6 的 BepInEx-Unity.IL2CPP-win-x64-*.zip 解压到游戏根目录");
+            Console.WriteLine("     2) 下载 XUnity.AutoTranslator-BepInEx-IL2CPP-*.zip 解压到游戏根目录");
+            Console.WriteLine("     3) 回来跑：xunity --install --game \"" + path + "\" --force  （只补配置）");
+            return 3;
+        }
+
+        var ok = true;
+
+        // ① BepInEx
+        var hasDoorstop = File.Exists(Path.Combine(path, "winhttp.dll")) || File.Exists(Path.Combine(path, "version.dll"));
+        var hasBep = Directory.Exists(Path.Combine(path, "BepInEx"));
+        if (!hasBep || !hasDoorstop || force)
+        {
+            if (!string.IsNullOrWhiteSpace(fromDir) && Directory.Exists(Path.Combine(fromDir, "BepInEx")))
+            {
+                ok &= CopyBepInExFrom(fromDir, path);
+            }
+            else
+            {
+                ok &= InstallZip(il2cpp ? BepInEx6Il2CppUrl : BepInEx5Url, path, il2cpp ? "BepInEx 6 (IL2CPP)" : "BepInEx 5");
+            }
+        }
+        else
+        {
+            Console.WriteLine("  BepInEx：已装，跳过（--force 可重装）");
+        }
+
+        // ② XUnity.AutoTranslator
+        var plugins = Path.Combine(path, "BepInEx", "plugins");
+        var hasXUnity = Directory.Exists(plugins) &&
+                        Directory.EnumerateFiles(plugins, "*XUnity*", SearchOption.AllDirectories).Any();
+        if (!hasXUnity || force)
+        {
+            if (!string.IsNullOrWhiteSpace(fromDir) &&
+                Directory.Exists(Path.Combine(fromDir, "BepInEx", "plugins", "XUnity.AutoTranslator")))
+            {
+                ok &= CopyDir(Path.Combine(fromDir, "BepInEx", "plugins"), Path.Combine(path, "BepInEx", "plugins"));
+            }
+            else
+            {
+                ok &= InstallZip(il2cpp ? XUnityIl2CppUrl : XUnityBepInExUrl, path,
+                    il2cpp ? "XUnity (IL2CPP)" : "XUnity.AutoTranslator");
+            }
+        }
+        else
+        {
+            Console.WriteLine("  XUnity：已装，跳过（--force 可重装）");
+        }
+
+        if (!ok)
+        {
+            Console.WriteLine();
+            Console.WriteLine("安装没完全成功。可以用 --from 指向本地已有的 BepInEx 目录离线安装：");
+            Console.WriteLine("  xunity --install --game \"" + path + "\" --from <含 BepInEx\\ 的目录> --force");
+            return 2;
+        }
+
+        // ③ 中文字体（可选）：复制进游戏并写进 XUnity 配置，解决"中文显示方块"
+        var fontName = o.GetValueOrDefault("font");
+        if (string.IsNullOrWhiteSpace(fontName))
+            fontName = SettingsStore.Load().UnityCjkFontPath;
+        var fontResult = ResolveCjkFont(fontName);
+        Console.WriteLine("  字体：" + fontResult.note);
+
+        // TMP 字体（可选）：TextMeshPro 不认 OverrideFont，只认 asset bundle。
+        // GTBox 不生成 bundle，只把用户提供的 bundle 复制进游戏并写路径。
+        var tmpSrc = o.GetValueOrDefault("tmp-font");
+        if (string.IsNullOrWhiteSpace(tmpSrc)) tmpSrc = SettingsStore.Load().UnityTmpFontPath;
+        var tmpResult = CopyTmpFont(path, tmpSrc);
+        if (!string.IsNullOrEmpty(tmpResult.note)) Console.WriteLine("  TMP 字体：" + tmpResult.note);
+
+        // ④ 写配置
+        var cfgPath = Path.Combine(path, "BepInEx", "config", "AutoTranslatorConfig.ini");
+        var cfgResult = WriteConfig(cfgPath, port, force, fontResult.family, tmpResult.relative);
+        Console.WriteLine("  配置：" + cfgResult);
+
+        Console.WriteLine();
+        Console.WriteLine("安装完成。接下来：");
+        Console.WriteLine($"  1) 先抽文本并翻译：extract → translate（也可以先只翻一部分做试跑）");
+        Console.WriteLine($"  2) 起后端：GTBox.exe --cli xunity-serve --game \"{path}\" --port {port}");
+        Console.WriteLine("  3) 从 GTBox 启动游戏（或直接双击），画面就会显示中文");
+        Console.WriteLine("  卸载：删掉 winhttp.dll / doorstop_config.ini / BepInEx 目录 即可");
+        return 0;
+    }
+
+    /// <summary>
+    /// 选一个系统里已装的**中文字体族名**写进 XUnity 的 OverrideFont。
+    /// 为什么不是复制字体文件：实测 XUnity 会报
+    /// "The specified override font is not available. Available fonts: Arial, ..."，
+    /// 它只认系统字体族名（Unity 的 Font.CreateDynamicFontFromOSFont 也走系统字体）。
+    /// </summary>
+    private static (string? family, string note) ResolveCjkFont(string? prefer)
+    {
+        // 常见中文字体族（按显示效果排序）
+        var candidates = new List<string>();
+        if (!string.IsNullOrWhiteSpace(prefer))
+        {
+            // 允许直接写族名，或给字体文件名（msyh.ttc → Microsoft YaHei）
+            var p = prefer.Trim();
+            if (p.EndsWith(".ttf", StringComparison.OrdinalIgnoreCase) || p.EndsWith(".ttc", StringComparison.OrdinalIgnoreCase) ||
+                p.EndsWith(".otf", StringComparison.OrdinalIgnoreCase))
+            {
+                var fn = Path.GetFileNameWithoutExtension(p).ToLowerInvariant();
+                if (fn.StartsWith("msyh")) candidates.Add("Microsoft YaHei");
+                else if (fn.StartsWith("simhei")) candidates.Add("SimHei");
+                else if (fn.StartsWith("simsun")) candidates.Add("SimSun");
+                else if (fn.Contains("noto")) candidates.Add("Noto Sans SC");
+                else if (fn.StartsWith("dengxian")) candidates.Add("DengXian");
+            }
+            else candidates.Add(p);
+        }
+        candidates.AddRange(new[] { "Microsoft YaHei", "SimHei", "SimSun", "DengXian", "Noto Sans SC", "Microsoft JhengHei" });
+
+        var installed = InstalledFontFamilies();
+        foreach (var name in candidates)
+        {
+            if (installed.Any(x => x.Equals(name, StringComparison.OrdinalIgnoreCase)))
+                return (name, "使用系统字体族 " + name + "（OverrideFont/FallbackFont）");
+        }
+        return (null, "系统里没找到可用的中文字体族（中文可能显示方块）；可安装 Noto Sans SC / 微软雅黑后再试");
+    }
+
+    /// <summary>读注册表里的已装字体族（不引 System.Drawing 的重依赖）。</summary>
+    private static HashSet<string> InstalledFontFamilies()
+    {
+        var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        try
+        {
+            using var key = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(
+                @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts");
+            if (key is not null)
+            {
+                foreach (var valueName in key.GetValueNames())
+                {
+                    // 形如 "Microsoft YaHei & Microsoft YaHei UI (TrueType)"
+                    var name = valueName;
+                    var paren = name.IndexOf('(');
+                    if (paren > 0) name = name[..paren];
+                    foreach (var part in name.Split('&'))
+                    {
+                        var t = part.Trim();
+                        if (t.Length > 0) set.Add(t);
+                    }
+                }
+            }
+        }
+        catch { }
+        // 常见别名：注册表里可能写 "Microsoft YaHei & Microsoft YaHei UI"
+        return set;
+    }
+
+    /// <summary>
+    /// 复制用户提供的 TMP 字体 bundle（XUnity 只认 asset bundle，不认 ttf）。
+    /// 返回相对游戏根目录的路径，写进 OverrideFontTextMeshPro。
+    /// </summary>
+    private static (string? relative, string note) CopyTmpFont(string gameRoot, string? bundlePath)
+    {
+        if (string.IsNullOrWhiteSpace(bundlePath)) return (null, "");
+        if (!File.Exists(bundlePath)) return (null, "指定的 bundle 不存在：" + bundlePath);
+        try
+        {
+            var dir = Path.Combine(gameRoot, "BepInEx", "fonts");
+            Directory.CreateDirectory(dir);
+            var name = Path.GetFileName(bundlePath);
+            File.Copy(bundlePath, Path.Combine(dir, name), true);
+            var relative = "BepInEx/fonts/" + name;
+            return (relative, $"已复制 {name} → BepInEx/fonts/，写入 OverrideFontTextMeshPro={relative}");
+        }
+        catch (Exception ex)
+        {
+            return (null, "复制失败：" + ex.Message);
+        }
+    }
+
+    /// <summary>把本地已有的 BepInEx 目录（含 winhttp.dll / doorstop_config.ini）拷进去。</summary>
+    private static bool CopyBepInExFrom(string src, string gameRoot)
+    {
+        var n = 0;
+        foreach (var f in new[] { "winhttp.dll", "doorstop_config.ini", ".doorstop_version" })
+        {
+            var s = Path.Combine(src, f);
+            if (File.Exists(s)) { File.Copy(s, Path.Combine(gameRoot, f), true); n++; }
+        }
+        if (Directory.Exists(Path.Combine(src, "BepInEx")))
+        {
+            CopyDir(Path.Combine(src, "BepInEx"), Path.Combine(gameRoot, "BepInEx"));
+            n++;
+        }
+        Console.WriteLine($"  BepInEx：从本地复制 {n} 项（{src}）");
+        return Directory.Exists(Path.Combine(gameRoot, "BepInEx"));
+    }
+
+    /// <summary>下载 zip 并解到游戏根目录（zip 里通常就是 BepInEx/ + winhttp.dll）。</summary>
+    private static bool InstallZip(string url, string gameRoot, string label)
+    {
+        // 不用 Path.GetTempPath()：本机沙箱/权限会挡住 %TEMP%（Access denied），
+        // 统一放 GTBox 自己的 data	mp 下，可写且好清理。
+        var tmpRoot = Path.Combine(AppPaths.DataDir, "tmp");
+        Directory.CreateDirectory(tmpRoot);
+        var tmpDir = Path.Combine(tmpRoot, "xunity-" + Guid.NewGuid().ToString("N")[..8]);
+        try
+        {
+            Directory.CreateDirectory(tmpDir);
+            var zip = Path.Combine(tmpDir, "pkg.zip");
+            Console.WriteLine($"  {label}：下载中… {url}");
+            using (var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) })
+            {
+                http.DefaultRequestHeaders.UserAgent.ParseAdd("GTBox");
+                using var resp = http.GetAsync(url).GetAwaiter().GetResult();
+                if (!resp.IsSuccessStatusCode)
+                {
+                    Console.WriteLine($"  {label}：下载失败 HTTP {(int)resp.StatusCode}");
+                    return false;
+                }
+                using var fs = File.Create(zip);
+                resp.Content.CopyToAsync(fs).GetAwaiter().GetResult();
+            }
+            var size = new FileInfo(zip).Length;
+            var unpack = Path.Combine(tmpDir, "x");
+            ZipFile.ExtractToDirectory(zip, unpack, overwriteFiles: true);
+            // zip 顶层若只有一个文件夹，就把里面的内容当根
+            // zip 通常直接是 BepInEx/ + winhttp.dll；有的包多套一层（如 GameName/BepInEx/...）。
+            // 注意别把 BepInEx 自己当"包装层"下沉——那会把 core/plugins 装到游戏根目录。
+            var top = Directory.GetFileSystemEntries(unpack);
+            var rootSrc = unpack;
+            if (top.Length == 1 && Directory.Exists(top[0]) &&
+                !Path.GetFileName(top[0]).Equals("BepInEx", StringComparison.OrdinalIgnoreCase))
+                rootSrc = top[0];
+            var looksRight = File.Exists(Path.Combine(rootSrc, "winhttp.dll"))
+                             || Directory.Exists(Path.Combine(rootSrc, "BepInEx"));
+            if (!looksRight)
+            {
+                // 再往下找一层
+                foreach (var d in Directory.GetDirectories(rootSrc))
+                {
+                    if (File.Exists(Path.Combine(d, "winhttp.dll")) || Directory.Exists(Path.Combine(d, "BepInEx")))
+                    { rootSrc = d; break; }
+                }
+            }
+            CopyDir(rootSrc, gameRoot);
+            Console.WriteLine($"  {label}：安装完成（{size / 1024.0:0} KB）");
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"  {label}：安装失败 {ex.GetType().Name}：{ex.Message}");
+            return false;
+        }
+        finally
+        {
+            try { Directory.Delete(tmpDir, true); } catch { }
+        }
+    }
+
+    private static bool CopyDir(string src, string dst)
+    {
+        try
+        {
+            foreach (var dir in Directory.GetDirectories(src, "*", SearchOption.AllDirectories))
+                Directory.CreateDirectory(Path.Combine(dst, Path.GetRelativePath(src, dir)));
+            foreach (var file in Directory.GetFiles(src, "*", SearchOption.AllDirectories))
+            {
+                var target = Path.Combine(dst, Path.GetRelativePath(src, file));
+                Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                File.Copy(file, target, true);
+            }
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("    复制失败：" + ex.Message);
+            return false;
+        }
+    }
+
+    /// <summary>写 AutoTranslator 配置：Endpoint=Custom、Language=zh、Url 指向 xunity-serve。</summary>
+    private static string WriteConfig(string cfgPath, int port, bool force, string? fontFile, string? tmpFont)
+    {
+        try
+        {
+            if (!File.Exists(cfgPath))
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(cfgPath)!);
+                // 没有就写一份最小可用配置（BepInEx 首次运行后也会自己生成完整版）
+                // 用 GoogleTranslateCompat：实测官方 5.6.1 的 CustomTranslate.dll 是坏的，
+                // Endpoint=Custom 会报「Could not find the configured endpoint 'Custom'」。
+                // GoogleCompat 可配 ServiceUrl，我们在服务端实现了 /translate_a/single 兼容格式。
+                var minimal = string.Join("\r\n", new[]
+                {
+                    "[Service]",
+                    "Endpoint=GoogleTranslateCompat",
+                    "FallbackEndpoint=",
+                    "",
+                    "[General]",
+                    "Language=zh",
+                    "FromLanguage=en",
+                    "",
+                    "[Google]",
+                    "ServiceUrl=http://127.0.0.1:" + port + "/",
+                    "",
+                    "[Custom]",
+                    "Url=http://127.0.0.1:" + port + "/",
+                    "",
+                    "[Behaviour]",
+                    "OverrideFont=" + (fontFile ?? ""),
+                    "FallbackFont=" + (fontFile ?? ""),
+                    "OverrideFontTextMeshPro=" + (tmpFont ?? ""),
+                    "FallbackFontTextMeshPro=" + (tmpFont ?? ""),
+                    ""
+                });
+                File.WriteAllText(cfgPath, minimal, new System.Text.UTF8Encoding(false));
+                return "已新建 " + cfgPath;
+            }
+
+            var lines = File.ReadAllLines(cfgPath).ToList();
+            var section = "";
+            var setUrl = false;
+            for (var i = 0; i < lines.Count; i++)
+            {
+                var line = lines[i];
+                if (line.StartsWith('[') && line.EndsWith(']')) { section = line[1..^1].Trim(); continue; }
+                var t = line.TrimStart();
+                if (t.StartsWith("Endpoint=") && section.Equals("Service", StringComparison.OrdinalIgnoreCase))
+                    lines[i] = "Endpoint=GoogleTranslateCompat";
+                else if (t.StartsWith("Language=") && section.Equals("General", StringComparison.OrdinalIgnoreCase))
+                    lines[i] = "Language=zh";
+                else if (t.StartsWith("FromLanguage=") && section.Equals("General", StringComparison.OrdinalIgnoreCase))
+                    lines[i] = "FromLanguage=en";
+                else if (t.StartsWith("ServiceUrl=") && section.Equals("Google", StringComparison.OrdinalIgnoreCase))
+                {
+                    lines[i] = "ServiceUrl=http://127.0.0.1:" + port + "/";
+                    setUrl = true;
+                }
+                else if (t.StartsWith("Url=") && section.Equals("Custom", StringComparison.OrdinalIgnoreCase))
+                    lines[i] = "Url=http://127.0.0.1:" + port + "/";
+                else if (t.StartsWith("OverrideFont=") && section.Equals("Behaviour", StringComparison.OrdinalIgnoreCase))
+                    lines[i] = "OverrideFont=" + (fontFile ?? "");
+                else if (t.StartsWith("FallbackFont=") && section.Equals("Behaviour", StringComparison.OrdinalIgnoreCase))
+                    lines[i] = "FallbackFont=" + (fontFile ?? "");
+                else if (t.StartsWith("OverrideFontTextMeshPro=") && section.Equals("Behaviour", StringComparison.OrdinalIgnoreCase))
+                    lines[i] = "OverrideFontTextMeshPro=" + (tmpFont ?? "");
+                else if (t.StartsWith("FallbackFontTextMeshPro=") && section.Equals("Behaviour", StringComparison.OrdinalIgnoreCase))
+                    lines[i] = "FallbackFontTextMeshPro=" + (tmpFont ?? "");
+            }
+            if (!setUrl)
+            {
+                var gi = lines.FindIndex(l => l.Trim().Equals("[Google]", StringComparison.OrdinalIgnoreCase));
+                if (gi >= 0) lines.Insert(gi + 1, "ServiceUrl=http://127.0.0.1:" + port + "/");
+            }
+            File.WriteAllLines(cfgPath, lines, new System.Text.UTF8Encoding(false));
+            return "已更新 " + cfgPath;
+        }
+        catch (Exception ex)
+        {
+            return "写入失败：" + ex.Message;
+        }
+    }
+}

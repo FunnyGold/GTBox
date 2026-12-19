@@ -1,0 +1,10 @@
+{
+    "label":  "patch-import-info",
+    "at":  "2026-12-20T02:48:27.7858568+08:00",
+    "hwnd":  "0x380A6A",
+    "title":  "GTBox",
+    "message":  "GTBOX\n · 通知\nGTBox\n已导入汉化补丁：补丁匹配 3/3 行，未匹配忽略 0 行；新填充 2 条、覆盖 0 条、保留已有 1 条、已相同 0 条（已有译文不同共 1 条）；已保存到项目文件（未修改游戏文件）\n\n已保存到当前项目；需要时请点「写回游戏文件…」将译文应用到游戏。\n知道了",
+    "okName":  "知道了",
+    "cancelName":  "",
+    "windowClass":  "HwndWrapper[GTBox;;771e1b3d-d934-460b-a8ea-1dc6d897612f]"
+}

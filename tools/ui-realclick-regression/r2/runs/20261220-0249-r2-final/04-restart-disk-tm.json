@@ -1,0 +1,47 @@
+{
+    "Version":  1,
+    "Enabled":  true,
+    "UpdatedAt":  1797706102586,
+    "Entries":  [
+                    {
+                        "Original":  "おはよう",
+                        "Translated":  "早上好",
+                        "SourceLang":  "ja",
+                        "TargetLang":  "zh-CN",
+                        "GameId":  "ur-demo-mv",
+                        "GameTitle":  "DemoMv 真实点击回归",
+                        "Engine":  "mv",
+                        "CreatedAt":  1797706077492
+                    },
+                    {
+                        "Original":  "よくぞここまで来たな、勇者よ。",
+                        "Translated":  "竟能来到这里啊，勇者。",
+                        "SourceLang":  "ja",
+                        "TargetLang":  "zh-CN",
+                        "GameId":  "ur-demo-mv",
+                        "GameTitle":  "DemoMv 真实点击回归",
+                        "Engine":  "mv",
+                        "CreatedAt":  1797706077492
+                    },
+                    {
+                        "Original":  "我が名は闇の王。",
+                        "Translated":  "吾乃暗黑之王。",
+                        "SourceLang":  "ja",
+                        "TargetLang":  "zh-CN",
+                        "GameId":  "ur-demo-mv",
+                        "GameTitle":  "DemoMv 真实点击回归",
+                        "Engine":  "mv",
+                        "CreatedAt":  1797706077492
+                    },
+                    {
+                        "Original":  "旅の人、ようこそ。",
+                        "Translated":  "旅行者，欢迎。",
+                        "SourceLang":  "ja",
+                        "TargetLang":  "zh-CN",
+                        "GameId":  "ur-demo-mv",
+                        "GameTitle":  "DemoMv 真实点击回归",
+                        "Engine":  "mv",
+                        "CreatedAt":  1797706077492
+                    }
+                ]
+}

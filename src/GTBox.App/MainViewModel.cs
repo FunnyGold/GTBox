@@ -182,6 +182,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         InitDiagnostics();
         InitPortableRestore();
         InitXUnity();
+        InitXUnityInstall();
         InitDataImport();
         InitGlossaryAudit();
         InitGlossaryCleanup();

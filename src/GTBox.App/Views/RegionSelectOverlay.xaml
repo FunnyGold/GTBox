@@ -1,0 +1,18 @@
+<Window x:Class="GTBox.App.Views.RegionSelectOverlay"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="GTBox · 框选取词区域" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True" WindowStartupLocation="Manual"
+        Cursor="Cross" AutomationProperties.Name="GTBox 屏幕区域选择遮罩">
+    <Grid>
+        <Canvas x:Name="RootCanvas" Background="#55000000" MouseLeftButtonDown="OnCanvasMouseDown" MouseMove="OnCanvasMouseMove" MouseLeftButtonUp="OnCanvasMouseUp">
+            <Border x:Name="SelectionRect" Visibility="Collapsed" Canvas.Left="0" Canvas.Top="0" IsHitTestVisible="False" Background="#22C8251C" BorderBrush="#C8251C" BorderThickness="3"/>
+        </Canvas>
+        <Border HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,28,0,0" Background="#17140F" Padding="18,9" IsHitTestVisible="False" Panel.ZIndex="3">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="按住鼠标左键框选要取词翻译的屏幕区域 · Esc 取消" Foreground="#F5EEE0" FontSize="15" FontWeight="Bold"/>
+            </StackPanel>
+        </Border>
+        <TextBlock x:Name="HintText" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,30" Foreground="#F5EEE0" FontSize="12" Background="#17140F" Padding="10,4" IsHitTestVisible="False" Panel.ZIndex="3"/>
+    </Grid>
+</Window>

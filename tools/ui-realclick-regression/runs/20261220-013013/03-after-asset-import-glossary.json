@@ -1,0 +1,36 @@
+[
+    {
+        "Source":  "勇者",
+        "Target":  "旧本地译名",
+        "CaseSensitive":  false,
+        "Enabled":  true,
+        "GameId":  "",
+        "History":  [
+
+                    ],
+        "Hits":  0,
+        "LastHitAt":  0,
+        "Aliases":  "",
+        "Category":  "",
+        "Note":  "锁定且冲突：导入必须保留",
+        "Locked":  true,
+        "Origin":  "ui-realclick-regression"
+    },
+    {
+        "Source":  "史莱姆",
+        "Target":  "史莱姆旧译",
+        "CaseSensitive":  false,
+        "Enabled":  true,
+        "GameId":  "",
+        "History":  [
+
+                    ],
+        "Hits":  0,
+        "LastHitAt":  0,
+        "Aliases":  "",
+        "Category":  "",
+        "Note":  "普通冲突：默认 skip 保留",
+        "Locked":  false,
+        "Origin":  "ui-realclick-regression"
+    }
+]

@@ -1,0 +1,126 @@
+{
+    "stamp":  "20261220-013013",
+    "at":  "2026-12-20T01:35:23.5518491+08:00",
+    "checks":  [
+                   {
+                       "id":  "UI-01",
+                       "desc":  "真实 Debug GTBox 启动并进入新 Shell 主界面，加载隔离项目",
+                       "ok":  true,
+                       "detail":  "pid=34704；导出资产包/汉化补丁按钮可用",
+                       "at":  "2026-12-20T01:30:18.8242712+08:00"
+                   },
+                   {
+                       "id":  "ASSET-EXPORT-01",
+                       "desc":  "UIA 找到并点击「导出资产包…」",
+                       "ok":  true,
+                       "detail":  "buttonName=«导出翻译记忆术语资产包»",
+                       "at":  "2026-12-20T01:30:20.7678229+08:00"
+                   },
+                   {
+                       "id":  "ASSET-EXPORT-02",
+                       "desc":  "原生 SaveFileDialog(#32770) 出现，填入输出路径并点「保存」关闭",
+                       "ok":  false,
+                       "detail":  "title=«导出翻译记忆+术语资产包» edit=«»/aid= button=«» set= click= path=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick\\out\\DemoMv-UR.gtbpack",
+                       "at":  "2026-12-20T01:31:23.6887014+08:00"
+                   },
+                   {
+                       "id":  "ASSET-EXPORT-03",
+                       "desc":  "导出完成 Info 框弹出",
+                       "ok":  false,
+                       "detail":  "未等到 Info 框",
+                       "at":  "2026-12-20T01:31:41.7576267+08:00"
+                   },
+                   {
+                       "id":  "ASSET-EXPORT-05",
+                       "desc":  "审计目录存在 .gtbpack 成品文件且大小 \u003e 0",
+                       "ok":  false,
+                       "detail":  "path=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick\\out\\DemoMv-UR.gtbpack；size=0；bytes",
+                       "at":  "2026-12-20T01:31:41.7645391+08:00"
+                   },
+                   {
+                       "id":  "S1-CRASH",
+                       "desc":  "会话1执行异常",
+                       "ok":  false,
+                       "detail":  "Exception calling \"FindAll\" with \"2\" argument(s): \"Operation timed out. (Exception from HRESULT: 0x80131505)\" @ at Find-UiButton, E:\\Downloads\\DeepSeek\\GTBox\\tools\\ui-realclick-regression\\run-ui-realclick.ps1: line 202\r\nat \u003cScriptBlock\u003e, E:\\Downloads\\DeepSeek\\GTBox\\tools\\ui-realclick-regression\\run-ui-realclick.ps1: line 618",
+                       "at":  "2026-12-20T01:32:41.9928030+08:00"
+                   },
+                   {
+                       "id":  "UI-02",
+                       "desc":  "接收方隔离数据启动成功，项目加载（导出按钮可用）",
+                       "ok":  true,
+                       "detail":  "pid=19312",
+                       "at":  "2026-12-20T01:32:52.2764062+08:00"
+                   },
+                   {
+                       "id":  "ASSET-IMPORT-01",
+                       "desc":  "UIA 找到并点击「导入资产包…」",
+                       "ok":  true,
+                       "detail":  "",
+                       "at":  "2026-12-20T01:32:54.0378924+08:00"
+                   },
+                   {
+                       "id":  "ASSET-IMPORT-02",
+                       "desc":  "原生 OpenFileDialog(#32770) 出现，填入资产包路径并点「打开」关闭",
+                       "ok":  false,
+                       "detail":  "title=«导入翻译记忆+术语资产包» edit=«»/aid= button=«» set= click=",
+                       "at":  "2026-12-20T01:33:56.5196569+08:00"
+                   },
+                   {
+                       "id":  "ASSET-IMPORT-03",
+                       "desc":  "资产包导入预检确认框弹出",
+                       "ok":  false,
+                       "detail":  "未等到确认框",
+                       "at":  "2026-12-20T01:34:16.6505299+08:00"
+                   },
+                   {
+                       "id":  "ASSET-DATA-01",
+                       "desc":  "glossary.json 落盘：新增 旅人→旅行者、魔王→魔王大人；锁定冲突 勇者→旧本地译名 保留；普通冲突 史莱姆→史莱姆旧译 保留（只新增不覆盖）",
+                       "ok":  false,
+                       "detail":  "disk=勇者→旧本地译名(locked=True)、史莱姆→史莱姆旧译(locked=False)",
+                       "at":  "2026-12-20T01:34:16.6738102+08:00"
+                   },
+                   {
+                       "id":  "ASSET-DATA-02",
+                       "desc":  "Data\\translation-memory.json 落盘：共 4 条人工 TM（含 おはよう→早上好 与 3 条项目已译），全部绑定当前游戏 ur-demo-mv",
+                       "ok":  false,
+                       "detail":  "count=0；gameIds=；originals=",
+                       "at":  "2026-12-20T01:34:16.6817472+08:00"
+                   },
+                   {
+                       "id":  "S2-CRASH",
+                       "desc":  "会话2执行异常",
+                       "ok":  false,
+                       "detail":  "Exception calling \"FindAll\" with \"2\" argument(s): \"Operation timed out. (Exception from HRESULT: 0x80131505)\" @ at Get-UiSnapshot, E:\\Downloads\\DeepSeek\\GTBox\\tools\\ui-realclick-regression\\run-ui-realclick.ps1: line 174\r\nat Save-Ui, E:\\Downloads\\DeepSeek\\GTBox\\tools\\ui-realclick-regression\\run-ui-realclick.ps1: line 195\r\nat \u003cScriptBlock\u003e, E:\\Downloads\\DeepSeek\\GTBox\\tools\\ui-realclick-regression\\run-ui-realclick.ps1: line 739",
+                       "at":  "2026-12-20T01:35:16.9111616+08:00"
+                   }
+               ],
+    "timeline":  [
+                     "01:30:14.525 ===== 准备隔离目录 AuditRoot=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick Stamp=20261220-013013 =====",
+                     "01:30:14.809 DemoMv 副本已复制到 E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick\\games\\DemoMv-UR，文件数=11",
+                     "01:30:14.940 ===== 会话1：导出发送方项目（3 条已译；术语 3 条；人工 TM 1+3 条） =====",
+                     "01:30:14.949 [s1] 启动 E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe（GTBOX_DATA_DIR=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick\\data，GTBOX_NEWFRONT_PAGE=1）",
+                     "01:30:17.825 [s1] 主窗口就绪 pid=34704 title=«GTBox — 游戏翻译工作台» hwnd=0x237077C",
+                     "01:30:20.033 点击「导出资产包…」",
+                     "01:30:22.903 文件对话框[asset-export-save] 标题=«导出翻译记忆+术语资产包» 控件数=57",
+                     "01:31:23.667   ! 文件名写入失败，控件={\"ct\":\"Edit\",\"name\":\"名称\",\"aid\":\"System.ItemNameDisplay\",\"cls\":\"UIProperty\",\"enabled\":true,\"offscreen\":false,\"rect\":[503,293,236,19],\"value\":\"covers\"}",
+                     "01:31:41.769 点击「导出汉化补丁…」",
+                     "01:32:48.013 [s1] CloseMainWindow 后 6s 未退出，Stop-Process 仅 pid=34704",
+                     "01:32:48.661 ===== 改造隔离数据为接收方：本地术语仅 2 条（1 锁定冲突 + 1 普通冲突），人工 TM 清空，项目 3 条（2 空译 + 1 旧译） =====",
+                     "01:32:48.671 接收方初始 translation-memory.json 不存在=True",
+                     "01:32:48.704 ===== 会话2：接收方项目启动 =====",
+                     "01:32:48.707 [s2] 启动 E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe（GTBOX_DATA_DIR=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick\\data，GTBOX_NEWFRONT_PAGE=1）",
+                     "01:32:51.289 [s2] 主窗口就绪 pid=19312 title=«GTBox — 游戏翻译工作台» hwnd=0xEF0922",
+                     "01:32:53.243 s2 loaded texts sample: GT | GTBox | 游戏翻译工作台 | 01 | 游戏库 | 02 | 翻译中心 | 03 | 术语表 | 04 | 工具箱 | 05 | 设置 | 06 | 更新与关于 | 本地优先 · 运行时注入 | v1.87.1 | 命令面板 Ctrl+K | GTBox — 游戏翻译工作台 | — | □ | ✕ | TRANSLATION · 翻译 | 翻译中心 | DemoMv 真实点击回归",
+                     "01:32:53.246 点击「导入资产包…」",
+                     "01:32:55.866 文件对话框[asset-import-open] 标题=«导入翻译记忆+术语资产包» 控件数=56",
+                     "01:33:56.512   ! 文件名写入失败，控件={\"ct\":\"Edit\",\"name\":\"名称\",\"aid\":\"System.ItemNameDisplay\",\"cls\":\"UIProperty\",\"enabled\":true,\"offscreen\":false,\"rect\":[524,293,236,19],\"value\":\"covers\"}",
+                     "01:34:16.691 导入后 translation-cache.json 存在=False（资产包导入不应写入机翻缓存）",
+                     "01:35:22.917 [s2] CloseMainWindow 后 6s 未退出，Stop-Process 仅 pid=19312"
+                 ],
+    "pid":  19312,
+    "auditRoot":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick\\data",
+    "exe":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+    "exeMtime":  "2026-12-20T01:12:59.3194955+08:00",
+    "dllMtime":  "2026-12-20T01:12:59.3112207+08:00"
+}

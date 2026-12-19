@@ -1,0 +1,79 @@
+[
+    {
+        "hwnd":  "0x610702",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "GroupyListen33196",
+        "cls":  "Static"
+    },
+    {
+        "hwnd":  "0x14109FC",
+        "visible":  true,
+        "enabled":  true,
+        "title":  "GTBox — 游戏翻译工作台",
+        "cls":  "HwndWrapper[GTBox;;2a5fd533-1cd9-4114-9b9b-ea299a08a96a]"
+    },
+    {
+        "hwnd":  "0xA308CA",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "HwndWrapper[GTBox;;31dc7e1c-7b3f-42cc-bbd2-771896787603]"
+    },
+    {
+        "hwnd":  "0x180D36",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "HwndWrapper[GTBox;;57c30ac1-2159-4e20-9ad7-a48ca007b7e0]"
+    },
+    {
+        "hwnd":  "0x239077C",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "SystemResourceNotifyWindow",
+        "cls":  "HwndWrapper[GTBox;;f89cc2a3-23e4-417f-96b8-3371baccc920]"
+    },
+    {
+        "hwnd":  "0x920980",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "MediaContextNotificationWindow",
+        "cls":  "HwndWrapper[GTBox;;ecc60d74-992d-4361-bc71-fa7e83588139]"
+    },
+    {
+        "hwnd":  "0x4209BA",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "CiceroUIWndFrame",
+        "cls":  "CiceroUIWndFrame"
+    },
+    {
+        "hwnd":  "0x162097C",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "CiceroUIWndFrame",
+        "cls":  "CiceroUIWndFrame"
+    },
+    {
+        "hwnd":  "0xF00922",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "MSCTFIME UI",
+        "cls":  "MSCTFIME UI"
+    },
+    {
+        "hwnd":  "0x1EC09A6",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "Default IME",
+        "cls":  "IME"
+    },
+    {
+        "hwnd":  "0x12E0646",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "Default IME",
+        "cls":  "IME"
+    }
+]

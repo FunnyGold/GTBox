@@ -869,7 +869,7 @@ public static class AssetPack
                         if (item.Locked) cur.Locked = true;
                     }
                     foreach (var ne in toAdd) glossary.Entries.Add(ne);
-                    glossary.Save();
+                    glossary.SaveOrThrow();
                 }
                 merge = tm.Merge(incomingTm, dryRun: false);
             }

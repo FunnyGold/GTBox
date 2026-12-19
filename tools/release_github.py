@@ -22,6 +22,7 @@
 """
 import argparse
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -29,6 +30,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -508,22 +510,32 @@ def api(method, url, token, payload=None, raw=None, content_type=None, timeout=1
         "Content-Type": content_type or "application/json; charset=utf-8",
     }
     req = urllib.request.Request(url, data=data, method=method, headers=headers)
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            body = resp.read()
-    except urllib.error.HTTPError as exc:
+    body = None
+    for attempt in range(4):
         try:
-            err_body = exc.read(8192).decode("utf-8", "replace").strip()
-        except Exception:
-            err_body = ""
-        if len(err_body) > 2000:
-            err_body = err_body[:2000] + "…"
-        raise GithubApiError(
-            f"GitHub API {method} {url} 失败：HTTP {exc.code}；响应：{err_body or exc.reason}",
-            status=exc.code,
-        ) from exc
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        raise ReleaseError(f"GitHub API {method} {url} 网络错误：{exc}") from exc
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                body = resp.read()
+            break
+        except urllib.error.HTTPError as exc:
+            try:
+                err_body = exc.read(8192).decode("utf-8", "replace").strip()
+            except Exception:
+                err_body = ""
+            if len(err_body) > 2000:
+                err_body = err_body[:2000] + "…"
+            raise GithubApiError(
+                f"GitHub API {method} {url} 失败：HTTP {exc.code}；响应：{err_body or exc.reason}",
+                status=exc.code,
+            ) from exc
+        except (urllib.error.URLError, TimeoutError, OSError, http.client.IncompleteRead, http.client.RemoteDisconnected) as exc:
+            # GET 是幂等读取：大响应被中间网络截断时重试；写请求不盲目重放。
+            if method == "GET" and attempt < 3:
+                print(f"GitHub API GET 响应读取失败（{type(exc).__name__}），第 {attempt + 1} 次重试：{exc}", file=sys.stderr)
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            raise ReleaseError(f"GitHub API {method} {url} 网络错误：{exc}") from exc
+    if body is None:
+        raise ReleaseError(f"GitHub API {method} {url} 未取得响应")
     if not body.strip():
         return {}
     try:
@@ -543,7 +555,7 @@ def find_existing_release(tag, token):
     drafts = []
     page = 1
     while True:
-        releases = api("GET", f"{REPO_API}/releases?per_page=100&page={page}", token)
+        releases = api("GET", f"{REPO_API}/releases?per_page=30&page={page}", token)
         if not isinstance(releases, list):
             raise ReleaseError("GitHub API 返回的 Release 列表不是 JSON 数组")
         for candidate in releases:
@@ -557,7 +569,7 @@ def find_existing_release(tag, token):
                     f"v{tag[1:]} 已存在且已公开（{kind}，draft=false），拒绝覆盖或复用；请升级版本号，"
                     "或先在 GitHub 手动处理该 Release。"
                 )
-        if len(releases) < 100:
+        if len(releases) < 30:
             break
         page += 1
         if page > 100:

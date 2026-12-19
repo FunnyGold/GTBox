@@ -1,0 +1,205 @@
+[
+    {
+        "hwnd":  "0x760A54",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "Auto-Suggest Dropdown"
+    },
+    {
+        "hwnd":  "0xF0AA0",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "Auto-Suggest Dropdown"
+    },
+    {
+        "hwnd":  "0x1B0AA4",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0xE0ACC",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0x450C46",
+        "visible":  true,
+        "enabled":  true,
+        "title":  "导入可分享汉化补丁包",
+        "cls":  "#32770"
+    },
+    {
+        "hwnd":  "0x136037A",
+        "visible":  true,
+        "enabled":  true,
+        "title":  "导入可分享汉化补丁包",
+        "cls":  "#32770"
+    },
+    {
+        "hwnd":  "0xCD09A2",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0x110AB4",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "ComboLBox"
+    },
+    {
+        "hwnd":  "0x970A94",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0x170A8A",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "_SearchEditBoxFakeWindow"
+    },
+    {
+        "hwnd":  "0x190A44",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0xD80A4E",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0x240AB0",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0x1220A06",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "tooltips_class32"
+    },
+    {
+        "hwnd":  "0x1C8089E",
+        "visible":  true,
+        "enabled":  false,
+        "title":  "导入可分享汉化补丁包",
+        "cls":  "#32770"
+    },
+    {
+        "hwnd":  "0x15D06C0",
+        "visible":  true,
+        "enabled":  false,
+        "title":  "GTBox — 游戏翻译工作台",
+        "cls":  "HwndWrapper[GTBox;;3fad08b7-4f4b-4d2b-852b-c85df223ade8]"
+    },
+    {
+        "hwnd":  "0xD70A08",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "ComboLBox"
+    },
+    {
+        "hwnd":  "0x1F709A6",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "ComboLBox"
+    },
+    {
+        "hwnd":  "0x1590A2A",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "WorkerW"
+    },
+    {
+        "hwnd":  "0xB0ACE",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "GroupyListen35904",
+        "cls":  "Static"
+    },
+    {
+        "hwnd":  "0x350A10",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "HwndWrapper[GTBox;;caf0fe67-8276-4580-8b74-780868bd4aa5]"
+    },
+    {
+        "hwnd":  "0xD008F8",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "",
+        "cls":  "HwndWrapper[GTBox;;a68857b6-3f38-4bb3-b8f0-2d4ecb992a16]"
+    },
+    {
+        "hwnd":  "0x8902DE",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "SystemResourceNotifyWindow",
+        "cls":  "HwndWrapper[GTBox;;87ec443b-c4bf-4f2d-8f47-8c3a7680a1fb]"
+    },
+    {
+        "hwnd":  "0xF0ABE",
+        "visible":  false,
+        "enabled":  true,
+        "title":  "MediaContextNotificationWindow",
+        "cls":  "HwndWrapper[GTBox;;6d106bdb-26fe-4c68-8804-4ba329c4fb45]"
+    },
+    {
+        "hwnd":  "0x950680",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "CiceroUIWndFrame",
+        "cls":  "CiceroUIWndFrame"
+    },
+    {
+        "hwnd":  "0x5F0A64",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "MSCTFIME UI",
+        "cls":  "MSCTFIME UI"
+    },
+    {
+        "hwnd":  "0x1A60718",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "Default IME",
+        "cls":  "IME"
+    },
+    {
+        "hwnd":  "0x1330646",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "CiceroUIWndFrame",
+        "cls":  "CiceroUIWndFrame"
+    },
+    {
+        "hwnd":  "0x3A0AA2",
+        "visible":  false,
+        "enabled":  false,
+        "title":  "Default IME",
+        "cls":  "IME"
+    }
+]

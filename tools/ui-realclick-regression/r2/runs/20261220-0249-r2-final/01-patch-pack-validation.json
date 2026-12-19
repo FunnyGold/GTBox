@@ -1,0 +1,63 @@
+{
+    "path":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2\\out\\DemoMv-UR.gtboxpatch",
+    "size":  825,
+    "sha256":  "b244366d6c4589113805ac98296ff2c9c80ad33310f41e7badb1f584b5733f7f",
+    "names":  [
+                  "manifest.json",
+                  "translations.jsonl"
+              ],
+    "manifest":  {
+                     "format":  "gtbox-patch",
+                     "formatVersion":  1,
+                     "minReaderVersion":  1,
+                     "createdAt":  1797706091373,
+                     "app":  "GTBox",
+                     "gameTitle":  "DemoMv 真实点击回归",
+                     "gameId":  "ur-demo-mv",
+                     "engine":  "mv",
+                     "sourceLang":  "ja",
+                     "targetLang":  "zh-CN",
+                     "entryCount":  3,
+                     "files":  [
+                                   {
+                                       "path":  "translations.jsonl",
+                                       "size":  513,
+                                       "sha256":  "a75d696560bd4fda89b5ae016b841b44f0691957c6dfcba9c3b3b265e48c7980"
+                                   }
+                               ]
+                 },
+    "fileChecks":  [
+                       {
+                           "path":  "translations.jsonl",
+                           "size":  513,
+                           "declaredSize":  513,
+                           "ok":  true
+                       }
+                   ],
+    "rowCount":  3,
+    "rows":  [
+                 {
+                     "original":  "旅の人、ようこそ。",
+                     "translated":  "旅行者，欢迎。",
+                     "file":  "www/data/Map001.json",
+                     "locator":  "ui-realclick-r2/line-1",
+                     "kind":  "message"
+                 },
+                 {
+                     "original":  "よくぞここまで来たな、勇者よ。",
+                     "translated":  "竟能来到这里啊，勇者。",
+                     "file":  "www/data/Map002.json",
+                     "locator":  "ui-realclick-r2/line-2",
+                     "kind":  "message"
+                 },
+                 {
+                     "original":  "我が名は闇の王。",
+                     "translated":  "吾乃暗黑之王。",
+                     "file":  "www/data/Map002.json",
+                     "locator":  "ui-realclick-r2/line-3",
+                     "kind":  "message"
+                 }
+             ],
+    "filesOk":  true,
+    "noAbs":  true
+}

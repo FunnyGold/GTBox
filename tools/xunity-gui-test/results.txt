@@ -1,0 +1,79 @@
+== XUnity GUI 安装后端隔离离线回归  2026-12-20 03:08:41 ==
+Work=%TEMP%\gtbox-xunity-gui-test-37204-2c08730b（仓库外临时目录）; DataDir=C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\data
+MockCli=C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\mockcli\gtbox-cli.exe; RealCli=E:\Downloads\DeepSeek\GTBox\src\GTBox.Cli\bin\Debug\net10.0\gtbox-cli.exe; RealCliExists=True
+
+=== 1. Core：BuildCliArguments / 预览引号 ===
+[PASS] 参数构建：完整选项与顺序 | xunity | --install | --game | C:\Fake Game\Unity | --port | 9123 | --font | Microsoft YaHei | --tmp-font | C:\Fake\Font Bundle.bundle | --il2cpp-auto
+[PASS] 参数构建：无字体且关闭 IL2CPP 自动 → 显式 --no-il2cpp-auto | xunity | --install | --game | C:\Game | --port | 8731 | --no-il2cpp-auto
+[PASS] 参数构建：不包含 --force / --from（不自动重装）
+[PASS] 预览引号：含空格路径/字体被正确引起来 | xunity --install --game "C:\Fake Game\Unity" --port 9123 --font "Microsoft YaHei" --tmp-font "C:\Fake\Font Bundle.bundle" --il2cpp-auto
+[PASS] 预览引号：普通参数不加多余引号 | xunity --install --game "C:\Fake Game\Unity" --port 9123 --font "Microsoft YaHei" --tmp-font "C:\Fake\Font Bundle.bundle" --il2cpp-auto
+[PASS] BuildPlan(gtbox-cli 宿主)：不带 --cli 前缀 | C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\mockcli\gtbox-cli.exe xunity --install --game C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\games\MonoPre --port 9123 --font "Microsoft YaHei" --no-il2cpp-auto
+[PASS] BuildPlan：DisplayCommand 以宿主 exe 文件名开头且含 --install | gtbox-cli.exe xunity --install --game C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\games\MonoPre --port 9123 --font "Microsoft YaHei" --no-il2cpp-auto
+
+=== 2. Core：XUnityOutputTail 环形上限（≤200 行 / UTF-8 ≤8192 字节） ===
+[PASS] 尾行：500 行只保留最后 200 行 | count=200 bytes=1799 first=line-301 last=line-500
+[PASS] 尾行：行数受限时字节数同步受限 | bytes=1799
+[PASS] 尾行：单行 90KB 被截成 ≤8KB 且保留结尾 | bytes=8190 chars=2736 tail20=汉汉汉汉汉汉汉汉汉汉汉-TAIL-END
+[PASS] 尾行：100 条长行按字节淘汰最旧行 | count=14 bytes=7657 first=[086] 龙龙
+[PASS] 尾行：空行/TrimEnd 行为正常 | \nafter-blank
+
+=== 3. Core：自身宿主解析（真实 exe 优先、找不到才进程内回退） ===
+[PASS] harness 进程名不可识别且无同目录 GTBox exe → 返回 null | null
+[PASS] 无宿主 → 进程内回退计划（--cli xunity --install ...） | GTBox.exe --cli xunity --install --game C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\games\MonoPre --port 8971 --no-il2cpp-auto
+[PASS] 环境覆盖指向 gtbox-cli.exe → 子进程计划不带 --cli | C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\mockcli\gtbox-cli.exe xunity --install --game C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\games\MonoPre --port 9123 --no-il2cpp-auto
+[PASS] 覆盖指向 GTBox.exe → 子进程计划带 --cli 前缀 | C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\GTBox.exe --cli xunity --install --game C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\games\MonoPre --port 9123 --no-il2cpp-auto
+
+=== 4. Core：XUnityInstallRunner 子进程管道 / 退出码 / 取消 / 进程内回退 ===
+[PASS] 子进程：stdout+stderr 都捕获、中文正常、退出码 0 → 成功 | exit=0 lines=3 bytes=70
+[PASS] 结果：成功时状态提示重启且无错误摘要 | 安装完成：BepInEx + XUnity.AutoTranslator 已就绪，请重启游戏（或从 GTBox 启动游戏）使配置生效。
+[PASS] 回调 onLine 实时收到全部行 | seen=3
+[PASS] 非 0：退出码 7 原样返回、失败状态含摘要与输出尾部 | exit=7 status=安装失败（退出码 7）。 / 输出尾部： / stderr-detail-π / about-to-fail 1 / FAIL-SENTINEL-尾部标记
+[PASS] 退出码 3：IL2CPP 可读提示（含退出码/开关名/尾部） | 安装未执行（退出码 3）：该游戏是 IL2CPP 构建，需先在设置中开启「允许自动安装 IL2CPP 修改器」再重试。 / 输出尾部： / IL2CPP 构建需要 BepInEx 6（Unity.IL2CPP）
+[PASS] 退出码 2：部分失败摘要含输出尾部
+[PASS] 刷屏输出：成功摘要不受影响，尾行 ≤200 行且 ≤8192 字节、保留最后一行 | lines=25 bytes=7924
+[PASS] 取消：杀进程树后快速返回，结果标记 Cancelled 且非成功 | started=True done=True ms=50 status=已取消安装。游戏目录可能已写入部分文件，可重新安装补全。
+[PASS] 取消：子进程树里的孙进程也被终止（无残留 sleeper） | childPid=33876 dead=True
+[PASS] 宿主缺失：不抛异常，返回启动失败结果 | 无法启动安装进程：找不到安装宿主程序：C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\no-such-host.exe
+[PASS] 进程内回退：Cli.Run 输出被捕获（用法/退出码 1），Console.Out 已恢复 | exit=1 lines=6
+
+=== 5. 真实 gtbox-cli.exe 离线端到端（临时假游戏目录；已装跳过 / --from 本地复制；无外网下载） ===
+[PASS] 真实 CLI（Mono，已预装假 BepInEx/XUnity → 跳过下载）：退出码 0、成功提示重启 | exit=0 tailEnd=\gtbox-xunity-gui-test-37204-2c08730b\games\MonoPre" --port 9123 /   3) 从 GTBox 启动游戏（或直接双击），画面就会显示中文 /   卸载：删掉 winhttp.dll / doorstop_config.ini / BepInEx 目录 即可
+[PASS] 真实 CLI 写入 AutoTranslatorConfig.ini：指向 GUI 端口 + GoogleTranslateCompat + zh + OverrideFont | exists=True len=319
+[PASS] 真实 CLI：安装计划确实经 --port/--font 传入参数（argv 见日志） | E:\Downloads\DeepSeek\GTBox\src\GTBox.Cli\bin\Debug\net10.0\gtbox-cli.exe xunity --install --game C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\games\MonoPre --port 9123 --font "Microsoft YaHei" --no-il2cpp-auto
+[PASS] 真实 CLI（IL2CPP 且 GUI 设置关闭 → --no-il2cpp-auto）：退出码 3、摘要含 IL2CPP 可读提示、输出尾部完整 | exit=3 status=安装未执行（退出码 3）：该游戏是 IL2CPP 构建，需先在设置中开启「允许自动安装 IL2CPP 修改器」再重试。
+[PASS] 真实 CLI：IL2CPP 被拒绝时未写入配置文件（未修改游戏目录） | C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\games\Il2Pre\BepInEx\config\AutoTranslatorConfig.ini
+[PASS] 真实 CLI（--from 本地 stub --force，全离线）：退出码 0、文件复制进假游戏、写配置 | exit=0 winhttp=True plugin=True cfg=True
+[PASS] 真实 CLI 离线安装：仅写临时假游戏目录（路径在 %TEMP% 下） | C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\games\MonoBare
+
+=== 6. MainViewModel：命令 CanExecute / 预览只读 / 子进程安装 / 防重入 / 取消 / 错误 / 日志 ===
+[PASS] VM：InitXUnityInstall 建立 InstallXUnityCommand/CancelXUnityInstallCommand
+[PASS] VM 未选游戏：安装命令禁用 + 可读原因 + 取消禁用 | 请先选择一个游戏（仅 Unity 游戏支持 XUnity 安装）。
+[PASS] VM 选中非 Unity 游戏（MV）：安装命令禁用，原因指引仅支持 Unity | 仅支持 Unity 游戏：当前识别为 RPG Maker MV（mv），XUnity 安装不适用于该引擎。
+[PASS] VM 选中 Unity（Mono）：安装命令可用、取消禁用、未在安装 | 尚未安装
+[PASS] Unity 根目录解析：与 EngineDetector/XUnityInstallCommand 一致（RootDir=假游戏目录，非 IL2CPP） | C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\games\MonoPre
+[PASS] VM 计划：调用真实 CLI xunity --install --game <root> --port <LocalServerPort> --font ... --no-il2cpp-auto | C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\mockcli\gtbox-cli.exe xunity --install --game C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\games\MonoPre --port 9123 --font "Microsoft YaHei" --no-il2cpp-auto
+[PASS] VM 预览属性与 BuildXUnityInstallPlan 一致、不含 --force/--from/--il2cpp-auto | gtbox-cli.exe xunity --install --game C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\games\MonoPre --port 9123 --font "Microsoft YaHei" --no-il2cpp-auto
+[PASS] 确认文案：包含目标游戏/目录/会修改游戏目录/配置文件/实际命令 | 目标游戏：Fake Unity Mono
+[PASS] 安全确认：构建计划/预览/确认文案均不写盘（假游戏目录哈希不变） | monoUnchanged=True il2Unchanged=True
+[PASS] VM 选中 Unity（IL2CPP）：IsIl2Cpp=true、可生成计划（是否拒绝由命令本身决定） | il2=True
+[PASS] IL2CPP 设置关闭：计划带 --no-il2cpp-auto，确认文案明确提示会被拒绝（退出码 3） | 注意：这是 IL2CPP 构建，且「允许自动安装 IL2CPP 修改器」当前关闭；安装命令会被拒绝（退出码 3），不会写入游戏文件。
+[PASS] IL2CPP 设置打开：计划切换为 --il2cpp-auto，确认文案不再提示拒绝 | --il2cpp-auto
+[PASS] VM 安装中：XUnityInstallBusy=true、安装命令禁用、取消命令可用、全局 Busy 租约持有 | busy=True canInstall=False canCancel=True
+[PASS] VM 防重入：Busy 中再次调用 InstallXUnityAsync 直接返回 null（不启动第二个安装） | null
+[PASS] VM 真实 CLI 安装成功：状态显示成功并提示重启，全局状态同步 | 安装完成：BepInEx + XUnity.AutoTranslator 已就绪，请重启游戏（或从 GTBox 启动游戏）使配置生效。
+[PASS] VM 成功：真实 CLI 写入假游戏 AutoTranslatorConfig.ini（端口 9123 / 字体），日志尾行含完成输出 | cfg=True tailLines=14 bytes=1123
+[PASS] VM 收尾：Busy/取消禁用、安装重新可用、取消命令禁用、Ui 未被后端擅自弹窗 | busy=False canInstall=True confirms=0
+[PASS] 日志：Log.Info 记录安装开始/命令/完成（写入数据目录 logs） | logChars=722; start=1 cmd=1 done=1 arg=1 :: [03:08:43] INFO  设置已迁移到 schema 1：内嵌改为按游戏原生比例 + 等比黑边 / [03:08:43] INFO  设置已迁移到 schema 1：内嵌改为按游戏原生比例 + 等比黑边 / [03:08:44] INFO  XUnity 安装开始：Fake Unity Mono → C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\games\MonoPre（gtbox-cli.exe，Mono/未定） / [03:08:44] INFO  XUnity 安装命令：E:\Downloads\DeepSeek\GTBox\src\GTBox.Cli\bin\Debug\net10.0\gtbox-cli.exe xunity --install --game C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\games\MonoPre --port 9123 --font "Microsoft YaHei" --no-il2cpp-auto / [03:08:44] INFO  设置已迁移到 schema 1：内嵌改为按游戏原生比例 + 等比黑边 / [03:08:44] INFO  XUnity 安装完成：安装完成：BepInEx + XUnity.AutoTranslator 已就绪，请重启游戏（或从 GTBox 启动游戏）使配置生效。（游戏：Fake Unity Mono，退出码 0） / 
+[PASS] VM 透传参数给子进程（mock gtbox-cli 记录的 argv 与计划一致） | xunity | --install | --game | C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\games\MonoPre | --port | 9123 | --font | Microsoft YaHei | --no-il2cpp-auto
+[PASS] VM 刷屏安装：成功且内存尾行仍 ≤200 行 / ≤8192 字节，最后一行保留 | vac=8046 vmLines=22 vmBytes=8046 childLines=22 ok=True end=True vmStart=[mock-cli] line-0580 汉汉汉汉汉汉汉汉汉 vmContainsEnd=True childBytes=8046
+[PASS] VM 非 0 退出（2）：状态为错误摘要（退出码 2 + 输出尾部 ERR-SENTINEL），Busy 释放、命令恢复可用 | exit=2 status=安装未完成（退出码 2）：部分文件复制或下载失败，请查看下方日志后重试。 / 输出尾部： / [mock-cli] mode=fail / [mock-cli] args=xunity | --install | --game | C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\games\MonoPre | --port | 9123 | --font | Microsoft YaHei | --no-il2cpp-auto / [mock-cli] step 1 ok / [mock-cli] ERR-SENTINEL-尾部
+[PASS] VM IL2CPP 关闭时安装被拒绝（退出码 3）：状态含可读 IL2CPP 提示与输出尾部，游戏目录未被写入 | 安装未执行（退出码 3）：该游戏是 IL2CPP 构建，需先在设置中开启「允许自动安装 IL2CPP 修改器」再重试。
+[PASS] VM IL2CPP：子进程实收 --no-il2cpp-auto（即使外部 CLI 设置不同也以 GUI 为准） | --no-il2cpp-auto
+[PASS] VM 取消前：安装中、取消可用、安装命令禁用、状态为正在安装 | 正在安装 XUnity…
+[PASS] VM 取消命令：立即进入正在取消状态 | 正在取消 XUnity 安装…
+[PASS] VM 取消：快速结束（<5s）、返回 Cancelled、状态为已取消、Busy 释放、取消命令禁用、安装恢复可用 | done=True ms=25 status=已取消安装。游戏目录可能已写入部分文件，可重新安装补全。 / 输出尾部： / [mock-cli] mode=sleep / [mock-cli] args=xunity | --install | --game | C:\Users\Administrator\AppData\Local\Temp\gtbox-xunity-gui-test-37204-2c08730b\games\MonoPre | --port | 9123 | --font | Microsoft YaHei | --no-il2cpp-auto / [mock-cli] started
+[PASS] VM 切换游戏：清空上次状态与日志尾行，恢复“尚未安装” | 尚未安装
+[PASS] VM 允许 IL2CPP 自动安装 + 真实 CLI（假游戏已预装 → 无下载）：退出码 0 并写入配置 | exit=0 cfg=True status=安装完成：BepInEx + XUnity.AutoTranslator 已就绪，请重启游戏（或从 GTBox 启动游戏）使配置生效。
+
+汇总：通过 62 / 62，失败 0

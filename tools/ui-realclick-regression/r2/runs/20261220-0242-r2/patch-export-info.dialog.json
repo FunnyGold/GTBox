@@ -1,0 +1,10 @@
+{
+    "label":  "patch-export-info",
+    "at":  "2026-12-20T02:42:30.7001288+08:00",
+    "hwnd":  "0xDA08F8",
+    "title":  "GTBox",
+    "message":  "GTBOX\n · 通知\nGTBox\n已导出可分享汉化补丁包：\nE:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-realclick-r2\\out\\DemoMv-UR.gtboxpatch\n\n含 3 条已译文本（只导出原文/译文与定位元数据，826 字节）。\n语言对：ja → zh-CN；引擎：mv\n\n包内不包含游戏资源、可执行文件、存档、API Key、翻译缓存或任何绝对路径。\n导出不会修改游戏文件；接收方导入补丁后也需自行点「写回游戏文件…」。\n知道了",
+    "okName":  "知道了",
+    "cancelName":  "",
+    "windowClass":  "HwndWrapper[GTBox;;8d21bacc-3ad1-4c68-b1d4-8806395570f0]"
+}

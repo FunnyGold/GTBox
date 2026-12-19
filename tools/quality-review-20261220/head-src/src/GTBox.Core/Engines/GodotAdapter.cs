@@ -1,0 +1,766 @@
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
+using GTBox.Core.Models;
+using GTBox.Core.Saves;
+
+namespace GTBox.Core.Engines;
+
+/// <summary>
+/// Godot 游戏：读 <c>*.pck</c> 或 exe 末尾内嵌的 pck，**可写回**（重打包 pck；内嵌 pck 会整体重写 exe，写前备份）。
+///
+/// 文本来源：
+/// <list type="bullet">
+/// <item><c>.json</c> / <c>.csv</c> / <c>.txt</c>：按结构提取（JSON 只取值，CSV/TXT 按行）</item>
+/// <item><c>.tscn</c> / <c>.tres</c>：只取引号里的字符串</item>
+/// <item><c>.scn</c> / <c>.res</c> / <c>.gdc</c>：二进制资源，字符串是 <c>uint32 长度 + UTF-8</c>，按这个结构扫</item>
+/// <item><c>i18n/&lt;语言&gt;.json</c>：挑**源语言**那张表当原文（v1.84.16 起按 --from 选；
+///       旧行为是硬编码 en→ja→jp→ru→ko）；非源语言的表跳过，避免把译文当原文</item>
+/// </list>
+///
+/// 写回：
+/// - 文本条目（.json/.csv/.txt/PO 与 i18n 表）可重打包；
+/// - <c>.scn/.res/.gdc</c> 只能**定长替换**（译文不能比原文长，超长会跳过并提示）；
+/// - 另有「覆盖包」注入路线（<see cref="GodotOverlay"/>）：生成 <c>gtbox_overlay.pck</c> 用
+///   <c>--main-pack</c> 启动，不改原文件；仅适用于导出时允许路径覆盖的构建。
+/// </summary>
+public sealed class GodotAdapter : IEngineAdapter
+{
+    private const long MaxEntryBytes = 32L * 1024 * 1024;
+    private const int MinStringLength = 4;
+    private const int MaxStringLength = 2000;
+
+    public string Id => "godot";
+    public string DisplayName => "Godot";
+    public bool CanExtract => true;
+    /// <summary>只对"文本条目"（json/csv/txt/tscn/tres）可写；.scn/.res 仍只读。</summary>
+    public bool CanPatch => true;
+
+    private static readonly string[] BinaryExt = { ".scn", ".res", ".gdc" };
+    private static readonly string[] TextExt = { ".tx", ".tscn", ".tres", ".csv", ".json", ".txt" };
+
+    /// <summary>找 pck：根目录的 *.pck，或者主 exe 里内嵌的。</summary>
+    public static (GodotPck pck, string source)? FindPack(GameEntry game, out string? error)
+    {
+        error = null;
+        var candidates = new List<string>();
+        try
+        {
+            // P1-A（H-3）：gtbox_overlay.pck 是 GTBox 自己生成的覆盖包（内容是已替换过译文的副本）。
+            // 它出现在 RootDir 顶层后，绝不能再被当成“原始游戏包”：否则第二次 Prepare/Launch 会以
+            // 覆盖包为源（ValuesChanged==0 → 构建失败丢 overlay），Extract 也会把已汉化内容当原文。
+            candidates.AddRange(Directory.EnumerateFiles(game.RootDir, "*.pck", SearchOption.TopDirectoryOnly)
+                .Where(p => !GodotOverlay.IsGeneratedOverlayPath(p)));
+        }
+        catch { }
+
+        var exeDirs = new List<string>();
+        if (!string.IsNullOrEmpty(game.ExePath))
+        {
+            if (File.Exists(game.ExePath)) candidates.Add(game.ExePath);
+            var d = Path.GetDirectoryName(game.ExePath);
+            if (!string.IsNullOrEmpty(d) && Directory.Exists(d)) exeDirs.Add(d);
+        }
+        if (exeDirs.Count == 0) exeDirs.Add(game.RootDir);
+        foreach (var d in exeDirs)
+        {
+            try
+            {
+                foreach (var exe in Directory.EnumerateFiles(d, "*.exe", SearchOption.TopDirectoryOnly))
+                    if (!candidates.Contains(exe)) candidates.Add(exe);
+            }
+            catch { }
+        }
+
+        foreach (var path in candidates)
+        {
+            try { return (GodotPck.Read(path), path); }
+            catch (Exception ex)
+            {
+                // 记住第一个"有意义"的原因（比如文件表加密），别只吞掉
+                if (string.IsNullOrWhiteSpace(error) || error!.Contains("没找到", StringComparison.Ordinal))
+                    error = $"{Path.GetFileName(path)}：{ex.Message}";
+            }
+        }
+        return null;
+    }
+
+    private static readonly HashSet<string> LangDirs = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "i18n", "lang", "langs", "locale", "locales", "localization", "translations",
+        "de", "fr", "es", "pt", "pt_br", "pt-br", "ru", "ja", "jp", "zh", "zh_cn", "zh-cn",
+        "zh_tw", "zh-tw", "ko", "kr", "it", "pl", "tr", "nl", "cs", "uk", "vi", "th", "id", "ar"
+    };
+
+    /// <summary>路径里有没有语言目录（多语言资源目录，里面通常不是原文）。</summary>
+    private static bool InLangDir(string path)
+    {
+        var parts = path.Replace('\\', '/').Split('/');
+        // 最后一段是文件名，只看目录部分；最外层如果是 de.json 这种语言文件也跳过
+        for (int i = 0; i < parts.Length - 1; i++)
+            if (LangDirs.Contains(parts[i])) return true;
+        var name = parts[^1];
+        var stem = name.Contains('.') ? name[..name.LastIndexOf('.')] : name;
+        return LangDirs.Contains(stem);
+    }
+
+    private static bool IsI18n(string path)
+        => path.StartsWith("i18n/", StringComparison.OrdinalIgnoreCase) ||
+           path.Contains("/i18n/", StringComparison.OrdinalIgnoreCase) ||
+           path.EndsWith(".translation", StringComparison.OrdinalIgnoreCase);
+
+    public ExtractionResult Extract(GameEntry game, ExtractionOptions options,
+        IProgress<string>? progress, CancellationToken ct)
+    {
+        var result = new ExtractionResult();
+        var found = FindPack(game, out var packError);
+        if (found is null)
+        {
+            if (!string.IsNullOrWhiteSpace(packError))
+                result.Warnings.Add("⚠ 找到了 Godot 数据包，但读不了：" + packError);
+            else
+                result.Warnings.Add("没找到可读的 .pck。常见原因：① 单 exe 游戏的 pck 嵌在末尾但读不出来 " +
+                                    "② 文件表被加密（作者导出时用了加密密钥，没有密钥谁也读不了）③ 文件损坏。");
+            result.Summary = "没有可读的 Godot 数据包";
+            return result;
+        }
+
+        var (pck, source) = found.Value;
+        var all = pck.Entries.ToList();
+        var targets = all
+            .Where(e => !IsI18n(e.Path) && !InLangDir(e.Path))
+            .Where(e => BinaryExt.Contains(Ext(e.Path)) || TextExt.Contains(Ext(e.Path)))
+            .ToList();
+        var skippedI18n = all.Count(e => IsI18n(e.Path) || InLangDir(e.Path));
+        var binaryCount = targets.Count(e => BinaryExt.Contains(Ext(e.Path)));
+
+        foreach (var entry in targets)
+        {
+            ct.ThrowIfCancellationRequested();
+            if (entry.Size == 0 || entry.Size > MaxEntryBytes) continue;
+            var rel = "pck|" + entry.Path.TrimStart('/');
+            try
+            {
+                var bytes = pck.ReadData(entry);
+                int before = result.Segments.Count;
+                var ext = Ext(entry.Path);
+                if (BinaryExt.Contains(ext))
+                {
+                    // Godot 4.4+ 的 .gdc 可能是 zstd 压缩：解压后再扫，定位符用 z 前缀区分
+                    if (ext == ".gdc" && GodotScriptBin.TryUnwrap(bytes, out var plainGdc, out _))
+                        ScanBinaryStrings(plainGdc, rel, options, result, false, "z");
+                    else
+                        ScanBinaryStrings(bytes, rel, options, result, ext == ".scn");
+                }
+                else if (ext == ".json") ScanJson(bytes, rel, options, result);
+                else if (ext is ".tscn" or ".tres") ScanQuoted(bytes, rel, options, result);
+                else ScanLines(bytes, rel, options, result);
+                result.FilesScanned++;
+                var added = result.Segments.Count - before;
+                if (added > 0) progress?.Report($"{entry.Path}：{added} 条");
+            }
+            catch (Exception ex)
+            {
+                result.Warnings.Add($"{entry.Path}：{ex.Message}");
+            }
+        }
+
+        // i18n/<locale>.json 是 Godot 官方的译文覆盖层（扁平 {"<原文哈希>": "译文"}）。
+        // 以前一律跳过（怕把译文当原文），但对这类游戏它**就是**文案本体，所以单独按"源语言"提取。
+        var i18nCount = ExtractI18nTables(pck, options, result, progress, ct);
+
+        result.Warnings.Add($"pck 来源：{Path.GetFileName(source)}" + (pck.IsEmbedded ? "（exe 内嵌）" : "") +
+                            $"，Godot {pck.GodotVersion}，pck v{pck.FormatVersion}；" +
+                            $"扫了 {binaryCount} 个二进制资源 + {targets.Count - binaryCount} 个文本文件" +
+                            (skippedI18n > 0 ? $"，其中 i18n 译文表单独处理（收下 {i18nCount} 条）" : "") + "。");
+        if (result.Segments.Count == 0)
+            result.Warnings.Add("这个包里没找到可翻译的文案：资源里大多是类名/资源名（AbilityData、Texture2D…），" +
+                                "剧情可能在代码里生成，或者在加密的文件里。");
+        result.Warnings.Add("Godot 写回：文本条目（.json/.csv/.txt/PO）与 i18n 语言表可重打包；" +
+                            ".scn/.res 只能定长替换（译文不能比原文长）；内嵌在 exe 里的 pck 会整体重写 exe（写前自动备份）。");
+
+        result.Summary = $"扫描 {result.FilesScanned} 个资源（pck 内共 {pck.Entries.Count} 个文件），提取 {result.Segments.Count} 条";
+        Log.Info(result.Summary);
+        return result;
+    }
+
+    private static string Ext(string path) => Path.GetExtension(path).ToLowerInvariant();
+
+    /// <summary>
+    /// 从 <c>i18n/&lt;locale&gt;.json</c> 提取"源语言"文本。
+    ///
+    /// Godot 官方 i18n 是扁平字典 <c>{"&lt;原文哈希&gt;": "译文"}</c>，各语言同键。
+    /// 以前这些表被整体跳过（怕把译文当原文）；但对这类游戏**表就是文案本体**，
+    /// 所以挑一个源语言表（优先 en / ja），把它的 value 当原文收进来。
+    /// 回写时按同样的键生成目标语言的表即可（见 Apply）。
+    /// </summary>
+    /// <summary>
+    /// 从一堆语言表里挑"原文那张"：优先 sourceLang（来自 --from），再按常见原文语言兜底。
+    /// 都不匹配就返回 null（宁可不提，也不把译文当原文翻二次）。
+    /// </summary>
+    internal static string? PickI18nSource(IEnumerable<string> keys, string? sourceLang)
+    {
+        var list = keys.ToList();
+        static string Primary(string s)
+        {
+            var norm = s.Replace('-', '_');
+            var cut = norm.IndexOf('_');
+            return (cut < 0 ? norm : norm[..cut]).ToLowerInvariant();
+        }
+        if (!string.IsNullOrWhiteSpace(sourceLang))
+        {
+            var want = Primary(sourceLang!);
+            var exact = list.FirstOrDefault(k => string.Equals(k, sourceLang, StringComparison.OrdinalIgnoreCase))
+                        ?? list.FirstOrDefault(k => string.Equals(Primary(k), want, StringComparison.Ordinal));
+            if (exact is not null) return exact;
+        }
+        foreach (var lang in new[] { "en", "ja", "jp", "ru", "ko" })
+        {
+            var hit = list.FirstOrDefault(k => Primary(k) == lang);
+            if (hit is not null) return hit;
+        }
+        return null;
+    }
+
+
+    private static int ExtractI18nTables(GodotPck pck, ExtractionOptions options,
+        ExtractionResult result, IProgress<string>? progress, CancellationToken ct)
+    {
+        var files = pck.Entries.Where(e =>
+        {
+            var p = e.Path.Replace('\\', '/').TrimStart('/');
+            return p.StartsWith("i18n/", StringComparison.OrdinalIgnoreCase) &&
+                   p.EndsWith(".json", StringComparison.OrdinalIgnoreCase);
+        }).ToList();
+        if (files.Count == 0) return 0;
+
+        var dicts = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
+        foreach (var f in files)
+        {
+            ct.ThrowIfCancellationRequested();
+            try
+            {
+                var name = Path.GetFileNameWithoutExtension(f.Path.Replace('\\', '/'));
+                var bytes = pck.ReadData(f);
+                if (JsonNode.Parse(bytes) is not JsonObject obj) continue;
+                var map = new Dictionary<string, string>(StringComparer.Ordinal);
+                foreach (var kv in obj)
+                    if (kv.Value is JsonValue v && v.TryGetValue<string>(out var s) && !string.IsNullOrEmpty(s))
+                        map[kv.Key] = s;
+                if (map.Count > 0) dicts[name] = map;
+            }
+            catch { }
+        }
+        if (dicts.Count == 0) return 0;
+
+        // 源语言：先认 --from（options.SourceLang），再退回"像原文语言"的常见顺序。
+        // 绝不退化成"键最多的那个"——只有 zh 表时那是译文，当原文提会翻出二次翻译。
+        var src = PickI18nSource(dicts.Keys, options.SourceLang);
+        if (src is null)
+        {
+            progress?.Report($"i18n 里没有可当原文的语言表（只有 {string.Join(", ", dicts.Keys)}）；" +
+                             $"可用 --from <语言> 指定，例如 --from {string.Join(" / ", dicts.Keys.Take(3))}");
+            return 0;
+        }
+
+        var rel = $"i18n/{src}.json";
+        int added = 0;
+        foreach (var kv in dicts[src])
+        {
+            if (!TextFilter.ShouldTranslate(kv.Value, options)) continue;
+            result.Segments.Add(new Segment
+            {
+                Id = $"{rel}#{kv.Key}",
+                File = rel,
+                Locator = kv.Key,
+                Original = kv.Value,
+                Kind = "message"
+            });
+            added++;
+        }
+        result.FilesScanned++;
+        progress?.Report($"{rel}：收下 {added} 条（源语言 {src}，包内共 {dicts.Count} 个语言表）");
+        return added;
+    }
+
+    private static void Add(ExtractionResult result, string rel, string locator, string text, string kind)
+        => result.Segments.Add(new Segment
+        {
+            Id = $"{rel}#{result.Segments.Count}",
+            File = rel,
+            Locator = locator,
+            Original = text,
+            Kind = kind
+        });
+
+    /// <summary>JSON：只取字符串值（键名只在"像标题"时才收）。</summary>
+    private static void ScanJson(byte[] data, string rel, ExtractionOptions options, ExtractionResult result)
+    {
+        var text = Encoding.UTF8.GetString(data);
+        if (text.Contains('\uFFFD')) return;
+        JsonNode? root;
+        try { root = JsonNode.Parse(text); } catch { ScanLines(data, rel, options, result); return; }
+        Walk(root, rel, options, result);
+    }
+
+    private static void Walk(JsonNode? node, string rel, ExtractionOptions options, ExtractionResult result)
+    {
+        switch (node)
+        {
+            case JsonValue v:
+                if (v.GetValueKind() != JsonValueKind.String) return;
+                var s = v.GetValue<string>();
+                if (!LooksLikeProse(s) || !TextFilter.ShouldTranslate(s, options)) return;
+                Add(result, rel, result.Segments.Count.ToString(), s, "message");
+                break;
+            case JsonArray arr:
+                foreach (var item in arr) Walk(item, rel, options, result);
+                break;
+            case JsonObject obj:
+                foreach (var (key, value) in obj)
+                {
+                    if (key.Length is > 2 and < 60 && key.Contains(' ') && !key.Contains('_') &&
+                        LooksLikeProse(key) && TextFilter.ShouldTranslate(key, options))
+                        Add(result, rel, result.Segments.Count.ToString(), key, "other");
+                    Walk(value, rel, options, result);
+                }
+                break;
+        }
+    }
+
+    private static readonly Regex Quoted = new("\"((?:[^\"\\\\]|\\\\.){4,600})\"", RegexOptions.Compiled);
+
+    /// <summary>.tscn/.tres：只取引号里的字符串。</summary>
+    private static void ScanQuoted(byte[] data, string rel, ExtractionOptions options, ExtractionResult result)
+    {
+        var text = Encoding.UTF8.GetString(data);
+        if (text.Contains('\uFFFD')) return;
+        foreach (Match m in Quoted.Matches(text))
+        {
+            var s = m.Groups[1].Value;
+            if (s.Contains("://") || s.StartsWith("uid:")) continue;
+            if (!LooksLikeProse(s) || !TextFilter.ShouldTranslate(s, options)) continue;
+            Add(result, rel, result.Segments.Count.ToString(), s, "message");
+        }
+    }
+
+    /// <summary>.csv/.txt：按行。</summary>
+    private static void ScanLines(byte[] data, string rel, ExtractionOptions options, ExtractionResult result)
+    {
+        var text = Encoding.UTF8.GetString(data);
+        if (text.Contains('\uFFFD')) return;
+        var lines = text.Replace("\r\n", "\n").Split('\n');
+        for (int i = 0; i < lines.Length; i++)
+        {
+            var t = lines[i].Trim().Trim('"', ',');
+            if (!LooksLikeProse(t) || !TextFilter.ShouldTranslate(t, options)) continue;
+            Add(result, rel, (i + 1).ToString(), t, "other");
+        }
+    }
+
+    /// <summary>
+    /// 二进制资源：字符串是 <c>uint32 长度 + UTF-8 字节</c>。只收严格 UTF-8、
+    /// 且有"句子特征"的（有空格 / 有 CJK / 首字母大写且够长）。
+    /// </summary>
+    private static void ScanBinaryStrings(byte[] data, string rel, ExtractionOptions options,
+        ExtractionResult result, bool strictScene, string prefix = "o")
+    {
+        var span = data.AsSpan();
+        var strict = new UTF8Encoding(false, throwOnInvalidBytes: true);
+        for (int i = 0; i + 4 <= span.Length; i++)
+        {
+            var len = BitConverter.ToUInt32(span[i..(i + 4)]);
+            if (len < MinStringLength || len > MaxStringLength) continue;
+            if (i + 4 + (int)len > span.Length) continue;
+
+            string text;
+            try { text = strict.GetString(span.Slice(i + 4, (int)len)).TrimEnd('\0'); }
+            catch (DecoderFallbackException) { continue; }
+            if (text.Length < MinStringLength) continue;
+
+            if (!LooksLikeDialogue(text) || !TextFilter.ShouldTranslate(text, options)) continue;
+            // .scn 里大量是骨骼/节点名（"Forearm - Right"、"IK Joint"）：只认像句子的
+            if (strictScene && !LooksLikeSceneDialogue(text)) continue;
+            // Locator 记成 "o<偏移>:<字节长度>"，写回时用它在原位定长替换
+            Add(result, rel, $"{prefix}{i + 4}:{len}", text, "message");
+            i += 3 + (int)len;
+        }
+    }
+
+    /// <summary>.scn 里只认句子：有 CJK / 以句末标点结尾 / 够长且空格多。</summary>
+    private static bool LooksLikeSceneDialogue(string s)
+    {
+        if (TextFilter.ContainsCjk(s)) return true;
+        // "Shadow - Hand - Left" 这类骨骼/节点名：每个词都大写、用 " - " 连接
+        var words = s.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                     .Where(w => w != "-").ToArray();
+        if (words.Length >= 3 && s.Contains(" - ") &&
+            words.Count(w => w.Length > 0 && char.IsUpper(w[0])) >= words.Length - 1) return false;
+        if (s.EndsWith('.') || s.EndsWith('!') || s.EndsWith('?') || s.EndsWith('…') ||
+            s.EndsWith('。') || s.EndsWith('！') || s.EndsWith('？')) return true;
+        var spaces = s.Count(char.IsWhiteSpace);
+        return s.Length >= 20 && spaces >= 3;
+    }
+
+    /// <summary>
+    /// 二进制资源里只认"明显是文案"的：有空格 / 有 CJK / 以句末标点结尾。
+    /// Godot 资源里大量是类名（AbilityData、Texture2D、Script），它们也符合"首字母大写"，
+    /// 不能算句子，否则提取结果全是噪声。
+    /// </summary>
+    private static bool LooksLikeDialogue(string s)
+    {
+        if (!LooksLikeProse(s)) return false;
+        if (s.Any(char.IsWhiteSpace)) return true;
+        if (TextFilter.ContainsCjk(s)) return true;
+        return s.Length >= 12 && (s.EndsWith('.') || s.EndsWith('!') || s.EndsWith('?') ||
+                                  s.EndsWith('。') || s.EndsWith('！') || s.EndsWith('？'));
+    }
+
+    /// <summary>像自然语言，而不是路径/ID/二进制碎片。</summary>
+    private static bool LooksLikeProse(string s)
+    {
+        if (s.Length < MinStringLength) return false;
+        if (s.Contains('\u0000') || s.Contains('\uFFFD')) return false;
+        if (s.StartsWith("res://") || s.StartsWith("user://") || s.StartsWith("uid://")) return false;
+        if (s.StartsWith('.') && s.Contains('/')) return false;
+        if (s.Contains('\\') && s.Contains('/')) return false;
+        if (s.Count(c => c == '/') > 2) return false;
+
+        var letters = s.Count(char.IsLetter);
+        if (letters < 2) return false;
+        // 标点/符号太多（二进制碎片常见 ";Fq>"、"fff?"）
+        var odd = s.Count(c => !char.IsLetterOrDigit(c) && !char.IsWhiteSpace(c) && c != '.' && c != ',' &&
+                                 c != '!' && c != '?' && c != '\'' && c != '"' && c != ':' && c != ';' &&
+                                 c != '-' && c != '(' && c != ')' && c != '…');
+        if (odd > s.Length * 0.15) return false;
+
+        var hasSpace = s.Any(char.IsWhiteSpace);
+        var hasCjk = TextFilter.ContainsCjk(s);
+        if (hasSpace || hasCjk) return true;
+        // 单个词：要够长且首字母大写（"Resource"、"Pinkie"）；全小写标识符不要
+        return s.Length >= 6 && char.IsUpper(s[0]) && letters >= s.Length * 0.7;
+    }
+
+    /// <summary>
+    /// 写回：只改 pck 里的**文本条目**（json/csv/txt/tscn/tres）——按 JSON/行做精确替换，
+    /// 重新打包 pck 后校验再原子替换；<c>.scn/.res</c> 里的文本仍只读（要重建变体表）。
+    /// 内嵌在 exe 里的 pck 暂不支持写回（要重写整个 exe）。
+    /// </summary>
+    public PatchResult Apply(GameEntry game, TranslationProject project, PatchOptions options,
+        IProgress<string>? progress, CancellationToken ct)
+        => ApplyCore(game, project, options, progress, ct, mergeI18nInPlace: false);
+
+    /// <summary>
+    /// 写回主体。<paramref name="mergeI18nInPlace"/> = true 时，i18n 译文**就地替换游戏实际加载的语言表**
+    /// （覆盖包用：很多游戏只加载自己配置的 en.json，生成 zh_CN.json 不会生效）。
+    /// </summary>
+    public PatchResult ApplyCore(GameEntry game, TranslationProject project, PatchOptions options,
+        IProgress<string>? progress, CancellationToken ct, bool mergeI18nInPlace)
+    {
+        var result = new PatchResult();
+        var found = FindPack(game, out var packError);
+        if (found is null)
+        {
+            result.Warnings.Add("没找到可读的 .pck，无法写回。");
+            return result;
+        }
+
+        var (pck, source) = found.Value;
+        // 内嵌 pck 也能写：重写时保留 exe 前缀，追加新 pck 和尾部 12 字节 trailer
+        // （[u64 pckSize][u32 "GDPC"]）。见下方写盘段。
+        var embedded = pck.IsEmbedded;
+
+        var groups = project.Segments
+            .Where(s => s.HasTranslation && s.Original != s.Translated && s.File.StartsWith("pck|"))
+            .GroupBy(s => s.File, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        // i18n 表：不做字符串替换，而是生成目标语言的整张表（键 = 原文哈希）
+        var i18nSegs = project.Segments
+            .Where(s => s.HasTranslation && s.Original != s.Translated &&
+                        s.File.StartsWith("i18n/", StringComparison.OrdinalIgnoreCase))
+            .ToList();
+        var targetLocale = (project.TargetLang ?? "zh_CN").Replace('-', '_');
+        if (string.IsNullOrWhiteSpace(targetLocale)) targetLocale = "zh_CN";
+        var i18nTarget = $"i18n/{targetLocale}.json";
+
+        var pending = new Dictionary<string, byte[]>(StringComparer.Ordinal);
+        if (i18nSegs.Count > 0 && mergeI18nInPlace)
+        {
+            // 覆盖包模式：把译文直接写进**游戏实际加载的那张表**（如 i18n/en.json）。
+            // 生成 zh_CN.json 对很多游戏没用 —— 它们只加载自己配置的语言，不会自动切换。
+            foreach (var byFile in i18nSegs.GroupBy(s => s.File, StringComparer.OrdinalIgnoreCase))
+            {
+                var rel = byFile.Key.Replace('\\', '/');
+                var entry = pck.Find(rel);
+                if (entry is null)
+                {
+                    result.Warnings.Add($"{rel}：pck 里没有这张语言表，已跳过");
+                    continue;
+                }
+                JsonObject table;
+                try
+                {
+                    var raw = entry.Data.Length > 0 ? entry.Data : pck.ReadData(entry);
+                    table = JsonNode.Parse(raw) as JsonObject ?? new JsonObject();
+                }
+                catch (Exception ex)
+                {
+                    result.Warnings.Add($"{rel}：语言表解析失败（{ex.Message}），已跳过");
+                    continue;
+                }
+                int n = 0;
+                foreach (var seg in byFile)
+                {
+                    if (table[seg.Locator] is null) continue;
+                    table[seg.Locator] = seg.Translated;
+                    n++;
+                }
+                var json = table.ToJsonString(new JsonSerializerOptions
+                {
+                    WriteIndented = false,
+                    Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+                });
+                pending[rel] = Encoding.UTF8.GetBytes(json);
+                result.FilesChanged++;
+                result.ValuesChanged += n;
+                progress?.Report($"{rel}：就地替换 {n} 条译文（游戏实际加载的语言表）");
+            }
+        }
+        else if (i18nSegs.Count > 0)
+        {
+            var obj = new JsonObject();
+            foreach (var seg in i18nSegs.OrderBy(s => s.Locator, StringComparer.Ordinal))
+                obj[seg.Locator] = seg.Translated;
+            var json = obj.ToJsonString(new JsonSerializerOptions
+            {
+                WriteIndented = false,
+                Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            });
+            pending[i18nTarget] = Encoding.UTF8.GetBytes(json);
+            result.FilesChanged++;
+            result.ValuesChanged += i18nSegs.Count;
+            progress?.Report($"{i18nTarget}：写入 {i18nSegs.Count} 条译文（新建/更新语言表）");
+        }
+
+        if (groups.Count == 0 && pending.Count == 0)
+        {
+            result.Warnings.Add("没有需要写回的译文");
+            return result;
+        }
+        var skippedBinary = 0;
+        int tooLong = 0, binaryChanged = 0;
+        foreach (var group in groups)
+        {
+            ct.ThrowIfCancellationRequested();
+            var entryPath = group.Key["pck|".Length..];
+            var ext = Ext(entryPath);
+            if (BinaryExt.Contains(ext))
+            {
+                // 二进制资源：只做"定长替换"，长度不变 → 不需要重建变体表
+                var binEntry = pck.Find(entryPath);
+                if (binEntry is null) { result.Warnings.Add($"{entryPath}：pck 里没有这个文件，跳过"); continue; }
+                var binRaw = pck.ReadData(binEntry);
+                // 压缩脚本：解压后改明文，改完再压回去（头 12 字节原样，解压后大小不变）
+                byte[]? gdcHeader = null;
+                var bin = binRaw;
+                if (ext == ".gdc" && GodotScriptBin.TryUnwrap(binRaw, out var plainBin, out gdcHeader)) bin = plainBin;
+                var mutated = (byte[])bin.Clone();
+                foreach (var seg in group)
+                {
+                    if (seg.Kind == "other") { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 键名，跳过"); continue; }
+                    if (!TryParseOffset(seg.Locator, out var offset, out var byteLen)) { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 偏移无效，跳过"); continue; }
+                    if (offset < 0 || offset + byteLen > mutated.Length) { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 偏移越界，跳过"); continue; }
+
+                    var field = mutated.AsSpan(offset, byteLen);
+                    // 长度前缀可能把尾部 NUL 也算进去了：把 NUL 尾巴留着，只在可见部分写译文
+                    int nulTail = 0;
+                    for (int k = byteLen - 1; k >= 0 && field[k] == 0; k--) nulTail++;
+                    var visible = field[..(byteLen - nulTail)];
+                    var origText = Encoding.UTF8.GetString(visible);
+                    if (origText != seg.Original) { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 原文不匹配，跳过"); continue; }        // 原文对不上（偏移过期/误判），绝不改
+
+                    var newBytes = Encoding.UTF8.GetBytes(seg.Translated);
+                    if (newBytes.Length > visible.Length) { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 译文超出定长字段"); tooLong++; continue; }
+                    newBytes.CopyTo(field);
+                    for (int k = newBytes.Length; k < visible.Length; k++) field[k] = (byte)' ';   // 空格补齐
+                    binaryChanged++;
+                }
+                if (!mutated.AsSpan().SequenceEqual(bin))
+                {
+                    pending[binEntry.Path.TrimStart('/')] =
+                                gdcHeader is null ? mutated : GodotScriptBin.Wrap(gdcHeader, mutated);
+                    result.FilesChanged++;
+                    progress?.Report($"{entryPath}：{binaryChanged} 处（定长替换）");
+                }
+                continue;
+            }
+            if (!TextExt.Contains(ext))
+            {
+                skippedBinary += group.Count();
+                continue;
+            }
+            var entry = pck.Find(entryPath);
+            if (entry is null) { result.Warnings.Add($"{entryPath}：pck 里没有这个文件，跳过"); continue; }
+
+            var text = Encoding.UTF8.GetString(entry.Data.Length > 0 ? entry.Data : pck.ReadData(entry));
+            var updated = text;
+            int changed = 0;
+            foreach (var seg in group)
+            {
+                if (seg.Kind == "other") { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 键名，跳过"); continue; }      // 键名不动
+                var needle = SerializeLiteral(seg.Original);
+                var replacement = SerializeLiteral(seg.Translated);
+                if (!updated.Contains(needle, StringComparison.Ordinal)) { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 找不到原文，跳过"); continue; }
+                updated = updated.Replace(needle, replacement, StringComparison.Ordinal);
+                changed++;
+            }
+            if (updated == text) continue;
+
+            if (ext == ".json")
+            {
+                try { JsonNode.Parse(updated); }
+                catch (Exception ex)
+                {
+                    result.Warnings.Add($"{entryPath}：替换后 JSON 不合法，已放弃（{ex.Message}）");
+                    continue;
+                }
+            }
+
+            pending[entry.Path.TrimStart('/')] = Encoding.UTF8.GetBytes(updated);
+            result.ValuesChanged += changed;
+            result.FilesChanged++;
+            progress?.Report($"{entryPath}：{changed} 处");
+        }
+
+        result.ValuesChanged += binaryChanged;
+        if (tooLong > 0)
+            result.Warnings.Add($"有 {tooLong} 条 .scn/.res 译文比原文长（UTF-8 字节），定长替换放不下，已跳过" +
+                                "（这些只能靠重建资源，风险太高，暂不做）。");
+        if (binaryChanged > 0)
+            result.Warnings.Add($"已用定长替换改写 .scn/.res 里的 {binaryChanged} 条文本（长度不变，多余部分补空格）。");
+        if (skippedBinary > 0)
+            result.Warnings.Add($"有 {skippedBinary} 条译文所在的文件类型不支持写回，已跳过。");
+        if (pending.Count == 0)
+        {
+            result.Warnings.Add("没有可写回的内容（文本条目里没匹配到原文，或都落在 .scn/.res 里）。");
+            return result;
+        }
+
+        // 备份 → Build → 写临时文件 → 校验 → 替换
+        var physicalFile = Path.GetRelativePath(game.RootDir, source);
+        if (!options.Allows(physicalFile)) throw new IOException("目标文件在预览后发生变化，请重新预览。");
+        result.ChangedPaths.Add(physicalFile);
+        if (options.PreviewOnly)
+        {
+            return result;
+        }
+        if (options.CreateBackup)
+        {
+            try
+            {
+                var relSource = Path.GetRelativePath(game.RootDir, source).Replace('\\', '/');
+                var manifest = new GTBox.Core.Storage.BackupService()
+                    .Create(game, new[] { relSource }, "patch", "Godot 写回前备份 pck/exe");
+                result.BackupId = manifest.Id;
+                if (manifest.Files.Count == 0)
+                {
+                    result.Warnings.Add("备份 pck 失败（没有文件被复制），已中止写回。");
+                    return result;
+                }
+            }
+            catch (Exception ex)
+            {
+                result.Warnings.Add("备份 pck 失败，已中止写回：" + ex.Message);
+                return result;
+            }
+        }
+
+        var temp = source + ".gtbox-new";
+        try
+        {
+            foreach (var (name, bytes) in pending) pck.Set(name, bytes);
+            var built = pck.Build();
+
+            // 内嵌 pck：新文件 = 原 exe 前缀 + 新 pck + 尾部 [u64 pckSize][u32 "GDPC"]
+            byte[] output;
+            if (embedded)
+            {
+                var original = File.ReadAllBytes(source);
+                var prefixLen = (long)pck.BaseOffset;
+                if (prefixLen <= 0 || prefixLen > original.LongLength)
+                    throw new InvalidDataException("内嵌 pck 的起始偏移异常，已中止（原文件未改）");
+                var trailer = new byte[12];
+                BitConverter.GetBytes((ulong)built.Length).CopyTo(trailer, 0);
+                BitConverter.GetBytes(0x43504447u).CopyTo(trailer, 8);      // "GDPC"
+                output = new byte[prefixLen + built.Length + 12];
+                Array.Copy(original, 0, output, 0, prefixLen);
+                Array.Copy(built, 0, output, prefixLen, built.Length);
+                Array.Copy(trailer, 0, output, prefixLen + built.Length, 12);
+            }
+            else
+            {
+                output = built;
+            }
+
+            // 先写临时文件并重新打开校验，通过了再替换
+            File.WriteAllBytes(temp, output);
+            var check = GodotPck.Read(temp);
+            if (check.Entries.Count != pck.Entries.Count)
+                throw new InvalidDataException($"条目数不一致（{pck.Entries.Count} → {check.Entries.Count}）");
+            foreach (var (name, bytes) in pending)
+            {
+                var e = check.Find(name);
+                if (e is null) throw new InvalidDataException($"{name} 在重打包后找不到");
+                var round = Encoding.UTF8.GetString(check.ReadData(e));
+                if (round != Encoding.UTF8.GetString(bytes))
+                    throw new InvalidDataException($"{name} 回读内容不一致");
+            }
+
+            if (options.ClearReadOnly)
+            {
+                try { File.SetAttributes(source, File.GetAttributes(source) & ~FileAttributes.ReadOnly); }
+                catch { }
+            }
+            File.Move(temp, source, overwrite: true);
+        }
+        catch (Exception ex)
+        {
+            result.Warnings.Add("重打包 pck 失败，原文件未修改：" + ex.Message);
+            try { if (File.Exists(temp)) File.Delete(temp); } catch { }
+            return result;
+        }
+        finally
+        {
+            try { if (File.Exists(temp)) File.Delete(temp); } catch { }
+        }
+
+        result.Warnings.Add($"已重打包 {Path.GetFileName(source)}，改了 {pending.Count} 个文本文件。" +
+                            (result.BackupId is null ? "" : $"（备份：{result.BackupId}）"));
+        return result;
+    }
+
+    /// <summary>解析 Locator 里的 "o<偏移>:<字节长度>"。</summary>
+    private static bool TryParseOffset(string locator, out int offset, out int byteLen)
+    {
+        offset = byteLen = 0;
+        if (string.IsNullOrEmpty(locator) || locator[0] != 'o' && locator[0] != 'z') return false;
+        var parts = locator[1..].Split(':');
+        return parts.Length == 2 &&
+               int.TryParse(parts[0], out offset) &&
+               int.TryParse(parts[1], out byteLen) &&
+               offset >= 0 && byteLen > 0;
+    }
+
+    private static readonly JsonSerializerOptions LiteralJson = new()
+    {
+        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+    };
+
+    /// <summary>JSON 字面量（带引号），中文保持可读。</summary>
+    private static string SerializeLiteral(string s)
+        => JsonSerializer.Serialize(s, LiteralJson);
+
+    public string? FindSaveDirectory(GameEntry game) => null;
+}

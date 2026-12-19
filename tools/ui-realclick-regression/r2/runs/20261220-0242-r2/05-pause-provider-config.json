@@ -1,0 +1,17 @@
+{
+    "providerId":  "openai",
+    "baseUrl":  "http://127.0.0.1:65412/v1",
+    "model":  "fake-local-model",
+    "apiKey":  "\u003clocal-fake-placeholder\u003e",
+    "delayMs":  950,
+    "concurrency":  1,
+    "batchOverride":  2,
+    "contextScope":  "off",
+    "cacheEnabled":  false,
+    "useGlossary":  false,
+    "segments":  6,
+    "expectedRequests":  3,
+    "expectedPromptTokens":  360,
+    "expectedCompletionTokens":  180,
+    "expectedTotalTokens":  540
+}
