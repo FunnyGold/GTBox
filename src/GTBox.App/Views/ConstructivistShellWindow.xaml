@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.87.0" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.87.1" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -1407,6 +1407,11 @@
                             <Button Command="{Binding RetranslateUnfulfilledCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="只重译没有正确落实术语表的条目"><TextBlock Text="重译未落实…" Foreground="#17140F" FontSize="10"/></Button>
                             <Button Command="{Binding CleanupGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="合并重复术语并清理无效条目（会先确认，可撤销）"><TextBlock Text="合并清理" Foreground="#17140F" FontSize="10"/></Button>
                             <Button Command="{Binding UndoCleanupGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="撤销最近一次术语合并清理"><TextBlock Text="撤销清理" Foreground="#17140F" FontSize="10"/></Button>
+                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding GlossaryImportAddOnly, Mode=TwoWay}" Margin="6,0,6,4" VerticalAlignment="Center" ToolTip="导入术语时只新增不覆盖已有同名条目；取消勾选时按导入向导策略处理冲突"><TextBlock Text="导入仅新增" Foreground="#17140F" FontSize="10"/></CheckBox>
+                            <TextBlock Text="导入范围" Foreground="#6E6758" FontSize="10" VerticalAlignment="Center" Margin="0,0,4,4"/>
+                            <ComboBox Style="{StaticResource CCombo}" Width="102" Height="25" ItemsSource="{Binding GlossaryImportScopeOptions}" SelectedIndex="{Binding GlossaryImportScopeIndex, Mode=TwoWay}" Margin="0,0,5,4" ToolTip="限制术语导入范围：全部 / 只全局 / 只本游戏">
+                                <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Foreground="#17140F"/></DataTemplate></ComboBox.ItemTemplate>
+                            </ComboBox>
                         </WrapPanel>
                         <!-- 术语候选区（“扫描名词…”结果）：新 Shell 曾丢失该区域，导致扫描后无法查看/加入候选。 -->
                         <Border x:Name="GlossaryCandidatesPanel" Margin="0,8,0,0" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="10,7"
@@ -1562,9 +1567,10 @@
                                     <StackPanel>
                                         <TextBlock Text="运行参数" Foreground="#17140F" FontWeight="Bold" FontSize="15"/>
                                         <TextBlock Text="控制翻译并发、请求超时、单次输出与每批负载；不确定时优先使用下方推荐预设。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,10"/>
-                                        <UniformGrid Columns="2">
+                                        <UniformGrid Columns="3">
                                             <StackPanel Margin="0,0,10,8"><TextBlock Text="并发请求数（1-16，超出自动取最近有效值）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding Concurrency, Mode=TwoWay}" Margin="0,4,0,0"/></StackPanel>
                                             <StackPanel Margin="10,0,0,8"><TextBlock Text="请求超时（秒，5-600）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding TimeoutSeconds, Mode=TwoWay}" Margin="0,4,0,0"/></StackPanel>
+                                            <StackPanel Margin="10,0,0,8"><TextBlock Text="失败重试次数（0-10）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding RetryCount, Mode=TwoWay}" Margin="0,4,0,0" ToolTip="单批请求失败后最多重试几次（只对可重试错误生效；取消/预算/401等不重试）"/></StackPanel>
                                         </UniformGrid>
                                         <UniformGrid Columns="3">
                                             <StackPanel Margin="0,0,10,8"><TextBlock Text="最大输出 tokens（0=不限）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding MaxTokens, Mode=TwoWay}" Margin="0,4,0,0"/></StackPanel>
@@ -1579,6 +1585,29 @@
                                             <Button Command="{Binding DiagnoseEngineCommand}" Style="{StaticResource CButtonInk}" Margin="0,0,8,6"><TextBlock Text="诊断本机引擎…" Foreground="#FFFFFF"/></Button>
                                         </WrapPanel>
                                         <Border Height="2" Background="#17140F" Margin="0,12,0,10"/>
+                                        <TextBlock Text="提取与导出选项" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
+                                        <WrapPanel Margin="0,6,0,0">
+                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding AutoScanGlossary, Mode=TwoWay}" Margin="0,0,18,6" ToolTip="提取文本完成后自动扫描人名/地名/专有名词候选（可在术语表候选区查看/加入）"><TextBlock Text="提取后自动扫描术语候选" Foreground="#17140F"/></CheckBox>
+                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding ExportOnlyUntranslated, Mode=TwoWay}" Margin="0,0,18,6" ToolTip="导出的 JSON/CSV 只包含尚未翻译的条目（用于人工或 AI 补译）"><TextBlock Text="仅导出未翻译条目" Foreground="#17140F"/></CheckBox>
+                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding ExportProtectControlCodes, Mode=TwoWay}" Margin="0,0,18,6" ToolTip="导出时保留游戏文本控制码/占位符（\N[1]、%2、{0} 等）；建议保持开启"><TextBlock Text="导出时保护控制码" Foreground="#17140F"/></CheckBox>
+                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding ExportWithGlossary, Mode=TwoWay}" Margin="0,0,18,6" ToolTip="导出文件附带当前术语表，方便校对/交接时参考"><TextBlock Text="导出时附带术语表" Foreground="#17140F"/></CheckBox>
+                                        </WrapPanel>
+                                        <Border Height="2" Background="#17140F" Margin="0,10,0,10"/>
+                                        <TextBlock Text="Unity / XUnity 安装选项（CLI xunity 使用）" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
+                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding AllowIl2CppAutoInstall, Mode=TwoWay}" Margin="0,6,0,6" ToolTip="允许 xunity --install 在 IL2CPP 游戏里自动安装 BepInEx 6（还需其它依赖）；关闭后需手动准备"><TextBlock Text="允许自动安装 BepInEx 6（IL2CPP 游戏）" Foreground="#17140F"/></CheckBox>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <TextBlock Text="Unity CJK 字体" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center" Width="112"/>
+                                            <TextBox Style="{StaticResource CSearchBox}" IsReadOnly="True" Width="300" Text="{Binding UnityCjkFontPath, Mode=OneWay}" ToolTip="安装/更新 XUnity 汉化包时使用的 Unity 自带 CJK 字体（可选）"/>
+                                            <Button Command="{Binding PickUnityFontCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="6,0,0,0" Padding="9,3"><TextBlock Text="选择…" Foreground="#17140F" FontSize="10.5"/></Button>
+                                            <Button Command="{Binding ClearUnityFontCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="5,0,0,0" Padding="9,3"><TextBlock Text="清除" Foreground="#17140F" FontSize="10.5"/></Button>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <TextBlock Text="Unity TMP 字体" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center" Width="112"/>
+                                            <TextBox Style="{StaticResource CSearchBox}" IsReadOnly="True" Width="300" Text="{Binding UnityTmpFontPath, Mode=OneWay}" ToolTip="安装/更新 XUnity 汉化包时使用的 TextMesh Pro 字体 bundle（可选）"/>
+                                            <Button Command="{Binding PickUnityTmpFontCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="6,0,0,0" Padding="9,3"><TextBlock Text="选择…" Foreground="#17140F" FontSize="10.5"/></Button>
+                                            <Button Command="{Binding ClearUnityTmpFontCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="5,0,0,0" Padding="9,3"><TextBlock Text="清除" Foreground="#17140F" FontSize="10.5"/></Button>
+                                        </StackPanel>
+                                        <Border Height="2" Background="#17140F" Margin="0,10,0,10"/>
                                         <TextBlock Text="内嵌运行窗口行为与悬浮面板设置（04C）" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
                                         <TextBlock Text="仅影响内嵌运行窗口与覆盖面板，不影响翻译引擎。" Foreground="#6E6758" FontSize="10.5" Margin="0,3,0,8"/>
                                         <UniformGrid Columns="2">
@@ -1595,6 +1624,17 @@
                                                 <TextBlock Text="鼠标贴近悬浮按钮时自动显示" Foreground="#6E6758" FontSize="10.5" Margin="24,3,0,0"/>
                                             </StackPanel>
                                         </UniformGrid>
+                                        <WrapPanel Margin="0,0,0,6">
+                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding EmbedFixDpiScaling, Mode=TwoWay}" Margin="0,0,18,4" ToolTip="游戏不是 DPI 感知进程时按逻辑像素设置内嵌窗口（旧游戏高分屏显示过小/错位可保持开启）"><TextBlock Text="修复旧游戏 DPI 缩放" Foreground="#17140F"/></CheckBox>
+                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding EmbedFollowPanel, Mode=TwoWay}" Margin="0,0,18,4" ToolTip="开启：内嵌窗口跟随宿主面板大小；取消：使用下方固定宽高"><TextBlock Text="跟随宿主面板大小（取消→固定宽高）" Foreground="#17140F"/></CheckBox>
+                                        </WrapPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                            <TextBlock Text="固定嵌入尺寸" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center"/>
+                                            <TextBox Style="{StaticResource CSearchBox}" Width="72" Margin="8,0,0,0" Text="{Binding EmbedFixedWidth, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" ToolTip="固定宽度（物理像素，320-7680；仅取消“跟随宿主面板大小”后生效）"/>
+                                            <TextBlock Text="×" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center" Margin="4,0"/>
+                                            <TextBox Style="{StaticResource CSearchBox}" Width="72" Text="{Binding EmbedFixedHeight, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" ToolTip="固定高度（物理像素，200-4320）"/>
+                                            <TextBlock Text="像素（仅固定宽高模式生效）" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                        </StackPanel>
                                         <Grid Margin="0,6,0,0">
                                             <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="240"/></Grid.ColumnDefinitions>
                                             <TextBlock Text="悬浮面板快捷键" Foreground="#17140F" FontWeight="Bold" FontSize="11.5" VerticalAlignment="Center"/>
@@ -1637,7 +1677,7 @@
                                     </StackPanel>
                                     <Border Height="2" Background="#17140F" Margin="0,14,0,12"/>
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="回写时自动备份，可撤销本次回写" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center"/>
+                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding AutoBackup, Mode=TwoWay}" VerticalAlignment="Center" ToolTip="写回游戏文件前自动备份可还原（强烈建议保持开启）；关闭后仍可手动备份"><TextBlock Text="回写前自动备份（可撤销本次回写）" Foreground="#17140F"/></CheckBox>
                                         <TextBlock Text="备份保留份数" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center" Margin="22,0,0,0"/>
                                         <TextBox Style="{StaticResource CSearchBox}" Text="{Binding BackupKeep, UpdateSourceTrigger=PropertyChanged}" Width="70" Margin="8,0,0,0" ToolTip="每个游戏最多保留几份回写备份（0=不自动清理）"/>
                                     </StackPanel>
