@@ -113,6 +113,7 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         _tagStore.Load();
         _vm.CoverChanged += OnCoverChanged;
         _vm.ProofreadDataChanged += OnProofreadDataChanged;
+        InitClipboardHotkey();
         DataContext = _vm;
         _editSaveDebounce.Tick += (_, _) => FlushPendingProjectSave();
         CoverConverter.CoverReady += OnCoverReady;
@@ -120,6 +121,7 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         {
             _vm.CoverChanged -= OnCoverChanged;
             _vm.ProofreadDataChanged -= OnProofreadDataChanged;
+            DisposeClipboardHotkey();
             CoverConverter.CoverReady -= OnCoverReady;
             FlushPendingProjectSave();
             try { ProjectSaveQueue.FlushAllAsync().GetAwaiter().GetResult(); } catch { }

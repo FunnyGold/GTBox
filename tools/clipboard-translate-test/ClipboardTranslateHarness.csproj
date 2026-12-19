@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- H1-M1 剪贴板取词翻译后端独立隔离 harness：引用真实 GTBox.App/GTBox.Core 构建产物，
+       使用 127.0.0.1:0 本地假 OpenAI 兼容服务 + 临时 AppPaths/data；不联网、不用真实 Key/数据。 -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ClipboardTranslateHarness</AssemblyName>
+    <RootNamespace>ClipboardTranslateHarness</RootNamespace>
+    <GTBoxBinDir Condition="'$(GTBoxBinDir)' == ''">$(MSBuildThisFileDirectory)..\..\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0</GTBoxBinDir>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GTBox">
+      <HintPath>$(GTBoxBinDir)\GTBox.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GTBox.Core">
+      <HintPath>$(GTBoxBinDir)\GTBox.Core.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

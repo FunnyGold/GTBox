@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.85.45" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.86.0" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -780,6 +780,10 @@
                         <Button x:Name="ProofreadToggleButton" Click="OnToggleProofreadPanelClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
                                 ToolTip="展开/收起校对安全网（查找替换预览、应用、撤销；撤销上条译文编辑）" AutomationProperties.Name="展开查找替换面板">
                             <TextBlock Text="查找替换…" Foreground="#17140F" FontSize="10.5"/>
+                        </Button>
+                        <Button Click="OnClipboardTranslateClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                                ToolTip="剪贴板翻译：读取剪贴板里的文本→用当前引擎/术语/缓存/预算翻译→显示可复制的悬浮译文窗口。任何时候按全局热键 Ctrl+Alt+Shift+F9 也可触发（不读屏幕、不写游戏文件）" AutomationProperties.Name="剪贴板翻译">
+                            <TextBlock Text="剪贴板翻译" Foreground="#17140F" FontSize="10.5"/>
                         </Button>
                         <Button Command="{Binding EstimateTranslationCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
                                 ToolTip="开跑前预估本轮请求数/tokens/费用/耗时（只读本地计算：不调用模型、不产生费用、不改项目/设置；按当前主引擎单价，0 单价显示费用未知）" AutomationProperties.Name="预估翻译费用">
