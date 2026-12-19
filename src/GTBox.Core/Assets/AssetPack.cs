@@ -134,6 +134,10 @@ public sealed class AssetPackImportResult
     public bool DryRun { get; set; }
     public long ArchiveBytes { get; set; }
     public string ArchiveSha256 { get; set; } = "";
+    /// <summary>本次生效的术语冲突策略（规范化）：skip=仅新增；overwrite=覆盖未锁定同作用域条目。</summary>
+    public string GlossaryConflictPolicy { get; set; } = "";
+    /// <summary>本次生效的术语导入范围（规范化）：all / global / project。</summary>
+    public string GlossaryScopePolicy { get; set; } = "";
     public int GlossaryAdded { get; set; }
     public int GlossaryUpdated { get; set; }
     public int GlossaryUnchanged { get; set; }
@@ -758,7 +762,9 @@ public static class AssetPack
             GameTitle = contents.Manifest.GameTitle ?? "",
             DryRun = strategy.DryRun,
             ArchiveBytes = contents.ArchiveBytes,
-            ArchiveSha256 = contents.ArchiveSha256
+            ArchiveSha256 = contents.ArchiveSha256,
+            GlossaryConflictPolicy = conflict,
+            GlossaryScopePolicy = gscope
         };
 
         // 计划 TM 变更（字符串作用域映射在本机生效）
@@ -920,6 +926,8 @@ public static class AssetPack
         sb.Append($"术语 新增 {r.GlossaryAdded}、更新 {r.GlossaryUpdated}、无变化 {r.GlossaryUnchanged}、跳过冲突 {r.GlossaryConflictsSkipped}、锁定跳过 {r.GlossaryLockedSkipped}");
         if (r.GlossaryScopeSkipped > 0) sb.Append($"、范围外 {r.GlossaryScopeSkipped}");
         if (r.GlossaryNoProjectSkipped > 0) sb.Append($"、无当前项目跳过 {r.GlossaryNoProjectSkipped}");
+        if (r.GlossaryConflictPolicy.Length > 0)
+            sb.Append($"（术语策略：{(r.GlossaryConflictPolicy == "overwrite" ? "覆盖未锁定条目" : "仅新增")}；范围：{r.GlossaryScopePolicy switch { "global" => "只全局", "project" => "只项目级", _ => "全部" }}）");
         sb.Append($"；翻译记忆 新增 {r.TmAdded}、替换 {r.TmUpdated}、无变化 {r.TmUnchanged}、保留较新/跳过旧译 {r.TmSkippedOlder}");
         if (r.TmNoProjectSkipped > 0) sb.Append($"、无当前项目跳过 {r.TmNoProjectSkipped}");
         return sb.ToString();

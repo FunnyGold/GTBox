@@ -1920,7 +1920,9 @@ public sealed class TranslationService
         try
         {
             Exception? lastError = null;
-            for (int attempt = 0; attempt <= Math.Max(0, retries); attempt++)
+            // F-31：与 GUI/估算保持一致，旧配置或脚本写入的 RetryCount 最多生效 10 次（负值按 0）。
+            var retryLimit = Math.Clamp(retries, 0, 10);
+            for (int attempt = 0; attempt <= retryLimit; attempt++)
             {
                 try
                 {
@@ -1983,7 +1985,7 @@ public sealed class TranslationService
                         }
                     }
                     if (!ProviderFallback.IsRetryable(lastError, ct)) break;
-                    if (attempt < retries) await Task.Delay(400 * (attempt + 1), ct);
+                    if (attempt < retryLimit) await Task.Delay(400 * (attempt + 1), ct);
                 }
             }
 

@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using GTBox.Core.Assets;
 using GTBox.Core.Models;
 
 namespace GTBox.Core.Translation;
@@ -11,9 +12,16 @@ public sealed class TranslationEstimate
     public string ProviderName { get; init; } = "";
     public int PendingSegments { get; init; }
     public long PendingChars { get; init; }
+    /// <summary>H5/F-14：按当前项目 GameId + 语言对只读预查，预计命中人工 TM 的条数（不增加 HitCount）。</summary>
+    public int TmHits { get; init; }
+    /// <summary>H5/F-14：按当前引擎/术语/控制码签名只读预查，预计命中机翻缓存的条数。</summary>
+    public int CacheHits { get; init; }
+    /// <summary>H5/F-14：扣除 TM/缓存命中后，预计真正需要发送给引擎的条数与字符数。</summary>
+    public int ProviderSegments { get; init; }
+    public long ProviderChars { get; init; }
     /// <summary>按当前引擎批量/字符上限/上下文范围实际分块后的计划请求数（不含重试/回退）。</summary>
     public int PlannedRequests { get; init; }
-    /// <summary>按 RetryCount 计算的最坏请求数 = PlannedRequests × (1 + RetryCount)（仅作上界提示）。</summary>
+    /// <summary>H5/F-15：最坏请求数 = PlannedRequests × (1 + clamp(RetryCount,0,10)) × (1 + 已启用备用引擎数)（不含二分重试）。</summary>
     public int WorstCaseRequests { get; init; }
     public long EstimatedPromptTokens { get; init; }
     public long EstimatedCompletionTokens { get; init; }
@@ -49,7 +57,9 @@ public sealed class TranslationEstimate
 ///    否则用保守默认（输入 ≈ 1.2 tokens/源字符 + 320/请求；输出 ≈ 1.25 tokens/源字符 + 24/请求）；
 ///  - 费用：按当前主引擎 PromptPricePerMillion / CompletionPricePerMillion 计算；两者都为 0 时返回未知（HasPrice=false / EstimatedCost=null），绝不假算 0 元；
 ///  - 耗时：粗估 = 计划请求数 ÷ min(并发 ÷ 单请求耗时, 限速) + 单请求耗时；单请求耗时优先取传入的实测均值，否则取保守默认（见 <see cref="DefaultLatencySeconds"/>）。
-/// 结果明确声明不确定性：不含重试/回退/二分重试/限速等待/术语表与上下文提示的额外输入，不是报价。
+///  - TM/缓存：H5/F-14 用只读查询预测命中（TM 用 FindAll 不增加 HitCount；缓存用与 TranslationService 相同的 key 规则），只从计划请求/tokens/耗时中扣除预计不发请求的条目；
+///  - 最坏请求：H5/F-15 = 计划请求 × (1 + clamp(RetryCount,0,10)) × (1 + 已启用备用引擎数)，不含二分重试；
+/// 结果明确声明不确定性：最坏请求不含二分重试/限速等待，tokens 不含术语表与上下文提示的额外输入，不是报价。
 /// </summary>
 public static class TranslationEstimator
 {
@@ -101,20 +111,44 @@ public static class TranslationEstimator
         Func<Segment, bool>? selector = null,
         string? contextScope = null,
         double? avgRequestMs = null,
-        string? scopeLabel = null)
+        string? scopeLabel = null,
+        TranslationCache? cache = null,
+        GlossaryStore? glossary = null,
+        TranslationMemoryStore? memoryStore = null)
     {
         ArgumentNullException.ThrowIfNull(settings);
         var provider = TranslationProviders.Create(settings.ProviderId);
         var ps = FindProviderReadOnly(settings);
-        var targets = project is null
+        var allPending = project is null
             ? new List<Segment>()
             : (selector is null ? project.Segments.Where(s => !s.Excluded).ToList() : project.Segments.Where(selector).ToList());
-        var pending = targets.Count;
-        long chars = targets.Sum(s => (long)s.Original.Length);
+        var pending = allPending.Count;
+        long pendingChars = allPending.Sum(s => (long)(s.Original ?? "").Length);
+
+        // H5/F-14：只读预测 TM 精确命中与机翻缓存命中；预计命中的条目不调用 provider、不计 usage，全部从计划口径中扣除。
+        var tmHits = 0;
+        var cacheHits = 0;
+        var targets = new List<Segment>(allPending.Count);
+        foreach (var seg in allPending)
+        {
+            if (memoryStore is not null && memoryStore.Enabled && IsTmHit(memoryStore, project, seg.Original))
+            {
+                tmHits++;
+                continue;
+            }
+            if (cache is not null && settings.CacheEnabled && IsCacheHit(cache, glossary, settings, project, seg))
+            {
+                cacheHits++;
+                continue;
+            }
+            targets.Add(seg);
+        }
+        var needsProvider = targets.Count;
+        long chars = targets.Sum(s => (long)(s.Original ?? "").Length);
 
         // 分块：临时按传入 scope 计算，不写回 settings。
         int plannedRequests;
-        if (pending == 0)
+        if (needsProvider == 0)
         {
             plannedRequests = 0;
         }
@@ -126,7 +160,13 @@ public static class TranslationEstimator
             var scope = string.IsNullOrWhiteSpace(contextScope) ? (settings.ContextScope ?? "off") : contextScope!;
             plannedRequests = TranslationService.PreviewChunks(targets, batchSize, maxChars, scope).Count;
         }
-        var worstCaseRequests = plannedRequests == 0 ? 0 : (int)Math.Min(int.MaxValue, (long)plannedRequests * (1 + Math.Max(0, settings.RetryCount)));
+        // H5/F-15：重试与回退链在真实请求路径上会叠加放大；只读计算已启用的备用引擎数（绝不调用 GetProvider 补条目）。
+        var retryCount = Math.Clamp(settings.RetryCount, 0, 10);
+        var fallbackCount = CountEnabledFallbacksReadOnly(settings);
+        var retryOnlyUpper = plannedRequests == 0 ? 0L : (long)plannedRequests * (1 + retryCount);
+        var worstCaseRequests = plannedRequests == 0
+            ? 0
+            : (int)Math.Min(int.MaxValue, retryOnlyUpper * (1 + (long)fallbackCount));
 
         // tokens：历史均值优先，无历史用保守默认。
         var histRequests = Math.Max(0, settings.UsageRequestsTotal);
@@ -147,8 +187,8 @@ public static class TranslationEstimator
         }
         else
         {
-            estPrompt = pending == 0 ? 0 : (long)Math.Ceiling(chars * DefaultPromptTokensPerChar + plannedRequests * DefaultPromptOverheadPerRequest);
-            estCompletion = pending == 0 ? 0 : (long)Math.Ceiling(chars * DefaultCompletionTokensPerChar + plannedRequests * DefaultCompletionOverheadPerRequest);
+            estPrompt = needsProvider == 0 ? 0 : (long)Math.Ceiling(chars * DefaultPromptTokensPerChar + plannedRequests * DefaultPromptOverheadPerRequest);
+            estCompletion = needsProvider == 0 ? 0 : (long)Math.Ceiling(chars * DefaultCompletionTokensPerChar + plannedRequests * DefaultCompletionOverheadPerRequest);
             tokenBasis = "default";
             tokenBasisText = FormattableString.Invariant(
                 $"无历史 usage，按保守默认（输入≈{DefaultPromptTokensPerChar:0.0} tokens/源字符+{DefaultPromptOverheadPerRequest:0} tokens/请求；输出≈{DefaultCompletionTokensPerChar:0.00} tokens/源字符+{DefaultCompletionOverheadPerRequest:0} tokens/请求）");
@@ -208,15 +248,28 @@ public static class TranslationEstimator
         }
 
         var label = string.IsNullOrWhiteSpace(scopeLabel) ? "全部未翻译" : scopeLabel!;
+        var tmDisabledNote = memoryStore is null
+            ? "未提供 TM 库，TM 命中按 0 条计。"
+            : (!memoryStore.Enabled ? "TM 已关闭，TM 命中按 0 条计。" : "");
+        var cacheDisabledNote = !settings.CacheEnabled
+            ? "机翻缓存未启用，缓存命中按 0 条计。"
+            : (settings.UseGlossary && glossary is null ? "未提供术语表，无法精确复现缓存签名，缓存命中按 0 条计（保守高估）。" : "");
+        var tmCacheNote =
+            $"TM/缓存：已扣 TM/缓存命中——按当前项目（GameId「{project?.GameId ?? ""}」、语言 {project?.SourceLang ?? ""}→{project?.TargetLang ?? ""}）只读预查，" +
+            $"预计 TM 命中 {tmHits:N0} 条、机翻缓存命中 {cacheHits:N0} 条（从计划请求/tokens/耗时中扣除；命中不发请求、不计 usage/费用；" +
+            $"只读查询不增加 TM 命中次数、不修改缓存/项目/设置）。{tmDisabledNote}{cacheDisabledNote}";
         var notes = new List<string>
         {
             "预估为只读本地计算：不调用模型、不产生费用、不修改项目/设置/用量账本。",
             tokenBasis == "history"
                 ? $"tokens 依据：{tokenBasisText}；换模型、换批量/上下文范围或术语表后可能有偏差。"
                 : $"tokens 依据：{tokenBasisText}；仅供量级参考，长文本/思考模型/术语表会明显增加实际用量。",
-            $"请求数：按当前引擎「{provider.Name}」批量与字符上限、上下文范围「{settings.ContextScope ?? "off"}」真实分块 = {plannedRequests} 个计划请求（不含失败重试、回退引擎与二分重试；按重试 {Math.Max(0, settings.RetryCount)} 次最坏约 {worstCaseRequests} 个）。",
+            $"请求数：按当前引擎「{provider.Name}」批量与字符上限、上下文范围「{settings.ContextScope ?? "off"}」对扣除命中后的条目真实分块 = {plannedRequests} 个计划请求；" +
+            $"按重试 {retryCount} 次（单引擎）上界约 {retryOnlyUpper} 个；再计入 {fallbackCount} 个已启用备用引擎，最坏约 {worstCaseRequests} 个" +
+            $"（重试×回退链上界；不含条数不匹配时的二分重试/限速等待；回退仅在主引擎失败/限流等可回退错误时发生）。",
+            tmCacheNote,
             $"耗时：{durationText}；不含重试/回退/排队等待，实际取决于网络与模型速度。",
-            partialPrice ? "费用：只配置了输入或输出一侧单价，估算只含已配置的一侧，实际费用可能更高。" : (hasPrice ? "费用：按设置中当前主引擎的每百万 tokens 单价计算，未包含任何缓存/折扣/汇率换算。" : "费用：未配置主引擎单价，费用未知（不显示为 0 元）。"),
+            partialPrice ? "费用：只配置了输入或输出一侧单价，估算只含已配置的一侧，实际费用可能更高。" : (hasPrice ? "费用：按设置中当前主引擎的每百万 tokens 单价计算，并已按只读预查扣除 TM/缓存命中条目；未包含任何缓存/折扣/汇率换算。" : "费用：未配置主引擎单价，费用未知（不显示为 0 元）。"),
             budgetText
         };
         if (usableHistory && histRequests > 0)
@@ -225,7 +278,10 @@ public static class TranslationEstimator
             notes.Add($"费用为估算值，不是报价；实际以服务商账单为准。");
 
         var sb = new StringBuilder();
-        sb.Append(CultureInfo.InvariantCulture, $"【{label}】待译约 {pending:N0} 条 / {chars:N0} 字符 · 计划请求 {plannedRequests:N0} 个 · 预计 {estTotal:N0} tokens（输入约 {estPrompt:N0} / 输出约 {estCompletion:N0}）");
+        sb.Append(CultureInfo.InvariantCulture, $"【{label}】待译约 {pending:N0} 条 / {pendingChars:N0} 字符");
+        if (tmHits > 0 || cacheHits > 0)
+            sb.Append(CultureInfo.InvariantCulture, $"（已扣 TM/缓存命中：TM {tmHits:N0} 条、缓存 {cacheHits:N0} 条；实际需引擎 {needsProvider:N0} 条 / {chars:N0} 字符）");
+        sb.Append(CultureInfo.InvariantCulture, $" · 计划请求 {plannedRequests:N0} 个 · 预计 {estTotal:N0} tokens（输入约 {estPrompt:N0} / 输出约 {estCompletion:N0}）");
         sb.Append(" · ").Append(hasPrice ? $"估算费用 约 {estCost:0.####}" + (partialPrice ? "（仅单侧单价）" : "") : "费用未知（未配置单价）");
         sb.Append(CultureInfo.InvariantCulture, $" · 粗估耗时 约 {FormatDuration(estSeconds)}");
         sb.Append(tokenBasis == "history" ? " · 依据：历史 usage 均值" : " · 依据：保守默认");
@@ -244,7 +300,11 @@ public static class TranslationEstimator
             ScopeLabel = label,
             ProviderName = provider.Name,
             PendingSegments = pending,
-            PendingChars = chars,
+            PendingChars = pendingChars,
+            TmHits = tmHits,
+            CacheHits = cacheHits,
+            ProviderSegments = needsProvider,
+            ProviderChars = chars,
             PlannedRequests = plannedRequests,
             WorstCaseRequests = worstCaseRequests,
             EstimatedPromptTokens = estPrompt,
@@ -265,6 +325,89 @@ public static class TranslationEstimator
             DetailText = detail.ToString(),
             Notes = notes
         };
+    }
+
+    /// <summary>H5/F-14：只读 TM 命中判断。使用 FindAll（不增加 HitCount、不写盘），语义与 TryLookup 一致（本项目优先、全局兜底）。</summary>
+    private static bool IsTmHit(TranslationMemoryStore store, TranslationProject? project, string? original)
+    {
+        if (project is null || string.IsNullOrEmpty(original)) return false;
+        List<TranslationMemoryEntry> hits;
+        try { hits = store.FindAll(project.GameId, project.SourceLang, project.TargetLang, original); }
+        catch { return false; }
+        foreach (var e in hits)
+        {
+            if (e is null || string.IsNullOrWhiteSpace(e.Translated)) continue;
+            if (!string.Equals(e.Original, original, StringComparison.Ordinal)) continue;
+            if (!string.Equals((e.SourceLang ?? "").Trim(), (project.SourceLang ?? "").Trim(), StringComparison.OrdinalIgnoreCase)) continue;
+            if (!string.Equals((e.TargetLang ?? "").Trim(), (project.TargetLang ?? "").Trim(), StringComparison.OrdinalIgnoreCase)) continue;
+            var scope = (e.GameId ?? "").Trim();
+            if (scope.Length > 0 && !string.Equals(scope, (project.GameId ?? "").Trim(), StringComparison.OrdinalIgnoreCase)) continue;
+            return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// H5/F-14：按 TranslationService 的真实缓存 key 规则只读预测命中：
+    /// 控制码保护 → 术语保护（countHits:false，不增术语命中统计）→ 签名 → TranslationCache.Key → TryGet（只读）。
+    /// </summary>
+    private static bool IsCacheHit(TranslationCache cache, GlossaryStore? glossary, AppSettings settings,
+        TranslationProject? project, Segment seg)
+    {
+        if (project is null) return false;
+        if (settings.UseGlossary && glossary is null) return false; // 无术语表时无法精确复现签名：保守不扣。
+        var original = seg.Original ?? "";
+        var (step1, controlMap) = settings.ProtectControlCodes
+            ? ControlCodeGuard.Protect(original)
+            : (original, new Dictionary<string, string>());
+        var (protectedText, map) = settings.UseGlossary && glossary is not null
+            ? glossary.Protect(step1, project.GameId, countHits: false)
+            : (step1, new Dictionary<string, string>());
+        var signatureMap = new Dictionary<string, string>(map);
+        foreach (var kv in controlMap) signatureMap.TryAdd(kv.Key, kv.Value);
+        var variant = settings.UseGlossary || settings.ProtectControlCodes
+            ? GlossaryStore.Signature(protectedText, signatureMap)
+            : "none";
+        var key = TranslationCache.Key(settings.ProviderId, project.SourceLang, project.TargetLang, variant, original);
+        try { return cache.TryGet(key, out var hit) && !string.IsNullOrWhiteSpace(hit); }
+        catch { return false; }
+    }
+
+    /// <summary>H5/F-15：只读统计当前设置下会被 ProviderFallback.BuildPlan 纳入的备用引擎数（不补建 Providers 条目、不改设置）。</summary>
+    private static int CountEnabledFallbacksReadOnly(AppSettings settings)
+    {
+        var ids = settings.FallbackProviderIds;
+        if (ids is null || ids.Count == 0) return 0;
+        var primaryId = settings.ProviderId ?? "";
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { primaryId };
+        var count = 0;
+        foreach (var raw in ids)
+        {
+            var id = (raw ?? "").Trim();
+            if (id.Length == 0) continue;
+            if (!seen.Add(id)) continue;
+            string catalogId = "";
+            var needsKey = false;
+            var found = false;
+            foreach (var c in TranslationProviders.Catalog)
+            {
+                if (!c.Id.Equals(id, StringComparison.OrdinalIgnoreCase)) continue;
+                catalogId = c.Id;
+                needsKey = c.NeedsKey;
+                found = true;
+                break;
+            }
+            if (!found) continue;
+            id = catalogId;
+            var ps = settings.Providers?.FirstOrDefault(x => string.Equals(x.Id, id, StringComparison.OrdinalIgnoreCase));
+            if (ps is null) continue;
+            if (string.Equals(id, primaryId, StringComparison.OrdinalIgnoreCase)) continue;
+            if (!ps.Enabled) continue;
+            if (needsKey && string.IsNullOrWhiteSpace(ps.ApiKey)) continue;
+            if (ProviderFallback.IsPotentiallyPaid(id, ps) && !settings.FallbackAllowPaidProviders) continue;
+            count++;
+        }
+        return count;
     }
 
     public static string FormatDuration(double seconds)

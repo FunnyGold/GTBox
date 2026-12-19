@@ -2437,7 +2437,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
         finally
         {
-            EndTaskControl();
+            await EndTaskControlAsync();
             SaveQueue();
             _cts?.Dispose(); _cts = null;
         }
@@ -2532,7 +2532,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
         finally
         {
-            EndTaskControl();
+            await EndTaskControlAsync();
             _cts?.Dispose(); _cts = null;
             ApplyFilter();
             // 翻译过程会累计术语命中次数，刷新一下表格（顺手把命中次数落盘）
@@ -4036,6 +4036,9 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         OnPropertyChanged(nameof(StatsText));
         OnPropertyChanged(nameof(CacheStats));
+        // F-18：TM 命中/已存计数也会在翻译、剪贴板/OCR、资产包导入、补丁回填后变化；
+        // 统一在统计刷新时通知，避免 TmStatusText 只在开关/导入时更新而滞后。
+        OnPropertyChanged(nameof(TmStatusText));
         RefreshPipeline();
     }
 
@@ -4082,6 +4085,13 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         _timer.Stop();
         _settingsSaveTimer?.Stop();
+        // H5/F-21：关闭前有界等待暂停落盘任务，避免进程退出截断“已保存”的暂停结果（正在运行的翻译由 F-23 生命周期处理）。
+        try
+        {
+            var pauseSave = TranslationPauseSaveTask;
+            if (pauseSave is not null && !pauseSave.IsCompleted) pauseSave.Wait(3000);
+        }
+        catch (Exception ex) { Log.Warn("关闭前等待暂停保存任务异常：" + ex.Message); }
         try { _projectLoadVersion++; _projectLoadCts?.Cancel(); _projectLoadCts?.Dispose(); _projectLoadCts = null; } catch { }
         _projectLoadBusyLease?.Dispose();
         _projectLoadBusyLease = null;

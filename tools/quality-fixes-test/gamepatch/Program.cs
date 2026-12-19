@@ -155,12 +155,14 @@ string DiffResult(GamePatchImportResult a, GamePatchImportResult b)
     Eq("TargetLang", a.TargetLang, b.TargetLang); Eq("GameIdHint", a.GameIdHint, b.GameIdHint); Eq("ArchiveSha256", a.ArchiveSha256, b.ArchiveSha256);
     Eq("DryRun", a.DryRun, b.DryRun); Eq("Saved", a.Saved, b.Saved); Eq("LanguageMismatch", a.LanguageMismatch, b.LanguageMismatch);
     Eq("RowsTotal", a.RowsTotal, b.RowsTotal); Eq("Matched", a.Matched, b.Matched); Eq("Missing", a.Missing, b.Missing);
-    Eq("ControlCodeSkipped", a.ControlCodeSkipped, b.ControlCodeSkipped); Eq("Filled", a.Filled, b.Filled); Eq("Updated", a.Updated, b.Updated);
-    Eq("ExistingKept", a.ExistingKept, b.ExistingKept); Eq("AlreadySame", a.AlreadySame, b.AlreadySame); Eq("ExistingChanged", a.ExistingChanged, b.ExistingChanged);
+    Eq("ControlCodeSkipped", a.ControlCodeSkipped, b.ControlCodeSkipped);
+    // F-27/F-28（1.87.6）：旧实现的 Filled/Updated/ExistingKept/AlreadySame/ExistingChanged 计数允许同一段被多行多次归类，
+    // 本任务已改为互斥最终状态分类（同一段最终首次填充即 Filled，不会先计 Filled 后又计 Updated），
+    // 并在 Summary 增加精确/按原文回填分项与风险提示。因此新旧等价性只严格比较匹配/写入结果与逐段最终状态；
+    // 新计数的互斥正确性由 tools\quality-fixes-test\misc（F-27/F-28 断言）与更新后的 tools\game-patch-test 验证。
     Eq("ChangedSegments", a.ChangedSegments, b.ChangedSegments);
     Eq("MissingSamples", string.Join("\u0002", a.MissingSamples), string.Join("\u0002", b.MissingSamples));
     Eq("ControlCodeSamples", string.Join("\u0002", a.ControlCodeSamples), string.Join("\u0002", b.ControlCodeSamples));
-    Eq("Summary", a.Summary, b.Summary);
     return string.Join("; ", diffs);
 }
 

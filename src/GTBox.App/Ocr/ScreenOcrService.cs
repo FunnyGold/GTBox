@@ -382,7 +382,7 @@ public static class ScreenOcrService
                 $"无法为「{windowsTag}」创建 Windows OCR 引擎：{ex.GetType().Name}：{ex.Message}；不会回退到其它语言。", null, imgW, imgH);
         }
 
-        List<OcrLineText> lines;
+        IReadOnlyList<OcrLineText> lines;
         ocrSw.Restart();
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct);
         if (!infinite)
@@ -392,46 +392,49 @@ public static class ScreenOcrService
             var ms = effective.TotalMilliseconds >= maxMs ? maxMs : Math.Max(1, (long)Math.Ceiling(effective.TotalMilliseconds));
             linked.CancelAfter((int)ms);
         }
+        Task<OcrEngineResult>? recognizeTask = null;
         try
         {
-            // 复用现有 OcrService.RecognizePngAsync（Windows.Media.Ocr 内存流解码，不落盘）。
+            // F-11：使用单次调用隔离的结构化结果（不读共享静态 OcrService.LastError），避免并发/迟到任务误判。
             // 放到线程池启动，避免 WinRT 同步阶段阻塞调用线程；用 WaitAsync 实现取消／超时。
-            var recognizeTask = Task.Run(() => OcrService.RecognizePngAsync(png, windowsTag));
-            lines = await recognizeTask.WaitAsync(linked.Token).ConfigureAwait(false);
+            recognizeTask = Task.Run(() => OcrService.RecognizePngDetailedAsync(png, windowsTag));
+            var outcome = await recognizeTask.WaitAsync(linked.Token).ConfigureAwait(false);
+            ocrSw.Stop();
+            if (!outcome.Ok)
+                return Fail(OcrErrorCode.EngineFailure, $"OCR 引擎识别失败：{outcome.Error ?? "未知错误"}", windowsTag, imgW, imgH);
+            lines = outcome.Lines;
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
+            ObserveBackgroundFault(recognizeTask);
             ocrSw.Stop();
             return Fail(OcrErrorCode.Canceled, "已取消 OCR 识别。", windowsTag, imgW, imgH);
         }
         catch (OperationCanceledException)
         {
+            ObserveBackgroundFault(recognizeTask);
             ocrSw.Stop();
             return Fail(OcrErrorCode.Timeout,
                 $"OCR 识别超时（超过 {effective.TotalMilliseconds:0} 毫秒），已放弃等待。可缩小选区或重试。", windowsTag, imgW, imgH);
         }
         catch (TimeoutException)
         {
+            ObserveBackgroundFault(recognizeTask);
             ocrSw.Stop();
             return Fail(OcrErrorCode.Timeout,
                 $"OCR 识别超时（超过 {effective.TotalMilliseconds:0} 毫秒），已放弃等待。可缩小选区或重试。", windowsTag, imgW, imgH);
         }
         catch (Exception ex)
         {
+            ObserveBackgroundFault(recognizeTask);
             ocrSw.Stop();
             return Fail(OcrErrorCode.EngineFailure, $"OCR 识别异常：{ex.GetType().Name}：{ex.Message}", windowsTag, imgW, imgH);
         }
-        ocrSw.Stop();
-
-        // OcrService 内部捕获异常写 LastError 并返回空列表；这里把“识别异常”区别于“合法空图”。
-        var diag = OcrService.LastError ?? "";
-        if (diag.StartsWith("识别异常", StringComparison.Ordinal))
-            return Fail(OcrErrorCode.EngineFailure, $"OCR 引擎识别失败：{diag}", windowsTag, imgW, imgH);
 
         var rawTexts = new List<string>();
         var normTexts = new List<string>();
         var built = new List<OcrTextLine>();
-        foreach (var line in lines ?? new List<OcrLineText>())
+        foreach (var line in lines)
         {
             if (line is null) continue;
             var raw = (line.Text ?? "").Trim();
@@ -452,6 +455,22 @@ public static class ScreenOcrService
             Lines = built, ElapsedMs = totalSw.ElapsedMilliseconds, CaptureElapsedMs = captureMs,
             RecognitionElapsedMs = ocrSw.ElapsedMilliseconds, ImageWidth = imgW, ImageHeight = imgH, Region = region,
         };
+    }
+
+    /// <summary>
+    /// F-11：超时/取消只放弃等待，底层 WinRT 识别无法被真正中断；注册仅故障延续观察迟到异常，
+    /// 避免任务稍后失败时产生 UnobservedTaskException（结果本身已被丢弃，不写任何共享状态）。
+    /// </summary>
+    private static void ObserveBackgroundFault(Task? task)
+    {
+        if (task is null) return;
+        if (task.IsCompleted)
+        {
+            _ = task.Exception; // 已完成（含已失败）：读取 Exception 以标记已观察。
+            return;
+        }
+        _ = task.ContinueWith(static t => _ = t.Exception, CancellationToken.None,
+            TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
     }
 
     private static int DefaultMaxImageDimension()
@@ -528,9 +547,11 @@ public static class ScreenOcrService
         Func<string, CancellationToken, Task<string>> translate, CancellationToken ct = default)
     {
         var sw = Stopwatch.StartNew();
-        if (recognition is null || translate is null)
-            return OcrTranslateResultFactory.FromRecognition(recognition, recognition is null ? OcrErrorCode.InvalidArgument : OcrErrorCode.InvalidArgument,
-                recognition is null ? "识别结果为空。" : "翻译委托为空。", sw);
+        // F-12：两个空值分别校验，直接给出确定的 InvalidArgument 与可读原因。
+        if (recognition is null)
+            return OcrTranslateResultFactory.FromRecognition(null, OcrErrorCode.InvalidArgument, "识别结果为空。", sw);
+        if (translate is null)
+            return OcrTranslateResultFactory.FromRecognition(recognition, OcrErrorCode.InvalidArgument, "翻译委托为空。", sw);
         var pre = OcrTranslateResultFactory.Precheck(recognition, ct);
         if (pre is not null) return pre;
 

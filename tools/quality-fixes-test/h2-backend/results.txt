@@ -1,0 +1,104 @@
+﻿E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Launching\OwnLocaleSupport.cs(193,17): warning CS0162: 检测到无法访问的代码 [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Launching\OwnLocaleSupport.cs(200,17): warning CS0162: 检测到无法访问的代码 [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Translation\TranslationService.cs(1432,52): warning CS8604: “ITranslationProvider TranslationProviders.Create(string id)”中的形参“id”可能传入 null 引用实参。 [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Storage\ProjectSaveQueue.cs(230,60): warning CS8600: 将 null 文本或可能的 null 值转换为不可为 null 类型。 [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Storage\ProjectSaveQueue.cs(267,84): warning CS8602: 解引用可能出现空引用。 [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Translation\ProviderReliability.cs(89,64): warning CS8604: “ProviderSkipInfo.ProviderSkipInfo(string ProviderId, string Reason)”中的形参“ProviderId”可能传入 null 引用实参。 [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Translation\ProviderReliability.cs(92,50): warning CS8604: “ProviderSkipInfo.ProviderSkipInfo(string ProviderId, string Reason)”中的形参“ProviderId”可能传入 null 引用实参。 [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Translation\ProviderReliability.cs(94,65): warning CS8604: “ProviderSkipInfo.ProviderSkipInfo(string ProviderId, string Reason)”中的形参“ProviderId”可能传入 null 引用实参。 [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Translation\ProviderReliability.cs(95,110): warning CS8604: “ProviderSkipInfo.ProviderSkipInfo(string ProviderId, string Reason)”中的形参“ProviderId”可能传入 null 引用实参。 [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Translation\ProviderReliability.cs(96,35): warning CS8604: “bool ProviderFallback.IsPotentiallyPaid(string id, ProviderSettings ps)”中的形参“id”可能传入 null 引用实参。 [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Runtime\EmbedDisplay.cs(218,17): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.GetValue(string?)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Runtime\EmbedDisplay.cs(215,25): warning CA1416: 可在所有平台上访问此调用站点。"Registry.CurrentUser" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Runtime\EmbedDisplay.cs(215,25): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.OpenSubKey(string)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Runtime\EmbedDisplay.cs(217,17): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.GetValue(string?)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Saves\GodotPck.cs(62,35): warning CA2200: 再次引发捕获到的异常会更改堆栈信息 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2200) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Storage\DataMigration.cs(120,24): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.GetValue(string?)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Storage\DataMigration.cs(118,29): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.OpenSubKey(string)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Storage\DataMigration.cs(118,29): warning CA1416: 可在所有平台上访问此调用站点。"Registry.CurrentUser" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\CommandLine\XUnityInstallCommand.cs(219,43): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.GetValueNames()" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\CommandLine\XUnityInstallCommand.cs(215,29): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.OpenSubKey(string)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\CommandLine\XUnityInstallCommand.cs(215,29): warning CA1416: 可在所有平台上访问此调用站点。"Registry.LocalMachine" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+DATA=C:\Users\Administrator\AppData\Local\Temp\gtbox-qf-h2-backend-c348d475f6114537890d263e128e0c55 (isolated temp AppPaths)
+[PASS] 默认关闭：Enabled=false、Token 为空、IsActive=false
+[PASS] GenerateToken：32 位小写 hex、两次不同且通过可用性校验
+[PASS] 显式 Enabled + 达标 token → IsActive
+[PASS] Enabled 但 token <16 → 仍未激活
+[PASS] 16 字符可见 ASCII token → 激活
+[PASS] token 含空格 → 不激活
+[PASS] token 含换行 → 不激活
+[PASS] RotateToken 写入新随机 token 并返回
+[PASS] Origin 允许回环裸 origin：http://127.0.0.1:8080
+[PASS] Origin 允许回环裸 origin：http://localhost:3000
+[PASS] Origin 允许回环裸 origin：https://127.0.0.1:8443
+[PASS] Origin 允许回环裸 origin：https://localhost:443
+[PASS] Origin 允许回环裸 origin：http://[::1]:5173
+[PASS] Origin 允许回环裸 origin：http://LOCALHOST:3000
+[PASS] Origin 拒绝：<empty>
+[PASS] Origin 拒绝：null
+[PASS] Origin 拒绝：https://evil.example
+[PASS] Origin 拒绝：http://127.0.0.1.evil.example:8080
+[PASS] Origin 拒绝：http://127.0.0.1:8080.evil
+[PASS] Origin 拒绝：http://127.0.0.1:8080/
+[PASS] Origin 拒绝：http://127.0.0.1:8080/path
+[PASS] Origin 拒绝：http://127.0.0.1:8080?x=1
+[PASS] Origin 拒绝：http://127.0.0.1:8080#x
+[PASS] Origin 拒绝：http://user@127.0.0.1:8080
+[PASS] Origin 拒绝：http://127.0.0.2:8080
+[PASS] Origin 拒绝：file://127.0.0.1:8080
+[PASS] Origin 拒绝：chrome-extension://127.0.0.1
+[PASS] Origin 拒绝：http://127.0.0.1:8080\r\nX-Evil: 1
+[PASS] Origin 拒绝： http://127.0.0.1:8080
+[PASS] Origin 拒绝：http://localhost:3000/./
+[PASS] Origin 缺失(null) 拒绝
+[PASS] ProviderAttemptTimeout 保持 Math.Max(10, TimeoutSeconds) 秒语义
+[PASS] 默认关闭（Enabled=false）：POST /h2/translate → 404 且不调 Provider、不计费 | status=404
+[PASS] 默认关闭：OPTIONS /h2/translate → 404（不存在预检） | status=404
+[PASS] 默认关闭：GET /h2/translate → 404
+[PASS] 默认关闭不影响既有 /health（200 status=ok）
+[PASS] Enabled=true 但未配置 token → 仍未激活 404
+[PASS] Enabled=true 但 token<16 → 仍未激活 404
+[PASS] OPTIONS 回环 Origin → 204、空正文、回显 ACAO/Vary/Allow-Methods/Allow-Headers，不调 Provider | status=204 acao=http://127.0.0.1:5173 vary=Origin methods=POST, OPTIONS headers=Content-Type, X-GTBox-H2-Token
+[PASS] OPTIONS 不发 token 仍 204（浏览器预检不带自定义头）且不消耗限流额度
+[PASS] OPTIONS 非回环 Origin → 403，不出现 ACAO | status=403
+[PASS] OPTIONS 缺失 Origin → 403
+[PASS] POST 缺失 Origin（即使 token 正确）→ 403 forbidden_origin
+[PASS] POST 非回环 Origin（token 正确）→ 403，不回显 ACAO、不泄露 token
+[PASS] POST 错 Origin + 错 token → 仍 403（Origin 先于鉴权）
+[PASS] POST 缺 token → 401 unauthorized + CORS 回显，不调 Provider、不回显 token
+[PASS] POST 错 token（含仅大小写不同）→ 401，不调 Provider、不计费
+[PASS] GET（Origin 合法）→ 405 method_not_allowed + Allow: POST, OPTIONS，不执行翻译
+[PASS] Content-Type 非 application/json → 415 unsupported_media_type
+[PASS] 非法 JSON → 400 invalid_json
+[PASS] text 为空白 → 400 invalid_text
+[PASS] 缺 text → 400 invalid_text
+[PASS] v!=1 → 400 unsupported_version
+[PASS] maxChars 非数字 → 400 invalid_request
+[PASS] text 超过请求 maxChars 提示 → 413 text_too_long
+[PASS] text 超过服务端硬上限 MaxRequestChars(4000) → 413
+[PASS] 请求体超过 MaxBodyBytes(64KiB) → 413 payload_too_large
+[PASS] 上述 401/403/405/413/415/非法请求均未消耗 token 预算、未调用 Provider
+[PASS] 安全拒绝计数（Origin 拒绝≥3、401≥3、限流未触发）
+[PASS] H2 激活时既有 /health 与 /v1/chat/completions 行为不变（200、choices/usage 正常） | health=200 chat=200 fake=1 ledger=18
+[PASS] H2 激活时既有 /translate 纯文本端点仍 200 返回译文
+[PASS] 首次 200：ok=true、cached=false、译文正确、usage=11/7/18、带 CORS/Vary/no-store | 200 {"ok":true,"text":"你好，旅人。","cached":false,"usage":{"prompt_tokens":11,"completion_tokens":7,"total_tokens":18}}
+[PASS] 首次只调用 Provider 1 次、只入账一次：ledger=11/7/1、累计18、回调1次 | fake=1 ledger=11/7/1 cb=1
+[PASS] 二次同文 200 cached=true、usage 全 0、不再调 Provider、不再入账/回调 | 200 {"ok":true,"text":"你好，旅人。","cached":true,"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}} fake=1 cb=1
+[PASS] 不同原文 → 再次调 Provider、cached=false、ledger 再计一次（22/14/2，累计36）
+[PASS] 预算已满时缓存命中仍 200 cached=true/usage=0、不调 Provider
+[PASS] 预算已满时新文 → 429 {ok:false,error:budget_exhausted,used:36,budget:36}、带 CORS、不调 Provider、不泄露上游/原文 | 429 {"ok":false,"error":"budget_exhausted","used":36,"budget":36}
+[PASS] 预算拒绝不新增计费/回调、计数 BudgetRejected=1
+[PASS] 回退：主 500 → Echo 成功 200 ok=true text=【译】Fallback line、cached=false、usage=0、不回传上游错误正文 | 200 {"ok":true,"text":"【译】Fallback line","cached":false,"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}} fake=1
+[PASS] 上游失败（无备用）→ 502 ok=false error=translation_failed，响应不含上游正文/密钥/原文 | 502 {"ok":false,"error":"translation_failed"}
+[PASS] F-24：共享 HttpClient 为同一进程级实例且 Timeout=Infinite
+[PASS] F-24：连续 5 次真实 Provider 请求全部成功且复用 1 条 keep-alive TCP 连接（不再每次 new HttpClient） | fake=5 completed=5 newConnections=1 elapsed=8ms ledger=25
+[PASS] F-24：H2 路径走同一共享客户端并正常返回 200/usage（累计 +5） | status=200 fake=6 conn=1
+[PASS] 取消（进入时已取消）：0 HTTP、失败、不回退、不计费 | ok=False text=<<<>>> err=<<<A task was canceled.>>> provider=openai attempts=1 fbAttempts=0 fbUsed=False total=0
+[PASS] 取消（在途 ct.Cancel）：快速返回失败、不回退备用、不计 usage/不入账、不写缓存 | gotRequest=True TranslationResultView { Failed = True, Attempts = 1, FallbackAttempts = 0, FallbackUsed = False, Error = The operation was canceled., Text =  } elapsed=8ms fake=1 ledger=0
+[PASS] H2 断开取消：原始 TCP 请求已到达并触发 Provider 请求 | fake=1
+[PASS] H2 断开取消：服务端取消在途请求，迟到响应不入账（ledger=0、使用数=0）且测试合法 | cancelled=True cancelledCount=1 ledger=0 fakeCompleted=0 writeFail=1
+[PASS] F-24 超时回退：TimeoutSeconds=1 → 约 10s 超时（不再无限等待）→ Echo 成功 200 ok=true text=【译】…、仅 1 次主请求 | status=200 elapsed=10058ms fake=1 body={"ok":true,"text":"【译】SLOW_TIMEOUT_CASE slow line","cached":false,"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}
+[PASS] F-24 隔离：慢请求等待 10s 超时期间，同一共享 HttpClient 上另一请求快速成功（每请求独立 CTS，互不取消） | gotSlow=True ok=True fastElapsed=23ms attempts=1
+[PASS] F-24 超时后恢复：慢请求按 10s 超时并回退 Echo（错误摘要含“超时”），共享客户端随后仍可正常请求主引擎 | slowOk=True slowText=【译】SLOW_TIMEOUT_SECOND line fb=True attempts=2 errs=主引擎「OpenAI 兼容接口」：接口请求超时（1 秒内未返回）。 fake=3 ledger2=8 recovered=ok=True text=<<<快速译文>>> err=<<<>>> provider=openai attempts=1 fbAttempts=0 fbUsed=False total=4
+[PASS] F-24：超时且主/备均无 usage 时零入账；回退后两次快速主引擎请求各计 4 tokens（共 8） | ledgerS=0 ledgerS2=8
+SUMMARY: 81/81 passed

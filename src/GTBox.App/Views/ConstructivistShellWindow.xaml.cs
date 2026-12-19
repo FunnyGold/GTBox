@@ -703,7 +703,8 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     {
         try
         {
-            var preview = _vm.FindReplacePreview(TranslateRows.ToList());
+            // F-25：默认整个项目（不受当前筛选/3000 条显示上限影响）；可在 VM.FindReplaceScopeAllProject 切换为当前筛选范围。
+            var preview = _vm.FindReplacePreviewForDefaultScope();
             if (!string.IsNullOrWhiteSpace(preview.Error))
                 ThemedDialog.Error(this, preview.Error, "查找替换预览");
         }

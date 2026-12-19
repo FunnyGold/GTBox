@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- H1 低项修复最小夹具（F-33 剪贴板重试策略）：引用隔离构建的 GTBox.dll，不启动真实 UI、不读写真实剪贴板。 -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>H1LowHarness</AssemblyName>
+    <RootNamespace>H1LowHarness</RootNamespace>
+    <GTBoxBinDir Condition="'$(GTBoxBinDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0</GTBoxBinDir>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GTBox">
+      <HintPath>$(GTBoxBinDir)\GTBox.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="GTBox.Core">
+      <HintPath>$(GTBoxBinDir)\GTBox.Core.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.Windows.SDK.NET">
+      <HintPath>$(GTBoxBinDir)\Microsoft.Windows.SDK.NET.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="WinRT.Runtime">
+      <HintPath>$(GTBoxBinDir)\WinRT.Runtime.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

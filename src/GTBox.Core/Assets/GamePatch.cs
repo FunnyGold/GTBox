@@ -144,6 +144,24 @@ public sealed class GamePatchImportResult
     public int ExistingKept { get; set; }
     /// <summary>已有译文与补丁完全相同的条目数（无需改动）。</summary>
     public int AlreadySame { get; set; }
+    /// <summary>第一遍按 File+Locator+Original 精确命中的补丁行数（“精确匹配 X”）。</summary>
+    public int MatchedExact { get; set; }
+    /// <summary>第二遍精确未命中后按 Original 同原文回填命中的补丁行数（“按原文回填 Y”）；Matched = MatchedExact + MatchedByOriginalFallback。</summary>
+    public int MatchedByOriginalFallback { get; set; }
+    /// <summary>精确匹配行命中的不同项目段数（含将填充/覆盖/保留/已相同）。</summary>
+    public int ExactMatchedSegments { get; set; }
+    /// <summary>按原文回填行命中的不同项目段数（含保留/已相同等不会写入的段）。</summary>
+    public int FallbackMatchedSegments { get; set; }
+    /// <summary>按原文回填最终实际（或预检将）写入的不同项目段数（含新填充与覆盖）。</summary>
+    public int FallbackChangedSegments { get; set; }
+    /// <summary>按原文回填行中，命中候选含与补丁行 File 不同的段的行数（跨文件风险）。</summary>
+    public int FallbackCrossFileRows { get; set; }
+    /// <summary>按原文回填行中，命中候选含与补丁行 Locator 不同的段的行数。</summary>
+    public int FallbackCrossLocatorRows { get; set; }
+    /// <summary>按原文回填行中，一行命中多个项目段的行数（多候选风险）。</summary>
+    public int FallbackMultiCandidateRows { get; set; }
+    /// <summary>按原文回填行中，命中的已有非空译文存在多种不同值的行数（同原文多义风险）。</summary>
+    public int FallbackAmbiguousRows { get; set; }
     /// <summary>命中的目标条目里已有译文且与补丁译文不同的总数 = Updated + ExistingKept。</summary>
     public int ExistingChanged { get; set; }
     /// <summary>预检/实际将写入的条目总数 = Filled + Updated。</summary>
@@ -772,38 +790,40 @@ public static class GamePatch
         }
 
         var planned = new Dictionary<Segment, string>();
-        var filled = new HashSet<Segment>();
-        var updated = new HashSet<Segment>();
-        var kept = new HashSet<Segment>();
-        var same = new HashSet<Segment>();
+        // F-27：每段最终只有一个状态：Filled / Updated / Kept / AlreadySame（或未命中/改回原值则不计）。
+        // planned = 该段当前计划写入的最终译文；sawKept/sawSame 仅记录“不改写”的原因，最终统一由下面的分类产生互斥集合。
+        var sawKept = new HashSet<Segment>();
+        var sawSame = new HashSet<Segment>();
+        var touched = new HashSet<Segment>();
+        var exactTouched = new HashSet<Segment>();
+        var fallbackTouched = new HashSet<Segment>();
 
         void ApplyRow(GamePatchRow row, List<SegmentView> candidates)
         {
             foreach (var view in candidates)
             {
                 var seg = view.Segment;
+                touched.Add(seg);
                 var cur = planned.TryGetValue(seg, out var v) ? v : view.Translated;
                 if (string.IsNullOrWhiteSpace(cur))
                 {
                     planned[seg] = row.Translated;
-                    filled.Add(seg);
-                    updated.Remove(seg);
-                    kept.Remove(seg);
+                    sawSame.Remove(seg);
+                    sawKept.Remove(seg);
                 }
                 else if (string.Equals(cur, row.Translated, StringComparison.Ordinal))
                 {
-                    same.Add(seg);
+                    sawSame.Add(seg);
                 }
                 else if (policy == PolicyOverwriteExisting)
                 {
                     planned[seg] = row.Translated;
-                    updated.Add(seg);
-                    filled.Remove(seg);
-                    kept.Remove(seg);
+                    sawSame.Remove(seg);
+                    sawKept.Remove(seg);
                 }
                 else
                 {
-                    kept.Add(seg);
+                    sawKept.Add(seg);
                 }
             }
         }
@@ -811,6 +831,8 @@ public static class GamePatch
         var rows = contents.Rows;
         var handled = new bool[rows.Count];
         int matched = 0;
+        int matchedExact = 0;
+        int matchedFallback = 0;
 
         // 第一遍：优先 File + Locator + Original 精确匹配（只填这些精确定位条目）。
         for (var i = 0; i < rows.Count; i++)
@@ -826,8 +848,10 @@ public static class GamePatch
             }
             if (exactIndex.TryGetValue(new ExactKey(row.File ?? "", row.Locator ?? "", row.Original ?? ""), out var exact) && exact.Count > 0)
             {
+                foreach (var view in exact) exactTouched.Add(view.Segment);
                 ApplyRow(row, exact);
                 matched++;
+                matchedExact++;
                 handled[i] = true;
             }
         }
@@ -838,8 +862,23 @@ public static class GamePatch
             var row = rows[i];
             if (originalIndex.TryGetValue(row.Original ?? "", out var fallback) && fallback.Count > 0)
             {
+                foreach (var view in fallback) fallbackTouched.Add(view.Segment);
+                var rowFile = NormalizeFile(row.File);
+                var rowLocator = row.Locator ?? "";
+                if (fallback.Any(v => !string.Equals(v.NormalizedFile, rowFile, StringComparison.OrdinalIgnoreCase)))
+                    r.FallbackCrossFileRows++;
+                if (fallback.Any(v => !string.Equals(v.Locator, rowLocator, StringComparison.Ordinal)))
+                    r.FallbackCrossLocatorRows++;
+                if (fallback.Count > 1)
+                    r.FallbackMultiCandidateRows++;
+                var distinctExisting = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var v in fallback)
+                    if (!string.IsNullOrWhiteSpace(v.Translated)) distinctExisting.Add(v.Translated);
+                if (distinctExisting.Count > 1)
+                    r.FallbackAmbiguousRows++;
                 ApplyRow(row, fallback);
                 matched++;
+                matchedFallback++;
                 handled[i] = true;
             }
         }
@@ -852,18 +891,43 @@ public static class GamePatch
                 r.MissingSamples.Add($"{row.File}:{row.Locator} 「{ShortPreview(row.Original)}」");
         }
 
+        // F-27：依据“原译文 → 最终计划译文”统一归类，保证 Filled/Updated/ExistingKept/AlreadySame 四个集合互不相交，
+        // 且 Filled + Updated == plan.Changes.Count == ChangedSegments（不含改回原值的段）。
+        var filled = new HashSet<Segment>();
+        var updated = new HashSet<Segment>();
+        var kept = new HashSet<Segment>();
+        var same = new HashSet<Segment>();
         foreach (var kv in planned)
         {
             var seg = kv.Key;
             var view = viewsBySegment[seg];
             var old = view.Translated;
-            if (string.Equals(old, kv.Value, StringComparison.Ordinal)) continue;
+            if (string.Equals(old, kv.Value, StringComparison.Ordinal))
+            {
+                // 最终值等于原译文（例如先被覆盖后又改回原值）：没有实际变更，不重复计入 Filled/Updated。
+                if (sawKept.Contains(seg)) kept.Add(seg);
+                else if (sawSame.Contains(seg)) same.Add(seg);
+                continue;
+            }
+            if (string.IsNullOrWhiteSpace(old)) filled.Add(seg);
+            else updated.Add(seg);
             plan.Changes.Add(new Change
             {
                 Segment = seg, OldTranslated = old, OldFailed = view.Failed, OldError = view.Error, NewTranslated = kv.Value
             });
         }
+        foreach (var seg in touched)
+        {
+            if (planned.ContainsKey(seg)) continue;
+            if (sawKept.Contains(seg)) kept.Add(seg);
+            else if (sawSame.Contains(seg)) same.Add(seg);
+        }
         r.Matched = matched;
+        r.MatchedExact = matchedExact;
+        r.MatchedByOriginalFallback = matchedFallback;
+        r.ExactMatchedSegments = exactTouched.Count;
+        r.FallbackMatchedSegments = fallbackTouched.Count;
+        r.FallbackChangedSegments = fallbackTouched.Count(s => filled.Contains(s) || updated.Contains(s));
         r.Filled = filled.Count;
         r.Updated = updated.Count;
         r.ExistingKept = kept.Count;
@@ -887,6 +951,19 @@ public static class GamePatch
         if (applied) sb.Append($"、保留已有 {r.ExistingKept} 条");
         sb.Append($"、已相同 {r.AlreadySame} 条");
         if (r.ExistingChanged > 0) sb.Append($"（已有译文不同共 {r.ExistingChanged} 条）");
+        sb.Append($"；行匹配分项：精确匹配(File+Locator) {r.MatchedExact} 行 / 按原文回填 {r.MatchedByOriginalFallback} 行");
+        if (r.MatchedByOriginalFallback > 0)
+        {
+            sb.Append($"（精确匹配命中 {r.ExactMatchedSegments} 段；按原文回填命中 {r.FallbackMatchedSegments} 段，其中{(applied ? "已写入" : "预计写入")} {r.FallbackChangedSegments} 段）");
+            sb.Append("；风险提示：按原文回填只按相同原文匹配、忽略文件/上下文，可能串到不同角色/上下文的同原文段");
+            var risks = new List<string>();
+            if (r.FallbackCrossFileRows > 0) risks.Add($"跨文件 {r.FallbackCrossFileRows} 行");
+            if (r.FallbackCrossLocatorRows > 0) risks.Add($"位置(Locator)不同 {r.FallbackCrossLocatorRows} 行");
+            if (r.FallbackMultiCandidateRows > 0) risks.Add($"一行命中多段 {r.FallbackMultiCandidateRows} 行");
+            if (r.FallbackAmbiguousRows > 0) risks.Add($"同原文已有多种译文 {r.FallbackAmbiguousRows} 行");
+            if (risks.Count > 0) sb.Append("（" + string.Join("、", risks) + "）");
+            sb.Append("，请核对");
+        }
         if (r.ControlCodeSkipped > 0) sb.Append($"；控制码结构不一致跳过 {r.ControlCodeSkipped} 行");
         if (r.MissingSamples.Count > 0) sb.Append("；未匹配示例：" + string.Join("；", r.MissingSamples));
         if (r.ControlCodeSamples.Count > 0) sb.Append("；控制码跳过示例：" + string.Join("；", r.ControlCodeSamples));

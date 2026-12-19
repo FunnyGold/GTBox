@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Input;
+using System.Runtime.InteropServices;
 
 namespace GTBox.App.Views;
 
@@ -122,7 +123,9 @@ public partial class ClipboardTranslateWindow : Window
         {
             var text = TargetBox.Text ?? "";
             if (text.Length == 0) return;
-            Clipboard.SetText(text);
+            // F-33：剪贴板被其它进程短暂占用时最多重试 3 次、间隔 50ms；失败保留原“复制失败：原始异常消息”提示，
+            // 不改写译文框/原文框内容。
+            ClipboardRetryPolicy.Run(() => Clipboard.SetText(text));
             StatusText.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x6E, 0x67, 0x58));
             StatusText.Text = "已复制译文到剪贴板。";
         }

@@ -184,9 +184,28 @@ public partial class MainViewModel
                        !string.Equals(preview.GameIdHint, project.GameId, StringComparison.OrdinalIgnoreCase)
             ? "提示：补丁来自另一个项目（GameId 仅作提示，不作为信任/匹配依据）。\n"
             : "";
+        // F-28：明确区分精确匹配与按原文回填（泛匹配），并提示跨文件/多候选/多译文风险；默认匹配策略不变。
+        var fallbackRisk = "";
+        if (preview.MatchedByOriginalFallback > 0)
+        {
+            var risks = new List<string>();
+            if (preview.FallbackCrossFileRows > 0) risks.Add($"跨文件 {preview.FallbackCrossFileRows} 行");
+            if (preview.FallbackCrossLocatorRows > 0) risks.Add($"位置(Locator)不同 {preview.FallbackCrossLocatorRows} 行");
+            if (preview.FallbackMultiCandidateRows > 0) risks.Add($"一行命中多段 {preview.FallbackMultiCandidateRows} 行");
+            if (preview.FallbackAmbiguousRows > 0) risks.Add($"同原文已有多种译文 {preview.FallbackAmbiguousRows} 行");
+            fallbackRisk = $"· 行匹配分项：精确匹配（File+Locator）{preview.MatchedExact} 行 / 按原文回填 {preview.MatchedByOriginalFallback} 行\n" +
+                           $"  – 精确匹配命中 {preview.ExactMatchedSegments} 段；按原文回填命中 {preview.FallbackMatchedSegments} 段，其中预计写入 {preview.FallbackChangedSegments} 段\n" +
+                           "  – 风险提示：按原文回填只按相同原文匹配、忽略文件/位置/上下文，可能串到不同角色/上下文的同原文段；" +
+                           (risks.Count > 0 ? "本次涉及：" + string.Join("、", risks) + "。请仔细核对。" : "请仔细核对。") + "\n";
+        }
+        else
+        {
+            fallbackRisk = $"· 行匹配分项：精确匹配（File+Locator）{preview.MatchedExact} 行 / 按原文回填 {preview.MatchedByOriginalFallback} 行\n";
+        }
         var msg = $"补丁包已通过完整性校验（来源：{(string.IsNullOrWhiteSpace(preview.GameTitle) ? "未命名" : preview.GameTitle)}，{preview.SourceLang} → {preview.TargetLang}）。\n{hintLine}\n" +
                   $"预检结果：\n" +
                   $"· 补丁共 {preview.RowsTotal} 行，匹配当前项目 {preview.Matched} 行；未匹配忽略 {preview.Missing} 行\n" +
+                  fallbackRisk +
                   $"· 未译将被填充：{preview.Filled} 条\n" +
                   $"· 已有译文不同、将被保留（默认 skipExisting）：{preview.ExistingKept} 条\n" +
                   $"· 已有译文与补丁相同（无需改动）：{preview.AlreadySame} 条\n" +

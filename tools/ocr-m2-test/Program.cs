@@ -712,6 +712,104 @@ internal static class Program
             !blankVm.Ok && blankVm.ErrorCode == OcrErrorCode.NoText && _mock.RequestCount == reqBeforeBlankVm && blankVm.TranslatedText == "",
             $"code={blankVm.ErrorCode} requests={_mock.RequestCount} error=<<<{blankVm.Error}>>>");
 
+        // ─────────────────────────── G. H1 低项修复回归（F-11/F-12/F-13） ───────────────────────────
+        Section("G. H1 低项修复（F-11 结构化 OCR 结果/超时隔离、F-12 空值校验、F-13 英文标点空格保留）");
+
+        // F-13：英文标点后的空格保留；仅 CJK 字符/全角标点旁（或紧跟 CJK 的 ASCII 句读）收拢空格。
+        var f13En1 = OcrTextNormalizer.NormalizeLine("Hello world. Next");
+        Check("F-13 英文句子句号后的空格保留：Hello world. Next", f13En1 == "Hello world. Next", f13En1);
+        var f13En2 = OcrTextNormalizer.NormalizeLine("Note: 日本語");
+        Check("F-13 英文冒号标签后接日文的空格保留：Note: 日本語", f13En2 == "Note: 日本語", f13En2);
+        var f13En3 = OcrTextNormalizer.NormalizeLine("Version 1.0, 世界");
+        Check("F-13 版本/数值逗号后接中文的空格保留：Version 1.0, 世界", f13En3 == "Version 1.0, 世界", f13En3);
+        var f13En4 = OcrTextNormalizer.NormalizeLine("Hello, world! 日本語");
+        Check("F-13 英文逗号/感叹号后的空格保留：Hello, world! 日本語", f13En4 == "Hello, world! 日本語", f13En4);
+        var f13Mix1 = OcrTextNormalizer.NormalizeLine("Note: 日本語 の 説 明");
+        Check("F-13 英文标签保留原空格，仅其后的日文 CJK 空格收拢：Note: 日本語の説明", f13Mix1 == "Note: 日本語の説明", f13Mix1);
+        var f13Mix2 = OcrTextNormalizer.NormalizeLine("日 本 語 : テスト");
+        Check("F-13 CJK 后紧跟 ASCII 冒号贴合并保留冒号后空格：日本語: テスト", f13Mix2 == "日本語: テスト", f13Mix2);
+        var f13Mix3 = OcrTextNormalizer.NormalizeLine("日本語 ！ Next");
+        Check("F-13 全角感叹号贴 CJK，其后英文前空格保留：日本語！ Next", f13Mix3 == "日本語！ Next", f13Mix3);
+        var f13Mix4 = OcrTextNormalizer.NormalizeLine("「 勇 者 」");
+        Check("F-13 全角引号与 CJK 之间空格收拢：「勇者」", f13Mix4 == "「勇者」", f13Mix4);
+        var f13Num = OcrTextNormalizer.NormalizeLine("価格 1,000 円");
+        Check("F-13 数值千分位逗号与英文/数字空格保留：価格 1,000 円", f13Num == "価格 1,000 円", f13Num);
+        var f13Ab = OcrTextNormalizer.NormalizeLine("A 日本 B 語 C");
+        Check("F-13 ASCII 字母与 CJK 两侧边界空格保留：A 日本 B 語 C", f13Ab == "A 日本 B 語 C", f13Ab);
+        var f13JaQ = OcrTextNormalizer.NormalizeLine("宿 屋 で 休 ん で い く か い ?");
+        Check("F-13 回归：句尾 CJK 紧跟 ASCII '?' 仍贴合并保留感叹/疑问语义：宿屋で休んでいくかい?", f13JaQ == "宿屋で休んでいくかい?", f13JaQ);
+        var f13En5 = OcrTextNormalizer.NormalizeLine("Well... What?! Yes; ok: fine.");
+        Check("F-13 纯英文省略号/连续标点/分号冒号句号空格不变", f13En5 == "Well... What?! Yes; ok: fine.", f13En5);
+
+        // F-12：TranslateRecognizedAsync（字符串委托重载）两个空值分别校验，不再出现两边相同的三元。
+        var f12NullRec = await ScreenOcrService.TranslateRecognizedAsync((OcrRecognitionResult?)null,
+            (Func<string, CancellationToken, Task<string>>)((text, token) => Task.FromResult("SHOULD_NOT_RUN")));
+        Check("F-12 recognition=null → InvalidArgument 且错误为『识别结果为空。』，不调用委托",
+            !f12NullRec.Ok && f12NullRec.ErrorCode == OcrErrorCode.InvalidArgument && f12NullRec.Error == "识别结果为空。", $"code={f12NullRec.ErrorCode} err=<<<{f12NullRec.Error}>>>");
+        var f12NullDelegate = await ScreenOcrService.TranslateRecognizedAsync(recJa,
+            (Func<string, CancellationToken, Task<string>>)null!);
+        Check("F-12 translate=null（识别结果非空）→ InvalidArgument 且错误为『翻译委托为空。』",
+            !f12NullDelegate.Ok && f12NullDelegate.ErrorCode == OcrErrorCode.InvalidArgument && f12NullDelegate.Error == "翻译委托为空。",
+            $"code={f12NullDelegate.ErrorCode} err=<<<{f12NullDelegate.Error}>>>");
+        var f12BothNull = await ScreenOcrService.TranslateRecognizedAsync((OcrRecognitionResult?)null,
+            (Func<string, CancellationToken, Task<string>>)null!);
+        Check("F-12 两者都为 null 时优先报告识别结果为空（顺序明确）",
+            !f12BothNull.Ok && f12BothNull.ErrorCode == OcrErrorCode.InvalidArgument && f12BothNull.Error == "识别结果为空。",
+            $"code={f12BothNull.ErrorCode} err=<<<{f12BothNull.Error}>>>");
+
+        // F-11：OcrService 新增结构化结果（每次调用独立），且不依赖共享静态 LastError。
+        var detOk = await OcrService.RecognizePngDetailedAsync(jaPng, jaResolved.WindowsTag);
+        Check("F-11 RecognizePngDetailedAsync 有效日文图：Ok=true、Error 为 null、Lines 非空、Diagnostics 含 bitmap/lines 诊断",
+            detOk.Ok && detOk.Error is null && detOk.Lines.Count >= 1 && detOk.Diagnostics.Contains("bitmap=") && detOk.Diagnostics.Contains("lines="),
+            $"Ok={detOk.Ok} error=<<<{detOk.Error}>>> lines={detOk.Lines.Count} diag=<<<{detOk.Diagnostics}>>>");
+        var detBlank = await OcrService.RecognizePngDetailedAsync(blankPng, enResolved.WindowsTag);
+        Check("F-11 RecognizePngDetailedAsync 合法空图：Ok=true、Error 为 null、Lines=0（与引擎异常可区分）",
+            detBlank.Ok && detBlank.Error is null && detBlank.Lines.Count == 0, $"Ok={detBlank.Ok} error=<<<{detBlank.Error}>>> lines={detBlank.Lines.Count}");
+        var detLegacyWarm = await OcrService.RecognizePngAsync(blankPng, enResolved.WindowsTag);
+        var legacyBeforeDetailed = OcrService.LastError;
+        var detBad = await OcrService.RecognizePngDetailedAsync(new byte[] { 1, 2, 3, 4, 5 }, enResolved.WindowsTag);
+        Check("F-11 RecognizePngDetailedAsync 坏图：Ok=false、Error/Diagnostics 以『识别异常』开头且包含异常类型，Lines 为空",
+            !detBad.Ok && (detBad.Error ?? "").StartsWith("识别异常", StringComparison.Ordinal) && detBad.Error!.Contains("：")
+            && detBad.Diagnostics == detBad.Error && detBad.Lines.Count == 0,
+            $"Ok={detBad.Ok} error=<<<{detBad.Error}>>> lines={detBad.Lines.Count}");
+        Check("F-11 结构化入口不写共享静态 OcrService.LastError（详细调用前后 LastError 不变）",
+            detLegacyWarm.Count == 0 && OcrService.LastError == legacyBeforeDetailed && legacyBeforeDetailed is not null && legacyBeforeDetailed.Contains("lines=0"),
+            $"before=<<<{legacyBeforeDetailed}>>> after=<<<{OcrService.LastError}>>>");
+
+        // 场景 1：旧静态 LastError 仍是失败诊断时，另一个成功返回空列表的 ScreenOcrService 调用不得被误判为 EngineFailure。
+        var legacyBad = await OcrService.RecognizePngAsync(new byte[] { 9, 8, 7 }, enResolved.WindowsTag);
+        var staticFailure = OcrService.LastError ?? "";
+        var blankAfterStaticFailure = await ScreenOcrService.RecognizePngAsync(blankPng, "en-US");
+        Check("F-11 共享 LastError 残留『识别异常』时，合法空图仍为 Ok=true/IsEmpty=true（旧实现会误报 EngineFailure）",
+            legacyBad.Count == 0 && staticFailure.StartsWith("识别异常", StringComparison.Ordinal)
+            && blankAfterStaticFailure.Ok && blankAfterStaticFailure.IsEmpty && blankAfterStaticFailure.ErrorCode == OcrErrorCode.None,
+            $"static=<<<{staticFailure}>>> Ok={blankAfterStaticFailure.Ok} code={blankAfterStaticFailure.ErrorCode} empty={blankAfterStaticFailure.IsEmpty}");
+
+        // 场景 2：并发调用互不污染——坏图结构化识别与合法空图结构化识别同时在跑，各自结果/诊断独立。
+        var concurrentBad = OcrService.RecognizePngDetailedAsync(new byte[] { 1, 3, 5, 7 }, enResolved.WindowsTag);
+        var concurrentGood = OcrService.RecognizePngDetailedAsync(blankPng, enResolved.WindowsTag);
+        await Task.WhenAll(concurrentBad, concurrentGood);
+        Check("F-11 并发调用隔离：坏图结果失败、空图结果成功且诊断互不覆盖（不共享静态状态）",
+            !concurrentBad.Result.Ok && concurrentBad.Result.Lines.Count == 0 && concurrentBad.Result.Diagnostics.StartsWith("识别异常", StringComparison.Ordinal)
+            && concurrentGood.Result.Ok && concurrentGood.Result.Error is null && concurrentGood.Result.Lines.Count == 0,
+            $"bad=Ok:{concurrentBad.Result.Ok} diag=<<<{concurrentBad.Result.Diagnostics}>>> good=Ok:{concurrentGood.Result.Ok} err=<<<{concurrentGood.Result.Error}>>> diag=<<<{concurrentGood.Result.Diagnostics}>>>");
+
+        // 场景 3：超时后底层识别任务继续收尾，但不得写共享静态状态；等待足够时间后 LastError 仍保持原值，且后续调用正常。
+        var legacyWarm2 = await OcrService.RecognizePngAsync(blankPng, enResolved.WindowsTag);
+        var staticBeforeTimeout = OcrService.LastError;
+        var timedOut = await ScreenOcrService.RecognizePngAsync(jaPng, jaResolved.WindowsTag, TimeSpan.FromMilliseconds(1));
+        var immediateStaticAfter = OcrService.LastError;
+        await Task.Delay(2500);
+        var lateStaticAfter = OcrService.LastError;
+        var blankAfterTimeout = await ScreenOcrService.RecognizePngAsync(blankPng, "en-US");
+        Check("F-11 1ms 超时：调用方得到 Timeout（放弃等待）而非假成功/异常",
+            !timedOut.Ok && timedOut.ErrorCode == OcrErrorCode.Timeout && timedOut.Error.Contains("超时"),
+            $"Ok={timedOut.Ok} code={timedOut.ErrorCode} err=<<<{timedOut.Error}>>>");
+        Check("F-11 超时后底层任务继续完成期间不再写 OcrService.LastError（立即/2.5s 后均与超时前一致），后续空图 OCR 仍为 Ok+IsEmpty",
+            legacyWarm2.Count == 0 && immediateStaticAfter == staticBeforeTimeout && lateStaticAfter == staticBeforeTimeout
+            && blankAfterTimeout.Ok && blankAfterTimeout.IsEmpty,
+            $"before=<<<{staticBeforeTimeout}>>> immediate=<<<{immediateStaticAfter}>>> late=<<<{lateStaticAfter}>>> blankOk={blankAfterTimeout.Ok} code={blankAfterTimeout.ErrorCode}");
+
         return _fail == 0 ? 0 : 1;
     }
 
