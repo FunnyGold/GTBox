@@ -4008,7 +4008,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                              s.Translated.Contains(SearchText, StringComparison.OrdinalIgnoreCase));
         int limit = 3000;
         foreach (var s in q.Take(limit)) Segments.Add(s);
-        if (q.Count() > limit) StatusText = $"列表只显示前 {limit} 条，请用搜索缩小范围";
+        // 列表截断只影响显示，不该覆盖调用方刚刚写入的“翻译完成/已停止/预算中止”等状态文案。
+        if (q.Count() > limit) Log.Info($"列表只显示前 {limit} 条（当前筛选共 {q.Count()} 条）；请用搜索缩小范围");
         RefreshLanguageHistogram();
         RefreshStats();
     }
