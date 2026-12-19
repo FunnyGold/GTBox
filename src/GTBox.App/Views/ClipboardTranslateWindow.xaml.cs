@@ -8,6 +8,8 @@ public partial class ClipboardTranslateWindow : Window
 {
     public event Action? RetryRequested;
     private string _lastSource = "";
+    public bool IsOcrMode { get; private set; }
+    public string SourceText => SourceBox.Text ?? "";
 
     public ClipboardTranslateWindow()
     {
@@ -17,6 +19,9 @@ public partial class ClipboardTranslateWindow : Window
 
     public void ShowLoading(string source)
     {
+        IsOcrMode = false;
+        SourceLabel.Text = "原文（读取自剪贴板，只读）";
+        SourceBox.IsReadOnly = true;
         _lastSource = source;
         SourceBox.Text = source;
         TargetBox.Text = "";
@@ -28,6 +33,9 @@ public partial class ClipboardTranslateWindow : Window
 
     public void ShowResult(string source, string translated, string status)
     {
+        IsOcrMode = false;
+        SourceLabel.Text = "原文（读取自剪贴板，只读）";
+        SourceBox.IsReadOnly = true;
         _lastSource = source;
         SourceBox.Text = source;
         TargetBox.Text = translated;
@@ -39,12 +47,56 @@ public partial class ClipboardTranslateWindow : Window
 
     public void ShowError(string source, string error)
     {
+        IsOcrMode = false;
+        SourceLabel.Text = "原文（读取自剪贴板，只读）";
+        SourceBox.IsReadOnly = true;
         _lastSource = source;
         SourceBox.Text = source;
         TargetBox.Text = "";
         StatusText.Text = "翻译失败：" + error;
         StatusText.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xC8, 0x25, 0x1C));
         CopyButton.IsEnabled = false;
+        RetryButton.IsEnabled = true;
+    }
+
+    /// <summary>H1-M2：OCR 识别/翻译进行中（保留原文可编辑框，清空译文）。</summary>
+    public void ShowOcrLoading(string lang)
+    {
+        IsOcrMode = true;
+        SourceLabel.Text = "原文（OCR 识别中，可能漏字；识别完成后可直接修改再点“重新翻译”）";
+        SourceBox.IsReadOnly = true;
+        SourceBox.Text = "";
+        TargetBox.Text = "";
+        StatusText.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x6E, 0x67, 0x58));
+        StatusText.Text = $"正在识别截图文字（OCR 语言 {lang}）…";
+        CopyButton.IsEnabled = false;
+        RetryButton.IsEnabled = false;
+    }
+
+    /// <summary>H1-M2：修改后的 OCR 原文正在重译（不清空可编辑原文）。</summary>
+    public void ShowOcrBusy(string status)
+    {
+        IsOcrMode = true;
+        SourceBox.IsReadOnly = false;
+        TargetBox.Text = "";
+        StatusText.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x6E, 0x67, 0x58));
+        StatusText.Text = status;
+        CopyButton.IsEnabled = false;
+        RetryButton.IsEnabled = false;
+    }
+
+    /// <summary>H1-M2：显示 OCR 结果；原文可编辑（修正漏字后点“重新翻译”只重译，不重新截图/OCR）。</summary>
+    public void ShowOcrResult(string source, string translated, string status)
+    {
+        IsOcrMode = true;
+        SourceLabel.Text = "原文（OCR 可能有漏字/误读；可直接修改，再点“重新翻译”）";
+        SourceBox.IsReadOnly = false;
+        _lastSource = source;
+        SourceBox.Text = source;
+        TargetBox.Text = translated;
+        StatusText.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x6E, 0x67, 0x58));
+        StatusText.Text = status;
+        CopyButton.IsEnabled = !string.IsNullOrWhiteSpace(translated);
         RetryButton.IsEnabled = true;
     }
 

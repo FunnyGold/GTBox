@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.86.1" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.87.0" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -784,6 +784,17 @@
                         <Button Click="OnClipboardTranslateClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
                                 ToolTip="剪贴板翻译：读取剪贴板里的文本→用当前引擎/术语/缓存/预算翻译→显示可复制的悬浮译文窗口。任何时候按全局热键 Ctrl+Alt+Shift+F9 也可触发（不读屏幕、不写游戏文件）" AutomationProperties.Name="剪贴板翻译">
                             <TextBlock Text="剪贴板翻译" Foreground="#17140F" FontSize="10.5"/>
+                        </Button>
+                        <TextBlock Text="OCR 语言" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="2,0,4,2"/>
+                        <ComboBox x:Name="OcrLanguageCombo" Style="{StaticResource CCombo}" Width="112" Height="26" SelectedIndex="0" Margin="0,0,5,2" VerticalAlignment="Center"
+                                  ToolTip="截图取词使用的 OCR 语言（显式选择，不按错误语言识别；会同步翻译源语言）" AutomationProperties.Name="截图OCR语言">
+                            <ComboBoxItem Content="日语 ja-JP" Tag="ja-JP" Foreground="#17140F"/>
+                            <ComboBoxItem Content="英语 en-US" Tag="en-US" Foreground="#17140F"/>
+                            <ComboBoxItem Content="中文 zh-CN" Tag="zh-CN" Foreground="#17140F"/>
+                        </ComboBox>
+                        <Button Click="OnScreenshotOcrClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                                ToolTip="截图取词翻译：全屏遮罩框选区域→Windows OCR 识别（按左侧所选语言，日文自动去字间空格）→复用引擎/术语/缓存/预算翻译→浮窗可修改 OCR 原文后重译。也可按 Ctrl+Alt+Shift+F8 触发（只截取你框选的区域，不自动保存图片/不写游戏文件）" AutomationProperties.Name="截图取词翻译">
+                            <TextBlock Text="截图取词…" Foreground="#17140F" FontSize="10.5"/>
                         </Button>
                         <Button Command="{Binding EstimateTranslationCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
                                 ToolTip="开跑前预估本轮请求数/tokens/费用/耗时（只读本地计算：不调用模型、不产生费用、不改项目/设置；按当前主引擎单价，0 单价显示费用未知）" AutomationProperties.Name="预估翻译费用">
