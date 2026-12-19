@@ -252,9 +252,8 @@ public static class AssetPack
         var glossaryItems = new List<AssetPackGlossaryItem>();
         if (options.IncludeGlossary)
         {
-            List<GlossaryEntry> entries;
-            try { entries = glossary!.Entries.ToList(); }
-            catch (ArgumentException) { entries = glossary!.Entries.ToArray().ToList(); }
+            // 经 GlossaryStore 的受锁快照读取，避免与后台导入/保存交错读出半更新列表（F-08）。
+            var entries = glossary!.SnapshotEntries();
             var seen = new HashSet<string>(StringComparer.Ordinal);
             foreach (var e in entries)
             {
@@ -762,54 +761,6 @@ public static class AssetPack
             ArchiveSha256 = contents.ArchiveSha256
         };
 
-        // 计划术语变更
-        var toAdd = new List<GlossaryEntry>();
-        var toUpdate = new List<(GlossaryEntry existing, AssetPackGlossaryItem incoming)>();
-        var seenGlossary = new HashSet<string>(StringComparer.Ordinal);
-        var working = new Dictionary<string, GlossaryEntry>(StringComparer.Ordinal);
-        foreach (var ex in glossary.Entries)
-        {
-            if (ex is null || string.IsNullOrWhiteSpace(ex.Source)) continue;
-            working.TryAdd((ex.Source ?? "").Trim() + "\u0001" + (ex.GameId ?? "").Trim(), ex);
-        }
-        if (strategy.ImportGlossary)
-        {
-            foreach (var item in contents.Glossary)
-            {
-                if (gscope == "global" && item.Scope != "global") { result.GlossaryScopeSkipped++; continue; }
-                if (gscope == "project" && item.Scope != "project") { result.GlossaryScopeSkipped++; continue; }
-                var targetGame = item.Scope == "global" ? "" : currentGameId;
-                if (item.Scope == "project" && targetGame.Length == 0) { result.GlossaryNoProjectSkipped++; continue; }
-                var source = item.Source.Trim();
-                var key = source + "\u0001" + targetGame;
-                if (!seenGlossary.Add(key)) { result.GlossaryDuplicatesSkipped++; continue; }
-
-                if (!working.TryGetValue(key, out var cur))
-                {
-                    var ne = new GlossaryEntry
-                    {
-                        Source = source, Target = item.Target ?? "", Category = item.Category ?? "", Enabled = item.Enabled,
-                        Note = item.Note ?? "", CaseSensitive = item.CaseSensitive, Aliases = item.Aliases ?? "",
-                        Locked = item.Locked, Origin = "资产包", GameId = targetGame, Hits = 0
-                    };
-                    working[key] = ne;
-                    toAdd.Add(ne);
-                    result.GlossaryAdded++;
-                    continue;
-                }
-                var same = string.Equals(cur.Target ?? "", item.Target ?? "", StringComparison.Ordinal)
-                           && cur.Enabled == item.Enabled && cur.CaseSensitive == item.CaseSensitive
-                           && string.Equals(cur.Category ?? "", item.Category ?? "", StringComparison.Ordinal)
-                           && string.Equals(cur.Note ?? "", item.Note ?? "", StringComparison.Ordinal)
-                           && string.Equals(cur.Aliases ?? "", item.Aliases ?? "", StringComparison.Ordinal);
-                if (same) { result.GlossaryUnchanged++; continue; }
-                if (conflict == "skip") { result.GlossaryConflictsSkipped++; continue; }
-                if (cur.Locked) { result.GlossaryLockedSkipped++; continue; }
-                toUpdate.Add((cur, item));
-                result.GlossaryUpdated++;
-            }
-        }
-
         // 计划 TM 变更（字符串作用域映射在本机生效）
         var incomingTm = new List<TranslationMemoryEntry>();
         if (strategy.ImportTranslationMemory)
@@ -837,73 +788,129 @@ public static class AssetPack
             }
         }
 
-        // 阶段 2：应用（DryRun 只算不改）
-        TranslationMemoryMergeResult merge;
-        if (strategy.DryRun)
+        // 阶段 2：术语计划 → 应用 → 落盘/失败回滚，全部在 GlossaryStore._gate 内作为一次原子事务完成（F-08）。
+        // 后台翻译的 ActiveFor/Protect/SnapshotEntries 以及 Save/Load/RefreshIfChanged 都持同一把 _gate，
+        // 因此读端只能看到事务前的完整术语表或提交后的完整术语表，不会看到逐个 Add 的中间列表，
+        // 也不会看到回滚 Clear/AddRange 时的半列表。SaveOrThrow/Save 内部同为 lock(_gate)（同线程可重入），
+        // 跨进程命名锁仍在 SaveOrThrow 内部按“先进程内 _gate、后命名互斥量”的顺序获取。
+        return glossary.WithGate(() =>
         {
-            merge = tm.Merge(incomingTm, dryRun: true);
-        }
-        else
-        {
-            var glossarySnapshot = glossary.Entries.ToList();
-            var updatedBackups = toUpdate.Select(u => (u.existing,
-                Target: u.existing.Target, Enabled: u.existing.Enabled, CaseSensitive: u.existing.CaseSensitive,
-                Category: u.existing.Category, Note: u.existing.Note, Aliases: u.existing.Aliases,
-                Locked: u.existing.Locked, Origin: u.existing.Origin, History: u.existing.History)).ToList();
-            var tmSnapshot = tm.Snapshot();
-            var glossaryTouched = false;
-            try
+            // 计划术语变更（锁内读取当前表，避免与保存/其它导入/UI 交错读到半更新状态）
+            var toAdd = new List<GlossaryEntry>();
+            var toUpdate = new List<(GlossaryEntry existing, AssetPackGlossaryItem incoming)>();
+            var seenGlossary = new HashSet<string>(StringComparer.Ordinal);
+            var working = new Dictionary<string, GlossaryEntry>(StringComparer.Ordinal);
+            foreach (var ex in glossary.Entries)
             {
-                if (toAdd.Count > 0 || toUpdate.Count > 0)
-                {
-                    glossaryTouched = true;
-                    foreach (var (cur, item) in toUpdate)
-                    {
-                        cur.Target = item.Target ?? "";
-                        cur.Enabled = item.Enabled;
-                        cur.CaseSensitive = item.CaseSensitive;
-                        cur.Category = item.Category ?? "";
-                        cur.Note = item.Note ?? "";
-                        cur.Aliases = item.Aliases ?? "";
-                        cur.Origin = "资产包";
-                        if (item.Locked) cur.Locked = true;
-                    }
-                    foreach (var ne in toAdd) glossary.Entries.Add(ne);
-                    glossary.SaveOrThrow();
-                }
-                merge = tm.Merge(incomingTm, dryRun: false);
+                if (ex is null || string.IsNullOrWhiteSpace(ex.Source)) continue;
+                working.TryAdd((ex.Source ?? "").Trim() + "\u0001" + (ex.GameId ?? "").Trim(), ex);
             }
-            catch (Exception ex)
+            if (strategy.ImportGlossary)
             {
-                // 回滚：术语表恢复到导入前内存状态并尽力落盘；TM 恢复快照。
+                foreach (var item in contents.Glossary)
+                {
+                    if (gscope == "global" && item.Scope != "global") { result.GlossaryScopeSkipped++; continue; }
+                    if (gscope == "project" && item.Scope != "project") { result.GlossaryScopeSkipped++; continue; }
+                    var targetGame = item.Scope == "global" ? "" : currentGameId;
+                    if (item.Scope == "project" && targetGame.Length == 0) { result.GlossaryNoProjectSkipped++; continue; }
+                    var source = item.Source.Trim();
+                    var key = source + "\u0001" + targetGame;
+                    if (!seenGlossary.Add(key)) { result.GlossaryDuplicatesSkipped++; continue; }
+
+                    if (!working.TryGetValue(key, out var cur))
+                    {
+                        var ne = new GlossaryEntry
+                        {
+                            Source = source, Target = item.Target ?? "", Category = item.Category ?? "", Enabled = item.Enabled,
+                            Note = item.Note ?? "", CaseSensitive = item.CaseSensitive, Aliases = item.Aliases ?? "",
+                            Locked = item.Locked, Origin = "资产包", GameId = targetGame, Hits = 0
+                        };
+                        working[key] = ne;
+                        toAdd.Add(ne);
+                        result.GlossaryAdded++;
+                        continue;
+                    }
+                    var same = string.Equals(cur.Target ?? "", item.Target ?? "", StringComparison.Ordinal)
+                               && cur.Enabled == item.Enabled && cur.CaseSensitive == item.CaseSensitive
+                               && string.Equals(cur.Category ?? "", item.Category ?? "", StringComparison.Ordinal)
+                               && string.Equals(cur.Note ?? "", item.Note ?? "", StringComparison.Ordinal)
+                               && string.Equals(cur.Aliases ?? "", item.Aliases ?? "", StringComparison.Ordinal);
+                    if (same) { result.GlossaryUnchanged++; continue; }
+                    if (conflict == "skip") { result.GlossaryConflictsSkipped++; continue; }
+                    if (cur.Locked) { result.GlossaryLockedSkipped++; continue; }
+                    toUpdate.Add((cur, item));
+                    result.GlossaryUpdated++;
+                }
+            }
+
+            // 应用（DryRun 只算不改）
+            TranslationMemoryMergeResult merge;
+            if (strategy.DryRun)
+            {
+                merge = tm.Merge(incomingTm, dryRun: true);
+            }
+            else
+            {
+                var glossarySnapshot = glossary.Entries.ToList();
+                var updatedBackups = toUpdate.Select(u => (u.existing,
+                    Target: u.existing.Target, Enabled: u.existing.Enabled, CaseSensitive: u.existing.CaseSensitive,
+                    Category: u.existing.Category, Note: u.existing.Note, Aliases: u.existing.Aliases,
+                    Locked: u.existing.Locked, Origin: u.existing.Origin, History: u.existing.History)).ToList();
+                var tmSnapshot = tm.Snapshot();
+                var glossaryTouched = false;
                 try
                 {
-                    if (glossaryTouched)
+                    if (toAdd.Count > 0 || toUpdate.Count > 0)
                     {
-                        glossary.Entries.Clear();
-                        glossary.Entries.AddRange(glossarySnapshot);
-                        foreach (var b in updatedBackups)
+                        glossaryTouched = true;
+                        foreach (var (cur, item) in toUpdate)
                         {
-                            b.existing.Target = b.Target; b.existing.Enabled = b.Enabled; b.existing.CaseSensitive = b.CaseSensitive;
-                            b.existing.Category = b.Category; b.existing.Note = b.Note; b.existing.Aliases = b.Aliases;
-                            b.existing.Locked = b.Locked; b.existing.Origin = b.Origin; b.existing.History = b.History;
+                            cur.Target = item.Target ?? "";
+                            cur.Enabled = item.Enabled;
+                            cur.CaseSensitive = item.CaseSensitive;
+                            cur.Category = item.Category ?? "";
+                            cur.Note = item.Note ?? "";
+                            cur.Aliases = item.Aliases ?? "";
+                            cur.Origin = "资产包";
+                            if (item.Locked) cur.Locked = true;
                         }
-                        glossary.Save();
+                        foreach (var ne in toAdd) glossary.Entries.Add(ne);
+                        glossary.SaveOrThrow();
                     }
-                    tm.ReplaceAll(tmSnapshot);
+                    merge = tm.Merge(incomingTm, dryRun: false);
                 }
-                catch (Exception rollbackEx) { Log.Error("资产包导入回滚失败：" + rollbackEx.Message); }
-                throw new IOException("资产包导入落盘失败，已回滚到导入前状态：" + ex.Message, ex);
+                catch (Exception ex)
+                {
+                    // 回滚：术语表恢复到导入前内存状态并尽力落盘；TM 恢复快照。整个回滚仍在同一把 _gate 内完成。
+                    try
+                    {
+                        if (glossaryTouched)
+                        {
+                            glossary.Entries.Clear();
+                            glossary.Entries.AddRange(glossarySnapshot);
+                            foreach (var b in updatedBackups)
+                            {
+                                b.existing.Target = b.Target; b.existing.Enabled = b.Enabled; b.existing.CaseSensitive = b.CaseSensitive;
+                                b.existing.Category = b.Category; b.existing.Note = b.Note; b.existing.Aliases = b.Aliases;
+                                b.existing.Locked = b.Locked; b.existing.Origin = b.Origin; b.existing.History = b.History;
+                            }
+                            glossary.Save();
+                        }
+                        tm.ReplaceAll(tmSnapshot);
+                    }
+                    catch (Exception rollbackEx) { Log.Error("资产包导入回滚失败：" + rollbackEx.Message); }
+                    throw new IOException("资产包导入落盘失败，已回滚到导入前状态：" + ex.Message, ex);
+                }
             }
-        }
 
-        result.TmAdded = merge.Added;
-        result.TmUpdated = merge.Updated;
-        result.TmUnchanged = merge.Unchanged;
-        result.TmSkippedOlder = merge.SkippedOlder;
-        result.TmInvalidSkipped = merge.InvalidSkipped;
-        result.Summary = BuildSummary(result);
-        return result;
+            result.TmAdded = merge.Added;
+            result.TmUpdated = merge.Updated;
+            result.TmUnchanged = merge.Unchanged;
+            result.TmSkippedOlder = merge.SkippedOlder;
+            result.TmInvalidSkipped = merge.InvalidSkipped;
+            result.Summary = BuildSummary(result);
+            return result;
+        });
     }
 
     private static string BuildSummary(AssetPackImportResult r)

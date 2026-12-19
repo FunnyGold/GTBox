@@ -152,7 +152,9 @@ public partial class ConstructivistShellWindow
 
     private static void ShowIfHidden(ClipboardTranslateWindow win)
     {
-        if (win.IsLoaded && !win.IsVisible) win.Show();
+        // 注意：新建窗口第一次 Show() 之前 IsLoaded=false；这里不能用 IsLoaded 作为门槛，否则首次弹窗永远不显示。
+        // 已关闭的旧窗口不会走到这里（Closed 会清空 _clipboardTranslateWindow 并递增代际，IsAlive/IsCurrentRequest 已过滤）。
+        if (!win.IsVisible) win.Show();
     }
 
     private async Task TriggerClipboardTranslateAsync()
@@ -202,7 +204,9 @@ public partial class ConstructivistShellWindow
                 }
                 else
                 {
-                    var info = $"完成 · {result.ProviderName} · {(result.CacheHit ? "缓存命中（0 token）" : $"{result.TotalTokens} tokens")} · {result.ElapsedMs} ms";
+                    var shownProvider = result.FallbackUsed && !string.IsNullOrWhiteSpace(result.ActualProviderName) ? result.ActualProviderName : result.ProviderName;
+                    var tokenText = FormatTokenPart(result.TotalTokens, result.BilledTotalTokens, result.BilledRequests, result.Attempts, result.FallbackUsed, result.CacheHit);
+                    var info = $"完成 · {shownProvider} · {tokenText} · {result.ElapsedMs} ms";
                     win.ShowResult(result.SourceText, result.Text, info);
                 }
             }
@@ -262,9 +266,19 @@ public partial class ConstructivistShellWindow
     private static string FormatOcrTranslationInfo(OcrTranslateResult r, string lang)
     {
         var used = r.UsedLanguage ?? r.Recognition?.UsedLanguage ?? lang;
-        var info = $"完成 · OCR {used} · 截图 {r.CaptureElapsedMs}ms · 识别 {r.OcrElapsedMs}ms · 翻译 {r.TranslateElapsedMs}ms · {r.ProviderName}";
-        info += r.CacheHit ? " · 缓存命中（0 token）" : $" · {r.TotalTokens} tokens";
+        var shownProvider = r.FallbackUsed && !string.IsNullOrWhiteSpace(r.ActualProviderName) ? r.ActualProviderName : r.ProviderName;
+        var info = $"完成 · OCR {used} · 截图 {r.CaptureElapsedMs}ms · 识别 {r.OcrElapsedMs}ms · 翻译 {r.TranslateElapsedMs}ms · {shownProvider}";
+        info += " · " + FormatTokenPart(r.TotalTokens, r.BilledTotalTokens, r.BilledRequests, r.Attempts, r.FallbackUsed, r.CacheHit);
         return info;
+    }
+
+    /// <summary>F-07：回退场景下旧 TotalTokens 只含最后一次成功尝试；状态行改用所有尝试实际入账的 billed 合计并标注含回退。</summary>
+    private static string FormatTokenPart(long totalTokens, long billedTotal, int billedRequests, int attempts, bool fallbackUsed, bool cacheHit)
+    {
+        if (cacheHit) return "缓存命中（0 token）";
+        var tokens = billedTotal > 0 ? billedTotal : totalTokens;
+        var hadRetry = fallbackUsed || attempts > 1 || billedRequests > 1;
+        return hadRetry ? $"共 {tokens} tokens（含回退尝试）" : $"{tokens} tokens";
     }
 
     /// <summary>H1-M2：全屏遮罩框选→显式语言 OCR→归一化→复用 M1 翻译管线→可编辑原文的浮窗。</summary>
@@ -310,6 +324,15 @@ public partial class ConstructivistShellWindow
                 // Esc/右键取消：恢复之前隐藏的浮窗（保持原内容），不清空已有译文。
                 if (IsCurrentRequest(seq) && IsAlive(win))
                 {
+                    // F8 开始时已取消旧的 F9/OCR 在途请求；若旧窗还停在加载态，必须改成可重试/可重新框选的明确提示，
+                    // 否则恢复出来的是一个按钮全禁用、永远“正在翻译…”的僵尸窗。
+                    if (win.IsBusy)
+                    {
+                        if (win.IsOcrMode)
+                            win.ShowOcrResult(win.SourceText, "", "已取消正在进行的 OCR 翻译。可重新框选（点“重新翻译”）或按 Ctrl+Alt+Shift+F8 再试。", canRetranslate: !string.IsNullOrWhiteSpace(win.SourceText));
+                        else
+                            win.ShowResult(win.SourceText, "", "已取消正在进行的剪贴板翻译。原文保留；可点“重新翻译”或按 Ctrl+Alt+Shift+F9 再试。");
+                    }
                     win.Topmost = true;
                     ShowIfHidden(win);
                 }
@@ -419,7 +442,12 @@ public partial class ConstructivistShellWindow
             if (result.Ok)
             {
                 if (string.IsNullOrEmpty(result.Text)) win.ShowOcrResult(result.SourceText, "", "原文没有需要翻译的文本。");
-                else win.ShowOcrResult(result.SourceText, result.Text, $"已完成（重译修改后的原文）· {result.ProviderName} · {(result.CacheHit ? "缓存命中（0 token）" : $"{result.TotalTokens} tokens")} · {result.ElapsedMs} ms");
+                else
+                {
+                    var shownProvider = result.FallbackUsed && !string.IsNullOrWhiteSpace(result.ActualProviderName) ? result.ActualProviderName : result.ProviderName;
+                    var tokenText = FormatTokenPart(result.TotalTokens, result.BilledTotalTokens, result.BilledRequests, result.Attempts, result.FallbackUsed, result.CacheHit);
+                    win.ShowOcrResult(result.SourceText, result.Text, $"已完成（重译修改后的原文）· {shownProvider} · {tokenText} · {result.ElapsedMs} ms");
+                }
             }
             else if (result.IsBudgetBlocked) win.ShowOcrResult(result.SourceText, "", "未翻译：已达 token 预算上限（未发起请求）。");
             else if (result.IsCanceled) win.ShowOcrResult(result.SourceText, "", "已取消翻译。");

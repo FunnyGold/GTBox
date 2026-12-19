@@ -1,0 +1,171 @@
+[
+    {
+        "hwnd":  "0xCF057A",
+        "visible":  true,
+        "title":  "GTBox · 剪贴板翻译",
+        "name":  "GTBox 剪贴板翻译浮窗",
+        "cls":  "HwndWrapper[GTBox;;f0b56a20-af66-482c-ba39-61720720c333]",
+        "rect":  [
+                     660,
+                     335,
+                     600,
+                     410
+                 ]
+    },
+    {
+        "hwnd":  "0x7F09E0",
+        "visible":  false,
+        "title":  "Hidden Window",
+        "name":  "Hidden Window",
+        "cls":  "HwndWrapper[GTBox;;088fcc79-469d-4d49-a8d0-16dbb5bf85ba]",
+        "rect":  [
+                     260,
+                     260,
+                     1440,
+                     789
+                 ]
+    },
+    {
+        "hwnd":  "0x1150890",
+        "visible":  false,
+        "title":  "GroupyListen26780",
+        "name":  "GroupyListen26780",
+        "cls":  "Static",
+        "rect":  [
+                     -16000,
+                     -16000,
+                     0,
+                     0
+                 ]
+    },
+    {
+        "hwnd":  "0x3B091E",
+        "visible":  false,
+        "title":  "",
+        "name":  "",
+        "cls":  "HwndWrapper[GTBox;;1f0ed375-f87e-4022-af31-cfe124fc632d]",
+        "rect":  [
+                     0,
+                     0,
+                     136,
+                     39
+                 ]
+    },
+    {
+        "hwnd":  "0x33095E",
+        "visible":  false,
+        "title":  "",
+        "name":  "",
+        "cls":  "HwndWrapper[GTBox;;39334a9d-538a-477b-8b4e-7f974a85e297]",
+        "rect":  [
+                     0,
+                     0,
+                     136,
+                     39
+                 ]
+    },
+    {
+        "hwnd":  "0x630AF4",
+        "visible":  false,
+        "title":  "SystemResourceNotifyWindow",
+        "name":  "SystemResourceNotifyWindow",
+        "cls":  "HwndWrapper[GTBox;;09ed516e-10ee-487d-8375-558ba495a898]",
+        "rect":  [
+                     0,
+                     0,
+                     0,
+                     0
+                 ]
+    },
+    {
+        "hwnd":  "0x1A80A06",
+        "visible":  false,
+        "title":  "MediaContextNotificationWindow",
+        "name":  "MediaContextNotificationWindow",
+        "cls":  "HwndWrapper[GTBox;;9add6ac6-6ddc-4834-b3b3-5b026f00a078]",
+        "rect":  [
+                     0,
+                     0,
+                     0,
+                     0
+                 ]
+    },
+    {
+        "hwnd":  "0x380990",
+        "visible":  true,
+        "title":  "GTBox — 游戏翻译工作台",
+        "name":  "GTBox — 游戏翻译工作台",
+        "cls":  "HwndWrapper[GTBox;;6decf063-a3c5-4739-a1b6-75350b79719a]",
+        "rect":  [
+                     -32000,
+                     -32000,
+                     160,
+                     28
+                 ]
+    },
+    {
+        "hwnd":  "0x11D08CA",
+        "visible":  false,
+        "title":  "MSCTFIME UI",
+        "name":  "MSCTFIME UI",
+        "cls":  "MSCTFIME UI",
+        "rect":  [
+                     0,
+                     0,
+                     0,
+                     0
+                 ]
+    },
+    {
+        "hwnd":  "0x390A9C",
+        "visible":  false,
+        "title":  "Default IME",
+        "name":  "Default IME",
+        "cls":  "IME",
+        "rect":  [
+                     0,
+                     0,
+                     0,
+                     0
+                 ]
+    },
+    {
+        "hwnd":  "0x5C095C",
+        "visible":  false,
+        "title":  "CiceroUIWndFrame",
+        "name":  "CiceroUIWndFrame",
+        "cls":  "CiceroUIWndFrame",
+        "rect":  [
+                     200,
+                     200,
+                     200,
+                     200
+                 ]
+    },
+    {
+        "hwnd":  "0x320644",
+        "visible":  false,
+        "title":  "CiceroUIWndFrame",
+        "name":  "CiceroUIWndFrame",
+        "cls":  "CiceroUIWndFrame",
+        "rect":  [
+                     0,
+                     427,
+                     0,
+                     0
+                 ]
+    },
+    {
+        "hwnd":  "0x4A09B2",
+        "visible":  false,
+        "title":  "Default IME",
+        "name":  "Default IME",
+        "cls":  "IME",
+        "rect":  [
+                     0,
+                     0,
+                     0,
+                     0
+                 ]
+    }
+]

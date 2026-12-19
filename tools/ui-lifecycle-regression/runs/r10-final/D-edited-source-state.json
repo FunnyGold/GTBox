@@ -1,0 +1,42 @@
+{
+    "at":  "2026-12-20T06:00:59.7412646+08:00",
+    "status":  "剪贴板翻译状态",
+    "source":  "Edited OCR source 8642",
+    "target":  "【译】2468",
+    "sourceReadOnly":  false,
+    "retryEnabled":  true,
+    "copyEnabled":  true,
+    "retryRect":  {
+                      "x":  769,
+                      "y":  701,
+                      "w":  80,
+                      "h":  29
+                  },
+    "copyRect":  {
+                     "x":  681,
+                     "y":  701,
+                     "w":  80,
+                     "h":  29
+                 },
+    "sourceRect":  {
+                       "x":  681,
+                       "y":  419,
+                       "w":  558,
+                       "h":  72
+                   },
+    "targetRect":  {
+                       "x":  681,
+                       "y":  517,
+                       "w":  558,
+                       "h":  128
+                   },
+    "statusName":  "剪贴板翻译状态",
+    "statusHelp":  "",
+    "statusAid":  "StatusText",
+    "statusRect":  {
+                       "x":  681,
+                       "y":  678,
+                       "w":  558,
+                       "h":  13
+                   }
+}

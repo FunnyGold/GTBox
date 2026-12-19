@@ -158,6 +158,16 @@ public sealed class OcrTranslateResult
     public long PromptTokens { get; init; }
     public long CompletionTokens { get; init; }
     public long TotalTokens { get; init; }
+    /// <summary>F-07：本次请求所有尝试（含回退失败尝试）实际入账总账的 tokens；TotalTokens 仍为最后一次尝试。</summary>
+    public long BilledPromptTokens { get; init; }
+    public long BilledCompletionTokens { get; init; }
+    public long BilledTotalTokens { get; init; }
+    public int BilledRequests { get; init; }
+    public int Attempts { get; init; }
+    public int FallbackAttempts { get; init; }
+    public bool FallbackUsed { get; init; }
+    /// <summary>实际返回译文的引擎名（回退成功时可能与开始快照的主引擎不同）。</summary>
+    public string ActualProviderName { get; init; } = "";
     public string ProviderName { get; init; } = "";
     /// <summary>底层识别结果（含原始行/坐标）；未进行识别时为 null。</summary>
     public OcrRecognitionResult? Recognition { get; init; }

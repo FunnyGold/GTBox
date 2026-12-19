@@ -1,0 +1,145 @@
+[
+    {
+        "hwnd":  "0x13C0642",
+        "visible":  false,
+        "title":  "GroupyListen34308",
+        "name":  "GroupyListen34308",
+        "cls":  "Static",
+        "rect":  [
+                     -16000,
+                     -16000,
+                     0,
+                     0
+                 ]
+    },
+    {
+        "hwnd":  "0x102035E",
+        "visible":  false,
+        "title":  "",
+        "name":  "",
+        "cls":  "HwndWrapper[GTBox;;7c4bf3ad-def1-4444-b365-481235d448a0]",
+        "rect":  [
+                     0,
+                     0,
+                     136,
+                     39
+                 ]
+    },
+    {
+        "hwnd":  "0x2F0666",
+        "visible":  false,
+        "title":  "",
+        "name":  "",
+        "cls":  "HwndWrapper[GTBox;;2dca82e2-cf88-4525-87d0-65b8964cfb16]",
+        "rect":  [
+                     0,
+                     0,
+                     136,
+                     39
+                 ]
+    },
+    {
+        "hwnd":  "0x12407DE",
+        "visible":  false,
+        "title":  "SystemResourceNotifyWindow",
+        "name":  "SystemResourceNotifyWindow",
+        "cls":  "HwndWrapper[GTBox;;e71665f8-6f4b-40cb-804a-a3b8ae40778f]",
+        "rect":  [
+                     0,
+                     0,
+                     0,
+                     0
+                 ]
+    },
+    {
+        "hwnd":  "0x6E077E",
+        "visible":  false,
+        "title":  "MediaContextNotificationWindow",
+        "name":  "MediaContextNotificationWindow",
+        "cls":  "HwndWrapper[GTBox;;f4a52702-c4ea-425c-82ca-1f9eb807e37e]",
+        "rect":  [
+                     0,
+                     0,
+                     0,
+                     0
+                 ]
+    },
+    {
+        "hwnd":  "0x80312",
+        "visible":  true,
+        "title":  "GTBox — 游戏翻译工作台",
+        "name":  "GTBox — 游戏翻译工作台",
+        "cls":  "HwndWrapper[GTBox;;4a08308a-8291-4d06-b1ec-dc2261d55ed0]",
+        "rect":  [
+                     -32000,
+                     -32000,
+                     160,
+                     28
+                 ]
+    },
+    {
+        "hwnd":  "0xB308DC",
+        "visible":  false,
+        "title":  "CiceroUIWndFrame",
+        "name":  "CiceroUIWndFrame",
+        "cls":  "CiceroUIWndFrame",
+        "rect":  [
+                     200,
+                     200,
+                     200,
+                     200
+                 ]
+    },
+    {
+        "hwnd":  "0x36095C",
+        "visible":  false,
+        "title":  "CiceroUIWndFrame",
+        "name":  "CiceroUIWndFrame",
+        "cls":  "CiceroUIWndFrame",
+        "rect":  [
+                     0,
+                     427,
+                     0,
+                     0
+                 ]
+    },
+    {
+        "hwnd":  "0x77065C",
+        "visible":  false,
+        "title":  "Default IME",
+        "name":  "Default IME",
+        "cls":  "IME",
+        "rect":  [
+                     0,
+                     0,
+                     0,
+                     0
+                 ]
+    },
+    {
+        "hwnd":  "0x10708BE",
+        "visible":  false,
+        "title":  "MSCTFIME UI",
+        "name":  "MSCTFIME UI",
+        "cls":  "MSCTFIME UI",
+        "rect":  [
+                     0,
+                     0,
+                     0,
+                     0
+                 ]
+    },
+    {
+        "hwnd":  "0x5D08C4",
+        "visible":  false,
+        "title":  "Default IME",
+        "name":  "Default IME",
+        "cls":  "IME",
+        "rect":  [
+                     0,
+                     0,
+                     0,
+                     0
+                 ]
+    }
+]

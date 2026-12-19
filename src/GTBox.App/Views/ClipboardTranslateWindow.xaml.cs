@@ -9,6 +9,8 @@ public partial class ClipboardTranslateWindow : Window
     public event Action? RetryRequested;
     private string _lastSource = "";
     public bool IsOcrMode { get; private set; }
+    /// <summary>正在加载/识别/翻译中（按钮通常禁用）；若在途请求被新的 F8 取消并最终恢复旧窗，需要把旧加载态改成可重试提示。</summary>
+    public bool IsBusy { get; private set; }
     /// <summary>OCR 当前处于截图失败/无文字/识别失败等“重试应重新框选取词”的状态，而不是重译已有原文。</summary>
     public bool OcrRetryNeedsReselect { get; private set; }
     public string SourceText => SourceBox.Text ?? "";
@@ -23,6 +25,7 @@ public partial class ClipboardTranslateWindow : Window
     {
         IsOcrMode = false;
         OcrRetryNeedsReselect = false;
+        IsBusy = true;
         SourceLabel.Text = "原文（读取自剪贴板，只读）";
         SourceBox.IsReadOnly = true;
         _lastSource = source;
@@ -38,6 +41,7 @@ public partial class ClipboardTranslateWindow : Window
     {
         IsOcrMode = false;
         OcrRetryNeedsReselect = false;
+        IsBusy = false;
         SourceLabel.Text = "原文（读取自剪贴板，只读）";
         SourceBox.IsReadOnly = true;
         _lastSource = source;
@@ -53,6 +57,7 @@ public partial class ClipboardTranslateWindow : Window
     {
         IsOcrMode = false;
         OcrRetryNeedsReselect = false;
+        IsBusy = false;
         SourceLabel.Text = "原文（读取自剪贴板，只读）";
         SourceBox.IsReadOnly = true;
         _lastSource = source;
@@ -69,6 +74,7 @@ public partial class ClipboardTranslateWindow : Window
     {
         IsOcrMode = true;
         OcrRetryNeedsReselect = false;
+        IsBusy = true;
         SourceLabel.Text = "原文（OCR 识别中，可能漏字；识别完成后可直接修改再点“重新翻译”）";
         SourceBox.IsReadOnly = true;
         SourceBox.Text = "";
@@ -84,6 +90,7 @@ public partial class ClipboardTranslateWindow : Window
     {
         IsOcrMode = true;
         OcrRetryNeedsReselect = false;
+        IsBusy = true;
         SourceBox.IsReadOnly = false;
         TargetBox.Text = "";
         StatusText.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x6E, 0x67, 0x58));
@@ -97,6 +104,7 @@ public partial class ClipboardTranslateWindow : Window
     {
         IsOcrMode = true;
         OcrRetryNeedsReselect = !canRetranslate;
+        IsBusy = false;
         SourceLabel.Text = "原文（OCR 可能有漏字/误读；可直接修改，再点“重新翻译”）";
         SourceBox.IsReadOnly = !canRetranslate;
         _lastSource = source;

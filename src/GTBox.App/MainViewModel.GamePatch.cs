@@ -94,6 +94,8 @@ public partial class MainViewModel
     /// 纯方法导入：先完整校验补丁包（若传了 preview 还校验归档 SHA-256 未在预检后被替换），再合并到当前项目，
     /// await ProjectSaveQueue 落盘后刷新界面。已有译文默认保留（skipExisting）；strategy.ExistingPolicy="overwriteExisting" 可覆盖。
     /// 保存失败/冲突时 Core 已回滚内存并抛 GamePatchSaveException（绝不假成功）；本方法不修改游戏文件。
+    /// F-05：解压/SHA-256/匹配由 Core 在后台线程基于轻量快照计算，await 默认回到 UI 线程后才应用段落、入队保存并在下面刷新界面，
+    /// 因此确认导入后不会在 UI 线程同步卡住；await 之后（本方法内）的 VM 属性/集合刷新仍在 UI 线程。
     /// </summary>
     public async Task<GamePatchImportResult> ImportGamePatchAsync(string path, GamePatchImportResult? preview = null, GamePatchImportStrategy? strategy = null)
     {
@@ -158,7 +160,10 @@ public partial class MainViewModel
         {
             using var previewBusy = AcquireBusy("预检汉化补丁包");
             BusyText = "正在预检汉化补丁包…";
-            preview = await Task.Run(() => PreviewGamePatchImport(path));
+            // F-05：较重的读取/校验/匹配在后台线程；预检结果在 await 回到 UI 线程后再写入 VM 属性（不在后台线程触发 PropertyChanged）。
+            preview = await Task.Run(() => GamePatch.Preview(path, project));
+            LastGamePatchPreview = preview;
+            LastGamePatchSummary = preview.Summary;
         }
         catch (Exception ex)
         {

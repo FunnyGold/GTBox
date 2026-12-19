@@ -634,7 +634,101 @@ public static class GamePatch
         return t.Length <= max ? t : t[..max] + "…";
     }
 
+    /// <summary>
+    /// 匹配输入快照：在调用线程一次性读取项目/段落字段（只复制引用与字符串引用，不拷贝字符内容），
+    /// 之后后台线程只访问不可变快照，不再触碰项目的可变集合或 Segment 属性。
+    /// </summary>
+    private sealed class PlanSnapshot
+    {
+        public string SourceLang = "";
+        public string TargetLang = "";
+        public List<SegmentView> Segments = new();
+    }
+
+    private sealed class SegmentView
+    {
+        public Segment Segment = null!;
+        public string NormalizedFile = "";
+        public string Locator = "";
+        public string Original = "";
+        public string Translated = "";
+        public string Error = "";
+        public bool Excluded;
+        public bool Failed;
+    }
+
+    private static PlanSnapshot CapturePlanSnapshot(TranslationProject project)
+    {
+        var snapshot = new PlanSnapshot
+        {
+            SourceLang = project.SourceLang ?? "",
+            TargetLang = project.TargetLang ?? ""
+        };
+        var segments = project.Segments;
+        snapshot.Segments = new List<SegmentView>(segments.Count);
+        foreach (var seg in segments)
+        {
+            if (seg is null) continue;
+            snapshot.Segments.Add(new SegmentView
+            {
+                Segment = seg,
+                NormalizedFile = NormalizeFile(seg.File),
+                Locator = seg.Locator ?? "",
+                Original = seg.Original ?? "",
+                Translated = seg.Translated ?? "",
+                Error = seg.Error ?? "",
+                Excluded = seg.Excluded,
+                Failed = seg.Failed
+            });
+        }
+        return snapshot;
+    }
+
+    /// <summary>
+    /// 精确位置索引键：File 用 OrdinalIgnoreCase（旧实现 string.Equals(..., OrdinalIgnoreCase)），
+    /// Locator / Original 用 Ordinal（区分大小写），与原逐条比较完全等价。
+    /// </summary>
+    private readonly struct ExactKey
+    {
+        public readonly string File;
+        public readonly string Locator;
+        public readonly string Original;
+        public ExactKey(string file, string locator, string original) { File = file; Locator = locator; Original = original; }
+    }
+
+    private sealed class ExactKeyComparer : IEqualityComparer<ExactKey>
+    {
+        public static readonly ExactKeyComparer Instance = new();
+        public bool Equals(ExactKey x, ExactKey y) =>
+            string.Equals(x.File, y.File, StringComparison.OrdinalIgnoreCase) &&
+            string.Equals(x.Locator, y.Locator, StringComparison.Ordinal) &&
+            string.Equals(x.Original, y.Original, StringComparison.Ordinal);
+
+        public int GetHashCode(ExactKey k)
+        {
+            var h = new HashCode();
+            h.Add(k.File, StringComparer.OrdinalIgnoreCase);
+            h.Add(k.Locator, StringComparer.Ordinal);
+            h.Add(k.Original, StringComparer.Ordinal);
+            return h.ToHashCode();
+        }
+    }
+
+    // Preview 入口：同步调用线程（通常是测试/调用方线程）直接快照并规划。交互式 VM 预检已把它放在 Task.Run 中。
     private static Plan BuildPlan(GamePatchContents contents, TranslationProject project, string policy)
+        => BuildPlanFromSnapshot(contents, CapturePlanSnapshot(project), policy);
+
+    /// <summary>
+    /// 纯函数规划：只读 <paramref name="snapshot"/> 与补丁内容，不读写任何 live Segment/项目集合，可在后台线程安全调用。
+    /// 语义与修复前逐行扫描版本严格一致：
+    ///   1) 控制码结构不一致的行在匹配前跳过（计入 ControlCodeSkipped，不参与任何匹配）；
+    ///   2) 第一遍：File(规范化、忽略大小写)+Locator+Original 精确命中，对全部命中候选按项目原顺序逐条应用；
+    ///   3) 第二遍：第一遍未命中（且非控制码跳过）的行，按 Original 对全部未排除同原文段落按项目原顺序逐条应用；
+    ///   4) 仍未命中的行计入 Missing。
+    /// 索引用字典把每行对全部 segments 的扫描降为 O(segments) 建索引 + O(rows + 命中数)；候选列表保持项目原顺序，
+    /// 同样的行顺序与 ApplyRow 状态机保证计数（Filled/Updated/ExistingKept/AlreadySame/Matched）与译文结果完全一致。
+    /// </summary>
+    private static Plan BuildPlanFromSnapshot(GamePatchContents contents, PlanSnapshot snapshot, string policy)
     {
         var plan = new Plan();
         var r = plan.Result;
@@ -651,28 +745,44 @@ public static class GamePatch
         r.DryRun = true;
         r.RowsTotal = contents.Rows.Count;
 
-        if (!string.Equals(Lang(m.SourceLang), Lang(project.SourceLang), StringComparison.Ordinal) ||
-            !string.Equals(Lang(m.TargetLang), Lang(project.TargetLang), StringComparison.Ordinal))
+        if (!string.Equals(Lang(m.SourceLang), Lang(snapshot.SourceLang), StringComparison.Ordinal) ||
+            !string.Equals(Lang(m.TargetLang), Lang(snapshot.TargetLang), StringComparison.Ordinal))
         {
             r.LanguageMismatch = true;
             r.Missing = contents.Rows.Count;
-            r.Summary = BuildSummary(r, project, applied: false);
+            r.Summary = BuildSummary(r, snapshot.SourceLang, snapshot.TargetLang, applied: false);
             return plan;
         }
 
-        var segments = project.Segments.Where(s => s is not null).ToList();
+        // 两个索引都只收未排除段落，并按项目顺序追加候选（与旧版 Where 枚举顺序一致）。
+        var exactIndex = new Dictionary<ExactKey, List<SegmentView>>(ExactKeyComparer.Instance);
+        var originalIndex = new Dictionary<string, List<SegmentView>>(StringComparer.Ordinal);
+        var viewsBySegment = new Dictionary<Segment, SegmentView>(snapshot.Segments.Count);
+        foreach (var view in snapshot.Segments)
+        {
+            viewsBySegment.TryAdd(view.Segment, view);
+            if (view.Excluded) continue;
+            var exactKey = new ExactKey(view.NormalizedFile, view.Locator, view.Original);
+            if (!exactIndex.TryGetValue(exactKey, out var exactBucket))
+                exactIndex[exactKey] = exactBucket = new List<SegmentView>();
+            exactBucket.Add(view);
+            if (!originalIndex.TryGetValue(view.Original, out var originalBucket))
+                originalIndex[view.Original] = originalBucket = new List<SegmentView>();
+            originalBucket.Add(view);
+        }
+
         var planned = new Dictionary<Segment, string>();
         var filled = new HashSet<Segment>();
         var updated = new HashSet<Segment>();
         var kept = new HashSet<Segment>();
         var same = new HashSet<Segment>();
-        string Current(Segment seg) => planned.TryGetValue(seg, out var v) ? v : (seg.Translated ?? "");
 
-        void ApplyRow(GamePatchRow row, List<Segment> candidates)
+        void ApplyRow(GamePatchRow row, List<SegmentView> candidates)
         {
-            foreach (var seg in candidates)
+            foreach (var view in candidates)
             {
-                var cur = Current(seg);
+                var seg = view.Segment;
+                var cur = planned.TryGetValue(seg, out var v) ? v : view.Translated;
                 if (string.IsNullOrWhiteSpace(cur))
                 {
                     planned[seg] = row.Translated;
@@ -714,11 +824,7 @@ public static class GamePatch
                 handled[i] = true;
                 continue;
             }
-            var exact = segments.Where(s => !s.Excluded
-                && string.Equals(NormalizeFile(s.File), row.File, StringComparison.OrdinalIgnoreCase)
-                && string.Equals(s.Locator ?? "", row.Locator, StringComparison.Ordinal)
-                && string.Equals(s.Original ?? "", row.Original, StringComparison.Ordinal)).ToList();
-            if (exact.Count > 0)
+            if (exactIndex.TryGetValue(new ExactKey(row.File ?? "", row.Locator ?? "", row.Original ?? ""), out var exact) && exact.Count > 0)
             {
                 ApplyRow(row, exact);
                 matched++;
@@ -730,8 +836,7 @@ public static class GamePatch
         {
             if (handled[i]) continue;
             var row = rows[i];
-            var fallback = segments.Where(s => !s.Excluded && string.Equals(s.Original ?? "", row.Original, StringComparison.Ordinal)).ToList();
-            if (fallback.Count > 0)
+            if (originalIndex.TryGetValue(row.Original ?? "", out var fallback) && fallback.Count > 0)
             {
                 ApplyRow(row, fallback);
                 matched++;
@@ -750,11 +855,12 @@ public static class GamePatch
         foreach (var kv in planned)
         {
             var seg = kv.Key;
-            var old = seg.Translated ?? "";
+            var view = viewsBySegment[seg];
+            var old = view.Translated;
             if (string.Equals(old, kv.Value, StringComparison.Ordinal)) continue;
             plan.Changes.Add(new Change
             {
-                Segment = seg, OldTranslated = old, OldFailed = seg.Failed, OldError = seg.Error ?? "", NewTranslated = kv.Value
+                Segment = seg, OldTranslated = old, OldFailed = view.Failed, OldError = view.Error, NewTranslated = kv.Value
             });
         }
         r.Matched = matched;
@@ -764,14 +870,14 @@ public static class GamePatch
         r.AlreadySame = same.Count;
         r.ExistingChanged = r.Updated + r.ExistingKept;
         r.ChangedSegments = plan.Changes.Count;
-        r.Summary = BuildSummary(r, project, applied: false);
+        r.Summary = BuildSummary(r, snapshot.SourceLang, snapshot.TargetLang, applied: false);
         return plan;
     }
 
-    private static string BuildSummary(GamePatchImportResult r, TranslationProject project, bool applied)
+    private static string BuildSummary(GamePatchImportResult r, string projectSourceLang, string projectTargetLang, bool applied)
     {
         if (r.LanguageMismatch)
-            return $"语言对不匹配：补丁为 {r.SourceLang}→{r.TargetLang}，当前项目为 {project.SourceLang}→{project.TargetLang}，不会导入任何译文（项目未改动）。";
+            return $"语言对不匹配：补丁为 {r.SourceLang}→{r.TargetLang}，当前项目为 {projectSourceLang}→{projectTargetLang}，不会导入任何译文（项目未改动）。";
         var sb = new StringBuilder();
         sb.Append(applied ? "已导入汉化补丁：" : "预检汉化补丁：");
         sb.Append($"补丁匹配 {r.Matched}/{r.RowsTotal} 行，未匹配忽略 {r.Missing} 行；");
@@ -787,6 +893,32 @@ public static class GamePatch
         if (applied && r.ChangedSegments > 0 && r.Saved) sb.Append("；已保存到项目文件（未修改游戏文件）");
         if (applied && r.ChangedSegments == 0) sb.Append("；没有需要应用的变更");
         return sb.ToString();
+    }
+
+    /// <summary>调用线程（await 续体）上校验：live 项目自快照以来没有任何影响规划的改动（引用、顺序、译文、失败状态、定位、语言对）。</summary>
+    private static bool IsSnapshotCurrent(PlanSnapshot snapshot, TranslationProject project)
+    {
+        if (!string.Equals(snapshot.SourceLang, project.SourceLang ?? "", StringComparison.Ordinal) ||
+            !string.Equals(snapshot.TargetLang, project.TargetLang ?? "", StringComparison.Ordinal))
+            return false;
+        var segments = project.Segments;
+        if (segments is null) return false;
+        var index = 0;
+        foreach (var seg in segments)
+        {
+            if (seg is null) continue;
+            if (index >= snapshot.Segments.Count) return false;
+            var view = snapshot.Segments[index++];
+            if (!ReferenceEquals(view.Segment, seg)) return false;
+            if (view.Excluded != seg.Excluded || view.Failed != seg.Failed) return false;
+            if (!string.Equals(view.Translated, seg.Translated ?? "", StringComparison.Ordinal) ||
+                !string.Equals(view.Error, seg.Error ?? "", StringComparison.Ordinal) ||
+                !string.Equals(view.Original, seg.Original ?? "", StringComparison.Ordinal) ||
+                !string.Equals(view.Locator, seg.Locator ?? "", StringComparison.Ordinal) ||
+                !string.Equals(view.NormalizedFile, NormalizeFile(seg.File), StringComparison.Ordinal))
+                return false;
+        }
+        return index == snapshot.Segments.Count;
     }
 
     /// <summary>
@@ -807,6 +939,10 @@ public static class GamePatch
     /// <summary>
     /// 导入补丁到当前项目：先在内存填充/覆盖，再 await 保存（默认 ProjectSaveQueue.Enqueue）；失败/冲突回滚内存并抛 GamePatchSaveException。
     /// 不会修改游戏文件、不调用翻译服务、不动机翻缓存/人工 TM。expectedArchiveSha256 用于发现“预检后补丁包被替换”。
+    /// 线程模型：调用线程只做 O(segments) 的轻量快照；ZIP 解压、SHA-256 校验与匹配规划都在 Task.Run 后台线程上基于该快照计算。
+    /// await 默认捕获调用方同步上下文：WPF 下回到 UI 线程后才写 Segment（触发 PropertyChanged）、入队 ProjectSaveQueue.Enqueue
+    /// 与失败回滚，因此不后台触碰 UI 绑定对象/集合。后台计算期间若项目被并发修改，会在调用线程检测并丢弃旧计划，
+    /// 重新后台规划；极少见的持续并发修改则退回调用线程同步规划，绝不把基于过期快照的译文写回。
     /// </summary>
     public static async Task<GamePatchImportResult> ImportAsync(
         string path, TranslationProject project, GamePatchImportStrategy? strategy = null, GamePatchLimits? limits = null,
@@ -814,22 +950,45 @@ public static class GamePatch
     {
         ArgumentNullException.ThrowIfNull(project);
         var policy = NormalizePolicy(strategy?.ExistingPolicy);
-        var contents = ReadAndVerify(path, limits ?? new GamePatchLimits());
-        if (!string.IsNullOrWhiteSpace(expectedArchiveSha256) &&
-            !string.Equals(expectedArchiveSha256.Trim(), contents.ArchiveSha256, StringComparison.OrdinalIgnoreCase))
-            throw Fail("patch_changed", "补丁包在预检后已发生变化（SHA-256 不一致），请重新预检");
+        var limitOptions = limits ?? new GamePatchLimits();
+        var snapshot = CapturePlanSnapshot(project);
+        var firstSnapshot = snapshot; // 固定首个后台任务的快照引用，避免闭包捕获随后可能重算而重新赋值的局部变量
 
-        var plan = BuildPlan(contents, project, policy);
+        // 解压 + SHA-256 + 逐行 JSON 校验 + 索引匹配全部离开调用线程；项目对象只在下面的调用线程续体中读写。
+        var (contents, plan) = await Task.Run(() =>
+        {
+            var c = ReadAndVerify(path, limitOptions);
+            if (!string.IsNullOrWhiteSpace(expectedArchiveSha256) &&
+                !string.Equals(expectedArchiveSha256.Trim(), c.ArchiveSha256, StringComparison.OrdinalIgnoreCase))
+                throw Fail("patch_changed", "补丁包在预检后已发生变化（SHA-256 不一致），请重新预检");
+            return (Contents: c, Plan: BuildPlanFromSnapshot(c, firstSnapshot, policy));
+        });
+
+        // 回到调用方上下文后确认项目未在后台计算期间被改动；若改动则丢弃旧计划并按新状态重新后台规划。
+        for (var retry = 0; !IsSnapshotCurrent(snapshot, project); retry++)
+        {
+            snapshot = CapturePlanSnapshot(project);
+            if (retry >= 2)
+            {
+                // 持续并发修改的极端情形：在调用线程同步规划（与修复前行为一致），保证结果始终针对最新状态。
+                plan = BuildPlanFromSnapshot(contents, snapshot, policy);
+                break;
+            }
+            var pending = snapshot;
+            plan = await Task.Run(() => BuildPlanFromSnapshot(contents, pending, policy));
+        }
+
         var r = plan.Result;
         r.DryRun = false;
         if (r.LanguageMismatch) { r.Saved = false; return r; }
         if (plan.Changes.Count == 0)
         {
             r.Saved = false;
-            r.Summary = BuildSummary(r, project, applied: true);
+            r.Summary = BuildSummary(r, snapshot.SourceLang, snapshot.TargetLang, applied: true);
             return r;
         }
 
+        // 以下均在 await 续体所在上下文（WPF 下为 UI 线程）同步完成：应用、入队保存、失败回滚。
         foreach (var c in plan.Changes)
         {
             c.Segment.Translated = c.NewTranslated;
@@ -854,7 +1013,7 @@ public static class GamePatch
         }
         r.Saved = true;
         r.DryRun = false;
-        r.Summary = BuildSummary(r, project, applied: true);
+        r.Summary = BuildSummary(r, snapshot.SourceLang, snapshot.TargetLang, applied: true);
         return r;
     }
 

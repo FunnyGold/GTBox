@@ -605,7 +605,11 @@ public static class ScreenOcrService
                 return OcrTranslateResultFactory.FromRecognition(recognition, OcrErrorCode.TranslationFailed,
                     "翻译服务没有返回可用译文，请稍后重试或更换模型。", sw, elapsed, provider: r.ProviderName);
             return OcrTranslateResultFactory.Success(recognition, r.Text, sw, elapsed, cacheHit: r.CacheHit,
-                prompt: r.PromptTokens, completion: r.CompletionTokens, total: r.TotalTokens, provider: r.ProviderName);
+                prompt: r.PromptTokens, completion: r.CompletionTokens, total: r.TotalTokens, provider: r.ProviderName,
+                billedPrompt: r.BilledPromptTokens, billedCompletion: r.BilledCompletionTokens,
+                billedTotal: r.BilledTotalTokens, billedRequests: r.BilledRequests,
+                attempts: r.Attempts, fallbackAttempts: r.FallbackAttempts, fallbackUsed: r.FallbackUsed,
+                actualProvider: r.ActualProviderName);
         }
 
         var code = r.IsCanceled || ct.IsCancellationRequested
@@ -646,7 +650,9 @@ internal static class OcrTranslateResultFactory
     }
 
     public static OcrTranslateResult Success(OcrRecognitionResult rec, string translated, Stopwatch sw, long translateMs,
-        bool cacheHit = false, long prompt = 0, long completion = 0, long total = 0, string provider = "") => new()
+        bool cacheHit = false, long prompt = 0, long completion = 0, long total = 0, string provider = "",
+        long billedPrompt = 0, long billedCompletion = 0, long billedTotal = 0, int billedRequests = 0,
+        int attempts = 0, int fallbackAttempts = 0, bool fallbackUsed = false, string? actualProvider = null) => new()
     {
         Ok = true, ErrorCode = OcrErrorCode.None, Error = "", IsBudgetBlocked = false,
         RequestedLanguage = rec.RequestedLanguage, UsedLanguage = rec.UsedLanguage,
@@ -654,6 +660,9 @@ internal static class OcrTranslateResultFactory
         ElapsedMs = rec.ElapsedMs + sw.ElapsedMilliseconds, CaptureElapsedMs = rec.CaptureElapsedMs,
         OcrElapsedMs = rec.RecognitionElapsedMs, TranslateElapsedMs = translateMs,
         CacheHit = cacheHit, PromptTokens = prompt, CompletionTokens = completion, TotalTokens = total,
+        BilledPromptTokens = billedPrompt, BilledCompletionTokens = billedCompletion, BilledTotalTokens = billedTotal,
+        BilledRequests = billedRequests, Attempts = attempts, FallbackAttempts = fallbackAttempts, FallbackUsed = fallbackUsed,
+        ActualProviderName = string.IsNullOrWhiteSpace(actualProvider) ? (provider ?? "") : actualProvider!,
         ProviderName = provider ?? "", Recognition = rec,
     };
 

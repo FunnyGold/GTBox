@@ -266,6 +266,14 @@ public sealed class LocalTranslationServer : IDisposable
         public bool FallbackUsed { get; init; }
         /// <summary>H4：链上每次失败尝试的中文摘要（已脱敏、不含请求头）；成功时只含被回退掉的失败。</summary>
         public IReadOnlyList<string> AttemptErrors { get; init; } = Array.Empty<string>();
+        /// <summary>F-07：本次请求所有尝试（含失败/取消/被回退的尝试）实际入账到总账的 prompt tokens 合计；旧 PromptTokens 仍只描述最后一次尝试。</summary>
+        public long BilledPromptTokens { get; init; }
+        /// <summary>F-07：本次请求所有尝试（含失败/取消/被回退的尝试）实际入账到总账的 completion tokens 合计；旧 CompletionTokens 仍只描述最后一次尝试。</summary>
+        public long BilledCompletionTokens { get; init; }
+        /// <summary>F-07：本次请求所有实际入账尝试的有效 total tokens 合计（total_tokens 缺失/为 0 时按 prompt+completion 兜底，与入账口径一致）；旧 TotalTokens 仍只描述最后一次尝试。</summary>
+        public long BilledTotalTokens { get; init; }
+        /// <summary>F-07：本次请求实际入账的 usage 响应条数合计（对应总账 UsageRequestsTotal 的本次增量）。</summary>
+        public int BilledRequests { get; init; }
     }
 
     /// <summary>单条翻译：先查缓存，再走 provider。</summary>
@@ -337,6 +345,10 @@ public sealed class LocalTranslationServer : IDisposable
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(Math.Max(10, _settings.TimeoutSeconds)) };
         var glossaryHint = _settings.UseGlossary ? _glossary.Hint(GameId) : "";
         long up = 0, uc = 0, ut = 0;
+        // F-07：旧 up/uc/ut 仍表示“最后一次尝试”的 usage（保持旧字段/旧测试语义）；
+        // billed* 汇总本次请求每一个实际入账到总账的尝试（含失败/取消的回退尝试），供 UI 展示真实消耗。
+        long billedPrompt = 0, billedCompletion = 0, billedTotal = 0;
+        var billedRequests = 0;
         var failures = new List<string>();
         Exception? lastError = null;
         var attempts = 0;
@@ -378,6 +390,7 @@ public sealed class LocalTranslationServer : IDisposable
                 attempts++;
                 Exception? attemptError = null;
                 IReadOnlyList<string>? attemptResult = null;
+                var attemptUsageRecorded = false;
                 try
                 {
                     attemptResult = await candProvider.TranslateBatchAsync(new[] { protectedText }, from, to, ctx, ct);
@@ -400,7 +413,19 @@ public sealed class LocalTranslationServer : IDisposable
                     up = ctx.AccumulatedPromptTokens;
                     uc = ctx.AccumulatedCompletionTokens;
                     ut = ctx.AccumulatedTotalTokens;
-                    RecordServerUsage(ctx);
+                    attemptUsageRecorded = RecordServerUsage(ctx);
+                }
+                if (attemptUsageRecorded)
+                {
+                    // 与 UsageLedger.Accumulate 的兜底口径一致：total 缺失/为 0 时按 prompt+completion 计入。
+                    var ap = Math.Max(0, ctx.AccumulatedPromptTokens);
+                    var ac = Math.Max(0, ctx.AccumulatedCompletionTokens);
+                    var at = Math.Max(0, ctx.AccumulatedTotalTokens);
+                    if (at <= 0) at = ap + ac;
+                    billedPrompt += ap;
+                    billedCompletion += ac;
+                    billedTotal += at;
+                    billedRequests += Math.Max(0, ctx.UsageResponseCount);
                 }
 
                 if (attemptError is null)
@@ -442,7 +467,9 @@ public sealed class LocalTranslationServer : IDisposable
                     {
                         ProviderId = lastProviderId, ProviderName = lastProviderName,
                         Attempts = attempts, FallbackAttempts = Math.Max(0, attempts - 1),
-                        AttemptErrors = failures
+                        AttemptErrors = failures,
+                        BilledPromptTokens = billedPrompt, BilledCompletionTokens = billedCompletion,
+                        BilledTotalTokens = billedTotal, BilledRequests = billedRequests
                     };
                 }
                 if (ct.IsCancellationRequested)
@@ -452,7 +479,9 @@ public sealed class LocalTranslationServer : IDisposable
                     {
                         ProviderId = lastProviderId, ProviderName = lastProviderName,
                         Attempts = attempts, FallbackAttempts = Math.Max(0, attempts - 1),
-                        AttemptErrors = failures
+                        AttemptErrors = failures,
+                        BilledPromptTokens = billedPrompt, BilledCompletionTokens = billedCompletion,
+                        BilledTotalTokens = billedTotal, BilledRequests = billedRequests
                     };
                 }
                 Interlocked.Increment(ref _errors);
@@ -464,7 +493,9 @@ public sealed class LocalTranslationServer : IDisposable
                 {
                     ProviderId = lastProviderId, ProviderName = lastProviderName,
                     Attempts = attempts, FallbackAttempts = Math.Max(0, attempts - 1),
-                    AttemptErrors = failures
+                    AttemptErrors = failures,
+                    BilledPromptTokens = billedPrompt, BilledCompletionTokens = billedCompletion,
+                    BilledTotalTokens = billedTotal, BilledRequests = billedRequests
                 };
             }
 
@@ -495,7 +526,9 @@ public sealed class LocalTranslationServer : IDisposable
             {
                 ProviderId = lastProviderId, ProviderName = lastProviderName,
                 Attempts = attempts, FallbackAttempts = Math.Max(0, attempts - 1),
-                FallbackUsed = servedByFallback, AttemptErrors = failures
+                FallbackUsed = servedByFallback, AttemptErrors = failures,
+                BilledPromptTokens = billedPrompt, BilledCompletionTokens = billedCompletion,
+                BilledTotalTokens = billedTotal, BilledRequests = billedRequests
             };
         }
         catch (Exception ex)
@@ -505,19 +538,22 @@ public sealed class LocalTranslationServer : IDisposable
             {
                 ProviderId = lastProviderId, ProviderName = lastProviderName,
                 Attempts = attempts, FallbackAttempts = Math.Max(0, attempts - 1),
-                AttemptErrors = failures
+                AttemptErrors = failures,
+                BilledPromptTokens = billedPrompt, BilledCompletionTokens = billedCompletion,
+                BilledTotalTokens = billedTotal, BilledRequests = billedRequests
             };
         }
     }
 
     /// <summary>把一次本机服务请求的真实 usage 累加进共享设置总账，并通知宿主/落盘。</summary>
-    private void RecordServerUsage(ProviderContext ctx)
+    private bool RecordServerUsage(ProviderContext ctx)
     {
-        if (!UsageLedger.Accumulate(_settings, ctx)) return;
+        if (!UsageLedger.Accumulate(_settings, ctx)) return false;
         try { _onUsageChanged?.Invoke(_settings); }
         catch (Exception ex) { Log.Warn("本机翻译服务写入 usage 总账回调失败：" + ex.Message); }
         // 命令行 serve 没有 UI 回调：自行安全落盘（SettingsStore 有三方合并 + 锁，失败只记日志）。
         if (_onUsageChanged is null) UsageLedger.TryPersist(_settings, "本机翻译服务保存 usage 总账");
+        return true;
     }
 
     private string HealthJson()

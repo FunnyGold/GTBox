@@ -1,0 +1,81 @@
+{
+    "stamp":  "r1-core",
+    "at":  "2026-12-20T04:51:16.1794275+08:00",
+    "checks":  [
+                   {
+                       "id":  "ENV-01",
+                       "desc":  "被测 exe 版本/哈希与隔离数据已记录",
+                       "ok":  true,
+                       "detail":  "FileVersion=1.87.3.0；ProductVersion=1.87.3+9f55f00d12ac35268c18cfdf14e98cdc7ee57008；mtime=2026-12-20 03:46:51；sha256=5c2e64093e89fd7486f36cdf38636114137b88fe95bf14baa1723e2d8806b976（Debug 输出实际版本以本字段为准）",
+                       "at":  "2026-12-20T04:49:44.3870160+08:00"
+                   },
+                   {
+                       "id":  "ENV-02",
+                       "desc":  "GTBox 隔离数据启动成功，主窗口可用",
+                       "ok":  false,
+                       "detail":  "pid=33276；title=«GTBox — 游戏翻译工作台»",
+                       "at":  "2026-12-20T04:50:20.8036713+08:00"
+                   },
+                   {
+                       "id":  "A-01",
+                       "desc":  "F9 后出现剪贴板译文浮窗",
+                       "ok":  false,
+                       "detail":  "20s 内未等到 RetryButton 可用的最终态",
+                       "at":  "2026-12-20T04:50:47.8569170+08:00"
+                   },
+                   {
+                       "id":  "B-01",
+                       "desc":  "连续两次 F9 后浮窗达到最终态",
+                       "ok":  false,
+                       "detail":  "20s 内未等到最终态",
+                       "at":  "2026-12-20T04:51:08.8213875+08:00"
+                   },
+                   {
+                       "id":  "C-01",
+                       "desc":  "F8 后出现全屏框选遮罩",
+                       "ok":  false,
+                       "detail":  "6s 内未发现遮罩窗口",
+                       "at":  "2026-12-20T04:51:09.9731222+08:00"
+                   },
+                   {
+                       "id":  "D-01",
+                       "desc":  "修改 OCR 原文并重译",
+                       "ok":  false,
+                       "detail":  "未找到 OCR 结果浮窗（C 未成功）",
+                       "at":  "2026-12-20T04:51:10.0530055+08:00"
+                   },
+                   {
+                       "id":  "F-10",
+                       "desc":  "无旧浮窗时 F8 -\u003e Esc",
+                       "ok":  false,
+                       "detail":  "未出现遮罩",
+                       "at":  "2026-12-20T04:51:10.8363041+08:00"
+                   }
+               ],
+    "timeline":  [
+                     "04:49:43.311 ===== 准备隔离环境：E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-lifecycle-regression =====",
+                     "04:49:43.972 隔离数据：仅复制模板 settings.json 并净化（echo、无真实库/项目/密钥）；library.json 仅含 DemoMv 隔离副本；真实 data-wiring-visual 未被修改。",
+                     "04:49:44.335 被测 exe：FileVersion=1.87.3.0 ProductVersion=1.87.3+9f55f00d12ac35268c18cfdf14e98cdc7ee57008 mtime=2026-12-20T03:46:51.3306494+08:00 sha256=5c2e64093e89fd7486f36cdf38636114137b88fe95bf14baa1723e2d8806b976",
+                     "04:49:44.620 [S1] 启动 E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe（GTBOX_DATA_DIR=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-lifecycle-regression\\data）",
+                     "04:49:50.714 [S1] 主窗口就绪 pid=33276 hwnd=0x75065C title=«GTBox — 游戏翻译工作台»",
+                     "04:50:20.736 [S1] 主界面按钮就绪=False",
+                     "04:50:27.039 测试文字窗：pid=9172 hwnd=0x630956 bounds=(1040,130,860,560) textRegion=(1060,155,820,280) blankRegion=(1110,480,720,150)",
+                     "04:50:27.087 ===== A) F9 真实热键 -\u003e 剪贴板英文 =====",
+                     "04:50:47.849 A 超时：未等到剪贴板浮窗最终态",
+                     "04:50:47.893 ===== B) 快速连续两次 F9 =====",
+                     "04:51:08.855 ===== C) F8 真实热键 + 鼠标拖选白底测试窗 2468 =====",
+                     "04:51:10.022 ===== D) 修改 OCR 原文 -\u003e 重新翻译 =====",
+                     "04:51:10.086 ===== F10) 无旧浮窗时 F8 -\u003e Esc =====",
+                     "04:51:10.883 按 -SkipSlow 跳过 G",
+                     "04:51:15.974 [final] CloseMainWindow 5s 未退出，仅结束本次启动的 pid=33276"
+                 ],
+    "pid":  33276,
+    "auditRoot":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-lifecycle-regression",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-lifecycle-regression\\data",
+    "exe":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+    "exeFileVersion":  "1.87.3.0",
+    "exeProductVersion":  "1.87.3+9f55f00d12ac35268c18cfdf14e98cdc7ee57008",
+    "exeMtime":  "2026-12-20T03:46:51.3306494+08:00",
+    "exeSha256":  "5c2e64093e89fd7486f36cdf38636114137b88fe95bf14baa1723e2d8806b976",
+    "dllMtime":  "2026-12-20T03:46:51.3218331+08:00"
+}
