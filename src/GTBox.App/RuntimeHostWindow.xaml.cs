@@ -23,7 +23,17 @@ public partial class RuntimeHostWindow : Window
     private readonly RuntimeDictionary _dict;
     private Microsoft.Web.WebView2.Wpf.WebView2? _web;
     private LocalHttpServer? _server;
+    /// <summary>P0-3：注入生命周期。只有收到 __gtboxStats 真实回执（installed=true）后才进入 Installed。</summary>
+    private enum InjectionState { Pending, Injecting, Installed, Failed, Skipped }
     private bool _injected;
+    private InjectionState _injectState = InjectionState.Pending;
+    private bool _injecting;
+    private int _injectGeneration;
+    private string _injectError = "";
+    private string _cheatError = "";
+    private bool _translateOn = true;
+    private bool _suppressTranslateToggle;
+    private RuntimeInjectionStats? _stats;
     private bool _initFailed;
     private bool _ready;
     private ConstructivistHostOverlayWindow? _overlay;
@@ -142,9 +152,26 @@ public partial class RuntimeHostWindow : Window
     {
         if (_initFailed) return "初始化失败";
         if (!_ready) return "正在加载…";
-        if (!_injected) return "加载中…";
-        if (_dict.Count == 0) return "已注入 · 无可用译文（作弊已就绪）";
-        return "已注入 · 运行时翻译中";
+        switch (_injectState)
+        {
+            case InjectionState.Injecting:
+                return "正在注入…";
+            case InjectionState.Failed:
+                return string.IsNullOrWhiteSpace(_injectError)
+                    ? "注入失败（可重新加载页面或重新注入后重试）"
+                    : "注入失败：" + ShortText(_injectError, 80);
+            case InjectionState.Skipped:
+                return "未注入：没有可用译文";
+            case InjectionState.Installed:
+                if (_dict.Count == 0)
+                    return CheatInstalled ? "已注入 · 无可用译文（作弊已就绪）" : "已注入 · 无可用译文";
+                if (!_translateOn) return "已注入 · 翻译已关闭（显示原文）";
+                if (IsEnginePatchHost && _stats is { Installed: true } st && !(st.WindowBasePatched && st.BitmapPatched))
+                    return "已注入 · 文本翻译中，引擎文字补丁等待挂载";
+                return "已注入 · 运行时翻译中";
+            default:
+                return "加载中…";
+        }
     }
 
     private string OverlayDetails()
@@ -154,15 +181,61 @@ public partial class RuntimeHostWindow : Window
         sb.AppendLine($"宿主：运行时宿主 · {ModeText.Text}");
         sb.AppendLine($"状态：{OverlaySummary()}");
         sb.AppendLine("最后错误：" + (_lastError.Length > 0 ? _lastError : "无"));
-        var isMvMz = string.Equals(_game.EngineId, "mv", StringComparison.OrdinalIgnoreCase)
-                     || string.Equals(_game.EngineId, "mz", StringComparison.OrdinalIgnoreCase);
-        sb.AppendLine($"能力：运行 ✓ · 翻译 {(_dict.Count > 0 ? "✓" : "—")} · 作弊 {(isMvMz && _plan.Mode == RuntimeHostMode.StaticHttp ? "✓ F8" : "—")} · 实时地图 {(isMvMz && _plan.Mode == RuntimeHostMode.StaticHttp ? "✓ 04D/04E" : "—")}");
+        // P0-3：能力只按真实回执/真实地图快照展示，不再按引擎名硬编码 ✓。
+        sb.AppendLine($"能力：运行 {(_ready && !_initFailed ? "✓" : "✗")} · 翻译 {DescribeTranslationCapability()} · 作弊 {DescribeCheatCapability()} · 实时地图 {DescribeMapCapability()}");
         foreach (var hint in _boundaryHints)
             sb.AppendLine("边界提示：" + hint);
-        sb.AppendLine($"词典：{_dict.Count:N0} 条 · 运行时翻译：{(_dict.Count == 0 ? "无可用译文" : (TranslateToggle.IsChecked == true ? "开" : "关"))}");
+        var translateState = _dict.Count == 0
+            ? "无可用译文"
+            : (_injectState != InjectionState.Installed ? "未生效" : (_translateOn ? "开" : "关"));
+        sb.AppendLine($"词典：{_dict.Count:N0} 条 · 运行时翻译：{translateState}");
         if (!string.IsNullOrWhiteSpace(StatsText.Text)) sb.AppendLine(StatsText.Text);
         sb.AppendLine($"目录：{_game.RootDir}");
         return sb.ToString().TrimEnd();
+    }
+
+    /// <summary>MV/MZ 且走静态服务时才请求引擎补丁/作弊/地图；这只是“预期能力”，是否生效仍看回执。</summary>
+    private bool IsEnginePatchHost =>
+        (string.Equals(_game.EngineId, "mv", StringComparison.OrdinalIgnoreCase)
+         || string.Equals(_game.EngineId, "mz", StringComparison.OrdinalIgnoreCase))
+        && _plan.Mode == RuntimeHostMode.StaticHttp;
+
+    private bool CheatInstalled =>
+        _injectState == InjectionState.Installed && _stats is { Installed: true, CheatInstalled: true };
+
+    private static string ShortText(string? text, int max)
+    {
+        var one = (text ?? "").Replace('\r', ' ').Replace('\n', ' ').Trim();
+        return one.Length <= max ? one : one[..max] + "…";
+    }
+
+    private string DescribeTranslationCapability()
+    {
+        if (_injectState != InjectionState.Installed || _stats is not { Installed: true } st) return "✗ 未注入";
+        if (_dict.Count == 0) return "— 无可用译文";
+        if (IsEnginePatchHost)
+        {
+            if (!(st.WindowBasePatched && st.BitmapPatched)) return "等待引擎挂载（DOM 已就绪）";
+            return _translateOn && st.Enabled ? "✓ canvas" : "已暂停（显示原文）";
+        }
+        return _translateOn && st.Enabled ? "✓ 文本" : "已暂停（显示原文）";
+    }
+
+    private string DescribeCheatCapability()
+    {
+        if (!IsEnginePatchHost) return "—";
+        if (CheatInstalled) return "✓ F8";
+        if (!string.IsNullOrWhiteSpace(_cheatError)) return "✗ " + ShortText(_cheatError, 60);
+        return _injectState == InjectionState.Injecting ? "…" : "— 未注入";
+    }
+
+    private string DescribeMapCapability()
+    {
+        if (_mapSnapshot is { HasMap: true } m)
+            return "✓ " + (string.IsNullOrWhiteSpace(m.Name) ? "地图 " + m.MapId : m.Name) + " " + m.Width + "×" + m.Height;
+        if (IsEnginePatchHost || Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_FAKE_MAP") == "1")
+            return _mapSnapshot is { Error.Length: > 0 } err ? "✗ " + ShortText(err.Error, 50) : "— 尚未读到地图";
+        return "—";
     }
 
     private string OverlayDiagnostics()
@@ -180,11 +253,14 @@ public partial class RuntimeHostWindow : Window
 
     private string OverlayCheatText()
     {
-        var isMvMz = string.Equals(_game.EngineId, "mv", StringComparison.OrdinalIgnoreCase)
-                     || string.Equals(_game.EngineId, "mz", StringComparison.OrdinalIgnoreCase);
-        if (isMvMz && _plan.Mode == RuntimeHostMode.StaticHttp)
+        if (IsEnginePatchHost)
         {
-            return "MV/MZ 修改器已由注入脚本装好：游戏内按 F8 呼出（免安装、不写游戏文件）。\n\n实时地图预览见下方（数据只读）。";
+            if (CheatInstalled)
+                return "MV/MZ 修改器已由注入脚本装好：游戏内按 F8 呼出（免安装、不写游戏文件）。\n\n实时地图预览见下方（数据只读）。";
+            if (!string.IsNullOrWhiteSpace(_cheatError))
+                return "MV/MZ 修改器注入失败：" + _cheatError +
+                       "\n\n文本翻译不受影响；可点「重新注入」重试，仍失败请重新加载页面。";
+            return "MV/MZ 修改器尚未确认注入：注入完成后这里会按真实回执显示可用状态。";
         }
         return $"「{_game.EngineName}」当前宿主不注入修改器；这里只显示运行时翻译与运行状态。\n\n实时地图与快速修改器仅在支持注入的 MV/MZ 运行时宿主提供。";
     }
@@ -432,13 +508,14 @@ public partial class RuntimeHostWindow : Window
 
     private IReadOnlyList<HostOverlayAction> BuildOverlayActions()
     {
-        var on = TranslateToggle.IsChecked == true;
-        var canTranslate = _ready && !_initFailed && _dict.Count > 0;
+        var on = _translateOn;
+        var installed = _injectState == InjectionState.Installed && _stats is { Installed: true };
+        var canTranslate = _ready && !_initFailed && _dict.Count > 0 && installed;
         var list = new List<HostOverlayAction>
         {
-            new() { Label = !canTranslate ? "运行时翻译：无可用译文" : (on ? "运行时翻译：开（点击关闭）" : "运行时翻译：关（点击开启）"), Category = "run",
-                    Visual = on ? "primary" : "normal", Enabled = canTranslate,
-                    DisabledReason = _dict.Count == 0 ? "还没有可用译文：先提取并翻译/导入" : "正在加载或初始化失败",
+            new() { Label = _dict.Count == 0 ? "运行时翻译：无可用译文" : (!installed ? "运行时翻译：尚未就绪" : (on ? "运行时翻译：开（点击关闭）" : "运行时翻译：关（点击开启）")), Category = "run",
+                    Visual = installed && on ? "primary" : "normal", Enabled = canTranslate,
+                    DisabledReason = _dict.Count == 0 ? "还没有可用译文：先提取并翻译/导入" : "尚未成功注入或正在注入：先重新注入/重新加载页面",
                     Execute = () => { TranslateToggle.IsChecked = !on; return Task.CompletedTask; } },
             new() { Label = "重新加载页面", Category = "run", Enabled = _ready && !_initFailed,
                     DisabledReason = "正在加载或初始化失败",
@@ -452,9 +529,9 @@ public partial class RuntimeHostWindow : Window
             new() { Label = "打开游戏目录", Category = "run", Enabled = !string.IsNullOrWhiteSpace(_game.RootDir),
                     DisabledReason = "游戏目录为空",
                     Execute = () => { OnOpenGameDir(this, new RoutedEventArgs()); return Task.CompletedTask; } },
-            new() { Label = "重新注入", Category = "state", Enabled = _ready && !_initFailed && _web?.CoreWebView2 is not null,
-                    DisabledReason = "页面尚未就绪",
-                    Execute = async () => { _injected = false; await InjectAsync(); } },
+            new() { Label = "重新注入", Category = "state", Enabled = _ready && !_initFailed && _web?.CoreWebView2 is not null && !_injecting,
+                    DisabledReason = "页面尚未就绪或正在注入",
+                    Execute = async () => { await ReinjectAsync(); } },
             new() { Label = "关闭宿主", Category = "run", Visual = "danger",
                     Confirm = "关闭宿主会结束当前运行时翻译会话并退出嵌入窗口，确定关闭吗？",
                     Execute = () => { Close(); return Task.CompletedTask; } }
@@ -572,13 +649,29 @@ public partial class RuntimeHostWindow : Window
             catch (Exception ex) { Trace("控制台捕获挂载失败：" + ex.Message); }
 
             web.CoreWebView2.Settings.AreDefaultContextMenusEnabled = false;
+            // P0-3：导航一开始就作废旧页面注入状态并递增代次，旧页面迟到的注入/统计结果不得回写新生命周期。
+            web.CoreWebView2.NavigationStarting += (_, _) =>
+            {
+                if (!ReferenceEquals(_web, web) || _hostClosed) return;
+                Trace("导航开始：重置注入状态");
+                ResetInjectionForNavigation();
+            };
             web.CoreWebView2.NavigationCompleted += async (_, e) =>
             {
                 Trace("导航完成 success=" + e.IsSuccess);
                 Log($"导航完成 success={e.IsSuccess}");
-                if (!e.IsSuccess) return;
+                if (!ReferenceEquals(_web, web) || _hostClosed) return;
+                if (!e.IsSuccess)
+                {
+                    // 导航失败不能保留旧页面的“已注入”；无页面可注入，明确失败并允许重新加载。
+                    ResetInjectionForNavigation();
+                    _injectState = InjectionState.Failed;
+                    _injectError = "页面加载失败（导航未完成）";
+                    return;
+                }
                 _gameSpeedReplayAttempted = false; // 新页面或刷新后允许恢复一次已保存的游戏变速偏好
                 await Task.Delay(1200);
+                if (!ReferenceEquals(_web, web) || _hostClosed) return;
                 try
                 {
                     // 独立宿主不再需要网页自己的滚动条；WebView2 视口偶有 1px 溢出会露出横向滚动条，隐藏掉让画面干净。
@@ -612,48 +705,156 @@ public partial class RuntimeHostWindow : Window
     /// <summary>
     /// MV/MZ 作弊面板：**运行时注入，不写游戏目录**（参考软件那种做法）。
     /// 与译文无关，所以即使项目为空也要注入；注入后游戏内按热键（默认 F8）呼出。
+    /// P0-3：超时/错误/无回执都不算成功；返回是否由 cheatInstalled 真实回执确认。
     /// </summary>
-    private async Task InjectCheatsAsync()
+    private async Task<bool> InjectCheatsAsync(int gen, Microsoft.Web.WebView2.Wpf.WebView2 web, CoreWebView2 core)
     {
-        if (_web is null || _plan.Mode != RuntimeHostMode.StaticHttp) return;
+        if (!IsEnginePatchHost || !IsCurrentInjection(gen, web)) return false;
         try
         {
-            var cheatTask = _web.CoreWebView2.ExecuteScriptAsync(GTBox.Core.Engines.MvMzCheats.BuildInlineScript());
+            _cheatError = "";
+            var cheatTask = core.ExecuteScriptAsync(GTBox.Core.Engines.MvMzCheats.BuildInlineScript());
             Trace("作弊脚本开始");
-            string cheatResult = "";
-            if (await Task.WhenAny(cheatTask, Task.Delay(15000)) == cheatTask)
+            if (await Task.WhenAny(cheatTask, Task.Delay(15000)) != cheatTask)
             {
-                cheatResult = await cheatTask;
-                Trace("作弊脚本返回：" + cheatResult);
+                if (IsCurrentInjection(gen, web))
+                {
+                    _cheatError = "作弊脚本执行超时（页面可能卡住）";
+                    Log("作弊面板注入失败：" + _cheatError);
+                }
+                return false;
             }
-            else Trace("作弊脚本超时（页面卡住）");
-            Log("作弊面板已注入（游戏内按 F8 呼出，不写游戏文件）：" + cheatResult);
+            var cheatResult = await cheatTask;
+            Trace("作弊脚本返回：" + cheatResult);
+            if (!IsCurrentInjection(gen, web)) return false;
+            var text = RuntimeInjectionReceipt.Unwrap(cheatResult);
+            if (text.Contains("exceptionDetails", StringComparison.Ordinal) ||
+                text.Contains("\"isError\":true", StringComparison.Ordinal) ||
+                text.Contains("\"isError\": true", StringComparison.Ordinal) ||
+                text.StartsWith("err:", StringComparison.OrdinalIgnoreCase))
+            {
+                _cheatError = "作弊脚本返回错误：" + ShortText(text, 160);
+                Log("作弊面板注入失败：" + _cheatError);
+                return false;
+            }
+            // 不凭脚本返回值判定成功：必须读到 __gtboxStats().cheatInstalled === true。
+            var st = await ReadStatsAsync(8000);
+            if (!IsCurrentInjection(gen, web)) return false;
+            if (st is { Installed: true, CheatInstalled: true })
+            {
+                _stats = st;
+                _cheatError = "";
+                Log("作弊面板已注入（回执 cheatInstalled=true，游戏内按 F8 呼出，不写游戏文件）");
+                return true;
+            }
+            _cheatError = "作弊脚本已执行，但回执 cheatInstalled 不为 true";
+            Log("作弊面板注入失败：" + _cheatError);
+            return false;
         }
         catch (Exception ex)
         {
-            Log("作弊面板注入失败：" + ex.Message);
+            if (IsCurrentInjection(gen, web))
+            {
+                _cheatError = ex.Message;
+                Log("作弊面板注入失败：" + ex.Message);
+            }
+            return false;
         }
     }
 
-    private async Task InjectAsync()
+    private bool IsCurrentInjection(int gen, Microsoft.Web.WebView2.Wpf.WebView2 web)
+        => gen == _injectGeneration && !_hostClosed && ReferenceEquals(_web, web);
+
+    /// <summary>注入失败：只在仍是当前代次时回滚状态；不启动后续作弊/地图/自测，保留页面供重试。</summary>
+    private void FailInjection(int gen, Microsoft.Web.WebView2.Wpf.WebView2 web, string reason)
     {
-        if (_injected || _web is null) return;
-        Trace("InjectAsync 进入，词典 " + _dict.Count);
-        if (_dict.Count == 0)
-        {
-            // 没有译文 ≠ 什么都不注入：作弊面板跟译文无关，必须照常注入
-            //（以前这里直接 return，导致"没提取/没翻译的游戏按 F8 没反应"）
-            Log("没有可用译文（项目为空或未翻译）：跳过翻译注入，但作弊面板照常注入");
-            await InjectCheatsAsync();
-            _injected = true;
-            StartMapPolling();
-            await RestoreGameSpeedPreferenceAsync();
-            await RunModifierTestHookAsync();
-            await AutoTestAsync();
-            return;
-        }
+        if (!IsCurrentInjection(gen, web)) return;
+        _injected = false;
+        _injectState = InjectionState.Failed;
+        _injectError = reason;
+        _stats = null;
+        _cheatError = "";
+        _mapSnapshot = null;
+        try { _mapTimer?.Stop(); } catch { }
+        _mapTimer = null;
+        Log("注入失败：" + reason);
+    }
+
+    /// <summary>页面导航/重载：作废旧注入状态与在途注入（代次 +1），清掉地图轮询和统计文本。</summary>
+    private void ResetInjectionForNavigation()
+    {
+        _injectGeneration++;
+        _injecting = false;
+        _injected = false;
+        _injectState = InjectionState.Pending;
+        _injectError = "";
+        _cheatError = "";
+        _stats = null;
+        _mapSnapshot = null;
+        _translateOn = true; // 新页面脚本默认启用翻译
+        SetToggleQuietly(true);
+        try { _mapTimer?.Stop(); } catch { }
+        _mapTimer = null;
+        StatsText.Text = "";
+    }
+
+    /// <summary>真正重新注入：新脚本会先拆除旧观察器/定时器/引擎补丁再重装词典；不是 already no-op。</summary>
+    private async Task ReinjectAsync()
+    {
+        if (_web?.CoreWebView2 is null || _injecting) return;
+        Log("重新注入：重新应用词典并重挂引擎补丁");
+        await InjectAsync(force: true);
+    }
+
+    private async Task InjectAsync(bool force = false)
+    {
+        var web = _web;
+        if (web?.CoreWebView2 is null || _hostClosed) return;
+        if (_injecting) return;
+        if (!force && _injectState == InjectionState.Installed && _injected) return; // 已成功注入时由“重新注入/重新加载”显式触发
+        var core = web.CoreWebView2;
+        var gen = ++_injectGeneration;
+        _injecting = true;
+        _injectState = InjectionState.Injecting;
+        _injected = false;
+        _injectError = "";
+        _cheatError = "";
+        _stats = null;
+        Trace("InjectAsync 进入，词典 " + _dict.Count + "，代次 " + gen);
         try
         {
+            if (_dict.Count == 0)
+            {
+                // 没有译文 ≠ 什么都不注入：MV/MZ 的作弊面板跟译文无关，必须照常尝试注入。
+                Log("没有可用译文（项目为空或未翻译）：跳过翻译注入");
+                if (!IsEnginePatchHost)
+                {
+                    if (!IsCurrentInjection(gen, web)) return;
+                    // Twine/其它宿主没有作弊面板，也没有译文：不能谎称“已注入”。
+                    _injectState = InjectionState.Skipped;
+                    _injected = false;
+                    Log("未注入：当前宿主既无译文也不注入修改器");
+                    return;
+                }
+                var cheatOk = await InjectCheatsAsync(gen, web, core);
+                if (!IsCurrentInjection(gen, web)) return;
+                if (!cheatOk)
+                {
+                    FailInjection(gen, web, string.IsNullOrWhiteSpace(_cheatError) ? "作弊面板注入失败" : "作弊面板注入失败：" + _cheatError);
+                    return;
+                }
+                _injectState = InjectionState.Installed;
+                _injected = true;
+                Log("注入完成：无可用译文，作弊面板已由回执 cheatInstalled=true 确认");
+                StartMapPolling();
+                await RestoreGameSpeedPreferenceAsync();
+                if (!IsCurrentInjection(gen, web)) return;
+                await RunModifierTestHookAsync();
+                if (!IsCurrentInjection(gen, web)) return;
+                await AutoTestAsync();
+                return;
+            }
+
             // 词典可能有上万条（几 MB JSON）：直接拼进一个大脚本会让 WebView2 卡住，
             // 所以先按块 Object.assign 到全局对象，再跑"从全局取词典"的注入脚本。
             var fetched = false;
@@ -661,19 +862,22 @@ public partial class RuntimeHostWindow : Window
             {
                 // 注意：WebView2 的 ExecuteScriptAsync **不会等 Promise**（返回 "{}"），
                 // 所以这里先发起 fetch，再轮询就绪标志，最后才跑注入脚本。
-                await _web.CoreWebView2.ExecuteScriptAsync(
+                await core.ExecuteScriptAsync(
                     "window.__gtboxDictReady = null;" +
                     "fetch('/__gtbox_dict.json',{cache:'no-store'})" +
                     ".then(r=>r.json()).then(d=>{" +
                     "  window.__gtboxDictData=d.dict||{};window.__gtboxRawData=d.raw||{};" +
                     "  window.__gtboxDictReady=Object.keys(window.__gtboxDictData).length;})" +
                     ".catch(e=>{window.__gtboxDictReady=-1;});");
+                if (!IsCurrentInjection(gen, web)) return;
                 var ready = "null";
                 for (int i = 0; i < 400; i++)   // 最多等 20 秒
                 {
-                    ready = (await _web.CoreWebView2.ExecuteScriptAsync("window.__gtboxDictReady"))?.Trim('"') ?? "null";
+                    ready = (await core.ExecuteScriptAsync("window.__gtboxDictReady"))?.Trim('"') ?? "null";
+                    if (!IsCurrentInjection(gen, web)) return;
                     if (ready != "null") break;
                     await Task.Delay(50);
+                    if (!IsCurrentInjection(gen, web)) return;
                 }
                 fetched = ready != "null" && ready != "-1" && ready != "0";
                 Trace("fetch 词典：" + ready + " 条");
@@ -681,49 +885,93 @@ public partial class RuntimeHostWindow : Window
             }
             if (!fetched)
             {
-                await _web.CoreWebView2.ExecuteScriptAsync("window.__gtboxDictData = {}; window.__gtboxRawData = {};");
-                await SendChunksAsync("window.__gtboxDictData", _dict.Entries);
-                await SendChunksAsync("window.__gtboxRawData", _dict.RawEntries);
+                await core.ExecuteScriptAsync("window.__gtboxDictData = {}; window.__gtboxRawData = {};");
+                if (!IsCurrentInjection(gen, web)) return;
+                if (!await SendChunksAsync(core, gen, "window.__gtboxDictData", _dict.Entries)) return;
+                if (!await SendChunksAsync(core, gen, "window.__gtboxRawData", _dict.RawEntries)) return;
             }
             var script = RuntimeInjection.BuildScript("window.__gtboxDictData", "window.__gtboxRawData",
-                enginePatch: _plan.Mode == RuntimeHostMode.StaticHttp);
+                enginePatch: IsEnginePatchHost);
             Trace("准备执行注入脚本，长度 " + script.Length);
-            var scriptTask = _web.CoreWebView2.ExecuteScriptAsync(script);
-            string r;
+            var scriptTask = core.ExecuteScriptAsync(script);
             if (await Task.WhenAny(scriptTask, Task.Delay(20000)) != scriptTask)
             {
-                Log("注入脚本执行超时（页面主线程可能被卡住），继续后续流程");
-                r = "\"timeout\"";
-            }
-            else
-            {
-                r = await scriptTask;
-                Trace("注入脚本返回：" + r);
-            }
-            // ExecuteScriptAsync 遇到脚本异常不抛，只在返回值里带错误信息；这时候不能算注入成功
-            if (r.Contains("\"exceptionDetails\"") || r.Contains("\"isError\":true"))
-            {
-                Log("注入脚本返回错误：" + r);
+                // P0-3（审计 H-4）：超时绝不算成功；不设置 _injected、不启动作弊/地图/自测。
+                FailInjection(gen, web, "注入脚本执行超时（页面主线程可能被卡住）");
                 return;
             }
+            var r = await scriptTask;
+            Trace("注入脚本返回：" + r);
+            if (!IsCurrentInjection(gen, web)) return;
+            var reply = RuntimeInjectionReceipt.ClassifyReply(r);
+            if (reply == RuntimeInjectionReplyKind.Already)
+            {
+                FailInjection(gen, web, RuntimeInjectionReceipt.DescribeReply(reply));
+                return;
+            }
+            if (reply != RuntimeInjectionReplyKind.Ok && reply != RuntimeInjectionReplyKind.Reinstalled)
+            {
+                // ExecuteScriptAsync 遇到脚本异常不抛，只在返回值里带错误信息；不能算成功。
+                var reason = RuntimeInjectionReceipt.DescribeReply(reply);
+                if (reply == RuntimeInjectionReplyKind.Error) reason += "：" + ShortText(RuntimeInjectionReceipt.Unwrap(r), 200);
+                FailInjection(gen, web, reason);
+                return;
+            }
+
+            // 脚本说 ok 还不够：必须读到真实回执 installed=true；读不到同样算失败。
+            var receipt = await ReadStatsAsync(8000);
+            if (!IsCurrentInjection(gen, web)) return;
+            if (receipt is null || !receipt.Installed)
+            {
+                FailInjection(gen, web, "注入脚本返回 ok，但未读到有效回执（__gtboxStats().installed 不为 true）");
+                return;
+            }
+            if (receipt.EnginePatchRequested != IsEnginePatchHost)
+            {
+                FailInjection(gen, web, "注入回执的引擎补丁配置与宿主预期不一致");
+                return;
+            }
+            _stats = receipt;
+            _translateOn = receipt.Enabled;
+            SetToggleQuietly(receipt.Enabled);
             _injected = true;
-            Log("注入完成：" + r);
+            _injectState = InjectionState.Installed;
+            _injectError = "";
+            StatsText.Text = FormatStats(receipt);
+            Log("注入完成：回执 installed=true，翻译=" + (receipt.Enabled ? "开" : "关") +
+                (IsEnginePatchHost
+                    ? $"，引擎补丁={(receipt.EnginePatched ? "已挂载" : "等待引擎加载")}"
+                    : "，DOM 文本翻译"));
             StartMapPolling();
 
-            // MV/MZ：同一条注入通道顺带装作弊面板（不写游戏文件）。
-            await InjectCheatsAsync();
+            // MV/MZ：同一条注入通道顺带装作弊面板（不写游戏文件）；作弊失败不推翻已确认的翻译注入。
+            if (IsEnginePatchHost)
+                await InjectCheatsAsync(gen, web, core);
+            if (!IsCurrentInjection(gen, web)) return;
+            var afterCheat = await ReadStatsAsync(5000);
+            if (IsCurrentInjection(gen, web) && afterCheat is { Installed: true } st2)
+            {
+                _stats = st2;
+                _translateOn = st2.Enabled;
+                SetToggleQuietly(st2.Enabled);
+                StatsText.Text = FormatStats(st2);
+            }
+            if (!IsCurrentInjection(gen, web)) return;
             await RestoreGameSpeedPreferenceAsync();
+            if (!IsCurrentInjection(gen, web)) return;
             await RunModifierTestHookAsync();
-            Trace("开始刷统计");
-              var statsTask = RefreshStatsAsync();
-              if (await Task.WhenAny(statsTask, Task.Delay(8000)) == statsTask) { await statsTask; Trace("统计完成"); }
-              else { Trace("统计超时（页面卡住）"); }
-              Trace("进入 AutoTest");
-              await AutoTestAsync();
+            if (!IsCurrentInjection(gen, web)) return;
+            Trace("进入 AutoTest");
+            await AutoTestAsync();
         }
         catch (Exception ex)
         {
-            Log("注入失败：" + ex.Message);
+            if (IsCurrentInjection(gen, web)) FailInjection(gen, web, ex.Message);
+            else Trace("旧注入代次异常（已忽略）：" + ex.Message);
+        }
+        finally
+        {
+            if (gen == _injectGeneration) _injecting = false;
         }
     }
 
@@ -847,9 +1095,9 @@ public partial class RuntimeHostWindow : Window
     }
 
     /// <summary>把词典按 ~1500 条一块 Object.assign 到页面全局对象（避免单条超大脚本）。</summary>
-    private async Task SendChunksAsync(string globalName, IReadOnlyDictionary<string, string> map)
+    private async Task<bool> SendChunksAsync(CoreWebView2 core, int gen, string globalName, IReadOnlyDictionary<string, string> map)
     {
-        if (_web is null || map.Count == 0) return;
+        if (map.Count == 0) return gen == _injectGeneration && !_hostClosed;
         const int chunkSize = 1500;
         var buffer = new Dictionary<string, string>(chunkSize, StringComparer.Ordinal);
         var sent = 0;
@@ -857,34 +1105,115 @@ public partial class RuntimeHostWindow : Window
         {
             buffer[kv.Key] = kv.Value;
             if (buffer.Count < chunkSize) continue;
-            await FlushChunkAsync(globalName, buffer);
+            if (!await FlushChunkAsync(core, gen, globalName, buffer)) return false;
             sent += buffer.Count;
             buffer.Clear();
         }
-        if (buffer.Count > 0) { await FlushChunkAsync(globalName, buffer); sent += buffer.Count; }
+        if (buffer.Count > 0)
+        {
+            if (!await FlushChunkAsync(core, gen, globalName, buffer)) return false;
+            sent += buffer.Count;
+        }
         Trace($"词典分块发送完成：{globalName} {sent} 条");
+        return gen == _injectGeneration && !_hostClosed;
     }
 
-    private async Task FlushChunkAsync(string globalName, Dictionary<string, string> buffer)
+    private async Task<bool> FlushChunkAsync(CoreWebView2 core, int gen, string globalName, Dictionary<string, string> buffer)
     {
+        // 导航/重开/新注入已开始：旧代次立即停手，避免把旧词典写进新页面。
+        if (gen != _injectGeneration || _hostClosed) return false;
         var json = System.Text.Json.JsonSerializer.Serialize(buffer, new System.Text.Json.JsonSerializerOptions
         {
             Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
         });
         Trace("发送块 " + buffer.Count + " 条 → " + globalName);
-        await _web!.CoreWebView2.ExecuteScriptAsync($"Object.assign({globalName}, {json});");
+        await core.ExecuteScriptAsync($"Object.assign({globalName}, {json});");
+        return gen == _injectGeneration && !_hostClosed;
     }
+
+    /// <summary>读取并解析 window.__gtboxStats() 真实回执；超时/缺失/不可解析返回 null（调用方不得当成功）。</summary>
+    private async Task<RuntimeInjectionStats?> ReadStatsAsync(int timeoutMs)
+    {
+        var web = _web;
+        if (web?.CoreWebView2 is null) return null;
+        try
+        {
+            var task = web.CoreWebView2.ExecuteScriptAsync(
+                "typeof window.__gtboxStats === 'function' ? window.__gtboxStats() : ''");
+            if (await Task.WhenAny(task, Task.Delay(timeoutMs)) != task)
+            {
+                Trace("读取注入回执超时");
+                return null;
+            }
+            var raw = await task;
+            if (RuntimeInjectionReceipt.TryParseStats(raw, out var st, out var error)) return st;
+            Trace("读取注入回执失败：" + error);
+            return null;
+        }
+        catch (Exception ex)
+        {
+            Trace("读取注入回执异常：" + ex.Message);
+            return null;
+        }
+    }
+
+    private static string FormatStats(RuntimeInjectionStats st) => "统计：" + st.Raw;
 
     private async Task RefreshStatsAsync()
     {
-        if (_web is null) return;
+        var st = await ReadStatsAsync(8000);
+        if (st is null || _hostClosed) return;
+        _stats = st;
+        StatsText.Text = FormatStats(st);
+        if (_injectState == InjectionState.Installed && !st.Installed)
+        {
+            // 回执显示注入已不在（例如被页面脚本/外部 dispose）：状态必须回滚，不能继续显示“已注入”。
+            _injected = false;
+            _injectState = InjectionState.Failed;
+            _injectError = "页面回执显示注入已失效（installed=false）";
+            _stats = null;
+            _cheatError = "";
+            _mapSnapshot = null;
+            try { _mapTimer?.Stop(); } catch { }
+            _mapTimer = null;
+            Log("注入状态失效：" + _injectError);
+            return;
+        }
+        // 以回执里的 enabled 为准同步开关；注入中/失败时不拿旧页面统计污染 UI。
+        if (_injectState == InjectionState.Installed && st.Installed && st.Enabled != _translateOn)
+        {
+            _translateOn = st.Enabled;
+            SetToggleQuietly(st.Enabled);
+        }
+    }
+
+    /// <summary>显示开关不触发 OnTranslateToggle 的脚本调用（仅用于以真实回执同步/失败回滚）。</summary>
+    private void SetToggleQuietly(bool on)
+    {
+        _suppressTranslateToggle = true;
         try
         {
-            var json = await _web.CoreWebView2.ExecuteScriptAsync("window.__gtboxStats ? window.__gtboxStats() : ''");
-            if (!string.IsNullOrWhiteSpace(json) && json != "\"\"")
-                StatsText.Text = "统计：" + json.Trim('"').Replace("\\\"", "\"");
+            if (TranslateToggle.IsChecked != on) TranslateToggle.IsChecked = on;
         }
-        catch { }
+        finally { _suppressTranslateToggle = false; }
+    }
+
+    /// <summary>调用页面翻译开关并返回脚本确认的实际值；missing/err/timeout 都不算成功。</summary>
+    private async Task<(bool ok, bool actual, string error)> SetTranslationEnabledAsync(bool on)
+    {
+        if (_web?.CoreWebView2 is null) return (false, false, "页面尚未就绪");
+        var js = "(() => { try { if (typeof window.__gtboxSetEnabled !== 'function') return 'missing'; " +
+                 "return window.__gtboxSetEnabled(" + (on ? "true" : "false") + ") ? 'true' : 'false'; } " +
+                 "catch (e) { return 'err:' + String((e && e.message) || e); } })()";
+        var raw = await EvalAsync(js, 5000, "\"timeout\"");
+        var text = RuntimeInjectionReceipt.Unwrap(raw);
+        if (text == "true") return (true, true, "");
+        if (text == "false") return (true, false, "");
+        if (text == "missing") return (false, false, "页面中没有 __gtboxSetEnabled（尚未完成注入）");
+        if (text == "timeout") return (false, false, "切换翻译脚本超时");
+        if (text.StartsWith("err:", StringComparison.OrdinalIgnoreCase))
+            return (false, false, "切换翻译脚本异常：" + ShortText(text[4..], 160));
+        return (false, false, "切换翻译返回无法识别的结果：" + ShortText(text, 120));
     }
 
     /// <summary>Twine 交互回归：点「I am 18 or older」按钮，断言页面切换（出现新游戏/菜单）。</summary>
@@ -1092,16 +1421,60 @@ const string posJs = """
 
     private async void OnTranslateToggle(object sender, RoutedEventArgs e)
     {
-        if (!_ready || _initFailed || _dict.Count == 0 || _web is null) return;
-        var on = TranslateToggle.IsChecked == true;
+        if (_suppressTranslateToggle) return;
+        var want = TranslateToggle.IsChecked == true;
+        if (!_ready || _initFailed || _dict.Count == 0 || _web is null)
+        {
+            SetToggleQuietly(_translateOn);
+            return;
+        }
+        if (_injectState != InjectionState.Installed || _stats is not { Installed: true })
+        {
+            // 审计 M-10：注入未成功/回执缺失时不接受开关，界面回滚到真实状态。
+            SetToggleQuietly(_translateOn);
+            Log("切换翻译失败：翻译尚未成功注入，请先重新注入或重新加载页面");
+            Notify("翻译尚未成功注入，无法切换。请先「重新注入」，仍失败请「重新加载页面」。", true);
+            return;
+        }
         try
         {
-            await _web.CoreWebView2.ExecuteScriptAsync(
-                $"window.__gtboxSetEnabled && window.__gtboxSetEnabled({(on ? "true" : "false")})");
-            Log(on ? "翻译：开" : "翻译：关（恢复原文）");
+            var r = await SetTranslationEnabledAsync(want);
+            if (!r.ok || r.actual != want)
+            {
+                SetToggleQuietly(_translateOn);
+                var why = r.error.Length > 0 ? r.error : "页面回执与请求不一致";
+                Log("切换翻译失败：" + why);
+                Notify("切换翻译失败：" + why, true);
+                await RefreshStatsAsync();
+                return;
+            }
+            // 以 __gtboxStats 的真实 enabled 为准，不只看脚本返回值/CheckBox 勾选。
+            var st = await ReadStatsAsync(5000);
+            if (st is null || !st.Installed || st.Enabled != want)
+            {
+                var rollback = await SetTranslationEnabledAsync(_translateOn);
+                SetToggleQuietly(_translateOn);
+                Log("切换翻译失败：页面状态回执不符（" + (st is null ? "无回执" : $"enabled={st.Enabled}") + "），已回滚" +
+                    (rollback.ok && rollback.actual == _translateOn ? "" : "（回滚脚本未确认）"));
+                Notify("切换翻译失败：页面状态回执不符，已恢复到切换前状态", true);
+                await RefreshStatsAsync();
+                return;
+            }
+            _translateOn = want;
+            _stats = st;
+            SetToggleQuietly(want);
+            StatsText.Text = FormatStats(st);
+            Log(want ? "翻译：开（页面回执 enabled=true）" : "翻译：关（恢复原文，页面回执 enabled=false）");
+            if (want && IsEnginePatchHost && !(st.WindowBasePatched && st.BitmapPatched))
+                Log("翻译已开，但引擎文字补丁尚未挂载（页面会自动重试；如久未挂载请重新加载页面）");
             await RefreshStatsAsync();
         }
-        catch (Exception ex) { Log("切换翻译失败：" + ex.Message); }
+        catch (Exception ex)
+        {
+            SetToggleQuietly(_translateOn);
+            Log("切换翻译失败：" + ex.Message);
+            Notify("切换翻译失败：" + ex.Message, true);
+        }
     }
 
     private async void OnScreenshot(object sender, RoutedEventArgs e)
@@ -1139,8 +1512,14 @@ const string posJs = """
     private void OnReload(object sender, RoutedEventArgs e)
     {
         if (_initFailed || _web is null) return;
-        _injected = false;
-        try { _web.CoreWebView2.Reload(); Log("已请求重新加载"); } catch { }
+        ResetInjectionForNavigation();
+        try { _web.CoreWebView2.Reload(); Log("已请求重新加载"); }
+        catch (Exception ex)
+        {
+            _injectState = InjectionState.Failed;
+            _injectError = "重新加载失败：" + ex.Message;
+            Log("重新加载失败：" + ex.Message);
+        }
     }
 
     private void OnCollapseLeft(object sender, RoutedEventArgs e)
@@ -1160,6 +1539,12 @@ const string posJs = """
 
     private void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
     {
+        // P0-3：关闭即作废在途注入/统计回写（代次失效），停地图轮询，释放服务与 WebView2。
+        _hostClosed = true;
+        _injectGeneration++;
+        _injecting = false;
+        try { _mapTimer?.Stop(); } catch { }
+        _mapTimer = null;
         try { _server?.Dispose(); } catch { }
         _server = null;
         try { _web?.Dispose(); } catch { }

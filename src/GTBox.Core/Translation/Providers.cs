@@ -32,7 +32,10 @@ public sealed class ProviderContext
     {
         var p = Math.Max(0, prompt ?? 0);
         var c = Math.Max(0, completion ?? 0);
-        var t = total ?? (p + c);
+        // P1-B：total_tokens 显式为 0 或缺字段时，只要 prompt/completion 有值就用它们兜底，
+        // 避免兼容服务把真实用量吞掉（旧实现 total=0 时三项全不计、次数也不加）。
+        var t = Math.Max(0, total ?? 0);
+        if (t <= 0) t = p + c;
         if (t <= 0) return;
         AccumulatedPromptTokens += p;
         AccumulatedCompletionTokens += c;
@@ -74,12 +77,15 @@ public sealed class TranslationException : Exception
     public string FailureKind { get; }
     /// <summary>接口返回的 finish_reason，只用于自动重试判断和日志，不写进用户可见消息。</summary>
     public string FinishReason { get; }
+    /// <summary>H4：HTTP 状态码（若有），用于错误分类（认证/限流/服务端/请求错误）与回退判断。</summary>
+    public int? HttpStatus { get; }
 
-    public TranslationException(string message, string failureKind = "", string finishReason = "")
-        : base(message)
+    public TranslationException(string message, string failureKind = "", string finishReason = "", int? httpStatus = null, Exception? inner = null)
+        : base(message, inner)
     {
         FailureKind = failureKind;
         FinishReason = finishReason;
+        HttpStatus = httpStatus;
     }
 }
 
@@ -146,7 +152,8 @@ public sealed class MyMemoryProvider : ITranslationProvider
         var url = $"{baseUrl}/get?q={Uri.EscapeDataString(text)}&langpair={Uri.EscapeDataString(source)}|{Uri.EscapeDataString(target)}";
         using var resp = await ctx.Http.GetAsync(url, ct);
         var body = await resp.Content.ReadAsStringAsync(ct);
-        if (!resp.IsSuccessStatusCode) throw new TranslationException($"MyMemory HTTP {(int)resp.StatusCode}: {Trim(body)}");
+        if (!resp.IsSuccessStatusCode) throw new TranslationException($"MyMemory HTTP {(int)resp.StatusCode}: {Trim(body)}",
+            ProviderFallback.StatusFailureKind((int)resp.StatusCode), httpStatus: (int)resp.StatusCode);
         try
         {
             var node = JsonNode.Parse(body);
@@ -155,12 +162,13 @@ public sealed class MyMemoryProvider : ITranslationProvider
             if (!string.IsNullOrWhiteSpace(translated))
             {
                 if (translated.Contains("MYMEMORY WARNING", StringComparison.OrdinalIgnoreCase))
-                    throw new TranslationException("MyMemory 免费额度已用尽（返回警告文本）");
+                    throw new TranslationException("MyMemory 免费额度已用尽（返回警告文本）", "quota");
                 return WebUtility.HtmlDecode(translated);
             }
-            throw new TranslationException("MyMemory 返回为空：" + Trim(body));
+            throw new TranslationException("MyMemory 返回为空：" + Trim(body), "invalid_response");
         }
-        catch (JsonException) { throw new TranslationException("MyMemory 响应无法解析：" + Trim(body)); }
+        catch (JsonException ex) { throw new TranslationException("MyMemory 响应无法解析：" + Trim(body), "invalid_response", inner: ex); }
+        catch (Exception ex) when (ex is InvalidOperationException or FormatException) { throw new TranslationException("MyMemory 响应无法解析：" + Trim(body), "invalid_response", inner: ex); }
     }
 
     private static string Trim(string s) => s.Length > 180 ? s[..180] + "…" : s;
@@ -222,7 +230,22 @@ public sealed class OpenAiProvider : ITranslationProvider
         req.Headers.TryAddWithoutValidation("Authorization", "Bearer " + ctx.Settings.ApiKey);
         req.Content = new StringContent(payload.ToJsonString(JsonOpts), Encoding.UTF8, "application/json");
         var sw = Stopwatch.StartNew();
-        using var resp = await ctx.Http.SendAsync(req, ct);
+        HttpResponseMessage resp;
+        try
+        {
+            resp = await ctx.Http.SendAsync(req, ct);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
+        catch (OperationCanceledException ex)
+        {
+            // H4：HttpClient.Timeout 到期（ct 未取消）是“超时”，按可重试/可回退处理，而不是整轮取消。
+            throw new TranslationException($"接口请求超时（{Math.Max(1, ctx.TimeoutSeconds)} 秒内未返回）。", "timeout", inner: ex);
+        }
+        catch (HttpRequestException ex)
+        {
+            throw new TranslationException($"无法连接翻译接口：{ex.Message}", "network", inner: ex);
+        }
+        using var respScope = resp;
         var body = await resp.Content.ReadAsStringAsync(ct);
         sw.Stop();
         ctx.LastElapsedMs = (int)sw.ElapsedMilliseconds;
@@ -237,21 +260,32 @@ public sealed class OpenAiProvider : ITranslationProvider
                 >= 500 => "翻译服务暂时出错，请稍后重试。",
                 _ => "请检查接口地址、模型名和请求参数后再试。"
             };
-            throw new TranslationException($"接口请求失败（HTTP {code}）：{hint}\n服务返回：{Trim(body)}");
+            throw new TranslationException($"接口请求失败（HTTP {code}）：{hint}\n服务返回：{Trim(body)}",
+                ProviderFallback.StatusFailureKind(code), httpStatus: code);
         }
 
-        var node = JsonNode.Parse(body);
-        var choice = node?["choices"]?[0];
-        var msg = choice?["message"];
-        var content = msg?["content"]?.GetValue<string>() ?? "";
-        var reasoning = msg?["reasoning_content"]?.GetValue<string>() ?? msg?["reasoning"]?.GetValue<string>() ?? "";
-        ctx.LastFinishReason = choice?["finish_reason"]?.GetValue<string>() ?? "";
+        JsonNode? node;
+        try { node = JsonNode.Parse(body); }
+        catch (JsonException ex)
+        {
+            throw new TranslationException("接口响应无法解析（返回内容不是 JSON）。\n服务返回：" + Trim(body), "invalid_response", inner: ex);
+        }
+        if (node is not JsonObject root)
+            throw new TranslationException("接口响应格式不对（缺少 choices）。\n服务返回：" + Trim(body), "invalid_response");
+        JsonObject? choice = null;
+        try { if (root["choices"] is JsonArray choices && choices.Count > 0) choice = choices[0] as JsonObject; }
+        catch (Exception ex) when (ex is InvalidOperationException or JsonException) { }
+        var msg = choice?["message"] as JsonObject;
+        var content = JsonText(msg?["content"]);
+        var reasoning = JsonText(msg?["reasoning_content"]);
+        if (reasoning.Length == 0) reasoning = JsonText(msg?["reasoning"]);
+        ctx.LastFinishReason = JsonText(choice?["finish_reason"]);
         ctx.LastReasoningChars = reasoning.Length;
         ctx.LastContentChars = content.Length;
-        var usage = node?["usage"];
-        ctx.LastPromptTokens = usage?["prompt_tokens"]?.GetValue<int?>();
-        ctx.LastCompletionTokens = usage?["completion_tokens"]?.GetValue<int?>();
-        ctx.LastTotalTokens = usage?["total_tokens"]?.GetValue<int?>();
+        var usage = root["usage"] as JsonObject;
+        ctx.LastPromptTokens = JsonInt(usage?["prompt_tokens"]);
+        ctx.LastCompletionTokens = JsonInt(usage?["completion_tokens"]);
+        ctx.LastTotalTokens = JsonInt(usage?["total_tokens"]);
         ctx.AddUsage(ctx.LastPromptTokens, ctx.LastCompletionTokens, ctx.LastTotalTokens);
         if (string.IsNullOrWhiteSpace(content))
         {
@@ -286,9 +320,29 @@ public sealed class OpenAiProvider : ITranslationProvider
                 if (single is { Count: 1 }) return new[] { ElementText(single[0]) };
                 return new[] { content.Trim() };
             }
-            throw new TranslationException($"模型返回条数不匹配（期望 {texts.Count}，实际 {arr?.Count ?? 0}）");
+            throw new TranslationException($"模型返回条数不匹配（期望 {texts.Count}，实际 {arr?.Count ?? 0}）", "count_mismatch", ctx.LastFinishReason);
         }
         return arr.Select(ElementText).ToList();
+    }
+
+    /// <summary>H4：容错读取字符串字段，非字符串/缺失返回空串（避免异常响应类型把进程级异常抛给重试逻辑）。</summary>
+    private static string JsonText(JsonNode? n)
+    {
+        if (n is not JsonValue v) return "";
+        try { return v.TryGetValue<string>(out var s) ? s ?? "" : ""; } catch { return ""; }
+    }
+
+    private static int? JsonInt(JsonNode? n)
+    {
+        if (n is not JsonValue v) return null;
+        try
+        {
+            if (v.TryGetValue<int>(out var i)) return i;
+            if (v.TryGetValue<long>(out var l)) return l > int.MaxValue ? int.MaxValue : (int)l;
+            if (v.TryGetValue<double>(out var d)) return (int)Math.Max(0, d);
+        }
+        catch { }
+        return null;
     }
 
     private static bool LooksLikeLoop(string s)
@@ -320,6 +374,12 @@ public sealed class OpenAiProvider : ITranslationProvider
         => Log.Warn($"模型响应异常（{kind}）：finish={ctx.LastFinishReason}，max_tokens={ctx.Settings.MaxTokens}，" +
                     $"正文 {contentChars} 字符，思考 {reasoningChars} 字符。");
 
+    /// <summary>P1-B：额外参数 JSON 不得覆盖协议关键键，否则 /no_think（messages）与自动放大 max_tokens 会被静默架空。</summary>
+    private static readonly HashSet<string> ProtectedExtraKeys = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "model", "messages", "max_tokens", "stream"
+    };
+
     private static void MergeExtra(JsonObject payload, string extra)
     {
         if (string.IsNullOrWhiteSpace(extra)) return;
@@ -327,7 +387,10 @@ public sealed class OpenAiProvider : ITranslationProvider
         {
             if (JsonNode.Parse(extra) is JsonObject obj)
                 foreach (var kv in obj.ToList())
+                {
+                    if (ProtectedExtraKeys.Contains(kv.Key)) continue;
                     payload[kv.Key] = kv.Value?.DeepClone();
+                }
         }
         catch
         {
@@ -404,9 +467,12 @@ public sealed class DeepLProvider : ITranslationProvider
 
         using var resp = await ctx.Http.PostAsync(baseUrl + "/v2/translate", new FormUrlEncodedContent(form), ct);
         var body = await resp.Content.ReadAsStringAsync(ct);
-        if (!resp.IsSuccessStatusCode) throw new TranslationException($"DeepL HTTP {(int)resp.StatusCode}: {body}");
-        var arr = JsonNode.Parse(body)?["translations"] as JsonArray;
-        if (arr is null || arr.Count != texts.Count) throw new TranslationException("DeepL 返回条数不匹配");
+        if (!resp.IsSuccessStatusCode) throw new TranslationException($"DeepL HTTP {(int)resp.StatusCode}: {body}",
+            ProviderFallback.StatusFailureKind((int)resp.StatusCode), httpStatus: (int)resp.StatusCode);
+        JsonArray? arr;
+        try { arr = JsonNode.Parse(body)?["translations"] as JsonArray; }
+        catch (JsonException ex) { throw new TranslationException("DeepL 响应无法解析", "invalid_response", inner: ex); }
+        if (arr is null || arr.Count != texts.Count) throw new TranslationException("DeepL 返回条数不匹配", "count_mismatch");
         return arr.Select(n => n?["text"]?.GetValue<string>() ?? "").ToList();
     }
 }
@@ -438,8 +504,13 @@ public sealed class LibreTranslateProvider : ITranslationProvider
             using var resp = await ctx.Http.PostAsync(baseUrl + "/translate",
                 new StringContent(payload.ToJsonString(), Encoding.UTF8, "application/json"), ct);
             var body = await resp.Content.ReadAsStringAsync(ct);
-            if (!resp.IsSuccessStatusCode) throw new TranslationException($"LibreTranslate HTTP {(int)resp.StatusCode}: {body}");
-            results.Add(JsonNode.Parse(body)?["translatedText"]?.GetValue<string>() ?? "");
+            if (!resp.IsSuccessStatusCode) throw new TranslationException($"LibreTranslate HTTP {(int)resp.StatusCode}: {body}",
+                ProviderFallback.StatusFailureKind((int)resp.StatusCode), httpStatus: (int)resp.StatusCode);
+            string? translated;
+            try { translated = JsonNode.Parse(body)?["translatedText"]?.GetValue<string>(); }
+            catch (JsonException ex) { throw new TranslationException("LibreTranslate 响应无法解析", "invalid_response", inner: ex); }
+            if (string.IsNullOrWhiteSpace(translated)) throw new TranslationException("LibreTranslate 返回为空", "invalid_response");
+            results.Add(translated);
         }
         return results;
     }
@@ -464,7 +535,8 @@ public sealed class GoogleProvider : ITranslationProvider
             var url = $"{baseUrl}/translate_a/single?client=gtx&dt=t&sl={Uri.EscapeDataString(source)}&tl={Uri.EscapeDataString(target)}&q={Uri.EscapeDataString(text)}";
             using var resp = await ctx.Http.GetAsync(url, ct);
             var body = await resp.Content.ReadAsStringAsync(ct);
-            if (!resp.IsSuccessStatusCode) throw new TranslationException($"Google HTTP {(int)resp.StatusCode}");
+            if (!resp.IsSuccessStatusCode) throw new TranslationException($"Google HTTP {(int)resp.StatusCode}",
+                ProviderFallback.StatusFailureKind((int)resp.StatusCode), httpStatus: (int)resp.StatusCode);
             try
             {
                 var arr = JsonNode.Parse(body) as JsonArray;
@@ -474,7 +546,7 @@ public sealed class GoogleProvider : ITranslationProvider
                         if (p is JsonArray seg && seg.Count > 0) sb.Append(seg[0]?.GetValue<string>());
                 results.Add(sb.ToString());
             }
-            catch (Exception) { throw new TranslationException("Google 响应无法解析"); }
+            catch (Exception ex) when (ex is JsonException or InvalidOperationException or FormatException) { throw new TranslationException("Google 响应无法解析", "invalid_response", inner: ex); }
             await Task.Delay(120, ct);
         }
         return results;

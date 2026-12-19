@@ -13,6 +13,7 @@ using System.Windows.Threading;
 using GTBox.Core;
 using GTBox.Core.Engines;
 using GTBox.Core.Runtime;
+using GTBox.Core.Storage;
 
 namespace GTBox.App;
 
@@ -103,6 +104,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
     private string _hotkeyLabel = "";
     private bool _hotkeyRegistered;
     private bool _modifierStateRunning;
+    private bool _modifierBusy;
     private bool _guideOpen;
     private bool _guideShownThisProcess;
     private ConstructivistMiniMapWindow? _miniMapWindow;
@@ -310,6 +312,8 @@ public sealed class ConstructivistHostOverlayWindow : Window
         {
             _anchor.Attach(this);
             _anchor.AreaChanged += (_, _) => Dispatcher.BeginInvoke(new Action(FollowHost), DispatcherPriority.Background);
+            // P1-A（M-2）：锚点报告宿主/游戏已退出时自动关闭覆盖层（以前全仓库没有任何 Closed 订阅者）。
+            _anchor.Closed += (_, _) => Dispatcher.BeginInvoke(new Action(() => { try { Close(); } catch { } }));
         }
         catch { }
         UpdateTabs();
@@ -366,6 +370,12 @@ public sealed class ConstructivistHostOverlayWindow : Window
         }
         if (_buttonDragMoved)
         {
+            var oldHasCustomButtonPos = _hasCustomButtonPos;
+            var oldCustomButtonRelX = _customButtonRelX;
+            var oldCustomButtonRelY = _customButtonRelY;
+            var oldPositions = _settings.HostOverlayButtonPositions is null
+                ? new Dictionary<string, string>()
+                : new Dictionary<string, string>(_settings.HostOverlayButtonPositions);
             try
             {
                 var area = _anchor.GetAreaRectDip();
@@ -376,10 +386,27 @@ public sealed class ConstructivistHostOverlayWindow : Window
                     _customButtonRelY = Top - area.Top;
                     _settings.HostOverlayButtonPositions ??= new Dictionary<string, string>();
                     _settings.HostOverlayButtonPositions[_gameId] = $"{_customButtonRelX:0.#},{_customButtonRelY:0.#}";
-                    SettingsStore.Save(_settings);
+                    try
+                    {
+                        SettingsStore.Save(_settings);
+                    }
+                    catch (StorageWriteException ex)
+                    {
+                        // 保存失败：回滚内存中的位置偏好，提示但不打断已完成的拖动/本次覆盖层使用。
+                        _hasCustomButtonPos = oldHasCustomButtonPos;
+                        _customButtonRelX = oldCustomButtonRelX;
+                        _customButtonRelY = oldCustomButtonRelY;
+                        _settings.HostOverlayButtonPositions = oldPositions;
+                        GTBox.Core.Log.Warn("保存悬浮按钮位置失败：" + ex.Message);
+                        ShowToast("悬浮按钮位置未保存：" + ex.Message, true);
+                    }
                 }
             }
-            catch { }
+            catch (Exception ex)
+            {
+                GTBox.Core.Log.Warn("保存悬浮按钮位置失败：" + ex.Message);
+                ShowToast("悬浮按钮位置未保存：" + ex.Message, true);
+            }
         }
         e.Handled = true;
     }
@@ -632,12 +659,19 @@ public sealed class ConstructivistHostOverlayWindow : Window
         _guide.Visibility = Visibility.Collapsed;
         _guideOpen = false;
         if (!neverShow) return;
+        var oldNeverShow = _settings.HostOverlayGuideNeverShow;
         try
         {
             _settings.HostOverlayGuideNeverShow = true;
             SettingsStore.Save(_settings);
         }
-        catch { }
+        catch (Exception ex)
+        {
+            // 没落盘就不能让内存误以为“以后不再显示”；下次打开仍会给出引导。
+            _settings.HostOverlayGuideNeverShow = oldNeverShow;
+            GTBox.Core.Log.Warn("保存覆盖层引导偏好失败：" + ex.Message);
+            ShowToast("未能记住“不再提示”：" + ex.Message, true);
+        }
     }
 
     private void AddTab(string label, string key)
@@ -662,6 +696,9 @@ public sealed class ConstructivistHostOverlayWindow : Window
 
     private void PersistActiveTab()
     {
+        var prefsExisted = _settings.HostOverlayPrefsByGame is not null
+            && _settings.HostOverlayPrefsByGame.TryGetValue(_gameId, out var existingPrefs) && existingPrefs is not null;
+        var oldTab = prefsExisted ? _settings.HostOverlayPrefsByGame![_gameId].LastTab : null;
         try
         {
             _settings.HostOverlayPrefsByGame ??= new Dictionary<string, HostOverlayPrefs>();
@@ -673,7 +710,21 @@ public sealed class ConstructivistHostOverlayWindow : Window
             prefs.LastTab = _activeTab;
             SettingsStore.Save(_settings);
         }
-        catch { }
+        catch (Exception ex)
+        {
+            // 回滚内存里的标签页偏好，避免后续其它保存顺带把本次未落盘的值写入。
+            try
+            {
+                if (prefsExisted && _settings.HostOverlayPrefsByGame is not null
+                    && _settings.HostOverlayPrefsByGame.TryGetValue(_gameId, out var prefs) && prefs is not null)
+                    prefs.LastTab = oldTab ?? "";
+                else
+                    _settings.HostOverlayPrefsByGame?.Remove(_gameId);
+            }
+            catch { }
+            GTBox.Core.Log.Warn("保存覆盖层标签页偏好失败：" + ex.Message);
+            ShowToast("标签页偏好未保存：" + ex.Message, true);
+        }
     }
 
     public void TogglePanel() => SetPanel(!_panelOpen);
@@ -708,6 +759,11 @@ public sealed class ConstructivistHostOverlayWindow : Window
         Width = open ? 430 : (_hideButton ? 1 : _buttonWidth);
         Height = open ? 560 : (_hideButton ? 1 : _buttonHeight);
         FollowHost();
+        // P1-A（M-7）：收起面板后把焦点还给宿主/游戏（Electron 独立窗口 → 游戏窗口；原生宿主 → 嵌入的游戏子窗口）。
+        if (!open)
+        {
+            try { _anchor.ActivateHost(); } catch { }
+        }
     }
 
     public void FollowHost()
@@ -1061,15 +1117,31 @@ public sealed class ConstructivistHostOverlayWindow : Window
 
     private async Task RunModifierActionAsync(string action)
     {
-        if (_modifierExecute is null) return;
+        if (_modifierExecute is null || _modifierBusy) return;
+        // P1-A（M-8）：修改器动作（经验 +1000、+ 新建、独立开关切换…）非幂等，必须串行；
+        // 执行期间禁用按钮，快速双击/多点只会执行一次。
+        _modifierBusy = true;
+        SetModifierButtonsEnabled(false);
         try
         {
             var (ok, msg) = await _modifierExecute(action);
             ShowToast(string.IsNullOrWhiteSpace(msg) ? (ok ? "已执行" : "操作失败") : msg, !ok);
+            // 若恰有一次“读状态”在进行，等它结束后再刷新，避免 UI 显示执行前的旧值。
+            for (var i = 0; i < 20 && _modifierStateRunning; i++) await Task.Delay(50);
             await RefreshModifierStateAsync();
             RefreshActions();
         }
         catch (Exception ex) { ShowToast("修改器操作失败：" + ex.Message, true); }
+        finally
+        {
+            SetModifierButtonsEnabled(true);
+            _modifierBusy = false;
+        }
+    }
+
+    private void SetModifierButtonsEnabled(bool enabled)
+    {
+        try { _modifierButtons.IsEnabled = enabled; } catch { }
     }
 
     private async Task RefreshModifierStateAsync()

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>RuntimeHostP1.Tests</AssemblyName>
+    <RootNamespace>RuntimeHostP1.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 只引用 Core（允许构建 Core）；不构建 App -->
+    <ProjectReference Include="..\..\src\GTBox.Core\GTBox.Core.csproj" />
+  </ItemGroup>
+</Project>

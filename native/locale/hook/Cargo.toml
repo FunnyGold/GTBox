@@ -1,0 +1,11 @@
+[package]
+name = "gtbox_locale_hook"
+version = "0.1.0"
+edition = "2021"
+description = "GTBox 自研日区启动 Hook DLL（独立实现，不依赖任何第三方区域启动器）"
+
+[lib]
+name = "gtbox_locale_hook"
+crate-type = ["cdylib"]
+
+[dependencies]

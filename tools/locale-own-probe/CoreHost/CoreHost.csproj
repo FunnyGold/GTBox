@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>LocaleCoreHost</AssemblyName>
+    <RootNamespace>GTBox.Tools.LocaleCoreHost</RootNamespace>
+    <!-- 不在仓库内生成构建产物：产物写到外部隔离目录（见 run.ps1，传 -p:BaseOutputPath / -p:BaseIntermediateOutputPath） -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 直接链接 GTBox.Core 的新增文件，避免为了测试宿主去构建整个 App/Core 输出目录 -->
+    <Compile Include="..\..\..\src\GTBox.Core\Launching\OwnLocaleLauncher.cs" Link="OwnLocale\OwnLocaleLauncher.cs" />
+    <Compile Include="..\..\..\src\GTBox.Core\Launching\OwnLocaleReceipt.cs" Link="OwnLocale\OwnLocaleReceipt.cs" />
+  </ItemGroup>
+
+</Project>

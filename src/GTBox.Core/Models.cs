@@ -97,7 +97,7 @@ public sealed class GameEntry : INotifyPropertyChanged
     public string Notes { get; set; } = "";
     public bool Favorite { get; set; }
     private bool _runInJapanese;
-    /// <summary>通过 Locale Emulator 以日语区（ja-JP/东京时区）启动本游戏。</summary>
+    /// <summary>通过 GTBox 自研的日区启动（GTBox.Locale：ja-JP/东京时区）启动本游戏。</summary>
     public bool RunInJapanese
     {
         get => _runInJapanese;
@@ -111,7 +111,7 @@ public sealed class GameEntry : INotifyPropertyChanged
     }
     /// <summary>游戏库自定义标签 ID 列表（标签定义存 data\tags.json）。</summary>
     public List<string> TagIds { get; set; } = new();
-    [JsonIgnore] public string LaunchLocaleText => RunInJapanese ? "日语区" : "";
+    [JsonIgnore] public string LaunchLocaleText => RunInJapanese ? "日区启动" : "";
 
     [JsonIgnore] public string DisplayTitle => string.IsNullOrWhiteSpace(TitleTranslated) ? Title : TitleTranslated;
     [JsonIgnore] public bool Exists => Directory.Exists(RootDir);

@@ -1,0 +1,9 @@
+[workspace]
+resolver = "2"
+members = ["hook", "probe"]
+
+[profile.release]
+opt-level = "s"
+panic = "abort"
+lto = false
+strip = false

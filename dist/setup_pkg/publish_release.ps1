@@ -1,9 +1,17 @@
 ﻿# 一键发布到 GitHub Release（安装包 + 绿色版 + 更新清单）
-# 安全版：先准备 draft=true、校验内嵌版本/哈希/远端资产后再公开；已公开同 tag 拒绝覆盖。
+# 安全版：先准备 draft=true、校验内嵌版本/来源提交/哈希/远端资产后再公开；已公开同 tag 拒绝覆盖。
 # 用法：
 #   powershell -NoProfile -ExecutionPolicy Bypass -File .\publish_release.ps1
-#   powershell -NoProfile -ExecutionPolicy Bypass -File .\publish_release.ps1 -Version 1.85.11 -NotesFile .\notes.md -CommitSha <40位SHA> -DryRun [-AllowDirty] [-ManifestOut PATH]
-# 说明：正式发布必须工作区干净；仅本地测试可显式 -AllowDirty。脚本不会执行 git push。
+#   powershell -NoProfile -ExecutionPolicy Bypass -File .\publish_release.ps1 -Version 1.85.35 -CommitSha <40位SHA> -DryRun
+# 说明：
+#   * 发布说明唯一来源是仓库 docs\release-notes-<version>.md；-NotesFile 可省略，显式给出也只能指向它。
+#   * 先提交 → 从干净 HEAD 运行 publish.ps1 → build_setup.ps1；再从同一 HEAD 发布。
+#     绿色版 ZIP 内 GTBox.exe / gtbox-cli.exe 的 ProductVersion 必须带 +<目标 commit>，
+#     根目录 build-info.json 的 sourceCommit 必须等于目标 commit 且 sourceTreeClean=true。
+#   * 本脚本不再自行拼清单 JSON，而是调用 tools\release_github.py --emit-manifest-out，
+#     与 Python 发布入口共用同一 notes 规范化与同一序列化器（逐字节一致）。
+#   * 正式发布必须工作区干净；仅本地测试可显式 -AllowDirty（不会放松产物提交一致性）。
+#   * 脚本不会执行 git push。
 param(
     [string]$Version = '',
     [string]$NotesFile = '',
@@ -113,6 +121,46 @@ function Assert-EmbeddedVersion {
     }
 }
 
+function Get-EmbeddedCommit {
+    param([string]$Raw, [string]$Label)
+    $text = ([string]$Raw).Trim()
+    $idx = $text.IndexOf('+')
+    if ($idx -le 0 -or $idx -eq ($text.Length - 1)) {
+        throw "$Label 缺少构建提交元数据（实际 '$text'）；期望 <version>+<40位 commit>，请先提交再从干净 HEAD 运行 publish.ps1 重新构建"
+    }
+    $suffix = $text.Substring($idx + 1).ToLowerInvariant()
+    if ($suffix -notmatch '^[0-9a-f]{40}$') {
+        throw "$Label 的构建提交元数据非法：'$text'（+ 后必须是完整 40 位 commit SHA）"
+    }
+    return $suffix
+}
+
+function Assert-EmbeddedCommit {
+    param([string]$Raw, [string]$Label, [string]$Commit)
+    $actual = Get-EmbeddedCommit $Raw $Label
+    if ($actual -ne $Commit.ToLowerInvariant()) {
+        throw "$Label 对应构建提交 $actual，与发布目标提交 $Commit 不一致；该产物不是从当前 HEAD 构建的，请先提交再从干净 HEAD 重新构建"
+    }
+    return $actual
+}
+
+function Assert-ZipBuildInfo {
+    param($BuildInfo, [string]$Version, [string]$Commit)
+    if ($null -eq $BuildInfo) { throw '绿色版 ZIP 根目录缺少 build-info.json；旧构建产物不能发布，请从干净 HEAD 重新运行 publish.ps1' }
+    if (-not ($BuildInfo.schemaVersion -is [int]) -or $BuildInfo.schemaVersion -ne 1) { throw "build-info.json schemaVersion 必须为整数 1，实际 '$($BuildInfo.schemaVersion)'" }
+    if ([string]$BuildInfo.product -ne 'GTBox') { throw "build-info.json product 必须为 GTBox，实际 '$($BuildInfo.product)'" }
+    if ([string]$BuildInfo.version -ne $Version) { throw "build-info.json version=$($BuildInfo.version) 与目标版本 $Version 不一致" }
+    if (-not ($BuildInfo.sourceCommit -is [string])) { throw 'build-info.json sourceCommit 必须是字符串' }
+    $actual = ([string]$BuildInfo.sourceCommit).ToLowerInvariant()
+    if ($actual -ne $Commit.ToLowerInvariant()) {
+        throw "build-info.json sourceCommit=$actual 与发布目标提交 $Commit 不一致；请重新构建"
+    }
+    if (-not ($BuildInfo.sourceTreeClean -is [bool]) -or $BuildInfo.sourceTreeClean -ne $true) {
+        throw 'build-info.json sourceTreeClean 不是 true：该产物来自未提交/脏工作树构建，不能发布；请先提交再从干净 HEAD 重新构建'
+    }
+    if ([string]::IsNullOrWhiteSpace([string]$BuildInfo.builtAtUtc)) { throw 'build-info.json 缺少 builtAtUtc' }
+}
+
 function Get-EmbeddedVersionInfo {
     param([string]$Path)
     $vi = [Diagnostics.FileVersionInfo]::GetVersionInfo($Path)
@@ -123,7 +171,7 @@ function Get-EmbeddedVersionInfo {
     return [pscustomobject]@{ FileVersion = $fv; ProductVersion = $pv }
 }
 
-function Get-EmbeddedZipVersionInfo {
+function Get-EmbeddedZipReleaseInfo {
     param([string]$ZipPath)
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $tmp = Join-Path ([IO.Path]::GetTempPath()) ('gtbox-release-verify-' + [guid]::NewGuid().ToString('N'))
@@ -132,24 +180,39 @@ function Get-EmbeddedZipVersionInfo {
         $archive = [IO.Compression.ZipFile]::OpenRead($ZipPath)
         try {
             $entries = @($archive.Entries)
-            $candidates = @($entries | Where-Object { $_.Name -ieq 'GTBox.exe' })
-            if ($candidates.Count -eq 0) {
-                throw "绿色版 ZIP 内缺少 GTBox.exe：$ZipPath"
+            $resolved = @{}
+            foreach ($name in @('GTBox.exe', 'gtbox-cli.exe')) {
+                $candidates = @($entries | Where-Object { -not $_.PSIsContainer -and $_.Name -ieq $name })
+                if ($candidates.Count -eq 0) { throw "绿色版 ZIP 内缺少 $name：$ZipPath" }
+                $top = @($candidates | Where-Object { ($_.FullName -replace '\\', '/').TrimStart('/') -ieq $name })
+                if ($top.Count -eq 1) {
+                    $entry = $top[0]
+                } elseif ($top.Count -eq 0 -and $candidates.Count -eq 1) {
+                    $entry = $candidates[0]
+                } else {
+                    throw "绿色版 ZIP 内 $name 不唯一，无法确定主程序：$ZipPath"
+                }
+                $dest = Join-Path $tmp $name
+                [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $dest, $true)
+                $resolved[$name] = Get-EmbeddedVersionInfo $dest
             }
-            $top = @($candidates | Where-Object { ($_.FullName -replace '\\', '/').TrimStart('/') -ieq 'GTBox.exe' })
-            if ($top.Count -eq 1) {
-                $entry = $top[0]
-            } elseif ($candidates.Count -eq 1) {
-                $entry = $candidates[0]
-            } else {
-                throw "绿色版 ZIP 内 GTBox.exe 不唯一，无法确定主程序：$ZipPath"
+            $buildEntries = @($entries | Where-Object { -not $_.PSIsContainer -and ($_.FullName -replace '\\', '/').TrimStart('/') -ieq 'build-info.json' })
+            if ($buildEntries.Count -ne 1) {
+                throw "绿色版 ZIP 根目录必须恰有一个 build-info.json（实际 $($buildEntries.Count) 个）：$ZipPath"
             }
-            $dest = Join-Path $tmp 'GTBox.exe'
-            [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $dest, $true)
+            $stream = $buildEntries[0].Open()
+            $reader = $null
+            try {
+                $reader = New-Object IO.StreamReader($stream, [Text.Encoding]::UTF8, $true)
+                $buildInfoText = $reader.ReadToEnd()
+            } finally {
+                if ($null -ne $reader) { $reader.Dispose() } else { $stream.Dispose() }
+            }
+            $buildInfo = $buildInfoText | ConvertFrom-Json
         } finally {
             $archive.Dispose()
         }
-        return Get-EmbeddedVersionInfo $dest
+        return [pscustomobject]@{ GTBoxExe = $resolved['GTBox.exe']; CliExe = $resolved['gtbox-cli.exe']; BuildInfo = $buildInfo }
     } finally {
         if (Test-Path -LiteralPath $tmp) {
             Remove-Item -LiteralPath $tmp -Recurse -Force
@@ -521,29 +584,24 @@ $zipSize = [long](Get-Item -LiteralPath $zip).Length
 if ($setupSize -le 0) { throw "安装包为空：$setup" }
 if ($zipSize -le 0) { throw "绿色版 ZIP 为空：$zip" }
 
+# 发布说明只允许版本受控的唯一来源 docs\release-notes-<version>.md；显式 -NotesFile 也只能指向它。
+# 文本读取/换行规范化/清单序列化全部由 tools\release_github.py 完成，避免两套脚本产生不同字节。
+$notesPath = [IO.Path]::GetFullPath((Join-Path $root "docs\release-notes-$Version.md"))
 if (-not [string]::IsNullOrWhiteSpace($NotesFile)) {
-    if (-not (Test-Path -LiteralPath $NotesFile -PathType Leaf)) {
-        throw "发布说明文件不存在：$NotesFile"
+    $requestedNotes = [IO.Path]::GetFullPath($NotesFile)
+    if ($requestedNotes -ine $notesPath) {
+        throw "发布说明只允许来自 docs\release-notes-$Version.md；拒绝使用其他 notes 文件：$requestedNotes"
     }
-    # 用 .NET 直接读普通字符串：PS 5.1 的 Get-Content -Raw 会把字符串包装成带 PSPath 等属性的对象。
-    $notesPath = (Resolve-Path -LiteralPath $NotesFile).ProviderPath
-    try {
-        $notes = [IO.File]::ReadAllText($notesPath, [Text.Encoding]::UTF8)
-    } catch {
-        throw "无法按 UTF-8 读取发布说明文件：$NotesFile：$($_.Exception.Message)"
-    }
-    # 与 Python 端 universal newline 一致，统一成 LF，避免同一 notes 生成不同清单内容。
-    $notes = $notes.Replace("`r`n", "`n").Replace("`r", "`n")
-    if ($null -eq $notes -or [string]::IsNullOrWhiteSpace($notes)) {
-        throw "发布说明文件为空：$NotesFile"
-    }
-} else {
-    $notes = "GTBox $Version"
+}
+if (-not (Test-Path -LiteralPath $notesPath -PathType Leaf)) {
+    throw "发布说明唯一来源文件不存在：$notesPath（请随目标提交提交该文件）"
 }
 
-# 顺序很重要：先校验内嵌版本，再计算任何发布哈希并生成清单。
+# 顺序很重要：先校验内嵌版本与来源提交，再计算任何发布哈希并生成清单。
 $setupInfo = Get-EmbeddedVersionInfo $setup
-$zipInfo = Get-EmbeddedZipVersionInfo $zip
+$zipRelease = Get-EmbeddedZipReleaseInfo $zip
+$zipInfo = $zipRelease.GTBoxExe
+$cliInfo = $zipRelease.CliExe
 if ([string]::IsNullOrWhiteSpace($setupInfo.ProductVersion)) {
     throw "Setup.ProductVersion 为空，无法校验内嵌版本（目标 $Version）"
 }
@@ -563,6 +621,16 @@ if ([string]::IsNullOrWhiteSpace($zipInfo.ProductVersion)) {
 Assert-EmbeddedVersion $zipInfo.FileVersion 'zip 内 GTBox.exe FileVersion' $targetKey $Version
 Assert-EmbeddedVersion $zipInfo.ProductVersion 'zip 内 GTBox.exe ProductVersion' $targetKey $Version
 Write-Host ("内嵌版本校验通过：zip/GTBox.exe FileVersion={0}，ProductVersion={1}" -f $zipInfo.FileVersion, $zipInfo.ProductVersion)
+if ([string]::IsNullOrWhiteSpace($cliInfo.FileVersion) -or [string]::IsNullOrWhiteSpace($cliInfo.ProductVersion)) {
+    throw "zip 内 gtbox-cli.exe 的 FileVersion/ProductVersion 为空，无法校验内嵌版本（目标 $Version）"
+}
+Assert-EmbeddedVersion $cliInfo.FileVersion 'zip 内 gtbox-cli.exe FileVersion' $targetKey $Version
+Assert-EmbeddedVersion $cliInfo.ProductVersion 'zip 内 gtbox-cli.exe ProductVersion' $targetKey $Version
+Write-Host ("内嵌版本校验通过：zip/gtbox-cli.exe FileVersion={0}，ProductVersion={1}" -f $cliInfo.FileVersion, $cliInfo.ProductVersion)
+$null = Assert-EmbeddedCommit $zipInfo.ProductVersion 'zip 内 GTBox.exe ProductVersion' $commit
+$null = Assert-EmbeddedCommit $cliInfo.ProductVersion 'zip 内 gtbox-cli.exe ProductVersion' $commit
+Assert-ZipBuildInfo $zipRelease.BuildInfo $Version $commit
+Write-Host ("来源可追溯性校验通过：zip 内 GTBox.exe / gtbox-cli.exe ProductVersion 与 build-info.json 均指向 {0}" -f $commit)
 
 $sha = Get-FileSha256Lower $setup
 $zipSha = Get-FileSha256Lower $zip
@@ -570,27 +638,35 @@ if ([long](Get-Item -LiteralPath $setup).Length -ne $setupSize -or [long](Get-It
     throw '计算哈希期间发布产物大小发生变化，已中止'
 }
 
-$manifest = [ordered]@{
-    version        = $Version
-    url            = "https://github.com/$owner/$repo/releases/download/$tag/GTBox-$Version-Setup.exe"
-    sha256         = $sha
-    size           = $setupSize
-    notes          = $notes
-    page           = "https://github.com/$owner/$repo/releases/tag/$tag"
-    portableUrl    = "https://github.com/$owner/$repo/releases/download/$tag/GTBox-$Version-win-x64.zip"
-    portableSha256 = $zipSha
-    portableSize   = $zipSize
+$pythonCmd = Get-Command python.exe -ErrorAction SilentlyContinue
+if ($null -eq $pythonCmd) { $pythonCmd = Get-Command python -ErrorAction SilentlyContinue }
+if ($null -eq $pythonCmd) {
+    throw '找不到 Python 3；清单必须由 tools\release_github.py 统一生成（禁止 PowerShell 自行拼 JSON）'
 }
-$manifestJson = ($manifest | ConvertTo-Json -Depth 4) + "`n"
-$manifestBytes = $utf8NoBom.GetBytes($manifestJson)
+$emitPath = Join-Path ([IO.Path]::GetTempPath()) ('gtbox-manifest-emit-' + [guid]::NewGuid().ToString('N') + '.json')
+try {
+    & $pythonCmd.Source (Join-Path $root 'tools\release_github.py') $Version $notesPath `
+        --emit-manifest-out $emitPath --setup-sha256 $sha --setup-size $setupSize `
+        --zip-sha256 $zipSha --zip-size $zipSize --source-commit $commit | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw "tools\release_github.py 清单生成失败，退出码 $LASTEXITCODE" }
+    if (-not (Test-Path -LiteralPath $emitPath -PathType Leaf)) {
+        throw "tools\release_github.py 未生成预期清单：$emitPath"
+    }
+    $manifestBytes = [IO.File]::ReadAllBytes($emitPath)
+} finally {
+    if (Test-Path -LiteralPath $emitPath) { Remove-Item -LiteralPath $emitPath -Force }
+}
+$manifestJson = $utf8NoBom.GetString($manifestBytes)
 $manifestSha = Get-BytesSha256 $manifestBytes
 $manifestSize = [long]$manifestBytes.Length
 $roundTrip = $manifestJson | ConvertFrom-Json
 if ([string]$roundTrip.version -ne $Version -or [string]$roundTrip.sha256 -ne $sha -or
     [long]$roundTrip.size -ne $setupSize -or [string]$roundTrip.portableSha256 -ne $zipSha -or
-    [long]$roundTrip.portableSize -ne $zipSize) {
+    [long]$roundTrip.portableSize -ne $zipSize -or [string]$roundTrip.sourceCommit -ne $commit -or
+    [string]::IsNullOrWhiteSpace([string]$roundTrip.notes)) {
     throw '更新清单 JSON 序列化回读校验失败'
 }
+$notes = [string]$roundTrip.notes
 
 if ($DryRun) {
     if (-not [string]::IsNullOrWhiteSpace($ManifestOut)) {
@@ -664,5 +740,5 @@ $publicUrl = "https://github.com/$owner/$repo/releases/tag/$tag"
 if ($published.html_url) { $publicUrl = [string]$published.html_url }
 Write-Host ("Release 已公开：{0}" -f $publicUrl)
 Show-ManifestSummary $manifestPath $manifestSha $manifestSize $sha $setupSize $zipSha $zipSize $commit
-Write-Host ("版本：{0}；page：{1}" -f $manifest.version, $manifest.page)
+Write-Host ("版本：{0}；page：{1}" -f $roundTrip.version, $roundTrip.page)
 Write-Host '未执行 git push。'

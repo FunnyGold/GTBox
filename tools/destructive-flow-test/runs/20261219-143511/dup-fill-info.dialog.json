@@ -1,0 +1,10 @@
+{
+    "label":  "dup-fill-info",
+    "at":  "2026-12-19T14:35:18.6188680+08:00",
+    "hwnd":  "0x630646",
+    "title":  "GTBox",
+    "message":  "GTBOX\n · 通知\nGTBox\n已把重复原文的译文补齐：1 条。\n\n记得点「回写」才会写进游戏文件。\n知道了",
+    "okName":  "知道了",
+    "cancelName":  "",
+    "windowClass":  "HwndWrapper[GTBox;;e7a5ecaa-3eaf-43fd-8ef8-804b86848ff0]"
+}

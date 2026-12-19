@@ -45,7 +45,14 @@ public sealed class GodotAdapter : IEngineAdapter
     {
         error = null;
         var candidates = new List<string>();
-        try { candidates.AddRange(Directory.EnumerateFiles(game.RootDir, "*.pck", SearchOption.TopDirectoryOnly)); }
+        try
+        {
+            // P1-A（H-3）：gtbox_overlay.pck 是 GTBox 自己生成的覆盖包（内容是已替换过译文的副本）。
+            // 它出现在 RootDir 顶层后，绝不能再被当成“原始游戏包”：否则第二次 Prepare/Launch 会以
+            // 覆盖包为源（ValuesChanged==0 → 构建失败丢 overlay），Extract 也会把已汉化内容当原文。
+            candidates.AddRange(Directory.EnumerateFiles(game.RootDir, "*.pck", SearchOption.TopDirectoryOnly)
+                .Where(p => !GodotOverlay.IsGeneratedOverlayPath(p)));
+        }
         catch { }
 
         var exeDirs = new List<string>();

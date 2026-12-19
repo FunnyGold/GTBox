@@ -78,6 +78,128 @@ public sealed class XUnityBackendServer : IDisposable
 
     public string Url => $"http://127.0.0.1:{Port}/";
 
+    /// <summary>
+    /// P1-A：向一个候选地址发一次真实查询，只有当响应体正好等于期望译文时才算成功。
+    /// 用途：① 启动前判断配置端口上是否已有可复用的 GTBox 后端（多实例/常驻 xunity-serve）；
+    /// ② 启动后自证“配置里写的地址确实就是这个后端的词典”。
+    /// </summary>
+    public static bool Probe(string url, string sampleText, string expectedTranslation, int timeoutMs = 1500)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(sampleText) || string.IsNullOrWhiteSpace(expectedTranslation)) return false;
+            if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)) return false;
+            using var tcp = new TcpClient();
+            var connect = tcp.ConnectAsync(uri.Host, uri.Port);
+            if (!connect.Wait(timeoutMs)) return false;
+            tcp.ReceiveTimeout = timeoutMs;
+            tcp.SendTimeout = timeoutMs;
+            var req = $"GET /?from=en&to=zh&text={Uri.EscapeDataString(sampleText)} HTTP/1.1\r\n" +
+                      $"Host: 127.0.0.1:{uri.Port}\r\nConnection: close\r\n\r\n";
+            var bytes = Encoding.UTF8.GetBytes(req);
+            var stream = tcp.GetStream();
+            stream.Write(bytes, 0, bytes.Length);
+            stream.Flush();
+            using var ms = new MemoryStream();
+            var buf = new byte[4096];
+            int n;
+            while ((n = stream.Read(buf, 0, buf.Length)) > 0)
+            {
+                ms.Write(buf, 0, n);
+                if (ms.Length > 1 << 20) break;
+            }
+            var resp = Encoding.UTF8.GetString(ms.ToArray());
+            if (!resp.StartsWith("HTTP/1.1 200", StringComparison.Ordinal)) return false;
+            var idx = resp.IndexOf("\r\n\r\n", StringComparison.Ordinal);
+            var body = idx >= 0 ? resp[(idx + 4)..] : "";
+            return string.Equals(body, expectedTranslation, StringComparison.Ordinal);
+        }
+        catch { return false; }
+    }
+
+    /// <summary>
+    /// 读取 AutoTranslatorConfig.ini 里已配置的本地服务端口（优先 [Google] ServiceUrl，其次 [Custom] Url）。
+    /// 只接受回环地址；没有配置/解析失败返回 null。
+    /// </summary>
+    public static int? ReadConfiguredPort(string gameRoot)
+    {
+        try
+        {
+            var cfg = Path.Combine(gameRoot, "BepInEx", "config", "AutoTranslatorConfig.ini");
+            if (!File.Exists(cfg)) return null;
+            var section = "";
+            string? google = null, custom = null;
+            foreach (var line in File.ReadAllLines(cfg))
+            {
+                var t = line.Trim();
+                if (t.StartsWith('[') && t.EndsWith(']')) { section = t[1..^1].Trim(); continue; }
+                if (t.StartsWith("ServiceUrl=", StringComparison.OrdinalIgnoreCase) &&
+                    section.Equals("Google", StringComparison.OrdinalIgnoreCase))
+                    google = t["ServiceUrl=".Length..].Trim();
+                else if (t.StartsWith("Url=", StringComparison.OrdinalIgnoreCase) &&
+                         section.Equals("Custom", StringComparison.OrdinalIgnoreCase))
+                    custom = t["Url=".Length..].Trim();
+            }
+            foreach (var raw in new[] { google, custom })
+            {
+                if (string.IsNullOrWhiteSpace(raw)) continue;
+                if (!Uri.TryCreate(raw, UriKind.Absolute, out var uri)) continue;
+                if (!uri.IsLoopback) continue;
+                if (uri.Port is > 0 and <= 65535) return uri.Port;
+            }
+        }
+        catch { }
+        return null;
+    }
+
+    /// <summary>
+    /// 把实际监听端口写回 AutoTranslatorConfig.ini：[Google] ServiceUrl 与 [Custom] Url 都指向它。
+    /// 只改这两个键，其它行原样保留；读回校验端口一致才返回 true。
+    /// </summary>
+    public static bool WriteConfiguredPort(string gameRoot, int port)
+    {
+        try
+        {
+            if (port is <= 0 or > 65535) return false;
+            var cfg = Path.Combine(gameRoot, "BepInEx", "config", "AutoTranslatorConfig.ini");
+            var lines = File.Exists(cfg) ? File.ReadAllLines(cfg).ToList() : new List<string>();
+            var url = $"http://127.0.0.1:{port}/";
+            SetIniValue(lines, "Google", "ServiceUrl", url);
+            SetIniValue(lines, "Custom", "Url", url);
+            Directory.CreateDirectory(Path.GetDirectoryName(cfg)!);
+            File.WriteAllLines(cfg, lines, new UTF8Encoding(false));
+            return ReadConfiguredPort(gameRoot) == port;
+        }
+        catch { return false; }
+    }
+
+    private static void SetIniValue(List<string> lines, string section, string key, string value)
+    {
+        var secStart = -1;
+        var secEnd = lines.Count;
+        for (var i = 0; i < lines.Count; i++)
+        {
+            var t = lines[i].Trim();
+            if (!(t.StartsWith('[') && t.EndsWith(']'))) continue;
+            var name = t[1..^1].Trim();
+            if (secStart >= 0) { secEnd = i; break; }
+            if (name.Equals(section, StringComparison.OrdinalIgnoreCase)) secStart = i;
+        }
+        if (secStart < 0)
+        {
+            lines.Add("[" + section + "]");
+            lines.Add(key + "=" + value);
+            lines.Add("");
+            return;
+        }
+        for (var i = secStart + 1; i < secEnd; i++)
+        {
+            var t = lines[i].TrimStart();
+            if (t.StartsWith(key + "=", StringComparison.OrdinalIgnoreCase)) { lines[i] = key + "=" + value; return; }
+        }
+        lines.Insert(secEnd, key + "=" + value);
+    }
+
     private void AcceptLoop(TcpListener listener, CancellationToken token)
     {
         while (!token.IsCancellationRequested)

@@ -1,0 +1,36 @@
+﻿=== run 1 exit=0 ===
+[PASS] 双进程：初始基线 1 条 :: count=1
+[PASS] 双进程：12 轮 × 2 进程并发新增后最终 25/25 条、无一条先写者丢失 :: count=25 missing=[] workersExit0=True
+[PASS] 双进程：同一条目不同字段并发修改（A 改 Target、B 改 Note/Enabled）双方修改都保留 :: Target=勇者 Note=B备注 Enabled=False Category=人名 Aliases=勇者样
+[PASS] 双进程：A 改译文（旧译法进 History）与 B 命中 +1 并发保存都保留 :: Target=勇者 Hits=6 History=[剑]
+SUMMARY passed=4 failed=0
+=== run 2 exit=0 ===
+[PASS] 双进程：初始基线 1 条 :: count=1
+[PASS] 双进程：12 轮 × 2 进程并发新增后最终 25/25 条、无一条先写者丢失 :: count=25 missing=[] workersExit0=True
+[PASS] 双进程：同一条目不同字段并发修改（A 改 Target、B 改 Note/Enabled）双方修改都保留 :: Target=勇者 Note=B备注 Enabled=False Category=人名 Aliases=勇者样
+[PASS] 双进程：A 改译文（旧译法进 History）与 B 命中 +1 并发保存都保留 :: Target=勇者 Hits=6 History=[剑]
+SUMMARY passed=4 failed=0
+=== run 3 exit=0 ===
+[PASS] 双进程：初始基线 1 条 :: count=1
+[PASS] 双进程：12 轮 × 2 进程并发新增后最终 25/25 条、无一条先写者丢失 :: count=25 missing=[] workersExit0=True
+[PASS] 双进程：同一条目不同字段并发修改（A 改 Target、B 改 Note/Enabled）双方修改都保留 :: Target=勇者 Note=B备注 Enabled=False Category=人名 Aliases=勇者样
+[PASS] 双进程：A 改译文（旧译法进 History）与 B 命中 +1 并发保存都保留 :: Target=勇者 Hits=6 History=[剑]
+SUMMARY passed=4 failed=0
+=== run 4 exit=0 ===
+[PASS] 双进程：初始基线 1 条 :: count=1
+[PASS] 双进程：12 轮 × 2 进程并发新增后最终 25/25 条、无一条先写者丢失 :: count=25 missing=[] workersExit0=True
+[PASS] 双进程：同一条目不同字段并发修改（A 改 Target、B 改 Note/Enabled）双方修改都保留 :: Target=勇者 Note=B备注 Enabled=False Category=人名 Aliases=勇者样
+[PASS] 双进程：A 改译文（旧译法进 History）与 B 命中 +1 并发保存都保留 :: Target=勇者 Hits=6 History=[剑]
+SUMMARY passed=4 failed=0
+=== run 5 exit=0 ===
+[PASS] 双进程：初始基线 1 条 :: count=1
+[PASS] 双进程：12 轮 × 2 进程并发新增后最终 25/25 条、无一条先写者丢失 :: count=25 missing=[] workersExit0=True
+[PASS] 双进程：同一条目不同字段并发修改（A 改 Target、B 改 Note/Enabled）双方修改都保留 :: Target=勇者 Note=B备注 Enabled=False Category=人名 Aliases=勇者样
+[PASS] 双进程：A 改译文（旧译法进 History）与 B 命中 +1 并发保存都保留 :: Target=勇者 Hits=6 History=[剑]
+SUMMARY passed=4 failed=0
+=== run 6 exit=0 ===
+[PASS] 双进程：初始基线 1 条 :: count=1
+[PASS] 双进程：12 轮 × 2 进程并发新增后最终 25/25 条、无一条先写者丢失 :: count=25 missing=[] workersExit0=True
+[PASS] 双进程：同一条目不同字段并发修改（A 改 Target、B 改 Note/Enabled）双方修改都保留 :: Target=勇者 Note=B备注 Enabled=False Category=人名 Aliases=勇者样
+[PASS] 双进程：A 改译文（旧译法进 History）与 B 命中 +1 并发保存都保留 :: Target=勇者 Hits=6 History=[剑]
+SUMMARY passed=4 failed=0

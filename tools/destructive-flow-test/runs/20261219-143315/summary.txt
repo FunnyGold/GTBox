@@ -1,0 +1,26 @@
+GTBox destructive-flow UI test  20261219-143315
+exe=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe  sha256=81574747818cfca1aa6c1e2a05f82664056ff7a33660534c58bda986937dbaf5
+PASS=11  FAIL=1
+[PASS] UI-01 启动 Debug GTBox 并进入新 Shell 翻译中心 :: pid=20196 title=GTBox — 游戏翻译工作台
+[PASS] UI-02 项目随游戏自动载入，翻译工具条按钮状态正确（写回/扫描/补齐/还原可用，撤销初始禁用） :: apply=True undo=False restore=True scan=True fill=True
+[PASS] DATA-01 初始项目：3 条中 2 条已译，重复原文条目 df-2 为空 :: 已译=2
+[PASS] DUP-01 UIA InvokePattern 点击「扫描重复原文」成功 :: 
+[PASS] DUP-02 UI 显示重复扫描结果：1 组重复、可补齐 1 条 :: texts=1 组重复 · 多出 1 条 · 可补齐 1 条（列表按重复次数排序，最多显示 200 组）
+[PASS] DUP-03 UIA InvokePattern 点击「补齐重复译文」成功 :: 
+[PASS] DUP-04 补齐后弹出 Info 提示「…补齐：1 条」并说明需回写 :: 已把重复原文的译文补齐：1 条。 /  / 记得点「回写」才会写进游戏文件。
+[PASS] DUP-05 「补齐重复译文」把已有译文套给空条目并保存到 project JSON（df-2=旅行者，欢迎。） :: df-2='旅行者，欢迎。'；已译=3/3
+[PASS] DUP-06 补齐后 UI 重复状态刷新（可补齐 0 条 / 无重复） :: texts=1 组重复 · 多出 1 条 · 可补齐 0 条（列表按重复次数排序，最多显示 200 组）
+[PASS] PATCH-01 UIA InvokePattern 点击「写回游戏文件…」成功 :: 
+[FAIL] PATCH-02 写回确认框出现 :: 未等待到写回确认对话框
+[PASS] LOG-01 本次运行日志未出现未处理异常/回写失败/保存失败/冲突 :: 
+--- timeline ---
+14:33:15.500 准备隔离目录 AuditRoot=E:\Downloads\DeepSeek\gtbox-audit-20261218\destructive-flow-r2
+14:33:15.608 样本副本已构造：Map001 list[1]=全角空格变体(len=10)；Map002 list[2]=半角空格变体(len=10)；Normalize 后均为「旅の人、 ようこそ。」
+14:33:15.966 启动 E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe（GTBOX_DATA_DIR=E:\Downloads\DeepSeek\gtbox-audit-20261218\destructive-flow-r2\data，GTBOX_NEWFRONT_PAGE=1）
+14:33:18.664 启动后该 pid 顶层窗口：[GroupyListen20196|Static|vis=False] [GTBox — 游戏翻译工作台|HwndWrapper[GTBox;;55948f60-114b-426f-a921-fa5148d65934]|vis=True] [|HwndWrapper[GTBox;;1165585c-1895-431f-8e81-cb02988775fb]|vis=False] [|HwndWrapper[GTBox;;d8fa4088-4835-44fb-8a31-297e1b8888a0]|vis=False] [SystemResourceNotifyWindow|HwndWrapper[GTBox;;06a6da89-7cdd-45c6-b393-4d7fc4f488c9]|vis=False] [MediaContextNotificationWindow|HwndWrapper[GTBox;;a3988e37-5049-4219-98bd-19f4d6e3f7bf]|vis=False] [CiceroUIWndFrame|CiceroUIWndFrame|vis=False] [CiceroUIWndFrame|CiceroUIWndFrame|vis=False] [MSCTFIME UI|MSCTFIME UI|vis=False] [Default IME|IME|vis=False] [Default IME|IME|vis=False]
+14:33:20.248 loaded: apply=True undo=False restoreLatest=True scan=True fill=True
+14:33:20.306 点击「扫描重复原文」
+14:33:21.857 扫描后 UI 文案：1 组重复 · 多出 1 条 · 可补齐 1 条（列表按重复次数排序，最多显示 200 组）
+14:33:21.860 点击「补齐重复译文」并等待 Info 对话框
+14:33:23.576 补齐后 UI 文案：1 组重复 · 多出 1 条 · 可补齐 0 条（列表按重复次数排序，最多显示 200 组）
+14:33:23.580 点击「写回游戏文件…」

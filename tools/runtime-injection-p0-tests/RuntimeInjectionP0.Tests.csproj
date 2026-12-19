@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>RuntimeInjectionP0.Tests</AssemblyName>
+    <RootNamespace>RuntimeInjectionP0.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Stubs.cs" />
+    <!-- 直接链接生产源码，不复制实现；不构建 App/GTBox.Core 项目本身 -->
+    <Compile Include="..\..\src\GTBox.Core\Runtime\RuntimeInjection.cs" Link="RuntimeInjection.cs" />
+    <Compile Include="..\..\src\GTBox.Core\Runtime\RuntimeDictionary.cs" Link="RuntimeDictionary.cs" />
+    <Compile Include="..\..\src\GTBox.App\SelfTest.RuntimeInjectionP0.cs" Link="SelfTest.RuntimeInjectionP0.cs" />
+  </ItemGroup>
+</Project>

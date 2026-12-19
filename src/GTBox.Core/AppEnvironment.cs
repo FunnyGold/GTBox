@@ -1,7 +1,9 @@
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Runtime.CompilerServices;
 using GTBox.Core.Models;
+using GTBox.Core.Storage;
 
 namespace GTBox.Core;
 
@@ -146,8 +148,6 @@ public sealed class AppSettings
     public int TimeoutSeconds { get; set; } = 120;
     /// <summary>启动游戏后自动生成封面（素材优先，没有再截图）。</summary>
     public bool AutoCoverOnLaunch { get; set; } = true;
-    /// <summary>Locale Emulator 安装目录（留空则自动探测参考目录/常见位置，也可用 GTBOX_LOCALE_EMULATOR_DIR 覆盖）。</summary>
-    public string LocaleEmulatorPath { get; set; } = "";
     /// <summary>送翻前保护控制码（\N[1]、%1、&lt;br&gt; 之类），翻完还原。</summary>
     public bool ProtectControlCodes { get; set; } = true;
     /// <summary>更新清单地址（默认 GitHub Release 的 latest/download）。</summary>
@@ -173,7 +173,6 @@ public sealed class AppSettings
     public ExtractionOptions Extraction { get; set; } = new();
     public bool AutoBackupBeforePatch { get; set; } = true;
     public int BackupKeepCount { get; set; } = 20;
-    public bool InstallRuntimePlugin { get; set; } = true;
     public string CheatHotkey { get; set; } = "F8";
     public bool CheatPanel { get; set; } = true;
     /// <summary>队列跑完后自动回写队列涉及的、已翻译的地图文件。</summary>
@@ -247,6 +246,16 @@ public sealed class AppSettings
     /// <summary>P1-6：累计 token 预算提醒阈值；0=不提醒。</summary>
     public long UsageBudgetTokens { get; set; }
     /// <summary>
+    /// H4：自动回退链——主引擎（ProviderId）失败时按此顺序尝试的备用引擎 Id（来自 TranslationProviders.Catalog）。
+    /// 默认空 = 不自动回退，行为与旧版一致；旧设置文件缺该字段时反序列化为空列表。
+    /// </summary>
+    public List<string> FallbackProviderIds { get; set; } = new();
+    /// <summary>
+    /// H4：是否允许回退到可能产生额外费用的引擎（OpenAI 兼容 / DeepL，或配置了单价的引擎）。
+    /// 默认 false：未显式授权时这些引擎不会进入回退链，避免静默产生预期外费用。
+    /// </summary>
+    public bool FallbackAllowPaidProviders { get; set; }
+    /// <summary>
     /// 鼠标进游戏面板时是否藏掉 GTBox 这侧的系统箭头。
     /// 默认藏（避免"系统箭头 + 游戏自绘光标"重影）；个别游戏自己不画光标时关掉。
     /// </summary>
@@ -286,7 +295,6 @@ public sealed class AppSettings
         if (value is null) EmbedCalibrationPerGame.Remove(gameId);
         else EmbedCalibrationPerGame[gameId] = value;
     }
-    public string FontName { get; set; } = "Microsoft YaHei";
     public string LastGameId { get; set; } = "";
 
     /// <summary>上次在「运行」页签/窗口里跑过的游戏（用于「继续上次」）。</summary>
@@ -295,8 +303,6 @@ public sealed class AppSettings
     /// <summary>上下文范围：off / event（同一事件）/ map（整张地图）。</summary>
     public string ContextScope { get; set; } = "event";
     public bool CacheEnabled { get; set; } = true;
-    public double WindowWidth { get; set; } = 1200;
-    public double WindowHeight { get; set; } = 780;
     public List<ProviderSettings> Providers { get; set; } = new();
 
     public ProviderSettings GetProvider(string id)
@@ -327,6 +333,25 @@ public sealed class AppSettings
 
 public static class SettingsStore
 {
+    private sealed class LoadState
+    {
+        public string? BaselineJson;
+        public bool HasBaseline;
+        public bool Blocked;
+    }
+
+    private static readonly object Gate = new();
+    private static readonly ConditionalWeakTable<AppSettings, LoadState> States = new();
+
+    /// <summary>最近一次 Load 是否因读失败/损坏留档失败而返回了不可保存的默认实例；成功后为 null。</summary>
+    public static string? LastLoadError { get; private set; }
+
+    /// <summary>UI 可在启动后查询：该实例是否处于“读失败禁写、需重新 Load”的状态。</summary>
+    public static bool IsWriteBlocked(AppSettings settings)
+    {
+        lock (Gate) return States.TryGetValue(settings, out var state) && state.Blocked;
+    }
+
     private static readonly JsonSerializerOptions Options = new()
     {
         WriteIndented = true,
@@ -334,60 +359,160 @@ public static class SettingsStore
         PropertyNameCaseInsensitive = true
     };
 
+    /// <summary>
+    /// P0-2：读取设置。文件被锁/共享冲突等“读失败”绝不当作损坏、不写默认值覆盖；仅确认为 JSON 损坏且唯一留档成功后才恢复默认。
+    /// 读失败/留档失败返回的默认实例会被标记为禁写，后续 Save 抛出 StorageWriteException，重新 Load 成功后才恢复可写。
+    /// </summary>
     public static AppSettings Load()
     {
-        try
+        lock (Gate)
         {
-            if (File.Exists(AppPaths.SettingsFile))
-            {
-                var s = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(AppPaths.SettingsFile), Options);
-                if (s != null)
-                {
-                    // 一次性迁移（v1.84.68）：以前默认"铺满面板"，会把游戏按面板的近方形比例压扁；
-                    // 现在改成"按原生比例启动 + 等比黑边"，所以把老的 stretch 迁到 fit。
-                    if (s.SettingsSchema < 1)
-                    {
-                        if (string.Equals(s.EmbedAspect, "stretch", StringComparison.OrdinalIgnoreCase))
-                            s.EmbedAspect = "fit";
-                        s.SettingsSchema = 1;
-                        Log.Info("设置已迁移到 schema 1：内嵌改为按游戏原生比例 + 等比黑边");
-                    }
-                    if (s.Providers is null || s.Providers.Count == 0)
-                        s.Providers = AppSettings.CreateDefault().Providers;
-                    return s;
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            Log.Warn("读取设置失败：" + ex.Message);
-            // 别直接覆盖用户文件：先留一份坏的，方便事后手工救
+            var file = AppPaths.SettingsFile;
+            LastLoadError = null;
+            string? raw;
             try
             {
-                if (File.Exists(AppPaths.SettingsFile))
+                using var gate = StorageFiles.AcquireLock(file);
+                raw = StorageFiles.ReadAllTextOrNull(file);
+            }
+            catch (Exception ex)
+            {
+                LastLoadError = "读取设置失败（未视为损坏、未归档、未写入）：" + ex.Message;
+                Log.Warn(LastLoadError);
+                var blocked = AppSettings.CreateDefault();
+                States.AddOrUpdate(blocked, new LoadState { HasBaseline = false, Blocked = true });
+                return blocked;
+            }
+
+            if (raw is null)
+            {
+                var created = AppSettings.CreateDefault();
+                States.AddOrUpdate(created, new LoadState { HasBaseline = false, Blocked = false });
+                return created;
+            }
+
+            try
+            {
+                var s = JsonSerializer.Deserialize<AppSettings>(raw, Options);
+                if (s is null) throw new JsonException("设置顶层为 null");
+                // 一次性迁移（v1.84.68）：以前默认"铺满面板"，会把游戏按面板的近方形比例压扁；
+                // 现在改成"按原生比例启动 + 等比黑边"，所以把老的 stretch 迁到 fit。
+                if (s.SettingsSchema < 1)
                 {
-                    var bad = AppPaths.SettingsFile + ".corrupt-" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
-                    File.Copy(AppPaths.SettingsFile, bad, true);
-                    Log.Warn("原设置已备份为：" + bad);
+                    if (string.Equals(s.EmbedAspect, "stretch", StringComparison.OrdinalIgnoreCase))
+                        s.EmbedAspect = "fit";
+                    s.SettingsSchema = 1;
+                    Log.Info("设置已迁移到 schema 1：内嵌改为按游戏原生比例 + 等比黑边");
+                }
+                if (s.Providers is null || s.Providers.Count == 0)
+                    s.Providers = AppSettings.CreateDefault().Providers;
+                // H4：旧设置缺字段或显式写了 null 都归一为空列表，保证回退默认关闭、后续保存不丢其它字段。
+                if (s.FallbackProviderIds is null) s.FallbackProviderIds = new();
+                States.AddOrUpdate(s, new LoadState
+                {
+                    HasBaseline = true,
+                    BaselineJson = JsonSerializer.Serialize(s, Options),
+                    Blocked = false
+                });
+                return s;
+            }
+            catch (Exception ex) when (ex is JsonException or NotSupportedException or InvalidOperationException or ArgumentException)
+            {
+                Log.Warn("读取设置发现 JSON 损坏：" + ex.Message);
+                var def = AppSettings.CreateDefault();
+                try
+                {
+                    using var gate = StorageFiles.AcquireLock(file);
+                    // 留档前后再次确认磁盘仍是刚才那份损坏内容，避免把别的实例刚写好的有效设置当损坏覆盖。
+                    var again = StorageFiles.ReadAllTextOrNull(file);
+                    if (!string.Equals(again, raw, StringComparison.Ordinal))
+                        throw new IOException("设置文件在读取后已被其它实例修改，本次不覆盖");
+                    if (!StorageFiles.TryArchiveCorrupt(file, out var archived, out var archiveError))
+                        throw new IOException("损坏设置留档失败：" + archiveError);
+                    Log.Warn("损坏的设置已唯一留档：" + archived);
+                    // Load 的历史行为会在恢复默认后落盘默认值；必须在留档成功之后。
+                    StorageFiles.WriteTextAtomic(file, JsonSerializer.Serialize(def, Options));
+                    States.AddOrUpdate(def, new LoadState
+                    {
+                        HasBaseline = true,
+                        BaselineJson = JsonSerializer.Serialize(def, Options),
+                        Blocked = false
+                    });
+                    return def;
+                }
+                catch (Exception recoveryEx)
+                {
+                    LastLoadError = "设置损坏后的恢复被中止（原文件保留且禁写）：" + recoveryEx.Message;
+                    Log.Warn(LastLoadError);
+                    States.AddOrUpdate(def, new LoadState { HasBaseline = false, Blocked = true });
+                    return def;
                 }
             }
-            catch { }
         }
-        var def = AppSettings.CreateDefault();
-        Save(def);
-        return def;
     }
 
+    /// <summary>
+    /// P0-2：保存设置。失败抛出 <see cref="StorageWriteException"/>（不再吞异常）；成功时基于 Load 基线做三方合并，
+    /// 保留其它实例对其它字段/提供商的并发修改，并把合并结果回填到传入实例。
+    /// </summary>
     public static void Save(AppSettings settings)
     {
-        try
+        ArgumentNullException.ThrowIfNull(settings);
+        lock (Gate)
         {
-            var json = JsonSerializer.Serialize(settings, Options);
-            var tmp = AppPaths.SettingsFile + ".tmp";
-            File.WriteAllText(tmp, json, new UTF8Encoding(false));
-            File.Move(tmp, AppPaths.SettingsFile, true);
+            var file = AppPaths.SettingsFile;
+            States.TryGetValue(settings, out var state);
+            if (state is { Blocked: true })
+                throw new StorageWriteException("设置尚未成功读取（原文件被占用或损坏留档失败），为避免覆盖已有设置已取消保存。请稍后重试。");
+
+            IDisposable gate;
+            try { gate = StorageFiles.AcquireLock(file); }
+            catch (Exception ex) { throw new StorageWriteException("保存设置失败：无法获得数据锁，原设置未被覆盖。" + ex.Message, ex); }
+            using (gate)
+            {
+                string localJson = JsonSerializer.Serialize(settings, Options);
+                string finalJson;
+                try
+                {
+                    var diskRaw = StorageFiles.ReadAllTextOrNull(file);
+                    if (diskRaw is null || state is null || !state.HasBaseline)
+                    {
+                        finalJson = localJson; // 新文件，或直接构造且未经过 Load 的旧调用方式
+                    }
+                    else
+                    {
+                        try { using var _ = JsonDocument.Parse(diskRaw); }
+                        catch (JsonException ex)
+                        {
+                            throw new StorageWriteException("当前设置文件无法解析（可能被其它程序改坏）；已取消保存，原文件未被覆盖。为保护数据，请先检查该文件或重新加载。", ex);
+                        }
+                        finalJson = StorageJsonMerge.Merge(state.BaselineJson, diskRaw, localJson);
+                    }
+                }
+                catch (StorageWriteException) { throw; }
+                catch (Exception ex)
+                {
+                    throw new StorageWriteException("保存设置失败：无法读取当前设置以合并并发修改，原设置未被覆盖。" + ex.Message, ex);
+                }
+
+                try { StorageFiles.WriteTextAtomic(file, finalJson); }
+                catch (Exception ex)
+                {
+                    throw new StorageWriteException("保存设置失败：" + ex.Message + "。原设置未被覆盖，请检查 data 目录写入权限或磁盘空间。", ex);
+                }
+
+                var merged = JsonSerializer.Deserialize<AppSettings>(finalJson, Options) ?? settings;
+                StorageJsonMerge.CopyObjectValues(settings, merged);
+                if (state is null)
+                {
+                    state = new LoadState();
+                    States.AddOrUpdate(settings, state);
+                }
+                state.HasBaseline = true;
+                state.Blocked = false;
+                state.BaselineJson = JsonSerializer.Serialize(settings, Options);
+            }
         }
-        catch (Exception ex) { Log.Warn("保存设置失败：" + ex.Message); }
     }
 }
 

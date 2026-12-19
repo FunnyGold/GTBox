@@ -59,6 +59,37 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
         ProcessId = process.Id;
     }
 
+    /// <summary>
+    /// 构造 Electron 的启动参数（不启动进程，供自测验证参数与环境清理）。
+    /// 日区启动（RunInJapanese=true）对 Electron 采用 <c>--lang=ja-JP --accept-lang=ja-JP,ja</c>：
+    /// 只影响 Chromium 的界面语言，不改变系统 ANSI 代码页，也不做 OwnLocale 进程注入。
+    /// 若游戏不经 GTBox 启动（例如已在运行、手动双击），这些参数不会补上，日区界面语言不生效。
+    /// 不支持日区启动的目标（例如预检判定不支持）会抛出带中文原因的 InvalidOperationException。
+    /// </summary>
+    public static ProcessStartInfo BuildStartInfo(GameEntry game, int port)
+    {
+        var args = $"--remote-debugging-port={port}";
+        if (game.RunInJapanese)
+        {
+            var support = OwnLocaleSupport.Evaluate(game);
+            if (!support.Supported || support.Capability != OwnLocaleCapability.ElectronLanguageArgs)
+                throw new InvalidOperationException(string.IsNullOrWhiteSpace(support.Reason)
+                    ? "当前目标不支持以日区启动。"
+                    : support.Reason);
+            args += " " + OwnLocaleSupport.ElectronLanguageArguments;
+        }
+        var psi = new ProcessStartInfo
+        {
+            FileName = game.ExePath,
+            WorkingDirectory = Path.GetDirectoryName(game.ExePath)!,
+            UseShellExecute = false,
+            Arguments = args
+        };
+        // 本机环境可能继承了 ELECTRON_RUN_AS_NODE：会让 Electron 以 Node 模式启动（窗口都不出来）
+        psi.EnvironmentVariables.Remove("ELECTRON_RUN_AS_NODE");
+        return psi;
+    }
+
     /// <summary>启动游戏并附加。timeout 默认 90 秒（Electron 冷启动可能很慢）。</summary>
     public static async Task<ElectronRuntimeSession> StartAsync(GameEntry game, int port, TimeSpan? timeout = null,
         CancellationToken ct = default)
@@ -67,31 +98,8 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
             throw new FileNotFoundException("找不到游戏 exe：" + game.ExePath);
 
         var useLocale = game.RunInJapanese;
-        ProcessStartInfo psi;
-        if (useLocale)
-        {
-            // 日语区：用 Locale Emulator 启动；Process.Start 得到的是 LEProc（等待游戏退出），
-            // 这里把它作为监视进程：HasExited 近似等于目标退出，Kill(true) 会连同目标进程树一起结束。
-            string configuredPath;
-            try { configuredPath = SettingsStore.Load().LocaleEmulatorPath ?? ""; }
-            catch { configuredPath = ""; }
-            psi = LocaleEmulator.BuildStartInfo(game, configuredPath, $"--remote-debugging-port={port}", out var leError)
-                  ?? throw new InvalidOperationException(leError);
-            // 兜底再清一次：本机会话继承的 ELECTRON_RUN_AS_NODE 会让 Electron 以 Node 模式启动（窗口都不出来）。
-            psi.Environment.Remove("ELECTRON_RUN_AS_NODE");
-        }
-        else
-        {
-            psi = new ProcessStartInfo
-            {
-                FileName = game.ExePath,
-                WorkingDirectory = Path.GetDirectoryName(game.ExePath)!,
-                UseShellExecute = false,
-                Arguments = $"--remote-debugging-port={port}"
-            };
-            // 本机环境可能继承了 ELECTRON_RUN_AS_NODE：会让 Electron 以 Node 模式启动（窗口都不出来）
-            psi.EnvironmentVariables.Remove("ELECTRON_RUN_AS_NODE");
-        }
+        // 日区启动只附加 Chromium 语言参数（见 BuildStartInfo）；不支持时这里直接抛出中文原因。
+        var psi = BuildStartInfo(game, port);
 
         Process proc;
         try { proc = Process.Start(psi) ?? throw new InvalidOperationException("启动游戏失败"); }
@@ -113,7 +121,7 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
                 if (proc.HasExited)
                 {
                     throw new InvalidOperationException(useLocale
-                        ? "Locale Emulator 启动器退出了（exit=" + proc.ExitCode + "）：游戏可能未启动或已退出，请检查 LEConfig.xml 中的日语区配置"
+                        ? "游戏启动后退出了（exit=" + proc.ExitCode + "；日区启动：Electron 仅附加日语界面语言参数）"
                         : "游戏启动后退出了（exit=" + proc.ExitCode + "）");
                 }
                 try
@@ -140,7 +148,7 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
 
             if (wsUrl is null)
                 throw new TimeoutException(useLocale
-                    ? "等不到游戏的调试端口（可能 Locale Emulator 未能启动游戏，或游戏不支持 --remote-debugging-port / 被安全软件拦截）"
+                    ? "等不到游戏的调试端口（可能游戏未启动、不支持 --remote-debugging-port 或被安全软件拦截；日区启动仅附加了日语界面语言参数）"
                     : "等不到游戏的调试端口（可能游戏不支持 --remote-debugging-port，或被安全软件拦截）");
 
             // 连不上或握手失败时游戏进程已经起来了，不杀掉就会变成没人管的孤儿
@@ -150,7 +158,7 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
         }
         catch
         {
-            // 超时、取消、启动器早退、CDP 连接失败统一走这里：结束本次启动的进程（LEProc 用 Kill(true) 连目标进程树一起清）。
+            // 超时、取消、游戏早退、CDP 连接失败统一走这里：结束本次启动的进程（Kill(true) 连进程树一起清）。
             try { if (!proc.HasExited) { proc.Kill(true); proc.WaitForExit(3000); } } catch { }
             try { proc.Dispose(); } catch { }
             throw;

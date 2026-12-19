@@ -328,6 +328,7 @@ public partial class MainViewModel
         if (!UpdateChecker.IsAllowedDownloadUri(info.Url)) { reason = InsecurePackageMessage; return false; }
         var sha = (info.Sha256 ?? "").Trim();
         if (sha.Length != 64 || !sha.All(Uri.IsHexDigit)) { reason = "更新清单缺少有效的 SHA-256，无法自动更新"; return false; }
+        if (info.Size <= 0) { reason = "更新清单缺少有效的安装包大小，无法自动更新"; return false; }
         if (info.Size > UpdateChecker.MaxDownloadBytes) { reason = "安装包超过安全大小上限，无法自动更新"; return false; }
         return true;
     }

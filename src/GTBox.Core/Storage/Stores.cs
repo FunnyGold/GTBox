@@ -9,6 +9,11 @@ namespace GTBox.Core.Storage;
 
 public sealed class LibraryStore
 {
+    private readonly object _gate = new();
+    private List<GameEntry> _baseline = new();
+    private bool _blocked;
+    private bool _resetFromCorrupt;
+
     private static readonly JsonSerializerOptions Options = new()
     {
         WriteIndented = true,
@@ -18,41 +23,209 @@ public sealed class LibraryStore
 
     public List<GameEntry> Games { get; private set; } = new();
 
+    /// <summary>最近一次 Load 因 JSON 损坏而唯一留档的路径；未发生损坏为 null。</summary>
+    public string? LastCorruptArchivePath { get; private set; }
+
+    /// <summary>最近一次 Load 失败原因（读失败/留档失败）；成功后为 null。</summary>
+    public string? LastLoadError { get; private set; }
+
+    /// <summary>最近一次 Save/Remove 失败原因；成功后为 null。</summary>
+    public string? LastSaveError { get; private set; }
+
+    /// <summary>true 表示读取失败或损坏留档失败，已禁止写入；重新 Load 成功可解除。</summary>
+    public bool IsWriteBlocked => _blocked;
+
+    /// <summary>
+    /// P0-2：读取游戏库。读失败（锁/共享冲突）不归档、不写空库并禁写；JSON 真损坏先唯一留档，
+    /// 留档失败同样禁写；留档成功才按空库继续（由后续保存写入新状态）。
+    /// </summary>
     public void Load()
     {
-        try
+        lock (_gate)
         {
-            if (File.Exists(AppPaths.LibraryFile))
-                Games = JsonSerializer.Deserialize<List<GameEntry>>(File.ReadAllText(AppPaths.LibraryFile), Options) ?? new();
-        }
-        catch (Exception ex)
-        {
-            Log.Warn("读取游戏库失败：" + ex.Message);
-            // 和设置一样：先把坏文件留一份再走默认值，别让下一次 Save 把用户 45 个游戏直接覆盖掉
+            LastCorruptArchivePath = null;
+            LastLoadError = null;
+            var file = AppPaths.LibraryFile;
             try
             {
-                if (File.Exists(AppPaths.LibraryFile))
+                using var gate = StorageFiles.AcquireLock(file);
+                var raw = StorageFiles.ReadAllTextOrNull(file);
+                if (raw is null)
                 {
-                    var bad = AppPaths.LibraryFile + ".corrupt-" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
-                    File.Copy(AppPaths.LibraryFile, bad, true);
-                    Log.Warn("损坏的游戏库已备份到：" + bad);
+                    Games = new List<GameEntry>();
+                    _baseline = new List<GameEntry>();
+                    _blocked = false;
+                    _resetFromCorrupt = false;
+                    return;
                 }
+
+                List<GameEntry>? loaded;
+                try
+                {
+                    loaded = JsonSerializer.Deserialize<List<GameEntry>>(raw, Options);
+                    if (loaded is null) throw new JsonException("顶层不是游戏数组");
+                    loaded = loaded.Where(g => g is not null).ToList();
+                }
+                catch (Exception ex) when (ex is JsonException or NotSupportedException or InvalidOperationException or ArgumentException)
+                {
+                    Log.Warn("读取游戏库发现 JSON 损坏：" + ex.Message);
+                    if (!StorageFiles.TryArchiveCorrupt(file, out var archived, out var err))
+                    {
+                        _blocked = true;
+                        LastLoadError = "游戏库文件损坏，且唯一留档失败（" + err + "）；已禁止写入，原文件保持不变。";
+                        Games = new List<GameEntry>();
+                        _baseline = new List<GameEntry>();
+                        Log.Warn(LastLoadError);
+                        return;
+                    }
+                    LastCorruptArchivePath = archived;
+                    Log.Warn("损坏的游戏库已唯一留档到：" + archived);
+                    Games = new List<GameEntry>();
+                    _baseline = new List<GameEntry>();
+                    _blocked = false;
+                    _resetFromCorrupt = true;
+                    return;
+                }
+
+                Games = loaded;
+                _baseline = CloneGames(loaded);
+                _blocked = false;
+                _resetFromCorrupt = false;
             }
-            catch { }
-            Games = new();
+            catch (Exception ex)
+            {
+                _blocked = true;
+                LastLoadError = "读取游戏库失败：" + ex.Message + "（未视为损坏，原文件保留且已禁止写入；请稍后重试）";
+                Log.Warn(LastLoadError);
+            }
         }
     }
 
+    /// <summary>保存游戏库；失败抛出 <see cref="StorageWriteException"/>，不再吞异常。</summary>
     public void Save()
     {
-        try
+        if (!TrySave(out var error)) throw new StorageWriteException(error);
+    }
+
+    /// <summary>
+    /// P0-2：跨进程锁内读改写合并后原子保存。成功返回 true；失败返回 false 并给出可展示给用户的原因（原文件未被破坏）。
+    /// </summary>
+    public bool TrySave(out string error)
+    {
+        lock (_gate)
         {
-            var json = JsonSerializer.Serialize(Games, Options);
-            var tmp = AppPaths.LibraryFile + ".tmp";
-            File.WriteAllText(tmp, json, new UTF8Encoding(false));
-            File.Move(tmp, AppPaths.LibraryFile, true);
+            error = "";
+            if (_blocked)
+            {
+                error = LastLoadError ?? "游戏库尚未成功读取，已禁止写入以避免覆盖原文件。请稍后重试。";
+                LastSaveError = error;
+                return false;
+            }
+            try
+            {
+                using var gate = StorageFiles.AcquireLock(AppPaths.LibraryFile);
+                var raw = StorageFiles.ReadAllTextOrNull(AppPaths.LibraryFile);
+                var diskCorrupt = false;
+                var diskJson = "[]";
+                if (raw is not null)
+                {
+                    try
+                    {
+                        var parsed = JsonSerializer.Deserialize<List<GameEntry>>(raw, Options);
+                        if (parsed is null) throw new JsonException("顶层不是游戏数组");
+                        diskJson = JsonSerializer.Serialize(parsed.Where(g => g is not null).ToList(), Options);
+                    }
+                    catch (Exception ex) when (ex is JsonException or NotSupportedException or InvalidOperationException or ArgumentException)
+                    {
+                        Log.Warn("保存游戏库时发现磁盘 JSON 损坏：" + ex.Message);
+                        diskCorrupt = true;
+                    }
+                }
+
+                if (diskCorrupt)
+                {
+                    if (!_resetFromCorrupt)
+                    {
+                        error = "当前游戏库文件无法解析（可能被其它程序改坏），已取消保存且未覆盖原文件。";
+                        LastSaveError = error;
+                        Log.Warn(error);
+                        return false;
+                    }
+                    // 本次 Load 已留档成功；写入前再次唯一留档同一份损坏内容，绝不覆盖已有留档。
+                    if (!StorageFiles.TryArchiveCorrupt(AppPaths.LibraryFile, out var archived, out var archiveErr))
+                    {
+                        _blocked = true;
+                        error = "游戏库文件损坏，且写入前再次留档失败（" + archiveErr + "）；已禁止写入，原文件保持不变。";
+                        LastSaveError = error;
+                        Log.Warn(error);
+                        return false;
+                    }
+                    if (archived is not null) LastCorruptArchivePath = archived;
+                    diskJson = "[]";
+                }
+
+                var localJson = JsonSerializer.Serialize(Games, Options);
+                // 损坏恢复时基线为空；普通情况按“加载基线 / 当前磁盘 / 本次内存”三方合并，保留其它实例的新增/修改。
+                var baselineJson = _resetFromCorrupt || diskCorrupt ? "[]" : JsonSerializer.Serialize(_baseline, Options);
+                var mergedJson = StorageJsonMerge.Merge(baselineJson, diskJson, localJson);
+                var merged = JsonSerializer.Deserialize<List<GameEntry>>(mergedJson, Options) ?? new List<GameEntry>();
+
+                // 保持当前进程持有的对象引用不变（UI 的 Games 集合与 Library.Games 共享对象）。
+                var localById = Games.GroupBy(g => g.Id ?? "", StringComparer.OrdinalIgnoreCase)
+                    .ToDictionary(gr => gr.Key, gr => gr.First(), StringComparer.OrdinalIgnoreCase);
+                var result = new List<GameEntry>();
+                foreach (var item in merged)
+                {
+                    if (item is null) continue;
+                    if (localById.TryGetValue(item.Id ?? "", out var existing))
+                    {
+                        StorageJsonMerge.CopyObjectValues(existing, item);
+                        result.Add(existing);
+                    }
+                    else result.Add(item);
+                }
+                Games = result;
+                StorageFiles.WriteTextAtomic(AppPaths.LibraryFile, mergedJson);
+                _baseline = CloneGames(Games);
+                _resetFromCorrupt = false;
+                _blocked = false;
+                LastSaveError = null;
+                error = "";
+                return true;
+            }
+            catch (Exception ex)
+            {
+                error = "保存游戏库失败：" + ex.Message + "。原游戏库未被覆盖，请检查 data 目录写入权限或磁盘空间。";
+                LastSaveError = error;
+                Log.Warn(error);
+                return false;
+            }
         }
-        catch (Exception ex) { Log.Warn("保存游戏库失败：" + ex.Message); }
+    }
+
+    private static List<GameEntry> CloneGames(List<GameEntry> source) =>
+        JsonSerializer.Deserialize<List<GameEntry>>(JsonSerializer.Serialize(source, Options), Options) ?? new List<GameEntry>();
+
+    private void RestoreSnapshot(List<GameEntry> snapshot)
+    {
+        var oldById = snapshot.GroupBy(g => g.Id ?? "", StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(gr => gr.Key, gr => gr.First(), StringComparer.OrdinalIgnoreCase);
+        var result = new List<GameEntry>();
+        foreach (var old in snapshot)
+        {
+            var current = Games.FirstOrDefault(g => string.Equals(g.Id ?? "", old.Id ?? "", StringComparison.OrdinalIgnoreCase));
+            if (current is not null)
+            {
+                StorageJsonMerge.CopyObjectValues(current, old);
+                result.Add(current);
+            }
+            else
+            {
+                var restored = JsonSerializer.Deserialize<GameEntry>(JsonSerializer.Serialize(old, Options), Options);
+                if (restored is not null) result.Add(restored);
+            }
+        }
+        Games = result;
     }
 
     public GameEntry? Get(string id) => Games.FirstOrDefault(g => g.Id == id);
@@ -62,29 +235,76 @@ public sealed class LibraryStore
 
     public GameEntry AddOrUpdate(GameEntry entry, bool save = true)
     {
-        var existing = Games.FirstOrDefault(g => g.Id == entry.Id)
-                       ?? Games.FirstOrDefault(g => string.Equals(Normalize(g.RootDir), Normalize(entry.RootDir), StringComparison.OrdinalIgnoreCase));
-        if (existing != null)
+        lock (_gate)
         {
-            existing.ExePath = entry.ExePath;
-            existing.RootDir = entry.RootDir;
-            existing.EngineId = entry.EngineId;
-            existing.EngineName = entry.EngineName;
-            if (string.IsNullOrWhiteSpace(existing.Title)) existing.Title = entry.Title;
-            if (string.IsNullOrWhiteSpace(existing.CoverPath)) existing.CoverPath = entry.CoverPath;
-            if (save) Save();
-            return existing;
+            if (_blocked)
+                throw new StorageWriteException(LastLoadError ?? "游戏库尚未成功读取，已禁止写入以避免覆盖原文件。请稍后重试。");
+            var snapshot = CloneGames(Games);
+            var existing = Games.FirstOrDefault(g => g.Id == entry.Id)
+                           ?? Games.FirstOrDefault(g => string.Equals(Normalize(g.RootDir), Normalize(entry.RootDir), StringComparison.OrdinalIgnoreCase));
+            GameEntry result;
+            if (existing != null)
+            {
+                existing.ExePath = entry.ExePath;
+                existing.RootDir = entry.RootDir;
+                existing.EngineId = entry.EngineId;
+                existing.EngineName = entry.EngineName;
+                if (string.IsNullOrWhiteSpace(existing.Title)) existing.Title = entry.Title;
+                if (string.IsNullOrWhiteSpace(existing.CoverPath)) existing.CoverPath = entry.CoverPath;
+                result = existing;
+            }
+            else
+            {
+                if (entry.AddedAt == 0) entry.AddedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+                Games.Add(entry);
+                result = entry;
+            }
+            if (save)
+            {
+                try { Save(); }
+                catch
+                {
+                    RestoreSnapshot(snapshot);
+                    throw;
+                }
+                // Save 可能并入别的实例新增条目；返回当前库里的同一对象引用。
+                result = Games.FirstOrDefault(g => string.Equals(g.Id ?? "", result.Id ?? "", StringComparison.OrdinalIgnoreCase)) ?? result;
+            }
+            return result;
         }
-        if (entry.AddedAt == 0) entry.AddedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
-        Games.Add(entry);
-        if (save) Save();
-        return entry;
     }
 
     public void Remove(string id)
     {
-        Games.RemoveAll(g => g.Id == id);
-        Save();
+        if (!TryRemove(id, out var error)) throw new StorageWriteException(error);
+    }
+
+    /// <summary>从库中移除条目并保存；失败时恢复原内存顺序并返回 false，原磁盘文件保持不变。</summary>
+    public bool TryRemove(string id, out string error)
+    {
+        lock (_gate)
+        {
+            error = "";
+            if (_blocked)
+            {
+                error = LastLoadError ?? "游戏库尚未成功读取，已禁止写入以避免覆盖原文件。请稍后重试。";
+                LastSaveError = error;
+                return false;
+            }
+            var snapshot = CloneGames(Games);
+            Games.RemoveAll(g => g.Id == id);
+            try
+            {
+                Save();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                RestoreSnapshot(snapshot);
+                error = ex.Message;
+                return false;
+            }
+        }
     }
 
     public static string ComputeId(string exePath)
@@ -631,7 +851,7 @@ public sealed class ProjectStore
             long now = DateTimeOffset.Now.ToUnixTimeMilliseconds();
             var finalSnap = snapshot with { UpdatedAt = now, Revision = newRevision };
             var finalJson = JsonSerializer.Serialize(finalSnap, Options);
-            BackupBeforeSave(gameId, f);
+            BackupBeforeSave(gameId, f, rotate: true, out _);
             WriteTextAtomic(f, finalJson);
             CommitLease(gameId, snapshot.OwnerId, snapshot.LeaseSeq, candidateHash, newRevision);
             return new(ProjectWriteResult.Written, diskHash, null, null, candidateHash, newRevision, now);
@@ -675,10 +895,12 @@ public sealed class ProjectStore
     /// 把当前文件复制到 .backups\&lt;gameId&gt;\&lt;时间戳&gt;.json，并轮转只留 <see cref="KeepBackups"/> 份。
     /// 一次性写入把项目改坏时（清洗事故就是这么来的），可以拿这里的历史版本回滚。
     /// <paramref name="rotate"/>=false 时只复制当前状态不删除任何旧备份（恢复流程写入成功后再显式 <see cref="PruneBackups"/>）。
-    /// 返回本次新建的当前状态备份路径；未创建（无当前文件/复制失败）时返回 null。
+    /// 返回本次新建的当前状态备份路径；无当前文件时返回 null 且 error 为 null；
+    /// 复制/校验失败时返回 null 且 error 给出原因（调用方据此决定是否允许继续覆盖）。
     /// </summary>
-    private static string? BackupBeforeSave(string gameId, string currentFile, bool rotate = true)
+    private static string? BackupBeforeSave(string gameId, string currentFile, bool rotate, out string? error)
     {
+        error = null;
         try
         {
             if (!File.Exists(currentFile)) return null;
@@ -689,10 +911,20 @@ public sealed class ProjectStore
             var suffix = 0;
             while (File.Exists(dest)) dest = Path.Combine(dir, stamp + "-" + (++suffix) + ".json");
             File.Copy(currentFile, dest, false);
+            // 校验留档确实是完整副本（期间源文件若被截断/改写则视为备份失败）。
+            var srcLength = new FileInfo(currentFile).Length;
+            var dstLength = new FileInfo(dest).Length;
+            if (srcLength != dstLength)
+                throw new IOException($"备份副本大小不一致（源 {srcLength} 字节 / 备份 {dstLength} 字节）");
             if (rotate) PruneBackups(gameId);
             return dest;
         }
-        catch (Exception ex) { Log.Warn("备份翻译项目失败（继续保存）：" + ex.Message); return null; }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+            Log.Warn("备份翻译项目失败：" + ex.Message);
+            return null;
+        }
     }
 
     /// <summary>轮转备份目录至 <see cref="KeepBackups"/> 份；只应在当前状态已成功备份/写入后调用。</summary>
@@ -810,7 +1042,10 @@ public sealed class ProjectStore
                 return (false, "恢复内容校验失败", null);
             // 先复制当前状态保住现状，但写入成功前绝不轮转：目标只读/共享占用导致写入失败时，
             // 必须保留所有旧备份（尤其是用户选中的最旧一份），不得先删后写。
-            var createdBackup = BackupBeforeSave(gameId, current, rotate: false);
+            var createdBackup = BackupBeforeSave(gameId, current, rotate: false, out var backupError);
+            // P0-6：当前文件存在但备份未成功时必须中止恢复，不能覆盖后还宣称“已备份当前版本”。
+            if (createdBackup is null && File.Exists(current))
+                return (false, "恢复前备份当前项目失败，已中止恢复（未改动当前项目）：" + (backupError ?? "未生成备份文件"), null);
             try
             {
                 WriteTextAtomic(current, restoredJson);
@@ -842,7 +1077,8 @@ public sealed class ProjectStore
             restored.BaselineHash = restoredHash;
             restored.WriteOwnerId = Guid.NewGuid().ToString("N");
             ClearProjectLeases(gameId);
-            return (true, $"已恢复到 {Path.GetFileName(pick.path)}（覆盖前的版本也备份了）", restored);
+            var backupNotice = createdBackup is not null ? "覆盖前的版本也备份了" : "当前项目原先不存在，无需备份";
+            return (true, $"已恢复到 {Path.GetFileName(pick.path)}（{backupNotice}）", restored);
         }
         catch (Exception ex) { return (false, "恢复失败：" + ex.Message, null); }
     }

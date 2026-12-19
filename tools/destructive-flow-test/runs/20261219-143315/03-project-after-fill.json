@@ -1,0 +1,50 @@
+{
+    "LastPatchBackupId":  null,
+    "GameId":  "df-demo-mv",
+    "GameTitle":  "DemoMv 破坏性回归",
+    "EngineId":  "mv",
+    "SourceLang":  "ja",
+    "TargetLang":  "zh-CN",
+    "ProviderId":  "echo",
+    "CreatedAt":  1797661995610,
+    "UpdatedAt":  1797662002150,
+    "Revision":  1,
+    "Segments":  [
+                     {
+                         "Id":  "df-1",
+                         "File":  "www/data/Map001.json",
+                         "Locator":  "events[0].pages[0].list[1].parameters[0]",
+                         "Original":  "旅の人、　ようこそ。",
+                         "Translated":  "旅行者，欢迎。",
+                         "Kind":  "message",
+                         "Speaker":  "",
+                         "Excluded":  false,
+                         "Failed":  false,
+                         "Error":  ""
+                     },
+                     {
+                         "Id":  "df-2",
+                         "File":  "www/data/Map002.json",
+                         "Locator":  "events[0].pages[0].list[2].parameters[0]",
+                         "Original":  "旅の人、 ようこそ。",
+                         "Translated":  "旅行者，欢迎。",
+                         "Kind":  "message",
+                         "Speaker":  "",
+                         "Excluded":  false,
+                         "Failed":  false,
+                         "Error":  ""
+                     },
+                     {
+                         "Id":  "df-3",
+                         "File":  "www/data/Map002.json",
+                         "Locator":  "events[0].pages[0].list[1].parameters[0]",
+                         "Original":  "よくぞここまで来たな、勇者よ。",
+                         "Translated":  "竟能来到这里啊，勇者。",
+                         "Kind":  "message",
+                         "Speaker":  "",
+                         "Excluded":  false,
+                         "Failed":  false,
+                         "Error":  ""
+                     }
+                 ]
+}

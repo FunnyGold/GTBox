@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <!-- 与 App 同名，才能使用 Core 的 InternalsVisibleTo("GTBox")；仅用于本机隔离 harness。 -->
+    <AssemblyName>GTBox</AssemblyName>
+    <RootNamespace>GTBox.H4.LocalHarness</RootNamespace>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\GTBox.Core\GTBox.Core.csproj" />
+  </ItemGroup>
+
+</Project>

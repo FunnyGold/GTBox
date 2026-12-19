@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <!-- 与 App 同名，才能使用 Core 的 InternalsVisibleTo("GTBox") 注入带短超时的 HttpClient。 -->
+    <AssemblyName>GTBox</AssemblyName>
+    <RootNamespace>GTBox.H4.Harness</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\GTBox.Core\GTBox.Core.csproj" />
+  </ItemGroup>
+
+</Project>

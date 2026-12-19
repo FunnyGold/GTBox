@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace GTBox.Core.Runtime;
 
 /// <summary>
@@ -11,12 +13,42 @@ public static class RuntimeInjection
     public static string BuildScript(RuntimeDictionary dict, bool enginePatch = false)
         => BuildScript(dict.ToJson(), dict.ToJsonRaw(), enginePatch);
 
-    public static string BuildScript(string dictionaryJson, string rawJson = "{}", bool enginePatch = false) => $$"""
+public static string BuildScript(string dictionaryJson, string rawJson = "{}", bool enginePatch = false) => $$"""
 (() => {
-  if (window.__gtbox) return 'already';
   const raw = {{dictionaryJson}};
   const rawDict = {{rawJson}};
   const enginePatch = {{(enginePatch ? "true" : "false")}};
+
+  // —— P0-3：重新注入不是 already no-op ——
+  // 先拆除上一次安装（观察器、定时器、引擎原型补丁），再装新词典/新补丁。
+  // 旧版本没有 __gtboxDispose：只在确实存在补丁标记时做最小还原，避免半状态卡死。
+  const restoreStaleEngine = () => {
+    try {
+      const WB = window.Window_Base;
+      if (WB && WB.__gtboxPatched) {
+        const p = WB.prototype;
+        if (p.__gtboxOrigDraw) p.drawText = p.__gtboxOrigDraw;
+        if (p.__gtboxOrigEx) p.drawTextEx = p.__gtboxOrigEx;
+        WB.__gtboxPatched = false;
+      }
+      const BM = window.Bitmap;
+      if (BM && BM.__gtboxPatched) {
+        if (BM.prototype.__gtboxOrigDraw) BM.prototype.drawText = BM.prototype.__gtboxOrigDraw;
+        BM.__gtboxPatched = false;
+      }
+      const WM = window.Window_Message;
+      if (WM && WM.__gtboxMsgPatched) {
+        if (WM.prototype.__gtboxOrigStartMessage) WM.prototype.startMessage = WM.prototype.__gtboxOrigStartMessage;
+        WM.__gtboxMsgPatched = false;
+      }
+    } catch (e) { }
+  };
+  if (typeof window.__gtboxDispose === 'function') {
+    try { window.__gtboxDispose(); } catch (e) { }
+  } else if (window.__gtbox) {
+    restoreStaleEngine();
+  }
+
   const norm = (s) => {
     if (s == null) return '';
     let t = String(s);
@@ -29,10 +61,40 @@ public static class RuntimeInjection
     if (n && dict[n] === undefined) dict[n] = raw[k];
   }
 
+  // installed 只有整个脚本装完才置 true；主机以该回执（而不是日志/引擎名）判断注入成功。
   const stats = window.__gtbox = {
-    hits: 0, sentenceHits: 0, subHits: 0, attrHits: 0, uiHits: 0, looked: 0, misses: 0, enNodes: 0, enHits: 0, enabled: true, nodes: 0, enginePatched: false
+    hits: 0, sentenceHits: 0, subHits: 0, attrHits: 0, uiHits: 0, looked: 0, misses: 0, enNodes: 0, enHits: 0, enabled: true, nodes: 0, enginePatched: false,
+    installed: false, enginePatchRequested: enginePatch, scriptVersion: 'p0-3'
   };
   const orig = new WeakMap();
+  let domObserver = null;
+  let catchTimer = null;
+  let domTimer = null;
+  let engineTimer = null;
+  let engineTries = 0;
+
+  // 拆除入口：清观察器/定时器/引擎补丁并移除全局，供下一次注入或人工停用。
+  window.__gtboxDispose = () => {
+    try { if (domObserver) domObserver.disconnect(); } catch (e) { }
+    try { if (catchTimer !== null) clearInterval(catchTimer); } catch (e) { }
+    try { if (domTimer !== null) clearInterval(domTimer); } catch (e) { }
+    try { if (engineTimer !== null) clearInterval(engineTimer); } catch (e) { }
+    domObserver = null; catchTimer = null; domTimer = null; engineTimer = null;
+    // 先把 DOM 文本/属性还原成原文，新脚本才能用新词典重新翻译（否则旧译文不是词典键，会留在页面上）。
+    stats.enabled = false;
+    try { if (document.body) { walk(document.body); walkAttrs(document.body); } } catch (e) { }
+    restoreStaleEngine();
+    stats.enginePatched = false;
+    stats.installed = false;
+    try {
+      delete window.__gtbox;
+      delete window.__gtboxStats;
+      delete window.__gtboxSetEnabled;
+      delete window.__gtboxDict;
+      delete window.__gtboxNorm;
+      delete window.__gtboxDispose;
+    } catch (e) { }
+  };
 
   // —— 引擎自带 UI 标签（SugarCube 等），词典里没有时兜底 ——
   const uiDict = {
@@ -232,7 +294,7 @@ public static class RuntimeInjection
   const startDom = () => {
     walk(document.body);
     walkAttrs(document.body);
-    const obs = new MutationObserver((muts) => {
+    domObserver = new MutationObserver((muts) => {
       if (!stats.enabled) return;
       for (const m of muts) {
         // 引擎直接改写已有文本节点的内容（characterData）：childList 观察不到，要单独处理
@@ -243,12 +305,12 @@ public static class RuntimeInjection
         }
       }
     });
-    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    domObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
 
     // 兜底补扫：MutationObserver 覆盖不到的情况（比如引擎整块换掉再塞回来）。
     // 有 characterData 观察之后不需要再扫 40 轮全量 DOM（每轮都很贵），降到 8 轮。
     let catchUp = 0;
-    const catchTimer = setInterval(() => {
+    catchTimer = setInterval(() => {
       if (!stats.enabled) { clearInterval(catchTimer); return; }
       walk(document.body);
       walkAttrs(document.body);
@@ -259,7 +321,7 @@ public static class RuntimeInjection
     startDom();
   } else {
     let domTries = 0;
-    const domTimer = setInterval(() => {
+    domTimer = setInterval(() => {
       if (document.body) { clearInterval(domTimer); try { startDom(); } catch (e) { } }
       else if (++domTries > 600) clearInterval(domTimer);   // 最多等 60 秒
     }, 100);
@@ -273,6 +335,13 @@ public static class RuntimeInjection
     if (hit === undefined) return t;
     stats.engineHits = (stats.engineHits || 0) + 1;
     return hit;
+  };
+  // 真实查看原型上的补丁标记，而不是相信可能过期的 stats.enginePatched。
+  const engineHooksPresent = () => {
+    const WB = window.Window_Base;
+    const BM = window.Bitmap;
+    const WM = window.Window_Message;
+    return !!(WB && WB.__gtboxPatched) || !!(BM && BM.__gtboxPatched) || !!(WM && WM.__gtboxMsgPatched);
   };
   const patchEngine = () => {
     let touched = false;
@@ -355,7 +424,7 @@ public static class RuntimeInjection
       touched = true;
     }
     if (touched) { stats.enginePatched = true; refreshScene(); }
-    return (WB && WB.__gtboxPatched) || (BM && BM.__gtboxPatched);
+    return engineHooksPresent();
   };
 
   // 补丁打上时界面早就画好了：把当前场景的窗口重画一遍。
@@ -378,49 +447,60 @@ public static class RuntimeInjection
     }, 0);
   };
   const unpatchEngine = () => {
-    const WB = window.Window_Base;
-    if (WB && WB.__gtboxPatched) {
-      const proto = WB.prototype;
-      if (proto.__gtboxOrigDraw) proto.drawText = proto.__gtboxOrigDraw;
-      if (proto.__gtboxOrigEx) proto.drawTextEx = proto.__gtboxOrigEx;
-      WB.__gtboxPatched = false;
-    }
-    const BM = window.Bitmap;
-    if (BM && BM.__gtboxPatched) {
-      if (BM.prototype.__gtboxOrigDraw) BM.prototype.drawText = BM.prototype.__gtboxOrigDraw;
-      BM.__gtboxPatched = false;
-    }
-    const WM = window.Window_Message;
-    if (WM && WM.__gtboxMsgPatched) {
-      if (WM.prototype.__gtboxOrigStartMessage) WM.prototype.startMessage = WM.prototype.__gtboxOrigStartMessage;
-      WM.__gtboxMsgPatched = false;
-    }
+    restoreStaleEngine();
     stats.enginePatched = false;
+    // 关闭后让当前画面立刻按原文重画：只恢复原型而不重绘，canvas 上会残留译文。
+    refreshScene();
   };
-  if (enginePatch) {
-    if (!patchEngine()) {
-      let tries = 0;
-      const timer = setInterval(() => {
-        if (patchEngine() || ++tries > 240) clearInterval(timer);
-        if (tries === 1) stats.nodes = document.querySelectorAll('*').length;
-      }, 250);
-    }
-  }
+
+  // —— 引擎补丁重试：只在开启且已装好时运行；关闭/卸载即停 ——
+  const stopEngineRetry = () => {
+    if (engineTimer !== null) { clearInterval(engineTimer); engineTimer = null; }
+  };
+  const startEngineRetry = () => {
+    if (!enginePatch || engineTimer !== null) return;
+    engineTries = 0;
+    engineTimer = setInterval(() => {
+      if (!stats.enabled || !stats.installed) { stopEngineRetry(); return; }
+      if (patchEngine()) { stopEngineRetry(); return; }
+      if (++engineTries > 240) stopEngineRetry();
+    }, 250);
+  };
+  const ensureEnginePatch = () => {
+    if (!enginePatch || !stats.enabled) return false;
+    const ok = patchEngine();
+    if (!ok && !engineHooksPresent()) startEngineRetry(); else stopEngineRetry();
+    return ok || engineHooksPresent();
+  };
+  if (enginePatch) ensureEnginePatch();
 
   window.__gtboxSetEnabled = (on) => {
+    if (!stats.installed) return false;
     stats.enabled = !!on;
     if (document.body) { walk(document.body); walkAttrs(document.body); }
-    if (stats.enginePatched) {
-      if (stats.enabled) patchEngine(); else unpatchEngine();
+    if (stats.enabled) {
+      // 审计 High：关闭时 unpatchEngine 会把 enginePatched 置 false；
+      // 再开启必须重新挂 Window_Base/Bitmap/Window_Message，而不是只在 enginePatched==true 时才调用。
+      if (enginePatch) {
+        if (!engineHooksPresent()) ensureEnginePatch();
+        else refreshScene();
+      }
+    } else {
+      stopEngineRetry();
+      unpatchEngine();
     }
     return stats.enabled;
   };
   window.__gtboxStats = () => JSON.stringify({
+    installed: stats.installed === true,
+    enabled: stats.enabled,
+    enginePatchRequested: enginePatch,
+    scriptVersion: 'p0-3',
     hits: stats.hits, sentenceHits: stats.sentenceHits, subHits: stats.subHits, attrHits: stats.attrHits,
     enNodes: stats.enNodes, enHits: stats.enHits, uiHits: stats.uiHits,
     looked: stats.looked, misses: stats.misses,
-    enabled: stats.enabled, nodes: document.querySelectorAll('*').length,
-    enginePatched: stats.enginePatched,
+    nodes: document.querySelectorAll('*').length,
+    enginePatched: engineHooksPresent(),
     // 分别暴露两层补丁，便于确认"对话文本（Bitmap）"是否真的挂上了，而不只是菜单（Window_Base）
     windowBasePatched: !!(window.Window_Base && window.Window_Base.__gtboxPatched),
     bitmapPatched: !!(window.Bitmap && window.Bitmap.__gtboxPatched),
@@ -433,7 +513,174 @@ public static class RuntimeInjection
   });
   window.__gtboxDict = dict;
   window.__gtboxNorm = norm;
+  stats.installed = true;
   return 'ok';
 })()
 """;
+}
+
+/// <summary>注入脚本一次调用的返回类别；只有 Ok/Reinstalled 才可能算成功，最终仍以 __gtboxStats 回执为准。</summary>
+public enum RuntimeInjectionReplyKind
+{
+    Unknown,
+    Ok,
+    Reinstalled,
+    Already,
+    Timeout,
+    Error
+}
+
+/// <summary>P0-3：window.__gtboxStats() 的真实注入回执（解析后），主机 UI 能力以此为准，不按引擎名硬编码。</summary>
+public sealed class RuntimeInjectionStats
+{
+    public string Raw { get; init; } = "";
+    public string ScriptVersion { get; init; } = "";
+    public bool Installed { get; init; }
+    public bool Enabled { get; init; }
+    public bool EnginePatchRequested { get; init; }
+    public bool EnginePatched { get; init; }
+    public bool WindowBasePatched { get; init; }
+    public bool BitmapPatched { get; init; }
+    public bool MessageWrapped { get; init; }
+    public bool CheatInstalled { get; init; }
+    public bool CheatPanelOpened { get; init; }
+    public int Hits { get; init; }
+    public int SentenceHits { get; init; }
+    public int SubHits { get; init; }
+    public int AttrHits { get; init; }
+    public int EnNodes { get; init; }
+    public int EnHits { get; init; }
+    public int UiHits { get; init; }
+    public int Looked { get; init; }
+    public int Misses { get; init; }
+    public int Nodes { get; init; }
+    public int MessageHits { get; init; }
+    public int EngineHits { get; init; }
+}
+
+/// <summary>
+/// P0-3 注入回执解析：WebView2 的 ExecuteScriptAsync 会把 JS 字符串再包一层 JSON 引号/转义，
+/// 这里统一解包并解析，供宿主判定成功/失败、能力显示与翻译开关回滚共用。
+/// </summary>
+public static class RuntimeInjectionReceipt
+{
+    /// <summary>解开 WebView2 返回值的多层 JSON 字符串包装，得到脚本实际返回的文本。</summary>
+    public static string Unwrap(string? raw)
+    {
+        var text = (raw ?? string.Empty).Trim();
+        for (var i = 0; i < 3 && text.Length >= 2 && text[0] == '"' && text[^1] == '"'; i++)
+        {
+            try
+            {
+                var inner = JsonSerializer.Deserialize<string>(text);
+                if (inner is null) break;
+                text = inner.Trim();
+            }
+            catch (JsonException) { break; }
+        }
+        return text;
+    }
+
+    /// <summary>分类注入脚本返回值。already 表示页面里已有旧安装、脚本没有真正重装，绝不能当成功。</summary>
+    public static RuntimeInjectionReplyKind ClassifyReply(string? raw)
+    {
+        var text = Unwrap(raw);
+        if (text.Length == 0) return RuntimeInjectionReplyKind.Unknown;
+        if (text == "ok") return RuntimeInjectionReplyKind.Ok;
+        if (text == "reinstalled") return RuntimeInjectionReplyKind.Reinstalled;
+        if (text == "already") return RuntimeInjectionReplyKind.Already;
+        if (text == "timeout") return RuntimeInjectionReplyKind.Timeout;
+        var probe = text + "\n" + (raw ?? string.Empty);
+        if (probe.Contains("exceptionDetails", StringComparison.Ordinal) ||
+            probe.Contains("\"isError\":true", StringComparison.Ordinal) ||
+            probe.Contains("\"isError\": true", StringComparison.Ordinal) ||
+            text.StartsWith("err:", StringComparison.OrdinalIgnoreCase) ||
+            text.StartsWith("Error:", StringComparison.OrdinalIgnoreCase))
+            return RuntimeInjectionReplyKind.Error;
+        return RuntimeInjectionReplyKind.Unknown;
+    }
+
+    /// <summary>把脚本返回类别转成给用户/日志看的真实原因。</summary>
+    public static string DescribeReply(RuntimeInjectionReplyKind kind) => kind switch
+    {
+        RuntimeInjectionReplyKind.Ok => "ok",
+        RuntimeInjectionReplyKind.Reinstalled => "reinstalled",
+        RuntimeInjectionReplyKind.Already => "页面报告 already（旧注入仍在，未真正重装；请重新加载页面）",
+        RuntimeInjectionReplyKind.Timeout => "注入脚本执行超时（页面主线程可能被卡住）",
+        RuntimeInjectionReplyKind.Error => "注入脚本返回错误",
+        _ => "注入脚本返回了无法识别的结果"
+    };
+
+    /// <summary>解析 window.__gtboxStats() 的返回（兼容单层 JSON 对象或二次 JSON 字符串）。</summary>
+    public static bool TryParseStats(string? raw, out RuntimeInjectionStats stats, out string error)
+    {
+        stats = new RuntimeInjectionStats();
+        error = string.Empty;
+        var text = Unwrap(raw);
+        if (string.IsNullOrWhiteSpace(text) || text == "null" || text == "undefined" || text == "''")
+        {
+            error = "页面没有返回注入状态（__gtboxStats 不存在或尚未完成注入）";
+            return false;
+        }
+        try
+        {
+            using var doc = JsonDocument.Parse(text);
+            var root = doc.RootElement;
+            if (root.ValueKind != JsonValueKind.Object)
+            {
+                error = "注入状态不是 JSON 对象";
+                return false;
+            }
+            bool Flag(string name)
+            {
+                if (!root.TryGetProperty(name, out var v)) return false;
+                return v.ValueKind == JsonValueKind.True ||
+                       (v.ValueKind == JsonValueKind.String &&
+                        string.Equals(v.GetString(), "true", StringComparison.OrdinalIgnoreCase));
+            }
+            int Number(string name)
+            {
+                if (!root.TryGetProperty(name, out var v)) return 0;
+                if (v.ValueKind == JsonValueKind.Number && v.TryGetInt32(out var n)) return n;
+                if (v.ValueKind == JsonValueKind.String && int.TryParse(v.GetString(), out var s)) return s;
+                return 0;
+            }
+            string Text(string name) =>
+                root.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String
+                    ? (v.GetString() ?? string.Empty)
+                    : string.Empty;
+            stats = new RuntimeInjectionStats
+            {
+                Raw = text,
+                ScriptVersion = Text("scriptVersion"),
+                Installed = Flag("installed"),
+                Enabled = Flag("enabled"),
+                EnginePatchRequested = Flag("enginePatchRequested"),
+                EnginePatched = Flag("enginePatched"),
+                WindowBasePatched = Flag("windowBasePatched"),
+                BitmapPatched = Flag("bitmapPatched"),
+                MessageWrapped = Flag("messageWrapped"),
+                CheatInstalled = Flag("cheatInstalled"),
+                CheatPanelOpened = Flag("cheatPanelOpened"),
+                Hits = Number("hits"),
+                SentenceHits = Number("sentenceHits"),
+                SubHits = Number("subHits"),
+                AttrHits = Number("attrHits"),
+                EnNodes = Number("enNodes"),
+                EnHits = Number("enHits"),
+                UiHits = Number("uiHits"),
+                Looked = Number("looked"),
+                Misses = Number("misses"),
+                Nodes = Number("nodes"),
+                MessageHits = Number("messageHits"),
+                EngineHits = Number("engineHits")
+            };
+            return true;
+        }
+        catch (JsonException ex)
+        {
+            error = "注入状态 JSON 解析失败：" + ex.Message;
+            return false;
+        }
+    }
 }

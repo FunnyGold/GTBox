@@ -1,0 +1,46 @@
+{
+    "Game.exe":  {
+                     "sha256":  "9b8db510ef42b8ed54a3712636fda55a4f8cfcd5493e20b74ab00cd4f3979f2d",
+                     "size":  2
+                 },
+    "www/data/Actors.json":  {
+                                 "sha256":  "0a2dd21fe9361b472d4b300fb9cd05c5e25171b00d910d4c752ae61222872f54",
+                                 "size":  227
+                             },
+    "www/data/CommonEvents.json":  {
+                                       "sha256":  "da009c1b2b6b7bdb2f36eb5a00ee7bfa4e7bc62ac557c0ddc2dbc87d9eb04f69",
+                                       "size":  232
+                                   },
+    "www/data/Items.json":  {
+                                "sha256":  "aa571aa5889f2bac10984a238d3211881d1445a8f4cd7532aa55cf68367a9f01",
+                                "size":  152
+                            },
+    "www/data/Map001.json":  {
+                                 "sha256":  "42181263e3bfb9def2406d37ed2522c9cd55ad06e43c7f17eea64cb02ef1c2f7",
+                                 "size":  353
+                             },
+    "www/data/Map002.json":  {
+                                 "sha256":  "cedd166a18dfe84fd5c7ce9273e91516b9929a2e545e372aa2dd6ee35fd48ddd",
+                                 "size":  325
+                             },
+    "www/data/MapInfos.json":  {
+                                   "sha256":  "a568c7e331076e90d2d78b6ab22706103fb4212092805ba81b65c5327a09a960",
+                                   "size":  94
+                               },
+    "www/data/Skills.json":  {
+                                 "sha256":  "5aa0000d5f6649387e6b70d9506c3b668863cd5afa06c56c7162131879c425a7",
+                                 "size":  214
+                             },
+    "www/data/System.json":  {
+                                 "sha256":  "a9f6aa3933f89bc68a55137b809ddd7e0b0e52bd5114144bd767710c6d0c181f",
+                                 "size":  552
+                             },
+    "www/js/plugins.js":  {
+                              "sha256":  "f23aa212731c7239e2978adf524d889a0515d651263fb353ff00d1340005fae4",
+                              "size":  22
+                          },
+    "www/js/rpg_core.js":  {
+                               "sha256":  "60a8a3e0c72c131c28affa1e679bedc3cc53aa851f870c4e7a8ae8df3aa6ed02",
+                               "size":  21
+                           }
+}

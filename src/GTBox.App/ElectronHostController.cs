@@ -58,6 +58,8 @@ public sealed class ElectronHostController
             BuildActions, OverlaySummary, OverlayDetails, () => _log,
             OverlayDiagnostics, OverlayCheatText);
         _overlay.Closed += OnOverlayClosed;
+        // P1-A（M-2）：游戏自行退出/崩溃时锚点会触发 Closed；以前没人订阅 → 覆盖层和按钮一直留着。
+        _anchor.Closed += OnGameExited;
     }
 
     public void Start()
@@ -321,6 +323,25 @@ public sealed class ElectronHostController
         // 覆盖层关闭（包括游戏自行退出导致的关闭）：若还有会话，只断开 CDP，不结束游戏进程。
         // 结束游戏/关闭工具栏路径在 await 前已把 _session 取走，因此不会重复 StopAsync。
         var session = Interlocked.Exchange(ref _session, null);
+        if (session is not null) await StopQuietlyAsync(session, killGame: false);
+    }
+
+    /// <summary>
+    /// P1-A（M-2）：游戏进程自行退出（或崩溃）后：标记已结束、取消注入/翻译状态、立即收起覆盖层，
+    /// 再仅断开 CDP（killGame:false——进程已不在，绝不结束任何其他进程）。
+    /// </summary>
+    private async void OnGameExited(object? sender, EventArgs e)
+    {
+        if (_closed || _overlayClosed || _ending) return;
+        _ending = true;
+        _closed = true;
+        _starting = false;
+        _injected = false;
+        _translationEnabled = false;
+        var session = Interlocked.Exchange(ref _session, null);
+        Log("游戏已自行退出，覆盖层自动关闭");
+        // 先关覆盖层（用户立即看到它收起、按钮不可再点），再清理会话。
+        CloseOverlaySafely();
         if (session is not null) await StopQuietlyAsync(session, killGame: false);
     }
 

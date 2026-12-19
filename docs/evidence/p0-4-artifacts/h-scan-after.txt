@@ -1,0 +1,24 @@
+﻿ROOT H:\Game\Other
+FOUND 14 in 3729ms
+ENGINE mv 6
+ENGINE vxace 2
+ENGINE kirikiri 1
+ENGINE mz 1
+ENGINE renpy 1
+ENGINE tyrano 1
+ENGINE vx 1
+ENGINE twine 1
+HIT engine=twine conf=95 exe=H:\Game\Other\GTBox\data\backups\6491e4d96d1e22c555b4f48249b057c3\20261208-180613-853\files\Ashfall RPG v0.6.4.html title=files reason=检测到 Twine/SugarCube 单文件 HTML
+HIT engine=vxace conf=92 exe=H:\Game\Other\GTBox\selftest-work\AceGame\Game.exe title=AceGame reason=检测到 Data/*.rvdata2
+HIT engine=mv conf=98 exe=H:\Game\Other\GTBox\selftest-work\DemoPatchPreview\Game.exe title=DemoPatchPreview reason=检测到 www/data/System.json
+HIT engine=mv conf=98 exe=H:\Game\Other\GTBox\selftest-work\FontMv\Game.exe title=FontMv reason=检测到 www/data/System.json
+HIT engine=kirikiri conf=85 exe=H:\Game\Other\GTBox\selftest-work\KiriGame\Game.exe title=KiriGame reason=检测到 .xp3 封包
+HIT engine=mv conf=98 exe=H:\Game\Other\GTBox\selftest-work\MapGame\Game.exe title=MapGame reason=检测到 www/data/System.json
+HIT engine=mv conf=98 exe=H:\Game\Other\GTBox\selftest-work\MvGame\Game.exe title=MvGame reason=检测到 www/data/System.json
+HIT engine=mz conf=98 exe=H:\Game\Other\GTBox\selftest-work\MzGame\Game.exe title=MzGame reason=检测到 data/System.json 与 js/rmmz_core.js
+HIT engine=mv conf=98 exe=H:\Game\Other\GTBox\selftest-work\PackApplyGame\Game.exe title=PackApplyGame reason=检测到 www/data/System.json
+HIT engine=renpy conf=95 exe=H:\Game\Other\GTBox\selftest-work\RenpyGame\game.exe title=RenpyGame reason=检测到 game/ 与 Ren'Py 脚本/运行时
+HIT engine=vxace conf=95 exe=H:\Game\Other\GTBox\selftest-work\RgssGame\Game.exe title=RgssGame reason=检测到 Game.rgss3a
+HIT engine=tyrano conf=92 exe=H:\Game\Other\GTBox\selftest-work\TyranoGame\game.exe title=TyranoGame reason=检测到 data/scenario/ 剧本目录
+HIT engine=vx conf=95 exe=H:\Game\Other\GTBox\selftest-work\VxGame\Game.exe title=VxGame reason=检测到 Game.rgss2a
+HIT engine=mv conf=98 exe=H:\Game\Other\GTBox\tests\fixtures\DemoMv\Game.exe title=DemoMv reason=检测到 www/data/System.json

@@ -1,0 +1,61 @@
+﻿ROOT H:\Game\Other
+FOUND 50 in 8875ms
+ENGINE godot 36
+ENGINE mv 6
+ENGINE vxace 2
+ENGINE kirikiri 1
+ENGINE mz 1
+ENGINE renpy 1
+ENGINE tyrano 1
+ENGINE vx 1
+ENGINE twine 1
+HIT engine=godot conf=80 exe=H:\Game\Other\backup-gtbox-cli.exe title=Other reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=twine conf=95 exe=H:\Game\Other\GTBox\data\backups\6491e4d96d1e22c555b4f48249b057c3\20261208-180613-853\files\Ashfall RPG v0.6.4.html title=files reason=检测到 Twine/SugarCube 单文件 HTML
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-001047\gtbox-cli.exe title=pre-update-manual-20261214-001047 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-043514\gtbox-cli.exe title=pre-update-manual-20261214-043514 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-044834\gtbox-cli.exe title=pre-update-manual-20261214-044834 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-052845\gtbox-cli.exe title=pre-update-manual-20261214-052845 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-053456\gtbox-cli.exe title=pre-update-manual-20261214-053456 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-121141\gtbox-cli.exe title=pre-update-manual-20261214-121141 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-130248\gtbox-cli.exe title=pre-update-manual-20261214-130248 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-130836\gtbox-cli.exe title=pre-update-manual-20261214-130836 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-161937\gtbox-cli.exe title=pre-update-manual-20261214-161937 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-162955\gtbox-cli.exe title=pre-update-manual-20261214-162955 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-171314\gtbox-cli.exe title=pre-update-manual-20261214-171314 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-172619\gtbox-cli.exe title=pre-update-manual-20261214-172619 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-175154\gtbox-cli.exe title=pre-update-manual-20261214-175154 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-180957\gtbox-cli.exe title=pre-update-manual-20261214-180957 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-184908\gtbox-cli.exe title=pre-update-manual-20261214-184908 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-190241\gtbox-cli.exe title=pre-update-manual-20261214-190241 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-194302\gtbox-cli.exe title=pre-update-manual-20261214-194302 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-212045\gtbox-cli.exe title=pre-update-manual-20261214-212045 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-212845\gtbox-cli.exe title=pre-update-manual-20261214-212845 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-224531\gtbox-cli.exe title=pre-update-manual-20261214-224531 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-230213\gtbox-cli.exe title=pre-update-manual-20261214-230213 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261214-234608\gtbox-cli.exe title=pre-update-manual-20261214-234608 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261215-005501\gtbox-cli.exe title=pre-update-manual-20261215-005501 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261215-012839\gtbox-cli.exe title=pre-update-manual-20261215-012839 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261215-020045\gtbox-cli.exe title=pre-update-manual-20261215-020045 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261215-033252\gtbox-cli.exe title=pre-update-manual-20261215-033252 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261215-064755\gtbox-cli.exe title=pre-update-manual-20261215-064755 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261215-065324\gtbox-cli.exe title=pre-update-manual-20261215-065324 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261215-070233\gtbox-cli.exe title=pre-update-manual-20261215-070233 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261215-080339\gtbox-cli.exe title=pre-update-manual-20261215-080339 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261215-105422\gtbox-cli.exe title=pre-update-manual-20261215-105422 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261215-115459\gtbox-cli.exe title=pre-update-manual-20261215-115459 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261215-162445\gtbox-cli.exe title=pre-update-manual-20261215-162445 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\data\pre-update-manual-20261215-181449\gtbox-cli.exe title=pre-update-manual-20261215-181449 reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=godot conf=80 exe=H:\Game\Other\GTBox\gtbox-cli.exe title=GTBox reason=exe 里嵌了 Godot 资源包（GDPC）
+HIT engine=vxace conf=92 exe=H:\Game\Other\GTBox\selftest-work\AceGame\Game.exe title=AceGame reason=检测到 Data/*.rvdata2
+HIT engine=mv conf=98 exe=H:\Game\Other\GTBox\selftest-work\DemoPatchPreview\Game.exe title=DemoPatchPreview reason=检测到 www/data/System.json
+HIT engine=mv conf=98 exe=H:\Game\Other\GTBox\selftest-work\FontMv\Game.exe title=FontMv reason=检测到 www/data/System.json
+HIT engine=kirikiri conf=85 exe=H:\Game\Other\GTBox\selftest-work\KiriGame\Game.exe title=KiriGame reason=检测到 .xp3 封包
+HIT engine=mv conf=98 exe=H:\Game\Other\GTBox\selftest-work\MapGame\Game.exe title=MapGame reason=检测到 www/data/System.json
+HIT engine=mv conf=98 exe=H:\Game\Other\GTBox\selftest-work\MvGame\Game.exe title=MvGame reason=检测到 www/data/System.json
+HIT engine=mz conf=98 exe=H:\Game\Other\GTBox\selftest-work\MzGame\Game.exe title=MzGame reason=检测到 data/System.json 与 js/rmmz_core.js
+HIT engine=mv conf=98 exe=H:\Game\Other\GTBox\selftest-work\PackApplyGame\Game.exe title=PackApplyGame reason=检测到 www/data/System.json
+HIT engine=renpy conf=95 exe=H:\Game\Other\GTBox\selftest-work\RenpyGame\game.exe title=RenpyGame reason=检测到 game/ 与 Ren'Py 脚本/运行时
+HIT engine=vxace conf=95 exe=H:\Game\Other\GTBox\selftest-work\RgssGame\Game.exe title=RgssGame reason=检测到 Game.rgss3a
+HIT engine=tyrano conf=92 exe=H:\Game\Other\GTBox\selftest-work\TyranoGame\game.exe title=TyranoGame reason=检测到 data/scenario/ 剧本目录
+HIT engine=vx conf=95 exe=H:\Game\Other\GTBox\selftest-work\VxGame\Game.exe title=VxGame reason=检测到 Game.rgss2a
+HIT engine=mv conf=98 exe=H:\Game\Other\GTBox\tests\fixtures\DemoMv\Game.exe title=DemoMv reason=检测到 www/data/System.json

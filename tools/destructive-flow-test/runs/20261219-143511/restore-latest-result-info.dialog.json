@@ -1,0 +1,10 @@
+{
+    "label":  "restore-latest-result-info",
+    "at":  "2026-12-19T14:35:28.5638788+08:00",
+    "hwnd":  "0x1F09E8",
+    "title":  "GTBox",
+    "message":  "GTBOX\n · 通知\nGTBox\n已还原 2 个文件\n知道了",
+    "okName":  "知道了",
+    "cancelName":  "",
+    "windowClass":  "HwndWrapper[GTBox;;a5e60473-2dd3-4561-bd8a-cf55cd420f87]"
+}

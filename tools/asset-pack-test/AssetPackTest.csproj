@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <!-- 与 App 同名以使用 Core 的 InternalsVisibleTo("GTBox") 内部 HttpClient 构造（同 tools/provider-fallback-test 做法） -->
+    <AssemblyName>GTBox</AssemblyName>
+    <RootNamespace>GTBox.AssetPackHarness</RootNamespace>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\GTBox.Core\GTBox.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -109,13 +109,238 @@ public sealed class GlossaryStore
     // 同一进程内 GUI 线程保存与后台读取串行；跨进程由 glossary.json 路径派生的命名锁串行。
     private readonly object _gate = new();
 
-    // 上次保存时的译文快照：用来发现"改了哪条译文"，并把旧译法记进 History
-    private readonly Dictionary<GlossaryEntry, string> _snapshot = new();
+    // P1-B：磁盘术语表的最近一次观察值；本机翻译服务用 RefreshIfChanged 在每次请求前检查用户是否改过术语。
+    private long _diskStampTicks = long.MinValue;
+    private long _diskLength = -1;
+
+    private void RememberDiskStamp(string path)
+    {
+        try
+        {
+            var fi = new FileInfo(path);
+            if (fi.Exists) { _diskStampTicks = fi.LastWriteTimeUtc.Ticks; _diskLength = fi.Length; }
+            else { _diskStampTicks = 0; _diskLength = -1; }
+        }
+        catch { /* 只是刷新提示，失败时下次仍会重读 */ }
+    }
+
+    /// <summary>
+    /// P1-B：术语表文件被其它实例/UI 保存后重新加载（本机翻译服务每个请求前调用；文件没变时不读盘）。
+    /// 读锁超时/读取失败时保留旧表，下一次请求继续重试。
+    /// </summary>
+    public bool RefreshIfChanged()
+    {
+        var path = AppPaths.GlossaryFile;
+        long ticks, len;
+        try
+        {
+            var fi = new FileInfo(path);
+            if (fi.Exists) { ticks = fi.LastWriteTimeUtc.Ticks; len = fi.Length; }
+            else { ticks = 0; len = -1; }
+        }
+        catch { return false; }
+        if (ticks == _diskStampTicks && len == _diskLength) return false;
+        Load();
+        return true;
+    }
+
+    /// <summary>读取端快照：后台 Protect/Restore 遍历时 UI 仍可增删 Entries，不能直接枚举同一个 List。</summary>
+    private List<GlossaryEntry> SnapshotEntries()
+    {
+        lock (_gate)
+        {
+            // 直接复制正在被 UI Add/Remove 的 List，可能遇到数组扩容/缩容的中间态：
+            // ArgumentException（长度在 Count 后变化）或复制出空槽（RemoveAt 先减 Count 再清槽）。
+            // 逐个校验非空并在短时间内重试，直到拿到完整快照；UI 持续修改超过 3 秒才放弃。
+            var deadline = Environment.TickCount64 + 3000;
+            Exception? lastError = null;
+            while (true)
+            {
+                try
+                {
+                    var copy = new GlossaryEntry[Entries.Count];
+                    Entries.CopyTo(copy, 0);
+                    var complete = true;
+                    for (var i = 0; i < copy.Length; i++)
+                    {
+                        if (copy[i] is null) { complete = false; break; }
+                    }
+                    if (complete) return new List<GlossaryEntry>(copy);
+                }
+                catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or NullReferenceException or IndexOutOfRangeException)
+                {
+                    lastError = ex;
+                }
+                if (Environment.TickCount64 >= deadline)
+                    throw new InvalidOperationException("术语表正在被其它线程修改，暂时无法取得一致快照", lastError);
+                Thread.Sleep(1);   // UI 正在 Add/Remove：稍等后重试快照
+            }
+        }
+    }
+
+    // P2-C：跨进程三方合并的本地基线 = 最近一次 Load / 成功 Save 时全部条目的深拷贝。
+    // 用内容键（Source 去空白 + GameId）匹配、同键按出现顺序配对，兼容没有 Id 的旧数据；不改 GlossaryEntry/JSON 结构。
+    private List<GlossaryEntry> _baseline = new();
+    private List<string> _baselineKeys = new();
+    // 基线时本地 Entries 里的对象引用：同一对象才算“同一条目被编辑”；Clear 后重新 Add 的新对象按新增处理。
+    private HashSet<GlossaryEntry> _baselineRefs = new();
+    private bool _baselineLoaded;
 
     private void ResetSnapshot()
     {
-        _snapshot.Clear();
-        foreach (var e in Entries) _snapshot[e] = e.Target;
+        _baseline = CloneEntries(Entries);
+        _baselineKeys = _baseline.Select(EntryKey).ToList();
+        _baselineRefs = new HashSet<GlossaryEntry>(Entries);
+        _baselineLoaded = true;
+    }
+
+    private static List<GlossaryEntry> CloneEntries(IEnumerable<GlossaryEntry> entries)
+        => JsonSerializer.Deserialize<List<GlossaryEntry>>(JsonSerializer.Serialize(entries, Options), Options) ?? new();
+
+    private static string EntryKey(GlossaryEntry e)
+        => (e.Source ?? "").Trim() + "\u0001" + (e.GameId ?? "").Trim();
+
+    /// <summary>新增去重/是否改动的比较键：忽略 Hits/LastHitAt 这类统计字段。</summary>
+    private static string EntryContentKey(GlossaryEntry e) => JsonSerializer.Serialize(new
+    {
+        s = e.Source ?? "", t = e.Target ?? "", cs = e.CaseSensitive, en = e.Enabled, g = e.GameId ?? "",
+        a = e.Aliases ?? "", c = e.Category ?? "", n = e.Note ?? "", l = e.Locked, o = e.Origin ?? "",
+        h = (e.History ?? new List<GlossaryHistoryItem>()).Select(h => (h.OldTarget ?? "") + "@" + h.ChangedAt).ToArray()
+    }, Options);
+
+    private static bool EntryContentEquals(GlossaryEntry a, GlossaryEntry b)
+        => string.Equals(EntryContentKey(a), EntryContentKey(b), StringComparison.Ordinal);
+
+    /// <summary>把 list 中每条映射到基线条目下标（同键按出现顺序配对）；-1 表示相对基线是新增。</summary>
+    private static int[] MapToBaseline(IReadOnlyList<GlossaryEntry> list, List<string> baseKeys,
+        HashSet<GlossaryEntry>? knownLocal = null)
+    {
+        var next = new Dictionary<string, Queue<int>>(StringComparer.Ordinal);
+        for (var i = 0; i < baseKeys.Count; i++)
+        {
+            if (!next.TryGetValue(baseKeys[i], out var q)) next[baseKeys[i]] = q = new Queue<int>();
+            q.Enqueue(i);
+        }
+        var map = new int[list.Count];
+        for (var i = 0; i < list.Count; i++)
+        {
+            // 本地列表：不在基线的对象（Clear 后重新 Add / 导入的新条目）一律视为新增，不冒充旧条目的修改。
+            if (knownLocal is not null && !knownLocal.Contains(list[i])) { map[i] = -1; continue; }
+            map[i] = next.TryGetValue(EntryKey(list[i]), out var q) && q.Count > 0 ? q.Dequeue() : -1;
+        }
+        return map;
+    }
+
+    private static string MergeField(string b, string? d, string? l)
+        => string.Equals(l ?? "", b ?? "", StringComparison.Ordinal) ? (d ?? "") : (l ?? "");
+
+    private static bool MergeField(bool b, bool d, bool l) => l == b ? d : l;
+
+    private static bool HistoryEquals(List<GlossaryHistoryItem>? a, List<GlossaryHistoryItem>? b)
+    {
+        var x = a ?? new List<GlossaryHistoryItem>();
+        var y = b ?? new List<GlossaryHistoryItem>();
+        if (x.Count != y.Count) return false;
+        for (var i = 0; i < x.Count; i++)
+            if (!string.Equals(x[i]?.OldTarget ?? "", y[i]?.OldTarget ?? "", StringComparison.Ordinal) || x[i]?.ChangedAt != y[i]?.ChangedAt)
+                return false;
+        return true;
+    }
+
+    private static List<GlossaryHistoryItem> CloneHistory(List<GlossaryHistoryItem>? h)
+        => (h ?? new List<GlossaryHistoryItem>()).Where(x => x is not null)
+            .Select(x => new GlossaryHistoryItem { OldTarget = x.OldTarget ?? "", ChangedAt = x.ChangedAt }).ToList();
+
+    private static void RecordTargetChange(GlossaryEntry b, GlossaryEntry l, long now)
+    {
+        if (string.Equals(b.Target ?? "", l.Target ?? "", StringComparison.Ordinal) || string.IsNullOrWhiteSpace(b.Target)) return;
+        l.History ??= new List<GlossaryHistoryItem>();
+        l.History.RemoveAll(h => h.OldTarget == l.Target);   // 改回来了就不留重复
+        // 双方并发改成同一个新译文时，磁盘方已记过这条旧译法：不重复追加。
+        if (!l.History.Any(h => h.OldTarget == b.Target))
+            l.History.Add(new GlossaryHistoryItem { OldTarget = b.Target, ChangedAt = now });
+        while (l.History.Count > 5) l.History.RemoveAt(0);
+        Log.Info($"术语「{l.Source}」译文改动：{b.Target} → {l.Target}（旧译法已记录，可用于替换已有译文）");
+    }
+
+    /// <summary>
+    /// P2-C：同一条目双方都改了 → 逐字段三方合并。本地未改的字段取磁盘；本地改过的字段以本地为准
+    /// （同一字段双方改成不同值时后写者胜，非冲突字段双方修改都保留）。
+    /// </summary>
+    private static GlossaryEntry MergeEntry(GlossaryEntry b, GlossaryEntry d, GlossaryEntry l, long now)
+    {
+        l.Source = MergeField(b.Source, d.Source, l.Source);
+        l.Target = MergeField(b.Target, d.Target, l.Target);
+        l.CaseSensitive = MergeField(b.CaseSensitive, d.CaseSensitive, l.CaseSensitive);
+        l.Enabled = MergeField(b.Enabled, d.Enabled, l.Enabled);
+        l.GameId = MergeField(b.GameId, d.GameId, l.GameId);
+        l.Aliases = MergeField(b.Aliases, d.Aliases, l.Aliases);
+        l.Category = MergeField(b.Category, d.Category, l.Category);
+        l.Note = MergeField(b.Note, d.Note, l.Note);
+        l.Locked = MergeField(b.Locked, d.Locked, l.Locked);
+        l.Origin = MergeField(b.Origin, d.Origin, l.Origin);
+
+        // History 按整体字段处理（与 Target 同理）：本地没改过就取磁盘（含对方新记的旧译法），本地改过以本地为准。
+        l.History = HistoryEquals(b.History, l.History) ? CloneHistory(d.History) : CloneHistory(l.History);
+        RecordTargetChange(b, l, now);
+
+        // 命中次数是统计量：把双方相对基线的增量相加，LastHitAt 取较新值；不因并发保存丢命中。
+        var bh = b.Hits; var dh = d.Hits; var lh = l.Hits;
+        l.Hits = bh + Math.Max(0, lh - bh) + Math.Max(0, dh - bh);
+        l.LastHitAt = lh == bh ? (dh == bh ? l.LastHitAt : d.LastHitAt) : Math.Max(l.LastHitAt, d.LastHitAt);
+        return l;
+    }
+
+    /// <summary>合并用本地列表 = 本地当前 Entries 的当前引用（保留 UI 里的对象引用），不含基线之外的“凭空删除”。</summary>
+    private List<GlossaryEntry> MergeWithDisk(List<GlossaryEntry> disk, long now)
+    {
+        var local = Entries.ToList();
+        var localSlots = MapToBaseline(local, _baselineKeys, _baselineRefs);
+        var diskSlots = MapToBaseline(disk, _baselineKeys);
+        var lBySlot = new GlossaryEntry?[_baseline.Count];
+        var dBySlot = new GlossaryEntry?[_baseline.Count];
+        for (var i = 0; i < local.Count; i++) if (localSlots[i] >= 0) lBySlot[localSlots[i]] = local[i];
+        for (var i = 0; i < disk.Count; i++) if (diskSlots[i] >= 0) dBySlot[diskSlots[i]] = disk[i];
+
+        var result = new List<GlossaryEntry>();
+        for (var s = 0; s < _baseline.Count; s++)
+        {
+            var b = _baseline[s]; var l = lBySlot[s]; var d = dBySlot[s];
+            if (l is null && d is null) continue;                       // 双方都删了 → 删除
+            if (l is null)
+            {
+                // 本地删除：磁盘未改则删除生效；磁盘改过则保留磁盘版本（改胜过删，不静默丢对方修改）
+                if (!EntryContentEquals(d!, b)) result.Add(d!);
+                continue;
+            }
+            if (d is null)
+            {
+                // 磁盘删除：本地未改则删除生效；本地改过则保留本地版本
+                if (!EntryContentEquals(l, b))
+                {
+                    RecordTargetChange(b, l, now);
+                    result.Add(l);
+                }
+                continue;
+            }
+            result.Add(MergeEntry(b, d, l, now));
+        }
+        // 新增：两边都保留（先磁盘后本地）；只有“内容完全相同”的并发重复新增才去重，绝不把不同新增合成一条。
+        var seenAdditions = new HashSet<string>(StringComparer.Ordinal);
+        for (var i = 0; i < disk.Count; i++)
+            if (diskSlots[i] < 0 && seenAdditions.Add(EntryContentKey(disk[i]))) result.Add(disk[i]);
+        for (var i = 0; i < local.Count; i++)
+            if (localSlots[i] < 0 && seenAdditions.Add(EntryContentKey(local[i]))) result.Add(local[i]);
+        return result;
+    }
+
+    /// <summary>不合并的旧路径（首次保存/磁盘文件缺失/损坏留档后恢复）也照旧记录本地改译文的历史。</summary>
+    private void RecordLocalTargetChanges(IReadOnlyList<GlossaryEntry> list, long now)
+    {
+        if (_baseline.Count == 0) return;
+        var slots = MapToBaseline(list, _baselineKeys, _baselineRefs);
+        for (var i = 0; i < list.Count; i++)
+            if (slots[i] >= 0) RecordTargetChange(_baseline[slots[i]], list[i], now);
     }
 
     /// <summary>把所有条目的原文写法摊平（Source + Aliases）。</summary>
@@ -161,6 +386,7 @@ public sealed class GlossaryStore
                         Entries = new List<GlossaryEntry>();
                     }
                     ResetSnapshot();
+                    RememberDiskStamp(path);
                 });
             }
             catch (Exception ex)
@@ -210,32 +436,45 @@ public sealed class GlossaryStore
                 Directory.CreateDirectory(Path.GetDirectoryName(path)!);
                 var acquired = TranslationFileIo.RunLocked("Glossary", path, () =>
                 {
-                    // 写前若磁盘文件损坏（例如 Load 之后被外部改坏），先留档；留档失败就放弃覆盖，绝不丢证据。
+                    var now = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+                    // P2-C：在跨进程命名锁内重读磁盘 → 与本地基线/本地当前表三方合并 → 原子写。
+                    // 旧实例/旧格式/磁盘缺失/损坏留档后的路径都保留原语义，不做破坏性重写。
+                    List<GlossaryEntry>? disk = null;
                     if (File.Exists(path))
                     {
-                        string? bad = null;
-                        try { ReadEntries(path); }
-                        catch (Exception ex) { bad = ex.Message; }
-                        if (bad is not null && QuarantineCorrupt(path, "保存前发现损坏：" + bad) is null)
-                            throw new IOException("术语表损坏且留档失败，保留原文件不覆盖");
-                    }
-
-                    // 先记历史：谁改了译文，旧译法存进去（最多留 5 条）
-                    var now = DateTimeOffset.Now.ToUnixTimeMilliseconds();
-                    foreach (var e in Entries)
-                    {
-                        if (_snapshot.TryGetValue(e, out var old) && old != e.Target && !string.IsNullOrWhiteSpace(old))
+                        try { disk = ReadEntries(path); }
+                        catch (Exception ex)
                         {
-                            e.History.RemoveAll(h => h.OldTarget == e.Target);   // 改回来了就不留重复
-                            e.History.Add(new GlossaryHistoryItem { OldTarget = old, ChangedAt = now });
-                            while (e.History.Count > 5) e.History.RemoveAt(0);
-                            Log.Info($"术语「{e.Source}」译文改动：{old} → {e.Target}（旧译法已记录，可用于替换已有译文）");
+                            // 损坏：先留档；留档失败就放弃覆盖，绝不丢证据。留档成功后按本地表恢复写出（不做合并）。
+                            if (QuarantineCorrupt(path, "保存前发现损坏：" + ex.Message) is null)
+                                throw new IOException("术语表损坏且留档失败，保留原文件不覆盖");
+                            disk = null;
                         }
-                        _snapshot[e] = e.Target;
                     }
 
-                    var json = JsonSerializer.Serialize(Entries, Options);
+                    List<GlossaryEntry> final;
+                    var merged = disk is not null && _baselineLoaded;
+                    if (merged)
+                    {
+                        final = MergeWithDisk(disk!, now);
+                    }
+                    else
+                    {
+                        // 首次保存（未 Load）/ 磁盘文件不存在：按原行为写本地表；仍记录本地译文改动历史。
+                        final = Entries.ToList();
+                        RecordLocalTargetChanges(final, now);
+                    }
+
+                    var json = JsonSerializer.Serialize(final, Options);
                     TranslationFileIo.WriteTextAtomic(path, json, backupOld: true);
+                    RememberDiskStamp(path);
+                    if (merged)
+                    {
+                        // 写盘成功后再替换内存列表（保留本地对象引用，UI 的条目绑定不失效），然后更新基线。
+                        Entries.Clear();
+                        Entries.AddRange(final);
+                    }
+                    ResetSnapshot();
                 });
                 if (!acquired) Log.Warn("保存术语表失败：等待其他 GTBox 进程释放术语表文件锁超时");
             }
@@ -243,7 +482,7 @@ public sealed class GlossaryStore
         }
     }
 
-    public IReadOnlyList<GlossaryEntry> ActiveFor(string? gameId) => Entries
+    public IReadOnlyList<GlossaryEntry> ActiveFor(string? gameId) => SnapshotEntries()
         .Where(e => e.Enabled
                     && !string.IsNullOrWhiteSpace(e.Source)
                     && !string.IsNullOrWhiteSpace(e.Target)   // 只填了原文的半成品不能生效，否则译文里这个词会直接消失
@@ -513,7 +752,7 @@ public sealed class GlossaryStore
     public List<(string source, List<string> targets)> FindConflicts()
     {
         var groups = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
-        foreach (var e in Entries.Where(e => e.Enabled && !string.IsNullOrWhiteSpace(e.Target)))
+        foreach (var e in SnapshotEntries().Where(e => e.Enabled && !string.IsNullOrWhiteSpace(e.Target)))
         {
             foreach (var src in SourcesOf(e))
             {
@@ -608,6 +847,67 @@ public sealed class TranslationCache
     // 翻译是并发的（批量 + 本机 HTTP 服务），Dictionary 不是线程安全的，必须加锁
     private readonly object _gate = new();
 
+    // P1-B：容量上限。条目数或总字符数超限时在 Save 内淘汰最旧的条目；本轮尚未落盘的新条目（_pendingWrites）不淘汰。
+    internal const int MaxEntries = 20000;
+    internal const long MaxChars = 8_000_000;
+    // P1-B：缓存代次（旁路文件 translation-cache.json.gen，旧格式缓存文件仍是纯 JSON 字典）。
+    // Clear 在命名锁内把代次 +1；其它实例 Save 时发现磁盘代次比自己认识的新，就丢掉旧内存（只保留本次待写的新 key），不再复活旧键。
+    private long _generation;
+    // Clear 时若拿不到命名锁：记住“待清空”，下次 Save 拿到锁后先推进代次并删文件，避免旧条目被合并回来。
+    private bool _clearPending;
+    private static string GenerationPath => AppPaths.CacheFile + ".gen";
+
+    private static bool TryReadGeneration(out long generation)
+    {
+        generation = 0;
+        try
+        {
+            var p = GenerationPath;
+            if (!File.Exists(p)) return true;   // 老格式：没有代次旁路文件 = 第 0 代
+            generation = long.TryParse(File.ReadAllText(p, Encoding.UTF8).Trim(), out var g) && g > 0 ? g : 0;
+            return true;
+        }
+        catch { return false; }   // 瞬时读失败：不要误判成代次回退到 0
+    }
+
+    private static void WriteGeneration(long generation)
+        => TranslationFileIo.WriteTextAtomic(GenerationPath, generation.ToString(System.Globalization.CultureInfo.InvariantCulture));
+
+    /// <summary>换代（Clear）后丢掉本实例的旧内存，只保留本次 Set 过、尚未落盘的新 key。</summary>
+    private void DropStaleAfterGenerationChange()
+    {
+        if (_pendingWrites.Count == 0)
+        {
+            _map.Clear();
+            return;
+        }
+        foreach (var key in _map.Keys.Where(k => !_pendingWrites.Contains(k)).ToList()) _map.Remove(key);
+    }
+
+    /// <summary>读写入口顺手观察清空代次：发现别的实例 Clear 过就立刻作废旧内存（避免旧实例继续命中/写回旧键）。</summary>
+    private void ObserveGeneration()
+    {
+        if (!TryReadGeneration(out var diskGen)) return;
+        if (diskGen == _generation) return;
+        DropStaleAfterGenerationChange();
+        _generation = diskGen;
+    }
+
+    /// <summary>容量淘汰（FIFO，依赖 Dictionary 插入顺序）：优先删最旧的、非本轮写入的条目；本轮新写入一条不删。</summary>
+    private void EvictOverflow(Dictionary<string, string> merged)
+    {
+        long chars = 0;
+        foreach (var kv in merged) chars += kv.Key.Length + kv.Value.Length;
+        if (merged.Count <= MaxEntries && chars <= MaxChars) return;
+        foreach (var key in merged.Keys.ToList())
+        {
+            if (merged.Count <= MaxEntries && chars <= MaxChars) break;
+            if (_pendingWrites.Contains(key)) continue;
+            chars -= key.Length + merged[key].Length;
+            merged.Remove(key);
+        }
+    }
+
     public int Count { get { lock (_gate) return _map.Count; } }
 
     private static Dictionary<string, string> ParseCache(string text)
@@ -647,12 +947,20 @@ public sealed class TranslationCache
         lock (_gate)
         {
             var path = AppPaths.CacheFile;
-            if (!File.Exists(path)) return;   // 首次运行：保持内存现状（新实例为空）
             bool acquired;
             try
             {
                 acquired = TranslationFileIo.RunLocked("Cache", path, () =>
                 {
+                    // 先看代次：别的实例 Clear 过（或本机服务持有的旧实例）→ 旧内存作废，不能继续当缓存命中/写回。
+                    if (TryReadGeneration(out var diskGen) && diskGen != _generation)
+                    {
+                        _map.Clear();
+                        _pendingWrites.Clear();
+                        _dirty = false;
+                        _generation = diskGen;
+                    }
+                    if (!File.Exists(path)) return;   // 首次运行或刚被清空：保持（已按代次清理过的）内存现状
                     string text;
                     try { text = File.ReadAllText(path, Encoding.UTF8); }
                     catch (Exception ex)
@@ -693,8 +1001,8 @@ public sealed class TranslationCache
     {
         lock (_gate)
         {
-            if (!_dirty && !force) return;
-            if (!force && (DateTime.UtcNow - _lastSave).TotalSeconds < 5) return;
+            if (!_dirty && !force && !_clearPending) return;
+            if (!force && !_clearPending && (DateTime.UtcNow - _lastSave).TotalSeconds < 5) return;
             try
             {
                 var path = AppPaths.CacheFile;
@@ -702,6 +1010,20 @@ public sealed class TranslationCache
                 // GUI 与 CLI 共用同一缓存文件：命名互斥锁内“读磁盘最新有效表 → 按 key 合并 → 原子替换”。
                 var acquired = TranslationFileIo.RunLocked("Cache", path, () =>
                 {
+                    if (_clearPending)
+                    {
+                        var clearGen = Math.Max(TryReadGeneration(out var seenGen) ? seenGen : 0, _generation) + 1;
+                        WriteGeneration(clearGen);
+                        _generation = clearGen;
+                        if (File.Exists(path)) File.Delete(path);
+                        _clearPending = false;
+                    }
+                    if (TryReadGeneration(out var diskGen) && diskGen != _generation)
+                    {
+                        // 其它实例已 Clear：本实例内存里的旧键全部作废（只保留本次新 Set 的待写 key），避免旧键复活。
+                        DropStaleAfterGenerationChange();
+                        _generation = diskGen;
+                    }
                     var merged = new Dictionary<string, string>(_map, StringComparer.Ordinal);
                     if (File.Exists(path))
                     {
@@ -725,6 +1047,7 @@ public sealed class TranslationCache
                         }
                     }
                     // 磁盘有而内存没有的条目已在 merged；内存新增的条目也已在 merged；合并后回填内存。
+                    EvictOverflow(merged);
                     TranslationFileIo.WriteTextAtomic(path, JsonSerializer.Serialize(merged, Options));
                     _map = merged;
                     _pendingWrites.Clear();
@@ -746,16 +1069,25 @@ public sealed class TranslationCache
             _dirty = false;
             try
             {
-                // Clear 是显式清空：删除缓存文件，不能走合并保存（否则刚清掉的内存会被磁盘旧条目补回来）。
+                // Clear 是显式清空：先推进代次（让其它仍持有旧内存的实例在下次 Load/Save 时作废旧键），再删除缓存文件。
                 var path = AppPaths.CacheFile;
                 var acquired = TranslationFileIo.RunLocked("Cache", path, () =>
                 {
+                    var next = Math.Max(TryReadGeneration(out var seenGen) ? seenGen : 0, _generation) + 1;
+                    try { WriteGeneration(next); }
+                    catch (Exception ex) { Log.Warn("写入翻译缓存清空代次失败（仍会删除缓存文件）：" + ex.Message); }
+                    _generation = next;
                     if (File.Exists(path)) File.Delete(path);
                 });
                 if (!acquired)
                 {
-                    _dirty = true;
+                    _clearPending = true;
                     Log.Warn("清空翻译缓存失败：等待其他 GTBox 进程释放翻译缓存文件锁超时");
+                }
+                else
+                {
+                    _dirty = false;
+                    _clearPending = false;
                 }
             }
             catch (Exception ex)
@@ -774,13 +1106,18 @@ public sealed class TranslationCache
 
     public bool TryGet(string key, out string value)
     {
-        lock (_gate) return _map.TryGetValue(key, out value!);
+        lock (_gate)
+        {
+            ObserveGeneration();
+            return _map.TryGetValue(key, out value!);
+        }
     }
 
     public void Set(string key, string value)
     {
         lock (_gate)
         {
+            ObserveGeneration();
             _map[key] = value;
             _pendingWrites.Add(key);
             _dirty = true;
@@ -821,11 +1158,24 @@ public sealed class TranslationProgress
 public sealed class TranslationService
 {
     private HttpClient? _http;
+    private long _runTmHits;
+
+    /// <summary>人工翻译记忆库（独立于机翻缓存，绝不把机翻缓存当人工 TM）。默认进程共享库；置 null 或 Enabled=false 即关闭命中。</summary>
+    public GTBox.Core.Assets.TranslationMemoryStore? MemoryStore { get; set; } = GTBox.Core.Assets.TranslationMemoryStore.Shared;
+
+    /// <summary>本次 run 命中人工 TM 的段数（每次 RunAsync 重置）。</summary>
+    public long TmHitCount => Interlocked.Read(ref _runTmHits);
 
     public TranslationService() { }
 
     /// <summary>自测/宿主注入用：复用给定 HttpClient（生产默认按设置自行创建）。</summary>
     internal TranslationService(HttpClient http) { _http = http; }
+
+    // H5：暂停/任务协调钩子（默认 null = 旧行为完全不变；仅由 MainViewModel.TaskControl 注入）。
+    /// <summary>H5：每个批次开始处理（缓存/TM 扫描与发请求）之前的可等待闸门；实现方可在此挂起暂停，必须响应 ct。</summary>
+    public Func<CancellationToken, Task>? BeforeBatchAsync { get; set; }
+    /// <summary>H5：已通过闸门的批次彻底收尾（结果写回/缓存更新/耗时记录完毕）后回调；用于暂停时保存已译结果。</summary>
+    public Action? AfterBatch { get; set; }
 
     /// <summary>本次运行里每个请求的耗时（按请求顺序）。</summary>
     public List<ChunkTiming> ChunkTimings { get; } = new();
@@ -835,6 +1185,32 @@ public sealed class TranslationService
 
     /// <summary>本次运行是否自动放大过 max_tokens（思考模型把额度吃光时）。</summary>
     public int EscalatedTokens { get; private set; }
+
+    /// <summary>P1-B：本次 run 是否因达到 usage 预算上限而被服务内部叫停（调用方据此显示预算文案）。</summary>
+    public bool BudgetStopped { get; private set; }
+
+    // H4：多引擎回退诊断（按 run 重置）。ServedProviderIds 是实际成功产出译文的引擎（按首次使用顺序，去重）。
+    private readonly object _providerStatsGate = new();
+    private readonly List<string> _servedProviderIds = new();
+    /// <summary>本次 run 是否成功使用了非主引擎完成至少一个请求（发生过回退）。</summary>
+    public bool FallbackUsed { get; private set; }
+    /// <summary>本次 run 是否配置了可用备用引擎（无论是否真的触发回退）。</summary>
+    public bool FallbackConfigured { get; private set; }
+    /// <summary>本次 run 由备用引擎成功接手的请求数（块数），用于状态/报告。</summary>
+    public int FallbackSwitchCount { get; private set; }
+    /// <summary>本次 run 实际成功使用过的引擎 Id（含主引擎；失败尝试不计入）。</summary>
+    public IReadOnlyList<string> ServedProviderIds { get { lock (_providerStatsGate) return _servedProviderIds.ToList(); } }
+    /// <summary>主引擎 Id（本次 run 的 settings.ProviderId）。</summary>
+    public string PrimaryProviderId { get; private set; } = "";
+
+    private void RecordServedProvider(string id, bool viaFallback)
+    {
+        lock (_providerStatsGate)
+        {
+            if (!_servedProviderIds.Contains(id, StringComparer.OrdinalIgnoreCase)) _servedProviderIds.Add(id);
+            if (viaFallback) { FallbackUsed = true; FallbackSwitchCount++; }
+        }
+    }
 
     // P1-6：本轮 token 用量（仅在 provider 返回 usage 时累计；每次 RunAsync 重置）。
     private long _runPromptTokens, _runCompletionTokens, _runTotalTokens;
@@ -1005,10 +1381,23 @@ public sealed class TranslationService
         ArgumentNullException.ThrowIfNull(cache);
         // 捕获进 lambda 之后，可空分析不再认前面的断言，这里换成明确的非空局部变量
         var gl = glossary ?? throw new ArgumentNullException(nameof(glossary));
+        // P1-B：诊断状态按 run 重置（队列复用同一个 service 时，后一项不能带出前一项的提示/耗时）。
+        UsedThinkingFallback = false;
+        EscalatedTokens = 0;
+        BudgetStopped = false;
+        FallbackUsed = false;
+        FallbackConfigured = false;
+        FallbackSwitchCount = 0;
+        PrimaryProviderId = settings.ProviderId ?? "";
+        lock (_providerStatsGate) _servedProviderIds.Clear();
+        ChunkTimings.Clear();
         Interlocked.Exchange(ref _runPromptTokens, 0);
         Interlocked.Exchange(ref _runCompletionTokens, 0);
         Interlocked.Exchange(ref _runTotalTokens, 0);
         Interlocked.Exchange(ref _runUsageResponses, 0);
+        Interlocked.Exchange(ref _runTmHits, 0);
+        using var budgetCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        var runCt = budgetCts.Token;
 
         var targets = project.Segments.Where(selector).ToList();
         if (targets.Count == 0)
@@ -1019,6 +1408,17 @@ public sealed class TranslationService
 
         var provider = TranslationProviders.Create(settings.ProviderId);
         var providerSettings = settings.GetProvider(settings.ProviderId);
+        // P1-B：预算预检下沉到服务层（试翻/外部/本机服务等都绕不过）；达到预算时不发任何请求。
+        if (UsageLedger.IsBudgetReached(settings))
+        {
+            BudgetStopped = true;
+            throw new OperationCanceledException("累计 token 已达到预算上限，已阻止继续翻译。");
+        }
+        // H4：主引擎 + 已授权/已配置的备用链（默认空链 = 旧行为完全不变）。
+        var plan = ProviderFallback.BuildPlan(settings);
+        FallbackConfigured = plan.Fallbacks.Count > 0;
+        if (FallbackConfigured)
+            Log.Info("翻译回退链：" + ProviderFallback.DescribePlan(plan));
         var ctx = new ProviderContext
         {
             Settings = providerSettings,
@@ -1037,7 +1437,12 @@ public sealed class TranslationService
         int sinceSave = 0;
         var lastSaveAt = DateTime.UtcNow;
 
-        progress?.Report(new TranslationProgress { Done = 0, Total = total, Message = $"使用 {provider.Name} 开始翻译" });
+        progress?.Report(new TranslationProgress
+        {
+            Done = 0, Total = total,
+            Message = $"使用 {provider.Name} 开始翻译" +
+                      (FallbackConfigured ? $"（备用链：{string.Join(" → ", plan.Fallbacks.Select(f => TranslationProviders.NameOf(f.Id)))}）" : "")
+        });
 
         var chunks = Chunk(targets, batchSize, providerSettings.MaxCharsPerRequest > 0 ? providerSettings.MaxCharsPerRequest : 2000, settings.ContextScope);
 
@@ -1057,6 +1462,15 @@ public sealed class TranslationService
         int totalChunks = chunks.Count;
         int saveFailed = 0;
         Exception? saveFailure = null;
+        // P1-B：每个 chunk 完成后在服务层比较“历史累计 + 本轮已用”；达到预算就取消 linked token，
+        // 不再依赖 UI Progress 回调（Post 到 UI 线程有延迟，试翻/外部/服务此前甚至没有该回调）。
+        void CheckBudgetAfterUsage()
+        {
+            if (BudgetStopped || !UsageLedger.IsBudgetReached(settings, RunTotalTokens)) return;
+            BudgetStopped = true;
+            Log.Warn($"翻译达到 token 预算上限（累计 {UsageLedger.CumulativeTokens(settings, RunTotalTokens):N0} / {settings.UsageBudgetTokens:N0}），已停止后续请求");
+            try { budgetCts.Cancel(); } catch { }
+        }
         // 周期/最终保存串行执行，避免多个 chunk 同时触发 checkpoint 让快照/队列次序错乱。
         var saveGate = new SemaphoreSlim(1, 1);
 
@@ -1101,20 +1515,48 @@ public sealed class TranslationService
         var tasks = chunks.Select(async chunk =>
         {
             var chunkNo = System.Threading.Interlocked.Increment(ref chunkCounter);
-            await gate.WaitAsync(ct);
+            await gate.WaitAsync(runCt);
             var chunkSw = System.Diagnostics.Stopwatch.StartNew();
-            progress?.Report(new TranslationProgress
-            {
-                Done = Volatile.Read(ref done), Total = total, Failed = Volatile.Read(ref failed),
-                Message = $"请求 {chunkNo}/{totalChunks} 出发（{chunk.Segments.Count} 条）"
-            });
+            bool passedBatchGate = false;
             try
             {
-                ct.ThrowIfCancellationRequested();
+                // H5：暂停点——尚未开始处理的新批在这里等待“继续/取消”；在途批（含内部重试/回退）不受影响。
+                if (BeforeBatchAsync is { } beforeBatch)
+                {
+                    await beforeBatch(runCt).ConfigureAwait(false);
+                    passedBatchGate = true;
+                    runCt.ThrowIfCancellationRequested();
+                    // 暂停期间预算可能被其它途径耗尽（或用户调低了上限）：恢复后先按最新账本预检，禁止再发新批。
+                    if (UsageLedger.IsBudgetReached(settings, RunTotalTokens))
+                    {
+                        BudgetStopped = true;
+                        Log.Warn($"恢复后预检达到 token 预算上限（累计 {UsageLedger.CumulativeTokens(settings, RunTotalTokens):N0} / {settings.UsageBudgetTokens:N0}），已阻止后续请求");
+                        try { budgetCts.Cancel(); } catch { }
+                        throw new OperationCanceledException("累计 token 已达到预算上限，已阻止继续翻译。");
+                    }
+                }
+                progress?.Report(new TranslationProgress
+                {
+                    Done = Volatile.Read(ref done), Total = total, Failed = Volatile.Read(ref failed),
+                    Message = $"请求 {chunkNo}/{totalChunks} 出发（{chunk.Segments.Count} 条）"
+                });
+                runCt.ThrowIfCancellationRequested();
                 var pending = new List<PendingItem>();
 
                 foreach (var seg in chunk.Segments)
                 {
+                    // TM：只对待翻集合里的段落、在缓存查询之前做精确匹配；命中直接采用人工/导入译文并 continue，
+                    // 不调用 provider、不累计 usage、不写机翻缓存、不对已含控制码的 TM 译文再做保护/清洗。
+                    if (!preview && MemoryStore is { } tmStore &&
+                        tmStore.TryLookup(project.GameId, project.SourceLang, project.TargetLang, seg.Original, out var tmHit))
+                    {
+                        seg.Translated = tmHit.Translated;
+                        seg.Failed = false;
+                        seg.Error = "";
+                        Interlocked.Increment(ref _runTmHits);
+                        done++;
+                        continue;
+                    }
                     // 先保护控制码（\N[1] 之类），再保护术语：两者用不同的括号，互不干扰
                     var (step1, controlMap) = settings.ProtectControlCodes
                         ? ControlCodeGuard.Protect(seg.Original)
@@ -1146,20 +1588,116 @@ public sealed class TranslationService
                     return;
                 }
 
-                var chunkCtx = new ProviderContext
+                runCt.ThrowIfCancellationRequested();
+                IReadOnlyList<string>? results = null;
+                Exception? lastError = null;
+                var servedProviderId = provider.Id;
+                var servedProviderName = provider.Name;
+                var servedByFallback = false;
+                if (!FallbackConfigured)
                 {
-                    Settings = ctx.Settings, Http = ctx.Http, TimeoutSeconds = ctx.TimeoutSeconds,
-                    GlossaryHint = ctx.GlossaryHint
-                };
-                IReadOnlyList<string>? results;
-                Exception? lastError;
-                try
-                {
-                    (results, lastError) = await TranslatePendingAsync(provider, pending,
-                        project.SourceLang, project.TargetLang, chunkCtx, chunk.Hint, settings.RetryCount, ct);
+                    // 未配置回退：保持与 H4 之前完全一致的路径。
+                    var chunkCtx = new ProviderContext
+                    {
+                        Settings = ctx.Settings, Http = ctx.Http, TimeoutSeconds = ctx.TimeoutSeconds,
+                        GlossaryHint = ctx.GlossaryHint
+                    };
+                    try
+                    {
+                        (results, lastError) = await TranslatePendingAsync(provider, pending,
+                            project.SourceLang, project.TargetLang, chunkCtx, chunk.Hint, settings.RetryCount, runCt);
+                    }
+                    finally
+                    {
+                        AccumulateUsage(chunkCtx);
+                        CheckBudgetAfterUsage();
+                    }
                 }
-                finally { AccumulateUsage(chunkCtx); }
-
+                else
+                {
+                    // H4：按批切换引擎（不拆散同一批文本，保持风格一致）；每个候选各自受限重试，绝不循环回主引擎。
+                    var candidates = new List<ProviderSettings>(plan.Fallbacks.Count + 1) { plan.Primary };
+                    candidates.AddRange(plan.Fallbacks);
+                    var failures = new List<string>();
+                    for (int ci = 0; ci < candidates.Count; ci++)
+                    {
+                        var isFallback = ci > 0;
+                        if (isFallback)
+                        {
+                            // 用户取消、预算熔断（linked CTS）都不再尝试下一个引擎。
+                            if (BudgetStopped)
+                                throw new OperationCanceledException("累计 token 已达到预算上限，已停止回退。");
+                            runCt.ThrowIfCancellationRequested();
+                            if (UsageLedger.IsBudgetReached(settings, RunTotalTokens))
+                            {
+                                BudgetStopped = true;
+                                Log.Warn($"回退前达到 token 预算上限（累计 {UsageLedger.CumulativeTokens(settings, RunTotalTokens):N0} / {settings.UsageBudgetTokens:N0}），不再尝试下一个引擎");
+                                try { budgetCts.Cancel(); } catch { }
+                                throw new OperationCanceledException("累计 token 已达到预算上限，已停止回退。");
+                            }
+                        }
+                        var cand = candidates[ci];
+                        var candProvider = isFallback ? TranslationProviders.Create(cand.Id) : provider;
+                        var candCtx = new ProviderContext
+                        {
+                            Settings = cand, Http = ctx.Http, TimeoutSeconds = ctx.TimeoutSeconds,
+                            GlossaryHint = ctx.GlossaryHint
+                        };
+                        try
+                        {
+                            (results, lastError) = await TranslatePendingAsync(candProvider, pending,
+                                project.SourceLang, project.TargetLang, candCtx, chunk.Hint, settings.RetryCount, runCt,
+                                allowSplit: false);
+                        }
+                        finally
+                        {
+                            // 失败尝试只要拿到 usage 也照常计入本轮总账（不假记：没有 usage 就不计）。
+                            AccumulateUsage(candCtx);
+                            CheckBudgetAfterUsage();
+                        }
+                        if (results is not null && results.Count == pending.Count)
+                        {
+                            servedProviderId = cand.Id;
+                            servedProviderName = candProvider.Name;
+                            servedByFallback = isFallback;
+                            break;
+                        }
+                        results = null;
+                        var err = lastError ?? new TranslationException("返回条数不匹配", "count_mismatch");
+                        lastError = err;
+                        var role = isFallback ? $"备用引擎「{candProvider.Name}」" : $"主引擎「{candProvider.Name}」";
+                        failures.Add($"{role}：{err.Message}");
+                        Log.Warn($"请求 {chunkNo}（{pending.Count} 条）：{role}失败（{ProviderFallback.Classify(err, runCt)}）：{ProviderFallback.Brief(err)}");
+                        if (ci >= candidates.Count - 1) break;
+                        // 预算在 finally 里已熔断/用户已取消：留到下一轮循环顶部抛取消，绝不继续回退。
+                        if (BudgetStopped || runCt.IsCancellationRequested) continue;
+                        if (!ProviderFallback.CanFallback(err, runCt))
+                        {
+                            failures.Add($"（{ProviderFallback.NoFallbackReason(err)}，未尝试后续备用引擎）");
+                            break;
+                        }
+                        progress?.Report(new TranslationProgress
+                        {
+                            Done = done, Total = total, Failed = failed,
+                            Message = $"「{candProvider.Name}」不可用，正在尝试备用引擎「{TranslationProviders.NameOf(candidates[ci + 1].Id)}」"
+                        });
+                    }
+                    if (results is not null)
+                    {
+                        lastError = null;
+                        if (failures.Count > 0)
+                            Log.Warn($"请求 {chunkNo}：已回退到「{servedProviderName}」（{string.Join("；", failures.Select(f => ProviderFallback.OneLine(f)))}）");
+                    }
+                    else
+                    {
+                        var text = failures.Count > 0 ? string.Join("\n", failures) : (lastError?.Message ?? "返回条数不匹配");
+                        var kind = lastError is TranslationException te ? te.FailureKind : "";
+                        var finish = lastError is TranslationException te2 ? te2.FinishReason : "";
+                        lastError = new TranslationException(text, kind, finish);
+                    }
+                }
+                if (results is not null && results.Count == pending.Count)
+                    RecordServedProvider(servedProviderId, servedByFallback);
                 if (results is null || results.Count != pending.Count)
                 {
                     foreach (var p in pending)
@@ -1225,9 +1763,9 @@ public sealed class TranslationService
                         if (!preview && settings.CacheEnabled) cache.Set(p.CacheKey, restored);
                     }
                     done++;
-                    MaybeReport(done, total, failed, provider.Name);
+                    MaybeReport(done, total, failed, servedByFallback ? $"{servedProviderName}（回退）" : provider.Name);
                 }
-                progress?.Report(new TranslationProgress { Done = done, Total = total, Failed = failed, Message = provider.Name });
+                progress?.Report(new TranslationProgress { Done = done, Total = total, Failed = failed, Message = servedByFallback ? $"{servedProviderName}（回退）" : provider.Name });
             }
             catch (OperationCanceledException)
             {
@@ -1269,6 +1807,12 @@ public sealed class TranslationService
                     await saveGate.WaitAsync().ConfigureAwait(false);
                     try { await SaveCheckpointAsync("periodic").ConfigureAwait(false); }
                     finally { saveGate.Release(); }
+                }
+                // H5：结果/缓存/耗时全部写完后通知“本批已收尾”；暂停中且无在途批时会触发调用方落盘。
+                if (passedBatchGate)
+                {
+                    try { AfterBatch?.Invoke(); }
+                    catch (Exception ex) { Log.Warn("翻译批次结束回调异常：" + ex.Message); }
                 }
             }
         });
@@ -1316,9 +1860,16 @@ public sealed class TranslationService
             problems.Add("模型默认带思考（正文为空），已自动改用 /no_think；建议在设置里勾上「关闭思考」");
         if (EscalatedTokens > 0)
             problems.Add($"输出被思考内容吃光，已自动把 max_tokens 提到 {EscalatedTokens}（建议在设置里直接设为该值，或换非思考模型）");
+        if (FallbackUsed)
+        {
+            string servedText;
+            lock (_providerStatsGate) servedText = string.Join("、", _servedProviderIds.Select(id => TranslationProviders.NameOf(id)));
+            problems.Add($"主引擎「{provider.Name}」部分请求失败，已自动回退（{FallbackSwitchCount} 个请求由：{servedText} 完成）");
+        }
         var finishMessage = problems.Count == 0 ? "翻译完成" : "翻译完成（" + string.Join("；", problems) + "）";
         progress?.Report(new TranslationProgress { Done = done, Total = total, Failed = failed, Message = finishMessage });
-        Log.Info($"翻译任务结束：{done}/{total} 条，失败 {failed}" + (lostTerms > 0 ? $"，术语占位符丢失 {lostTerms} 处" : ""));
+        Log.Info($"翻译任务结束：{done}/{total} 条，失败 {failed}" + (lostTerms > 0 ? $"，术语占位符丢失 {lostTerms} 处" : "")
+                 + (FallbackUsed ? $"，回退 {FallbackSwitchCount} 个请求（服务引擎：{string.Join("、", ServedProviderIds)}）" : ""));
         return done;
     }
 
@@ -1338,7 +1889,7 @@ public sealed class TranslationService
     /// <summary>批量翻译；整批失败时自动二分重试，避免一个长请求报废整张地图。</summary>
     private async Task<(IReadOnlyList<string>? results, Exception? error)> TranslatePendingAsync(
         ITranslationProvider provider, List<PendingItem> pending, string source, string target,
-        ProviderContext ctx, string? hint, int retries, CancellationToken ct)
+        ProviderContext ctx, string? hint, int retries, CancellationToken ct, bool allowSplit = true)
     {
         // 自动关思考 / 放大 max_tokens 重试会克隆上下文；无论成功、失败还是取消，
         // 都把克隆里累计的全部 usage 回写到调用方的 chunkCtx（重试用完即写，避免丢最终响应）。
@@ -1354,10 +1905,12 @@ public sealed class TranslationService
                         source, target, ctx, ct, hint);
                     return (r, null);
                 }
-                catch (OperationCanceledException) { throw; }
+                catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
                 catch (Exception ex)
                 {
                     lastError = ex;
+                    // H4：认证/额度/请求配置类错误重试无意义，立即结束本引擎（交给上层决定是否回退；这类错误不回退）。
+                    if (!ProviderFallback.IsRetryable(ex, ct)) break;
                     // 模型在思考、正文为空：这类模型每批 1 条还行，一批多条直接报废。
                     // 自动用 /no_think 再试一次，用户不用去改设置。
                     if (!ctx.Settings.DisableThinking && IsThinkingOnlyError(ex))
@@ -1374,7 +1927,7 @@ public sealed class TranslationService
                                 ctx = quiet;
                                 return (r2, null);
                             }
-                            catch (OperationCanceledException) { throw; }
+                            catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
                             catch (Exception ex2) { lastError = ex2; }
                         }
                         finally { ctx.ReplaceAccumulatedFrom(quiet); }
@@ -1398,7 +1951,7 @@ public sealed class TranslationService
                                     Log.Warn($"输出被截断，已自动把 max_tokens 提到 {bigger} 重试（这批 {pending.Count} 条）");
                                     return (r3, null);
                                 }
-                                catch (OperationCanceledException) { throw; }
+                                catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
                                 catch (Exception ex3) { lastError = ex3; }
                             }
                             finally { ctx.ReplaceAccumulatedFrom(roomy); }
@@ -1406,11 +1959,12 @@ public sealed class TranslationService
                             ctx = WithMoreTokens(ctx, bigger);
                         }
                     }
+                    if (!ProviderFallback.IsRetryable(lastError, ct)) break;
                     if (attempt < retries) await Task.Delay(400 * (attempt + 1), ct);
                 }
             }
 
-            if (pending.Count > 1)
+            if (allowSplit && pending.Count > 1 && lastError is not null && ProviderFallback.IsRetryable(lastError, ct))
             {
                 var mid = pending.Count / 2;
                 var (left, leftError) = await TranslatePendingAsync(provider, pending.Take(mid).ToList(),

@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.IO;
 using System.Text;
 using GTBox.Core.Models;
@@ -70,6 +70,15 @@ public static class GodotOverlay
     public static string? OverlayPath(GameEntry game)
         => string.IsNullOrWhiteSpace(game.RootDir) ? null : Path.Combine(game.RootDir, FileName);
 
+    /// <summary>P1-A：这个 pck 路径是不是 GTBox 自己生成的覆盖包（含其备份副本，不能作为源包）。</summary>
+    public static bool IsGeneratedOverlayPath(string? path)
+    {
+        if (string.IsNullOrWhiteSpace(path)) return false;
+        var name = Path.GetFileName(path);
+        return name.Equals(FileName, StringComparison.OrdinalIgnoreCase) ||
+               name.StartsWith("gtbox_overlay.", StringComparison.OrdinalIgnoreCase);
+    }
+
     public static bool IsInstalled(GameEntry game)
     {
         var p = OverlayPath(game);
@@ -140,6 +149,10 @@ public static class GodotOverlay
         var found = GodotAdapter.FindPack(game, out var packError);
         if (found is null) return (false, "没找到可读的 pck：" + (packError ?? "未知原因"));
         var (pck, source) = found.Value;
+        // P1-A：双保险——即便 FindPack 将来被改动，也绝不从覆盖包（或覆盖包备份）取源。
+        if (IsGeneratedOverlayPath(source))
+            return (false, "只找到了 GTBox 覆盖包本身，找不到原始游戏包：" + Path.GetFileName(source) +
+                           "（请先移除/改名 gtbox_overlay.pck 后重试）");
 
         // 空间预检：覆盖包是整份数据副本，先估算再决定要不要动手（避免写到一半把盘写满）
         var estimate = EstimateSize(game) ?? 0;

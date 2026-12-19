@@ -1,0 +1,361 @@
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using GTBox.Core.Translation;
+
+namespace GTBox.Core.Assets;
+
+/// <summary>
+/// 一条本地翻译记忆（TM）条目。它只保存人工/已译的项目句子或导入的资产包句子，绝不来自机翻缓存。
+/// Original/Translated 原样保存（含控制码），匹配时精确比较。
+/// </summary>
+public sealed class TranslationMemoryEntry
+{
+    public string Original { get; set; } = "";
+    public string Translated { get; set; } = "";
+    public string SourceLang { get; set; } = "";
+    public string TargetLang { get; set; } = "";
+    /// <summary>空 = 全局；否则只对该游戏 Id 生效（本地内部 Id，不写入资产包）。</summary>
+    public string GameId { get; set; } = "";
+    public string GameTitle { get; set; } = "";
+    public string Engine { get; set; } = "";
+    public long CreatedAt { get; set; }
+}
+
+public sealed class TranslationMemoryMergeResult
+{
+    public int Added { get; set; }
+    public int Updated { get; set; }
+    public int Unchanged { get; set; }
+    public int SkippedOlder { get; set; }
+    public int InvalidSkipped { get; set; }
+    public int TotalChanged => Added + Updated;
+}
+
+/// <summary>
+/// 独立的人工翻译记忆库（data/translation-memory.json）。
+/// 与机翻缓存 TranslationCache（translation-cache.json）完全分离：不读取、不写入、不清空机翻缓存。
+/// 线程安全；同一路径的读写用进程内锁 + 原子替换；每次查询前按文件时间戳/长度观察外部修改。
+/// </summary>
+public sealed class TranslationMemoryStore
+{
+    public const int StoreVersion = 1;
+    public const string FileName = "translation-memory.json";
+
+    private static readonly JsonSerializerOptions JsonOpts = new()
+    {
+        WriteIndented = false,
+        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+        PropertyNameCaseInsensitive = true
+    };
+
+    private sealed class TmFileDto
+    {
+        public int Version { get; set; } = StoreVersion;
+        public bool Enabled { get; set; } = true;
+        public long UpdatedAt { get; set; }
+        public List<TranslationMemoryEntry> Entries { get; set; } = new();
+    }
+
+    /// <summary>进程级共享库：文件固定在当前 AppPaths.DataDir 下的 translation-memory.json（测试/运行时均由 AppPaths.Initialize 隔离）。</summary>
+    public static TranslationMemoryStore Shared { get; } = new(null);
+
+    private readonly string? _explicitPath;
+    private readonly object _gate = new();
+    private Dictionary<string, TranslationMemoryEntry> _map = new(StringComparer.Ordinal);
+    private string? _loadedPath;
+    private bool _loadedOnce;
+    private bool _lastExists;
+    private long _stampTicks = long.MinValue;
+    private long _stampLength = -1;
+    private bool _enabled = true;
+    private long _hitCount;
+
+    /// <summary>显式路径的独立库（测试/多数据目录用）。</summary>
+    public TranslationMemoryStore(string? explicitPath) { _explicitPath = string.IsNullOrWhiteSpace(explicitPath) ? null : Path.GetFullPath(explicitPath); }
+
+    public string FilePath => _explicitPath ?? Path.Combine(AppPaths.DataDir, FileName);
+
+    /// <summary>累计命中次数（仅真实查找命中时递增，进程内统计，不落盘）。</summary>
+    public long HitCount => Interlocked.Read(ref _hitCount);
+
+    /// <summary>TM 总开关，默认开启；关闭后 TryLookup 恒为 false（翻译服务照常走 provider）。开关状态持久化到库文件。</summary>
+    public bool Enabled
+    {
+        get { lock (_gate) { EnsureFreshLocked(); return _enabled; } }
+        set
+        {
+            lock (_gate)
+            {
+                EnsureFreshLocked();
+                if (_enabled == value) return;
+                _enabled = value;
+                try { PersistLocked(_map); }
+                catch { _enabled = !value; throw; }
+            }
+        }
+    }
+
+    /// <summary>当前库内条目数（只统计有效条目）。</summary>
+    public int Count
+    {
+        get { lock (_gate) { EnsureFreshLocked(); return _map.Count; } }
+    }
+
+    /// <summary>库的最近一次落盘时间（毫秒）——便于自测/诊断。</summary>
+    public long LastSavedAt { get; private set; }
+
+    public static TranslationMemoryStore ForDataDir(string dataDir) => new(Path.Combine(Path.GetFullPath(dataDir), FileName));
+
+    // ───────────── 键与规范化 ─────────────
+
+    private static string Lang(string? s) => (s ?? "").Trim().ToLowerInvariant();
+
+    private static string KeyOf(string sourceLang, string targetLang, string gameId, string original)
+        => $"{Lang(sourceLang)}|{Lang(targetLang)}|{(gameId ?? "").Trim().ToLowerInvariant()}|{original}";
+
+    public static string KeyOf(TranslationMemoryEntry e)
+        => KeyOf(e.SourceLang, e.TargetLang, e.GameId, e.Original ?? "");
+
+    private static TranslationMemoryEntry Clone(TranslationMemoryEntry e) => new()
+    {
+        Original = e.Original ?? "",
+        Translated = e.Translated ?? "",
+        SourceLang = (e.SourceLang ?? "").Trim(),
+        TargetLang = (e.TargetLang ?? "").Trim(),
+        GameId = (e.GameId ?? "").Trim(),
+        GameTitle = e.GameTitle ?? "",
+        Engine = e.Engine ?? "",
+        CreatedAt = e.CreatedAt
+    };
+
+    private static bool IsUsable(TranslationMemoryEntry e)
+        => !string.IsNullOrWhiteSpace(e.Original) && !string.IsNullOrWhiteSpace(e.Translated)
+           && !string.IsNullOrWhiteSpace(e.SourceLang) && !string.IsNullOrWhiteSpace(e.TargetLang);
+
+    private static readonly HashSet<string> ValidLangs = new(StringComparer.OrdinalIgnoreCase)
+        { "ja", "zh-CN", "zh-TW", "en", "ko", "de", "fr", "es", "ru", "pt", "it", "th", "vi", "id", "ar", "nl", "pl", "tr", "uk" };
+    // 语言代码仅做长度/字符白名单校验（允许未来新语言），不限定上述集合。
+    private static bool LooksLikeLanguageTag(string? s)
+    {
+        var t = (s ?? "").Trim();
+        if (t.Length is < 2 or > 16) return false;
+        foreach (var c in t)
+            if (!(char.IsAsciiLetterOrDigit(c) || c == '-' || c == '_')) return false;
+        return true;
+    }
+
+    // ───────────── 载入/刷新 ─────────────
+
+    private static (bool exists, long ticks, long length) Stamp(string path)
+    {
+        try
+        {
+            var fi = new FileInfo(path);
+            return fi.Exists ? (true, fi.LastWriteTimeUtc.Ticks, fi.Length) : (false, 0, -1);
+        }
+        catch { return (false, 0, -1); }
+    }
+
+    /// <summary>调用方必须持有 _gate。只有文件实际变化（路径/存在性/时间戳/长度）才重读。</summary>
+    private void EnsureFreshLocked()
+    {
+        var path = FilePath;
+        var (exists, ticks, length) = Stamp(path);
+        if (_loadedOnce && _loadedPath == path && _lastExists == exists && _stampTicks == ticks && _stampLength == length) return;
+
+        _loadedOnce = true;
+        _loadedPath = path;
+        _lastExists = exists;
+        _stampTicks = ticks;
+        _stampLength = length;
+
+        if (!exists)
+        {
+            _map = new Dictionary<string, TranslationMemoryEntry>(StringComparer.Ordinal);
+            _enabled = true;
+            return;
+        }
+        try
+        {
+            var text = File.ReadAllText(path, Encoding.UTF8);
+            var dto = JsonSerializer.Deserialize<TmFileDto>(text, JsonOpts)
+                      ?? throw new InvalidDataException("翻译记忆库顶层为空");
+            if (dto.Version != StoreVersion)
+                throw new InvalidDataException($"不支持的翻译记忆库版本：{dto.Version}");
+            var map = new Dictionary<string, TranslationMemoryEntry>(StringComparer.Ordinal);
+            foreach (var raw in dto.Entries ?? new List<TranslationMemoryEntry>())
+            {
+                if (raw is null) continue;
+                var e = Clone(raw);
+                if (!IsUsable(e) || !LooksLikeLanguageTag(e.SourceLang) || !LooksLikeLanguageTag(e.TargetLang)) continue;
+                var key = KeyOf(e);
+                // 同键重复：保留 createdAt 较新的；相同时间保留后出现的（与 Merge 的“新者胜”一致）。
+                if (!map.TryGetValue(key, out var cur) || e.CreatedAt >= cur.CreatedAt) map[key] = e;
+            }
+            _map = map;
+            _enabled = dto.Enabled;
+        }
+        catch (Exception ex) when (ex is JsonException or InvalidDataException or IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException)
+        {
+            // 库损坏：按空库处理，不覆盖磁盘（留给用户/下次导入修复），绝不让翻译流程崩溃。
+            Log.Warn("读取翻译记忆库失败（按空库处理，不修改磁盘）：" + ex.Message);
+            _map = new Dictionary<string, TranslationMemoryEntry>(StringComparer.Ordinal);
+            _enabled = true;
+        }
+    }
+
+    // ───────────── 查询 ─────────────
+
+    /// <summary>
+    /// 翻译流程查询入口：按项目（GameId）+ 源/目标语言对 + 原文精确匹配。
+    /// 先查本项目条目，再查全局条目；空原文/空译文/关闭开关时恒不命中。
+    /// 原文不做 trim/大小写折叠/控制码改写——必须逐字符相同；控制码原样保留在 Original/Translated 中。
+    /// </summary>
+    public bool TryLookup(string? gameId, string? sourceLang, string? targetLang, string? original, out TranslationMemoryEntry hit)
+    {
+        hit = null!;
+        if (string.IsNullOrEmpty(original)) return false;
+        lock (_gate)
+        {
+            EnsureFreshLocked();
+            if (!_enabled) return false;
+            var gid = (gameId ?? "").Trim();
+            TranslationMemoryEntry? found = null;
+            if (gid.Length > 0)
+                _map.TryGetValue(KeyOf(sourceLang ?? "", targetLang ?? "", gid, original), out found);
+            if (found is null)
+                _map.TryGetValue(KeyOf(sourceLang ?? "", targetLang ?? "", "", original), out found);
+            if (found is null || !IsUsable(found)) return false;
+            // 双保险：仅接受同一语言对、同一作用域且原文逐字符相同的条目。
+            if (!string.Equals(found.Original, original, StringComparison.Ordinal)) return false;
+            if (!string.Equals(Lang(found.SourceLang), Lang(sourceLang), StringComparison.Ordinal)) return false;
+            if (!string.Equals(Lang(found.TargetLang), Lang(targetLang), StringComparison.Ordinal)) return false;
+            if (found.GameId.Length > 0 && !string.Equals(found.GameId, gid, StringComparison.OrdinalIgnoreCase)) return false;
+            Interlocked.Increment(ref _hitCount);
+            hit = Clone(found);
+            return true;
+        }
+    }
+
+    public TranslationMemoryEntry? Find(string? gameId, string? sourceLang, string? targetLang, string? original)
+        => TryLookup(gameId, sourceLang, targetLang, original, out var hit) ? hit : null;
+
+    /// <summary>按原文列出命中的候选（本项目和全局，供冲突排查/管理界面）。不增加命中统计。</summary>
+    public List<TranslationMemoryEntry> FindAll(string? gameId, string? sourceLang, string? targetLang, string? original)
+    {
+        var list = new List<TranslationMemoryEntry>();
+        if (string.IsNullOrEmpty(original)) return list;
+        lock (_gate)
+        {
+            EnsureFreshLocked();
+            var gid = (gameId ?? "").Trim();
+            if (gid.Length > 0 && _map.TryGetValue(KeyOf(sourceLang ?? "", targetLang ?? "", gid, original), out var own) && IsUsable(own))
+                list.Add(Clone(own));
+            if (_map.TryGetValue(KeyOf(sourceLang ?? "", targetLang ?? "", "", original), out var glob) && IsUsable(glob))
+                list.Add(Clone(glob));
+        }
+        return list;
+    }
+
+    // ───────────── 写入 ─────────────
+
+    private void PersistLocked(Dictionary<string, TranslationMemoryEntry> map)
+    {
+        var path = FilePath;
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        var now = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+        var dto = new TmFileDto
+        {
+            Version = StoreVersion,
+            Enabled = _enabled,
+            UpdatedAt = now,
+            Entries = map.Values.OrderBy(KeyOf, StringComparer.Ordinal).Select(Clone).ToList()
+        };
+        var json = JsonSerializer.Serialize(dto, JsonOpts);
+        TranslationFileIo.WriteTextAtomic(path, json);
+        _map = map;
+        LastSavedAt = now;
+        var (exists, ticks, length) = Stamp(path);
+        _loadedOnce = true; _loadedPath = path; _lastExists = exists; _stampTicks = ticks; _stampLength = length;
+    }
+
+    /// <summary>当前全部条目的深拷贝快照。</summary>
+    public List<TranslationMemoryEntry> Snapshot()
+    {
+        lock (_gate)
+        {
+            EnsureFreshLocked();
+            return _map.Values.Select(Clone).ToList();
+        }
+    }
+
+    /// <summary>
+    /// 合并导入条目（同键 = 语言对 + 作用域 + 原文）：
+    /// 新键 → 新增；同译文 → 不变；不同译文且 createdAt 严格更新 → 替换（最新胜出）；否则跳过（保留较新的本地条目）。
+    /// dryRun 只计算统计不改内存/磁盘。落盘失败抛出异常且内存保持不变。
+    /// </summary>
+    public TranslationMemoryMergeResult Merge(IEnumerable<TranslationMemoryEntry> incoming, bool dryRun = false)
+    {
+        var stats = new TranslationMemoryMergeResult();
+        lock (_gate)
+        {
+            EnsureFreshLocked();
+            var map = new Dictionary<string, TranslationMemoryEntry>(_map, StringComparer.Ordinal);
+            foreach (var raw in incoming)
+            {
+                if (raw is null) { stats.InvalidSkipped++; continue; }
+                var e = Clone(raw);
+                if (!IsUsable(e) || !LooksLikeLanguageTag(e.SourceLang) || !LooksLikeLanguageTag(e.TargetLang)) { stats.InvalidSkipped++; continue; }
+                var key = KeyOf(e);
+                if (!map.TryGetValue(key, out var cur))
+                {
+                    map[key] = e;
+                    stats.Added++;
+                    continue;
+                }
+                if (string.Equals(cur.Translated, e.Translated, StringComparison.Ordinal))
+                {
+                    stats.Unchanged++;
+                    continue;
+                }
+                if (e.CreatedAt > cur.CreatedAt)
+                {
+                    map[key] = e;
+                    stats.Updated++;
+                }
+                else stats.SkippedOlder++;
+            }
+            if (!dryRun && stats.TotalChanged > 0) PersistLocked(map);
+            return stats;
+        }
+    }
+
+    /// <summary>用给定条目整体替换库（回滚/修复路径；不用于普通导入，普通导入走 Merge）。</summary>
+    public void ReplaceAll(IEnumerable<TranslationMemoryEntry> entries)
+    {
+        lock (_gate)
+        {
+            EnsureFreshLocked();
+            var map = new Dictionary<string, TranslationMemoryEntry>(StringComparer.Ordinal);
+            foreach (var raw in entries ?? Enumerable.Empty<TranslationMemoryEntry>())
+            {
+                if (raw is null) continue;
+                var e = Clone(raw);
+                if (!IsUsable(e)) continue;
+                map[KeyOf(e)] = e;
+            }
+            PersistLocked(map);
+        }
+    }
+
+    /// <summary>仅清空 TM 条目（保留 Enabled 开关）；不触碰机翻缓存。</summary>
+    public void Clear()
+    {
+        lock (_gate)
+        {
+            EnsureFreshLocked();
+            PersistLocked(new Dictionary<string, TranslationMemoryEntry>(StringComparer.Ordinal));
+        }
+    }
+}

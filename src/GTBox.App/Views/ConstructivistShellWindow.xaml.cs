@@ -12,6 +12,7 @@ using System.Windows.Threading;
 using GTBox.Core.Models;
 using GTBox.Core.NativeMemory;
 using GTBox.Core.Storage;
+using GTBox.Core.Launching;
 
 namespace GTBox.App.Views;
 
@@ -34,6 +35,8 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     private string? _tagFilterId;
     private string _tagFilterSignature = "";
     private GameEntry? _tagEditorGame;
+    private string? _editingTagId;
+    private string _editingTagColor = "#C8251C";
     private string _newTagColorHex = LibraryTagStore.DefaultColor;
     private const int MaxVisibleCardTags = 6;
     private static readonly (string Label, string Hex)[] TagColorPalette =
@@ -108,17 +111,29 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         InitializeComponent();
         _vm = new MainViewModel(this, loadProjectsInBackground: true);
         _tagStore.Load();
+        _vm.CoverChanged += OnCoverChanged;
+        _vm.ProofreadDataChanged += OnProofreadDataChanged;
+        InitClipboardHotkey();
         DataContext = _vm;
         _editSaveDebounce.Tick += (_, _) => FlushPendingProjectSave();
         CoverConverter.CoverReady += OnCoverReady;
         Closed += (_, _) =>
         {
+            _vm.CoverChanged -= OnCoverChanged;
+            _vm.ProofreadDataChanged -= OnProofreadDataChanged;
+            DisposeClipboardHotkey();
             CoverConverter.CoverReady -= OnCoverReady;
             FlushPendingProjectSave();
             try { ProjectSaveQueue.FlushAllAsync().GetAwaiter().GetResult(); } catch { }
             try { _vm.OnClosing(); } catch { }
         };
         PreviewKeyDown += OnGlobalKeyDown;
+        Loaded += (_, _) =>
+        {
+            if (_vm.HasStorageWarning && !string.IsNullOrWhiteSpace(_vm.StorageWarning))
+                ThemedDialog.Error(this, _vm.StorageWarning, "数据文件警告");
+            UpdateGlossaryActionButtons();
+        };
         _translateSearchDebounce.Tick += (_, _) => { _translateSearchDebounce.Stop(); RefreshTranslateRows(); };
         _vm.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(MainViewModel.SearchText)) ScheduleLibraryRefresh(); };
         _vm.PropertyChanged += (_, e) =>
@@ -175,6 +190,19 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         }
     }
 
+    private void OnCoverChanged(GameEntry game)
+    {
+        if (Dispatcher is null) return;
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            foreach (var card in LibraryCards.ToList())
+            {
+                if (string.Equals(card.Game.Id, game.Id, StringComparison.OrdinalIgnoreCase))
+                    card.NotifyCoverChanged();
+            }
+        }));
+    }
+
     private void OnCoverReady(string path)
     {
         // 事件在工作线程触发：只做 Dispatcher 投递，实际重新求值/更新绑定在 UI 线程。
@@ -195,6 +223,18 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         {
             e.Handled = true;
             CloseTagEditor();
+            return;
+        }
+        if (e.Key == Key.Escape && QueueMapPanel is { Visibility: Visibility.Visible })
+        {
+            e.Handled = true;
+            QueueMapPanel.Visibility = Visibility.Collapsed;
+            return;
+        }
+        if (e.Key == Key.Escape && ProofreadPanel is { Visibility: Visibility.Visible })
+        {
+            e.Handled = true;
+            ProofreadPanel.Visibility = Visibility.Collapsed;
             return;
         }
         if (e.Key == Key.K && (Keyboard.Modifiers & ModifierKeys.Control) != 0)
@@ -291,6 +331,8 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
                 if (LibraryCompletedText is not null) LibraryCompletedText.Text = statsKnown == _vm.Games.Count ? completed.ToString() : "…";
                 if (LibraryTranslatedText is not null) LibraryTranslatedText.Text = statsKnown == _vm.Games.Count ? translatedTotal.ToString("N0") : "…";
             }
+            if (LibraryEmptyState is not null)
+                LibraryEmptyState.Visibility = wanted.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             RefreshTagFilters();
         }
         catch { }
@@ -380,13 +422,25 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         }
     }
 
+    private void OnClearLibraryFiltersClick(object sender, RoutedEventArgs e)
+    {
+        _libraryFilter = 0;
+        _tagFilterId = null;
+        _tagFilterSignature = "";
+        if (_vm.SearchText.Length > 0) _vm.SearchText = "";
+        if (ChipAllText?.Parent is Button allButton) UpdateChipGroup(allButton, "0");
+        RefreshLibraryCards();
+        RefreshTagFilters();
+    }
+
     // ───────────── 游戏库：标签、更多菜单、标签编辑弹层 ─────────────
 
     private List<CardTag> BuildCardTags(GameEntry game)
     {
         var tags = new List<CardTag>();
-        if (game.RunInJapanese)
-            tags.Add(new CardTag("日语区", "#17140F", "#F5EEE0"));
+        // 只有真正能走自研注入并回执成功的路线才显示徽标；MV/MZ/Twine 的内置宿主或未支持目标不冒充已生效。
+        if (game.RunInJapanese && OwnLocaleSupport.Evaluate(game).Capability == OwnLocaleCapability.OwnLocaleNativeHook)
+            tags.Add(new CardTag("日区启动", "#17140F", "#F5EEE0"));
         if (game.TagIds is not { } ids) return tags;
 
         var matched = 0;
@@ -498,17 +552,34 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         var edit = CreateCardMenuItem("打标签…", "CardMenuEditTags", "CLibraryMenuItem", card);
         edit.Click += OnCardTagEditClick;
 
-        var japanese = CreateCardMenuItem("日语区启动", "CardMenuJapanese", "CLibraryMenuItem", card);
+        var japanese = CreateCardMenuItem("日区启动", "CardMenuJapanese", "CLibraryMenuItem", card);
         japanese.IsCheckable = true;
         japanese.IsChecked = card.Game.RunInJapanese;
-        japanese.ToolTip = "通过 Locale Emulator 以日语区启动";
+        var localeSupport = OwnLocaleSupport.Evaluate(card.Game);
+        japanese.IsEnabled = localeSupport.Supported;
+        japanese.ToolTip = localeSupport.Supported
+            ? (localeSupport.Capability == OwnLocaleCapability.ElectronLanguageArgs
+                ? localeSupport.Hint
+                : localeSupport.Hint)
+            : (card.Game.RunInJapanese
+                ? "当前路线不支持，已勾选的旧设置不会生效：" + localeSupport.Reason
+                : localeSupport.Reason);
+        ToolTipService.SetShowOnDisabled(japanese, true);
         japanese.Click += OnCardJapaneseToggleClick;
+
+        var cover = CreateCardMenuItem(string.IsNullOrWhiteSpace(card.Game.CoverPath) ? "添加封面…" : "更换封面…", "CardMenuCover", "CLibraryMenuItem", card);
+        cover.Click += OnCardCoverClick;
+
+        var assess = CreateCardMenuItem("体检这个游戏…", "CardMenuAssess", "CLibraryMenuItem", card);
+        assess.Click += OnCardAssessClick;
 
         var remove = CreateCardMenuItem("删除", "CardMenuRemove", "CLibraryMenuItemDanger", card);
         remove.Click += OnCardDeleteClick;
 
         menu.Items.Add(edit);
         menu.Items.Add(japanese);
+        menu.Items.Add(cover);
+        menu.Items.Add(assess);
         menu.Items.Add(remove);
         button.ContextMenu = menu;
         menu.IsOpen = true;
@@ -531,9 +602,51 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     private void OnCardJapaneseToggleClick(object sender, RoutedEventArgs e)
     {
         if (sender is not MenuItem { Tag: LibraryCard card }) return;
-        card.Game.RunInJapanese = !card.Game.RunInJapanese;
-        _vm.Library.Save();
+        var localeSupport = OwnLocaleSupport.Evaluate(card.Game);
+        if (!localeSupport.Supported)
+        {
+            ThemedDialog.Error(this, "当前游戏不能使用「日区启动」：\n" + localeSupport.Reason, "日区启动不可用");
+            return;
+        }
+        var oldValue = card.Game.RunInJapanese;
+        card.Game.RunInJapanese = !oldValue;
+        if (!_vm.Library.TrySave(out var error))
+        {
+            card.Game.RunInJapanese = oldValue;
+            RefreshLibraryCards();
+            ThemedDialog.Error(this, "未能保存「日区启动」设置，原设置保持不变。\n" + error, "保存失败");
+            return;
+        }
         RefreshLibraryCards();
+    }
+
+    private async void OnCardCoverClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not MenuItem { Tag: LibraryCard card }) return;
+        var file = PickFile("图片|*.png;*.jpg;*.jpeg;*.webp;*.bmp;*.gif|所有文件|*.*", "选择封面图片");
+        if (string.IsNullOrWhiteSpace(file)) return;
+        try
+        {
+            var (ok, error) = await _vm.ApplyCoverFromFileAsync(card.Game, file);
+            if (!ok)
+            {
+                ThemedDialog.Error(this, "封面没有更新：" + error, "封面设置失败");
+                return;
+            }
+            card.NotifyCoverChanged();
+            RefreshLibraryCards();
+        }
+        catch (Exception ex)
+        {
+            ThemedDialog.Error(this, "封面没有更新：" + ex.Message, "封面设置失败");
+        }
+    }
+
+    private void OnCardAssessClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not MenuItem { Tag: LibraryCard card }) return;
+        _vm.SelectedGame = card.Game;
+        if (_vm.AssessGameCommand.CanExecute(null)) _vm.AssessGameCommand.Execute(null);
     }
 
     private void OnCardDeleteClick(object sender, RoutedEventArgs e)
@@ -553,7 +666,12 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
             return;
         }
         // 只动库内 JSON 与集合，不调用任何文件/目录删除接口。
-        _vm.Library.Remove(id);
+        if (!_vm.Library.TryRemove(id, out var removeError))
+        {
+            RefreshLibraryCards();
+            ThemedDialog.Error(this, "未能从游戏库移除，游戏库记录保持不变。\n" + removeError, "保存失败");
+            return;
+        }
         foreach (var g in _vm.Games.Where(x => string.Equals(x.Id, id, StringComparison.OrdinalIgnoreCase)).ToList())
             _vm.Games.Remove(g);
         foreach (var g in _vm.FilteredGames.Where(x => string.Equals(x.Id, id, StringComparison.OrdinalIgnoreCase)).ToList())
@@ -567,13 +685,55 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         RefreshLibraryCards();
     }
 
-    private void OpenTagEditor(GameEntry game)
+    private void OnOpenTagLibraryClick(object sender, RoutedEventArgs e) => OpenTagEditor(null);
+
+    private void OnToggleQueueMapPanelClick(object sender, RoutedEventArgs e)
+    {
+        if (QueueMapPanel is null) return;
+        QueueMapPanel.Visibility = QueueMapPanel.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void OnToggleProofreadPanelClick(object sender, RoutedEventArgs e)
+    {
+        if (ProofreadPanel is null) return;
+        ProofreadPanel.Visibility = ProofreadPanel.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void OnProofreadPreviewClick(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var preview = _vm.FindReplacePreview(TranslateRows.ToList());
+            if (!string.IsNullOrWhiteSpace(preview.Error))
+                ThemedDialog.Error(this, preview.Error, "查找替换预览");
+        }
+        catch (Exception ex)
+        {
+            ThemedDialog.Error(this, "查找替换预览失败：" + ex.Message, "查找替换预览");
+        }
+    }
+
+    private void OnProofreadDataChanged()
+    {
+        void Apply()
+        {
+            try { UpdateTranslateMetrics(); } catch { }
+            try { RefreshTranslateRows(); } catch { }
+        }
+        if (Dispatcher.CheckAccess()) Dispatcher.BeginInvoke(new Action(Apply), System.Windows.Threading.DispatcherPriority.Background);
+        else Dispatcher.BeginInvoke(new Action(Apply), System.Windows.Threading.DispatcherPriority.Background);
+    }
+
+    private void OpenTagEditor(GameEntry? game)
     {
         _tagEditorGame = game;
-        TagEditorTitle.Text = $"给《{game.DisplayTitle}》打标签";
+        TagEditorTitle.Text = game is null ? "管理自定义标签库" : $"给《{game.DisplayTitle}》打标签";
+        _editingTagId = null;
         NewTagNameBox.Text = "";
         HideTagEditorMessage();
         RebuildTagEditorRows();
+        if (_tagStore.IsWriteBlocked)
+            ShowTagEditorMessage(_tagStore.LastLoadError ?? "标签库当前禁止写入：读取异常，原文件不会被覆盖。请稍后重试或重启。");
         TagEditorOverlay.Visibility = Visibility.Visible;
         Dispatcher.BeginInvoke(new Action(() =>
         {
@@ -612,6 +772,11 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         var game = _tagEditorGame;
         foreach (var tag in tags)
         {
+            if (!string.IsNullOrEmpty(_editingTagId) && string.Equals(_editingTagId, tag.Id, StringComparison.OrdinalIgnoreCase))
+            {
+                TagEditorTagList.Children.Add(BuildTagEditingRow(tag));
+                continue;
+            }
             var row = new Border
             {
                 Background = BrushOf("#EFE6D4"),
@@ -652,9 +817,10 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
                 Tag = tag,
                 Content = content,
                 IsChecked = game is not null && GameHasTag(game, tag.Id),
+                IsEnabled = game is not null,
                 VerticalAlignment = VerticalAlignment.Center,
                 Cursor = Cursors.Hand,
-                ToolTip = $"将「{tag.Name}」分配给当前游戏"
+                ToolTip = game is null ? "从游戏卡片「更多 → 打标签」打开后可勾选分配" : $"将「{tag.Name}」分配给当前游戏"
             };
             AutomationProperties.SetAutomationId(check, "TagCheck_" + tag.Id);
             AutomationProperties.SetName(check, tag.Name);
@@ -683,10 +849,28 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
                 ToolTip = $"从标签库删除「{tag.Name}」，并从所有游戏移除该标签"
             };
             AutomationProperties.SetAutomationId(delete, "TagDelete_" + tag.Id);
-            AutomationProperties.SetName(delete, "删除标签");
+            AutomationProperties.SetName(delete, $"删除标签：{tag.Name}");
             delete.Click += OnTagEditorDeleteTagClick;
-            Grid.SetColumn(delete, 1);
-            grid.Children.Add(delete);
+            var edit = new Button
+            {
+                Content = new TextBlock
+                {
+                    Text = "编辑", Foreground = BrushOf("#17140F"), FontSize = 10.5,
+                    FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center
+                },
+                Tag = tag, Style = (Style)FindResource("CButtonPaper"), Foreground = BrushOf("#17140F"),
+                Padding = new Thickness(9, 3, 9, 3), MinHeight = 0, FontSize = 10.5,
+                Margin = new Thickness(0, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center,
+                ToolTip = $"重命名或改色「{tag.Name}」"
+            };
+            AutomationProperties.SetAutomationId(edit, "TagEdit_" + tag.Id);
+            AutomationProperties.SetName(edit, $"编辑标签：{tag.Name}");
+            edit.Click += OnTagEditClick;
+            var actions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+            actions.Children.Add(edit);
+            actions.Children.Add(delete);
+            Grid.SetColumn(actions, 1);
+            grid.Children.Add(actions);
 
             row.Child = grid;
             TagEditorTagList.Children.Add(row);
@@ -694,14 +878,114 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         TagEditorTagScroll.ScrollToTop();
     }
 
+    private Border BuildTagEditingRow(LibraryTag tag)
+    {
+        var row = new Border
+        {
+            Background = BrushOf("#EFE6D4"), BorderBrush = BrushOf("#C8251C"), BorderThickness = new Thickness(2),
+            Padding = new Thickness(9, 8, 8, 8), Margin = new Thickness(0, 0, 0, 6)
+        };
+        var panel = new StackPanel();
+        var top = new StackPanel { Orientation = Orientation.Horizontal };
+        var box = new TextBox
+        {
+            Text = tag.Name, MaxLength = 20, Width = 190, Height = 36, Style = (Style)FindResource("CSearchBox"),
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        AutomationProperties.SetName(box, "编辑标签名称");
+        top.Children.Add(box);
+        var save = new Button
+        {
+            Content = new TextBlock { Text = "保存", Foreground = BrushOf("#FFFFFF"), FontWeight = FontWeights.Bold },
+            Tag = tag, Style = (Style)FindResource("CButtonSignal"), Padding = new Thickness(12, 4, 12, 4),
+            MinHeight = 0, Height = 36, Margin = new Thickness(8, 0, 0, 0)
+        };
+        AutomationProperties.SetName(save, $"保存标签：{tag.Name}");
+        save.Click += (_, _) => SaveTagEdit(tag, box.Text);
+        top.Children.Add(save);
+        var cancel = new Button
+        {
+            Content = new TextBlock { Text = "取消", Foreground = BrushOf("#17140F"), FontWeight = FontWeights.Bold },
+            Style = (Style)FindResource("CButtonPaper"), Foreground = BrushOf("#17140F"),
+            Padding = new Thickness(10, 4, 10, 4), MinHeight = 0, Height = 36, Margin = new Thickness(6, 0, 0, 0)
+        };
+        AutomationProperties.SetName(cancel, $"取消编辑标签：{tag.Name}");
+        cancel.Click += (_, _) => { _editingTagId = null; HideTagEditorMessage(); RebuildTagEditorRows(); };
+        top.Children.Add(cancel);
+        panel.Children.Add(top);
+        var colors = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 8, 0, 0) };
+        foreach (var (label, hex) in TagColorPalette)
+        {
+            var current = string.Equals(hex, _editingTagColor, StringComparison.OrdinalIgnoreCase);
+            var swatch = new Button
+            {
+                Tag = hex, Style = (Style)FindResource("TagColorButtonStyle"),
+                BorderBrush = BrushOf(current ? "#C8251C" : "#17140F"),
+                BorderThickness = new Thickness(current ? 3 : 2),
+                ToolTip = $"标签颜色：{label} {hex}"
+            };
+            AutomationProperties.SetName(swatch, $"标签颜色：{label}");
+            swatch.Content = new Border { Width = 14, Height = 14, Background = BrushOf(hex) };
+            swatch.Click += (s, _) =>
+            {
+                if (s is not Button { Tag: string picked } b || b.Parent is not Panel parent) return;
+                _editingTagColor = LibraryTagStore.NormalizeColor(picked);
+                foreach (var btn in parent.Children.OfType<Button>())
+                {
+                    var active = string.Equals(btn.Tag as string, _editingTagColor, StringComparison.OrdinalIgnoreCase);
+                    btn.BorderBrush = BrushOf(active ? "#C8251C" : "#17140F");
+                    btn.BorderThickness = new Thickness(active ? 3 : 2);
+                }
+            };
+            colors.Children.Add(swatch);
+        }
+        panel.Children.Add(colors);
+        row.Child = panel;
+        return row;
+    }
+
+    private void OnTagEditClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: LibraryTag tag }) return;
+        _editingTagId = tag.Id;
+        _editingTagColor = LibraryTagStore.NormalizeColor(tag.Color);
+        HideTagEditorMessage();
+        RebuildTagEditorRows();
+    }
+
+    private void SaveTagEdit(LibraryTag tag, string? newName)
+    {
+        if (!_tagStore.TryUpdate(tag.Id, newName, _editingTagColor, out var error))
+        {
+            ShowTagEditorMessage(error);
+            return;
+        }
+        _editingTagId = null;
+        HideTagEditorMessage();
+        _tagFilterSignature = "";
+        RebuildTagEditorRows();
+        RefreshLibraryCards();
+    }
+
     private void OnTagEditorTagCheckChanged(object sender, RoutedEventArgs e)
     {
         if (sender is not CheckBox { Tag: LibraryTag tag } check || _tagEditorGame is not { } game) return;
         var ids = game.TagIds ??= new List<string>();
+        var wasTagged = ids.Any(id => string.Equals(id, tag.Id, StringComparison.OrdinalIgnoreCase));
+        var wantTagged = check.IsChecked == true;
+        if (wasTagged == wantTagged) return;
         ids.RemoveAll(id => string.Equals(id, tag.Id, StringComparison.OrdinalIgnoreCase));
-        if (check.IsChecked == true) ids.Add(tag.Id);
+        if (wantTagged) ids.Add(tag.Id);
         HideTagEditorMessage();
-        _vm.Library.Save();
+        if (!_vm.Library.TrySave(out var error))
+        {
+            ids.RemoveAll(id => string.Equals(id, tag.Id, StringComparison.OrdinalIgnoreCase));
+            if (wasTagged) ids.Add(tag.Id);
+            check.IsChecked = wasTagged;
+            RefreshLibraryCards();
+            ThemedDialog.Error(this, "未能保存标签勾选，原设置保持不变。\n" + error, "保存失败");
+            return;
+        }
         RefreshLibraryCards();
     }
 
@@ -736,16 +1020,17 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
 
     private void TryAddTagFromEditor()
     {
-        if (_tagEditorGame is not { } game) return;
-        if (!_tagStore.TryCreate(NewTagNameBox.Text, _newTagColorHex, out var created, out var error) || created is null)
+        LibraryTag? created;
+        string error;
+        var ok = _tagEditorGame is { } game
+            ? LibraryTagCoordinator.TryCreateTagForGame(_vm.Library, _tagStore, game.Id, NewTagNameBox.Text, _newTagColorHex, out created, out error)
+            : _tagStore.TryCreate(NewTagNameBox.Text, _newTagColorHex, out created, out error);
+        if (!ok || created is null)
         {
             ShowTagEditorMessage(error);
             return;
         }
 
-        var ids = game.TagIds ??= new List<string>();
-        if (!ids.Any(id => string.Equals(id, created.Id, StringComparison.OrdinalIgnoreCase))) ids.Add(created.Id);
-        _vm.Library.Save();
         NewTagNameBox.Text = "";
         HideTagEditorMessage();
         _tagFilterSignature = "";
@@ -760,26 +1045,17 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
 
     private void OnTagEditorDeleteTagClick(object sender, RoutedEventArgs e)
     {
-        if (sender is not Button { Tag: LibraryTag tag } || _tagEditorGame is null) return;
+        if (sender is not Button { Tag: LibraryTag tag }) return;
         if (!ThemedDialog.Confirm(this,
                 $"从标签库删除标签「{tag.Name}」？\n会同时从所有游戏移除该标签，不影响游戏文件。",
                 "删除标签"))
             return;
-        if (!_tagStore.TryDelete(tag.Id, out var error))
+        if (!LibraryTagCoordinator.TryDeleteTag(_vm.Library, _tagStore, tag.Id, out var error))
         {
             ShowTagEditorMessage(error);
             return;
         }
 
-        var changed = false;
-        var seen = new HashSet<GameEntry>();
-        foreach (var game in _vm.Games.Concat(_vm.Library.Games))
-        {
-            if (!seen.Add(game) || game.TagIds is not { } ids) continue;
-            if (ids.RemoveAll(id => string.Equals(id, tag.Id, StringComparison.OrdinalIgnoreCase)) > 0)
-                changed = true;
-        }
-        if (changed) _vm.Library.Save();
         if (string.Equals(_tagFilterId, tag.Id, StringComparison.OrdinalIgnoreCase)) _tagFilterId = null;
         _tagFilterSignature = "";
         HideTagEditorMessage();
@@ -849,6 +1125,8 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
                 TranslateLimitHint.Text = matched > displayLimit
                     ? $"当前匹配 {matched:N0} 条，列表仅显示前 {displayLimit:N0} 条，请用搜索或筛选缩小范围"
                     : "";
+            if (TranslateEmptyState is not null)
+                TranslateEmptyState.Visibility = matched == 0 ? Visibility.Visible : Visibility.Collapsed;
         }
         catch { }
     }
@@ -869,9 +1147,38 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         _translateSearchDebounce.Start();
     }
 
+    private void OnClearTranslateFiltersClick(object sender, RoutedEventArgs e)
+    {
+        _translateFilter = 0;
+        _translateSearchDebounce.Stop();
+        if (TranslateSearchBox is not null && TranslateSearchBox.Text.Length > 0) TranslateSearchBox.Text = "";
+        if (TranslateAllChipText?.Parent is Button allButton) UpdateChipGroup(allButton, "0");
+        RefreshTranslateRows();
+    }
+
+    private readonly Dictionary<TextBox, string> _translationEditSnapshots = new();
+
+    private void OnTranslationEditorGotFocus(object sender, RoutedEventArgs e)
+    {
+        if (sender is TextBox { DataContext: Segment seg } tb)
+        {
+            if (!_translationEditSnapshots.ContainsKey(tb))
+                _translationEditSnapshots[tb] = seg.Translated ?? "";
+            _vm.ProofreadSelectedSegment = seg;
+        }
+    }
+
     private void OnTranslationEditorLostFocus(object sender, RoutedEventArgs e)
     {
         if (_vm.Project is null) return;
+        var segment = (sender as TextBox)?.DataContext as Segment;
+        string? oldSnapshot = null;
+        var newText = (sender as TextBox)?.Text;
+        if (sender is TextBox textBox && segment is not null && _translationEditSnapshots.TryGetValue(textBox, out var oldValue))
+        {
+            oldSnapshot = oldValue;
+            _translationEditSnapshots.Remove(textBox);
+        }
         // 失焦不立刻同步写整个项目 JSON（大项目可达40MB）；合并650ms防抖，切游戏/关窗时兜底落盘。
         _pendingEditProject = _vm.Project;
         _editSaveDebounce.Stop();
@@ -879,6 +1186,16 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         _vm.MarkTranslationsEdited();
         Dispatcher.BeginInvoke(new Action(() =>
         {
+            try
+            {
+                if (segment is not null && oldSnapshot is not null && !string.Equals(oldSnapshot, segment.Translated ?? "", StringComparison.Ordinal))
+                {
+                    // TwoWay 绑定在 LostFocus 时写回；若此刻绑定已同步则记录历史，否则用 Commit 写回并记录。
+                    if (!_vm.NotifyTranslationEdited(segment, oldSnapshot, "inline") && newText is not null)
+                        _vm.CommitTranslationEdit(segment, newText, "inline");
+                }
+            }
+            catch { }
             try { UpdateTranslateMetrics(); RefreshTranslateRows(); } catch { }
         }), System.Windows.Threading.DispatcherPriority.Background);
     }
@@ -1212,6 +1529,26 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
 
     private List<GlossaryEntry> SelectedGlossary() =>
         GlossaryDataGrid?.SelectedItems.OfType<GlossaryEntry>().ToList() ?? new List<GlossaryEntry>();
+
+    private void OnGlossarySelectionChanged(object sender, SelectionChangedEventArgs e) => UpdateGlossaryActionButtons();
+
+    private void OnGlossarySuggestionAddClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { Tag: GlossarySuggestionRow row }) _vm.AddSuggestion(row);
+    }
+
+    private void UpdateGlossaryActionButtons()
+    {
+        var hasSelection = SelectedGlossary().Count > 0;
+        foreach (var button in new[]
+                 {
+                     GlossaryDeleteSelectedButton, GlossaryEnableSelectedButton, GlossaryDisableSelectedButton,
+                     GlossaryLockSelectedButton, GlossaryUnlockSelectedButton
+                 })
+        {
+            if (button is not null) button.IsEnabled = hasSelection;
+        }
+    }
 
     private void OnGlossaryDeleteSelected(object sender, RoutedEventArgs e) => _vm.DeleteGlossaryRange(SelectedGlossary());
     private void OnGlossaryEnableSelected(object sender, RoutedEventArgs e) => _vm.SetGlossaryEnabled(SelectedGlossary(), true);

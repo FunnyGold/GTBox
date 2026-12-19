@@ -1,0 +1,80 @@
+[
+    {
+        "hwnd":  "0x4607D0",
+        "visible":  true,
+        "title":  "GTBox",
+        "cls":  "HwndWrapper[GTBox;;128c006c-c404-4971-ac6a-6c84d850c6f1]"
+    },
+    {
+        "hwnd":  "0x4608C4",
+        "visible":  true,
+        "title":  "GTBox — 游戏翻译工作台",
+        "cls":  "HwndWrapper[GTBox;;55948f60-114b-426f-a921-fa5148d65934]"
+    },
+    {
+        "hwnd":  "0x2C09FC",
+        "visible":  false,
+        "title":  "Hidden Window",
+        "cls":  "HwndWrapper[GTBox;;c70d6449-bda1-4926-bf05-0e32c0a5bfaf]"
+    },
+    {
+        "hwnd":  "0x142077C",
+        "visible":  false,
+        "title":  "GroupyListen20196",
+        "cls":  "Static"
+    },
+    {
+        "hwnd":  "0x90098A",
+        "visible":  false,
+        "title":  "",
+        "cls":  "HwndWrapper[GTBox;;1165585c-1895-431f-8e81-cb02988775fb]"
+    },
+    {
+        "hwnd":  "0x2DB076C",
+        "visible":  false,
+        "title":  "",
+        "cls":  "HwndWrapper[GTBox;;d8fa4088-4835-44fb-8a31-297e1b8888a0]"
+    },
+    {
+        "hwnd":  "0xD70890",
+        "visible":  false,
+        "title":  "SystemResourceNotifyWindow",
+        "cls":  "HwndWrapper[GTBox;;06a6da89-7cdd-45c6-b393-4d7fc4f488c9]"
+    },
+    {
+        "hwnd":  "0x9F0958",
+        "visible":  false,
+        "title":  "MediaContextNotificationWindow",
+        "cls":  "HwndWrapper[GTBox;;a3988e37-5049-4219-98bd-19f4d6e3f7bf]"
+    },
+    {
+        "hwnd":  "0x290A00",
+        "visible":  false,
+        "title":  "CiceroUIWndFrame",
+        "cls":  "CiceroUIWndFrame"
+    },
+    {
+        "hwnd":  "0x210908",
+        "visible":  false,
+        "title":  "MSCTFIME UI",
+        "cls":  "MSCTFIME UI"
+    },
+    {
+        "hwnd":  "0x16108D2",
+        "visible":  false,
+        "title":  "Default IME",
+        "cls":  "IME"
+    },
+    {
+        "hwnd":  "0x3F09B8",
+        "visible":  false,
+        "title":  "CiceroUIWndFrame",
+        "cls":  "CiceroUIWndFrame"
+    },
+    {
+        "hwnd":  "0x470672",
+        "visible":  false,
+        "title":  "Default IME",
+        "cls":  "IME"
+    }
+]

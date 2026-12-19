@@ -96,6 +96,15 @@ public sealed partial class MainViewModel
             return;
         }
 
+        // P0-1：MV/MZ/Twine 的「注入运行」由 GTBox 内置运行时宿主（WebView2）加载，不启动游戏 exe，
+        // 自研日区启动无法通过进程注入生效。旧 library.json 可能残留 RunInJapanese=true：
+        // 这里明确记录并提示，但继续按普通宿主运行，绝不把“设置已开”当成日区已生效。
+        if (game.RunInJapanese && (plan.Mode == RuntimeHostMode.WebFile || plan.Mode == RuntimeHostMode.StaticHttp))
+        {
+            GTBox.Core.Log.Warn($"《{game.DisplayTitle}》的日区启动设置对内置运行时宿主（{plan.Mode}）不生效：该路线不启动游戏 exe。");
+            StatusText = "提示：内置运行时宿主不启动游戏 exe，日区启动设置对该路线不生效";
+        }
+
         var project = Project;
         if (project is null)
         {
@@ -114,7 +123,13 @@ public sealed partial class MainViewModel
 
         if (plan.Mode == RuntimeHostMode.Embed)
         {
-            if (!injectOnly && translated > 0)
+            // P1-A（M-3）：只有真正靠“启动前写回”的传统原生引擎才在启动前询问/应用写回。
+            //  - Unity：走 XUnity 运行时导出 + 本地后端（改长度会破坏 Unity 资源序列化，不该引导写回）；
+            //  - Godot：优先运行时覆盖包（不改原文件）；失败时由 NativeHostWindow 可见提示并询问是否写回降级；
+            //  - Ren'Py：写官方 translate 覆盖层，无需改游戏文件（失败时准备结果里会说明）。
+            var engineId = (game.EngineId ?? "").ToLowerInvariant();
+            var usesWritebackFirst = engineId is not ("unity" or "godot" or "renpy");
+            if (!injectOnly && translated > 0 && usesWritebackFirst)
             {
                 var applyFirst = Ui.Confirm(
                     $"「{game.DisplayTitle}」有 {translated:N0} 条已翻译。\n\n" +

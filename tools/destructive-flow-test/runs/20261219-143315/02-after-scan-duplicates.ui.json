@@ -1,0 +1,257 @@
+{
+    "at":  "2026-12-19T14:33:21.8435364+08:00",
+    "title":  "GTBox — 游戏翻译工作台",
+    "texts":  [
+                  "GT",
+                  "GTBox",
+                  "游戏翻译工作台",
+                  "01",
+                  "游戏库",
+                  "02",
+                  "翻译中心",
+                  "03",
+                  "术语表",
+                  "04",
+                  "工具箱",
+                  "05",
+                  "设置",
+                  "06",
+                  "更新与关于",
+                  "本地优先 · 运行时注入",
+                  "v1.85.42",
+                  "命令面板 Ctrl+K",
+                  "GTBox — 游戏翻译工作台",
+                  "—",
+                  "□",
+                  "✕",
+                  "TRANSLATION · 翻译",
+                  "翻译中心",
+                  "DemoMv 破坏性回归",
+                  " · ",
+                  "已译 2 / 3（66.7%）",
+                  "漏翻检查",
+                  "试翻一段",
+                  "翻译并导出 JSON",
+                  "提取文本",
+                  "开始翻译",
+                  "停止",
+                  "导入译文…",
+                  "导出 CSV",
+                  "导出 JSONL",
+                  "导出分片",
+                  "导出 JSON",
+                  "整包翻译…",
+                  "扫描重复原文",
+                  "补齐重复译文",
+                  "1 组重复 · 多出 1 条 · 可补齐 1 条（列表按重复次数排序，最多显示 200 组）",
+                  "写回游戏文件…",
+                  "撤销上次写回",
+                  "还原最近备份…",
+                  "地图与队列…",
+                  "空 · 在下方「翻译队列」里加入地图后再执行",
+                  "01 提取",
+                  "项目文本已提取",
+                  "02 翻译",
+                  "已译 2 / 3（66.7%）",
+                  "03 导出 JSON",
+                  "翻译完成后导出给注入/备份使用",
+                  "04 运行（注入）",
+                  "注入运行或启动验证（默认路线）",
+                  "3",
+                  "总条目",
+                  "2",
+                  "已译",
+                  "67%",
+                  "进度",
+                  "1",
+                  "待译（见项目进度）",
+                  "0",
+                  "失败",
+                  "全部 3",
+                  "待翻译 1",
+                  "已翻译 2",
+                  "失败 0",
+                  "#",
+                  "原文 · ORIGINAL",
+                  "译文 · TRANSLATION",
+                  "状态",
+                  "000",
+                  "旅の人、　ようこそ。",
+                  "已翻译",
+                  "001",
+                  "旅の人、 ようこそ。",
+                  "待翻译",
+                  "002",
+                  "よくぞここまで来たな、勇者よ。",
+                  "已翻译",
+                  "PROGRESS · 进度",
+                  "67%",
+                  "已译 2 / 3（66.7%）",
+                  "下一步",
+                  "· 翻译完成后自动打开 JSON 导出保存对话框",
+                  "· 默认走注入运行，不再自动回写游戏文件",
+                  "翻译并导出 JSON",
+                  "仅导出已译 JSON",
+                  "仅本地模型 · 文本不离开本机"
+              ],
+    "buttons":  [
+                    {
+                        "name":  "命令面板 Ctrl+K",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "折叠到任务栏",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "放大或还原窗口",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "关闭窗口",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "漏翻检查",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "试翻一段",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "翻译并导出 JSON",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "提取文本",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "开始翻译",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "停止翻译",
+                        "enabled":  false,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "导入译文",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "导出CSV",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "导出JSONL",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "导出分片",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "导出完整JSON",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "整包翻译",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "扫描重复原文",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "补齐重复译文",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "写回游戏文件",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "撤销上次写回",
+                        "enabled":  false,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "还原最近备份",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "展开地图与队列面板",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "全部 3",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "待翻译 1",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "已翻译 2",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "失败 0",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "翻译并导出 JSON",
+                        "enabled":  true,
+                        "offscreen":  false
+                    },
+                    {
+                        "name":  "仅导出已译 JSON",
+                        "enabled":  true,
+                        "offscreen":  false
+                    }
+                ],
+    "edits":  [
+                  {
+                      "value":  "",
+                      "offscreen":  false
+                  },
+                  {
+                      "value":  "旅行者，欢迎。",
+                      "offscreen":  false
+                  },
+                  {
+                      "value":  "",
+                      "offscreen":  false
+                  },
+                  {
+                      "value":  "竟能来到这里啊，勇者。",
+                      "offscreen":  false
+                  }
+              ]
+}

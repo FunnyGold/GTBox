@@ -67,6 +67,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         Glossary.Load();
         ReloadGlossary();
         Cache.Load();
+        RefreshStorageWarning();
 
         foreach (var g in Library.Games.OrderByDescending(x => x.LastLaunchAt).ThenBy(x => x.Title))
             Games.Add(g);
@@ -230,6 +231,9 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             if (dispatcher is null) RestoreLast();
             else dispatcher.BeginInvoke(new Action(RestoreLast), DispatcherPriority.ApplicationIdle);
         }
+        // 封面收尾：库加载完成后，按设置自动在后台为已有但缺封面的条目补素材/图标封面（不阻塞首帧、不启动游戏）。
+        // 候选与失败/已清除记忆由 Cover.cs 统一处理；默认 AutoCoverOnLaunch=true，关闭则完全不排启动补全。
+        ScheduleStartupCoverBackfill();
     }
 
     /// <summary>扫描进行中（不包含其它 Busy 操作）；取消按钮与重复扫描限制都跟它联动。</summary>
@@ -898,6 +902,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             OnPropertyChanged(nameof(MaxTokens));
             OnPropertyChanged(nameof(PromptPricePerMillion));
             OnPropertyChanged(nameof(CompletionPricePerMillion));
+            OnPropertyChanged(nameof(ProviderEnabled));
+            OnPropertyChanged(nameof(FallbackChainSummaryText));
             SaveSettingsDebounced();
         }
     }
@@ -911,6 +917,20 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         get => Settings.GetProvider(Settings.ProviderId).ApiKey;
         set { Settings.GetProvider(Settings.ProviderId).ApiKey = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+    }
+
+    /// <summary>该引擎是否允许作为备用回退引擎（H4 FallbackProvider.BuildPlan 会跳过 Enabled=false 的引擎；不影响手动选为主引擎）。</summary>
+    public bool ProviderEnabled
+    {
+        get => Settings.GetProvider(Settings.ProviderId).Enabled;
+        set
+        {
+            if (Settings.GetProvider(Settings.ProviderId).Enabled == value) return;
+            Settings.GetProvider(Settings.ProviderId).Enabled = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(FallbackChainSummaryText));
+            SaveSettingsDebounced();
+        }
     }
 
     public string BaseUrl
@@ -1133,7 +1153,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             OffsetY = EmbedCalibrationOffsetY,
             ScalePercent = EmbedCalibrationScalePercent
         });
-        SettingsStore.Save(Settings);
+        if (!TrySaveSettings("保存本游戏校准")) return;
         Ui.Info($"已把当前校准存给「{SelectedGame.DisplayTitle}」：\n" +
                 $"偏移 {EmbedCalibrationOffsetX},{EmbedCalibrationOffsetY}  缩放 {EmbedCalibrationScalePercent}%\n\n" +
                 "只对这个游戏生效；其它游戏仍用全局默认。");
@@ -1146,7 +1166,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         if (SelectedGame is null) return;
         Settings.SetEmbedCalibration(SelectedGame.Id, null);
-        SettingsStore.Save(Settings);
+        if (!TrySaveSettings("清除本游戏校准")) return;
         Ui.Info($"已清除「{SelectedGame.DisplayTitle}」的专用校准，改回全局默认。");
     }, () => SelectedGame is not null);
     private RelayCommand? _clearCalib;
@@ -1267,8 +1287,15 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
     public RelayCommand ResetHostOverlayPositionsCommand => _resetOverlayPos ??= new RelayCommand(() =>
     {
-        Settings.HostOverlayButtonPositions.Clear();
-        SettingsStore.Save(Settings);
+        var oldPositions = Settings.HostOverlayButtonPositions is null
+            ? new Dictionary<string, string>()
+            : new Dictionary<string, string>(Settings.HostOverlayButtonPositions);
+        Settings.HostOverlayButtonPositions?.Clear();
+        if (!TrySaveSettings("重置悬浮按钮位置"))
+        {
+            Settings.HostOverlayButtonPositions = oldPositions;
+            return;
+        }
         Ui.Info("已重置全部游戏的悬浮按钮位置。\n下次打开宿主时回到游戏区右下角。");
         StatusText = "已重置悬浮按钮位置";
     });
@@ -1382,17 +1409,77 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         set { Settings.AutoBackupBeforePatch = value; OnPropertyChanged(); SaveSettingsDebounced(); }
     }
 
-    public bool InstallRuntimePlugin
+    public string CacheStats => $"缓存 {Cache.Count} 条译文";
+
+    /// <summary>P0-2：启动读取时 Settings/Library 的禁写或损坏留档状态（空串=正常）。供主界面提示，不改变任何视觉布局。</summary>
+    public string StorageWarning { get; private set; } = "";
+    public bool HasStorageWarning => StorageWarning.Length > 0;
+
+    private void RefreshStorageWarning()
     {
-        get => Settings.InstallRuntimePlugin;
-        set { Settings.InstallRuntimePlugin = value; OnPropertyChanged(); SaveSettingsDebounced(); }
+        var lines = new List<string>();
+        if (SettingsStore.IsWriteBlocked(Settings))
+            lines.Add("设置文件暂时无法读取或损坏留档失败，本次不会覆盖原文件，请稍后重试。（" +
+                      (SettingsStore.LastLoadError ?? "尚未成功读取") + "）");
+        if (Library.IsWriteBlocked)
+            lines.Add("游戏库文件暂时无法读取或损坏留档失败，本次不会覆盖原文件，请稍后重试。（" +
+                      (Library.LastLoadError ?? "尚未成功读取") + "）");
+        else if (!string.IsNullOrEmpty(Library.LastCorruptArchivePath))
+            lines.Add("游戏库文件曾损坏，原文件已留档到：" + Library.LastCorruptArchivePath);
+        var text = string.Join("\n", lines);
+        if (string.Equals(text, StorageWarning, StringComparison.Ordinal)) return;
+        StorageWarning = text;
+        OnPropertyChanged(nameof(StorageWarning));
+        OnPropertyChanged(nameof(HasStorageWarning));
     }
 
-    public string CacheStats => $"缓存 {Cache.Count} 条译文";
+    private void ReportStorageError(string action, Exception ex, bool showDialog = true)
+    {
+        var msg = action + "失败：" + ex.Message;
+        Log.Error(msg);
+        StatusText = action + "失败，原数据未被覆盖";
+        if (showDialog)
+        {
+            try { Ui.Error(msg); } catch (Exception uiEx) { Log.Error("显示存储错误提示失败：" + uiEx.Message); }
+        }
+        RefreshStorageWarning();
+    }
+
+    /// <summary>P0-2：受控保存设置；StorageWriteException 转成可见错误，返回 false 时调用方不得进入成功状态。</summary>
+    private bool TrySaveSettings(string action, bool showDialog = true)
+    {
+        try
+        {
+            SettingsStore.Save(Settings);
+            RefreshStorageWarning();
+            return true;
+        }
+        catch (StorageWriteException ex)
+        {
+            ReportStorageError(action, ex, showDialog);
+            return false;
+        }
+    }
+
+    /// <summary>P0-2：受控保存游戏库；StorageWriteException 转成可见错误，返回 false 时调用方不得进入成功状态。</summary>
+    private bool TrySaveLibrary(string action, bool showDialog = true)
+    {
+        try
+        {
+            Library.Save();
+            RefreshStorageWarning();
+            return true;
+        }
+        catch (StorageWriteException ex)
+        {
+            ReportStorageError(action, ex, showDialog);
+            return false;
+        }
+    }
 
     public void SaveSettings()
     {
-        SettingsStore.Save(Settings);
+        TrySaveSettings("保存设置");
         Glossary.Save();
         Cache.Save(true);
     }
@@ -1401,14 +1488,15 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     private void SaveSettingsDebounced()
     {
         var app = System.Windows.Application.Current;
-        if (app is null) { SettingsStore.Save(Settings); return; }
+        if (app is null) { TrySaveSettings("保存设置", showDialog: false); return; }
         if (_settingsSaveTimer is null)
         {
             _settingsSaveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(450) };
             _settingsSaveTimer.Tick += (_, _) =>
             {
                 _settingsSaveTimer!.Stop();
-                try { SettingsStore.Save(Settings); } catch { }
+                // 防抖后台保存：失败写日志/状态栏，不打断用户连续输入；下一次改动会再次尝试。
+                TrySaveSettings("保存设置", showDialog: false);
             };
         }
         _settingsSaveTimer.Stop();
@@ -1434,29 +1522,76 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
         if (!File.Exists(path)) return;
 
-        await Task.Run(() =>
+        await Task.Run(async () =>
         {
-            var det = EngineDetector.Detect(path);
-            var entry = new GameEntry
+            await _coverMutationGate.WaitAsync().ConfigureAwait(false);
+            string? generatedCover = null;
+            var keepGeneratedCover = false;
+            try
             {
-                Id = LibraryStore.ComputeId(path),
-                ExePath = det.ExePath,
-                RootDir = det.RootDir,
-                EngineId = det.EngineId,
-                EngineName = det.EngineName,
-                Title = det.Title,
-                AddedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
-            };
-            var added = Library.AddOrUpdate(entry);
-            App.Current.Dispatcher.Invoke(() =>
+                var det = EngineDetector.Detect(path);
+                var entry = new GameEntry
+                {
+                    Id = LibraryStore.ComputeId(path),
+                    ExePath = det.ExePath,
+                    RootDir = det.RootDir,
+                    EngineId = det.EngineId,
+                    EngineName = det.EngineName,
+                    Title = det.Title,
+                    AddedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
+                };
+                try
+                {
+                    // 自动封面在后台线程生成（此处已是 Task.Run），且先于入库：新条目一次保存就带“素材封面”。
+                    // 已存在的记录只要 CoverPath 非空就完全跳过，避免重新生成覆盖/删除用户已有封面。
+                    // 生成失败或无可用素材/图标时安静保持无封面，绝不挡住入库。
+                    var existing = Library.Get(entry.Id) ?? Library.FindByRoot(entry.RootDir);
+                    var needsCover = existing is null || string.IsNullOrWhiteSpace(existing.CoverPath);
+                    if (needsCover && !Library.IsWriteBlocked)
+                    {
+                        var cover = TryGenerateAutoCover(entry);
+                        if (cover is not null)
+                        {
+                            generatedCover = cover.Value.path;
+                            entry.CoverPath = generatedCover;
+                        }
+                    }
+
+                    GameEntry added;
+                    try
+                    {
+                        added = Library.AddOrUpdate(entry);
+                        keepGeneratedCover = true;
+                    }
+                    catch (StorageWriteException ex)
+                    {
+                        // Core 已回滚本次内存新增/修改；在 UI 线程显示可读错误，不进入“已添加”成功状态。
+                        await RunOnUiAsync(() => ReportStorageError("添加游戏并保存游戏库", ex)).ConfigureAwait(false);
+                        return;
+                    }
+                    await RunOnUiAsync(() =>
+                    {
+                        if (!Games.Any(g => g.Id == added.Id)) Games.Add(added);
+                        RebuildFilteredGames();
+                        SelectedGame = added;
+                        PageIndex = 0;
+                        OnPropertyChanged(nameof(GameCountText));
+                        StatusText = $"已添加《{added.Title}》· 识别为 {added.EngineName}（{det.Reason}）";
+                        RefreshCoverPresentation(added);
+                    }).ConfigureAwait(false);
+                }
+                finally
+                {
+                    // 只有入库未成功、且内存/记录中没有任何条目引用这张新图时才删除本次生成的文件。
+                    if (!keepGeneratedCover && generatedCover is not null &&
+                        !Library.Games.Any(g => string.Equals(g.CoverPath, generatedCover, StringComparison.OrdinalIgnoreCase)))
+                        CoverService.DeleteCoverFile(generatedCover);
+                }
+            }
+            finally
             {
-                if (!Games.Any(g => g.Id == added.Id)) Games.Add(added);
-                RebuildFilteredGames();
-                SelectedGame = added;
-                PageIndex = 0;
-                OnPropertyChanged(nameof(GameCountText));
-                StatusText = $"已添加《{added.Title}》· 识别为 {added.EngineName}（{det.Reason}）";
-            });
+                _coverMutationGate.Release();
+            }
         });
     }
 
@@ -1505,35 +1640,73 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 var count = 0;
                 var skipped = 0;
                 var processed = 0;
-                foreach (var det in found)
+                // 只为合并前没有封面记录的条目排后台补图；已有封面（含用户手动设置的）一律不排、不覆盖。
+                var pendingCoverIds = new List<string>();
+                try
                 {
-                    processed++;
-                    // 防御：单个结果缺少主程序路径时只跳过它并记日志，不让 ComputeId("") 抛异常拖垮整批合并。
-                    if (string.IsNullOrWhiteSpace(det.ExePath))
+                    foreach (var det in found)
                     {
-                        skipped++;
-                        Log.Warn($"扫描结果缺少 ExePath，已跳过：{det.EngineId} / {det.RootDir}");
+                        processed++;
+                        // 防御：单个结果缺少主程序路径时只跳过它并记日志，不让 ComputeId("") 抛异常拖垮整批合并。
+                        if (string.IsNullOrWhiteSpace(det.ExePath))
+                        {
+                            skipped++;
+                            Log.Warn($"扫描结果缺少 ExePath，已跳过：{det.EngineId} / {det.RootDir}");
+                            if (processed % 20 == 0) await Task.Yield();
+                            continue;
+                        }
+                        var entry = new GameEntry
+                        {
+                            Id = LibraryStore.ComputeId(det.ExePath),
+                            ExePath = det.ExePath,
+                            RootDir = det.RootDir,
+                            EngineId = det.EngineId,
+                            EngineName = det.EngineName,
+                            Title = det.Title,
+                            AddedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
+                        };
+                        var existing = Library.Get(entry.Id) ?? Library.FindByRoot(entry.RootDir);
+                        var needsCover = existing is null || string.IsNullOrWhiteSpace(existing.CoverPath);
+                        var added = Library.AddOrUpdate(entry, save: false);
+                        if (needsCover) pendingCoverIds.Add(added.Id);
+                        if (!Games.Any(g => g.Id == added.Id)) Games.Add(added);
+                        count++;
+                        // 分批让出 UI：大量结果时 Library/Games 的集合通知不会连续霸占调度队列。
                         if (processed % 20 == 0) await Task.Yield();
-                        continue;
                     }
-                    var entry = new GameEntry
+                    if (skipped > 0) Log.Warn($"扫描合并共跳过 {skipped} 条缺少 ExePath 的无效结果");
+                    if (count > 0)
                     {
-                        Id = LibraryStore.ComputeId(det.ExePath),
-                        ExePath = det.ExePath,
-                        RootDir = det.RootDir,
-                        EngineId = det.EngineId,
-                        EngineName = det.EngineName,
-                        Title = det.Title,
-                        AddedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
-                    };
-                    var added = Library.AddOrUpdate(entry, save: false);
-                    if (!Games.Any(g => g.Id == added.Id)) Games.Add(added);
-                    count++;
-                    // 分批让出 UI：大量结果时 Library/Games 的集合通知不会连续霸占调度队列。
-                    if (processed % 20 == 0) await Task.Yield();
+                        try
+                        {
+                            Library.Save();
+                            RefreshStorageWarning();
+                            // 合并与保存全部成功后，才在后台且不等待地补封面；不改变扫描完成/取消语义。
+                            // 若保存失败会在下面 return，不会启动补图，也不会出现“库里没有却生成封面”的情况。
+                            if (pendingCoverIds.Count > 0) StartAutoCoverBackfill(pendingCoverIds);
+                        }
+                        catch (StorageWriteException ex)
+                        {
+                            // 保存失败：重新读取磁盘已成功落盘的库，丢弃本次尚未保存的扫描合并结果，避免界面显示半状态。
+                            Refresh();
+                            ScanProgressPercent = 0;
+                            ScanProgressText = "扫描结果未保存";
+                            ReportStorageError("保存扫描到的游戏", ex);
+                            completionText = StatusText;
+                            return;
+                        }
+                    }
                 }
-                if (skipped > 0) Log.Warn($"扫描合并共跳过 {skipped} 条缺少 ExePath 的无效结果");
-                if (count > 0) Library.Save();
+                catch (StorageWriteException ex)
+                {
+                    // 例如读取失败后 Library 处于禁写：Core 已在 AddOrUpdate 前拒绝，没有新增任何游戏。
+                    Refresh();
+                    ScanProgressPercent = 0;
+                    ScanProgressText = "扫描结果未保存";
+                    ReportStorageError("保存扫描到的游戏", ex);
+                    completionText = StatusText;
+                    return;
+                }
                 RebuildFilteredGames();
                 OnPropertyChanged(nameof(GameCountText));
                 var suffix = skipped > 0 ? $"，跳过 {skipped} 条无效结果" : "";
@@ -1582,36 +1755,59 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public void Refresh()
     {
         Library.Load();
+        RefreshStorageWarning();
         Games.Clear();
         foreach (var g in Library.Games.OrderByDescending(x => x.LastLaunchAt).ThenBy(x => x.Title)) Games.Add(g);
         RebuildFilteredGames();
         OnPropertyChanged(nameof(GameCountText));
-        StatusText = $"已刷新，共 {Games.Count} 个游戏";
+        StatusText = Library.IsWriteBlocked
+            ? "游戏库读取失败，已禁止写入并保留原文件；请稍后重试"
+            : $"已刷新，共 {Games.Count} 个游戏";
+        // 手动刷新/目录变化后同样补缺：已失败或用户清除过的条目由轻量记忆跳过，不会每次刷新重复读素材。
+        ScheduleStartupCoverBackfill();
     }
 
     private async Task RemoveGameAsync()
     {
         if (SelectedGame is null) return;
         if (!Ui.Confirm($"从库中移除《{SelectedGame.Title}》？\n（只移除记录，不删除游戏文件，翻译记录会保留）")) return;
-        Library.Remove(SelectedGame.Id);
-        Games.Remove(SelectedGame);
+        var removing = SelectedGame;
+        if (!Library.TryRemove(removing.Id, out var removeError))
+        {
+            // Core 已恢复内存被删条目；界面集合保持原样，不进入“已移除”状态。
+            ReportStorageError("从游戏库移除", new StorageWriteException(removeError));
+            return;
+        }
+        Games.Remove(removing);
         SelectedGame = null;
         RebuildFilteredGames();
         OnPropertyChanged(nameof(GameCountText));
         await Task.CompletedTask;
     }
 
-    private void LaunchGame()
+    private async void LaunchGame()
     {
         if (SelectedGame is null) return;
         if (SelectedGame.RunInJapanese)
         {
-            if (!TryLaunchGameInJapanese(SelectedGame, out var localeMessage))
+            var launching = SelectedGame;
+            StatusText = $"正在以日区启动《{launching.Title}》…";
+            try
             {
-                Ui.Error(localeMessage);
-                return;
+                var (ok, localeMessage) = await TryLaunchGameInJapaneseAsync(launching);
+                if (!ok)
+                {
+                    StatusText = "以日区启动失败";
+                    Ui.Error(localeMessage);
+                    return;
+                }
+                StatusText = localeMessage;
             }
-            StatusText = localeMessage;
+            catch (Exception ex)
+            {
+                StatusText = "以日区启动失败";
+                Ui.Error("以日区启动失败：" + ex.Message);
+            }
             return;
         }
         try
@@ -1630,10 +1826,19 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 psi.Environment.Remove("ELECTRON_RUN_AS_NODE");
             }
             Process.Start(psi);
-            SelectedGame.LastLaunchAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
-            Library.Save();
+            var launchGame = SelectedGame;
+            var oldLastLaunchAt = launchGame.LastLaunchAt;
+            launchGame.LastLaunchAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+            if (!TrySaveLibrary("保存启动记录"))
+            {
+                // 进程已经启动成功，不能误报“启动失败”；仅回滚未落盘的启动时间并说明记录未保存。
+                launchGame.LastLaunchAt = oldLastLaunchAt;
+                OnPropertyChanged(nameof(SelectedGame));
+                StatusText = $"游戏《{launchGame.Title}》已启动，但启动记录未保存（原游戏库未被覆盖）";
+                return;
+            }
             OnPropertyChanged(nameof(SelectedGame));
-            StatusText = "已启动《" + SelectedGame.Title + "》";
+            StatusText = "已启动《" + launchGame.Title + "》";
         }
         catch (Exception ex)
         {
@@ -1824,15 +2029,20 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         using var trialBusy = AcquireBusy("试翻");
         BusyText = $"正在试翻 {sample.Total} 条文本…";
         _cts = new CancellationTokenSource();
+        var trialService = new TranslationService();
         try
         {
-            await new TranslationService().RunAsync(sample, Settings, Glossary, Cache, _ => true, null, _cts.Token, preview: true);
+            // P1-B：试翻是真实模型请求（preview 只是不读写缓存/不计术语命中），必须与手动/队列一样进 usage 总账。
+            var (_, trialUsage) = await RunTranslationWithUsageAccountingAsync(
+                () => trialService.RunAsync(sample, Settings, Glossary, Cache, _ => true, null, _cts.Token, preview: true),
+                () => RecordRunTranslationUsage(trialService));
             if (_cts.IsCancellationRequested || Project != project) return;
             var pairs = string.Join("\n\n", sample.Segments.Select(s => s.Original + "\n" +
                 (s.Failed ? "失败 · " + s.Error : s.Translated)));
             var title = $"试翻一段 · {first.ShortFile} · {sample.DoneCount}/{sample.Total}";
+            var titleWithUsage = title + (trialUsage.Length > 0 ? " · " + trialUsage : "");
             if (sample.DoneCount == 0 || originals.All(s => s.HasTranslation))
-                Ui.Info(title + "\n\n" + pairs);
+                Ui.Info(titleWithUsage + "\n\n" + pairs);
             else if (Ui.Confirm(pairs + "\n\n将成功的译文填入项目中的空白项？", title))
             {
                 foreach (var (original, trial) in originals.Zip(sample.Segments))
@@ -1846,9 +2056,17 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 ApplyFilter();
                 RefreshStats();
             }
-            StatusText = title;
+            StatusText = titleWithUsage;
         }
-        catch (OperationCanceledException) { StatusText = "已停止试翻"; }
+        catch (OperationCanceledException)
+        {
+            if (trialService.BudgetStopped)
+            {
+                StatusText = "已达 token 预算上限，已停止试翻";
+                Ui.Info($"累计 token 已达到预算上限（预算 {Settings.UsageBudgetTokens:N0}），试翻已停止；已产生的 usage 已记入累计。");
+            }
+            else StatusText = "已停止试翻";
+        }
         finally { _cts.Dispose(); _cts = null; }
     }
 
@@ -2029,13 +2247,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     /// 是否落盘/生成摘要由调用方统一处理。纯设置操作，便于自测直接断言 Settings.Usage*Total。
     /// </summary>
     internal static bool AccumulateRunTranslationUsage(AppSettings settings, TranslationService service)
-    {
-        if (!service.RunHasTokenUsage) return false;
-        settings.UsagePromptTokensTotal += service.RunPromptTokens;
-        settings.UsageCompletionTokensTotal += service.RunCompletionTokens;
-        settings.UsageRequestsTotal += service.RunUsageResponses;
-        return true;
-    }
+        => UsageLedger.Accumulate(settings, service);
 
     /// <summary>Medium2：一次 run 入账后的“本轮 + 累计”摘要；无 usage 时返回空串（与旧 RecordTranslationUsage 文案一致）。</summary>
     internal static string FormatRunTranslationUsageSummary(AppSettings settings, TranslationService service, ProviderSettings ps)
@@ -2091,6 +2303,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         BusyText = "队列执行中…"; ProgressPercent = 0;
         _cts = new CancellationTokenSource();
         var service = new TranslationService();
+        BeginTaskControl(service, null);
         var budgetStopped = false;
         int index = 0;
         try
@@ -2098,6 +2311,13 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             foreach (var item in pending)
             {
                 _cts.Token.ThrowIfCancellationRequested();
+                await WaitTaskControlGateAsync(_cts.Token);
+                // P1-B：队列每项开始前重新做预算预检，避免下一项先发出至少一批请求才发现已超预算。
+                if (UsageLedger.IsBudgetReached(Settings))
+                {
+                    budgetStopped = true;
+                    throw new OperationCanceledException("累计 token 已达到预算上限，队列停止。");
+                }
                 index++;
                 var sw = System.Diagnostics.Stopwatch.StartNew();
                 void Record(string result) => RecordQueueHistory(item, result, sw);
@@ -2110,6 +2330,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                     : await Task.Run(() => ProjectStore.Load(item.GameId));
                 if (project is null) { item.Status = "还没有提取文本"; Record(item.Status); continue; }
 
+                SetTaskControlProject(project);
                 var files = item.MapIds.Select(MapCatalog.FileNameOf).ToHashSet(StringComparer.OrdinalIgnoreCase);
                 bool InFiles(Segment s) => files.Any(f => s.File.EndsWith(f, StringComparison.OrdinalIgnoreCase));
 
@@ -2198,6 +2419,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
         catch (OperationCanceledException)
         {
+            if (service.BudgetStopped) budgetStopped = true;
             foreach (var q in pending.Where(q => q.Status.StartsWith("翻译中") || q.Status.StartsWith("回写") || q.Status == "待处理"))
                 q.Status = "已取消";
             if (budgetStopped)
@@ -2214,6 +2436,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
         finally
         {
+            EndTaskControl();
             SaveQueue();
             _cts?.Dispose(); _cts = null;
         }
@@ -2237,9 +2460,10 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         project.SourceLang = Settings.SourceLang;
         project.TargetLang = Settings.TargetLang;
         project.ProviderId = Settings.ProviderId;
+        var service = new TranslationService();
+        BeginTaskControl(service, project);
         try
         {
-            var service = new TranslationService();
             var lastUiProgress = 0L;
             var progress = new Progress<TranslationProgress>(p =>
             {
@@ -2292,6 +2516,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
         catch (OperationCanceledException)
         {
+            if (service.BudgetStopped) budgetStopped = true;
             if (budgetStopped)
             {
                 StatusText = "已达 token 预算上限，已停止翻译（已完成的部分已保存）";
@@ -2306,6 +2531,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
         finally
         {
+            EndTaskControl();
             _cts?.Dispose(); _cts = null;
             ApplyFilter();
             // 翻译过程会累计术语命中次数，刷新一下表格（顺手把命中次数落盘）
@@ -2323,6 +2549,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
     private void Stop()
     {
+        OnTaskControlStopRequested();
         _cts?.Cancel();
         StatusText = "正在停止…";
     }
@@ -3158,8 +3385,16 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             Ui.Info("请先填写 API Key。");
             return;
         }
+        // P1-B：测试连接同样会真实请求模型并计费：预算已达上限时先拦截，成功/失败产生的 usage 在 finally 入总账。
+        if (UsageLedger.IsBudgetReached(Settings))
+        {
+            Ui.Info($"累计 token 已达到预算上限（{UsageLedger.CumulativeTokens(Settings):N0} / {Settings.UsageBudgetTokens:N0}），已阻止测试请求。\n请到「设置」页提高预算上限或清零累计后再试。");
+            PageIndex = 4;
+            return;
+        }
         using var testProviderBusy = AcquireBusy("测试翻译引擎");
         BusyText = "正在测试翻译引擎…";
+        ProviderContext? testCtx = null;
         try
         {
             using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(Math.Max(10, Settings.TimeoutSeconds)) };
@@ -3169,6 +3404,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 Settings = ps, Http = http, TimeoutSeconds = Settings.TimeoutSeconds,
                 GlossaryHint = UseGlossary ? Glossary.Hint(SelectedGame?.Id) : ""
             };
+            testCtx = ctx;
             var sample = Settings.SourceLang == "ja" ? "こんにちは、勇者よ。" : "Hello, hero.";
             var result = await provider.TranslateBatchAsync(new[] { sample }, Settings.SourceLang == "auto" ? "ja" : Settings.SourceLang,
                 Settings.TargetLang, ctx, CancellationToken.None);
@@ -3186,6 +3422,14 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         {
             StatusText = "测试失败";
             Ui.Error($"引擎「{provider.Name}」测试失败：\n{ex.Message}");
+        }
+        finally
+        {
+            if (testCtx is not null && UsageLedger.Accumulate(Settings, testCtx))
+            {
+                try { SaveSettingsDebounced(); RefreshStats(); }
+                catch (Exception ex) { Log.Warn("测试连接 usage 入账后刷新失败：" + ex.Message); }
+            }
         }
     }
 
@@ -3781,7 +4025,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                              s.Translated.Contains(SearchText, StringComparison.OrdinalIgnoreCase));
         int limit = 3000;
         foreach (var s in q.Take(limit)) Segments.Add(s);
-        if (q.Count() > limit) StatusText = $"列表只显示前 {limit} 条，请用搜索缩小范围";
+        // 列表截断只影响显示，不该覆盖调用方刚刚写入的“翻译完成/已停止/预算中止”等状态文案。
+        if (q.Count() > limit) Log.Info($"列表只显示前 {limit} 条（当前筛选共 {q.Count()} 条）；请用搜索缩小范围");
         RefreshLanguageHistogram();
         RefreshStats();
     }

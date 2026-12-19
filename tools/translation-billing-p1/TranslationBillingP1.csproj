@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <!-- 与 App 同名，才能使用 Core 的 InternalsVisibleTo("GTBox") 注入 HttpClient 的自测入口。 -->
+    <AssemblyName>GTBox</AssemblyName>
+    <RootNamespace>GTBox.P1B.Harness</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\GTBox.Core\GTBox.Core.csproj" />
+    <!-- twoproc 是独立的双进程回归工程（有自己的 Program.cs / obj / bin），不并入本 harness。 -->
+    <Compile Remove="twoproc\**" />
+    <None Remove="twoproc\**" />
+  </ItemGroup>
+
+</Project>

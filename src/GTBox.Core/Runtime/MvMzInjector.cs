@@ -37,32 +37,24 @@ public static class MvMzInjector
         return port;
     }
 
+    /// <summary>
+    /// 构造「普通启动」（直接启动游戏 exe，带调试端口）的 ProcessStartInfo。
+    /// 注意：这里不处理日区启动——日区启动必须由 <see cref="LaunchAsync"/> 通过 OwnLocaleSupport（注入 + 回执校验）完成，
+    /// 不能从 ProcessStartInfo 走 Process.Start（否则会变成普通启动）。目前只有 CLI inject 会走到本类的日区分支；
+    /// GTBox 主界面的 MV/MZ「注入运行」是 WebView2 内置宿主，不启动 exe，见 OwnLocaleSupport.Evaluate 的说明。
+    /// </summary>
     public static ProcessStartInfo BuildStartInfo(GameEntry game, int port)
     {
         var portArgument = $"--remote-debugging-port={port}";
-        ProcessStartInfo psi;
-        if (game.RunInJapanese)
+        var exe = game.ExePath;
+        var psi = new ProcessStartInfo(exe)
         {
-            // 日语区：由 Locale Emulator 的 LEProc 启动 NW.js 游戏，并把调试端口参数原样带给游戏；
-            // 返回的 ProcessStartInfo 的 FileName 是 LEProc.exe，调用方拿到的 Process 是 LEProc（等待游戏退出）。
-            string configuredPath;
-            try { configuredPath = SettingsStore.Load().LocaleEmulatorPath ?? ""; }
-            catch { configuredPath = ""; }
-            psi = LocaleEmulator.BuildStartInfo(game, configuredPath, portArgument, out var leError)
-                  ?? throw new InvalidOperationException(leError);
-        }
-        else
-        {
-            var exe = game.ExePath;
-            psi = new ProcessStartInfo(exe)
-            {
-                WorkingDirectory = Path.GetDirectoryName(exe) ?? game.RootDir,
-                UseShellExecute = false,
-                RedirectStandardOutput = false,
-                RedirectStandardError = false,
-                Arguments = portArgument
-            };
-        }
+            WorkingDirectory = Path.GetDirectoryName(exe) ?? game.RootDir,
+            UseShellExecute = false,
+            RedirectStandardOutput = false,
+            RedirectStandardError = false,
+            Arguments = portArgument
+        };
         // 本机会话注入 ELECTRON_RUN_AS_NODE；MV/MZ 跑在 NW.js 上，带着它会以 Node 模式启动然后直接退出
         var toRemove = new List<string>();
         foreach (string key in psi.EnvironmentVariables.Keys)
@@ -105,18 +97,45 @@ public static class MvMzInjector
             return result;
         }
 
+        var useLocale = game.RunInJapanese;
+        if (useLocale)
+        {
+            // 自研日区启动预检：原生 x64 且 Hook 组件随包落地才继续；不支持就明确报错，不启动普通进程。
+            var support = OwnLocaleSupport.EvaluateExecutable(game.ExePath);
+            if (!support.Supported)
+            {
+                result.Error = support.Reason;
+                return result;
+            }
+        }
+
         var port = PickFreePort();
         result.Port = port;
         log?.Invoke($"启动游戏（调试端口 {port}，词典 {dict.Entries.Count} 条）…");
         Process? process;
-        try
+        if (useLocale)
         {
-            process = Process.Start(BuildStartInfo(game, port));
+            // OwnLocale 启动同步等进程内回执（最长约 25 秒），放后台线程；成功判定必须回执实测 ACP=932 / LCID=0x0411。
+            var outcome = await Task.Run(() =>
+                OwnLocaleSupport.LaunchProcess(game, $"--remote-debugging-port={port}"));
+            if (!outcome.Ok || outcome.Process is null)
+            {
+                result.Error = outcome.Message;
+                return result;
+            }
+            process = outcome.Process;
         }
-        catch (Exception ex)
+        else
         {
-            result.Error = "启动游戏失败：" + ex.Message;
-            return result;
+            try
+            {
+                process = Process.Start(BuildStartInfo(game, port));
+            }
+            catch (Exception ex)
+            {
+                result.Error = "启动游戏失败：" + ex.Message;
+                return result;
+            }
         }
         if (process is null) { result.Error = "启动游戏失败"; return result; }
         result.Process = process;
@@ -124,11 +143,11 @@ public static class MvMzInjector
         var wsUrl = await WaitForTargetAsync(port, readyTimeoutSeconds, ct);
         if (wsUrl is null)
         {
-            if (game.RunInJapanese)
+            if (useLocale)
             {
-                // 日语区路径：收掉本次启动的 LEProc 进程树（含它启动的游戏），普通路径保持原有行为不变。
+                // 日区启动路径：收掉本次启动的进程树（含其子进程），普通路径保持原有行为不变。
                 try { if (!process.HasExited) { process.Kill(true); process.WaitForExit(3000); } } catch { }
-                result.Error = "游戏没有开放调试端口（NW.js 版本过旧或被禁用；也可能 Locale Emulator 未能启动游戏）";
+                result.Error = "游戏没有开放调试端口（NW.js 版本过旧或被禁用；也可能自研日区启动后的游戏未正常运行）";
             }
             else
             {

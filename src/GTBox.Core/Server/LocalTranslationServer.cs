@@ -17,6 +17,7 @@ public sealed class LocalTranslationServer : IDisposable
 {
     private readonly AppSettings _settings;
     private readonly GlossaryStore _glossary;
+    private readonly Action<AppSettings>? _onUsageChanged;
 
     /// <summary>本游戏 ID：让「本游戏」术语也生效；null 表示只用全局术语。</summary>
     public string? GameId { get; set; }
@@ -47,12 +48,14 @@ public sealed class LocalTranslationServer : IDisposable
 
     public string Url => $"http://127.0.0.1:{Port}";
 
-    public LocalTranslationServer(int port, AppSettings settings, GlossaryStore glossary, TranslationCache cache)
+    public LocalTranslationServer(int port, AppSettings settings, GlossaryStore glossary, TranslationCache cache,
+        Action<AppSettings>? onUsageChanged = null)
     {
         Port = port;
         _settings = settings;
         _glossary = glossary;
         _cache = cache;
+        _onUsageChanged = onUsageChanged;
     }
 
     public (bool ok, string message) Start()
@@ -209,10 +212,10 @@ public sealed class LocalTranslationServer : IDisposable
         }
 
         var input = texts[^1];
-        var (ok, translated, error) = await TranslateOneAsync(input, _settings.SourceLang, _settings.TargetLang, ct);
-        if (!ok)
+        var result = await TranslateOneWithUsageAsync(input, _settings.SourceLang, _settings.TargetLang, ct);
+        if (!result.Ok)
         {
-            await WriteJsonAsync(stream, 502, ErrorJson(error));
+            await WriteJsonAsync(stream, 502, ErrorJson(result.Error));
             return;
         }
 
@@ -231,25 +234,66 @@ public sealed class LocalTranslationServer : IDisposable
                     ["message"] = new JsonObject
                     {
                         ["role"] = "assistant",
-                        ["content"] = translated
+                        ["content"] = result.Text
                     }
                 }
             },
             ["usage"] = new JsonObject
             {
-                ["prompt_tokens"] = 0,
-                ["completion_tokens"] = 0,
-                ["total_tokens"] = 0
+                ["prompt_tokens"] = result.PromptTokens,
+                ["completion_tokens"] = result.CompletionTokens,
+                ["total_tokens"] = result.TotalTokens
             }
         };
         await WriteJsonAsync(stream, 200, payload.ToJsonString(JsonOpts));
+    }
+
+    /// <summary>单条翻译结果 + 本次真实 usage（供 /v1/chat/completions 回给调用方）。</summary>
+    /// <remarks>H4：新增诊断字段均为 init 可选属性，旧 6 参构造与解构保持不变。</remarks>
+    public sealed record ServerTranslationResult(
+        bool Ok, string Text, string Error,
+        long PromptTokens, long CompletionTokens, long TotalTokens)
+    {
+        /// <summary>H4：实际产出译文（或最后失败）的引擎 Id；缓存命中/预算拦截/空文本时为当前主引擎 Id。</summary>
+        public string ProviderId { get; init; } = "";
+        /// <summary>H4：实际产出译文（或最后失败）的引擎显示名；剪贴板等调用方可用它展示真实引擎。</summary>
+        public string ProviderName { get; init; } = "";
+        /// <summary>H4：本次请求真实发给引擎的尝试次数（缓存命中/入口预算拦截/空文本为 0）。</summary>
+        public int Attempts { get; init; }
+        /// <summary>H4：主引擎失败后实际尝试过的备用引擎次数（成功或失败都计入）。</summary>
+        public int FallbackAttempts { get; init; }
+        /// <summary>H4：最终是否由备用引擎成功产出译文。</summary>
+        public bool FallbackUsed { get; init; }
+        /// <summary>H4：链上每次失败尝试的中文摘要（已脱敏、不含请求头）；成功时只含被回退掉的失败。</summary>
+        public IReadOnlyList<string> AttemptErrors { get; init; } = Array.Empty<string>();
     }
 
     /// <summary>单条翻译：先查缓存，再走 provider。</summary>
     public async Task<(bool ok, string text, string error)> TranslateOneAsync(
         string text, string from, string to, CancellationToken ct)
     {
-        if (string.IsNullOrWhiteSpace(text)) return (true, text, "");
+        var r = await TranslateOneWithUsageAsync(text, from, to, ct);
+        return (r.Ok, r.Text, r.Error);
+    }
+
+    /// <summary>
+    /// P1-B：单条翻译完整结果。先按文件时间戳刷新术语表/查缓存，再走 provider；
+    /// 真实 usage 统一记入共享 AppSettings 总账并受预算约束（缓存命中不计费）。
+    /// H4：配置了可用备用链时，主引擎失败按 ProviderFallback.BuildPlan 顺序切换备用（错误分类与主翻译一致）；
+    /// 空链/全被跳过时与旧版完全一致，只尝试主引擎一次。
+    /// </summary>
+    public async Task<ServerTranslationResult> TranslateOneWithUsageAsync(
+        string text, string from, string to, CancellationToken ct)
+    {
+        var currentName = TranslationProviders.NameOf(_settings.ProviderId);
+        if (string.IsNullOrWhiteSpace(text))
+            return new ServerTranslationResult(true, text, "", 0, 0, 0)
+            {
+                ProviderId = _settings.ProviderId, ProviderName = currentName
+            };
+
+        // 本机服务启动时加载的术语表只是快照；每次请求前按文件时间戳刷新，用户改完术语无需重启服务。
+        if (_settings.UseGlossary) _glossary.RefreshIfChanged();
 
         // 先保护控制码，再保护术语（两者用不同括号，互不干扰）
         var (step1, codeMap) = _settings.ProtectControlCodes
@@ -267,24 +311,167 @@ public sealed class LocalTranslationServer : IDisposable
         if (_settings.CacheEnabled && _cache.TryGet(key, out var hit) && !string.IsNullOrWhiteSpace(hit))
         {
             Interlocked.Increment(ref _cacheHits);
-            return (true, hit, "");
+            return new ServerTranslationResult(true, hit, "", 0, 0, 0)
+            {
+                ProviderId = _settings.ProviderId, ProviderName = currentName
+            };
         }
 
-        var provider = TranslationProviders.Create(_settings.ProviderId);
-        var ps = _settings.GetProvider(_settings.ProviderId);
-        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(Math.Max(10, _settings.TimeoutSeconds)) };
-        var ctx = new ProviderContext
+        // 预算检查放在真正发请求前的最后一步（缓存命中不消耗 token，不受限制）。
+        if (UsageLedger.IsBudgetReached(_settings))
         {
-            Settings = ps,
-            Http = http,
-            TimeoutSeconds = _settings.TimeoutSeconds,
-            GlossaryHint = _settings.UseGlossary ? _glossary.Hint(GameId) : ""
-        };
+            var used = UsageLedger.CumulativeTokens(_settings);
+            return new ServerTranslationResult(false, "",
+                $"累计 token 已达到预算上限（{used:N0} / {_settings.UsageBudgetTokens:N0}），已阻止本机翻译服务继续请求。" +
+                "请到「设置」页提高预算上限或清零累计。", 0, 0, 0)
+            {
+                ProviderId = _settings.ProviderId, ProviderName = currentName
+            };
+        }
+
+        // H4：复用主翻译链同一套计划（去重/停用/缺 Key/付费保护均在 BuildPlan 内过滤并给出跳过原因）。
+        var plan = ProviderFallback.BuildPlan(_settings);
+        var candidates = new List<ProviderSettings>(plan.Fallbacks.Count + 1) { plan.Primary };
+        candidates.AddRange(plan.Fallbacks);
+        var chainMode = plan.Fallbacks.Count > 0;
+        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(Math.Max(10, _settings.TimeoutSeconds)) };
+        var glossaryHint = _settings.UseGlossary ? _glossary.Hint(GameId) : "";
+        long up = 0, uc = 0, ut = 0;
+        var failures = new List<string>();
+        Exception? lastError = null;
+        var attempts = 0;
+        var lastProviderId = plan.Primary.Id;
+        var lastProviderName = currentName;
+        var served = false;
+        var servedByFallback = false;
+        var budgetStopped = false;
 
         try
         {
-            var result = await provider.TranslateBatchAsync(new[] { protectedText }, from, to, ctx, ct);
-            var translated = result.FirstOrDefault() ?? "";
+            IReadOnlyList<string>? result = null;
+            for (var ci = 0; ci < candidates.Count; ci++)
+            {
+                var isFallback = ci > 0;
+                var cand = candidates[ci];
+                if (isFallback)
+                {
+                    // 用户取消优先于一切；预算在每次回退前按最新总账复查（失败尝试的 usage 已在 finally 入账）。
+                    if (ct.IsCancellationRequested) break;
+                    if (UsageLedger.IsBudgetReached(_settings))
+                    {
+                        budgetStopped = true;
+                        Log.Warn($"本机服务：回退前达到 token 预算上限（累计 {UsageLedger.CumulativeTokens(_settings):N0} / {_settings.UsageBudgetTokens:N0}），不再尝试下一个引擎");
+                        break;
+                    }
+                }
+
+                var candProvider = TranslationProviders.Create(cand.Id);
+                lastProviderId = cand.Id;
+                lastProviderName = candProvider.Name;
+                var ctx = new ProviderContext
+                {
+                    Settings = cand,
+                    Http = http,
+                    TimeoutSeconds = _settings.TimeoutSeconds,
+                    GlossaryHint = glossaryHint
+                };
+                attempts++;
+                Exception? attemptError = null;
+                IReadOnlyList<string>? attemptResult = null;
+                try
+                {
+                    attemptResult = await candProvider.TranslateBatchAsync(new[] { protectedText }, from, to, ctx, ct);
+                    if (chainMode && (attemptResult is null || attemptResult.Count != 1 || string.IsNullOrWhiteSpace(attemptResult[0])))
+                    {
+                        // 回退模式下把“成功状态但空/条数不对”归为无效响应，交由同一分类器决定是否切下一个引擎。
+                        throw attemptResult is null || attemptResult.Count != 1
+                            ? new TranslationException($"返回条数不匹配（期望 1，实际 {attemptResult?.Count ?? 0}）", "count_mismatch")
+                            : new TranslationException("引擎返回空译文", "invalid_response");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    attemptError = ex;
+                }
+                finally
+                {
+                    // 每次尝试独立上下文：失败/取消时已产生的 usage 也照常入账且只入账一次；
+                    // 成功后回给调用方的 usage 是本次成功尝试的真实值（总账包含链上所有尝试）。
+                    up = ctx.AccumulatedPromptTokens;
+                    uc = ctx.AccumulatedCompletionTokens;
+                    ut = ctx.AccumulatedTotalTokens;
+                    RecordServerUsage(ctx);
+                }
+
+                if (attemptError is null)
+                {
+                    result = attemptResult;
+                    served = true;
+                    servedByFallback = isFallback;
+                    break;
+                }
+
+                lastError = attemptError;
+                var role = isFallback ? $"备用引擎「{candProvider.Name}」" : $"主引擎「{candProvider.Name}」";
+                var kind = ProviderFallback.Classify(attemptError, ct);
+                var scrubbed = ProviderFallback.ScrubSecret(ProviderFallback.Brief(attemptError), cand.ApiKey);
+                failures.Add($"{role}：{scrubbed}");
+                Log.Warn($"本机服务：{role}失败（{kind}，第 {attempts} 次尝试）：{scrubbed}");
+
+                if (!chainMode || ci >= candidates.Count - 1) break;
+                // 用户取消绝不继续回退；预算在下一轮顶部复查并熔断。
+                if (ct.IsCancellationRequested) break;
+                if (UsageLedger.IsBudgetReached(_settings)) continue;
+                if (!ProviderFallback.CanFallback(attemptError, ct))
+                {
+                    failures.Add($"（{ProviderFallback.NoFallbackReason(attemptError)}，未尝试后续备用引擎）");
+                    break;
+                }
+                Log.Info($"本机服务：「{candProvider.Name}」不可用，正在尝试备用引擎「{TranslationProviders.NameOf(candidates[ci + 1].Id)}」");
+            }
+
+            if (!served)
+            {
+                if (budgetStopped)
+                {
+                    // 回退前预算熔断：中文提示含「预算上限」，与入口预算预检一样不计入 provider 错误次数。
+                    var used = UsageLedger.CumulativeTokens(_settings);
+                    return new ServerTranslationResult(false, "",
+                        $"累计 token 已达到预算上限（{used:N0} / {_settings.UsageBudgetTokens:N0}），已阻止本机翻译服务继续请求后续备用引擎。" +
+                        "请到「设置」页提高预算上限或清零累计。", up, uc, ut)
+                    {
+                        ProviderId = lastProviderId, ProviderName = lastProviderName,
+                        Attempts = attempts, FallbackAttempts = Math.Max(0, attempts - 1),
+                        AttemptErrors = failures
+                    };
+                }
+                if (ct.IsCancellationRequested)
+                {
+                    Interlocked.Increment(ref _errors);
+                    return new ServerTranslationResult(false, "", lastError?.Message ?? "操作已取消", up, uc, ut)
+                    {
+                        ProviderId = lastProviderId, ProviderName = lastProviderName,
+                        Attempts = attempts, FallbackAttempts = Math.Max(0, attempts - 1),
+                        AttemptErrors = failures
+                    };
+                }
+                Interlocked.Increment(ref _errors);
+                // 空链/全跳过：保持旧版错误文案（仅最后异常消息，不追加角色前缀）；配置了回退链时聚合主/备每项失败原因。
+                var errorText = chainMode
+                    ? (failures.Count > 0 ? string.Join("\n", failures) : (lastError?.Message ?? "返回条数不匹配"))
+                    : (lastError?.Message ?? "未知错误");
+                return new ServerTranslationResult(false, "", errorText, up, uc, ut)
+                {
+                    ProviderId = lastProviderId, ProviderName = lastProviderName,
+                    Attempts = attempts, FallbackAttempts = Math.Max(0, attempts - 1),
+                    AttemptErrors = failures
+                };
+            }
+
+            if (failures.Count > 0)
+                Log.Warn($"本机服务：已回退到「{lastProviderName}」（{string.Join("；", failures.Select(f => ProviderFallback.OneLine(f)))}）");
+
+            var translated = result?.FirstOrDefault() ?? "";
             if (translated.Length > 0 && _settings.UseGlossary)
                 translated = _glossary.Restore(translated, map, GameId);
             if (translated.Length > 0 && _settings.ProtectControlCodes)
@@ -304,13 +491,33 @@ public sealed class LocalTranslationServer : IDisposable
                 _cache.Set(key, translated);
                 _cache.Save();
             }
-            return (true, translated, "");
+            return new ServerTranslationResult(true, translated, "", up, uc, ut)
+            {
+                ProviderId = lastProviderId, ProviderName = lastProviderName,
+                Attempts = attempts, FallbackAttempts = Math.Max(0, attempts - 1),
+                FallbackUsed = servedByFallback, AttemptErrors = failures
+            };
         }
         catch (Exception ex)
         {
             Interlocked.Increment(ref _errors);
-            return (false, "", ex.Message);
+            return new ServerTranslationResult(false, "", ex.Message, up, uc, ut)
+            {
+                ProviderId = lastProviderId, ProviderName = lastProviderName,
+                Attempts = attempts, FallbackAttempts = Math.Max(0, attempts - 1),
+                AttemptErrors = failures
+            };
         }
+    }
+
+    /// <summary>把一次本机服务请求的真实 usage 累加进共享设置总账，并通知宿主/落盘。</summary>
+    private void RecordServerUsage(ProviderContext ctx)
+    {
+        if (!UsageLedger.Accumulate(_settings, ctx)) return;
+        try { _onUsageChanged?.Invoke(_settings); }
+        catch (Exception ex) { Log.Warn("本机翻译服务写入 usage 总账回调失败：" + ex.Message); }
+        // 命令行 serve 没有 UI 回调：自行安全落盘（SettingsStore 有三方合并 + 锁，失败只记日志）。
+        if (_onUsageChanged is null) UsageLedger.TryPersist(_settings, "本机翻译服务保存 usage 总账");
     }
 
     private string HealthJson()
