@@ -1,4 +1,4 @@
-Add-Type -AssemblyName UIAutomationClient
+﻿Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
 $exe = 'E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe'
 $data = 'E:\Downloads\DeepSeek\gtbox-audit-20261218\destructive-flow\data'

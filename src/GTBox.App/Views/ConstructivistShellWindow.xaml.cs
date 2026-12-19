@@ -112,12 +112,14 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         _vm = new MainViewModel(this, loadProjectsInBackground: true);
         _tagStore.Load();
         _vm.CoverChanged += OnCoverChanged;
+        _vm.ProofreadDataChanged += OnProofreadDataChanged;
         DataContext = _vm;
         _editSaveDebounce.Tick += (_, _) => FlushPendingProjectSave();
         CoverConverter.CoverReady += OnCoverReady;
         Closed += (_, _) =>
         {
             _vm.CoverChanged -= OnCoverChanged;
+            _vm.ProofreadDataChanged -= OnProofreadDataChanged;
             CoverConverter.CoverReady -= OnCoverReady;
             FlushPendingProjectSave();
             try { ProjectSaveQueue.FlushAllAsync().GetAwaiter().GetResult(); } catch { }
@@ -225,6 +227,12 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         {
             e.Handled = true;
             QueueMapPanel.Visibility = Visibility.Collapsed;
+            return;
+        }
+        if (e.Key == Key.Escape && ProofreadPanel is { Visibility: Visibility.Visible })
+        {
+            e.Handled = true;
+            ProofreadPanel.Visibility = Visibility.Collapsed;
             return;
         }
         if (e.Key == Key.K && (Keyboard.Modifiers & ModifierKeys.Control) != 0)
@@ -683,6 +691,37 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         QueueMapPanel.Visibility = QueueMapPanel.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
     }
 
+    private void OnToggleProofreadPanelClick(object sender, RoutedEventArgs e)
+    {
+        if (ProofreadPanel is null) return;
+        ProofreadPanel.Visibility = ProofreadPanel.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void OnProofreadPreviewClick(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var preview = _vm.FindReplacePreview(TranslateRows.ToList());
+            if (!string.IsNullOrWhiteSpace(preview.Error))
+                ThemedDialog.Error(this, preview.Error, "查找替换预览");
+        }
+        catch (Exception ex)
+        {
+            ThemedDialog.Error(this, "查找替换预览失败：" + ex.Message, "查找替换预览");
+        }
+    }
+
+    private void OnProofreadDataChanged()
+    {
+        void Apply()
+        {
+            try { UpdateTranslateMetrics(); } catch { }
+            try { RefreshTranslateRows(); } catch { }
+        }
+        if (Dispatcher.CheckAccess()) Dispatcher.BeginInvoke(new Action(Apply), System.Windows.Threading.DispatcherPriority.Background);
+        else Dispatcher.BeginInvoke(new Action(Apply), System.Windows.Threading.DispatcherPriority.Background);
+    }
+
     private void OpenTagEditor(GameEntry? game)
     {
         _tagEditorGame = game;
@@ -1115,9 +1154,29 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         RefreshTranslateRows();
     }
 
+    private readonly Dictionary<TextBox, string> _translationEditSnapshots = new();
+
+    private void OnTranslationEditorGotFocus(object sender, RoutedEventArgs e)
+    {
+        if (sender is TextBox { DataContext: Segment seg } tb)
+        {
+            if (!_translationEditSnapshots.ContainsKey(tb))
+                _translationEditSnapshots[tb] = seg.Translated ?? "";
+            _vm.ProofreadSelectedSegment = seg;
+        }
+    }
+
     private void OnTranslationEditorLostFocus(object sender, RoutedEventArgs e)
     {
         if (_vm.Project is null) return;
+        var segment = (sender as TextBox)?.DataContext as Segment;
+        string? oldSnapshot = null;
+        var newText = (sender as TextBox)?.Text;
+        if (sender is TextBox textBox && segment is not null && _translationEditSnapshots.TryGetValue(textBox, out var oldValue))
+        {
+            oldSnapshot = oldValue;
+            _translationEditSnapshots.Remove(textBox);
+        }
         // 失焦不立刻同步写整个项目 JSON（大项目可达40MB）；合并650ms防抖，切游戏/关窗时兜底落盘。
         _pendingEditProject = _vm.Project;
         _editSaveDebounce.Stop();
@@ -1125,6 +1184,16 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         _vm.MarkTranslationsEdited();
         Dispatcher.BeginInvoke(new Action(() =>
         {
+            try
+            {
+                if (segment is not null && oldSnapshot is not null && !string.Equals(oldSnapshot, segment.Translated ?? "", StringComparison.Ordinal))
+                {
+                    // TwoWay 绑定在 LostFocus 时写回；若此刻绑定已同步则记录历史，否则用 Commit 写回并记录。
+                    if (!_vm.NotifyTranslationEdited(segment, oldSnapshot, "inline") && newText is not null)
+                        _vm.CommitTranslationEdit(segment, newText, "inline");
+                }
+            }
+            catch { }
             try { UpdateTranslateMetrics(); RefreshTranslateRows(); } catch { }
         }), System.Windows.Threading.DispatcherPriority.Background);
     }

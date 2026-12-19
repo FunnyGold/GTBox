@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.85.42" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.85.43" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -772,6 +772,10 @@
                                 ToolTip="展开/收起地图选择与翻译队列面板（按地图翻译、入队、开始队列、自动回写）" AutomationProperties.Name="展开地图与队列面板">
                             <TextBlock Text="地图与队列…" Foreground="#17140F" FontSize="10.5"/>
                         </Button>
+                        <Button x:Name="ProofreadToggleButton" Click="OnToggleProofreadPanelClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                                ToolTip="展开/收起校对安全网（查找替换预览、应用、撤销；撤销上条译文编辑）" AutomationProperties.Name="展开查找替换面板">
+                            <TextBlock Text="查找替换…" Foreground="#17140F" FontSize="10.5"/>
+                        </Button>
                         <TextBlock Text="{Binding QueueSummaryText}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,0,2" MaxWidth="220" TextTrimming="CharacterEllipsis" ToolTip="{Binding QueueSummaryText}"/>
                     </WrapPanel>
                     <!-- 地图与队列面板：新 Shell 曾无入口；直接复用已有 Maps/TranslationQueue/命令，不新增后端。 -->
@@ -812,6 +816,45 @@
                                                 <TextBlock Grid.Column="2" Text="{Binding Status}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center"/>
                                                 <TextBlock Grid.Column="3" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center"><Run Text="{Binding Done, Mode=OneWay}"/><Run Text="/"/><Run Text="{Binding Total, Mode=OneWay}"/></TextBlock>
                                             </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </StackPanel>
+                    </Border>
+                    <!-- 校对安全网：查找替换预览/应用/撤销 + 单条译文编辑撤销（后端 MainViewModel.FindReplace.cs；主代理接线）。 -->
+                    <Border x:Name="ProofreadPanel" Visibility="Collapsed" Margin="0,8,0,0" Background="#EFE6D4" BorderBrush="#17140F" BorderThickness="2" Padding="10,8"
+                            AutomationProperties.AutomationId="ProofreadPanel" AutomationProperties.Name="查找替换面板">
+                        <StackPanel>
+                            <WrapPanel Orientation="Horizontal">
+                                <TextBlock Text="查找" Foreground="#17140F" FontWeight="Bold" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,5,4"/>
+                                <TextBox Style="{StaticResource CSearchBox}" Width="170" Height="30" Margin="0,0,10,4" Text="{Binding FindReplaceFind, UpdateSourceTrigger=PropertyChanged}" ToolTip="要查找的译文内容（不支持跨条目）" AutomationProperties.Name="查找内容"/>
+                                <TextBlock Text="替换为" Foreground="#17140F" FontWeight="Bold" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,5,4"/>
+                                <TextBox Style="{StaticResource CSearchBox}" Width="170" Height="30" Margin="0,0,10,4" Text="{Binding FindReplaceWith, UpdateSourceTrigger=PropertyChanged}" ToolTip="替换后的文本；留空=删除匹配内容（受保护的控制码/占位符不会被破坏）" AutomationProperties.Name="替换为"/>
+                                <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding FindReplaceMatchCase, Mode=TwoWay}" Margin="0,0,0,4"><TextBlock Text="区分大小写" Foreground="#17140F" FontSize="10.5"/></CheckBox>
+                                <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding FindReplaceWholeWord, Mode=TwoWay}" Margin="8,0,0,4"><TextBlock Text="全词" Foreground="#17140F" FontSize="10.5"/></CheckBox>
+                                <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding FindReplaceUseRegex, Mode=TwoWay}" Margin="8,0,0,4"><TextBlock Text="正则" Foreground="#17140F" FontSize="10.5"/></CheckBox>
+                                <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding FindReplaceProtectControlCodes, Mode=TwoWay}" Margin="8,0,0,4" ToolTip="开启后替换不会改动原文里的控制码/占位符（如颜色标签、%1、{0}、⟦G1⟧ 等）；高风险变更会被跳过并说明原因"><TextBlock Text="保护控制码/占位符" Foreground="#17140F" FontSize="10.5"/></CheckBox>
+                            </WrapPanel>
+                            <WrapPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                <Button Click="OnProofreadPreviewClick" Style="{StaticResource CButtonInk}" Padding="12,3" MinHeight="0" Margin="0,0,6,4" ToolTip="只预览不改数据：按当前翻译列表的筛选范围查找，显示将改动的条目与受保护跳过项" AutomationProperties.Name="预览查找替换"><TextBlock Text="预览" Foreground="#FFFFFF" FontWeight="Bold" FontSize="10.5"/></Button>
+                                <Button Command="{Binding FindReplaceApplyCommand}" Style="{StaticResource CButtonSignal}" Padding="12,3" MinHeight="0" Margin="0,0,6,4" ToolTip="应用最近一次预览（先预览后才可用）；应用后会保存项目，可撤销"><TextBlock Text="应用替换" Foreground="#FFFFFF" FontWeight="Bold" FontSize="10.5"/></Button>
+                                <Button Command="{Binding UndoFindReplaceCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="12,3" MinHeight="0" Margin="0,0,6,4" ToolTip="撤销最近一次查找替换批次（恢复该批次所有条目的原译文并保存）" AutomationProperties.Name="撤销查找替换"><TextBlock Text="撤销替换" Foreground="#17140F" FontSize="10.5"/></Button>
+                                <Button Command="{Binding UndoLastTranslationEditCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="12,3" MinHeight="0" Margin="0,0,10,4" ToolTip="撤销当前选中条目最近一次编辑（先在译文框点选一条并修改/失焦）" AutomationProperties.Name="撤销上条编辑"><TextBlock Text="撤销上条编辑" Foreground="#17140F" FontSize="10.5"/></Button>
+                                <TextBlock Text="{Binding FindReplaceSummary}" Foreground="#17140F" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,10,4" TextWrapping="Wrap" MaxWidth="620"/>
+                            </WrapPanel>
+                            <TextBlock Text="{Binding LastTranslationEditUndo}" Foreground="#6E6758" FontSize="10.5" Margin="0,0,0,4" TextWrapping="Wrap"/>
+                            <ScrollViewer MaxHeight="108" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <ItemsControl ItemsSource="{Binding LastFindReplacePreview.Entries}" AutomationProperties.Name="查找替换预览明细">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="1" Padding="7,4" Margin="0,0,0,3">
+                                                <StackPanel>
+                                                    <TextBlock Foreground="#6E6758" FontSize="10" TextTrimming="CharacterEllipsis"><Run Text="{Binding File, Mode=OneWay}"/><Run Text=" · "/><Run Text="{Binding Locator, Mode=OneWay}"/></TextBlock>
+                                                    <TextBlock Foreground="#17140F" FontSize="11" TextWrapping="Wrap"><Run Text="{Binding Before, Mode=OneWay}"/><Run Text="  →  "/><Run Text="{Binding After, Mode=OneWay}"/></TextBlock>
+                                                    <TextBlock Foreground="#C8251C" FontSize="10" TextWrapping="Wrap" Text="{Binding BlockReason}"/>
+                                                </StackPanel>
+                                            </Border>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
@@ -923,7 +966,7 @@
                                                 <TextBlock FontFamily="Consolas" FontSize="10" Foreground="#6E6758" VerticalAlignment="Center"
                                                            Text="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}, Path=(ItemsControl.AlternationIndex), StringFormat={}{0:000}}"/>
                                                 <TextBlock Grid.Column="1" Text="{Binding Original}" Foreground="#17140F" FontSize="11.5" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
-                                            <TextBox Grid.Column="2" Style="{StaticResource CSearchBox}" Text="{Binding Translated, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Foreground="#17140F" FontSize="11.5" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="6,4" Margin="0,0,12,0" VerticalAlignment="Stretch" VerticalContentAlignment="Top" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="32" MaxHeight="96" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" LostFocus="OnTranslationEditorLostFocus" ToolTip="可直接修改译文；失焦后保存到项目；框内可上下滚动"/>
+                                            <TextBox Grid.Column="2" Style="{StaticResource CSearchBox}" Text="{Binding Translated, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Foreground="#17140F" FontSize="11.5" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="6,4" Margin="0,0,12,0" VerticalAlignment="Stretch" VerticalContentAlignment="Top" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="32" MaxHeight="96" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" GotFocus="OnTranslationEditorGotFocus" LostFocus="OnTranslationEditorLostFocus" ToolTip="可直接修改译文；失焦后保存到项目并记入单条编辑历史（可撤销上条编辑）；框内可上下滚动"/>
                                                 <TextBlock Grid.Column="3" Text="{Binding Status}" Foreground="#35583F" FontSize="10.5" FontWeight="Bold"/>
                                             </Grid>
                                         </DataTemplate>
@@ -1451,12 +1494,20 @@
                                             <TextBlock Text="关闭模型的思考过程（并非所有模型都支持）" Foreground="#17140F"/>
                                         </CheckBox>
                                         <TextBlock Text="额外参数（JSON，可留空）" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding ProviderExtra, Mode=TwoWay}" Margin="0,4,0,0"/>
+                                        <TextBlock Text="备用引擎回退链（按尝试顺序；引擎 ID 用逗号分隔，如 echo, mymemory；留空=不回退）" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0"/>
+                                        <TextBox Style="{StaticResource CSearchBox}" Text="{Binding FallbackProviderIdsText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" ToolTip="主引擎请求失败（网络/超时/429/5xx/无效响应等）时按顺序尝试这些已配置的备用引擎；401/403/额度耗尽/取消/预算耗尽不回退。未知/停用/缺 Key/未允许付费的项会被跳过并在下方说明。" AutomationProperties.Name="备用引擎回退链"/>
+                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding FallbackAllowPaidProviders, Mode=TwoWay}" Margin="0,7,0,0" ToolTip="默认关闭：只回退到免费引擎。开启后允许回退到 OpenAI 兼容/DeepL/配置了单价的引擎，可能产生额外费用">
+                                            <TextBlock Text="允许回退到可能产生额外费用的引擎（默认关）" Foreground="#17140F"/>
+                                        </CheckBox>
+                                        <TextBlock Text="{Binding FallbackChainSummaryText}" Foreground="#6E6758" FontSize="10.5" Margin="0,4,0,0" TextWrapping="Wrap" ToolTip="当前实际生效的回退顺序；跳过项与原因也会显示在这里"/>
                                         <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
                                             <Button Command="{Binding TestProviderCommand}" Style="{StaticResource CButtonSignal}" Margin="0,0,8,0"><TextBlock Text="测试连接" Foreground="#FFFFFF"/></Button>
                                             <Button Command="{Binding FetchModelsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0"><TextBlock Text="获取模型" Foreground="#17140F"/></Button>
+                                            <Button Command="{Binding CheckProviderChainCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0" ToolTip="按当前配置检查主引擎与备用链连通性：逐项发一次极小探测请求（计 usage/预算、不显示密钥），结果在下方显示"><TextBlock Text="检查主备连通性" Foreground="#17140F"/></Button>
                                             <Button Command="{Binding ApplyLanPresetCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0"><TextBlock Text="局域网预设" Foreground="#17140F"/></Button>
                                             <Button Command="{Binding RestoreDefaultParamsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F"><TextBlock Text="恢复默认参数" Foreground="#17140F"/></Button>
                                         </StackPanel>
+                                        <TextBlock Text="{Binding ProviderHealthText}" Foreground="#17140F" FontSize="10.5" FontFamily="Consolas, Microsoft YaHei UI" Margin="0,8,0,0" TextWrapping="Wrap" MaxHeight="54" ToolTip="最近一次“检查主备连通性”的逐项结果（ok/耗时/错误摘要/跳过原因）" AutomationProperties.Name="主备连通性检查结果"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="20,16">

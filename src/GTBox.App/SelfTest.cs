@@ -226,6 +226,7 @@ public static partial class SelfTest
             TestLibraryOps();
             TestLibraryTags();
             TestOwnLocaleSupport();
+            TestProofread();
             TestElectronI18nRule();
             TestGodotI18nSource();
             TestTextFilterCoverage();

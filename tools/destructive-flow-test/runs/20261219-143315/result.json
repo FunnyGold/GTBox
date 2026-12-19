@@ -1,0 +1,116 @@
+{
+    "stamp":  "20261219-143315",
+    "startedAt":  "2026-12-19T14:33:15.4163315+08:00",
+    "finishedAt":  "2026-12-19T14:33:43.1499730+08:00",
+    "repoRoot":  "E:\\Downloads\\DeepSeek\\GTBox",
+    "exe":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+    "exeSha256":  "81574747818cfca1aa6c1e2a05f82664056ff7a33660534c58bda986937dbaf5",
+    "auditRoot":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261218\\destructive-flow-r2",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261218\\destructive-flow-r2\\data",
+    "gameDir":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261218\\destructive-flow-r2\\games\\DemoMv-DF",
+    "passed":  11,
+    "failed":  1,
+    "checks":  [
+                   {
+                       "id":  "UI-01",
+                       "desc":  "启动 Debug GTBox 并进入新 Shell 翻译中心",
+                       "ok":  true,
+                       "detail":  "pid=20196 title=GTBox — 游戏翻译工作台"
+                   },
+                   {
+                       "id":  "UI-02",
+                       "desc":  "项目随游戏自动载入，翻译工具条按钮状态正确（写回/扫描/补齐/还原可用，撤销初始禁用）",
+                       "ok":  true,
+                       "detail":  "apply=True undo=False restore=True scan=True fill=True"
+                   },
+                   {
+                       "id":  "DATA-01",
+                       "desc":  "初始项目：3 条中 2 条已译，重复原文条目 df-2 为空",
+                       "ok":  true,
+                       "detail":  "已译=2"
+                   },
+                   {
+                       "id":  "DUP-01",
+                       "desc":  "UIA InvokePattern 点击「扫描重复原文」成功",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "id":  "DUP-02",
+                       "desc":  "UI 显示重复扫描结果：1 组重复、可补齐 1 条",
+                       "ok":  true,
+                       "detail":  "texts=1 组重复 · 多出 1 条 · 可补齐 1 条（列表按重复次数排序，最多显示 200 组）"
+                   },
+                   {
+                       "id":  "DUP-03",
+                       "desc":  "UIA InvokePattern 点击「补齐重复译文」成功",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "id":  "DUP-04",
+                       "desc":  "补齐后弹出 Info 提示「…补齐：1 条」并说明需回写",
+                       "ok":  true,
+                       "detail":  "已把重复原文的译文补齐：1 条。 /  / 记得点「回写」才会写进游戏文件。"
+                   },
+                   {
+                       "id":  "DUP-05",
+                       "desc":  "「补齐重复译文」把已有译文套给空条目并保存到 project JSON（df-2=旅行者，欢迎。）",
+                       "ok":  true,
+                       "detail":  "df-2=\u0027旅行者，欢迎。\u0027；已译=3/3"
+                   },
+                   {
+                       "id":  "DUP-06",
+                       "desc":  "补齐后 UI 重复状态刷新（可补齐 0 条 / 无重复）",
+                       "ok":  true,
+                       "detail":  "texts=1 组重复 · 多出 1 条 · 可补齐 0 条（列表按重复次数排序，最多显示 200 组）"
+                   },
+                   {
+                       "id":  "PATCH-01",
+                       "desc":  "UIA InvokePattern 点击「写回游戏文件…」成功",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "id":  "PATCH-02",
+                       "desc":  "写回确认框出现",
+                       "ok":  false,
+                       "detail":  "未等待到写回确认对话框"
+                   },
+                   {
+                       "id":  "LOG-01",
+                       "desc":  "本次运行日志未出现未处理异常/回写失败/保存失败/冲突",
+                       "ok":  true,
+                       "detail":  ""
+                   }
+               ],
+    "timeline":  [
+                     "14:33:15.500 准备隔离目录 AuditRoot=E:\\Downloads\\DeepSeek\\gtbox-audit-20261218\\destructive-flow-r2",
+                     "14:33:15.608 样本副本已构造：Map001 list[1]=全角空格变体(len=10)；Map002 list[2]=半角空格变体(len=10)；Normalize 后均为「旅の人、 ようこそ。」",
+                     "14:33:15.966 启动 E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe（GTBOX_DATA_DIR=E:\\Downloads\\DeepSeek\\gtbox-audit-20261218\\destructive-flow-r2\\data，GTBOX_NEWFRONT_PAGE=1）",
+                     "14:33:18.664 启动后该 pid 顶层窗口：[GroupyListen20196|Static|vis=False] [GTBox — 游戏翻译工作台|HwndWrapper[GTBox;;55948f60-114b-426f-a921-fa5148d65934]|vis=True] [|HwndWrapper[GTBox;;1165585c-1895-431f-8e81-cb02988775fb]|vis=False] [|HwndWrapper[GTBox;;d8fa4088-4835-44fb-8a31-297e1b8888a0]|vis=False] [SystemResourceNotifyWindow|HwndWrapper[GTBox;;06a6da89-7cdd-45c6-b393-4d7fc4f488c9]|vis=False] [MediaContextNotificationWindow|HwndWrapper[GTBox;;a3988e37-5049-4219-98bd-19f4d6e3f7bf]|vis=False] [CiceroUIWndFrame|CiceroUIWndFrame|vis=False] [CiceroUIWndFrame|CiceroUIWndFrame|vis=False] [MSCTFIME UI|MSCTFIME UI|vis=False] [Default IME|IME|vis=False] [Default IME|IME|vis=False]",
+                     "14:33:20.248 loaded: apply=True undo=False restoreLatest=True scan=True fill=True",
+                     "14:33:20.306 点击「扫描重复原文」",
+                     "14:33:21.857 扫描后 UI 文案：1 组重复 · 多出 1 条 · 可补齐 1 条（列表按重复次数排序，最多显示 200 组）",
+                     "14:33:21.860 点击「补齐重复译文」并等待 Info 对话框",
+                     "14:33:23.576 补齐后 UI 文案：1 组重复 · 多出 1 条 · 可补齐 0 条（列表按重复次数排序，最多显示 200 组）",
+                     "14:33:23.580 点击「写回游戏文件…」"
+                 ],
+    "uiSnapshots":  [
+                        {
+                            "seq":  1,
+                            "label":  "loaded",
+                            "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\destructive-flow-test\\runs\\20261219-143315\\01-loaded.ui.json"
+                        },
+                        {
+                            "seq":  2,
+                            "label":  "after-scan-duplicates",
+                            "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\destructive-flow-test\\runs\\20261219-143315\\02-after-scan-duplicates.ui.json"
+                        },
+                        {
+                            "seq":  3,
+                            "label":  "after-fill-duplicates",
+                            "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\destructive-flow-test\\runs\\20261219-143315\\03-after-fill-duplicates.ui.json"
+                        }
+                    ]
+}

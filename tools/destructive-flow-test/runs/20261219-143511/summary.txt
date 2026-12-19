@@ -1,0 +1,45 @@
+GTBox destructive-flow UI test  20261219-143511
+exe=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe  sha256=81574747818cfca1aa6c1e2a05f82664056ff7a33660534c58bda986937dbaf5
+PASS=28  FAIL=0
+[PASS] UI-01 启动 Debug GTBox 并进入新 Shell 翻译中心 :: pid=22656 title=GTBox — 游戏翻译工作台
+[PASS] UI-02 项目随游戏自动载入，翻译工具条按钮状态正确（写回/扫描/补齐/还原可用，撤销初始禁用） :: apply=True undo=False restore=True scan=True fill=True
+[PASS] DATA-01 初始项目：3 条中 2 条已译，重复原文条目 df-2 为空 :: 已译=2
+[PASS] DUP-01 UIA InvokePattern 点击「扫描重复原文」成功 :: 
+[PASS] DUP-02 UI 显示重复扫描结果：1 组重复、可补齐 1 条 :: texts=1 组重复 · 多出 1 条 · 可补齐 1 条（列表按重复次数排序，最多显示 200 组）
+[PASS] DUP-03 UIA InvokePattern 点击「补齐重复译文」成功 :: 
+[PASS] DUP-04 补齐后弹出 Info 提示「…补齐：1 条」并说明需回写 :: GTBOX /  · 通知 / GTBox / 已把重复原文的译文补齐：1 条。 /  / 记得点「回写」才会写进游戏文件。 / 知道了
+[PASS] DUP-05 「补齐重复译文」把已有译文套给空条目并保存到 project JSON（df-2=旅行者，欢迎。） :: df-2='旅行者，欢迎。'；已译=3/3
+[PASS] DUP-06 补齐后 UI 重复状态刷新（可补齐 0 条 / 无重复） :: texts=1 组重复 · 多出 1 条 · 可补齐 0 条（列表按重复次数排序，最多显示 200 组）
+[PASS] PATCH-01 UIA InvokePattern 点击「写回游戏文件…」成功 :: 
+[PASS] PATCH-02 写回确认框：列出预演改动文件（Map001.json + Map002.json，含刚补齐的 df-2 不再“缺少译文”）且带取消 :: title=«GTBox»
+[PASS] PATCH-03 点击确认框「确定」 :: 
+[PASS] PATCH-04 写回完成：两个数据文件 SHA-256 均改变，project JSON 记录 LastPatchBackupId :: backupId=20261219-143520-74f14f Map001 6a4da84f54a0→42181263e3bf Map002 0e52e60260cf→cedd166a18df
+[PASS] PATCH-05 写回内容正确：Map001 list[1] 与 Map002 list[2]（补齐的重复原文）都写入「旅行者，欢迎。」，未列入项目的台词保持原文 :: Map001[1]=旅行者，欢迎。 | Map002[1]=竟能来到这里啊，勇者。 | Map002[2]=旅行者，欢迎。 | Map002[3]=我が名は闇の王。
+[PASS] BAK-01 写回前自动生成内容寻址备份（manifest + blobs），清单路径为相对路径且记录的 SHA-256 = 写回前原文 :: dir=E:\Downloads\DeepSeek\gtbox-audit-20261218\destructive-flow-r2\data\backups\df-demo-mv\20261219-143520-74f14f files=www/data/Map001.json, www/data/Map002.json, www/data/Map001.json, www/data/Map002.json blobs=3
+[PASS] PATCH-06 写回后游戏目录文件集合与初始一致（无 .gtbox-tmp / .tmp / .bak 残留、无缺失） :: extra=[] missing=[] tmp=[]
+[PASS] UI-03 写回完成后「撤销上次写回」按钮由禁用变为可用（HasPatchBackup / UndoPatchCommand 状态刷新） :: undo.enabled=True restore.enabled=True status=还原最近备份… || 翻译完成后导出给注入/备份使用 || · 默认走注入运行，不再自动回写游戏文件
+[PASS] UNDO-01 UIA InvokePattern 点击「撤销上次写回」成功（按钮可用） :: 
+[PASS] UNDO-02 撤销前弹出确认框「还原到 … 的备份？将覆盖 2 个游戏文件。」（确定/取消） :: GTBOX /  · 通知 / 确认 / 还原到 2026-12-19 14:35:20 的备份？ / 将覆盖 2 个游戏文件。 / 取消 / 确定
+[PASS] UNDO-03 撤销后逐文件 SHA-256 与写回前完全一致（所有原始文件），无临时/新增文件残留 :: Map001=6a4da84f54a0 Map002=0e52e60260cf initial=6a4da84f54a0/0e52e60260cf 文件数=11/11 extra=[]
+[PASS] UNDO-04 撤销后 project JSON 的 LastPatchBackupId 清空，但备份本身保留（仍可手动还原） :: LastPatchBackupId= 备份仍在=True
+[PASS] UI-04 撤销完成后「撤销上次写回」重新禁用（无待撤销写回），「还原最近备份」仍可用 :: undo.enabled=False restore.enabled=True
+[PASS] PATCH-07 第二次写回成功：再次生成/关联写回备份，两个数据文件再次变更，「撤销上次写回」再次可用 :: backupId2=20261219-143520-74f14f backupDirs=20261219-143520-74f14f undo.enabled=True
+[PASS] RESTORE-01 UIA InvokePattern 点击「还原最近备份…」成功 :: 
+[PASS] RESTORE-02 还原最近备份前弹出确认框（覆盖 2 个游戏文件） :: GTBOX /  · 通知 / 确认 / 还原到 2026-12-19 14:35:20 的备份？ / 将覆盖 2 个游戏文件。 / 取消 / 确定
+[PASS] RESTORE-03 「还原最近备份…」后逐文件 SHA-256 与写回前完全一致，无临时/新增文件残留 :: Map001=6a4da84f54a0 Map002=0e52e60260cf 文件数=11/11 extra=[]
+[PASS] RESTORE-04 还原最近备份后 LastPatchBackupId 清空；「撤销上次写回」禁用；备份记录仍保留 :: LastPatchBackupId= undo.enabled=False status=还原最近备份… || 翻译完成后导出给注入/备份使用
+[PASS] LOG-01 本次运行日志未出现未处理异常/回写失败/保存失败/冲突 :: 
+--- timeline ---
+14:35:11.832 准备隔离目录 AuditRoot=E:\Downloads\DeepSeek\gtbox-audit-20261218\destructive-flow-r2
+14:35:11.955 样本副本已构造：Map001 list[1]=全角空格变体(len=10)；Map002 list[2]=半角空格变体(len=10)；Normalize 后均为「旅の人、 ようこそ。」
+14:35:12.337 启动 E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe（GTBOX_DATA_DIR=E:\Downloads\DeepSeek\gtbox-audit-20261218\destructive-flow-r2\data，GTBOX_NEWFRONT_PAGE=1）
+14:35:14.876 启动后该 pid 顶层窗口：[GroupyListen22656|Static|vis=False] [GTBox — 游戏翻译工作台|HwndWrapper[GTBox;;5920d776-4919-497c-84fb-8d2929ef0394]|vis=True] [|HwndWrapper[GTBox;;16f98ec7-2ace-46a4-a957-a69d916b75fb]|vis=False] [|HwndWrapper[GTBox;;0cfc77c8-1054-4608-8614-894a08c18e4e]|vis=False] [SystemResourceNotifyWindow|HwndWrapper[GTBox;;fd8454ba-51b6-4763-951a-eb404bd34d05]|vis=False] [MediaContextNotificationWindow|HwndWrapper[GTBox;;7ce681e7-a59e-44cb-9b74-21de79a5bc43]|vis=False] [CiceroUIWndFrame|CiceroUIWndFrame|vis=False] [CiceroUIWndFrame|CiceroUIWndFrame|vis=False] [MSCTFIME UI|MSCTFIME UI|vis=False] [Default IME|IME|vis=False] [Default IME|IME|vis=False]
+14:35:16.566 loaded: apply=True undo=False restoreLatest=True scan=True fill=True
+14:35:16.621 点击「扫描重复原文」
+14:35:18.205 扫描后 UI 文案：1 组重复 · 多出 1 条 · 可补齐 1 条（列表按重复次数排序，最多显示 200 组）
+14:35:18.208 点击「补齐重复译文」并等待 Info 对话框
+14:35:19.947 补齐后 UI 文案：1 组重复 · 多出 1 条 · 可补齐 0 条（列表按重复次数排序，最多显示 200 组）
+14:35:19.953 点击「写回游戏文件…」
+14:35:23.263 点击「撤销上次写回」
+14:35:25.839 第二次点击「写回游戏文件…」→ 生成新备份
+14:35:27.918 点击「还原最近备份…」

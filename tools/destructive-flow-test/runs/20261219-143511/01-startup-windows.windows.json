@@ -1,0 +1,68 @@
+[
+    {
+        "hwnd":  "0xD80890",
+        "visible":  false,
+        "title":  "GroupyListen22656",
+        "cls":  "Static"
+    },
+    {
+        "hwnd":  "0x2DC076C",
+        "visible":  true,
+        "title":  "GTBox — 游戏翻译工作台",
+        "cls":  "HwndWrapper[GTBox;;5920d776-4919-497c-84fb-8d2929ef0394]"
+    },
+    {
+        "hwnd":  "0x188077A",
+        "visible":  false,
+        "title":  "",
+        "cls":  "HwndWrapper[GTBox;;16f98ec7-2ace-46a4-a957-a69d916b75fb]"
+    },
+    {
+        "hwnd":  "0xA809E6",
+        "visible":  false,
+        "title":  "",
+        "cls":  "HwndWrapper[GTBox;;0cfc77c8-1054-4608-8614-894a08c18e4e]"
+    },
+    {
+        "hwnd":  "0x57095A",
+        "visible":  false,
+        "title":  "SystemResourceNotifyWindow",
+        "cls":  "HwndWrapper[GTBox;;fd8454ba-51b6-4763-951a-eb404bd34d05]"
+    },
+    {
+        "hwnd":  "0x4009BE",
+        "visible":  false,
+        "title":  "MediaContextNotificationWindow",
+        "cls":  "HwndWrapper[GTBox;;7ce681e7-a59e-44cb-9b74-21de79a5bc43]"
+    },
+    {
+        "hwnd":  "0x5509F8",
+        "visible":  false,
+        "title":  "CiceroUIWndFrame",
+        "cls":  "CiceroUIWndFrame"
+    },
+    {
+        "hwnd":  "0x4F09DA",
+        "visible":  false,
+        "title":  "CiceroUIWndFrame",
+        "cls":  "CiceroUIWndFrame"
+    },
+    {
+        "hwnd":  "0x220908",
+        "visible":  false,
+        "title":  "MSCTFIME UI",
+        "cls":  "MSCTFIME UI"
+    },
+    {
+        "hwnd":  "0x4F09E0",
+        "visible":  false,
+        "title":  "Default IME",
+        "cls":  "IME"
+    },
+    {
+        "hwnd":  "0x4708C4",
+        "visible":  false,
+        "title":  "Default IME",
+        "cls":  "IME"
+    }
+]

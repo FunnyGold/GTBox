@@ -1176,6 +1176,29 @@ public sealed class TranslationService
     /// <summary>P1-B：本次 run 是否因达到 usage 预算上限而被服务内部叫停（调用方据此显示预算文案）。</summary>
     public bool BudgetStopped { get; private set; }
 
+    // H4：多引擎回退诊断（按 run 重置）。ServedProviderIds 是实际成功产出译文的引擎（按首次使用顺序，去重）。
+    private readonly object _providerStatsGate = new();
+    private readonly List<string> _servedProviderIds = new();
+    /// <summary>本次 run 是否成功使用了非主引擎完成至少一个请求（发生过回退）。</summary>
+    public bool FallbackUsed { get; private set; }
+    /// <summary>本次 run 是否配置了可用备用引擎（无论是否真的触发回退）。</summary>
+    public bool FallbackConfigured { get; private set; }
+    /// <summary>本次 run 由备用引擎成功接手的请求数（块数），用于状态/报告。</summary>
+    public int FallbackSwitchCount { get; private set; }
+    /// <summary>本次 run 实际成功使用过的引擎 Id（含主引擎；失败尝试不计入）。</summary>
+    public IReadOnlyList<string> ServedProviderIds { get { lock (_providerStatsGate) return _servedProviderIds.ToList(); } }
+    /// <summary>主引擎 Id（本次 run 的 settings.ProviderId）。</summary>
+    public string PrimaryProviderId { get; private set; } = "";
+
+    private void RecordServedProvider(string id, bool viaFallback)
+    {
+        lock (_providerStatsGate)
+        {
+            if (!_servedProviderIds.Contains(id, StringComparer.OrdinalIgnoreCase)) _servedProviderIds.Add(id);
+            if (viaFallback) { FallbackUsed = true; FallbackSwitchCount++; }
+        }
+    }
+
     // P1-6：本轮 token 用量（仅在 provider 返回 usage 时累计；每次 RunAsync 重置）。
     private long _runPromptTokens, _runCompletionTokens, _runTotalTokens;
     private int _runUsageResponses;
@@ -1349,6 +1372,11 @@ public sealed class TranslationService
         UsedThinkingFallback = false;
         EscalatedTokens = 0;
         BudgetStopped = false;
+        FallbackUsed = false;
+        FallbackConfigured = false;
+        FallbackSwitchCount = 0;
+        PrimaryProviderId = settings.ProviderId ?? "";
+        lock (_providerStatsGate) _servedProviderIds.Clear();
         ChunkTimings.Clear();
         Interlocked.Exchange(ref _runPromptTokens, 0);
         Interlocked.Exchange(ref _runCompletionTokens, 0);
@@ -1372,6 +1400,11 @@ public sealed class TranslationService
             BudgetStopped = true;
             throw new OperationCanceledException("累计 token 已达到预算上限，已阻止继续翻译。");
         }
+        // H4：主引擎 + 已授权/已配置的备用链（默认空链 = 旧行为完全不变）。
+        var plan = ProviderFallback.BuildPlan(settings);
+        FallbackConfigured = plan.Fallbacks.Count > 0;
+        if (FallbackConfigured)
+            Log.Info("翻译回退链：" + ProviderFallback.DescribePlan(plan));
         var ctx = new ProviderContext
         {
             Settings = providerSettings,
@@ -1390,7 +1423,12 @@ public sealed class TranslationService
         int sinceSave = 0;
         var lastSaveAt = DateTime.UtcNow;
 
-        progress?.Report(new TranslationProgress { Done = 0, Total = total, Message = $"使用 {provider.Name} 开始翻译" });
+        progress?.Report(new TranslationProgress
+        {
+            Done = 0, Total = total,
+            Message = $"使用 {provider.Name} 开始翻译" +
+                      (FallbackConfigured ? $"（备用链：{string.Join(" → ", plan.Fallbacks.Select(f => TranslationProviders.NameOf(f.Id)))}）" : "")
+        });
 
         var chunks = Chunk(targets, batchSize, providerSettings.MaxCharsPerRequest > 0 ? providerSettings.MaxCharsPerRequest : 2000, settings.ContextScope);
 
@@ -1509,24 +1547,115 @@ public sealed class TranslationService
                 }
 
                 runCt.ThrowIfCancellationRequested();
-                var chunkCtx = new ProviderContext
+                IReadOnlyList<string>? results = null;
+                Exception? lastError = null;
+                var servedProviderId = provider.Id;
+                var servedProviderName = provider.Name;
+                var servedByFallback = false;
+                if (!FallbackConfigured)
                 {
-                    Settings = ctx.Settings, Http = ctx.Http, TimeoutSeconds = ctx.TimeoutSeconds,
-                    GlossaryHint = ctx.GlossaryHint
-                };
-                IReadOnlyList<string>? results;
-                Exception? lastError;
-                try
-                {
-                    (results, lastError) = await TranslatePendingAsync(provider, pending,
-                        project.SourceLang, project.TargetLang, chunkCtx, chunk.Hint, settings.RetryCount, runCt);
+                    // 未配置回退：保持与 H4 之前完全一致的路径。
+                    var chunkCtx = new ProviderContext
+                    {
+                        Settings = ctx.Settings, Http = ctx.Http, TimeoutSeconds = ctx.TimeoutSeconds,
+                        GlossaryHint = ctx.GlossaryHint
+                    };
+                    try
+                    {
+                        (results, lastError) = await TranslatePendingAsync(provider, pending,
+                            project.SourceLang, project.TargetLang, chunkCtx, chunk.Hint, settings.RetryCount, runCt);
+                    }
+                    finally
+                    {
+                        AccumulateUsage(chunkCtx);
+                        CheckBudgetAfterUsage();
+                    }
                 }
-                finally
+                else
                 {
-                    AccumulateUsage(chunkCtx);
-                    CheckBudgetAfterUsage();
+                    // H4：按批切换引擎（不拆散同一批文本，保持风格一致）；每个候选各自受限重试，绝不循环回主引擎。
+                    var candidates = new List<ProviderSettings>(plan.Fallbacks.Count + 1) { plan.Primary };
+                    candidates.AddRange(plan.Fallbacks);
+                    var failures = new List<string>();
+                    for (int ci = 0; ci < candidates.Count; ci++)
+                    {
+                        var isFallback = ci > 0;
+                        if (isFallback)
+                        {
+                            // 用户取消、预算熔断（linked CTS）都不再尝试下一个引擎。
+                            if (BudgetStopped)
+                                throw new OperationCanceledException("累计 token 已达到预算上限，已停止回退。");
+                            runCt.ThrowIfCancellationRequested();
+                            if (UsageLedger.IsBudgetReached(settings, RunTotalTokens))
+                            {
+                                BudgetStopped = true;
+                                Log.Warn($"回退前达到 token 预算上限（累计 {UsageLedger.CumulativeTokens(settings, RunTotalTokens):N0} / {settings.UsageBudgetTokens:N0}），不再尝试下一个引擎");
+                                try { budgetCts.Cancel(); } catch { }
+                                throw new OperationCanceledException("累计 token 已达到预算上限，已停止回退。");
+                            }
+                        }
+                        var cand = candidates[ci];
+                        var candProvider = isFallback ? TranslationProviders.Create(cand.Id) : provider;
+                        var candCtx = new ProviderContext
+                        {
+                            Settings = cand, Http = ctx.Http, TimeoutSeconds = ctx.TimeoutSeconds,
+                            GlossaryHint = ctx.GlossaryHint
+                        };
+                        try
+                        {
+                            (results, lastError) = await TranslatePendingAsync(candProvider, pending,
+                                project.SourceLang, project.TargetLang, candCtx, chunk.Hint, settings.RetryCount, runCt,
+                                allowSplit: false);
+                        }
+                        finally
+                        {
+                            // 失败尝试只要拿到 usage 也照常计入本轮总账（不假记：没有 usage 就不计）。
+                            AccumulateUsage(candCtx);
+                            CheckBudgetAfterUsage();
+                        }
+                        if (results is not null && results.Count == pending.Count)
+                        {
+                            servedProviderId = cand.Id;
+                            servedProviderName = candProvider.Name;
+                            servedByFallback = isFallback;
+                            break;
+                        }
+                        results = null;
+                        var err = lastError ?? new TranslationException("返回条数不匹配", "count_mismatch");
+                        lastError = err;
+                        var role = isFallback ? $"备用引擎「{candProvider.Name}」" : $"主引擎「{candProvider.Name}」";
+                        failures.Add($"{role}：{err.Message}");
+                        Log.Warn($"请求 {chunkNo}（{pending.Count} 条）：{role}失败（{ProviderFallback.Classify(err, runCt)}）：{ProviderFallback.Brief(err)}");
+                        if (ci >= candidates.Count - 1) break;
+                        // 预算在 finally 里已熔断/用户已取消：留到下一轮循环顶部抛取消，绝不继续回退。
+                        if (BudgetStopped || runCt.IsCancellationRequested) continue;
+                        if (!ProviderFallback.CanFallback(err, runCt))
+                        {
+                            failures.Add($"（{ProviderFallback.NoFallbackReason(err)}，未尝试后续备用引擎）");
+                            break;
+                        }
+                        progress?.Report(new TranslationProgress
+                        {
+                            Done = done, Total = total, Failed = failed,
+                            Message = $"「{candProvider.Name}」不可用，正在尝试备用引擎「{TranslationProviders.NameOf(candidates[ci + 1].Id)}」"
+                        });
+                    }
+                    if (results is not null)
+                    {
+                        lastError = null;
+                        if (failures.Count > 0)
+                            Log.Warn($"请求 {chunkNo}：已回退到「{servedProviderName}」（{string.Join("；", failures.Select(f => ProviderFallback.OneLine(f)))}）");
+                    }
+                    else
+                    {
+                        var text = failures.Count > 0 ? string.Join("\n", failures) : (lastError?.Message ?? "返回条数不匹配");
+                        var kind = lastError is TranslationException te ? te.FailureKind : "";
+                        var finish = lastError is TranslationException te2 ? te2.FinishReason : "";
+                        lastError = new TranslationException(text, kind, finish);
+                    }
                 }
-
+                if (results is not null && results.Count == pending.Count)
+                    RecordServedProvider(servedProviderId, servedByFallback);
                 if (results is null || results.Count != pending.Count)
                 {
                     foreach (var p in pending)
@@ -1592,9 +1721,9 @@ public sealed class TranslationService
                         if (!preview && settings.CacheEnabled) cache.Set(p.CacheKey, restored);
                     }
                     done++;
-                    MaybeReport(done, total, failed, provider.Name);
+                    MaybeReport(done, total, failed, servedByFallback ? $"{servedProviderName}（回退）" : provider.Name);
                 }
-                progress?.Report(new TranslationProgress { Done = done, Total = total, Failed = failed, Message = provider.Name });
+                progress?.Report(new TranslationProgress { Done = done, Total = total, Failed = failed, Message = servedByFallback ? $"{servedProviderName}（回退）" : provider.Name });
             }
             catch (OperationCanceledException)
             {
@@ -1683,9 +1812,16 @@ public sealed class TranslationService
             problems.Add("模型默认带思考（正文为空），已自动改用 /no_think；建议在设置里勾上「关闭思考」");
         if (EscalatedTokens > 0)
             problems.Add($"输出被思考内容吃光，已自动把 max_tokens 提到 {EscalatedTokens}（建议在设置里直接设为该值，或换非思考模型）");
+        if (FallbackUsed)
+        {
+            string servedText;
+            lock (_providerStatsGate) servedText = string.Join("、", _servedProviderIds.Select(id => TranslationProviders.NameOf(id)));
+            problems.Add($"主引擎「{provider.Name}」部分请求失败，已自动回退（{FallbackSwitchCount} 个请求由：{servedText} 完成）");
+        }
         var finishMessage = problems.Count == 0 ? "翻译完成" : "翻译完成（" + string.Join("；", problems) + "）";
         progress?.Report(new TranslationProgress { Done = done, Total = total, Failed = failed, Message = finishMessage });
-        Log.Info($"翻译任务结束：{done}/{total} 条，失败 {failed}" + (lostTerms > 0 ? $"，术语占位符丢失 {lostTerms} 处" : ""));
+        Log.Info($"翻译任务结束：{done}/{total} 条，失败 {failed}" + (lostTerms > 0 ? $"，术语占位符丢失 {lostTerms} 处" : "")
+                 + (FallbackUsed ? $"，回退 {FallbackSwitchCount} 个请求（服务引擎：{string.Join("、", ServedProviderIds)}）" : ""));
         return done;
     }
 
@@ -1705,7 +1841,7 @@ public sealed class TranslationService
     /// <summary>批量翻译；整批失败时自动二分重试，避免一个长请求报废整张地图。</summary>
     private async Task<(IReadOnlyList<string>? results, Exception? error)> TranslatePendingAsync(
         ITranslationProvider provider, List<PendingItem> pending, string source, string target,
-        ProviderContext ctx, string? hint, int retries, CancellationToken ct)
+        ProviderContext ctx, string? hint, int retries, CancellationToken ct, bool allowSplit = true)
     {
         // 自动关思考 / 放大 max_tokens 重试会克隆上下文；无论成功、失败还是取消，
         // 都把克隆里累计的全部 usage 回写到调用方的 chunkCtx（重试用完即写，避免丢最终响应）。
@@ -1721,10 +1857,12 @@ public sealed class TranslationService
                         source, target, ctx, ct, hint);
                     return (r, null);
                 }
-                catch (OperationCanceledException) { throw; }
+                catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
                 catch (Exception ex)
                 {
                     lastError = ex;
+                    // H4：认证/额度/请求配置类错误重试无意义，立即结束本引擎（交给上层决定是否回退；这类错误不回退）。
+                    if (!ProviderFallback.IsRetryable(ex, ct)) break;
                     // 模型在思考、正文为空：这类模型每批 1 条还行，一批多条直接报废。
                     // 自动用 /no_think 再试一次，用户不用去改设置。
                     if (!ctx.Settings.DisableThinking && IsThinkingOnlyError(ex))
@@ -1741,7 +1879,7 @@ public sealed class TranslationService
                                 ctx = quiet;
                                 return (r2, null);
                             }
-                            catch (OperationCanceledException) { throw; }
+                            catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
                             catch (Exception ex2) { lastError = ex2; }
                         }
                         finally { ctx.ReplaceAccumulatedFrom(quiet); }
@@ -1765,7 +1903,7 @@ public sealed class TranslationService
                                     Log.Warn($"输出被截断，已自动把 max_tokens 提到 {bigger} 重试（这批 {pending.Count} 条）");
                                     return (r3, null);
                                 }
-                                catch (OperationCanceledException) { throw; }
+                                catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
                                 catch (Exception ex3) { lastError = ex3; }
                             }
                             finally { ctx.ReplaceAccumulatedFrom(roomy); }
@@ -1773,11 +1911,12 @@ public sealed class TranslationService
                             ctx = WithMoreTokens(ctx, bigger);
                         }
                     }
+                    if (!ProviderFallback.IsRetryable(lastError, ct)) break;
                     if (attempt < retries) await Task.Delay(400 * (attempt + 1), ct);
                 }
             }
 
-            if (pending.Count > 1)
+            if (allowSplit && pending.Count > 1 && lastError is not null && ProviderFallback.IsRetryable(lastError, ct))
             {
                 var mid = pending.Count / 2;
                 var (left, leftError) = await TranslatePendingAsync(provider, pending.Take(mid).ToList(),

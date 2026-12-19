@@ -1,5 +1,7 @@
 # 破坏性回归A：真实 UI 写回 / 撤销 / 还原 / 重复补齐 实测报告
 
+> **【第二轮更新 · 2026-12-19 14:35】** 本文件记录的是第一轮的部分结果（夹具与弹窗探测未就绪，写回/撤销/还原未验证）。第二轮已修正夹具（全角/半角空格变体使 Normalize 后真正相等）并用 `EnumWindows` + 通用按钮名识别捕获真实确认框，在相同 Debug exe（1.85.41）上 **28/28 PASS** 完整走通「扫描重复原文→补齐重复译文→写回游戏文件→撤销上次写回→再次写回→还原最近备份」，未发现产品缺陷。**结论以第二轮报告为准：[destructive-flow-test-round2.md](destructive-flow-test-round2.md)**；第二轮证据 `tools\destructive-flow-test\runs\20261219-143511\`。以下第一轮内容仅作历史记录保留。
+
 - 任务：task-24（status: 部分完成，主链路 **未验证**，详见下）
 - 日期：2026-12-19 14:05–14:08（Asia/Shanghai）
 - 被测程序：`E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe`（1.85.41 / HEAD b03dfba，未重编译 App）

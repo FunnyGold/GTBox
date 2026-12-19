@@ -247,6 +247,16 @@ public sealed class AppSettings
     /// <summary>P1-6：累计 token 预算提醒阈值；0=不提醒。</summary>
     public long UsageBudgetTokens { get; set; }
     /// <summary>
+    /// H4：自动回退链——主引擎（ProviderId）失败时按此顺序尝试的备用引擎 Id（来自 TranslationProviders.Catalog）。
+    /// 默认空 = 不自动回退，行为与旧版一致；旧设置文件缺该字段时反序列化为空列表。
+    /// </summary>
+    public List<string> FallbackProviderIds { get; set; } = new();
+    /// <summary>
+    /// H4：是否允许回退到可能产生额外费用的引擎（OpenAI 兼容 / DeepL，或配置了单价的引擎）。
+    /// 默认 false：未显式授权时这些引擎不会进入回退链，避免静默产生预期外费用。
+    /// </summary>
+    public bool FallbackAllowPaidProviders { get; set; }
+    /// <summary>
     /// 鼠标进游戏面板时是否藏掉 GTBox 这侧的系统箭头。
     /// 默认藏（避免"系统箭头 + 游戏自绘光标"重影）；个别游戏自己不画光标时关掉。
     /// </summary>
@@ -400,6 +410,8 @@ public static class SettingsStore
                 }
                 if (s.Providers is null || s.Providers.Count == 0)
                     s.Providers = AppSettings.CreateDefault().Providers;
+                // H4：旧设置缺字段或显式写了 null 都归一为空列表，保证回退默认关闭、后续保存不丢其它字段。
+                if (s.FallbackProviderIds is null) s.FallbackProviderIds = new();
                 States.AddOrUpdate(s, new LoadState
                 {
                     HasBaseline = true,

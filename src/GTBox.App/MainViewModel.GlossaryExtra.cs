@@ -40,6 +40,10 @@ public partial class MainViewModel
         var entries = Glossary.Entries;
         var need = entries.Count(e => e.Enabled && !string.IsNullOrWhiteSpace(e.Source) &&
                                       (string.IsNullOrWhiteSpace(e.Target) || e.Target == e.Source));
+        var plan = ProviderFallback.BuildPlan(Settings);
+        var chainText = plan.Fallbacks.Count > 0
+            ? $"\n\n已启用自动回退：{TranslationProviders.NameOf(plan.Primary.Id)} → {string.Join(" → ", plan.Fallbacks.Select(p => TranslationProviders.NameOf(p.Id)))}"
+            : "";
         if (entries.Count == 0) { Ui.Info("术语表是空的。先加几条，或用「扫描当前游戏」自动提取。"); return; }
         if (need == 0)
         {
@@ -47,7 +51,7 @@ public partial class MainViewModel
                 return;
         }
         else if (!Ui.Confirm($"有 {need} 条术语还没有译文，现在用「{TranslationProviders.NameOf(Settings.ProviderId)}」翻译？\n\n" +
-                             "只翻术语本身（不改正文译文），不消耗正文缓存。"))
+                             "只翻术语本身（不改正文译文），不消耗正文缓存。" + chainText))
             return;
 
         if (!PrepareProvider()) return;
@@ -64,27 +68,49 @@ public partial class MainViewModel
         {
             var ps = Settings.GetProvider(Settings.ProviderId);
             using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(Math.Max(10, Settings.TimeoutSeconds)) };
-            var ctx = new ProviderContext { Settings = ps, Http = http, TimeoutSeconds = Settings.TimeoutSeconds };
-            var provider = TranslationProviders.Create(Settings.ProviderId);
-
             var overwrite = need == 0;
             var progress = new Progress<(int done, int total)>(p =>
             {
                 ReportProgress(p.total == 0 ? 0 : p.done * 100.0 / p.total);
                 BusyText = $"正在翻译术语 {p.done}/{p.total}";
             });
+            // H4：改走 AppSettings 重载——预算预检/逐批熔断、真实 usage 入账（含失败尝试）、主→备自动回退都在 Core 内完成。
             var result = await GlossaryTranslator.TranslateAsync(
-                entries, provider, ctx, Settings.SourceLang, Settings.TargetLang, overwrite,
-                (done, total) => ((IProgress<(int, int)>)progress).Report((done, total)));
+                entries, Settings, Settings.SourceLang, Settings.TargetLang, overwrite,
+                (done, total) => ((IProgress<(int, int)>)progress).Report((done, total)), CancellationToken.None, http);
 
+            // UsageLedger 已在 Core 中把真实 usage 累加进 Settings；这里负责落盘与统计刷新。
+            if (result.TotalTokens > 0)
+            {
+                try { SaveSettingsDebounced(); RefreshStats(); }
+                catch (Exception ex) { Log.Warn("术语翻译 usage 入账后刷新失败：" + ex.Message); }
+            }
             Glossary.Save();
             ReloadGlossary();
-            StatusText = result.Summary;
-            var msg = result.Summary +
-                      (result.Errors.Count > 0 ? "\n\n第一个错误：" + result.Errors[0] : "") +
-                      "\n\n确认没问题后，可以点「强制覆盖译文」把这些译法强制套到已有译文上。";
-            Ui.Info(msg);
-            Log.Info(result.Summary);
+            var usedText = string.Join("、", result.UsedProviderIds.Select(id => TranslationProviders.NameOf(id)));
+            var budgetMsg = result.BudgetStopped
+                ? (result.Errors.FirstOrDefault(e => e.Contains("预算上限", StringComparison.Ordinal))
+                   ?? GlossaryTranslator.BudgetReachedMessage(Settings, result.TotalTokens > 0))
+                : "";
+            var usageText = result.TotalTokens > 0
+                ? TranslationService.FormatUsage(result.PromptTokens, result.CompletionTokens, result.TotalTokens, result.UsageResponses, ps)
+                : "";
+            var status = result.Summary;
+            if (result.FallbackUsed) status += $"（已回退：{usedText}）";
+            if (result.BudgetStopped) status += " · 已达 token 预算上限，已停止";
+            if (usageText.Length > 0) status += " · " + usageText;
+            StatusText = status;
+
+            var lines = new List<string> { result.Summary };
+            if (result.FallbackUsed) lines.Add($"主引擎失败后已自动回退，实际使用：{usedText}");
+            if (usageText.Length > 0)
+                lines.Add(usageText + $" · 累计 {UsageLedger.CumulativeTokens(Settings):N0} tokens（{Settings.UsageRequestsTotal} 次带 usage）");
+            if (result.BudgetStopped) lines.Add(budgetMsg);
+            if (result.Errors.Count > 0 && !result.Errors[0].Contains("预算上限", StringComparison.Ordinal))
+                lines.Add("第一个错误：" + result.Errors[0]);
+            if (!result.BudgetStopped) lines.Add("确认没问题后，可以点「强制覆盖译文」把这些译法强制套到已有译文上。");
+            Ui.Info(string.Join("\n\n", lines));
+            Log.Info(status);
         }
         catch (OperationCanceledException) { StatusText = "术语翻译已取消"; }
         catch (Exception ex)
