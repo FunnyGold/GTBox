@@ -112,6 +112,12 @@ public sealed class GamePatchImportStrategy
 {
     /// <summary>skipExisting（默认：只填充当前为空的译文，已有译文一律保留）| overwriteExisting（用补丁覆盖已有且不同的译文）。</summary>
     public string ExistingPolicy { get; set; } = "skipExisting";
+    /// <summary>
+    /// 可选：true = 仅精确匹配（File+Locator+Original，File 规范化/忽略大小写、Locator/Original 区分大小写的规则不变），
+    /// 无精确命中的行不回退按原文回填，保持未匹配（计入 Missing）且不写任何段；false（默认）= 现有行为（精确未命中才按原文回填）。
+    /// 旧构造/旧设置不传该字段时为 false，默认行为与历史版本完全一致。
+    /// </summary>
+    public bool ExactOnly { get; set; }
 }
 
 public sealed class GamePatchImportResult
@@ -128,6 +134,8 @@ public sealed class GamePatchImportResult
     public bool DryRun { get; set; } = true;
     public bool Saved { get; set; }
     public bool LanguageMismatch { get; set; }
+    /// <summary>本次计划是否启用“仅精确匹配（File+Locator）”模式（false=默认：精确未命中时按原文回填）。</summary>
+    public bool ExactOnly { get; set; }
     /// <summary>补丁行总数。</summary>
     public int RowsTotal { get; set; }
     /// <summary>至少命中一个当前项目条目的补丁行数（含仅填/保留/已相同的情况）。</summary>
@@ -733,20 +741,21 @@ public static class GamePatch
     }
 
     // Preview 入口：同步调用线程（通常是测试/调用方线程）直接快照并规划。交互式 VM 预检已把它放在 Task.Run 中。
-    private static Plan BuildPlan(GamePatchContents contents, TranslationProject project, string policy)
-        => BuildPlanFromSnapshot(contents, CapturePlanSnapshot(project), policy);
+    private static Plan BuildPlan(GamePatchContents contents, TranslationProject project, string policy, bool exactOnly = false)
+        => BuildPlanFromSnapshot(contents, CapturePlanSnapshot(project), policy, exactOnly);
 
     /// <summary>
     /// 纯函数规划：只读 <paramref name="snapshot"/> 与补丁内容，不读写任何 live Segment/项目集合，可在后台线程安全调用。
     /// 语义与修复前逐行扫描版本严格一致：
     ///   1) 控制码结构不一致的行在匹配前跳过（计入 ControlCodeSkipped，不参与任何匹配）；
     ///   2) 第一遍：File(规范化、忽略大小写)+Locator+Original 精确命中，对全部命中候选按项目原顺序逐条应用；
-    ///   3) 第二遍：第一遍未命中（且非控制码跳过）的行，按 Original 对全部未排除同原文段落按项目原顺序逐条应用；
+    ///   3) 第二遍（仅 exactOnly=false，默认）：第一遍未命中（且非控制码跳过）的行，按 Original 对全部未排除同原文段落按项目原顺序逐条应用；
+    ///      exactOnly=true 时跳过第二遍：精确未命中的行不回退按原文回填，不写任何段；
     ///   4) 仍未命中的行计入 Missing。
     /// 索引用字典把每行对全部 segments 的扫描降为 O(segments) 建索引 + O(rows + 命中数)；候选列表保持项目原顺序，
     /// 同样的行顺序与 ApplyRow 状态机保证计数（Filled/Updated/ExistingKept/AlreadySame/Matched）与译文结果完全一致。
     /// </summary>
-    private static Plan BuildPlanFromSnapshot(GamePatchContents contents, PlanSnapshot snapshot, string policy)
+    private static Plan BuildPlanFromSnapshot(GamePatchContents contents, PlanSnapshot snapshot, string policy, bool exactOnly = false)
     {
         var plan = new Plan();
         var r = plan.Result;
@@ -761,6 +770,7 @@ public static class GamePatch
         r.GameIdHint = m.GameId ?? "";
         r.ArchiveSha256 = contents.ArchiveSha256;
         r.DryRun = true;
+        r.ExactOnly = exactOnly;
         r.RowsTotal = contents.Rows.Count;
 
         if (!string.Equals(Lang(m.SourceLang), Lang(snapshot.SourceLang), StringComparison.Ordinal) ||
@@ -855,31 +865,35 @@ public static class GamePatch
                 handled[i] = true;
             }
         }
-        // 第二遍：没有 File+Locator 精确命中的行，按相同 Original（+语言对已在上面校验）填充当前项目里所有同原文出现处。
-        for (var i = 0; i < rows.Count; i++)
+        // 第二遍：默认（ExactOnly=false）没有 File+Locator 精确命中的行，按相同 Original（+语言对已在上面校验）填充当前项目里所有同原文出现处。
+        // ExactOnly=true 时整段跳过：无精确命中的行不回退按原文回填，统一计入 Missing（不写任何段，F28 回填风险统计保持为 0）。
+        if (!exactOnly)
         {
-            if (handled[i]) continue;
-            var row = rows[i];
-            if (originalIndex.TryGetValue(row.Original ?? "", out var fallback) && fallback.Count > 0)
+            for (var i = 0; i < rows.Count; i++)
             {
-                foreach (var view in fallback) fallbackTouched.Add(view.Segment);
-                var rowFile = NormalizeFile(row.File);
-                var rowLocator = row.Locator ?? "";
-                if (fallback.Any(v => !string.Equals(v.NormalizedFile, rowFile, StringComparison.OrdinalIgnoreCase)))
-                    r.FallbackCrossFileRows++;
-                if (fallback.Any(v => !string.Equals(v.Locator, rowLocator, StringComparison.Ordinal)))
-                    r.FallbackCrossLocatorRows++;
-                if (fallback.Count > 1)
-                    r.FallbackMultiCandidateRows++;
-                var distinctExisting = new HashSet<string>(StringComparer.Ordinal);
-                foreach (var v in fallback)
-                    if (!string.IsNullOrWhiteSpace(v.Translated)) distinctExisting.Add(v.Translated);
-                if (distinctExisting.Count > 1)
-                    r.FallbackAmbiguousRows++;
-                ApplyRow(row, fallback);
-                matched++;
-                matchedFallback++;
-                handled[i] = true;
+                if (handled[i]) continue;
+                var row = rows[i];
+                if (originalIndex.TryGetValue(row.Original ?? "", out var fallback) && fallback.Count > 0)
+                {
+                    foreach (var view in fallback) fallbackTouched.Add(view.Segment);
+                    var rowFile = NormalizeFile(row.File);
+                    var rowLocator = row.Locator ?? "";
+                    if (fallback.Any(v => !string.Equals(v.NormalizedFile, rowFile, StringComparison.OrdinalIgnoreCase)))
+                        r.FallbackCrossFileRows++;
+                    if (fallback.Any(v => !string.Equals(v.Locator, rowLocator, StringComparison.Ordinal)))
+                        r.FallbackCrossLocatorRows++;
+                    if (fallback.Count > 1)
+                        r.FallbackMultiCandidateRows++;
+                    var distinctExisting = new HashSet<string>(StringComparer.Ordinal);
+                    foreach (var v in fallback)
+                        if (!string.IsNullOrWhiteSpace(v.Translated)) distinctExisting.Add(v.Translated);
+                    if (distinctExisting.Count > 1)
+                        r.FallbackAmbiguousRows++;
+                    ApplyRow(row, fallback);
+                    matched++;
+                    matchedFallback++;
+                    handled[i] = true;
+                }
             }
         }
         for (var i = 0; i < rows.Count; i++)
@@ -944,6 +958,7 @@ public static class GamePatch
             return $"语言对不匹配：补丁为 {r.SourceLang}→{r.TargetLang}，当前项目为 {projectSourceLang}→{projectTargetLang}，不会导入任何译文（项目未改动）。";
         var sb = new StringBuilder();
         sb.Append(applied ? "已导入汉化补丁：" : "预检汉化补丁：");
+        if (r.ExactOnly) sb.Append("仅精确匹配（File+Locator）模式，未命中行不回退按原文回填；");
         sb.Append($"补丁匹配 {r.Matched}/{r.RowsTotal} 行，未匹配忽略 {r.Missing} 行；");
         sb.Append(applied
             ? $"新填充 {r.Filled} 条、覆盖 {r.Updated} 条"
@@ -1006,8 +1021,9 @@ public static class GamePatch
     {
         ArgumentNullException.ThrowIfNull(project);
         var policy = NormalizePolicy(strategy?.ExistingPolicy);
+        var exactOnly = strategy?.ExactOnly ?? false;
         var contents = ReadAndVerify(path, limits ?? new GamePatchLimits());
-        var plan = BuildPlan(contents, project, policy);
+        var plan = BuildPlan(contents, project, policy, exactOnly);
         plan.Result.DryRun = true;
         plan.Result.Saved = false;
         return plan.Result;
@@ -1027,6 +1043,7 @@ public static class GamePatch
     {
         ArgumentNullException.ThrowIfNull(project);
         var policy = NormalizePolicy(strategy?.ExistingPolicy);
+        var exactOnly = strategy?.ExactOnly ?? false;
         var limitOptions = limits ?? new GamePatchLimits();
         var snapshot = CapturePlanSnapshot(project);
         var firstSnapshot = snapshot; // 固定首个后台任务的快照引用，避免闭包捕获随后可能重算而重新赋值的局部变量
@@ -1038,7 +1055,7 @@ public static class GamePatch
             if (!string.IsNullOrWhiteSpace(expectedArchiveSha256) &&
                 !string.Equals(expectedArchiveSha256.Trim(), c.ArchiveSha256, StringComparison.OrdinalIgnoreCase))
                 throw Fail("patch_changed", "补丁包在预检后已发生变化（SHA-256 不一致），请重新预检");
-            return (Contents: c, Plan: BuildPlanFromSnapshot(c, firstSnapshot, policy));
+            return (Contents: c, Plan: BuildPlanFromSnapshot(c, firstSnapshot, policy, exactOnly));
         });
 
         // 回到调用方上下文后确认项目未在后台计算期间被改动；若改动则丢弃旧计划并按新状态重新后台规划。
@@ -1048,11 +1065,11 @@ public static class GamePatch
             if (retry >= 2)
             {
                 // 持续并发修改的极端情形：在调用线程同步规划（与修复前行为一致），保证结果始终针对最新状态。
-                plan = BuildPlanFromSnapshot(contents, snapshot, policy);
+                plan = BuildPlanFromSnapshot(contents, snapshot, policy, exactOnly);
                 break;
             }
             var pending = snapshot;
-            plan = await Task.Run(() => BuildPlanFromSnapshot(contents, pending, policy));
+            plan = await Task.Run(() => BuildPlanFromSnapshot(contents, pending, policy, exactOnly));
         }
 
         var r = plan.Result;

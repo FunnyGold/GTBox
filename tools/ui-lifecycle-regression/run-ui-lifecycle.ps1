@@ -15,7 +15,7 @@ GTBox 真实 UI 生命周期回归（1.87.3 生命周期修复）：
 param(
     [string]$RepoRoot = 'E:\Downloads\DeepSeek\GTBox',
     [string]$AuditRoot = 'E:\Downloads\DeepSeek\gtbox-audit-20261220\ui-lifecycle-regression',
-    [string]$Stamp = 'r13-1877-final',
+    [string]$Stamp = 'r14-1879-final',
     [string]$SettingsTemplate = 'E:\Downloads\DeepSeek\gtbox-audit-20261218\queue-ui-selftest-iso\settings.json',
     [string]$ExePath = '',
     [switch]$SkipSlow
@@ -606,7 +606,7 @@ try {
     Note '隔离数据：仅复制模板 settings.json 并净化（echo、无真实库/项目/密钥）；library.json 仅含 DemoMv 隔离副本；真实 data-wiring-visual 未被修改。'
     $exeMeta = Get-Item -LiteralPath $script:Exe; $vi = $exeMeta.VersionInfo
     Note "被测 exe：FileVersion=$($vi.FileVersion) ProductVersion=$($vi.ProductVersion) mtime=$($exeMeta.LastWriteTime.ToString('o')) sha256=$(Get-Sha256 $script:Exe)"
-    Check 'ENV-01' '被测 exe 版本/哈希与隔离数据已记录' ($vi.FileVersion -match '^1\.87\.[34567]\.0$') ("FileVersion=$($vi.FileVersion)；ProductVersion=$($vi.ProductVersion)；mtime=$($exeMeta.LastWriteTime.ToString('yyyy-MM-dd HH:mm:ss'))；sha256=$(Get-Sha256 $script:Exe)（Debug 输出实际版本以本字段为准）")
+    Check 'ENV-01' '被测 exe 版本/哈希与隔离数据已记录' ($vi.FileVersion -match '^1\.87\.[345679]\.0$') ("FileVersion=$($vi.FileVersion)；ProductVersion=$($vi.ProductVersion)；mtime=$($exeMeta.LastWriteTime.ToString('yyyy-MM-dd HH:mm:ss'))；sha256=$(Get-Sha256 $script:Exe)（Debug 输出实际版本以本字段为准）")
 
     $loadedMain = Start-App 'S1' $script:DataDir
     [void](Save-Ui '00-main-startup' $script:MainWin)

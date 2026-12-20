@@ -1,0 +1,726 @@
+﻿{
+    "on":  {
+               "tag":  "after-toggle-on-stable",
+               "at":  "2026-12-20T12:06:28.6618826+08:00",
+               "isEnabled":  true,
+               "isOffscreen":  false,
+               "name":  "汉化补丁导入仅精确匹配",
+               "rect":  {
+                            "x":  580,
+                            "y":  392,
+                            "w":  98,
+                            "h":  16
+                        },
+               "toggleState":  "On"
+           },
+    "finalCheckBoxes":  [
+                            {
+                                "controlType":  "ControlType.CheckBox",
+                                "name":  "汉化补丁导入仅精确匹配",
+                                "automationId":  "GamePatchExactOnlyCheckBox",
+                                "helpText":  "默认不勾选：先按 File+Locator+原文 精确匹配，未命中再按相同原文回填（现有行为）。勾选后仅精确匹配（File+Locator）：未精确命中的行保持未匹配、不回退按原文回填且不写任何段；仅本次会话有效，重启默认关闭",
+                                "className":  "CheckBox",
+                                "isEnabled":  true,
+                                "isOffscreen":  false,
+                                "isKeyboardFocusable":  true,
+                                "isContentElement":  true,
+                                "isControlElement":  true,
+                                "rect":  {
+                                             "x":  580,
+                                             "y":  392,
+                                             "w":  98,
+                                             "h":  16
+                                         },
+                                "patterns":  [
+                                                 "SynchronizedInputPatternIdentifiers",
+                                                 "TogglePatternIdentifiers"
+                                             ],
+                                "togglePatternSupported":  true,
+                                "toggleState":  "Off"
+                            },
+                            {
+                                "controlType":  "ControlType.CheckBox",
+                                "name":  "启用翻译记忆",
+                                "automationId":  "",
+                                "helpText":  "翻译记忆：开 · 已存 0 条 · 命中 0 次",
+                                "className":  "CheckBox",
+                                "isEnabled":  true,
+                                "isOffscreen":  false,
+                                "isKeyboardFocusable":  true,
+                                "isContentElement":  true,
+                                "isControlElement":  true,
+                                "rect":  {
+                                             "x":  688,
+                                             "y":  392,
+                                             "w":  87,
+                                             "h":  16
+                                         },
+                                "patterns":  [
+                                                 "SynchronizedInputPatternIdentifiers",
+                                                 "TogglePatternIdentifiers"
+                                             ],
+                                "togglePatternSupported":  true,
+                                "toggleState":  "On"
+                            }
+                        ],
+    "off":  {
+                "tag":  "after-toggle-off-stable",
+                "at":  "2026-12-20T12:06:29.9574111+08:00",
+                "isEnabled":  true,
+                "isOffscreen":  false,
+                "name":  "汉化补丁导入仅精确匹配",
+                "rect":  {
+                             "x":  580,
+                             "y":  392,
+                             "w":  98,
+                             "h":  16
+                         },
+                "toggleState":  "Off"
+            },
+    "beforeToolbar":  [
+                          {
+                              "controlType":  "Button",
+                              "name":  "命令面板 Ctrl+K",
+                              "automationId":  "",
+                              "helpText":  "打开命令面板（也可按 Ctrl+K）",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  344,
+                                           "y":  916,
+                                           "w":  99,
+                                           "h":  34
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "折叠到任务栏",
+                              "automationId":  "",
+                              "helpText":  "折叠到任务栏",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1464,
+                                           "y":  113,
+                                           "w":  40,
+                                           "h":  28
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "放大或还原窗口",
+                              "automationId":  "",
+                              "helpText":  "放大 / 还原窗口",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1508,
+                                           "y":  113,
+                                           "w":  40,
+                                           "h":  28
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "关闭窗口",
+                              "automationId":  "",
+                              "helpText":  "关闭窗口",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1552,
+                                           "y":  113,
+                                           "w":  40,
+                                           "h":  28
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "漏翻检查",
+                              "automationId":  "",
+                              "helpText":  "",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1250,
+                                           "y":  210,
+                                           "w":  84,
+                                           "h":  35
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "试翻一段",
+                              "automationId":  "",
+                              "helpText":  "",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1342,
+                                           "y":  210,
+                                           "w":  84,
+                                           "h":  35
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "翻译并导出 JSON",
+                              "automationId":  "",
+                              "helpText":  "",
+                              "isEnabled":  false,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1434,
+                                           "y":  210,
+                                           "w":  136,
+                                           "h":  35
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "提取文本",
+                              "automationId":  "",
+                              "helpText":  "从游戏文件提取文本到当前项目（已有项目会先确认；保留已有译文）",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  578,
+                                           "y":  287,
+                                           "w":  88,
+                                           "h":  34
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "开始翻译",
+                              "automationId":  "",
+                              "helpText":  "把当前项目里待翻译的条目交给翻译队列",
+                              "isEnabled":  false,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  674,
+                                           "y":  287,
+                                           "w":  88,
+                                           "h":  34
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "停止翻译",
+                              "automationId":  "",
+                              "helpText":  "停止正在进行的翻译/提取等耗时操作（只在忙碌时可点）",
+                              "isEnabled":  false,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  770,
+                                           "y":  287,
+                                           "w":  54,
+                                           "h":  34
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "暂停或继续翻译",
+                              "automationId":  "",
+                              "helpText":  "翻译/队列运行中：当前在途请求收尾后暂停发起新批，已译结果保存；再次点击从剩余条目继续（不重译已完成，不重复扣费）。与“停止”不同，暂停不会取消可继续的任务。",
+                              "isEnabled":  false,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  832,
+                                           "y":  287,
+                                           "w":  94,
+                                           "h":  34
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "导入译文",
+                              "automationId":  "",
+                              "helpText":  "把修改后的 JSON / CSV / JSONL 译文文件导回当前项目",
+                              "isEnabled":  false,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  979,
+                                           "y":  287,
+                                           "w":  92,
+                                           "h":  34
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "导出CSV",
+                              "automationId":  "",
+                              "helpText":  "导出 CSV（可用 Excel 或 AI 校对后通过“导入译文…”回填）",
+                              "isEnabled":  false,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1079,
+                                           "y":  287,
+                                           "w":  80,
+                                           "h":  34
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "导出JSONL",
+                              "automationId":  "",
+                              "helpText":  "导出 JSON Lines（每行一个条目）",
+                              "isEnabled":  false,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1165,
+                                           "y":  287,
+                                           "w":  97,
+                                           "h":  34
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "导出分片",
+                              "automationId":  "",
+                              "helpText":  "按大小拆分导出多个文件，适合大批量人工或 AI 校对",
+                              "isEnabled":  false,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1268,
+                                           "y":  287,
+                                           "w":  76,
+                                           "h":  34
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "导出完整JSON",
+                              "automationId":  "",
+                              "helpText":  "导出完整项目 JSON（含原文/译文/元数据）",
+                              "isEnabled":  false,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1350,
+                                           "y":  287,
+                                           "w":  89,
+                                           "h":  34
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "整包翻译",
+                              "automationId":  "",
+                              "helpText":  "整包翻译：一份数据文件的文本合并成较少请求，模型能看到整段上下文；失败会自动二分重试（会先确认，再调用翻译引擎并在翻完询问是否回写）",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  578,
+                                           "y":  329,
+                                           "w":  76,
+                                           "h":  25
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "扫描重复原文",
+                              "automationId":  "",
+                              "helpText":  "扫描当前项目里原文相同的重复条目，已有译文可用于补齐",
+                              "isEnabled":  false,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  660,
+                                           "y":  329,
+                                           "w":  87,
+                                           "h":  25
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "补齐重复译文",
+                              "automationId":  "",
+                              "helpText":  "把重复原文里已有的译文补齐到同原文的空译文条目（不调用模型）",
+                              "isEnabled":  false,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  753,
+                                           "y":  329,
+                                           "w":  87,
+                                           "h":  25
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "写回游戏文件",
+                              "automationId":  "",
+                              "helpText":  "把当前项目译文写回游戏文件（会先确认并自动备份；写回后是改文件，不是运行时注入）",
+                              "isEnabled":  false,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  914,
+                                           "y":  329,
+                                           "w":  101,
+                                           "h":  25
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "撤销上次写回",
+                              "automationId":  "",
+                              "helpText":  "撤销最近一次写回（使用写回前自动备份；只在存在写回备份时可用）",
+                              "isEnabled":  false,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1021,
+                                           "y":  329,
+                                           "w":  87,
+                                           "h":  25
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "还原最近备份",
+                              "automationId":  "",
+                              "helpText":  "用最近一次备份还原游戏文件（会先确认）",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1114,
+                                           "y":  329,
+                                           "w":  97,
+                                           "h":  25
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "展开地图与队列面板",
+                              "automationId":  "QueueMapToggleButton",
+                              "helpText":  "展开/收起地图选择与翻译队列面板（按地图翻译、入队、开始队列、自动回写）",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1225,
+                                           "y":  329,
+                                           "w":  87,
+                                           "h":  25
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "展开查找替换面板",
+                              "automationId":  "ProofreadToggleButton",
+                              "helpText":  "展开/收起校对安全网（查找替换预览、应用、撤销；撤销上条译文编辑）",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1318,
+                                           "y":  329,
+                                           "w":  76,
+                                           "h":  25
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "剪贴板翻译",
+                              "automationId":  "",
+                              "helpText":  "剪贴板翻译：读取剪贴板里的文本→用当前引擎/术语/缓存/预算翻译→显示可复制的悬浮译文窗口。任何时候按全局热键 Ctrl+Alt+Shift+F9 也可触发（不读屏幕、不写游戏文件）",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1400,
+                                           "y":  329,
+                                           "w":  77,
+                                           "h":  25
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "截图取词翻译",
+                              "automationId":  "",
+                              "helpText":  "截图取词翻译：全屏遮罩框选区域→Windows OCR 识别（按左侧所选语言，日文自动去字间空格）→复用引擎/术语/缓存/预算翻译→浮窗可修改 OCR 原文后重译。也可按 Ctrl+Alt+Shift+F8 触发（只截取你框选的区域，不自动保存图片/不写游戏文件）",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  695,
+                                           "y":  356,
+                                           "w":  76,
+                                           "h":  34
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "预估翻译费用",
+                              "automationId":  "",
+                              "helpText":  "开跑前预估本轮请求数/tokens/费用/耗时（只读本地计算：不调用模型、不产生费用、不改项目/设置；按当前主引擎单价，0 单价显示费用未知）",
+                              "isEnabled":  false,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  777,
+                                           "y":  356,
+                                           "w":  76,
+                                           "h":  34
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "导出翻译记忆术语资产包",
+                              "automationId":  "",
+                              "helpText":  "把当前项目的术语 + 已译句子导出为 .gtbpack 资产包（只含术语/译文，不含 API Key、缓存、路径或设置）",
+                              "isEnabled":  false,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1164,
+                                           "y":  356,
+                                           "w":  87,
+                                           "h":  34
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "导入翻译记忆术语资产包",
+                              "automationId":  "",
+                              "helpText":  "导入 .gtbpack 资产包：校验完整后合并术语（只新增不覆盖，锁定保护）并导入人工翻译记忆到当前游戏",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1257,
+                                           "y":  356,
+                                           "w":  86,
+                                           "h":  34
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "导出可分享汉化补丁包",
+                              "automationId":  "",
+                              "helpText":  "导出可分享的汉化补丁包 .gtboxpatch：只含当前项目已译句子与元数据（不含游戏资源/存档/密钥/绝对路径）；别人可导入到相同原文的项目后写回自己的游戏",
+                              "isEnabled":  false,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1349,
+                                           "y":  356,
+                                           "w":  98,
+                                           "h":  34
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "导入可分享汉化补丁包",
+                              "automationId":  "",
+                              "helpText":  "导入 .gtboxpatch 汉化补丁：先校验并预览匹配情况→确认后只把译文合并到当前项目（默认不覆盖已有译文，控制码结构不一致跳过），不改游戏文件。默认精确未命中时按原文回填；勾选右侧「补丁仅精确匹配」后只接受 File+Locator 精确命中",
+                              "isEnabled":  false,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1453,
+                                           "y":  356,
+                                           "w":  97,
+                                           "h":  34
+                                       }
+                          },
+                          {
+                              "controlType":  "CheckBox",
+                              "name":  "汉化补丁导入仅精确匹配",
+                              "automationId":  "GamePatchExactOnlyCheckBox",
+                              "helpText":  "默认不勾选：先按 File+Locator+原文 精确匹配，未命中再按相同原文回填（现有行为）。勾选后仅精确匹配（File+Locator）：未精确命中的行保持未匹配、不回退按原文回填且不写任何段；仅本次会话有效，重启默认关闭",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  580,
+                                           "y":  392,
+                                           "w":  98,
+                                           "h":  16
+                                       }
+                          },
+                          {
+                              "controlType":  "CheckBox",
+                              "name":  "启用翻译记忆",
+                              "automationId":  "",
+                              "helpText":  "翻译记忆：开 · 已存 0 条 · 命中 0 次",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  688,
+                                           "y":  392,
+                                           "w":  87,
+                                           "h":  16
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "全部 0",
+                              "automationId":  "",
+                              "helpText":  "",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  578,
+                                           "y":  567,
+                                           "w":  55,
+                                           "h":  44
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "待翻译 0",
+                              "automationId":  "",
+                              "helpText":  "",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  638,
+                                           "y":  567,
+                                           "w":  65,
+                                           "h":  44
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "已翻译 0",
+                              "automationId":  "",
+                              "helpText":  "",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  708,
+                                           "y":  567,
+                                           "w":  65,
+                                           "h":  44
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "失败 0",
+                              "automationId":  "",
+                              "helpText":  "",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  778,
+                                           "y":  567,
+                                           "w":  54,
+                                           "h":  44
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "清除搜索与筛选",
+                              "automationId":  "",
+                              "helpText":  "",
+                              "isEnabled":  true,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  757,
+                                           "y":  821,
+                                           "w":  322,
+                                           "h":  34
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "翻译并导出 JSON",
+                              "automationId":  "",
+                              "helpText":  "",
+                              "isEnabled":  false,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1300,
+                                           "y":  770,
+                                           "w":  250,
+                                           "h":  35
+                                       }
+                          },
+                          {
+                              "controlType":  "Button",
+                              "name":  "仅导出已译 JSON",
+                              "automationId":  "",
+                              "helpText":  "",
+                              "isEnabled":  false,
+                              "isOffscreen":  false,
+                              "rect":  {
+                                           "x":  1300,
+                                           "y":  813,
+                                           "w":  250,
+                                           "h":  34
+                                       }
+                          }
+                      ],
+    "beforeCheckBoxes":  [
+                             {
+                                 "controlType":  "ControlType.CheckBox",
+                                 "name":  "汉化补丁导入仅精确匹配",
+                                 "automationId":  "GamePatchExactOnlyCheckBox",
+                                 "helpText":  "默认不勾选：先按 File+Locator+原文 精确匹配，未命中再按相同原文回填（现有行为）。勾选后仅精确匹配（File+Locator）：未精确命中的行保持未匹配、不回退按原文回填且不写任何段；仅本次会话有效，重启默认关闭",
+                                 "className":  "CheckBox",
+                                 "isEnabled":  true,
+                                 "isOffscreen":  false,
+                                 "isKeyboardFocusable":  true,
+                                 "isContentElement":  true,
+                                 "isControlElement":  true,
+                                 "rect":  {
+                                              "x":  580,
+                                              "y":  392,
+                                              "w":  98,
+                                              "h":  16
+                                          },
+                                 "patterns":  [
+                                                  "SynchronizedInputPatternIdentifiers",
+                                                  "TogglePatternIdentifiers"
+                                              ],
+                                 "togglePatternSupported":  true,
+                                 "toggleState":  "Off"
+                             },
+                             {
+                                 "controlType":  "ControlType.CheckBox",
+                                 "name":  "启用翻译记忆",
+                                 "automationId":  "",
+                                 "helpText":  "翻译记忆：开 · 已存 0 条 · 命中 0 次",
+                                 "className":  "CheckBox",
+                                 "isEnabled":  true,
+                                 "isOffscreen":  false,
+                                 "isKeyboardFocusable":  true,
+                                 "isContentElement":  true,
+                                 "isControlElement":  true,
+                                 "rect":  {
+                                              "x":  688,
+                                              "y":  392,
+                                              "w":  87,
+                                              "h":  16
+                                          },
+                                 "patterns":  [
+                                                  "SynchronizedInputPatternIdentifiers",
+                                                  "TogglePatternIdentifiers"
+                                              ],
+                                 "togglePatternSupported":  true,
+                                 "toggleState":  "On"
+                             }
+                         ],
+    "at":  "2026-12-20T12:06:30.2996305+08:00",
+    "unchecked":  {
+                      "tag":  "before-toggle",
+                      "at":  "2026-12-20T12:06:28.2314351+08:00",
+                      "isEnabled":  true,
+                      "isOffscreen":  false,
+                      "name":  "汉化补丁导入仅精确匹配",
+                      "rect":  {
+                                   "x":  580,
+                                   "y":  392,
+                                   "w":  98,
+                                   "h":  16
+                               },
+                      "toggleState":  "Off"
+                  },
+    "preBinary":  {
+                      "exePath":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+                      "dllPath":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.dll",
+                      "at":  "2026-12-20T12:06:22.8852652+08:00",
+                      "exe":  {
+                                  "size":  195072,
+                                  "mtime":  "2026-12-20T11:55:03.5275644+08:00",
+                                  "sha256":  "dc1c0d26f32495a9b46ffaed1da23f47f429234e170103bb2e217b06661f6570",
+                                  "fileVersion":  "1.87.9.0",
+                                  "productVersion":  "1.87.9+ad4f035c6158a7785726e4d27565e9b7ab3ca082"
+                              },
+                      "dll":  {
+                                  "size":  2232320,
+                                  "mtime":  "2026-12-20T11:55:03.5187803+08:00",
+                                  "sha256":  "43bf841515635bdf41a47df583b173a2c20295e63452295edc375c538d84d880",
+                                  "fileVersion":  "1.87.9.0",
+                                  "productVersion":  "1.87.9+ad4f035c6158a7785726e4d27565e9b7ab3ca082"
+                              }
+                  }
+}

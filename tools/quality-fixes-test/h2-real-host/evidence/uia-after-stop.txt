@@ -1,0 +1,77 @@
+ControlType.Window||True|False|GTBox · H2 Real Host MV Sample
+ControlType.Window||True|False|GTBox 覆盖层
+ControlType.Text||True|False|GT
+ControlType.Text||True|False|GT
+ControlType.Text|HeadingText|True|False|H2 Real Host MV Sample
+ControlType.Text|SubheadingText|True|False|本地静态服务
+ControlType.Button|MinButton|True|False|最小化
+ControlType.Button|MaxButton|True|False|最大化
+ControlType.Button|CloseButton|True|False|关闭
+ControlType.Pane||True|False|一个童谣故事
+ControlType.Pane||True|False|一个童谣故事 - Web 内容
+ControlType.Document|RootWebArea|True|False|一个童谣故事
+ControlType.Group|GameVideo|False|False|无法播放媒体。
+ControlType.Text||True|False|WebGL mode
+ControlType.Text||True|True|.
+ControlType.Text||True|False|GT
+ControlType.Text||True|False|GTBox
+ControlType.Text||True|False|游戏翻译工作台
+ControlType.ListItem||True|False|GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+ControlType.Text||True|False|01
+ControlType.Text||True|False|游戏库
+ControlType.ListItem||True|False|GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+ControlType.Text||True|False|02
+ControlType.Text||True|False|翻译中心
+ControlType.ListItem||True|False|GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+ControlType.Text||True|False|03
+ControlType.Text||True|False|术语表
+ControlType.ListItem||True|False|GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+ControlType.Text||True|False|04
+ControlType.Text||True|False|工具箱
+ControlType.ListItem||True|False|GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+ControlType.Text||True|False|05
+ControlType.Text||True|False|设置
+ControlType.ListItem||True|False|GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+ControlType.Text||True|False|06
+ControlType.Text||True|False|更新与关于
+ControlType.Text||True|False|本地优先 · 运行时注入
+ControlType.Text||True|False|v1.87.7
+ControlType.Button||True|False|命令面板 Ctrl+K
+ControlType.Text||True|False|命令面板 Ctrl+K
+ControlType.Text||True|False|GTBox — 游戏翻译工作台
+ControlType.Button||True|False|折叠到任务栏
+ControlType.Text||True|False|—
+ControlType.Button||True|False|放大或还原窗口
+ControlType.Text||True|False|□
+ControlType.Button||True|False|关闭窗口
+ControlType.Text||True|False|✕
+ControlType.Text||True|False|SETTINGS · 设置
+ControlType.Text||True|False|设置
+ControlType.Text||True|False|翻译引擎、运行参数、数据与备份、外观字体、本地服务。
+ControlType.Button||True|False|翻译引擎
+ControlType.Text||True|False|翻译引擎
+ControlType.Button||True|False|运行参数
+ControlType.Text||True|False|运行参数
+ControlType.Button||True|False|数据与备份
+ControlType.Text||True|False|数据与备份
+ControlType.Button||True|False|外观与字体
+ControlType.Text||True|False|外观与字体
+ControlType.Button||True|False|本地服务
+ControlType.Text||True|False|本地服务
+ControlType.Text||True|False|本机翻译服务
+ControlType.Text||True|False|把 GTBox 变成翻译后端，只监听 127.0.0.1。适用：XUnity.AutoTranslator（Unity 游戏）、浏览器插件、自己写的脚本。复用上面的引擎 / 术语表 / 缓存。
+ControlType.Text||True|False|端口（1024-65535，超出自动取最近有效值）
+ControlType.Edit||True|False|
+ControlType.Button||True|False|启动服务
+ControlType.Text||True|False|启动服务
+ControlType.Button||True|False|日志
+ControlType.Text||True|False|日志
+ControlType.Text||True|False|http://127.0.0.1:18971
+ControlType.Text||True|False|/translate?text={0}   ·   /v1/chat/completions   ·   /health
+ControlType.Text||True|False|已停止
+ControlType.Text||True|False|实时补译（H2 · 实验性，默认关闭）
+ControlType.CheckBox||True|False|启用实时补译（未命中原文按需机翻并回填；可能将游戏文本发送给你配置的 Provider，会产生 API 用量）
+ControlType.Text||True|False|启用实时补译（未命中原文按需机翻并回填；可能将游戏文本发送给你配置的 Provider，会产生 API 用量）
+ControlType.Text||True|False|实时补译：已开启，但本机翻译服务未运行，暂不生效（请先启动本机翻译服务，并打开 MV/MZ 游戏宿主）
+ControlType.Text||True|False|仅 MV/MZ 内嵌运行时宿主且本机翻译服务运行中时生效；默认关闭，不改变现有词典补丁行为。
+ControlType.Text||True|False|XUnity 配置：[Service] Endpoint=CustomTranslate，[Custom] Url=http://127.0.0.1:8971/translate?text={0}。也可以直接用 /v1/chat/completions（OpenAI 兼容）。

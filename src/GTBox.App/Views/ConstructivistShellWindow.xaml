@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.87.8" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.87.9" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -814,9 +814,13 @@
                             <TextBlock Text="导出汉化补丁…" Foreground="#17140F" FontSize="10.5"/>
                         </Button>
                         <Button Command="{Binding ImportGamePatchCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
-                                ToolTip="导入 .gtboxpatch 汉化补丁：先校验并预览匹配情况→确认后只把译文合并到当前项目（默认不覆盖已有译文，控制码结构不一致跳过），不改游戏文件" AutomationProperties.Name="导入可分享汉化补丁包">
+                                ToolTip="导入 .gtboxpatch 汉化补丁：先校验并预览匹配情况→确认后只把译文合并到当前项目（默认不覆盖已有译文，控制码结构不一致跳过），不改游戏文件。默认精确未命中时按原文回填；勾选右侧「补丁仅精确匹配」后只接受 File+Locator 精确命中" AutomationProperties.Name="导入可分享汉化补丁包">
                             <TextBlock Text="导入汉化补丁…" Foreground="#17140F" FontSize="10.5"/>
                         </Button>
+                        <CheckBox x:Name="GamePatchExactOnlyCheckBox" Style="{StaticResource CCheck}" IsChecked="{Binding GamePatchExactOnly, Mode=TwoWay}" Margin="2,0,8,2" VerticalAlignment="Center"
+                                  ToolTip="默认不勾选：先按 File+Locator+原文 精确匹配，未命中再按相同原文回填（现有行为）。勾选后仅精确匹配（File+Locator）：未精确命中的行保持未匹配、不回退按原文回填且不写任何段；仅本次会话有效，重启默认关闭" AutomationProperties.Name="汉化补丁导入仅精确匹配">
+                            <TextBlock Text="补丁仅精确匹配" Foreground="#17140F" FontSize="10.5"/>
+                        </CheckBox>
                         <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding TmEnabled, Mode=TwoWay}" Margin="2,0,6,2" VerticalAlignment="Center" ToolTip="{Binding TmStatusText}">
                             <TextBlock Text="启用翻译记忆" Foreground="#17140F" FontSize="10.5"/>
                         </CheckBox>
