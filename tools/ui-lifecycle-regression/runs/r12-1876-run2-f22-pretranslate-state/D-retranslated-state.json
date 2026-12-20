@@ -1,0 +1,45 @@
+{
+    "at":  "2026-12-20T09:08:44.0477362+08:00",
+    "status":  "剪贴板翻译状态",
+    "source":  "Edited OCR source 8642",
+    "target":  "【译】Edited OCR source 8642",
+    "sourceReadOnly":  false,
+    "retryEnabled":  true,
+    "copyEnabled":  true,
+    "retryRect":  {
+                      "x":  769,
+                      "y":  701,
+                      "w":  80,
+                      "h":  29
+                  },
+    "copyRect":  {
+                     "x":  681,
+                     "y":  701,
+                     "w":  80,
+                     "h":  29
+                 },
+    "sourceRect":  {
+                       "x":  681,
+                       "y":  419,
+                       "w":  558,
+                       "h":  72
+                   },
+    "targetRect":  {
+                       "x":  681,
+                       "y":  517,
+                       "w":  558,
+                       "h":  128
+                   },
+    "statusName":  "剪贴板翻译状态",
+    "statusHelp":  "",
+    "statusAid":  "StatusText",
+    "statusRect":  {
+                       "x":  681,
+                       "y":  678,
+                       "w":  558,
+                       "h":  13
+                   },
+    "statusOcrRaw":  "已 完 成 （ 里 译 修 改 后 的 原 戈 ） ． 本 地 测 试 （ 回 显 ） 司 tokens ． 0 ms",
+    "statusOcr":  "已完成（里译修改后的原戈）．本地测试（回显）司tokens．0ms",
+    "statusOcrImage":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\ui-lifecycle-regression\\runs\\r12-1876-final\\D-retranslated-result-ocr-status.png"
+}

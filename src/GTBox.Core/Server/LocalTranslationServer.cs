@@ -196,7 +196,7 @@ public sealed class LocalTranslationServer : IDisposable
             catch (Exception ex)
             {
                 Interlocked.Increment(ref _errors);
-                Log.Warn("翻译服务请求失败：" + ex.Message);
+                Log.Warn("翻译服务请求失败：" + ProviderFallback.ScrubAllSecrets(_settings, ex.Message));
             }
         }
     }
@@ -525,7 +525,8 @@ public sealed class LocalTranslationServer : IDisposable
                 lastError = attemptError;
                 var role = isFallback ? $"备用引擎「{candProvider.Name}」" : $"主引擎「{candProvider.Name}」";
                 var kind = ProviderFallback.Classify(attemptError, ct);
-                var scrubbed = ProviderFallback.ScrubSecret(ProviderFallback.Brief(attemptError), cand.ApiKey);
+                // F-35：单次错误也可能回显其它候选的密钥；按全部已配置候选 + 当前候选脱敏（先脱敏再限长）。
+                var scrubbed = ProviderFallback.BriefScrubbed(attemptError, _settings, 160, cand.ApiKey);
                 failures.Add($"{role}：{scrubbed}");
                 Log.Warn($"本机服务：{role}失败（{kind}，第 {attempts} 次尝试）：{scrubbed}");
 
@@ -562,7 +563,8 @@ public sealed class LocalTranslationServer : IDisposable
                 if (ct.IsCancellationRequested)
                 {
                     Interlocked.Increment(ref _errors);
-                    return new ServerTranslationResult(false, "", lastError?.Message ?? "操作已取消", up, uc, ut)
+                    return new ServerTranslationResult(false, "",
+                        ProviderFallback.ScrubAllSecrets(_settings, lastError?.Message ?? "操作已取消"), up, uc, ut)
                     {
                         ProviderId = lastProviderId, ProviderName = lastProviderName,
                         Attempts = attempts, FallbackAttempts = Math.Max(0, attempts - 1),
@@ -576,6 +578,8 @@ public sealed class LocalTranslationServer : IDisposable
                 var errorText = chainMode
                     ? (failures.Count > 0 ? string.Join("\n", failures) : (lastError?.Message ?? "返回条数不匹配"))
                     : (lastError?.Message ?? "未知错误");
+                // F-35：无回退链/兜底分支同样统一脱敏，保证最终 Error 与 AttemptErrors 一致地不含任何候选密钥。
+                errorText = ProviderFallback.ScrubAllSecrets(_settings, errorText);
                 return new ServerTranslationResult(false, "", errorText, up, uc, ut)
                 {
                     ProviderId = lastProviderId, ProviderName = lastProviderName,
@@ -621,7 +625,7 @@ public sealed class LocalTranslationServer : IDisposable
         catch (Exception ex)
         {
             Interlocked.Increment(ref _errors);
-            return new ServerTranslationResult(false, "", ex.Message, up, uc, ut)
+            return new ServerTranslationResult(false, "", ProviderFallback.ScrubAllSecrets(_settings, ex.Message), up, uc, ut)
             {
                 ProviderId = lastProviderId, ProviderName = lastProviderName,
                 Attempts = attempts, FallbackAttempts = Math.Max(0, attempts - 1),
@@ -637,7 +641,7 @@ public sealed class LocalTranslationServer : IDisposable
     {
         if (!UsageLedger.Accumulate(_settings, ctx)) return false;
         try { _onUsageChanged?.Invoke(_settings); }
-        catch (Exception ex) { Log.Warn("本机翻译服务写入 usage 总账回调失败：" + ex.Message); }
+        catch (Exception ex) { Log.Warn("本机翻译服务写入 usage 总账回调失败：" + ProviderFallback.ScrubAllSecrets(_settings, ex.Message)); }
         // 命令行 serve 没有 UI 回调：自行安全落盘（SettingsStore 有三方合并 + 锁，失败只记日志）。
         if (_onUsageChanged is null) UsageLedger.TryPersist(_settings, "本机翻译服务保存 usage 总账");
         return true;

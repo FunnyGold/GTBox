@@ -263,6 +263,42 @@ public static class ProviderFallback
         if (string.IsNullOrWhiteSpace(secret)) return text!;
         return text.Replace(secret!, "***", StringComparison.Ordinal);
     }
+
+    /// <summary>
+    /// F-35：脱敏错误文本中可能出现的所有已配置候选密钥（<see cref="AppSettings.Providers"/> 中非空且长度 ≥8 的 ApiKey），
+    /// 以及本次尝试的 <paramref name="currentSecret"/>（沿用 <see cref="ScrubSecret"/> 原语义：任意非空白密钥都替换）。
+    /// 不依赖错误来自哪个候选，避免主候选的错误回显备用候选密钥而漏脱敏；较长密钥优先替换，避免短密钥先命中后留下长密钥残片。
+    /// 空文本返回空串；无密钥配置时保持原文。
+    /// </summary>
+    public static string ScrubAllSecrets(AppSettings? settings, string? text, string? currentSecret = null)
+    {
+        var result = ScrubSecret(text, currentSecret);
+        if (string.IsNullOrEmpty(result)) return result;
+        var providers = settings?.Providers;
+        if (providers is null || providers.Count == 0) return result;
+        var secrets = new List<string>(providers.Count);
+        foreach (var provider in providers)
+        {
+            var key = provider?.ApiKey;
+            if (string.IsNullOrEmpty(key) || key.Length < 8 || string.IsNullOrWhiteSpace(key)) continue;
+            if (!secrets.Contains(key, StringComparer.Ordinal)) secrets.Add(key);
+        }
+        if (secrets.Count == 0) return result;
+        secrets.Sort((a, b) => b.Length.CompareTo(a.Length));
+        foreach (var secret in secrets)
+            result = result.Replace(secret, "***", StringComparison.Ordinal);
+        return result;
+    }
+
+    /// <summary>F-35：先对完整消息脱敏、再压成单行并限长；避免先 <see cref="Brief"/> 截断造成密钥残片或跨截断边界漏脱敏。</summary>
+    public static string BriefScrubbed(Exception? ex, AppSettings? settings, int max = 160, string? currentSecret = null)
+    {
+        if (ex is null) return "";
+        var s = (ex.Message ?? "").Replace("\r", " ").Replace("\n", " ").Trim();
+        s = ScrubAllSecrets(settings, s, currentSecret);
+        if (s.Length > max) s = s[..max] + "…";
+        return s;
+    }
 }
 
 public sealed class ProviderProbeResult
@@ -429,8 +465,9 @@ public static class ProviderHealthChecker
         if (error is not null)
         {
             var kind = ProviderFallback.Classify(error, ct).ToString();
-            var summary = ProviderFallback.ScrubSecret(ProviderFallback.Brief(error, 220), ps.ApiKey);
-            Log.Warn($"连通性自检：{role}「{name}」不可用（{kind}，{sw.ElapsedMilliseconds} ms）：{ProviderFallback.ScrubSecret(ProviderFallback.Brief(error), ps.ApiKey)}");
+            // F-35：错误可能回显其它候选的密钥；统一按全部已配置候选 + 当前候选脱敏，先脱敏再限长。
+            var summary = ProviderFallback.BriefScrubbed(error, settings, 220, ps.ApiKey);
+            Log.Warn($"连通性自检：{role}「{name}」不可用（{kind}，{sw.ElapsedMilliseconds} ms）：{ProviderFallback.BriefScrubbed(error, settings, 160, ps.ApiKey)}");
             return new ProviderProbeResult
             {
                 ProviderId = ps.Id, ProviderName = name, Role = role, Order = order,
@@ -477,7 +514,7 @@ public static class ProviderHealthChecker
             }
             catch (Exception ex)
             {
-                Log.Warn("连通性自检：探针 usage 入账失败：" + ex.Message);
+                Log.Warn("连通性自检：探针 usage 入账失败：" + ProviderFallback.ScrubAllSecrets(_settings, ex.Message));
                 return false;
             }
             if (recorded) Interlocked.Exchange(ref _pendingFlush, 1);
@@ -495,7 +532,7 @@ public static class ProviderHealthChecker
             try { _onUsageChanged(_settings); }
             catch (Exception ex)
             {
-                Log.Warn("连通性自检：探针 usage 已入账，但刷新统计回调失败：" + ex.Message);
+                Log.Warn("连通性自检：探针 usage 已入账，但刷新统计回调失败：" + ProviderFallback.ScrubAllSecrets(_settings, ex.Message));
             }
         }
     }

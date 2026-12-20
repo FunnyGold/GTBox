@@ -85,9 +85,15 @@ public partial class ConstructivistShellWindow
     private bool _ocrSelecting;
     private CancellationTokenSource? _clipboardOperationCts;
     private long _clipboardRequestSeq;
+    /// <summary>F-23：主窗关闭流程已开始；不再接受新的剪贴板/OCR/重译请求。</summary>
+    private bool _clipboardShuttingDown;
 
     private void InitClipboardHotkey()
     {
+        // F-23：VM 进入关闭（OnClosing）时先取消在途剪贴板/OCR 操作，再有限等待底层翻译退出（≤2s）。
+        // 使用 -= 后再 +=，避免重复初始化时叠加订阅。
+        _vm.ClipboardOperationShutdownRequested -= OnClipboardShutdownRequested;
+        _vm.ClipboardOperationShutdownRequested += OnClipboardShutdownRequested;
         // F-22：OCR 语言下拉切换要在浮窗处于 OCR 模式时即时同步翻译源语言（不改 XAML，直接在代码中挂事件）。
         try
         {
@@ -117,6 +123,9 @@ public partial class ConstructivistShellWindow
 
     private void DisposeClipboardHotkey()
     {
+        // F-23：关闭流程第一步就禁止新操作并显式取消在途 token，不再依赖浮窗 Closed 事件是否能够触发
+        //（例如剪贴板读取重试期间/OCR 框选尚未创建浮窗时）。取消后旧请求的 await 续体因代际失效与窗口已关而安全退出。
+        OnClipboardShutdownRequested();
         try
         {
             if (_clipboardHotkeyRegistered)
@@ -138,6 +147,13 @@ public partial class ConstructivistShellWindow
         try { _clipboardTranslateWindow?.Close(); } catch { }
         _clipboardTranslateWindow = null;
         _clipboardTranslateWindowClosed = true;
+    }
+
+    /// <summary>F-23：取消当前剪贴板/OCR/重译在途操作并阻止后续新操作（可重复调用，幂等）。</summary>
+    private void OnClipboardShutdownRequested()
+    {
+        _clipboardShuttingDown = true;
+        CancelClipboardOperation();
     }
 
     private IntPtr ClipboardHotkeyWndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
@@ -252,7 +268,7 @@ public partial class ConstructivistShellWindow
 
     private async Task TriggerClipboardTranslateAsync()
     {
-        if (_ocrSelecting) return;
+        if (_clipboardShuttingDown || _ocrSelecting) return;
         var cts = BeginClipboardOperation(out var seq);
         ClipboardTranslateWindow? win = null;
         try
@@ -390,7 +406,7 @@ public partial class ConstructivistShellWindow
     /// <summary>H1-M2：全屏遮罩框选→显式语言 OCR→归一化→复用 M1 翻译管线→可编辑原文的浮窗。</summary>
     private async Task TriggerScreenshotOcrAsync()
     {
-        if (_ocrSelecting) return;
+        if (_clipboardShuttingDown || _ocrSelecting) return;
         var cts = BeginClipboardOperation(out var seq);
         ClipboardTranslateWindow? win = null;
         try
@@ -545,7 +561,7 @@ public partial class ConstructivistShellWindow
     /// <summary>OCR 原文可编辑：点“重新翻译”只重译修改后的原文（不重新截图/OCR），仍复用缓存/术语/预算。</summary>
     private async Task RetranslateEditedOcrAsync(ClipboardTranslateWindow win)
     {
-        if (!IsAlive(win)) return;
+        if (_clipboardShuttingDown || !IsAlive(win)) return;
         var edited = (win.SourceText ?? "").Trim();
         if (edited.Length == 0)
         {

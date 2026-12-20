@@ -1,0 +1,97 @@
+[PASS] sourcePattern：ja/ja-JP 生成日文脚本检测（假名+汉字+拉丁），不再是仅拉丁 [A-Za-z]{2,}
+[PASS] sourcePattern：ja 匹配日文原文/纯拉丁/含汉字；纯标点不匹配
+[PASS] sourcePattern：en/未知/null 回落默认 [A-Za-z]{2,}（英文匹配、纯日文不匹配）
+[PASS] sourcePattern：zh-CN 仅汉字匹配；ko 谚文匹配
+[PASS] BuildEndpoint 只生成回环 http /h2/translate 地址
+[PASS] AppSettings 默认 RealtimeFallbackEnabled=false（新装默认关）
+[PASS] 旧 settings JSON（无 RealtimeFallbackEnabled 字段）反序列化：默认 false，其它字段保留
+[PASS] SettingsStore.Load 旧 settings：RealtimeFallbackEnabled=false 且不丢端口/语言
+[PASS] SettingsStore.Save(true) 后重读：RealtimeFallbackEnabled=true（可持久化）
+[PASS] settings.json 只落布尔开关，不含 token/端点等会话状态
+[PASS] SettingsStore.Save(false) 后重读：回到默认关闭
+[PASS] 再次读取旧 settings 仍为默认关闭（向前兼容）
+[PASS] 服务端 H2Options 默认：Enabled=false、Token 为空、IsActive=false
+[PASS] H2RealtimeBridge.BuildScript() 默认配置：enabled=false、autoInstall=true、token 空、endpoint 空
+[PASS] TryBegin(null options) 返回 null（后端未就绪不开启）
+[PASS] TryBegin 非法端口 0/70000 返回 null 且不激活 H2Options
+[PASS] 默认关闭：宿主不生成/不执行 H2 脚本（模拟流程 executed=0），H2Options 仍 disabled/无 token
+[PASS] 回执解析：WebView2 二次编码的 ok/enabled/wrapped=true → 接受
+[PASS] 回执解析：ok/enabled=true 但 wrapped=false（引擎未加载，客户端自带 250ms 重试）→ 接受并标记等待
+[PASS] 回执解析：单层 JSON 字符串同样接受
+[PASS] 回执解析：ok=false/enabled=false → 拒绝，错误码受限为 gtbox-not-installed
+[PASS] 回执解析：misconfigured → 拒绝，error=endpoint-not-loopback-http
+[PASS] 回执解析：错误文本被过滤为小写字母/数字/_/-，不含尖括号/空格，不回显任意页面文本
+[PASS] 回执解析：脚本异常 JSON（exceptionDetails）→ 拒绝，error=bad_receipt，不回显异常正文
+[PASS] 回执解析：空串/null/非 JSON → 拒绝（empty_receipt/bad_receipt）
+[PASS] 启用前（默认关闭）：POST /h2/translate → 404（不路由、不调引擎） | status=404
+[PASS] 启用：TryBegin 返回会话，服务端 H2Options.Enabled=true、IsActive=true、token 32 位小写 hex | enabled=True active=True tokenLen=32
+[PASS] 会话：Endpoint=http://127.0.0.1:<port>/h2/translate、Port 一致、TokenLength=32、SourcePattern=ja 正则
+[PASS] 会话脚本 == H2RealtimeBridge.BuildScript(客户端 H2RealtimeOptions{Enabled=true, Endpoint, Token, SourcePattern})（逐字一致）
+[PASS] 脚本配置 JSON：enabled=true、autoInstall=true、endpoint 正确、token 正确、sourcePattern 正确、其余为默认限额
+[PASS] 脚本结构：包含 X-GTBox-H2-Token 请求头、自动安装、回执全局与原型包装标识；token 仅在配置 JSON 出现 1 次
+[PASS] token 不进端点/状态字符串：session.ToString()/Endpoint 不含 token，且 endpoint 不含 h2 token
+[PASS] 服务端 H2Options 也可由 VM 接入点直接读取（RealtimeFallbackServerOptions → server.H2Options 同一实例）
+[PASS] OPTIONS /h2/translate（回环非 404）→ 204 + ACAO 回显 + Allow-Methods POST,OPTIONS + Allow-Headers 含 X-GTBox-H2-Token | status=204 acao=http://127.0.0.1:45000 methods=POST, OPTIONS headers=Content-Type, X-GTBox-H2-Token
+[PASS] 激活后 POST（正确 token + 回环 Origin + JSON）→ 200 ok=true，text 非空且为本地 echo 译文，cached=false | status=200 body={"ok":true,"text":"【译】古い門は内側から施錠されている。","cached":false,"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0…
+[PASS] 同文再次 POST → 200 ok=true、cached=true、usage.total_tokens=0（会话内缓存命中不重复计费） | status=200 body={"ok":true,"text":"【译】古い門は内側から施錠されている。","cached":true,"usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}…
+[PASS] 鉴权：错误 token → 401 unauthorized；缺 token → 401 | wrong=401 missing=401
+[PASS] Origin：缺 Origin → 403 forbidden_origin；非回环 Origin → 403（不因 token 正确而放行） | noOrigin=403 badOrigin=403
+[PASS] 释放（宿主关闭/停止）：Release()=true，H2Options.Enabled=false、Token=空、IsActive=false、Script 清空、IsDisposed=true
+[PASS] 释放后：用原 token POST → 404（H2 端点不再路由）；OPTIONS → 404 | post=404 options=404
+[PASS] H2 释放不影响既有普通服务：GET /health → 200 status=ok；普通 /v1/models 仍可用 | health=200
+[PASS] H2 释放后普通 /translate 路由仍存在（非 404；此处缺 text 之外的行为不回归） | status=200
+[PASS] 再次开启（重装）：轮换新 token != 旧 token、仍 32 位小写 hex、新脚本含新 token 且 != 旧脚本 | len=32 differs=True
+[PASS] 再次开启后：旧 token → 401；新 token → 200 ok=true（会话 token 每次轮换生效） | old=401 new=200
+[PASS] 连续 3 次 TryBegin：3 个 token 互不相同且均为 32 位小写 hex
+[PASS] 全部释放后服务端回到关闭态（Enabled=false、Token 空）
+[PASS] 多会话接管：后开 B 轮换 token（A/B token 不同），服务端保持启用且指向 B
+[PASS] 旧会话 A 被接管后 Detach：脚本清空/IsDisposed，但不改服务端 H2Options（仍 Enabled、token 仍为 B）
+[PASS] 接管后：A 的旧 token → 401；B 的新 token → 200（旧窗口原文保留，新窗口可用） | old=401 new=200
+[PASS] B.Release() 才真正关闭：Enabled=false、Token 空、POST→404
+[PASS] A.Release() 在已释放/DETACH 后幂等返回 false
+[PASS] 会话 Owns(server.H2Options)=true；对另一个 options 实例（模拟本机服务重启后的新实例）Owns=false
+[PASS] 新建并释放 C：旧 token C 立刻失效（POST→404）
+[PASS] 模拟宿主：默认关闭 → 注入成功后 0 次 H2 脚本执行、状态 disabled、服务端 H2Options 仍 disabled/无 token
+[PASS] 模拟宿主：开启设置 → 执行 1 次 H2 脚本；服务端 Enabled=true、IsActive；状态 active
+[PASS] 模拟宿主：执行的脚本就是会话脚本来通过真实 HTTP 验证其 token/endpoint 可用（POST→200）
+[PASS] 模拟宿主：已安装且会话仍活跃时再次 Install 为 no-op（不重复执行脚本）
+[PASS] 模拟宿主：关闭设置 → 执行页面 __gtboxH2.dispose 1 次；服务端 Enabled=false、Token 空；状态 disabled
+[PASS] 模拟宿主：关闭设置后旧 token 立刻失效（POST→404）
+[PASS] 模拟宿主：关闭设置后即使再次注入成功也不执行脚本（Executed 仍 1）
+[PASS] 模拟宿主：重新开启 → 再执行 1 次脚本、token 轮换且 ≠ 旧 token、后端重新激活
+[PASS] 模拟宿主：GTBox 翻译开关关 → H2 释放+禁用+清 token（关闭后未命中文本不得再送翻译）
+[PASS] 模拟宿主：翻译开关为关时即使注入不装 H2（Executed 仍 2，后端 disabled）
+[PASS] 模拟宿主：GTBox 翻译开关重新开 → 重装 H2、再次轮换 token（≠旧）并激活
+[PASS] 模拟宿主：导航/重新加载开始 → 释放会话、后端禁用+清 token（pageDispose=false，由页面销毁带走旧外层）
+[PASS] 模拟宿主：导航完成后注入成功 → 重装 H2，token 再次轮换（≠C）
+[PASS] 模拟宿主：回执 ok=true,enabled=true,wrapped=false → 接受安装并状态 waiting-engine、token 保持激活
+[PASS] 模拟宿主：回执 ok=false → 不保留会话、服务端禁用+清 token、执行页面 dispose、状态 install-failed(error=gtbox-not-installed) | state=install-failed err=gtbox-not-installed held=null enabled=False disposeCalls=3
+[PASS] 模拟宿主：非 MV/MZ 引擎补丁宿主（Twine/WebFile）→ 跳过 H2，不执行脚本、不激活后端
+[PASS] 模拟宿主：翻译注入未确认 installed（installed=false）→ 跳过 H2，不执行脚本、不激活后端
+[PASS] 模拟宿主：本机翻译服务已停止（Running=false）→ 不生成/不执行 H2 脚本（Executed 不变）、状态 backend-not-ready
+[PASS] 模拟宿主：后端不可用时没有遗留会话/token（Held=null、Token 空）
+[PASS] 源码契约：AppSettings 新增 public bool RealtimeFallbackEnabled（默认 false，不初始化 true）
+[PASS] 源码契约：RuntimeHostWindow 构造函数新增可选 RealtimeFallbackHostAccess? realtimeFallback = null（Program.cs 旧构造不改仍可编译且默认不接线）
+[PASS] 源码契约：InstallRealtimeFallbackAsync 首先 `_realtimeFallback is null` 早退（未接线路径零行为），然后才 TryBegin
+[PASS] 源码契约：门控齐全且在 TryBegin 之前：IsEnginePatchHost → installed 回执 → 翻译开 → 设置开
+[PASS] 源码契约：H2 以独立脚本 ExecuteScriptAsync(script) 执行并校验回执（TryParseReceipt），失败 Release+页面 dispose
+[PASS] 源码契约：InjectAsync 在真实回执 installed=true 之后、且仅当 IsCurrentInjection && IsEnginePatchHost 才调用 InstallRealtimeFallbackAsync
+[PASS] 源码契约：InjectAsync 开头 ReleaseRealtimeFallback(pageDispose: true)（强制重注入先作废旧外层/旧 token） | regex=True snippetIdx=44968
+[PASS] 源码契约：ResetInjectionForNavigation 首行 ReleaseRealtimeFallback(pageDispose: false)（导航/重新加载旧 token 立即失效）
+[PASS] 源码契约：OnClosing 先 ReleaseRealtimeFallback(pageDispose: false) 再 _hostClosed=true（关闭宿主机禁用 H2+清 token）
+[PASS] 源码契约：OnTranslateToggle 关→ReleaseRealtimeFallback(pageDispose:true)；开→重装 InstallRealtimeFallbackAsync（GTBox 重开后重挂 H2 外层）
+[PASS] 源码契约：关闭设置/未开启时 ApplyRealtimeFallbackSettingAsync 走 ReleaseRealtimeFallback(pageDispose:true) 并标 disabled
+[PASS] 源码契约：主入口 MainViewModel.Runtime.cs 传入 CreateRealtimeFallbackAccess()；Program.cs 两处自测构造未改（默认 null → 不启用 H2）
+[PASS] 源码契约：Program.cs 的 --hosttest/--inlinetest 仍用三参构造（未接线 → 默认关闭零行为）
+[PASS] 源码契约：VM 暴露 RealtimeFallbackEnabled/RealtimeFallbackStatusText/RealtimeFallbackSourcePattern/RealtimeFallbackServerOptions 接入点
+[PASS] 源码契约：VM 仅在设置开 + _server.Running 时调用 H2RealtimeHostBridge.TryBegin(server.H2Options, server.Port, Settings.SourceLang)；按引用只释放当前会话、旧会话只 Detach
+[PASS] 源码契约：VM 开关 setter 持久化设置并同步已打开的 RuntimeHostWindow | set=True notify=True apply=True
+[PASS] 源码契约：VM 状态文本 getter 不读取 token 字段/脚本，也不拼接 Token（仅凭设置、_server 与 IsActive 布尔） | bodyLen=735 hasTokenOrScript=False dotToken=False
+[PASS] 源码契约：窗口日志不打印 token/脚本；异常只记类型名/受限错误码（不存在含 token 的 Log 调用）
+[PASS] 源码契约：H2RealtimeBridge.cs 保留 H2RealtimeHostBridge/H2RealtimeHostSession（轮换、释放、Detach、回执解析），BuildScript 模板未改默认关闭
+[PASS] 源码契约：服务重启/接管识别：VM IsCurrentRealtimeFallbackSession + 窗口 IsSessionCurrent，非当前会话先释放再重装；提供 SyncRealtimeFallbackHostsAfterServerChange 供主代理在 Server.cs 一行接入
+[PASS] 源码契约：旧 RuntimeHostView 无生产入口（Shell 文案自述）→ 未接线 H2、默认不启用；不冒充已接入
+[PASS] 源码契约：RuntimeHostWindow.xaml 未改动（不含 RealtimeFallback，主代理负责设置页 UI）
+[PASS] 日志/状态不泄漏 token：隔离 logs 目录全部文本不包含本 harness 观测到的任何会话 token | tokens=9 logChars=477
+[PASS] 设置文件/会话状态不包含任何会话 token（token 只存在内存，随后端释放清空）
+[PASS] harness 全程只访问 127.0.0.1（endpoint 均以 http://127.0.0.1: 开头；未读取真实数据或真实 Key）

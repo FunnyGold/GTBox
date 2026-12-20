@@ -169,6 +169,13 @@ public sealed class AppSettings
     public bool ExportWithGlossary { get; set; } = true;
     /// <summary>本机翻译服务端口（只监听 127.0.0.1）。</summary>
     public int LocalServerPort { get; set; } = 8971;
+    /// <summary>
+    /// H2 实时补译（词典未命中的对话文本经本机翻译服务补译）总开关，默认 false。
+    /// 旧 settings 缺该字段时反序列化同样为 false，行为与旧版一致：不生成/不注入 H2 脚本、不激活 H2 端点。
+    /// 仅当本机翻译服务正在运行且 MV/MZ 运行时宿主注入成功后才实际生效；token 只存在内存，不落盘。
+    /// 按游戏覆盖留待后续。
+    /// </summary>
+    public bool RealtimeFallbackEnabled { get; set; }
     public int RetryCount { get; set; } = 2;
     public ExtractionOptions Extraction { get; set; } = new();
     public bool AutoBackupBeforePatch { get; set; } = true;

@@ -501,6 +501,54 @@ function Click-RetryButton($Win) {
     return $true
 }
 
+function Get-IsolatedSettingsSnapshot {
+    $p = Join-Path $script:DataDirInUse 'settings.json'
+    for ($i = 0; $i -lt 8; $i++) {
+        try {
+            if (Test-Path -LiteralPath $p) { return (Get-Content -LiteralPath $p -Raw -Encoding UTF8 | ConvertFrom-Json) }
+        } catch { }
+        Start-Sleep -Milliseconds 80
+    }
+    return $null
+}
+function Wait-IsolatedSourceLang([string]$Expected, [double]$TimeoutSec = 4) {
+    $script:F22LastSettings = $null
+    $ok = Wait-Until {
+        $s = Get-IsolatedSettingsSnapshot
+        if ($null -ne $s) { $script:F22LastSettings = $s; if ([string]$s.SourceLang -eq $Expected) { return $true } }
+        return $false
+    } $TimeoutSec 100
+    if (-not $ok) { $script:F22LastSettings = Get-IsolatedSettingsSnapshot }
+    return $ok
+}
+function Get-FakeOpenAiRequests([string]$LogPath) {
+    $rows = @()
+    if (Test-Path -LiteralPath $LogPath) {
+        try {
+            foreach ($ln in @(Get-Content -LiteralPath $LogPath -Encoding UTF8 -ErrorAction SilentlyContinue)) {
+                if (-not $ln -or $ln.Trim().Length -eq 0) { continue }
+                try { $o = $ln | ConvertFrom-Json; if ($o.type -eq 'request') { $rows += $o } } catch { }
+            }
+        } catch { }
+    }
+    return $rows
+}
+function Get-AllCombosEvidence($Root, [string]$Label) {
+    $rows = @()
+    try {
+        foreach ($e in @($Root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition))) {
+            try {
+                if (($e.Current.ControlType.ProgrammaticName -replace '^ControlType\.', '') -ne 'ComboBox') { continue }
+                $sel = @()
+                try { $sp = $e.GetCurrentPattern([System.Windows.Automation.SelectionPattern]::Pattern); foreach ($si in @($sp.Current.GetSelection())) { $sel += [string]$si.Current.Name } } catch { }
+                $rows += [ordered]@{ aid = [string]$e.Current.AutomationId; name = [string]$e.Current.Name; offscreen = [bool]$e.Current.IsOffscreen; enabled = [bool]$e.Current.IsEnabled; selected = @($sel); rect = (Get-RectOf $e) }
+            } catch { }
+        }
+    } catch { }
+    [void](Save-Ev ($Label + '.json') $rows)
+    return $rows
+}
+
 function Select-OcrLanguage([string]$ComboAid, [string]$PreferPattern) {
     $res = @{ ok = $false; chosen = ''; names = @(); error = '' }
     $combo = Find-DescByAid $script:MainWin $ComboAid
@@ -558,7 +606,7 @@ try {
     Note '隔离数据：仅复制模板 settings.json 并净化（echo、无真实库/项目/密钥）；library.json 仅含 DemoMv 隔离副本；真实 data-wiring-visual 未被修改。'
     $exeMeta = Get-Item -LiteralPath $script:Exe; $vi = $exeMeta.VersionInfo
     Note "被测 exe：FileVersion=$($vi.FileVersion) ProductVersion=$($vi.ProductVersion) mtime=$($exeMeta.LastWriteTime.ToString('o')) sha256=$(Get-Sha256 $script:Exe)"
-    Check 'ENV-01' '被测 exe 版本/哈希与隔离数据已记录' ($vi.FileVersion -match '^1\.87\.[345]\.0$') ("FileVersion=$($vi.FileVersion)；ProductVersion=$($vi.ProductVersion)；mtime=$($exeMeta.LastWriteTime.ToString('yyyy-MM-dd HH:mm:ss'))；sha256=$(Get-Sha256 $script:Exe)（Debug 输出实际版本以本字段为准）")
+    Check 'ENV-01' '被测 exe 版本/哈希与隔离数据已记录' ($vi.FileVersion -match '^1\.87\.[3456]\.0$') ("FileVersion=$($vi.FileVersion)；ProductVersion=$($vi.ProductVersion)；mtime=$($exeMeta.LastWriteTime.ToString('yyyy-MM-dd HH:mm:ss'))；sha256=$(Get-Sha256 $script:Exe)（Debug 输出实际版本以本字段为准）")
 
     $loadedMain = Start-App 'S1' $script:DataDir
     [void](Save-Ui '00-main-startup' $script:MainWin)
@@ -1053,6 +1101,198 @@ try {
             $slowChecks += '未验证：缺少假慢服务源码'
         }
     } else { Note '按 -SkipSlow 跳过 G' }
+
+    # ===================== F22) OCR 结果浮窗打开时切换 OCR 语言 → 重新翻译：Settings.SourceLang / 请求方向同步 =====================
+    Note '===== F22) OCR 结果浮窗打开时切换 OCR 语言 → 重新翻译：Settings.SourceLang/请求方向同步 ====='
+    $f22Log = Join-Path $script:OutDir 'fake-openai-slow.log'
+    $f22Alive = ($null -ne $script:Proc) -and (-not $script:Proc.HasExited)
+    if (-not $f22Alive) {
+        Check 'F22-00' 'F22 前置：慢 Provider 隔离会话仍在运行（用于直接观察翻译请求方向）' $false 'S2 慢会话已退出或未启动，未执行 F22'
+    } else {
+        $f22Pre = Get-IsolatedSettingsSnapshot
+        $f22PreReqs = @(Get-FakeOpenAiRequests $f22Log)
+        [void](Save-Ev 'F22-00-before-settings.json' $f22Pre)
+        [void](Save-Ev 'F22-00-before-requests.json' $f22PreReqs)
+        Check 'F22-01' 'F22 前置：慢会话初始 Settings.SourceLang=ja、TargetLang=zh-CN（OCR 下拉默认 ja-JP，剪贴板模式旧浮窗仍在）' (($f22Pre.SourceLang -eq 'ja') -and ($f22Pre.TargetLang -eq 'zh-CN')) ("settings.SourceLang=«$($f22Pre.SourceLang)»；TargetLang=«$($f22Pre.TargetLang)»；既有请求数=$($f22PreReqs.Count)；settings=$($script:DataDirInUse)\settings.json")
+        # 真实 UI 切换到 en-US：此刻旧浮窗是剪贴板(F9)模式，按 F-22 设计不应改写源语言。
+        [void][UiLifeNative]::ShowWindow($script:MainHwnd, 9)
+        [void][UiLifeNative]::SetForegroundWindow($script:MainHwnd)
+        Start-Sleep -Milliseconds 650
+        $f22Combos0 = @(Get-AllCombosEvidence $script:MainWin 'F22-01-main-combos-before')
+        $f22SelEn0 = Select-OcrLanguage 'OcrLanguageCombo' 'en-US|英语|English'
+        [void](Save-Ev 'F22-01-select-en-clipboard-mode.json' $f22SelEn0)
+        $f22EnNoSync = Wait-IsolatedSourceLang 'ja' 2
+        $f22AfterPreSel = Get-IsolatedSettingsSnapshot
+        [void](Save-Ev 'F22-01-settings-after-en-in-clipboard-mode.json' $f22AfterPreSel)
+        Check 'F22-02' 'F22 前置：真实下拉选 en-US 成功；此时仅剪贴板旧浮窗，不误改 Settings.SourceLang（仍为 ja）' ($f22SelEn0.ok -and $f22EnNoSync -and ($f22AfterPreSel.SourceLang -eq 'ja')) ("chosen=«$($f22SelEn0.chosen)»；候选=«$(@($f22SelEn0.names) -join ' | ')»；settings.SourceLang=«$($f22AfterPreSel.SourceLang)»；主窗 ComboBox 数=$($f22Combos0.Count)")
+        # 最小化主窗，F8 框选白底文字窗 2468 -> OCR(en-US) -> 慢服务翻译完成（约 3.5s）
+        [void][UiLifeNative]::ShowWindow($script:MainHwnd, 6)
+        Start-Sleep -Milliseconds 550
+        [void][UiLifeNative]::SetForegroundWindow($twHwnd)
+        Start-Sleep -Milliseconds 220
+        Send-F8
+        $f22Ov = Wait-Overlay 6
+        if ($null -eq $f22Ov) {
+            Check 'F22-03' 'F22 进入 OCR 结果浮窗（en-US 识别 2468 并由假慢服务翻译完成）' $false 'F8 后 6s 内未出现框选遮罩'
+            [void](Get-WindowListEvidence 'F22-no-overlay')
+        } else {
+            [void](Save-Ui 'F22-02-overlay' $f22Ov.Element)
+            $tr22 = $script:TwInfo.textRegion
+            Start-Sleep -Milliseconds 180
+            Invoke-Drag ([int]($tr22.x + $tr22.w - 12)) ([int]($tr22.y + $tr22.h - 12)) ([int]($tr22.x + 12)) ([int]($tr22.y + 12))
+            $f22OvGone = Wait-OverlayGone 6
+            $f22WinBye = Wait-Until { $w = Find-ClipboardWindow; if ($w) { $s = Get-ClipboardState $w.Element; if (($s.retryEnabled -eq $true) -and ($s.source -match '2468') -and ($s.target -match '【译】') -and ($s.target -match '2468')) { $script:F22Win0 = $w; return $true } }; return $false } 30 120
+            if (-not $f22WinBye) {
+                [void](Get-WindowListEvidence 'F22-ocr-timeout'); Save-FullShot 'F22-ocr-timeout'
+                $wNow0 = Find-ClipboardWindow; $sNow0 = if ($wNow0) { Get-ClipboardState $wNow0.Element } else { $null }
+                [void](Save-Ev 'F22-ocr-timeout-state.json' $sNow0)
+                Check 'F22-03' 'F22 前置：F8 框选 → OCR 结果浮窗（en-US，原文 2468，译文【译】2468，慢服务完成）' $false ("overlayGone=$f22OvGone；30s 内未等到 2468 结果；当前 source=«$(if($sNow0){$sNow0.source}else{''})»；target=«$(if($sNow0){$sNow0.target}else{''})»；retryEnabled=$(if($sNow0){$sNow0.retryEnabled}else{''})")
+            } else {
+                $winF22 = $script:F22Win0
+                $stF22a = Get-ClipboardState $winF22.Element
+                [void](Save-WindowShot 'F22-02-ocr-en-translated' $winF22)
+                $oF22a = Read-StatusOcr 'F22-02-ocr-en-translated' $winF22 $stF22a.statusRect
+                $stF22a['statusOcrRaw'] = $oF22a.raw; $stF22a['statusOcr'] = $oF22a.norm; $stF22a['statusOcrImage'] = $oF22a.image
+                [void](Save-Ev 'F22-02-ocr-en-state.json' $stF22a); [void](Save-Ui 'F22-02-ocr-en-window' $winF22.Element)
+                $f22Synced = Wait-IsolatedSourceLang 'en' 4
+                $f22SAfterOcr = $script:F22LastSettings
+                $f22ReqsA = @(Get-FakeOpenAiRequests $f22Log)
+                $f22NewA = @($f22ReqsA | Select-Object -Skip $f22PreReqs.Count)
+                $f22LastA = if ($f22ReqsA.Count -gt 0) { $f22ReqsA[-1] } else { $null }
+                [void](Save-Ev 'F22-02-ocr-en-settings.json' $f22SAfterOcr)
+                [void](Save-Ev 'F22-02-ocr-en-new-requests.json' $f22NewA)
+                Check 'F22-03' 'F22 前置：F8 框选 → OCR 结果浮窗（en-US，原文 2468 可编辑，译文【译】2468，慢服务完成）' ($f22OvGone -and ($stF22a.source -match '2468') -and ($stF22a.sourceReadOnly -eq $false) -and ($stF22a.target -match '【译】') -and ($stF22a.target -match '2468') -and ($stF22a.retryEnabled -eq $true) -and ($stF22a.statusOcr -match '完成')) ("overlayGone=$f22OvGone；hwnd=0x$($winF22.Hwnd.ToInt64().ToString('X'))；source=«$($stF22a.source)»；readOnly=$($stF22a.sourceReadOnly)；target=«$($stF22a.target)»；statusOCR=«$($stF22a.statusOcrRaw)»")
+                Check 'F22-04' 'OCR 成功(en-US)后 Settings.SourceLang 已同步为 en 并落盘；实际翻译请求提示语为「源语言：英语；目标语言：简体中文」' ($f22Synced -and ($f22SAfterOcr.SourceLang -eq 'en') -and ($f22NewA.Count -ge 1) -and ([string]$f22LastA.langLine -match '源语言：英语') -and ([string]$f22LastA.langLine -match '目标语言：简体中文')) ("settings.SourceLang=«$($f22SAfterOcr.SourceLang)»；TargetLang=«$($f22SAfterOcr.TargetLang)»；新增请求=$($f22NewA.Count)；最后请求 seq=$($f22LastA.seq) langLine=«$($f22LastA.langLine)»")
+
+                # F22 主场景 1：OCR 结果浮窗打开时，真实 UI 下拉从 en-US 切到 ja-JP（源语言不同、目标仍 zh-CN）
+                [void][UiLifeNative]::ShowWindow($script:MainHwnd, 9)
+                [void][UiLifeNative]::SetForegroundWindow($script:MainHwnd)
+                Start-Sleep -Milliseconds 650
+                $f22CountBeforeJa = @(Get-FakeOpenAiRequests $f22Log).Count
+                $f22HwndBeforeJa = $winF22.Hwnd
+                $f22SelJa = Select-OcrLanguage 'OcrLanguageCombo' 'ja-JP|日语|Japanese'
+                $f22JaSaved = Wait-IsolatedSourceLang 'ja' 4
+                $f22SJa = $script:F22LastSettings
+                [void](Save-Ev 'F22-05-select-ja.json' $f22SelJa)
+                [void](Save-Ev 'F22-05-settings-after-ja.json' $f22SJa)
+                Start-Sleep -Milliseconds 300
+                $f22WinAfterJa = Find-ClipboardWindow
+                $stF22b = if ($f22WinAfterJa) { Get-ClipboardState $f22WinAfterJa.Element } else { $null }
+                $f22CountAfterJa = @(Get-FakeOpenAiRequests $f22Log).Count
+                if ($f22WinAfterJa) { [void](Save-WindowShot 'F22-05-switched-to-ja' $f22WinAfterJa); [void](Save-Ui 'F22-05-window-after-ja' $f22WinAfterJa.Element) }
+                [void](Save-Ev 'F22-05-state-after-ja.json' $stF22b)
+                Check 'F22-05' 'OCR 结果浮窗打开时真实 UI 下拉 en-US→ja-JP：Settings.SourceLang 立即同步为 ja 并落盘；浮窗/Settings.TargetLang 仍为 zh-CN；仅切语言尚未发请求' ($f22SelJa.ok -and $f22JaSaved -and ($f22SJa.SourceLang -eq 'ja') -and ($f22SJa.TargetLang -eq 'zh-CN') -and ($null -ne $f22WinAfterJa) -and ($f22WinAfterJa.Hwnd -eq $f22HwndBeforeJa) -and ($f22CountAfterJa -eq $f22CountBeforeJa)) ("chosen=«$($f22SelJa.chosen)»；settings.SourceLang=«$($f22SJa.SourceLang)»；TargetLang=«$($f22SJa.TargetLang)»；sameHwnd=$($null -ne $f22WinAfterJa -and $f22WinAfterJa.Hwnd -eq $f22HwndBeforeJa)；请求数 $f22CountBeforeJa→$f22CountAfterJa")
+                # 最小化主窗，让浮窗完整可见；真实点击“重新翻译”
+                [void][UiLifeNative]::ShowWindow($script:MainHwnd, 6)
+                Start-Sleep -Milliseconds 400
+                $winF22 = Find-ClipboardWindow
+                if ($null -eq $winF22) {
+                    Check 'F22-06' '切到 ja-JP 后真实点击“重新翻译”：重译完成且请求方向为日语→简体中文' $false '切换后未找到 OCR 结果浮窗'
+                } else {
+                    $clickedJa = Click-RetryButton $winF22
+                    $reenterJa = Wait-Until { $w = Find-ClipboardWindow; if ($w) { $s = Get-ClipboardState $w.Element; if ($s.retryEnabled -eq $false) { return $true } }; return $false } 4 50
+                    $doneJa = Wait-Until {
+                        $w = Find-ClipboardWindow
+                        if ($w) { $s = Get-ClipboardState $w.Element; if (($s.retryEnabled -eq $true) -and ($s.target -match '【译】') -and ($s.target -match '2468') -and ($s.source -match '2468')) { $script:F22DoneJaWin = $w; $script:F22DoneJaState = $s; return $true } }
+                        return $false
+                    } 16 120
+                    if ($doneJa) {
+                        $winJa = $script:F22DoneJaWin; $stJa = $script:F22DoneJaState
+                        [void](Save-WindowShot 'F22-06-retranslate-ja-completed' $winJa)
+                        $oJa = Read-StatusOcr 'F22-06-retranslate-ja-completed' $winJa $stJa.statusRect
+                        $stJa['statusOcrRaw'] = $oJa.raw; $stJa['statusOcr'] = $oJa.norm; $stJa['statusOcrImage'] = $oJa.image
+                        [void](Save-Ev 'F22-06-retranslate-ja-state.json' $stJa); [void](Save-Ui 'F22-06-retranslate-ja-window' $winJa.Element)
+                        Start-Sleep -Milliseconds 350
+                        $f22ReqsB = @(Get-FakeOpenAiRequests $f22Log)
+                        $f22NewB = @($f22ReqsB | Select-Object -Skip $f22CountBeforeJa)
+                        $f22LastB = if ($f22ReqsB.Count -gt 0) { $f22ReqsB[-1] } else { $null }
+                        [void](Save-Ev 'F22-06-retranslate-ja-new-requests.json' $f22NewB)
+                        $f22SJaDone = Get-IsolatedSettingsSnapshot
+                        [void](Save-Ev 'F22-06-settings-after-ja-retranslate.json' $f22SJaDone)
+                        Check 'F22-06' '切到 ja-JP 后真实点击“重新翻译”：进入加载并完成（【译】2468，状态含完成）；实际翻译请求提示语变为「源语言：日语；目标语言：简体中文」，Settings.SourceLang 保持 ja' ($clickedJa -and $reenterJa -and $doneJa -and ($stJa.statusOcr -match '完成') -and ($stJa.statusOcr -match '重译|修改后的原') -and ($f22NewB.Count -ge 1) -and ([string]$f22LastB.langLine -match '源语言：日语') -and ([string]$f22LastB.langLine -match '目标语言：简体中文') -and ($f22SJaDone.SourceLang -eq 'ja')) ("clicked=$clickedJa；reenterLoading=$reenterJa；settled=$doneJa；source=«$($stJa.source)»；target=«$($stJa.target)»；statusOCR=«$($stJa.statusOcrRaw)»；新增请求=$($f22NewB.Count)；seq=$($f22LastB.seq) langLine=«$($f22LastB.langLine)»；settings.SourceLang=«$($f22SJaDone.SourceLang)»")
+                    } else {
+                        $wNow = Find-ClipboardWindow; $sNow = if ($wNow) { Get-ClipboardState $wNow.Element } else { $null }
+                        [void](Save-Ev 'F22-06-retranslate-ja-not-completed-state.json' $sNow)
+                        Check 'F22-06' '切到 ja-JP 后真实点击“重新翻译”最终完成且请求方向为日语→简体中文' $false ("clicked=$clickedJa；reenterLoading=$reenterJa；16s 内未完成；target=«$(if($sNow){$sNow.target}else{''})»；retryEnabled=$(if($sNow){$sNow.retryEnabled}else{''})")
+                    }
+                }
+
+                # F22 主场景 2：OCR 结果浮窗打开时，真实 UI 下拉 ja-JP→zh-CN（=TargetLang）→ 重译走“源=目标不调用翻译”分支且无新请求
+                [void][UiLifeNative]::ShowWindow($script:MainHwnd, 9)
+                [void][UiLifeNative]::SetForegroundWindow($script:MainHwnd)
+                Start-Sleep -Milliseconds 650
+                $f22CountBeforeZh = @(Get-FakeOpenAiRequests $f22Log).Count
+                $f22SelZh = Select-OcrLanguage 'OcrLanguageCombo' 'zh-CN|中文|Chinese'
+                $f22ZhSaved = Wait-IsolatedSourceLang 'zh-CN' 4
+                $f22SZh = $script:F22LastSettings
+                [void](Save-Ev 'F22-07-select-zh-CN.json' $f22SelZh)
+                [void](Save-Ev 'F22-07-settings-after-zh-CN.json' $f22SZh)
+                [void][UiLifeNative]::ShowWindow($script:MainHwnd, 6)
+                Start-Sleep -Milliseconds 450
+                $winF22z = Find-ClipboardWindow
+                if (($null -eq $winF22z) -or (-not $f22ZhSaved)) {
+                    Check 'F22-07' '切到 zh-CN 后 Settings.SourceLang 同步为 zh-CN；点击重新翻译进入“源=目标”分支且不发请求' $false ("chosen=«$($f22SelZh.chosen)»；settings.SourceLang=«$($f22SZh.SourceLang)»；clipWindowVisible=$($null -ne $winF22z)")
+                } else {
+                    $clickedZh = Click-RetryButton $winF22z
+                    Start-Sleep -Milliseconds 1400
+                    $stZh = Get-ClipboardState $winF22z.Element
+                    [void](Save-WindowShot 'F22-07-retranslate-zh-same-language' $winF22z)
+                    $oZh = Read-StatusOcr 'F22-07-retranslate-zh-same-language' $winF22z $stZh.statusRect
+                    $stZh['statusOcrRaw'] = $oZh.raw; $stZh['statusOcr'] = $oZh.norm; $stZh['statusOcrImage'] = $oZh.image
+                    [void](Save-Ev 'F22-07-retranslate-zh-state.json' $stZh); [void](Save-Ui 'F22-07-retranslate-zh-window' $winF22z.Element)
+                    $f22CountAfterZh = @(Get-FakeOpenAiRequests $f22Log).Count
+                    $f22SZhDone = Get-IsolatedSettingsSnapshot
+                    [void](Save-Ev 'F22-07-settings-after-zh-retranslate.json' $f22SZhDone)
+                    $sameLangMsg = ($stZh.statusOcr -match '识别完成') -and ($stZh.statusOcr -match '未调用|未调|没有调用') -and (($stZh.statusOcr -match 'zh') -or ($stZh.statusOcr -match '同为'))
+                    Check 'F22-07' '切到 zh-CN（=目标语言）后 Settings.SourceLang 落盘为 zh-CN；真实点击“重新翻译”命中“源语言与目标语言同为 zh-CN，未调用翻译”，原文保留、译文清空、无新增翻译请求' ($f22SelZh.ok -and $f22ZhSaved -and ($f22SZh.SourceLang -eq 'zh-CN') -and ($f22SZh.TargetLang -eq 'zh-CN') -and $clickedZh -and $sameLangMsg -and ($stZh.source -match '2468') -and ($stZh.target -eq '') -and ($stZh.retryEnabled -eq $true) -and ($f22CountAfterZh -eq $f22CountBeforeZh) -and ($f22SZhDone.SourceLang -eq 'zh-CN')) ("chosen=«$($f22SelZh.chosen)»；settings.SourceLang=«$($f22SZh.SourceLang)»；TargetLang=«$($f22SZh.TargetLang)»；clicked=$clickedZh；source=«$($stZh.source)»；target=«$($stZh.target)»；retryEnabled=$($stZh.retryEnabled)；statusOCR=«$($stZh.statusOcrRaw)»；请求数 $f22CountBeforeZh→$f22CountAfterZh")
+                }
+
+                # F22 主场景 3：再切回 en-US → 重译恢复真实翻译，请求方向回到英语；TargetLang 全程未被改写
+                [void][UiLifeNative]::ShowWindow($script:MainHwnd, 9)
+                [void][UiLifeNative]::SetForegroundWindow($script:MainHwnd)
+                Start-Sleep -Milliseconds 650
+                $f22CountBeforeEn2 = @(Get-FakeOpenAiRequests $f22Log).Count
+                $f22SelEn2 = Select-OcrLanguage 'OcrLanguageCombo' 'en-US|英语|English'
+                $f22En2Saved = Wait-IsolatedSourceLang 'en' 4
+                $f22SEn2 = $script:F22LastSettings
+                [void](Save-Ev 'F22-08-select-en-again.json' $f22SelEn2)
+                [void](Save-Ev 'F22-08-settings-after-en-again.json' $f22SEn2)
+                [void][UiLifeNative]::ShowWindow($script:MainHwnd, 6)
+                Start-Sleep -Milliseconds 400
+                $winF22e = Find-ClipboardWindow
+                if (($null -eq $winF22e) -or (-not $f22En2Saved)) {
+                    Check 'F22-08' '切回 en-US 后真实点击“重新翻译”恢复翻译：请求方向回到英语→简体中文，Settings.SourceLang=en 且 TargetLang 仍为 zh-CN' $false ("chosen=«$($f22SelEn2.chosen)»；settings.SourceLang=«$($f22SEn2.SourceLang)»；clipWindowVisible=$($null -ne $winF22e)")
+                } else {
+                    $clickedEn2 = Click-RetryButton $winF22e
+                    $reenterEn2 = Wait-Until { $w = Find-ClipboardWindow; if ($w) { $s = Get-ClipboardState $w.Element; if ($s.retryEnabled -eq $false) { return $true } }; return $false } 4 50
+                    $doneEn2 = Wait-Until {
+                        $w = Find-ClipboardWindow
+                        if ($w) { $s = Get-ClipboardState $w.Element; if (($s.retryEnabled -eq $true) -and ($s.target -match '【译】') -and ($s.target -match '2468') -and ($s.source -match '2468')) { $script:F22DoneEn2Win = $w; $script:F22DoneEn2State = $s; return $true } }
+                        return $false
+                    } 16 120
+                    if ($doneEn2) {
+                        $winEn2 = $script:F22DoneEn2Win; $stEn2 = $script:F22DoneEn2State
+                        [void](Save-WindowShot 'F22-08-back-en-completed' $winEn2)
+                        $oEn2 = Read-StatusOcr 'F22-08-back-en-completed' $winEn2 $stEn2.statusRect
+                        $stEn2['statusOcrRaw'] = $oEn2.raw; $stEn2['statusOcr'] = $oEn2.norm; $stEn2['statusOcrImage'] = $oEn2.image
+                        [void](Save-Ev 'F22-08-back-en-state.json' $stEn2); [void](Save-Ui 'F22-08-back-en-window' $winEn2.Element)
+                        Start-Sleep -Milliseconds 350
+                        $f22ReqsC = @(Get-FakeOpenAiRequests $f22Log)
+                        $f22NewC = @($f22ReqsC | Select-Object -Skip $f22CountBeforeEn2)
+                        $f22LastC = if ($f22ReqsC.Count -gt 0) { $f22ReqsC[-1] } else { $null }
+                        [void](Save-Ev 'F22-08-back-en-new-requests.json' $f22NewC)
+                        $f22SEnd = Get-IsolatedSettingsSnapshot
+                        [void](Save-Ev 'F22-08-settings-final.json' $f22SEnd)
+                        Check 'F22-08' '再切回 en-US：真实点击“重新翻译”进入加载并完成；实际翻译请求方向回到「源语言：英语；目标语言：简体中文」，最终 Settings.SourceLang=en、TargetLang=zh-CN 全程未被改写' ($f22SelEn2.ok -and $clickedEn2 -and $reenterEn2 -and $doneEn2 -and ($stEn2.statusOcr -match '完成') -and ($stEn2.target -match '【译】') -and ($stEn2.target -match '2468') -and ($f22NewC.Count -ge 1) -and ([string]$f22LastC.langLine -match '源语言：英语') -and ([string]$f22LastC.langLine -match '目标语言：简体中文') -and ($f22SEnd.SourceLang -eq 'en') -and ($f22SEnd.TargetLang -eq 'zh-CN')) ("clicked=$clickedEn2；reenterLoading=$reenterEn2；settled=$doneEn2；source=«$($stEn2.source)»；target=«$($stEn2.target)»；statusOCR=«$($stEn2.statusOcrRaw)»；新增请求=$($f22NewC.Count)；seq=$($f22LastC.seq) langLine=«$($f22LastC.langLine)»；最终 settings.SourceLang=«$($f22SEnd.SourceLang)»；TargetLang=«$($f22SEnd.TargetLang)»")
+                    } else {
+                        $wNow = Find-ClipboardWindow; $sNow = if ($wNow) { Get-ClipboardState $wNow.Element } else { $null }
+                        [void](Save-Ev 'F22-08-back-en-not-completed-state.json' $sNow)
+                        Check 'F22-08' '再切回 en-US 后真实点击“重新翻译”恢复完成且请求方向回到英语→简体中文' $false ("clicked=$clickedEn2；reenterLoading=$reenterEn2；16s 内未完成；target=«$(if($sNow){$sNow.target}else{''})»；retryEnabled=$(if($sNow){$sNow.retryEnabled}else{''})")
+                    }
+                }
+            }
+        }
+    }
 }
 catch {
     $err = $_.Exception.Message

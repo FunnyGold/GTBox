@@ -1,0 +1,15 @@
+{
+    "aid":  "OcrLanguageCombo",
+    "name":  "截图OCR语言",
+    "offscreen":  false,
+    "enabled":  true,
+    "selected":  [
+                     "日语 ja-JP"
+                 ],
+    "rect":  {
+                 "x":  578,
+                 "y":  356,
+                 "w":  112,
+                 "h":  34
+             }
+}

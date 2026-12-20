@@ -1,0 +1,45 @@
+{
+    "at":  "2026-12-20T09:10:27.7085502+08:00",
+    "status":  "剪贴板翻译状态",
+    "source":  "2468",
+    "target":  "",
+    "sourceReadOnly":  false,
+    "retryEnabled":  true,
+    "copyEnabled":  false,
+    "retryRect":  {
+                      "x":  769,
+                      "y":  701,
+                      "w":  80,
+                      "h":  29
+                  },
+    "copyRect":  {
+                     "x":  681,
+                     "y":  701,
+                     "w":  80,
+                     "h":  29
+                 },
+    "sourceRect":  {
+                       "x":  681,
+                       "y":  419,
+                       "w":  558,
+                       "h":  72
+                   },
+    "targetRect":  {
+                       "x":  681,
+                       "y":  517,
+                       "w":  558,
+                       "h":  128
+                   },
+    "statusName":  "剪贴板翻译状态",
+    "statusHelp":  "",
+    "statusAid":  "StatusText",
+    "statusRect":  {
+                       "x":  681,
+                       "y":  664,
+                       "w":  558,
+                       "h":  27
+                   },
+    "statusOcrRaw":  "OC R 识 别 完 成 (zh-CN) 。 当 前 源 语 言 与 目 吾 言 同 为 zh-CN, 未 调 用 翻 译 ； 请 到 设 置 切 换 目 标 语 言 后 ， 里 新 译 “ ， 或 选 择 具 它 OCR 语 言",
+    "statusOcr":  "OCR识别完成(zh-CN)。当前源语言与目吾言同为zh-CN,未调用翻译；请到设置切换目标语言后，里新译“，或选择具它OCR语言",
+    "statusOcrImage":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\ui-lifecycle-regression\\runs\\r12-1876-final\\F22-07-retranslate-zh-same-language-ocr-status.png"
+}

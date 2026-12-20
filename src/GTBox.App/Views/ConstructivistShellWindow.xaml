@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.87.6" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.87.7" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -1760,8 +1760,16 @@
                                             <TextBlock Text="{Binding LocalServerEndpointHint}" Foreground="#6E6758" FontSize="11" Margin="0,3,0,0"/>
                                         </StackPanel>
                                     </Grid>
-                                    <TextBlock Text="{Binding LocalServerStatus}" Foreground="#6E6758" FontSize="11" Margin="0,8,0,0" TextWrapping="Wrap"/>
-                                    <TextBlock Text="XUnity 配置：[Service] Endpoint=CustomTranslate，[Custom] Url=http://127.0.0.1:8971/translate?text={0}。也可以直接用 /v1/chat/completions（OpenAI 兼容）。" Foreground="#6E6758" FontSize="11" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding LocalServerStatus}" Foreground="#6E6758" FontSize="11" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                        <Border Height="2" Background="#17140F" Margin="0,12,0,10"/>
+                        <TextBlock Text="实时补译（H2 · 实验性，默认关闭）" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
+                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding RealtimeFallbackEnabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,7,0,0"
+                                  ToolTip="开启后：内嵌 MV/MZ 运行时翻译宿主里预翻字典未命中的对话原文，会经仅回环的 /h2/translate 按需交给已配置的翻译引擎并回填显示；可能产生 Provider 费用。关闭时未命中原文保持原样。">
+                            <TextBlock Text="启用实时补译（未命中原文按需机翻并回填；可能将游戏文本发送给你配置的 Provider，会产生 API 用量）" Foreground="#17140F" FontSize="11.5" TextWrapping="Wrap"/>
+                        </CheckBox>
+                        <TextBlock Text="{Binding RealtimeFallbackStatusText, Mode=OneWay}" Foreground="#6E6758" FontSize="10.5" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                        <TextBlock Text="仅 MV/MZ 内嵌运行时宿主且本机翻译服务运行中时生效；默认关闭，不改变现有词典补丁行为。" Foreground="#6E6758" FontSize="10.5" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                        <TextBlock Text="XUnity 配置：[Service] Endpoint=CustomTranslate，[Custom] Url=http://127.0.0.1:8971/translate?text={0}。也可以直接用 /v1/chat/completions（OpenAI 兼容）。" Foreground="#6E6758" FontSize="11" Margin="0,6,0,0" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </Border>
                         </Grid>

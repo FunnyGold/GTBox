@@ -1,0 +1,57 @@
+﻿E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Launching\OwnLocaleSupport.cs(193,17): warning CS0162: 检测到无法访问的代码 [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Launching\OwnLocaleSupport.cs(200,17): warning CS0162: 检测到无法访问的代码 [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Storage\ProjectSaveQueue.cs(230,60): warning CS8600: 将 null 文本或可能的 null 值转换为不可为 null 类型。 [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Storage\ProjectSaveQueue.cs(267,84): warning CS8602: 解引用可能出现空引用。 [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Translation\ProviderReliability.cs(89,64): warning CS8604: “ProviderSkipInfo.ProviderSkipInfo(string ProviderId, string Reason)”中的形参“ProviderId”可能传入 null 引用实参。 [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Translation\ProviderReliability.cs(92,50): warning CS8604: “ProviderSkipInfo.ProviderSkipInfo(string ProviderId, string Reason)”中的形参“ProviderId”可能传入 null 引用实参。 [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Translation\ProviderReliability.cs(94,65): warning CS8604: “ProviderSkipInfo.ProviderSkipInfo(string ProviderId, string Reason)”中的形参“ProviderId”可能传入 null 引用实参。 [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Translation\ProviderReliability.cs(95,110): warning CS8604: “ProviderSkipInfo.ProviderSkipInfo(string ProviderId, string Reason)”中的形参“ProviderId”可能传入 null 引用实参。 [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Translation\ProviderReliability.cs(96,35): warning CS8604: “bool ProviderFallback.IsPotentiallyPaid(string id, ProviderSettings ps)”中的形参“id”可能传入 null 引用实参。 [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Translation\TranslationService.cs(1432,52): warning CS8604: “ITranslationProvider TranslationProviders.Create(string id)”中的形参“id”可能传入 null 引用实参。 [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\CommandLine\XUnityInstallCommand.cs(215,29): warning CA1416: 可在所有平台上访问此调用站点。"Registry.LocalMachine" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\CommandLine\XUnityInstallCommand.cs(219,43): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.GetValueNames()" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\CommandLine\XUnityInstallCommand.cs(215,29): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.OpenSubKey(string)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Runtime\EmbedDisplay.cs(215,25): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.OpenSubKey(string)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Runtime\EmbedDisplay.cs(217,17): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.GetValue(string?)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Runtime\EmbedDisplay.cs(215,25): warning CA1416: 可在所有平台上访问此调用站点。"Registry.CurrentUser" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Runtime\EmbedDisplay.cs(218,17): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.GetValue(string?)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Saves\GodotPck.cs(62,35): warning CA2200: 再次引发捕获到的异常会更改堆栈信息 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2200) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Storage\DataMigration.cs(120,24): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.GetValue(string?)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Storage\DataMigration.cs(118,29): warning CA1416: 可在所有平台上访问此调用站点。"Registry.CurrentUser" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\Storage\DataMigration.cs(118,29): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.OpenSubKey(string)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+DATA=C:\Users\Administrator\AppData\Local\Temp\gtbox-f35-f23-harness-846e3e3cf41548c28f8d2009ae9649d9 (isolated temp AppPaths)
+[PASS] F35-C01 ScrubSecret 替换单个密钥为 ***
+[PASS] F35-C02 ScrubSecret 多处出现全部替换
+[PASS] F35-C03 ScrubSecret 空/空白密钥原样返回
+[PASS] F35-C04 ScrubSecret 空文本返回空串
+[PASS] F35-C05 ScrubSecret 对短密钥仍脱敏（保持旧语义）
+[PASS] F35-C06 ScrubAllSecrets 清除全部长密钥（含停用候选） | A=*** B=*** C=*** D=*** E=short7 F=        end
+[PASS] F35-C07 ScrubAllSecrets 不改写长度<8 或纯空白的 ApiKey
+[PASS] F35-C08 ScrubAllSecrets 当前候选短密钥经 currentSecret 仍脱敏
+[PASS] F35-C09 ScrubAllSecrets 空文本/空设置安全
+[PASS] F35-C10 重叠密钥较长优先，不留长密钥残片 | token=***.
+[PASS] F35-C11 重复 ApiKey 去重后仍完全脱敏
+[PASS] F35-C12 BriefScrubbed 先脱敏再截断（截断边界不留密钥） | len=159
+[PASS] F35-C13 BriefScrubbed 超长消息单行限长且不含任何密钥 | len=161
+[PASS] F35-C14 对照：旧 Brief 会截断到密钥中段（证明先脱敏再截断有必要）
+[PASS] F35-C15 BriefScrubbed(null) 返回空串
+[PASS] F35-S01 三候选回退链全失败：Ok=false/尝试3次/回退2次 | ok=False attempts=3 fallbackAttempts=2 errors=3 fakeDelta=6
+[PASS] F35-S02 三候选全失败：Error/AttemptErrors/TranslateOneAsync/日志均不含任何候选密钥 | 三把密钥全部替换为 ***
+[PASS] F35-S03 聚合错误确实来自上游回显并被替换 | errSample=«主引擎「OpenAI 兼容接口」：接口请求失败（HTTP 500）：翻译服务暂时出错，请稍后重试。 服务返回：upstream ERR echo: primary=*** back1=*** back2=*** disabled=*** 备用引擎「LibreTranslate」：LibreTranslate HTTP 500: upstream ERR echo: primary=*** back1=*** back2=*** disabled=*** 备用引擎「DeepL」…»
+[PASS] F35-S04 日志中记录了失败摘要（已脱敏 ***）
+[PASS] F35-S05 单引擎(无链)失败：主候选错误回显全部密钥仍被完全脱敏 | err=«接口请求失败（HTTP 500）：翻译服务暂时出错，请稍后重试。 服务返回：upstream ERR echo: primary=*** back1=*** back2=*** disabled=***»
+[PASS] F35-S06 主失败→备用1成功：FallbackUsed=true 且回退日志/AttemptErrors 无任何密钥 | text=备用译文 attempts=2 fakeCount=2
+[PASS] F35-S07 取消在途请求：快速返回且取消错误文本/AttemptErrors/日志无任何密钥 | elapsed=30ms err=«The operation was canceled.» fakeCount=1
+[PASS] F35-H01 连通性自检(HTTP桩)：主/备1/备2 错误摘要与 DisplayText 均不含任何候选密钥 | results=3 sample=«主引擎 OpenAI 兼容接口（推荐）（openai）：不可用，7 ms — 接口请求失败（HTTP 500）：翻译服务暂时出错，请稍后重试。 服务返回：upstream ERR echo: primary=*** back1=*** back2=*** disabled=***（真实翻译中会继续回退）»
+[PASS] F35-H02 连通性自检日志：失败摘要已脱敏不含密钥
+[PASS] F35-H03 mock provider 抛含全部密钥异常：每项 ErrorSummary/DisplayText/日志均不含任何密钥 | results=3 sample=«mock-openai 上游回显：mock boom keys: *** / *** / *** / *** 当前上下文：***»
+[PASS] F35-H04 落盘日志文件扫描：不含任何候选密钥或前 12 位前缀 | logChars=2667
+[PASS] F23-S01 DisposeClipboardHotkey 首步显式取消/禁止新操作（先于 UnregisterHotKey 与浮窗 Close）
+[PASS] F23-S02 OnClipboardShutdownRequested 置关闭标志并调用 CancelClipboardOperation
+[PASS] F23-S03 剪贴板/OCR/重译三入口均有 _clipboardShuttingDown 守卫
+[PASS] F23-S04 InitClipboardHotkey 订阅 VM 关闭取消事件
+[PASS] F23-S05 OnClosing 先触发取消事件，再有界等待翻译闸门（2000ms）并在成功后归还计数
+[PASS] F23-S06 OnClosing 的等待发生在 SaveSettings 之前且不改变暂停保存等待(3000ms)
+[PASS] F23-S07 关闭注释明确 OCR 截图/识别 UI 续体采用安全 detach（不在 UI 线程阻塞等待其 continuation）
+NOTE: F23-S01..S07 仅为源码结构断言；真实 WPF 关窗/慢在途行为需 UI 生命周期脚本或人工实测。
+SUMMARY: 33/33 passed

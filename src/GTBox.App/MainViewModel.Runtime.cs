@@ -241,7 +241,7 @@ public sealed partial class MainViewModel
             return;
         }
         await Task.Yield();
-        var win = new RuntimeHostWindow(game, project, plan) { Owner = Application.Current?.MainWindow };
+        var win = new RuntimeHostWindow(game, project, plan, CreateRealtimeFallbackAccess()) { Owner = Application.Current?.MainWindow };
         win.Show();
         StatusText = $"运行时宿主（窗口）：{game.DisplayTitle}";
     }

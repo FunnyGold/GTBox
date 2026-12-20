@@ -1,0 +1,1175 @@
+{
+    "at":  "2026-12-20T09:12:34.8344693+08:00",
+    "name":  "GTBox — 游戏翻译工作台",
+    "aid":  "Root",
+    "texts":  [
+                  {
+                      "name":  "GT",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "GT",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "GTBox",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "GTBox",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "游戏翻译工作台",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "游戏翻译工作台",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "01",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "01",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "游戏库",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "游戏库",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "02",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "02",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "翻译中心",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "翻译中心",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "03",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "03",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "术语表",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "术语表",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "04",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "04",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "工具箱",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "工具箱",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "05",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "05",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "设置",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "设置",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "06",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "06",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "更新与关于",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "更新与关于",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "本地优先 · 运行时注入",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "本地优先 · 运行时注入",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "v1.87.6",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "v1.87.6",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "命令面板 Ctrl+K",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "命令面板 Ctrl+K",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "GTBox — 游戏翻译工作台",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "GTBox — 游戏翻译工作台",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "—",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "—",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "□",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "□",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "✕",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "✕",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "TRANSLATION · 翻译",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "TRANSLATION · 翻译",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "翻译中心",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "翻译中心",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "DemoMv Lifecycle UI 回归（隔离）",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "DemoMv Lifecycle UI 回归（隔离）",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  " · ",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "·",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "还没有提取文本",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "还没有提取文本",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "漏翻检查",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "漏翻检查",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "试翻一段",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "试翻一段",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "翻译并导出 JSON",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "翻译并导出 JSON",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "提取文本",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "提取文本",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "开始翻译",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "开始翻译",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "停止",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "停止",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "暂停 / 继续",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "暂停 / 继续",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "翻译任务状态",
+                      "aid":  "",
+                      "help":  "空闲",
+                      "textPattern":  "空闲",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "导入译文…",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "导入译文…",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "导出 CSV",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "导出 CSV",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "导出 JSONL",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "导出 JSONL",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "导出分片",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "导出分片",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "导出 JSON",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "导出 JSON",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "整包翻译…",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "整包翻译…",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "扫描重复原文",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "扫描重复原文",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "补齐重复译文",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "补齐重复译文",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "还没扫描",
+                      "aid":  "",
+                      "help":  "还没扫描",
+                      "textPattern":  "还没扫描",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "写回游戏文件…",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "写回游戏文件…",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "撤销上次写回",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "撤销上次写回",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "还原最近备份…",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "还原最近备份…",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "地图与队列…",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "地图与队列…",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "查找替换…",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "查找替换…",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "剪贴板翻译",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "剪贴板翻译",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "OCR 语言",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "OCR 语言",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "截图取词…",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "截图取词…",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "预估费用…",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "预估费用…",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "翻译费用预估结果",
+                      "aid":  "",
+                      "help":  "【全部未翻译】待译约 0 条 / 0 字符 · 计划请求 0 个 · 预计 0 tokens（输入约 0 / 输出约 0） · 费用未知（未配置单价） · 粗估耗时 约 0 秒 · 依据：保守默认（估算值，非报价）\n范围：全部未翻译；主引擎：本地测试（回显） / 默认模型\n未设置 token 预算上限\n· 预估为只读本地计算：不调用模型、不产生费用、不修改项目/设置/用量账本。\n· tokens 依据：无历史 usage，按保守默认（输入≈1.2 tokens/源字符+320 tokens/请求；输出≈1.25 tokens/源字符+24 tokens/请求）；仅供量级参考，长文本/思考模型/术语表会明显增加实际用量。\n· 请求数：按当前引擎「本地测试（回显）」批量与字符上限、上下文范围「off」对扣除命中后的条目真实分块 = 0 个计划请求；按重试 2 次（单引擎）上界约 0 个；再计入 0 个已启用备用引擎，最坏约 0 个（重试×回退链上界；不含条数不匹配时的二分重试/限速等待；回退仅在主引擎失败/限流等可回退错误时发生）。\n· TM/缓存：已扣 TM/缓存命中——按当前项目（GameId「」、语言 →）只读预查，预计 TM 命中 0 条、机翻缓存命中 0 条（从计划请求/tokens/耗时中扣除；命中不发请求、不计 usage/费用；只读查询不增加 TM 命中次数、不修改缓存/项目/设置）。机翻缓存未启用，缓存命中按 0 条计。\n· 耗时：无需请求；不含重试/回退/排队等待，实际取决于网络与模型速度。\n· 费用：未配置主引擎单价，费用未知（不显示为 0 元）。\n· 未设置 token 预算上限",
+                      "textPattern":  "【全部未翻译】待译约 0 条 / 0 字符 · 计划请求 0 个 · 预计 0 tokens（输入约 0 / 输出约 0） · 费用未知（未配置单价） · 粗估耗时 约 0 秒 · 依据：保守默认（估算值，非报价）\n范围：全部未翻译；主引擎：本地测试（回显） / 默认模型\n未设置 token 预算上限\n· 预估为只读本地计算：不调用模型、不产生费用、不修改项目/设置/用量账本。\n· tokens 依据：无历史 usage，按保守默认（输入≈1.2 tokens/源字符+320 tokens/请求；输出≈1.25 tokens/源字符+24 tokens/请求）；仅供量级参考，长文本/思考模型/术语表会明显增加实际用量。\n· 请求数：按当前引擎「本地测试（回显）」批量与字符上限、上下文范围「off」对扣除命中后的条目真实分块 = 0 个计划请求；按重试 2 次（单引擎）上界约 0 个；再计入 0 个已启用备用引擎，最坏约 0 个（重试×回退链上界；不含条数不匹配时的二分重试/限速等待；回退仅在主引擎失败/限流等可回退错误时发生）。\n· TM/缓存：已扣 TM/缓存命中——按当前项目（GameId「」、语言 →）只读预查，预计 TM 命中 0 条、机翻缓存命中 0 条（从计划请求/tokens/耗时中扣除；命中不发请求、不计 usage/费用；只读查询不增加 TM 命中次数、不修改缓存/项目/设置）。机翻缓存未启用，缓存命中按 0 条计。\n· 耗时：无需请求；不含重试/回退/排队等待，实际取决于网络与模型速度。\n· 费用：未配置主引擎单价，费用未知（不显示为 0 元）。\n· 未设置 token 预算上限",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "导出资产包…",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "导出资产包…",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "导入资产包…",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "导入资产包…",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "导出汉化补丁…",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "导出汉化补丁…",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "导入汉化补丁…",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "导入汉化补丁…",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "启用翻译记忆",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "启用翻译记忆",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "空 · 在下方「翻译队列」里加入地图后再执行",
+                      "aid":  "",
+                      "help":  "空 · 在下方「翻译队列」里加入地图后再执行",
+                      "textPattern":  "空 · 在下方「翻译队列」里加入地图后再执行",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "01 提取",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "01 提取",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "项目文本已提取",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "项目文本已提取",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "02 翻译",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "02 翻译",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "还没有提取文本",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "还没有提取文本",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "03 导出 JSON",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "03 导出 JSON",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "翻译完成后导出给注入/备份使用",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "翻译完成后导出给注入/备份使用",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "04 运行（注入）",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "04 运行（注入）",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "注入运行或启动验证（默认路线）",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "注入运行或启动验证（默认路线）",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "总条目",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "总条目",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "已译",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "已译",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "0%",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "0%",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "进度",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "进度",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "0",
+                      "aid":  "PendingValueText",
+                      "help":  "",
+                      "textPattern":  "0",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "待译（见项目进度）",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "待译（见项目进度）",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "0",
+                      "aid":  "FailedValueText",
+                      "help":  "",
+                      "textPattern":  "0",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "失败",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "失败",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "全部 0",
+                      "aid":  "TranslateAllChipText",
+                      "help":  "",
+                      "textPattern":  "全部 0",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "待翻译 0",
+                      "aid":  "TranslatePendingChipText",
+                      "help":  "",
+                      "textPattern":  "待翻译 0",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "已翻译 0",
+                      "aid":  "TranslateDoneChipText",
+                      "help":  "",
+                      "textPattern":  "已翻译 0",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "失败 0",
+                      "aid":  "TranslateFailedChipText",
+                      "help":  "",
+                      "textPattern":  "失败 0",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "",
+                      "aid":  "TranslateLimitHint",
+                      "help":  "",
+                      "textPattern":  "",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "#",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "#",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "原文 · ORIGINAL",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "原文 · ORIGINAL",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "译文 · TRANSLATION",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "译文 · TRANSLATION",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "状态",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "状态",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "没有匹配的条目",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "没有匹配的条目",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "当前搜索或筛选条件下没有译文条目，可清除条件后查看全部。",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "当前搜索或筛选条件下没有译文条目，可清除条件后查看全部。",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "清除搜索与筛选",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "清除搜索与筛选",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "PROGRESS · 进度",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "PROGRESS · 进度",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "0%",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "0%",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "还没有提取文本",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "还没有提取文本",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "下一步",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "下一步",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "· 翻译完成后自动打开 JSON 导出保存对话框",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "· 翻译完成后自动打开 JSON 导出保存对话框",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "· 默认走注入运行，不再自动回写游戏文件",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "· 默认走注入运行，不再自动回写游戏文件",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "翻译并导出 JSON",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "翻译并导出 JSON",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "仅导出已译 JSON",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "仅导出已译 JSON",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "仅本地模型 · 文本不离开本机",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "仅本地模型 · 文本不离开本机",
+                      "offscreen":  false
+                  }
+              ],
+    "buttons":  [
+                    {
+                        "name":  "命令面板 Ctrl+K",
+                        "aid":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  344,
+                                     "y":  916,
+                                     "w":  99,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "折叠到任务栏",
+                        "aid":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1464,
+                                     "y":  113,
+                                     "w":  40,
+                                     "h":  28
+                                 }
+                    },
+                    {
+                        "name":  "放大或还原窗口",
+                        "aid":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1508,
+                                     "y":  113,
+                                     "w":  40,
+                                     "h":  28
+                                 }
+                    },
+                    {
+                        "name":  "关闭窗口",
+                        "aid":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1552,
+                                     "y":  113,
+                                     "w":  40,
+                                     "h":  28
+                                 }
+                    },
+                    {
+                        "name":  "漏翻检查",
+                        "aid":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1250,
+                                     "y":  210,
+                                     "w":  84,
+                                     "h":  35
+                                 }
+                    },
+                    {
+                        "name":  "试翻一段",
+                        "aid":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1342,
+                                     "y":  210,
+                                     "w":  84,
+                                     "h":  35
+                                 }
+                    },
+                    {
+                        "name":  "翻译并导出 JSON",
+                        "aid":  "",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1434,
+                                     "y":  210,
+                                     "w":  136,
+                                     "h":  35
+                                 }
+                    },
+                    {
+                        "name":  "提取文本",
+                        "aid":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  578,
+                                     "y":  287,
+                                     "w":  88,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "开始翻译",
+                        "aid":  "",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  674,
+                                     "y":  287,
+                                     "w":  88,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "停止翻译",
+                        "aid":  "",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  770,
+                                     "y":  287,
+                                     "w":  54,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "暂停或继续翻译",
+                        "aid":  "",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  832,
+                                     "y":  287,
+                                     "w":  94,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "导入译文",
+                        "aid":  "",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  979,
+                                     "y":  287,
+                                     "w":  92,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "导出CSV",
+                        "aid":  "",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1079,
+                                     "y":  287,
+                                     "w":  80,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "导出JSONL",
+                        "aid":  "",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1165,
+                                     "y":  287,
+                                     "w":  97,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "导出分片",
+                        "aid":  "",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1268,
+                                     "y":  287,
+                                     "w":  76,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "导出完整JSON",
+                        "aid":  "",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1350,
+                                     "y":  287,
+                                     "w":  89,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "整包翻译",
+                        "aid":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  578,
+                                     "y":  329,
+                                     "w":  76,
+                                     "h":  25
+                                 }
+                    },
+                    {
+                        "name":  "扫描重复原文",
+                        "aid":  "",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  660,
+                                     "y":  329,
+                                     "w":  87,
+                                     "h":  25
+                                 }
+                    },
+                    {
+                        "name":  "补齐重复译文",
+                        "aid":  "",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  753,
+                                     "y":  329,
+                                     "w":  87,
+                                     "h":  25
+                                 }
+                    },
+                    {
+                        "name":  "写回游戏文件",
+                        "aid":  "",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  914,
+                                     "y":  329,
+                                     "w":  101,
+                                     "h":  25
+                                 }
+                    },
+                    {
+                        "name":  "撤销上次写回",
+                        "aid":  "",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1021,
+                                     "y":  329,
+                                     "w":  87,
+                                     "h":  25
+                                 }
+                    },
+                    {
+                        "name":  "还原最近备份",
+                        "aid":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1114,
+                                     "y":  329,
+                                     "w":  97,
+                                     "h":  25
+                                 }
+                    },
+                    {
+                        "name":  "展开地图与队列面板",
+                        "aid":  "QueueMapToggleButton",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1225,
+                                     "y":  329,
+                                     "w":  87,
+                                     "h":  25
+                                 }
+                    },
+                    {
+                        "name":  "展开查找替换面板",
+                        "aid":  "ProofreadToggleButton",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1318,
+                                     "y":  329,
+                                     "w":  76,
+                                     "h":  25
+                                 }
+                    },
+                    {
+                        "name":  "剪贴板翻译",
+                        "aid":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1400,
+                                     "y":  329,
+                                     "w":  77,
+                                     "h":  25
+                                 }
+                    },
+                    {
+                        "name":  "截图取词翻译",
+                        "aid":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  695,
+                                     "y":  356,
+                                     "w":  76,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "预估翻译费用",
+                        "aid":  "",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  777,
+                                     "y":  356,
+                                     "w":  76,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "导出翻译记忆术语资产包",
+                        "aid":  "",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1164,
+                                     "y":  356,
+                                     "w":  87,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "导入翻译记忆术语资产包",
+                        "aid":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1257,
+                                     "y":  356,
+                                     "w":  86,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "导出可分享汉化补丁包",
+                        "aid":  "",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1349,
+                                     "y":  356,
+                                     "w":  98,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "导入可分享汉化补丁包",
+                        "aid":  "",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1453,
+                                     "y":  356,
+                                     "w":  97,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "全部 0",
+                        "aid":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  578,
+                                     "y":  567,
+                                     "w":  55,
+                                     "h":  44
+                                 }
+                    },
+                    {
+                        "name":  "待翻译 0",
+                        "aid":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  638,
+                                     "y":  567,
+                                     "w":  65,
+                                     "h":  44
+                                 }
+                    },
+                    {
+                        "name":  "已翻译 0",
+                        "aid":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  708,
+                                     "y":  567,
+                                     "w":  65,
+                                     "h":  44
+                                 }
+                    },
+                    {
+                        "name":  "失败 0",
+                        "aid":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  778,
+                                     "y":  567,
+                                     "w":  54,
+                                     "h":  44
+                                 }
+                    },
+                    {
+                        "name":  "清除搜索与筛选",
+                        "aid":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  757,
+                                     "y":  821,
+                                     "w":  322,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "翻译并导出 JSON",
+                        "aid":  "",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1300,
+                                     "y":  770,
+                                     "w":  250,
+                                     "h":  35
+                                 }
+                    },
+                    {
+                        "name":  "仅导出已译 JSON",
+                        "aid":  "",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1300,
+                                     "y":  813,
+                                     "w":  250,
+                                     "h":  34
+                                 }
+                    }
+                ],
+    "edits":  [
+                  {
+                      "name":  "搜索原文或译文",
+                      "aid":  "TranslateSearchBox",
+                      "help":  "搜索原文 / 译文",
+                      "value":  "",
+                      "isReadOnly":  false,
+                      "enabled":  true,
+                      "offscreen":  false,
+                      "rect":  {
+                                   "x":  1058,
+                                   "y":  567,
+                                   "w":  200,
+                                   "h":  44
+                               }
+                  }
+              ]
+}

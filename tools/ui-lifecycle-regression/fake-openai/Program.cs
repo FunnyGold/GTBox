@@ -71,11 +71,17 @@ internal static class Program
             string body;
             using (var sr = new StreamReader(req.InputStream, Encoding.UTF8)) body = await sr.ReadToEndAsync();
             var texts = new List<string>();
+            var langLine = "";
             try
             {
                 var root = JsonNode.Parse(body);
                 var messages = root?["messages"] as JsonArray;
                 var userText = messages?.LastOrDefault()?["content"]?.GetValue<string>() ?? "";
+                foreach (var line in userText.Split('\n'))
+                {
+                    var trimmed = line.Trim();
+                    if (trimmed.StartsWith("源语言：", StringComparison.Ordinal)) { langLine = trimmed; break; }
+                }
                 const string marker = "待翻译文本（JSON 数组）：\n";
                 var i = userText.IndexOf(marker, StringComparison.Ordinal);
                 if (i >= 0)
@@ -94,7 +100,8 @@ internal static class Program
             Event("request", new JsonObject
             {
                 ["seq"] = seq, ["path"] = req.Url?.AbsolutePath ?? "", ["method"] = req.HttpMethod,
-                ["active"] = active, ["texts"] = new JsonArray(texts.Select(t => (JsonNode?)JsonValue.Create(t)).ToArray())
+                ["active"] = active, ["texts"] = new JsonArray(texts.Select(t => (JsonNode?)JsonValue.Create(t)).ToArray()),
+                ["langLine"] = langLine
             });
             await Task.Delay(delayMs);
             var translated = texts.Select(t => "【译】" + t).ToList();

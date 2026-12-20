@@ -4081,10 +4081,26 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }));
     }
 
+    /// <summary>F-23：VM 关闭前通知 UI 层取消在途剪贴板/OCR/重译操作（Shell 订阅后禁止新操作并取消当前操作 CTS）。</summary>
+    public event Action? ClipboardOperationShutdownRequested;
+
     public void OnClosing()
     {
         _timer.Stop();
         _settingsSaveTimer?.Stop();
+        // F-23：先取消在途剪贴板/OCR/重译，再有界等待底层翻译任务退出（≤2s，不无限等待、不强杀）。
+        // 剪贴板/OCR 文本翻译都经过 _clipboardTranslateGate；Wait 成功说明底层翻译已释放闸门，归还计数保持闸门可用。
+        // 截图/OCR 识别等 UI 续体不在此阻塞等待：Shell 已递增代际并关闭窗口，续体恢复后会因 IsCurrentRequest/IsAlive 失效或窗口已关而不写 UI。
+        try { ClipboardOperationShutdownRequested?.Invoke(); }
+        catch (Exception ex) { Log.Warn("关闭前取消剪贴板/OCR 操作异常：" + ex.Message); }
+        try
+        {
+            if (_clipboardTranslateGate.Wait(2000))
+                _clipboardTranslateGate.Release();
+            else
+                Log.Warn("关闭前等待剪贴板/OCR 翻译结束超时（2000ms），已安全 detach：后续结果不再写入窗口或 UI。");
+        }
+        catch (Exception ex) { Log.Warn("关闭前等待剪贴板/OCR 翻译异常：" + ex.Message); }
         // H5/F-21：关闭前有界等待暂停落盘任务，避免进程退出截断“已保存”的暂停结果（正在运行的翻译由 F-23 生命周期处理）。
         try
         {
