@@ -174,8 +174,8 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.87.15" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
-                            <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
+                            <TextBlock Text="v1.87.17" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
         </Border>
@@ -298,20 +298,20 @@
 
                     <!-- 筛选 chips + 仅显示收藏 + 显示已隐藏 + 排序方式；WrapPanel 在窄窗口自动换到下一行，不挤压既有 chips 或卡片区。 -->
                     <WrapPanel Grid.Row="3" Margin="0,16,0,0" VerticalAlignment="Center">
-                        <Button Tag="0" Click="OnLibraryFilterClick" Style="{StaticResource CButtonInk}" Padding="14,4" MinHeight="28" Margin="0,0,6,0">
-                            <TextBlock x:Name="ChipAllText" Text="全部" FontSize="11.5" FontWeight="Bold"/>
+                        <Button Tag="0" Click="OnLibraryFilterClick" Style="{StaticResource CButtonInk}" Margin="0,0,6,0">
+                            <TextBlock x:Name="ChipAllText" Text="全部" FontWeight="Bold"/>
                         </Button>
-                        <Button Tag="1" Click="OnLibraryFilterClick" Style="{StaticResource CButtonPaper}" Padding="14,4" MinHeight="28" Margin="0,0,6,0">
-                            <TextBlock x:Name="ChipDoneText" Text="已译完" Foreground="#17140F" FontSize="11.5" FontWeight="Bold"/>
+                        <Button Tag="1" Click="OnLibraryFilterClick" Style="{StaticResource CButtonPaper}" Margin="0,0,6,0">
+                            <TextBlock x:Name="ChipDoneText" Text="已译完" Foreground="#17140F" FontWeight="Bold"/>
                         </Button>
-                        <Button Tag="2" Click="OnLibraryFilterClick" Style="{StaticResource CButtonPaper}" Padding="14,4" MinHeight="28" Margin="0,0,6,0">
-                            <TextBlock Text="翻译中" Foreground="#17140F" FontSize="11.5" FontWeight="Bold"/>
+                        <Button Tag="2" Click="OnLibraryFilterClick" Style="{StaticResource CButtonPaper}" Margin="0,0,6,0">
+                            <TextBlock Text="翻译中" Foreground="#17140F" FontWeight="Bold"/>
                         </Button>
-                        <Button Tag="3" Click="OnLibraryFilterClick" Style="{StaticResource CButtonPaper}" Padding="14,4" MinHeight="28" Margin="0,0,6,0">
-                            <TextBlock x:Name="ChipUntranslatedText" Text="未翻译" Foreground="#17140F" FontSize="11.5" FontWeight="Bold"/>
+                        <Button Tag="3" Click="OnLibraryFilterClick" Style="{StaticResource CButtonPaper}" Margin="0,0,6,0">
+                            <TextBlock x:Name="ChipUntranslatedText" Text="未翻译" Foreground="#17140F" FontWeight="Bold"/>
                         </Button>
-                        <Button Tag="4" Click="OnLibraryFilterClick" Style="{StaticResource CButtonPaper}" Padding="14,4" MinHeight="28" Margin="0,0,6,0">
-                            <TextBlock x:Name="ChipBrokenText" Text="不可运行" Foreground="#17140F" FontSize="11.5" FontWeight="Bold"/>
+                        <Button Tag="4" Click="OnLibraryFilterClick" Style="{StaticResource CButtonPaper}" Margin="0,0,6,0">
+                            <TextBlock x:Name="ChipBrokenText" Text="不可运行" Foreground="#17140F" FontWeight="Bold"/>
                         </Button>
                         <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding LibraryFavoriteOnly, Mode=TwoWay}"
                                   Content="仅显示收藏" Margin="14,0,0,0" VerticalAlignment="Center"
@@ -324,7 +324,7 @@
                                   Foreground="#17140F" ToolTip="显示已隐藏的游戏（卡片带红色「已隐藏」标记，可点「取消隐藏」恢复）；关闭时隐藏项不出现在游戏库列表"
                                   AutomationProperties.AutomationId="LibraryShowHiddenCheck"
                                   AutomationProperties.Name="显示已隐藏"/>
-                        <ComboBox Style="{StaticResource CCombo}" Width="170" MinHeight="30" Height="30" Margin="12,0,0,0" VerticalAlignment="Center"
+                        <ComboBox Style="{StaticResource CCombo}" Width="170" Margin="12,0,0,0" VerticalAlignment="Center"
                                   ItemsSource="{Binding LibrarySortOptions}" SelectedIndex="{Binding LibrarySortMode, Mode=TwoWay}"
                                   ToolTip="选择游戏库排序方式（收藏优先 / 最近启动 / 名称 A→Z / 名称 Z→A）"
                                   AutomationProperties.AutomationId="LibrarySortCombo"
@@ -394,7 +394,7 @@
                                            AutomationProperties.Name="{Binding ScanProgressText}"/>
                             </Grid>
                             <Button Grid.Column="1" x:Name="CancelScanButton" Command="{Binding CancelScanCommand}"
-                                    Style="{StaticResource CButtonSignal}" Padding="12,4" MinHeight="0" FontSize="11"
+                                    Style="{StaticResource CButtonSignal}"
                                     Content="取消扫描" ToolTip="取消当前游戏库扫描"
                                     AutomationProperties.AutomationId="CancelScanButton" AutomationProperties.Name="取消扫描"/>
                             <ProgressBar Grid.Row="1" Grid.ColumnSpan="2" Margin="0,8,0,0" Style="{StaticResource ScanProgressBarStyle}"
@@ -453,7 +453,7 @@
                                             </Grid.ColumnDefinitions>
                                             <Border Width="100" Height="100" Background="#E4D8BF" ClipToBounds="True">
                                                 <Grid>
-                                                    <TextBlock Text="{Binding EngineName}" Foreground="#A69A82" FontSize="10.5" FontWeight="Bold"
+                                                    <TextBlock Text="{Binding EngineName}" Foreground="#A69A82" FontWeight="Bold"
                                                                HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="4"/>
                                                     <Image Source="{Binding CoverPath, Converter={StaticResource Cover}}" Stretch="UniformToFill"/>
                                                     <!-- 已隐藏卡片封面底部的红色标记条；只在 Hidden=true 且开启「显示已隐藏」时可见。 -->
@@ -461,15 +461,15 @@
                                                             Visibility="{Binding HiddenBadgeVisibility}"
                                                             AutomationProperties.AutomationId="CardHiddenBadge"
                                                             AutomationProperties.Name="已隐藏">
-                                                        <TextBlock Text="已隐藏" Foreground="#FFFFFF" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                                        <TextBlock Text="已隐藏" Foreground="#FFFFFF" FontWeight="Bold" HorizontalAlignment="Center"/>
                                                     </Border>
                                                 </Grid>
                                             </Border>
                                             <StackPanel Grid.Column="2">
                                                 <Border Background="#17140F" Padding="8,2" HorizontalAlignment="Left">
-                                                    <TextBlock Text="{Binding EngineName}" Foreground="#F5EEE0" FontFamily="Consolas" FontSize="9.5" FontWeight="Bold"/>
+                                                    <TextBlock Text="{Binding EngineName}" Foreground="#F5EEE0" FontFamily="Consolas" FontWeight="Bold"/>
                                                 </Border>
-                                                <TextBlock Text="{Binding Title}" FontFamily="Microsoft YaHei" FontWeight="Bold" FontSize="15"
+                                                <TextBlock Text="{Binding Title}" FontFamily="Microsoft YaHei" FontWeight="Bold"
                                                            Margin="0,8,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
@@ -483,10 +483,10 @@
                                                         </Style>
                                                     </TextBlock.Style>
                                                 </TextBlock>
-                                                <TextBlock Text="{Binding Meta}" Foreground="#6E6758" FontSize="10.5" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Meta}" Foreground="#6E6758" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
                                                 <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
                                                     <Rectangle Width="6" Height="6" Fill="{Binding StatusBrush}" VerticalAlignment="Center" Margin="0,0,5,0"/>
-                                                    <TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontSize="10.5" FontWeight="Bold"/>
+                                                    <TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontWeight="Bold"/>
                                                 </StackPanel>
                                                 <!-- 自定义标签与「日区启动」徽标：无标签时整体折叠，不占额外高度。 -->
                                                 <ItemsControl ItemsSource="{Binding Tags}" Margin="0,6,0,0" Background="Transparent"
@@ -510,19 +510,20 @@
                                                         <DataTemplate>
                                                             <Border Background="{Binding Background}" BorderBrush="#17140F" BorderThickness="1"
                                                                     Padding="6,2" Margin="0,0,4,4" CornerRadius="2">
-                                                                <TextBlock Text="{Binding Name}" Foreground="{Binding Foreground}" FontSize="10"
+                                                                <TextBlock Text="{Binding Name}" Foreground="{Binding Foreground}"
                                                                            FontWeight="Bold" TextTrimming="CharacterEllipsis" MaxWidth="100"/>
                                                             </Border>
                                                         </DataTemplate>
                                                     </ItemsControl.ItemTemplate>
                                                 </ItemsControl>
                                             </StackPanel>
-                                            <!-- 卡片右上角「更多」与「收藏」同宽竖排（总高 68 < 封面 100），标题与徽标仍在第 3 列内截断，不与按钮重叠。 -->
+                                            <!-- 卡片右上角「更多 / 收藏 / 隐藏」统一同一个紧凑按钮规格：60×32、11.5px 粗体、文字显式随按钮状态换色。
+                                                 三按钮总高 104px（封面 100px），卡片行高自适应；比之前 52×32/52×24/9.5–10.5px 小字更清晰，且不再截断星标+文字。 -->
                                             <StackPanel Grid.Column="3" Orientation="Vertical" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="4,0,0,0">
-                                                <Button Width="52" Height="32" MinHeight="0" Padding="0"
+                                                <Button Width="60" Height="32" MinHeight="0" Padding="0"
                                                         HorizontalAlignment="Right"
                                                         Tag="{Binding}" Click="OnCardMoreClick" ToolTip="更多操作：标签、日区启动、从游戏库移除"
-                                                        FontSize="10.5" FontWeight="Bold"
+                                                        FontSize="11.5" FontWeight="Bold"
                                                         AutomationProperties.Name="更多操作" AutomationProperties.AutomationId="CardMoreButton">
                                                     <Button.Style>
                                                         <Style TargetType="Button" BasedOn="{StaticResource CButtonPaper}">
@@ -537,12 +538,12 @@
                                                             </Style.Triggers>
                                                         </Style>
                                                     </Button.Style>
-                                                    <TextBlock Text="更多" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"
+                                                    <TextBlock Text="更多" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" FontSize="11.5" FontWeight="Bold"
                                                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                 </Button>
                                                 <!-- 收藏：未收藏纸底黑边空心星；已收藏红底白字实心星（沿用构成主义红/墨/纸三色）。 -->
-                                                <Button Width="52" Height="32" MinHeight="0" Padding="0" Margin="0,4,0,0"
-                                                        HorizontalAlignment="Right" FontSize="10" FontWeight="Bold"
+                                                <Button Width="60" Height="32" MinHeight="0" Padding="0" Margin="0,4,0,0"
+                                                        HorizontalAlignment="Right" FontSize="11.5" FontWeight="Bold"
                                                         Tag="{Binding}" Click="OnCardFavoriteClick"
                                                         ToolTip="{Binding FavoriteToolTip}"
                                                         AutomationProperties.AutomationId="CardFavoriteButton"
@@ -567,15 +568,16 @@
                                                         </Style>
                                                     </Button.Style>
                                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                                        <TextBlock Text="{Binding FavoriteGlyph}" FontFamily="Segoe UI Symbol, Microsoft YaHei UI"
-                                                                   FontSize="10.5" VerticalAlignment="Center"/>
-                                                        <TextBlock Text="{Binding FavoriteLabel}" FontSize="10" FontWeight="Bold"
+                                                        <TextBlock Text="{Binding FavoriteGlyph}" FontFamily="Segoe UI Symbol, Microsoft YaHei UI" FontSize="11.5" FontWeight="Bold" VerticalAlignment="Center"
+                                                                   Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                                                        <TextBlock Text="{Binding FavoriteLabel}" FontSize="11.5" FontWeight="Bold"
+                                                                   Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                                                                    Margin="2,0,0,0" VerticalAlignment="Center"/>
                                                     </StackPanel>
                                                 </Button>
-                                                <!-- 隐藏：未隐藏纸底黑边墨字；已隐藏墨底纸白字，按钮文字变「取消隐藏」。高度 24 最小化，三按钮总高 96 ≤ 封面 100，不改卡片高度。 -->
-                                                <Button Width="52" Height="24" MinHeight="0" Padding="0" Margin="0,4,0,0"
-                                                        HorizontalAlignment="Right" FontSize="9.5" FontWeight="Bold"
+                                                <!-- 隐藏：与“更多/收藏”完全同尺寸 60×32、同字号 11.5；未隐藏纸底墨字，已隐藏墨底纸白字。 -->
+                                                <Button Width="60" Height="32" MinHeight="0" Padding="0" Margin="0,4,0,0"
+                                                        HorizontalAlignment="Right" FontSize="11.5" FontWeight="Bold"
                                                         Tag="{Binding}" Click="OnCardHideClick"
                                                         ToolTip="{Binding HideToolTip}"
                                                         AutomationProperties.AutomationId="CardHideButton"
@@ -599,7 +601,8 @@
                                                             </Style.Triggers>
                                                         </Style>
                                                     </Button.Style>
-                                                    <TextBlock Text="{Binding HideLabel}" FontSize="9.5" FontWeight="Bold"
+                                                    <TextBlock Text="{Binding HideLabel}" FontSize="11.5" FontWeight="Bold"
+                                                               Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                                                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                 </Button>
                                             </StackPanel>
@@ -609,10 +612,10 @@
                                         <Grid Grid.Row="2" Margin="0,10,0,0">
                                             <TextBlock Text="默认封面 · 素材封面" Foreground="#6E6758" FontSize="10" VerticalAlignment="Center"/>
                                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                                <Button Content="注入运行" Padding="10,4" MinHeight="26" FontSize="10.5" Margin="0,0,6,0"
+                                                <Button Content="注入运行" Margin="0,0,6,0"
                                                         Style="{StaticResource CButtonInk}" IsEnabled="{Binding CanInjectRun}"
                                                         Tag="{Binding}" Click="OnCardInjectRunClick" ToolTip="不翻译也可直接走运行时注入/嵌入运行"/>
-                                                <Button Content="开始翻译" Padding="10,4" MinHeight="26" FontSize="10.5"
+                                                <Button Content="开始翻译"
                                                         Style="{StaticResource CButtonSignal}"
                                                         Tag="{Binding}" Click="OnCardTranslateClick"/>
                                             </StackPanel>
@@ -628,9 +631,9 @@
                             BorderBrush="#17140F" BorderThickness="2" Padding="28" Visibility="Collapsed"
                             AutomationProperties.AutomationId="LibraryEmptyState" AutomationProperties.Name="游戏库无结果">
                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <TextBlock Text="没有匹配的游戏" Foreground="#17140F" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
-                            <TextBlock Text="{Binding LibraryEmptyHint}" Foreground="#6E6758" FontSize="12" Margin="0,8,0,16" HorizontalAlignment="Center"/>
-                            <Button Click="OnClearLibraryFiltersClick" Style="{StaticResource CButtonSignal}" Padding="18,6">
+                            <TextBlock Text="没有匹配的游戏" Foreground="#17140F" FontWeight="Bold" HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding LibraryEmptyHint}" Foreground="#6E6758" Margin="0,8,0,16" HorizontalAlignment="Center"/>
+                            <Button Click="OnClearLibraryFiltersClick" Style="{StaticResource CButtonSignal}">
                                 <TextBlock Text="清除搜索与筛选" Foreground="#FFFFFF" FontWeight="Bold"/>
                             </Button>
                         </StackPanel>
@@ -672,7 +675,7 @@
                                                    AutomationProperties.Name="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                                     </StackPanel>
                                     <Button Grid.Column="1" x:Name="TagEditorDoneButton" Content="完成" Style="{StaticResource CButtonSignal}"
-                                            VerticalAlignment="Top" Padding="16,6" MinHeight="30" Margin="12,0,0,0"
+                                            VerticalAlignment="Top" Margin="12,0,0,0"
                                             Click="OnTagEditorDoneClick" ToolTip="关闭标签编辑（Esc）"
                                             AutomationProperties.AutomationId="TagEditorDoneButton" AutomationProperties.Name="完成"/>
                                 </Grid>
@@ -680,12 +683,12 @@
                                 <Border Grid.Row="1" Height="2" Background="#17140F" Margin="0,10,0,12"/>
 
                                 <TextBlock Grid.Row="2" Text="标签库保存在 data\tags.json，可自定义颜色/名称；勾选或取消会立即保存并刷新卡片预览。"
-                                           Foreground="#6E6758" FontSize="11.5" TextWrapping="Wrap"
+                                           Foreground="#6E6758" TextWrapping="Wrap"
                                            AutomationProperties.AutomationId="TagEditorIntro"
                                            AutomationProperties.Name="{Binding Text, RelativeSource={RelativeSource Self}}"/>
 
                                 <StackPanel Grid.Row="3" Margin="0,12,0,0">
-                                    <TextBlock Text="标签库 · 勾选即分配给当前游戏" Foreground="#17140F" FontSize="11" FontWeight="Bold" Margin="0,0,0,6"
+                                    <TextBlock Text="标签库 · 勾选即分配给当前游戏" Foreground="#17140F" FontWeight="Bold" Margin="0,0,0,6"
                                                AutomationProperties.AutomationId="TagEditorLibraryLabel"
                                                AutomationProperties.Name="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                                     <ScrollViewer x:Name="TagEditorTagScroll" MaxHeight="204" VerticalScrollBarVisibility="Auto"
@@ -698,7 +701,7 @@
                                             Padding="12,10" Visibility="Collapsed"
                                             AutomationProperties.AutomationId="TagEditorEmptyHint" AutomationProperties.Name="标签库为空">
                                         <TextBlock Text="标签库还是空的。在下方输入名称并添加第一个标签，新标签会自动勾选给当前游戏。"
-                                                   Foreground="#6E6758" FontSize="11.5" TextWrapping="Wrap"
+                                                   Foreground="#6E6758" TextWrapping="Wrap"
                                                    AutomationProperties.AutomationId="TagEditorEmptyHintText"
                                                    AutomationProperties.Name="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                                     </Border>
@@ -706,7 +709,7 @@
 
                                 <StackPanel Grid.Row="4" Margin="0,12,0,0">
                                     <Border Height="1" Background="#D6CBB5" Margin="0,0,0,10"/>
-                                    <TextBlock Text="新建标签" Foreground="#17140F" FontSize="11" FontWeight="Bold" Margin="0,0,0,6"
+                                    <TextBlock Text="新建标签" Foreground="#17140F" FontWeight="Bold" Margin="0,0,0,6"
                                                AutomationProperties.AutomationId="TagEditorNewLabel" AutomationProperties.Name="新建标签"/>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
@@ -714,7 +717,7 @@
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
-                                        <TextBox x:Name="NewTagNameBox" Style="{StaticResource CSearchBox}" MinWidth="140" Height="34"
+                                        <TextBox x:Name="NewTagNameBox" Style="{StaticResource CSearchBox}" MinWidth="140"
                                                  MaxLength="20" VerticalAlignment="Center" KeyDown="OnNewTagNameKeyDown"
                                                  ToolTip="新标签名称（最多 20 个字符）"
                                                  AutomationProperties.AutomationId="NewTagNameBox" AutomationProperties.Name="新标签名称"/>
@@ -739,26 +742,26 @@
                                                     AutomationProperties.AutomationId="NewTagColorGray"><Border Width="14" Height="14" Background="#6B7280"/></Button>
                                         </StackPanel>
                                         <Button Grid.Column="2" x:Name="AddTagButton" Content="添加标签" Style="{StaticResource CButtonSignal}"
-                                                Height="34" MinHeight="0" Padding="13,5" FontSize="11.5" Margin="10,0,0,0"
+                                                Margin="10,0,0,0"
                                                 Click="OnTagEditorAddClick" ToolTip="新建并保存标签，同时勾选给当前游戏"
                                                 AutomationProperties.AutomationId="AddTagButton" AutomationProperties.Name="添加标签"/>
                                     </Grid>
-                                    <TextBlock x:Name="NewTagColorHint" Text="已选颜色：红 #C8251C" Foreground="#6E6758" FontSize="10.5" Margin="0,7,0,0"
+                                    <TextBlock x:Name="NewTagColorHint" Text="已选颜色：红 #C8251C" Foreground="#6E6758" Margin="0,7,0,0"
                                                AutomationProperties.AutomationId="NewTagColorHint"
                                                AutomationProperties.Name="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                                 </StackPanel>
 
-                                <TextBlock Grid.Row="5" x:Name="TagEditorMessage" Foreground="#C8251C" FontSize="11.5" FontWeight="Bold"
+                                <TextBlock Grid.Row="5" x:Name="TagEditorMessage" Foreground="#C8251C" FontWeight="Bold"
                                            TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"
                                            AutomationProperties.AutomationId="TagEditorMessage"
                                            AutomationProperties.Name="{Binding Text, RelativeSource={RelativeSource Self}}"
                                            AutomationProperties.LiveSetting="Assertive"/>
 
                                 <Grid Grid.Row="6" Margin="0,12,0,0">
-                                    <TextBlock Text="点击遮罩、按 Esc 或点「完成」关闭；标签变更已即时保存。" Foreground="#6E6758" FontSize="10.5"
+                                    <TextBlock Text="点击遮罩、按 Esc 或点「完成」关闭；标签变更已即时保存。" Foreground="#6E6758"
                                                VerticalAlignment="Center" AutomationProperties.AutomationId="TagEditorFooterLeft"
                                                AutomationProperties.Name="{Binding Text, RelativeSource={RelativeSource Self}}"/>
-                                    <TextBlock Text="标签只关联库内记录，不修改游戏文件" Foreground="#6E6758" FontSize="10.5"
+                                    <TextBlock Text="标签只关联库内记录，不修改游戏文件" Foreground="#6E6758"
                                                HorizontalAlignment="Right" VerticalAlignment="Center"
                                                AutomationProperties.AutomationId="TagEditorFooterRight" AutomationProperties.Name="标签只关联库内记录，不修改游戏文件"/>
                                 </Grid>
@@ -792,12 +795,12 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel>
-                            <TextBlock Text="TRANSLATION · 翻译" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
-                            <TextBlock Text="翻译中心" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei" FontWeight="Bold" FontSize="44" Margin="0,4,0,0"/>
+                            <TextBlock Text="TRANSLATION · 翻译" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold"/>
+                            <TextBlock Text="翻译中心" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei" FontWeight="Bold" Margin="0,4,0,0"/>
                             <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
-                                <TextBlock Text="{Binding GameTitle}" Foreground="#6E6758" FontSize="12"/>
-                                <TextBlock Text=" · " Foreground="#6E6758" FontSize="12"/>
-                                <TextBlock Text="{Binding ProjectProgressText}" Foreground="#6E6758" FontSize="12"/>
+                                <TextBlock Text="{Binding GameTitle}" Foreground="#6E6758"/>
+                                <TextBlock Text=" · " Foreground="#6E6758"/>
+                                <TextBlock Text="{Binding ProjectProgressText}" Foreground="#6E6758"/>
                             </StackPanel>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,30,0,0">
@@ -812,117 +815,117 @@
 
                     <StackPanel Grid.Row="2" Margin="0,14,0,0">
                     <!-- 主流程操作栏：新主壳必须提供实际入口（提取/翻译/停止/导入/导出），不能只留在命令面板。 -->
-                    <StackPanel Orientation="Horizontal">
-                        <Button Command="{Binding ExtractCommand}" Style="{StaticResource CButtonInk}" Padding="16,6" Margin="0,0,8,0"
+                    <WrapPanel Orientation="Horizontal" Margin="0,0,0,2">
+                        <Button Command="{Binding ExtractCommand}" Style="{StaticResource CButtonInk}" Margin="0,0,8,6"
                                 ToolTip="从游戏文件提取文本到当前项目（已有项目会先确认；保留已有译文）" AutomationProperties.Name="提取文本">
                             <TextBlock Text="提取文本" Foreground="#FFFFFF" FontWeight="Bold"/>
                         </Button>
-                        <Button Command="{Binding TranslateCommand}" Style="{StaticResource CButtonSignal}" Padding="16,6" Margin="0,0,8,0"
+                        <Button Command="{Binding TranslateCommand}" Style="{StaticResource CButtonSignal}" Margin="0,0,8,6"
                                 ToolTip="把当前项目里待翻译的条目交给翻译队列" AutomationProperties.Name="开始翻译">
                             <TextBlock Text="开始翻译" Foreground="#FFFFFF" FontWeight="Bold"/>
                         </Button>
-                        <Button Command="{Binding StopCommand}" Style="{StaticResource CButtonPaper}" Padding="12,6" Margin="0,0,8,0"
+                        <Button Command="{Binding StopCommand}" Style="{StaticResource CButtonPaper}" Margin="0,0,8,6"
                                 ToolTip="停止正在进行的翻译/提取等耗时操作（只在忙碌时可点）" AutomationProperties.Name="停止翻译">
                             <TextBlock Text="停止" Foreground="#C8251C" FontWeight="Bold"/>
                         </Button>
-                        <Button Command="{Binding TogglePauseTranslationCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="12,6" Margin="0,0,6,0"
+                        <Button Command="{Binding TogglePauseTranslationCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,6"
                                 ToolTip="翻译/队列运行中：当前在途请求收尾后暂停发起新批，已译结果保存；再次点击从剩余条目继续（不重译已完成，不重复扣费）。与“停止”不同，暂停不会取消可继续的任务。" AutomationProperties.Name="暂停或继续翻译">
                             <TextBlock Text="暂停 / 继续" Foreground="#17140F" FontWeight="Bold"/>
                         </Button>
                         <TextBlock Text="{Binding TranslationTaskStateText}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,8,0" MaxWidth="250" TextTrimming="CharacterEllipsis" ToolTip="{Binding TranslationTaskStateText}" AutomationProperties.Name="翻译任务状态"/>
                         <Border Width="2" Background="#17140F" Margin="6,2,10,2"/>
-                        <Button Command="{Binding ImportCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="12,6" Margin="0,0,8,0"
+                        <Button Command="{Binding ImportCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,6"
                                 ToolTip="把修改后的 JSON / CSV / JSONL 译文文件导回当前项目" AutomationProperties.Name="导入译文">
                             <TextBlock Text="导入译文…" Foreground="#17140F" FontWeight="Bold"/>
                         </Button>
-                        <Button Command="{Binding ExportCsvCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,6" Margin="0,0,6,0"
+                        <Button Command="{Binding ExportCsvCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,6"
                                 ToolTip="导出 CSV（可用 Excel 或 AI 校对后通过“导入译文…”回填）" AutomationProperties.Name="导出CSV">
                             <TextBlock Text="导出 CSV" Foreground="#17140F"/>
                         </Button>
-                        <Button Command="{Binding ExportJsonLinesCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,6" Margin="0,0,6,0"
+                        <Button Command="{Binding ExportJsonLinesCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,6"
                                 ToolTip="导出 JSON Lines（每行一个条目）" AutomationProperties.Name="导出JSONL">
                             <TextBlock Text="导出 JSONL" Foreground="#17140F"/>
                         </Button>
-                        <Button Command="{Binding ExportSplitCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,6" Margin="0,0,6,0"
+                        <Button Command="{Binding ExportSplitCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,6"
                                 ToolTip="按大小拆分导出多个文件，适合大批量人工或 AI 校对" AutomationProperties.Name="导出分片">
                             <TextBlock Text="导出分片" Foreground="#17140F"/>
                         </Button>
-                        <Button Command="{Binding ExportJsonCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,6"
-                                ToolTip="导出完整项目 JSON（含原文/译文/元数据）" AutomationProperties.Name="导出完整JSON">
+                        <Button Command="{Binding ExportJsonCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F"
+                                ToolTip="导出完整项目 JSON（含原文/译文/元数据）" AutomationProperties.Name="导出完整JSON" Margin="0,0,0,6">
                             <TextBlock Text="导出 JSON" Foreground="#17140F"/>
                         </Button>
-                    </StackPanel>
+</WrapPanel>
                     <!-- 翻译辅助与安全操作：整包/重复原文/写回/撤销/还原（此前只存在于 VM 命令或命令面板）。 -->
                     <WrapPanel Orientation="Horizontal" Margin="0,8,0,0">
-                        <Button Command="{Binding WholePackTranslateCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                        <Button Command="{Binding WholePackTranslateCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,2"
                                 ToolTip="整包翻译：一份数据文件的文本合并成较少请求，模型能看到整段上下文；失败会自动二分重试（会先确认，再调用翻译引擎并在翻完询问是否回写）" AutomationProperties.Name="整包翻译">
-                            <TextBlock Text="整包翻译…" Foreground="#17140F" FontSize="10.5"/>
+                            <TextBlock Text="整包翻译…" Foreground="#17140F"/>
                         </Button>
-                        <Button Command="{Binding ScanDuplicatesCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                        <Button Command="{Binding ScanDuplicatesCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,2"
                                 ToolTip="扫描当前项目里原文相同的重复条目，已有译文可用于补齐" AutomationProperties.Name="扫描重复原文">
-                            <TextBlock Text="扫描重复原文" Foreground="#17140F" FontSize="10.5"/>
+                            <TextBlock Text="扫描重复原文" Foreground="#17140F"/>
                         </Button>
-                        <Button Command="{Binding FillDuplicatesCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                        <Button Command="{Binding FillDuplicatesCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,2"
                                 ToolTip="把重复原文里已有的译文补齐到同原文的空译文条目（不调用模型）" AutomationProperties.Name="补齐重复译文">
-                            <TextBlock Text="补齐重复译文" Foreground="#17140F" FontSize="10.5"/>
+                            <TextBlock Text="补齐重复译文" Foreground="#17140F"/>
                         </Button>
                         <TextBlock Text="{Binding DuplicateStatus}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="2,0,12,2" MaxWidth="310" TextTrimming="CharacterEllipsis" ToolTip="{Binding DuplicateStatus}"/>
                         <Border Width="2" Background="#17140F" Margin="0,1,10,3"/>
-                        <Button Command="{Binding ApplyCommand}" Style="{StaticResource CButtonInk}" Padding="12,4" MinHeight="0" Margin="0,0,6,2"
+                        <Button Command="{Binding ApplyCommand}" Style="{StaticResource CButtonInk}" Margin="0,0,6,2"
                                 ToolTip="把当前项目译文写回游戏文件（会先确认并自动备份；写回后是改文件，不是运行时注入）" AutomationProperties.Name="写回游戏文件">
-                            <TextBlock Text="写回游戏文件…" Foreground="#FFFFFF" FontSize="10.5" FontWeight="Bold"/>
+                            <TextBlock Text="写回游戏文件…" Foreground="#FFFFFF" FontWeight="Bold"/>
                         </Button>
-                        <Button Command="{Binding UndoPatchCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                        <Button Command="{Binding UndoPatchCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,2"
                                 ToolTip="撤销最近一次写回（使用写回前自动备份；只在存在写回备份时可用）" AutomationProperties.Name="撤销上次写回">
-                            <TextBlock Text="撤销上次写回" Foreground="#17140F" FontSize="10.5"/>
+                            <TextBlock Text="撤销上次写回" Foreground="#17140F"/>
                         </Button>
-                        <Button Command="{Binding RestoreLatestCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                        <Button Command="{Binding RestoreLatestCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,2"
                                 ToolTip="用最近一次备份还原游戏文件（会先确认）" AutomationProperties.Name="还原最近备份">
-                            <TextBlock Text="还原最近备份…" Foreground="#17140F" FontSize="10.5"/>
+                            <TextBlock Text="还原最近备份…" Foreground="#17140F"/>
                         </Button>
-                        <Button x:Name="QueueMapToggleButton" Click="OnToggleQueueMapPanelClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="8,0,6,2"
+                        <Button x:Name="QueueMapToggleButton" Click="OnToggleQueueMapPanelClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="8,0,6,2"
                                 ToolTip="展开/收起地图选择与翻译队列面板（按地图翻译、入队、开始队列、自动回写）" AutomationProperties.Name="展开地图与队列面板">
-                            <TextBlock Text="地图与队列…" Foreground="#17140F" FontSize="10.5"/>
+                            <TextBlock Text="地图与队列…" Foreground="#17140F"/>
                         </Button>
-                        <Button x:Name="ProofreadToggleButton" Click="OnToggleProofreadPanelClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                        <Button x:Name="ProofreadToggleButton" Click="OnToggleProofreadPanelClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,2"
                                 ToolTip="展开/收起校对安全网（查找替换预览、应用、撤销；撤销上条译文编辑）" AutomationProperties.Name="展开查找替换面板">
-                            <TextBlock Text="查找替换…" Foreground="#17140F" FontSize="10.5"/>
+                            <TextBlock Text="查找替换…" Foreground="#17140F"/>
                         </Button>
-                        <Button Click="OnClipboardTranslateClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                        <Button Click="OnClipboardTranslateClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,2"
                                 ToolTip="剪贴板翻译：读取剪贴板里的文本→用当前引擎/术语/缓存/预算翻译→显示可复制的悬浮译文窗口。任何时候按全局热键 Ctrl+Alt+Shift+F9 也可触发（不读屏幕、不写游戏文件）" AutomationProperties.Name="剪贴板翻译">
-                            <TextBlock Text="剪贴板翻译" Foreground="#17140F" FontSize="10.5"/>
+                            <TextBlock Text="剪贴板翻译" Foreground="#17140F"/>
                         </Button>
                         <TextBlock Text="OCR 语言" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="2,0,4,2"/>
-                        <ComboBox x:Name="OcrLanguageCombo" Style="{StaticResource CCombo}" Width="112" Height="26" SelectedIndex="0" Margin="0,0,5,2" VerticalAlignment="Center"
+                        <ComboBox x:Name="OcrLanguageCombo" Style="{StaticResource CCombo}" Width="112" SelectedIndex="0" Margin="0,0,5,2" VerticalAlignment="Center"
                                   ToolTip="截图取词使用的 OCR 语言（显式选择，不按错误语言识别；会同步翻译源语言）" AutomationProperties.Name="截图OCR语言">
                             <ComboBoxItem Content="日语 ja-JP" Tag="ja-JP" Foreground="#17140F"/>
                             <ComboBoxItem Content="英语 en-US" Tag="en-US" Foreground="#17140F"/>
                             <ComboBoxItem Content="中文 zh-CN" Tag="zh-CN" Foreground="#17140F"/>
                         </ComboBox>
-                        <Button Click="OnScreenshotOcrClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                        <Button Click="OnScreenshotOcrClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,2"
                                 ToolTip="截图取词翻译：全屏遮罩框选区域→Windows OCR 识别（按左侧所选语言，日文自动去字间空格）→复用引擎/术语/缓存/预算翻译→浮窗可修改 OCR 原文后重译。也可按 Ctrl+Alt+Shift+F8 触发（只截取你框选的区域，不自动保存图片/不写游戏文件）" AutomationProperties.Name="截图取词翻译">
-                            <TextBlock Text="截图取词…" Foreground="#17140F" FontSize="10.5"/>
+                            <TextBlock Text="截图取词…" Foreground="#17140F"/>
                         </Button>
-                        <Button Command="{Binding EstimateTranslationCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                        <Button Command="{Binding EstimateTranslationCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,2"
                                 ToolTip="开跑前预估本轮请求数/tokens/费用/耗时（只读本地计算：不调用模型、不产生费用、不改项目/设置；按当前主引擎单价，0 单价显示费用未知）" AutomationProperties.Name="预估翻译费用">
-                            <TextBlock Text="预估费用…" Foreground="#17140F" FontSize="10.5"/>
+                            <TextBlock Text="预估费用…" Foreground="#17140F"/>
                         </Button>
                         <TextBlock Text="{Binding TranslationEstimateText}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,8,2" MaxWidth="300" TextTrimming="CharacterEllipsis" ToolTip="{Binding TranslationEstimateDetailText}" AutomationProperties.Name="翻译费用预估结果"/>
-                        <Button Command="{Binding ExportAssetPackCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                        <Button Command="{Binding ExportAssetPackCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,2"
                                 ToolTip="把当前项目的术语 + 已译句子导出为 .gtbpack 资产包（只含术语/译文，不含 API Key、缓存、路径或设置）" AutomationProperties.Name="导出翻译记忆术语资产包">
-                            <TextBlock Text="导出资产包…" Foreground="#17140F" FontSize="10.5"/>
+                            <TextBlock Text="导出资产包…" Foreground="#17140F"/>
                         </Button>
-                        <Button Command="{Binding ImportAssetPackCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                        <Button Command="{Binding ImportAssetPackCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,2"
                                 ToolTip="导入 .gtbpack 资产包：校验完整后合并术语（只新增不覆盖，锁定保护）并导入人工翻译记忆到当前游戏" AutomationProperties.Name="导入翻译记忆术语资产包">
-                            <TextBlock Text="导入资产包…" Foreground="#17140F" FontSize="10.5"/>
+                            <TextBlock Text="导入资产包…" Foreground="#17140F"/>
                         </Button>
-                        <Button Command="{Binding ExportGamePatchCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                        <Button Command="{Binding ExportGamePatchCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,2"
                                 ToolTip="导出可分享的汉化补丁包 .gtboxpatch：只含当前项目已译句子与元数据（不含游戏资源/存档/密钥/绝对路径）；别人可导入到相同原文的项目后写回自己的游戏" AutomationProperties.Name="导出可分享汉化补丁包">
-                            <TextBlock Text="导出汉化补丁…" Foreground="#17140F" FontSize="10.5"/>
+                            <TextBlock Text="导出汉化补丁…" Foreground="#17140F"/>
                         </Button>
-                        <Button Command="{Binding ImportGamePatchCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
+                        <Button Command="{Binding ImportGamePatchCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,2"
                                 ToolTip="导入 .gtboxpatch 汉化补丁：先校验并预览匹配情况→确认后只把译文合并到当前项目（默认不覆盖已有译文，控制码结构不一致跳过），不改游戏文件。默认精确未命中时按原文回填；勾选右侧「补丁仅精确匹配」后只接受 File+Locator 精确命中" AutomationProperties.Name="导入可分享汉化补丁包">
-                            <TextBlock Text="导入汉化补丁…" Foreground="#17140F" FontSize="10.5"/>
+                            <TextBlock Text="导入汉化补丁…" Foreground="#17140F"/>
                         </Button>
                         <CheckBox x:Name="GamePatchExactOnlyCheckBox" Style="{StaticResource CCheck}" IsChecked="{Binding GamePatchExactOnly, Mode=TwoWay}" Margin="2,0,8,2" VerticalAlignment="Center"
                                   ToolTip="默认不勾选：先按 File+Locator+原文 精确匹配，未命中再按相同原文回填（现有行为）。勾选后仅精确匹配（File+Locator）：未精确命中的行保持未匹配、不回退按原文回填且不写任何段；仅本次会话有效，重启默认关闭" AutomationProperties.Name="汉化补丁导入仅精确匹配">
@@ -939,23 +942,23 @@
                         <StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="地图" Foreground="#17140F" FontWeight="Bold" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                <ComboBox Style="{StaticResource CCombo}" Width="250" Height="30" ItemsSource="{Binding Maps}" SelectedItem="{Binding SelectedMap, Mode=TwoWay}" ToolTip="选择地图（默认是最近存档里的当前地图；翻/入队范围以它为准）" AutomationProperties.Name="选择地图">
+                                <ComboBox Style="{StaticResource CCombo}" Width="250" ItemsSource="{Binding Maps}" SelectedItem="{Binding SelectedMap, Mode=TwoWay}" ToolTip="选择地图（默认是最近存档里的当前地图；翻/入队范围以它为准）" AutomationProperties.Name="选择地图">
                                     <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Display}" Foreground="#17140F" TextTrimming="CharacterEllipsis"/></DataTemplate></ComboBox.ItemTemplate>
                                 </ComboBox>
-                                <ComboBox Style="{StaticResource CCombo}" Width="86" Height="30" Margin="6,0,0,0" ItemsSource="{Binding MapBatchOptions}" SelectedIndex="{Binding MapBatchCountIndex, Mode=TwoWay}" ToolTip="连翻几张" AutomationProperties.Name="连翻地图张数"/>
-                                <Button Command="{Binding TranslateMapCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="0" Margin="8,0,5,0" ToolTip="只翻当前选中的地图" AutomationProperties.Name="只翻当前地图"><TextBlock Text="只翻当前地图" Foreground="#17140F" FontSize="10.5"/></Button>
-                                <Button Command="{Binding TranslateMapRangeCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="0" Margin="0,0,5,0" ToolTip="从当前地图起按左上方张数连续翻译后续地图（会先确认并调用翻译引擎）" AutomationProperties.Name="连翻后续地图"><TextBlock Text="连翻后续…" Foreground="#17140F" FontSize="10.5"/></Button>
-                                <Button Command="{Binding TranslateToEndCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="0" ToolTip="从当前地图一直翻到最后一张（会先确认并调用翻译引擎）" AutomationProperties.Name="翻到地图尾"><TextBlock Text="翻到地图尾…" Foreground="#17140F" FontSize="10.5"/></Button>
+                                <ComboBox Style="{StaticResource CCombo}" Width="86" Margin="6,0,0,0" ItemsSource="{Binding MapBatchOptions}" SelectedIndex="{Binding MapBatchCountIndex, Mode=TwoWay}" ToolTip="连翻几张" AutomationProperties.Name="连翻地图张数"/>
+                                <Button Command="{Binding TranslateMapCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="8,0,5,0" ToolTip="只翻当前选中的地图" AutomationProperties.Name="只翻当前地图"><TextBlock Text="只翻当前地图" Foreground="#17140F"/></Button>
+                                <Button Command="{Binding TranslateMapRangeCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,0" ToolTip="从当前地图起按左上方张数连续翻译后续地图（会先确认并调用翻译引擎）" AutomationProperties.Name="连翻后续地图"><TextBlock Text="连翻后续…" Foreground="#17140F"/></Button>
+                                <Button Command="{Binding TranslateToEndCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" ToolTip="从当前地图一直翻到最后一张（会先确认并调用翻译引擎）" AutomationProperties.Name="翻到地图尾"><TextBlock Text="翻到地图尾…" Foreground="#17140F"/></Button>
                             </StackPanel>
                             <WrapPanel Orientation="Horizontal" Margin="0,7,0,0">
-                                <Button Command="{Binding EnqueueCurrentCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="9,3" MinHeight="0" Margin="0,0,5,4" ToolTip="把当前选中的地图加入翻译队列（不立即执行）" AutomationProperties.Name="加入当前地图"><TextBlock Text="加入当前地图" Foreground="#17140F" FontSize="10.5"/></Button>
-                                <Button Command="{Binding EnqueueRangeCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="9,3" MinHeight="0" Margin="0,0,5,4" ToolTip="把从当前地图起的 N 张加入翻译队列" AutomationProperties.Name="加入连翻N张"><TextBlock Text="加入连翻 N 张" Foreground="#17140F" FontSize="10.5"/></Button>
-                                <Button Command="{Binding EnqueueToEndCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="9,3" MinHeight="0" Margin="0,0,5,4" ToolTip="把当前地图到末尾的全部地图加入队列" AutomationProperties.Name="加入到地图尾"><TextBlock Text="加入到地图尾" Foreground="#17140F" FontSize="10.5"/></Button>
-                                <Button Command="{Binding EnqueueAllCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="9,3" MinHeight="0" Margin="0,0,5,4" ToolTip="把这个游戏所有有未译条目的地图加入队列" AutomationProperties.Name="全部加入队列"><TextBlock Text="全部加入" Foreground="#17140F" FontSize="10.5"/></Button>
-                                <Button Command="{Binding EnqueueApplyCurrentCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="9,3" MinHeight="0" Margin="0,0,5,4" ToolTip="把当前地图的回写任务加入队列" AutomationProperties.Name="加入回写当前"><TextBlock Text="加入回写（当前）" Foreground="#17140F" FontSize="10.5"/></Button>
-                                <Button Command="{Binding EnqueueApplyAllCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="9,3" MinHeight="0" Margin="0,0,5,4" ToolTip="把所有已翻译地图的回写任务加入队列" AutomationProperties.Name="加入回写全部已翻"><TextBlock Text="加入回写（全部已翻）" Foreground="#17140F" FontSize="10.5"/></Button>
-                                <Button Command="{Binding StartQueueCommand}" Style="{StaticResource CButtonSignal}" Padding="11,3" MinHeight="0" Margin="0,0,5,4" ToolTip="按顺序执行队列里的任务（翻译 / 回写）；先做完前面再跑队列" AutomationProperties.Name="开始队列"><TextBlock Text="开始队列" Foreground="#FFFFFF" FontWeight="Bold" FontSize="10.5"/></Button>
-                                <Button Command="{Binding ClearQueueCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="9,3" MinHeight="0" Margin="0,0,5,4" ToolTip="清空翻译队列（不影响已经翻好的内容）" AutomationProperties.Name="清空队列"><TextBlock Text="清空队列" Foreground="#17140F" FontSize="10.5"/></Button>
+                                <Button Command="{Binding EnqueueCurrentCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="把当前选中的地图加入翻译队列（不立即执行）" AutomationProperties.Name="加入当前地图"><TextBlock Text="加入当前地图" Foreground="#17140F"/></Button>
+                                <Button Command="{Binding EnqueueRangeCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="把从当前地图起的 N 张加入翻译队列" AutomationProperties.Name="加入连翻N张"><TextBlock Text="加入连翻 N 张" Foreground="#17140F"/></Button>
+                                <Button Command="{Binding EnqueueToEndCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="把当前地图到末尾的全部地图加入队列" AutomationProperties.Name="加入到地图尾"><TextBlock Text="加入到地图尾" Foreground="#17140F"/></Button>
+                                <Button Command="{Binding EnqueueAllCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="把这个游戏所有有未译条目的地图加入队列" AutomationProperties.Name="全部加入队列"><TextBlock Text="全部加入" Foreground="#17140F"/></Button>
+                                <Button Command="{Binding EnqueueApplyCurrentCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="把当前地图的回写任务加入队列" AutomationProperties.Name="加入回写当前"><TextBlock Text="加入回写（当前）" Foreground="#17140F"/></Button>
+                                <Button Command="{Binding EnqueueApplyAllCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="把所有已翻译地图的回写任务加入队列" AutomationProperties.Name="加入回写全部已翻"><TextBlock Text="加入回写（全部已翻）" Foreground="#17140F"/></Button>
+                                <Button Command="{Binding StartQueueCommand}" Style="{StaticResource CButtonSignal}" Margin="0,0,5,4" ToolTip="按顺序执行队列里的任务（翻译 / 回写）；先做完前面再跑队列" AutomationProperties.Name="开始队列"><TextBlock Text="开始队列" Foreground="#FFFFFF" FontWeight="Bold"/></Button>
+                                <Button Command="{Binding ClearQueueCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="清空翻译队列（不影响已经翻好的内容）" AutomationProperties.Name="清空队列"><TextBlock Text="清空队列" Foreground="#17140F"/></Button>
                                 <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding AutoApplyAfterQueue, Mode=TwoWay}" Margin="4,0,0,4" VerticalAlignment="Center" ToolTip="队列里的翻译全部结束后，自动把已翻内容写回（写前备份）">
                                     <TextBlock Text="队列结束后自动回写" Foreground="#17140F" FontSize="10.5"/>
                                 </CheckBox>
@@ -983,9 +986,9 @@
                         <StackPanel>
                             <WrapPanel Orientation="Horizontal">
                                 <TextBlock Text="查找" Foreground="#17140F" FontWeight="Bold" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,5,4"/>
-                                <TextBox Style="{StaticResource CSearchBox}" Width="170" Height="30" Margin="0,0,10,4" Text="{Binding FindReplaceFind, UpdateSourceTrigger=PropertyChanged}" ToolTip="要查找的译文内容（不支持跨条目）" AutomationProperties.Name="查找内容"/>
+                                <TextBox Style="{StaticResource CSearchBox}" Width="170" Margin="0,0,10,4" Text="{Binding FindReplaceFind, UpdateSourceTrigger=PropertyChanged}" ToolTip="要查找的译文内容（不支持跨条目）" AutomationProperties.Name="查找内容"/>
                                 <TextBlock Text="替换为" Foreground="#17140F" FontWeight="Bold" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,5,4"/>
-                                <TextBox Style="{StaticResource CSearchBox}" Width="170" Height="30" Margin="0,0,10,4" Text="{Binding FindReplaceWith, UpdateSourceTrigger=PropertyChanged}" ToolTip="替换后的文本；留空=删除匹配内容（受保护的控制码/占位符不会被破坏）" AutomationProperties.Name="替换为"/>
+                                <TextBox Style="{StaticResource CSearchBox}" Width="170" Margin="0,0,10,4" Text="{Binding FindReplaceWith, UpdateSourceTrigger=PropertyChanged}" ToolTip="替换后的文本；留空=删除匹配内容（受保护的控制码/占位符不会被破坏）" AutomationProperties.Name="替换为"/>
                                 <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding FindReplaceMatchCase, Mode=TwoWay}" Margin="0,0,0,4"><TextBlock Text="区分大小写" Foreground="#17140F" FontSize="10.5"/></CheckBox>
                                 <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding FindReplaceWholeWord, Mode=TwoWay}" Margin="8,0,0,4"><TextBlock Text="全词" Foreground="#17140F" FontSize="10.5"/></CheckBox>
                                 <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding FindReplaceUseRegex, Mode=TwoWay}" Margin="8,0,0,4"><TextBlock Text="正则" Foreground="#17140F" FontSize="10.5"/></CheckBox>
@@ -993,10 +996,10 @@
                                 <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding FindReplaceScopeAllProject, Mode=TwoWay}" Margin="8,0,0,4" ToolTip="开启（默认）：在整个项目的所有条目里查找/替换，不受当前翻译列表筛选或3000条显示上限影响；关闭：只替换当前翻译列表筛选范围内可见/已载入的条目（摘要会醒目提示子集范围）"><TextBlock Text="整个项目范围" Foreground="#17140F" FontSize="10.5"/></CheckBox>
                             </WrapPanel>
                             <WrapPanel Orientation="Horizontal" Margin="0,2,0,0">
-                                <Button Click="OnProofreadPreviewClick" Style="{StaticResource CButtonInk}" Padding="12,3" MinHeight="0" Margin="0,0,6,4" ToolTip="只预览不改数据：按所选范围（默认整个项目；关闭“整个项目范围”则仅当前翻译列表筛选范围内）查找，显示将改动的条目与受保护跳过项" AutomationProperties.Name="预览查找替换"><TextBlock Text="预览" Foreground="#FFFFFF" FontWeight="Bold" FontSize="10.5"/></Button>
-                                <Button Command="{Binding FindReplaceApplyCommand}" Style="{StaticResource CButtonSignal}" Padding="12,3" MinHeight="0" Margin="0,0,6,4" ToolTip="应用最近一次预览（先预览后才可用）；应用后会保存项目，可撤销"><TextBlock Text="应用替换" Foreground="#FFFFFF" FontWeight="Bold" FontSize="10.5"/></Button>
-                                <Button Command="{Binding UndoFindReplaceCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="12,3" MinHeight="0" Margin="0,0,6,4" ToolTip="撤销最近一次查找替换批次（恢复该批次所有条目的原译文并保存）" AutomationProperties.Name="撤销查找替换"><TextBlock Text="撤销替换" Foreground="#17140F" FontSize="10.5"/></Button>
-                                <Button Command="{Binding UndoLastTranslationEditCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="12,3" MinHeight="0" Margin="0,0,10,4" ToolTip="撤销当前选中条目最近一次编辑（先在译文框点选一条并修改/失焦）" AutomationProperties.Name="撤销上条编辑"><TextBlock Text="撤销上条编辑" Foreground="#17140F" FontSize="10.5"/></Button>
+                                <Button Click="OnProofreadPreviewClick" Style="{StaticResource CButtonInk}" Margin="0,0,6,4" ToolTip="只预览不改数据：按所选范围（默认整个项目；关闭“整个项目范围”则仅当前翻译列表筛选范围内）查找，显示将改动的条目与受保护跳过项" AutomationProperties.Name="预览查找替换"><TextBlock Text="预览" Foreground="#FFFFFF" FontWeight="Bold"/></Button>
+                                <Button Command="{Binding FindReplaceApplyCommand}" Style="{StaticResource CButtonSignal}" Margin="0,0,6,4" ToolTip="应用最近一次预览（先预览后才可用）；应用后会保存项目，可撤销"><TextBlock Text="应用替换" Foreground="#FFFFFF" FontWeight="Bold"/></Button>
+                                <Button Command="{Binding UndoFindReplaceCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" ToolTip="撤销最近一次查找替换批次（恢复该批次所有条目的原译文并保存）" AutomationProperties.Name="撤销查找替换"><TextBlock Text="撤销替换" Foreground="#17140F"/></Button>
+                                <Button Command="{Binding UndoLastTranslationEditCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,10,4" ToolTip="撤销当前选中条目最近一次编辑（先在译文框点选一条并修改/失焦）" AutomationProperties.Name="撤销上条编辑"><TextBlock Text="撤销上条编辑" Foreground="#17140F"/></Button>
                                 <TextBlock Text="{Binding FindReplaceSummary}" Foreground="#17140F" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,10,4" TextWrapping="Wrap" MaxWidth="620"/>
                         </WrapPanel>
                         <TextBlock Text="{Binding FindReplaceScopeText, Mode=OneWay}" Foreground="#6E6758" FontSize="10" Margin="0,0,0,3" TextWrapping="Wrap"/>
@@ -1083,10 +1086,10 @@
                                     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
                                     <Grid Grid.Row="0" Margin="0,0,0,6">
                                         <StackPanel Orientation="Horizontal">
-                                            <Button Tag="0" Click="OnTranslateFilterClick" Style="{StaticResource CButtonInk}" Padding="10,3" MinHeight="26" Margin="0,0,5,0"><TextBlock x:Name="TranslateAllChipText" Text="全部" Foreground="#FFFFFF" FontSize="10.5" FontWeight="Bold"/></Button>
-                                            <Button Tag="1" Click="OnTranslateFilterClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="26" Margin="0,0,5,0"><TextBlock x:Name="TranslatePendingChipText" Text="待翻译" Foreground="#17140F" FontSize="10.5"/></Button>
-                                            <Button Tag="2" Click="OnTranslateFilterClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="26" Margin="0,0,5,0"><TextBlock x:Name="TranslateDoneChipText" Text="已翻译" Foreground="#17140F" FontSize="10.5"/></Button>
-                                            <Button Tag="3" Click="OnTranslateFilterClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="26"><TextBlock x:Name="TranslateFailedChipText" Text="失败" Foreground="#17140F" FontSize="10.5"/></Button>
+                                            <Button Tag="0" Click="OnTranslateFilterClick" Style="{StaticResource CButtonInk}" Margin="0,0,5,0"><TextBlock x:Name="TranslateAllChipText" Text="全部" Foreground="#FFFFFF" FontWeight="Bold"/></Button>
+                                            <Button Tag="1" Click="OnTranslateFilterClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,0"><TextBlock x:Name="TranslatePendingChipText" Text="待翻译" Foreground="#17140F"/></Button>
+                                            <Button Tag="2" Click="OnTranslateFilterClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,0"><TextBlock x:Name="TranslateDoneChipText" Text="已翻译" Foreground="#17140F"/></Button>
+                                            <Button Tag="3" Click="OnTranslateFilterClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F"><TextBlock x:Name="TranslateFailedChipText" Text="失败" Foreground="#17140F"/></Button>
                                         </StackPanel>
                             <TextBox x:Name="TranslateSearchBox" HorizontalAlignment="Right" Width="200" Style="{StaticResource CSearchBox}" TextChanged="OnTranslateSearchChanged" ToolTip="搜索原文 / 译文" Tag="搜索原文或译文"
                                      AutomationProperties.Name="搜索原文或译文"/>
@@ -1124,7 +1127,7 @@
                                                 <TextBlock FontFamily="Consolas" FontSize="10" Foreground="#6E6758" VerticalAlignment="Center"
                                                            Text="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}, Path=(ItemsControl.AlternationIndex), StringFormat={}{0:000}}"/>
                                                 <TextBlock Grid.Column="1" Text="{Binding Original}" Foreground="#17140F" FontSize="11.5" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
-                                            <TextBox Grid.Column="2" Style="{StaticResource CSearchBox}" Text="{Binding Translated, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Foreground="#17140F" FontSize="11.5" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="6,4" Margin="0,0,12,0" VerticalAlignment="Stretch" VerticalContentAlignment="Top" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="32" MaxHeight="96" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" GotFocus="OnTranslationEditorGotFocus" LostFocus="OnTranslationEditorLostFocus" ToolTip="可直接修改译文；失焦后保存到项目并记入单条编辑历史（可撤销上条编辑）；框内可上下滚动"/>
+                                            <TextBox Grid.Column="2" Style="{StaticResource CSearchBox}" Text="{Binding Translated, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Foreground="#17140F" FontSize="11.5" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="6,4" Margin="0,0,12,0" VerticalAlignment="Stretch" VerticalContentAlignment="Top" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="36" MaxHeight="96" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" GotFocus="OnTranslationEditorGotFocus" LostFocus="OnTranslationEditorLostFocus" ToolTip="可直接修改译文；失焦后保存到项目并记入单条编辑历史（可撤销上条编辑）；框内可上下滚动" Height="Auto"/>
                                                 <TextBlock Grid.Column="3" Text="{Binding Status}" Foreground="#35583F" FontSize="10.5" FontWeight="Bold"/>
                                             </Grid>
                                         </DataTemplate>
@@ -1136,7 +1139,7 @@
                                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <TextBlock Text="没有匹配的条目" Foreground="#17140F" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center"/>
                                         <TextBlock Text="当前搜索或筛选条件下没有译文条目，可清除条件后查看全部。" Foreground="#6E6758" FontSize="11.5" Margin="0,8,0,14" HorizontalAlignment="Center"/>
-                                        <Button Click="OnClearTranslateFiltersClick" Style="{StaticResource CButtonSignal}" Padding="18,6">
+                                        <Button Click="OnClearTranslateFiltersClick" Style="{StaticResource CButtonSignal}">
                                             <TextBlock Text="清除搜索与筛选" Foreground="#FFFFFF" FontWeight="Bold"/>
                                         </Button>
                                     </StackPanel>
@@ -1184,12 +1187,12 @@
                     </StackPanel>
                     <Border Grid.Row="1" Height="2" Background="#17140F" Margin="0,16,0,0"/>
                     <UniformGrid x:Name="ToolboxTabBar" Grid.Row="2" Columns="6" Margin="0,14,0,0">
-                        <Button Tag="0" Click="OnToolboxTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="42" Margin="0,0,0,0"><TextBlock Text="外部文件" Foreground="#17140F" FontWeight="Bold"/></Button>
-                        <Button Tag="1" Click="OnToolboxTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="42"><TextBlock Text="存档修改" Foreground="#17140F" FontWeight="Bold"/></Button>
-                        <Button Tag="2" Click="OnToolboxTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="42"><TextBlock Text="pck 工具" Foreground="#17140F" FontWeight="Bold"/></Button>
-                        <Button Tag="3" Click="OnToolboxTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="42"><TextBlock Text="Unity 汉化包" Foreground="#17140F" FontWeight="Bold"/></Button>
-                        <Button Tag="4" Click="OnToolboxTabClick" Style="{StaticResource CButtonSignal}" Height="42"><TextBlock Text="译文清洗" Foreground="#FFFFFF" FontWeight="Bold"/></Button>
-                        <Button Tag="5" Click="OnToolboxTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="42"><TextBlock Text="原生内存" Foreground="#17140F" FontWeight="Bold"/></Button>
+                        <Button Tag="0" Click="OnToolboxTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,0,0"><TextBlock Text="外部文件" Foreground="#17140F" FontWeight="Bold"/></Button>
+                        <Button Tag="1" Click="OnToolboxTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F"><TextBlock Text="存档修改" Foreground="#17140F" FontWeight="Bold"/></Button>
+                        <Button Tag="2" Click="OnToolboxTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F"><TextBlock Text="pck 工具" Foreground="#17140F" FontWeight="Bold"/></Button>
+                        <Button Tag="3" Click="OnToolboxTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F"><TextBlock Text="Unity 汉化包" Foreground="#17140F" FontWeight="Bold"/></Button>
+                        <Button Tag="4" Click="OnToolboxTabClick" Style="{StaticResource CButtonSignal}"><TextBlock Text="译文清洗" Foreground="#FFFFFF" FontWeight="Bold"/></Button>
+                        <Button Tag="5" Click="OnToolboxTabClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F"><TextBlock Text="原生内存" Foreground="#17140F" FontWeight="Bold"/></Button>
                     </UniformGrid>
 
                     <Grid x:Name="ToolboxCleanPanel" Grid.Row="3" Margin="0,18,0,0">
@@ -1242,7 +1245,7 @@
                                     <StackPanel><TextBlock Text="应用清洗" Foreground="#17140F" FontWeight="Bold" FontSize="12"/><TextBlock Text="写前自动备份，可回滚" Foreground="#6E6758" FontSize="10" Margin="0,2,0,0"/></StackPanel>
                                 </StackPanel>
                                 <Border Height="2" Background="#17140F" Margin="0,14,0,12"/>
-                                <Button Command="{Binding CleanApplyCommand}" Style="{StaticResource CButtonSignal}" Height="38"><TextBlock Text="应用清洗" Foreground="#FFFFFF" FontWeight="Bold"/></Button>
+                                <Button Command="{Binding CleanApplyCommand}" Style="{StaticResource CButtonSignal}"><TextBlock Text="应用清洗" Foreground="#FFFFFF" FontWeight="Bold"/></Button>
                                 <Grid Margin="0,8,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                                     <Button Grid.Column="0" Command="{Binding CleanScanCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,4,0"><TextBlock Text="重新扫描" Foreground="#17140F"/></Button>
                                     <Button Grid.Column="1" Click="OnRestoreBackupInfoClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="4,0,0,0"><TextBlock Text="恢复备份" Foreground="#17140F"/></Button>
@@ -1356,14 +1359,14 @@
                         </StackPanel>
                         <WrapPanel Grid.Row="1" Margin="0,6,0,0">
                             <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding ShowAllSaveFields, Mode=TwoWay}" Margin="0,0,14,4" ToolTip="自定义存档里的额外数值/文本也会列出来"><TextBlock Text="显示全部字段" Foreground="#17140F" FontSize="10.5"/></CheckBox>
-                            <Button Command="{Binding FillSaveGoldCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="满钱" Foreground="#17140F" FontSize="10.5"/></Button>
-                            <Button Command="{Binding FillSaveLevelsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="满级" Foreground="#17140F" FontSize="10.5"/></Button>
-                            <Button Command="{Binding FillSaveItemsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="已有道具×99" Foreground="#17140F" FontSize="10.5"/></Button>
+                            <Button Command="{Binding FillSaveGoldCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="满钱" Foreground="#17140F"/></Button>
+                            <Button Command="{Binding FillSaveLevelsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="满级" Foreground="#17140F"/></Button>
+                            <Button Command="{Binding FillSaveItemsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="已有道具×99" Foreground="#17140F"/></Button>
                             <TextBox Width="190" Style="{StaticResource CSearchBox}" Text="{Binding SaveFieldSearch, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ToolTip="按名称/路径/当前值搜索字段" Margin="4,0,0,4"/>
                         </WrapPanel>
                         <WrapPanel Grid.Row="2" Margin="0,6,0,4">
-                            <Button Command="{Binding RestoreSelectedSaveBackupCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="还原选中备份" Foreground="#17140F" FontSize="10"/></Button>
-                            <Button Command="{Binding CleanupSaveBackupsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="清理旧备份（保留10份）" Foreground="#17140F" FontSize="10"/></Button>
+                            <Button Command="{Binding RestoreSelectedSaveBackupCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="还原选中备份" Foreground="#17140F"/></Button>
+                            <Button Command="{Binding CleanupSaveBackupsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4"><TextBlock Text="清理旧备份（保留10份）" Foreground="#17140F"/></Button>
                         </WrapPanel>
                         <Border Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Top" Width="430" Height="58" Background="#EFE6D4" BorderBrush="#17140F" BorderThickness="1" Margin="0,2,0,4">
                             <ListBox ItemsSource="{Binding SaveEditBackups}" SelectedItem="{Binding SelectedSaveBackup, Mode=TwoWay}" Background="Transparent" BorderThickness="0" Padding="2" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
@@ -1418,21 +1421,21 @@
                         <TextBlock Text="内置 GTBoxAgent32.dll：先只读重定位，再受控写入并读回/Undo；不依赖 experimental 路径。" Foreground="#6E6758" FontSize="10.5" Margin="0,3,0,0" TextWrapping="Wrap"/>
                         <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
                             <TextBlock Text="目标 PID" Foreground="#17140F" FontWeight="Bold" FontSize="11" VerticalAlignment="Center"/>
-                            <TextBox x:Name="NativeMemoryPidBox" Width="86" Height="28" Margin="8,0,0,0" Foreground="#17140F" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="1"/>
-                            <Button Click="OnNativeMemoryRefreshProcesses" Margin="8,0,0,0" Height="28" Style="{StaticResource CButtonPaper}"><TextBlock Text="刷新进程列表" Foreground="#17140F" FontWeight="Bold"/></Button>
-                            <ComboBox x:Name="NativeMemoryProcessCombo" Width="300" Height="28" Margin="8,0,0,0" Foreground="#17140F" Background="#F5EEE0" DisplayMemberPath="Label" SelectionChanged="OnNativeMemoryProcessChanged"/>
+                                        <TextBox x:Name="NativeMemoryPidBox" Style="{StaticResource CSearchBox}" Width="86" Margin="8,0,0,0"/>
+                            <Button Click="OnNativeMemoryRefreshProcesses" Margin="8,0,0,0" Style="{StaticResource CButtonPaper}"><TextBlock Text="刷新进程列表" Foreground="#17140F" FontWeight="Bold"/></Button>
+                                        <ComboBox x:Name="NativeMemoryProcessCombo" Style="{StaticResource CCombo}" Width="300" Margin="8,0,0,0" DisplayMemberPath="Label" SelectionChanged="OnNativeMemoryProcessChanged"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
                             <TextBlock Text="当前金币" Foreground="#17140F" FontWeight="Bold" FontSize="11" VerticalAlignment="Center"/>
-                            <TextBox x:Name="NativeMemoryGoldBox" Width="90" Height="28" Margin="8,0,14,0" Text="78701" Foreground="#17140F" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="1"/>
+                                        <TextBox x:Name="NativeMemoryGoldBox" Style="{StaticResource CSearchBox}" Width="90" Margin="8,0,14,0" Text="78701"/>
                             <TextBlock Text="步数" Foreground="#17140F" FontWeight="Bold" FontSize="11" VerticalAlignment="Center"/>
-                            <TextBox x:Name="NativeMemoryStepsBox" Width="90" Height="28" Margin="8,0,14,0" Text="44805" Foreground="#17140F" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="1"/>
+                                        <TextBox x:Name="NativeMemoryStepsBox" Style="{StaticResource CSearchBox}" Width="90" Margin="8,0,14,0" Text="44805"/>
                             <TextBlock Text="写入新金币" Foreground="#17140F" FontWeight="Bold" FontSize="11" VerticalAlignment="Center"/>
-                            <TextBox x:Name="NativeMemoryNewGoldBox" Width="90" Height="28" Margin="8,0,0,0" Text="78702" Foreground="#17140F" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="1"/>
+                                        <TextBox x:Name="NativeMemoryNewGoldBox" Style="{StaticResource CSearchBox}" Width="90" Margin="8,0,0,0" Text="78702"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                            <Button Content="只读定位地址" Click="OnNativeMemoryLocate" Padding="12,6" Background="#17140F" Foreground="#F5EEE0" BorderBrush="#17140F" FontWeight="Bold"/>
-                            <Button Content="受控写入并 Undo" Click="OnNativeMemoryRoundTrip" Margin="8,0,0,0" Padding="12,6" Background="#C8251C" Foreground="#FFFFFF" BorderBrush="#C8251C" FontWeight="Bold"/>
+                                        <Button Content="只读定位地址" Click="OnNativeMemoryLocate" Style="{StaticResource CButtonInk}"/>
+                                        <Button Content="受控写入并 Undo" Click="OnNativeMemoryRoundTrip" Margin="8,0,0,0" Style="{StaticResource CButtonSignal}"/>
                             <Button Click="OnNativeMemoryPing" Margin="8,0,0,0" Style="{StaticResource CButtonPaper}"><TextBlock Text="Ping（注入/卸载）" Foreground="#17140F" FontWeight="Bold"/></Button>
                             <Button Click="OnNativeMemoryClear" Margin="8,0,0,0" Style="{StaticResource CButtonPaper}"><TextBlock Text="清空输出" Foreground="#17140F" FontWeight="Bold"/></Button>
                         </StackPanel>
@@ -1499,31 +1502,31 @@
                     <StackPanel Grid.Row="3" Margin="0,8,0,0">
                         <TextBlock Text="{Binding GlossaryIncompleteText}" Foreground="#C8251C" FontSize="11" FontWeight="Bold"/>
                         <WrapPanel Margin="0,5,0,0">
-                            <Button x:Name="GlossaryDeleteSelectedButton" Click="OnGlossaryDeleteSelected" Style="{StaticResource CButtonSignal}" Margin="0,0,6,4" AutomationProperties.Name="删除选中的术语"><TextBlock Text="删除选中" Foreground="#FFFFFF" FontWeight="Bold" FontSize="10.5"/></Button>
-                            <Button x:Name="GlossaryEnableSelectedButton" Click="OnGlossaryEnableSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" AutomationProperties.Name="启用选中的术语"><TextBlock Text="启用" Foreground="#17140F" FontSize="10.5"/></Button>
-                            <Button x:Name="GlossaryDisableSelectedButton" Click="OnGlossaryDisableSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" AutomationProperties.Name="停用选中的术语"><TextBlock Text="停用" Foreground="#17140F" FontSize="10.5"/></Button>
-                            <Button x:Name="GlossaryLockSelectedButton" Click="OnGlossaryLockSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" AutomationProperties.Name="锁定选中的术语"><TextBlock Text="锁定" Foreground="#17140F" FontSize="10.5"/></Button>
-                            <Button x:Name="GlossaryUnlockSelectedButton" Click="OnGlossaryUnlockSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" AutomationProperties.Name="解锁选中的术语"><TextBlock Text="解锁" Foreground="#17140F" FontSize="10.5"/></Button>
+                            <Button x:Name="GlossaryDeleteSelectedButton" Click="OnGlossaryDeleteSelected" Style="{StaticResource CButtonSignal}" Margin="0,0,6,4" AutomationProperties.Name="删除选中的术语"><TextBlock Text="删除选中" Foreground="#FFFFFF" FontWeight="Bold"/></Button>
+                            <Button x:Name="GlossaryEnableSelectedButton" Click="OnGlossaryEnableSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" AutomationProperties.Name="启用选中的术语"><TextBlock Text="启用" Foreground="#17140F"/></Button>
+                            <Button x:Name="GlossaryDisableSelectedButton" Click="OnGlossaryDisableSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" AutomationProperties.Name="停用选中的术语"><TextBlock Text="停用" Foreground="#17140F"/></Button>
+                            <Button x:Name="GlossaryLockSelectedButton" Click="OnGlossaryLockSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" AutomationProperties.Name="锁定选中的术语"><TextBlock Text="锁定" Foreground="#17140F"/></Button>
+                            <Button x:Name="GlossaryUnlockSelectedButton" Click="OnGlossaryUnlockSelected" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" AutomationProperties.Name="解锁选中的术语"><TextBlock Text="解锁" Foreground="#17140F"/></Button>
                             <TextBlock Text="批量操作仅作用于表格选中行（可按 Ctrl/Shift 多选）" Foreground="#6E6758" FontSize="10" VerticalAlignment="Center" Margin="4,0,0,0"/>
                         </WrapPanel>
                         <WrapPanel Margin="0,3,0,0">
                             <TextBlock Text="术语工具" Foreground="#6E6758" FontSize="10" VerticalAlignment="Center" Margin="0,0,6,4"/>
-                            <Button Command="{Binding TranslateGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="用当前翻译引擎把未译文术语翻成目标语言"><TextBlock Text="翻译术语…" Foreground="#17140F" FontSize="10"/></Button>
-                            <Button Command="{Binding SaveGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4"><TextBlock Text="保存" Foreground="#17140F" FontSize="10"/></Button>
-                            <Button Command="{Binding GlossaryImportCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="从 CSV / JSON 导入术语"><TextBlock Text="导入术语…" Foreground="#17140F" FontSize="10"/></Button>
-                            <Button Command="{Binding GlossaryExportCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="导出术语表到 CSV / JSON"><TextBlock Text="导出术语…" Foreground="#17140F" FontSize="10"/></Button>
-                            <Button Command="{Binding CheckGlossaryConflictsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4"><TextBlock Text="冲突检查" Foreground="#17140F" FontSize="10"/></Button>
-                            <Button Command="{Binding ReplaceOldTermsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="把已有译文里记录的旧译法批量替换成当前术语译法"><TextBlock Text="替换旧译法" Foreground="#17140F" FontSize="10"/></Button>
-                            <Button Command="{Binding UndoReplaceOldTermsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4"><TextBlock Text="撤销替换" Foreground="#17140F" FontSize="10"/></Button>
-                            <Button Command="{Binding ToggleGlossaryEnforceCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="开启后翻译/重译时术语表译法优先；点一下切换开/关"><TextBlock Text="{Binding GlossaryEnforceText}" Foreground="#17140F" FontSize="10"/></Button>
-                            <Button Command="{Binding AuditGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="检查术语表的冲突、无效、未填写译文等问题"><TextBlock Text="术语表体检" Foreground="#17140F" FontSize="10"/></Button>
-                            <Button Command="{Binding RetranslateByGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="用当前术语表重新翻译已有译文，让新术语生效"><TextBlock Text="按术语重译…" Foreground="#17140F" FontSize="10"/></Button>
-                            <Button Command="{Binding RetranslateUnfulfilledCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="只重译没有正确落实术语表的条目"><TextBlock Text="重译未落实…" Foreground="#17140F" FontSize="10"/></Button>
-                            <Button Command="{Binding CleanupGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="合并重复术语并清理无效条目（会先确认，可撤销）"><TextBlock Text="合并清理" Foreground="#17140F" FontSize="10"/></Button>
-                            <Button Command="{Binding UndoCleanupGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="撤销最近一次术语合并清理"><TextBlock Text="撤销清理" Foreground="#17140F" FontSize="10"/></Button>
+                            <Button Command="{Binding TranslateGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="用当前翻译引擎把未译文术语翻成目标语言"><TextBlock Text="翻译术语…" Foreground="#17140F"/></Button>
+                            <Button Command="{Binding SaveGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4"><TextBlock Text="保存" Foreground="#17140F"/></Button>
+                            <Button Command="{Binding GlossaryImportCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="从 CSV / JSON 导入术语"><TextBlock Text="导入术语…" Foreground="#17140F"/></Button>
+                            <Button Command="{Binding GlossaryExportCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="导出术语表到 CSV / JSON"><TextBlock Text="导出术语…" Foreground="#17140F"/></Button>
+                            <Button Command="{Binding CheckGlossaryConflictsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4"><TextBlock Text="冲突检查" Foreground="#17140F"/></Button>
+                            <Button Command="{Binding ReplaceOldTermsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="把已有译文里记录的旧译法批量替换成当前术语译法"><TextBlock Text="替换旧译法" Foreground="#17140F"/></Button>
+                            <Button Command="{Binding UndoReplaceOldTermsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4"><TextBlock Text="撤销替换" Foreground="#17140F"/></Button>
+                            <Button Command="{Binding ToggleGlossaryEnforceCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="开启后翻译/重译时术语表译法优先；点一下切换开/关"><TextBlock Text="{Binding GlossaryEnforceText}" Foreground="#17140F"/></Button>
+                            <Button Command="{Binding AuditGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="检查术语表的冲突、无效、未填写译文等问题"><TextBlock Text="术语表体检" Foreground="#17140F"/></Button>
+                            <Button Command="{Binding RetranslateByGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="用当前术语表重新翻译已有译文，让新术语生效"><TextBlock Text="按术语重译…" Foreground="#17140F"/></Button>
+                            <Button Command="{Binding RetranslateUnfulfilledCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="只重译没有正确落实术语表的条目"><TextBlock Text="重译未落实…" Foreground="#17140F"/></Button>
+                            <Button Command="{Binding CleanupGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="合并重复术语并清理无效条目（会先确认，可撤销）"><TextBlock Text="合并清理" Foreground="#17140F"/></Button>
+                            <Button Command="{Binding UndoCleanupGlossaryCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,4" ToolTip="撤销最近一次术语合并清理"><TextBlock Text="撤销清理" Foreground="#17140F"/></Button>
                             <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding GlossaryImportAddOnly, Mode=TwoWay}" Margin="6,0,6,4" VerticalAlignment="Center" ToolTip="导入术语时只新增不覆盖已有同名条目；取消勾选时按导入向导策略处理冲突"><TextBlock Text="导入仅新增" Foreground="#17140F" FontSize="10"/></CheckBox>
                             <TextBlock Text="导入范围" Foreground="#6E6758" FontSize="10" VerticalAlignment="Center" Margin="0,0,4,4"/>
-                            <ComboBox Style="{StaticResource CCombo}" Width="102" Height="25" ItemsSource="{Binding GlossaryImportScopeOptions}" SelectedIndex="{Binding GlossaryImportScopeIndex, Mode=TwoWay}" Margin="0,0,5,4" ToolTip="限制术语导入范围：全部 / 只全局 / 只本游戏">
+                            <ComboBox Style="{StaticResource CCombo}" Width="102" ItemsSource="{Binding GlossaryImportScopeOptions}" SelectedIndex="{Binding GlossaryImportScopeIndex, Mode=TwoWay}" Margin="0,0,5,4" ToolTip="限制术语导入范围：全部 / 只全局 / 只本游戏">
                                 <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Foreground="#17140F"/></DataTemplate></ComboBox.ItemTemplate>
                             </ComboBox>
                             <TextBlock Text="以上“仅新增/范围”同时作用于术语导入与 .gtbpack 资产包导入；资产包确认框会显示实际生效策略。" Foreground="#6E6758" FontSize="10" VerticalAlignment="Center" Margin="2,0,5,4"/>
@@ -1549,8 +1552,8 @@
                                         <TextBlock Text="只列常见词（次数≥2）" Foreground="#17140F" FontSize="10.5"/>
                                     </CheckBox>
                                     <StackPanel Grid.Column="2" Orientation="Horizontal">
-                                        <Button Command="{Binding AddAllSuggestionsCommand}" Style="{StaticResource CButtonSignal}" Padding="10,3" MinHeight="0" Margin="0,0,6,0" AutomationProperties.Name="全部加入术语候选"><TextBlock Text="全部加入" Foreground="#FFFFFF" FontWeight="Bold" FontSize="10.5"/></Button>
-                                        <Button Command="{Binding ClearSuggestionsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="0" AutomationProperties.Name="清空术语候选"><TextBlock Text="清空" Foreground="#17140F" FontSize="10.5"/></Button>
+                                        <Button Command="{Binding AddAllSuggestionsCommand}" Style="{StaticResource CButtonSignal}" Margin="0,0,6,0" AutomationProperties.Name="全部加入术语候选"><TextBlock Text="全部加入" Foreground="#FFFFFF" FontWeight="Bold"/></Button>
+                                        <Button Command="{Binding ClearSuggestionsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" AutomationProperties.Name="清空术语候选"><TextBlock Text="清空" Foreground="#17140F"/></Button>
                                     </StackPanel>
                                 </Grid>
                                 <ScrollViewer MaxHeight="150" Margin="0,6,0,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -1565,8 +1568,8 @@
                                                     <TextBlock Grid.Column="1" Text="{Binding Kind}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center"/>
                                                     <TextBlock Grid.Column="2" Text="{Binding Count}" Foreground="#6E6758" FontFamily="Consolas" FontSize="10.5" VerticalAlignment="Center"/>
                                                     <TextBlock Grid.Column="3" Text="{Binding Reason}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="4,0,8,0"/>
-                                                    <TextBox Grid.Column="4" Style="{StaticResource CSearchBox}" Height="28" Padding="6,2" FontSize="11" Text="{Binding Target, UpdateSourceTrigger=PropertyChanged}" ToolTip="候选的译文（可先留空，加入后仍停用）" AutomationProperties.Name="候选译文"/>
-                                                    <Button Grid.Column="5" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,3" MinHeight="0" Tag="{Binding}" Click="OnGlossarySuggestionAddClick" ToolTip="把这个候选加入术语表"><TextBlock Text="{Binding AddText}" Foreground="#17140F" FontSize="10.5"/></Button>
+                                                    <TextBox Grid.Column="4" Style="{StaticResource CSearchBox}" Padding="6,2" FontSize="11" Text="{Binding Target, UpdateSourceTrigger=PropertyChanged}" ToolTip="候选的译文（可先留空，加入后仍停用）" AutomationProperties.Name="候选译文"/>
+                                                    <Button Grid.Column="5" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Tag="{Binding}" Click="OnGlossarySuggestionAddClick" ToolTip="把这个候选加入术语表"><TextBlock Text="{Binding AddText}" Foreground="#17140F"/></Button>
                                                 </Grid>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
@@ -1609,288 +1612,6 @@
                 </Grid>
 
                 <!-- 设置（新前端独立页；左边 6 分区，翻译引擎分区接真实设置绑定） -->
-                <Grid x:Name="SettingsPage" Margin="30,26,30,14">
-                    <Grid.Style>
-                        <Style TargetType="Grid">
-                            <Setter Property="Visibility" Value="Collapsed"/>
-                            <Style.Triggers><DataTrigger Binding="{Binding PageIndex}" Value="4"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
-                        </Style>
-                    </Grid.Style>
-                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                    <StackPanel>
-                        <TextBlock Text="SETTINGS · 设置" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
-                        <TextBlock Text="设置" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei" FontWeight="Bold" FontSize="44" Margin="0,4,0,0"/>
-                        <TextBlock Text="翻译引擎、运行参数、数据与备份、外观字体、本地服务。" Foreground="#6E6758" FontSize="12" Margin="0,2,0,0"/>
-                    </StackPanel>
-                    <Border Grid.Row="1" Height="2" Background="#17140F" Margin="0,16,0,0"/>
-                    <Grid Grid.Row="2" Margin="0,16,0,0">
-                        <Grid.ColumnDefinitions><ColumnDefinition Width="150"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                        <StackPanel Grid.Column="0" Margin="0,0,18,0">
-                            <Button Tag="0" Click="OnSettingsSectionClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" HorizontalContentAlignment="Left" Margin="0,0,0,6"><TextBlock Text="翻译引擎" Foreground="#17140F" FontWeight="Bold"/></Button>
-                            <Button Tag="1" Click="OnSettingsSectionClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" HorizontalContentAlignment="Left" Margin="0,0,0,6"><TextBlock Text="运行参数" Foreground="#17140F" FontWeight="Bold"/></Button>
-                            <Button Tag="2" Click="OnSettingsSectionClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" HorizontalContentAlignment="Left" Margin="0,0,0,6"><TextBlock Text="数据与备份" Foreground="#17140F" FontWeight="Bold"/></Button>
-                            <Button Tag="3" Click="OnSettingsSectionClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" HorizontalContentAlignment="Left" Margin="0,0,0,6"><TextBlock Text="外观与字体" Foreground="#17140F" FontWeight="Bold"/></Button>
-                            <Button Tag="4" Click="OnSettingsSectionClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" HorizontalContentAlignment="Left" Margin="0,0,0,6"><TextBlock Text="本地服务" Foreground="#17140F" FontWeight="Bold"/></Button>
-                        </StackPanel>
-                        <Grid Grid.Column="1">
-                            <ScrollViewer VerticalScrollBarVisibility="Auto">
-                                <StackPanel>
-                                <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="20,16">
-                                    <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="0"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Border.Style>
-                                    <StackPanel>
-                                        <TextBlock Text="翻译引擎" Foreground="#17140F" FontWeight="Bold" FontSize="15"/>
-                                        <TextBlock Text="选择翻译服务并填写连接参数；测试连接成功后再开始批量翻译。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,10"/>
-                                        <ComboBox Style="{StaticResource CCombo}" ItemsSource="{Binding ProviderOptions}" SelectedItem="{Binding SelectedProvider, Mode=TwoWay}">
-                                            <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Name}" Foreground="#17140F"/></DataTemplate></ComboBox.ItemTemplate>
-                                        </ComboBox>
-                                        <TextBlock Text="{Binding SelectedProvider.Description}" Foreground="#6E6758" FontSize="11" Margin="0,6,0,10" TextWrapping="Wrap"/>
-                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                            <StackPanel><TextBlock Text="API Key" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding ApiKey, Mode=TwoWay}" Margin="0,4,0,0"/></StackPanel>
-                                            <StackPanel Grid.Column="2"><TextBlock Text="模型（OpenAI 兼容接口用）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding ModelName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0"/></StackPanel>
-                                        </Grid>
-                                        <TextBlock Text="接口地址（Base URL）" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding BaseUrl, Mode=TwoWay}" Margin="0,4,0,0"/>
-                                        <UniformGrid Columns="3" Margin="0,10,0,0">
-                                            <StackPanel><TextBlock Text="输入单价 / 1M tokens" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding PromptPricePerMillion, Mode=TwoWay}" Margin="0,4,8,0"/></StackPanel>
-                                            <StackPanel><TextBlock Text="输出单价 / 1M tokens" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding CompletionPricePerMillion, Mode=TwoWay}" Margin="0,4,8,0"/></StackPanel>
-                                            <StackPanel><TextBlock Text="累计 token 预算上限（0=不限）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding UsageBudgetTokens, Mode=TwoWay}" Margin="0,4,0,0" ToolTip="累计 token 达到该值后会在继续翻译前阻止并提示：0 表示不设置上限"/></StackPanel>
-                                        </UniformGrid>
-                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding ProviderDisableThinking, Mode=TwoWay}" Margin="0,12,0,0">
-                                            <TextBlock Text="关闭模型的思考过程（并非所有模型都支持）" Foreground="#17140F"/>
-                                        </CheckBox>
-                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding ProviderEnabled, Mode=TwoWay}" Margin="0,7,0,0" ToolTip="仅控制该引擎是否允许被 H4 备用回退链选用：关闭后回退时会跳过它（仍可手动选为主引擎）；已停用条目会在回退计划摘要中显示跳过原因">
-                                            <TextBlock Text="允许此引擎参与备用回退链（取消勾选则回退时跳过它）" Foreground="#17140F"/>
-                                        </CheckBox>
-                                        <TextBlock Text="额外参数（JSON，可留空）" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding ProviderExtra, Mode=TwoWay}" Margin="0,4,0,0"/>
-                                        <TextBlock Text="备用引擎回退链（按尝试顺序；引擎 ID 用逗号分隔，如 echo, mymemory；留空=不回退）" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0"/>
-                                        <TextBox Style="{StaticResource CSearchBox}" Text="{Binding FallbackProviderIdsText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" ToolTip="主引擎请求失败（网络/超时/429/5xx/无效响应等）时按顺序尝试这些已配置的备用引擎；401/403/额度耗尽/取消/预算耗尽不回退。未知/停用/缺 Key/未允许付费的项会被跳过并在下方说明。" AutomationProperties.Name="备用引擎回退链"/>
-                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding FallbackAllowPaidProviders, Mode=TwoWay}" Margin="0,7,0,0" ToolTip="默认关闭：只回退到免费引擎。开启后允许回退到 OpenAI 兼容/DeepL/配置了单价的引擎，可能产生额外费用">
-                                            <TextBlock Text="允许回退到可能产生额外费用的引擎（默认关）" Foreground="#17140F"/>
-                                        </CheckBox>
-                                        <TextBlock Text="{Binding FallbackChainSummaryText}" Foreground="#6E6758" FontSize="10.5" Margin="0,4,0,0" TextWrapping="Wrap" ToolTip="当前实际生效的回退顺序；跳过项与原因也会显示在这里"/>
-                                        <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
-                                            <Button Command="{Binding TestProviderCommand}" Style="{StaticResource CButtonSignal}" Margin="0,0,8,0"><TextBlock Text="测试连接" Foreground="#FFFFFF"/></Button>
-                                            <Button Command="{Binding FetchModelsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0"><TextBlock Text="获取模型" Foreground="#17140F"/></Button>
-                                            <Button Command="{Binding CheckProviderChainCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0" ToolTip="按当前配置检查主引擎与备用链连通性：逐项发一次极小探测请求（计 usage/预算、不显示密钥），结果在下方显示"><TextBlock Text="检查主备连通性" Foreground="#17140F"/></Button>
-                                            <Button Command="{Binding ApplyLanPresetCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0"><TextBlock Text="局域网预设" Foreground="#17140F"/></Button>
-                                            <Button Command="{Binding RestoreDefaultParamsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F"><TextBlock Text="恢复默认参数" Foreground="#17140F"/></Button>
-                                        </StackPanel>
-                                        <TextBlock Text="{Binding ProviderHealthText}" Foreground="#17140F" FontSize="10.5" FontFamily="Consolas, Microsoft YaHei UI" Margin="0,8,0,0" TextWrapping="Wrap" MaxHeight="54" ToolTip="最近一次“检查主备连通性”的逐项结果（ok/耗时/错误摘要/跳过原因）" AutomationProperties.Name="主备连通性检查结果"/>
-                                    </StackPanel>
-                                </Border>
-                                <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="20,16">
-                                    <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="1"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Border.Style>
-                                    <StackPanel>
-                                        <TextBlock Text="运行参数" Foreground="#17140F" FontWeight="Bold" FontSize="15"/>
-                                        <TextBlock Text="控制翻译并发、请求超时、单次输出与每批负载；不确定时优先使用下方推荐预设。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,10"/>
-                                        <UniformGrid Columns="3">
-                                            <StackPanel Margin="0,0,10,8"><TextBlock Text="并发请求数（1-16，超出自动取最近有效值）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding Concurrency, Mode=TwoWay}" Margin="0,4,0,0"/></StackPanel>
-                                            <StackPanel Margin="10,0,0,8"><TextBlock Text="请求超时（秒，5-600）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding TimeoutSeconds, Mode=TwoWay}" Margin="0,4,0,0"/></StackPanel>
-                                            <StackPanel Margin="10,0,0,8"><TextBlock Text="失败重试次数（0-10）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding RetryCount, Mode=TwoWay}" Margin="0,4,0,0" ToolTip="单批请求失败后最多重试几次（只对可重试错误生效；取消/预算/401等不重试）"/></StackPanel>
-                                        </UniformGrid>
-                                        <UniformGrid Columns="3">
-                                            <StackPanel Margin="0,0,10,8"><TextBlock Text="最大输出 tokens（0=不限）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding MaxTokens, Mode=TwoWay}" Margin="0,4,0,0"/></StackPanel>
-                                            <StackPanel Margin="0,0,10,8"><TextBlock Text="每批条数（0=自动）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding BatchSize, Mode=TwoWay}" Margin="0,4,0,0"/></StackPanel>
-                                            <StackPanel Margin="0,0,0,8"><TextBlock Text="每批字符上限" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding MaxCharsPerRequest, Mode=TwoWay}" Margin="0,4,0,0"/></StackPanel>
-                                        </UniformGrid>
-                                        <TextBlock Text="预设（会修改上方的并发/每批/输出等参数）" Foreground="#6E6758" FontSize="11" Margin="0,8,0,4"/>
-                                        <WrapPanel>
-                                            <Button Command="{Binding RestoreLegacyPerfCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,6"><TextBlock Text="恢复旧版参数（并发3 / 12条 / 2500字符 / 512tokens）" Foreground="#17140F"/></Button>
-                                            <Button Command="{Binding LocalGpuPresetCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,6"><TextBlock Text="本地显卡推荐（并发4 / 16条 / 12000字符 / 1024tokens）" Foreground="#17140F"/></Button>
-                                            <Button Command="{Binding CloudPerfPresetCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,6"><TextBlock Text="云端推荐（并发10 / 16条 / 12000字符 / 2048tokens）" Foreground="#17140F"/></Button>
-                                            <Button Command="{Binding DiagnoseEngineCommand}" Style="{StaticResource CButtonInk}" Margin="0,0,8,6"><TextBlock Text="诊断本机引擎…" Foreground="#FFFFFF"/></Button>
-                                        </WrapPanel>
-                                        <Border Height="2" Background="#17140F" Margin="0,12,0,10"/>
-                                        <TextBlock Text="提取与导出选项" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
-                                        <WrapPanel Margin="0,6,0,0">
-                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding AutoScanGlossary, Mode=TwoWay}" Margin="0,0,18,6" ToolTip="提取文本完成后自动扫描人名/地名/专有名词候选（可在术语表候选区查看/加入）"><TextBlock Text="提取后自动扫描术语候选" Foreground="#17140F"/></CheckBox>
-                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding ExportOnlyUntranslated, Mode=TwoWay}" Margin="0,0,18,6" ToolTip="导出的 JSON/CSV 只包含尚未翻译的条目（用于人工或 AI 补译）"><TextBlock Text="仅导出未翻译条目" Foreground="#17140F"/></CheckBox>
-                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding ExportProtectControlCodes, Mode=TwoWay}" Margin="0,0,18,6" ToolTip="导出时保留游戏文本控制码/占位符（\N[1]、%2、{0} 等）；建议保持开启"><TextBlock Text="导出时保护控制码" Foreground="#17140F"/></CheckBox>
-                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding ExportWithGlossary, Mode=TwoWay}" Margin="0,0,18,6" ToolTip="导出文件附带当前术语表，方便校对/交接时参考"><TextBlock Text="导出时附带术语表" Foreground="#17140F"/></CheckBox>
-                                        </WrapPanel>
-                                        <Border Height="2" Background="#17140F" Margin="0,10,0,10"/>
-                                        <TextBlock Text="Unity / XUnity 安装选项（CLI xunity 使用）" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
-                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding AllowIl2CppAutoInstall, Mode=TwoWay}" Margin="0,6,0,6" ToolTip="允许 xunity --install 在 IL2CPP 游戏里自动安装 BepInEx 6（还需其它依赖）；关闭后需手动准备"><TextBlock Text="允许自动安装 BepInEx 6（IL2CPP 游戏）" Foreground="#17140F"/></CheckBox>
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                                            <TextBlock Text="Unity CJK 字体" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center" Width="112"/>
-                                            <TextBox Style="{StaticResource CSearchBox}" IsReadOnly="True" Width="300" Text="{Binding UnityCjkFontPath, Mode=OneWay}" ToolTip="安装/更新 XUnity 汉化包时使用的 Unity 自带 CJK 字体（可选）"/>
-                                            <Button Command="{Binding PickUnityFontCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="6,0,0,0" Padding="9,3"><TextBlock Text="选择…" Foreground="#17140F" FontSize="10.5"/></Button>
-                                            <Button Command="{Binding ClearUnityFontCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="5,0,0,0" Padding="9,3"><TextBlock Text="清除" Foreground="#17140F" FontSize="10.5"/></Button>
-                                        </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                                            <TextBlock Text="Unity TMP 字体" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center" Width="112"/>
-                                            <TextBox Style="{StaticResource CSearchBox}" IsReadOnly="True" Width="300" Text="{Binding UnityTmpFontPath, Mode=OneWay}" ToolTip="安装/更新 XUnity 汉化包时使用的 TextMesh Pro 字体 bundle（可选）"/>
-                                            <Button Command="{Binding PickUnityTmpFontCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="6,0,0,0" Padding="9,3"><TextBlock Text="选择…" Foreground="#17140F" FontSize="10.5"/></Button>
-                                            <Button Command="{Binding ClearUnityTmpFontCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="5,0,0,0" Padding="9,3"><TextBlock Text="清除" Foreground="#17140F" FontSize="10.5"/></Button>
-                                        </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                                            <Button Click="OnInstallXUnityClick" Style="{StaticResource CButtonInk}" Padding="11,4" MinHeight="0" IsEnabled="{Binding CanInstallXUnity}" ToolTip="给当前选中的 Unity 游戏安装/更新 BepInEx + XUnity.AutoTranslator 并写好配置（会先弹出确认框列出目标目录/写入内容/实际命令；IL2CPP 需先允许自动安装）。仅支持 Unity；其它引擎按钮禁用" AutomationProperties.Name="安装或更新XUnity汉化包">
-                                                <TextBlock Text="安装/更新 XUnity 汉化包…" Foreground="#FFFFFF" FontSize="10.5"/>
-                                            </Button>
-                                            <Button Command="{Binding CancelXUnityInstallCommand}" Style="{StaticResource CButtonPaper}" Padding="9,3" MinHeight="0" Margin="6,0,0,0" ToolTip="取消正在进行的 XUnity 安装（已下载/已写入的部分文件可能保留）">
-                                                <TextBlock Text="取消安装" Foreground="#17140F" FontSize="10.5"/>
-                                            </Button>
-                                            <TextBlock Text="{Binding XUnityInstallStatus}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="10,0,0,0" TextWrapping="Wrap"/>
-                                        </StackPanel>
-                                        <TextBlock Text="{Binding XUnityInstallBlockReason}" Foreground="#C8251C" FontSize="10" Margin="0,3,0,0" TextWrapping="Wrap"/>
-                                        <TextBlock Text="{Binding XUnityInstallLogTail}" Foreground="#6E6758" FontFamily="Consolas" FontSize="9.5" Margin="0,4,0,0" MaxHeight="110" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"/>
-                                        <Border Height="2" Background="#17140F" Margin="0,10,0,10"/>
-                                        <TextBlock Text="内嵌运行窗口行为与悬浮面板设置（04C）" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
-                                        <TextBlock Text="仅影响内嵌运行窗口与覆盖面板，不影响翻译引擎。" Foreground="#6E6758" FontSize="10.5" Margin="0,3,0,8"/>
-                                        <UniformGrid Columns="2">
-                                            <StackPanel Margin="0,0,14,8">
-                                                <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding EmbedUseDesignAspect, Mode=TwoWay}"><TextBlock Text="按游戏原生比例启动（推荐）" Foreground="#17140F" FontWeight="Bold"/></CheckBox>
-                                                <TextBlock Text="16:9 / 4:3 / 16:10 / 21:9 等比居中" Foreground="#6E6758" FontSize="10.5" Margin="24,3,0,0"/>
-                                            </StackPanel>
-                                            <StackPanel Margin="0,0,0,8">
-                                                <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding EmbedAutoRelayout, Mode=TwoWay}"><TextBlock Text="自动重排" Foreground="#17140F" FontWeight="Bold"/></CheckBox>
-                                                <TextBlock Text="嵌入后窗口尺寸变化时让游戏重新铺满" Foreground="#6E6758" FontSize="10.5" Margin="24,3,0,0"/>
-                                            </StackPanel>
-                                            <StackPanel Margin="0,0,14,8">
-                                                <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding EmbedHideSystemCursor, Mode=TwoWay}"><TextBlock Text="隐藏系统光标" Foreground="#17140F" FontWeight="Bold"/></CheckBox>
-                                                <TextBlock Text="鼠标贴近悬浮按钮时自动显示" Foreground="#6E6758" FontSize="10.5" Margin="24,3,0,0"/>
-                                            </StackPanel>
-                                        </UniformGrid>
-                                        <WrapPanel Margin="0,0,0,6">
-                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding EmbedFixDpiScaling, Mode=TwoWay}" Margin="0,0,18,4" ToolTip="游戏不是 DPI 感知进程时按逻辑像素设置内嵌窗口（旧游戏高分屏显示过小/错位可保持开启）"><TextBlock Text="修复旧游戏 DPI 缩放" Foreground="#17140F"/></CheckBox>
-                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding EmbedFollowPanel, Mode=TwoWay}" Margin="0,0,18,4" ToolTip="开启：内嵌窗口跟随宿主面板大小；取消：使用下方固定宽高"><TextBlock Text="跟随宿主面板大小（取消→固定宽高）" Foreground="#17140F"/></CheckBox>
-                                        </WrapPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                                            <TextBlock Text="固定嵌入尺寸" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center"/>
-                                            <TextBox Style="{StaticResource CSearchBox}" Width="72" Margin="8,0,0,0" Text="{Binding EmbedFixedWidth, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" ToolTip="固定宽度（物理像素，320-7680；仅取消“跟随宿主面板大小”后生效）"/>
-                                            <TextBlock Text="×" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center" Margin="4,0"/>
-                                            <TextBox Style="{StaticResource CSearchBox}" Width="72" Text="{Binding EmbedFixedHeight, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" ToolTip="固定高度（物理像素，200-4320）"/>
-                                            <TextBlock Text="像素（仅固定宽高模式生效）" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="8,0,0,0"/>
-                                        </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                                            <TextBlock Text="人工校准" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center"/>
-                                            <TextBlock Text="X 偏移" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="10,0,4,0"/>
-                                            <TextBox Style="{StaticResource CSearchBox}" Width="58" Text="{Binding EmbedCalibrationOffsetX, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" ToolTip="嵌入画面水平偏移像素（-400..400），默认 0"/>
-                                            <TextBlock Text="Y 偏移" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="8,0,4,0"/>
-                                            <TextBox Style="{StaticResource CSearchBox}" Width="58" Text="{Binding EmbedCalibrationOffsetY, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" ToolTip="嵌入画面垂直偏移像素（-400..400），默认 0"/>
-                                            <TextBlock Text="缩放 %" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="8,0,4,0"/>
-                                            <TextBox Style="{StaticResource CSearchBox}" Width="58" Text="{Binding EmbedCalibrationScalePercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" ToolTip="嵌入画面缩放百分比（50..200，100=不缩放），用于修正黑边/拉伸"/>
-                                            <Button Command="{Binding SaveCalibrationToGameCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="8,0,0,0" Padding="9,3" ToolTip="把上方人工校准值存为当前选中游戏专用（只影响这个游戏；不影响其它游戏）"><TextBlock Text="存为当前游戏校准" Foreground="#17140F" FontSize="10.5"/></Button>
-                                            <Button Command="{Binding ClearCalibrationForGameCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="5,0,0,0" Padding="9,3" ToolTip="清除当前选中游戏的专用校准，回落全局默认（官方原版等价于 CLI embedcalib --clear）"><TextBlock Text="清除当前游戏校准" Foreground="#17140F" FontSize="10.5"/></Button>
-                                        </StackPanel>
-                                        <Grid Margin="0,6,0,0">
-                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="240"/></Grid.ColumnDefinitions>
-                                            <TextBlock Text="悬浮面板快捷键" Foreground="#17140F" FontWeight="Bold" FontSize="11.5" VerticalAlignment="Center"/>
-                                            <TextBlock Grid.Column="1" Text="RUNNING HOTKEY · 悬浮快捷键" Foreground="#C8251C" FontFamily="Consolas" FontSize="9.5" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                                            <ComboBox Grid.Column="2" Style="{StaticResource CCombo}" ItemsSource="{Binding HostOverlayHotkeyOptions}" SelectedItem="{Binding HostOverlayHotkey, Mode=TwoWay}">
-                                                <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Foreground="#17140F"/></DataTemplate></ComboBox.ItemTemplate>
-                                            </ComboBox>
-                                        </Grid>
-                                        <TextBlock Text="{Binding HostOverlayHotkeyMessage}" Foreground="#6E6758" FontSize="10.5" Margin="0,4,0,0" TextWrapping="Wrap"/>
-                                        <TextBlock Text="内嵌运行窗口里，用它开合悬浮面板；点击悬浮按钮也可以。与游戏内作弊面板热键（默认 F8）分开设置，改完立即生效。" Foreground="#6E6758" FontSize="10" Margin="0,3,0,0" TextWrapping="Wrap"/>
-                                        <Border Height="2" Background="#17140F" Margin="0,12,0,10"/>
-                                        <TextBlock Text="悬浮按钮外观与吸附（04J）" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
-                                        <TextBlock Text="拖动悬浮按钮到边缘；每个游戏位置独立记忆，可随时重置。" Foreground="#6E6758" FontSize="10.5" Margin="0,3,0,8"/>
-                                        <UniformGrid Columns="3">
-                                            <StackPanel Margin="0,0,12,8"><TextBlock Text="按钮大小" Foreground="#6E6758" FontSize="11"/><ComboBox Style="{StaticResource CCombo}" ItemsSource="{Binding HostOverlayButtonSizeOptions}" SelectedItem="{Binding HostOverlayButtonSizeLabel, Mode=TwoWay}" Margin="0,4,0,0"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Foreground="#17140F"/></DataTemplate></ComboBox.ItemTemplate></ComboBox></StackPanel>
-                                            <StackPanel Margin="0,0,12,8"><TextBlock Text="不透明度（20-100，%）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding HostOverlayOpacityPercent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" ToolTip="悬浮按钮不透明度百分比，20–100"/></StackPanel>
-                                            <StackPanel Margin="0,0,0,8"><TextBlock Text="位置记忆" Foreground="#6E6758" FontSize="11"/><Button Command="{Binding ResetHostOverlayPositionsCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,4,0,0"><TextBlock Text="重置所有游戏悬浮按钮位置" Foreground="#17140F" FontWeight="Bold"/></Button></StackPanel>
-                                        </UniformGrid>
-                                        <UniformGrid Columns="2">
-                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding HostOverlayAutoFade, Mode=TwoWay}" Margin="0,0,0,6"><TextBlock Text="自动淡出：鼠标移到按钮上恢复 100%" Foreground="#17140F"/></CheckBox>
-                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding HostOverlaySnapEdge, Mode=TwoWay}" Margin="0,0,0,6"><TextBlock Text="吸附到游戏区边缘" Foreground="#17140F"/></CheckBox>
-                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding HostOverlayHideButtonKeepHotkey, Mode=TwoWay}" Margin="0,0,0,6"><TextBlock Text="隐藏悬浮按钮（保留热键）" Foreground="#17140F"/></CheckBox>
-                                        </UniformGrid>
-                                        <TextBlock Text="隐藏按钮时仍可用快捷键/点击边缘呼出；若快捷键为“无”，运行时会自动保持按钮可见并在上方提示。" Foreground="#6E6758" FontSize="10" Margin="0,2,0,0" TextWrapping="Wrap"/>
-                                        </StackPanel>
-                                </Border>
-                                </StackPanel>
-                            </ScrollViewer>
-                            <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="20,16">
-                                <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="2"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Border.Style>
-                                <StackPanel>
-                                    <TextBlock Text="数据与备份" Foreground="#17140F" FontWeight="Bold" FontSize="15"/>
-                                    <TextBlock Text="配置 / 项目 / 备份 / 日志都在数据目录下，可随文件夹一起备份。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,10"/>
-                                    <TextBlock Text="数据目录" Foreground="#6E6758" FontSize="11"/>
-                                    <TextBox Style="{StaticResource CSearchBox}" IsReadOnly="True" Text="{Binding DataDirText, Mode=OneWay}" Margin="0,4,0,0" ToolTip="配置 / 项目 / 备份 / 日志都在这个目录下，可随文件夹一起备份"/>
-                                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                        <Button Command="{Binding OpenDataFolderCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0"><TextBlock Text="打开数据目录" Foreground="#17140F"/></Button>
-                                        <Button Command="{Binding ImportOldDataCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0" ToolTip="把旧 GTBox 目录的配置/项目/备份补回来（不会覆盖现有文件）"><TextBlock Text="从旧目录导入数据…" Foreground="#17140F"/></Button>
-                                        <Button Command="{Binding OpenLogFolderCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F"><TextBlock Text="打开日志" Foreground="#17140F"/></Button>
-                                    </StackPanel>
-                                    <Border Height="2" Background="#17140F" Margin="0,14,0,12"/>
-                                    <StackPanel Orientation="Horizontal">
-                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding AutoBackup, Mode=TwoWay}" VerticalAlignment="Center" ToolTip="写回游戏文件前自动备份可还原（强烈建议保持开启）；关闭后仍可手动备份"><TextBlock Text="回写前自动备份（可撤销本次回写）" Foreground="#17140F"/></CheckBox>
-                                        <TextBlock Text="备份保留份数" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center" Margin="22,0,0,0"/>
-                                        <TextBox Style="{StaticResource CSearchBox}" Text="{Binding BackupKeep, UpdateSourceTrigger=PropertyChanged}" Width="70" Margin="8,0,0,0" ToolTip="每个游戏最多保留几份回写备份（0=不自动清理）"/>
-                                    </StackPanel>
-                                    <Border Height="2" Background="#17140F" Margin="0,12,0,12"/>
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{Binding CacheStats}" Foreground="#17140F" FontSize="12" VerticalAlignment="Center"/>
-                                        <TextBlock Text="· 相同原文只翻译一次，命中缓存不消耗额度" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center" Margin="10,0,0,0"/>
-                                        <Button Command="{Binding ClearCacheCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="10,0,0,0" ToolTip="清掉译文缓存：相同原文下次会重新翻译（会再花额度）"><TextBlock Text="清空缓存" Foreground="#17140F"/></Button>
-                                    </StackPanel>
-                                </StackPanel>
-                            </Border>
-                            <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="20,16">
-                                <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="3"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Border.Style>
-                                <StackPanel>
-                                    <TextBlock Text="外观与字体" Foreground="#17140F" FontWeight="Bold" FontSize="15"/>
-                                    <TextBlock Text="MV/MZ 字体修复" Foreground="#17140F" FontWeight="Bold" FontSize="12.5" Margin="0,12,0,0"/>
-                                    <TextBlock Text="游戏里出现方块/豆腐块时，换一个中文字体或调整字号。只往 js/plugins 放一个只读插件，不改 data、不改 gamefont.css，随时可还原。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap"/>
-                                    <TextBlock Text="{Binding FontCoverageText}" Foreground="#17140F" FontSize="11.5" Margin="0,8,0,0" TextWrapping="Wrap"/>
-                                    <Grid Margin="0,8,0,0">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                        <TextBox Style="{StaticResource CSearchBox}" IsReadOnly="True" Text="{Binding FontFileName, Mode=OneWay}" ToolTip="选中的字体文件"/>
-                                        <Button Grid.Column="1" Command="{Binding PickFontCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="8,0,0,0"><TextBlock Text="选择字体" Foreground="#17140F"/></Button>
-                                        <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0,0,0">
-                                            <TextBlock Text="字号" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                            <TextBox Width="60" Style="{StaticResource CSearchBox}" Text="{Binding FontSizeValue, Mode=TwoWay}" ToolTip="留空 = 保持游戏原字号"/>
-                                        </StackPanel>
-                                    </Grid>
-                                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                        <Button Command="{Binding ApplyFontCommand}" Style="{StaticResource CButtonSignal}" Margin="0,0,8,0" ToolTip="往游戏里放一个只读字体插件（写前自动备份，可一键还原）"><TextBlock Text="应用字体修复" Foreground="#FFFFFF"/></Button>
-                                        <Button Command="{Binding RemoveFontCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0" ToolTip="删掉字体修复插件并还原 plugins.js"><TextBlock Text="还原字体" Foreground="#17140F"/></Button>
-                                        <Button Command="{Binding CheckFontCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F"><TextBlock Text="重新检测" Foreground="#17140F"/></Button>
-                                    </StackPanel>
-                                    <Border Height="2" Background="#17140F" Margin="0,14,0,12"/>
-                                    <TextBlock Text="游戏库封面" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
-                                    <TextBlock Text="封面优先用游戏自己的标题画面 / 包内图标 / 程序图标；自动补全只读游戏素材，不启动游戏、不截图、不覆盖已有封面。也可在卡片“更多 → 添加/更换封面…”手动选图。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap"/>
-                                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding AutoCoverOnLaunch, Mode=TwoWay}" VerticalAlignment="Center" ToolTip="开启后启动/刷新游戏库时在后台用素材或程序图标补齐缺失封面，不启动游戏、不截图、不覆盖已有封面；关闭只影响已有条目，不影响新添加游戏的自动封面">
-                                            <TextBlock Text="启动时自动为缺封面的游戏补素材封面" Foreground="#17140F"/>
-                                        </CheckBox>
-                                        <Button Command="{Binding AutoCoverAllCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="16,0,0,0" ToolTip="为所有还缺封面的游戏后台补齐素材/程序图标封面（不启动游戏、不截图、不覆盖已有封面，含重试以前没找到的条目）"><TextBlock Text="给所有缺封面的游戏批量生成" Foreground="#17140F"/></Button>
-                                    </StackPanel>
-                                </StackPanel>
-                            </Border>
-                            <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="20,16">
-                                <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="4"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Border.Style>
-                                <StackPanel>
-                                    <TextBlock Text="本机翻译服务" Foreground="#17140F" FontWeight="Bold" FontSize="15"/>
-                                    <TextBlock Text="把 GTBox 变成翻译后端，只监听 127.0.0.1。适用：XUnity.AutoTranslator（Unity 游戏）、浏览器插件、自己写的脚本。复用上面的引擎 / 术语表 / 缓存。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,10" TextWrapping="Wrap"/>
-                                    <Grid>
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                        <StackPanel><TextBlock Text="端口（1024-65535，超出自动取最近有效值）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource CSearchBox}" Text="{Binding LocalServerPort, Mode=TwoWay}" Margin="0,4,0,0"/></StackPanel>
-                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="12,0,0,0">
-                                            <Button Content="{Binding LocalServerButtonText}" Command="{Binding ToggleServerCommand}" Style="{StaticResource CButtonSignal}" MinWidth="96"/>
-                                            <Button Command="{Binding OpenServerLogCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="8,0,0,0"><TextBlock Text="日志" Foreground="#17140F"/></Button>
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="2" Margin="14,0,0,0" VerticalAlignment="Bottom">
-                                            <TextBlock Text="{Binding LocalServerUrl}" Foreground="#C8251C" FontFamily="Consolas" FontSize="11"/>
-                                            <TextBlock Text="{Binding LocalServerEndpointHint}" Foreground="#6E6758" FontSize="11" Margin="0,3,0,0"/>
-                                        </StackPanel>
-                                    </Grid>
-                        <TextBlock Text="{Binding LocalServerStatus}" Foreground="#6E6758" FontSize="11" Margin="0,8,0,0" TextWrapping="Wrap"/>
-                        <Border Height="2" Background="#17140F" Margin="0,12,0,10"/>
-                        <TextBlock Text="实时补译（H2 · 实验性，默认关闭）" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
-                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding RealtimeFallbackEnabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,7,0,0"
-                                  ToolTip="开启后：内嵌 MV/MZ 运行时翻译宿主里预翻字典未命中的对话原文，会经仅回环的 /h2/translate 按需交给已配置的翻译引擎并回填显示；可能产生 Provider 费用。关闭时未命中原文保持原样。">
-                            <TextBlock Text="启用实时补译（未命中原文按需机翻并回填；可能将游戏文本发送给你配置的 Provider，会产生 API 用量）" Foreground="#17140F" FontSize="11.5" TextWrapping="Wrap"/>
-                        </CheckBox>
-                        <TextBlock Text="{Binding RealtimeFallbackStatusText, Mode=OneWay}" Foreground="#6E6758" FontSize="10.5" Margin="0,5,0,0" TextWrapping="Wrap"/>
-                        <TextBlock Text="仅 MV/MZ 内嵌运行时宿主且本机翻译服务运行中时生效；默认关闭，不改变现有词典补丁行为。" Foreground="#6E6758" FontSize="10.5" Margin="0,3,0,0" TextWrapping="Wrap"/>
-                        <TextBlock Text="XUnity 配置：[Service] Endpoint=CustomTranslate，[Custom] Url=http://127.0.0.1:8971/translate?text={0}。也可以直接用 /v1/chat/completions（OpenAI 兼容）。" Foreground="#6E6758" FontSize="11" Margin="0,6,0,0" TextWrapping="Wrap"/>
-                                </StackPanel>
-                            </Border>
-                        </Grid>
-                    </Grid>
-                </Grid>
-
                 <!-- 更新与关于（独立主页面，位于设置下方；新构造主义纸底/粗黑边/直角） -->
                 <Grid x:Name="UpdateAboutPage" Margin="30,26,30,14">
                     <Grid.Style>
@@ -1926,7 +1647,356 @@
                                         </Border>
                                         <StackPanel Grid.Column="1" Margin="16,0,0,0">
                                             <TextBlock Text="把游戏，翻译成你读得懂的样子。" Foreground="#F5EEE0" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei" FontWeight="Bold" FontSize="22" TextWrapping="Wrap"/>
-                                            <TextBlock Text="GTBox 是一个本地优先的游戏翻译与运行时运行工作台。从提取文本、翻译、人工校对，到运行时注入运行、备份还原，都在同一个窗口里完成。" Foreground="#E4D8BF" FontSize="12" LineHeight="21" Margin="0,10,0,0" TextWrapping="Wrap"/>
+         <Grid x:Name="SettingsPage" Margin="30,26,30,14">
+                    <Grid.Resources>
+                        <!-- 设置页统一控件规格：输入框 / 下拉框 / 按钮同高 36，标签可换行；避免各分节大小不一与窄框裁字。 -->
+                        <Style x:Key="SettingsField" TargetType="TextBox" BasedOn="{StaticResource CSearchBox}">
+                            <Setter Property="Height" Value="36"/>
+                            <Setter Property="MinHeight" Value="36"/>
+                            <Setter Property="Padding" Value="10,0"/>
+                            <Setter Property="FontSize" Value="12.5"/>
+                            <Setter Property="VerticalContentAlignment" Value="Center"/>
+                        </Style>
+                        <Style x:Key="SettingsCombo" TargetType="ComboBox" BasedOn="{StaticResource CCombo}">
+                            <Setter Property="Height" Value="36"/>
+                            <Setter Property="MinHeight" Value="36"/>
+                            <Setter Property="FontSize" Value="12.5"/>
+                            <Setter Property="VerticalContentAlignment" Value="Center"/>
+                        </Style>
+                        <Style x:Key="SettingsButton" TargetType="Button" BasedOn="{StaticResource CButtonPaper}">
+                            <Setter Property="Height" Value="36"/>
+                            <Setter Property="MinHeight" Value="36"/>
+                            <Setter Property="Padding" Value="14,0"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="VerticalContentAlignment" Value="Center"/>
+                        </Style>
+                        <Style x:Key="SettingsButtonSignal" TargetType="Button" BasedOn="{StaticResource SettingsButton}">
+                            <Setter Property="Background" Value="{StaticResource CSignal}"/>
+                            <Setter Property="BorderBrush" Value="{StaticResource CSignal}"/>
+                            <Setter Property="Foreground" Value="#FFFFFF"/>
+                        </Style>
+                        <Style x:Key="SettingsButtonInk" TargetType="Button" BasedOn="{StaticResource SettingsButton}">
+                            <Setter Property="Background" Value="{StaticResource CInk}"/>
+                            <Setter Property="BorderBrush" Value="{StaticResource CInk}"/>
+                            <Setter Property="Foreground" Value="{StaticResource CCard}"/>
+                        </Style>
+                        <Style x:Key="SettingsLabel" TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="#6E6758"/>
+                            <Setter Property="FontSize" Value="11"/>
+                            <Setter Property="TextWrapping" Value="Wrap"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                        <Style x:Key="SettingsRowLabel" TargetType="TextBlock" BasedOn="{StaticResource SettingsLabel}">
+                            <Setter Property="VerticalAlignment" Value="Top"/>
+                            <Setter Property="LineHeight" Value="16"/>
+                        </Style>
+                    </Grid.Resources>
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers><DataTrigger Binding="{Binding PageIndex}" Value="4"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="SETTINGS · 设置" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
+                        <TextBlock Text="设置" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei" FontWeight="Bold" FontSize="44" Margin="0,4,0,0"/>
+                        <TextBlock Text="翻译引擎、运行参数、数据与备份、外观字体、本地服务。" Foreground="#6E6758" FontSize="12" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Row="1" Height="2" Background="#17140F" Margin="0,16,0,0"/>
+                    <Grid Grid.Row="2" Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="150"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,18,0">
+                            <Button Tag="0" Click="OnSettingsSectionClick" Style="{StaticResource SettingsButton}" Foreground="#17140F" HorizontalContentAlignment="Left" Margin="0,0,0,6"><TextBlock Text="翻译引擎" Foreground="#17140F" FontWeight="Bold"/></Button>
+                            <Button Tag="1" Click="OnSettingsSectionClick" Style="{StaticResource SettingsButton}" Foreground="#17140F" HorizontalContentAlignment="Left" Margin="0,0,0,6"><TextBlock Text="运行参数" Foreground="#17140F" FontWeight="Bold"/></Button>
+                            <Button Tag="2" Click="OnSettingsSectionClick" Style="{StaticResource SettingsButton}" Foreground="#17140F" HorizontalContentAlignment="Left" Margin="0,0,0,6"><TextBlock Text="数据与备份" Foreground="#17140F" FontWeight="Bold"/></Button>
+                            <Button Tag="3" Click="OnSettingsSectionClick" Style="{StaticResource SettingsButton}" Foreground="#17140F" HorizontalContentAlignment="Left" Margin="0,0,0,6"><TextBlock Text="外观与字体" Foreground="#17140F" FontWeight="Bold"/></Button>
+                            <Button Tag="4" Click="OnSettingsSectionClick" Style="{StaticResource SettingsButton}" Foreground="#17140F" HorizontalContentAlignment="Left" Margin="0,0,0,6"><TextBlock Text="本地服务" Foreground="#17140F" FontWeight="Bold"/></Button>
+                        </StackPanel>
+                        <Grid Grid.Column="1">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="20,16">
+                                    <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="0"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Border.Style>
+                                    <StackPanel>
+                                        <TextBlock Text="翻译引擎" Foreground="#17140F" FontWeight="Bold" FontSize="15"/>
+                                        <TextBlock Text="选择翻译服务并填写连接参数；测试连接成功后再开始批量翻译。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,10"/>
+                                        <ComboBox Style="{StaticResource SettingsCombo}" ItemsSource="{Binding ProviderOptions}" SelectedItem="{Binding SelectedProvider, Mode=TwoWay}">
+                                            <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Name}" Foreground="#17140F"/></DataTemplate></ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                        <TextBlock Text="{Binding SelectedProvider.Description}" Foreground="#6E6758" FontSize="11" Margin="0,6,0,10" TextWrapping="Wrap"/>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <StackPanel><TextBlock Text="API Key" Style="{StaticResource SettingsRowLabel}"/><TextBox Style="{StaticResource SettingsField}" Text="{Binding ApiKey, Mode=TwoWay}" Margin="0,5,0,0"/></StackPanel>
+                                            <StackPanel Grid.Column="2"><TextBlock Text="模型（OpenAI 兼容接口用）" Style="{StaticResource SettingsRowLabel}"/><TextBox Style="{StaticResource SettingsField}" Text="{Binding ModelName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,5,0,0"/></StackPanel>
+                                        </Grid>
+                                        <TextBlock Text="接口地址（Base URL）" Style="{StaticResource SettingsRowLabel}" Margin="0,10,0,0"/><TextBox Style="{StaticResource SettingsField}" Text="{Binding BaseUrl, Mode=TwoWay}" Margin="0,5,0,0"/>
+                                        <Grid Margin="0,10,0,0">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                            <TextBlock Grid.Row="0" Grid.Column="0" Text="输入单价 / 1M tokens" Style="{StaticResource SettingsRowLabel}"/>
+                                            <TextBlock Grid.Row="0" Grid.Column="2" Text="输出单价 / 1M tokens" Style="{StaticResource SettingsRowLabel}"/>
+                                            <TextBlock Grid.Row="0" Grid.Column="4" Text="累计 token 预算上限（0=不限）" Style="{StaticResource SettingsRowLabel}"/>
+                                            <TextBox Grid.Row="1" Grid.Column="0" Style="{StaticResource SettingsField}" Text="{Binding PromptPricePerMillion, Mode=TwoWay}" Margin="0,5,0,0" ToolTip="输入 tokens 每百万单价（用于费用估算；0=未知）"/>
+                                            <TextBox Grid.Row="1" Grid.Column="2" Style="{StaticResource SettingsField}" Text="{Binding CompletionPricePerMillion, Mode=TwoWay}" Margin="0,5,0,0" ToolTip="输出 tokens 每百万单价（用于费用估算；0=未知）"/>
+                                            <TextBox Grid.Row="1" Grid.Column="4" Style="{StaticResource SettingsField}" Text="{Binding UsageBudgetTokens, Mode=TwoWay}" Margin="0,5,0,0" ToolTip="累计 token 达到该值后会在继续翻译前阻止并提示：0 表示不设置上限"/>
+                                        </Grid>
+                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding ProviderDisableThinking, Mode=TwoWay}" Margin="0,12,0,0">
+                                            <TextBlock Text="关闭模型的思考过程（并非所有模型都支持）" Foreground="#17140F"/>
+                                        </CheckBox>
+                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding ProviderEnabled, Mode=TwoWay}" Margin="0,7,0,0" ToolTip="仅控制该引擎是否允许被 H4 备用回退链选用：关闭后回退时会跳过它（仍可手动选为主引擎）；已停用条目会在回退计划摘要中显示跳过原因">
+                                            <TextBlock Text="允许此引擎参与备用回退链（取消勾选则回退时跳过它）" Foreground="#17140F"/>
+                                        </CheckBox>
+                                        <TextBlock Text="额外参数（JSON，可留空）" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0"/><TextBox Style="{StaticResource SettingsField}" Text="{Binding ProviderExtra, Mode=TwoWay}" Margin="0,4,0,0"/>
+                                        <TextBlock Text="备用引擎回退链（按尝试顺序；引擎 ID 用逗号分隔，如 echo, mymemory；留空=不回退）" Foreground="#6E6758" FontSize="11" Margin="0,10,0,0"/>
+                                        <TextBox Style="{StaticResource SettingsField}" Text="{Binding FallbackProviderIdsText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" ToolTip="主引擎请求失败（网络/超时/429/5xx/无效响应等）时按顺序尝试这些已配置的备用引擎；401/403/额度耗尽/取消/预算耗尽不回退。未知/停用/缺 Key/未允许付费的项会被跳过并在下方说明。" AutomationProperties.Name="备用引擎回退链"/>
+                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding FallbackAllowPaidProviders, Mode=TwoWay}" Margin="0,7,0,0" ToolTip="默认关闭：只回退到免费引擎。开启后允许回退到 OpenAI 兼容/DeepL/配置了单价的引擎，可能产生额外费用">
+                                            <TextBlock Text="允许回退到可能产生额外费用的引擎（默认关）" Foreground="#17140F"/>
+                                        </CheckBox>
+                                        <TextBlock Text="{Binding FallbackChainSummaryText}" Foreground="#6E6758" FontSize="10.5" Margin="0,4,0,0" TextWrapping="Wrap" ToolTip="当前实际生效的回退顺序；跳过项与原因也会显示在这里"/>
+                                        <WrapPanel Margin="0,14,0,0">
+                                            <Button Command="{Binding TestProviderCommand}" Style="{StaticResource SettingsButtonSignal}" Margin="0,0,8,6"><TextBlock Text="测试连接" Foreground="#FFFFFF"/></Button>
+                                            <Button Command="{Binding FetchModelsCommand}" Style="{StaticResource SettingsButton}" Foreground="#17140F" Margin="0,0,8,6"><TextBlock Text="获取模型" Foreground="#17140F"/></Button>
+                                            <Button Command="{Binding CheckProviderChainCommand}" Style="{StaticResource SettingsButton}" Foreground="#17140F" Margin="0,0,8,6" ToolTip="按当前配置检查主引擎与备用链连通性：逐项发一次极小探测请求（计 usage/预算、不显示密钥），结果在下方显示"><TextBlock Text="检查主备连通性" Foreground="#17140F"/></Button>
+                                            <Button Command="{Binding ApplyLanPresetCommand}" Style="{StaticResource SettingsButton}" Foreground="#17140F" Margin="0,0,8,6"><TextBlock Text="局域网预设" Foreground="#17140F"/></Button>
+                                            <Button Command="{Binding RestoreDefaultParamsCommand}" Style="{StaticResource SettingsButton}" Foreground="#17140F" Margin="0,0,0,6"><TextBlock Text="恢复默认参数" Foreground="#17140F"/></Button>
+                                        </WrapPanel>
+                                        <TextBlock Text="{Binding ProviderHealthText}" Foreground="#17140F" FontSize="11" FontFamily="Consolas, Microsoft YaHei UI" Margin="0,8,0,0" TextWrapping="Wrap" ToolTip="最近一次“检查主备连通性”的逐项结果（ok/耗时/错误摘要/跳过原因）" AutomationProperties.Name="主备连通性检查结果"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="20,16">
+                                    <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="1"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Border.Style>
+                                    <StackPanel>
+                                        <TextBlock Text="运行参数" Foreground="#17140F" FontWeight="Bold" FontSize="15"/>
+                                        <TextBlock Text="控制翻译并发、请求超时、单次输出与每批负载；不确定时优先使用下方推荐预设。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,10"/>
+                                        <!-- 两行参数共用同一套三列网格：标签可换行且输入框上下对齐，不再因各列边距/行数不同而错位。 -->
+                                        <Grid Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/><ColumnDefinition Width="16"/>
+                                                <ColumnDefinition Width="*"/><ColumnDefinition Width="16"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            <TextBlock Grid.Row="0" Grid.Column="0" Style="{StaticResource SettingsRowLabel}" Text="并发请求数（1-16，超出自动取最近有效值）"/>
+                                            <TextBlock Grid.Row="0" Grid.Column="2" Style="{StaticResource SettingsRowLabel}" Text="请求超时（秒，5-600）"/>
+                                            <TextBlock Grid.Row="0" Grid.Column="4" Style="{StaticResource SettingsRowLabel}" Text="失败重试次数（0-10）" ToolTip="单批请求失败后最多重试几次（只对可重试错误生效；取消/预算/401等不重试）"/>
+                                            <TextBox Grid.Row="1" Grid.Column="0" Style="{StaticResource SettingsField}" Text="{Binding Concurrency, Mode=TwoWay}" Margin="0,5,0,14" ToolTip="允许同时进行的翻译请求数（1-16，越界自动取最近有效值）"/>
+                                            <TextBox Grid.Row="1" Grid.Column="2" Style="{StaticResource SettingsField}" Text="{Binding TimeoutSeconds, Mode=TwoWay}" Margin="0,5,0,14" ToolTip="单个请求的超时秒数（5-600）"/>
+                                            <TextBox Grid.Row="1" Grid.Column="4" Style="{StaticResource SettingsField}" Text="{Binding RetryCount, Mode=TwoWay}" Margin="0,5,0,14" ToolTip="单批请求失败后最多重试几次（只对可重试错误生效；取消/预算/401等不重试）"/>
+                                            <TextBlock Grid.Row="2" Grid.Column="0" Style="{StaticResource SettingsRowLabel}" Text="最大输出 tokens（0=不限）"/>
+                                            <TextBlock Grid.Row="2" Grid.Column="2" Style="{StaticResource SettingsRowLabel}" Text="每批条数（0=自动）"/>
+                                            <TextBlock Grid.Row="2" Grid.Column="4" Style="{StaticResource SettingsRowLabel}" Text="每批字符上限"/>
+                                            <TextBox Grid.Row="3" Grid.Column="0" Style="{StaticResource SettingsField}" Text="{Binding MaxTokens, Mode=TwoWay}" Margin="0,5,0,0" ToolTip="单次输出 token 上限；0 表示不限"/>
+                                            <TextBox Grid.Row="3" Grid.Column="2" Style="{StaticResource SettingsField}" Text="{Binding BatchSize, Mode=TwoWay}" Margin="0,5,0,0" ToolTip="每批发送的条目数；0 表示自动"/>
+                                            <TextBox Grid.Row="3" Grid.Column="4" Style="{StaticResource SettingsField}" Text="{Binding MaxCharsPerRequest, Mode=TwoWay}" Margin="0,5,0,0" ToolTip="每批发送的源文本字符数上限"/>
+                                        </Grid>
+                                        <TextBlock Text="预设（会修改上方的并发/每批/输出等参数）" Foreground="#6E6758" FontSize="11" Margin="0,8,0,4"/>
+                                        <WrapPanel>
+                                            <Button Command="{Binding RestoreLegacyPerfCommand}" Style="{StaticResource SettingsButton}" Foreground="#17140F" Margin="0,0,8,6"><TextBlock Text="恢复旧版参数（并发3 / 12条 / 2500字符 / 512tokens）" Foreground="#17140F"/></Button>
+                                            <Button Command="{Binding LocalGpuPresetCommand}" Style="{StaticResource SettingsButton}" Foreground="#17140F" Margin="0,0,8,6"><TextBlock Text="本地显卡推荐（并发4 / 16条 / 12000字符 / 1024tokens）" Foreground="#17140F"/></Button>
+                                            <Button Command="{Binding CloudPerfPresetCommand}" Style="{StaticResource SettingsButton}" Foreground="#17140F" Margin="0,0,8,6"><TextBlock Text="云端推荐（并发10 / 16条 / 12000字符 / 2048tokens）" Foreground="#17140F"/></Button>
+                                            <Button Command="{Binding DiagnoseEngineCommand}" Style="{StaticResource SettingsButtonInk}" Margin="0,0,8,6"><TextBlock Text="诊断本机引擎…" Foreground="#FFFFFF"/></Button>
+                                        </WrapPanel>
+                                        <Border Height="2" Background="#17140F" Margin="0,12,0,10"/>
+                                        <TextBlock Text="提取与导出选项" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
+                                        <WrapPanel Margin="0,6,0,0">
+                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding AutoScanGlossary, Mode=TwoWay}" Margin="0,0,18,6" ToolTip="提取文本完成后自动扫描人名/地名/专有名词候选（可在术语表候选区查看/加入）"><TextBlock Text="提取后自动扫描术语候选" Foreground="#17140F"/></CheckBox>
+                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding ExportOnlyUntranslated, Mode=TwoWay}" Margin="0,0,18,6" ToolTip="导出的 JSON/CSV 只包含尚未翻译的条目（用于人工或 AI 补译）"><TextBlock Text="仅导出未翻译条目" Foreground="#17140F"/></CheckBox>
+                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding ExportProtectControlCodes, Mode=TwoWay}" Margin="0,0,18,6" ToolTip="导出时保留游戏文本控制码/占位符（\N[1]、%2、{0} 等）；建议保持开启"><TextBlock Text="导出时保护控制码" Foreground="#17140F"/></CheckBox>
+                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding ExportWithGlossary, Mode=TwoWay}" Margin="0,0,18,6" ToolTip="导出文件附带当前术语表，方便校对/交接时参考"><TextBlock Text="导出时附带术语表" Foreground="#17140F"/></CheckBox>
+                                        </WrapPanel>
+                                        <Border Height="2" Background="#17140F" Margin="0,10,0,10"/>
+                                        <TextBlock Text="Unity / XUnity 安装选项（CLI xunity 使用）" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
+                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding AllowIl2CppAutoInstall, Mode=TwoWay}" Margin="0,6,0,6" ToolTip="允许 xunity --install 在 IL2CPP 游戏里自动安装 BepInEx 6（还需其它依赖）；关闭后需手动准备"><TextBlock Text="允许自动安装 BepInEx 6（IL2CPP 游戏）" Foreground="#17140F"/></CheckBox>
+                                        <!-- 字体路径框横向拉伸到可用宽度，长路径不再被 300px 固定宽度截断；选择/清除按钮同高同宽。 -->
+                                        <Grid Margin="0,0,0,6">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="112"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="Unity CJK 字体" Style="{StaticResource SettingsLabel}"/>
+                                            <TextBox Grid.Column="1" Style="{StaticResource SettingsField}" IsReadOnly="True" Text="{Binding UnityCjkFontPath, Mode=OneWay}" ToolTip="{Binding UnityCjkFontPath, Mode=OneWay}" AutomationProperties.Name="Unity CJK 字体路径"/>
+                                            <Button Grid.Column="2" Command="{Binding PickUnityFontCommand}" Style="{StaticResource SettingsButton}" Width="76" Padding="0" Margin="8,0,0,0"><TextBlock Text="选择…" Foreground="#17140F"/></Button>
+                                            <Button Grid.Column="3" Command="{Binding ClearUnityFontCommand}" Style="{StaticResource SettingsButton}" Width="64" Padding="0" Margin="6,0,0,0"><TextBlock Text="清除" Foreground="#17140F"/></Button>
+                                        </Grid>
+                                        <Grid Margin="0,0,0,6">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="112"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="Unity TMP 字体" Style="{StaticResource SettingsLabel}"/>
+                                            <TextBox Grid.Column="1" Style="{StaticResource SettingsField}" IsReadOnly="True" Text="{Binding UnityTmpFontPath, Mode=OneWay}" ToolTip="{Binding UnityTmpFontPath, Mode=OneWay}" AutomationProperties.Name="Unity TMP 字体路径"/>
+                                            <Button Grid.Column="2" Command="{Binding PickUnityTmpFontCommand}" Style="{StaticResource SettingsButton}" Width="76" Padding="0" Margin="8,0,0,0"><TextBlock Text="选择…" Foreground="#17140F"/></Button>
+                                            <Button Grid.Column="3" Command="{Binding ClearUnityTmpFontCommand}" Style="{StaticResource SettingsButton}" Width="64" Padding="0" Margin="6,0,0,0"><TextBlock Text="清除" Foreground="#17140F"/></Button>
+                                        </Grid>
+                                        <Grid Margin="0,4,0,0">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <Button Grid.Column="0" Click="OnInstallXUnityClick" Style="{StaticResource SettingsButtonInk}" IsEnabled="{Binding CanInstallXUnity}" ToolTip="给当前选中的 Unity 游戏安装/更新 BepInEx + XUnity.AutoTranslator 并写好配置（会先弹出确认框列出目标目录/写入内容/实际命令；IL2CPP 需先允许自动安装）。仅支持 Unity；其它引擎按钮禁用" AutomationProperties.Name="安装或更新XUnity汉化包">
+                                                <TextBlock Text="安装/更新 XUnity 汉化包…" Foreground="#FFFFFF"/>
+                                            </Button>
+                                            <Button Grid.Column="1" Command="{Binding CancelXUnityInstallCommand}" Style="{StaticResource SettingsButton}" Margin="8,0,0,0" ToolTip="取消正在进行的 XUnity 安装（已下载/已写入的部分文件可能保留）">
+                                                <TextBlock Text="取消安装" Foreground="#17140F"/>
+                                            </Button>
+                                            <TextBlock Grid.Column="2" Text="{Binding XUnityInstallStatus}" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center" Margin="12,0,0,0" TextWrapping="Wrap"/>
+                                        </Grid>
+                                        <TextBlock Text="{Binding XUnityInstallBlockReason}" Foreground="#C8251C" FontSize="10" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding XUnityInstallLogTail}" Foreground="#6E6758" FontFamily="Consolas" FontSize="9.5" Margin="0,4,0,0" MaxHeight="110" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"/>
+                                        <Border Height="2" Background="#17140F" Margin="0,10,0,10"/>
+                                        <TextBlock Text="内嵌运行窗口行为与悬浮面板设置（04C）" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
+                                        <TextBlock Text="仅影响内嵌运行窗口与覆盖面板，不影响翻译引擎。" Foreground="#6E6758" FontSize="10.5" Margin="0,3,0,8"/>
+                                        <UniformGrid Columns="2">
+                                            <StackPanel Margin="0,0,14,8">
+                                                <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding EmbedUseDesignAspect, Mode=TwoWay}"><TextBlock Text="按游戏原生比例启动（推荐）" Foreground="#17140F" FontWeight="Bold"/></CheckBox>
+                                                <TextBlock Text="16:9 / 4:3 / 16:10 / 21:9 等比居中" Foreground="#6E6758" FontSize="10.5" Margin="24,3,0,0"/>
+                                            </StackPanel>
+                                            <StackPanel Margin="0,0,0,8">
+                                                <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding EmbedAutoRelayout, Mode=TwoWay}"><TextBlock Text="自动重排" Foreground="#17140F" FontWeight="Bold"/></CheckBox>
+                                                <TextBlock Text="嵌入后窗口尺寸变化时让游戏重新铺满" Foreground="#6E6758" FontSize="10.5" Margin="24,3,0,0"/>
+                                            </StackPanel>
+                                            <StackPanel Margin="0,0,14,8">
+                                                <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding EmbedHideSystemCursor, Mode=TwoWay}"><TextBlock Text="隐藏系统光标" Foreground="#17140F" FontWeight="Bold"/></CheckBox>
+                                                <TextBlock Text="鼠标贴近悬浮按钮时自动显示" Foreground="#6E6758" FontSize="10.5" Margin="24,3,0,0"/>
+                                            </StackPanel>
+                                        </UniformGrid>
+                                        <WrapPanel Margin="0,0,0,6">
+                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding EmbedFixDpiScaling, Mode=TwoWay}" Margin="0,0,18,4" ToolTip="游戏不是 DPI 感知进程时按逻辑像素设置内嵌窗口（旧游戏高分屏显示过小/错位可保持开启）"><TextBlock Text="修复旧游戏 DPI 缩放" Foreground="#17140F"/></CheckBox>
+                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding EmbedFollowPanel, Mode=TwoWay}" Margin="0,0,18,4" ToolTip="开启：内嵌窗口跟随宿主面板大小；取消：使用下方固定宽高"><TextBlock Text="跟随宿主面板大小（取消→固定宽高）" Foreground="#17140F"/></CheckBox>
+                                        </WrapPanel>
+                                        <WrapPanel Margin="0,0,0,8">
+                                            <TextBlock Text="固定嵌入尺寸" Style="{StaticResource SettingsLabel}" Margin="0,0,8,0"/>
+                                            <TextBox Style="{StaticResource SettingsField}" Width="84" Margin="0,0,0,0" Text="{Binding EmbedFixedWidth, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" ToolTip="固定宽度（物理像素，320-7680；仅取消“跟随宿主面板大小”后生效）" AutomationProperties.Name="固定嵌入宽度"/>
+                                            <TextBlock Text="×" Style="{StaticResource SettingsLabel}" Margin="6,0"/>
+                                            <TextBox Style="{StaticResource SettingsField}" Width="84" Text="{Binding EmbedFixedHeight, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" ToolTip="固定高度（物理像素，200-4320）" AutomationProperties.Name="固定嵌入高度"/>
+                                            <TextBlock Text="像素（仅固定宽高模式生效）" Style="{StaticResource SettingsLabel}" Margin="8,0,0,0"/>
+                                        </WrapPanel>
+                                        <WrapPanel Margin="0,0,0,8">
+                                            <TextBlock Text="人工校准" Style="{StaticResource SettingsLabel}" Margin="0,0,10,0"/>
+                                            <TextBlock Text="X 偏移" Style="{StaticResource SettingsLabel}" Margin="0,0,5,0"/>
+                                            <TextBox Style="{StaticResource SettingsField}" Width="72" Text="{Binding EmbedCalibrationOffsetX, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" ToolTip="嵌入画面水平偏移像素（-400..400），默认 0" AutomationProperties.Name="校准 X 偏移"/>
+                                            <TextBlock Text="Y 偏移" Style="{StaticResource SettingsLabel}" Margin="10,0,5,0"/>
+                                            <TextBox Style="{StaticResource SettingsField}" Width="72" Text="{Binding EmbedCalibrationOffsetY, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" ToolTip="嵌入画面垂直偏移像素（-400..400），默认 0" AutomationProperties.Name="校准 Y 偏移"/>
+                                            <TextBlock Text="缩放 %" Style="{StaticResource SettingsLabel}" Margin="10,0,5,0"/>
+                                            <TextBox Style="{StaticResource SettingsField}" Width="76" Text="{Binding EmbedCalibrationScalePercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" ToolTip="嵌入画面缩放百分比（50..200，100=不缩放），用于修正黑边/拉伸" AutomationProperties.Name="校准缩放百分比"/>
+                                            <Button Command="{Binding SaveCalibrationToGameCommand}" Style="{StaticResource SettingsButton}" Margin="8,0,0,0" ToolTip="把上方人工校准值存为当前选中游戏专用（只影响这个游戏；不影响其它游戏）"><TextBlock Text="存为当前游戏校准" Foreground="#17140F"/></Button>
+                                            <Button Command="{Binding ClearCalibrationForGameCommand}" Style="{StaticResource SettingsButton}" Margin="6,0,0,0" ToolTip="清除当前选中游戏的专用校准，回落全局默认（官方原版等价于 CLI embedcalib --clear）"><TextBlock Text="清除当前游戏校准" Foreground="#17140F"/></Button>
+                                        </WrapPanel>
+                                        <Grid Margin="0,6,0,0">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="240"/></Grid.ColumnDefinitions>
+                                            <TextBlock Text="悬浮面板快捷键" Foreground="#17140F" FontWeight="Bold" FontSize="11.5" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="1" Text="RUNNING HOTKEY · 悬浮快捷键" Foreground="#C8251C" FontFamily="Consolas" FontSize="9.5" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                            <ComboBox Grid.Column="2" Style="{StaticResource SettingsCombo}" ItemsSource="{Binding HostOverlayHotkeyOptions}" SelectedItem="{Binding HostOverlayHotkey, Mode=TwoWay}">
+                                                <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Foreground="#17140F"/></DataTemplate></ComboBox.ItemTemplate>
+                                            </ComboBox>
+                                        </Grid>
+                                        <TextBlock Text="{Binding HostOverlayHotkeyMessage}" Foreground="#6E6758" FontSize="10.5" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                        <TextBlock Text="内嵌运行窗口里，用它开合悬浮面板；点击悬浮按钮也可以。与游戏内作弊面板热键（默认 F8）分开设置，改完立即生效。" Foreground="#6E6758" FontSize="10" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                        <Border Height="2" Background="#17140F" Margin="0,12,0,10"/>
+                                        <TextBlock Text="悬浮按钮外观与吸附（04J）" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
+                                        <TextBlock Text="拖动悬浮按钮到边缘；每个游戏位置独立记忆，可随时重置。" Foreground="#6E6758" FontSize="10.5" Margin="0,3,0,8"/>
+                                        <UniformGrid Columns="3">
+                                            <StackPanel Margin="0,0,12,8"><TextBlock Text="按钮大小" Foreground="#6E6758" FontSize="11"/><ComboBox Style="{StaticResource SettingsCombo}" ItemsSource="{Binding HostOverlayButtonSizeOptions}" SelectedItem="{Binding HostOverlayButtonSizeLabel, Mode=TwoWay}" Margin="0,4,0,0"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Foreground="#17140F"/></DataTemplate></ComboBox.ItemTemplate></ComboBox></StackPanel>
+                                            <StackPanel Margin="0,0,12,8"><TextBlock Text="不透明度（20-100，%）" Foreground="#6E6758" FontSize="11"/><TextBox Style="{StaticResource SettingsField}" Text="{Binding HostOverlayOpacityPercent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,0" ToolTip="悬浮按钮不透明度百分比，20–100"/></StackPanel>
+                                            <StackPanel Margin="0,0,0,8"><TextBlock Text="位置记忆" Foreground="#6E6758" FontSize="11"/><Button Command="{Binding ResetHostOverlayPositionsCommand}" Style="{StaticResource SettingsButton}" Foreground="#17140F" Margin="0,4,0,0"><TextBlock Text="重置所有游戏悬浮按钮位置" Foreground="#17140F" FontWeight="Bold"/></Button></StackPanel>
+                                        </UniformGrid>
+                                        <UniformGrid Columns="2">
+                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding HostOverlayAutoFade, Mode=TwoWay}" Margin="0,0,0,6"><TextBlock Text="自动淡出：鼠标移到按钮上恢复 100%" Foreground="#17140F"/></CheckBox>
+                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding HostOverlaySnapEdge, Mode=TwoWay}" Margin="0,0,0,6"><TextBlock Text="吸附到游戏区边缘" Foreground="#17140F"/></CheckBox>
+                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding HostOverlayHideButtonKeepHotkey, Mode=TwoWay}" Margin="0,0,0,6"><TextBlock Text="隐藏悬浮按钮（保留热键）" Foreground="#17140F"/></CheckBox>
+                                        </UniformGrid>
+                                        <TextBlock Text="隐藏按钮时仍可用快捷键/点击边缘呼出；若快捷键为“无”，运行时会自动保持按钮可见并在上方提示。" Foreground="#6E6758" FontSize="10" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                </Border>
+                                </StackPanel>
+                            </ScrollViewer>
+                            <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="20,16">
+                                <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="2"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Border.Style>
+                                <StackPanel>
+                                    <TextBlock Text="数据与备份" Foreground="#17140F" FontWeight="Bold" FontSize="15"/>
+                                    <TextBlock Text="配置 / 项目 / 备份 / 日志都在数据目录下，可随文件夹一起备份。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,10"/>
+                                    <TextBlock Text="数据目录" Foreground="#6E6758" FontSize="11"/>
+                                        <TextBox Style="{StaticResource SettingsField}" IsReadOnly="True" Text="{Binding DataDirText, Mode=OneWay}" Margin="0,5,0,0" ToolTip="{Binding DataDirText, Mode=OneWay}" AutomationProperties.Name="数据目录"/>
+                                        <WrapPanel Margin="0,10,0,0">
+                                            <Button Command="{Binding OpenDataFolderCommand}" Style="{StaticResource SettingsButton}" Foreground="#17140F" Margin="0,0,8,6"><TextBlock Text="打开数据目录" Foreground="#17140F"/></Button>
+                                            <Button Command="{Binding ImportOldDataCommand}" Style="{StaticResource SettingsButton}" Foreground="#17140F" Margin="0,0,8,6" ToolTip="把旧 GTBox 目录的配置/项目/备份补回来（不会覆盖现有文件）"><TextBlock Text="从旧目录导入数据…" Foreground="#17140F"/></Button>
+                                            <Button Command="{Binding OpenLogFolderCommand}" Style="{StaticResource SettingsButton}" Foreground="#17140F" Margin="0,0,0,6"><TextBlock Text="打开日志" Foreground="#17140F"/></Button>
+                                        </WrapPanel>
+                                    <Border Height="2" Background="#17140F" Margin="0,14,0,12"/>
+                                        <WrapPanel>
+                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding AutoBackup, Mode=TwoWay}" VerticalAlignment="Center" ToolTip="写回游戏文件前自动备份可还原（强烈建议保持开启）；关闭后仍可手动备份"><TextBlock Text="回写前自动备份（可撤销本次回写）" Foreground="#17140F"/></CheckBox>
+                                            <TextBlock Text="备份保留份数" Style="{StaticResource SettingsLabel}" Margin="22,0,0,0"/>
+                                            <TextBox Style="{StaticResource SettingsField}" Text="{Binding BackupKeep, UpdateSourceTrigger=PropertyChanged}" Width="84" Margin="8,0,0,0" VerticalAlignment="Center" ToolTip="每个游戏最多保留几份回写备份（0=不自动清理）" AutomationProperties.Name="备份保留份数"/>
+                                        </WrapPanel>
+                                    <Border Height="2" Background="#17140F" Margin="0,12,0,12"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding CacheStats}" Foreground="#17140F" FontSize="12" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="1" Text="· 相同原文只翻译一次，命中缓存不消耗额度" Foreground="#6E6758" FontSize="11" VerticalAlignment="Center" Margin="8,0,10,0" TextWrapping="Wrap"/>
+                                            <Button Grid.Column="2" Command="{Binding ClearCacheCommand}" Style="{StaticResource SettingsButton}" Foreground="#17140F" ToolTip="清掉译文缓存：相同原文下次会重新翻译（会再花额度）"><TextBlock Text="清空缓存" Foreground="#17140F"/></Button>
+                                        </Grid>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="20,16">
+                                <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="3"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Border.Style>
+                                <StackPanel>
+                                    <TextBlock Text="外观与字体" Foreground="#17140F" FontWeight="Bold" FontSize="15"/>
+                                    <TextBlock Text="MV/MZ 字体修复" Foreground="#17140F" FontWeight="Bold" FontSize="12.5" Margin="0,12,0,0"/>
+                                    <TextBlock Text="游戏里出现方块/豆腐块时，换一个中文字体或调整字号。只往 js/plugins 放一个只读插件，不改 data、不改 gamefont.css，随时可还原。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding FontCoverageText}" Foreground="#17140F" FontSize="11.5" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                                    <Grid Margin="0,8,0,0">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <TextBox Style="{StaticResource SettingsField}" IsReadOnly="True" Text="{Binding FontFileName, Mode=OneWay}" ToolTip="{Binding FontFileName, Mode=OneWay}" AutomationProperties.Name="选中的字体文件"/>
+                                        <Button Grid.Column="1" Command="{Binding PickFontCommand}" Style="{StaticResource SettingsButton}" Foreground="#17140F" Margin="8,0,0,0"><TextBlock Text="选择字体" Foreground="#17140F"/></Button>
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0,0,0">
+                                            <TextBlock Text="字号" Style="{StaticResource SettingsLabel}" Margin="0,0,6,0"/>
+                                            <TextBox Width="76" Style="{StaticResource SettingsField}" Text="{Binding FontSizeValue, Mode=TwoWay}" ToolTip="留空 = 保持游戏原字号" AutomationProperties.Name="字体字号"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <WrapPanel Margin="0,10,0,0">
+                                        <Button Command="{Binding ApplyFontCommand}" Style="{StaticResource SettingsButtonSignal}" Margin="0,0,8,6" ToolTip="往游戏里放一个只读字体插件（写前自动备份，可一键还原）"><TextBlock Text="应用字体修复" Foreground="#FFFFFF"/></Button>
+                                        <Button Command="{Binding RemoveFontCommand}" Style="{StaticResource SettingsButton}" Foreground="#17140F" Margin="0,0,8,6" ToolTip="删掉字体修复插件并还原 plugins.js"><TextBlock Text="还原字体" Foreground="#17140F"/></Button>
+                                        <Button Command="{Binding CheckFontCommand}" Style="{StaticResource SettingsButton}" Foreground="#17140F" Margin="0,0,0,6"><TextBlock Text="重新检测" Foreground="#17140F"/></Button>
+                                    </WrapPanel>
+                                    <Border Height="2" Background="#17140F" Margin="0,14,0,12"/>
+                                    <TextBlock Text="游戏库封面" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
+                                    <TextBlock Text="封面优先用游戏自己的标题画面 / 包内图标 / 程序图标；自动补全只读游戏素材，不启动游戏、不截图、不覆盖已有封面。也可在卡片“更多 → 添加/更换封面…”手动选图。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                    <WrapPanel Margin="0,10,0,0">
+                                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding AutoCoverOnLaunch, Mode=TwoWay}" VerticalAlignment="Center" ToolTip="开启后启动/刷新游戏库时在后台用素材或程序图标补齐缺失封面，不启动游戏、不截图、不覆盖已有封面；关闭只影响已有条目，不影响新添加游戏的自动封面">
+                                            <TextBlock Text="启动时自动为缺封面的游戏补素材封面" Foreground="#17140F"/>
+                                        </CheckBox>
+                                        <Button Command="{Binding AutoCoverAllCommand}" Style="{StaticResource SettingsButton}" Foreground="#17140F" Margin="16,0,0,6" ToolTip="为所有还缺封面的游戏后台补齐素材/程序图标封面（不启动游戏、不截图、不覆盖已有封面，含重试以前没找到的条目）"><TextBlock Text="给所有缺封面的游戏批量生成" Foreground="#17140F"/></Button>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="20,16">
+                                <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding SettingsSectionIndex}" Value="4"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Border.Style>
+                                <StackPanel>
+                                    <TextBlock Text="本机翻译服务" Foreground="#17140F" FontWeight="Bold" FontSize="15"/>
+                                    <TextBlock Text="把 GTBox 变成翻译后端，只监听 127.0.0.1。适用：XUnity.AutoTranslator（Unity 游戏）、浏览器插件、自己写的脚本。复用上面的引擎 / 术语表 / 缓存。" Foreground="#6E6758" FontSize="11" Margin="0,4,0,10" TextWrapping="Wrap"/>
+                                    <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="240"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <StackPanel><TextBlock Text="端口（1024-65535，超出自动取最近有效值）" Style="{StaticResource SettingsRowLabel}"/><TextBox Style="{StaticResource SettingsField}" Width="200" HorizontalAlignment="Left" Text="{Binding LocalServerPort, Mode=TwoWay}" Margin="0,5,0,0" ToolTip="本机翻译服务监听端口（1024-65535，越界自动取最近有效值）" AutomationProperties.Name="本地服务端口"/></StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="12,0,0,0">
+                                            <Button Content="{Binding LocalServerButtonText}" Command="{Binding ToggleServerCommand}" Style="{StaticResource SettingsButtonSignal}" MinWidth="96"/>
+                                            <Button Command="{Binding OpenServerLogCommand}" Style="{StaticResource SettingsButton}" Foreground="#17140F" Margin="8,0,0,0"><TextBlock Text="日志" Foreground="#17140F"/></Button>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" Margin="14,0,0,0" VerticalAlignment="Bottom">
+                                    <TextBlock Text="{Binding LocalServerUrl}" Foreground="#C8251C" FontFamily="Consolas" FontSize="11" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding LocalServerEndpointHint}" Foreground="#6E6758" FontSize="11" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Grid>
+                        <TextBlock Text="{Binding LocalServerStatus}" Foreground="#6E6758" FontSize="11" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                        <Border Height="2" Background="#17140F" Margin="0,12,0,10"/>
+                        <TextBlock Text="实时补译（H2 · 实验性，默认关闭）" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
+                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding RealtimeFallbackEnabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,7,0,0"
+                                  ToolTip="开启后：内嵌 MV/MZ 运行时翻译宿主里预翻字典未命中的对话原文，会经仅回环的 /h2/translate 按需交给已配置的翻译引擎并回填显示；可能产生 Provider 费用。关闭时未命中原文保持原样。">
+                            <TextBlock Text="启用实时补译（未命中原文按需机翻并回填；可能将游戏文本发送给你配置的 Provider，会产生 API 用量）" Foreground="#17140F" FontSize="11.5" TextWrapping="Wrap"/>
+                        </CheckBox>
+                        <TextBlock Text="{Binding RealtimeFallbackStatusText, Mode=OneWay}" Foreground="#6E6758" FontSize="10.5" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                        <TextBlock Text="仅 MV/MZ 内嵌运行时宿主且本机翻译服务运行中时生效；默认关闭，不改变现有词典补丁行为。" Foreground="#6E6758" FontSize="10.5" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                        <TextBlock Text="XUnity 配置：[Service] Endpoint=CustomTranslate，[Custom] Url=http://127.0.0.1:8971/translate?text={0}。也可以直接用 /v1/chat/completions（OpenAI 兼容）。" Foreground="#6E6758" FontSize="11" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Grid>
+
+                                                   <TextBlock Text="GTBox 是一个本地优先的游戏翻译与运行时运行工作台。从提取文本、翻译、人工校对，到运行时注入运行、备份还原，都在同一个窗口里完成。" Foreground="#E4D8BF" FontSize="12" LineHeight="21" Margin="0,10,0,0" TextWrapping="Wrap"/>
                                         </StackPanel>
                                     </Grid>
                                 </Border>
