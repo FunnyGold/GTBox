@@ -1,0 +1,5 @@
+{"port":18980,"delayMs":20,"type":"ready","at":"2026-12-20T09:12:57.1884928+00:00","monoMs":142049906}
+{"seq":1,"path":"/v1/chat/completions","method":"POST","active":1,"texts":["请输入主角的名字。"],"langLine":"源语言：日语；目标语言：简体中文","type":"request","at":"2026-12-20T09:13:23.5344253+00:00","monoMs":142076250}
+{"seq":1,"count":1,"completedAt":"2026-12-20T09:13:23.5930059+00:00","elapsedMs":60,"promptTokens":110,"completionTokens":55,"totalTokens":165,"type":"response","at":"2026-12-20T09:13:23.5930249+00:00","monoMs":142076296}
+{"seq":2,"path":"/v1/chat/completions","method":"POST","active":1,"texts":["请输入主角的名字。"],"langLine":"源语言：日语；目标语言：简体中文","type":"request","at":"2026-12-20T09:13:32.5890965+00:00","monoMs":142085296}
+{"seq":2,"count":1,"completedAt":"2026-12-20T09:13:32.6112823+00:00","elapsedMs":22,"promptTokens":110,"completionTokens":55,"totalTokens":165,"type":"response","at":"2026-12-20T09:13:32.6113150+00:00","monoMs":142085328}

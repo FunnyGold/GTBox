@@ -95,19 +95,21 @@ internal static class Program
         var omega = Seed("favorite-omega", "Omega", 3000);
         var delta = Seed("favorite-delta", "Delta", 2000);
         var kilo = Seed("favorite-kilo", "Kilo", 1000);
-        // 模拟 1.87.12 之前的旧库：JSON 中没有 Favorite 字段，加载后应默认 false。
-        var seedJson = JsonSerializer.Serialize(new List<GameEntry> { omega, delta, kilo }, Json).Replace("\"Favorite\": false,", "");
+        // 模拟 1.87.12 之前的旧库：JSON 中没有 Favorite/Hidden 字段，加载后均应默认 false。
+        var seedJson = JsonSerializer.Serialize(new List<GameEntry> { omega, delta, kilo }, Json)
+            .Replace("\"Favorite\": false,", "")
+            .Replace("\"Hidden\": false,", "");
         WriteUtf8(AppPaths.LibraryFile, seedJson);
 
-        Section("0. 旧库默认 Favorite=false 与既有排序");
-        Check("预置旧库 JSON 不含 Favorite 字段", !seedJson.Contains("\"Favorite\""), seedJson.Length + " chars");
+        Section("0. 旧库默认 Favorite=false / Hidden=false 与既有排序");
+        Check("预置旧库 JSON 不含 Favorite / Hidden 字段", !seedJson.Contains("\"Favorite\"") && !seedJson.Contains("\"Hidden\""), seedJson.Length + " chars");
         var ui1 = new TestUi();
         var vm1 = new MainViewModel(ui1);
-        Check("加载后 3 个游戏、全部 Favorite=false（Games 与 Library 都是）",
-            vm1.Library.Games.Count == 3 && vm1.Games.Count == 3 && vm1.Library.Games.All(g => !g.Favorite) && vm1.Games.All(g => !g.Favorite),
+        Check("加载后 3 个游戏、全部 Favorite=false、Hidden=false（Games 与 Library 都是）",
+            vm1.Library.Games.Count == 3 && vm1.Games.Count == 3 && vm1.Library.Games.All(g => !g.Favorite && !g.Hidden) && vm1.Games.All(g => !g.Favorite && !g.Hidden),
             OrderLabel(vm1.Games));
         Check("初始顺序保持 LastLaunchAt 降序 Omega>Delta>Kilo", OrderLabel(vm1.FilteredGames) == "Omega,Delta,Kilo", OrderLabel(vm1.FilteredGames));
-        Check("FavoriteCount 初始为 0", vm1.FavoriteCount == 0, vm1.FavoriteCount.ToString());
+        Check("FavoriteCount / HiddenCount 初始为 0、LibraryShowHidden 默认 false", vm1.FavoriteCount == 0 && vm1.HiddenCount == 0 && !vm1.LibraryShowHidden, $"favorite={vm1.FavoriteCount}; hidden={vm1.HiddenCount}");
 
         Section("1. 收藏切换与持久化 / 重启仍生效");
         var delta1 = vm1.Library.Games.Single(g => g.Id == "favorite-delta");
@@ -281,11 +283,11 @@ internal static class Program
 
         Section("8. 收藏增强：仅显示收藏 + 排序方式 + 旧/新 settings 持久化与失败回滚");
         var oldSettingsText = File.ReadAllText(AppPaths.SettingsFile, Encoding.UTF8);
-        Check("旧 settings.json 不含 LibraryFavoriteOnly/LibrarySortMode 新字段",
-            !oldSettingsText.Contains("LibraryFavoriteOnly") && !oldSettingsText.Contains("LibrarySortMode"), oldSettingsText);
-        Check("旧 settings 加载默认 LibraryFavoriteOnly=false、LibrarySortMode=0、4 个排序选项",
-            !vm3.LibraryFavoriteOnly && vm3.LibrarySortMode == 0 && vm3.LibrarySortOptions.Count == 4,
-            $"favoriteOnly={vm3.LibraryFavoriteOnly}; sortMode={vm3.LibrarySortMode}; options={string.Join("/", vm3.LibrarySortOptions)}");
+        Check("旧 settings.json 不含 LibraryFavoriteOnly/LibrarySortMode/LibraryShowHidden 新字段",
+            !oldSettingsText.Contains("LibraryFavoriteOnly") && !oldSettingsText.Contains("LibrarySortMode") && !oldSettingsText.Contains("LibraryShowHidden"), oldSettingsText);
+        Check("旧 settings 加载默认 LibraryFavoriteOnly=false、LibrarySortMode=0、LibraryShowHidden=false、4 个排序选项",
+            !vm3.LibraryFavoriteOnly && vm3.LibrarySortMode == 0 && !vm3.LibraryShowHidden && vm3.LibrarySortOptions.Count == 4,
+            $"favoriteOnly={vm3.LibraryFavoriteOnly}; sortMode={vm3.LibrarySortMode}; showHidden={vm3.LibraryShowHidden}; options={string.Join("/", vm3.LibrarySortOptions)}");
         Check("默认排序说明与顺序保持（Delta 收藏置顶）",
             vm3.LibrarySortDescription == "排序：收藏优先 · 最近启动 ↓" && OrderLabel(vm3.FilteredGames) == "Delta,Omega,Alpha,Bravo,Kilo",
             vm3.LibrarySortDescription + " | " + OrderLabel(vm3.FilteredGames));
@@ -466,6 +468,280 @@ internal static class Program
                 vmCode.Contains("TrySaveSettings(\"保存排序方式\", showDialog: false)") && vmCode.Contains("TrySaveSettings(\"保存收藏筛选\", showDialog: false)") &&
                 vmCode.Contains("Settings.LibrarySortMode = old;") && vmCode.Contains("Settings.LibraryFavoriteOnly = !value;") &&
                 vmCode.Contains("排序方式未保存，已恢复为原来的排序") && vmCode.Contains("「仅显示收藏」未保存，已恢复为原来的显示范围"), "settings rollback");
+        }
+
+        Section("10. 隐藏游戏：GameEntry.Hidden 持久化 + 默认排除/显示已隐藏 + 组合筛选/排序 + 空态 + 失败回滚");
+        var ui5 = new TestUi();
+        var vm5 = new MainViewModel(ui5);
+        Check("vm5 初始：全库 5 个游戏均 Hidden=false、HiddenCount=0、LibraryShowHidden=false",
+            vm5.Library.Games.Count == 5 && vm5.Games.Count == 5 && vm5.Library.Games.All(g => !g.Hidden) && vm5.Games.All(g => !g.Hidden) &&
+            vm5.HiddenCount == 0 && !vm5.LibraryShowHidden && vm5.FilteredGames.Count == 5,
+            $"hidden={vm5.HiddenCount}; showHidden={vm5.LibraryShowHidden}; list={OrderLabel(vm5.FilteredGames)}");
+        Check("vm5 初始顺序继承收藏（Delta,Kilo 收藏在前）+ 排序 0/仅收藏关闭 + 旧 settings 缺 LibraryShowHidden 默认 false",
+            OrderLabel(vm5.FilteredGames) == "Delta,Kilo,Omega,Alpha,Bravo" && vm5.LibrarySortMode == 0 && !vm5.LibraryFavoriteOnly && !vm5.LibraryShowHidden &&
+            !File.ReadAllText(AppPaths.SettingsFile, Encoding.UTF8).Contains("LibraryShowHidden"),
+            OrderLabel(vm5.FilteredGames));
+
+        var vm5Changed = new List<string>();
+        void OnVm5Changed(object? s, System.ComponentModel.PropertyChangedEventArgs e) { if (e.PropertyName is not null) vm5Changed.Add(e.PropertyName); }
+        vm5.PropertyChanged += OnVm5Changed;
+
+        // 10.1 隐藏非收藏 Omega（默认 ShowHidden=false）
+        var omega10 = vm5.Library.Games.Single(g => g.Id == "favorite-omega");
+        vm5Changed.Clear();
+        var hideOmega = vm5.ToggleHidden(omega10);
+        Check("ToggleHidden 隐藏 Omega 返回 true", hideOmega, vm5.StatusText);
+        Check("Hidden=true、HiddenCount=1；Games/Library.Games 仍保留全部 5 个条目且为同一对象（未删除任何条目）",
+            omega10.Hidden && vm5.HiddenCount == 1 && vm5.Games.Count == 5 && vm5.Library.Games.Count == 5 &&
+            ReferenceEquals(vm5.Games.Single(g => g.Id == omega10.Id), omega10) && ReferenceEquals(vm5.Library.Games.Single(g => g.Id == omega10.Id), omega10),
+            $"hidden={omega10.Hidden}; HiddenCount={vm5.HiddenCount}; Games={vm5.Games.Count}; Library={vm5.Library.Games.Count}");
+        Check("默认 ShowHidden=false：FilteredGames 排除隐藏的 Omega，其余顺序保持 Delta,Kilo,Alpha,Bravo",
+            !vm5.LibraryShowHidden && OrderLabel(vm5.FilteredGames) == "Delta,Kilo,Alpha,Bravo" && !vm5.FilteredGames.Any(g => g.Hidden),
+            OrderLabel(vm5.FilteredGames));
+        Check("隐藏触发 HiddenCount / LibraryEmptyHint 属性通知",
+            vm5Changed.Contains(nameof(MainViewModel.HiddenCount)) && vm5Changed.Contains(nameof(MainViewModel.LibraryEmptyHint)),
+            string.Join(",", vm5Changed.Where(n => n.StartsWith("Hidden", StringComparison.Ordinal) || n == nameof(MainViewModel.LibraryEmptyHint)).Distinct()));
+        var diskHidden = ReadDisk();
+        Check("library.json 持久化 Omega.Hidden=true，其余 Hidden=false",
+            diskHidden.Single(g => g.Id == omega10.Id).Hidden && diskHidden.Count(g => g.Hidden) == 1,
+            string.Join(",", diskHidden.Select(g => g.Title + "=" + g.Hidden)));
+        var reloadHidden = new LibraryStore();
+        reloadHidden.Load();
+        Check("新 LibraryStore.Load(library.json) 后 Omega.Hidden 仍 true、全部 5 个条目仍在",
+            reloadHidden.Games.Count == 5 && reloadHidden.Games.Single(g => g.Id == omega10.Id).Hidden, "count=" + reloadHidden.Games.Count);
+        var ui6 = new TestUi();
+        var vm6 = new MainViewModel(ui6);
+        Check("重启（新 VM）默认排除已隐藏：HiddenCount=1、FilteredGames 无 Omega、全库仍 5 条",
+            vm6.HiddenCount == 1 && vm6.FilteredGames.Count == 4 && vm6.FilteredGames.All(g => !g.Hidden) &&
+            OrderLabel(vm6.FilteredGames) == "Delta,Kilo,Alpha,Bravo" && vm6.Games.Count == 5,
+            OrderLabel(vm6.FilteredGames));
+
+        // 10.2 取消隐藏并持久化 false
+        vm5Changed.Clear();
+        var unhideOmega = vm5.ToggleHidden(omega10);
+        Check("再次 ToggleHidden 取消隐藏 Omega 返回 true：Hidden=false、HiddenCount=0、恢复全量原序",
+            unhideOmega && !omega10.Hidden && vm5.HiddenCount == 0 && OrderLabel(vm5.FilteredGames) == "Delta,Kilo,Omega,Alpha,Bravo",
+            OrderLabel(vm5.FilteredGames));
+        Check("取消隐藏触发 HiddenCount 通知并持久化 false",
+            vm5Changed.Contains(nameof(MainViewModel.HiddenCount)) && ReadDisk().Single(g => g.Id == omega10.Id).Hidden == false && ReadDisk().Count(g => g.Hidden) == 0,
+            string.Join(",", ReadDisk().Select(g => g.Title + "=" + g.Hidden)));
+        var reloadUnhide = new LibraryStore();
+        reloadUnhide.Load();
+        Check("新 LibraryStore.Load 后 Omega.Hidden=false（全部 Hidden=false）", reloadUnhide.Games.All(g => !g.Hidden), OrderLabel(reloadUnhide.Games));
+
+        // 10.3 显示已隐藏：隐藏项保持排序位置
+        vm5.ToggleHidden(omega10); // 再次隐藏 Omega
+        vm5Changed.Clear();
+        vm5.LibraryShowHidden = true;
+        Check("开启显示已隐藏：ShowHidden=true，Omega 重新显示并保持排序位置 → Delta,Kilo,Omega,Alpha,Bravo",
+            vm5.LibraryShowHidden && vm5.FilteredGames.Count == 5 && vm5.FilteredGames.Single(g => g.Id == omega10.Id).Hidden &&
+            OrderLabel(vm5.FilteredGames) == "Delta,Kilo,Omega,Alpha,Bravo",
+            OrderLabel(vm5.FilteredGames));
+        Check("开启显示已隐藏触发 LibraryShowHidden / LibraryEmptyHint 通知并持久化 settings.json=true",
+            vm5Changed.Contains(nameof(MainViewModel.LibraryShowHidden)) && vm5Changed.Contains(nameof(MainViewModel.LibraryEmptyHint)) &&
+            ReadSettings().GetProperty("LibraryShowHidden").ValueKind == JsonValueKind.True,
+            "LibraryShowHidden=" + ReadSettings().GetProperty("LibraryShowHidden").GetRawText());
+        var bravo10 = vm5.Library.Games.Single(g => g.Id == "favorite-bravo");
+        Check("显示已隐藏下再隐藏 Bravo：两条隐藏、列表仍 5 个且顺序不变（隐藏项保持位置）",
+            vm5.ToggleHidden(bravo10) && vm5.HiddenCount == 2 && OrderLabel(vm5.FilteredGames) == "Delta,Kilo,Omega,Alpha,Bravo" &&
+            vm5.FilteredGames.Single(g => g.Id == bravo10.Id).Hidden,
+            OrderLabel(vm5.FilteredGames));
+        Check("显示已隐藏下取消隐藏 Bravo：HiddenCount=1，顺序仍不变",
+            vm5.ToggleHidden(bravo10) && !bravo10.Hidden && vm5.HiddenCount == 1 && OrderLabel(vm5.FilteredGames) == "Delta,Kilo,Omega,Alpha,Bravo",
+            OrderLabel(vm5.FilteredGames));
+
+        // 10.4 隐藏 + 仅收藏 + 搜索 + 排序组合
+        vm5.LibraryShowHidden = false;
+        Check("关闭显示已隐藏后：隐藏的 Omega 再次被排除 → Delta,Kilo,Alpha,Bravo（HiddenCount 仍 1）",
+            !vm5.LibraryShowHidden && OrderLabel(vm5.FilteredGames) == "Delta,Kilo,Alpha,Bravo" && vm5.HiddenCount == 1, OrderLabel(vm5.FilteredGames));
+        vm5.LibraryFavoriteOnly = true;
+        Check("隐藏+仅收藏（ShowHidden=false）：只显示未隐藏的收藏 Delta,Kilo；隐藏的未收藏 Omega 不出现",
+            OrderLabel(vm5.FilteredGames) == "Delta,Kilo" && vm5.FilteredGames.All(g => g.Favorite && !g.Hidden), OrderLabel(vm5.FilteredGames));
+        var kilo10 = vm5.Library.Games.Single(g => g.Id == "favorite-kilo");
+        Check("仅收藏开启时隐藏收藏项 Kilo：成功且 FilteredGames 只剩 Delta；FavoriteCount 仍 2、Kilo 条目仍在库",
+            vm5.ToggleHidden(kilo10) && kilo10.Hidden && vm5.HiddenCount == 2 && OrderLabel(vm5.FilteredGames) == "Delta" &&
+            vm5.FavoriteCount == 2 && vm5.Library.Games.Count == 5,
+            $"list={OrderLabel(vm5.FilteredGames)}; favorite={vm5.FavoriteCount}; hidden={vm5.HiddenCount}");
+        vm5.SearchText = "Ki";
+        Check("隐藏+仅收藏+搜索 Ki（仅匹配已隐藏的收藏 Kilo）：结果为空且不崩，收藏空态提示保留",
+            vm5.FilteredGames.Count == 0 && vm5.LibraryEmptyHint.Contains("没有收藏的游戏"), vm5.LibraryEmptyHint);
+        vm5.SearchText = "Om";
+        Check("隐藏+仅收藏+搜索 Om（仅匹配隐藏的未收藏 Omega）：结果为空", vm5.FilteredGames.Count == 0, OrderLabel(vm5.FilteredGames));
+        vm5.SearchText = "De";
+        Check("隐藏+仅收藏+搜索 De：命中未隐藏的收藏 Delta", OrderLabel(vm5.FilteredGames) == "Delta", OrderLabel(vm5.FilteredGames));
+        vm5.LibraryShowHidden = true;
+        Check("隐藏+仅收藏+搜索 De + 开启显示已隐藏：仍只显示 Delta（显示已隐藏不取消仅收藏）", OrderLabel(vm5.FilteredGames) == "Delta", OrderLabel(vm5.FilteredGames));
+        vm5.SearchText = "Ki";
+        Check("显示已隐藏+仅收藏+搜索 Ki：命中已隐藏的收藏 Kilo（Delta 不含 Ki）", OrderLabel(vm5.FilteredGames) == "Kilo", OrderLabel(vm5.FilteredGames));
+        vm5.SearchText = "";
+        Check("显示已隐藏+仅收藏+空搜索+排序 0：收藏集 Delta,Kilo（含隐藏），收藏优先→最近启动 → Delta,Kilo",
+            OrderLabel(vm5.FilteredGames) == "Delta,Kilo" && vm5.FilteredGames.All(g => g.Favorite) && vm5.FilteredGames.Any(g => g.Hidden), OrderLabel(vm5.FilteredGames));
+        vm5.LibraryFavoriteOnly = false;
+        Check("显示已隐藏+全量+排序 0：隐藏项按原排序位置 → Delta,Kilo,Omega,Alpha,Bravo",
+            OrderLabel(vm5.FilteredGames) == "Delta,Kilo,Omega,Alpha,Bravo", OrderLabel(vm5.FilteredGames));
+        vm5.LibrarySortMode = 1;
+        Check("显示已隐藏+排序 1=最近启动：隐藏项照常参与排序 → Omega,Delta,Alpha,Bravo,Kilo",
+            OrderLabel(vm5.FilteredGames) == "Omega,Delta,Alpha,Bravo,Kilo", OrderLabel(vm5.FilteredGames));
+        vm5.LibrarySortMode = 2;
+        Check("显示已隐藏+排序 2=名称 A→Z（含隐藏 Omega/Kilo）→ Alpha,Bravo,Delta,Kilo,Omega",
+            OrderLabel(vm5.FilteredGames) == "Alpha,Bravo,Delta,Kilo,Omega", OrderLabel(vm5.FilteredGames));
+        vm5.LibrarySortMode = 3;
+        Check("显示已隐藏+排序 3=名称 Z→A（含隐藏 Omega/Kilo）→ Omega,Kilo,Delta,Bravo,Alpha",
+            OrderLabel(vm5.FilteredGames) == "Omega,Kilo,Delta,Bravo,Alpha", OrderLabel(vm5.FilteredGames));
+        vm5.LibrarySortMode = 0;
+        Check("回到排序 0 全量含隐藏：Delta,Kilo,Omega,Alpha,Bravo",
+            OrderLabel(vm5.FilteredGames) == "Delta,Kilo,Omega,Alpha,Bravo", OrderLabel(vm5.FilteredGames));
+
+        // 10.5 全部隐藏空态 + ShowHidden 开启/关闭 + 重启持久化
+        var delta10 = vm5.Library.Games.Single(g => g.Id == "favorite-delta");
+        var alpha10 = vm5.Library.Games.Single(g => g.Id == "favorite-alpha");
+        Check("隐藏剩余三条 Delta/Alpha/Bravo 成功 → HiddenCount=5，全库 5 条仍在 Games/Library",
+            vm5.ToggleHidden(delta10) && vm5.ToggleHidden(alpha10) && vm5.ToggleHidden(bravo10) && vm5.HiddenCount == 5 &&
+            vm5.Games.Count == 5 && vm5.Library.Games.Count == 5 && vm5.Games.All(g => g.Hidden),
+            $"hidden={vm5.HiddenCount}; list={OrderLabel(vm5.FilteredGames)}");
+        vm5.LibraryShowHidden = false;
+        Check("全部隐藏且 ShowHidden=false：FilteredGames 为空，LibraryEmptyHint 给出全隐藏引导",
+            vm5.FilteredGames.Count == 0 && vm5.LibraryEmptyHint == "当前有 5 个已隐藏的游戏，开启「显示已隐藏」可查看。",
+            vm5.LibraryEmptyHint);
+        vm5.LibraryFavoriteOnly = true;
+        Check("全隐藏空态优先于仅收藏空态（即使 FavoriteOnly=true 仍显示全隐藏引导）",
+            vm5.FilteredGames.Count == 0 && vm5.LibraryEmptyHint == "当前有 5 个已隐藏的游戏，开启「显示已隐藏」可查看。", vm5.LibraryEmptyHint);
+        vm5.LibraryFavoriteOnly = false;
+        vm5.LibraryShowHidden = true;
+        Check("全隐藏时开启显示已隐藏：全部 5 个重新可见，顺序 Delta,Kilo,Omega,Alpha,Bravo，HiddenCount=5，LibraryEmptyHint 不再返回全隐藏句",
+            vm5.FilteredGames.Count == 5 && OrderLabel(vm5.FilteredGames) == "Delta,Kilo,Omega,Alpha,Bravo" && vm5.HiddenCount == 5 &&
+            vm5.LibraryEmptyHint == "当前搜索或筛选条件下没有游戏，可清除条件后查看全部。", OrderLabel(vm5.FilteredGames));
+        var ui7 = new TestUi();
+        var vm7 = new MainViewModel(ui7);
+        Check("重启（vm7）恢复 LibraryShowHidden=true：5 条全部 Hidden=true 且全部可见、Delta/Kilo 仍收藏、排序 0",
+            vm7.LibraryShowHidden && vm7.HiddenCount == 5 && vm7.Games.Count == 5 && vm7.FilteredGames.Count == 5 &&
+            vm7.FilteredGames.All(g => g.Hidden) && vm7.FavoriteCount == 2 && OrderLabel(vm7.FilteredGames) == "Delta,Kilo,Omega,Alpha,Bravo",
+            $"showHidden={vm7.LibraryShowHidden}; hidden={vm7.HiddenCount}; list={OrderLabel(vm7.FilteredGames)}");
+        vm7.LibraryShowHidden = false;
+        Check("vm7 关闭显示已隐藏：FilteredGames 为空，HiddenCount=5，空态为全隐藏引导并持久化 false",
+            !vm7.LibraryShowHidden && vm7.FilteredGames.Count == 0 && vm7.HiddenCount == 5 &&
+            vm7.LibraryEmptyHint == "当前有 5 个已隐藏的游戏，开启「显示已隐藏」可查看。" &&
+            ReadSettings().GetProperty("LibraryShowHidden").ValueKind == JsonValueKind.False, vm7.LibraryEmptyHint);
+        var ui8 = new TestUi();
+        var vm8 = new MainViewModel(ui8);
+        Check("重启（vm8）恢复 LibraryShowHidden=false：全部隐藏被默认排除、HiddenCount=5、空态全隐藏句",
+            !vm8.LibraryShowHidden && vm8.FilteredGames.Count == 0 && vm8.HiddenCount == 5 && vm8.Games.Count == 5 &&
+            vm8.LibraryEmptyHint == "当前有 5 个已隐藏的游戏，开启「显示已隐藏」可查看。", vm8.LibraryEmptyHint);
+
+        // 10.6 隐藏保存失败回滚：独占 library.json 使 Library.Load 失败 → IsWriteBlocked → TrySaveLibrary 抛 StorageWriteException
+        foreach (var g in vm5.Library.Games.ToList()) if (g.Hidden) vm5.ToggleHidden(g);
+        vm5.LibraryShowHidden = false;
+        vm5.LibrarySortMode = 0;
+        vm5.LibraryFavoriteOnly = false;
+        vm5.SearchText = "";
+        Check("准备隐藏回滚测试：vm5 全员取消隐藏、ShowHidden=false → HiddenCount=0、全量原序",
+            vm5.HiddenCount == 0 && !vm5.LibraryShowHidden && OrderLabel(vm5.FilteredGames) == "Delta,Kilo,Omega,Alpha,Bravo",
+            OrderLabel(vm5.FilteredGames));
+        var alphaBefore = vm5.Library.Games.Single(g => g.Id == "favorite-alpha");
+        var orderBeforeHideFail = OrderLabel(vm5.FilteredGames);
+        var bytesBeforeHideFail = File.ReadAllBytes(AppPaths.LibraryFile);
+        int errBeforeHide = ui5.Errors.Count;
+        var logBeforeHide = ReadLogs();
+        using (var holdLib = new FileStream(AppPaths.LibraryFile, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            vm5.Refresh();
+            Check("独占 library.json 后 Refresh：Library.IsWriteBlocked=true 且 5 条/原顺序仍在内存",
+                vm5.Library.IsWriteBlocked && vm5.Games.Count == 5 && OrderLabel(vm5.FilteredGames) == orderBeforeHideFail, vm5.Library.LastLoadError ?? "");
+            var hiddenWhenBlocked = vm5.ToggleHidden(alphaBefore);
+            Check("禁写时 ToggleHidden 返回 false（不假成功）", !hiddenWhenBlocked, vm5.StatusText);
+            Check("Hidden 已回滚为 false（Library/Games/FilteredGames 三处）、HiddenCount 仍 0",
+                !alphaBefore.Hidden && vm5.Library.Games.All(g => !g.Hidden) && vm5.FilteredGames.All(g => !g.Hidden) && vm5.HiddenCount == 0,
+                alphaBefore.Hidden.ToString());
+            Check("隐藏失败后可见顺序不变", OrderLabel(vm5.FilteredGames) == orderBeforeHideFail, OrderLabel(vm5.FilteredGames));
+            Check("Ui.Error 收到一次「保存隐藏状态失败」", ui5.Errors.Count == errBeforeHide + 1 && ui5.Errors[^1].Contains("保存隐藏状态失败"), ui5.Errors.Count > errBeforeHide ? ui5.Errors[^1] : "无新错误");
+            Check("StatusText 明确未保存/隐藏状态未改变且无成功文案",
+                vm5.StatusText.Contains("隐藏未保存") && vm5.StatusText.Contains("隐藏状态未改变") && !vm5.StatusText.Contains("已隐藏《"), vm5.StatusText);
+            Check("日志记录 ERROR 保存隐藏状态失败", ReadLogs().Length > logBeforeHide.Length && ReadLogs().Contains("保存隐藏状态失败"), "logs=" + Directory.GetFiles(AppPaths.LogsDir).Length);
+        }
+        Check("隐藏失败后磁盘 library.json 字节与点击前完全一致", bytesBeforeHideFail.AsSpan().SequenceEqual(File.ReadAllBytes(AppPaths.LibraryFile)), "bytes=" + bytesBeforeHideFail.Length);
+        var reloadHideFail = new LibraryStore();
+        reloadHideFail.Load();
+        Check("重读磁盘仍全部 Hidden=false", reloadHideFail.Games.All(g => !g.Hidden), string.Join(",", reloadHideFail.Games.Select(g => g.Title + "=" + g.Hidden)));
+        vm5.Refresh();
+        Check("释放文件后 Refresh 解除禁写", !vm5.Library.IsWriteBlocked, vm5.StatusText);
+
+        // 10.7 显示已隐藏设置保存失败回滚：写坏 settings.json → SettingsStore.Save 抛 StorageWriteException
+        var showHiddenAlpha = vm5.Library.Games.Single(g => g.Id == "favorite-alpha");
+        var goodSettings10 = File.ReadAllBytes(AppPaths.SettingsFile);
+        var corruptSettings10 = "{ \"LibraryShowHidden\": 这不是合法 JSON";
+        WriteUtf8(AppPaths.SettingsFile, corruptSettings10);
+        int errBeforeShowHidden = ui5.Errors.Count;
+        vm5Changed.Clear();
+        vm5.LibraryShowHidden = true;
+        Check("settings 损坏时开启显示已隐藏失败并回滚：LibraryShowHidden 仍 false、顺序不变",
+            !vm5.LibraryShowHidden && OrderLabel(vm5.FilteredGames) == "Delta,Kilo,Omega,Alpha,Bravo",
+            vm5.LibraryShowHidden + " | " + OrderLabel(vm5.FilteredGames));
+        Check("显示已隐藏保存失败：属性通知回弹 + StatusText 明确未保存 + 日志记录",
+            vm5Changed.Contains(nameof(MainViewModel.LibraryShowHidden)) && vm5.StatusText.Contains("「显示已隐藏」未保存") && vm5.StatusText.Contains("显示范围") &&
+            ReadLogs().Contains("保存显示已隐藏失败"), vm5.StatusText);
+        Check("显示已隐藏设置保存失败不调用 Ui.Error/不弹模态框", ui5.Errors.Count == errBeforeShowHidden, "Ui.Error 增量=" + (ui5.Errors.Count - errBeforeShowHidden));
+        Check("显示已隐藏保存失败后损坏 settings 文本未被覆盖", File.ReadAllText(AppPaths.SettingsFile, Encoding.UTF8) == corruptSettings10, "len=" + File.ReadAllText(AppPaths.SettingsFile, Encoding.UTF8).Length);
+        File.WriteAllBytes(AppPaths.SettingsFile, goodSettings10);
+        vm5.LibraryShowHidden = true;
+        Check("恢复有效 settings 后开启显示已隐藏保存成功并落盘 true", vm5.LibraryShowHidden && ReadSettings().GetProperty("LibraryShowHidden").ValueKind == JsonValueKind.True,
+            "LibraryShowHidden=" + ReadSettings().GetProperty("LibraryShowHidden").GetRawText());
+        vm5.ToggleHiddenCommand.Execute(showHiddenAlpha);
+        Check("命令入口 ToggleHiddenCommand 可执行并切换隐藏（隐藏 Alpha）",
+            vm5.ToggleHiddenCommand.CanExecute(showHiddenAlpha) && showHiddenAlpha.Hidden && vm5.HiddenCount == 1, "HiddenCount=" + vm5.HiddenCount);
+        Check("ToggleHidden(null) / 不存在的 Id 返回 false 且不改 HiddenCount",
+            !vm5.ToggleHidden(null) && !vm5.ToggleHidden(new GameEntry { Id = "not-in-library" }) && vm5.HiddenCount == 1, "HiddenCount=" + vm5.HiddenCount);
+
+        // 清理式收尾：取消 Alpha 隐藏、恢复默认显示设置，确认可正常往返
+        vm5.ToggleHidden(showHiddenAlpha);
+        vm5.LibraryShowHidden = false;
+        Check("收尾：取消隐藏 Alpha、关闭显示已隐藏 → HiddenCount=0、ShowHidden=false、全量恢复 Delta,Kilo,Omega,Alpha,Bravo",
+            vm5.HiddenCount == 0 && !vm5.LibraryShowHidden && OrderLabel(vm5.FilteredGames) == "Delta,Kilo,Omega,Alpha,Bravo" &&
+            ReadSettings().GetProperty("LibraryShowHidden").ValueKind == JsonValueKind.False, OrderLabel(vm5.FilteredGames));
+        vm5.PropertyChanged -= OnVm5Changed;
+
+        Section("11. XAML/代码静态检查（隐藏游戏控件/按钮/标记/绑定）");
+        var root3 = FindRepoRoot();
+        if (root3 is null) Check("找到仓库根做隐藏功能静态检查", false, "未找到仓库");
+        else
+        {
+            var xaml = File.ReadAllText(Path.Combine(root3, "src", "GTBox.App", "Views", "ConstructivistShellWindow.xaml"));
+            var shellCode = File.ReadAllText(Path.Combine(root3, "src", "GTBox.App", "Views", "ConstructivistShellWindow.xaml.cs"));
+            var vmCode = File.ReadAllText(Path.Combine(root3, "src", "GTBox.App", "MainViewModel.cs"));
+            var coreCode = File.ReadAllText(Path.Combine(root3, "src", "GTBox.Core", "AppEnvironment.cs"));
+            var modelsCode = File.ReadAllText(Path.Combine(root3, "src", "GTBox.Core", "Models.cs"));
+            Check("Models：GameEntry 新增 public bool Hidden（自然 JSON 持久化，旧库缺字段默认 false）",
+                modelsCode.Contains("public bool Hidden { get; set; }") && !modelsCode.Contains("[JsonIgnore] public bool Hidden"), "GameEntry.Hidden");
+            Check("AppSettings：新增 LibraryShowHidden 字段",
+                coreCode.Contains("public bool LibraryShowHidden { get; set; }"), "AppSettings.LibraryShowHidden");
+            Check("XAML：显示已隐藏 CheckBox 使用 CCheck、绑定 LibraryShowHidden TwoWay、中文 Name/Aid",
+                xaml.Contains("Style=\"{StaticResource CCheck}\" IsChecked=\"{Binding LibraryShowHidden, Mode=TwoWay}\"") &&
+                xaml.Contains("Content=\"显示已隐藏\"") && xaml.Contains("AutomationProperties.AutomationId=\"LibraryShowHiddenCheck\"") &&
+                xaml.Contains("AutomationProperties.Name=\"显示已隐藏\""), "LibraryShowHiddenCheck");
+            Check("XAML：卡片隐藏按钮 CardHideButton 绑定 OnCardHideClick / HideAutomationName / HideToolTip / HideLabel",
+                xaml.Contains("Click=\"OnCardHideClick\"") && xaml.Contains("AutomationProperties.AutomationId=\"CardHideButton\"") &&
+                xaml.Contains("AutomationProperties.Name=\"{Binding HideAutomationName}\"") && xaml.Contains("ToolTip=\"{Binding HideToolTip}\"") &&
+                xaml.Contains("Text=\"{Binding HideLabel}\""), "CardHideButton");
+            Check("XAML：已隐藏红色标记条 CardHiddenBadge + Visibility 绑定 + IsHidden 标题灰化 DataTrigger",
+                xaml.Contains("AutomationProperties.AutomationId=\"CardHiddenBadge\"") && xaml.Contains("Visibility=\"{Binding HiddenBadgeVisibility}\"") &&
+                xaml.Contains("Text=\"已隐藏\"") && xaml.Contains("<DataTrigger Binding=\"{Binding IsHidden}\" Value=\"True\">") &&
+                xaml.Contains("<Setter Property=\"Foreground\" Value=\"#8A8170\"/>"), "CardHiddenBadge");
+            Check("Shell：LibraryCard 隐藏派生属性/通知 + 缓存条件含 Hidden + OnCardHideClick 调 VM.ToggleHidden",
+                shellCode.Contains("public bool IsHidden => Game.Hidden;") && shellCode.Contains("HideLabel => IsHidden ? \"取消隐藏\" : \"隐藏\"") &&
+                shellCode.Contains("HideAutomationName => IsHidden ? \"取消隐藏\" : \"隐藏\"") && shellCode.Contains("public void NotifyHiddenChanged()") &&
+                shellCode.Contains("old.Game.Hidden == g.Hidden") && shellCode.Contains("_vm.ToggleHidden(card.Game);") &&
+                shellCode.Contains("card.NotifyHiddenChanged();") && shellCode.Contains("private void OnCardHideClick"), "Shell hidden");
+            Check("VM：ToggleHidden 按 Id 定位 live 对象、TrySaveLibrary(\"保存隐藏状态\")、失败回滚 + 未保存文案",
+                vmCode.Contains("public bool ToggleHidden(GameEntry? game)") && vmCode.Contains("TrySaveLibrary(\"保存隐藏状态\")") &&
+                vmCode.Contains("live.Hidden = oldValue;") && vmCode.Contains("隐藏未保存，隐藏状态未改变"), "ToggleHidden");
+            Check("VM：ToggleHiddenCommand / HiddenCount 构造注册并公开",
+                vmCode.Contains("ToggleHiddenCommand = new RelayCommand(p => ToggleHidden(p as GameEntry));") &&
+                vmCode.Contains("public RelayCommand ToggleHiddenCommand { get; }") && vmCode.Contains("public int HiddenCount => Games.Count(g => g.Hidden);"), "ToggleHiddenCommand/HiddenCount");
+            Check("VM：LibraryShowHidden 用 TrySaveSettings(\"保存显示已隐藏\")，失败回滚并提示",
+                vmCode.Contains("public bool LibraryShowHidden") && vmCode.Contains("TrySaveSettings(\"保存显示已隐藏\", showDialog: false)") &&
+                vmCode.Contains("Settings.LibraryShowHidden = !value;") && vmCode.Contains("「显示已隐藏」未保存，已恢复为原来的显示范围"), "LibraryShowHidden");
+            Check("VM：RebuildFilteredGames 默认排除 Hidden；全隐藏空态文案含 N 与引导",
+                vmCode.Contains("if (!LibraryShowHidden) q = q.Where(g => !g.Hidden);") &&
+                vmCode.Contains("当前有 {HiddenCount} 个已隐藏的游戏，开启「显示已隐藏」可查看。"), "hidden filter/empty hint");
         }
     }
 

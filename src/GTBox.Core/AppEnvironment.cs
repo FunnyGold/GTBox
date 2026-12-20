@@ -152,6 +152,8 @@ public sealed class AppSettings
     public bool LibraryFavoriteOnly { get; set; }
     /// <summary>游戏库排序方式：0=收藏优先→最近启动→标题（默认）；1=最近启动→标题；2=名称 A→Z；3=名称 Z→A。旧 settings 缺字段按 0。</summary>
     public int LibrarySortMode { get; set; }
+    /// <summary>游戏库是否显示已隐藏的游戏（默认 false，默认排除 Hidden=true；旧 settings 缺该字段按 false）。</summary>
+    public bool LibraryShowHidden { get; set; }
     /// <summary>送翻前保护控制码（\N[1]、%1、&lt;br&gt; 之类），翻完还原。</summary>
     public bool ProtectControlCodes { get; set; } = true;
     /// <summary>更新清单地址（默认 GitHub Release 的 latest/download）。</summary>

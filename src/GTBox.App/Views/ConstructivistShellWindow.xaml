@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.87.14" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.87.15" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -296,7 +296,7 @@
                         </StackPanel>
                     </Grid>
 
-                    <!-- 筛选 chips + 仅显示收藏 + 排序方式；WrapPanel 在窄窗口自动换到下一行，不挤压既有 chips 或卡片区。 -->
+                    <!-- 筛选 chips + 仅显示收藏 + 显示已隐藏 + 排序方式；WrapPanel 在窄窗口自动换到下一行，不挤压既有 chips 或卡片区。 -->
                     <WrapPanel Grid.Row="3" Margin="0,16,0,0" VerticalAlignment="Center">
                         <Button Tag="0" Click="OnLibraryFilterClick" Style="{StaticResource CButtonInk}" Padding="14,4" MinHeight="28" Margin="0,0,6,0">
                             <TextBlock x:Name="ChipAllText" Text="全部" FontSize="11.5" FontWeight="Bold"/>
@@ -314,11 +314,17 @@
                             <TextBlock x:Name="ChipBrokenText" Text="不可运行" Foreground="#17140F" FontSize="11.5" FontWeight="Bold"/>
                         </Button>
                         <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding LibraryFavoriteOnly, Mode=TwoWay}"
-                                  Content="仅显示收藏" Margin="16,0,0,0" VerticalAlignment="Center"
+                                  Content="仅显示收藏" Margin="14,0,0,0" VerticalAlignment="Center"
                                   Foreground="#17140F" ToolTip="只显示已收藏的游戏；关闭则显示全部。没有收藏时库页给出空态引导"
                                   AutomationProperties.AutomationId="LibraryFavoriteOnlyCheck"
                                   AutomationProperties.Name="仅显示收藏"/>
-                        <ComboBox Style="{StaticResource CCombo}" Width="170" MinHeight="30" Height="30" Margin="14,0,0,0" VerticalAlignment="Center"
+                        <!-- 显示已隐藏：默认关闭（不显示 Hidden=true 项）；开启后隐藏项保持排序位置并带红色已隐藏标记。 -->
+                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding LibraryShowHidden, Mode=TwoWay}"
+                                  Content="显示已隐藏" Margin="12,0,0,0" VerticalAlignment="Center"
+                                  Foreground="#17140F" ToolTip="显示已隐藏的游戏（卡片带红色「已隐藏」标记，可点「取消隐藏」恢复）；关闭时隐藏项不出现在游戏库列表"
+                                  AutomationProperties.AutomationId="LibraryShowHiddenCheck"
+                                  AutomationProperties.Name="显示已隐藏"/>
+                        <ComboBox Style="{StaticResource CCombo}" Width="170" MinHeight="30" Height="30" Margin="12,0,0,0" VerticalAlignment="Center"
                                   ItemsSource="{Binding LibrarySortOptions}" SelectedIndex="{Binding LibrarySortMode, Mode=TwoWay}"
                                   ToolTip="选择游戏库排序方式（收藏优先 / 最近启动 / 名称 A→Z / 名称 Z→A）"
                                   AutomationProperties.AutomationId="LibrarySortCombo"
@@ -329,7 +335,7 @@
                                 </DataTemplate>
                             </ComboBox.ItemTemplate>
                         </ComboBox>
-                        <TextBlock Text="{Binding LibrarySortDescription}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="12,0,0,0"
+                        <TextBlock Text="{Binding LibrarySortDescription}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="10,0,0,0"
                                    AutomationProperties.AutomationId="LibrarySortDescription"
                                    AutomationProperties.Name="{Binding LibrarySortDescription}"/>
                     </WrapPanel>
@@ -450,14 +456,33 @@
                                                     <TextBlock Text="{Binding EngineName}" Foreground="#A69A82" FontSize="10.5" FontWeight="Bold"
                                                                HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="4"/>
                                                     <Image Source="{Binding CoverPath, Converter={StaticResource Cover}}" Stretch="UniformToFill"/>
+                                                    <!-- 已隐藏卡片封面底部的红色标记条；只在 Hidden=true 且开启「显示已隐藏」时可见。 -->
+                                                    <Border VerticalAlignment="Bottom" Background="#C8251C" Padding="0,1"
+                                                            Visibility="{Binding HiddenBadgeVisibility}"
+                                                            AutomationProperties.AutomationId="CardHiddenBadge"
+                                                            AutomationProperties.Name="已隐藏">
+                                                        <TextBlock Text="已隐藏" Foreground="#FFFFFF" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                                    </Border>
                                                 </Grid>
                                             </Border>
                                             <StackPanel Grid.Column="2">
                                                 <Border Background="#17140F" Padding="8,2" HorizontalAlignment="Left">
                                                     <TextBlock Text="{Binding EngineName}" Foreground="#F5EEE0" FontFamily="Consolas" FontSize="9.5" FontWeight="Bold"/>
                                                 </Border>
-                                                <TextBlock Text="{Binding Title}" Foreground="#17140F" FontFamily="Microsoft YaHei" FontWeight="Bold" FontSize="15"
-                                                           Margin="0,8,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}"/>
+                                                <TextBlock Text="{Binding Title}" FontFamily="Microsoft YaHei" FontWeight="Bold" FontSize="15"
+                                                           Margin="0,8,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="#17140F"/>
+                                                            <Style.Triggers>
+                                                                <!-- 已隐藏卡片标题灰化（仅当开启「显示已隐藏」时这类卡片可见）。 -->
+                                                                <DataTrigger Binding="{Binding IsHidden}" Value="True">
+                                                                    <Setter Property="Foreground" Value="#8A8170"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
                                                 <TextBlock Text="{Binding Meta}" Foreground="#6E6758" FontSize="10.5" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
                                                 <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
                                                     <Rectangle Width="6" Height="6" Fill="{Binding StatusBrush}" VerticalAlignment="Center" Margin="0,0,5,0"/>
@@ -547,6 +572,35 @@
                                                         <TextBlock Text="{Binding FavoriteLabel}" FontSize="10" FontWeight="Bold"
                                                                    Margin="2,0,0,0" VerticalAlignment="Center"/>
                                                     </StackPanel>
+                                                </Button>
+                                                <!-- 隐藏：未隐藏纸底黑边墨字；已隐藏墨底纸白字，按钮文字变「取消隐藏」。高度 24 最小化，三按钮总高 96 ≤ 封面 100，不改卡片高度。 -->
+                                                <Button Width="52" Height="24" MinHeight="0" Padding="0" Margin="0,4,0,0"
+                                                        HorizontalAlignment="Right" FontSize="9.5" FontWeight="Bold"
+                                                        Tag="{Binding}" Click="OnCardHideClick"
+                                                        ToolTip="{Binding HideToolTip}"
+                                                        AutomationProperties.AutomationId="CardHideButton"
+                                                        AutomationProperties.Name="{Binding HideAutomationName}">
+                                                    <Button.Style>
+                                                        <Style TargetType="Button" BasedOn="{StaticResource CButtonPaper}">
+                                                            <Setter Property="Background" Value="#EFE6D4"/>
+                                                            <Setter Property="Foreground" Value="#17140F"/>
+                                                            <Setter Property="BorderBrush" Value="#17140F"/>
+                                                            <Style.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter Property="BorderBrush" Value="#C8251C"/>
+                                                                    <Setter Property="Foreground" Value="#C8251C"/>
+                                                                </Trigger>
+                                                                <!-- 已隐藏声明在后：同时悬停时仍保持墨底纸白字可读。 -->
+                                                                <DataTrigger Binding="{Binding IsHidden}" Value="True">
+                                                                    <Setter Property="Background" Value="#17140F"/>
+                                                                    <Setter Property="Foreground" Value="#F5EEE0"/>
+                                                                    <Setter Property="BorderBrush" Value="#17140F"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Button.Style>
+                                                    <TextBlock Text="{Binding HideLabel}" FontSize="9.5" FontWeight="Bold"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                 </Button>
                                             </StackPanel>
                                         </Grid>

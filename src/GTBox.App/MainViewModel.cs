@@ -84,6 +84,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         OpenGameFolderCommand = new RelayCommand(() => { if (SelectedGame != null) Ui.OpenFolder(SelectedGame.RootDir); }, () => SelectedGame != null);
         OpenDataFolderCommand = new RelayCommand(() => Ui.OpenFolder(AppPaths.DataDir));
         ToggleFavoriteCommand = new RelayCommand(p => ToggleFavorite(p as GameEntry));
+        ToggleHiddenCommand = new RelayCommand(p => ToggleHidden(p as GameEntry));
         PickUnityFontCommand = new RelayCommand(() =>
         {
             var dlg = new Microsoft.Win32.OpenFileDialog
@@ -551,6 +552,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public RelayCommand OpenDataFolderCommand { get; }
     /// <summary>切换收藏并保存；参数为 GameEntry（传库外副本时按 Id 定位库内对象）。</summary>
     public RelayCommand ToggleFavoriteCommand { get; }
+    /// <summary>切换隐藏并保存；参数为 GameEntry（传库外副本时按 Id 定位库内对象）。</summary>
+    public RelayCommand ToggleHiddenCommand { get; }
 
     /// <summary>选 Unity 中文字体（TTF/OTF）。</summary>
     public RelayCommand PickUnityFontCommand { get; }
@@ -1766,6 +1769,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         RebuildFilteredGames();
         OnPropertyChanged(nameof(GameCountText));
         OnPropertyChanged(nameof(FavoriteCount));
+        OnPropertyChanged(nameof(HiddenCount));
         StatusText = Library.IsWriteBlocked
             ? "游戏库读取失败，已禁止写入并保留原文件；请稍后重试"
             : $"已刷新，共 {Games.Count} 个游戏";
@@ -1775,6 +1779,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
     /// <summary>当前库内已收藏数量（只读统计，不改变“全部游戏”的计数口径）。</summary>
     public int FavoriteCount => Games.Count(g => g.Favorite);
+    /// <summary>当前库内已隐藏数量（Games 是完整库集合；隐藏仅影响 FilteredGames 的默认可见性）。</summary>
+    public int HiddenCount => Games.Count(g => g.Hidden);
 
     // ───────────── 游戏库收藏筛选 / 排序方式（持久化到 AppSettings） ─────────────
 
@@ -1857,12 +1863,44 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
     }
 
-    /// <summary>库页空态说明：只收藏开启且整个库都没有收藏时给出引导；其余沿用既有说明。</summary>
-    public string LibraryEmptyHint => LibraryFavoriteOnly
-        ? (Games.Any(g => g.Favorite)
-            ? "当前搜索或筛选条件下没有收藏的游戏，可清除条件后查看全部。"
-            : "还没有收藏的游戏：点击卡片上的「☆ 收藏」加入收藏，之后可在这里只看收藏。")
-        : "当前搜索或筛选条件下没有游戏，可清除条件后查看全部。";
+    /// <summary>
+    /// “显示已隐藏”开关（默认 false 时 FilteredGames 排除 Hidden=true 的游戏；开启后隐藏项按原排序位置显示）。
+    /// 与收藏筛选一致：同步保存 settings.json，失败回滚旧值并提示未保存（不调用 Ui.Error 弹框）。
+    /// </summary>
+    public bool LibraryShowHidden
+    {
+        get => Settings.LibraryShowHidden;
+        set
+        {
+            if (Settings.LibraryShowHidden == value) return;
+            Settings.LibraryShowHidden = value;
+            if (!TrySaveSettings("保存显示已隐藏", showDialog: false))
+            {
+                Settings.LibraryShowHidden = !value;
+                OnPropertyChanged();
+                StatusText = "「显示已隐藏」未保存，已恢复为原来的显示范围（原设置未被覆盖）";
+                return;
+            }
+            OnPropertyChanged();
+            RebuildFilteredGames();
+            StatusText = value ? "已开启「显示已隐藏」，已隐藏的游戏按原排序位置显示" : "已关闭「显示已隐藏」，隐藏的游戏不再显示";
+        }
+    }
+
+    /// <summary>库页空态说明：全部游戏都被隐藏时引导开启「显示已隐藏」；否则延续仅收藏/通用说明。</summary>
+    public string LibraryEmptyHint
+    {
+        get
+        {
+            if (!LibraryShowHidden && Games.Count > 0 && Games.All(g => g.Hidden))
+                return $"当前有 {HiddenCount} 个已隐藏的游戏，开启「显示已隐藏」可查看。";
+            return LibraryFavoriteOnly
+                ? (Games.Any(g => g.Favorite)
+                    ? "当前搜索或筛选条件下没有收藏的游戏，可清除条件后查看全部。"
+                    : "还没有收藏的游戏：点击卡片上的「☆ 收藏」加入收藏，之后可在这里只看收藏。")
+                : "当前搜索或筛选条件下没有游戏，可清除条件后查看全部。";
+        }
+    }
 
     /// <summary>
     /// 统一排序：0=收藏优先→最近启动↓→标题↑；1=最近启动↓→标题↑；2=名称 A→Z；3=名称 Z→A。
@@ -1906,6 +1944,35 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         return true;
     }
 
+    /// <summary>
+    /// 隐藏 / 取消隐藏：只改 GameEntry.Hidden 并走 Library.Save 持久化，不删除库条目、游戏文件或翻译项目。
+    /// 保存失败（StorageWriteException）回滚 Hidden 并 Ui.Error/日志/状态栏提示，不改变顺序；
+    /// 成功后重建 FilteredGames 并按 LibraryShowHidden 决定是否从当前列表隐藏（Games/Library 仍保留该对象）。
+    /// </summary>
+    public bool ToggleHidden(GameEntry? game)
+    {
+        if (game is null) return false;
+        var live = Library.Games.FirstOrDefault(g => string.Equals(g.Id, game.Id, StringComparison.OrdinalIgnoreCase));
+        if (live is null) return false;
+        var oldValue = live.Hidden;
+        live.Hidden = !oldValue;
+        if (!TrySaveLibrary("保存隐藏状态"))
+        {
+            live.Hidden = oldValue;
+            OnPropertyChanged(nameof(HiddenCount));
+            StatusText = oldValue
+                ? "取消隐藏未保存，已恢复为已隐藏状态（原游戏库未被覆盖）"
+                : "隐藏未保存，隐藏状态未改变（原游戏库未被覆盖）";
+            return false;
+        }
+        StatusText = live.Hidden
+            ? $"已隐藏《{live.DisplayTitle}》，可在「显示已隐藏」中查看"
+            : $"已取消隐藏《{live.DisplayTitle}》";
+        RebuildFilteredGames();
+        OnPropertyChanged(nameof(HiddenCount));
+        return true;
+    }
+
     private async Task RemoveGameAsync()
     {
         if (SelectedGame is null) return;
@@ -1922,6 +1989,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         RebuildFilteredGames();
         OnPropertyChanged(nameof(GameCountText));
         OnPropertyChanged(nameof(FavoriteCount));
+        OnPropertyChanged(nameof(HiddenCount));
         await Task.CompletedTask;
     }
 
@@ -1990,12 +2058,13 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         FilteredGames.Clear();
         var q = Games.AsEnumerable();
+        if (!LibraryShowHidden) q = q.Where(g => !g.Hidden);
         if (LibraryFavoriteOnly) q = q.Where(g => g.Favorite);
         if (!string.IsNullOrWhiteSpace(SearchText))
             q = q.Where(g => g.DisplayTitle.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
                              g.Title.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
                              g.EngineName.Contains(SearchText, StringComparison.OrdinalIgnoreCase));
-        // 搜索/仅收藏只决定命中集合；排序由当前选中的排序方式决定（默认仍为收藏优先→最近启动→标题）。
+        // 隐藏（默认排除）/仅收藏/搜索只决定命中集合且取交集；排序由当前选中的排序方式决定（隐藏项开启显示后保持原排序位置）。
         foreach (var g in OrderLibraryGames(q, LibrarySortMode))
             FilteredGames.Add(g);
         OnPropertyChanged(nameof(LibraryEmptyHint));

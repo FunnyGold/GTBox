@@ -1,13 +1,13 @@
-游戏库收藏功能 Release harness  2026-12-20 16:42:55
-隔离数据目录：C:\Users\Administrator\AppData\Local\Temp\gtbox-library-favorite-20928-4af73c99
+游戏库收藏功能 Release harness  2026-12-20 17:22:22
+隔离数据目录：C:\Users\Administrator\AppData\Local\Temp\gtbox-library-favorite-28492-1c378b77
 （GTBOX_DATA_DIR 指向此次临时目录；不读写真实 GTBox 数据、不访问网络、不启动游戏。）
 
 
-— 0. 旧库默认 Favorite=false 与既有排序 —
-PASS 预置旧库 JSON 不含 Favorite 字段  [1661 chars]
-PASS 加载后 3 个游戏、全部 Favorite=false（Games 与 Library 都是）  [Omega,Delta,Kilo]
+— 0. 旧库默认 Favorite=false / Hidden=false 与既有排序 —
+PASS 预置旧库 JSON 不含 Favorite / Hidden 字段  [1679 chars]
+PASS 加载后 3 个游戏、全部 Favorite=false、Hidden=false（Games 与 Library 都是）  [Omega,Delta,Kilo]
 PASS 初始顺序保持 LastLaunchAt 降序 Omega>Delta>Kilo  [Omega,Delta,Kilo]
-PASS FavoriteCount 初始为 0  [0]
+PASS FavoriteCount / HiddenCount 初始为 0、LibraryShowHidden 默认 false  [favorite=0; hidden=0]
 
 — 1. 收藏切换与持久化 / 重启仍生效 —
 PASS ToggleFavorite 收藏返回 true  [已收藏《Delta》，已优先排在游戏库最前]
@@ -46,26 +46,26 @@ PASS 收藏 Bravo 置顶；未收藏仍 Omega,Delta,Alpha,Kilo（Alpha 仍在 Br
 PASS 取消 Bravo 收藏恢复原序 Omega,Delta,Alpha,Bravo,Kilo  [Omega,Delta,Alpha,Bravo,Kilo]
 
 — 5. 保存失败回滚（一）：独占原库使 Refresh 后 Library 禁写，Toggle 走 StorageWriteException 分支 —
-PASS 独占打开 library.json 后 Refresh：Library.IsWriteBlocked=true  [读取游戏库失败：The process cannot access the file 'C:\Users\Administrator\AppData\Local\Temp\gtbox-library-favorite-20928-4af73c99\library.json' because it is being used by another process.（未视为损坏，原文件保留且已禁止写入；请稍后重试）]
+PASS 独占打开 library.json 后 Refresh：Library.IsWriteBlocked=true  [读取游戏库失败：The process cannot access the file 'C:\Users\Administrator\AppData\Local\Temp\gtbox-library-favorite-28492-1c378b77\library.json' because it is being used by another process.（未视为损坏，原文件保留且已禁止写入；请稍后重试）]
 PASS 禁写状态仍保留内存中的 5 个游戏与原顺序  [Omega,Delta,Alpha,Bravo,Kilo]
 PASS 禁写时 ToggleFavorite 返回 false（不假成功）  [收藏未保存，收藏状态未改变（原游戏库未被覆盖）]
 PASS Favorite 已回滚为 false（Library/Games/FilteredGames 三处）  [False]
 PASS 失败后可见顺序不变  [Omega,Delta,Alpha,Bravo,Kilo]
-PASS Ui.Error 收到一次“保存收藏状态失败”  [保存收藏状态失败：读取游戏库失败：The process cannot access the file 'C:\Users\Administrator\AppData\Local\Temp\gtbox-library-favorite-20928-4af73c99\library.json' because it is being used by another process.（未视为损坏，原文件保留且已禁止写入；请稍后重试）]
+PASS Ui.Error 收到一次“保存收藏状态失败”  [保存收藏状态失败：读取游戏库失败：The process cannot access the file 'C:\Users\Administrator\AppData\Local\Temp\gtbox-library-favorite-28492-1c378b77\library.json' because it is being used by another process.（未视为损坏，原文件保留且已禁止写入；请稍后重试）]
 PASS StatusText 明确告知未保存/已恢复，不出现成功文案  [收藏未保存，收藏状态未改变（原游戏库未被覆盖）]
 PASS 日志记录 ERROR 保存收藏状态失败  [logs=1]
-PASS 失败后磁盘 library.json 字节与点击前完全一致  [bytes=2899]
+PASS 失败后磁盘 library.json 字节与点击前完全一致  [bytes=3009]
 PASS 重读磁盘仍全部未收藏  [Omega=False,Delta=False,Kilo=False,Alpha=False,Bravo=False]
 PASS 释放文件后 Refresh 解除禁写  [已刷新，共 5 个游戏]
 
 — 6. 保存失败回滚（二）：独占 library.json.lock → Library.Save 等待 8 秒超时（真实写锁失败） —
-PASS 锁文件被占用时 ToggleFavorite 返回 false  [elapsed=8003ms]
-PASS Library.Save 实际等待跨进程锁超时并记录 LastSaveError  [elapsed=8003ms; err=保存游戏库失败：等待数据文件锁超时（8 秒），可能有其它 GTBox 实例正在写入：C:\Users\Administrator\AppData\Local\Temp\gtbox-library-favorite-20928-4af73c99\library.json.lock。原游戏库未被覆盖，请检查 data 目录写入权限或磁盘空间。]
+PASS 锁文件被占用时 ToggleFavorite 返回 false  [elapsed=8016ms]
+PASS Library.Save 实际等待跨进程锁超时并记录 LastSaveError  [elapsed=8016ms; err=保存游戏库失败：等待数据文件锁超时（8 秒），可能有其它 GTBox 实例正在写入：C:\Users\Administrator\AppData\Local\Temp\gtbox-library-favorite-28492-1c378b77\library.json.lock。原游戏库未被覆盖，请检查 data 目录写入权限或磁盘空间。]
 PASS Favorite 回滚为 false（Library/Games/FilteredGames 三处）  [False]
 PASS 失败后可见顺序不变  [Omega,Delta,Alpha,Bravo,Kilo]
-PASS Ui.Error 再收到一次保存失败（含锁超时原因）  [保存收藏状态失败：保存游戏库失败：等待数据文件锁超时（8 秒），可能有其它 GTBox 实例正在写入：C:\Users\Administrator\AppData\Local\Temp\gtbox-library-favorite-20928-4af73c99\library.json.lock。原游戏库未被覆盖，请检查 data 目录写入权限或磁盘空间。]
+PASS Ui.Error 再收到一次保存失败（含锁超时原因）  [保存收藏状态失败：保存游戏库失败：等待数据文件锁超时（8 秒），可能有其它 GTBox 实例正在写入：C:\Users\Administrator\AppData\Local\Temp\gtbox-library-favorite-28492-1c378b77\library.json.lock。原游戏库未被覆盖，请检查 data 目录写入权限或磁盘空间。]
 PASS StatusText 不假成功  [收藏未保存，收藏状态未改变（原游戏库未被覆盖）]
-PASS 失败后磁盘 library.json 字节仍与点击前一致  [bytes=2899]
+PASS 失败后磁盘 library.json 字节仍与点击前一致  [bytes=3009]
 PASS 锁释放后可正常收藏（恢复路径）→ Delta 置顶  [Delta,Omega,Alpha,Bravo,Kilo]
 PASS 恢复后 library.json 中仅 Delta.Favorite=true  [Omega=False,Delta=True,Kilo=False,Alpha=False,Bravo=False]
 PASS 日志含第二次失败的锁超时文案  [logs=1]
@@ -83,8 +83,8 @@ PASS VM：构造/Refresh 通过统一排序器（默认收藏优先→LastLaunch
 PASS VM：收藏保存失败走 TrySaveLibrary("保存收藏状态") 并回滚/给失败状态  [rollback]
 
 — 8. 收藏增强：仅显示收藏 + 排序方式 + 旧/新 settings 持久化与失败回滚 —
-PASS 旧 settings.json 不含 LibraryFavoriteOnly/LibrarySortMode 新字段  [{"AutoCoverOnLaunch":false,"UpdateAutoCheck":false}]
-PASS 旧 settings 加载默认 LibraryFavoriteOnly=false、LibrarySortMode=0、4 个排序选项  [favoriteOnly=False; sortMode=0; options=收藏优先/最近启动/名称 A→Z/名称 Z→A]
+PASS 旧 settings.json 不含 LibraryFavoriteOnly/LibrarySortMode/LibraryShowHidden 新字段  [{"AutoCoverOnLaunch":false,"UpdateAutoCheck":false}]
+PASS 旧 settings 加载默认 LibraryFavoriteOnly=false、LibrarySortMode=0、LibraryShowHidden=false、4 个排序选项  [favoriteOnly=False; sortMode=0; showHidden=False; options=收藏优先/最近启动/名称 A→Z/名称 Z→A]
 PASS 默认排序说明与顺序保持（Delta 收藏置顶）  [排序：收藏优先 · 最近启动 ↓ | Delta,Omega,Alpha,Bravo,Kilo]
 PASS LibraryEmptyHint 默认沿用通用提示  [当前搜索或筛选条件下没有游戏，可清除条件后查看全部。]
 PASS 开启仅显示收藏：只保留已收藏的 Delta  [Delta]
@@ -133,4 +133,74 @@ PASS VM：LibraryFavoriteOnly 用 g.Favorite 过滤并触发 RebuildFilteredGame
 PASS VM：LibrarySortMode 归一化、四档排序与 LibrarySortOptions / LibrarySortDescription  [OrderLibraryGames]
 PASS VM：两个显示设置切换都走 TrySaveSettings 且失败回滚/提示未保存  [settings rollback]
 
-汇总：PASS 110 / FAIL 0（共 110 项）
+— 10. 隐藏游戏：GameEntry.Hidden 持久化 + 默认排除/显示已隐藏 + 组合筛选/排序 + 空态 + 失败回滚 —
+PASS vm5 初始：全库 5 个游戏均 Hidden=false、HiddenCount=0、LibraryShowHidden=false  [hidden=0; showHidden=False; list=Delta,Kilo,Omega,Alpha,Bravo]
+PASS vm5 初始顺序继承收藏（Delta,Kilo 收藏在前）+ 排序 0/仅收藏关闭 + 旧 settings 缺 LibraryShowHidden 默认 false  [Delta,Kilo,Omega,Alpha,Bravo]
+PASS ToggleHidden 隐藏 Omega 返回 true  [已隐藏《Omega》，可在「显示已隐藏」中查看]
+PASS Hidden=true、HiddenCount=1；Games/Library.Games 仍保留全部 5 个条目且为同一对象（未删除任何条目）  [hidden=True; HiddenCount=1; Games=5; Library=5]
+PASS 默认 ShowHidden=false：FilteredGames 排除隐藏的 Omega，其余顺序保持 Delta,Kilo,Alpha,Bravo  [Delta,Kilo,Alpha,Bravo]
+PASS 隐藏触发 HiddenCount / LibraryEmptyHint 属性通知  [LibraryEmptyHint,HiddenCount]
+PASS library.json 持久化 Omega.Hidden=true，其余 Hidden=false  [Omega=True,Delta=False,Kilo=False,Alpha=False,Bravo=False]
+PASS 新 LibraryStore.Load(library.json) 后 Omega.Hidden 仍 true、全部 5 个条目仍在  [count=5]
+PASS 重启（新 VM）默认排除已隐藏：HiddenCount=1、FilteredGames 无 Omega、全库仍 5 条  [Delta,Kilo,Alpha,Bravo]
+PASS 再次 ToggleHidden 取消隐藏 Omega 返回 true：Hidden=false、HiddenCount=0、恢复全量原序  [Delta,Kilo,Omega,Alpha,Bravo]
+PASS 取消隐藏触发 HiddenCount 通知并持久化 false  [Omega=False,Delta=False,Kilo=False,Alpha=False,Bravo=False]
+PASS 新 LibraryStore.Load 后 Omega.Hidden=false（全部 Hidden=false）  [Omega,Delta,Kilo,Alpha,Bravo]
+PASS 开启显示已隐藏：ShowHidden=true，Omega 重新显示并保持排序位置 → Delta,Kilo,Omega,Alpha,Bravo  [Delta,Kilo,Omega,Alpha,Bravo]
+PASS 开启显示已隐藏触发 LibraryShowHidden / LibraryEmptyHint 通知并持久化 settings.json=true  [LibraryShowHidden=true]
+PASS 显示已隐藏下再隐藏 Bravo：两条隐藏、列表仍 5 个且顺序不变（隐藏项保持位置）  [Delta,Kilo,Omega,Alpha,Bravo]
+PASS 显示已隐藏下取消隐藏 Bravo：HiddenCount=1，顺序仍不变  [Delta,Kilo,Omega,Alpha,Bravo]
+PASS 关闭显示已隐藏后：隐藏的 Omega 再次被排除 → Delta,Kilo,Alpha,Bravo（HiddenCount 仍 1）  [Delta,Kilo,Alpha,Bravo]
+PASS 隐藏+仅收藏（ShowHidden=false）：只显示未隐藏的收藏 Delta,Kilo；隐藏的未收藏 Omega 不出现  [Delta,Kilo]
+PASS 仅收藏开启时隐藏收藏项 Kilo：成功且 FilteredGames 只剩 Delta；FavoriteCount 仍 2、Kilo 条目仍在库  [list=Delta; favorite=2; hidden=2]
+PASS 隐藏+仅收藏+搜索 Ki（仅匹配已隐藏的收藏 Kilo）：结果为空且不崩，收藏空态提示保留  [当前搜索或筛选条件下没有收藏的游戏，可清除条件后查看全部。]
+PASS 隐藏+仅收藏+搜索 Om（仅匹配隐藏的未收藏 Omega）：结果为空
+PASS 隐藏+仅收藏+搜索 De：命中未隐藏的收藏 Delta  [Delta]
+PASS 隐藏+仅收藏+搜索 De + 开启显示已隐藏：仍只显示 Delta（显示已隐藏不取消仅收藏）  [Delta]
+PASS 显示已隐藏+仅收藏+搜索 Ki：命中已隐藏的收藏 Kilo（Delta 不含 Ki）  [Kilo]
+PASS 显示已隐藏+仅收藏+空搜索+排序 0：收藏集 Delta,Kilo（含隐藏），收藏优先→最近启动 → Delta,Kilo  [Delta,Kilo]
+PASS 显示已隐藏+全量+排序 0：隐藏项按原排序位置 → Delta,Kilo,Omega,Alpha,Bravo  [Delta,Kilo,Omega,Alpha,Bravo]
+PASS 显示已隐藏+排序 1=最近启动：隐藏项照常参与排序 → Omega,Delta,Alpha,Bravo,Kilo  [Omega,Delta,Alpha,Bravo,Kilo]
+PASS 显示已隐藏+排序 2=名称 A→Z（含隐藏 Omega/Kilo）→ Alpha,Bravo,Delta,Kilo,Omega  [Alpha,Bravo,Delta,Kilo,Omega]
+PASS 显示已隐藏+排序 3=名称 Z→A（含隐藏 Omega/Kilo）→ Omega,Kilo,Delta,Bravo,Alpha  [Omega,Kilo,Delta,Bravo,Alpha]
+PASS 回到排序 0 全量含隐藏：Delta,Kilo,Omega,Alpha,Bravo  [Delta,Kilo,Omega,Alpha,Bravo]
+PASS 隐藏剩余三条 Delta/Alpha/Bravo 成功 → HiddenCount=5，全库 5 条仍在 Games/Library  [hidden=5; list=Delta,Kilo,Omega,Alpha,Bravo]
+PASS 全部隐藏且 ShowHidden=false：FilteredGames 为空，LibraryEmptyHint 给出全隐藏引导  [当前有 5 个已隐藏的游戏，开启「显示已隐藏」可查看。]
+PASS 全隐藏空态优先于仅收藏空态（即使 FavoriteOnly=true 仍显示全隐藏引导）  [当前有 5 个已隐藏的游戏，开启「显示已隐藏」可查看。]
+PASS 全隐藏时开启显示已隐藏：全部 5 个重新可见，顺序 Delta,Kilo,Omega,Alpha,Bravo，HiddenCount=5，LibraryEmptyHint 不再返回全隐藏句  [Delta,Kilo,Omega,Alpha,Bravo]
+PASS 重启（vm7）恢复 LibraryShowHidden=true：5 条全部 Hidden=true 且全部可见、Delta/Kilo 仍收藏、排序 0  [showHidden=True; hidden=5; list=Delta,Kilo,Omega,Alpha,Bravo]
+PASS vm7 关闭显示已隐藏：FilteredGames 为空，HiddenCount=5，空态为全隐藏引导并持久化 false  [当前有 5 个已隐藏的游戏，开启「显示已隐藏」可查看。]
+PASS 重启（vm8）恢复 LibraryShowHidden=false：全部隐藏被默认排除、HiddenCount=5、空态全隐藏句  [当前有 5 个已隐藏的游戏，开启「显示已隐藏」可查看。]
+PASS 准备隐藏回滚测试：vm5 全员取消隐藏、ShowHidden=false → HiddenCount=0、全量原序  [Delta,Kilo,Omega,Alpha,Bravo]
+PASS 独占 library.json 后 Refresh：Library.IsWriteBlocked=true 且 5 条/原顺序仍在内存  [读取游戏库失败：The process cannot access the file 'C:\Users\Administrator\AppData\Local\Temp\gtbox-library-favorite-28492-1c378b77\library.json' because it is being used by another process.（未视为损坏，原文件保留且已禁止写入；请稍后重试）]
+PASS 禁写时 ToggleHidden 返回 false（不假成功）  [隐藏未保存，隐藏状态未改变（原游戏库未被覆盖）]
+PASS Hidden 已回滚为 false（Library/Games/FilteredGames 三处）、HiddenCount 仍 0  [False]
+PASS 隐藏失败后可见顺序不变  [Delta,Kilo,Omega,Alpha,Bravo]
+PASS Ui.Error 收到一次「保存隐藏状态失败」  [保存隐藏状态失败：读取游戏库失败：The process cannot access the file 'C:\Users\Administrator\AppData\Local\Temp\gtbox-library-favorite-28492-1c378b77\library.json' because it is being used by another process.（未视为损坏，原文件保留且已禁止写入；请稍后重试）]
+PASS StatusText 明确未保存/隐藏状态未改变且无成功文案  [隐藏未保存，隐藏状态未改变（原游戏库未被覆盖）]
+PASS 日志记录 ERROR 保存隐藏状态失败  [logs=1]
+PASS 隐藏失败后磁盘 library.json 字节与点击前完全一致  [bytes=3007]
+PASS 重读磁盘仍全部 Hidden=false  [Omega=False,Delta=False,Kilo=False,Alpha=False,Bravo=False]
+PASS 释放文件后 Refresh 解除禁写  [已刷新，共 5 个游戏]
+PASS settings 损坏时开启显示已隐藏失败并回滚：LibraryShowHidden 仍 false、顺序不变  [False | Delta,Kilo,Omega,Alpha,Bravo]
+PASS 显示已隐藏保存失败：属性通知回弹 + StatusText 明确未保存 + 日志记录  [「显示已隐藏」未保存，已恢复为原来的显示范围（原设置未被覆盖）]
+PASS 显示已隐藏设置保存失败不调用 Ui.Error/不弹模态框  [Ui.Error 增量=0]
+PASS 显示已隐藏保存失败后损坏 settings 文本未被覆盖  [len=33]
+PASS 恢复有效 settings 后开启显示已隐藏保存成功并落盘 true  [LibraryShowHidden=true]
+PASS 命令入口 ToggleHiddenCommand 可执行并切换隐藏（隐藏 Alpha）  [HiddenCount=1]
+PASS ToggleHidden(null) / 不存在的 Id 返回 false 且不改 HiddenCount  [HiddenCount=1]
+PASS 收尾：取消隐藏 Alpha、关闭显示已隐藏 → HiddenCount=0、ShowHidden=false、全量恢复 Delta,Kilo,Omega,Alpha,Bravo  [Delta,Kilo,Omega,Alpha,Bravo]
+
+— 11. XAML/代码静态检查（隐藏游戏控件/按钮/标记/绑定） —
+PASS Models：GameEntry 新增 public bool Hidden（自然 JSON 持久化，旧库缺字段默认 false）  [GameEntry.Hidden]
+PASS AppSettings：新增 LibraryShowHidden 字段  [AppSettings.LibraryShowHidden]
+PASS XAML：显示已隐藏 CheckBox 使用 CCheck、绑定 LibraryShowHidden TwoWay、中文 Name/Aid  [LibraryShowHiddenCheck]
+PASS XAML：卡片隐藏按钮 CardHideButton 绑定 OnCardHideClick / HideAutomationName / HideToolTip / HideLabel  [CardHideButton]
+PASS XAML：已隐藏红色标记条 CardHiddenBadge + Visibility 绑定 + IsHidden 标题灰化 DataTrigger  [CardHiddenBadge]
+PASS Shell：LibraryCard 隐藏派生属性/通知 + 缓存条件含 Hidden + OnCardHideClick 调 VM.ToggleHidden  [Shell hidden]
+PASS VM：ToggleHidden 按 Id 定位 live 对象、TrySaveLibrary("保存隐藏状态")、失败回滚 + 未保存文案  [ToggleHidden]
+PASS VM：ToggleHiddenCommand / HiddenCount 构造注册并公开  [ToggleHiddenCommand/HiddenCount]
+PASS VM：LibraryShowHidden 用 TrySaveSettings("保存显示已隐藏")，失败回滚并提示  [LibraryShowHidden]
+PASS VM：RebuildFilteredGames 默认排除 Hidden；全隐藏空态文案含 N 与引导  [hidden filter/empty hint]
+
+汇总：PASS 176 / FAIL 0（共 176 项）

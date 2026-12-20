@@ -65,6 +65,17 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
             foreach (var name in new[] { nameof(IsFavorite), nameof(FavoriteGlyph), nameof(FavoriteLabel), nameof(FavoriteToolTip), nameof(FavoriteAutomationName) })
                 PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(name));
         }
+        /// <summary>隐藏状态实时读取 Game.Hidden（唯一数据源）；切换后由 NotifyHiddenChanged 通知界面刷新。</summary>
+        public bool IsHidden => Game.Hidden;
+        public string HideLabel => IsHidden ? "取消隐藏" : "隐藏";
+        public string HideToolTip => IsHidden ? "取消隐藏，让此游戏重新显示在游戏库中" : "隐藏此游戏：只隐藏卡片，不删除库记录、游戏文件或翻译项目；可开启「显示已隐藏」找回";
+        public string HideAutomationName => IsHidden ? "取消隐藏" : "隐藏";
+        public Visibility HiddenBadgeVisibility => IsHidden ? Visibility.Visible : Visibility.Collapsed;
+        public void NotifyHiddenChanged()
+        {
+            foreach (var name in new[] { nameof(IsHidden), nameof(HideLabel), nameof(HideToolTip), nameof(HideAutomationName), nameof(HiddenBadgeVisibility) })
+                PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(name));
+        }
         public string Title => Game.DisplayTitle;
         public string EngineName => Game.EngineName;
         public string CoverPath => Game.CoverPath;
@@ -296,7 +307,7 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
                 var brush = !runnable || !translated ? new SolidColorBrush(Color.FromRgb(0xC8, 0x25, 0x1C)) : new SolidColorBrush(Color.FromRgb(0x35, 0x58, 0x3F));
                 var tags = BuildCardTags(g);
                 if (_libraryCardCache.TryGetValue(g.Id, out var old) && ReferenceEquals(old.Game, g) && old.Meta == meta && old.StatusText == status && old.Progress == pct && old.Game.Exists == runnable
-                    && old.Game.RunInJapanese == g.RunInJapanese && old.Tags.SequenceEqual(tags) && old.Game.Favorite == g.Favorite)
+                    && old.Game.RunInJapanese == g.RunInJapanese && old.Tags.SequenceEqual(tags) && old.Game.Favorite == g.Favorite && old.Game.Hidden == g.Hidden)
                     wanted.Add(old);
                 else
                 {
@@ -604,6 +615,16 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         if (sender is not Button { Tag: LibraryCard card }) return;
         _vm.ToggleFavorite(card.Game);
         card.NotifyFavoriteChanged();
+        RefreshLibraryCards();
+        e.Handled = true;
+    }
+
+    /// <summary>卡片隐藏按钮：VM 负责保存、失败回滚与错误提示；隐藏后在「显示已隐藏」关闭时由重建后的 FilteredGames 从当前列表移除。</summary>
+    private void OnCardHideClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: LibraryCard card }) return;
+        _vm.ToggleHidden(card.Game);
+        card.NotifyHiddenChanged();
         RefreshLibraryCards();
         e.Handled = true;
     }

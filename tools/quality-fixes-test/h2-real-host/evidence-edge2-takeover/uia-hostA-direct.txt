@@ -1,0 +1,14 @@
+ControlType.Window|False|GTBox 覆盖层
+ControlType.Text|False|GT
+ControlType.Text|False|GT
+ControlType.Text|False|H2 Real Host MV Sample
+ControlType.Text|False|本地静态服务
+ControlType.Button|False|最小化
+ControlType.Button|False|最大化
+ControlType.Button|False|关闭
+ControlType.Pane|False|一个童谣故事
+ControlType.Pane|False|一个童谣故事 - Web 内容
+ControlType.Document|False|一个童谣故事
+ControlType.Group|False|无法播放媒体。
+ControlType.Text|False|WebGL mode
+ControlType.Text|True|.
