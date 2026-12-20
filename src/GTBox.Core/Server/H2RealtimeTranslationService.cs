@@ -426,7 +426,8 @@ public sealed class H2RealtimeTranslationService
             foreach (var e in _window) usedChars += e.Chars;
             if (maxRequests > 0 && _window.Count >= maxRequests)
             {
-                retryAfterSeconds = RetryAfterFor(_window.Peek().AtMs, nowMs, windowMs);
+                // RetryAfterFor 按「到期时间 - 现在」计算；请求窗口的到期时间是最早入队时间 + 窗口长度。
+                retryAfterSeconds = RetryAfterFor(_window.Peek().AtMs + windowMs, nowMs, windowMs);
                 return false;
             }
             if (maxChars > 0 && usedChars + chars > maxChars)

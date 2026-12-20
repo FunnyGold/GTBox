@@ -2068,6 +2068,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         foreach (var g in OrderLibraryGames(q, LibrarySortMode))
             FilteredGames.Add(g);
         OnPropertyChanged(nameof(LibraryEmptyHint));
+        RefreshLibrarySelectionVisibility(); // P0-3：可见集合重建后清理不可见的多选选择
     }
 
     // ───────────── 提取 ─────────────

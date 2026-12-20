@@ -1,0 +1,37 @@
+GTBox release UI smoke gate
+VERDICT: PASS (exit 0)
+time: 2026-12-21T02:07:20.3482429+08:00 -> 2026-12-21T02:08:55.6279482+08:00 (95.3s); gitHead=2e69b98d3437fe3be3dd4f409a6b16fec689d703; exe=H:\Game\Other\GTBox\GTBox.exe; fileVersion=1.87.18.0; productVersion=1.87.18+d277c747f5d9c3ebbadbf2fea667466ae40cb4ee
+window: requested 1100x900; data template='E:\Downloads\DeepSeek\gtbox-library-test\data-wiring-visual'; isolated dir='C:\Users\Administrator\AppData\Local\Temp\gtbox-release-ui-smoke\20261221-020720-348\data' removed=True
+checks: 95/95 passed; pages: 6/6 passed; fatal=''
+--- result lines ---
+[PASS] preflight-exe :: H:\Game\Other\GTBox\GTBox.exe version=1.87.18.0 product=1.87.18+d277c747f5d9c3ebbadbf2fea667466ae40cb4ee bytes=72032360 sha256=1ffbc16043ea4d306dd87461d3487d40eeba9da171eeefeefa248e230167272e
+[PASS] preflight-expected-version :: expected=1.87.18 actualFile=1.87.18.0 actualProduct=1.87.18+d277c747f5d9c3ebbadbf2fea667466ae40cb4ee
+[PASS] preflight-data-template :: 只读模板 DataDir=E:\Downloads\DeepSeek\gtbox-library-test\data-wiring-visual
+[PASS] isolated-data-copy :: copied to temp dir 'C:\Users\Administrator\AppData\Local\Temp\gtbox-release-ui-smoke\20261221-020720-348\data' (robocopy exit 1); template 'E:\Downloads\DeepSeek\gtbox-library-test\data-wiring-visual' is never passed as GTBOX_DATA_DIR
+[PASS] isolated-fixture-prepared :: GTBOX_DATA_DIR=C:\Users\Administrator\AppData\Local\Temp\gtbox-release-ui-smoke\20261221-020720-348\data; covers_remapped=42; autoUpdateCheck=True->false; updateFeed=http://127.0.0.1:9/gtbox-release-ui-smoke-update-feed-disabled.json; requested_window=1100x900
+[PASS] page-0 游戏库 :: verdict=PASS title='GTBox — 游戏翻译工作台' totalElements=971 visible=929 window=1100x900 pid=2484 raw='E:\Downloads\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261221-020720-348\page-0.uia.json'
+[PASS] page-1 翻译中心 :: verdict=PASS title='GTBox — 游戏翻译工作台' totalElements=176 visible=174 window=1100x900 pid=18120 raw='E:\Downloads\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261221-020720-348\page-1.uia.json'
+[PASS] page-2 术语表 :: verdict=PASS title='GTBox — 游戏翻译工作台' totalElements=117 visible=117 window=1100x900 pid=12668 raw='E:\Downloads\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261221-020720-348\page-2.uia.json'
+[PASS] page-3 工具箱 :: verdict=PASS title='GTBox — 游戏翻译工作台' totalElements=84 visible=82 window=1100x900 pid=20824 raw='E:\Downloads\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261221-020720-348\page-3.uia.json'
+[PASS] page-4 设置 :: verdict=PASS title='GTBox — 游戏翻译工作台' totalElements=85 visible=85 window=1100x900 pid=19788 raw='E:\Downloads\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261221-020720-348\page-4.uia.json'
+[PASS] settings-section-0 翻译引擎 :: verdict=PASS invoked=True visible=85 paneOps=17/15 nonNavOps=25/15 raw='E:\Downloads\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261221-020720-348\settings-section-0.uia.json'
+[PASS] settings-section-1 运行参数 :: verdict=PASS invoked=True visible=156 paneOps=42/30 nonNavOps=50/30 raw='E:\Downloads\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261221-020720-348\settings-section-1.uia.json'
+[PASS] settings-section-2 数据与备份 :: verdict=PASS invoked=True visible=65 paneOps=7/6 nonNavOps=15/8 raw='E:\Downloads\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261221-020720-348\settings-section-2.uia.json'
+[PASS] settings-section-3 外观与字体 :: verdict=PASS invoked=True visible=68 paneOps=8/7 nonNavOps=16/8 raw='E:\Downloads\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261221-020720-348\settings-section-3.uia.json'
+[PASS] settings-section-4 本地服务 :: verdict=PASS invoked=True visible=64 paneOps=4/4 nonNavOps=12/6 raw='E:\Downloads\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261221-020720-348\settings-section-4.uia.json'
+[PASS] page-5 更新与关于 :: verdict=PASS title='GTBox — 游戏翻译工作台' totalElements=108 visible=107 window=1100x900 pid=10224 raw='E:\Downloads\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261221-020720-348\page-5.uia.json'
+[PASS] all-six-pages :: pages=6/6; page verdicts=0:PASS 1:PASS 2:PASS 3:PASS 4:PASS 5:PASS
+[PASS] cleanup-owned-processes :: owned process starts=6; stillRunning=none
+[PASS] h-real-data-metadata-unchanged :: H data top-level metadata before==after: True (files monitored=5; metadata only, never passed as data dir)
+[PASS] fixture-source-unchanged :: template manifest before sha256=dcea030a87585cc959dc86d7519e0788baa89c4b98e4fddba889827691038c0e files=137; after sha256=dcea030a87585cc959dc86d7519e0788baa89c4b98e4fddba889827691038c0e files=137; unchanged=True
+--- failed checks ---
+--- raw outputs ---
+console.log: E:\Downloads\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261221-020720-348\console.log
+summary.json: E:\Downloads\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261221-020720-348\summary.json
+summary.txt: E:\Downloads\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261221-020720-348\summary.txt
+page-0: E:\Downloads\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261221-020720-348\page-0.uia.json
+page-1: E:\Downloads\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261221-020720-348\page-1.uia.json
+page-2: E:\Downloads\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261221-020720-348\page-2.uia.json
+page-3: E:\Downloads\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261221-020720-348\page-3.uia.json
+page-4: E:\Downloads\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261221-020720-348\page-4.uia.json
+page-5: E:\Downloads\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261221-020720-348\page-5.uia.json
