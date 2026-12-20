@@ -54,6 +54,17 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
         public void NotifyCoverChanged() => PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(CoverPath)));
         public GameEntry Game { get; init; } = null!;
+        /// <summary>收藏状态实时读取 Game.Favorite（唯一数据源）；切换后由 NotifyFavoriteChanged 通知界面刷新。</summary>
+        public bool IsFavorite => Game.Favorite;
+        public string FavoriteGlyph => IsFavorite ? "★" : "☆";
+        public string FavoriteLabel => IsFavorite ? "已收藏" : "收藏";
+        public string FavoriteToolTip => IsFavorite ? "已收藏，排在游戏库最前；点击取消收藏" : "收藏此游戏，收藏后优先排在最前";
+        public string FavoriteAutomationName => IsFavorite ? "取消收藏" : "收藏";
+        public void NotifyFavoriteChanged()
+        {
+            foreach (var name in new[] { nameof(IsFavorite), nameof(FavoriteGlyph), nameof(FavoriteLabel), nameof(FavoriteToolTip), nameof(FavoriteAutomationName) })
+                PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(name));
+        }
         public string Title => Game.DisplayTitle;
         public string EngineName => Game.EngineName;
         public string CoverPath => Game.CoverPath;
@@ -285,7 +296,7 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
                 var brush = !runnable || !translated ? new SolidColorBrush(Color.FromRgb(0xC8, 0x25, 0x1C)) : new SolidColorBrush(Color.FromRgb(0x35, 0x58, 0x3F));
                 var tags = BuildCardTags(g);
                 if (_libraryCardCache.TryGetValue(g.Id, out var old) && ReferenceEquals(old.Game, g) && old.Meta == meta && old.StatusText == status && old.Progress == pct && old.Game.Exists == runnable
-                    && old.Game.RunInJapanese == g.RunInJapanese && old.Tags.SequenceEqual(tags))
+                    && old.Game.RunInJapanese == g.RunInJapanese && old.Tags.SequenceEqual(tags) && old.Game.Favorite == g.Favorite)
                     wanted.Add(old);
                 else
                 {
@@ -583,6 +594,16 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         menu.Items.Add(remove);
         button.ContextMenu = menu;
         menu.IsOpen = true;
+        e.Handled = true;
+    }
+
+    /// <summary>卡片收藏按钮：VM 负责保存、失败回滚与错误提示；这里只同步卡片显示与（成功后已重建的）顺序。</summary>
+    private void OnCardFavoriteClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: LibraryCard card }) return;
+        _vm.ToggleFavorite(card.Game);
+        card.NotifyFavoriteChanged();
+        RefreshLibraryCards();
         e.Handled = true;
     }
 

@@ -1,0 +1,85 @@
+游戏库收藏功能 Release harness  2026-12-20 16:06:06
+隔离数据目录：C:\Users\Administrator\AppData\Local\Temp\gtbox-library-favorite-29968-5b1559cb
+（GTBOX_DATA_DIR 指向此次临时目录；不读写真实 GTBox 数据、不访问网络、不启动游戏。）
+
+
+— 0. 旧库默认 Favorite=false 与既有排序 —
+PASS 预置旧库 JSON 不含 Favorite 字段  [1661 chars]
+PASS 加载后 3 个游戏、全部 Favorite=false（Games 与 Library 都是）  [Omega,Delta,Kilo]
+PASS 初始顺序保持 LastLaunchAt 降序 Omega>Delta>Kilo  [Omega,Delta,Kilo]
+PASS FavoriteCount 初始为 0  [0]
+
+— 1. 收藏切换与持久化 / 重启仍生效 —
+PASS ToggleFavorite 收藏返回 true  [已收藏《Delta》，已优先排在游戏库最前]
+PASS Library.Games 中对象 Favorite=true  [True]
+PASS Games/FilteredGames 持同一对象引用且 Favorite=true、FavoriteCount=1  [FavoriteCount=1]
+PASS 收藏后 FilteredGames：收藏优先，未收藏 Omega(3000),Kilo(1000) 保持原顺序  [Delta,Omega,Kilo]
+PASS library.json 已写入 Favorite=true（仅 Delta，其余 false）  [Omega=False,Delta=True,Kilo=False]
+PASS 新 LibraryStore.Load(library.json) 后仍 Favorite=true  [True]
+PASS 重启（新 VM）仍已收藏且 Delta 置顶  [Delta,Omega,Kilo]
+
+— 2. 再次切换取消收藏与持久化 —
+PASS 再次 ToggleFavorite 取消收藏返回 true  [已取消收藏《Delta》]
+PASS Favorite 回到 false，排序恢复 Omega,Delta,Kilo  [Omega,Delta,Kilo]
+PASS library.json 已持久化 Favorite=false  [Omega=False,Delta=False,Kilo=False]
+PASS 新 LibraryStore.Load 后仍全部 Favorite=false  [Omega,Delta,Kilo]
+PASS 重启后 Favorite=false 且原排序 Omega,Delta,Kilo 恢复  [Omega,Delta,Kilo]
+
+— 3. 收藏优先排序与搜索兼容（vm3） —
+PASS 收藏 Delta 成功 → Delta,Omega,Kilo  [Delta,Omega,Kilo]
+PASS 搜索 l：命中 Delta,Kilo，收藏 Delta 在前  [Delta,Kilo]
+PASS 搜索 o：命中 Omega,Kilo，未收藏保持 3000>1000  [Omega,Kilo]
+PASS 搜索 ta：只命中收藏 Delta  [Delta]
+PASS 搜索无结果时 FilteredGames 为空  [0]
+PASS 清空搜索恢复收藏优先全序 Delta,Omega,Kilo  [Delta,Omega,Kilo]
+PASS 搜索状态下收藏 Kilo 成功  [已收藏《Kilo》，已优先排在游戏库最前]
+PASS 搜索 o 下收藏 Kilo 后排到命中集最前：Kilo,Omega  [Kilo,Omega]
+PASS 收藏组内仍按 LastLaunchAt 降序（Delta 2000 > Kilo 1000）→ Delta,Kilo,Omega  [Delta,Kilo,Omega]
+PASS 取消收藏 Delta 成功  [已取消收藏《Delta》]
+PASS 仅 Kilo 收藏：Kilo 置顶，未收藏 Omega>Delta 保持 → Kilo,Omega,Delta  [Kilo,Omega,Delta]
+PASS 取消收藏 Kilo 成功回到原序 Omega,Delta,Kilo，全部未收藏  [Omega,Delta,Kilo]
+
+— 4. 同 LastLaunchAt 时保持 Title 升序 —
+PASS 全未收藏：Omega(3000),Delta(2000),Alpha/Bravo(1500 同毫秒按 Title 升序),Kilo(1000)  [Omega,Delta,Alpha,Bravo,Kilo]
+PASS 收藏 Bravo 成功  [已收藏《Bravo》，已优先排在游戏库最前]
+PASS 收藏 Bravo 置顶；未收藏仍 Omega,Delta,Alpha,Kilo（Alpha 仍在 Bravo 留下的原位之前）  [Bravo,Omega,Delta,Alpha,Kilo]
+PASS 取消 Bravo 收藏恢复原序 Omega,Delta,Alpha,Bravo,Kilo  [Omega,Delta,Alpha,Bravo,Kilo]
+
+— 5. 保存失败回滚（一）：独占原库使 Refresh 后 Library 禁写，Toggle 走 StorageWriteException 分支 —
+PASS 独占打开 library.json 后 Refresh：Library.IsWriteBlocked=true  [读取游戏库失败：The process cannot access the file 'C:\Users\Administrator\AppData\Local\Temp\gtbox-library-favorite-29968-5b1559cb\library.json' because it is being used by another process.（未视为损坏，原文件保留且已禁止写入；请稍后重试）]
+PASS 禁写状态仍保留内存中的 5 个游戏与原顺序  [Omega,Delta,Alpha,Bravo,Kilo]
+PASS 禁写时 ToggleFavorite 返回 false（不假成功）  [收藏未保存，收藏状态未改变（原游戏库未被覆盖）]
+PASS Favorite 已回滚为 false（Library/Games/FilteredGames 三处）  [False]
+PASS 失败后可见顺序不变  [Omega,Delta,Alpha,Bravo,Kilo]
+PASS Ui.Error 收到一次“保存收藏状态失败”  [保存收藏状态失败：读取游戏库失败：The process cannot access the file 'C:\Users\Administrator\AppData\Local\Temp\gtbox-library-favorite-29968-5b1559cb\library.json' because it is being used by another process.（未视为损坏，原文件保留且已禁止写入；请稍后重试）]
+PASS StatusText 明确告知未保存/已恢复，不出现成功文案  [收藏未保存，收藏状态未改变（原游戏库未被覆盖）]
+PASS 日志记录 ERROR 保存收藏状态失败  [logs=1]
+PASS 失败后磁盘 library.json 字节与点击前完全一致  [bytes=2899]
+PASS 重读磁盘仍全部未收藏  [Omega=False,Delta=False,Kilo=False,Alpha=False,Bravo=False]
+PASS 释放文件后 Refresh 解除禁写  [已刷新，共 5 个游戏]
+
+— 6. 保存失败回滚（二）：独占 library.json.lock → Library.Save 等待 8 秒超时（真实写锁失败） —
+PASS 锁文件被占用时 ToggleFavorite 返回 false  [elapsed=8015ms]
+PASS Library.Save 实际等待跨进程锁超时并记录 LastSaveError  [elapsed=8015ms; err=保存游戏库失败：等待数据文件锁超时（8 秒），可能有其它 GTBox 实例正在写入：C:\Users\Administrator\AppData\Local\Temp\gtbox-library-favorite-29968-5b1559cb\library.json.lock。原游戏库未被覆盖，请检查 data 目录写入权限或磁盘空间。]
+PASS Favorite 回滚为 false（Library/Games/FilteredGames 三处）  [False]
+PASS 失败后可见顺序不变  [Omega,Delta,Alpha,Bravo,Kilo]
+PASS Ui.Error 再收到一次保存失败（含锁超时原因）  [保存收藏状态失败：保存游戏库失败：等待数据文件锁超时（8 秒），可能有其它 GTBox 实例正在写入：C:\Users\Administrator\AppData\Local\Temp\gtbox-library-favorite-29968-5b1559cb\library.json.lock。原游戏库未被覆盖，请检查 data 目录写入权限或磁盘空间。]
+PASS StatusText 不假成功  [收藏未保存，收藏状态未改变（原游戏库未被覆盖）]
+PASS 失败后磁盘 library.json 字节仍与点击前一致  [bytes=2899]
+PASS 锁释放后可正常收藏（恢复路径）→ Delta 置顶  [Delta,Omega,Alpha,Bravo,Kilo]
+PASS 恢复后 library.json 中仅 Delta.Favorite=true  [Omega=False,Delta=True,Kilo=False,Alpha=False,Bravo=False]
+PASS 日志含第二次失败的锁超时文案  [logs=1]
+
+— 7. XAML / 代码静态检查（XAML 已随 Release 编译；不替代真实 UI 点击） —
+PASS XAML：卡片收藏按钮存在且绑定 OnCardFavoriteClick  [CardFavoriteButton]
+PASS XAML：UIA 名称/提示绑定中文收藏态（收藏 / 取消收藏）  [AutomationProperties.Name + ToolTip]
+PASS XAML：已收藏 DataTrigger 使用红底白字，星标为实心 ★/空心 ☆  [IsFavorite]
+PASS XAML：单行排序说明更新为收藏优先·最近启动  [排序说明]
+PASS XAML：既有「更多」按钮 AutomationId 保留  [CardMoreButton]
+PASS Shell：OnCardFavoriteClick 调 VM.ToggleFavorite + 通知卡片刷新  [OnCardFavoriteClick]
+PASS Shell：卡片缓存条件包含 Favorite  [cache key]
+PASS VM：ToggleFavoriteCommand 初始化并公开  [ToggleFavoriteCommand]
+PASS VM：构造/Refresh 的 Games 排序为收藏优先→LastLaunchAt 降序→Title 升序  [OrderByDescending(Favorite)]
+PASS VM：收藏保存失败走 TrySaveLibrary("保存收藏状态") 并回滚/给失败状态  [rollback]
+
+汇总：PASS 63 / FAIL 0（共 63 项）

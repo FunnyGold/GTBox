@@ -69,7 +69,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         Cache.Load();
         RefreshStorageWarning();
 
-        foreach (var g in Library.Games.OrderByDescending(x => x.LastLaunchAt).ThenBy(x => x.Title))
+        foreach (var g in Library.Games.OrderByDescending(x => x.Favorite).ThenByDescending(x => x.LastLaunchAt).ThenBy(x => x.Title))
             Games.Add(g);
 
         RebuildFilteredGames();
@@ -82,6 +82,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         RemoveGameCommand = new AsyncRelayCommand(RemoveGameAsync, () => SelectedGame != null);
         OpenGameFolderCommand = new RelayCommand(() => { if (SelectedGame != null) Ui.OpenFolder(SelectedGame.RootDir); }, () => SelectedGame != null);
         OpenDataFolderCommand = new RelayCommand(() => Ui.OpenFolder(AppPaths.DataDir));
+        ToggleFavoriteCommand = new RelayCommand(p => ToggleFavorite(p as GameEntry));
         PickUnityFontCommand = new RelayCommand(() =>
         {
             var dlg = new Microsoft.Win32.OpenFileDialog
@@ -547,6 +548,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public AsyncRelayCommand RemoveGameCommand { get; }
     public RelayCommand OpenGameFolderCommand { get; }
     public RelayCommand OpenDataFolderCommand { get; }
+    /// <summary>切换收藏并保存；参数为 GameEntry（传库外副本时按 Id 定位库内对象）。</summary>
+    public RelayCommand ToggleFavoriteCommand { get; }
 
     /// <summary>选 Unity 中文字体（TTF/OTF）。</summary>
     public RelayCommand PickUnityFontCommand { get; }
@@ -1758,14 +1761,47 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         Library.Load();
         RefreshStorageWarning();
         Games.Clear();
-        foreach (var g in Library.Games.OrderByDescending(x => x.LastLaunchAt).ThenBy(x => x.Title)) Games.Add(g);
+        foreach (var g in Library.Games.OrderByDescending(x => x.Favorite).ThenByDescending(x => x.LastLaunchAt).ThenBy(x => x.Title)) Games.Add(g);
         RebuildFilteredGames();
         OnPropertyChanged(nameof(GameCountText));
+        OnPropertyChanged(nameof(FavoriteCount));
         StatusText = Library.IsWriteBlocked
             ? "游戏库读取失败，已禁止写入并保留原文件；请稍后重试"
             : $"已刷新，共 {Games.Count} 个游戏";
         // 手动刷新/目录变化后同样补缺：已失败或用户清除过的条目由轻量记忆跳过，不会每次刷新重复读素材。
         ScheduleStartupCoverBackfill();
+    }
+
+    /// <summary>当前库内已收藏数量（只读统计，不改变“全部游戏”的计数口径）。</summary>
+    public int FavoriteCount => Games.Count(g => g.Favorite);
+
+    /// <summary>
+    /// 收藏 / 取消收藏：走 Library.Save 的受控保存（三方合并、跨进程锁）。
+    /// 保存失败（StorageWriteException）时回滚 Favorite、Ui.Error/日志/状态栏均提示失败，不改变排序；成功后按收藏优先重建可见顺序。
+    /// </summary>
+    public bool ToggleFavorite(GameEntry? game)
+    {
+        if (game is null) return false;
+        var live = Library.Games.FirstOrDefault(g => string.Equals(g.Id, game.Id, StringComparison.OrdinalIgnoreCase));
+        if (live is null) return false;
+        var oldValue = live.Favorite;
+        live.Favorite = !oldValue;
+        if (!TrySaveLibrary("保存收藏状态"))
+        {
+            // 原磁盘文件未被覆盖；恢复本次点击前的 Favorite，不把未落盘的改变留在 UI/内存里。
+            live.Favorite = oldValue;
+            OnPropertyChanged(nameof(FavoriteCount));
+            StatusText = oldValue
+                ? "取消收藏未保存，已恢复为已收藏状态（原游戏库未被覆盖）"
+                : "收藏未保存，收藏状态未改变（原游戏库未被覆盖）";
+            return false;
+        }
+        StatusText = live.Favorite
+            ? $"已收藏《{live.DisplayTitle}》，已优先排在游戏库最前"
+            : $"已取消收藏《{live.DisplayTitle}》";
+        RebuildFilteredGames();
+        OnPropertyChanged(nameof(FavoriteCount));
+        return true;
     }
 
     private async Task RemoveGameAsync()
@@ -1855,7 +1891,9 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             q = q.Where(g => g.DisplayTitle.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
                              g.Title.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
                              g.EngineName.Contains(SearchText, StringComparison.OrdinalIgnoreCase));
-        foreach (var g in q) FilteredGames.Add(g);
+        // 收藏优先；同组内保持原有 LastLaunchAt 降序、Title 升序。搜索只决定命中集合，不改变筛选后的相对顺序。
+        foreach (var g in q.OrderByDescending(x => x.Favorite).ThenByDescending(x => x.LastLaunchAt).ThenBy(x => x.Title))
+            FilteredGames.Add(g);
     }
 
     // ───────────── 提取 ─────────────

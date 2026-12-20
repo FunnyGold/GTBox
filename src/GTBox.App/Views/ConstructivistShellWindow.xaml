@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.87.12" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.87.13" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -313,7 +313,7 @@
                         <Button Tag="4" Click="OnLibraryFilterClick" Style="{StaticResource CButtonPaper}" Padding="14,4" MinHeight="28" Margin="0,0,6,0">
                             <TextBlock x:Name="ChipBrokenText" Text="不可运行" Foreground="#17140F" FontSize="11.5" FontWeight="Bold"/>
                         </Button>
-                        <TextBlock Text="排序：最近添加 ↓" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="18,3,0,0"/>
+                        <TextBlock Text="排序：收藏优先 · 最近启动 ↓" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="18,3,0,0"/>
                     </StackPanel>
 
                     <!-- 自定义标签筛选（有标签时才显示；横向滚动，不改变原有 5 个状态 chip 的布局）。 -->
@@ -474,28 +474,63 @@
                                                     </ItemsControl.ItemTemplate>
                                                 </ItemsControl>
                                             </StackPanel>
-                                            <!-- 卡片右上角正方形「更多」；标题与徽标都在第 3 列内截断，不与按钮重叠。 -->
-                                            <Button Grid.Column="3" Width="38" Height="38" MinHeight="0" Padding="0"
-                                                    VerticalAlignment="Top" HorizontalAlignment="Right" Margin="4,0,0,0"
-                                                    Tag="{Binding}" Click="OnCardMoreClick" ToolTip="更多操作：标签、日区启动、从游戏库移除"
-                                                    FontSize="10.5" FontWeight="Bold"
-                                                    AutomationProperties.Name="更多操作" AutomationProperties.AutomationId="CardMoreButton">
-                                                <Button.Style>
-                                                    <Style TargetType="Button" BasedOn="{StaticResource CButtonPaper}">
-                                                        <Setter Property="Background" Value="#EFE6D4"/>
-                                                        <Setter Property="BorderBrush" Value="#17140F"/>
-                                                        <Setter Property="Foreground" Value="#17140F"/>
-                                                        <Style.Triggers>
-                                                            <Trigger Property="IsMouseOver" Value="True">
-                                                                <Setter Property="BorderBrush" Value="#C8251C"/>
-                                                                <Setter Property="Foreground" Value="#C8251C"/>
-                                                            </Trigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Button.Style>
-                                                <TextBlock Text="更多" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"
-                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                            </Button>
+                                            <!-- 卡片右上角「更多」与「收藏」同宽竖排（总高 68 < 封面 100），标题与徽标仍在第 3 列内截断，不与按钮重叠。 -->
+                                            <StackPanel Grid.Column="3" Orientation="Vertical" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="4,0,0,0">
+                                                <Button Width="52" Height="32" MinHeight="0" Padding="0"
+                                                        HorizontalAlignment="Right"
+                                                        Tag="{Binding}" Click="OnCardMoreClick" ToolTip="更多操作：标签、日区启动、从游戏库移除"
+                                                        FontSize="10.5" FontWeight="Bold"
+                                                        AutomationProperties.Name="更多操作" AutomationProperties.AutomationId="CardMoreButton">
+                                                    <Button.Style>
+                                                        <Style TargetType="Button" BasedOn="{StaticResource CButtonPaper}">
+                                                            <Setter Property="Background" Value="#EFE6D4"/>
+                                                            <Setter Property="BorderBrush" Value="#17140F"/>
+                                                            <Setter Property="Foreground" Value="#17140F"/>
+                                                            <Style.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter Property="BorderBrush" Value="#C8251C"/>
+                                                                    <Setter Property="Foreground" Value="#C8251C"/>
+                                                                </Trigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Button.Style>
+                                                    <TextBlock Text="更多" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Button>
+                                                <!-- 收藏：未收藏纸底黑边空心星；已收藏红底白字实心星（沿用构成主义红/墨/纸三色）。 -->
+                                                <Button Width="52" Height="32" MinHeight="0" Padding="0" Margin="0,4,0,0"
+                                                        HorizontalAlignment="Right" FontSize="10" FontWeight="Bold"
+                                                        Tag="{Binding}" Click="OnCardFavoriteClick"
+                                                        ToolTip="{Binding FavoriteToolTip}"
+                                                        AutomationProperties.AutomationId="CardFavoriteButton"
+                                                        AutomationProperties.Name="{Binding FavoriteAutomationName}">
+                                                    <Button.Style>
+                                                        <Style TargetType="Button" BasedOn="{StaticResource CButtonPaper}">
+                                                            <Setter Property="Background" Value="#EFE6D4"/>
+                                                            <Setter Property="Foreground" Value="#17140F"/>
+                                                            <Setter Property="BorderBrush" Value="#17140F"/>
+                                                            <Style.Triggers>
+                                                                <!-- 悬停先声明；已收藏的 DataTrigger 在后，同时命中时覆盖悬停色，保持红底白字可读。 -->
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter Property="BorderBrush" Value="#C8251C"/>
+                                                                    <Setter Property="Foreground" Value="#C8251C"/>
+                                                                </Trigger>
+                                                                <DataTrigger Binding="{Binding IsFavorite}" Value="True">
+                                                                    <Setter Property="Background" Value="#C8251C"/>
+                                                                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                                                                    <Setter Property="BorderBrush" Value="#17140F"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Button.Style>
+                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding FavoriteGlyph}" FontFamily="Segoe UI Symbol, Microsoft YaHei UI"
+                                                                   FontSize="10.5" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="{Binding FavoriteLabel}" FontSize="10" FontWeight="Bold"
+                                                                   Margin="2,0,0,0" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </Button>
+                                            </StackPanel>
                                         </Grid>
                                         <ProgressBar Grid.Row="1" Height="6" Margin="0,12,0,0" Minimum="0" Maximum="100" Value="{Binding Progress}"
                                                      Foreground="#C8251C" Background="#E4D8BF" BorderThickness="0"/>
