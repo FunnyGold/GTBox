@@ -1,10 +1,10 @@
 ﻿===== GTBox F28 最小 UIA 核对（1.87.9 Debug，隔离数据，page1）=====
-开始时间：2026-12-20 12:19:39.140 +08:00
+开始时间：2026-12-20 12:20:21.221 +08:00
 被测 GTBox.exe：FileVersion=1.87.9.0；ProductVersion=1.87.9+ad4f035c6158a7785726e4d27565e9b7ab3ca082；mtime=2026-12-20T11:55:03.5275644+08:00；size=195072；SHA256=dc1c0d26f32495a9b46ffaed1da23f47f429234e170103bb2e217b06661f6570
 被测 GTBox.dll：FileVersion=1.87.9.0；ProductVersion=1.87.9+ad4f035c6158a7785726e4d27565e9b7ab3ca082；mtime=2026-12-20T11:55:03.5187803+08:00；size=2232320；SHA256=43bf841515635bdf41a47df583b173a2c20295e63452295edc375c538d84d880
 隔离数据目录：E:\Downloads\DeepSeek\gtbox-audit-20261220\ui-lifecycle-regression\r14-1879-f28-uia\data（Provider=echo、空 API Key、无真实库/项目；DemoMv 夹具隔离副本）
-启动命令：GTBOX_DATA_DIR=<隔离>; GTBOX_NEWFRONT_PAGE=1; 工作目录=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0; pid=32408
-[PASS] F28-01 隔离 Debug 主界面 page1 启动成功且主界面关键按钮就绪 :: pid=32408；hwnd=0x4809A4；主窗 Name=«GTBox — 游戏翻译工作台»；«写回游戏文件»就绪=True；Windows 可见=True
+启动命令：GTBOX_DATA_DIR=<隔离>; GTBOX_NEWFRONT_PAGE=1; 工作目录=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0; pid=30020
+[PASS] F28-01 隔离 Debug 主界面 page1 启动成功且主界面关键按钮就绪 :: pid=30020；hwnd=0x1B0AD0；主窗 Name=«GTBox — 游戏翻译工作台»；«写回游戏文件»就绪=True；Windows 可见=True
 主窗 Win32 rect：x=320 y=110 w=1280 h=860
 主界面 Button 数：38；CheckBox 总数：2
   CheckBox：Name=«汉化补丁导入仅精确匹配»；AutomationId=«GamePatchExactOnlyCheckBox»；IsEnabled=True；IsOffscreen=False；ToggleState=Off；rect=580,392 98x16；patterns=SynchronizedInput,Toggle
@@ -34,14 +34,14 @@ Toggle() 后立即读回：ToggleState=On；轮询读回：ToggleState=On（稳�
 再次 Toggle() 后立即读回：ToggleState=Off；轮询读回：ToggleState=Off（稳定 450ms 后再次读回=Off）；IsEnabled=True；IsOffscreen=False；rect=580,392 98x16
 取消勾选后主窗截图：E:\Downloads\DeepSeek\GTBox\docs\evidence\ui-lifecycle-1879-f28-restored-unchecked.png
 [PASS] F28-08 再次 TogglePattern.Toggle() 后读回 ToggleState=Off（真实取消勾选，稳定后仍为 Off；恢复默认未勾选） :: 取消前=On；调用 Toggle() 立即读回=Off；轮询读回=Off；+450ms 稳定读回=Off；位置 rect=580,392 98x16；enabled=True offscreen=False；截图=[ui-lifecycle-1879-f28-restored-unchecked.png]
-[PASS] F28-09 CheckBox 两次切换期间/之后主窗进程存活、窗口仍在（未打开任何文件对话框、未执行导入） :: pid=32408；HasExited=False；主窗可见=True
-已正常关闭本次启动的 GTBox pid=32408，exitCode=0
-结束时间：2026-12-20 12:19:46.968 +08:00
+[PASS] F28-09 CheckBox 两次切换期间/之后主窗进程存活、窗口仍在（未打开任何文件对话框、未执行导入） :: pid=30020；HasExited=False；主窗可见=True
+已正常关闭本次启动的 GTBox pid=30020，exitCode=0
+结束时间：2026-12-20 12:20:29.229 +08:00
 运行后 GTBox.exe：mtime=2026-12-20T11:55:03.5275644+08:00；size=195072；SHA256=dc1c0d26f32495a9b46ffaed1da23f47f429234e170103bb2e217b06661f6570；运行前后一致=True
 运行后 GTBox.dll：mtime=2026-12-20T11:55:03.5187803+08:00；size=2232320；SHA256=43bf841515635bdf41a47df583b173a2c20295e63452295edc375c538d84d880；运行前后一致=True
 结束后残留 GTBox 进程：无
 [PASS] F28-10 运行前后 Debug GTBox.exe/dll 字节哈希、mtime、大小一致且无残留 GTBox 进程 :: exe一致=True；dll一致=True；残留进程数=0；exe.size=195072/mtime=2026-12-20T11:55:03.5275644+08:00/sha256=dc1c0d26f32495a9b46ffaed1da23f47f429234e170103bb2e217b06661f6570；dll.size=2232320/mtime=2026-12-20T11:55:03.5187803+08:00/sha256=43bf841515635bdf41a47df583b173a2c20295e63452295edc375c538d84d880
-===== 汇总：PASS=11 FAIL=0 共 11 项 =====
+===== 汇总：PASS=10 FAIL=0 共 10 项 =====
 
 结构化证据：tools\ui-lifecycle-regression\runs\r14-1879-f28-uia\snapshots.json（含前后 UIA 快照）
 截图：docs\evidence\ui-lifecycle-1879-f28-unchecked.png、ui-lifecycle-1879-f28-checked.png、ui-lifecycle-1879-f28-restored-unchecked.png；工具栏局部放大：ui-lifecycle-1879-f28-toolbar-x2.png、ui-lifecycle-1879-f28-toolbar-checked-x2.png

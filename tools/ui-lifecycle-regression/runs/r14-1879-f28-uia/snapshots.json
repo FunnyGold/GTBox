@@ -1,7 +1,7 @@
 ﻿{
     "on":  {
                "tag":  "after-toggle-on-stable",
-               "at":  "2026-12-20T12:19:45.0217309+08:00",
+               "at":  "2026-12-20T12:20:27.2100404+08:00",
                "isEnabled":  true,
                "isOffscreen":  false,
                "name":  "汉化补丁导入仅精确匹配",
@@ -65,7 +65,7 @@
                         ],
     "off":  {
                 "tag":  "after-toggle-off-stable",
-                "at":  "2026-12-20T12:19:46.3547376+08:00",
+                "at":  "2026-12-20T12:20:28.6059359+08:00",
                 "isEnabled":  true,
                 "isOffscreen":  false,
                 "name":  "汉化补丁导入仅精确匹配",
@@ -689,10 +689,10 @@
                                  "toggleState":  "On"
                              }
                          ],
-    "at":  "2026-12-20T12:19:46.7108702+08:00",
+    "at":  "2026-12-20T12:20:28.9655205+08:00",
     "unchecked":  {
                       "tag":  "before-toggle",
-                      "at":  "2026-12-20T12:19:44.5508189+08:00",
+                      "at":  "2026-12-20T12:20:26.7352820+08:00",
                       "isEnabled":  true,
                       "isOffscreen":  false,
                       "name":  "汉化补丁导入仅精确匹配",
@@ -707,7 +707,7 @@
     "preBinary":  {
                       "exePath":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
                       "dllPath":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.dll",
-                      "at":  "2026-12-20T12:19:39.1635066+08:00",
+                      "at":  "2026-12-20T12:20:21.2451834+08:00",
                       "exe":  {
                                   "size":  195072,
                                   "mtime":  "2026-12-20T11:55:03.5275644+08:00",

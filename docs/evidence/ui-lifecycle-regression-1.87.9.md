@@ -17,7 +17,7 @@
   - `FileVersion=1.87.9.0`；`ProductVersion=1.87.9+ad4f035c6158a7785726e4d27565e9b7ab3ca082`（对应 `main` HEAD `ad4f035` + 未提交 F28/版本改动）。
   - `GTBox.exe`：大小 `195072` 字节，`mtime=2026-12-20 11:55:03.5275644 +08:00`，SHA-256 `dc1c0d26f32495a9b46ffaed1da23f47f429234e170103bb2e217b06661f6570`。
   - `GTBox.dll`：大小 `2232320` 字节，`mtime=2026-12-20 11:55:03.5187803 +08:00`，SHA-256 `43bf841515635bdf41a47df583b173a2c20295e63452295edc375c538d84d880`。
-  - 生命周期回归运行前（工具准备阶段，约 `11:56`–`11:58`）、最终轮结束后，以及 F28 UIA 运行前后（`12:12:10`–`12:12:18`）分别复核：exe/dll 的 `mtime`、大小、SHA-256 **完全一致**；结束后无 GTBox / FakeOpenAi 残留进程。
+  - 生命周期回归运行前（工具准备阶段，约 `11:56`–`11:58`）、最终轮结束后，以及 F28 UIA 运行前后（`12:20:21`–`12:20:29`）分别复核：exe/dll 的 `mtime`、大小、SHA-256 **完全一致**；结束后无 GTBox / FakeOpenAi 残留进程。
 - 本子智能体**未修改任何产品源码/版本号**，未 commit/push/Release/签名；改动仅限 `tools\ui-lifecycle-regression\`（既有脚本版本正则/默认 Stamp + 新增 F28 UIA 脚本/工具构建输出）与 `docs\evidence\f28-uia.txt`、`docs\evidence\ui-lifecycle-regression-1.87.9.md`、`docs\evidence\ui-lifecycle-1879-*.png`（23 张）。旧 `runs\r11-final`、`r12-1876-*`、`r13-1877-*` 等证据全部保留未动。
 
 ## 1. 隔离、工具与脚本改动
@@ -86,13 +86,13 @@
 
 **范围**：仅启动隔离 Debug 主界面（`GTBOX_DATA_DIR=<隔离>`、`GTBOX_NEWFRONT_PAGE=1`），核对新增 CheckBox 的可见/启用/默认未勾选/TogglePattern 勾选取消读回/不遮挡；**不打开文件对话框、不做真实导入、不改产品源码、不触碰真实数据**。对应脚本 [`tools/ui-lifecycle-regression/f28-uia-check.ps1`](../../tools/ui-lifecycle-regression/f28-uia-check.ps1)，原始逐字证据 [`f28-uia.txt`](f28-uia.txt)，结构化快照 `runs\r14-1879-f28-uia\{before-toolbar.json,before-checkboxes.json,after-toggle-on-toolbar.json,final-checkboxes.json,snapshots.json,run.log}`。
 
-**执行环境**：Windows PowerShell 5.1 `-STA`；最终轮 `12:12:10.827`–`12:12:18.972`（约 8.1 秒）；主窗 `GTBox — 游戏翻译工作台`，pid `29460`，hwnd `0xBA08D0`；Win32 主窗 rect `x=320 y=110 w=1280 h=860`；`Provider=echo`、空 API Key、DemoMv 夹具隔离副本。
+**执行环境**：Windows PowerShell 5.1 `-STA`；最终轮 `12:20:21.221`–`12:20:29.229`（约 8.0 秒）；主窗 `GTBox — 游戏翻译工作台`，pid `30020`，hwnd `0x1B0AD0`；Win32 主窗 rect `x=320 y=110 w=1280 h=860`；`Provider=echo`、空 API Key、DemoMv 夹具隔离副本。
 
 ### 4.1 逐项结果
 
 | 项 | 结果 | 关键读回 |
 |---|---|---|
-| F28-01 | PASS | 隔离 Debug 主界面 page1 启动成功；pid `29460`；`写回游戏文件` 就绪=True；Windows 可见=True。 |
+| F28-01 | PASS | 隔离 Debug 主界面 page1 启动成功；pid `30020`；`写回游戏文件` 就绪=True；Windows 可见=True。 |
 | F28-02 | PASS | 主界面定位到 `ControlType.CheckBox`：`AutomationId=GamePatchExactOnlyCheckBox`；`Name=汉化补丁导入仅精确匹配`；`HelpText` 完整包含「默认不勾选…勾选后仅精确匹配（File+Locator）…仅本次会话有效，重启默认关闭」。 |
 | F28-03 | PASS（附命名差异） | 可见文本节点 `TextBlock`：Name/Text=`补丁仅精确匹配`、可见、rect `604,393 74×14` 完全在 CheckBox rect 内；但 CheckBox 的 UIA `Name` 是 `汉化补丁导入仅精确匹配`，不含连续字面 `补丁仅精确匹配`；按字面 Name 匹配的 CheckBox 数=0，按自动化 ID 唯一命中。 |
 | F28-04 | PASS | `IsOffscreen=False`；`IsEnabled=True`；`IsKeyboardFocusable=True`；屏幕 rect `(580,392) 98×16` 位于主窗 rect 内=True。 |
@@ -100,7 +100,7 @@
 | F28-06 | PASS | 38 Button 全部 `IsOffscreen=False` 且 rect 有效、越出主窗=0；2 CheckBox 均在窗内；新 CheckBox 与其他按钮/复选框正面积交叠数=0；关键控件找到 8/8。WrapPanel 布局见 §4.3。 |
 | F28-07 | PASS | 初始 `Off` → `TogglePattern.Toggle()` → 立即读回 `On`、轮询读回 `On`、`+450ms` 稳定读回 `On`；`enabled=True`、`offscreen=False`、rect 不变；Toggle 后相邻控件 rect 位移：无。 |
 | F28-08 | PASS | `On` → 再次 `Toggle()` → 立即读回 `Off`、轮询读回 `Off`、`+450ms` 稳定读回 `Off`；`enabled=True`、`offscreen=False`、rect 不变；恢复默认未勾选。 |
-| F28-09 | PASS | 两次切换期间/之后 pid `29460` 存活、主窗可见；未出现文件对话框/未执行导入；`CloseMainWindow` 正常退出 `exitCode=0`。 |
+| F28-09 | PASS | 两次切换期间/之后 pid `30020` 存活、主窗可见；未出现文件对话框/未执行导入；`CloseMainWindow` 正常退出 `exitCode=0`。 |
 | F28-10 | PASS | 运行前后 `GTBox.exe`、`GTBox.dll` 的 SHA-256、mtime、size 全一致；结束后残留 GTBox 进程：无。 |
 
 ### 4.2 命名差异（如实记录，不是功能 bug）

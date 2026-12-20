@@ -456,8 +456,7 @@ try {
             Out-Line ("结束后残留 GTBox 进程：$(if($left.Count -eq 0){'无'}else{$left -join ','})")
             $allOk = (($script:Checks | Where-Object { -not $_.ok }).Count -eq 0) -and ($script:Checks.Count -ge 9) -and $sameExe -and $sameDll -and ($left.Count -eq 0) -and (-not $fatal)
             $f28_10_ok = ($sameExe -and $sameDll -and ($left.Count -eq 0))
-            $f28_10_row = [ordered]@{ id = 'F28-10'; desc = '运行前后 Debug GTBox.exe/dll 字节哈希、mtime、大小一致且无残留 GTBox 进程'; ok = $f28_10_ok; detail = "exe一致=$sameExe；dll一致=$sameDll；残留进程数=$($left.Count)"; at = (Get-Date).ToString('o') }
-            [void]$script:Checks.Add($f28_10_row)
+            $beforeCount = $script:Checks.Count
             Check 'F28-10' '运行前后 Debug GTBox.exe/dll 字节哈希、mtime、大小一致且无残留 GTBox 进程' $f28_10_ok ("exe一致=$sameExe；dll一致=$sameDll；残留进程数=$($left.Count)；exe.size=$($post.exe.size)/mtime=$($post.exe.mtime)/sha256=$($post.exe.sha256)；dll.size=$($post.dll.size)/mtime=$($post.dll.mtime)/sha256=$($post.dll.sha256)")
             $allOk = (($script:Checks | Where-Object { -not $_.ok }).Count -eq 0) -and ($script:Checks.Count -ge 10) -and (-not $fatal)
             $passN = @($script:Checks | Where-Object { $_.ok }).Count; $totalN = $script:Checks.Count
