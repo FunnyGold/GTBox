@@ -1,0 +1,211 @@
+[
+    {
+        "type":  "Text",
+        "name":  "GTBOX · 运行覆盖层",
+        "aid":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "left":  1162,
+        "top":  205,
+        "width":  364,
+        "height":  11
+    },
+    {
+        "type":  "Text",
+        "name":  "Pone 安全副本验证",
+        "aid":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "left":  1162,
+        "top":  216,
+        "width":  364,
+        "height":  17
+    },
+    {
+        "type":  "Text",
+        "name":  "原生嵌入 · Godot",
+        "aid":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "left":  1162,
+        "top":  236,
+        "width":  364,
+        "height":  11
+    },
+    {
+        "type":  "Text",
+        "name":  "关闭 ×",
+        "aid":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "left":  1534,
+        "top":  205,
+        "width":  32,
+        "height":  13
+    },
+    {
+        "type":  "Text",
+        "name":  "运行",
+        "aid":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "left":  1174,
+        "top":  272,
+        "width":  22,
+        "height":  14
+    },
+    {
+        "type":  "Text",
+        "name":  "状态",
+        "aid":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "left":  1230,
+        "top":  272,
+        "width":  22,
+        "height":  14
+    },
+    {
+        "type":  "Text",
+        "name":  "修改",
+        "aid":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "left":  1286,
+        "top":  272,
+        "width":  22,
+        "height":  14
+    },
+    {
+        "type":  "Text",
+        "name":  "日志",
+        "aid":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "left":  1342,
+        "top":  272,
+        "width":  22,
+        "height":  14
+    },
+    {
+        "type":  "Pane",
+        "name":  "[07:14:42] 启动游戏并等待主窗口…\n[07:14:44] 翻译准备：Godot：已生成安全运行副本（原游戏不改）：E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469；改了 6 个纯文本文件、381 处译文；未改动 .gdc/.scn/.res 二进制。启动运行副本 exe 即可生效。；将启动安全运行副本（原游戏不改）\n[07:14:44]   → 仅 .json/.csv/.txt/.po 等纯文本与 i18n 生效；.gdc/.scn/.res 里的文本保持原文（待原生桥）。卸载/重建见 CLI godotoverlay --remove-run-copy/--run-copy。\n[07:14:44] 安全运行副本：E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.exe（原游戏不改）\n[07:14:44] 游戏比例：1.778（auto）→ 启动 1264×711，面板 1264×822\n[07:14:44] 启动分辨率：1264×711（游戏原生比例）\n[07:14:48] 游戏主窗口 HWND=0x79067E\n[07:14:52] 已嵌入游戏窗口\n[07:14:52] 显式诊断：游戏是 DPI 感知进程，本期 DPI 缩放 100%\n[07:14:52] 父窗口=0x280896（宿主子窗口=0x280896）\n[07:14:54] 自动重排完成：发了 4 次尺寸变化。\n",
+        "aid":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "left":  1160,
+        "top":  311,
+        "width":  406,
+        "height":  409
+    },
+    {
+        "type":  "Text",
+        "name":  "[07:14:42] 启动游戏并等待主窗口…\n[07:14:44] 翻译准备：Godot：已生成安全运行副本（原游戏不改）：E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469；改了 6 个纯文本文件、381 处译文；未改动 .gdc/.scn/.res 二进制。启动运行副本 exe 即可生效。；将启动安全运行副本（原游戏不改）\n[07:14:44]   → 仅 .json/.csv/.txt/.po 等纯文本与 i18n 生效；.gdc/.scn/.res 里的文本保持原文（待原生桥）。卸载/重建见 CLI godotoverlay --remove-run-copy/--run-copy。\n[07:14:44] 安全运行副本：E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.exe（原游戏不改）\n[07:14:44] 游戏比例：1.778（auto）→ 启动 1264×711，面板 1264×822\n[07:14:44] 启动分辨率：1264×711（游戏原生比例）\n[07:14:48] 游戏主窗口 HWND=0x79067E\n[07:14:52] 已嵌入游戏窗口\n[07:14:52] 显式诊断：游戏是 DPI 感知进程，本期 DPI 缩放 100%\n[07:14:52] 父窗口=0x280896（宿主子窗口=0x280896）\n[07:14:54] 自动重排完成：发了 4 次尺寸变化。\n",
+        "aid":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "left":  1160,
+        "top":  311,
+        "width":  406,
+        "height":  401
+    },
+    {
+        "type":  "Text",
+        "name":  "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接",
+        "aid":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "left":  1160,
+        "top":  735,
+        "width":  406,
+        "height":  12
+    },
+    {
+        "type":  "Text",
+        "name":  "04K · 快速上手",
+        "aid":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "left":  1178,
+        "top":  370,
+        "width":  370,
+        "height":  11
+    },
+    {
+        "type":  "Text",
+        "name":  "三步开始",
+        "aid":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "left":  1178,
+        "top":  385,
+        "width":  370,
+        "height":  26
+    },
+    {
+        "type":  "Text",
+        "name":  "01  游戏库选择游戏，提取文本",
+        "aid":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "left":  1178,
+        "top":  421,
+        "width":  370,
+        "height":  15
+    },
+    {
+        "type":  "Text",
+        "name":  "02  翻译中心配置模型并批量翻译",
+        "aid":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "left":  1178,
+        "top":  441,
+        "width":  370,
+        "height":  15
+    },
+    {
+        "type":  "Text",
+        "name":  "03  注入运行；Alt+G 开合本面板",
+        "aid":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "left":  1178,
+        "top":  461,
+        "width":  370,
+        "height":  15
+    },
+    {
+        "type":  "Text",
+        "name":  "拖动红色 GT 按钮可移动；点面板右上角关闭按钮可收起。\n只读状态、诊断和运行动作都来自当前真实宿主。",
+        "aid":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "left":  1178,
+        "top":  498,
+        "width":  370,
+        "height":  36
+    },
+    {
+        "type":  "Text",
+        "name":  "不再显示",
+        "aid":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "left":  1192,
+        "top":  556,
+        "width":  44,
+        "height":  14
+    },
+    {
+        "type":  "Text",
+        "name":  "知道了",
+        "aid":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "left":  1272,
+        "top":  556,
+        "width":  33,
+        "height":  14
+    }
+]

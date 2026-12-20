@@ -1,0 +1,566 @@
+{
+    "at":  "2026-12-21T07:01:36.8928252+08:00",
+    "foreground":  "0x1D0BC4",
+    "windows":  [
+                    {
+                        "hwnd":  "0x800AB4",
+                        "hwndValue":  8391348,
+                        "pid":  17628,
+                        "process":  "GTBox",
+                        "title":  "GTBox 覆盖层",
+                        "cls":  "HwndWrapper[GTBox;;19f1565f-8378-4ae5-8aaa-ea61c3cacc14]",
+                        "visible":  true,
+                        "enabled":  true,
+                        "iconic":  false,
+                        "zoomed":  false,
+                        "isTopLevel":  true,
+                        "parent":  "0x0",
+                        "owner":  "0x270A0A",
+                        "style":  "0x16080000",
+                        "exStyle":  "0x00080000",
+                        "rect":  [
+                                     1514,
+                                     194,
+                                     64,
+                                     44
+                                 ],
+                        "client":  [
+                                       0,
+                                       0,
+                                       64,
+                                       44
+                                   ],
+                        "clientScreen":  [
+                                             1514,
+                                             194,
+                                             64,
+                                             44
+                                         ]
+                    },
+                    {
+                        "hwnd":  "0x270A0A",
+                        "hwndValue":  2558474,
+                        "pid":  17628,
+                        "process":  "GTBox",
+                        "title":  "GTBox · Pone 安全副本验证",
+                        "cls":  "HwndWrapper[GTBox;;25974e83-0635-4215-a1ac-4b31f8fccd94]",
+                        "visible":  true,
+                        "enabled":  true,
+                        "iconic":  false,
+                        "zoomed":  false,
+                        "isTopLevel":  true,
+                        "parent":  "0x0",
+                        "owner":  "0x260A9E",
+                        "style":  "0x160F0000",
+                        "exStyle":  "0x00040100",
+                        "rect":  [
+                                     320,
+                                     110,
+                                     1280,
+                                     860
+                                 ],
+                        "client":  [
+                                       0,
+                                       0,
+                                       1280,
+                                       860
+                                   ],
+                        "clientScreen":  [
+                                             320,
+                                             110,
+                                             1280,
+                                             860
+                                         ]
+                    },
+                    {
+                        "hwnd":  "0x7906BE",
+                        "hwndValue":  7931582,
+                        "pid":  17628,
+                        "process":  "GTBox",
+                        "title":  "",
+                        "cls":  "Static",
+                        "visible":  true,
+                        "enabled":  true,
+                        "iconic":  false,
+                        "zoomed":  false,
+                        "isTopLevel":  false,
+                        "parent":  "0x270A0A",
+                        "owner":  "0x0",
+                        "style":  "0x56000000",
+                        "exStyle":  "0x00000000",
+                        "rect":  [
+                                     328,
+                                     140,
+                                     1264,
+                                     822
+                                 ],
+                        "client":  [
+                                       0,
+                                       0,
+                                       1264,
+                                       822
+                                   ],
+                        "clientScreen":  [
+                                             328,
+                                             140,
+                                             1264,
+                                             822
+                                         ]
+                    },
+                    {
+                        "hwnd":  "0x1D0BC4",
+                        "hwndValue":  1903556,
+                        "pid":  27084,
+                        "process":  "pone",
+                        "title":  "Pone",
+                        "cls":  "Engine",
+                        "visible":  true,
+                        "enabled":  true,
+                        "iconic":  false,
+                        "zoomed":  false,
+                        "isTopLevel":  false,
+                        "parent":  "0x7906BE",
+                        "owner":  "0x0",
+                        "style":  "0x56000000",
+                        "exStyle":  "0x00040010",
+                        "rect":  [
+                                     328,
+                                     195,
+                                     1264,
+                                     711
+                                 ],
+                        "client":  [
+                                       0,
+                                       0,
+                                       1264,
+                                       711
+                                   ],
+                        "clientScreen":  [
+                                             328,
+                                             195,
+                                             1264,
+                                             711
+                                         ]
+                    },
+                    {
+                        "hwnd":  "0x260A9E",
+                        "hwndValue":  2493086,
+                        "pid":  17628,
+                        "process":  "GTBox",
+                        "title":  "GTBox — 游戏翻译工作台",
+                        "cls":  "HwndWrapper[GTBox;;f8b98285-a831-48c9-8e87-a8bda1b1f05f]",
+                        "visible":  true,
+                        "enabled":  true,
+                        "iconic":  false,
+                        "zoomed":  false,
+                        "isTopLevel":  true,
+                        "parent":  "0x0",
+                        "owner":  "0x0",
+                        "style":  "0x160F0000",
+                        "exStyle":  "0x00040100",
+                        "rect":  [
+                                     320,
+                                     110,
+                                     1280,
+                                     860
+                                 ],
+                        "client":  [
+                                       0,
+                                       0,
+                                       1280,
+                                       860
+                                   ],
+                        "clientScreen":  [
+                                             320,
+                                             110,
+                                             1280,
+                                             860
+                                         ]
+                    },
+                    {
+                        "hwnd":  "0xE0B3A",
+                        "hwndValue":  920378,
+                        "pid":  17628,
+                        "process":  "GTBox",
+                        "title":  "Hidden Window",
+                        "cls":  "HwndWrapper[GTBox;;414f975a-8f30-4531-8f50-c6cefbbbbdac]",
+                        "visible":  false,
+                        "enabled":  true,
+                        "iconic":  false,
+                        "zoomed":  false,
+                        "isTopLevel":  true,
+                        "parent":  "0x0",
+                        "owner":  "0x0",
+                        "style":  "0x04CF0000",
+                        "exStyle":  "0x00000100",
+                        "rect":  [
+                                     182,
+                                     182,
+                                     1440,
+                                     789
+                                 ],
+                        "client":  [
+                                       0,
+                                       0,
+                                       1424,
+                                       750
+                                   ],
+                        "clientScreen":  [
+                                             190,
+                                             213,
+                                             1424,
+                                             750
+                                         ]
+                    },
+                    {
+                        "hwnd":  "0x2D0AA0",
+                        "hwndValue":  2951840,
+                        "pid":  17628,
+                        "process":  "GTBox",
+                        "title":  "GroupyListen17628",
+                        "cls":  "Static",
+                        "visible":  false,
+                        "enabled":  true,
+                        "iconic":  false,
+                        "zoomed":  false,
+                        "isTopLevel":  true,
+                        "parent":  "0x0",
+                        "owner":  "0x0",
+                        "style":  "0x84000001",
+                        "exStyle":  "0x080000A0",
+                        "rect":  [
+                                     -16000,
+                                     -16000,
+                                     0,
+                                     0
+                                 ],
+                        "client":  [
+                                       0,
+                                       0,
+                                       0,
+                                       0
+                                   ],
+                        "clientScreen":  [
+                                             -16000,
+                                             -16000,
+                                             0,
+                                             0
+                                         ]
+                    },
+                    {
+                        "hwnd":  "0xAE0810",
+                        "hwndValue":  11405328,
+                        "pid":  17628,
+                        "process":  "GTBox",
+                        "title":  "",
+                        "cls":  "HwndWrapper[GTBox;;76000c9f-e07a-49dd-a48b-233aea0a30f4]",
+                        "visible":  false,
+                        "enabled":  true,
+                        "iconic":  false,
+                        "zoomed":  false,
+                        "isTopLevel":  true,
+                        "parent":  "0x0",
+                        "owner":  "0x0",
+                        "style":  "0x04C00000",
+                        "exStyle":  "0x00000100",
+                        "rect":  [
+                                     0,
+                                     0,
+                                     136,
+                                     39
+                                 ],
+                        "client":  [
+                                       0,
+                                       0,
+                                       120,
+                                       0
+                                   ],
+                        "clientScreen":  [
+                                             8,
+                                             31,
+                                             120,
+                                             0
+                                         ]
+                    },
+                    {
+                        "hwnd":  "0x1B0B20",
+                        "hwndValue":  1772320,
+                        "pid":  17628,
+                        "process":  "GTBox",
+                        "title":  "",
+                        "cls":  "HwndWrapper[GTBox;;6109bf9a-75d4-49fd-854b-f69aa1b4609e]",
+                        "visible":  false,
+                        "enabled":  true,
+                        "iconic":  false,
+                        "zoomed":  false,
+                        "isTopLevel":  true,
+                        "parent":  "0x0",
+                        "owner":  "0x0",
+                        "style":  "0x04C00000",
+                        "exStyle":  "0x00000100",
+                        "rect":  [
+                                     0,
+                                     0,
+                                     136,
+                                     39
+                                 ],
+                        "client":  [
+                                       0,
+                                       0,
+                                       120,
+                                       0
+                                   ],
+                        "clientScreen":  [
+                                             8,
+                                             31,
+                                             120,
+                                             0
+                                         ]
+                    },
+                    {
+                        "hwnd":  "0x370A38",
+                        "hwndValue":  3607096,
+                        "pid":  17628,
+                        "process":  "GTBox",
+                        "title":  "SystemResourceNotifyWindow",
+                        "cls":  "HwndWrapper[GTBox;;5691d539-2543-42f9-8d0e-20d0ab73ae56]",
+                        "visible":  false,
+                        "enabled":  false,
+                        "iconic":  false,
+                        "zoomed":  false,
+                        "isTopLevel":  true,
+                        "parent":  "0x0",
+                        "owner":  "0x0",
+                        "style":  "0x8C000000",
+                        "exStyle":  "0x00000000",
+                        "rect":  [
+                                     0,
+                                     0,
+                                     0,
+                                     0
+                                 ],
+                        "client":  [
+                                       0,
+                                       0,
+                                       0,
+                                       0
+                                   ],
+                        "clientScreen":  [
+                                             0,
+                                             0,
+                                             0,
+                                             0
+                                         ]
+                    },
+                    {
+                        "hwnd":  "0xC10602",
+                        "hwndValue":  12649986,
+                        "pid":  17628,
+                        "process":  "GTBox",
+                        "title":  "MediaContextNotificationWindow",
+                        "cls":  "HwndWrapper[GTBox;;e5e8bef3-e468-4e70-8856-66ae9a277fbc]",
+                        "visible":  false,
+                        "enabled":  true,
+                        "iconic":  false,
+                        "zoomed":  false,
+                        "isTopLevel":  true,
+                        "parent":  "0x0",
+                        "owner":  "0x0",
+                        "style":  "0x84000000",
+                        "exStyle":  "0x00000000",
+                        "rect":  [
+                                     0,
+                                     0,
+                                     0,
+                                     0
+                                 ],
+                        "client":  [
+                                       0,
+                                       0,
+                                       0,
+                                       0
+                                   ],
+                        "clientScreen":  [
+                                             0,
+                                             0,
+                                             0,
+                                             0
+                                         ]
+                    },
+                    {
+                        "hwnd":  "0x2309C2",
+                        "hwndValue":  2296258,
+                        "pid":  17628,
+                        "process":  "GTBox",
+                        "title":  "CiceroUIWndFrame",
+                        "cls":  "CiceroUIWndFrame",
+                        "visible":  false,
+                        "enabled":  false,
+                        "iconic":  false,
+                        "zoomed":  false,
+                        "isTopLevel":  true,
+                        "parent":  "0x3B0972",
+                        "owner":  "0x3B0972",
+                        "style":  "0x8C000000",
+                        "exStyle":  "0x08080088",
+                        "rect":  [
+                                     200,
+                                     200,
+                                     200,
+                                     200
+                                 ],
+                        "client":  [
+                                       0,
+                                       0,
+                                       200,
+                                       200
+                                   ],
+                        "clientScreen":  [
+                                             200,
+                                             200,
+                                             200,
+                                             200
+                                         ]
+                    },
+                    {
+                        "hwnd":  "0x250AA8",
+                        "hwndValue":  2427560,
+                        "pid":  17628,
+                        "process":  "GTBox",
+                        "title":  "MSCTFIME UI",
+                        "cls":  "MSCTFIME UI",
+                        "visible":  false,
+                        "enabled":  false,
+                        "iconic":  false,
+                        "zoomed":  false,
+                        "isTopLevel":  true,
+                        "parent":  "0x1A0AF4",
+                        "owner":  "0x1A0AF4",
+                        "style":  "0x8C000000",
+                        "exStyle":  "0x00000000",
+                        "rect":  [
+                                     0,
+                                     0,
+                                     0,
+                                     0
+                                 ],
+                        "client":  [
+                                       0,
+                                       0,
+                                       0,
+                                       0
+                                   ],
+                        "clientScreen":  [
+                                             0,
+                                             0,
+                                             0,
+                                             0
+                                         ]
+                    },
+                    {
+                        "hwnd":  "0x1A0AF4",
+                        "hwndValue":  1706740,
+                        "pid":  17628,
+                        "process":  "GTBox",
+                        "title":  "Default IME",
+                        "cls":  "IME",
+                        "visible":  false,
+                        "enabled":  false,
+                        "iconic":  false,
+                        "zoomed":  false,
+                        "isTopLevel":  true,
+                        "parent":  "0x800AB4",
+                        "owner":  "0x800AB4",
+                        "style":  "0x8C000000",
+                        "exStyle":  "0x00000000",
+                        "rect":  [
+                                     0,
+                                     0,
+                                     0,
+                                     0
+                                 ],
+                        "client":  [
+                                       0,
+                                       0,
+                                       0,
+                                       0
+                                   ],
+                        "clientScreen":  [
+                                             0,
+                                             0,
+                                             0,
+                                             0
+                                         ]
+                    },
+                    {
+                        "hwnd":  "0x3B0972",
+                        "hwndValue":  3869042,
+                        "pid":  17628,
+                        "process":  "GTBox",
+                        "title":  "CiceroUIWndFrame",
+                        "cls":  "CiceroUIWndFrame",
+                        "visible":  false,
+                        "enabled":  false,
+                        "iconic":  false,
+                        "zoomed":  false,
+                        "isTopLevel":  true,
+                        "parent":  "0x0",
+                        "owner":  "0x0",
+                        "style":  "0x8C000000",
+                        "exStyle":  "0x00000080",
+                        "rect":  [
+                                     0,
+                                     427,
+                                     0,
+                                     0
+                                 ],
+                        "client":  [
+                                       0,
+                                       0,
+                                       0,
+                                       0
+                                   ],
+                        "clientScreen":  [
+                                             0,
+                                             427,
+                                             0,
+                                             0
+                                         ]
+                    },
+                    {
+                        "hwnd":  "0xD0B7A",
+                        "hwndValue":  854906,
+                        "pid":  17628,
+                        "process":  "GTBox",
+                        "title":  "Default IME",
+                        "cls":  "IME",
+                        "visible":  false,
+                        "enabled":  false,
+                        "iconic":  false,
+                        "zoomed":  false,
+                        "isTopLevel":  true,
+                        "parent":  "0x2D0AA0",
+                        "owner":  "0x2D0AA0",
+                        "style":  "0x8C000000",
+                        "exStyle":  "0x00000000",
+                        "rect":  [
+                                     0,
+                                     0,
+                                     0,
+                                     0
+                                 ],
+                        "client":  [
+                                       0,
+                                       0,
+                                       0,
+                                       0
+                                   ],
+                        "clientScreen":  [
+                                             0,
+                                             0,
+                                             0,
+                                             0
+                                         ]
+                    }
+                ]
+}

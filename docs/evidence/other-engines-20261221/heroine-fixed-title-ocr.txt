@@ -1,0 +1,15 @@
+﻿ENGINE=zh-Hans-CN
+TEXT=0 KGTE] The Her01ne•s Vendetta [GTE) 开 始 游 戏 [GT 译 〕 读 取 游 戏 [GTE) 画 廊 [GTE) 设 置 [GTE) 关 于 [GTE) 帮 助 [GTE) 退 出 SUBSCRIBESTAR patreon 一 available on itch.io 0 Discord
+BOX	19	7	186	16	0 KGTE] The Her01ne•s Vendetta
+BOX	87	343	227	27	[GTE) 开 始 游 戏
+BOX	87	397	227	28	[GT 译 〕 读 取 游 戏
+BOX	87	452	166	27	[GTE) 画 廊
+BOX	87	506	167	27	[GTE) 设 置
+BOX	87	560	167	27	[GTE) 关 于
+BOX	87	615	166	27	[GTE) 帮 助
+BOX	87	669	164	27	[GTE) 退 出
+BOX	1508	108	191	26	SUBSCRIBESTAR
+BOX	1508	226	198	53	patreon
+BOX	1440	352	226	24	一 available on
+BOX	1537	376	148	42	itch.io
+BOX	1439	502	266	40	0 Discord

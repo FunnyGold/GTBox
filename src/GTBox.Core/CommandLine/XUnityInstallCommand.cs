@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.IO.Compression;
 using System.Net.Http;
 using GTBox.Core;
@@ -49,7 +49,7 @@ public static class XUnityInstallCommand
             Console.WriteLine();
             Console.WriteLine("  装什么：BepInEx（注入框架）+ XUnity.AutoTranslator（运行时替换文本）");
             Console.WriteLine("  第三方 dll 不在 GTBox 内分发：默认从官方 Release 下载，或 --from 指定本地目录");
-            Console.WriteLine("  安装后会自动写好 AutoTranslatorConfig.ini（Endpoint=GoogleTranslateCompat，指向 xunity-serve）");
+        Console.WriteLine("  安装后会自动写好 AutoTranslatorConfig.ini（Endpoint=CustomTranslate，指向 xunity-serve）");
             return 1;
         }
 
@@ -359,7 +359,7 @@ public static class XUnityInstallCommand
         }
     }
 
-    /// <summary>写 AutoTranslator 配置：Endpoint=Custom、Language=zh、Url 指向 xunity-serve。</summary>
+/// <summary>写 AutoTranslator 配置：Endpoint=CustomTranslate、Language=zh、Url 指向 xunity-serve。</summary>
     private static string WriteConfig(string cfgPath, int port, bool force, string? fontFile, string? tmpFont)
     {
         try
@@ -368,13 +368,13 @@ public static class XUnityInstallCommand
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(cfgPath)!);
                 // 没有就写一份最小可用配置（BepInEx 首次运行后也会自己生成完整版）
-                // 用 GoogleTranslateCompat：实测官方 5.6.1 的 CustomTranslate.dll 是坏的，
-                // Endpoint=Custom 会报「Could not find the configured endpoint 'Custom'」。
-                // GoogleCompat 可配 ServiceUrl，我们在服务端实现了 /translate_a/single 兼容格式。
+                // 用官方端点名 CustomTranslate（不是旧文档误写的 Custom）：实测 XUnity 5.6.1
+                // 只有 Endpoint=CustomTranslate 才会读取 [Custom] Url 并请求 GTBox 本地后端；
+                // GoogleTranslateCompat 是 XUnity 自带的在线 Google 端点，不会走本地服务。
                 var minimal = string.Join("\r\n", new[]
                 {
                     "[Service]",
-                    "Endpoint=GoogleTranslateCompat",
+                    "Endpoint=CustomTranslate",
                     "FallbackEndpoint=",
                     "",
                     "[General]",
@@ -407,7 +407,7 @@ public static class XUnityInstallCommand
                 if (line.StartsWith('[') && line.EndsWith(']')) { section = line[1..^1].Trim(); continue; }
                 var t = line.TrimStart();
                 if (t.StartsWith("Endpoint=") && section.Equals("Service", StringComparison.OrdinalIgnoreCase))
-                    lines[i] = "Endpoint=GoogleTranslateCompat";
+                lines[i] = "Endpoint=CustomTranslate";
                 else if (t.StartsWith("Language=") && section.Equals("General", StringComparison.OrdinalIgnoreCase))
                     lines[i] = "Language=zh";
                 else if (t.StartsWith("FromLanguage=") && section.Equals("General", StringComparison.OrdinalIgnoreCase))

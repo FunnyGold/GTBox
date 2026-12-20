@@ -292,16 +292,22 @@ public sealed class NativeEmbedSession : IDisposable
         // 不是游戏原生比例；这种时候按"填满面板"处理（游戏自己会适配），否则会被莫名加上黑边。
         try
         {
-            if (GetWindowRect(GameHwnd, out var wr) && wr.Right > wr.Left && wr.Bottom > wr.Top)
+            // 必须用**客户区**算渲染宽高比：GetWindowRect 含标题栏/边框（Godot 实测 1296×759=1.707，
+            // 而客户区 1280×720=1.778），拿外框比例去“等比”会把 16:9 画面塞成 1.707 的窗口，画面被轻微拉伸。
+            var haveClient = GetClientRect(GameHwnd, out var cr) && cr.Right > cr.Left && cr.Bottom > cr.Top;
+            var haveWindow = GetWindowRect(GameHwnd, out var wr) && wr.Right > wr.Left && wr.Bottom > wr.Top;
+            var clientAspect = haveClient ? (double)(cr.Right - cr.Left) / (cr.Bottom - cr.Top) : 0;
+            var windowAspect = haveWindow ? (double)(wr.Right - wr.Left) / (wr.Bottom - wr.Top) : 0;
+            var aspect = clientAspect > 0 ? clientAspect : windowAspect;
+            if (aspect > 0)
             {
-                var aspect = (double)(wr.Right - wr.Left) / (wr.Bottom - wr.Top);
                 var launchAspect = LastLaunchSize.height > 0
                     ? (double)LastLaunchSize.width / LastLaunchSize.height
                     : 0;
                 var trustworthy = EmbedDisplay.IsTrustworthyAspect(aspect, launchAspect);
-                GameAspect = trustworthy ? aspect : 0;   // 0 = 没有可信的原生比例 → 填满面板
-                Log.Info($"嵌入宽高比：窗口 {aspect:0.000}，启动 {launchAspect:0.000} → " +
-                         (trustworthy ? "按原生比例等比" : "按填满面板处理"));
+                GameAspect = trustworthy ? aspect : 0;   // 0 = 没有可信的原生比例 → 按设计比例/面板等比
+                Log.Info($"嵌入宽高比：客户区 {clientAspect:0.000}，窗口 {windowAspect:0.000}，启动 {launchAspect:0.000} → " +
+                         (trustworthy ? "按原生比例等比" : "按设计比例等比处理"));
             }
         }
         catch { }
@@ -717,6 +723,7 @@ public sealed class NativeEmbedSession : IDisposable
     [DllImport("user32.dll")] private static extern IntPtr GetWindow(IntPtr hWnd, uint uCmd);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetWindowTextLength(IntPtr hWnd);
     [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
+    [DllImport("user32.dll")] private static extern bool GetClientRect(IntPtr hWnd, out RECT rect);
     [DllImport("user32.dll")] private static extern IntPtr MonitorFromWindow(IntPtr hWnd, uint flags);
     [DllImport("user32.dll")] private static extern bool GetMonitorInfo(IntPtr monitor, ref MONITORINFO info);
 

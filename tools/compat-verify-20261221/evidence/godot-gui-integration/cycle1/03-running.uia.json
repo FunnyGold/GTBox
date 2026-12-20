@@ -1,0 +1,1072 @@
+[
+    {
+        "window":  "GTBox 覆盖层",
+        "hwnd":  "0x800AB4",
+        "type":  "Text",
+        "name":  "GT",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1533,206,26,20"
+    },
+    {
+        "window":  "GTBox · Pone 安全副本验证",
+        "hwnd":  "0x270A0A",
+        "type":  "Window",
+        "name":  "GTBox 覆盖层",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1514,194,64,44"
+    },
+    {
+        "window":  "GTBox · Pone 安全副本验证",
+        "hwnd":  "0x270A0A",
+        "type":  "Text",
+        "name":  "GT",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1533,206,26,20"
+    },
+    {
+        "window":  "GTBox · Pone 安全副本验证",
+        "hwnd":  "0x270A0A",
+        "type":  "Text",
+        "name":  "GT",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "332,119,12,9"
+    },
+    {
+        "window":  "GTBox · Pone 安全副本验证",
+        "hwnd":  "0x270A0A",
+        "type":  "Text",
+        "name":  "Pone 安全副本验证",
+        "aid":  "HeadingText",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "354,116,958,14"
+    },
+    {
+        "window":  "GTBox · Pone 安全副本验证",
+        "hwnd":  "0x270A0A",
+        "type":  "Text",
+        "name":  "已嵌入（父窗口 0x7906BE）",
+        "aid":  "SubheadingText",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1322,116,142,14"
+    },
+    {
+        "window":  "GTBox · Pone 安全副本验证",
+        "hwnd":  "0x270A0A",
+        "type":  "Button",
+        "name":  "最小化",
+        "aid":  "MinButton",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1474,110,42,26"
+    },
+    {
+        "window":  "GTBox · Pone 安全副本验证",
+        "hwnd":  "0x270A0A",
+        "type":  "Button",
+        "name":  "最大化",
+        "aid":  "MaxButton",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1516,110,42,26"
+    },
+    {
+        "window":  "GTBox · Pone 安全副本验证",
+        "hwnd":  "0x270A0A",
+        "type":  "Button",
+        "name":  "关闭",
+        "aid":  "CloseButton",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1558,110,42,26"
+    },
+    {
+        "window":  "GTBox · Pone 安全副本验证",
+        "hwnd":  "0x270A0A",
+        "type":  "Window",
+        "name":  "Godot Engine",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "328,195,1264,711"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Window",
+        "name":  "GTBox · Pone 安全副本验证",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "320,110,1280,860"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Window",
+        "name":  "GTBox 覆盖层",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1514,194,64,44"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "GT",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1533,206,26,20"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "GT",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "332,119,12,9"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "Pone 安全副本验证",
+        "aid":  "HeadingText",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "354,116,958,14"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "已嵌入（父窗口 0x7906BE）",
+        "aid":  "SubheadingText",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1322,116,142,14"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "最小化",
+        "aid":  "MinButton",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1474,110,42,26"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "最大化",
+        "aid":  "MaxButton",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1516,110,42,26"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "关闭",
+        "aid":  "CloseButton",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1558,110,42,26"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Window",
+        "name":  "Godot Engine",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "328,195,1264,711"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "GT",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "354,151,32,22"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "GTBox",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "410,138,74,22"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "游戏翻译工作台",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "410,164,74,13"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "ListItem",
+        "name":  "GTBox.App.Views.ConstructivistShellWindow+ShellNavItem",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "321,219,226,48"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "01",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "345,236,32,13"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "游戏库",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "377,234,146,18"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "ListItem",
+        "name":  "GTBox.App.Views.ConstructivistShellWindow+ShellNavItem",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "321,267,226,48"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "02",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "345,284,32,13"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "翻译中心",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "377,282,146,18"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "ListItem",
+        "name":  "GTBox.App.Views.ConstructivistShellWindow+ShellNavItem",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "321,315,226,47"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "03",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "345,332,32,13"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "术语表",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "377,330,146,17"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "ListItem",
+        "name":  "GTBox.App.Views.ConstructivistShellWindow+ShellNavItem",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "321,362,226,48"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "04",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "345,380,32,13"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "工具箱",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "377,377,146,18"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "ListItem",
+        "name":  "GTBox.App.Views.ConstructivistShellWindow+ShellNavItem",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "321,410,226,48"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "05",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "345,428,32,12"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "设置",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "377,425,146,18"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "ListItem",
+        "name":  "GTBox.App.Views.ConstructivistShellWindow+ShellNavItem",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "321,458,226,48"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "06",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "345,475,32,13"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "更新与关于",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "377,473,146,18"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "本地优先 · 运行时注入",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "344,873,184,14"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "v1.87.21",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "344,892,184,12"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "命令面板 Ctrl+K",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "344,914,130,36"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "命令面板 Ctrl+K",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "360,924,98,16"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "GTBox — 游戏翻译工作台",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "570,121,125,12"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "折叠到任务栏",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1464,113,40,28"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "—",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1476,116,16,22"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "放大或还原窗口",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1508,113,40,28"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "□",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1521,116,14,22"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "关闭窗口",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1552,113,40,28"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "✕",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1565,116,14,22"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "LIBRARY · 游戏库",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "578,170,396,13"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "游戏库",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "578,187,396,50"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "1 个游戏 · 1 个可运行 · 拖入游戏文件夹或 Game.exe 即添加",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "578,239,396,16"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Edit",
+        "name":  "搜索游戏名或引擎",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "974,209,190,36"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "标签管理",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1174,209,84,36"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "标签管理",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1190,219,52,17"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "补全缺失封面",
+        "aid":  "FillCoversButton",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1268,209,84,36"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "补全封面",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1284,219,52,17"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "扫描文件夹",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1362,209,97,36"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "扫描文件夹",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1378,219,65,17"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "＋ 添加游戏",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1469,209,101,36"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "＋ 添加游戏",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1485,219,69,17"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "1",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "578,293,230,32"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "游戏总数",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "578,327,230,13"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "1",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "832,293,230,32"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "可运行（目录存在）",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "832,327,230,13"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "1",
+        "aid":  "LibraryCompletedText",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1086,293,230,32"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "已译完项目",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1086,327,230,13"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "410",
+        "aid":  "LibraryTranslatedText",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1340,293,230,32"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "已译条目",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1340,327,230,13"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "全部 1",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "578,356,70,36"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "全部 1",
+        "aid":  "ChipAllText",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "594,366,38,17"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "已译完 1",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "654,356,83,36"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "已译完 1",
+        "aid":  "ChipDoneText",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "670,366,51,17"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "翻译中",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "743,356,71,36"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "翻译中",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "759,366,39,17"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "未翻译 0",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "820,356,83,36"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "未翻译 0",
+        "aid":  "ChipUntranslatedText",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "836,366,51,17"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "不可运行 0",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "909,356,96,36"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "不可运行 0",
+        "aid":  "ChipBrokenText",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "925,366,64,17"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "CheckBox",
+        "name":  "仅显示收藏",
+        "aid":  "LibraryFavoriteOnlyCheck",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1025,366,81,16"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "仅显示收藏",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1049,367,57,15"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "CheckBox",
+        "name":  "显示已隐藏",
+        "aid":  "LibraryShowHiddenCheck",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1118,366,82,16"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "显示已隐藏",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1142,367,58,15"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "ComboBox",
+        "name":  "排序方式",
+        "aid":  "LibrarySortCombo",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1212,356,170,36"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "排序：收藏优先 · 最近启动 ↓",
+        "aid":  "LibrarySortDescription",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "1392,368,132,13"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "ListItem",
+        "name":  "GTBox.App.Views.ConstructivistShellWindow+LibraryCard",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "579,409,298,196"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "Godot",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "624,467,42,17"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "Godot",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "715,425,36,15"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "Pone 安全副本验证",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "707,450,90,16"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "410 条 · 已译 100%",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "707,470,90,17"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "可运行",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "718,494,39,16"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "更多操作",
+        "aid":  "CardMoreButton",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "801,423,60,32"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "更多",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "820,432,23,15"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "收藏",
+        "aid":  "CardFavoriteButton",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "801,459,60,32"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "☆",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "814,468,9,15"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "收藏",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "825,468,23,15"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "隐藏",
+        "aid":  "CardHideButton",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "801,495,60,32"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "隐藏",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "820,504,23,15"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "默认封面 · 素材封面",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "595,567,266,13"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "注入运行",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "695,555,80,36"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "注入运行",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "711,566,48,15"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Button",
+        "name":  "开始翻译",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "781,555,80,36"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "开始翻译",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "797,566,48,15"
+    },
+    {
+        "window":  "GTBox — 游戏翻译工作台",
+        "hwnd":  "0x260A9E",
+        "type":  "Text",
+        "name":  "拖入游戏文件夹或 Game.exe 即添加 · Ctrl+K 命令面板",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "rect":  "578,943,992,13"
+    }
+]

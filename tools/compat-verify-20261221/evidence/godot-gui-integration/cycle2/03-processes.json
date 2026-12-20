@@ -1,0 +1,18 @@
+[
+    {
+        "ProcessId":  17628,
+        "ParentProcessId":  21136,
+        "Name":  "GTBox.exe",
+        "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+        "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe\"",
+        "CreationDate":  "\/Date(1797807680590)\/"
+    },
+    {
+        "ProcessId":  3936,
+        "ParentProcessId":  17628,
+        "Name":  "pone.exe",
+        "ExecutablePath":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.exe",
+        "CommandLine":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.exe\" --resolution 1264x711 --windowed",
+        "CreationDate":  "\/Date(1797807715766)\/"
+    }
+]

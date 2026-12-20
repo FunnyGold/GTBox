@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Text;
 using GTBox.Core;
 using GTBox.Core.Models;
@@ -93,10 +93,21 @@ public static partial class SelfTest
                     new() { Id = "1", File = "pck|a.json", Locator = "a", Original = "Hi", Translated = "嗨", Kind = "message" }
                 }
             });
-            Check("运行时准备：Godot3 被安全闸拦下时原因是 GateBlocked",
-                serPrep.Failure == RuntimeTranslationPrep.GodotFailure.GateBlocked &&
-                serPrep.NeedsFileWriteback && serPrep.Hint.Contains("写回"),
+            // 新行为：覆盖包被安全闸拦下后，不再自动建议全量写回，而是生成只改安全文本的运行副本。
+            Check("运行时准备：Godot3 覆盖包被安全闸拦下时改用安全运行副本",
+                serPrep.Failure == RuntimeTranslationPrep.GodotFailure.None &&
+                !serPrep.NeedsFileWriteback &&
+                serPrep.RunCopyGame is not null &&
+                File.Exists(serPrep.RunCopyGame.ExePath) &&
+                serPrep.RunCopyGame.RootDir.StartsWith(Path.Combine(AppPaths.DataDir, "godot-run"), StringComparison.OrdinalIgnoreCase) &&
+                serPrep.Summary.Contains("安全运行副本") && serPrep.Hint.Contains(".gdc"),
                 serPrep.Failure + " / " + serPrep.Summary);
+            Check("运行时准备：Godot3 原游戏 exe/pck 字节不变，运行副本在独立数据目录",
+                File.Exists(Path.Combine(serDir, "g.exe")) &&
+                new FileInfo(Path.Combine(serDir, "g.exe")).Length == Encoding.ASCII.GetBytes("fake exe no marker").Length &&
+                serPrep.RunCopyGame is not null &&
+                !serPrep.RunCopyGame.ExePath.StartsWith(serDir, StringComparison.OrdinalIgnoreCase),
+                serPrep.RunCopyGame?.ExePath ?? "none");
             serPrep.Dispose();
 
             // ①c 禁用了路径覆盖：原因应是 PathOverridesDisabled
@@ -119,9 +130,17 @@ public static partial class SelfTest
                     new() { Id = "1", File = "pck|a.json", Locator = "a", Original = "Hi", Translated = "嗨", Kind = "message" }
                 }
             });
-            Check("运行时准备：禁用路径覆盖时原因是 PathOverridesDisabled",
-                disPrep.Failure == RuntimeTranslationPrep.GodotFailure.PathOverridesDisabled,
+            Check("运行时准备：禁用路径覆盖时改用安全运行副本（不再要求全量写回）",
+                disPrep.Failure == RuntimeTranslationPrep.GodotFailure.None &&
+                !disPrep.NeedsFileWriteback &&
+                disPrep.RunCopyGame is not null &&
+                File.Exists(disPrep.RunCopyGame.ExePath) &&
+                disPrep.RunCopyGame.RootDir.StartsWith(Path.Combine(AppPaths.DataDir, "godot-run"), StringComparison.OrdinalIgnoreCase) &&
+                disPrep.Summary.Contains("安全运行副本"),
                 disPrep.Failure + " / " + disPrep.Summary);
+            Check("运行时准备：禁用路径覆盖时原 exe 仍保留 disable 标记（未改原件）",
+                File.ReadAllText(Path.Combine(disDir, "g.exe"), Encoding.UTF8).Contains("without support for path overrides"),
+                disPrep.RunCopyGame?.ExePath ?? "none");
             disPrep.Dispose();
 
             // ①d Ren'Py：有译文时应该写覆盖层而不是要求整套写回

@@ -1,0 +1,308 @@
+{
+    "at":  "2026-12-21T07:01:20.5852480+08:00",
+    "exe":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+    "data":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data",
+    "cycles":  [
+                   {
+                       "cycle":  1,
+                       "clicked":  true,
+                       "clickedAt":  "2026-12-21T07:01:26.8000791+08:00",
+                       "hostAppearedMs":  617,
+                       "pone":  {
+                                    "at":  "2026-12-21T07:01:30.8998959+08:00",
+                                    "sinceClickMs":  4098,
+                                    "pid":  27084,
+                                    "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.exe",
+                                    "startTime":  "2026-12-21T07:01:30.1177314+08:00",
+                                    "cimExecutablePath":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.exe",
+                                    "commandLine":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.exe\" --resolution 1264x711 --windowed",
+                                    "parentPid":  17628,
+                                    "isUnderRunCopy":  true
+                                },
+                       "embeddedAppearedMs":  9714,
+                       "embedded":  {
+                                        "hwnd":  "0x1D0BC4",
+                                        "hwndValue":  1903556,
+                                        "pid":  27084,
+                                        "process":  "pone",
+                                        "title":  "Pone",
+                                        "cls":  "Engine",
+                                        "visible":  true,
+                                        "enabled":  true,
+                                        "iconic":  false,
+                                        "zoomed":  false,
+                                        "isTopLevel":  false,
+                                        "parent":  "0x7906BE",
+                                        "owner":  "0x0",
+                                        "style":  "0x56000000",
+                                        "exStyle":  "0x00040010",
+                                        "rect":  [
+                                                     328,
+                                                     195,
+                                                     1264,
+                                                     711
+                                                 ],
+                                        "client":  [
+                                                       0,
+                                                       0,
+                                                       1264,
+                                                       711
+                                                   ],
+                                        "clientScreen":  [
+                                                             328,
+                                                             195,
+                                                             1264,
+                                                             711
+                                                         ]
+                                    },
+                       "observeSeconds":  9.7,
+                       "runningWindows":  [
+                                              {
+                                                  "hwnd":  "0x800AB4",
+                                                  "pid":  17628,
+                                                  "title":  "GTBox 覆盖层",
+                                                  "cls":  "HwndWrapper[GTBox;;19f1565f-8378-4ae5-8aaa-ea61c3cacc14]",
+                                                  "rect":  [
+                                                               1514,
+                                                               194,
+                                                               64,
+                                                               44
+                                                           ],
+                                                  "client":  [
+                                                                 0,
+                                                                 0,
+                                                                 64,
+                                                                 44
+                                                             ],
+                                                  "clientScreen":  [
+                                                                       1514,
+                                                                       194,
+                                                                       64,
+                                                                       44
+                                                                   ],
+                                                  "owner":  "0x270A0A"
+                                              },
+                                              {
+                                                  "hwnd":  "0x270A0A",
+                                                  "pid":  17628,
+                                                  "title":  "GTBox · Pone 安全副本验证",
+                                                  "cls":  "HwndWrapper[GTBox;;25974e83-0635-4215-a1ac-4b31f8fccd94]",
+                                                  "rect":  [
+                                                               320,
+                                                               110,
+                                                               1280,
+                                                               860
+                                                           ],
+                                                  "client":  [
+                                                                 0,
+                                                                 0,
+                                                                 1280,
+                                                                 860
+                                                             ],
+                                                  "clientScreen":  [
+                                                                       320,
+                                                                       110,
+                                                                       1280,
+                                                                       860
+                                                                   ],
+                                                  "owner":  "0x260A9E"
+                                              },
+                                              {
+                                                  "hwnd":  "0x260A9E",
+                                                  "pid":  17628,
+                                                  "title":  "GTBox — 游戏翻译工作台",
+                                                  "cls":  "HwndWrapper[GTBox;;f8b98285-a831-48c9-8e87-a8bda1b1f05f]",
+                                                  "rect":  [
+                                                               320,
+                                                               110,
+                                                               1280,
+                                                               860
+                                                           ],
+                                                  "client":  [
+                                                                 0,
+                                                                 0,
+                                                                 1280,
+                                                                 860
+                                                             ],
+                                                  "clientScreen":  [
+                                                                       320,
+                                                                       110,
+                                                                       1280,
+                                                                       860
+                                                                   ],
+                                                  "owner":  "0x0"
+                                              }
+                                          ],
+                       "closeKind":  "game-window-WM_CLOSE",
+                       "hostGoneMs":  594,
+                       "gameGoneMs":  617,
+                       "hostGone":  true,
+                       "gameGone":  true,
+                       "mainExists":  true,
+                       "mainVisible":  true,
+                       "mainIconic":  false,
+                       "mainIsForeground":  true,
+                       "foregroundAtEnd":  {
+                                               "hwnd":  "0x260A9E",
+                                               "pid":  17628,
+                                               "process":  "GTBox",
+                                               "title":  "GTBox — 游戏翻译工作台"
+                                           },
+                       "appAlive":  true,
+                       "remainingPone":  [
+
+                                         ]
+                   },
+                   {
+                       "cycle":  2,
+                       "clicked":  true,
+                       "clickedAt":  "2026-12-21T07:01:52.2616303+08:00",
+                       "hostAppearedMs":  920,
+                       "pone":  {
+                                    "at":  "2026-12-21T07:01:56.6539902+08:00",
+                                    "sinceClickMs":  4393,
+                                    "pid":  3936,
+                                    "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.exe",
+                                    "startTime":  "2026-12-21T07:01:55.7669027+08:00",
+                                    "cimExecutablePath":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.exe",
+                                    "commandLine":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.exe\" --resolution 1264x711 --windowed",
+                                    "parentPid":  17628,
+                                    "isUnderRunCopy":  true
+                                },
+                       "embeddedAppearedMs":  9563,
+                       "embedded":  {
+                                        "hwnd":  "0x4A098C",
+                                        "hwndValue":  4852108,
+                                        "pid":  3936,
+                                        "process":  "pone",
+                                        "title":  "Pone",
+                                        "cls":  "Engine",
+                                        "visible":  true,
+                                        "enabled":  true,
+                                        "iconic":  false,
+                                        "zoomed":  false,
+                                        "isTopLevel":  false,
+                                        "parent":  "0x290A0A",
+                                        "owner":  "0x0",
+                                        "style":  "0x56000000",
+                                        "exStyle":  "0x00040010",
+                                        "rect":  [
+                                                     328,
+                                                     195,
+                                                     1264,
+                                                     711
+                                                 ],
+                                        "client":  [
+                                                       0,
+                                                       0,
+                                                       1264,
+                                                       711
+                                                   ],
+                                        "clientScreen":  [
+                                                             328,
+                                                             195,
+                                                             1264,
+                                                             711
+                                                         ]
+                                    },
+                       "observeSeconds":  9.6,
+                       "runningWindows":  [
+                                              {
+                                                  "hwnd":  "0x280A1C",
+                                                  "pid":  17628,
+                                                  "title":  "GTBox 覆盖层",
+                                                  "cls":  "HwndWrapper[GTBox;;4190ba03-e0de-479c-8efd-d6428927765f]",
+                                                  "rect":  [
+                                                               1514,
+                                                               194,
+                                                               64,
+                                                               44
+                                                           ],
+                                                  "client":  [
+                                                                 0,
+                                                                 0,
+                                                                 64,
+                                                                 44
+                                                             ],
+                                                  "clientScreen":  [
+                                                                       1514,
+                                                                       194,
+                                                                       64,
+                                                                       44
+                                                                   ],
+                                                  "owner":  "0xA0BC0"
+                                              },
+                                              {
+                                                  "hwnd":  "0xA0BC0",
+                                                  "pid":  17628,
+                                                  "title":  "GTBox · Pone 安全副本验证",
+                                                  "cls":  "HwndWrapper[GTBox;;04767f16-5ef5-4cb2-8145-8b79a830dbf9]",
+                                                  "rect":  [
+                                                               320,
+                                                               110,
+                                                               1280,
+                                                               860
+                                                           ],
+                                                  "client":  [
+                                                                 0,
+                                                                 0,
+                                                                 1280,
+                                                                 860
+                                                             ],
+                                                  "clientScreen":  [
+                                                                       320,
+                                                                       110,
+                                                                       1280,
+                                                                       860
+                                                                   ],
+                                                  "owner":  "0x260A9E"
+                                              },
+                                              {
+                                                  "hwnd":  "0x260A9E",
+                                                  "pid":  17628,
+                                                  "title":  "GTBox — 游戏翻译工作台",
+                                                  "cls":  "HwndWrapper[GTBox;;f8b98285-a831-48c9-8e87-a8bda1b1f05f]",
+                                                  "rect":  [
+                                                               320,
+                                                               110,
+                                                               1280,
+                                                               860
+                                                           ],
+                                                  "client":  [
+                                                                 0,
+                                                                 0,
+                                                                 1280,
+                                                                 860
+                                                             ],
+                                                  "clientScreen":  [
+                                                                       320,
+                                                                       110,
+                                                                       1280,
+                                                                       860
+                                                                   ],
+                                                  "owner":  "0x0"
+                                              }
+                                          ],
+                       "closeKind":  "host-UIA-关闭",
+                       "hostGoneMs":  664,
+                       "gameGoneMs":  299,
+                       "hostGone":  true,
+                       "gameGone":  true,
+                       "mainExists":  true,
+                       "mainVisible":  true,
+                       "mainIconic":  false,
+                       "mainIsForeground":  true,
+                       "foregroundAtEnd":  {
+                                               "hwnd":  "0x260A9E",
+                                               "pid":  17628,
+                                               "process":  "GTBox",
+                                               "title":  "GTBox — 游戏翻译工作台"
+                                           },
+                       "appAlive":  true,
+                       "remainingPone":  [
+
+                                         ]
+                   }
+               ],
+    "finishedAt":  "2026-12-21T07:02:16.7830376+08:00"
+}

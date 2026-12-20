@@ -98,6 +98,8 @@ public partial class RuntimeHostWindow : Window
             System.Windows.Threading.DispatcherPriority.Loaded);
         Closed += (_, _) => { _hostClosed = true; try { _overlay?.Close(); } catch { } };
         Closed += (_, _) => { try { _mapTimer?.Stop(); } catch { } };
+        // 与原生嵌入宿主一致：宿主关闭后（标题栏关闭/覆盖层「关闭宿主」）把主界面还原并带回前台。
+        Closed += (_, _) => NativeHostWindow.ReturnShellToFront(this);
     }
 
     private void Trace(string msg)

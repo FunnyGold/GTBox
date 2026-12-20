@@ -42,8 +42,11 @@ public static class RuntimeTranslationPrep
         public string Summary { get; init; } = "";
         /// <summary>是否需要先写回游戏文件（传统路径）。</summary>
         public bool NeedsFileWriteback { get; init; }
-        /// <summary>Godot 覆盖包失败的具体原因（None=没失败/不涉及）。</summary>
-        public GodotFailure Failure { get; init; } = GodotFailure.None;
+    /// <summary>Godot 覆盖包失败的具体原因（None=没失败/不涉及）。</summary>
+    public GodotFailure Failure { get; init; } = GodotFailure.None;
+
+    /// <summary>Godot 安全运行副本入口（成功时设置；宿主应启动这个副本而不是原游戏 exe，原文件一个字节不动）。</summary>
+    public GameEntry? RunCopyGame { get; init; }
 
         /// <summary>给用户的下一步建议（空=不需要）。</summary>
         public string Hint { get; init; } = "";
@@ -217,49 +220,74 @@ public static class RuntimeTranslationPrep
                 Hint = "先跑 extract + translate，再回来运行就会自动生成覆盖包"
             };
 
+        // 优先走不修改原游戏的 --main-pack 覆盖包（仅限允许路径覆盖且过安全闸的 4.0–4.4 构建）。
+        var failure = GodotFailure.None;
+        string? overlayProblem = null;
         if (!GodotOverlay.SupportsPathOverrides(game))
-            return new Result
+        {
+            failure = GodotFailure.PathOverridesDisabled;
+            overlayProblem = "这个导出版本禁用了路径覆盖，--main-pack 覆盖包不可用";
+        }
+        else
+        {
+            var gate = GodotOverlay.CheckBuildable(game, project);
+            if (!gate.ok)
             {
-                NeedsFileWriteback = true,
-                Failure = GodotFailure.PathOverridesDisabled,
-                Summary = "Godot：这个导出版本**禁用了路径覆盖**，覆盖包这条路走不通，改用写回",
-                Hint = "只能走「写回游戏文件」：写前会自动备份，可一键还原"
-            };
-
-        var gate = GodotOverlay.CheckBuildable(game, project);
-        if (!gate.ok)
-            return new Result
+                failure = GodotFailure.GateBlocked;
+                overlayProblem = "覆盖包被兼容性保护拦下（避免生成会崩溃的包）：" + gate.reason;
+            }
+            else
             {
-                NeedsFileWriteback = true,
-                Failure = GodotFailure.GateBlocked,
-                Summary = "Godot：覆盖包被兼容性保护拦下（避免生成会崩溃的包）—— " + gate.reason,
-                Hint = "这是已知会崩的构建（拦下比生成坏包好）；请走写回路径"
-            };
+                var (ok, msg) = GodotOverlay.Build(game, project);
+                if (!ok)
+                {
+                    failure = GodotFailure.BuildFailed;
+                    overlayProblem = "覆盖包构建失败：" + msg;
+                }
+                else
+                {
+                    var overlay = GodotOverlay.OverlayPath(game);
+                    if (overlay is not null && File.Exists(overlay))
+                        return new Result
+                        {
+                            ExtraArgs = $"--main-pack \"{overlay}\"",
+                            Summary = "Godot：已生成覆盖包（原文件不动），启动时带 --main-pack"
+                        };
+                    failure = GodotFailure.BuildFailed;
+                    overlayProblem = "覆盖包构建报告成功但文件不存在（检查游戏目录是否可写）";
+                }
+            }
+        }
 
-        var (ok, msg) = GodotOverlay.Build(game, project);
-        if (!ok)
+        // 覆盖包走不通（禁路径覆盖 / 4.5+ 或 3.x 安全闸 / 构建失败）→ 不改原游戏，
+        // 在 GTBox 数据目录生成“安全运行副本”：只改 .json/.csv/.txt/.po 等纯文本与 i18n，
+        // 绝不碰 .gdc/.scn/.res；启动副本 exe，不需要 --main-pack，也不做有损坏风险的全量写回。
+        var (copyOk, copyMsg) = GodotRunCopy.Build(game, project);
+        if (copyOk)
+        {
+            var runGame = GodotRunCopy.GetRunEntry(game);
+            if (runGame is not null)
+                return new Result
+                {
+                    Summary = "Godot：" + copyMsg + "；将启动安全运行副本（原游戏不改）",
+                    Hint = "仅 .json/.csv/.txt/.po 等纯文本与 i18n 生效；.gdc/.scn/.res 里的文本保持原文（待原生桥）。卸载/重建见 CLI godotoverlay --remove-run-copy/--run-copy。",
+                    RunCopyGame = runGame
+                };
             return new Result
             {
                 NeedsFileWriteback = true,
                 Failure = GodotFailure.BuildFailed,
-                Summary = "Godot：覆盖包**构建失败** —— " + msg,
-                Hint = "多半是磁盘空间/权限/临时目录问题；重试一次，仍失败就走写回"
+                Summary = "Godot：" + overlayProblem + "；安全运行副本报告生成成功但找不到副本 exe",
+                Hint = "未改动原游戏；请检查 GTBox 数据目录权限/磁盘后重试，不要默认全量写回 4.5+（会损坏压缩 .gdc）。"
             };
-
-        var overlay = GodotOverlay.OverlayPath(game);
-        if (overlay is null || !File.Exists(overlay))
-            return new Result
-            {
-                NeedsFileWriteback = true,
-                Failure = GodotFailure.BuildFailed,
-                Summary = "Godot：构建报告成功但覆盖包文件不存在，改用写回",
-                Hint = "检查游戏目录是否可写（杀软/只读盘）"
-            };
+        }
 
         return new Result
         {
-            ExtraArgs = $"--main-pack \"{overlay}\"",
-            Summary = "Godot：已生成覆盖包（原文件不动），启动时带 --main-pack"
+            NeedsFileWriteback = true,
+            Failure = failure == GodotFailure.None ? GodotFailure.BuildFailed : failure,
+            Summary = $"Godot：{overlayProblem}；安全运行副本也未生成：{copyMsg}",
+            Hint = "未改动原游戏。安全运行副本只能写入 .json/.csv/.txt/.po 等纯文本译文；请先只翻译这些纯文本条目再重试（.gdc/.scn/.res 里的文本需原生桥），不要默认全量写回 4.5+。"
         };
     }
 

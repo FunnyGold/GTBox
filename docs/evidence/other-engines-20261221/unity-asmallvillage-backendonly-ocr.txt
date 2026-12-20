@@ -1,0 +1,14 @@
+﻿ENGINE=zh-Hans-CN
+TEXT=生 Small Wlage 汜 7a R 凿 日 8 I I V R G E 新 游 戏 继 续 设 置 场 景 画 廊 退 出 在 制 品 版 权 阝 0 2019 NTRMAN, 保 留 所 有 权 利 。
+BOX	16	11	101	12	生 Small Wlage
+BOX	23	44	33	12	汜 7a
+BOX	1151	63	81	19	R 凿
+BOX	121	156	463	53	日 8 I I V R G E
+BOX	290	325	78	25	新 游 戏
+BOX	303	364	52	26	继 续
+BOX	303	405	52	24	设 置
+BOX	278	444	103	25	场 景 画 廊
+BOX	303	546	50	24	退 出
+BOX	435	447	44	14	在 制 品
+BOX	423	705	52	22	版 权 阝
+BOX	515	705	328	22	0 2019 NTRMAN, 保 留 所 有 权 利 。

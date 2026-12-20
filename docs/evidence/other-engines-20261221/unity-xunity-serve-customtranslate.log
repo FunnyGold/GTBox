@@ -1,0 +1,10 @@
+项目：A Small Village_v0.7（127 条，可用译文 83 条）
+引擎：Unity（ce617950）
+
+XUnity 后端已启动：http://127.0.0.1:8771/
+  AutoTranslatorConfig.ini 里设：[Service] Endpoint=GoogleTranslateCompat  [Google] ServiceUrl=http://127.0.0.1:8771/
+  命中返回译文；未命中回 HTTP 503（XUnity 不缓存，补译后重启即生效）
+  Ctrl+C 结束。
+
+  命中 Select a script to play  →  【GT译】Select a script to play   [1/1]
+  命中 Confirmation message.  →  【GT译】Confirmation message.   [2/9]

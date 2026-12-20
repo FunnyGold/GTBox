@@ -1,0 +1,11 @@
+{
+    "at":  "2026-12-21T07:01:56.6539902+08:00",
+    "sinceClickMs":  4393,
+    "pid":  3936,
+    "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.exe",
+    "startTime":  "2026-12-21T07:01:55.7669027+08:00",
+    "cimExecutablePath":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.exe",
+    "commandLine":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.exe\" --resolution 1264x711 --windowed",
+    "parentPid":  17628,
+    "isUnderRunCopy":  true
+}

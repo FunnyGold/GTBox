@@ -1,0 +1,82 @@
+GTBox Godot 4.6.0 x64 POC — 静态定位锚点（自研 capstone/PE 只读分析，非参考二进制代码）
+样本: pone.exe (104437248 bytes, SHA256 5DC964CB67814202519041CBFD833AFCFD1D6DFEB815DC824876D9891F718BB8)
+RVA->RAW: .text raw = rva-0x1000+0x400; .rdata raw = rva-0x4CCA000+0x4CC8400
+方法: 在 .rdata 中按 RVA 找类绑定字符串；在 .text 搜 RIP-relative LEA 引用；用 .pdata RUNTIME_FUNCTION 定函数边界；反汇编 ClassDB::bind_method 内联点/辅助调用，读保存到 MethodBind 的成员函数地址。
+
+A. RichTextLabel::_bind_methods（函数 RVA 0x17af840..0x17ba2f7；字符串引用 351 处）— add_text
+  017afc19: mov      qword ptr [rsp + 0x1f0], r11
+  017afc21: mov      qword ptr [rsp + 0x1f8], 0
+  017afc2d: call     0x1417a3030
+  017afc32: lea      r11, [rip + 0x11437]  ; RVA 0x17c1070
+  017afc39: mov      rdx, r14
+  017afc3c: lea      rcx, [rip + 0x37d9e9d]  ; RVA 0x4f89ae0 -> "add_text"
+  017afc43: mov      qword ptr [rsp + 0x1f0], r11
+  017afc4b: mov      qword ptr [rsp + 0x1f8], 0
+  017afc57: call     0x1417a31a0
+  017afc5c: lea      r11, [rip + 0x3226d]  ; RVA 0x17e1ed0
+  017afc63: mov      rdx, r14
+  017afc66: lea      rcx, [rip + 0x37d9e7c]  ; RVA 0x4f89ae9 -> "set_text"
+  017afc6d: mov      qword ptr [rsp + 0x1f0], r11
+  017afc75: mov      qword ptr [rsp + 0x1f8], 0
+  017afc81: call     0x1417a31a0
+
+  观察: 0x17afc32 lea r11,[rip+0x11437] => RVA 0x17c1070，随后写入 [rsp+0x1f0]（成员函数指针）；0x17afc3c rcx="add_text"；0x17afc57 call 0x17a31a0（bind_method 实例，将成员指针复制到 MethodBind+0x48/+0x50）。
+  下一项: 0x17afc5c lea r11 => 0x17e1ed0，rcx="set_text"，call 同辅助函数。
+
+B. RichTextLabel::_bind_methods — append_text 绑定点
+  017b2cc2: lea      rax, [rip + 0x25c07]  ; RVA 0x17d88d0
+  017b2cc9: mov      rdx, r14
+  017b2ccc: lea      rcx, [rip + 0x37d7441]  ; RVA 0x4f8a114 -> "append_text"
+  017b2cd3: mov      qword ptr [rsp + 0x1f0], rax
+  017b2cdb: mov      qword ptr [rsp + 0x1f8], 0
+  017b2ce7: call     0x1417a31a0
+
+  观察: 0x17b2cc2 lea rax => RVA 0x17d88d0；0x17b2ccc rcx="append_text"；0x17b2ce7 call 0x17a31a0。
+
+C. Label::_bind_methods（函数 RVA 0x1706710..0x170be2b，size 0x571b；内联构造 MethodBindT）— set_text
+  绑定片段
+  01706a84: call     0x1428f2320
+  01706a89: mov      rcx, rax
+  01706a8c: mov      rdi, rax
+  01706a8f: call     0x142d8ca10
+  01706a94: lea      rax, [rip + 0x449bf95]  ; RVA 0x5ba2a30
+  01706a9b: mov      edx, 1
+  01706aa0: mov      rcx, rdi
+  01706aa3: mov      qword ptr [rdi], rax
+  01706aa6: lea      rax, [rip + 0x5383]  ; RVA 0x170be30
+  01706aad: mov      qword ptr [rdi + 0x48], rax
+  01706ab1: mov      qword ptr [rdi + 0x50], 0
+  01706ab9: call     0x142d8c970
+  01706abe: mov      rdx, qword ptr [rip + 0x35bbb6b]  ; RVA 0x4cc2630
+  01706ac5: mov      dword ptr [rdi + 0x34], 1
+  01706acc: test     rdx, rdx
+  01706acf: je       0x14170b5e8
+  01706ad5: add      rdx, 8
+  01706ad9: lea      rcx, [rdi + 0x18]
+  01706add: call     0x142dd88e0
+  01706ae2: xor      r8d, r8d
+  01706ae5: mov      rdx, rdi
+  01706ae8: mov      ecx, 1
+  01706aed: mov      dword ptr [rsp + 0x28], 0
+  01706af5: lea      r9, [rip + 0x3877686]  ; RVA 0x4f7e182 -> "set_text"
+  01706afc: mov      qword ptr [rsp + 0x20], 0
+  01706b05: call     0x142d83d40
+
+  观察: 0x1706aa6 lea rax => RVA 0x170be30；0x1706aad 写入 [rdi+0x48]（成员函数指针）；0x1706af5 r9 => RVA 0x4f7e182 "set_text"；0x1706b05 call 0x142d83d40 (ClassDB::bind_methodfi)。
+
+D. Label::set_text 候选入口 RVA 0x170be30（.pdata: 0x170be30..0x170c02b）
+  0170be30: push     r14
+  0170be32: push     rdi
+  0170be33: push     rsi
+  0170be34: push     rbx
+  0170be35: sub      rsp, 0x48
+  0170be39: mov      rbx, rcx
+  0170be3c: lea      rcx, [rcx + 0x7d8]
+  0170be43: mov      rsi, rdx
+  0170be46: call     0x142df5f00
+  0170be4b: test     al, al
+
+  观察: 入口先比较 [this+0x7d8](text) 与参数 String，与公开 Godot 4.6 label.cpp set_text 的 if(text==p_string)return 行为吻合。
+
+E. 实验性 GDC 解压（zstandard，仅用于判断控件类型，不参与绕过/解密DRM）
+  pck/scripts 下 84 个 .gdc 解压后仅 gui/gui.gdc 含标识符 Label，无 RichTextLabel / set_text / add_text 标识符；与实机 RichTextLabel* 0 次、Label::set_text 182 次一致。

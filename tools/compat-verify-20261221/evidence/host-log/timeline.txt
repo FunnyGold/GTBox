@@ -1,0 +1,7 @@
+07:14:38.131 启动 Debug GTBox PID=22172（GTBOX_NEW_OVERLAY_TAB=log）
+07:14:52.738 运行中：宿主=0x70B36 pone=20532 path=E:\Downloads\DeepSeek\gtbox-compat-20261221\main-gui-godot\data\godot-run\661cf2e5d3e0c701fb960fe09d6e1469\pone.exe 嵌入=0x79067E (328,195,1264,711)
+07:14:54.351 RawView(折叠) 宿主元素数=0；关键词命中=0
+07:14:54.625 真实点击覆盖层 GT 按钮 (1546,216)，原 rect=1514,194,64,44
+07:14:56.632 覆盖层展开后 rect=1148,194,430,560 visible=True
+07:14:56.894 覆盖层 RawView 文本行数=0；ControlView 按钮数=0
+07:14:56.900 覆盖层关键词命中=0

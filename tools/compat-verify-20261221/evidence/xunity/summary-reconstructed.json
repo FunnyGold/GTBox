@@ -1,0 +1,37 @@
+{
+    "at":  "2026-12-21T07:18:46.4349212+08:00",
+    "exe":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+    "note":  "由 evidence/xunity/timeline.txt 与配置文件整理（脚本收尾挂起被终止，核心证据已全部落盘）",
+    "installFresh":  {
+                         "exitCode":  0,
+                         "configAction":  "已新建 AutoTranslatorConfig.ini",
+                         "Endpoint":  "CustomTranslate",
+                         "CustomUrl":  "http://127.0.0.1:18731/",
+                         "GoogleServiceUrl":  "http://127.0.0.1:18731/",
+                         "Language":  "zh",
+                         "FromLanguage":  "en"
+                     },
+    "installExistingLegacy":  {
+                                  "exitCode":  0,
+                                  "configAction":  "已更新 AutoTranslatorConfig.ini",
+                                  "Endpoint":  "CustomTranslate",
+                                  "CustomUrl":  "http://127.0.0.1:18731/",
+                                  "GoogleServiceUrl":  "http://127.0.0.1:18731/",
+                                  "Language":  "zh",
+                                  "FromLanguage":  "en",
+                                  "behaviourPreserved":  true
+                              },
+    "customHit":  {
+                      "url":  "http://127.0.0.1:18731/?from=en\u0026to=zh\u0026text=Font%20Material",
+                      "status":  200,
+                      "body":  "【GT译】Font Material",
+                      "expected":  "【GT译】Font Material",
+                      "ok":  true
+                  },
+    "customMiss":  {
+                       "url":  "http://127.0.0.1:18731/?from=en\u0026to=zh\u0026text=__gtbox_verify_miss__",
+                       "status":  503,
+                       "expected":  503
+                   },
+    "serveLogLine":  "命中 Font Material  →  【GT译】Font Material   [1/2]"
+}

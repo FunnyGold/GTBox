@@ -1,0 +1,140 @@
+{
+    "at":  "2026-12-21T07:17:43.2575028+08:00",
+    "files":  {
+                  "pristine_exe":  {
+                                       "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot\\work\\pone-pristine\\pone.exe",
+                                       "exists":  true,
+                                       "length":  104437248,
+                                       "lastWriteTime":  "2026-12-02T01:24:05.1434951+08:00",
+                                       "sha256":  "5DC964CB67814202519041CBFD833AFCFD1D6DFEB815DC824876D9891F718BB8",
+                                       "productVersion":  "1.0.0.0"
+                                   },
+                  "pristine_pck":  {
+                                       "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot\\work\\pone-pristine\\pone.pck",
+                                       "exists":  true,
+                                       "length":  26738624,
+                                       "lastWriteTime":  "2026-12-02T01:24:05.5840929+08:00",
+                                       "sha256":  "ACF7B01E62AC6029FE2E263D85CDF2C83827711AE92A963619F1FC41E497B803",
+                                       "productVersion":  null
+                                   },
+                  "runcopy_project_json":  {
+                                               "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\projects\\661cf2e5d3e0c701fb960fe09d6e1469.project.json",
+                                               "exists":  true,
+                                               "length":  160759,
+                                               "lastWriteTime":  "2026-12-21T06:23:01.0441543+08:00",
+                                               "sha256":  "2EF4999F66786636F0D893220A141B7BAE213FD06EE486E2F584F32A505AF646",
+                                               "productVersion":  null
+                                           },
+                  "runcopy_settings_json":  {
+                                                "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\settings.json",
+                                                "exists":  true,
+                                                "length":  4617,
+                                                "lastWriteTime":  "2026-12-21T07:14:40.8459542+08:00",
+                                                "sha256":  "D01A244A92DBD8643C00F42202F817F9F60EB6CA65FA71EE7F2355C525344904",
+                                                "productVersion":  null
+                                            },
+                  "runcopy_library_json":  {
+                                               "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\library.json",
+                                               "exists":  true,
+                                               "length":  715,
+                                               "lastWriteTime":  "2026-12-21T06:58:59.4720994+08:00",
+                                               "sha256":  "0EE2130550DE1BA49799144C22AEE5113B27B15F9454A7EC3D63052FB1614C56",
+                                               "productVersion":  null
+                                           },
+                  "original_data_runcopy_meta":  {
+                                                     "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot\\data-runcopy\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\gtbox-run-copy.json",
+                                                     "exists":  true,
+                                                     "length":  612,
+                                                     "lastWriteTime":  "2026-12-21T06:27:19.1412564+08:00",
+                                                     "sha256":  "F272AE75FDFFA5427252DDE3D4CD3C09FAC536C48C54BD4959A1804A243C5D6B",
+                                                     "productVersion":  null
+                                                 },
+                  "original_data_runcopy_pck":  {
+                                                    "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot\\data-runcopy\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.pck",
+                                                    "exists":  true,
+                                                    "length":  26745440,
+                                                    "lastWriteTime":  "2026-12-21T06:27:19.1041920+08:00",
+                                                    "sha256":  "098947F4D47FF52680EE042A288CB9C5DED6850A2F7797A632979F3855DD6BE4",
+                                                    "productVersion":  null
+                                                },
+                  "run_exe":  {
+                                  "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.exe",
+                                  "exists":  true,
+                                  "length":  104437248,
+                                  "lastWriteTime":  "2026-12-02T01:24:05.1434951+08:00",
+                                  "sha256":  "5DC964CB67814202519041CBFD833AFCFD1D6DFEB815DC824876D9891F718BB8",
+                                  "productVersion":  "1.0.0.0"
+                              },
+                  "run_pck":  {
+                                  "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.pck",
+                                  "exists":  true,
+                                  "length":  26745440,
+                                  "lastWriteTime":  "2026-12-21T07:14:44.6198876+08:00",
+                                  "sha256":  "098947F4D47FF52680EE042A288CB9C5DED6850A2F7797A632979F3855DD6BE4",
+                                  "productVersion":  null
+                              },
+                  "run_meta":  {
+                                   "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\gtbox-run-copy.json",
+                                   "exists":  true,
+                                   "length":  613,
+                                   "lastWriteTime":  "2026-12-21T07:14:44.6374876+08:00",
+                                   "sha256":  "3A5FB1008CFABFB53C318A55D250B1C38533C5B66FB3957CC02EA2D0E699BF04",
+                                   "productVersion":  null
+                               },
+                  "debug_gtbox_exe":  {
+                                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+                                          "exists":  true,
+                                          "length":  195072,
+                                          "lastWriteTime":  "2026-12-21T06:42:25.3697053+08:00",
+                                          "sha256":  "737D9DB68FCCA5B1793FB72DEBFE64B318B32B9E4069233212B547B7B54EC53A",
+                                          "productVersion":  "1.87.21+da48e54c9c970cec5493232a083a7f33da534d35"
+                                      },
+                  "debug_gtbox_dll":  {
+                                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.dll",
+                                          "exists":  true,
+                                          "length":  2289664,
+                                          "lastWriteTime":  "2026-12-21T06:42:25.3589690+08:00",
+                                          "sha256":  "AEEE184F94EFD5CA7ADA133BE581FE8BFB6DC7BFE9033AB07BB561968A26C465",
+                                          "productVersion":  null
+                                      },
+                  "debug_core_dll":  {
+                                         "path":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.Core.dll",
+                                         "exists":  true,
+                                         "length":  1902080,
+                                         "lastWriteTime":  "2026-12-21T06:38:19.7203867+08:00",
+                                         "sha256":  "94A4A781A5AF71BBC28F4B70E4CE94209B9F34845B111E8CA906E57702EF5883",
+                                         "productVersion":  null
+                                     }
+              },
+    "pristine_dir_files":  [
+                               {
+                                   "Name":  "pone.exe",
+                                   "Length":  104437248
+                               },
+                               {
+                                   "Name":  "pone.pck",
+                                   "Length":  26738624
+                               }
+                           ],
+    "original_runcopy_godot_run":  [
+                                       {
+                                           "FullName":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot\\data-runcopy\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469",
+                                           "Length":  null
+                                       },
+                                       {
+                                           "FullName":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot\\data-runcopy\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\gtbox-run-copy.json",
+                                           "Length":  612
+                                       },
+                                       {
+                                           "FullName":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot\\data-runcopy\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.exe",
+                                           "Length":  104437248
+                                       },
+                                       {
+                                           "FullName":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot\\data-runcopy\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.pck",
+                                           "Length":  26745440
+                                       }
+                                   ],
+    "original_data_godot_run":  [
+
+                                ]
+}

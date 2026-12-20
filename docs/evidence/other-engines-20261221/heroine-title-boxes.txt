@@ -1,0 +1,16 @@
+﻿ENGINE=zh-Hans-CN
+TEXT=0 The Heroine s Vendetta 开 始 游 戏 读 取 游 戏 画 廊 设 置 关 于 帮 助 退 出 SUBSCRIBESTAR patreon 一 available on itch.io 0 Discord Thc H 过
+BOX	19	7	142	16	0 The Heroine s Vendetta
+BOX	70	343	115	27	开 始 游 戏
+BOX	70	397	115	28	读 取 游 戏
+BOX	70	453	55	26	画 廊
+BOX	69	508	57	25	设 置
+BOX	70	561	56	26	关 于
+BOX	70	616	55	26	帮 助
+BOX	70	669	54	27	退 出
+BOX	1508	108	191	26	SUBSCRIBESTAR
+BOX	1508	226	198	53	patreon
+BOX	1440	352	226	24	一 available on
+BOX	1537	376	148	42	itch.io
+BOX	1439	502	266	40	0 Discord
+BOX	1029	874	255	53	Thc H 过

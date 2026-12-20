@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using System.Text.RegularExpressions;
 using GTBox.Core.Models;
 using GTBox.Core.Storage;
@@ -12,6 +12,20 @@ public sealed class RenpyAdapter : IEngineAdapter
     private static readonly Regex SayLine = new(
         "^(?<head>\\s*(?<who>[A-Za-z_][\\w.]*)?\\s*)\"(?<text>(?:[^\"\\\\]|\\\\.)*)\"(?<tail>\\s*:?\\s*)$",
         RegexOptions.Compiled);
+
+    // Ren'Py 界面文案在 rpyc 的 pickle 里常原样保存为 _("开始游戏") / __("...")（带包装），
+    // 通用 RpycScanner 会因括号过短等清洗规则把整条丢掉，导致菜单/按钮/设置页漏翻。
+    // 这里只回收明确的 _()/__() 字符串字面量，命中精度高，不拿变量名/属性名凑数。
+    private static readonly Regex MarkedUiString = new(
+        "(?<![A-Za-z0-9_])_{1,2}\\(\\s*(?<q>[\"'])(?<text>(?:\\\\.|(?!\\k<q>)[^\\\\])*)\\k<q>\\s*\\)",
+        RegexOptions.Compiled | RegexOptions.Singleline);
+
+    // RpycScanner 偶有 Python 表达式尾巴被当成人话（如 "who is not None" / "d.who is not None"），
+    // 这类不是显示文案，进项目只会浪费翻译量和撑大覆盖层。
+    private static readonly Regex PythonNoneExpr = new(@"\bis\s+(?:not\s+)?None\b", RegexOptions.Compiled);
+
+    private static bool IsPythonNoise(string s) =>
+        PythonNoneExpr.IsMatch(s) || s.StartsWith("d.who", StringComparison.Ordinal);
 
     private static readonly string[] SkipPrefixes =
     {
@@ -64,6 +78,21 @@ public sealed class RenpyAdapter : IEngineAdapter
                         Original = content,
                         Kind = m.Groups["tail"].Value.Contains(':') ? "choice" : "message",
                         Speaker = m.Groups["who"].Value
+                    });
+                    added++;
+                }
+                // 源码界面同样有 text _("开始游戏") 这类文案，SayLine/SkipPrefixes 不会收；
+                // 统一标成 rpyc| 前缀（走字符串覆盖层），不能按源码行回写（否则会破坏 screens 逻辑）。
+                foreach (var ui in ExtractMarkedUiStrings(text))
+                {
+                    if (!TextFilter.ShouldTranslate(ui, options)) continue;
+                    result.Segments.Add(new Segment
+                    {
+                        Id = $"rpyc|{rel}#ui{result.Segments.Count}",
+                        File = "rpyc|" + rel,
+                        Locator = "ui",
+                        Original = ui,
+                        Kind = "ui"
                     });
                     added++;
                 }
@@ -129,6 +158,8 @@ public sealed class RenpyAdapter : IEngineAdapter
                 if (!seenPaths.Add(Path.GetFullPath(file))) continue;
                 var relCheck = Path.GetRelativePath(game.RootDir, file).Replace('\\', '/');
                 // 跳过 Ren'Py 引擎自带脚本（renpy/common/*）、库和缓存，以及译文目录（tl/）
+                // 自己生成的覆盖层（.rpyc）不能又被当原文扫回来，否则重提取会出现原文=译文自反馈。
+                if (Path.GetFileName(file).Equals("gtbox_translations.rpyc", StringComparison.OrdinalIgnoreCase)) continue;
                 if (relCheck.StartsWith("renpy/", StringComparison.OrdinalIgnoreCase) ||
                     relCheck.StartsWith("lib/", StringComparison.OrdinalIgnoreCase) ||
                     relCheck.StartsWith("cache/", StringComparison.OrdinalIgnoreCase) ||
@@ -140,8 +171,11 @@ public sealed class RenpyAdapter : IEngineAdapter
                     var texts = RpycScanner.Scan(File.ReadAllBytes(file));
                     var rel = "rpyc|" + relCheck;
                     int added = 0;
+                    var seenUi = new HashSet<string>(StringComparer.Ordinal);
                     foreach (var text in texts)
                     {
+                        if (IsPythonNoise(text)) continue;
+                        seenUi.Add(text);
                         if (!TextFilter.ShouldTranslate(text, options)) continue;
                         result.Segments.Add(new Segment
                         {
@@ -150,6 +184,19 @@ public sealed class RenpyAdapter : IEngineAdapter
                             Locator = result.Segments.Count.ToString(),
                             Original = text,
                             Kind = "message"
+                        });
+                        added++;
+                    }
+                    foreach (var text in ScanMarkedUiStrings(File.ReadAllBytes(file)))
+                    {
+                        if (!seenUi.Add(text) || !TextFilter.ShouldTranslate(text, options)) continue;
+                        result.Segments.Add(new Segment
+                        {
+                            Id = $"{rel}#ui{result.Segments.Count}",
+                            File = rel,
+                            Locator = "ui",
+                            Original = text,
+                            Kind = "ui"
                         });
                         added++;
                     }
@@ -234,6 +281,20 @@ public sealed class RenpyAdapter : IEngineAdapter
                         });
                         added++;
                     }
+                    // .rpa 归档里的 .rpy 同样可能带 screens 的 _("...") 文案
+                    foreach (var ui in ExtractMarkedUiStrings(text))
+                    {
+                        if (!TextFilter.ShouldTranslate(ui, options)) continue;
+                        result.Segments.Add(new Segment
+                        {
+                            Id = $"{rel}#ui{result.Segments.Count}",
+                            File = "rpyc|" + rel,
+                            Locator = "ui",
+                            Original = ui,
+                            Kind = "ui"
+                        });
+                        added++;
+                    }
                     result.FilesScanned++;
                     if (added > 0) progress?.Report($"{entry.Name}（归档）：{added} 条");
                 }
@@ -270,8 +331,11 @@ public sealed class RenpyAdapter : IEngineAdapter
                         var bytes = archive.ReadEntry(entry);
                         var texts = RpycScanner.Scan(bytes);
                         var rel = "rpyc|" + Path.GetFileName(archivePath) + "|" + entry.Name;
+                        var seenUi = new HashSet<string>(StringComparer.Ordinal);
                         foreach (var text in texts)
                         {
+                            if (IsPythonNoise(text)) continue;
+                            seenUi.Add(text);
                             if (!TextFilter.ShouldTranslate(text, options)) continue;
                             result.Segments.Add(new Segment
                             {
@@ -282,7 +346,21 @@ public sealed class RenpyAdapter : IEngineAdapter
                                 Kind = "message"
                             });
                         }
-                        scanned += texts.Count;
+                        var uiCount = 0;
+                        foreach (var text in ScanMarkedUiStrings(bytes))
+                        {
+                            if (!seenUi.Add(text) || !TextFilter.ShouldTranslate(text, options)) continue;
+                            result.Segments.Add(new Segment
+                            {
+                                Id = $"{rel}#ui{result.Segments.Count}",
+                                File = rel,
+                                Locator = "ui",
+                                Original = text,
+                                Kind = "ui"
+                            });
+                            uiCount++;
+                        }
+                        scanned += texts.Count + uiCount;
                         result.FilesScanned++;
                         progress?.Report($"{entry.Name}（编译脚本）：{texts.Count} 段");
                     }
@@ -416,6 +494,7 @@ public sealed class RenpyAdapter : IEngineAdapter
             foreach (var f in Directory.EnumerateFiles(root, "*.rpy", SearchOption.AllDirectories))
             {
                 var rel = Path.GetRelativePath(game.RootDir, f).Replace('\\', '/');
+                if (Path.GetFileName(f).Equals(RenpyTranslationOverlay.FileName, StringComparison.OrdinalIgnoreCase)) continue;
                 if (rel.StartsWith("game/tl/", StringComparison.OrdinalIgnoreCase)) continue;
                 // renpy/ 是引擎自带的脚本（00style.rpy 等），extracted 出来全是引擎文案
                 if (rel.StartsWith("renpy/", StringComparison.OrdinalIgnoreCase)) continue;
@@ -430,4 +509,43 @@ public sealed class RenpyAdapter : IEngineAdapter
 
     internal static string Escape(string s) =>
         s.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\r", "").Replace("\n", "\\n");
+
+    /// <summary>从 rpyc 解压槽的 pickle 真实字符串里回收 _("...") / __("...") 界面文案。</summary>
+    private static IEnumerable<string> ScanMarkedUiStrings(byte[] file)
+    {
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var slot in RpycScanner.ReadSlots(file))
+        {
+            foreach (var raw in PickleStrings.Extract(slot.Data, out _))
+            {
+                if (!raw.Contains("_(")) continue;
+                foreach (var ui in ExtractMarkedUiStrings(raw))
+                    if (seen.Add(ui)) yield return ui;
+            }
+        }
+    }
+
+    /// <summary>从源码/表达式文本里取 _("...")、_('...')、__("...") 里的字面量。</summary>
+    private static IEnumerable<string> ExtractMarkedUiStrings(string text)
+    {
+        foreach (Match m in MarkedUiString.Matches(text))
+        {
+            var t = UnescapePyLiteral(m.Groups["text"].Value).Trim();
+            if (t.Length is 0 or > 2000) continue;
+            yield return t;
+        }
+    }
+
+    /// <summary>把 Python 字符串字面量里的常见转义还原成运行时真实字符串（覆盖层 old 必须对得上）。</summary>
+    private static string UnescapePyLiteral(string s)
+    {
+        if (!s.Contains('\\')) return s;
+        return Regex.Replace(s, @"\\(.)", m => m.Groups[1].Value switch
+        {
+            "n" => "\n",
+            "t" => "\t",
+            "r" => "\r",
+            _ => m.Groups[1].Value
+        }, RegexOptions.Singleline);
+    }
 }

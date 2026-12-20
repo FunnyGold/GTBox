@@ -1,0 +1,38 @@
+07:01:20.547 基线 pone PID: []；隔离数据=E:\Downloads\DeepSeek\gtbox-compat-20261221\main-gui-godot\data；APPDATA=E:\Downloads\DeepSeek\gtbox-compat-20261221\main-gui-godot\runtime\appdata
+07:01:20.605 启动 Debug GTBox PID=17628
+07:01:22.856 主窗出现 hwnd=0x260A9E title='GTBox — 游戏翻译工作台' rect=320,110,1280,860
+07:01:26.046 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 1 | 翻译中 | 未翻译 0 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+07:01:26.054 ===== 第 1 轮：点击「注入运行」 =====
+07:01:26.919 t+0.1s 可见顶层窗口：0x260A9E|GTBox — 游戏翻译工作台|320,110,1280,860
+07:01:27.415 t+0.6s 可见顶层窗口：0x260A9E|GTBox — 游戏翻译工作台|320,110,1280,860 ; 0x270A0A|GTBox · Pone 安全副本验证|320,110,1280,860 ; 0x800AB4|GTBox 覆盖层|1514,194,64,44
+07:01:27.422 宿主窗口出现 t+0.6s hwnd=0x270A0A title='GTBox · Pone 安全副本验证' rect=320,110,1280,860
+07:01:30.931 t+4.1s 游戏进程出现 PID=27084 Path='E:\Downloads\DeepSeek\gtbox-compat-20261221\main-gui-godot\data\godot-run\661cf2e5d3e0c701fb960fe09d6e1469\pone.exe' isUnderRunCopy=True cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\main-gui-godot\data\godot-run\661cf2e5d3e0c701fb960fe09d6e1469\pone.exe" --resolution 1264x711 --windowed'
+07:01:32.553 UIA 文本命中（t+5.8s，2 行）：
+07:01:32.588   UIA: [GTBox · Pone 安全副本验证|Text|off=False] 原生窗口嵌入（按引擎准备运行时翻译）
+07:01:32.591   UIA: [GTBox — 游戏翻译工作台|Text|off=False] 原生窗口嵌入（按引擎准备运行时翻译）
+07:01:36.522 t+9.7s 游戏窗口已嵌入宿主：hwnd=0x1D0BC4 pid=27084(pone) cls='Engine' title='Pone' parent=0x7906BE rect=328,195,1264,711
+07:01:39.354 运行中可见 GTBox 顶层窗口：'GTBox 覆盖层'(hwnd=0x800AB4, owner=0x270A0A, rect=1514,194,64,44) ; 'GTBox · Pone 安全副本验证'(hwnd=0x270A0A, owner=0x260A9E, rect=320,110,1280,860) ; 'GTBox — 游戏翻译工作台'(hwnd=0x260A9E, owner=0x0, rect=320,110,1280,860)
+07:01:41.193 运行副本 meta: { "GameId": "661cf2e5d3e0c701fb960fe09d6e1469", "SourceExe": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot\\work\\pone-pristine\\pone.exe", "SourcePack": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot\\work\\pone-pristine\\pone.pck", "RunExe": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.exe", "Copied": [ "pone.exe", "pone.pck" ], "SafeTextOnly": true, "ValuesChanged": 381, "FilesChanged": 6, "ChangedPaths": [ "pone.pck" ], "BuiltAt": "2026-12-21T07:01:29+08:00" }
+07:01:45.189 数据日志含'安全运行副本'=False，含'翻译准备'=False
+07:01:45.200 关闭方式：向已嵌入的游戏窗口 0x1D0BC4 发送 WM_CLOSE（模拟用户关闭游戏）
+07:01:45.812 宿主窗口已消失（关闭后 594ms）
+07:01:45.835 pone 进程已退出（关闭后 617ms）
+07:01:49.147 关闭后前台轨迹（首次切换）：07:01:45.884 fg=0x260A9E pid=17628(GTBox) title='GTBox — 游戏翻译工作台'
+07:01:49.765 关闭后：宿主消失=True(594ms) 游戏退出=True(617ms) 主窗存在=True 可见=True 最小化=False 主窗在前台=True 实际前台='GTBox — 游戏翻译工作台'(GTBox/17628) 应用存活=True 残留pone=0
+07:01:51.535 ===== 第 2 轮：点击「注入运行」 =====
+07:01:52.539 t+0.3s 可见顶层窗口：0x260A9E|GTBox — 游戏翻译工作台|320,110,1280,860
+07:01:53.179 t+0.9s 可见顶层窗口：0x260A9E|GTBox — 游戏翻译工作台|320,110,1280,860 ; 0x280A1C|GTBox 覆盖层|1514,194,64,44 ; 0xA0BC0|GTBox · Pone 安全副本验证|320,110,1280,860
+07:01:53.182 宿主窗口出现 t+0.9s hwnd=0xA0BC0 title='GTBox · Pone 安全副本验证' rect=320,110,1280,860
+07:01:56.670 t+4.4s 游戏进程出现 PID=3936 Path='E:\Downloads\DeepSeek\gtbox-compat-20261221\main-gui-godot\data\godot-run\661cf2e5d3e0c701fb960fe09d6e1469\pone.exe' isUnderRunCopy=True cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\main-gui-godot\data\godot-run\661cf2e5d3e0c701fb960fe09d6e1469\pone.exe" --resolution 1264x711 --windowed'
+07:01:58.106 UIA 文本命中（t+5.8s，2 行）：
+07:01:58.111   UIA: [GTBox · Pone 安全副本验证|Text|off=False] 原生窗口嵌入（按引擎准备运行时翻译）
+07:01:58.112   UIA: [GTBox — 游戏翻译工作台|Text|off=False] 原生窗口嵌入（按引擎准备运行时翻译）
+07:02:01.826 t+9.6s 游戏窗口已嵌入宿主：hwnd=0x4A098C pid=3936(pone) cls='Engine' title='Pone' parent=0x290A0A rect=328,195,1264,711
+07:02:04.394 运行中可见 GTBox 顶层窗口：'GTBox 覆盖层'(hwnd=0x280A1C, owner=0xA0BC0, rect=1514,194,64,44) ; 'GTBox · Pone 安全副本验证'(hwnd=0xA0BC0, owner=0x260A9E, rect=320,110,1280,860) ; 'GTBox — 游戏翻译工作台'(hwnd=0x260A9E, owner=0x0, rect=320,110,1280,860)
+07:02:06.125 运行副本 meta: { "GameId": "661cf2e5d3e0c701fb960fe09d6e1469", "SourceExe": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot\\work\\pone-pristine\\pone.exe", "SourcePack": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot\\work\\pone-pristine\\pone.pck", "RunExe": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.exe", "Copied": [ "pone.exe", "pone.pck" ], "SafeTextOnly": true, "ValuesChanged": 381, "FilesChanged": 6, "ChangedPaths": [ "pone.pck" ], "BuiltAt": "2026-12-21T07:01:54+08:00" }
+07:02:10.332 数据日志含'安全运行副本'=False，含'翻译准备'=False
+07:02:10.535 关闭方式：host-UIA-关闭（host hwnd=0xA0BC0）
+07:02:10.837 pone 进程已退出（关闭后 299ms）
+07:02:11.202 宿主窗口已消失（关闭后 664ms）
+07:02:14.473 关闭后前台轨迹（首次切换）：07:02:11.233 fg=0x260A9E pid=17628(GTBox) title='GTBox — 游戏翻译工作台'
+07:02:15.033 关闭后：宿主消失=True(664ms) 游戏退出=True(299ms) 主窗存在=True 可见=True 最小化=False 主窗在前台=True 实际前台='GTBox — 游戏翻译工作台'(GTBox/17628) 应用存活=True 残留pone=0

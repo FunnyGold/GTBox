@@ -40,6 +40,19 @@ public sealed class GodotAdapter : IEngineAdapter
     private static readonly string[] BinaryExt = { ".scn", ".res", ".gdc" };
     private static readonly string[] TextExt = { ".tx", ".tscn", ".tres", ".csv", ".json", ".txt" };
 
+    /// <summary>
+    /// 「安全文本」条目：只做纯文本改写（重写 JSON/CSV/TXT/PO 等，不需要重建资源/字节码），
+    /// 不碰 <c>.gdc/.scn/.res</c> 这类二进制资源。安全副本补丁（<see cref="GodotRunCopy"/>）只用这些。
+    /// </summary>
+    private static readonly HashSet<string> SafeTextExt = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ".json", ".csv", ".txt", ".tsv", ".po", ".pot"
+    };
+
+    /// <summary>这个 pck 条目是否属于「只改文本、不重建二进制」的安全集合。</summary>
+    public static bool IsSafeTextEntry(string entryPath)
+        => SafeTextExt.Contains(Ext(entryPath ?? ""));
+
     /// <summary>找 pck：根目录的 *.pck，或者主 exe 里内嵌的。</summary>
     public static (GodotPck pck, string source)? FindPack(GameEntry game, out string? error)
     {
@@ -454,9 +467,11 @@ public sealed class GodotAdapter : IEngineAdapter
     /// <summary>
     /// 写回主体。<paramref name="mergeI18nInPlace"/> = true 时，i18n 译文**就地替换游戏实际加载的语言表**
     /// （覆盖包用：很多游戏只加载自己配置的 en.json，生成 zh_CN.json 不会生效）。
+    /// <paramref name="safeTextOnly"/> = true 时只写纯文本条目（<see cref="SafeTextExt"/>）与 i18n 表，
+    /// 跳过 <c>.gdc/.scn/.res</c> 二进制（4.5+/4.6 的重压缩/定长替换可能改坏资源；安全副本补丁走这个模式）。
     /// </summary>
     public PatchResult ApplyCore(GameEntry game, TranslationProject project, PatchOptions options,
-        IProgress<string>? progress, CancellationToken ct, bool mergeI18nInPlace)
+        IProgress<string>? progress, CancellationToken ct, bool mergeI18nInPlace, bool safeTextOnly = false)
     {
         var result = new PatchResult();
         var found = FindPack(game, out var packError);
@@ -471,10 +486,17 @@ public sealed class GodotAdapter : IEngineAdapter
         // （[u64 pckSize][u32 "GDPC"]）。见下方写盘段。
         var embedded = pck.IsEmbedded;
 
-        var groups = project.Segments
+        var allGroups = project.Segments
             .Where(s => s.HasTranslation && s.Original != s.Translated && s.File.StartsWith("pck|"))
             .GroupBy(s => s.File, StringComparer.OrdinalIgnoreCase)
             .ToList();
+        // 安全文本模式：只留下纯文本条目组（.json/.csv/.txt/.po…）；二进制 .gdc/.scn/.res 整组排除，
+        // 不进入下面的「解压-改-重压缩」或「定长替换」路径。
+        var groups = safeTextOnly
+            ? allGroups.Where(g => IsSafeTextEntry(g.Key["pck|".Length..])).ToList()
+            : allGroups;
+        var skippedUnsafeGroups = safeTextOnly ? allGroups.Count - groups.Count : 0;
+        var skippedUnsafeSegments = skippedUnsafeGroups == 0 ? 0 : allGroups.Where(g => !IsSafeTextEntry(g.Key["pck|".Length..])).Sum(g => g.Count());
 
         // i18n 表：不做字符串替换，而是生成目标语言的整张表（键 = 原文哈希）
         var i18nSegs = project.Segments
@@ -546,7 +568,9 @@ public sealed class GodotAdapter : IEngineAdapter
 
         if (groups.Count == 0 && pending.Count == 0)
         {
-            result.Warnings.Add("没有需要写回的译文");
+            result.Warnings.Add(safeTextOnly && skippedUnsafeSegments > 0
+                ? $"安全文本模式：没有可写入的纯文本译文（已跳过 {skippedUnsafeGroups} 个二进制资源共 {skippedUnsafeSegments} 条，不改 .gdc/.scn/.res）"
+                : "没有需要写回的译文");
             return result;
         }
         var skippedBinary = 0;
@@ -642,6 +666,9 @@ public sealed class GodotAdapter : IEngineAdapter
             result.Warnings.Add($"已用定长替换改写 .scn/.res 里的 {binaryChanged} 条文本（长度不变，多余部分补空格）。");
         if (skippedBinary > 0)
             result.Warnings.Add($"有 {skippedBinary} 条译文所在的文件类型不支持写回，已跳过。");
+        if (skippedUnsafeSegments > 0)
+            result.Warnings.Add($"安全文本模式：已跳过 {skippedUnsafeGroups} 个二进制资源（.gdc/.scn/.res）共 {skippedUnsafeSegments} 条译文，" +
+                                "这些条目保持原样、不改写不重压缩（需要它们显示中文需等 native hook / 专用方案）。");
         if (pending.Count == 0)
         {
             result.Warnings.Add("没有可写回的内容（文本条目里没匹配到原文，或都落在 .scn/.res 里）。");

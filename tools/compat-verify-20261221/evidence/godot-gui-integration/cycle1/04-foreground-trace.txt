@@ -1,0 +1,1 @@
+07:01:45.884 fg=0x260A9E pid=17628(GTBox) title='GTBox — 游戏翻译工作台'

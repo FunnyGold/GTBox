@@ -1,4 +1,5 @@
 using System.IO;
+using System.Diagnostics;
 using System.Threading;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -36,6 +37,8 @@ public partial class NativeHostWindow : Window
     private ConstructivistHostOverlayWindow? _overlay;
     private bool _hostClosed;
     private bool _userDetached;
+    private bool _gameExitHandled;
+    private Process? _watchedProcess;
     private string _lastError = "";
     private RuntimeMapSnapshot? _mapSnapshot;
     private System.Windows.Threading.DispatcherTimer? _rgssMapTimer;
@@ -77,7 +80,19 @@ public partial class NativeHostWindow : Window
         Loaded += async (_, _) => await StartAsync();
         Loaded += (_, _) => Dispatcher.BeginInvoke(new Action(EnsureOverlay),
             System.Windows.Threading.DispatcherPriority.Loaded);
-        Closed += (_, _) => { _hostClosed = true; try { _overlay?.Close(); } catch { } };
+        Closed += (_, _) =>
+        {
+            _hostClosed = true;
+            try { _overlay?.Close(); } catch { }
+            try
+            {
+                var s = _session;
+                if (s is not null) s.Process.Exited -= OnGameProcessExited;
+            }
+            catch { }
+            // 无论用户点关闭、点「结束游戏」还是游戏自己退出：宿主窗口消失后必须把 GTBox 主界面带回前台。
+            ReturnToOwnerShell();
+        };
         if (RgssCheats.Supports(_game))
         {
             _rgssMapTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
@@ -446,49 +461,32 @@ public partial class NativeHostWindow : Window
                 return;
             }
 
-            _boundaryHints = prepared.Hints;
-            if (prepared.HintError is not null)
-                Log("边界提示生成失败（照常启动）：" + prepared.HintError.Message);
+        _boundaryHints = prepared.Hints;
+        var launchGame = _game;
+        if (prepared.HintError is not null)
+            Log("边界提示生成失败（照常启动）：" + prepared.HintError.Message);
             if (prepared.PrepError is not null)
                 Log("翻译准备失败（照常启动）：" + prepared.PrepError.Message);
             else if (prepared.Prep is not null)
             {
-                _prep = prepared.Prep;
-                Log("翻译准备：" + _prep.Summary);
-                if (!string.IsNullOrWhiteSpace(_prep.Hint)) Log("  → " + _prep.Hint);
-                if (_prep.Failure != GTBox.Core.Runtime.RuntimeTranslationPrep.GodotFailure.None)
-                {
-                    Log($"  （失败原因：{_prep.Failure}）");
-                    // P1-A（H-3/M-3）：运行时准备失败不能只写日志。把原因放进边界提示（覆盖层状态页可见），
-                    // 对“已装译文但 Godot 覆盖包被拦/构建失败”的情况直接询问是否先写回再启动。
-                    var godotNeedsFallback = string.Equals(_game.EngineId, "godot", StringComparison.OrdinalIgnoreCase) &&
-                        _prep.Failure is GTBox.Core.Runtime.RuntimeTranslationPrep.GodotFailure.PathOverridesDisabled
-                            or GTBox.Core.Runtime.RuntimeTranslationPrep.GodotFailure.GateBlocked
-                            or GTBox.Core.Runtime.RuntimeTranslationPrep.GodotFailure.BuildFailed;
-                    var hint = "⚠ 运行时翻译未生效：" + _prep.Summary +
-                               (string.IsNullOrWhiteSpace(_prep.Hint) ? "" : " —— " + _prep.Hint);
-                    _boundaryHints = _boundaryHints.Append(hint).ToArray();
-                    if (godotNeedsFallback && _apply is not null)
-                    {
-                        var applyNow = ThemedDialog.Confirm(this,
-                            $"「{_game.DisplayTitle}」的运行时翻译准备没有成功：\n\n{_prep.Summary}\n\n{_prep.Hint}\n\n" +
-                            "现在先「应用写回」把译文写进游戏文件（写前自动备份，可一键还原），再启动游戏吗？\n" +
-                            "（选“取消”就按原文启动，游戏文件保持原样；之后仍可在侧栏点「应用译文」）",
-                            "运行时翻译未生效");
-                        if (applyNow)
-                        {
-                            Log("开始应用译文（运行时准备失败后的写回降级，写前自动备份）…");
-                            try
-                            {
-                                var (ok, msg) = await _apply();
-                                Log(msg);
-                                _boundaryHints = _boundaryHints.Append(ok ? "已应用写回：" + msg : "应用写回失败：" + msg).ToArray();
-                            }
-                            catch (Exception ex) { Log("应用写回失败：" + ex.Message); }
-                        }
-                    }
-                }
+            _prep = prepared.Prep;
+            Log("翻译准备：" + _prep.Summary);
+            if (!string.IsNullOrWhiteSpace(_prep.Hint)) Log("  → " + _prep.Hint);
+            if (_prep.RunCopyGame is { } runCopyGame)
+            {
+                launchGame = runCopyGame;
+                Log("安全运行副本：" + runCopyGame.ExePath + "（原游戏不改）");
             }
+            if (_prep.Failure != GTBox.Core.Runtime.RuntimeTranslationPrep.GodotFailure.None)
+            {
+                Log($"  （失败原因：{_prep.Failure}）");
+                // 把原因放进边界提示（覆盖层状态页可见）。Godot 覆盖包/安全副本失败时不再自动提议
+                // “全量写回”：Godot 3/4.5+ 的压缩 .gdc/.scn/.res 重写可能损坏，宁可先按原文启动并保留原文件。
+                var hint = "⚠ 运行时翻译未生效：" + _prep.Summary +
+                    (string.IsNullOrWhiteSpace(_prep.Hint) ? "" : " —— " + _prep.Hint);
+                _boundaryHints = _boundaryHints.Append(hint).ToArray();
+            }
+        }
 
         // 启动分辨率：默认跟随宿主面板（物理像素），也可在设置里钉死。
         var settings = GTBox.Core.SettingsStore.Load();
@@ -506,7 +504,7 @@ public partial class NativeHostWindow : Window
         var designAspect = aspectName.Equals("panel", StringComparison.OrdinalIgnoreCase)
             ? 0
             : aspectName.Equals("auto", StringComparison.OrdinalIgnoreCase)
-                ? GTBox.Core.Runtime.EmbedDisplay.DetectDesignAspect(_game.EngineId, _game.RootDir, _game.ExePath)
+            ? GTBox.Core.Runtime.EmbedDisplay.DetectDesignAspect(launchGame.EngineId, launchGame.RootDir, launchGame.ExePath)
                 : GTBox.Core.Runtime.EmbedDisplay.AspectByName(aspectName);
         if (designAspect <= 0) designAspect = 16.0 / 9;   // 识别不到就用最常见的 16:9（比面板的 1.07 安全）
         // 自测钩子：启动前就把左右侧栏收起 —— 面板变宽后按原生比例能拿到更大的启动尺寸。
@@ -527,13 +525,20 @@ public partial class NativeHostWindow : Window
             catch (Exception ex) { Log("收起侧栏失败：" + ex.Message); }
         }
 
-        var (launchW, launchH) = aspectName.Equals("panel", StringComparison.OrdinalIgnoreCase)
+        // 固定宽高优先于「按游戏原生比例跟随面板」：用户取消“跟随宿主面板大小”并填了固定尺寸时，
+        // 旧逻辑只有 EmbedDesignAspect=panel 才读取固定宽高，默认 auto 下改了固定尺寸完全不生效。
+        var fixedLaunch = string.Equals(settings.EmbedLaunchMode, "fixed", StringComparison.OrdinalIgnoreCase);
+        var (launchW, launchH) = fixedLaunch
             ? GTBox.Core.Runtime.EmbedDisplay.PickLaunchSize(panelW, panelH,
-                settings.EmbedLaunchMode, settings.EmbedFixedWidth, settings.EmbedFixedHeight)
-            : GTBox.Core.Runtime.EmbedDisplay.FitAspect(designAspect, panelW, panelH);
+                "fixed", settings.EmbedFixedWidth, settings.EmbedFixedHeight)
+            : aspectName.Equals("panel", StringComparison.OrdinalIgnoreCase)
+                ? GTBox.Core.Runtime.EmbedDisplay.PickLaunchSize(panelW, panelH,
+                    settings.EmbedLaunchMode, settings.EmbedFixedWidth, settings.EmbedFixedHeight)
+                : GTBox.Core.Runtime.EmbedDisplay.FitAspect(designAspect, panelW, panelH);
         Log($"游戏比例：{designAspect:0.000}（{aspectName}）→ 启动 {launchW}×{launchH}，面板 {panelW}×{panelH}");
         Log($"启动分辨率：{launchW}×{launchH}（" +
-            (aspectName.Equals("panel", StringComparison.OrdinalIgnoreCase) ? "跟随面板" :
+            (fixedLaunch ? "固定尺寸" :
+             aspectName.Equals("panel", StringComparison.OrdinalIgnoreCase) ? "跟随面板" :
              aspectName.Equals("auto", StringComparison.OrdinalIgnoreCase) ? "游戏原生比例" : aspectName) + "）");
 
         // 等窗口期间每 10 秒报一次进度：Godot 大包首启动实测能到 80 秒，不打字用户以为卡死了
@@ -548,7 +553,7 @@ public partial class NativeHostWindow : Window
         NativeEmbedSession session;
         try
         {
-            session = await NativeEmbedSession.StartAsync(_game, TimeSpan.FromSeconds(120), default,
+            session = await NativeEmbedSession.StartAsync(launchGame, TimeSpan.FromSeconds(120), default,
                 _prep?.ExtraArgs ?? "", launchW, launchH);
         }
         finally { waitingTimer.Stop(); }
@@ -559,6 +564,7 @@ public partial class NativeHostWindow : Window
             return;
         }
         _session = session;
+        WatchGameProcess(session);
         Log("游戏主窗口 HWND=0x" + _session.GameHwnd.ToString("X"));
             await TryEmbedAsync();
             if (_session.IsEmbedded)
@@ -1070,6 +1076,9 @@ public partial class NativeHostWindow : Window
 
     private void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
     {
+        var watched = _watchedProcess;
+        _watchedProcess = null;
+        if (watched is not null) { try { watched.Exited -= OnGameProcessExited; } catch { } }
         var s = _session;
         _session = null;
         if (s is null) return;
@@ -1082,6 +1091,110 @@ public partial class NativeHostWindow : Window
         // 同步等清理做完再让窗口销毁：async void 的话窗口会先没，清理在后台跑，
         // 停不掉游戏进程时用户已经看不到任何提示
         try { Task.Run(() => s.Stop(killGame)).Wait(TimeSpan.FromSeconds(8)); } catch { }
+    }
+
+    /// <summary>监听游戏进程退出：用户直接关闭游戏窗口时，宿主不能停在空白/过期状态，必须自动关闭并返回主界面。</summary>
+    private void WatchGameProcess(NativeEmbedSession session)
+    {
+        try
+        {
+            var proc = session.Process;
+            _watchedProcess = proc;
+            proc.EnableRaisingEvents = true;
+            proc.Exited += OnGameProcessExited;
+            // 订阅前可能已经退出：补一次投递，避免错过事件后宿主一直停在过期状态。
+            if (proc.HasExited) Dispatcher.BeginInvoke(new Action(() => OnGameProcessExited(proc, EventArgs.Empty)));
+        }
+        catch (Exception ex) { Log("监听游戏进程退出失败：" + ex.Message); }
+    }
+
+    private void OnGameProcessExited(object? sender, EventArgs e)
+    {
+        try
+        {
+            if (_hostClosed) return;
+            Dispatcher.BeginInvoke(new Action(() => HandleGameExited(sender as Process)));
+        }
+        catch { }
+    }
+
+    private void HandleGameExited(Process? sender)
+    {
+        if (_hostClosed || _gameExitHandled) return;
+        var s = _session;
+        if (s is null || (sender is not null && !ReferenceEquals(s.Process, sender))) return;
+        _gameExitHandled = true;
+        var exitCode = "?";
+        try { if (s.Process.HasExited) exitCode = s.Process.ExitCode.ToString(); } catch { }
+        Log("游戏进程已退出（exit=" + exitCode + "），自动关闭宿主并返回 GTBox 主界面。");
+        try { FitTimer.Stop(); _hwndWatch?.Stop(); _rgssMapTimer?.Stop(); } catch { }
+        try { Close(); }
+        catch (Exception ex) { Log("关闭宿主失败：" + ex.Message); ReturnToOwnerShell(); }
+    }
+
+    [DllImport("user32.dll")] private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+    [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr hWnd);
+    [DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] private static extern bool BringWindowToTop(IntPtr hWnd);
+    [DllImport("user32.dll")] private static extern bool AttachThreadInput(uint idAttach, uint idAttachTo, bool fAttach);
+    [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid);
+    [DllImport("kernel32.dll")] private static extern uint GetCurrentThreadId();
+    private const int SW_RESTORE = 9;
+    private static readonly IntPtr HWND_TOPMOST = new(-1);
+    private static readonly IntPtr HWND_NOTOPMOST = new(-2);
+    private const uint SWP_NOSIZE = 0x0001, SWP_NOMOVE = 0x0002, SWP_SHOWWINDOW = 0x0040;
+    [DllImport("user32.dll")] private static extern bool SetWindowPos(IntPtr hWnd, IntPtr insertAfter, int x, int y, int cx, int cy, uint flags);
+
+    /// <summary>宿主关闭后把主界面还原（含从最小化恢复）并置前；立即一次 + 空闲/300ms 各补一次，避免被前台锁吞掉。</summary>
+    private void ReturnToOwnerShell() => ReturnShellToFront(this);
+
+    /// <summary>原生宿主 / 运行时宿主共用：关闭宿主窗口后恢复并激活 GTBox 主窗。</summary>
+    internal static void ReturnShellToFront(Window host)
+    {
+        try
+        {
+            var app = Application.Current;
+            var main = host.Owner as Window
+                ?? app?.Windows.OfType<ConstructivistShellWindow>().FirstOrDefault()
+                ?? app?.MainWindow;
+            if (main is null || ReferenceEquals(main, host) || !main.IsLoaded) return;
+            void Bring()
+            {
+                try
+                {
+                    if (!main.IsVisible) main.Show();
+                    if (main.WindowState == WindowState.Minimized) main.WindowState = WindowState.Normal;
+                    var hwnd = new WindowInteropHelper(main).Handle;
+                    if (hwnd != IntPtr.Zero)
+                    {
+                        // 前台锁：游戏刚退出时最后输入属于游戏进程，直接 SetForegroundWindow 可能被拒；短暂附加到当前前台线程再置前。
+                        var fg = GetForegroundWindow();
+                        uint fgPid;
+                        var fgThread = fg != IntPtr.Zero ? GetWindowThreadProcessId(fg, out fgPid) : 0;
+                        var ourThread = GetCurrentThreadId();
+                        var attached = fgThread != 0 && fgThread != ourThread && AttachThreadInput(ourThread, fgThread, true);
+                        try
+                        {
+                            ShowWindow(hwnd, SW_RESTORE);
+                            BringWindowToTop(hwnd);
+                            SetForegroundWindow(hwnd);
+                            SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
+                            SetWindowPos(hwnd, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
+                        }
+                        finally { if (attached) AttachThreadInput(ourThread, fgThread, false); }
+                    }
+                    main.Activate();
+                    main.Focus();
+                }
+                catch { }
+            }
+            Bring();
+            host.Dispatcher.BeginInvoke(new Action(Bring), System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+            var retry = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
+            retry.Tick += (_, _) => { retry.Stop(); Bring(); };
+            retry.Start();
+        }
+        catch { }
     }
 
     /// <summary>HwndHost：一个普通子窗口，作为 SetParent 的目标。</summary>

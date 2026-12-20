@@ -1,0 +1,2 @@
+﻿Select a script to play=【GT译】Select a script to play
+Confirmation message.=【GT译】Confirmation message.

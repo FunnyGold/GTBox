@@ -1,0 +1,12 @@
+游戏：E:\Downloads\DeepSeek\gtbox-compat-20261221\main-gui-godot\xunity\game
+构建：Mono
+  BepInEx：已装，跳过（--force 可重装）
+  XUnity：已装，跳过（--force 可重装）
+  字体：使用系统字体族 Microsoft YaHei（OverrideFont/FallbackFont）
+  配置：已更新 E:\Downloads\DeepSeek\gtbox-compat-20261221\main-gui-godot\xunity\game\BepInEx\config\AutoTranslatorConfig.ini
+
+安装完成。接下来：
+  1) 先抽文本并翻译：extract → translate（也可以先只翻一部分做试跑）
+  2) 起后端：GTBox.exe --cli xunity-serve --game "E:\Downloads\DeepSeek\gtbox-compat-20261221\main-gui-godot\xunity\game" --port 18731
+  3) 从 GTBox 启动游戏（或直接双击），画面就会显示中文
+  卸载：删掉 winhttp.dll / doorstop_config.ini / BepInEx 目录 即可

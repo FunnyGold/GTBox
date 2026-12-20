@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
 using GTBox.Core.Storage;
@@ -26,7 +26,10 @@ public static class GodotOverlayCommand
         if (!o.TryGetValue("game", out var path) || string.IsNullOrWhiteSpace(path))
         {
             Console.WriteLine("用法：godotoverlay --game <游戏目录或exe> [--build] [--launch] [--remove] [--check]");
-            Console.WriteLine("      生成 gtbox_overlay.pck（全量副本，原文件不动），启动时加 --main-pack 生效。");
+            Console.WriteLine("      godotoverlay --game <游戏目录或exe> --run-copy [--launch-run-copy] [--remove-run-copy] [--check]");
+            Console.WriteLine("      --build/--launch：生成 gtbox_overlay.pck（全量副本，原文件不动），启动时加 --main-pack 生效（仅支持路径覆盖的构建）。");
+            Console.WriteLine("      --run-copy：安全副本补丁——复制 exe+pck 到 data\\godot-run\\<游戏ID>\\，只写 .json/.csv/.txt/.po 等纯文本 + i18n，");
+            Console.WriteLine("                  跳过 .gdc/.scn/.res；不改原游戏、不依赖 --main-pack（适用于禁用路径覆盖 / Godot 4.5+ 的纯文本正文游戏）。");
             return 1;
         }
 
@@ -80,7 +83,39 @@ public static class GodotOverlayCommand
             Console.WriteLine(GodotOverlay.IsInstalled(game)
                 ? "覆盖包状态：已生成 → " + overlay
                 : "覆盖包状态：未生成");
+            Console.WriteLine(GodotRunCopy.IsInstalled(game)
+                ? "安全运行副本：已生成 → " + GodotRunCopy.RunDir(game) + "（只写纯文本，原游戏未改）"
+                : "安全运行副本：未生成");
             return 0;
+        }
+
+        // ── 安全运行副本（run-copy）：只写纯文本、副本内原地补丁、不改原游戏 ──
+        if (o.ContainsKey("remove-run-copy"))
+        {
+            var (ok, msg) = GodotRunCopy.Remove(game);
+            Console.WriteLine(msg);
+            return ok ? 0 : 1;
+        }
+        if (o.ContainsKey("run-copy"))
+        {
+            var project = ProjectStore.Load(game.Id);
+            if (project is null || project.DoneCount == 0)
+            {
+                Console.WriteLine("还没有译文：先跑 extract + translate。");
+                return 2;
+            }
+            Console.WriteLine($"项目 {project.Total} 条，已翻译 {project.DoneCount}；开始生成安全运行副本（只写纯文本，跳过 .gdc/.scn/.res）…");
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            var (ok, msg) = GodotRunCopy.Build(game, project, new Progress<string>(m => Console.WriteLine("  " + m)));
+            Console.WriteLine(msg + $"（{sw.Elapsed.TotalSeconds:0.#}s）");
+            if (!ok) return 1;
+            if (!o.ContainsKey("launch-run-copy")) return 0;
+        }
+        if (o.ContainsKey("launch-run-copy"))
+        {
+            var (ok, msg) = GodotRunCopy.Launch(game);
+            Console.WriteLine(msg);
+            return ok ? 0 : 1;
         }
 
         if (o.ContainsKey("remove"))

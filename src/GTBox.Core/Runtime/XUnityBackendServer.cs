@@ -11,8 +11,8 @@ namespace GTBox.Core.Runtime;
 /// 协议（实测 XUnity.AutoTranslator 5.6.1）：
 /// <list type="bullet">
 /// <item><c>GET /?from=en&amp;to=zh&amp;text=&lt;urlencoded&gt;</c> → 响应体就是译文（Custom 协议）</item>
-/// <item><c>GET /translate_a/single?client=gtx&amp;sl=en&amp;tl=zh-CN&amp;q=...</c> → Google 兼容 JSON
-///       （官方 5.6.1 的 CustomTranslate.dll 坏了，实际用 GoogleTranslateCompat + ServiceUrl）</item>
+/// <item><c>GET /translate_a/single?client=gtx&amp;sl=en&amp;tl=zh-CN&amp;q=...</c> → Google 兼容 JSON（兼容保留）</item>
+/// <para>注意：XUnity 5.6.1 本地后端必须配置 <c>Endpoint=CustomTranslate</c>；<c>GoogleTranslateCompat</c> 是在线 Google 端点。</para>
 /// </list>
 /// 用 <see cref="TcpListener"/> 而不是 HttpListener：后者依赖 http.sys，实测 Start() 会抛「句柄无效」。
 /// </summary>
@@ -153,8 +153,8 @@ public sealed class XUnityBackendServer : IDisposable
     }
 
     /// <summary>
-    /// 把实际监听端口写回 AutoTranslatorConfig.ini：[Google] ServiceUrl 与 [Custom] Url 都指向它。
-    /// 只改这两个键，其它行原样保留；读回校验端口一致才返回 true。
+    /// 把实际监听端口写回 AutoTranslatorConfig.ini：Endpoint=CustomTranslate，[Google] ServiceUrl 与 [Custom] Url 都指向它。
+    /// 只改这三个键，其它行原样保留；读回校验端口一致才返回 true。
     /// </summary>
     public static bool WriteConfiguredPort(string gameRoot, int port)
     {
@@ -164,6 +164,7 @@ public sealed class XUnityBackendServer : IDisposable
             var cfg = Path.Combine(gameRoot, "BepInEx", "config", "AutoTranslatorConfig.ini");
             var lines = File.Exists(cfg) ? File.ReadAllLines(cfg).ToList() : new List<string>();
             var url = $"http://127.0.0.1:{port}/";
+            SetIniValue(lines, "Service", "Endpoint", "CustomTranslate");
             SetIniValue(lines, "Google", "ServiceUrl", url);
             SetIniValue(lines, "Custom", "Url", url);
             Directory.CreateDirectory(Path.GetDirectoryName(cfg)!);

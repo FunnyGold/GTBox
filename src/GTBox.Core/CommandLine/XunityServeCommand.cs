@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Net;
 using System.Text;
 using GTBox.Core.Engines;
@@ -37,7 +37,7 @@ public static class XunityServeCommand
             Console.WriteLine("给 XUnity.AutoTranslator 当翻译后端（Unity 唯一不改包的中文化方式）：");
             Console.WriteLine("  1) 游戏里装 BepInEx + XUnity.AutoTranslator（dll 自备，GTBox 不分发）");
             Console.WriteLine("  2) BepInEx\\config\\AutoTranslatorConfig.ini 里设：");
-            Console.WriteLine("       [Service]  Endpoint=Custom");
+        Console.WriteLine("       [Service]  Endpoint=CustomTranslate");
             Console.WriteLine("       [General]  Language=zh");
             Console.WriteLine("       [Custom]   Url=http://127.0.0.1:8731/");
             Console.WriteLine("  3) 先 extract + translate，再跑本命令，然后进游戏");
@@ -93,7 +93,7 @@ public static class XunityServeCommand
 
         Console.WriteLine();
         Console.WriteLine("XUnity 后端已启动：" + server.Url);
-        Console.WriteLine("  AutoTranslatorConfig.ini 里设：[Service] Endpoint=GoogleTranslateCompat  [Google] ServiceUrl=" + server.Url);
+        Console.WriteLine("  AutoTranslatorConfig.ini 里设：[Service] Endpoint=CustomTranslate  [Custom] Url=" + server.Url);
         Console.WriteLine(missStatus == 200
             ? "  命中返回译文；未命中返回原文（XUnity 会把「原文=原文」缓存，补译后建议 --miss-status 503）"
             : $"  命中返回译文；未命中回 HTTP {missStatus}（XUnity 不缓存，补译后重启即生效）");
