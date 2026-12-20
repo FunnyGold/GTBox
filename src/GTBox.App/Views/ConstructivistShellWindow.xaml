@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.87.7" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.87.8" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -879,9 +879,10 @@
                                 <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding FindReplaceWholeWord, Mode=TwoWay}" Margin="8,0,0,4"><TextBlock Text="全词" Foreground="#17140F" FontSize="10.5"/></CheckBox>
                                 <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding FindReplaceUseRegex, Mode=TwoWay}" Margin="8,0,0,4"><TextBlock Text="正则" Foreground="#17140F" FontSize="10.5"/></CheckBox>
                                 <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding FindReplaceProtectControlCodes, Mode=TwoWay}" Margin="8,0,0,4" ToolTip="开启后替换不会改动原文里的控制码/占位符（如颜色标签、%1、{0}、⟦G1⟧ 等）；高风险变更会被跳过并说明原因"><TextBlock Text="保护控制码/占位符" Foreground="#17140F" FontSize="10.5"/></CheckBox>
+                                <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding FindReplaceScopeAllProject, Mode=TwoWay}" Margin="8,0,0,4" ToolTip="开启（默认）：在整个项目的所有条目里查找/替换，不受当前翻译列表筛选或3000条显示上限影响；关闭：只替换当前翻译列表筛选范围内可见/已载入的条目（摘要会醒目提示子集范围）"><TextBlock Text="整个项目范围" Foreground="#17140F" FontSize="10.5"/></CheckBox>
                             </WrapPanel>
                             <WrapPanel Orientation="Horizontal" Margin="0,2,0,0">
-                                <Button Click="OnProofreadPreviewClick" Style="{StaticResource CButtonInk}" Padding="12,3" MinHeight="0" Margin="0,0,6,4" ToolTip="只预览不改数据：按当前翻译列表的筛选范围查找，显示将改动的条目与受保护跳过项" AutomationProperties.Name="预览查找替换"><TextBlock Text="预览" Foreground="#FFFFFF" FontWeight="Bold" FontSize="10.5"/></Button>
+                                <Button Click="OnProofreadPreviewClick" Style="{StaticResource CButtonInk}" Padding="12,3" MinHeight="0" Margin="0,0,6,4" ToolTip="只预览不改数据：按所选范围（默认整个项目；关闭“整个项目范围”则仅当前翻译列表筛选范围内）查找，显示将改动的条目与受保护跳过项" AutomationProperties.Name="预览查找替换"><TextBlock Text="预览" Foreground="#FFFFFF" FontWeight="Bold" FontSize="10.5"/></Button>
                                 <Button Command="{Binding FindReplaceApplyCommand}" Style="{StaticResource CButtonSignal}" Padding="12,3" MinHeight="0" Margin="0,0,6,4" ToolTip="应用最近一次预览（先预览后才可用）；应用后会保存项目，可撤销"><TextBlock Text="应用替换" Foreground="#FFFFFF" FontWeight="Bold" FontSize="10.5"/></Button>
                                 <Button Command="{Binding UndoFindReplaceCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="12,3" MinHeight="0" Margin="0,0,6,4" ToolTip="撤销最近一次查找替换批次（恢复该批次所有条目的原译文并保存）" AutomationProperties.Name="撤销查找替换"><TextBlock Text="撤销替换" Foreground="#17140F" FontSize="10.5"/></Button>
                                 <Button Command="{Binding UndoLastTranslationEditCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="12,3" MinHeight="0" Margin="0,0,10,4" ToolTip="撤销当前选中条目最近一次编辑（先在译文框点选一条并修改/失焦）" AutomationProperties.Name="撤销上条编辑"><TextBlock Text="撤销上条编辑" Foreground="#17140F" FontSize="10.5"/></Button>
@@ -1412,6 +1413,7 @@
                             <ComboBox Style="{StaticResource CCombo}" Width="102" Height="25" ItemsSource="{Binding GlossaryImportScopeOptions}" SelectedIndex="{Binding GlossaryImportScopeIndex, Mode=TwoWay}" Margin="0,0,5,4" ToolTip="限制术语导入范围：全部 / 只全局 / 只本游戏">
                                 <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Foreground="#17140F"/></DataTemplate></ComboBox.ItemTemplate>
                             </ComboBox>
+                            <TextBlock Text="以上“仅新增/范围”同时作用于术语导入与 .gtbpack 资产包导入；资产包确认框会显示实际生效策略。" Foreground="#6E6758" FontSize="10" VerticalAlignment="Center" Margin="2,0,5,4"/>
                         </WrapPanel>
                         <!-- 术语候选区（“扫描名词…”结果）：新 Shell 曾丢失该区域，导致扫描后无法查看/加入候选。 -->
                         <Border x:Name="GlossaryCandidatesPanel" Margin="0,8,0,0" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="10,7"

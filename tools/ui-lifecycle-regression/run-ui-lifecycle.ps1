@@ -15,7 +15,7 @@ GTBox 真实 UI 生命周期回归（1.87.3 生命周期修复）：
 param(
     [string]$RepoRoot = 'E:\Downloads\DeepSeek\GTBox',
     [string]$AuditRoot = 'E:\Downloads\DeepSeek\gtbox-audit-20261220\ui-lifecycle-regression',
-    [string]$Stamp = '',
+    [string]$Stamp = 'r13-1877-final',
     [string]$SettingsTemplate = 'E:\Downloads\DeepSeek\gtbox-audit-20261218\queue-ui-selftest-iso\settings.json',
     [string]$ExePath = '',
     [switch]$SkipSlow
@@ -606,7 +606,7 @@ try {
     Note '隔离数据：仅复制模板 settings.json 并净化（echo、无真实库/项目/密钥）；library.json 仅含 DemoMv 隔离副本；真实 data-wiring-visual 未被修改。'
     $exeMeta = Get-Item -LiteralPath $script:Exe; $vi = $exeMeta.VersionInfo
     Note "被测 exe：FileVersion=$($vi.FileVersion) ProductVersion=$($vi.ProductVersion) mtime=$($exeMeta.LastWriteTime.ToString('o')) sha256=$(Get-Sha256 $script:Exe)"
-    Check 'ENV-01' '被测 exe 版本/哈希与隔离数据已记录' ($vi.FileVersion -match '^1\.87\.[3456]\.0$') ("FileVersion=$($vi.FileVersion)；ProductVersion=$($vi.ProductVersion)；mtime=$($exeMeta.LastWriteTime.ToString('yyyy-MM-dd HH:mm:ss'))；sha256=$(Get-Sha256 $script:Exe)（Debug 输出实际版本以本字段为准）")
+    Check 'ENV-01' '被测 exe 版本/哈希与隔离数据已记录' ($vi.FileVersion -match '^1\.87\.[34567]\.0$') ("FileVersion=$($vi.FileVersion)；ProductVersion=$($vi.ProductVersion)；mtime=$($exeMeta.LastWriteTime.ToString('yyyy-MM-dd HH:mm:ss'))；sha256=$(Get-Sha256 $script:Exe)（Debug 输出实际版本以本字段为准）")
 
     $loadedMain = Start-App 'S1' $script:DataDir
     [void](Save-Ui '00-main-startup' $script:MainWin)
@@ -1161,7 +1161,7 @@ try {
                 $f22LastA = if ($f22ReqsA.Count -gt 0) { $f22ReqsA[-1] } else { $null }
                 [void](Save-Ev 'F22-02-ocr-en-settings.json' $f22SAfterOcr)
                 [void](Save-Ev 'F22-02-ocr-en-new-requests.json' $f22NewA)
-                Check 'F22-03' 'F22 前置：F8 框选 → OCR 结果浮窗（en-US，原文 2468 可编辑，译文【译】2468，慢服务完成）' ($f22OvGone -and ($stF22a.source -match '2468') -and ($stF22a.sourceReadOnly -eq $false) -and ($stF22a.target -match '【译】') -and ($stF22a.target -match '2468') -and ($stF22a.retryEnabled -eq $true) -and ($stF22a.statusOcr -match '完成')) ("overlayGone=$f22OvGone；hwnd=0x$($winF22.Hwnd.ToInt64().ToString('X'))；source=«$($stF22a.source)»；readOnly=$($stF22a.sourceReadOnly)；target=«$($stF22a.target)»；statusOCR=«$($stF22a.statusOcrRaw)»")
+                Check 'F22-03' 'F22 前置：F8 框选 → OCR 结果浮窗（en-US，原文 2468 可编辑，译文【译】2468，慢服务完成）' ($f22OvGone -and ($stF22a.source -match '2468') -and ($stF22a.sourceReadOnly -eq $false) -and ($stF22a.target -match '【译】') -and ($stF22a.target -match '2468') -and ($stF22a.retryEnabled -eq $true) -and ($stF22a.statusOcr -match '完成|完\s*[．.·]') -and ($stF22a.statusOcr -match 'OCR') -and ($stF22a.statusOcr -match 'tokens')) ("overlayGone=$f22OvGone；hwnd=0x$($winF22.Hwnd.ToInt64().ToString('X'))；source=«$($stF22a.source)»；readOnly=$($stF22a.sourceReadOnly)；target=«$($stF22a.target)»；statusOCR=«$($stF22a.statusOcrRaw)»")
                 Check 'F22-04' 'OCR 成功(en-US)后 Settings.SourceLang 已同步为 en 并落盘；实际翻译请求提示语为「源语言：英语；目标语言：简体中文」' ($f22Synced -and ($f22SAfterOcr.SourceLang -eq 'en') -and ($f22NewA.Count -ge 1) -and ([string]$f22LastA.langLine -match '源语言：英语') -and ([string]$f22LastA.langLine -match '目标语言：简体中文')) ("settings.SourceLang=«$($f22SAfterOcr.SourceLang)»；TargetLang=«$($f22SAfterOcr.TargetLang)»；新增请求=$($f22NewA.Count)；最后请求 seq=$($f22LastA.seq) langLine=«$($f22LastA.langLine)»")
 
                 # F22 主场景 1：OCR 结果浮窗打开时，真实 UI 下拉从 en-US 切到 ja-JP（源语言不同、目标仍 zh-CN）
