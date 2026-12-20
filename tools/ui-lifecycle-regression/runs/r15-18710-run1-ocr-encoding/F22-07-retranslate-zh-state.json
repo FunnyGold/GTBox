@@ -1,0 +1,45 @@
+{
+    "at":  "2026-12-20T13:50:10.8316688+08:00",
+    "status":  "剪贴板翻译状态",
+    "source":  "2468",
+    "target":  "",
+    "sourceReadOnly":  false,
+    "retryEnabled":  true,
+    "copyEnabled":  false,
+    "retryRect":  {
+                      "x":  769,
+                      "y":  701,
+                      "w":  80,
+                      "h":  29
+                  },
+    "copyRect":  {
+                     "x":  681,
+                     "y":  701,
+                     "w":  80,
+                     "h":  29
+                 },
+    "sourceRect":  {
+                       "x":  681,
+                       "y":  419,
+                       "w":  558,
+                       "h":  72
+                   },
+    "targetRect":  {
+                       "x":  681,
+                       "y":  517,
+                       "w":  558,
+                       "h":  128
+                   },
+    "statusName":  "剪贴板翻译状态",
+    "statusHelp":  "",
+    "statusAid":  "StatusText",
+    "statusRect":  {
+                       "x":  681,
+                       "y":  664,
+                       "w":  558,
+                       "h":  27
+                   },
+    "statusOcrRaw":  "OC R 璇?鍒?瀹?鎴?(zh-CN) 銆?褰?鍓?婧?璇?瑷€ 涓?鐩?鍚?瑷€ 鍚?涓?zh-CN, 鏈?璋?鐢?缈?璇?锛?璇?鍒?璁?缃?鍒?鎹?鐩?鏍?璇?瑷€ 鍚?锛?閲?鏂?璇?鈥?锛?鎴?閫?鎷?鍏?瀹?OCR 璇?瑷€",
+    "statusOcr":  "OCR璇?鍒?瀹?鎴?(zh-CN)銆?褰?鍓?婧?璇?瑷€涓?鐩?鍚?瑷€鍚?涓?zh-CN,鏈?璋?鐢?缈?璇?锛?璇?鍒?璁?缃?鍒?鎹?鐩?鏍?璇?瑷€鍚?锛?閲?鏂?璇?鈥?锛?鎴?閫?鎷?鍏?瀹?OCR璇?瑷€",
+    "statusOcrImage":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\ui-lifecycle-regression\\runs\\r15-18710-final\\F22-07-retranslate-zh-same-language-ocr-status.png"
+}

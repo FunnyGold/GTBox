@@ -1,0 +1,41 @@
+[
+    {
+        "seq":  1,
+        "path":  "/v1/chat/completions",
+        "method":  "POST",
+        "active":  1,
+        "texts":  [
+                      "G slow request: in-flight close test 4321"
+                  ],
+        "langLine":  "源语言：日语；目标语言：简体中文",
+        "type":  "request",
+        "at":  "2026-12-20T05:56:12.3613345+00:00",
+        "monoMs":  130245078
+    },
+    {
+        "seq":  2,
+        "path":  "/v1/chat/completions",
+        "method":  "POST",
+        "active":  1,
+        "texts":  [
+                      "G slow request: inflight then F8 overlay 7777"
+                  ],
+        "langLine":  "源语言：日语；目标语言：简体中文",
+        "type":  "request",
+        "at":  "2026-12-20T05:56:19.2733565+00:00",
+        "monoMs":  130251984
+    },
+    {
+        "seq":  3,
+        "path":  "/v1/chat/completions",
+        "method":  "POST",
+        "active":  1,
+        "texts":  [
+                      "G slow request: inflight then F8 overlay 7777"
+                  ],
+        "langLine":  "源语言：日语；目标语言：简体中文",
+        "type":  "request",
+        "at":  "2026-12-20T05:56:25.1516308+00:00",
+        "monoMs":  130257859
+    }
+]

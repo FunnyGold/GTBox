@@ -421,8 +421,10 @@ public partial class MainViewModel
             foreach (var item in result.Batch.Items)
                 _proofreadJournal.Record(item.Segment, item.Before, item.After, "find-replace");
         }
-        _pendingFindReplacePreview = null;
-        _proofreadBusy = false;
+    _pendingFindReplacePreview = null;
+    // 查找替换已应用：旧预览明细不再代表当前数据，清掉避免 UI 继续显示陈旧的“苹果汁 → 梨汁”。
+    _lastFindReplacePreview = null;
+    _proofreadBusy = false;
 
         var tail = $"（已保存到项目文件；现在有 {_findReplaceUndo.Count} 批替换可撤销）";
         _findReplaceSummary = result.Summary + tail;
@@ -496,10 +498,13 @@ public partial class MainViewModel
             return result with { Success = false, Error = msg, Summary = msg, RestoredSegments = 0 };
         }
 
-        _findReplaceUndo.RemoveAt(_findReplaceUndo.Count - 1);
-        foreach (var item in result.RestoredItems)
-            _proofreadJournal.Record(item.Segment, item.After, item.Before, "undo-find-replace");
-        _proofreadBusy = false;
+    _findReplaceUndo.RemoveAt(_findReplaceUndo.Count - 1);
+    foreach (var item in result.RestoredItems)
+        _proofreadJournal.Record(item.Segment, item.After, item.Before, "undo-find-replace");
+    // 已撤销：旧预览明细同样过期，清掉；摘要/撤销态由下方通知刷新。
+    _pendingFindReplacePreview = null;
+    _lastFindReplacePreview = null;
+    _proofreadBusy = false;
         _findReplaceSummary = result.Summary + "（已保存到项目文件）";
         StatusText = _findReplaceSummary;
 

@@ -1,0 +1,12 @@
+{
+    "invokedAll":  true,
+    "allShown":  false,
+    "matchedTexts":  [
+                         "苹果汁  →  梨汁",
+                         "りんごを食べる",
+                         "アップルパイ",
+                         "バナナ",
+                         "みかん"
+                     ],
+    "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\ui-lifecycle-regression\\runs\\f25-apply-18710-final\\f25-apply-04-applied-all-rows.png"
+}

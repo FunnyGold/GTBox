@@ -1,0 +1,492 @@
+{
+    "chipReady":  true,
+    "buttons":  [
+                    {
+                        "name":  "命令面板 Ctrl+K",
+                        "aid":  "",
+                        "help":  "打开命令面板（也可按 Ctrl+K）",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  344,
+                                     "y":  916,
+                                     "w":  99,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "折叠到任务栏",
+                        "aid":  "",
+                        "help":  "折叠到任务栏",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1464,
+                                     "y":  113,
+                                     "w":  40,
+                                     "h":  28
+                                 }
+                    },
+                    {
+                        "name":  "放大或还原窗口",
+                        "aid":  "",
+                        "help":  "放大 / 还原窗口",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1508,
+                                     "y":  113,
+                                     "w":  40,
+                                     "h":  28
+                                 }
+                    },
+                    {
+                        "name":  "关闭窗口",
+                        "aid":  "",
+                        "help":  "关闭窗口",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1552,
+                                     "y":  113,
+                                     "w":  40,
+                                     "h":  28
+                                 }
+                    },
+                    {
+                        "name":  "漏翻检查",
+                        "aid":  "",
+                        "help":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1250,
+                                     "y":  210,
+                                     "w":  84,
+                                     "h":  35
+                                 }
+                    },
+                    {
+                        "name":  "试翻一段",
+                        "aid":  "",
+                        "help":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1342,
+                                     "y":  210,
+                                     "w":  84,
+                                     "h":  35
+                                 }
+                    },
+                    {
+                        "name":  "翻译并导出 JSON",
+                        "aid":  "",
+                        "help":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1434,
+                                     "y":  210,
+                                     "w":  136,
+                                     "h":  35
+                                 }
+                    },
+                    {
+                        "name":  "提取文本",
+                        "aid":  "",
+                        "help":  "从游戏文件提取文本到当前项目（已有项目会先确认；保留已有译文）",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  578,
+                                     "y":  287,
+                                     "w":  88,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "开始翻译",
+                        "aid":  "",
+                        "help":  "把当前项目里待翻译的条目交给翻译队列",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  674,
+                                     "y":  287,
+                                     "w":  88,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "停止翻译",
+                        "aid":  "",
+                        "help":  "停止正在进行的翻译/提取等耗时操作（只在忙碌时可点）",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  770,
+                                     "y":  287,
+                                     "w":  54,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "暂停或继续翻译",
+                        "aid":  "",
+                        "help":  "翻译/队列运行中：当前在途请求收尾后暂停发起新批，已译结果保存；再次点击从剩余条目继续（不重译已完成，不重复扣费）。与“停止”不同，暂停不会取消可继续的任务。",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  832,
+                                     "y":  287,
+                                     "w":  94,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "导入译文",
+                        "aid":  "",
+                        "help":  "把修改后的 JSON / CSV / JSONL 译文文件导回当前项目",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  979,
+                                     "y":  287,
+                                     "w":  92,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "导出CSV",
+                        "aid":  "",
+                        "help":  "导出 CSV（可用 Excel 或 AI 校对后通过“导入译文…”回填）",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1079,
+                                     "y":  287,
+                                     "w":  80,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "导出JSONL",
+                        "aid":  "",
+                        "help":  "导出 JSON Lines（每行一个条目）",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1165,
+                                     "y":  287,
+                                     "w":  97,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "导出分片",
+                        "aid":  "",
+                        "help":  "按大小拆分导出多个文件，适合大批量人工或 AI 校对",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1268,
+                                     "y":  287,
+                                     "w":  76,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "导出完整JSON",
+                        "aid":  "",
+                        "help":  "导出完整项目 JSON（含原文/译文/元数据）",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1350,
+                                     "y":  287,
+                                     "w":  89,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "整包翻译",
+                        "aid":  "",
+                        "help":  "整包翻译：一份数据文件的文本合并成较少请求，模型能看到整段上下文；失败会自动二分重试（会先确认，再调用翻译引擎并在翻完询问是否回写）",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  578,
+                                     "y":  329,
+                                     "w":  76,
+                                     "h":  25
+                                 }
+                    },
+                    {
+                        "name":  "扫描重复原文",
+                        "aid":  "",
+                        "help":  "扫描当前项目里原文相同的重复条目，已有译文可用于补齐",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  660,
+                                     "y":  329,
+                                     "w":  87,
+                                     "h":  25
+                                 }
+                    },
+                    {
+                        "name":  "补齐重复译文",
+                        "aid":  "",
+                        "help":  "把重复原文里已有的译文补齐到同原文的空译文条目（不调用模型）",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  753,
+                                     "y":  329,
+                                     "w":  87,
+                                     "h":  25
+                                 }
+                    },
+                    {
+                        "name":  "写回游戏文件",
+                        "aid":  "",
+                        "help":  "把当前项目译文写回游戏文件（会先确认并自动备份；写回后是改文件，不是运行时注入）",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  914,
+                                     "y":  329,
+                                     "w":  101,
+                                     "h":  25
+                                 }
+                    },
+                    {
+                        "name":  "撤销上次写回",
+                        "aid":  "",
+                        "help":  "撤销最近一次写回（使用写回前自动备份；只在存在写回备份时可用）",
+                        "enabled":  false,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1021,
+                                     "y":  329,
+                                     "w":  87,
+                                     "h":  25
+                                 }
+                    },
+                    {
+                        "name":  "还原最近备份",
+                        "aid":  "",
+                        "help":  "用最近一次备份还原游戏文件（会先确认）",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1114,
+                                     "y":  329,
+                                     "w":  97,
+                                     "h":  25
+                                 }
+                    },
+                    {
+                        "name":  "展开地图与队列面板",
+                        "aid":  "QueueMapToggleButton",
+                        "help":  "展开/收起地图选择与翻译队列面板（按地图翻译、入队、开始队列、自动回写）",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1225,
+                                     "y":  329,
+                                     "w":  87,
+                                     "h":  25
+                                 }
+                    },
+                    {
+                        "name":  "展开查找替换面板",
+                        "aid":  "ProofreadToggleButton",
+                        "help":  "展开/收起校对安全网（查找替换预览、应用、撤销；撤销上条译文编辑）",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1318,
+                                     "y":  329,
+                                     "w":  76,
+                                     "h":  25
+                                 }
+                    },
+                    {
+                        "name":  "剪贴板翻译",
+                        "aid":  "",
+                        "help":  "剪贴板翻译：读取剪贴板里的文本→用当前引擎/术语/缓存/预算翻译→显示可复制的悬浮译文窗口。任何时候按全局热键 Ctrl+Alt+Shift+F9 也可触发（不读屏幕、不写游戏文件）",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1400,
+                                     "y":  329,
+                                     "w":  77,
+                                     "h":  25
+                                 }
+                    },
+                    {
+                        "name":  "截图取词翻译",
+                        "aid":  "",
+                        "help":  "截图取词翻译：全屏遮罩框选区域→Windows OCR 识别（按左侧所选语言，日文自动去字间空格）→复用引擎/术语/缓存/预算翻译→浮窗可修改 OCR 原文后重译。也可按 Ctrl+Alt+Shift+F8 触发（只截取你框选的区域，不自动保存图片/不写游戏文件）",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  695,
+                                     "y":  356,
+                                     "w":  76,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "预估翻译费用",
+                        "aid":  "",
+                        "help":  "开跑前预估本轮请求数/tokens/费用/耗时（只读本地计算：不调用模型、不产生费用、不改项目/设置；按当前主引擎单价，0 单价显示费用未知）",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  777,
+                                     "y":  356,
+                                     "w":  76,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "导出翻译记忆术语资产包",
+                        "aid":  "",
+                        "help":  "把当前项目的术语 + 已译句子导出为 .gtbpack 资产包（只含术语/译文，不含 API Key、缓存、路径或设置）",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1163,
+                                     "y":  356,
+                                     "w":  87,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "导入翻译记忆术语资产包",
+                        "aid":  "",
+                        "help":  "导入 .gtbpack 资产包：校验完整后合并术语（只新增不覆盖，锁定保护）并导入人工翻译记忆到当前游戏",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1256,
+                                     "y":  356,
+                                     "w":  87,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "导出可分享汉化补丁包",
+                        "aid":  "",
+                        "help":  "导出可分享的汉化补丁包 .gtboxpatch：只含当前项目已译句子与元数据（不含游戏资源/存档/密钥/绝对路径）；别人可导入到相同原文的项目后写回自己的游戏",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1349,
+                                     "y":  356,
+                                     "w":  97,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "导入可分享汉化补丁包",
+                        "aid":  "",
+                        "help":  "导入 .gtboxpatch 汉化补丁：先校验并预览匹配情况→确认后只把译文合并到当前项目（默认不覆盖已有译文，控制码结构不一致跳过），不改游戏文件。默认精确未命中时按原文回填；勾选右侧「补丁仅精确匹配」后只接受 File+Locator 精确命中",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1452,
+                                     "y":  356,
+                                     "w":  97,
+                                     "h":  34
+                                 }
+                    },
+                    {
+                        "name":  "全部 4",
+                        "aid":  "",
+                        "help":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  578,
+                                     "y":  567,
+                                     "w":  55,
+                                     "h":  44
+                                 }
+                    },
+                    {
+                        "name":  "待翻译 0",
+                        "aid":  "",
+                        "help":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  638,
+                                     "y":  567,
+                                     "w":  65,
+                                     "h":  44
+                                 }
+                    },
+                    {
+                        "name":  "已翻译 4",
+                        "aid":  "",
+                        "help":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  708,
+                                     "y":  567,
+                                     "w":  65,
+                                     "h":  44
+                                 }
+                    },
+                    {
+                        "name":  "失败 1",
+                        "aid":  "",
+                        "help":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  778,
+                                     "y":  567,
+                                     "w":  54,
+                                     "h":  44
+                                 }
+                    },
+                    {
+                        "name":  "翻译并导出 JSON",
+                        "aid":  "",
+                        "help":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1300,
+                                     "y":  770,
+                                     "w":  250,
+                                     "h":  35
+                                 }
+                    },
+                    {
+                        "name":  "仅导出已译 JSON",
+                        "aid":  "",
+                        "help":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1300,
+                                     "y":  813,
+                                     "w":  250,
+                                     "h":  34
+                                 }
+                    }
+                ],
+    "matchedTexts":  [
+                         "りんごを食べる",
+                         "アップルパイ",
+                         "バナナ",
+                         "みかん"
+                     ]
+}
