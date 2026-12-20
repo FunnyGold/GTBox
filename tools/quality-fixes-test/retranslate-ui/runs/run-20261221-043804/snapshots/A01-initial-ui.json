@@ -1,0 +1,103 @@
+{
+    "button":  {
+                   "name":  "重新翻译",
+                   "label":  "重新翻译…",
+                   "labelAid":  "RetranslateButtonLabel",
+                   "rect":  {
+                                "x":  932,
+                                "y":  268,
+                                "w":  96,
+                                "h":  36
+                            },
+                   "enabled":  true,
+                   "offscreen":  false
+               },
+    "rows":  [
+                 {
+                     "index":  0,
+                     "original":  "RT-ALPHA-01：已译第一行，旧译文是错误内容。",
+                     "translated":  "旧误译一：错误老译文（应被新译替换）",
+                     "status":  "已翻译",
+                     "checkboxName":  "选择此条",
+                     "toggleState":  "Off",
+                     "selected":  false,
+                     "rect":  {
+                                  "x":  579,
+                                  "y":  715,
+                                  "w":  670,
+                                  "h":  48
+                              }
+                 },
+                 {
+                     "index":  1,
+                     "original":  "RT-BETA-02：已译第二行，搜索只应命中这一行。",
+                     "translated":  "旧误译二：错误老译文（应被新译替换）",
+                     "status":  "已翻译",
+                     "checkboxName":  "选择此条",
+                     "toggleState":  "Off",
+                     "selected":  false,
+                     "rect":  {
+                                  "x":  579,
+                                  "y":  763,
+                                  "w":  670,
+                                  "h":  48
+                              }
+                 },
+                 {
+                     "index":  2,
+                     "original":  "RT-GAMMA-03：已译第三行，未勾选时必须保持旧译文。",
+                     "translated":  "旧译文三：未选中，必须逐字段保持",
+                     "status":  "已翻译",
+                     "checkboxName":  "选择此条",
+                     "toggleState":  "Off",
+                     "selected":  false,
+                     "rect":  {
+                                  "x":  579,
+                                  "y":  811,
+                                  "w":  670,
+                                  "h":  48
+                              }
+                 },
+                 {
+                     "index":  3,
+                     "original":  "RT-DELTA-04：尚未翻译的一行，重译必须跳过。",
+                     "translated":  "",
+                     "status":  "待翻译",
+                     "checkboxName":  "选择此条",
+                     "toggleState":  "Off",
+                     "selected":  false,
+                     "rect":  {
+                                  "x":  579,
+                                  "y":  859,
+                                  "w":  670,
+                                  "h":  48
+                              }
+                 },
+                 {
+                     "index":  4,
+                     "original":  "RT-OMIT-05：已排除且有旧译文的一行，重译必须跳过。",
+                     "translated":  "排除项旧译：已排除，即使有译文也不应被重译",
+                     "status":  "已翻译",
+                     "checkboxName":  "选择此条",
+                     "toggleState":  "Off",
+                     "selected":  false,
+                     "rect":  {
+                                  "x":  579,
+                                  "y":  907,
+                                  "w":  670,
+                                  "h":  61
+                              }
+                 }
+             ],
+    "extras":  {
+                   "limitHintText":  "",
+                   "limitHintOffscreen":  false,
+                   "chips":  {
+                                 "TranslateAllChipText":  "全部 5",
+                                 "TranslatePendingChipText":  "待翻译 1",
+                                 "TranslateDoneChipText":  "已翻译 4",
+                                 "TranslateFailedChipText":  "失败 0"
+                             },
+                   "search":  ""
+               }
+}

@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.87.19" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.87.20" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -828,11 +828,15 @@
                                 ToolTip="停止正在进行的翻译/提取等耗时操作（只在忙碌时可点）" AutomationProperties.Name="停止翻译">
                             <TextBlock Text="停止" Foreground="#C8251C" FontWeight="Bold"/>
                         </Button>
-                        <Button Command="{Binding TogglePauseTranslationCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,6"
-                                ToolTip="翻译/队列运行中：当前在途请求收尾后暂停发起新批，已译结果保存；再次点击从剩余条目继续（不重译已完成，不重复扣费）。与“停止”不同，暂停不会取消可继续的任务。" AutomationProperties.Name="暂停或继续翻译">
-                            <TextBlock Text="暂停 / 继续" Foreground="#17140F" FontWeight="Bold"/>
-                        </Button>
-                        <TextBlock Text="{Binding TranslationTaskStateText}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,8,0" MaxWidth="250" TextTrimming="CharacterEllipsis" ToolTip="{Binding TranslationTaskStateText}" AutomationProperties.Name="翻译任务状态"/>
+                                        <Button Command="{Binding TogglePauseTranslationCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,6"
+                                            ToolTip="翻译/队列运行中：当前在途请求收尾后暂停发起新批，已译结果保存；再次点击从剩余条目继续（不重译已完成，不重复扣费）。与“停止”不同，暂停不会取消可继续的任务。" AutomationProperties.Name="暂停或继续翻译">
+                                            <TextBlock Text="暂停 / 继续" Foreground="#17140F" FontWeight="Bold"/>
+                                        </Button>
+                                        <Button x:Name="RetranslateButton" Click="OnRetranslateClick" Style="{StaticResource CButtonPaper}" Foreground="#C8251C" Margin="0,0,8,6"
+                                            ToolTip="重新翻译已有译文：在下方列表勾选/按住 Ctrl、Shift 点选条目可只重译所选；未选择时按当前搜索与筛选范围（不受列表 3000 条显示上限影响）。重译前会备份项目并快照旧译文，跳过旧翻译记忆与机翻缓存重新请求当前引擎；失败、停止或取消时没拿到新译文的条目会保留旧译文。可能消耗翻译额度。" AutomationProperties.AutomationId="RetranslateButton" AutomationProperties.Name="重新翻译">
+                                            <TextBlock x:Name="RetranslateButtonLabel" Text="重新翻译…" Foreground="#C8251C" FontWeight="Bold"/>
+                                        </Button>
+                                        <TextBlock Text="{Binding TranslationTaskStateText}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,8,0" MaxWidth="250" TextTrimming="CharacterEllipsis" ToolTip="{Binding TranslationTaskStateText}" AutomationProperties.Name="翻译任务状态"/>
                         <Border Width="2" Background="#17140F" Margin="6,2,10,2"/>
                         <Button Command="{Binding ImportCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,6"
                                 ToolTip="把修改后的 JSON / CSV / JSONL 译文文件导回当前项目" AutomationProperties.Name="导入译文">
@@ -1097,7 +1101,7 @@
                         <TextBlock x:Name="TranslateLimitHint" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,4" Foreground="#C8251C" FontSize="10" FontWeight="Bold"/>
                                     <Grid Grid.Row="2" Margin="0,4,0,4">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="42"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="70"/>
+                                            <ColumnDefinition Width="64"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="70"/>
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Grid.Column="0" Text="#" Foreground="#6E6758" FontFamily="Consolas" FontSize="10"/>
                                     <TextBlock Grid.Column="1" Text="原文 · ORIGINAL" Foreground="#17140F" FontWeight="Bold" FontSize="11"/>
@@ -1105,14 +1109,16 @@
                                     <TextBlock Grid.Column="3" Text="状态" Foreground="#17140F" FontWeight="Bold" FontSize="11"/>
                                 </Grid>
                                     <Border Grid.Row="2" Height="2" Background="#17140F" VerticalAlignment="Bottom" Margin="0,0,0,-4"/>
-                                    <ListBox Grid.Row="3" ItemsSource="{Binding TranslateRows, ElementName=Root}" Background="Transparent" BorderThickness="0"
-                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                         ScrollViewer.CanContentScroll="True" AlternationCount="100000" Padding="0">
+                                        <ListBox x:Name="TranslateListBox" Grid.Row="3" ItemsSource="{Binding TranslateRows, ElementName=Root}" Background="Transparent" BorderThickness="0"
+                                            SelectionMode="Extended" SelectionChanged="OnTranslateSelectionChanged"
+                                            ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                            ScrollViewer.CanContentScroll="True" AlternationCount="100000" Padding="0">
                                     <ListBox.ItemContainerStyle>
                                         <Style TargetType="ListBoxItem">
                                             <Setter Property="Template">
-                                                <Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border x:Name="row" Padding="0,6" Background="Transparent"><ContentPresenter/></Border>
-                                                    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="row" Property="Background" Value="#E4D8BF"/></Trigger></ControlTemplate.Triggers>
+                                        <Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border x:Name="row" Padding="0,6" Background="Transparent" BorderBrush="#C8251C" BorderThickness="0"><ContentPresenter/></Border>
+                                        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="row" Property="Background" Value="#E4D8BF"/></Trigger>
+                                            <Trigger Property="IsSelected" Value="True"><Setter TargetName="row" Property="Background" Value="#E4D8BF"/><Setter TargetName="row" Property="BorderThickness" Value="0,0,3,0"/></Trigger></ControlTemplate.Triggers>
                                                 </ControlTemplate></Setter.Value>
                                             </Setter>
                                             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
@@ -1122,10 +1128,13 @@
                                         <DataTemplate>
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="42"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="70"/>
+                                        <ColumnDefinition Width="64"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="70"/>
                                                 </Grid.ColumnDefinitions>
-                                                <TextBlock FontFamily="Consolas" FontSize="10" Foreground="#6E6758" VerticalAlignment="Center"
-                                                           Text="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}, Path=(ItemsControl.AlternationIndex), StringFormat={}{0:000}}"/>
+                                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}, Mode=TwoWay}" VerticalAlignment="Center" ToolTip="勾选此条用于重新翻译（可多选）" AutomationProperties.Name="选择此条"/>
+                                            <TextBlock FontFamily="Consolas" FontSize="10" Foreground="#6E6758" VerticalAlignment="Center" Margin="4,0,0,0"
+                                                Text="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}, Path=(ItemsControl.AlternationIndex), StringFormat={}{0:000}}"/>
+                                        </StackPanel>
                                                 <TextBlock Grid.Column="1" Text="{Binding Original}" Foreground="#17140F" FontSize="11.5" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
                                             <TextBox Grid.Column="2" Style="{StaticResource CSearchBox}" Text="{Binding Translated, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Foreground="#17140F" FontSize="11.5" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="6,4" Margin="0,0,12,0" VerticalAlignment="Stretch" VerticalContentAlignment="Top" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="36" MaxHeight="96" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" GotFocus="OnTranslationEditorGotFocus" LostFocus="OnTranslationEditorLostFocus" ToolTip="可直接修改译文；失焦后保存到项目并记入单条编辑历史（可撤销上条编辑）；框内可上下滚动" Height="Auto"/>
                                                 <TextBlock Grid.Column="3" Text="{Binding Status}" Foreground="#35583F" FontSize="10.5" FontWeight="Bold"/>

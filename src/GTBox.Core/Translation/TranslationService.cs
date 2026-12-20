@@ -1186,6 +1186,13 @@ public sealed class TranslationService
     /// <summary>人工翻译记忆库（独立于机翻缓存，绝不把机翻缓存当人工 TM）。默认进程共享库；置 null 或 Enabled=false 即关闭命中。</summary>
     public GTBox.Core.Assets.TranslationMemoryStore? MemoryStore { get; set; } = GTBox.Core.Assets.TranslationMemoryStore.Shared;
 
+    /// <summary>
+    /// 强制绕过旧内容读取的段落 Id 集合（重新翻译用；null/空 = 默认行为完全不变）。
+    /// 仅跳过「人工 TM 命中」与「机翻缓存命中」这两处读取，仍会正常调用 Provider；
+    /// 成功后照常写入新机翻缓存（覆盖旧值），不会改写人工 TM。
+    /// </summary>
+    public HashSet<string>? ForceProviderSegmentIds { get; set; }
+
     /// <summary>本次 run 命中人工 TM 的段数（每次 RunAsync 重置）。</summary>
     public long TmHitCount => Interlocked.Read(ref _runTmHits);
 
@@ -1570,7 +1577,7 @@ public sealed class TranslationService
                 {
                     // TM：只对待翻集合里的段落、在缓存查询之前做精确匹配；命中直接采用人工/导入译文并 continue，
                     // 不调用 provider、不累计 usage、不写机翻缓存、不对已含控制码的 TM 译文再做保护/清洗。
-                    if (!preview && MemoryStore is { } tmStore &&
+                    if (!preview && ForceProviderSegmentIds?.Contains(seg.Id) != true && MemoryStore is { } tmStore &&
                         tmStore.TryLookup(project.GameId, project.SourceLang, project.TargetLang, seg.Original, out var tmHit))
                     {
                         seg.Translated = tmHit.Translated;
@@ -1594,7 +1601,8 @@ public sealed class TranslationService
                         ? GlossaryStore.Signature(protectedText, signatureMap)
                         : "none";
                     var key = TranslationCache.Key(settings.ProviderId, project.SourceLang, project.TargetLang, variant, seg.Original);
-                    if (!preview && settings.CacheEnabled && cache.TryGet(key, out var hit) && !string.IsNullOrWhiteSpace(hit))
+                    if (!preview && settings.CacheEnabled && ForceProviderSegmentIds?.Contains(seg.Id) != true &&
+                        cache.TryGet(key, out var hit) && !string.IsNullOrWhiteSpace(hit))
                     {
                         seg.Translated = hit;
                         seg.Failed = false;

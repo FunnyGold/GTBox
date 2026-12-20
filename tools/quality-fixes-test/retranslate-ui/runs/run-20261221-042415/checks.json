@@ -1,0 +1,276 @@
+{
+    "runId":  "run-20261221-042415",
+    "startedAt":  "2026-12-21T04:24:15.5550330+08:00",
+    "finishedAt":  "2026-12-21T04:25:08.7516012+08:00",
+    "fatal":  "",
+    "pass":  35,
+    "fail":  0,
+    "total":  35,
+    "exitCode":  0,
+    "repoRoot":  "E:\\Downloads\\DeepSeek\\GTBox",
+    "exe":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+    "preBinary":  {
+                      "exeSha":  "970deb56677ce701c73e130f37fdb48078a9fac43c1be4c46e2030dfd20472d1",
+                      "dllSha":  "29cce0acd7272c19d0485074c5514298fe46bc2ea47d0d1fbf5ab30522350bee",
+                      "exeMtime":  "2026-12-21T03:53:59.7398903+08:00",
+                      "dllMtime":  "2026-12-21T03:53:59.6465061+08:00",
+                      "exeV":  "1.87.19+8154017251002458a5dfe34c24c2e5c40002558c",
+                      "dllV":  "1.87.19+8154017251002458a5dfe34c24c2e5c40002558c"
+                  },
+    "postBinary":  {
+                       "exeSha":  "970deb56677ce701c73e130f37fdb48078a9fac43c1be4c46e2030dfd20472d1",
+                       "dllSha":  "29cce0acd7272c19d0485074c5514298fe46bc2ea47d0d1fbf5ab30522350bee",
+                       "exeMtime":  "2026-12-21T03:53:59.7398903+08:00",
+                       "dllMtime":  "2026-12-21T03:53:59.6465061+08:00"
+                   },
+    "fakeProviderLog":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\quality-fixes-test\\retranslate-ui\\runs\\run-20261221-042415\\fake-provider.log",
+    "rawLog":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\quality-fixes-test\\retranslate-ui\\runs\\run-20261221-042415\\raw.log",
+    "runDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\quality-fixes-test\\retranslate-ui\\runs\\run-20261221-042415",
+    "checks":  [
+                   {
+                       "id":  "RTUI-01",
+                       "desc":  "隔离夹具与仅回环假 Provider 就绪（5 条：3 普通已译 + 1 未译 + 1 已排除已译；空/假 Key，未读取真实数据）",
+                       "ok":  true,
+                       "detail":  "port=55803；dataDir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\quality-fixes-test\\retranslate-ui\\runs\\run-20261221-042415\\data-main；projectSha=1a458cc909b8cf8c80305f78198eb33a66ec925354def4a2effd495399855369；Revision=7；fakeReady=True",
+                       "at":  "2026-12-21T04:24:16.7066542+08:00"
+                   },
+                   {
+                       "id":  "RTUI-02",
+                       "desc":  "翻译中心页可见并定位 RetranslateButton：初始 Name=重新翻译、Label=重新翻译…、enabled、不在屏外、在主窗内、高度 36px",
+                       "ok":  true,
+                       "detail":  "Name=«重新翻译»；Label=«重新翻译…»；rectH=36；在主窗内=True；主窗 rect=320,110 1280x860；offscreen=False",
+                       "at":  "2026-12-21T04:24:22.6107212+08:00"
+                   },
+                   {
+                       "id":  "RTUI-03",
+                       "desc":  "翻译列表 5 行各有「选择此条」CheckBox（初始 Off/未选中）；原文与旧译文/未译空值/状态显示正确",
+                       "ok":  true,
+                       "detail":  "行数=5；全部 CheckBox Name=选择此条 且 Off=True；译文/状态与夹具一致=True；s4 状态=«待翻译» 译文=«»",
+                       "at":  "2026-12-21T04:24:22.6282528+08:00"
+                   },
+                   {
+                       "id":  "RTUI-04",
+                       "desc":  "真实 UIA Toggle 勾选 s1 →「选择此条」On、行 IsSelected=True、按钮 Name/Label 同步为「重新翻译所选（1）」、高度仍 36px",
+                       "ok":  true,
+                       "detail":  "Toggle成功=True；Name=«重新翻译所选（1）»；Label=«重新翻译所选（1）»；rectH=36",
+                       "at":  "2026-12-21T04:24:24.1509488+08:00"
+                   },
+                   {
+                       "id":  "RTUI-05",
+                       "desc":  "继续勾选 s2 后为多选状态（s1、s2 均 On 且已选中），按钮变为「重新翻译所选（2）」",
+                       "ok":  true,
+                       "detail":  "Name=«重新翻译所选（2）»；Label=«重新翻译所选（2）»",
+                       "at":  "2026-12-21T04:24:25.7320648+08:00"
+                   },
+                   {
+                       "id":  "RTUI-06",
+                       "desc":  "取消勾选 s2 → s2 Off/未选中，s1 仍 On/已选中，按钮回「重新翻译所选（1）」（可取消单行而不影响其他勾选）",
+                       "ok":  true,
+                       "detail":  "Name=«重新翻译所选（1）»；Label=«重新翻译所选（1）»；s1=On/True；s2=Off/False",
+                       "at":  "2026-12-21T04:24:27.0798758+08:00"
+                   },
+                   {
+                       "id":  "RTUI-07",
+                       "desc":  "真实点击后出现 ThemedDialog 确认框，正文含范围「所选 1 条」/1 条已译/备份(.bak-retranslate-时间戳)/仅改这 1 条/强制走 Provider 跳过旧 TM 与旧机翻缓存/失败恢复旧译/耗额度，按钮 取消+确定",
+                       "ok":  true,
+                       "detail":  "buttons=«取消/确定»；message=«即将重新翻译「所选 1 条」中的 1 条已译文本（原文约 27 字符）。\n\n· 先备份当前项目文件（.bak-retranslate-yyyyMMdd-HHmmss），并保存旧译文/失败状态快照\n· 只改这 1 条，其他条目不动；成功后新译文覆盖旧译文\n· 强制走当前 Provider「OpenAI 兼容接口」，跳过旧翻译记忆（TM）与旧机翻缓存（不修改人工 TM）\n· 翻译失败或被停止时：已完成的新译保留，未完成的恢复旧译文并保留本次失败原因\n· 会消耗翻译额度\n\n继续？»",
+                       "at":  "2026-12-21T04:24:27.8212508+08:00"
+                   },
+                   {
+                       "id":  "RTUI-08",
+                       "desc":  "确认框点「取消」→ 对话框关闭、应用存活回到空闲；项目磁盘 SHA256 与整份 JSON 完全不变（译文/Revision/UpdatedAt 均不变）",
+                       "ok":  true,
+                       "detail":  "SHA改前=1a458cc909b8cf8c80305f78198eb33a66ec925354def4a2effd495399855369；SHA改后=1a458cc909b8cf8c80305f78198eb33a66ec925354def4a2effd495399855369；整份项目JSON字节语义不变=True；Revision=7；进程存活=True",
+                       "at":  "2026-12-21T04:24:29.3209967+08:00"
+                   },
+                   {
+                       "id":  "RTUI-09",
+                       "desc":  "确认框点「取消」→ 假 Provider 0 个新请求、未生成备份文件、按钮仍显示「重新翻译所选（1）」（选择保留）",
+                       "ok":  true,
+                       "detail":  "provider请求数 0→0；备份文件数 0（改前 0）；按钮 Name=«重新翻译所选（1）» Label=«重新翻译所选（1）»",
+                       "at":  "2026-12-21T04:24:29.3249027+08:00"
+                   },
+                   {
+                       "id":  "RTUI-10",
+                       "desc":  "确定后仅所选 s1 的译文被替换为假 Provider 新译（【新译#N】+原文，且不同于旧误译）；s1 的 Id/File/Locator/Original/Kind/Speaker/Excluded/Failed/Error 不变",
+                       "ok":  true,
+                       "detail":  "确定点击=True；知道了点击=True；idle=True；s1.Translated=«【新译#1】RT-ALPHA-01：已译第一行，旧译文是错误内容。»；s1差异=Translated: \"旧误译一：错误老译文（应被新译替换）\" -\u003e \"【新译#1】RT-ALPHA-01：已译第一行，旧译文是错误内容。\"",
+                       "at":  "2026-12-21T04:24:33.0307000+08:00"
+                   },
+                   {
+                       "id":  "RTUI-11",
+                       "desc":  "未选中的已译条目 s2/s3、未译 s4、已排除 s5 全部逐字段与重译前一致（旧误译仍在、s4 仍空、s5 排除旧译保留）；项目根除 Revision/UpdatedAt 外无字段变化",
+                       "ok":  true,
+                       "detail":  "s2差异=无；s3差异=无；s4差异=无；s5差异=无；根其余字段差异=无",
+                       "at":  "2026-12-21T04:24:33.0365238+08:00"
+                   },
+                   {
+                       "id":  "RTUI-12",
+                       "desc":  "重译前备份落盘：新增 .bak-retranslate-* 文件，其 SHA256 等于重译前的项目文件；项目 Revision/UpdatedAt 递增且新译已落盘",
+                       "ok":  true,
+                       "detail":  "Revision 7→9；UpdatedAt 1797794656648→1797798271018；新增备份=rtui-main.project.json.bak-retranslate-20261221-042430；备份SHA=改前SHA=True；项目SHA 改前=1a458cc909b8cf8c80305f78198eb33a66ec925354def4a2effd495399855369 改后=773ce497d38caaf1eab0a6a149a3247e1fcc9cb78b4b6a8879f452dba15f96b3",
+                       "at":  "2026-12-21T04:24:33.0529542+08:00"
+                   },
+                   {
+                       "id":  "RTUI-13",
+                       "desc":  "假 Provider 本轮实际收到且仅收到 1 个请求，请求文本=[s1 原文]（未请求 s2/s3/s4/s5），并返回响应；确认框/完成摘要均无阻塞或错误",
+                       "ok":  true,
+                       "detail":  "新请求数=1；seq=1；texts=«RT-ALPHA-01：已译第一行，旧译文是错误内容。»；response数=1；摘要=«重新翻译完成：新译 1 条，保留旧译文 0 条；新译已保存；范围「所选 1 条」；备份：rtui-main.project.json.bak-retranslate-20261221-042430»",
+                       "at":  "2026-12-21T04:24:33.0646890+08:00"
+                   },
+                   {
+                       "id":  "RTUI-14",
+                       "desc":  "重译完成后 UI 列表刷新并与磁盘一致：s1 文本框显示新译且状态已翻译；s2/s3/s5 旧译、s4 仍空且待翻译；按钮仍可见/enabled/高度 36px",
+                       "ok":  true,
+                       "detail":  "按钮完成态：Name=«重新翻译» Label=«重新翻译…» h=36 enabled=True；UI s1=«【新译#1】RT-ALPHA-01：已译第一行，旧译文是错误内容。» 状态=«已翻译»；s2=«旧误译二：错误老译文（应被新译替换）»；s4=«»/«待翻译»；进程存活=True",
+                       "at":  "2026-12-21T04:24:33.0676189+08:00"
+                   },
+                   {
+                       "id":  "RTUI-15",
+                       "desc":  "取消勾选 s1 后列表 5 行全部 Off/未选中，按钮恢复 Name=重新翻译、Label=重新翻译…、高度仍 36px",
+                       "ok":  true,
+                       "detail":  "全部Off=True；Name=«重新翻译»；Label=«重新翻译…»；h=36",
+                       "at":  "2026-12-21T04:24:33.8499125+08:00"
+                   },
+                   {
+                       "id":  "RTUI-16",
+                       "desc":  "清空选择后在搜索框输入 RT-BETA-02：列表仅剩 s2 一行；按钮回到未选态「重新翻译」/「重新翻译…」且 36px；其他行未显示",
+                       "ok":  true,
+                       "detail":  "rows=1；行=«RT-BETA-02：已译第二行，搜索只应命中这一行。»/«旧误译二：错误老译文（应被新译替换）»；Name=«重新翻译» Label=«重新翻译…» h=36；已翻译chip=«已翻译 4»",
+                       "at":  "2026-12-21T04:24:35.9476061+08:00"
+                   },
+                   {
+                       "id":  "RTUI-17",
+                       "desc":  "无勾选、搜索 RT-BETA-02 时点重新翻译 → 确认框范围为「当前搜索“RT-BETA-02”范围」，仅 1 条已译文本（不是全部 5 条/4 条已译）",
+                       "ok":  true,
+                       "detail":  "message=«即将重新翻译「当前搜索“RT-BETA-02”范围」中的 1 条已译文本（原文约 27 字符）。\n\n· 先备份当前项目文件（.bak-retranslate-yyyyMMdd-HHmmss），并保存旧译文/失败状态快照\n· 只改这 1 条，其他条目不动；成功后新译文覆盖旧译文\n· 强制走当前 Provider「OpenAI 兼容接口」，跳过旧翻译记忆（TM）与旧机翻缓存（不修改人工 TM）\n· 翻译失败或被停止时：已完成的新译保留，未完成的恢复旧译文并保留本次失败原因\n· 会消耗翻译额度\n\n继续？»",
+                       "at":  "2026-12-21T04:24:36.6515064+08:00"
+                   },
+                   {
+                       "id":  "RTUI-18",
+                       "desc":  "搜索范围重译完成摘要范围正确且成功保存；仅 s2 被替换为当轮新译（不同于旧误译且不同于上一轮）；s1（上一轮新译）/s3/s4/s5 逐字段不变；根其余字段不变",
+                       "ok":  true,
+                       "detail":  "摘要=«重新翻译完成：新译 1 条，保留旧译文 0 条；新译已保存；范围「当前搜索“RT-BETA-02”范围」；备份：rtui-main.project.json.bak-retranslate-20261221-042437»；s2=«【新译#2】RT-BETA-02：已译第二行，搜索只应命中这一行。»；s2差异=Translated: \"旧误译二：错误老译文（应被新译替换）\" -\u003e \"【新译#2】RT-BETA-02：已译第二行，搜索只应命中这一行。\"；其他条目差异=无；根其余差异=无",
+                       "at":  "2026-12-21T04:24:39.0130332+08:00"
+                   },
+                   {
+                       "id":  "RTUI-19",
+                       "desc":  "搜索范围重译：假 Provider 新增且仅新增 1 个请求=[s2 原文]；备份 SHA=本轮改前项目 SHA；Revision/UpdatedAt 递增且已落盘；UI 单行 s2 新译与磁盘一致",
+                       "ok":  true,
+                       "detail":  "新请求数=1；texts=«RT-BETA-02：已译第二行，搜索只应命中这一行。»；备份=rtui-main.project.json.bak-retranslate-20261221-042437；备份SHA=改前SHA=True；Revision 9→11；UI s2=«【新译#2】RT-BETA-02：已译第二行，搜索只应命中这一行。»/«已翻译»",
+                       "at":  "2026-12-21T04:24:39.0159612+08:00"
+                   },
+                   {
+                       "id":  "RTUI-20",
+                       "desc":  "点「已翻译」筛选（真实鼠标）：列表剩 4 行（s1/s2/s3/s5，未译 s4 不在其中），chip 显示「已翻译 4」；当前无选择，按钮为「重新翻译」/「重新翻译…」且 36px",
+                       "ok":  true,
+                       "detail":  "rows=4；原文=RT-ALPHA-01：已译第一行，旧译文是错误内容。 | RT-BETA-02：已译第二行，搜索只应命中这一行。 | RT-GAMMA-03：已译第三行，未勾选时必须保持旧译文。 | RT-OMIT-05：已排除且有旧译文的一行，重译必须跳过。；已翻译chip=«已翻译 4»；Name=«重新翻译» Label=«重新翻译…» h=36",
+                       "at":  "2026-12-21T04:24:42.4401192+08:00"
+                   },
+                   {
+                       "id":  "RTUI-21",
+                       "desc":  "无勾选、处于「已翻译」筛选时点重新翻译 → 确认框范围「当前“已翻译”筛选范围」、3 条已译文本（s1/s2/s3），并提示另有 1 条已排除/未译被跳过（s5 已排除）",
+                       "ok":  true,
+                       "detail":  "message=«即将重新翻译「当前“已翻译”筛选范围」中的 3 条已译文本（原文约 84 字符）（另有 1 条未译/已排除/不在当前项目或重复，已跳过）。\n\n· 先备份当前项目文件（.bak-retranslate-yyyyMMdd-HHmmss），并保存旧译文/失败状态快照\n· 只改这 3 条，其他条目不动；成功后新译文覆盖旧译文\n· 强制走当前 Provider「OpenAI 兼容接口」，跳过旧翻译记忆（TM）与旧机翻缓存（不修改人工 TM）\n· 翻译失败或被停止时：已完成的新译保留，未完成的恢复旧译文并保留本次失败原因\n· 会消耗翻译额度\n\n继续？»",
+                       "at":  "2026-12-21T04:24:43.1181639+08:00"
+                   },
+                   {
+                       "id":  "RTUI-22",
+                       "desc":  "已翻译筛选范围重译完成：摘要「新译 3 条，保留旧译文 0 条」、范围「当前“已翻译”筛选范围」、新译已保存并有备份；s1/s2/s3 均被替换为当轮不同新译且各自其余字段不变；s4 仍未译空、s5 仍为排除旧译；根仅 Revision/UpdatedAt 变化",
+                       "ok":  true,
+                       "detail":  "摘要=«重新翻译完成：新译 3 条，保留旧译文 0 条；新译已保存；范围「当前“已翻译”筛选范围」；备份：rtui-main.project.json.bak-retranslate-20261221-042443»；s1: «【新译#3】RT-ALPHA-01：已译第一行，旧译文是错误内容。»；s2: «【新译#4】RT-BETA-02：已译第二行，搜索只应命中这一行。»；s3: «【新译#5】RT-GAMMA-03：已译第三行，未勾选时必须保持旧译文。»；s4/s5差异=无；根其余差异=无",
+                       "at":  "2026-12-21T04:24:45.9025757+08:00"
+                   },
+                   {
+                       "id":  "RTUI-23",
+                       "desc":  "已翻译筛选重译：假 Provider 新增且仅新增 3 个请求（文本恰为 s1/s2/s3 原文，无 s4/s5）；备份 SHA=本轮改前项目 SHA；UI 仍 4 行且 s1/s2/s3 新译、s5 旧译、s4 不在列表",
+                       "ok":  true,
+                       "detail":  "新请求数=3；seq=3,4,5；请求文本=RT-ALPHA-01：已译第一行，旧译文是错误 | RT-BETA-02：已译第二行，搜索只应命中这 | RT-GAMMA-03：已译第三行，未勾选时必须；备份=rtui-main.project.json.bak-retranslate-20261221-042443；UI 4行新译/旧译一致=True；UI行数=4",
+                       "at":  "2026-12-21T04:24:45.9181604+08:00"
+                   },
+                   {
+                       "id":  "RTUI-24",
+                       "desc":  "全部重译流程结束后切回「全部」：列表 5 行、按钮仍可见/enabled/高度 36px/Name/Label 未选态正常；全部可见按钮与列表行均不越出主窗 rect（无 x 溢出）",
+                       "ok":  true,
+                       "detail":  "allAgain=True；按钮 h=36 enabled=True offscreen=False；可见按钮=38；越界按钮=0；行越界=False；进程存活=True",
+                       "at":  "2026-12-21T04:24:49.0964929+08:00"
+                   },
+                   {
+                       "id":  "RTUI-25",
+                       "desc":  "主夹具全流程结束后进程存活、无错误弹窗残留；隔离数据日志目录无 [ERR]/[ERROR]/[FATAL] 记录",
+                       "ok":  true,
+                       "detail":  "日志文件：gtbox-20261221.log(1272)；错误命中数=0",
+                       "at":  "2026-12-21T04:24:49.1786075+08:00"
+                   },
+                   {
+                       "id":  "RTUI-26",
+                       "desc":  "大夹具已写入隔离数据目录：3005 条（前 3000 未译、末尾 5 条已译）；项目 SHA 已记录",
+                       "ok":  true,
+                       "detail":  "count=3005；data=E:\\Downloads\\DeepSeek\\GTBox\\tools\\quality-fixes-test\\retranslate-ui\\runs\\run-20261221-042415\\data-big；projectSha=f07ebe30482dbb82e2a9462d08e4cae56148a62414b1f8c63c82f4fb58879567",
+                       "at":  "2026-12-21T04:24:50.2081862+08:00"
+                   },
+                   {
+                       "id":  "RTUI-27",
+                       "desc":  "搜索 RT3000COMMON 后，列表提示「当前匹配 3,005 条，列表仅显示前 3,000 条」且可见；未选择时按钮仍为「重新翻译」/「重新翻译…」、可见/enabled、高度 36px；无可见按钮越出主窗",
+                       "ok":  true,
+                       "detail":  "limitHint=«当前匹配 3,005 条，列表仅显示前 3,000 条，请用搜索或筛选缩小范围» offscreen=False；renderedRows=7；button=«重新翻译»/«重新翻译…» h=36；越界按钮=0",
+                       "at":  "2026-12-21T04:24:59.1448796+08:00"
+                   },
+                   {
+                       "id":  "RTUI-28",
+                       "desc":  "大夹具无勾选点重新翻译 → 确认框范围「当前搜索“RT3000COMMON”范围」，重译条数为 5（来自整个项目搜索匹配中的已译条目，而非列表可见行/上限 3000）",
+                       "ok":  true,
+                       "detail":  "message=«即将重新翻译「当前搜索“RT3000COMMON”范围」中的 5 条已译文本（原文约 260 字符）（另有 3000 条未译/已排除/不在当前项目或重复，已跳过）。\n\n· 先备份当前项目文件（.bak-retranslate-yyyyMMdd-HHmmss），并保存旧译文/失败状态快照\n· 只改这 5 条，其他条目不动；成功后新译文覆盖旧译文\n· 强制走当前 Provider「OpenAI 兼容接口」，跳过旧翻译记忆（TM）与旧机翻缓存（不修改人工 TM）\n· 翻译失败或被停止时：已完成的新译保留，未完成的恢复旧译文并保留本次失败原因\n· 会消耗翻译额度\n\n继续？»",
+                       "at":  "2026-12-21T04:24:59.8510551+08:00"
+                   },
+                   {
+                       "id":  "RTUI-29",
+                       "desc":  "大夹具重译完成摘要：「新译 5 条，保留旧译文 0 条」、范围「当前搜索“RT3000COMMON”范围」、新译已保存并生成备份",
+                       "ok":  true,
+                       "detail":  "message=«重新翻译完成：新译 5 条，保留旧译文 0 条；新译已保存；范围「当前搜索“RT3000COMMON”范围」；备份：rtui-big.project.json.bak-retranslate-20261221-042500»",
+                       "at":  "2026-12-21T04:25:02.4956884+08:00"
+                   },
+                   {
+                       "id":  "RTUI-30",
+                       "desc":  "大夹具重译后磁盘：前 3000 条未译条目逐字段全部与初始一致（仍空），仅末尾 5 条已译条目被替换为当轮新译且各自其余字段不变",
+                       "ok":  true,
+                       "detail":  "前3000条差异数=0；末尾5条均替换=True；示例：big-t-3001: «【新译#6】RT3000COMMON 末尾已译行 T3001：位于列表第 3001 条之后，必须被当前搜索范围重译。»；big-t-3002: «【新译#7】RT3000COMMON 末尾已译行 T3002：位于列表第 3001 条之后，必须被当前搜索范围重译。»",
+                       "at":  "2026-12-21T04:25:08.2646545+08:00"
+                   },
+                   {
+                       "id":  "RTUI-31",
+                       "desc":  "大夹具项目根仅 Revision/UpdatedAt 更新、其余根字段不变；备份文件 SHA=改前项目 SHA；新译落盘；完成摘要弹窗与按钮状态正常",
+                       "ok":  true,
+                       "detail":  "Revision 3→5；UpdatedAt 1797794656648→1797798301957；根其余字段差异数=0；新增备份=rtui-big.project.json.bak-retranslate-20261221-042500；备份SHA=改前SHA=True；项目SHA 改前=f07ebe30482dbb82e2a9462d08e4cae56148a62414b1f8c63c82f4fb58879567 改后=6390130182b9a7a0f516384d202986c47db1a9cb757a674c8f30db128939d49a；idle=True",
+                       "at":  "2026-12-21T04:25:08.2680818+08:00"
+                   },
+                   {
+                       "id":  "RTUI-32",
+                       "desc":  "大夹具假 Provider 实际新增 5 个请求，请求文本恰为末尾 5 条已译原文；前 3000 条未译行（虽占据列表前 3000 可见槽位）一条也未送往 Provider",
+                       "ok":  true,
+                       "detail":  "新请求数=5；seq=6,7,8,9,10；请求文本总数=5；含未译缓冲行=0；样例=RT3000COMMON 末尾已译行 T3001：位于列表第 3001 条之后，必须被当前搜索范围重译。 / RT3000COMMON 末尾已译行 T3002：位于列表第 3001 条之后，必须被当前搜索范围重译。",
+                       "at":  "2026-12-21T04:25:08.2739778+08:00"
+                   },
+                   {
+                       "id":  "RTUI-33",
+                       "desc":  "大夹具完成后主窗存活、按钮仍 36px/可见/enabled、无可见按钮越界；列表上限提示仍在（当前匹配 3,005 条、仅显示前 3,000 条）",
+                       "ok":  true,
+                       "detail":  "按钮 h=36 enabled=True offscreen=False；limitHint=«当前匹配 3,005 条，列表仅显示前 3,000 条，请用搜索或筛选缩小范围» offscreen=False；渲染行数=7；越界按钮=0；进程存活=True",
+                       "at":  "2026-12-21T04:25:08.2768713+08:00"
+                   },
+                   {
+                       "id":  "RTUI-34",
+                       "desc":  "大夹具隔离日志无 [ERR]/[ERROR]/[FATAL] 级错误",
+                       "ok":  true,
+                       "detail":  "错误命中数=0",
+                       "at":  "2026-12-21T04:25:08.3364092+08:00"
+                   },
+                   {
+                       "id":  "RTUI-35",
+                       "desc":  "本次验收未修改/未重建被测 Debug：GTBox.exe、GTBox.dll SHA256 与 mtime 运行前后一致；无本脚本启动的 Debug GTBox 残留进程",
+                       "ok":  true,
+                       "detail":  "exe SHA 一致=True；dll SHA 一致=True；exe mtime 一致=True；Debug 路径残留进程数=0",
+                       "at":  "2026-12-21T04:25:08.7418767+08:00"
+                   }
+               ]
+}

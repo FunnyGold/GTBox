@@ -2671,14 +2671,16 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
     }
 
-    private async Task RunTranslationAsync(Func<Segment, bool> selector, string label)
+    private async Task RunTranslationAsync(Func<Segment, bool> selector, string label,
+        bool skipConfirm = false, HashSet<string>? forceProviderSegmentIds = null,
+        TranslationRunReport? report = null)
     {
         var project = Project!;
         var provider = TranslationProviders.Create(Settings.ProviderId);
         var targets = project.Segments.Count(selector);
         if (targets == 0) { Ui.Info("没有待翻译的条目。"); return; }
         var chars = project.Segments.Where(selector).Sum(s => s.Original.Length);
-        if (!Ui.Confirm($"{label}：将用「{provider.Name}」翻译 {targets} 条文本（约 {chars:N0} 字符）。\n继续吗？")) return;
+        if (!skipConfirm && !Ui.Confirm($"{label}：将用「{provider.Name}」翻译 {targets} 条文本（约 {chars:N0} 字符）。\n继续吗？")) return;
 
         var sw = System.Diagnostics.Stopwatch.StartNew();
         var failedBefore = project.FailedCount;
@@ -2690,6 +2692,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         project.TargetLang = Settings.TargetLang;
         project.ProviderId = Settings.ProviderId;
         var service = new TranslationService();
+        if (forceProviderSegmentIds is not null) service.ForceProviderSegmentIds = forceProviderSegmentIds;
         BeginTaskControl(service, project);
         try
         {
@@ -2734,6 +2737,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             StatusText = $"翻译完成：{project.DoneCount}/{project.Total}" + timingText + rate + (usageText.Length > 0 ? " · " + usageText : "");
             if (project.FailedCount > 0)
                 Ui.Info($"有 {project.FailedCount} 条翻译失败，可在列表中筛选“失败”查看原因。");
+            if (report is not null) report.Completed = true;
         }
         catch (ProjectSaveFailedException ex)
         {
@@ -2742,10 +2746,17 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             StatusText = "翻译结果保存失败或被外部版本冲突拒绝，磁盘未被覆盖";
             BusyText = "保存失败";
             Ui.Error("翻译结果保存失败：" + ex.Message);
+            if (report is not null) { report.SaveFailed = true; report.Message = ex.Message; }
         }
         catch (OperationCanceledException)
         {
             if (service.BudgetStopped) budgetStopped = true;
+            if (report is not null)
+            {
+                report.Canceled = true;
+                report.BudgetStopped = budgetStopped;
+                report.Message = budgetStopped ? "已达 token 预算上限" : "已停止翻译";
+            }
             if (budgetStopped)
             {
                 StatusText = "已达 token 预算上限，已停止翻译（已完成的部分已保存）";
@@ -2757,6 +2768,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         {
             Log.Error(ex.ToString());
             Ui.Error("翻译失败：" + ex.Message);
+            if (report is not null) { report.Errored = true; report.Message = ex.Message; }
         }
         finally
         {

@@ -1,0 +1,40 @@
+{
+    "button":  {
+                   "name":  "重新翻译",
+                   "label":  "重新翻译…",
+                   "rect":  {
+                                "x":  932,
+                                "y":  268,
+                                "w":  96,
+                                "h":  36
+                            }
+               },
+    "rows":  [
+                 {
+                     "index":  0,
+                     "original":  "RT-BETA-02：已译第二行，搜索只应命中这一行。",
+                     "translated":  "【新译#2】RT-BETA-02：已译第二行，搜索只应命中这一行。",
+                     "status":  "已翻译",
+                     "checkboxName":  "选择此条",
+                     "toggleState":  "Off",
+                     "selected":  false,
+                     "rect":  {
+                                  "x":  579,
+                                  "y":  715,
+                                  "w":  678,
+                                  "h":  61
+                              }
+                 }
+             ],
+    "diskSha":  "a686333318a6ee12a727f71b638878595d5d403b8dbe92869ac91649b1a5a261",
+    "revision":  11,
+    "s2Translated":  "【新译#2】RT-BETA-02：已译第二行，搜索只应命中这一行。",
+    "requests":  [
+                     {
+                         "seq":  2,
+                         "texts":  [
+                                       "RT-BETA-02：已译第二行，搜索只应命中这一行。"
+                                   ]
+                     }
+                 ]
+}

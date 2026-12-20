@@ -1,0 +1,21 @@
+[
+    {
+        "Id":  "rtui-main",
+        "ExePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\quality-fixes-test\\retranslate-ui\\runs\\run-20261221-042415\\data-main\\games\\rttest\\Game.exe",
+        "RootDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\quality-fixes-test\\retranslate-ui\\runs\\run-20261221-042415\\data-main\\games\\rttest",
+        "EngineId":  "mv",
+        "EngineName":  "RPG Maker MV",
+        "Title":  "重新翻译 UIA 隔离验收",
+        "TitleTranslated":  "",
+        "CoverPath":  "",
+        "AddedAt":  1797798256633,
+        "LastLaunchAt":  0,
+        "Notes":  "retranslate-ui isolated fixture",
+        "Favorite":  false,
+        "Hidden":  false,
+        "RunInJapanese":  false,
+        "TagIds":  [
+
+                   ]
+    }
+]

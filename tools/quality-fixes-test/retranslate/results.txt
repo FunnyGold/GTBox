@@ -1,0 +1,58 @@
+翻译中心「重新翻译」后端 Release 隔离 harness  2026-12-21 04:36:59
+隔离数据目录：C:\Users\Administrator\AppData\Local\Temp\gtbox-retranslate-22628-9e0e821a；仅回环 127.0.0.1:56699 假 Provider；不启动 GUI/不访问外网。
+
+
+== A. 成功重译：只重译范围内已译条目、绕过旧 cache/旧 TM、其他不变、备份/摘要/磁盘一致 ==
+[PASS] A1 只弹一次 Ui.Confirm，且文案包含范围/条数/备份/保存旧快照/跳过旧TM与机翻缓存/消耗额度 | confirms=1; msgLen=267
+[PASS] A2 三条目标均被 Provider 重译为新译文且 Failed=false/Error 空 | a=【新译】原文A-缓存命中; b=【新译】原文B-TM命中; c=【新译】原文C-普通
+[PASS] A3 旧机翻缓存与旧人工 TM 均被绕过：请求体确实包含 A（旧cache）与 B（旧TM）且包含 C，仅 3 条 | requests=1; texts=[原文A-缓存命中 | 原文B-TM命中 | 原文C-普通]
+[PASS] A4 非目标逐字段不变：未译/排除(仍排除)/范围外/外部对象 均未被修改 | d=''; e='旧译E'/excluded=True; f='旧译F'; foreign='旧外译'
+[PASS] A5 人工 TM 未被改写/删除：仍为预置错译；A/C 未被写入人工 TM | tmB=【旧人工TM错译】
+[PASS] A6 成功译文照常写入机翻缓存并覆盖旧键（内存与磁盘缓存均为新译） | memA=【新译】原文A-缓存命中; diskA=【新译】原文A-缓存命中
+[PASS] A7 统计保留：eligible=3、skipped=4（未译 1/排除 1/重复 1/外部 1） | eligible=3; skipped=4; outcome=completed
+[PASS] A8 生成 .bak-retranslate-yyyyMMdd-HHmmss 备份，内容等于重译前磁盘字节；得到备份名 | rt-success.project.json.bak-retranslate-20261221-043700
+[PASS] A9 汇总含完成/新译数/保留数/备份名，StatusText 与 Ui.Info 一致 | status=重新翻译完成：新译 3 条，保留旧译文 0 条；新译已保存；范围「当前筛选范围」；备份：rt-success.project.json.bak-retranslate-20261221-043700; infos=1; errors=0
+[PASS] A10 usage 记账保留：本轮 token 已累加到 Settings 账本 | prompt=130; completion=65; requests=1
+[PASS] A11 磁盘项目与内存逐字段一致（新译/未译/排除/范围外）且队列落盘成功 | 内存与磁盘逐字段一致; flush=True
+
+== B. 范围过滤（无已译/空范围）、取消确认不改任何东西、Busy 拒绝 ==
+[PASS] B1 无已译条目（仅未译/排除/外部）：不弹确认、不调 Provider、记录 eligible=0/skipped=3、Ui.Info 提示 | confirms=0; req=0; eligible=0; skipped=3
+[PASS] B2 空范围：不弹确认、不调 Provider、outcome=empty、提示无已译条目 | outcome=empty
+[PASS] B3 用户确认取消：恰好一次确认（含范围）、不调 Provider、无备份、内存/磁盘不变 | outcome=canceled-confirm; confirms=1; req=0
+[PASS] B4 Busy 时直接 Ui.Info 返回：不弹确认、不调 Provider、不改条目 | info=当前有任务正在进行，请等它结束或先停止后再重新翻译。
+[PASS] B5 释放 Busy 租约后恢复空闲、无错误；范围外/排除条目始终未动 | busy=False; errors=0
+
+== C. Provider 失败：部分成功保留新译，失败项恢复旧译文且保留本次 Failed/Error，磁盘一致 ==
+[PASS] C1 三条均实际请求 Provider（每批 1 条、顺序执行），确认一次 | requests=3; confirms=1
+[PASS] C2 成功项 f1 保留新译；失败项 f2/f3 恢复旧译文，同时保留本次 Failed=true 与非空 Error（含 HTTP 500/FAKE_PROVIDER_DOWN） | f2=(旧译2/True/接口请求失败（HTTP 500）：翻译服务暂时出错，请稍后重试。 服务返回：{"error":{"message":"F); f3=(旧译3/True)
+[PASS] C3 非目标 f4 逐字段不变（旧译4/Failed=false/Error 空） | f4=旧译4/False
+[PASS] C4 磁盘与内存一致：f1 新译；f2/f3 旧译+Failed+Error；f4 不变；Flush 成功 | 内存与磁盘逐字段一致; flush=True
+[PASS] C5 失败路径同样保留备份且内容为重译前磁盘；汇总含新译 1 / 保留 2 / 本次失败 2 / 恢复已保存 / 备份名 | outcome=partial; status=重新翻译完成（部分未完成项已恢复旧译文）：新译 1 条，保留旧译文 2 条，本次失败 2 条；原因：条目失败（接口请求失败（HTTP 500）：翻译服务暂时出错，请稍后重试。 服务返回：{"error":{"message":"FAKE_PROVIDER_DOWN","…）；旧译文已恢复并保存；范围「失败恢复范围」；备份：rt-fail.project.json.bak-retranslate-20261221-043701
+
+== D. 停止/取消：已完成项保留新译，未尝试/未完成项恢复旧译文且不标失败，磁盘一致 ==
+[PASS] D1 第一个请求成功、第二个请求在途时收到 Stop；第三个未发出 | requests=2; c1=【新译】原文1-先成功; confirms=1
+[PASS] D2 取消时：未完成项 c2/c3 恢复旧译文、Failed/Error 恢复旧状态（false/空，不把取消标成失败） | c2=(旧译2/False/''); c3=(旧译3/False/'')
+[PASS] D3 磁盘与内存一致：c1 新译、c2/c3 旧译且不失败；Flush 成功 | 内存与磁盘逐字段一致; flush=True
+[PASS] D4 汇总为已停止（已取消，已完成部分保留）：新译 1 / 保留 2 / 旧译文已恢复并保存 / 备份名；Ui.Errors 为空 | outcome=canceled; status=重新翻译已停止（已取消，已完成部分保留）：新译 1 条，保留旧译文 2 条；原因：已取消/停止翻译；旧译文已恢复并保存；范围「取消部分范围」；备份：rt-cancel.project.json.bak-retranslate-20261221-043702
+[PASS] D5 停止后恢复空闲（Busy=false），租约已释放，可继续后续操作 | busy=False
+
+== E. 预算停止：首条后达到 token 预算 → 后续不再请求；新译保留、未完成恢复旧译、usage 入账 ==
+[PASS] E1 预算熔断后只发出 1 个请求（首条返回 usage 达到预算）；b1 新译保留 | requests=1; b1=【新译】原文1-预算前成功
+[PASS] E2 b2/b3 未完成项恢复旧译文且不标失败（取消而非条目失败） | b2=(旧译2/False); b3=(旧译3/False)
+[PASS] E3 usage 已入账（prompt/completion/requests），汇总含预算停止/保留旧译/备份名 | outcome=budget; usage=165; status=重新翻译已停止（已达 token 预算上限，已完成部分保留）：新译 1 条，保留旧译文 2 条；原因：已达 token 预算上限，翻译被停止；旧译文已恢复并保存；范围「预算范围」；备份：rt-budget.project.json.bak-retranslate-20261221-043702
+[PASS] E4 磁盘与内存一致（b1 新译，b2/b3 旧译不失败） | 内存与磁盘逐字段一致; flush=True
+
+== F. 清空保存失败（外部修改导致版本冲突）：恢复内存旧值、不调用 Provider、不覆盖外部版本、如实报告保存失败 ==
+[PASS] F1 清空保存失败即停止：未调用 Provider（0 请求），确认一次 | requests=0; confirms=1
+[PASS] F2 内存旧译文/旧失败状态已恢复（x1=旧译1、x2=旧译2，Failed=false/Error 空） | x1=(旧译1/False); x2=(旧译2/False)
+[PASS] F3 外部磁盘版本未被覆盖（仍为「外部进程译文」），未假称已保存 | disk0=外部进程译文
+[PASS] F4 Ui.Error/StatusText 如实报告清空保存失败+旧译文已恢复+恢复结果保存失败；outcome=clear-save-failed | outcome=clear-save-failed; status=重新翻译已停止：清空旧译文后的保存失败或被外部版本冲突拒绝，未调用翻译引擎；旧译文已恢复。恢复结果保存失败，请检查磁盘/版本冲突。
+[PASS] F5 备份仍生成且内容为外部磁盘版本；eligible=2；释放后恢复空闲 | backups=1; eligible=2; busy=False
+
+== G. TranslationService 默认行为回归（ForceProviderSegmentIds=null 仍命中 TM/cache；强制时走 Provider 并覆盖旧 cache、不改 TM） ==
+[PASS] G1 默认（ForceProviderSegmentIds=null）：人工 TM 照常命中，不调用 Provider、TmHitCount=1 | translated=【旧TM命中】; requests=0; tmHits=1
+[PASS] G2 强制绕过旧人工 TM：仍调用 Provider 得到新译；TmHitCount=0；人工 TM 条目保持不变 | translated=【新译】TM强制绕过原文-回归; requests=1; tmHits=0; tm=【旧TM不应命中】
+[PASS] G3 默认（ForceProviderSegmentIds=null）：机翻缓存照常命中，不调用 Provider | translated=【旧缓存命中】; requests=0
+[PASS] G4 强制绕过旧机翻缓存：调用 Provider 得到新译，且成功后照常 cache.Set 覆盖旧键 | translated=【新译】缓存强制绕过原文-回归; requests=1; cache=【新译】缓存强制绕过原文-回归
+
+汇总：PASS 39 / FAIL 0（共 39 项）

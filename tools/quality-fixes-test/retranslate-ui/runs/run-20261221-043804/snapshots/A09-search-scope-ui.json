@@ -1,0 +1,40 @@
+{
+    "button":  {
+                   "name":  "重新翻译",
+                   "label":  "重新翻译…",
+                   "rect":  {
+                                "x":  932,
+                                "y":  268,
+                                "w":  96,
+                                "h":  36
+                            }
+               },
+    "rows":  [
+                 {
+                     "index":  0,
+                     "original":  "RT-BETA-02：已译第二行，搜索只应命中这一行。",
+                     "translated":  "旧误译二：错误老译文（应被新译替换）",
+                     "status":  "已翻译",
+                     "checkboxName":  "选择此条",
+                     "toggleState":  "Off",
+                     "selected":  false,
+                     "rect":  {
+                                  "x":  579,
+                                  "y":  715,
+                                  "w":  678,
+                                  "h":  48
+                              }
+                 }
+             ],
+    "extras":  {
+                   "limitHintText":  "",
+                   "limitHintOffscreen":  false,
+                   "chips":  {
+                                 "TranslateAllChipText":  "全部 5",
+                                 "TranslatePendingChipText":  "待翻译 1",
+                                 "TranslateDoneChipText":  "已翻译 4",
+                                 "TranslateFailedChipText":  "失败 0"
+                             },
+                   "search":  "RT-BETA-02"
+               }
+}

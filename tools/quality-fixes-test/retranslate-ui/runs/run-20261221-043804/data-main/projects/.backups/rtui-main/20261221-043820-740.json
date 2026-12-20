@@ -1,0 +1,74 @@
+{
+  "LastPatchBackupId": null,
+  "GameId": "rtui-main",
+  "GameTitle": "重新翻译 UIA 主夹具（隔离）",
+  "EngineId": "mv",
+  "SourceLang": "ja",
+  "TargetLang": "zh-CN",
+  "ProviderId": "openai",
+  "CreatedAt": 1797795484939,
+  "UpdatedAt": 1797799100237,
+  "Revision": 8,
+  "Segments": [
+    {
+      "Id": "s1",
+      "File": "www/data/Map001.json",
+      "Locator": "events[1].pages[0].list[0].parameters[1]#s1",
+      "Original": "RT-ALPHA-01：已译第一行，旧译文是错误内容。",
+      "Translated": "",
+      "Kind": "message",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    },
+    {
+      "Id": "s2",
+      "File": "www/data/Map001.json",
+      "Locator": "events[1].pages[0].list[0].parameters[1]#s2",
+      "Original": "RT-BETA-02：已译第二行，搜索只应命中这一行。",
+      "Translated": "旧误译二：错误老译文（应被新译替换）",
+      "Kind": "message",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    },
+    {
+      "Id": "s3",
+      "File": "www/data/Map001.json",
+      "Locator": "events[1].pages[0].list[0].parameters[1]#s3",
+      "Original": "RT-GAMMA-03：已译第三行，未勾选时必须保持旧译文。",
+      "Translated": "旧译文三：未选中，必须逐字段保持",
+      "Kind": "message",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    },
+    {
+      "Id": "s4",
+      "File": "www/data/Map001.json",
+      "Locator": "events[1].pages[0].list[0].parameters[1]#s4",
+      "Original": "RT-DELTA-04：尚未翻译的一行，重译必须跳过。",
+      "Translated": "",
+      "Kind": "message",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    },
+    {
+      "Id": "s5",
+      "File": "www/data/Map001.json",
+      "Locator": "events[1].pages[0].list[0].parameters[1]#s5",
+      "Original": "RT-OMIT-05：已排除且有旧译文的一行，重译必须跳过。",
+      "Translated": "排除项旧译：已排除，即使有译文也不应被重译",
+      "Kind": "message",
+      "Speaker": "",
+      "Excluded": true,
+      "Failed": false,
+      "Error": ""
+    }
+  ]
+}

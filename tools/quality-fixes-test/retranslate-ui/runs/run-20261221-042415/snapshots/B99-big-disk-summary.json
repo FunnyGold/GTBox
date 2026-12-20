@@ -1,0 +1,106 @@
+{
+    "GameId":  "rtui-big",
+    "Revision":  5,
+    "UpdatedAt":  1797798301957,
+    "Total":  3005,
+    "First3":  [
+                   {
+                       "Id":  "big-u-0001",
+                       "File":  "www/data/Map001.json",
+                       "Locator":  "events[1].pages[0].list[0].parameters[1]#big-u-0001",
+                       "Original":  "RT3000COMMON 未译缓冲行 U0001：仅用于占满翻译列表 3000 条显示上限。",
+                       "Translated":  "",
+                       "Kind":  "message",
+                       "Speaker":  "",
+                       "Excluded":  false,
+                       "Failed":  false,
+                       "Error":  ""
+                   },
+                   {
+                       "Id":  "big-u-0002",
+                       "File":  "www/data/Map001.json",
+                       "Locator":  "events[1].pages[0].list[0].parameters[1]#big-u-0002",
+                       "Original":  "RT3000COMMON 未译缓冲行 U0002：仅用于占满翻译列表 3000 条显示上限。",
+                       "Translated":  "",
+                       "Kind":  "message",
+                       "Speaker":  "",
+                       "Excluded":  false,
+                       "Failed":  false,
+                       "Error":  ""
+                   },
+                   {
+                       "Id":  "big-u-0003",
+                       "File":  "www/data/Map001.json",
+                       "Locator":  "events[1].pages[0].list[0].parameters[1]#big-u-0003",
+                       "Original":  "RT3000COMMON 未译缓冲行 U0003：仅用于占满翻译列表 3000 条显示上限。",
+                       "Translated":  "",
+                       "Kind":  "message",
+                       "Speaker":  "",
+                       "Excluded":  false,
+                       "Failed":  false,
+                       "Error":  ""
+                   }
+               ],
+    "Tail5":  [
+                  {
+                      "Id":  "big-t-3001",
+                      "File":  "www/data/Map001.json",
+                      "Locator":  "events[1].pages[0].list[0].parameters[1]#big-t-3001",
+                      "Original":  "RT3000COMMON 末尾已译行 T3001：位于列表第 3001 条之后，必须被当前搜索范围重译。",
+                      "Translated":  "【新译#6】RT3000COMMON 末尾已译行 T3001：位于列表第 3001 条之后，必须被当前搜索范围重译。",
+                      "Kind":  "message",
+                      "Speaker":  "",
+                      "Excluded":  false,
+                      "Failed":  false,
+                      "Error":  ""
+                  },
+                  {
+                      "Id":  "big-t-3002",
+                      "File":  "www/data/Map001.json",
+                      "Locator":  "events[1].pages[0].list[0].parameters[1]#big-t-3002",
+                      "Original":  "RT3000COMMON 末尾已译行 T3002：位于列表第 3001 条之后，必须被当前搜索范围重译。",
+                      "Translated":  "【新译#7】RT3000COMMON 末尾已译行 T3002：位于列表第 3001 条之后，必须被当前搜索范围重译。",
+                      "Kind":  "message",
+                      "Speaker":  "",
+                      "Excluded":  false,
+                      "Failed":  false,
+                      "Error":  ""
+                  },
+                  {
+                      "Id":  "big-t-3003",
+                      "File":  "www/data/Map001.json",
+                      "Locator":  "events[1].pages[0].list[0].parameters[1]#big-t-3003",
+                      "Original":  "RT3000COMMON 末尾已译行 T3003：位于列表第 3001 条之后，必须被当前搜索范围重译。",
+                      "Translated":  "【新译#8】RT3000COMMON 末尾已译行 T3003：位于列表第 3001 条之后，必须被当前搜索范围重译。",
+                      "Kind":  "message",
+                      "Speaker":  "",
+                      "Excluded":  false,
+                      "Failed":  false,
+                      "Error":  ""
+                  },
+                  {
+                      "Id":  "big-t-3004",
+                      "File":  "www/data/Map001.json",
+                      "Locator":  "events[1].pages[0].list[0].parameters[1]#big-t-3004",
+                      "Original":  "RT3000COMMON 末尾已译行 T3004：位于列表第 3001 条之后，必须被当前搜索范围重译。",
+                      "Translated":  "【新译#9】RT3000COMMON 末尾已译行 T3004：位于列表第 3001 条之后，必须被当前搜索范围重译。",
+                      "Kind":  "message",
+                      "Speaker":  "",
+                      "Excluded":  false,
+                      "Failed":  false,
+                      "Error":  ""
+                  },
+                  {
+                      "Id":  "big-t-3005",
+                      "File":  "www/data/Map001.json",
+                      "Locator":  "events[1].pages[0].list[0].parameters[1]#big-t-3005",
+                      "Original":  "RT3000COMMON 末尾已译行 T3005：位于列表第 3001 条之后，必须被当前搜索范围重译。",
+                      "Translated":  "【新译#10】RT3000COMMON 末尾已译行 T3005：位于列表第 3001 条之后，必须被当前搜索范围重译。",
+                      "Kind":  "message",
+                      "Speaker":  "",
+                      "Excluded":  false,
+                      "Failed":  false,
+                      "Error":  ""
+                  }
+              ]
+}

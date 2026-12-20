@@ -1174,11 +1174,81 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
             TranslateEmptyState.Visibility = matched == 0 ? Visibility.Visible : Visibility.Collapsed;
         // F-25：让范围说明/预览子集警告与实际当前翻译列表筛选结果一致（最多显示 displayLimit 条）。
         _vm.SetFindReplaceCurrentFilteredCount(TranslateRows.Count);
-        }
-        catch { }
+        UpdateRetranslateSelectionUi();
     }
+    catch { }
+}
 
-    private void OnTranslateFilterClick(object sender, RoutedEventArgs e)
+private void OnTranslateSelectionChanged(object sender, SelectionChangedEventArgs e)
+{
+    UpdateRetranslateSelectionUi();
+}
+
+private void UpdateRetranslateSelectionUi()
+{
+    if (RetranslateButtonLabel is null || RetranslateButton is null) return;
+    var count = TranslateListBox?.SelectedItems?.Count ?? 0;
+    RetranslateButtonLabel.Text = count > 0 ? $"重新翻译所选（{count}）" : "重新翻译…";
+    AutomationProperties.SetName(RetranslateButton, count > 0 ? $"重新翻译所选（{count}）" : "重新翻译");
+}
+
+private async void OnRetranslateClick(object sender, RoutedEventArgs e)
+{
+    if (_vm.Project is null)
+    {
+        ThemedDialog.Info(this, "请先选择游戏并提取文本，再重新翻译已有译文。");
+        return;
+    }
+    if (_vm.Busy)
+    {
+        ThemedDialog.Info(this, "当前有任务正在运行，请等待完成或先停止后再重新翻译。");
+        return;
+    }
+    try
+    {
+        var selected = TranslateListBox?.SelectedItems.OfType<Segment>().ToList() ?? new List<Segment>();
+        List<Segment> scope;
+        string label;
+        if (selected.Count > 0)
+        {
+            scope = selected;
+            label = $"所选 {selected.Count} 条";
+        }
+        else
+        {
+            // 未勾选时用完整项目按当前搜索/筛选匹配，而不是只看列表前 3000 条显示上限。
+            var q = TranslateSearchBox?.Text?.Trim() ?? "";
+            scope = new List<Segment>();
+            foreach (var seg in _vm.Project.Segments)
+            {
+                if (q.Length > 0 && !(seg.Original ?? "").Contains(q, StringComparison.OrdinalIgnoreCase)
+                    && !(seg.Translated ?? "").Contains(q, StringComparison.OrdinalIgnoreCase)) continue;
+                var ok = _translateFilter switch
+                {
+                    1 => !seg.HasTranslation && !seg.Excluded,
+                    2 => seg.HasTranslation,
+                    3 => seg.Failed,
+                    _ => true
+                };
+                if (ok) scope.Add(seg);
+            }
+            label = _translateFilter switch
+            {
+                1 => "当前“待翻译”筛选范围",
+                2 => "当前“已翻译”筛选范围",
+                3 => "当前“失败”筛选范围",
+                _ => q.Length > 0 ? $"当前搜索“{q}”范围" : "当前列表全部条目"
+            };
+        }
+        await _vm.RetranslateSegmentsAsync(scope, label);
+    }
+    catch (Exception ex)
+    {
+        ThemedDialog.Error(this, "重新翻译失败：" + ex.Message, "重新翻译");
+    }
+}
+
+private void OnTranslateFilterClick(object sender, RoutedEventArgs e)
     {
         if (sender is Button { Tag: string tag } && int.TryParse(tag, out var f))
         {

@@ -1,0 +1,102 @@
+{
+    "button":  {
+                   "name":  "重新翻译",
+                   "label":  "重新翻译…",
+                   "rect":  {
+                                "x":  932,
+                                "y":  268,
+                                "w":  96,
+                                "h":  36
+                            }
+               },
+    "rows":  [
+                 {
+                     "index":  0,
+                     "original":  "RT-ALPHA-01：已译第一行，旧译文是错误内容。",
+                     "translated":  "【新译#1】RT-ALPHA-01：已译第一行，旧译文是错误内容。",
+                     "status":  "已翻译",
+                     "checkboxName":  "选择此条",
+                     "toggleState":  "Off",
+                     "selected":  false,
+                     "rect":  {
+                                  "x":  579,
+                                  "y":  715,
+                                  "w":  670,
+                                  "h":  61
+                              }
+                 },
+                 {
+                     "index":  1,
+                     "original":  "RT-BETA-02：已译第二行，搜索只应命中这一行。",
+                     "translated":  "旧误译二：错误老译文（应被新译替换）",
+                     "status":  "已翻译",
+                     "checkboxName":  "选择此条",
+                     "toggleState":  "Off",
+                     "selected":  false,
+                     "rect":  {
+                                  "x":  579,
+                                  "y":  776,
+                                  "w":  670,
+                                  "h":  48
+                              }
+                 },
+                 {
+                     "index":  2,
+                     "original":  "RT-GAMMA-03：已译第三行，未勾选时必须保持旧译文。",
+                     "translated":  "旧译文三：未选中，必须逐字段保持",
+                     "status":  "已翻译",
+                     "checkboxName":  "选择此条",
+                     "toggleState":  "Off",
+                     "selected":  false,
+                     "rect":  {
+                                  "x":  579,
+                                  "y":  824,
+                                  "w":  670,
+                                  "h":  48
+                              }
+                 },
+                 {
+                     "index":  3,
+                     "original":  "RT-DELTA-04：尚未翻译的一行，重译必须跳过。",
+                     "translated":  "",
+                     "status":  "待翻译",
+                     "checkboxName":  "选择此条",
+                     "toggleState":  "Off",
+                     "selected":  false,
+                     "rect":  {
+                                  "x":  579,
+                                  "y":  872,
+                                  "w":  670,
+                                  "h":  48
+                              }
+                 },
+                 {
+                     "index":  4,
+                     "original":  "RT-OMIT-05：已排除且有旧译文的一行，重译必须跳过。",
+                     "translated":  "排除项旧译：已排除，即使有译文也不应被重译",
+                     "status":  "已翻译",
+                     "checkboxName":  "选择此条",
+                     "toggleState":  "Off",
+                     "selected":  false,
+                     "rect":  {
+                                  "x":  579,
+                                  "y":  920,
+                                  "w":  670,
+                                  "h":  61
+                              }
+                 }
+             ],
+    "diskSha":  "9592a62d3e63e9721d2f173b2cef3faaf5016e8524caad453148afdc34ce12ea",
+    "revision":  9,
+    "updatedAt":  1797799100739,
+    "s1Translated":  "【新译#1】RT-ALPHA-01：已译第一行，旧译文是错误内容。",
+    "requests":  [
+                     {
+                         "seq":  1,
+                         "texts":  [
+                                       "RT-ALPHA-01：已译第一行，旧译文是错误内容。"
+                                   ],
+                         "langLine":  "源语言：日语；目标语言：简体中文"
+                     }
+                 ]
+}
