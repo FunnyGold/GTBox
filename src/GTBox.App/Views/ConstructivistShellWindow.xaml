@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.87.17" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.87.18" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -1612,41 +1612,6 @@
                 </Grid>
 
                 <!-- 设置（新前端独立页；左边 6 分区，翻译引擎分区接真实设置绑定） -->
-                <!-- 更新与关于（独立主页面，位于设置下方；新构造主义纸底/粗黑边/直角） -->
-                <Grid x:Name="UpdateAboutPage" Margin="30,26,30,14">
-                    <Grid.Style>
-                        <Style TargetType="Grid">
-                            <Setter Property="Visibility" Value="Collapsed"/>
-                            <Style.Triggers><DataTrigger Binding="{Binding PageIndex}" Value="5"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
-                        </Style>
-                    </Grid.Style>
-                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                    <StackPanel>
-                        <TextBlock Text="UPDATE · ABOUT" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
-                        <TextBlock Text="更新与关于" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei" FontWeight="Bold" FontSize="44" Margin="0,4,0,0"/>
-                        <TextBlock Text="版本、更新记录，与 GTBox 的一点自我介绍。" Foreground="#6E6758" FontSize="12" Margin="0,2,0,0"/>
-                    </StackPanel>
-                    <Border Grid.Row="1" Height="2" Background="#17140F" Margin="0,16,0,0"/>
-                    <ScrollViewer Grid.Row="2" Margin="0,12,0,0" VerticalScrollBarVisibility="Auto">
-                        <Grid>
-                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="300"/></Grid.ColumnDefinitions>
-                            <StackPanel Grid.Column="0" Margin="0,0,18,0">
-                                <!-- 上次自动升级结果（启动报告）：只读展示，失败原因在此完整换行 -->
-                                <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="16,12" Margin="0,0,0,8">
-                                    <StackPanel>
-                                        <TextBlock Text="UPDATE REPORT · 上次自动升级结果" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
-                                        <TextBlock Text="{Binding UpdateLastResultText}" Foreground="#17140F" FontSize="12" LineHeight="19" Margin="0,6,0,0" TextWrapping="Wrap"/>
-                                    </StackPanel>
-                                </Border>
-
-                                <Border Background="#17140F" BorderBrush="#17140F" BorderThickness="2" Padding="18,16">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                        <Border Width="64" Height="64" Background="#C8251C" VerticalAlignment="Top">
-                                            <TextBlock Text="GT" Foreground="White" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                        </Border>
-                                        <StackPanel Grid.Column="1" Margin="16,0,0,0">
-                                            <TextBlock Text="把游戏，翻译成你读得懂的样子。" Foreground="#F5EEE0" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei" FontWeight="Bold" FontSize="22" TextWrapping="Wrap"/>
          <Grid x:Name="SettingsPage" Margin="30,26,30,14">
                     <Grid.Resources>
                         <!-- 设置页统一控件规格：输入框 / 下拉框 / 按钮同高 36，标签可换行；避免各分节大小不一与窄框裁字。 -->
@@ -1995,6 +1960,41 @@
                         </Grid>
                     </Grid>
                 </Grid>
+                <!-- 更新与关于（独立主页面，位于设置下方；新构造主义纸底/粗黑边/直角） -->
+                <Grid x:Name="UpdateAboutPage" Margin="30,26,30,14">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers><DataTrigger Binding="{Binding PageIndex}" Value="5"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="UPDATE · ABOUT" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
+                        <TextBlock Text="更新与关于" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei" FontWeight="Bold" FontSize="44" Margin="0,4,0,0"/>
+                        <TextBlock Text="版本、更新记录，与 GTBox 的一点自我介绍。" Foreground="#6E6758" FontSize="12" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Row="1" Height="2" Background="#17140F" Margin="0,16,0,0"/>
+                    <ScrollViewer Grid.Row="2" Margin="0,12,0,0" VerticalScrollBarVisibility="Auto">
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="300"/></Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="0,0,18,0">
+                                <!-- 上次自动升级结果（启动报告）：只读展示，失败原因在此完整换行 -->
+                                <Border Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="16,12" Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <TextBlock Text="UPDATE REPORT · 上次自动升级结果" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
+                                        <TextBlock Text="{Binding UpdateLastResultText}" Foreground="#17140F" FontSize="12" LineHeight="19" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Background="#17140F" BorderBrush="#17140F" BorderThickness="2" Padding="18,16">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <Border Width="64" Height="64" Background="#C8251C" VerticalAlignment="Top">
+                                            <TextBlock Text="GT" Foreground="White" FontFamily="Arial Black, Microsoft YaHei" FontWeight="Bold" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                                            <TextBlock Text="把游戏，翻译成你读得懂的样子。" Foreground="#F5EEE0" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei" FontWeight="Bold" FontSize="22" TextWrapping="Wrap"/>
 
                                                    <TextBlock Text="GTBox 是一个本地优先的游戏翻译与运行时运行工作台。从提取文本、翻译、人工校对，到运行时注入运行、备份还原，都在同一个窗口里完成。" Foreground="#E4D8BF" FontSize="12" LineHeight="21" Margin="0,10,0,0" TextWrapping="Wrap"/>
                                         </StackPanel>
