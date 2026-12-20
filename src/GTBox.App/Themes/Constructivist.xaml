@@ -18,8 +18,10 @@
         <Setter Property="FontFamily" Value="{StaticResource CBodyFont}"/>
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="FontWeight" Value="Bold"/>
-        <Setter Property="Padding" Value="14,7"/>
-        <Setter Property="MinHeight" Value="34"/>
+        <!-- 全软件统一标准按钮：36 DIP 高、水平居中内边距；标题栏/卡片等紧凑层级需显式局部覆盖。 -->
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="Padding" Value="14,0"/>
+        <Setter Property="MinHeight" Value="36"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="BorderThickness" Value="2"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
@@ -80,7 +82,10 @@
         <Setter Property="CaretBrush" Value="{StaticResource CInk}"/>
         <Setter Property="BorderBrush" Value="{StaticResource CInk}"/>
         <Setter Property="BorderThickness" Value="2"/>
-        <Setter Property="Padding" Value="10,6"/>
+        <!-- 全软件统一单行输入框：36 DIP 高；多行译文编辑框须局部设 Height="Auto" 覆盖。 -->
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="MinHeight" Value="36"/>
+        <Setter Property="Padding" Value="10,0"/>
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="Template">
@@ -177,7 +182,8 @@
         <Setter Property="Foreground" Value="{StaticResource CInk}"/>
         <Setter Property="BorderBrush" Value="{StaticResource CInk}"/>
         <Setter Property="BorderThickness" Value="2"/>
-        <Setter Property="MinHeight" Value="34"/>
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="MinHeight" Value="36"/>
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="Template">
             <Setter.Value>
