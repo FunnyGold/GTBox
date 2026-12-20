@@ -1,0 +1,25 @@
+== C) F-23：占用 _clipboardTranslateGate 后调用 MainViewModel.OnClosing() 的 2000ms 强制超时 detach 分支 ==
+[PASS] F23-00 反射找到 MainViewModel._clipboardTranslateGate 字段 | System.Threading.SemaphoreSlim _clipboardTranslateGate
+[PASS] F23-01 新 VM 的翻译闸门初始可用（CurrentCount==1） | CurrentCount=1
+[PASS] F23-02 测试预先占用闸门模拟在途请求（Wait(0)=true，CurrentCount==0） | acquired=True CurrentCount=0
+  OnClosing 返回耗时 elapsedMs=2052（预期约 2000ms，容差 ±500ms）
+  ClipboardOperationShutdownRequested fired=1 atMs=0
+  LOG [15:31:07] WARN  关闭前等待剪贴板/OCR 翻译结束超时（2000ms），已安全 detach：后续结果不再写入窗口或 UI。
+[PASS] F23-03 强制超时分支 OnClosing 不抛异常 | no exception
+[PASS] F23-04 gate 被占用不释放时 OnClosing 有界等待约 2000ms（1500..2500ms） | elapsedMs=2052
+[PASS] F23-05 返回前已先触发 ClipboardOperationShutdownRequested（取消在途操作） | fired=1 atMs=0
+[PASS] F23-06 超时分支写 WARN 日志含“超时”“2000ms”“安全 detach”及后续结果不再写 UI 的说明 | logDeltaLen=73
+[PASS] F23-07 超时返回时测试仍持有闸门（未强杀/未提前 Release：在途任务可继续收尾） | CurrentCount=0
+[PASS] F23-08 在途任务收尾 Release 后闸门计数正常可复用（CurrentCount==1，可再次 Wait(0)） | reusable=True CurrentCount=1
+
+-- 对照：在途任务 300ms 后完成并释放闸门 --
+  对照 OnClosing elapsedMs=340（预期约 300ms，应明显小于 2000ms）
+[PASS] F23-09 对照：在途任务 300ms 内释放时 OnClosing 等待其完成并提前返回（约 250..1500ms）且不抛异常 | elapsedMs=340 ex=none
+  对照 deltaLog=
+[PASS] F23-10 对照：提前释放路径不写超时日志，归还计数后闸门可用 | reusable=True CurrentCount=1
+
+-- 对照：无在途请求 --
+  对照 OnClosing elapsedMs=24（预期 < 500ms）
+[PASS] F23-11 对照：无在途请求时 OnClosing 立即返回且闸门保持可用 | elapsedMs=24 CurrentCount=1 ex=none
+
+F23 SUMMARY passed=12 failed=0

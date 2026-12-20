@@ -1,0 +1,77 @@
+== GTBox F25/F07/F23 补测（Release 进程内 harness） ==
+time=2026-12-20 15:31:04 runtime=10.0.14 os=Microsoft Windows NT 10.0.22621.0 arch=X64
+apartment=STA isolatedRoot=C:\Users\Administrator\AppData\Local\Temp\GTBoxF25LargeVerify-20261220-153104-70b159
+process=E:\Downloads\DeepSeek\GTBox\tools\quality-fixes-test\f25-large\bin\Release\net10.0-windows10.0.19041.0\F25LargeVerify.exe
+GTBox.App assembly=E:\Downloads\DeepSeek\GTBox\tools\quality-fixes-test\f25-large\bin\Release\net10.0-windows10.0.19041.0\GTBox.dll ver=1.87.11.0
+
+== A) F-25：3005 条项目，界面列表 3000 条截断警告 / 全项目 3005 条 ==
+[PASS] F25-01 已保存 3005 条已译项目到隔离临时目录 | path=C:\Users\Administrator\AppData\Local\Temp\GTBoxF25LargeVerify-20261220-153104-70b159\projects\f25-large-3005.project.json
+[PASS] F25-02 重新加载项目含 3005 条且译文均为查找词命中 | segments=3005 first=苹果_0 last=苹果_3004
+[PASS] F25-03 界面筛选后的 Segments 受 3000 条显示上限截断 | Segments.Count=3000 project.Segments.Count=3005
+[PASS] F25-04 切到当前筛选范围后范围说明为 3,000/3,005 | 当前筛选范围：3,000/3,005 条（仅当前翻译列表筛选结果/显示上限内条目；恢复“整个项目范围”可处理全部）
+  实际 warnings[0]=当前范围是界面筛选后的前 3,000 条（项目共 3,005 条，列表已截断）；如需处理全部条目请先清除筛选，或恢复默认的整个项目范围。
+  FindReplaceScopeWarning=当前范围是界面筛选后的前 3,000 条（项目共 3,005 条，列表已截断）；如需处理全部条目请先清除筛选，或恢复默认的整个项目范围。
+[PASS] F25-05 筛选范围预览 ScannedSegments==3000 | ScannedSegments=3000
+[PASS] F25-06 筛选范围预览 AffectedSegments==3000 | AffectedSegments=3000
+[PASS] F25-07 筛选范围预览 TotalMatches==3000 且 HasError=false | TotalMatches=3000 HasError=False Error=
+[PASS] F25-08 Warnings 含规定的 3000 截断提示（精确文案） | warningCount=1 exact=True
+[PASS] F25-09 VM.FindReplaceScopeWarning 与摘要同步展示截断警告 | scopeWarningLen=68 summary=命中 3000 处，可替换 3000 处，涉及 3000 条（扫描 3000 条）。 注意：当前范围是界面筛选后的前 3,000 条（项目共 3,005 条，列表已截断）；如需处理全部条目请先清除筛选，或恢复默认的整个项目范围。
+[PASS] F25-10 筛选预览未修改内存译文 | first=苹果_0 last=苹果_3004
+[PASS] F25-11 筛选预览未改磁盘项目文件（SHA-256/大小/mtime 不变） | sha256=D6671BE858C76FB6…
+[PASS] F25-12 切回整个项目范围使旧待应用预览失效且范围说明为 3,005 条 | 整个项目：3,005 条（不受筛选/列表显示上限影响）
+  全项目 preview: 命中 3005 处，可替换 3005 处，涉及 3005 条（扫描 3005 条）。
+  全项目 scopeText=整个项目：3,005 条（不受筛选/列表显示上限影响）
+[PASS] F25-13 全项目范围预览 ScannedSegments==3005 | ScannedSegments=3005
+[PASS] F25-14 全项目范围预览 AffectedSegments==3005 且 TotalMatches==3005 | AffectedSegments=3005 TotalMatches=3005
+[PASS] F25-15 全项目范围预览无截断/子集警告 | warningCount=0 scopeWarning=''
+[PASS] F25-16 全项目预览仍只读：内存译文未变、磁盘 SHA-256/大小/mtime 不变 | last=苹果_3004
+[PASS] F25-17 从磁盘重读仍为原译文（两次预览均未落盘替换） | first=苹果_0 last=苹果_3004
+[PASS] F25-18 再次切回筛选范围时 3000 截断警告重新出现且不误报全项目 | scanned=3000 affected=3000 warn=当前范围是界面筛选后的前 3,000 条（项目共 3,005 条，列表已截断）；如需处理全部条目请先清除筛选，或恢复默认的整个项目范围。
+
+== B) F-07：反射 ConstructivistShellWindow.FormatTokenPart / FormatOcrTranslationInfo ==
+type=GTBox.App.Views.ConstructivistShellWindow assembly=GTBox ver=1.87.11.0
+FormatTokenPart signature: private static String FormatTokenPart(Int64 totalTokens, Int64 billedTotal, Int32 billedRequests, Int32 attempts, Boolean fallbackUsed, Boolean cacheHit)
+[PASS] F07-00 反射得到 FormatTokenPart(long totalTokens, long billedTotal, int billedRequests, int attempts, bool fallbackUsed, bool cacheHit) -> string
+[PASS] F07-01 普通单引擎 50+10=60 / billedRequests=1 / attempts=1 / fallback=false 显示“60 tokens” | input(total=60,billed=60,requests=1,attempts=1,fallback=false,hit=false) => '60 tokens'
+[PASS] F07-02 回退场景 billedTotal=60 / attempts=2 / fallbackUsed=true / billedRequests=2 显示“共 60 tokens（含回退尝试）” | => '共 60 tokens（含回退尝试）'
+[PASS] F07-03 回退场景旧 TotalTokens=0 但 billedTotal=60 时显示“共 60 tokens（含回退尝试）”而不是 0 | input(total=0,billed=60,requests=1,attempts=2,fallback=true,hit=false) => '共 60 tokens（含回退尝试）'
+[PASS] F07-04 单独 billedRequests=2 也显示“共 60 tokens（含回退尝试）” | => '共 60 tokens（含回退尝试）'
+[PASS] F07-05 单独 attempts=2 也显示“共 60 tokens（含回退尝试）” | => '共 60 tokens（含回退尝试）'
+[PASS] F07-06 缓存场景仍显示“缓存命中（0 token）” | => '缓存命中（0 token）'
+[PASS] F07-07 缓存命中分支优先于 billed/回退标志：有残留计数仍显示“缓存命中（0 token）” | => '缓存命中（0 token）'
+[PASS] F07-08 旧结果 billedTotal=0 时回退使用 TotalTokens=60 显示“60 tokens” | => '60 tokens'
+[PASS] F07-09 旧结果无 billed 但有回退标志时显示“共 60 tokens（含回退尝试）” | => '共 60 tokens（含回退尝试）'
+FormatOcrTranslationInfo: private static String FormatOcrTranslationInfo(OcrTranslateResult r, String lang)
+[PASS] F07-10 FormatOcrTranslationInfo 普通单引擎状态行末尾为“· 60 tokens” | actual='完成 · OCR ja-JP · 截图 12ms · 识别 34ms · 翻译 56ms · 主引擎 · 60 tokens'
+[PASS] F07-11 FormatOcrTranslationInfo 回退成功显示备用引擎且 token 段为“共 60 tokens（含回退尝试）” | actual='完成 · OCR ja-JP · 截图 12ms · 识别 34ms · 翻译 56ms · 备用引擎 · 共 60 tokens（含回退尝试）'
+[PASS] F07-12 FormatOcrTranslationInfo 缓存命中状态行末尾为“· 缓存命中（0 token）” | actual='完成 · OCR ja-JP · 截图 12ms · 识别 34ms · 翻译 56ms · 主引擎 · 缓存命中（0 token）'
+
+F07 SUMMARY passed=13 failed=0
+
+== C) F-23：占用 _clipboardTranslateGate 后调用 MainViewModel.OnClosing() 的 2000ms 强制超时 detach 分支 ==
+[PASS] F23-00 反射找到 MainViewModel._clipboardTranslateGate 字段 | System.Threading.SemaphoreSlim _clipboardTranslateGate
+[PASS] F23-01 新 VM 的翻译闸门初始可用（CurrentCount==1） | CurrentCount=1
+[PASS] F23-02 测试预先占用闸门模拟在途请求（Wait(0)=true，CurrentCount==0） | acquired=True CurrentCount=0
+  OnClosing 返回耗时 elapsedMs=2052（预期约 2000ms，容差 ±500ms）
+  ClipboardOperationShutdownRequested fired=1 atMs=0
+  LOG [15:31:07] WARN  关闭前等待剪贴板/OCR 翻译结束超时（2000ms），已安全 detach：后续结果不再写入窗口或 UI。
+[PASS] F23-03 强制超时分支 OnClosing 不抛异常 | no exception
+[PASS] F23-04 gate 被占用不释放时 OnClosing 有界等待约 2000ms（1500..2500ms） | elapsedMs=2052
+[PASS] F23-05 返回前已先触发 ClipboardOperationShutdownRequested（取消在途操作） | fired=1 atMs=0
+[PASS] F23-06 超时分支写 WARN 日志含“超时”“2000ms”“安全 detach”及后续结果不再写 UI 的说明 | logDeltaLen=73
+[PASS] F23-07 超时返回时测试仍持有闸门（未强杀/未提前 Release：在途任务可继续收尾） | CurrentCount=0
+[PASS] F23-08 在途任务收尾 Release 后闸门计数正常可复用（CurrentCount==1，可再次 Wait(0)） | reusable=True CurrentCount=1
+
+-- 对照：在途任务 300ms 后完成并释放闸门 --
+  对照 OnClosing elapsedMs=340（预期约 300ms，应明显小于 2000ms）
+[PASS] F23-09 对照：在途任务 300ms 内释放时 OnClosing 等待其完成并提前返回（约 250..1500ms）且不抛异常 | elapsedMs=340 ex=none
+  对照 deltaLog=
+[PASS] F23-10 对照：提前释放路径不写超时日志，归还计数后闸门可用 | reusable=True CurrentCount=1
+
+-- 对照：无在途请求 --
+  对照 OnClosing elapsedMs=24（预期 < 500ms）
+[PASS] F23-11 对照：无在途请求时 OnClosing 立即返回且闸门保持可用 | elapsedMs=24 CurrentCount=1 ex=none
+
+F23 SUMMARY passed=12 failed=0
+
+SUMMARY passed=43 failed=0
