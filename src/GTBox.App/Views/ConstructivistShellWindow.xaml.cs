@@ -54,6 +54,28 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
         public void NotifyCoverChanged() => PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(CoverPath)));
         public GameEntry Game { get; init; } = null!;
+        /// <summary>收藏状态实时读取 Game.Favorite（唯一数据源）；切换后由 NotifyFavoriteChanged 通知界面刷新。</summary>
+        public bool IsFavorite => Game.Favorite;
+        public string FavoriteGlyph => IsFavorite ? "★" : "☆";
+        public string FavoriteLabel => IsFavorite ? "已收藏" : "收藏";
+        public string FavoriteToolTip => IsFavorite ? "已收藏，排在游戏库最前；点击取消收藏" : "收藏此游戏，收藏后优先排在最前";
+        public string FavoriteAutomationName => IsFavorite ? "取消收藏" : "收藏";
+        public void NotifyFavoriteChanged()
+        {
+            foreach (var name in new[] { nameof(IsFavorite), nameof(FavoriteGlyph), nameof(FavoriteLabel), nameof(FavoriteToolTip), nameof(FavoriteAutomationName) })
+                PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(name));
+        }
+        /// <summary>隐藏状态实时读取 Game.Hidden（唯一数据源）；切换后由 NotifyHiddenChanged 通知界面刷新。</summary>
+        public bool IsHidden => Game.Hidden;
+        public string HideLabel => IsHidden ? "取消隐藏" : "隐藏";
+        public string HideToolTip => IsHidden ? "取消隐藏，让此游戏重新显示在游戏库中" : "隐藏此游戏：只隐藏卡片，不删除库记录、游戏文件或翻译项目；可开启「显示已隐藏」找回";
+        public string HideAutomationName => IsHidden ? "取消隐藏" : "隐藏";
+        public Visibility HiddenBadgeVisibility => IsHidden ? Visibility.Visible : Visibility.Collapsed;
+        public void NotifyHiddenChanged()
+        {
+            foreach (var name in new[] { nameof(IsHidden), nameof(HideLabel), nameof(HideToolTip), nameof(HideAutomationName), nameof(HiddenBadgeVisibility) })
+                PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(name));
+        }
         public string Title => Game.DisplayTitle;
         public string EngineName => Game.EngineName;
         public string CoverPath => Game.CoverPath;
@@ -285,7 +307,7 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
                 var brush = !runnable || !translated ? new SolidColorBrush(Color.FromRgb(0xC8, 0x25, 0x1C)) : new SolidColorBrush(Color.FromRgb(0x35, 0x58, 0x3F));
                 var tags = BuildCardTags(g);
                 if (_libraryCardCache.TryGetValue(g.Id, out var old) && ReferenceEquals(old.Game, g) && old.Meta == meta && old.StatusText == status && old.Progress == pct && old.Game.Exists == runnable
-                    && old.Game.RunInJapanese == g.RunInJapanese && old.Tags.SequenceEqual(tags))
+                    && old.Game.RunInJapanese == g.RunInJapanese && old.Tags.SequenceEqual(tags) && old.Game.Favorite == g.Favorite && old.Game.Hidden == g.Hidden)
                     wanted.Add(old);
                 else
                 {
@@ -428,6 +450,7 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         _tagFilterId = null;
         _tagFilterSignature = "";
         if (_vm.SearchText.Length > 0) _vm.SearchText = "";
+        if (_vm.LibraryFavoriteOnly) _vm.LibraryFavoriteOnly = false;
         if (ChipAllText?.Parent is Button allButton) UpdateChipGroup(allButton, "0");
         RefreshLibraryCards();
         RefreshTagFilters();
@@ -586,6 +609,26 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         e.Handled = true;
     }
 
+    /// <summary>卡片收藏按钮：VM 负责保存、失败回滚与错误提示；这里只同步卡片显示与（成功后已重建的）顺序。</summary>
+    private void OnCardFavoriteClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: LibraryCard card }) return;
+        _vm.ToggleFavorite(card.Game);
+        card.NotifyFavoriteChanged();
+        RefreshLibraryCards();
+        e.Handled = true;
+    }
+
+    /// <summary>卡片隐藏按钮：VM 负责保存、失败回滚与错误提示；隐藏后在「显示已隐藏」关闭时由重建后的 FilteredGames 从当前列表移除。</summary>
+    private void OnCardHideClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: LibraryCard card }) return;
+        _vm.ToggleHidden(card.Game);
+        card.NotifyHiddenChanged();
+        RefreshLibraryCards();
+        e.Handled = true;
+    }
+
     private MenuItem CreateCardMenuItem(string header, string automationId, string styleKey, LibraryCard card)
     {
         var item = new MenuItem { Header = header, Tag = card, Style = (Style)FindResource(styleKey) };
@@ -703,7 +746,9 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     {
         try
         {
-            var preview = _vm.FindReplacePreview(TranslateRows.ToList());
+            // F-25：默认整个项目（不受当前筛选/3000 条显示上限影响）；关闭“整个项目范围”时传入新 Shell 当前真正显示的筛选行，
+            // 而不是 VM 旧 Segments（新 Shell 的筛选/搜索只在本地 TranslateRows 上生效）。
+            var preview = _vm.FindReplacePreviewForDefaultScope(TranslateRows.ToList());
             if (!string.IsNullOrWhiteSpace(preview.Error))
                 ThemedDialog.Error(this, preview.Error, "查找替换预览");
         }
@@ -1125,8 +1170,10 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
                 TranslateLimitHint.Text = matched > displayLimit
                     ? $"当前匹配 {matched:N0} 条，列表仅显示前 {displayLimit:N0} 条，请用搜索或筛选缩小范围"
                     : "";
-            if (TranslateEmptyState is not null)
-                TranslateEmptyState.Visibility = matched == 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (TranslateEmptyState is not null)
+            TranslateEmptyState.Visibility = matched == 0 ? Visibility.Visible : Visibility.Collapsed;
+        // F-25：让范围说明/预览子集警告与实际当前翻译列表筛选结果一致（最多显示 displayLimit 条）。
+        _vm.SetFindReplaceCurrentFilteredCount(TranslateRows.Count);
         }
         catch { }
     }

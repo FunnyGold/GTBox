@@ -96,6 +96,8 @@ public sealed class GameEntry : INotifyPropertyChanged
     public long LastLaunchAt { get; set; }
     public string Notes { get; set; } = "";
     public bool Favorite { get; set; }
+    /// <summary>是否在游戏库中隐藏（默认 false；旧 library.json 缺字段按 false）。隐藏只影响库列表可见性，不删除条目/游戏文件/翻译项目。</summary>
+    public bool Hidden { get; set; }
     private bool _runInJapanese;
     /// <summary>通过 GTBox 自研的日区启动（GTBox.Locale：ja-JP/东京时区）启动本游戏。</summary>
     public bool RunInJapanese

@@ -109,6 +109,19 @@ public sealed class GlossaryStore
     // 同一进程内 GUI 线程保存与后台读取串行；跨进程由 glossary.json 路径派生的命名锁串行。
     private readonly object _gate = new();
 
+    /// <summary>
+    /// 在术语表进程内互斥锁内执行一段同步事务（同一线程可重入，Save/SaveOrThrow/Load 可嵌套调用）。
+    /// 供资产包导入把「读当前表→计算冲突→应用→落盘→失败回滚」包成一个原子区间：
+    /// 后台翻译的 ActiveFor/Protect/SnapshotEntries 以及 Save/Load/RefreshIfChanged 都使用同一把 _gate，
+    /// 在事务结束前无法取得快照或重读，只能看到事务之前的完整术语表或提交之后的完整术语表。
+    /// 调用方不得在锁外直接增删 Entries（既有 UI 的公开绑定列表暂保持原样）。
+    /// </summary>
+    public T WithGate<T>(Func<T> action)
+    {
+        ArgumentNullException.ThrowIfNull(action);
+        lock (_gate) return action();
+    }
+
     // P1-B：磁盘术语表的最近一次观察值；本机翻译服务用 RefreshIfChanged 在每次请求前检查用户是否改过术语。
     private long _diskStampTicks = long.MinValue;
     private long _diskLength = -1;
@@ -144,8 +157,11 @@ public sealed class GlossaryStore
         return true;
     }
 
-    /// <summary>读取端快照：后台 Protect/Restore 遍历时 UI 仍可增删 Entries，不能直接枚举同一个 List。</summary>
-    private List<GlossaryEntry> SnapshotEntries()
+    /// <summary>
+    /// 读取端快照（受 _gate 保护，返回当前条目的浅拷贝列表）：后台 Protect/Restore 遍历时 UI 仍可增删 Entries，
+    /// 不能直接枚举同一个 List；资产包导出与导入计划也通过它读取一致的术语表视图。
+    /// </summary>
+    public List<GlossaryEntry> SnapshotEntries()
     {
         lock (_gate)
         {
@@ -1904,7 +1920,9 @@ public sealed class TranslationService
         try
         {
             Exception? lastError = null;
-            for (int attempt = 0; attempt <= Math.Max(0, retries); attempt++)
+            // F-31：与 GUI/估算保持一致，旧配置或脚本写入的 RetryCount 最多生效 10 次（负值按 0）。
+            var retryLimit = Math.Clamp(retries, 0, 10);
+            for (int attempt = 0; attempt <= retryLimit; attempt++)
             {
                 try
                 {
@@ -1967,7 +1985,7 @@ public sealed class TranslationService
                         }
                     }
                     if (!ProviderFallback.IsRetryable(lastError, ct)) break;
-                    if (attempt < retries) await Task.Delay(400 * (attempt + 1), ct);
+                    if (attempt < retryLimit) await Task.Delay(400 * (attempt + 1), ct);
                 }
             }
 

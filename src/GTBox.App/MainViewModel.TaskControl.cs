@@ -1,6 +1,8 @@
 using System.Globalization;
+using System.IO;
 using System.Runtime.CompilerServices;
 using GTBox.Core;
+using GTBox.Core.Assets;
 using GTBox.Core.Maps;
 using GTBox.Core.Models;
 using GTBox.Core.Translation;
@@ -25,20 +27,30 @@ public sealed partial class MainViewModel
     private TranslationProject? _taskControlProject;
     private bool _taskControlQueueMode;
     private bool _taskControlRunActive;
+    // F-20：非翻译但不可中断的在途步骤（读取项目、回写）计数与阶段标签。
+    // 它们复用暂停门的 EnterAsync/Exit 名额，使暂停请求等到步骤真正收尾才显示“已暂停”并触发 Drained 落盘。
+    private int _taskControlInFlightSteps;
+    private string? _taskControlInFlightStepLabel;
     private volatile bool _lastPauseSaved;
     private int _pauseSaveCount;
     private int _pauseSaveFailures;
     private Task? _lastPauseSaveTask;
+    private readonly List<Task> _pauseSaveTasks = new();
     private double? _lastObservedAvgRequestMs;
 
     private RelayCommand? _togglePauseTranslationCommand;
     private AsyncRelayCommand? _estimateTranslationCommand;
 
     private TranslationEstimate? _lastTranslationEstimate;
-    private string _translationEstimateText = "";
-    private string _translationEstimateDetail = "";
+    private string _translationEstimateText = "估算中…（正在后台计算预估，不调用模型）";
+    private string _translationEstimateDetail = "估算中…（正在后台计算预估：只读本地计算，不调用模型、不修改项目/设置/用量账本；结果非报价）";
     private string _translationEstimateSignature = "";
     private string? _estimateScope;
+    private readonly object _estimateSync = new();
+    private int _estimateGeneration;
+    private int _estimateRefreshRunning;
+    private int _estimateRefreshPending;
+    private long _estimateLastRefreshStart;
 
     private void EnsureTaskControlInitialized()
     {
@@ -116,8 +128,10 @@ public sealed partial class MainViewModel
             _taskControlRunActive = false;
             _lastPauseSaved = false;
             _lastPauseSaveTask = null;
+            _pauseSaveTasks.Clear();
             _lastObservedAvgRequestMs = null;
         }
+        lock (_estimateSync) _estimateGeneration++;
         // 每个批次真正发请求前经过暂停门；批彻底收尾（结果/缓存写完）后 Exit 记账。
         service.BeforeBatchAsync = TaskControlBeforeBatchAsync;
         service.AfterBatch = () => gate.Exit();
@@ -143,6 +157,49 @@ public sealed partial class MainViewModel
         await gate.WaitWhilePausedAsync(ct).ConfigureAwait(false);
     }
 
+    /// <summary>
+    /// F-20：把不可中断的非翻译步骤（读取项目、回写）包成暂停门在途步骤。
+    /// 未暂停时进入即占用一个在途名额；若此刻已暂停（或并发暂停请求先到），则在 EnterAsync 挂起，不执行该步骤。
+    /// 步骤完整收尾后释放名额：若暂停中且这是最后一个在途项，由 gate.Exit 触发 Drained 落盘；
+    /// 不取消也不强行中断磁盘读写。取消（停止）沿用同一 CancellationToken，只取消尚未放行的等待。
+    /// </summary>
+    private async Task<T> RunTaskControlInFlightStepAsync<T>(string stepLabel, Func<Task<T>> action, CancellationToken ct, Action<T>? completed = null)
+    {
+        var gate = _taskGate;
+        if (gate is null) return await action().ConfigureAwait(true);
+        await gate.EnterAsync(ct).ConfigureAwait(true);
+        lock (_taskControlSync)
+        {
+            _taskControlInFlightSteps++;
+            _taskControlInFlightStepLabel = stepLabel;
+            _taskControlRunActive = true;
+        }
+        NotifyTaskControlStateChanged();
+        try
+        {
+            var result = await action().ConfigureAwait(true);
+            completed?.Invoke(result);
+            return result;
+        }
+        finally
+        {
+            lock (_taskControlSync)
+            {
+                if (_taskControlInFlightSteps > 0) _taskControlInFlightSteps--;
+                if (_taskControlInFlightSteps == 0) _taskControlInFlightStepLabel = null;
+            }
+            // 暂停中且所有在途项（批次/步骤）都已收尾：Exit 触发 Drained，把当前项目落盘。
+            gate.Exit();
+            NotifyTaskControlStateChanged();
+        }
+    }
+
+    /// <summary>F-20：当前正在收尾的不可中断步骤标签（无则 null），供状态文案绑定实际阶段。</summary>
+    private string? GetTaskControlInFlightStepLabel()
+    {
+        lock (_taskControlSync) return _taskControlInFlightSteps > 0 ? _taskControlInFlightStepLabel : null;
+    }
+
     /// <summary>TranslationService.BeforeBatchAsync 钩子：暂停时挂起；放行后计为在途批次。</summary>
     private async Task TaskControlBeforeBatchAsync(CancellationToken ct)
     {
@@ -155,38 +212,59 @@ public sealed partial class MainViewModel
     /// <summary>暂停且所有在途批次收尾后（TranslationTaskGate.Drained）在工作线程触发：把已译结果落盘。</summary>
     private void OnTaskGateDrained()
     {
-        TranslationProject? project;
-        bool runActive;
         lock (_taskControlSync)
         {
-            project = _taskControlProject;
-            runActive = _taskControlRunActive;
+            var project = _taskControlProject;
+            if (project is null || !_taskControlRunActive || _taskGate is null) return;
+            var task = Task.Run(() =>
+            {
+                bool ok = false;
+                try { ok = RequestTranslationSave(project, Cache, "paused"); }
+                catch (Exception ex) { Log.Warn("暂停时保存已译结果异常：" + ex.Message); }
+                if (ok)
+                {
+                    _lastPauseSaved = true;
+                    Interlocked.Increment(ref _pauseSaveCount);
+                }
+                else
+                {
+                    Interlocked.Increment(ref _pauseSaveFailures);
+                    Log.Warn("暂停时保存已译结果失败：项目暂未落盘（继续/停止时翻译服务仍会再次保存）");
+                }
+                NotifyTaskControlStateChanged();
+            });
+            // H5/F-21：在锁内登记，避免结束清理与 Drained 回调竞态漏等。
+            _lastPauseSaveTask = task;
+            _pauseSaveTasks.Add(task);
         }
-        if (project is null || !runActive) return;
-        var task = Task.Run(() =>
-        {
-            bool ok = false;
-            try { ok = RequestTranslationSave(project, Cache, "paused"); }
-            catch (Exception ex) { Log.Warn("暂停时保存已译结果异常：" + ex.Message); }
-            if (ok)
-            {
-                _lastPauseSaved = true;
-                Interlocked.Increment(ref _pauseSaveCount);
-            }
-            else
-            {
-                Interlocked.Increment(ref _pauseSaveFailures);
-                Log.Warn("暂停时保存已译结果失败：项目暂未落盘（继续/停止时翻译服务仍会再次保存）");
-            }
-            NotifyTaskControlStateChanged();
-        });
-        lock (_taskControlSync) _lastPauseSaveTask = task;
     }
 
-    /// <summary>由 RunTranslationAsync / StartQueueAsync 的 finally 首行调用：复位暂停门与状态（不改变已保存结果）。</summary>
-    private void EndTaskControl()
+    /// <summary>
+    /// 由 RunTranslationAsync / StartQueueAsync 的 finally 首行 await 调用：复位暂停门与状态（不改变已保存结果），
+    /// H5/F-21：先摘下暂停门并等所有已调度的暂停落盘任务真正结束，再让 finally 继续做最终保存/释放 CTS，避免时序竞态。
+    /// </summary>
+    private async Task EndTaskControlAsync()
     {
-        var service = _taskControlService;
+        TranslationTaskGate? gate;
+        TranslationService? service;
+        Task[] pendingSaves;
+        lock (_taskControlSync)
+        {
+            gate = _taskGate;
+            service = _taskControlService;
+            _taskControlRunActive = false;
+            pendingSaves = _pauseSaveTasks.ToArray();
+            _pauseSaveTasks.Clear();
+            _taskGate = null;
+            _taskControlService = null;
+            _taskControlProject = null;
+            _taskControlQueueMode = false;
+        }
+        if (gate is not null)
+        {
+            gate.Drained -= OnTaskGateDrained;
+            gate.Reset();
+        }
         if (service is not null)
         {
             try
@@ -198,32 +276,28 @@ public sealed partial class MainViewModel
             service.BeforeBatchAsync = null;
             service.AfterBatch = null;
         }
-        var gate = _taskGate;
-        if (gate is not null)
-        {
-            gate.Drained -= OnTaskGateDrained;
-            gate.Reset();
-        }
-        lock (_taskControlSync)
-        {
-            _taskGate = null;
-            _taskControlService = null;
-            _taskControlProject = null;
-            _taskControlRunActive = false;
-            _taskControlQueueMode = false;
-        }
         _lastPauseSaved = false;
-        _translationEstimateSignature = "";
+        lock (_estimateSync)
+        {
+            _estimateGeneration++;
+            _translationEstimateSignature = "";
+        }
         NotifyTaskControlStateChanged();
         OnPropertyChanged(nameof(TranslationEstimateText));
         OnPropertyChanged(nameof(TranslationEstimateDetailText));
         OnPropertyChanged(nameof(LastTranslationEstimate));
+        if (pendingSaves.Length > 0)
+        {
+            try { await Task.WhenAll(pendingSaves).ConfigureAwait(true); }
+            catch (Exception ex) { Log.Warn("等待暂停保存任务结束异常：" + ex.Message); }
+        }
     }
 
     /// <summary>由 MainViewModel.Stop() 首行调用：立即取消（释放暂停门上等待者），再刷新状态文案。</summary>
     private void OnTaskControlStopRequested()
     {
         try { _cts?.Cancel(); } catch { }
+        try { _glossaryCts?.Cancel(); } catch { }
         _lastPauseSaved = false;
         NotifyTaskControlStateChanged();
     }
@@ -235,7 +309,10 @@ public sealed partial class MainViewModel
         if (gate is null || gate.IsPaused || _cts is { IsCancellationRequested: true }) return;
         _lastPauseSaved = false;
         gate.Pause(); // 若当前没有在途批次会同步触发 Drained（安排后台落盘）
-        StatusText = "正在暂停：等待在途请求收尾…";
+        var stepLabel = gate.ActiveBatches > 0 ? GetTaskControlInFlightStepLabel() : null;
+        StatusText = stepLabel is not null
+            ? $"正在暂停：正在完成当前{stepLabel}，完成后暂停…"
+            : "正在暂停：等待在途请求收尾…";
         NotifyTaskControlStateChanged();
     }
 
@@ -275,6 +352,10 @@ public sealed partial class MainViewModel
         if (_cts is { IsCancellationRequested: true }) return "正在停止…";
         var prefix = _taskControlQueueMode ? "队列" : "翻译";
         if (!gate.IsPaused) return $"{prefix}进行中";
+        // F-20：暂停落在不可中断的读项目/回写步骤上时，实际仍在收尾；不得提前显示“已暂停”。
+        var inFlightStep = gate.ActiveBatches > 0 ? GetTaskControlInFlightStepLabel() : null;
+        if (inFlightStep is not null)
+            return $"{prefix}正在暂停：正在完成当前{inFlightStep}，完成后暂停…";
         var runTokens = _taskControlService?.RunTotalTokens ?? 0;
         if (UsageLedger.IsBudgetReached(Settings, runTokens))
             return $"{prefix}已暂停：累计 token 已达预算上限，无法继续（请提高预算/清零累计，或停止任务）";
@@ -303,16 +384,19 @@ public sealed partial class MainViewModel
 
     // ───────────── 开跑前预估 ─────────────
 
-    /// <summary>一行预估文本（供确认弹窗/状态栏直接绑定；首次读取自动计算，只读）。</summary>
+    /// <summary>
+    /// 一行预估文本（供确认弹窗/状态栏直接绑定）。H5/F-19：getter 只读最近缓存（初始为“估算中…”），
+    /// 发现缓存缺失/可能过期时仅安排后台防抖刷新并立即返回，不在 UI 线程同步全量枚举/分块。
+    /// </summary>
     public string TranslationEstimateText
     {
-        get { EnsureTaskControlEstimate(); return _translationEstimateText; }
+        get { EnsureTaskControlEstimate(); lock (_estimateSync) return _translationEstimateText; }
     }
 
     /// <summary>多行预估明细（含假设与不确定性）。</summary>
     public string TranslationEstimateDetailText
     {
-        get { EnsureTaskControlEstimate(); return _translationEstimateDetail; }
+        get { EnsureTaskControlEstimate(); lock (_estimateSync) return _translationEstimateDetail; }
     }
 
     /// <summary>一行预估文本的别名。</summary>
@@ -321,7 +405,7 @@ public sealed partial class MainViewModel
     /// <summary>最近一次预估的结构化结果（含 tokens/费用是否已知/耗时/预算状态/不确定性说明）。</summary>
     public TranslationEstimate? LastTranslationEstimate
     {
-        get { EnsureTaskControlEstimate(); return _lastTranslationEstimate; }
+        get { EnsureTaskControlEstimate(); lock (_estimateSync) return _lastTranslationEstimate; }
     }
 
     /// <summary>
@@ -329,27 +413,45 @@ public sealed partial class MainViewModel
     /// scope：null/"all"/"translate"/"pending" = 全部未翻译（按当前上下文范围）；"map"/"currentMap" = 当前选中地图；
     /// "wholePack"/"whole-pack"/"file"/"pack" = 整包翻译（强制 file 上下文范围）。
     /// </summary>
-    public Task<TranslationEstimate> EstimateTranslationAsync(string? scope = null)
+    public async Task<TranslationEstimate> EstimateTranslationAsync(string? scope = null)
     {
         EnsureTaskControlInitialized();
-        var estimate = ComputeTranslationEstimate(scope, out _);
-        _estimateScope = scope;
-        _lastTranslationEstimate = estimate;
-        _translationEstimateText = estimate.SummaryText;
-        _translationEstimateDetail = estimate.DetailText;
-        _translationEstimateSignature = BuildEstimateSignature(scope);
-        OnPropertyChanged(nameof(TranslationEstimateText));
-        OnPropertyChanged(nameof(TranslationEstimateDetailText));
-        OnPropertyChanged(nameof(TranslationEstimateSummary));
-        OnPropertyChanged(nameof(LastTranslationEstimate));
-        return Task.FromResult(estimate);
+        int gen;
+        lock (_estimateSync)
+        {
+            gen = ++_estimateGeneration;
+            _estimateScope = scope;
+            _estimateLastRefreshStart = Environment.TickCount64;
+        }
+        // H5/F-19：全量枚举/分块/TM+缓存预查放到后台线程；await 默认回到调用方上下文（WPF/测试 Dispatcher）。
+        var result = await Task.Run(() =>
+        {
+            var e = ComputeTranslationEstimate(scope, out _);
+            var sig = BuildEstimateSignature(scope);
+            return (Estimate: e, Signature: sig);
+        }).ConfigureAwait(true);
+        CommitEstimate(scope, gen, result.Estimate, result.Signature, force: true);
+        return result.Estimate;
     }
 
-    /// <summary>同步刷新当前 scope 的预估并返回结构化结果（只读）。</summary>
+    /// <summary>同步刷新当前 scope 的预估并返回结构化结果（只读；计算在后台线程执行，避免在 UI 线程阻塞枚举）。</summary>
     public TranslationEstimate RefreshTranslationEstimate(string? scope = null)
     {
-        var task = EstimateTranslationAsync(scope);
-        return task.GetAwaiter().GetResult();
+        EnsureTaskControlInitialized();
+        int gen;
+        lock (_estimateSync)
+        {
+            gen = ++_estimateGeneration;
+            _estimateScope = scope;
+        }
+        var result = Task.Run(() =>
+        {
+            var e = ComputeTranslationEstimate(scope, out _);
+            var sig = BuildEstimateSignature(scope);
+            return (Estimate: e, Signature: sig);
+        }).GetAwaiter().GetResult();
+        CommitEstimate(scope, gen, result.Estimate, result.Signature, force: true);
+        return result.Estimate;
     }
 
     private async Task EstimateTranslationFromCommandAsync()
@@ -362,13 +464,103 @@ public sealed partial class MainViewModel
     private void EnsureTaskControlEstimate()
     {
         EnsureTaskControlInitialized();
-        var sig = BuildEstimateSignature(_estimateScope);
-        if (_lastTranslationEstimate is not null && string.Equals(sig, _translationEstimateSignature, StringComparison.Ordinal)) return;
-        var estimate = ComputeTranslationEstimate(_estimateScope, out _);
-        _lastTranslationEstimate = estimate;
-        _translationEstimateText = estimate.SummaryText;
-        _translationEstimateDetail = estimate.DetailText;
-        _translationEstimateSignature = sig;
+        ScheduleEstimateRefresh();
+    }
+
+    /// <summary>
+    /// H5/F-19：getter 只触发防抖后台刷新（同一时刻最多一个；若刷新进行中又有 getter 读取，结束后补跑一次），
+    /// 不在这里做任何全量计算。getter 读取本身零枚举，UI 线程不再被全量分块阻塞。
+    /// </summary>
+    private void ScheduleEstimateRefresh()
+    {
+        string? scope;
+        int gen;
+        bool initial;
+        var now = Environment.TickCount64;
+        lock (_estimateSync)
+        {
+            if (Volatile.Read(ref _estimateRefreshRunning) != 0)
+            {
+                _estimateRefreshPending = 1;
+                return;
+            }
+            if (Interlocked.Exchange(ref _estimateRefreshRunning, 1) != 0)
+            {
+                _estimateRefreshPending = 1;
+                return;
+            }
+            _estimateRefreshPending = 0;
+            _estimateLastRefreshStart = now;
+            scope = _estimateScope;
+            gen = _estimateGeneration;
+            initial = _lastTranslationEstimate is null;
+        }
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                // 防抖：初始占位尽快出结果；已有缓存时合并短时间内的连续绑定读取/筛选切换。
+                await Task.Delay(initial ? 60 : 300).ConfigureAwait(false);
+                var estimate = ComputeTranslationEstimate(scope, out _);
+                var sig = BuildEstimateSignature(scope);
+                CommitEstimate(scope, gen, estimate, sig, force: false);
+            }
+            catch (Exception ex) { Log.Warn("后台刷新翻译预估失败：" + ex.Message); }
+            finally
+            {
+                Interlocked.Exchange(ref _estimateRefreshRunning, 0);
+                bool rerun;
+                lock (_estimateSync)
+                {
+                    rerun = _estimateRefreshPending != 0;
+                    _estimateRefreshPending = 0;
+                }
+                // 计算期间若 Project/设置又触发了 getter（例如加载完成后的 RefreshCommands），结束后补跑一次。
+                if (rerun) ScheduleEstimateRefresh();
+            }
+        });
+    }
+
+    private void CommitEstimate(string? scope, int generation, TranslationEstimate estimate, string signature, bool force)
+    {
+        bool changed;
+        lock (_estimateSync)
+        {
+            if (generation != _estimateGeneration) return; // 已有更新请求（显式刷新/任务结束复位）：丢弃过期结果
+            if (!string.Equals(scope ?? "", _estimateScope ?? "", StringComparison.Ordinal)) return;
+            changed = force || _lastTranslationEstimate is null
+                || !string.Equals(signature, _translationEstimateSignature, StringComparison.Ordinal);
+            _lastTranslationEstimate = estimate;
+            _translationEstimateText = estimate.SummaryText;
+            _translationEstimateDetail = estimate.DetailText;
+            _translationEstimateSignature = signature;
+            _estimateLastRefreshStart = Environment.TickCount64;
+        }
+        if (changed) RaiseEstimateChanged();
+    }
+
+    private void RaiseEstimateChanged()
+    {
+        void Raise()
+        {
+            OnPropertyChanged(nameof(TranslationEstimateText));
+            OnPropertyChanged(nameof(TranslationEstimateDetailText));
+            OnPropertyChanged(nameof(TranslationEstimateSummary));
+            OnPropertyChanged(nameof(LastTranslationEstimate));
+        }
+        var app = System.Windows.Application.Current;
+        if (app is not null && !app.Dispatcher.CheckAccess())
+        {
+            app.Dispatcher.BeginInvoke(new Action(Raise));
+            return;
+        }
+        var dispatcher = _uiDispatcher;
+        if (dispatcher is not null && !dispatcher.CheckAccess())
+        {
+            dispatcher.BeginInvoke(new Action(Raise));
+            return;
+        }
+        Raise();
     }
 
     private TranslationEstimate ComputeTranslationEstimate(string? scope, out string label)
@@ -402,7 +594,9 @@ public sealed partial class MainViewModel
             selector = s => IsPending(s, RetryFailed);
             label = "全部未翻译";
         }
-        return TranslationEstimator.Estimate(Project, Settings, selector, contextScope, _lastObservedAvgRequestMs, label);
+        // H5/F-14：传入真实 TM 库/机翻缓存/术语表，按当前项目 GameId+语言对与缓存签名预测命中并扣除。
+        return TranslationEstimator.Estimate(Project, Settings, selector, contextScope, _lastObservedAvgRequestMs, label,
+            Cache, Glossary, TranslationMemoryStore.Shared);
     }
 
     /// <summary>预估缓存指纹：项目/待译集合/主引擎与单价/批量与上下文/并发重试/预算/历史 usage/实测耗时 任一变化即重算。</summary>
@@ -423,6 +617,14 @@ public sealed partial class MainViewModel
             }
         }
         var mapId = SelectedMap?.Id ?? -1;
+        var tmStamp = "";
+        try
+        {
+            var tmPath = TranslationMemoryStore.Shared.FilePath;
+            var fi = new FileInfo(tmPath);
+            tmStamp = fi.Exists ? $"{fi.LastWriteTimeUtc.Ticks}:{fi.Length}" : "none";
+        }
+        catch { }
         return string.Join("|",
             (scope ?? "").Trim().ToLowerInvariant(), Project?.GameId ?? "", Project?.Revision ?? -1,
             pending.ToString(), chars.ToString(), hash.ToString(), mapId.ToString(), RetryFailed.ToString(),
@@ -432,6 +634,9 @@ public sealed partial class MainViewModel
             ps?.MaxCharsPerRequest ?? 0, ps?.RequestsPerSecond ?? 0, Settings.BatchOverride, Settings.Concurrency, Settings.RetryCount,
             Settings.ContextScope ?? "", Settings.UseGlossary, Settings.CacheEnabled, Settings.ProtectControlCodes,
             Settings.UsageBudgetTokens, Settings.UsagePromptTokensTotal, Settings.UsageCompletionTokensTotal, Settings.UsageRequestsTotal,
-            _lastObservedAvgRequestMs?.ToString("R", CultureInfo.InvariantCulture) ?? "");
+            _lastObservedAvgRequestMs?.ToString("R", CultureInfo.InvariantCulture) ?? "",
+            Cache.Count.ToString(CultureInfo.InvariantCulture), TranslationMemoryStore.Shared.Enabled.ToString(),
+            tmStamp, Settings.SourceLang ?? "", Settings.TargetLang ?? "", Settings.FallbackAllowPaidProviders.ToString(),
+            string.Join(",", Settings.FallbackProviderIds ?? new List<string>()));
     }
 }

@@ -97,6 +97,8 @@ public partial class MainViewModel
             LocalServerRunning = true;
             LocalServerStatus = $"运行中 · {LocalServerUrl} · {TranslationProviders.NameOf(Settings.ProviderId)}";
             StatusText = "本机翻译服务已启动：" + LocalServerUrl;
+            // H2：本机服务启停影响实时补译宿主会话；通知已打开的内嵌宿主重新安装/释放 H2 桥。
+            SyncRealtimeFallbackHostsAfterServerChange();
         }
         catch (Exception ex)
         {
@@ -115,6 +117,7 @@ public partial class MainViewModel
             LocalServerRunning = false;
             LocalServerStatus = "已停止";
             StatusText = "本机翻译服务已停止";
+            SyncRealtimeFallbackHostsAfterServerChange();
         }
         catch (Exception ex)
         {

@@ -1,0 +1,5 @@
+{"port":18980,"delayMs":200,"type":"ready","at":"2026-12-20T03:25:03.3305984+00:00","monoMs":121176046}
+{"seq":1,"path":"/v1/chat/completions","method":"POST","active":1,"texts":["古い門は内側から施錠されている。"],"langLine":"源语言：日语；目标语言：简体中文","type":"request","at":"2026-12-20T03:38:26.2323563+00:00","monoMs":121978937}
+{"seq":1,"count":1,"completedAt":"2026-12-20T03:38:26.4734733+00:00","elapsedMs":242,"promptTokens":110,"completionTokens":55,"totalTokens":165,"type":"response","at":"2026-12-20T03:38:26.4734943+00:00","monoMs":121979187}
+{"seq":2,"path":"/v1/chat/completions","method":"POST","active":1,"texts":["古い門は内側から施錠されている。"],"langLine":"源语言：日语；目标语言：简体中文","type":"request","at":"2026-12-20T03:42:39.7762231+00:00","monoMs":122232484}
+{"seq":2,"count":1,"completedAt":"2026-12-20T03:42:39.9781432+00:00","elapsedMs":202,"promptTokens":110,"completionTokens":55,"totalTokens":165,"type":"response","at":"2026-12-20T03:42:39.9781640+00:00","monoMs":122232687}

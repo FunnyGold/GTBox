@@ -37,6 +37,10 @@ public partial class MainViewModel
     private bool _findReplaceUseRegex;
     private bool _findReplaceProtectControlCodes = true;
     private int _findReplaceRegexTimeoutMs = FindReplaceEngine.DefaultRegexTimeoutMs;
+    private bool _findReplaceScopeAllProject = true;
+    // F-25 新 Shell：翻译中心列表由 Shell 本地筛选（筛选 chip/搜索框）并从全量项目构建，不再同步 VM 旧 Segments。
+    // Shell 每次刷新列表后把当前可见（已筛选/截断）条数写入这里，供范围说明与预览警告使用。
+    private int? _findReplaceCurrentFilteredCount;
 
     /// <summary>数据被本模块改动并成功保存后触发（在调用线程/await 恢复线程上）。Shell 可订阅它刷新自己的行集合。</summary>
     public event Action? ProofreadDataChanged;
@@ -87,6 +91,60 @@ public partial class MainViewModel
 
     /// <summary>未翻译（空白译文）条目总是跳过，不参与查找替换；此属性恒为 true，便于界面展示保护说明。</summary>
     public bool FindReplaceSkipUntranslated => true;
+
+    // ───────────── 查找替换范围（F-25） ─────────────
+
+    /// <summary>
+    /// 默认范围选择：true（默认）=整个项目（全量 project.Segments，不受当前筛选与界面 3000 条显示上限影响）；
+    /// false=可选的“当前筛选后的 Segments”。命令入口与新 Shell 默认走 <see cref="FindReplacePreviewForDefaultScope"/>；
+    /// 旧的 <see cref="FindReplacePreview"/> 无参/显式 scope 重载保持兼容语义，供既有调用方/测试使用。
+    /// </summary>
+    public bool FindReplaceScopeAllProject
+    {
+        get => _findReplaceScopeAllProject;
+        set
+        {
+            if (_findReplaceScopeAllProject == value) return;
+            _findReplaceScopeAllProject = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(FindReplaceScopeText));
+            OnFindReplaceOptionChanged();
+        }
+    }
+
+    /// <summary>当前默认范围的醒目说明（供界面就近展示；全项目/当前筛选两选一）。</summary>
+    public string FindReplaceScopeText
+    {
+        get
+        {
+            SyncProofreadProject();
+            var project = Project;
+            if (project is null) return "没有翻译项目";
+            var visible = _findReplaceCurrentFilteredCount ?? Segments.Count;
+            return _findReplaceScopeAllProject
+            ? $"整个项目：{project.Segments.Count:N0} 条（不受筛选/列表显示上限影响）"
+            : $"当前筛选范围：{visible:N0}/{project.Segments.Count:N0} 条（仅当前翻译列表筛选结果/显示上限内条目；恢复“整个项目范围”可处理全部）";
+        }
+    }
+
+    /// <summary>F-25：新 Shell 本地筛选后的当前列表条数（0..3000）。仅影响范围说明/子集警告；预览和实际扫描仍由调用方传入当前列表或全项目决定。</summary>
+    public void SetFindReplaceCurrentFilteredCount(int count)
+    {
+        count = Math.Max(0, count);
+        if (_findReplaceCurrentFilteredCount == count) return;
+        _findReplaceCurrentFilteredCount = count;
+        OnPropertyChanged(nameof(FindReplaceScopeText));
+    }
+
+    /// <summary>最近一次预览的范围警告（独立于长摘要，供界面醒目显示；无警告为空串）。</summary>
+    public string FindReplaceScopeWarning
+    {
+        get
+        {
+            SyncProofreadProject();
+            return _lastFindReplacePreview is { HasError: false } p && p.Warnings.Count > 0 ? string.Join(" ", p.Warnings) : "";
+        }
+    }
 
     // ───────────── 只读状态（供 UI 绑定） ─────────────
 
@@ -175,9 +233,9 @@ public partial class MainViewModel
     // ───────────── 命令（参数约定见 docs/evidence/p0-proofread-backend.md） ─────────────
 
     private RelayCommand? _findReplacePreviewCommand;
-    /// <summary>用当前选项对 VM 当前筛选后的 Segments 做一次预览；需要指定范围时在 code-behind 直接调用 FindReplacePreview(scope)。</summary>
+    /// <summary>用当前选项和 <see cref="FindReplaceScopeAllProject"/> 选定的范围（默认整个项目）做预览；新 Shell 与命令入口统一走这里。</summary>
     public RelayCommand FindReplacePreviewCommand => _findReplacePreviewCommand ??= new RelayCommand(
-        () => FindReplacePreview(),
+        () => FindReplacePreviewForDefaultScope(),
         () => { SyncProofreadProject(); return Project is not null && !_proofreadBusy; });
 
     private AsyncRelayCommand? _findReplaceApplyCommand;
@@ -193,24 +251,47 @@ public partial class MainViewModel
         () => { SyncProofreadProject(); return Project is not null && !_proofreadBusy && _findReplaceUndo.Count > 0; });
 
     private RelayCommand? _undoLastTranslationEditCommand;
-    /// <summary>参数：Segment 或 Segment.Id 字符串；省略时用 ProofreadSelectedSegment。也可直接 await UndoLastTranslationEditAsync(seg)。</summary>
+    /// <summary>
+    /// 参数：Segment 对象，或唯一匹配的 Segment.Id 字符串；重复 Id 的裸字符串会被拒绝（绝不猜第一条），请传 Segment 对象。
+    /// 省略参数时用 ProofreadSelectedSegment；显式参数解析失败时不会回退到选中项。也可直接 await UndoLastTranslationEditAsync(seg)。
+    /// </summary>
     public RelayCommand UndoLastTranslationEditCommand => _undoLastTranslationEditCommand ??= new RelayCommand(
         ExecuteUndoLastTranslationEditFromCommand,
         p =>
         {
             SyncProofreadProject();
-            var seg = ResolveProofreadSegment(p) ?? _proofreadSelectedSegment;
+            var seg = p is null ? _proofreadSelectedSegment : ResolveProofreadSegment(p);
             return Project is not null && !_proofreadBusy && seg is not null && CanUndoLastEditFor(seg);
         });
 
     // ───────────── 预览（只读，不改任何数据） ─────────────
 
     /// <summary>
-    /// 用 VM 当前选项生成预览并记为“待应用预览”。不修改任何 Segment、不写盘。
-    /// scope 为 null 时使用 VM 当前筛选后的 <see cref="Segments"/>（界面上可见的行，受 FilterIndex/LangFilterIndex/SearchText 与 3000 条上限影响）；
-    /// 新 Shell 的翻行列表不等于此集合，请把当前行集合（如 TranslateRows）或选中行显式传进来。
+    /// 兼容入口：用 VM 当前选项生成预览并记为“待应用预览”。不修改任何 Segment、不写盘。
+    /// scope 为 null 时沿用旧语义：VM 当前筛选后的 <see cref="Segments"/>（受 FilterIndex/LangFilterIndex/SearchText 与 3000 条上限影响）；
+    /// 非 null 时只处理显式传入的行集合。新调用方/默认全项目请用 <see cref="FindReplacePreviewForDefaultScope"/>。
     /// </summary>
     public PreviewModel FindReplacePreview(IEnumerable<Segment>? scope = null)
+        => PreviewFindReplace(scope, scope is null ? FindReplaceScopeKind.CurrentFiltered : FindReplaceScopeKind.Explicit);
+
+    /// <summary>
+    /// F-25 推荐的默认预览入口：<see cref="FindReplaceScopeAllProject"/> 为 true（默认）时扫描整个项目（全量 project.Segments，
+    /// 不受当前筛选或界面 3000 条显示上限影响）；为 false 时扫描当前筛选后的 <see cref="Segments"/>。
+    /// 预览与后续 <see cref="ApplyFindReplaceAsync"/> 使用同一份待应用预览及范围，摘要/警告明确标注实际范围。
+    /// </summary>
+    public PreviewModel FindReplacePreviewForDefaultScope(IEnumerable<Segment>? currentFilteredScope = null)
+    {
+        SyncProofreadProject();
+        var project = Project;
+        if (project is null) return PreviewFindReplace(Array.Empty<Segment>(), FindReplaceScopeKind.Explicit);
+        return _findReplaceScopeAllProject
+        ? PreviewFindReplace(project.Segments, FindReplaceScopeKind.AllProject)
+        : PreviewFindReplace((currentFilteredScope ?? Segments).ToList(), FindReplaceScopeKind.CurrentFiltered);
+    }
+
+    private enum FindReplaceScopeKind { Explicit, CurrentFiltered, AllProject }
+
+    private PreviewModel PreviewFindReplace(IEnumerable<Segment>? scope, FindReplaceScopeKind kind)
     {
         SyncProofreadProject();
         var project = Project;
@@ -220,17 +301,24 @@ public partial class MainViewModel
             return RememberPreview(none, "没有翻译项目。");
         }
 
-        var actualScope = scope ?? Segments;
-        var preview = FindReplaceEngine.Preview(project, actualScope, BuildFindReplaceOptions());
+    var actualScope = (scope ?? (kind == FindReplaceScopeKind.AllProject ? project.Segments : Segments)).ToList();
+    var preview = FindReplaceEngine.Preview(project, actualScope, BuildFindReplaceOptions());
 
-        if (scope is null && !preview.HasError)
+        if (!preview.HasError)
         {
-            var visible = Segments.Count;
             var total = project.Segments.Count;
-            if (visible < total && visible >= 3000)
-                preview.Warnings.Add($"当前范围是界面筛选后的前 {visible:N0} 条（项目共 {total:N0} 条，列表已截断）；如需处理全部条目请先清除筛选，或把完整行集合/谓词传给 FindReplacePreview。");
-            else if (visible < total)
-                preview.Warnings.Add($"当前范围仅是界面筛选后的 {visible:N0} 条（项目共 {total:N0} 条）；如需处理全部译文请先清除筛选或显式传入范围。");
+            if (kind == FindReplaceScopeKind.CurrentFiltered)
+            {
+        var visible = actualScope.Count;
+        if (visible < total && visible >= 3000)
+            preview.Warnings.Add($"当前范围是界面筛选后的前 {visible:N0} 条（项目共 {total:N0} 条，列表已截断）；如需处理全部条目请先清除筛选，或恢复默认的整个项目范围。");
+        else if (visible < total)
+            preview.Warnings.Add($"当前范围仅是界面筛选后的 {visible:N0} 条（项目共 {total:N0} 条）；如需处理全部译文请先清除筛选或恢复默认的整个项目范围。");
+            }
+            else if (kind == FindReplaceScopeKind.Explicit && preview.ScannedSegments < total)
+            {
+                preview.Warnings.Add($"当前范围仅是调用方显式传入的 {preview.ScannedSegments:N0} 条（项目共 {total:N0} 条），不是整个项目；如需处理全部译文请使用默认的整个项目范围。");
+            }
         }
 
         var summary = preview.Warnings.Count == 0
@@ -253,7 +341,9 @@ public partial class MainViewModel
     {
         _pendingFindReplacePreview = preview.HasChanges ? preview : null;
         _lastFindReplacePreview = preview;
-        _findReplaceSummary = summary;
+    _findReplaceSummary = summary;
+    OnPropertyChanged(nameof(FindReplaceScopeWarning));
+    OnPropertyChanged(nameof(FindReplaceScopeText));
         if (preview.HasError) StatusText = preview.Error;
         else if (preview.HasChanges) StatusText = "查找替换预览：" + preview.Summary + " 请确认后再应用。";
         else StatusText = preview.Summary;
@@ -331,8 +421,10 @@ public partial class MainViewModel
             foreach (var item in result.Batch.Items)
                 _proofreadJournal.Record(item.Segment, item.Before, item.After, "find-replace");
         }
-        _pendingFindReplacePreview = null;
-        _proofreadBusy = false;
+    _pendingFindReplacePreview = null;
+    // 查找替换已应用：旧预览明细不再代表当前数据，清掉避免 UI 继续显示陈旧的“苹果汁 → 梨汁”。
+    _lastFindReplacePreview = null;
+    _proofreadBusy = false;
 
         var tail = $"（已保存到项目文件；现在有 {_findReplaceUndo.Count} 批替换可撤销）";
         _findReplaceSummary = result.Summary + tail;
@@ -406,10 +498,13 @@ public partial class MainViewModel
             return result with { Success = false, Error = msg, Summary = msg, RestoredSegments = 0 };
         }
 
-        _findReplaceUndo.RemoveAt(_findReplaceUndo.Count - 1);
-        foreach (var item in result.RestoredItems)
-            _proofreadJournal.Record(item.Segment, item.After, item.Before, "undo-find-replace");
-        _proofreadBusy = false;
+    _findReplaceUndo.RemoveAt(_findReplaceUndo.Count - 1);
+    foreach (var item in result.RestoredItems)
+        _proofreadJournal.Record(item.Segment, item.After, item.Before, "undo-find-replace");
+    // 已撤销：旧预览明细同样过期，清掉；摘要/撤销态由下方通知刷新。
+    _pendingFindReplacePreview = null;
+    _lastFindReplacePreview = null;
+    _proofreadBusy = false;
         _findReplaceSummary = result.Summary + "（已保存到项目文件）";
         StatusText = _findReplaceSummary;
 
@@ -644,6 +739,8 @@ public partial class MainViewModel
         OnPropertyChanged(nameof(CanUndoFindReplace));
         OnPropertyChanged(nameof(FindReplaceUndoCount));
         OnPropertyChanged(nameof(FindReplaceUndoSummary));
+        OnPropertyChanged(nameof(FindReplaceScopeText));
+        OnPropertyChanged(nameof(FindReplaceScopeWarning));
         RaiseProofreadCommandStates();
     }
 
@@ -678,19 +775,39 @@ public partial class MainViewModel
 
     private Segment? ResolveProofreadSegment(object? parameter)
     {
-        if (parameter is Segment seg) return seg;
+        var project = Project;
+        if (project is null) return null;
+        if (parameter is Segment seg)
+            return IsInProject(project, seg) ? seg : null; // 只接受当前项目内的对象引用（不按 Id 猜）
         if (parameter is string id && !string.IsNullOrEmpty(id))
-            return Project?.Segments.FirstOrDefault(s => string.Equals(s.Id, id, StringComparison.Ordinal));
+        {
+            // 旧字符串参数兼容：若当前选中对象正好属于本项目且 Id 匹配，优先它（重复 Id 时不会误取首条）。
+            var selected = _proofreadSelectedSegment;
+            if (selected is not null && string.Equals(selected.Id, id, StringComparison.Ordinal) && IsInProject(project, selected))
+                return selected;
+            // 否则仅当项目内 Id 唯一匹配时才接受；重复 Id 无法确定目标 → 返回 null，由命令安全拒绝。
+            Segment? unique = null;
+            for (var i = 0; i < project.Segments.Count; i++)
+            {
+                var s = project.Segments[i];
+                if (!string.Equals(s.Id, id, StringComparison.Ordinal)) continue;
+                if (unique is not null) return null;
+                unique = s;
+            }
+            return unique;
+        }
         return null;
     }
 
     private void ExecuteUndoLastTranslationEditFromCommand(object? parameter)
     {
         SyncProofreadProject();
-        var seg = ResolveProofreadSegment(parameter) ?? _proofreadSelectedSegment;
+        var seg = parameter is null ? _proofreadSelectedSegment : ResolveProofreadSegment(parameter);
         if (seg is null)
         {
-            StatusText = "请先选中要撤销的单条译文。";
+            StatusText = parameter is null
+                ? "请先选中要撤销的单条译文。"
+                : "无法确定要撤销的单条译文（参数不属于当前项目，或 Id 重复无法唯一定位）；请传入选中的 Segment 对象。";
             return;
         }
         _ = UndoLastTranslationEditFromCommandAsync(seg);

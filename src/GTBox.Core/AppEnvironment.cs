@@ -148,6 +148,12 @@ public sealed class AppSettings
     public int TimeoutSeconds { get; set; } = 120;
     /// <summary>启动游戏后自动生成封面（素材优先，没有再截图）。</summary>
     public bool AutoCoverOnLaunch { get; set; } = true;
+    /// <summary>游戏库仅显示收藏（默认 false；旧 settings 缺该字段时按 false，保持显示全部）。</summary>
+    public bool LibraryFavoriteOnly { get; set; }
+    /// <summary>游戏库排序方式：0=收藏优先→最近启动→标题（默认）；1=最近启动→标题；2=名称 A→Z；3=名称 Z→A。旧 settings 缺字段按 0。</summary>
+    public int LibrarySortMode { get; set; }
+    /// <summary>游戏库是否显示已隐藏的游戏（默认 false，默认排除 Hidden=true；旧 settings 缺该字段按 false）。</summary>
+    public bool LibraryShowHidden { get; set; }
     /// <summary>送翻前保护控制码（\N[1]、%1、&lt;br&gt; 之类），翻完还原。</summary>
     public bool ProtectControlCodes { get; set; } = true;
     /// <summary>更新清单地址（默认 GitHub Release 的 latest/download）。</summary>
@@ -169,6 +175,13 @@ public sealed class AppSettings
     public bool ExportWithGlossary { get; set; } = true;
     /// <summary>本机翻译服务端口（只监听 127.0.0.1）。</summary>
     public int LocalServerPort { get; set; } = 8971;
+    /// <summary>
+    /// H2 实时补译（词典未命中的对话文本经本机翻译服务补译）总开关，默认 false。
+    /// 旧 settings 缺该字段时反序列化同样为 false，行为与旧版一致：不生成/不注入 H2 脚本、不激活 H2 端点。
+    /// 仅当本机翻译服务正在运行且 MV/MZ 运行时宿主注入成功后才实际生效；token 只存在内存，不落盘。
+    /// 按游戏覆盖留待后续。
+    /// </summary>
+    public bool RealtimeFallbackEnabled { get; set; }
     public int RetryCount { get; set; } = 2;
     public ExtractionOptions Extraction { get; set; } = new();
     public bool AutoBackupBeforePatch { get; set; } = true;

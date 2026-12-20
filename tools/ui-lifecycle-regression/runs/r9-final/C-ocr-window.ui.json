@@ -1,0 +1,159 @@
+{
+    "at":  "2026-12-20T05:47:19.8459884+08:00",
+    "name":  "GTBox 剪贴板翻译浮窗",
+    "aid":  "",
+    "texts":  [
+                  {
+                      "name":  "CLIPBOARD · 剪贴板取词",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "CLIPBOARD · 剪贴板取词",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "剪贴板翻译",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "剪贴板翻译",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "✕",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "✕",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "原文（OCR 可能有漏字/误读；可直接修改，再点“重新翻译”）",
+                      "aid":  "SourceLabel",
+                      "help":  "",
+                      "textPattern":  "原文（OCR 可能有漏字/误读；可直接修改，再点“重新翻译”）",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "译文 · 可选后按 Ctrl+C 复制，或点下方“复制译文”",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "译文 · 可选后按 Ctrl+C 复制，或点下方“复制译文”",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "剪贴板翻译状态",
+                      "aid":  "StatusText",
+                      "help":  "",
+                      "textPattern":  "剪贴板翻译状态",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "复制译文",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "复制译文",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "重新翻译",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "重新翻译",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "关闭",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "关闭",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "热键：剪贴板 Ctrl+Alt+Shift+F9 · 截图 OCR Ctrl+Alt+Shift+F8（只截你框选的区域，不自动保存；不写游戏文件）",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "热键：剪贴板 Ctrl+Alt+Shift+F9 · 截图 OCR Ctrl+Alt+Shift+F8（只截你框选的区域，不自动保存；不写游戏文件）",
+                      "offscreen":  false
+                  }
+              ],
+    "buttons":  [
+                    {
+                        "name":  "关闭剪贴板翻译",
+                        "aid":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  1208,
+                                     "y":  350,
+                                     "w":  31,
+                                     "h":  21
+                                 }
+                    },
+                    {
+                        "name":  "复制剪贴板译文",
+                        "aid":  "CopyButton",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  681,
+                                     "y":  701,
+                                     "w":  80,
+                                     "h":  29
+                                 }
+                    },
+                    {
+                        "name":  "重新翻译剪贴板",
+                        "aid":  "RetryButton",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  769,
+                                     "y":  701,
+                                     "w":  80,
+                                     "h":  29
+                                 }
+                    },
+                    {
+                        "name":  "关闭",
+                        "aid":  "",
+                        "enabled":  true,
+                        "offscreen":  false,
+                        "rect":  {
+                                     "x":  857,
+                                     "y":  701,
+                                     "w":  54,
+                                     "h":  29
+                                 }
+                    }
+                ],
+    "edits":  [
+                  {
+                      "name":  "剪贴板原文",
+                      "aid":  "SourceBox",
+                      "help":  "复制文本后按 Ctrl+Alt+Shift+F9 或点“重新翻译”再次翻译",
+                      "value":  "2468",
+                      "isReadOnly":  false,
+                      "enabled":  true,
+                      "offscreen":  false,
+                      "rect":  {
+                                   "x":  681,
+                                   "y":  419,
+                                   "w":  558,
+                                   "h":  72
+                               }
+                  },
+                  {
+                      "name":  "剪贴板译文",
+                      "aid":  "TargetBox",
+                      "help":  "",
+                      "value":  "【译】2468",
+                      "isReadOnly":  true,
+                      "enabled":  true,
+                      "offscreen":  false,
+                      "rect":  {
+                                   "x":  681,
+                                   "y":  517,
+                                   "w":  558,
+                                   "h":  128
+                               }
+                  }
+              ]
+}

@@ -19,6 +19,23 @@ public partial class MainViewModel
     private GamePatchExportResult? _lastGamePatchExport;
     private GamePatchImportResult? _lastGamePatchImport;
     private GamePatchImportResult? _lastGamePatchPreview;
+    private bool _gamePatchExactOnly;
+
+    /// <summary>
+    /// F-28 可选“仅精确匹配（File+Locator）”开关：默认 false = 现有行为（精确优先，精确未命中才按原文回填）；
+    /// true = 补丁预检/导入只接受 File+Locator+Original 精确命中，未精确命中的行保持未匹配、不回退按原文回填且不写任何段。
+    /// 仅会话级选项（不写入 AppSettings，不新增设置 key，旧 settings 完全兼容；每次启动默认关闭即保持现有安全策略）。
+    /// </summary>
+    public bool GamePatchExactOnly
+    {
+        get => _gamePatchExactOnly;
+        set
+        {
+            if (_gamePatchExactOnly == value) return;
+            _gamePatchExactOnly = value;
+            OnPropertyChanged();
+        }
+    }
 
     /// <summary>导出可分享汉化补丁包（交互式：选保存路径）。CanExecute: Project != null && !Busy。</summary>
     public AsyncRelayCommand ExportGamePatchCommand =>
@@ -80,11 +97,11 @@ public partial class MainViewModel
         return result;
     }
 
-    /// <summary>只读预检补丁包（同步读文件+校验+按当前项目计算匹配；不修改项目）。交互命令在后台线程调用它。</summary>
-    public GamePatchImportResult PreviewGamePatchImport(string path)
+    /// <summary>只读预检补丁包（同步读文件+校验+按当前项目计算匹配；不修改项目）。交互命令在后台线程调用它。未显式传 strategy 时沿用当前 <see cref="GamePatchExactOnly"/>。</summary>
+    public GamePatchImportResult PreviewGamePatchImport(string path, GamePatchImportStrategy? strategy = null)
     {
         var project = Project ?? throw new InvalidOperationException("没有已加载的翻译项目，无法预检补丁包");
-        var preview = GamePatch.Preview(path, project);
+        var preview = GamePatch.Preview(path, project, strategy ?? new GamePatchImportStrategy { ExactOnly = GamePatchExactOnly });
         LastGamePatchPreview = preview;
         LastGamePatchSummary = preview.Summary;
         return preview;
@@ -94,11 +111,13 @@ public partial class MainViewModel
     /// 纯方法导入：先完整校验补丁包（若传了 preview 还校验归档 SHA-256 未在预检后被替换），再合并到当前项目，
     /// await ProjectSaveQueue 落盘后刷新界面。已有译文默认保留（skipExisting）；strategy.ExistingPolicy="overwriteExisting" 可覆盖。
     /// 保存失败/冲突时 Core 已回滚内存并抛 GamePatchSaveException（绝不假成功）；本方法不修改游戏文件。
+    /// F-05：解压/SHA-256/匹配由 Core 在后台线程基于轻量快照计算，await 默认回到 UI 线程后才应用段落、入队保存并在下面刷新界面，
+    /// 因此确认导入后不会在 UI 线程同步卡住；await 之后（本方法内）的 VM 属性/集合刷新仍在 UI 线程。
     /// </summary>
     public async Task<GamePatchImportResult> ImportGamePatchAsync(string path, GamePatchImportResult? preview = null, GamePatchImportStrategy? strategy = null)
     {
         var project = Project ?? throw new InvalidOperationException("没有已加载的翻译项目，无法导入补丁包");
-        var result = await GamePatch.ImportAsync(path, project, strategy ?? new GamePatchImportStrategy(),
+        var result = await GamePatch.ImportAsync(path, project, strategy ?? new GamePatchImportStrategy { ExactOnly = GamePatchExactOnly },
             persist: p => ProjectSaveQueue.Enqueue(p, "import-game-patch"),
             expectedArchiveSha256: preview?.ArchiveSha256);
         LastGamePatchImport = result;
@@ -152,13 +171,19 @@ public partial class MainViewModel
         if (project is null) return;
         var path = Ui.PickFile("GTBox 汉化补丁包 (*.gtboxpatch;*.zip)|*.gtboxpatch;*.zip", "导入可分享汉化补丁包");
         if (string.IsNullOrWhiteSpace(path)) return;
+        // F-28：在交互开始处捕获一次模式，预检/确认文案/真正导入共用同一策略，避免中途切换导致预检与落盘不一致。
+        var exactOnly = GamePatchExactOnly;
+        var strategy = new GamePatchImportStrategy { ExactOnly = exactOnly };
 
         GamePatchImportResult preview;
         try
         {
             using var previewBusy = AcquireBusy("预检汉化补丁包");
             BusyText = "正在预检汉化补丁包…";
-            preview = await Task.Run(() => PreviewGamePatchImport(path));
+            // F-05：较重的读取/校验/匹配在后台线程；预检结果在 await 回到 UI 线程后再写入 VM 属性（不在后台线程触发 PropertyChanged）。
+            preview = await Task.Run(() => GamePatch.Preview(path, project, strategy));
+            LastGamePatchPreview = preview;
+            LastGamePatchSummary = preview.Summary;
         }
         catch (Exception ex)
         {
@@ -179,9 +204,33 @@ public partial class MainViewModel
                        !string.Equals(preview.GameIdHint, project.GameId, StringComparison.OrdinalIgnoreCase)
             ? "提示：补丁来自另一个项目（GameId 仅作提示，不作为信任/匹配依据）。\n"
             : "";
+        // F-28：明确区分精确匹配与按原文回填（泛匹配），并提示跨文件/多候选/多译文风险；默认匹配策略不变。
+        var fallbackRisk = "";
+        if (preview.ExactOnly)
+        {
+            fallbackRisk = "· 匹配模式：仅精确匹配（File+Locator），只接受 File+Locator+原文 精确命中的行；未精确命中的行保持未匹配、不回退按原文回填，也不会写入任何段\n" +
+                           $"· 行匹配分项：精确匹配（File+Locator）{preview.MatchedExact} 行 / 按原文回填 {preview.MatchedByOriginalFallback} 行\n";
+        }
+        else if (preview.MatchedByOriginalFallback > 0)
+        {
+            var risks = new List<string>();
+            if (preview.FallbackCrossFileRows > 0) risks.Add($"跨文件 {preview.FallbackCrossFileRows} 行");
+            if (preview.FallbackCrossLocatorRows > 0) risks.Add($"位置(Locator)不同 {preview.FallbackCrossLocatorRows} 行");
+            if (preview.FallbackMultiCandidateRows > 0) risks.Add($"一行命中多段 {preview.FallbackMultiCandidateRows} 行");
+            if (preview.FallbackAmbiguousRows > 0) risks.Add($"同原文已有多种译文 {preview.FallbackAmbiguousRows} 行");
+            fallbackRisk = $"· 行匹配分项：精确匹配（File+Locator）{preview.MatchedExact} 行 / 按原文回填 {preview.MatchedByOriginalFallback} 行\n" +
+                           $"  – 精确匹配命中 {preview.ExactMatchedSegments} 段；按原文回填命中 {preview.FallbackMatchedSegments} 段，其中预计写入 {preview.FallbackChangedSegments} 段\n" +
+                           "  – 风险提示：按原文回填只按相同原文匹配、忽略文件/位置/上下文，可能串到不同角色/上下文的同原文段；" +
+                           (risks.Count > 0 ? "本次涉及：" + string.Join("、", risks) + "。请仔细核对。" : "请仔细核对。") + "\n";
+        }
+        else
+        {
+            fallbackRisk = $"· 行匹配分项：精确匹配（File+Locator）{preview.MatchedExact} 行 / 按原文回填 {preview.MatchedByOriginalFallback} 行\n";
+        }
         var msg = $"补丁包已通过完整性校验（来源：{(string.IsNullOrWhiteSpace(preview.GameTitle) ? "未命名" : preview.GameTitle)}，{preview.SourceLang} → {preview.TargetLang}）。\n{hintLine}\n" +
                   $"预检结果：\n" +
                   $"· 补丁共 {preview.RowsTotal} 行，匹配当前项目 {preview.Matched} 行；未匹配忽略 {preview.Missing} 行\n" +
+                  fallbackRisk +
                   $"· 未译将被填充：{preview.Filled} 条\n" +
                   $"· 已有译文不同、将被保留（默认 skipExisting）：{preview.ExistingKept} 条\n" +
                   $"· 已有译文与补丁相同（无需改动）：{preview.AlreadySame} 条\n" +
@@ -194,7 +243,7 @@ public partial class MainViewModel
         BusyText = "正在导入汉化补丁包…";
         try
         {
-            var r = await ImportGamePatchAsync(path, preview, new GamePatchImportStrategy());
+            var r = await ImportGamePatchAsync(path, preview, strategy);
             Ui.Info(r.Summary + "\n\n已保存到当前项目；需要时请点「写回游戏文件…」将译文应用到游戏。");
         }
         catch (Exception ex)

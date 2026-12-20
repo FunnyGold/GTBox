@@ -80,16 +80,30 @@ public partial class MainViewModel
         private set { _lastAssetPackImport = value; OnPropertyChanged(); }
     }
 
-    /// <summary>VM 默认导入策略：术语只新增不覆盖（锁定条目始终保护），项目级术语/TM 绑定到当前选中游戏。</summary>
-    public AssetPackImportStrategy DefaultAssetPackImportStrategy(bool dryRun = false) => new()
+    /// <summary>
+    /// VM 默认导入策略（F-29）：资产包导入同样遵循术语表页的“导入仅新增/导入范围”设置——
+    /// GlossaryImportAddOnly=true → 术语冲突 skip（仅新增），false → overwrite（覆盖未锁定条目；锁定条目始终保护）；
+    /// Settings.GlossaryImportScope：all→all、global→global、game（或 project）→project（映射到当前选中游戏）。
+    /// TM 仍绑定到当前选中游戏，不写入机翻缓存。
+    /// </summary>
+    public AssetPackImportStrategy DefaultAssetPackImportStrategy(bool dryRun = false)
     {
-        GlossaryConflict = "skip",
-        GlossaryScope = "all",
-        TmScope = "project",
-        CurrentGameId = SelectedGame?.Id,
-        CurrentGameTitle = SelectedGame?.DisplayTitle,
-        DryRun = dryRun
-    };
+        var scope = (Settings.GlossaryImportScope ?? "all").Trim().ToLowerInvariant() switch
+        {
+            "global" => "global",
+            "game" or "project" => "project",
+            _ => "all"
+        };
+        return new AssetPackImportStrategy
+        {
+            GlossaryConflict = Settings.GlossaryImportAddOnly ? "skip" : "overwrite",
+            GlossaryScope = scope,
+            TmScope = "project",
+            CurrentGameId = SelectedGame?.Id,
+            CurrentGameTitle = SelectedGame?.DisplayTitle,
+            DryRun = dryRun
+        };
+    }
 
     /// <summary>
     /// 纯方法导出：生成 .gtbpack（临时文件 → 原子落盘）。只读当前项目已译段落 + 术语表 + 独立人工 TM；不读取机翻缓存/设置/密钥。
@@ -176,10 +190,36 @@ public partial class MainViewModel
         try { info = await Task.Run(() => AssetPack.ReadAndVerify(path)); }
         catch (Exception ex) { Ui.Error("读取资产包失败（未修改任何数据）：" + ex.Message); return; }
         var titleLine = string.IsNullOrWhiteSpace(info.Manifest.GameTitle) ? "" : $"来源游戏：{info.Manifest.GameTitle}\n";
+        var strategy = DefaultAssetPackImportStrategy();
+        AssetPackImportResult preview;
+        try
+        {
+            // F-29：确认前按“即将生效的同一策略”只读预检，在文案中展示预计新增/更新/跳过，避免误解。
+            preview = await Task.Run(() => AssetPack.Import(path, Glossary, TranslationMemoryStore.Shared,
+                DefaultAssetPackImportStrategy(dryRun: true)));
+        }
+        catch (Exception ex)
+        {
+            Ui.Error("预检资产包失败（未修改任何数据）：" + ex.Message);
+            return;
+        }
+        var scopeText = strategy.GlossaryScope switch
+        {
+            "global" => "只导入全局术语（包内项目级术语跳过）",
+            "project" => SelectedGame is null
+                ? "只导入项目级术语（当前未选中游戏：项目级术语将因无当前项目而跳过）"
+                : $"只导入项目级术语（映射到当前选中游戏《{SelectedGame.DisplayTitle}》；包内全局术语跳过）",
+            _ => "全部（全局术语保持全局 + 项目级术语映射到当前选中游戏）"
+        };
+        var conflictText = strategy.GlossaryConflict == "overwrite"
+            ? "覆盖未锁定条目（已有且不同的非锁定条目会被更新；已锁定条目始终保护）"
+            : "仅新增（已有同原文同作用域条目保持不变；已锁定条目始终保护）";
         var msg = $"资产包格式 v{info.Manifest.FormatVersion}，已通过完整性校验。\n{titleLine}" +
-                  $"术语 {info.Glossary.Count} 条；翻译记忆 {info.Tm.Count} 条。\n\n" +
-                  "导入方式：\n" +
-                  "· 术语：已有同名条目只新增、不覆盖；已锁定条目始终保护；\n" +
+                  $"包内术语 {info.Glossary.Count} 条；翻译记忆 {info.Tm.Count} 条。\n\n" +
+                  "导入方式（遵循术语表页当前的“导入仅新增 / 导入范围”设置）：\n" +
+                  $"· 术语范围：{scopeText}；\n" +
+                  $"· 术语冲突：{conflictText}；\n" +
+                  $"· 按当前策略预计：{preview.Summary}\n" +
                   "· 翻译记忆：存入独立人工记忆库（不写入机翻缓存），绑定到当前选中游戏；\n" +
                   "· 不会调用翻译服务、不消耗额度、不改动已有机翻缓存。\n\n确认导入吗？";
         if (!Ui.Confirm(msg, "导入资产包")) return;
@@ -188,7 +228,8 @@ public partial class MainViewModel
         BusyText = "正在导入资产包…";
         try
         {
-            var r = await ImportAssetPackAsync(path, DefaultAssetPackImportStrategy());
+            // 使用确认时预检并展示的同一策略（不在确认后因设置/选中游戏变化而改变行为）。
+            var r = await ImportAssetPackAsync(path, strategy);
             Ui.Info(r.Summary + "\n\n已导入的翻译记忆只在「翻译记忆」开启时生效（默认开启）；" +
                     "翻译时按当前项目 + 源/目标语言对 + 原文精确匹配，命中后不再请求翻译引擎。");
         }

@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json;
 
 namespace GTBox.Core.Runtime;
@@ -592,5 +593,211 @@ public static class H2RealtimeBridge
         var opt = options ?? new H2RealtimeOptions();
         var json = JsonSerializer.Serialize(opt, JsonOpts);
         return Template.Replace("__H2_CONFIG_JSON__", json);
+    }
+}
+
+/// <summary>
+/// H2 宿主会话：把本机服务端的 <see cref="GTBox.Core.Server.H2RealtimeOptions"/> 与注入页面的客户端桥配置绑定在一起。
+/// 持有期间服务端 H2 端点已激活（Enabled=true，Token 为刚轮换的随机会话 token）；
+/// Dispose 时禁用端点并清空 token（旧 token 立刻失效）。ToString 永不包含 token 或脚本正文。
+/// 注意：同一服务端 options 被新会话接管后，旧会话只能由宿主通过 VM 释放逻辑 Detach，不能直接 Dispose，
+/// 否则会误关新会话的端点（见 HostBridge.Release 的引用判断）。
+/// </summary>
+public sealed class H2RealtimeHostSession : IDisposable
+{
+    private readonly object _gate = new();
+    private GTBox.Core.Server.H2RealtimeOptions? _serverOptions;
+    private string? _script;
+    private bool _disposed;
+
+    /// <summary>本机 H2 专用端点（只含回环地址与端口，不含 token）。</summary>
+    public string Endpoint { get; }
+    public int Port { get; }
+    /// <summary>按源语言生成的客户端 sourcePattern（只匹配应送实时补译的原文）。</summary>
+    public string SourcePattern { get; }
+
+    /// <summary>可执行注入脚本；释放后返回空串。脚本内含本会话 token，绝不能写日志/状态/磁盘。</summary>
+    public string Script
+    {
+        get { lock (_gate) return _disposed ? "" : (_script ?? ""); }
+    }
+
+    public bool IsDisposed { get { lock (_gate) return _disposed; } }
+
+    /// <summary>服务端 H2 端点当前是否真的激活（Enabled && 可用 token）。只暴露布尔，不暴露 token。</summary>
+    public bool IsActive
+    {
+        get { lock (_gate) return !_disposed && _serverOptions is { IsActive: true }; }
+    }
+
+    /// <summary>当前会话 token 长度（仅长度，供状态/测试断言，不暴露 token 内容）。</summary>
+    public int TokenLength
+    {
+        get { lock (_gate) return _disposed ? 0 : (_serverOptions?.Token.Length ?? 0); }
+    }
+
+    internal H2RealtimeHostSession(GTBox.Core.Server.H2RealtimeOptions serverOptions, string script, string endpoint, int port, string sourcePattern)
+    {
+        _serverOptions = serverOptions;
+        _script = script;
+        Endpoint = endpoint;
+        Port = port;
+        SourcePattern = sourcePattern;
+    }
+
+    /// <summary>禁用服务端 H2 端点并清空 token / 脚本；可重复调用，返回本次调用是否真正释放。</summary>
+    public bool Release()
+    {
+        lock (_gate)
+        {
+            if (_disposed) return false;
+            _disposed = true;
+            _script = null;
+            var opts = _serverOptions;
+            _serverOptions = null;
+            if (opts is not null)
+            {
+                lock (opts)
+                {
+                    opts.Enabled = false;
+                    opts.Token = "";
+                }
+            }
+            return true;
+        }
+    }
+
+    public void Dispose() => Release();
+
+    /// <summary>该会话是否仍绑定在这个服务端 options 上（本机翻译服务重启后会换成新实例 → false）。</summary>
+    internal bool Owns(GTBox.Core.Server.H2RealtimeOptions options)
+    {
+        lock (_gate) return !_disposed && ReferenceEquals(_serverOptions, options);
+    }
+
+    /// <summary>已被新会话接管时由宿主协调器调用：只丢弃旧脚本与引用，绝不改服务端 options（那是新会话的）。</summary>
+    internal void Detach()
+    {
+        lock (_gate)
+        {
+            _disposed = true;
+            _script = null;
+            _serverOptions = null;
+        }
+    }
+
+    public override string ToString() => IsDisposed
+        ? "H2RealtimeHostSession(released)"
+        : $"H2RealtimeHostSession(active={IsActive}, endpoint={Endpoint})";
+}
+
+/// <summary>
+/// H2 宿主接线核心（与 WPF/WebView2 无关，可隔离测试）：
+/// 1) 把服务端 <see cref="GTBox.Core.Server.H2RealtimeOptions.RotateToken()"/> 得到的 32 位 hex token 填进客户端桥配置；
+/// 2) 生成 <see cref="H2RealtimeBridge.BuildScript"/> 脚本并校验回执；
+/// 3) 默认关闭：调用方（VM）未显式开启或后端未运行时根本不会调用 TryBegin。
+/// 日志/状态/返回值均不包含 token。
+/// </summary>
+public static class H2RealtimeHostBridge
+{
+    public const string TranslatePath = "/h2/translate";
+
+    public static string BuildEndpoint(int port) => $"http://127.0.0.1:{port}/h2/translate";
+
+    /// <summary>
+    /// 按源语言选择客户端 sourcePattern（决定哪些未命中原文会送去实时补译）：
+    /// 日→中：含假名/汉字/拉丁字母的原文（默认 [A-Za-z]{2,} 会跳过纯日文，这里按 spike 限制改成日文脚本检测）；
+    /// 中→外：汉字；韩→外：谚文；其它（含英→中）：默认 [A-Za-z]{2,}。目标语言由服务端 Settings.TargetLang 决定，无需传给客户端。
+    /// </summary>
+    public static string BuildSourcePattern(string? sourceLang)
+    {
+        var lang = (sourceLang ?? "").Trim().ToLowerInvariant();
+        var primary = lang.Split('-', '_')[0];
+        return primary switch
+        {
+            "ja" or "jp" => @"[\u3040-\u30ff\u4e00-\u9fffA-Za-z]",
+            "zh" or "cn" => @"[\u4e00-\u9fff]",
+            "ko" or "kr" => @"[\uac00-\ud7af]",
+            _ => @"[A-Za-z]{2,}"
+        };
+    }
+
+    /// <summary>
+    /// 开启一次宿主 H2 会话：原子地轮换服务端 token + Enabled=true，并生成对应客户端桥脚本。
+    /// 后端未就绪（options 为 null / 端口非法）时返回 null 且不激活任何状态；脚本生成失败会回滚为禁用并清 token。
+    /// </summary>
+    public static H2RealtimeHostSession? TryBegin(GTBox.Core.Server.H2RealtimeOptions? serverOptions, int port, string? sourceLang)
+    {
+        if (serverOptions is null || port < 1 || port > 65535) return null;
+        var endpoint = BuildEndpoint(port);
+        var pattern = BuildSourcePattern(sourceLang);
+        lock (serverOptions)
+        {
+            var token = serverOptions.RotateToken();
+            serverOptions.Enabled = true;
+            try
+            {
+                var client = new H2RealtimeOptions
+                {
+                    Enabled = true,
+                    AutoInstall = true,
+                    Endpoint = endpoint,
+                    Token = token,
+                    SourcePattern = pattern
+                };
+                var script = H2RealtimeBridge.BuildScript(client);
+                if (string.IsNullOrEmpty(script) || !script.Contains(endpoint, StringComparison.Ordinal))
+                    throw new InvalidOperationException("empty script");
+                return new H2RealtimeHostSession(serverOptions, script, endpoint, port, pattern);
+            }
+            catch
+            {
+                serverOptions.Enabled = false;
+                serverOptions.Token = "";
+                return null;
+            }
+        }
+    }
+
+    /// <summary>
+    /// 解析 H2RealtimeBridge 脚本在 WebView2 ExecuteScriptAsync 中的返回值（可能是多层 JSON 字符串包裹，或脚本异常 JSON）。
+    /// 只接受 ok=true 且 enabled=true 的回执；wrapped=false 表示 Window_Message 原型尚未加载，客户端会自行重试挂载
+    /// （宿主可记已安装并显示“等待引擎加载”）。out error 只含受限错误码（小写字母/数字/_/-），不回显页面数据/配置/token。
+    /// </summary>
+    public static bool TryParseReceipt(string? raw, out bool ok, out bool enabled, out bool wrapped, out string error)
+    {
+        ok = false; enabled = false; wrapped = false; error = "";
+        var text = RuntimeInjectionReceipt.Unwrap(raw);
+        if (string.IsNullOrWhiteSpace(text)) { error = "empty_receipt"; return false; }
+        try
+        {
+            using var doc = JsonDocument.Parse(text);
+            if (doc.RootElement.ValueKind != JsonValueKind.Object) { error = "bad_receipt"; return false; }
+            var root = doc.RootElement;
+            // WebView2 在脚本异常时返回 {"exceptionDetails":...}：直接判为坏回执，不采信其中任何字段。
+            if (root.TryGetProperty("exceptionDetails", out _)) { error = "bad_receipt"; return false; }
+            ok = root.TryGetProperty("ok", out var okEl) && okEl.ValueKind == JsonValueKind.True;
+            enabled = root.TryGetProperty("enabled", out var enEl) && enEl.ValueKind == JsonValueKind.True;
+            wrapped = root.TryGetProperty("wrapped", out var wrEl) && wrEl.ValueKind == JsonValueKind.True;
+            if (root.TryGetProperty("error", out var errEl) && errEl.ValueKind == JsonValueKind.String)
+            {
+                var rawErr = errEl.GetString() ?? "";
+                var sb = new StringBuilder();
+                foreach (var c in rawErr)
+                {
+                    if (sb.Length >= 40) break;
+                    if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_' || c == '-') sb.Append(c);
+                }
+                error = sb.ToString();
+            }
+            if (!ok && error.Length == 0) error = "not_ok";
+            if (ok && !enabled && error.Length == 0) error = "not_enabled";
+            return ok && enabled;
+        }
+        catch (JsonException)
+        {
+            error = "bad_receipt";
+            return false;
+        }
     }
 }

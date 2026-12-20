@@ -29,6 +29,17 @@ public sealed class ClipboardTranslateResult
     public long PromptTokens { get; init; }
     public long CompletionTokens { get; init; }
     public long TotalTokens { get; init; }
+    /// <summary>F-07：本次请求所有尝试（含回退失败尝试）实际入账总账的 tokens；旧 TotalTokens 仍只描述最后一次尝试。</summary>
+    public long BilledPromptTokens { get; init; }
+    public long BilledCompletionTokens { get; init; }
+    public long BilledTotalTokens { get; init; }
+    public int BilledRequests { get; init; }
+    /// <summary>本次请求尝试次数 / 其中回退次数 / 是否由备用引擎成功；用于状态行说明真实消耗与最终引擎。</summary>
+    public int Attempts { get; init; }
+    public int FallbackAttempts { get; init; }
+    public bool FallbackUsed { get; init; }
+    /// <summary>实际返回译文的引擎名（可能不是开始时快照的主引擎，尤其回退成功时）。</summary>
+    public string ActualProviderName { get; init; } = "";
     /// <summary>整个调用耗时（毫秒，含校验/等闸门/请求）。</summary>
     public long ElapsedMs { get; init; }
     /// <summary>本次调用开始时快照的服务商显示名（如「OpenAI 兼容接口（推荐）」）。</summary>
@@ -124,7 +135,9 @@ public sealed partial class MainViewModel
             if (r.Ok)
             {
                 return ClipboardOk(r.Text, sourceText, server.CacheHits > 0, providerName, sw,
-                    r.PromptTokens, r.CompletionTokens, r.TotalTokens);
+                    r.PromptTokens, r.CompletionTokens, r.TotalTokens,
+                    r.BilledPromptTokens, r.BilledCompletionTokens, r.BilledTotalTokens, r.BilledRequests,
+                    r.Attempts, r.FallbackAttempts, r.FallbackUsed, r.ProviderName);
             }
             if (ct.IsCancellationRequested)
                 return ClipboardCanceled(sourceText, providerName, sw);
@@ -185,10 +198,15 @@ public sealed partial class MainViewModel
     }
 
     private static ClipboardTranslateResult ClipboardOk(string text, string sourceText, bool cacheHit, string providerName,
-        Stopwatch sw, long prompt, long completion, long total) => new()
+        Stopwatch sw, long prompt, long completion, long total,
+        long billedPrompt = 0, long billedCompletion = 0, long billedTotal = 0, int billedRequests = 0,
+        int attempts = 0, int fallbackAttempts = 0, bool fallbackUsed = false, string actualProviderName = "") => new()
     {
         Ok = true, Text = text, Error = "", SourceText = sourceText, CacheHit = cacheHit,
         PromptTokens = prompt, CompletionTokens = completion, TotalTokens = total,
+        BilledPromptTokens = billedPrompt, BilledCompletionTokens = billedCompletion, BilledTotalTokens = billedTotal,
+        BilledRequests = billedRequests, Attempts = attempts, FallbackAttempts = fallbackAttempts, FallbackUsed = fallbackUsed,
+        ActualProviderName = string.IsNullOrWhiteSpace(actualProviderName) ? providerName : actualProviderName,
         ElapsedMs = sw.ElapsedMilliseconds, ProviderName = providerName
     };
 

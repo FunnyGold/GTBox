@@ -1,0 +1,19 @@
+== B) F-07：反射 ConstructivistShellWindow.FormatTokenPart / FormatOcrTranslationInfo ==
+type=GTBox.App.Views.ConstructivistShellWindow assembly=GTBox ver=1.87.11.0
+FormatTokenPart signature: private static String FormatTokenPart(Int64 totalTokens, Int64 billedTotal, Int32 billedRequests, Int32 attempts, Boolean fallbackUsed, Boolean cacheHit)
+[PASS] F07-00 反射得到 FormatTokenPart(long totalTokens, long billedTotal, int billedRequests, int attempts, bool fallbackUsed, bool cacheHit) -> string
+[PASS] F07-01 普通单引擎 50+10=60 / billedRequests=1 / attempts=1 / fallback=false 显示“60 tokens” | input(total=60,billed=60,requests=1,attempts=1,fallback=false,hit=false) => '60 tokens'
+[PASS] F07-02 回退场景 billedTotal=60 / attempts=2 / fallbackUsed=true / billedRequests=2 显示“共 60 tokens（含回退尝试）” | => '共 60 tokens（含回退尝试）'
+[PASS] F07-03 回退场景旧 TotalTokens=0 但 billedTotal=60 时显示“共 60 tokens（含回退尝试）”而不是 0 | input(total=0,billed=60,requests=1,attempts=2,fallback=true,hit=false) => '共 60 tokens（含回退尝试）'
+[PASS] F07-04 单独 billedRequests=2 也显示“共 60 tokens（含回退尝试）” | => '共 60 tokens（含回退尝试）'
+[PASS] F07-05 单独 attempts=2 也显示“共 60 tokens（含回退尝试）” | => '共 60 tokens（含回退尝试）'
+[PASS] F07-06 缓存场景仍显示“缓存命中（0 token）” | => '缓存命中（0 token）'
+[PASS] F07-07 缓存命中分支优先于 billed/回退标志：有残留计数仍显示“缓存命中（0 token）” | => '缓存命中（0 token）'
+[PASS] F07-08 旧结果 billedTotal=0 时回退使用 TotalTokens=60 显示“60 tokens” | => '60 tokens'
+[PASS] F07-09 旧结果无 billed 但有回退标志时显示“共 60 tokens（含回退尝试）” | => '共 60 tokens（含回退尝试）'
+FormatOcrTranslationInfo: private static String FormatOcrTranslationInfo(OcrTranslateResult r, String lang)
+[PASS] F07-10 FormatOcrTranslationInfo 普通单引擎状态行末尾为“· 60 tokens” | actual='完成 · OCR ja-JP · 截图 12ms · 识别 34ms · 翻译 56ms · 主引擎 · 60 tokens'
+[PASS] F07-11 FormatOcrTranslationInfo 回退成功显示备用引擎且 token 段为“共 60 tokens（含回退尝试）” | actual='完成 · OCR ja-JP · 截图 12ms · 识别 34ms · 翻译 56ms · 备用引擎 · 共 60 tokens（含回退尝试）'
+[PASS] F07-12 FormatOcrTranslationInfo 缓存命中状态行末尾为“· 缓存命中（0 token）” | actual='完成 · OCR ja-JP · 截图 12ms · 识别 34ms · 翻译 56ms · 主引擎 · 缓存命中（0 token）'
+
+F07 SUMMARY passed=13 failed=0

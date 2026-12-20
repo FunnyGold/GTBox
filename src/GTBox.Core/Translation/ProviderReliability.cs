@@ -263,6 +263,42 @@ public static class ProviderFallback
         if (string.IsNullOrWhiteSpace(secret)) return text!;
         return text.Replace(secret!, "***", StringComparison.Ordinal);
     }
+
+    /// <summary>
+    /// F-35：脱敏错误文本中可能出现的所有已配置候选密钥（<see cref="AppSettings.Providers"/> 中非空且长度 ≥8 的 ApiKey），
+    /// 以及本次尝试的 <paramref name="currentSecret"/>（沿用 <see cref="ScrubSecret"/> 原语义：任意非空白密钥都替换）。
+    /// 不依赖错误来自哪个候选，避免主候选的错误回显备用候选密钥而漏脱敏；较长密钥优先替换，避免短密钥先命中后留下长密钥残片。
+    /// 空文本返回空串；无密钥配置时保持原文。
+    /// </summary>
+    public static string ScrubAllSecrets(AppSettings? settings, string? text, string? currentSecret = null)
+    {
+        var result = ScrubSecret(text, currentSecret);
+        if (string.IsNullOrEmpty(result)) return result;
+        var providers = settings?.Providers;
+        if (providers is null || providers.Count == 0) return result;
+        var secrets = new List<string>(providers.Count);
+        foreach (var provider in providers)
+        {
+            var key = provider?.ApiKey;
+            if (string.IsNullOrEmpty(key) || key.Length < 8 || string.IsNullOrWhiteSpace(key)) continue;
+            if (!secrets.Contains(key, StringComparer.Ordinal)) secrets.Add(key);
+        }
+        if (secrets.Count == 0) return result;
+        secrets.Sort((a, b) => b.Length.CompareTo(a.Length));
+        foreach (var secret in secrets)
+            result = result.Replace(secret, "***", StringComparison.Ordinal);
+        return result;
+    }
+
+    /// <summary>F-35：先对完整消息脱敏、再压成单行并限长；避免先 <see cref="Brief"/> 截断造成密钥残片或跨截断边界漏脱敏。</summary>
+    public static string BriefScrubbed(Exception? ex, AppSettings? settings, int max = 160, string? currentSecret = null)
+    {
+        if (ex is null) return "";
+        var s = (ex.Message ?? "").Replace("\r", " ").Replace("\n", " ").Trim();
+        s = ScrubAllSecrets(settings, s, currentSecret);
+        if (s.Length > max) s = s[..max] + "…";
+        return s;
+    }
 }
 
 public sealed class ProviderProbeResult
@@ -304,20 +340,38 @@ public sealed class ProviderProbeResult
 /// </summary>
 public static class ProviderHealthChecker
 {
-    public static async Task<List<ProviderProbeResult>> CheckChainAsync(
-        AppSettings settings, HttpClient? http = null, CancellationToken ct = default)
+    /// <summary>
+    /// 按当前配置检查主引擎 + 备用链连通性。
+    /// F-06：每个探针（正常完成、失败、超时或被取消）拿到的 usage 都会立即计入总账并落盘，
+    /// 不依赖本方法正常返回后由调用方保存；链在中途被取消或抛异常时已入账的 usage 不会丢。
+    /// </summary>
+    /// <param name="onUsageChanged">
+    /// 可选：探针 usage 入账并落盘后回调（可能在本方法所在线程同步触发），供 UI 刷新统计/去抖保存。
+    /// 不传也不影响落盘；回调抛异常只记日志，不会打断探测或掩盖取消/原始异常。
+    /// </param>
+    public static Task<List<ProviderProbeResult>> CheckChainAsync(
+        AppSettings settings, HttpClient? http = null, CancellationToken ct = default,
+        Action<AppSettings>? onUsageChanged = null)
+        => CheckChainAsync(settings, http, ct, onUsageChanged, TranslationProviders.Create);
+
+    /// <summary>F-06 隔离 harness 用：可注入探针 provider 工厂（例如模拟“已拿到 usage 后被取消”的探针）；生产调用走上面的公开重载。</summary>
+    internal static async Task<List<ProviderProbeResult>> CheckChainAsync(
+        AppSettings settings, HttpClient? http, CancellationToken ct, Action<AppSettings>? onUsageChanged,
+        Func<string, ITranslationProvider> providerFactory)
     {
         ArgumentNullException.ThrowIfNull(settings);
+        ArgumentNullException.ThrowIfNull(providerFactory);
         var plan = ProviderFallback.BuildPlan(settings);
         var ownsHttp = http is null;
         var timeoutSeconds = Math.Max(5, settings.TimeoutSeconds);
         var client = http ?? new HttpClient { Timeout = TimeSpan.FromSeconds(timeoutSeconds) };
         var results = new List<ProviderProbeResult>();
+        var usageTracker = new ProbeUsageTracker(settings, onUsageChanged);
         try
         {
-            results.Add(await ProbeAsync(plan.Primary, "主引擎", 0, settings, client, timeoutSeconds, ct));
+            results.Add(await ProbeAsync(plan.Primary, "主引擎", 0, settings, client, timeoutSeconds, ct, usageTracker, providerFactory));
             for (int i = 0; i < plan.Fallbacks.Count; i++)
-                results.Add(await ProbeAsync(plan.Fallbacks[i], $"备用 {i + 1}", i + 1, settings, client, timeoutSeconds, ct));
+                results.Add(await ProbeAsync(plan.Fallbacks[i], $"备用 {i + 1}", i + 1, settings, client, timeoutSeconds, ct, usageTracker, providerFactory));
             foreach (var sk in plan.Skipped)
             {
                 results.Add(new ProviderProbeResult
@@ -333,6 +387,8 @@ public static class ProviderHealthChecker
         }
         finally
         {
+            // F-06：正常返回、取消或中途异常的统一兜底：把已入账但尚未落盘的探针 usage 落盘并通知刷新（幂等）。
+            usageTracker.Flush();
             if (ownsHttp) client.Dispose();
         }
     }
@@ -343,7 +399,8 @@ public static class ProviderHealthChecker
     }
 
     private static async Task<ProviderProbeResult> ProbeAsync(
-        ProviderSettings ps, string role, int order, AppSettings settings, HttpClient client, int timeoutSeconds, CancellationToken ct)
+        ProviderSettings ps, string role, int order, AppSettings settings, HttpClient client, int timeoutSeconds, CancellationToken ct,
+        ProbeUsageTracker usageTracker, Func<string, ITranslationProvider> providerFactory)
     {
         ct.ThrowIfCancellationRequested();
         var name = SafeNameOf(ps.Id);
@@ -355,7 +412,7 @@ public static class ProviderHealthChecker
                 SkipReason = $"累计 token 已达预算上限（{UsageLedger.CumulativeTokens(settings):N0} / {settings.UsageBudgetTokens:N0}），未发起探测请求",
             };
         }
-        var provider = TranslationProviders.Create(ps.Id);
+        var provider = providerFactory(ps.Id) ?? TranslationProviders.Create(ps.Id);
         if (provider.RequiresApiKey && string.IsNullOrWhiteSpace(ps.ApiKey))
         {
             return new ProviderProbeResult
@@ -380,6 +437,7 @@ public static class ProviderHealthChecker
         Exception? error = null;
         bool ok = false;
         IReadOnlyList<string>? translated = null;
+        bool usageRecorded = false;
         try
         {
             translated = await provider.TranslateBatchAsync(new[] { sample }, src, dst, ctx, linked.Token);
@@ -388,24 +446,28 @@ public static class ProviderHealthChecker
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
+            // F-06：用户取消不再直接跳过记账：先由 finally 把本次探针已拿到的 usage 入账并落盘，再让取消继续向外传播。
             throw;
         }
         catch (Exception ex)
         {
             error = ex;
         }
-        sw.Stop();
-        long total = ctx.AccumulatedTotalTokens;
-        bool usageRecorded = false;
-        if (total > 0 || ctx.UsageResponseCount > 0)
+        finally
         {
-            usageRecorded = UsageLedger.Accumulate(settings, ctx);
+            // F-06：正常、失败、超时（linked 取消）与用户取消都走这里：每个探针的 usage 恰好入账一次，
+            // 并在当下落盘，后续探针被取消/链中途异常时已入账的 usage 不会随退出丢失。
+            sw.Stop();
+            usageRecorded = usageTracker.Record(ctx);
+            usageTracker.Flush();
         }
+        long total = ctx.AccumulatedTotalTokens;
         if (error is not null)
         {
             var kind = ProviderFallback.Classify(error, ct).ToString();
-            var summary = ProviderFallback.ScrubSecret(ProviderFallback.Brief(error, 220), ps.ApiKey);
-            Log.Warn($"连通性自检：{role}「{name}」不可用（{kind}，{sw.ElapsedMilliseconds} ms）：{ProviderFallback.ScrubSecret(ProviderFallback.Brief(error), ps.ApiKey)}");
+            // F-35：错误可能回显其它候选的密钥；统一按全部已配置候选 + 当前候选脱敏，先脱敏再限长。
+            var summary = ProviderFallback.BriefScrubbed(error, settings, 220, ps.ApiKey);
+            Log.Warn($"连通性自检：{role}「{name}」不可用（{kind}，{sw.ElapsedMilliseconds} ms）：{ProviderFallback.BriefScrubbed(error, settings, 160, ps.ApiKey)}");
             return new ProviderProbeResult
             {
                 ProviderId = ps.Id, ProviderName = name, Role = role, Order = order,
@@ -422,5 +484,56 @@ public static class ProviderHealthChecker
             PromptTokens = ctx.AccumulatedPromptTokens, CompletionTokens = ctx.AccumulatedCompletionTokens,
             TotalTokens = usageRecorded ? total : 0,
         };
+    }
+
+    /// <summary>
+    /// F-06：一次 CheckChainAsync 内探针 usage 的“入账一次 → 立刻落盘 → 通知宿主刷新”追踪器。
+    /// 只在链内顺序调用；Flush 幂等，可安全地在每个探针的 finally 与链的 finally 重复调用。
+    /// </summary>
+    private sealed class ProbeUsageTracker
+    {
+        private readonly AppSettings _settings;
+        private readonly Action<AppSettings>? _onUsageChanged;
+        private int _pendingFlush;
+
+        public ProbeUsageTracker(AppSettings settings, Action<AppSettings>? onUsageChanged)
+        {
+            _settings = settings;
+            _onUsageChanged = onUsageChanged;
+        }
+
+        /// <summary>把一个探针上下文累计的 usage 记入总账；无 usage 时不入账。每个 ctx 只调用一次。</summary>
+        public bool Record(ProviderContext ctx)
+        {
+            if (ctx is null) return false;
+            if (ctx.AccumulatedTotalTokens <= 0 && ctx.UsageResponseCount <= 0) return false;
+            bool recorded;
+            try
+            {
+                recorded = UsageLedger.Accumulate(_settings, ctx);
+            }
+            catch (Exception ex)
+            {
+                Log.Warn("连通性自检：探针 usage 入账失败：" + ProviderFallback.ScrubAllSecrets(_settings, ex.Message));
+                return false;
+            }
+            if (recorded) Interlocked.Exchange(ref _pendingFlush, 1);
+            return recorded;
+        }
+
+        /// <summary>把尚未落盘的探针 usage 立即落盘并通知宿主刷新统计；重复调用无副作用，自身绝不抛异常。</summary>
+        public void Flush()
+        {
+            if (Interlocked.CompareExchange(ref _pendingFlush, 0, 1) != 1) return;
+            // 先落盘（TryPersist 内部只记日志、不抛异常）；失败则保留待落盘标记，链退出时再重试一次。
+            if (!UsageLedger.TryPersist(_settings, "连通性自检保存探针 usage 总账"))
+                Interlocked.Exchange(ref _pendingFlush, 1);
+            if (_onUsageChanged is null) return;
+            try { _onUsageChanged(_settings); }
+            catch (Exception ex)
+            {
+                Log.Warn("连通性自检：探针 usage 已入账，但刷新统计回调失败：" + ProviderFallback.ScrubAllSecrets(_settings, ex.Message));
+            }
+        }
     }
 }

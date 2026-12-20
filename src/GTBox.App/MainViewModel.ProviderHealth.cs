@@ -87,7 +87,13 @@ public sealed partial class MainViewModel
         try
         {
             using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(Math.Max(10, Settings.TimeoutSeconds)) };
-            var results = await ProviderHealthChecker.CheckChainAsync(Settings, http, _cts?.Token ?? CancellationToken.None);
+            var results = await ProviderHealthChecker.CheckChainAsync(Settings, http, _cts?.Token ?? CancellationToken.None,
+                _ =>
+                {
+                    // F-06：探针 usage 已由 Core 入账并原子落盘；这里只刷新界面统计（取消/中途异常时也会触发）。
+                    try { RefreshStats(); }
+                    catch (Exception ex) { Log.Warn("连通性自检 usage 刷新统计失败：" + ex.Message); }
+                });
             ProviderHealthText = string.Join("\n", results.Select(r => r.DisplayText));
             var okCount = results.Count(r => r.Ok);
             var checkedCount = results.Count(r => !r.Skipped);

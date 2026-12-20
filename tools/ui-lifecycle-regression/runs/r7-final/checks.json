@@ -1,0 +1,25 @@
+{
+    "stamp":  "r7-final",
+    "at":  "2026-12-20T05:39:12.5583797+08:00",
+    "checks":  [
+                   {
+                       "id":  "RUN-ERROR",
+                       "desc":  "回归脚本未发生致命异常",
+                       "ok":  false,
+                       "detail":  "检测到已有 GTBox 进程 pid=34384，为避免干扰其它 UI 自动化，退出。",
+                       "at":  "2026-12-20T05:39:12.0404258+08:00"
+                   }
+               ],
+    "timeline":  [
+                     "05:39:11.413 FATAL: 检测到已有 GTBox 进程 pid=34384，为避免干扰其它 UI 自动化，退出。"
+                 ],
+    "pid":  0,
+    "auditRoot":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-lifecycle-regression",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-lifecycle-regression\\data",
+    "exe":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+    "exeFileVersion":  "1.87.4.0",
+    "exeProductVersion":  "1.87.4+8054f3ee8ace3cd4529681e6dca55fc90e49bd5f",
+    "exeMtime":  "2026-12-20T05:38:55.9226310+08:00",
+    "exeSha256":  "065ebb23a8e7aba6298b67fb52aaa3c4acbe749f279b0f4bda57f4f4c00d4cc6",
+    "dllMtime":  "2026-12-20T05:38:55.8998007+08:00"
+}

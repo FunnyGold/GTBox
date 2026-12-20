@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Input;
+using System.Runtime.InteropServices;
 
 namespace GTBox.App.Views;
 
@@ -9,6 +10,8 @@ public partial class ClipboardTranslateWindow : Window
     public event Action? RetryRequested;
     private string _lastSource = "";
     public bool IsOcrMode { get; private set; }
+    /// <summary>正在加载/识别/翻译中（按钮通常禁用）；若在途请求被新的 F8 取消并最终恢复旧窗，需要把旧加载态改成可重试提示。</summary>
+    public bool IsBusy { get; private set; }
     /// <summary>OCR 当前处于截图失败/无文字/识别失败等“重试应重新框选取词”的状态，而不是重译已有原文。</summary>
     public bool OcrRetryNeedsReselect { get; private set; }
     public string SourceText => SourceBox.Text ?? "";
@@ -23,6 +26,7 @@ public partial class ClipboardTranslateWindow : Window
     {
         IsOcrMode = false;
         OcrRetryNeedsReselect = false;
+        IsBusy = true;
         SourceLabel.Text = "原文（读取自剪贴板，只读）";
         SourceBox.IsReadOnly = true;
         _lastSource = source;
@@ -38,6 +42,7 @@ public partial class ClipboardTranslateWindow : Window
     {
         IsOcrMode = false;
         OcrRetryNeedsReselect = false;
+        IsBusy = false;
         SourceLabel.Text = "原文（读取自剪贴板，只读）";
         SourceBox.IsReadOnly = true;
         _lastSource = source;
@@ -53,6 +58,7 @@ public partial class ClipboardTranslateWindow : Window
     {
         IsOcrMode = false;
         OcrRetryNeedsReselect = false;
+        IsBusy = false;
         SourceLabel.Text = "原文（读取自剪贴板，只读）";
         SourceBox.IsReadOnly = true;
         _lastSource = source;
@@ -69,6 +75,7 @@ public partial class ClipboardTranslateWindow : Window
     {
         IsOcrMode = true;
         OcrRetryNeedsReselect = false;
+        IsBusy = true;
         SourceLabel.Text = "原文（OCR 识别中，可能漏字；识别完成后可直接修改再点“重新翻译”）";
         SourceBox.IsReadOnly = true;
         SourceBox.Text = "";
@@ -84,6 +91,7 @@ public partial class ClipboardTranslateWindow : Window
     {
         IsOcrMode = true;
         OcrRetryNeedsReselect = false;
+        IsBusy = true;
         SourceBox.IsReadOnly = false;
         TargetBox.Text = "";
         StatusText.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x6E, 0x67, 0x58));
@@ -97,6 +105,7 @@ public partial class ClipboardTranslateWindow : Window
     {
         IsOcrMode = true;
         OcrRetryNeedsReselect = !canRetranslate;
+        IsBusy = false;
         SourceLabel.Text = "原文（OCR 可能有漏字/误读；可直接修改，再点“重新翻译”）";
         SourceBox.IsReadOnly = !canRetranslate;
         _lastSource = source;
@@ -114,7 +123,9 @@ public partial class ClipboardTranslateWindow : Window
         {
             var text = TargetBox.Text ?? "";
             if (text.Length == 0) return;
-            Clipboard.SetText(text);
+            // F-33：剪贴板被其它进程短暂占用时最多重试 3 次、间隔 50ms；失败保留原“复制失败：原始异常消息”提示，
+            // 不改写译文框/原文框内容。
+            ClipboardRetryPolicy.Run(() => Clipboard.SetText(text));
             StatusText.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x6E, 0x67, 0x58));
             StatusText.Text = "已复制译文到剪贴板。";
         }

@@ -1,0 +1,5 @@
+{"port":18980,"delayMs":20,"type":"ready","at":"2026-12-20T07:57:59.1707323+00:00","monoMs":137551875}
+{"seq":1,"path":"/v1/chat/completions","method":"POST","active":1,"texts":["请输入主角的名字。"],"langLine":"源语言：日语；目标语言：简体中文","type":"request","at":"2026-12-20T07:58:25.2893312+00:00","monoMs":137578000}
+{"seq":1,"count":1,"completedAt":"2026-12-20T07:58:25.3557309+00:00","elapsedMs":67,"promptTokens":110,"completionTokens":55,"totalTokens":165,"type":"response","at":"2026-12-20T07:58:25.3557512+00:00","monoMs":137578062}
+{"seq":2,"path":"/v1/chat/completions","method":"POST","active":1,"texts":["境界の鐘は静かに鳴っている。"],"langLine":"源语言：日语；目标语言：简体中文","type":"request","at":"2026-12-20T07:59:07.2834397+00:00","monoMs":137620000}
+{"seq":2,"count":1,"completedAt":"2026-12-20T07:59:07.3045879+00:00","elapsedMs":21,"promptTokens":110,"completionTokens":55,"totalTokens":165,"type":"response","at":"2026-12-20T07:59:07.3046035+00:00","monoMs":137620015}

@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.87.4" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.87.15" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -296,8 +296,8 @@
                         </StackPanel>
                     </Grid>
 
-                    <!-- 筛选 chips（画板结构；筛选逻辑在后续批次逐项接回） -->
-                    <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,16,0,0">
+                    <!-- 筛选 chips + 仅显示收藏 + 显示已隐藏 + 排序方式；WrapPanel 在窄窗口自动换到下一行，不挤压既有 chips 或卡片区。 -->
+                    <WrapPanel Grid.Row="3" Margin="0,16,0,0" VerticalAlignment="Center">
                         <Button Tag="0" Click="OnLibraryFilterClick" Style="{StaticResource CButtonInk}" Padding="14,4" MinHeight="28" Margin="0,0,6,0">
                             <TextBlock x:Name="ChipAllText" Text="全部" FontSize="11.5" FontWeight="Bold"/>
                         </Button>
@@ -313,8 +313,32 @@
                         <Button Tag="4" Click="OnLibraryFilterClick" Style="{StaticResource CButtonPaper}" Padding="14,4" MinHeight="28" Margin="0,0,6,0">
                             <TextBlock x:Name="ChipBrokenText" Text="不可运行" Foreground="#17140F" FontSize="11.5" FontWeight="Bold"/>
                         </Button>
-                        <TextBlock Text="排序：最近添加 ↓" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="18,3,0,0"/>
-                    </StackPanel>
+                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding LibraryFavoriteOnly, Mode=TwoWay}"
+                                  Content="仅显示收藏" Margin="14,0,0,0" VerticalAlignment="Center"
+                                  Foreground="#17140F" ToolTip="只显示已收藏的游戏；关闭则显示全部。没有收藏时库页给出空态引导"
+                                  AutomationProperties.AutomationId="LibraryFavoriteOnlyCheck"
+                                  AutomationProperties.Name="仅显示收藏"/>
+                        <!-- 显示已隐藏：默认关闭（不显示 Hidden=true 项）；开启后隐藏项保持排序位置并带红色已隐藏标记。 -->
+                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding LibraryShowHidden, Mode=TwoWay}"
+                                  Content="显示已隐藏" Margin="12,0,0,0" VerticalAlignment="Center"
+                                  Foreground="#17140F" ToolTip="显示已隐藏的游戏（卡片带红色「已隐藏」标记，可点「取消隐藏」恢复）；关闭时隐藏项不出现在游戏库列表"
+                                  AutomationProperties.AutomationId="LibraryShowHiddenCheck"
+                                  AutomationProperties.Name="显示已隐藏"/>
+                        <ComboBox Style="{StaticResource CCombo}" Width="170" MinHeight="30" Height="30" Margin="12,0,0,0" VerticalAlignment="Center"
+                                  ItemsSource="{Binding LibrarySortOptions}" SelectedIndex="{Binding LibrarySortMode, Mode=TwoWay}"
+                                  ToolTip="选择游戏库排序方式（收藏优先 / 最近启动 / 名称 A→Z / 名称 Z→A）"
+                                  AutomationProperties.AutomationId="LibrarySortCombo"
+                                  AutomationProperties.Name="排序方式">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" Foreground="#17140F"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock Text="{Binding LibrarySortDescription}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="10,0,0,0"
+                                   AutomationProperties.AutomationId="LibrarySortDescription"
+                                   AutomationProperties.Name="{Binding LibrarySortDescription}"/>
+                    </WrapPanel>
 
                     <!-- 自定义标签筛选（有标签时才显示；横向滚动，不改变原有 5 个状态 chip 的布局）。 -->
                     <Grid x:Name="TagFilterBar" Grid.Row="4" Margin="0,12,0,0" Visibility="Collapsed"
@@ -432,14 +456,33 @@
                                                     <TextBlock Text="{Binding EngineName}" Foreground="#A69A82" FontSize="10.5" FontWeight="Bold"
                                                                HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="4"/>
                                                     <Image Source="{Binding CoverPath, Converter={StaticResource Cover}}" Stretch="UniformToFill"/>
+                                                    <!-- 已隐藏卡片封面底部的红色标记条；只在 Hidden=true 且开启「显示已隐藏」时可见。 -->
+                                                    <Border VerticalAlignment="Bottom" Background="#C8251C" Padding="0,1"
+                                                            Visibility="{Binding HiddenBadgeVisibility}"
+                                                            AutomationProperties.AutomationId="CardHiddenBadge"
+                                                            AutomationProperties.Name="已隐藏">
+                                                        <TextBlock Text="已隐藏" Foreground="#FFFFFF" FontSize="9.5" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                                    </Border>
                                                 </Grid>
                                             </Border>
                                             <StackPanel Grid.Column="2">
                                                 <Border Background="#17140F" Padding="8,2" HorizontalAlignment="Left">
                                                     <TextBlock Text="{Binding EngineName}" Foreground="#F5EEE0" FontFamily="Consolas" FontSize="9.5" FontWeight="Bold"/>
                                                 </Border>
-                                                <TextBlock Text="{Binding Title}" Foreground="#17140F" FontFamily="Microsoft YaHei" FontWeight="Bold" FontSize="15"
-                                                           Margin="0,8,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}"/>
+                                                <TextBlock Text="{Binding Title}" FontFamily="Microsoft YaHei" FontWeight="Bold" FontSize="15"
+                                                           Margin="0,8,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="#17140F"/>
+                                                            <Style.Triggers>
+                                                                <!-- 已隐藏卡片标题灰化（仅当开启「显示已隐藏」时这类卡片可见）。 -->
+                                                                <DataTrigger Binding="{Binding IsHidden}" Value="True">
+                                                                    <Setter Property="Foreground" Value="#8A8170"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
                                                 <TextBlock Text="{Binding Meta}" Foreground="#6E6758" FontSize="10.5" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
                                                 <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
                                                     <Rectangle Width="6" Height="6" Fill="{Binding StatusBrush}" VerticalAlignment="Center" Margin="0,0,5,0"/>
@@ -474,28 +517,92 @@
                                                     </ItemsControl.ItemTemplate>
                                                 </ItemsControl>
                                             </StackPanel>
-                                            <!-- 卡片右上角正方形「更多」；标题与徽标都在第 3 列内截断，不与按钮重叠。 -->
-                                            <Button Grid.Column="3" Width="38" Height="38" MinHeight="0" Padding="0"
-                                                    VerticalAlignment="Top" HorizontalAlignment="Right" Margin="4,0,0,0"
-                                                    Tag="{Binding}" Click="OnCardMoreClick" ToolTip="更多操作：标签、日区启动、从游戏库移除"
-                                                    FontSize="10.5" FontWeight="Bold"
-                                                    AutomationProperties.Name="更多操作" AutomationProperties.AutomationId="CardMoreButton">
-                                                <Button.Style>
-                                                    <Style TargetType="Button" BasedOn="{StaticResource CButtonPaper}">
-                                                        <Setter Property="Background" Value="#EFE6D4"/>
-                                                        <Setter Property="BorderBrush" Value="#17140F"/>
-                                                        <Setter Property="Foreground" Value="#17140F"/>
-                                                        <Style.Triggers>
-                                                            <Trigger Property="IsMouseOver" Value="True">
-                                                                <Setter Property="BorderBrush" Value="#C8251C"/>
-                                                                <Setter Property="Foreground" Value="#C8251C"/>
-                                                            </Trigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Button.Style>
-                                                <TextBlock Text="更多" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"
-                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                            </Button>
+                                            <!-- 卡片右上角「更多」与「收藏」同宽竖排（总高 68 < 封面 100），标题与徽标仍在第 3 列内截断，不与按钮重叠。 -->
+                                            <StackPanel Grid.Column="3" Orientation="Vertical" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="4,0,0,0">
+                                                <Button Width="52" Height="32" MinHeight="0" Padding="0"
+                                                        HorizontalAlignment="Right"
+                                                        Tag="{Binding}" Click="OnCardMoreClick" ToolTip="更多操作：标签、日区启动、从游戏库移除"
+                                                        FontSize="10.5" FontWeight="Bold"
+                                                        AutomationProperties.Name="更多操作" AutomationProperties.AutomationId="CardMoreButton">
+                                                    <Button.Style>
+                                                        <Style TargetType="Button" BasedOn="{StaticResource CButtonPaper}">
+                                                            <Setter Property="Background" Value="#EFE6D4"/>
+                                                            <Setter Property="BorderBrush" Value="#17140F"/>
+                                                            <Setter Property="Foreground" Value="#17140F"/>
+                                                            <Style.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter Property="BorderBrush" Value="#C8251C"/>
+                                                                    <Setter Property="Foreground" Value="#C8251C"/>
+                                                                </Trigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Button.Style>
+                                                    <TextBlock Text="更多" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Button>
+                                                <!-- 收藏：未收藏纸底黑边空心星；已收藏红底白字实心星（沿用构成主义红/墨/纸三色）。 -->
+                                                <Button Width="52" Height="32" MinHeight="0" Padding="0" Margin="0,4,0,0"
+                                                        HorizontalAlignment="Right" FontSize="10" FontWeight="Bold"
+                                                        Tag="{Binding}" Click="OnCardFavoriteClick"
+                                                        ToolTip="{Binding FavoriteToolTip}"
+                                                        AutomationProperties.AutomationId="CardFavoriteButton"
+                                                        AutomationProperties.Name="{Binding FavoriteAutomationName}">
+                                                    <Button.Style>
+                                                        <Style TargetType="Button" BasedOn="{StaticResource CButtonPaper}">
+                                                            <Setter Property="Background" Value="#EFE6D4"/>
+                                                            <Setter Property="Foreground" Value="#17140F"/>
+                                                            <Setter Property="BorderBrush" Value="#17140F"/>
+                                                            <Style.Triggers>
+                                                                <!-- 悬停先声明；已收藏的 DataTrigger 在后，同时命中时覆盖悬停色，保持红底白字可读。 -->
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter Property="BorderBrush" Value="#C8251C"/>
+                                                                    <Setter Property="Foreground" Value="#C8251C"/>
+                                                                </Trigger>
+                                                                <DataTrigger Binding="{Binding IsFavorite}" Value="True">
+                                                                    <Setter Property="Background" Value="#C8251C"/>
+                                                                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                                                                    <Setter Property="BorderBrush" Value="#17140F"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Button.Style>
+                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding FavoriteGlyph}" FontFamily="Segoe UI Symbol, Microsoft YaHei UI"
+                                                                   FontSize="10.5" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="{Binding FavoriteLabel}" FontSize="10" FontWeight="Bold"
+                                                                   Margin="2,0,0,0" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </Button>
+                                                <!-- 隐藏：未隐藏纸底黑边墨字；已隐藏墨底纸白字，按钮文字变「取消隐藏」。高度 24 最小化，三按钮总高 96 ≤ 封面 100，不改卡片高度。 -->
+                                                <Button Width="52" Height="24" MinHeight="0" Padding="0" Margin="0,4,0,0"
+                                                        HorizontalAlignment="Right" FontSize="9.5" FontWeight="Bold"
+                                                        Tag="{Binding}" Click="OnCardHideClick"
+                                                        ToolTip="{Binding HideToolTip}"
+                                                        AutomationProperties.AutomationId="CardHideButton"
+                                                        AutomationProperties.Name="{Binding HideAutomationName}">
+                                                    <Button.Style>
+                                                        <Style TargetType="Button" BasedOn="{StaticResource CButtonPaper}">
+                                                            <Setter Property="Background" Value="#EFE6D4"/>
+                                                            <Setter Property="Foreground" Value="#17140F"/>
+                                                            <Setter Property="BorderBrush" Value="#17140F"/>
+                                                            <Style.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter Property="BorderBrush" Value="#C8251C"/>
+                                                                    <Setter Property="Foreground" Value="#C8251C"/>
+                                                                </Trigger>
+                                                                <!-- 已隐藏声明在后：同时悬停时仍保持墨底纸白字可读。 -->
+                                                                <DataTrigger Binding="{Binding IsHidden}" Value="True">
+                                                                    <Setter Property="Background" Value="#17140F"/>
+                                                                    <Setter Property="Foreground" Value="#F5EEE0"/>
+                                                                    <Setter Property="BorderBrush" Value="#17140F"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Button.Style>
+                                                    <TextBlock Text="{Binding HideLabel}" FontSize="9.5" FontWeight="Bold"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Button>
+                                            </StackPanel>
                                         </Grid>
                                         <ProgressBar Grid.Row="1" Height="6" Margin="0,12,0,0" Minimum="0" Maximum="100" Value="{Binding Progress}"
                                                      Foreground="#C8251C" Background="#E4D8BF" BorderThickness="0"/>
@@ -522,7 +629,7 @@
                             AutomationProperties.AutomationId="LibraryEmptyState" AutomationProperties.Name="游戏库无结果">
                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                             <TextBlock Text="没有匹配的游戏" Foreground="#17140F" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
-                            <TextBlock Text="当前搜索或筛选条件下没有游戏，可清除条件后查看全部。" Foreground="#6E6758" FontSize="12" Margin="0,8,0,16" HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding LibraryEmptyHint}" Foreground="#6E6758" FontSize="12" Margin="0,8,0,16" HorizontalAlignment="Center"/>
                             <Button Click="OnClearLibraryFiltersClick" Style="{StaticResource CButtonSignal}" Padding="18,6">
                                 <TextBlock Text="清除搜索与筛选" Foreground="#FFFFFF" FontWeight="Bold"/>
                             </Button>
@@ -814,9 +921,13 @@
                             <TextBlock Text="导出汉化补丁…" Foreground="#17140F" FontSize="10.5"/>
                         </Button>
                         <Button Command="{Binding ImportGamePatchCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="10,4" MinHeight="0" Margin="0,0,6,2"
-                                ToolTip="导入 .gtboxpatch 汉化补丁：先校验并预览匹配情况→确认后只把译文合并到当前项目（默认不覆盖已有译文，控制码结构不一致跳过），不改游戏文件" AutomationProperties.Name="导入可分享汉化补丁包">
+                                ToolTip="导入 .gtboxpatch 汉化补丁：先校验并预览匹配情况→确认后只把译文合并到当前项目（默认不覆盖已有译文，控制码结构不一致跳过），不改游戏文件。默认精确未命中时按原文回填；勾选右侧「补丁仅精确匹配」后只接受 File+Locator 精确命中" AutomationProperties.Name="导入可分享汉化补丁包">
                             <TextBlock Text="导入汉化补丁…" Foreground="#17140F" FontSize="10.5"/>
                         </Button>
+                        <CheckBox x:Name="GamePatchExactOnlyCheckBox" Style="{StaticResource CCheck}" IsChecked="{Binding GamePatchExactOnly, Mode=TwoWay}" Margin="2,0,8,2" VerticalAlignment="Center"
+                                  ToolTip="默认不勾选：先按 File+Locator+原文 精确匹配，未命中再按相同原文回填（现有行为）。勾选后仅精确匹配（File+Locator）：未精确命中的行保持未匹配、不回退按原文回填且不写任何段；仅本次会话有效，重启默认关闭" AutomationProperties.Name="汉化补丁导入仅精确匹配">
+                            <TextBlock Text="补丁仅精确匹配" Foreground="#17140F" FontSize="10.5"/>
+                        </CheckBox>
                         <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding TmEnabled, Mode=TwoWay}" Margin="2,0,6,2" VerticalAlignment="Center" ToolTip="{Binding TmStatusText}">
                             <TextBlock Text="启用翻译记忆" Foreground="#17140F" FontSize="10.5"/>
                         </CheckBox>
@@ -879,15 +990,18 @@
                                 <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding FindReplaceWholeWord, Mode=TwoWay}" Margin="8,0,0,4"><TextBlock Text="全词" Foreground="#17140F" FontSize="10.5"/></CheckBox>
                                 <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding FindReplaceUseRegex, Mode=TwoWay}" Margin="8,0,0,4"><TextBlock Text="正则" Foreground="#17140F" FontSize="10.5"/></CheckBox>
                                 <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding FindReplaceProtectControlCodes, Mode=TwoWay}" Margin="8,0,0,4" ToolTip="开启后替换不会改动原文里的控制码/占位符（如颜色标签、%1、{0}、⟦G1⟧ 等）；高风险变更会被跳过并说明原因"><TextBlock Text="保护控制码/占位符" Foreground="#17140F" FontSize="10.5"/></CheckBox>
+                                <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding FindReplaceScopeAllProject, Mode=TwoWay}" Margin="8,0,0,4" ToolTip="开启（默认）：在整个项目的所有条目里查找/替换，不受当前翻译列表筛选或3000条显示上限影响；关闭：只替换当前翻译列表筛选范围内可见/已载入的条目（摘要会醒目提示子集范围）"><TextBlock Text="整个项目范围" Foreground="#17140F" FontSize="10.5"/></CheckBox>
                             </WrapPanel>
                             <WrapPanel Orientation="Horizontal" Margin="0,2,0,0">
-                                <Button Click="OnProofreadPreviewClick" Style="{StaticResource CButtonInk}" Padding="12,3" MinHeight="0" Margin="0,0,6,4" ToolTip="只预览不改数据：按当前翻译列表的筛选范围查找，显示将改动的条目与受保护跳过项" AutomationProperties.Name="预览查找替换"><TextBlock Text="预览" Foreground="#FFFFFF" FontWeight="Bold" FontSize="10.5"/></Button>
+                                <Button Click="OnProofreadPreviewClick" Style="{StaticResource CButtonInk}" Padding="12,3" MinHeight="0" Margin="0,0,6,4" ToolTip="只预览不改数据：按所选范围（默认整个项目；关闭“整个项目范围”则仅当前翻译列表筛选范围内）查找，显示将改动的条目与受保护跳过项" AutomationProperties.Name="预览查找替换"><TextBlock Text="预览" Foreground="#FFFFFF" FontWeight="Bold" FontSize="10.5"/></Button>
                                 <Button Command="{Binding FindReplaceApplyCommand}" Style="{StaticResource CButtonSignal}" Padding="12,3" MinHeight="0" Margin="0,0,6,4" ToolTip="应用最近一次预览（先预览后才可用）；应用后会保存项目，可撤销"><TextBlock Text="应用替换" Foreground="#FFFFFF" FontWeight="Bold" FontSize="10.5"/></Button>
                                 <Button Command="{Binding UndoFindReplaceCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="12,3" MinHeight="0" Margin="0,0,6,4" ToolTip="撤销最近一次查找替换批次（恢复该批次所有条目的原译文并保存）" AutomationProperties.Name="撤销查找替换"><TextBlock Text="撤销替换" Foreground="#17140F" FontSize="10.5"/></Button>
                                 <Button Command="{Binding UndoLastTranslationEditCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="12,3" MinHeight="0" Margin="0,0,10,4" ToolTip="撤销当前选中条目最近一次编辑（先在译文框点选一条并修改/失焦）" AutomationProperties.Name="撤销上条编辑"><TextBlock Text="撤销上条编辑" Foreground="#17140F" FontSize="10.5"/></Button>
                                 <TextBlock Text="{Binding FindReplaceSummary}" Foreground="#17140F" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,10,4" TextWrapping="Wrap" MaxWidth="620"/>
-                            </WrapPanel>
-                            <TextBlock Text="{Binding LastTranslationEditUndo}" Foreground="#6E6758" FontSize="10.5" Margin="0,0,0,4" TextWrapping="Wrap"/>
+                        </WrapPanel>
+                        <TextBlock Text="{Binding FindReplaceScopeText, Mode=OneWay}" Foreground="#6E6758" FontSize="10" Margin="0,0,0,3" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding FindReplaceScopeWarning, Mode=OneWay}" Foreground="#C8251C" FontSize="10" Margin="0,0,0,4" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding LastTranslationEditUndo}" Foreground="#6E6758" FontSize="10.5" Margin="0,0,0,4" TextWrapping="Wrap"/>
                             <ScrollViewer MaxHeight="108" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                 <ItemsControl ItemsSource="{Binding LastFindReplacePreview.Entries}" AutomationProperties.Name="查找替换预览明细">
                                     <ItemsControl.ItemTemplate>
@@ -1412,6 +1526,7 @@
                             <ComboBox Style="{StaticResource CCombo}" Width="102" Height="25" ItemsSource="{Binding GlossaryImportScopeOptions}" SelectedIndex="{Binding GlossaryImportScopeIndex, Mode=TwoWay}" Margin="0,0,5,4" ToolTip="限制术语导入范围：全部 / 只全局 / 只本游戏">
                                 <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Foreground="#17140F"/></DataTemplate></ComboBox.ItemTemplate>
                             </ComboBox>
+                            <TextBlock Text="以上“仅新增/范围”同时作用于术语导入与 .gtbpack 资产包导入；资产包确认框会显示实际生效策略。" Foreground="#6E6758" FontSize="10" VerticalAlignment="Center" Margin="2,0,5,4"/>
                         </WrapPanel>
                         <!-- 术语候选区（“扫描名词…”结果）：新 Shell 曾丢失该区域，导致扫描后无法查看/加入候选。 -->
                         <Border x:Name="GlossaryCandidatesPanel" Margin="0,8,0,0" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="10,7"
@@ -1760,8 +1875,16 @@
                                             <TextBlock Text="{Binding LocalServerEndpointHint}" Foreground="#6E6758" FontSize="11" Margin="0,3,0,0"/>
                                         </StackPanel>
                                     </Grid>
-                                    <TextBlock Text="{Binding LocalServerStatus}" Foreground="#6E6758" FontSize="11" Margin="0,8,0,0" TextWrapping="Wrap"/>
-                                    <TextBlock Text="XUnity 配置：[Service] Endpoint=CustomTranslate，[Custom] Url=http://127.0.0.1:8971/translate?text={0}。也可以直接用 /v1/chat/completions（OpenAI 兼容）。" Foreground="#6E6758" FontSize="11" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding LocalServerStatus}" Foreground="#6E6758" FontSize="11" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                        <Border Height="2" Background="#17140F" Margin="0,12,0,10"/>
+                        <TextBlock Text="实时补译（H2 · 实验性，默认关闭）" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
+                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding RealtimeFallbackEnabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,7,0,0"
+                                  ToolTip="开启后：内嵌 MV/MZ 运行时翻译宿主里预翻字典未命中的对话原文，会经仅回环的 /h2/translate 按需交给已配置的翻译引擎并回填显示；可能产生 Provider 费用。关闭时未命中原文保持原样。">
+                            <TextBlock Text="启用实时补译（未命中原文按需机翻并回填；可能将游戏文本发送给你配置的 Provider，会产生 API 用量）" Foreground="#17140F" FontSize="11.5" TextWrapping="Wrap"/>
+                        </CheckBox>
+                        <TextBlock Text="{Binding RealtimeFallbackStatusText, Mode=OneWay}" Foreground="#6E6758" FontSize="10.5" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                        <TextBlock Text="仅 MV/MZ 内嵌运行时宿主且本机翻译服务运行中时生效；默认关闭，不改变现有词典补丁行为。" Foreground="#6E6758" FontSize="10.5" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                        <TextBlock Text="XUnity 配置：[Service] Endpoint=CustomTranslate，[Custom] Url=http://127.0.0.1:8971/translate?text={0}。也可以直接用 /v1/chat/completions（OpenAI 兼容）。" Foreground="#6E6758" FontSize="11" Margin="0,6,0,0" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </Border>
                         </Grid>

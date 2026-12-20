@@ -1,0 +1,164 @@
+{
+    "trial":  "B-WMCLOSE",
+    "method":  "WM_CLOSE",
+    "at":  "2026-12-20T13:19:59.3039916+08:00",
+    "mainLoaded":  true,
+    "clipboardSet":  true,
+    "loadingSeen":  true,
+    "loadingState":  {
+                         "hwnd":  "0xED0B00",
+                         "title":  "GTBox · 剪贴板翻译",
+                         "cls":  "HwndWrapper[GTBox;;e02b1f16-26de-427f-b747-9946b180f253]",
+                         "retryEnabled":  false,
+                         "source":  "F23 slow inflight close B-WMCLOSE 4321",
+                         "target":  "",
+                         "rect":  {
+                                      "x":  681,
+                                      "y":  419,
+                                      "w":  558,
+                                      "h":  72
+                                  }
+                     },
+    "loadingShot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\ui-lifecycle-regression\\runs\\f23-f25-1879-r5-f25fix\\F23-B-WMCLOSE-loading-overlay.png",
+    "fakeRequestSeq":  2,
+    "fakeRequestTexts":  "F23 slow inflight close B-WMCLOSE 4321",
+    "responseBeforeClose":  0,
+    "windowsBeforeClose":  [
+                               {
+                                   "hwnd":  "0xED0B00",
+                                   "title":  "GTBox · 剪贴板翻译",
+                                   "cls":  "HwndWrapper[GTBox;;e02b1f16-26de-427f-b747-9946b180f253]",
+                                   "visible":  true
+                               },
+                               {
+                                   "hwnd":  "0x14D08CA",
+                                   "title":  "Hidden Window",
+                                   "cls":  "HwndWrapper[GTBox;;944fab1e-bc21-4814-aa5f-5dc6b9a792ad]",
+                                   "visible":  false
+                               },
+                               {
+                                   "hwnd":  "0xFF09A0",
+                                   "title":  "GroupyListen22732",
+                                   "cls":  "Static",
+                                   "visible":  false
+                               },
+                               {
+                                   "hwnd":  "0xEC0980",
+                                   "title":  "GTBox — 游戏翻译工作台",
+                                   "cls":  "HwndWrapper[GTBox;;c91ba92a-1974-4a46-9b0e-b6abfc09babf]",
+                                   "visible":  true
+                               },
+                               {
+                                   "hwnd":  "0x6C094E",
+                                   "title":  "",
+                                   "cls":  "HwndWrapper[GTBox;;2d665ef0-9998-4926-8c4c-9d427680460f]",
+                                   "visible":  false
+                               },
+                               {
+                                   "hwnd":  "0x12B0978",
+                                   "title":  "",
+                                   "cls":  "HwndWrapper[GTBox;;e9227802-e73f-4d3b-85fa-20d01f86e88e]",
+                                   "visible":  false
+                               },
+                               {
+                                   "hwnd":  "0x178057A",
+                                   "title":  "SystemResourceNotifyWindow",
+                                   "cls":  "HwndWrapper[GTBox;;0c64e611-cc09-4294-9a40-446577d93704]",
+                                   "visible":  false
+                               },
+                               {
+                                   "hwnd":  "0x2C07BA",
+                                   "title":  "MediaContextNotificationWindow",
+                                   "cls":  "HwndWrapper[GTBox;;996b7b90-9829-4a3c-9f97-8a8c7f6d62d8]",
+                                   "visible":  false
+                               },
+                               {
+                                   "hwnd":  "0xA608C4",
+                                   "title":  "MSCTFIME UI",
+                                   "cls":  "MSCTFIME UI",
+                                   "visible":  false
+                               },
+                               {
+                                   "hwnd":  "0x14E09B4",
+                                   "title":  "Default IME",
+                                   "cls":  "IME",
+                                   "visible":  false
+                               },
+                               {
+                                   "hwnd":  "0x750B14",
+                                   "title":  "CiceroUIWndFrame",
+                                   "cls":  "CiceroUIWndFrame",
+                                   "visible":  false
+                               },
+                               {
+                                   "hwnd":  "0x650D4C",
+                                   "title":  "CiceroUIWndFrame",
+                                   "cls":  "CiceroUIWndFrame",
+                                   "visible":  false
+                               },
+                               {
+                                   "hwnd":  "0x11F097A",
+                                   "title":  "Default IME",
+                                   "cls":  "IME",
+                                   "visible":  false
+                               }
+                           ],
+    "closeMethod":  "WM_CLOSE",
+    "closeDispatchError":  "",
+    "closeDispatchMs":  6,
+    "mainWindowGoneMs":  214,
+    "processExitMs":  276,
+    "newVisibleWindowsAfterClose":  [
+
+                                    ],
+    "processExited":  true,
+    "exitCode":  0,
+    "closeAt":  "2026-12-20T13:20:02.9752813+08:00",
+    "pidListedImmediatelyAfterExit":  false,
+    "pidGoneAfterPoll":  true,
+    "fakeRowsForSeq":  [
+                           {
+                               "seq":  2,
+                               "path":  "/v1/chat/completions",
+                               "method":  "POST",
+                               "active":  1,
+                               "texts":  [
+                                             "F23 slow inflight close B-WMCLOSE 4321"
+                                         ],
+                               "langLine":  "源语言：日语；目标语言：简体中文",
+                               "type":  "request",
+                               "at":  "2026-12-20T05:20:02.8194723+00:00",
+                               "monoMs":  128075531
+                           },
+                           {
+                               "seq":  2,
+                               "count":  1,
+                               "completedAt":  "2026-12-20T05:20:06.3203624+00:00",
+                               "elapsedMs":  3500,
+                               "promptTokens":  110,
+                               "completionTokens":  55,
+                               "totalTokens":  165,
+                               "type":  "response",
+                               "at":  "2026-12-20T05:20:06.3203730+00:00",
+                               "monoMs":  128079031
+                           }
+                       ],
+    "serverElapsedMs":  3501,
+    "appLogLines":  [
+                        "[13:20:00] INFO  设置已迁移到 schema 1：内嵌改为按游戏原生比例 + 等比黑边",
+                        "[13:20:00] INFO  设置已迁移到 schema 1：内嵌改为按游戏原生比例 + 等比黑边",
+                        "[13:20:03] WARN  本机服务：主引擎「OpenAI 兼容接口」失败（Unknown，第 1 次尝试）：The operation was canceled."
+                    ],
+    "closeRelatedLines":  [
+                              "[13:20:03] WARN  本机服务：主引擎「OpenAI 兼容接口」失败（Unknown，第 1 次尝试）：The operation was canceled."
+                          ],
+    "errorLines":  [
+
+                   ],
+    "appEvents":  [
+
+                  ],
+    "globalVisibleAfter":  [
+
+                           ]
+}

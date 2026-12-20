@@ -1,0 +1,47 @@
+﻿===== GTBox F28 最小 UIA 核对（1.87.9 Debug，隔离数据，page1）=====
+开始时间：2026-12-20 12:20:21.221 +08:00
+被测 GTBox.exe：FileVersion=1.87.9.0；ProductVersion=1.87.9+ad4f035c6158a7785726e4d27565e9b7ab3ca082；mtime=2026-12-20T11:55:03.5275644+08:00；size=195072；SHA256=dc1c0d26f32495a9b46ffaed1da23f47f429234e170103bb2e217b06661f6570
+被测 GTBox.dll：FileVersion=1.87.9.0；ProductVersion=1.87.9+ad4f035c6158a7785726e4d27565e9b7ab3ca082；mtime=2026-12-20T11:55:03.5187803+08:00；size=2232320；SHA256=43bf841515635bdf41a47df583b173a2c20295e63452295edc375c538d84d880
+隔离数据目录：E:\Downloads\DeepSeek\gtbox-audit-20261220\ui-lifecycle-regression\r14-1879-f28-uia\data（Provider=echo、空 API Key、无真实库/项目；DemoMv 夹具隔离副本）
+启动命令：GTBOX_DATA_DIR=<隔离>; GTBOX_NEWFRONT_PAGE=1; 工作目录=E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0; pid=30020
+[PASS] F28-01 隔离 Debug 主界面 page1 启动成功且主界面关键按钮就绪 :: pid=30020；hwnd=0x1B0AD0；主窗 Name=«GTBox — 游戏翻译工作台»；«写回游戏文件»就绪=True；Windows 可见=True
+主窗 Win32 rect：x=320 y=110 w=1280 h=860
+主界面 Button 数：38；CheckBox 总数：2
+  CheckBox：Name=«汉化补丁导入仅精确匹配»；AutomationId=«GamePatchExactOnlyCheckBox»；IsEnabled=True；IsOffscreen=False；ToggleState=Off；rect=580,392 98x16；patterns=SynchronizedInput,Toggle
+  CheckBox：Name=«启用翻译记忆»；AutomationId=«»；IsEnabled=True；IsOffscreen=False；ToggleState=On；rect=688,392 87x16；patterns=SynchronizedInput,Toggle
+按字面 Name 含「补丁仅精确匹配」的 CheckBox 数量：0；按语义 Name 含「补丁…精确匹配」的 CheckBox：AutomationId=GamePatchExactOnlyCheckBox Name=«汉化补丁导入仅精确匹配»
+[PASS] F28-02 在主界面定位到新增的仅精确匹配 CheckBox（稳定 AutomationId=GamePatchExactOnlyCheckBox） :: ControlType=ControlType.CheckBox；Name=«汉化补丁导入仅精确匹配»；AutomationId=«GamePatchExactOnlyCheckBox»；HelpText=«默认不勾选：先按 File+Locator+原文 精确匹配，未命中再按相同原文回填（现有行为）。勾选后仅精确匹配（File+Locator）：未精确命中的行保持未匹配、不回退按原文回填且不写任何段；仅本次会话有效，重启默认关闭»
+[PASS] F28-03 目标 CheckBox 存在且可见文本为「补丁仅精确匹配」（UIA 可访问 Name 为更完整的 AutomationProperties.Name「汉化补丁导入仅精确匹配」，非连续字面，详见报告） :: CheckBox.Name=«汉化补丁导入仅精确匹配»；CheckBox.AutomationId=«GamePatchExactOnlyCheckBox»；字面 Name 含「补丁仅精确匹配」的 CheckBox 数=0；可见文本节点 Name=«补丁仅精确匹配» Text=«补丁仅精确匹配» 可见=True rect=604,393 74x14；说明：XAML AutomationProperties.Name=汉化补丁导入仅精确匹配 覆盖了 UIA Name（不含连续的「补丁仅精确匹配」），可见 TextBlock=补丁仅精确匹配；按 AutomationId 与语义定位，功能不受影响
+名称字面核对：任务表述为 CheckBox 名称含「补丁仅精确匹配」，实际 UIA Name=«汉化补丁导入仅精确匹配» 不含连续字面；可见 TextBlock=«补丁仅精确匹配» 可见=True；按 AutomationId=GamePatchExactOnlyCheckBox 定位。
+[PASS] F28-04 目标 CheckBox 可见（IsOffscreen=False、enabled、rect 有效且位于主窗内） :: IsOffscreen=False；IsEnabled=True；IsKeyboardFocusable=True；ControlType=ControlType.CheckBox；rect=580,392 98x16；主窗 rect=320,110 1280x860；在窗内=True；HelpText=«默认不勾选：先按 File+Locator+原文 精确匹配，未命中再按相同原文回填（现有行为）。勾选后仅精确匹配（File+Locator）：未精确命中的行保持未匹配、不回退按原文回填且不写任何段；仅本次会话有效，重启默认关闭»
+[PASS] F28-05 默认未勾选：初始 ToggleState=Off，TogglePattern 可用 :: ToggleState=Off；支持模式=SynchronizedInput,Toggle；XAML IsChecked={{Binding GamePatchExactOnly, Mode=TwoWay}}，VM 默认 _gamePatchExactOnly=false
+未勾选主窗截图：E:\Downloads\DeepSeek\GTBox\docs\evidence\ui-lifecycle-1879-f28-unchecked.png
+关键控件：Button«截图取词翻译» enabled=True offscreen=False rect=695,356 76x34 位于主窗内=True
+关键控件：Button«预估翻译费用» enabled=False offscreen=False rect=777,356 76x34 位于主窗内=True
+关键控件：Button«导出翻译记忆术语资产包» enabled=False offscreen=False rect=1164,356 87x34 位于主窗内=True
+关键控件：Button«导入翻译记忆术语资产包» enabled=True offscreen=False rect=1257,356 86x34 位于主窗内=True
+关键控件：Button«导出可分享汉化补丁包» enabled=False offscreen=False rect=1349,356 98x34 位于主窗内=True
+关键控件：Button«导入可分享汉化补丁包» enabled=False offscreen=False rect=1453,356 97x34 位于主窗内=True
+关键控件：CheckBox«汉化补丁导入仅精确匹配» enabled=True offscreen=False rect=580,392 98x16 位于主窗内=True
+关键控件：CheckBox«启用翻译记忆» enabled=True offscreen=False rect=688,392 87x16 位于主窗内=True
+[PASS] F28-06 新增 CheckBox 不与任何按钮/其它复选框矩形重叠；主窗 38 个可见按钮与 2 个复选框均位于主窗矩形内，不遮挡关键按钮 :: 矩形正面积交叠数=0；关键控件找到 8/8；主窗 Button 总数=38（IsOffscreen=False 且 rect 有效=38，越出主窗=0）；WrapPanel 布局：「导入汉化补丁…」按钮 rect=1453,356 97x34 位于上一行（y=356，已禁用=True）；目标 CheckBox rect=580,392 98x16 换行到下一行行首（y=392）；同行后邻「启用翻译记忆」rect=688,392 87x16，间距=10px；可见标签「补丁仅精确匹配」rect=604,393 74x14 完全位于 CheckBox rect 内=True
+工具栏局部放大截图：E:\Downloads\DeepSeek\GTBox\docs\evidence\ui-lifecycle-1879-f28-toolbar-x2.png（由未勾选主窗截图裁剪 ×2，区域 x=552 y=366 w=247 h=68，仅用于目视核对）
+初始读回：ToggleState=Off；IsEnabled=True；IsOffscreen=False；rect=580,392 98x16
+Toggle() 后立即读回：ToggleState=On；轮询读回：ToggleState=On（稳定 450ms 后再次读回=On）；IsEnabled=True；IsOffscreen=False；rect=580,392 98x16
+已勾选主窗截图：E:\Downloads\DeepSeek\GTBox\docs\evidence\ui-lifecycle-1879-f28-checked.png
+已勾选工具栏局部放大截图：E:\Downloads\DeepSeek\GTBox\docs\evidence\ui-lifecycle-1879-f28-toolbar-checked-x2.png（由已勾选主窗截图裁剪 ×2，区域 x=552 y=366 w=247 h=68）
+[PASS] F28-07 TogglePattern.Toggle() 后读回 ToggleState=On（真实勾选，稳定后仍为 On） :: Toggle 前=Off；调用 Toggle() 立即读回=On；轮询读回=On；+450ms 稳定读回=On；位置 rect=580,392 98x16；勾选后 enabled=True offscreen=False；Toggle 后相邻控件 rect 位移：无；截图=[ui-lifecycle-1879-f28-checked.png]
+再次 Toggle() 后立即读回：ToggleState=Off；轮询读回：ToggleState=Off（稳定 450ms 后再次读回=Off）；IsEnabled=True；IsOffscreen=False；rect=580,392 98x16
+取消勾选后主窗截图：E:\Downloads\DeepSeek\GTBox\docs\evidence\ui-lifecycle-1879-f28-restored-unchecked.png
+[PASS] F28-08 再次 TogglePattern.Toggle() 后读回 ToggleState=Off（真实取消勾选，稳定后仍为 Off；恢复默认未勾选） :: 取消前=On；调用 Toggle() 立即读回=Off；轮询读回=Off；+450ms 稳定读回=Off；位置 rect=580,392 98x16；enabled=True offscreen=False；截图=[ui-lifecycle-1879-f28-restored-unchecked.png]
+[PASS] F28-09 CheckBox 两次切换期间/之后主窗进程存活、窗口仍在（未打开任何文件对话框、未执行导入） :: pid=30020；HasExited=False；主窗可见=True
+已正常关闭本次启动的 GTBox pid=30020，exitCode=0
+结束时间：2026-12-20 12:20:29.229 +08:00
+运行后 GTBox.exe：mtime=2026-12-20T11:55:03.5275644+08:00；size=195072；SHA256=dc1c0d26f32495a9b46ffaed1da23f47f429234e170103bb2e217b06661f6570；运行前后一致=True
+运行后 GTBox.dll：mtime=2026-12-20T11:55:03.5187803+08:00；size=2232320；SHA256=43bf841515635bdf41a47df583b173a2c20295e63452295edc375c538d84d880；运行前后一致=True
+结束后残留 GTBox 进程：无
+[PASS] F28-10 运行前后 Debug GTBox.exe/dll 字节哈希、mtime、大小一致且无残留 GTBox 进程 :: exe一致=True；dll一致=True；残留进程数=0；exe.size=195072/mtime=2026-12-20T11:55:03.5275644+08:00/sha256=dc1c0d26f32495a9b46ffaed1da23f47f429234e170103bb2e217b06661f6570；dll.size=2232320/mtime=2026-12-20T11:55:03.5187803+08:00/sha256=43bf841515635bdf41a47df583b173a2c20295e63452295edc375c538d84d880
+===== 汇总：PASS=10 FAIL=0 共 10 项 =====
+
+结构化证据：tools\ui-lifecycle-regression\runs\r14-1879-f28-uia\snapshots.json（含前后 UIA 快照）
+截图：docs\evidence\ui-lifecycle-1879-f28-unchecked.png、ui-lifecycle-1879-f28-checked.png、ui-lifecycle-1879-f28-restored-unchecked.png；工具栏局部放大：ui-lifecycle-1879-f28-toolbar-x2.png、ui-lifecycle-1879-f28-toolbar-checked-x2.png

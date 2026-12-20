@@ -196,17 +196,17 @@ var beforePreview = StateOf(target);
 var preview = GamePatch.Preview(pack, target);
 Check("预检：DryRun=true、Saved=false、不修改项目（内存逐条不变）", preview.DryRun && !preview.Saved && StateOf(target) == beforePreview);
 Check("预检：元数据来自 manifest（标题/引擎/语言对/GameId 提示/SHA）", preview.GameTitle == "分享游戏标题" && preview.Engine == "mv" && preview.SourceLang == "ja" && preview.TargetLang == "zh-CN" && preview.GameIdHint == "patchSrc" && preview.ArchiveSha256 == Sha(File.ReadAllBytes(pack)));
-Check("预检（skipExisting）：Matched=10、Missing=0、Filled=6、Updated=0、ExistingKept=3、AlreadySame=3、ExistingChanged=3", preview.RowsTotal == 10 && preview.Matched == 10 && preview.Missing == 0 && preview.Filled == 6 && preview.Updated == 0 && preview.ExistingKept == 3 && preview.AlreadySame == 3 && preview.ExistingChanged == 3 && preview.ChangedSegments == 6, $"M={preview.Matched} F={preview.Filled} U={preview.Updated} K={preview.ExistingKept} S={preview.AlreadySame} EC={preview.ExistingChanged}");
+Check("预检（skipExisting）：Matched=10、Missing=0、Filled=6、Updated=0、ExistingKept=3、AlreadySame=1、ExistingChanged=3（F-27：四类互斥，唯一命中 10 段=6+3+1；回填行二次命中已填充段不再重复计 Same）", preview.RowsTotal == 10 && preview.Matched == 10 && preview.Missing == 0 && preview.Filled == 6 && preview.Updated == 0 && preview.ExistingKept == 3 && preview.AlreadySame == 1 && preview.ExistingChanged == 3 && preview.ChangedSegments == 6 && preview.Filled + preview.Updated + preview.ExistingKept + preview.AlreadySame == 10, $"M={preview.Matched} F={preview.Filled} U={preview.Updated} K={preview.ExistingKept} S={preview.AlreadySame} EC={preview.ExistingChanged}");
 Check("预检：摘要含预检/匹配/保留等可确认信息", preview.Summary.StartsWith("预检汉化补丁") && preview.Summary.Contains("补丁匹配 10/10") && preview.Summary.Contains("6 条未译将被填充") && preview.Summary.Contains("3 条已有译文将被保留"));
 var previewOver = GamePatch.Preview(pack, target, new GamePatchImportStrategy { ExistingPolicy = "overwriteExisting" });
-Check("预检（overwriteExisting）：Filled=6、Updated=3、ExistingKept=0、ExistingChanged=3", previewOver.Filled == 6 && previewOver.Updated == 3 && previewOver.ExistingKept == 0 && previewOver.AlreadySame == 3 && previewOver.ExistingChanged == 3 && previewOver.ChangedSegments == 9);
+Check("预检（overwriteExisting）：Filled=6、Updated=3、ExistingKept=0、AlreadySame=1、ExistingChanged=3（F-27：互斥计数，回填行二次命中已填充段不再残留 Same）", previewOver.Filled == 6 && previewOver.Updated == 3 && previewOver.ExistingKept == 0 && previewOver.AlreadySame == 1 && previewOver.ExistingChanged == 3 && previewOver.ChangedSegments == 9 && previewOver.Filled + previewOver.Updated + previewOver.ExistingKept + previewOver.AlreadySame == 10);
 Check("预检：overwriteExisting 也不修改内存", StateOf(target) == beforePreview);
 
 // 实际导入 skipExisting（persist 替身成功）
 int persistCalls = 0;
 var imp = await GamePatch.ImportAsync(pack, target, new GamePatchImportStrategy(), persist: _ => { persistCalls++; return Task.FromResult(true); });
 var t = target.Segments;
-Check("导入 skipExisting：统计与预检一致、Saved=true、persist 被 await 1 次", imp.Saved && !imp.DryRun && persistCalls == 1 && imp.Filled == 6 && imp.Updated == 0 && imp.ExistingKept == 3 && imp.AlreadySame == 3 && imp.ExistingChanged == 3 && imp.ChangedSegments == 6, imp.Summary);
+Check("导入 skipExisting：统计与预检一致（F-27 互斥：Filled 6+Kept 3+AlreadySame 1=10 段）、Saved=true、persist 被 await 1 次", imp.Saved && !imp.DryRun && persistCalls == 1 && imp.Filled == 6 && imp.Updated == 0 && imp.ExistingKept == 3 && imp.AlreadySame == 1 && imp.ExistingChanged == 3 && imp.ChangedSegments == 6 && imp.Filled + imp.Updated + imp.ExistingKept + imp.AlreadySame == 10, imp.Summary);
 Check("导入 skipExisting：精确匹配填充未译条目（含控制码原样）", t[0].Translated == "你好" && t[1].Translated == "\\N[1]勇者的名字" && t[9].Translated == "\\C[2]颜色\\C[0]" && t[5].Translated == "地图二专用译");
 Check("导入 skipExisting：File+Locator 精确匹配优先，不波及同原文的非精确条目", t[5].Translated == "地图二专用译" && t[13].Translated == "" && t[0].Translated == "你好" && t[12].Translated == "");
 Check("导入：重复原文无精确命中时回退按原文填充全部同原文出现处", t[6].Translated == "第一处" && t[7].Translated == "第一处" && t[8].Translated == "" && t[11].Translated == "");
@@ -225,7 +225,7 @@ Check("幂等（skipExisting 重复导入）：0 填充/0 覆盖/不触发保存
 var targetOver = FreshTarget();
 var impOver = await GamePatch.ImportAsync(pack, targetOver, new GamePatchImportStrategy { ExistingPolicy = "overwriteExisting" }, persist: _ => Task.FromResult(true));
 var o = targetOver.Segments;
-Check("导入 overwriteExisting：填充 6 + 覆盖 3、Saved=true、统计与预检一致", impOver.Saved && impOver.Filled == 6 && impOver.Updated == 3 && impOver.ExistingKept == 0 && impOver.AlreadySame == 3 && impOver.ExistingChanged == 3 && impOver.ChangedSegments == 9, impOver.Summary);
+Check("导入 overwriteExisting：填充 6 + 覆盖 3、Saved=true、统计与预检一致（F-27 互斥：AlreadySame=1，不再与 Filled 重叠）", impOver.Saved && impOver.Filled == 6 && impOver.Updated == 3 && impOver.ExistingKept == 0 && impOver.AlreadySame == 1 && impOver.ExistingChanged == 3 && impOver.ChangedSegments == 9 && impOver.Filled + impOver.Updated + impOver.ExistingKept + impOver.AlreadySame == 10, impOver.Summary);
 Check("导入 overwriteExisting：已有译文被补丁替换（L3/L4/L20）", o[2].Translated == "补丁译文-skip" && o[3].Translated == "补丁译文-overwrite" && o[10].Translated == "新重复");
 Check("导入 overwriteExisting：相同译文保持、非精确同原文仍不被波及", o[4].Translated == "相同译文" && o[12].Translated == "" && o[13].Translated == "");
 persistCalls = 0;

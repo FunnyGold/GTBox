@@ -1,0 +1,72 @@
+[
+    {
+        "name":  "区分大小写",
+        "aid":  "",
+        "help":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "toggleState":  "Off",
+        "rect":  {
+                     "x":  1013,
+                     "y":  428,
+                     "w":  76,
+                     "h":  30
+                 }
+    },
+    {
+        "name":  "全词",
+        "aid":  "",
+        "help":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "toggleState":  "Off",
+        "rect":  {
+                     "x":  1097,
+                     "y":  428,
+                     "w":  45,
+                     "h":  30
+                 }
+    },
+    {
+        "name":  "正则",
+        "aid":  "",
+        "help":  "",
+        "enabled":  true,
+        "offscreen":  false,
+        "toggleState":  "Off",
+        "rect":  {
+                     "x":  1150,
+                     "y":  428,
+                     "w":  45,
+                     "h":  30
+                 }
+    },
+    {
+        "name":  "保护控制码/占位符",
+        "aid":  "",
+        "help":  "开启后替换不会改动原文里的控制码/占位符（如颜色标签、%1、{0}、⟦G1⟧ 等）；高风险变更会被跳过并说明原因",
+        "enabled":  true,
+        "offscreen":  false,
+        "toggleState":  "On",
+        "rect":  {
+                     "x":  1203,
+                     "y":  428,
+                     "w":  112,
+                     "h":  30
+                 }
+    },
+    {
+        "name":  "整个项目范围",
+        "aid":  "",
+        "help":  "开启（默认）：在整个项目的所有条目里查找/替换，不受当前翻译列表筛选或3000条显示上限影响；关闭：只替换当前翻译列表筛选范围内可见/已载入的条目（摘要会醒目提示子集范围）",
+        "enabled":  true,
+        "offscreen":  false,
+        "toggleState":  "On",
+        "rect":  {
+                     "x":  1323,
+                     "y":  428,
+                     "w":  87,
+                     "h":  30
+                 }
+    }
+]

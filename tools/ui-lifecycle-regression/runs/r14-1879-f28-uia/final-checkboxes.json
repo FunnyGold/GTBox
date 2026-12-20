@@ -1,0 +1,50 @@
+﻿[
+    {
+        "controlType":  "ControlType.CheckBox",
+        "name":  "汉化补丁导入仅精确匹配",
+        "automationId":  "GamePatchExactOnlyCheckBox",
+        "helpText":  "默认不勾选：先按 File+Locator+原文 精确匹配，未命中再按相同原文回填（现有行为）。勾选后仅精确匹配（File+Locator）：未精确命中的行保持未匹配、不回退按原文回填且不写任何段；仅本次会话有效，重启默认关闭",
+        "className":  "CheckBox",
+        "isEnabled":  true,
+        "isOffscreen":  false,
+        "isKeyboardFocusable":  true,
+        "isContentElement":  true,
+        "isControlElement":  true,
+        "rect":  {
+                     "x":  580,
+                     "y":  392,
+                     "w":  98,
+                     "h":  16
+                 },
+        "patterns":  [
+                         "SynchronizedInput",
+                         "Toggle"
+                     ],
+        "togglePatternSupported":  true,
+        "toggleState":  "Off"
+    },
+    {
+        "controlType":  "ControlType.CheckBox",
+        "name":  "启用翻译记忆",
+        "automationId":  "",
+        "helpText":  "翻译记忆：开 · 已存 0 条 · 命中 0 次",
+        "className":  "CheckBox",
+        "isEnabled":  true,
+        "isOffscreen":  false,
+        "isKeyboardFocusable":  true,
+        "isContentElement":  true,
+        "isControlElement":  true,
+        "rect":  {
+                     "x":  688,
+                     "y":  392,
+                     "w":  87,
+                     "h":  16
+                 },
+        "patterns":  [
+                         "SynchronizedInput",
+                         "Toggle"
+                     ],
+        "togglePatternSupported":  true,
+        "toggleState":  "On"
+    }
+]

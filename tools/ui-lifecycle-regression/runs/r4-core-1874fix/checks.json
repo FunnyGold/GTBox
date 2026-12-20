@@ -1,0 +1,129 @@
+{
+    "stamp":  "r4-core-1874fix",
+    "at":  "2026-12-20T05:10:15.1668644+08:00",
+    "checks":  [
+                   {
+                       "id":  "ENV-01",
+                       "desc":  "被测 exe 版本/哈希与隔离数据已记录",
+                       "ok":  true,
+                       "detail":  "FileVersion=1.87.4.0；ProductVersion=1.87.4+8054f3ee8ace3cd4529681e6dca55fc90e49bd5f；mtime=2026-12-20 05:08:34；sha256=065ebb23a8e7aba6298b67fb52aaa3c4acbe749f279b0f4bda57f4f4c00d4cc6（Debug 输出实际版本以本字段为准）",
+                       "at":  "2026-12-20T05:09:38.2626812+08:00"
+                   },
+                   {
+                       "id":  "ENV-02",
+                       "desc":  "GTBox 隔离数据启动成功，主窗口可用",
+                       "ok":  true,
+                       "detail":  "pid=39900；title=«GTBox — 游戏翻译工作台»",
+                       "at":  "2026-12-20T05:09:50.5120924+08:00"
+                   },
+                   {
+                       "id":  "A-01",
+                       "desc":  "F9 后出现剪贴板译文浮窗（可见）",
+                       "ok":  true,
+                       "detail":  "hwnd=0x6C0892；title=«GTBox · 剪贴板翻译»；UIA Name=«GTBox 剪贴板翻译浮窗»",
+                       "at":  "2026-12-20T05:10:01.9354388+08:00"
+                   },
+                   {
+                       "id":  "A-02",
+                       "desc":  "原文框显示剪贴板英文（只读）",
+                       "ok":  true,
+                       "detail":  "source=«Lifecycle A: Hello from clipboard 2468.»；readOnly=True",
+                       "at":  "2026-12-20T05:10:01.9854366+08:00"
+                   },
+                   {
+                       "id":  "A-03",
+                       "desc":  "译文框显示 echo 译文且含【译】",
+                       "ok":  true,
+                       "detail":  "target=«【译】Lifecycle A: Hello from clipboard 2468.»",
+                       "at":  "2026-12-20T05:10:02.0377920+08:00"
+                   },
+                   {
+                       "id":  "A-04",
+                       "desc":  "状态为完成并标明 echo",
+                       "ok":  false,
+                       "detail":  "status=«剪贴板翻译状态»",
+                       "at":  "2026-12-20T05:10:02.0798044+08:00"
+                   },
+                   {
+                       "id":  "A-05",
+                       "desc":  "最终态按钮：复制可用、重新翻译可用",
+                       "ok":  true,
+                       "detail":  "copyEnabled=True；retryEnabled=True",
+                       "at":  "2026-12-20T05:10:02.1225614+08:00"
+                   },
+                   {
+                       "id":  "B-01",
+                       "desc":  "连续两次 F9 后浮窗达到最终态（不卡在加载/异常）",
+                       "ok":  true,
+                       "detail":  "retryEnabled=True；status=«剪贴板翻译状态»",
+                       "at":  "2026-12-20T05:10:04.2608328+08:00"
+                   },
+                   {
+                       "id":  "B-02",
+                       "desc":  "最终原文属于最后一次 F9（B2），未被第一次 B1 覆盖",
+                       "ok":  true,
+                       "detail":  "source=«B-SECOND-FINAL 8642 wins»；长度=24",
+                       "at":  "2026-12-20T05:10:04.3004459+08:00"
+                   },
+                   {
+                       "id":  "B-03",
+                       "desc":  "最终译文对应 B2（含【译】与 8642，不含 B1 标记）",
+                       "ok":  true,
+                       "detail":  "target=«【译】B-SECOND-FINAL 8642 wins»；长度=27",
+                       "at":  "2026-12-20T05:10:04.3364191+08:00"
+                   },
+                   {
+                       "id":  "B-04",
+                       "desc":  "未出现“剪贴板翻译异常/翻译失败”等误报",
+                       "ok":  true,
+                       "detail":  "status=«剪贴板翻译状态»",
+                       "at":  "2026-12-20T05:10:04.3837670+08:00"
+                   },
+                   {
+                       "id":  "C-01",
+                       "desc":  "F8 后出现全屏框选遮罩",
+                       "ok":  false,
+                       "detail":  "6s 内未发现遮罩窗口",
+                       "at":  "2026-12-20T05:10:09.0411213+08:00"
+                   },
+                   {
+                       "id":  "D-01",
+                       "desc":  "修改 OCR 原文并重译",
+                       "ok":  false,
+                       "detail":  "未找到 OCR 结果浮窗（C 未成功）",
+                       "at":  "2026-12-20T05:10:09.1246055+08:00"
+                   },
+                   {
+                       "id":  "F-10",
+                       "desc":  "无旧浮窗时 F8 -\u003e Esc",
+                       "ok":  false,
+                       "detail":  "未出现遮罩",
+                       "at":  "2026-12-20T05:10:09.9315203+08:00"
+                   }
+               ],
+    "timeline":  [
+                     "05:09:37.252 ===== 准备隔离环境：E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-lifecycle-regression =====",
+                     "05:09:37.906 隔离数据：仅复制模板 settings.json 并净化（echo、无真实库/项目/密钥）；library.json 仅含 DemoMv 隔离副本；真实 data-wiring-visual 未被修改。",
+                     "05:09:38.217 被测 exe：FileVersion=1.87.4.0 ProductVersion=1.87.4+8054f3ee8ace3cd4529681e6dca55fc90e49bd5f mtime=2026-12-20T05:08:34.7261602+08:00 sha256=065ebb23a8e7aba6298b67fb52aaa3c4acbe749f279b0f4bda57f4f4c00d4cc6",
+                     "05:09:38.391 [S1] 启动 E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe（GTBOX_DATA_DIR=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-lifecycle-regression\\data）",
+                     "05:09:44.135 [S1] 主窗口就绪 pid=39900 hwnd=0x12C07DE title=«GTBox — 游戏翻译工作台»",
+                     "05:09:45.330 [S1] 主界面按钮就绪=True",
+                     "05:09:59.490 测试文字窗：pid=34960 hwnd=0x4D07A4 bounds=(1040,130,860,560) textRegion=(1060,155,820,280) blankRegion=(1110,480,720,150)",
+                     "05:09:59.551 ===== A) F9 真实热键 -\u003e 剪贴板英文 =====",
+                     "05:10:02.158 ===== B) 快速连续两次 F9 =====",
+                     "05:10:04.432 ===== C) F8 真实热键 + 鼠标拖选白底测试窗 2468 =====",
+                     "05:10:09.083 ===== D) 修改 OCR 原文 -\u003e 重新翻译 =====",
+                     "05:10:09.169 ===== F10) 无旧浮窗时 F8 -\u003e Esc =====",
+                     "05:10:09.969 按 -SkipSlow 跳过 G",
+                     "05:10:15.072 [final] CloseMainWindow 5s 未退出，仅结束本次启动的 pid=39900"
+                 ],
+    "pid":  39900,
+    "auditRoot":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-lifecycle-regression",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-lifecycle-regression\\data",
+    "exe":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+    "exeFileVersion":  "1.87.4.0",
+    "exeProductVersion":  "1.87.4+8054f3ee8ace3cd4529681e6dca55fc90e49bd5f",
+    "exeMtime":  "2026-12-20T05:08:34.7261602+08:00",
+    "exeSha256":  "065ebb23a8e7aba6298b67fb52aaa3c4acbe749f279b0f4bda57f4f4c00d4cc6",
+    "dllMtime":  "2026-12-20T05:08:34.7014785+08:00"
+}

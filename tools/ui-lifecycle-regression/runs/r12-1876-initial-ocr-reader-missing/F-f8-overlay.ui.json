@@ -1,0 +1,27 @@
+{
+    "at":  "2026-12-20T08:57:24.1844440+08:00",
+    "name":  "GTBox 屏幕区域选择遮罩",
+    "aid":  "",
+    "texts":  [
+                  {
+                      "name":  "按住鼠标左键框选要取词翻译的屏幕区域 · Esc 取消",
+                      "aid":  "",
+                      "help":  "",
+                      "textPattern":  "按住鼠标左键框选要取词翻译的屏幕区域 · Esc 取消",
+                      "offscreen":  false
+                  },
+                  {
+                      "name":  "拖动框选要翻译的区域 · 虚拟屏幕 1920×1080 DIP",
+                      "aid":  "HintText",
+                      "help":  "",
+                      "textPattern":  "拖动框选要翻译的区域 · 虚拟屏幕 1920×1080 DIP",
+                      "offscreen":  false
+                  }
+              ],
+    "buttons":  [
+
+                ],
+    "edits":  [
+
+              ]
+}

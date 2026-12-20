@@ -1,0 +1,66 @@
+{
+    "path":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-f25-apply\\data-f25\\projects\\ui-f25-demo.project.json",
+    "sha256":  "a57c3f26efb5201d17bb3e87debb6c981576b85b4aafb0647c412d2f522157b5",
+    "length":  1479,
+    "mtimeUtc":  "2026-12-20T06:04:13.4322646Z",
+    "mtimeLocal":  "2026-12-20T14:04:13.4322646+08:00",
+    "gameId":  "ui-f25-demo",
+    "gameTitle":  "F25 校对安全网隔离项目",
+    "providerId":  "echo",
+    "createdAt":  1797746626325,
+    "updatedAt":  1797746653421,
+    "revision":  3,
+    "translations":  "吃苹果|苹果派|香蕉|苹果汁",
+    "originals":  "りんごを食べる|アップルパイ|バナナ|みかん",
+    "failedFlags":  "False|False|False|True",
+    "segments":  [
+                     {
+                         "Id":  "f25-1",
+                         "File":  "data/Map001.json",
+                         "Locator":  "1:0",
+                         "Original":  "りんごを食べる",
+                         "Translated":  "吃苹果",
+                         "Kind":  "message",
+                         "Speaker":  "",
+                         "Excluded":  false,
+                         "Failed":  false,
+                         "Error":  ""
+                     },
+                     {
+                         "Id":  "f25-2",
+                         "File":  "data/Map001.json",
+                         "Locator":  "1:1",
+                         "Original":  "アップルパイ",
+                         "Translated":  "苹果派",
+                         "Kind":  "message",
+                         "Speaker":  "",
+                         "Excluded":  false,
+                         "Failed":  false,
+                         "Error":  ""
+                     },
+                     {
+                         "Id":  "f25-3",
+                         "File":  "data/Map002.json",
+                         "Locator":  "2:0",
+                         "Original":  "バナナ",
+                         "Translated":  "香蕉",
+                         "Kind":  "message",
+                         "Speaker":  "",
+                         "Excluded":  false,
+                         "Failed":  false,
+                         "Error":  ""
+                     },
+                     {
+                         "Id":  "f25-4",
+                         "File":  "data/Map002.json",
+                         "Locator":  "2:1",
+                         "Original":  "みかん",
+                         "Translated":  "苹果汁",
+                         "Kind":  "message",
+                         "Speaker":  "",
+                         "Excluded":  false,
+                         "Failed":  true,
+                         "Error":  "隔离测试：模拟失败条目"
+                     }
+                 ]
+}

@@ -1,0 +1,369 @@
+{
+    "stamp":  "r9-final",
+    "at":  "2026-12-20T05:48:28.3020792+08:00",
+    "checks":  [
+                   {
+                       "id":  "ENV-01",
+                       "desc":  "被测 exe 版本/哈希与隔离数据已记录",
+                       "ok":  true,
+                       "detail":  "FileVersion=1.87.4.0；ProductVersion=1.87.4+8054f3ee8ace3cd4529681e6dca55fc90e49bd5f；mtime=2026-12-20 05:38:55；sha256=065ebb23a8e7aba6298b67fb52aaa3c4acbe749f279b0f4bda57f4f4c00d4cc6（Debug 输出实际版本以本字段为准）",
+                       "at":  "2026-12-20T05:46:40.9707953+08:00"
+                   },
+                   {
+                       "id":  "ENV-02",
+                       "desc":  "GTBox 隔离数据启动成功，主窗口可用",
+                       "ok":  true,
+                       "detail":  "pid=37648；title=«GTBox — 游戏翻译工作台»",
+                       "at":  "2026-12-20T05:46:52.6735783+08:00"
+                   },
+                   {
+                       "id":  "ENV-03",
+                       "desc":  "通过真实 UI 下拉选择 OCR 语言为 en-US（或 zh-CN），用于识别白底窗 2468",
+                       "ok":  true,
+                       "detail":  "chosen=«英语 en-US»；候选=«日语 ja-JP | 英语 en-US | 中文 zh-CN»；error=«»",
+                       "at":  "2026-12-20T05:46:59.4201752+08:00"
+                   },
+                   {
+                       "id":  "A-01",
+                       "desc":  "F9 后出现剪贴板译文浮窗（可见）",
+                       "ok":  true,
+                       "detail":  "hwnd=0x1209A0；title=«GTBox · 剪贴板翻译»；UIA Name=«GTBox 剪贴板翻译浮窗»",
+                       "at":  "2026-12-20T05:47:09.7938166+08:00"
+                   },
+                   {
+                       "id":  "A-02",
+                       "desc":  "原文框显示剪贴板英文（只读）",
+                       "ok":  true,
+                       "detail":  "source=«Lifecycle A: Hello from clipboard 2468.»；readOnly=True",
+                       "at":  "2026-12-20T05:47:09.8778179+08:00"
+                   },
+                   {
+                       "id":  "A-03",
+                       "desc":  "译文框显示 echo 译文且含【译】",
+                       "ok":  true,
+                       "detail":  "target=«【译】Lifecycle A: Hello from clipboard 2468.»",
+                       "at":  "2026-12-20T05:47:09.9455430+08:00"
+                   },
+                   {
+                       "id":  "A-04",
+                       "desc":  "可见状态行为完成并标明本地测试（回显）引擎",
+                       "ok":  true,
+                       "detail":  "UIA固定标签=«剪贴板翻译状态»（Product 以 AutomationProperties.Name 覆盖动态状态，UIA 读不到正文）；截图状态行OCR=«完 成 ． 本 地 测 试 〈 回 显 ） ． 0 tokens ． 1 ms»",
+                       "at":  "2026-12-20T05:47:10.0063571+08:00"
+                   },
+                   {
+                       "id":  "A-05",
+                       "desc":  "最终态按钮：复制可用、重新翻译可用",
+                       "ok":  true,
+                       "detail":  "copyEnabled=True；retryEnabled=True",
+                       "at":  "2026-12-20T05:47:10.0664896+08:00"
+                   },
+                   {
+                       "id":  "B-01",
+                       "desc":  "连续两次 F9 后浮窗达到最终态（不卡在加载/异常）",
+                       "ok":  true,
+                       "detail":  "retryEnabled=True；statusOCR=«完 成 ． 本 地 测 试 〈 回 显 ） ． 0 tokens ． 0 ms»",
+                       "at":  "2026-12-20T05:47:13.4666443+08:00"
+                   },
+                   {
+                       "id":  "B-02",
+                       "desc":  "最终原文属于最后一次 F9（B2），未被第一次 B1 覆盖",
+                       "ok":  true,
+                       "detail":  "source=«B-SECOND-FINAL 8642 wins»；长度=24",
+                       "at":  "2026-12-20T05:47:13.5059287+08:00"
+                   },
+                   {
+                       "id":  "B-03",
+                       "desc":  "最终译文对应 B2（含【译】与 8642，不含 B1 标记）",
+                       "ok":  true,
+                       "detail":  "target=«【译】B-SECOND-FINAL 8642 wins»；长度=27",
+                       "at":  "2026-12-20T05:47:13.5400746+08:00"
+                   },
+                   {
+                       "id":  "B-04",
+                       "desc":  "未出现“剪贴板翻译异常/翻译失败”等误报",
+                       "ok":  true,
+                       "detail":  "statusOCR=«完 成 ． 本 地 测 试 〈 回 显 ） ． 0 tokens ． 0 ms»",
+                       "at":  "2026-12-20T05:47:13.5783076+08:00"
+                   },
+                   {
+                       "id":  "C-01",
+                       "desc":  "F8 后出现全屏框选遮罩（覆盖主屏且旧浮窗隐藏）",
+                       "ok":  true,
+                       "detail":  "overlay=«GTBox · 框选取词区域» rect=(0,0,1920,1080)；clipWindowVisible=False；screenshot=E:\\Downloads\\DeepSeek\\GTBox\\tools\\ui-lifecycle-regression\\runs\\r9-final\\C-overlay-fullscreen.png",
+                       "at":  "2026-12-20T05:47:14.8287545+08:00"
+                   },
+                   {
+                       "id":  "C-02",
+                       "desc":  "拖选后全屏遮罩关闭",
+                       "ok":  true,
+                       "detail":  "overlayGone=True",
+                       "at":  "2026-12-20T05:47:19.8553625+08:00"
+                   },
+                   {
+                       "id":  "C-03",
+                       "desc":  "OCR 原文识别出白底文字窗数字 2468",
+                       "ok":  true,
+                       "detail":  "source=«2468»；readOnly=False",
+                       "at":  "2026-12-20T05:47:19.9004822+08:00"
+                   },
+                   {
+                       "id":  "C-04",
+                       "desc":  "OCR 译文含【译】及 2468（echo）",
+                       "ok":  true,
+                       "detail":  "target=«【译】2468»",
+                       "at":  "2026-12-20T05:47:19.9440773+08:00"
+                   },
+                   {
+                       "id":  "C-05",
+                       "desc":  "OCR 可见状态行为完成并含 OCR/耗时/本地测试（回显）",
+                       "ok":  true,
+                       "detail":  "statusOCR=«完 成 ． OCR en-US · Oms ． 识 别 284ms · 译 lms ． 本 地 测 试 〈 回 显 ） ． 0 tokens»",
+                       "at":  "2026-12-20T05:47:19.9869714+08:00"
+                   },
+                   {
+                       "id":  "C-06",
+                       "desc":  "OCR 结果原文框可编辑（非只读）且重新翻译可用",
+                       "ok":  true,
+                       "detail":  "sourceReadOnly=False；retryEnabled=True；copyEnabled=True",
+                       "at":  "2026-12-20T05:47:20.0258985+08:00"
+                   },
+                   {
+                       "id":  "D-01",
+                       "desc":  "真实鼠标聚焦原文框 + Ctrl+A/Ctrl+V 成功替换为编辑后的原文",
+                       "ok":  true,
+                       "detail":  "source=«Edited OCR source 8642»；期望=«Edited OCR source 8642»；sourceReadOnly=False",
+                       "at":  "2026-12-20T05:47:22.7229529+08:00"
+                   },
+                   {
+                       "id":  "D-02",
+                       "desc":  "真实点击“重新翻译”后进入重译并完成（可见状态含“已完成…修改后的原文”）",
+                       "ok":  true,
+                       "detail":  "clicked=True；settled=True；statusOCR=«已 完 成 （ 里 译 修 改 后 的 原 戈 ） ． 本 地 测 试 （ 回 显 ） 司 tokens ． 0 ms»（本机 Windows OCR 将 重译修改后的原文 个别字误识为 里译/原戈，仅作旁证；原文/译文与完成状态以 UIA 框值为准）",
+                       "at":  "2026-12-20T05:47:26.1901563+08:00"
+                   },
+                   {
+                       "id":  "D-03",
+                       "desc":  "重译译文对应修改后的原文（含【译】与 8642，不再是旧 OCR 文本）",
+                       "ok":  true,
+                       "detail":  "target=«【译】Edited OCR source 8642»",
+                       "at":  "2026-12-20T05:47:26.2281677+08:00"
+                   },
+                   {
+                       "id":  "D-04",
+                       "desc":  "重译保留编辑后的原文且不回退为 OCR 原文",
+                       "ok":  true,
+                       "detail":  "source=«Edited OCR source 8642»",
+                       "at":  "2026-12-20T05:47:26.2687135+08:00"
+                   },
+                   {
+                       "id":  "D-05",
+                       "desc":  "重译过程未错误弹出全屏框选遮罩",
+                       "ok":  true,
+                       "detail":  "overlaySeenDuringRetranslate=False",
+                       "at":  "2026-12-20T05:47:26.3098130+08:00"
+                   },
+                   {
+                       "id":  "E-01",
+                       "desc":  "F8 遮罩出现时旧 OCR 浮窗被隐藏（避免盖住待截区域）",
+                       "ok":  true,
+                       "detail":  "oldWindowVisible=False",
+                       "at":  "2026-12-20T05:47:27.2073611+08:00"
+                   },
+                   {
+                       "id":  "E-02",
+                       "desc":  "空白区域 OCR 显示无文字错误态（可见状态含“没有识别到文字”），不是异常/崩溃",
+                       "ok":  true,
+                       "detail":  "statusOCR=«没 有 识 别 到 文 字 (OCR 语 言 en-US) 。 可 放 大 文 字 、 换 区 域 或 换 语 言 后 重 试 (CtrI+AIt+Shift+F8) 。»；source=«»；target=«»",
+                       "at":  "2026-12-20T05:47:31.5278941+08:00"
+                   },
+                   {
+                       "id":  "E-03",
+                       "desc":  "无文字错误态原文框只读、复制禁用、重新翻译可用",
+                       "ok":  true,
+                       "detail":  "sourceReadOnly=True；copyEnabled=False；retryEnabled=True",
+                       "at":  "2026-12-20T05:47:31.5634066+08:00"
+                   },
+                   {
+                       "id":  "E-04",
+                       "desc":  "点击“重新翻译”重新出现全屏遮罩（非只提示原文为空）",
+                       "ok":  true,
+                       "detail":  "clicked=True；overlay=«GTBox · 框选取词区域» rect=(0,0,1920,1080)；screenshot=E:\\Downloads\\DeepSeek\\GTBox\\tools\\ui-lifecycle-regression\\runs\\r9-final\\E-retry-overlay-fullscreen.png",
+                       "at":  "2026-12-20T05:47:32.6891565+08:00"
+                   },
+                   {
+                       "id":  "E-05",
+                       "desc":  "重新框选遮罩显示期间旧错误浮窗保持隐藏，无“原文为空”新提示窗口",
+                       "ok":  true,
+                       "detail":  "visibleClipWindow=False",
+                       "at":  "2026-12-20T05:47:32.7565339+08:00"
+                   },
+                   {
+                       "id":  "E-06",
+                       "desc":  "重新框选后按 Esc 取消：遮罩关闭",
+                       "ok":  true,
+                       "detail":  "overlayGone=True",
+                       "at":  "2026-12-20T05:47:35.7702213+08:00"
+                   },
+                   {
+                       "id":  "E-07",
+                       "desc":  "Esc 取消后恢复原无文字错误浮窗，状态未被“原文为空”覆盖",
+                       "ok":  true,
+                       "detail":  "statusOCR=«没 有 识 别 到 文 字 (OCR 语 言 en-US) 。 可 放 大 文 字 、 换 区 域 或 换 语 言 后 重 试 (CtrI+AIt+Shift+F8) 。»；source=«»；target=«»",
+                       "at":  "2026-12-20T05:47:35.8056444+08:00"
+                   },
+                   {
+                       "id":  "F-01",
+                       "desc":  "前置：剪贴板译文浮窗可见且内容正确",
+                       "ok":  true,
+                       "detail":  "hwnd=0x1209A0；source=«F old clipboard result 9753 stays intact.»；target=«【译】F old clipboard result 9753 stays intact.»；statusOCR=«完 成 ． 本 地 测 试 〈 回 显 ） ． 0 tokens ． 0 ms»",
+                       "at":  "2026-12-20T05:47:38.3633048+08:00"
+                   },
+                   {
+                       "id":  "F-02",
+                       "desc":  "F8 进入框选：全屏遮罩可见，旧剪贴板浮窗暂时隐藏",
+                       "ok":  true,
+                       "detail":  "overlay=«GTBox · 框选取词区域»；oldClipVisible=False",
+                       "at":  "2026-12-20T05:47:39.5145717+08:00"
+                   },
+                   {
+                       "id":  "F-03",
+                       "desc":  "Esc 取消框选：遮罩关闭，旧剪贴板浮窗重新可见",
+                       "ok":  true,
+                       "detail":  "overlayGone=True；hwnd=0x1209A0；visible=True",
+                       "at":  "2026-12-20T05:47:42.3607805+08:00"
+                   },
+                   {
+                       "id":  "F-04",
+                       "desc":  "Esc 取消恢复后：原文/译文/可见状态与旧浮窗完全一致",
+                       "ok":  true,
+                       "detail":  "sameHwnd=True；source=«F old clipboard result 9753 stays intact.»；target=«【译】F old clipboard result 9753 stays intact.»；旧statusOCR=«完 成 ． 本 地 测 试 〈 回 显 ） ． 0 tokens ． 0 ms»；新statusOCR=«完 成 ． 本 地 测 试 〈 回 显 ） ． 0 tokens ． 0 ms»",
+                       "at":  "2026-12-20T05:47:42.4143906+08:00"
+                   },
+                   {
+                       "id":  "F-05",
+                       "desc":  "第二次 F8 遮罩可见且旧浮窗隐藏",
+                       "ok":  true,
+                       "detail":  "overlay=«GTBox · 框选取词区域»；oldClipVisible=True",
+                       "at":  "2026-12-20T05:47:46.1941716+08:00"
+                   },
+                   {
+                       "id":  "F-06",
+                       "desc":  "右键取消框选：遮罩关闭，旧剪贴板浮窗重新可见",
+                       "ok":  true,
+                       "detail":  "overlayGone=True；visible=True",
+                       "at":  "2026-12-20T05:47:46.2355512+08:00"
+                   },
+                   {
+                       "id":  "F-07",
+                       "desc":  "右键取消恢复后：原文/译文/可见状态与旧浮窗完全一致",
+                       "ok":  true,
+                       "detail":  "sameHwnd=True；source=«F old clipboard result 9753 stays intact.»；target=«【译】F old clipboard result 9753 stays intact.»；旧statusOCR=«完 成 ． 本 地 测 试 〈 回 显 ） ． 0 tokens ． 0 ms»；新statusOCR=«完 成 ． 本 地 测 试 〈 回 显 ） ． 0 tokens ． 0 ms»",
+                       "at":  "2026-12-20T05:47:46.2698640+08:00"
+                   },
+                   {
+                       "id":  "F-08",
+                       "desc":  "F8 框选遮罩期间按 F9：遮罩仍在，剪贴板浮窗未抢出/内容未被改写",
+                       "ok":  true,
+                       "detail":  "overlayStillVisible=True；clipWindowVisible=False",
+                       "at":  "2026-12-20T05:47:48.4834998+08:00"
+                   },
+                   {
+                       "id":  "F-09",
+                       "desc":  "F8+F9 交错后 Esc 取消：旧剪贴板浮窗恢复且仍是旧内容（不含 1357）",
+                       "ok":  true,
+                       "detail":  "source=«F old clipboard result 9753 stays intact.»；target=«【译】F old clipboard result 9753 stays intact.»",
+                       "at":  "2026-12-20T05:47:49.4057049+08:00"
+                   },
+                   {
+                       "id":  "F-10",
+                       "desc":  "无旧浮窗时 F8 -\u003e Esc：遮罩关闭且不产生新的空浮窗/异常窗口",
+                       "ok":  true,
+                       "detail":  "overlayGone=True；clipWindowVisible=False",
+                       "at":  "2026-12-20T05:47:51.5504851+08:00"
+                   },
+                   {
+                       "id":  "G-01",
+                       "desc":  "慢 Provider 隔离会话启动成功（本地 127.0.0.1 假慢服务）",
+                       "ok":  true,
+                       "detail":  "pid=41464；port=59873；delay=3500ms",
+                       "at":  "2026-12-20T05:48:05.0645824+08:00"
+                   },
+                   {
+                       "id":  "G-02",
+                       "desc":  "F9 在途：浮窗可见、重新翻译禁用，可见状态行为“正在翻译剪贴板文本…”加载态",
+                       "ok":  true,
+                       "detail":  "loadingSeen=True；retryEnabled=False；statusOCR=«正 在 译 剪 身 文 本 “ ． （ 复 用 当 前 引 / 术 语 / 还 存 / 预 算 ）»（OCR 将 翻译剪贴板 个别字误读为 译剪身，仅作旁证）",
+                       "at":  "2026-12-20T05:48:08.7125792+08:00"
+                   },
+                   {
+                       "id":  "G-03",
+                       "desc":  "F9 在途时按 Esc：浮窗立即关闭",
+                       "ok":  true,
+                       "detail":  "clipWindowVisible=False",
+                       "at":  "2026-12-20T05:48:08.9277531+08:00"
+                   },
+                   {
+                       "id":  "G-04",
+                       "desc":  "Esc 关闭在途浮窗后等待 4.8s（\u003e3.5s 延迟）：旧回调不重新弹窗、不出现“异常”浮窗",
+                       "ok":  true,
+                       "detail":  "clipWindowVisible=False；可见非主窗数量=0",
+                       "at":  "2026-12-20T05:48:13.9354936+08:00"
+                   },
+                   {
+                       "id":  "G-05",
+                       "desc":  "在途 Esc 关闭后 GTBox 进程存活、未崩溃",
+                       "ok":  true,
+                       "detail":  "pid=41464 alive=True",
+                       "at":  "2026-12-20T05:48:14.0129074+08:00"
+                   },
+                   {
+                       "id":  "G-06",
+                       "desc":  "F9 在途时按 F8：进入框选遮罩并隐藏在途加载浮窗",
+                       "ok":  true,
+                       "detail":  "loadingBeforeF8=True；overlay=«GTBox · 框选取词区域»；clipVisibleDuringOverlay=False",
+                       "at":  "2026-12-20T05:48:20.2447047+08:00"
+                   },
+                   {
+                       "id":  "G-07",
+                       "desc":  "F9 在途时 F8→Esc 取消后：不出现“异常”误报、进程存活",
+                       "ok":  true,
+                       "detail":  "alive=True；overlayGone=True；restoredStatusOCR=«正 在 译 剪 身 文 本 “ ． （ 复 用 当 前 引 / 术 语 / 还 存 / 预 算 ）»；retryEnabled=False",
+                       "at":  "2026-12-20T05:48:27.2451808+08:00"
+                   }
+               ],
+    "timeline":  [
+                     "05:46:39.799 ===== 准备隔离环境：E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-lifecycle-regression =====",
+                     "05:46:40.564 隔离数据：仅复制模板 settings.json 并净化（echo、无真实库/项目/密钥）；library.json 仅含 DemoMv 隔离副本；真实 data-wiring-visual 未被修改。",
+                     "05:46:40.927 被测 exe：FileVersion=1.87.4.0 ProductVersion=1.87.4+8054f3ee8ace3cd4529681e6dca55fc90e49bd5f mtime=2026-12-20T05:38:55.9226310+08:00 sha256=065ebb23a8e7aba6298b67fb52aaa3c4acbe749f279b0f4bda57f4f4c00d4cc6",
+                     "05:46:41.062 [S1] 启动 E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe（GTBOX_DATA_DIR=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-lifecycle-regression\\data）",
+                     "05:46:46.999 [S1] 主窗口就绪 pid=37648 hwnd=0x54095C title=«GTBox — 游戏翻译工作台»",
+                     "05:46:47.846 [S1] 主界面按钮就绪=True",
+                     "05:47:05.646 测试文字窗：pid=10312 hwnd=0x2508FE bounds=(1040,130,860,560) textRegion=(1060,155,820,280) blankRegion=(1110,480,720,150)",
+                     "05:47:05.689 ===== A) F9 真实热键 -\u003e 剪贴板英文 =====",
+                     "05:47:10.104 ===== B) 快速连续两次 F9 =====",
+                     "05:47:13.616 ===== C) F8 真实热键 + 鼠标拖选白底测试窗 2468 =====",
+                     "05:47:20.061 ===== D) 修改 OCR 原文 -\u003e 重新翻译 =====",
+                     "05:47:26.355 ===== E) 空白区域 F8 -\u003e 无文字错误态 -\u003e 重新翻译应重新出现遮罩 =====",
+                     "05:47:35.850 ===== F) 取消框选恢复旧剪贴板译文浮窗 =====",
+                     "05:47:49.449 ===== F10) 无旧浮窗时 F8 -\u003e Esc =====",
+                     "05:47:49.958 关闭旧浮窗：closed=True（用于后续从无浮窗开始）",
+                     "05:47:51.591 ===== G) 尝试本地假慢 OpenAI 服务：F9 在途关闭/Esc 不误报异常 =====",
+                     "05:47:52.332 假慢服务已就绪 port=59873 delay=3500ms pid=27520",
+                     "05:47:52.868 [S1-slow-prep] 已正常退出 pid=37648",
+                     "05:47:53.464 [S2-slow] 启动 E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe（GTBOX_DATA_DIR=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-lifecycle-regression\\data-slow）",
+                     "05:47:59.029 [S2-slow] 主窗口就绪 pid=41464 hwnd=0xE3098A title=«GTBox — 游戏翻译工作台»",
+                     "05:48:00.238 [S2-slow] 主界面按钮就绪=True",
+                     "05:48:27.286 观察（G-07）：F9 在途被 F8 取消后 Esc 恢复的是原来的加载中浮窗，retry 仍禁用（状态未见异常但可能停留加载中）——记录为 UX 观察，待 lead 判断是否需处理。",
+                     "05:48:28.269 [final] 已正常退出 pid=41464"
+                 ],
+    "pid":  41464,
+    "auditRoot":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-lifecycle-regression",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-lifecycle-regression\\data-slow",
+    "exe":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+    "exeFileVersion":  "1.87.4.0",
+    "exeProductVersion":  "1.87.4+8054f3ee8ace3cd4529681e6dca55fc90e49bd5f",
+    "exeMtime":  "2026-12-20T05:38:55.9226310+08:00",
+    "exeSha256":  "065ebb23a8e7aba6298b67fb52aaa3c4acbe749f279b0f4bda57f4f4c00d4cc6",
+    "dllMtime":  "2026-12-20T05:38:55.8998007+08:00"
+}

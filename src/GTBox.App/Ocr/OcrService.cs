@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Diagnostics;
 using System.Text;
 using System.Drawing;
@@ -21,7 +21,10 @@ namespace GTBox.App.Ocr;
 /// </summary>
 public static class OcrService
 {
-    /// <summary>最近一次识别的失败原因（成功时为 null）。</summary>
+    /// <summary>
+    /// 兼容旧调用方（命令行诊断/自检）的最近一次识别诊断。F-11：这是共享静态状态，只供旧的兼容入口写入，
+    /// 新代码请使用 <see cref="RecognizePngDetailedAsync"/> 返回的每次调用独立结果，不要再读它做成功/失败判定。
+    /// </summary>
     public static string? LastError { get; private set; }
 
     /// <summary>本机可用的识别语言（如 zh-Hans-CN / ja / en-US）。</summary>
@@ -76,13 +79,31 @@ public static class OcrService
     /// <summary>识别 PNG 字节（游戏窗口截图直接走这个，不落盘）。</summary>
     public static async Task<List<OcrLineText>> RecognizePngAsync(byte[] png, string? preferLang = null)
     {
-        var lines = new List<OcrLineText>();
+        // 兼容包装：旧调用方仍读 LastError；并发/超时场景的新调用方应直接使用 RecognizePngDetailedAsync。
+        var outcome = await RecognizePngDetailedAsync(png, preferLang);
+        LastError = outcome.Ok ? outcome.Diagnostics : (outcome.Error ?? "");
+        return outcome.Lines.ToList();
+    }
+
+    /// <summary>
+    /// F-11：识别 PNG 字节的结构化入口。每次调用返回独立结果对象（成功与否、异常信息、诊断都在对象里），
+    /// 不写也不依赖共享静态 <see cref="LastError"/>，因此并发调用或超时后的迟到结果不会互相污染诊断。
+    /// 异常在本次结果中返回，不向调用方抛出。
+    /// </summary>
+    public static async Task<OcrEngineResult> RecognizePngDetailedAsync(byte[]? png, string? preferLang = null)
+    {
+        static OcrEngineResult Failure(string error) => new() { Ok = false, Error = error, Diagnostics = error };
+
+        if (png is null || png.Length == 0)
+            return Failure("识别异常：输入为空，没有可识别的图片数据。");
         var engine = CreateEngine(preferLang);
-        if (engine is null) return lines;
+        if (engine is null)
+            return Failure("识别异常：没有可用的 Windows OCR 引擎。");
         try
         {
+            var lines = new List<OcrLineText>();
             using var ms = new MemoryStream(png);
-            var ras = new InMemoryRandomAccessStream();
+            using var ras = new InMemoryRandomAccessStream();
             using (var outStream = ras.GetOutputStreamAt(0))
             {
                 using var dw = new DataWriter(outStream);
@@ -92,9 +113,9 @@ public static class OcrService
             }
             var decoder = await BitmapDecoder.CreateAsync(ras);
             using var bitmap = await decoder.GetSoftwareBitmapAsync();
-            LastError = $"bitmap={bitmap.BitmapPixelFormat}/{bitmap.BitmapAlphaMode} {bitmap.PixelWidth}x{bitmap.PixelHeight}";
+            var bitmapDiag = $"bitmap={bitmap.BitmapPixelFormat}/{bitmap.BitmapAlphaMode} {bitmap.PixelWidth}x{bitmap.PixelHeight}";
             var result = await engine.RecognizeAsync(bitmap);
-            LastError = $"lines={result.Lines.Count} text='{result.Text}'";
+            var successDiag = $"{bitmapDiag}; lines={result.Lines.Count} text='{result.Text}'";
             foreach (var line in result.Lines)
             {
                 var words = line.Words;
@@ -104,9 +125,12 @@ public static class OcrService
                 float b = (float)words.Max(w => w.BoundingRect.Y + w.BoundingRect.Height);
                 lines.Add(new OcrLineText(line.Text, x, y, r - x, b - y));
             }
+            return new OcrEngineResult { Ok = true, Error = null, Diagnostics = successDiag, Lines = lines };
         }
-        catch (Exception ex) { LastError = "识别异常：" + ex.GetType().Name + "：" + ex.Message; }
-        return lines;
+        catch (Exception ex)
+        {
+            return Failure("识别异常：" + ex.GetType().Name + "：" + ex.Message);
+        }
     }
 
     // ───────── 窗口截图 ─────────
@@ -337,3 +361,15 @@ public static class OcrService
 
 /// <summary>一行 OCR 文本及其在画面上的位置（Left/Top/Width/Height，像素）。</summary>
 public sealed record OcrLineText(string Text, float Left, float Top, float Width, float Height);
+
+/// <summary>
+/// F-11：单次 Windows OCR 识别的结构化结果。失败时 <see cref="Ok"/>=false、<see cref="Error"/> 为本次失败原因；
+/// 成功时 <see cref="Diagnostics"/> 保存本次诊断（位图格式/行数等）。只属于本次调用，可安全跨线程传递。
+/// </summary>
+public sealed class OcrEngineResult
+{
+    public bool Ok { get; init; }
+    public string? Error { get; init; }
+    public string Diagnostics { get; init; } = "";
+    public IReadOnlyList<OcrLineText> Lines { get; init; } = Array.Empty<OcrLineText>();
+}

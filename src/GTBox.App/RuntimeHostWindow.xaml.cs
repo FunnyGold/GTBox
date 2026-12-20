@@ -44,19 +44,29 @@ public partial class RuntimeHostWindow : Window
     private bool _gameSpeedReplayAttempted;
     private System.Windows.Threading.DispatcherTimer? _mapTimer;
     private readonly string[] _boundaryHints;
+    // H2 实时补译接线（默认关闭）：仅主入口传入访问句柄；Program.cs 自测路径保持 null → 零行为变化。
+    private readonly RealtimeFallbackHostAccess? _realtimeFallback;
+    private H2RealtimeHostSession? _h2Session;
+    private bool _h2Installed;
+    private string _h2State = "off";
 
     /// <summary>当前打开着的独立宿主窗口（同一游戏只允许一个，避免多开抢注入）。</summary>
     public static readonly List<RuntimeHostWindow> OpenWindows = new();
 
     public GameEntry Game => _game;
 
-    public RuntimeHostWindow(GameEntry game, TranslationProject? project, RuntimeHostPlan plan)
+    /// <summary>H2 实时补译当前宿主状态：off/disabled/active/waiting-engine/detached。不含 token。</summary>
+    public string RealtimeFallbackHostState => _h2State;
+
+    public RuntimeHostWindow(GameEntry game, TranslationProject? project, RuntimeHostPlan plan,
+        RealtimeFallbackHostAccess? realtimeFallback = null)
     {
         InitializeComponent();
         HostWindowChrome.Attach(this);
         Title = "GTBox · " + game.DisplayTitle;
         _game = game;
         _plan = plan;
+        _realtimeFallback = realtimeFallback;
         _dict = project is null
             ? RuntimeDictionary.FromSegments(Array.Empty<Segment>())
             : RuntimeDictionary.FromSegments(project.Segments);
@@ -780,9 +790,167 @@ public partial class RuntimeHostWindow : Window
         Log("注入失败：" + reason);
     }
 
+    // ───────────── H2 实时补译接线（独立脚本；默认关闭零行为） ─────────────
+
+    /// <summary>
+    /// 在现有 RuntimeInjection 注入已由真实回执确认（installed=true）之后调用：仅当
+    /// ①主入口传入了访问句柄 ②用户设置开启 ③本机翻译服务运行中 ④MV/MZ 引擎补丁宿主 时，
+    /// 才向同一 LocalTranslationServer 轮换 token/激活 H2Options 并追加执行 H2 脚本。
+    /// 任何条件不满足都直接返回（不生成、不执行脚本）。本方法不读取/打印 token。
+    /// </summary>
+    private async Task InstallRealtimeFallbackAsync(int gen, Microsoft.Web.WebView2.Wpf.WebView2 web)
+    {
+        if (_realtimeFallback is null) return; // 未接线的自测路径：零行为变化
+        if (!IsEnginePatchHost) return;        // 只有 MV/MZ 引擎补丁宿主（StaticHttp）才有 startMessage 外层可挂
+        if (_injectState != InjectionState.Installed || _stats is not { Installed: true }) return;
+        if (!_translateOn) return;             // GTBox 翻译开关为关时先不装；重新开启翻译时再装
+        if (_hostClosed || !IsCurrentInjection(gen, web)) return;
+        if (!_realtimeFallback.IsEnabled)
+        {
+            _h2State = "disabled";
+            return;
+        }
+        if (_h2Installed && _h2Session is { IsActive: true } current && _realtimeFallback.IsSessionCurrent(this, current)) return;
+        // 本机翻译服务重启（新 LocalTranslationServer 实例）或会话已被别的宿主接管：旧 token 不再属于当前后端，
+        // 先释放旧会话再按当前设置重装/轮换 token；后端不可用时只清状态，不发任何脚本。
+        if (_h2Installed || _h2Session is not null) ReleaseRealtimeFallback(pageDispose: true);
+
+        H2RealtimeHostSession? session = null;
+        try
+        {
+            // 后端未就绪（本机翻译服务未启动）返回 null：不注入。
+            session = _realtimeFallback.TryBegin(this);
+            if (session is null)
+            {
+                _h2State = "backend-not-ready";
+                _realtimeFallback.NotifyStateChanged();
+                return;
+            }
+            var script = session.Script;
+            if (string.IsNullOrEmpty(script))
+            {
+                _realtimeFallback.Release(this, session);
+                return;
+            }
+            var raw = await web.CoreWebView2.ExecuteScriptAsync(script);
+            if (_hostClosed || !IsCurrentInjection(gen, web))
+            {
+                _realtimeFallback.Release(this, session);
+                return;
+            }
+            var accepted = H2RealtimeHostBridge.TryParseReceipt(raw, out _, out _, out var wrapped, out var errorCode);
+            if (!accepted)
+            {
+                _realtimeFallback.Release(this, session);
+                // 只记录受限错误码（不含页面数据/配置/token），并尽力移除可能已挂上的外层。
+                _h2Installed = false;
+                _h2Session = null;
+                _h2State = "install-failed";
+                await DisposeH2InPageAsync(web.CoreWebView2);
+                Log("实时补译(H2)未启用：" + (errorCode.Length > 0 ? errorCode : "unknown"));
+                if (!_hostClosed) _realtimeFallback.NotifyStateChanged();
+                return;
+            }
+            _h2Session = session;
+            _h2Installed = true;
+            _h2State = wrapped ? "active" : "waiting-engine";
+            Log(wrapped
+                ? "实时补译(H2)已注入：仅词典未命中的原文经本机翻译服务补译（会话 token 仅内存有效）"
+                : "实时补译(H2)已就绪：等待引擎加载后自动挂载消息窗外层");
+            _realtimeFallback.NotifyStateChanged();
+        }
+        catch (Exception ex)
+        {
+            if (session is not null)
+            {
+                try { _realtimeFallback.Release(this, session); } catch { }
+            }
+            _h2Session = null;
+            _h2Installed = false;
+            _h2State = "install-failed";
+            // 异常只记类型名：避免任何页面返回/配置文本进入日志。
+            if (!_hostClosed && IsCurrentInjection(gen, web))
+                Log("实时补译(H2)注入异常：" + ex.GetType().Name);
+            if (!_hostClosed) _realtimeFallback.NotifyStateChanged();
+        }
+    }
+
+    /// <summary>
+    /// 释放本宿主持有的 H2 会话：先让服务端 token 立即失效（VM 仅在仍是当前会话时才禁用 H2Options 并清 token），
+    /// 再尽力移除页面里的 H2 外层包装（不 await、异常吞掉）。
+    /// </summary>
+    private void ReleaseRealtimeFallback(bool pageDispose)
+    {
+        var wasInstalled = _h2Installed || _h2State is "active" or "waiting-engine";
+        var session = Interlocked.Exchange(ref _h2Session, null);
+        _h2Installed = false;
+        var access = _realtimeFallback;
+        if (session is not null && access is not null)
+        {
+            try
+            {
+                var current = access.Release(this, session);
+                _h2State = current ? "released" : "detached";
+            }
+            catch { _h2State = "released"; }
+        }
+        if (pageDispose && wasInstalled)
+        {
+            try
+            {
+                var core = _web?.CoreWebView2;
+                if (core is not null) _ = DisposeH2InPageAsync(core);
+            }
+            catch { }
+        }
+        if (wasInstalled && access is not null)
+        {
+            try { access.NotifyStateChanged(); } catch { }
+        }
+    }
+
+    private static async Task DisposeH2InPageAsync(CoreWebView2 core)
+    {
+        try
+        {
+            await core.ExecuteScriptAsync(
+                "try{if(window.__gtboxH2&&typeof window.__gtboxH2.dispose==='function')window.__gtboxH2.dispose();}catch(e){}");
+        }
+        catch { }
+    }
+
+    /// <summary>
+    /// 设置开关切换时由 MainViewModel 调用（UI 线程）：关闭→立即禁用 H2 并拆页面外层；开启→已注入的页面重新安装。
+    /// 未安装翻译/未注入/翻译开关为关时保持现状（等正常注入或重新开启翻译时再装）。
+    /// </summary>
+    internal async Task ApplyRealtimeFallbackSettingAsync()
+    {
+        try
+        {
+            if (_hostClosed || _realtimeFallback is null) return;
+            if (!_realtimeFallback.IsEnabled)
+            {
+                ReleaseRealtimeFallback(pageDispose: true);
+                _h2State = "disabled";
+                _realtimeFallback.NotifyStateChanged();
+                return;
+            }
+            if (_initFailed || _injectState != InjectionState.Installed || _stats is not { Installed: true }) return;
+            if (!_translateOn) return;
+            var web = _web;
+            if (web?.CoreWebView2 is null) return;
+            await InstallRealtimeFallbackAsync(_injectGeneration, web);
+        }
+        catch (Exception ex)
+        {
+            Log("同步实时补译设置失败：" + ex.GetType().Name);
+        }
+    }
+
     /// <summary>页面导航/重载：作废旧注入状态与在途注入（代次 +1），清掉地图轮询和统计文本。</summary>
     private void ResetInjectionForNavigation()
     {
+        ReleaseRealtimeFallback(pageDispose: false); // 旧页面即将销毁；先让服务端 token 失效，避免旧页继续消费预算
         _injectGeneration++;
         _injecting = false;
         _injected = false;
@@ -820,6 +988,8 @@ public partial class RuntimeHostWindow : Window
         _injectError = "";
         _cheatError = "";
         _stats = null;
+        // 重新注入（含强制重注入）：旧页面里的 H2 外层与旧 token 先作废；成功后按设置重新安装并轮换 token。
+        ReleaseRealtimeFallback(pageDispose: true);
         Trace("InjectAsync 进入，词典 " + _dict.Count + "，代次 " + gen);
         try
         {
@@ -943,6 +1113,12 @@ public partial class RuntimeHostWindow : Window
                     ? $"，引擎补丁={(receipt.EnginePatched ? "已挂载" : "等待引擎加载")}"
                     : "，DOM 文本翻译"));
             StartMapPolling();
+
+            // H2 实时补译：仅在现有翻译注入已由真实回执确认（installed=true）且为 MV/MZ 引擎补丁宿主时，
+            // 按设置尝试追加独立脚本；默认关闭/后端未运行时这里什么都不做（不生成、不执行脚本）。
+            if (IsCurrentInjection(gen, web) && IsEnginePatchHost)
+                await InstallRealtimeFallbackAsync(gen, web);
+            if (!IsCurrentInjection(gen, web)) return;
 
             // MV/MZ：同一条注入通道顺带装作弊面板（不写游戏文件）；作弊失败不推翻已确认的翻译注入。
             if (IsEnginePatchHost)
@@ -1467,6 +1643,16 @@ const string posJs = """
             Log(want ? "翻译：开（页面回执 enabled=true）" : "翻译：关（恢复原文，页面回执 enabled=false）");
             if (want && IsEnginePatchHost && !(st.WindowBasePatched && st.BitmapPatched))
                 Log("翻译已开，但引擎文字补丁尚未挂载（页面会自动重试；如久未挂载请重新加载页面）");
+            // H2 实时补译与翻译开关同步：关闭时立即拆外层并作废 token（不得再补译未命中文本）；
+            // 重新开启时 GTBox 关闭已恢复原型、旧 H2 外层随之失效 → 按当前设置重装并轮换 token。
+            if (!want)
+            {
+                ReleaseRealtimeFallback(pageDispose: true);
+            }
+            else if (IsEnginePatchHost && _web is not null && IsCurrentInjection(_injectGeneration, _web))
+            {
+                await InstallRealtimeFallbackAsync(_injectGeneration, _web);
+            }
             await RefreshStatsAsync();
         }
         catch (Exception ex)
@@ -1540,6 +1726,7 @@ const string posJs = """
     private void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
     {
         // P0-3：关闭即作废在途注入/统计回写（代次失效），停地图轮询，释放服务与 WebView2。
+        ReleaseRealtimeFallback(pageDispose: false); // 关闭宿主：H2Options 禁用 + token 清空，旧 token 立即失效
         _hostClosed = true;
         _injectGeneration++;
         _injecting = false;

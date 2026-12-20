@@ -63,13 +63,14 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         _uiDispatcher = loadProjectsInBackground ? System.Windows.Application.Current?.Dispatcher : null;
         Settings = SettingsStore.Load();
         Backup.KeepCount = Math.Max(0, Settings.BackupKeepCount);
+        Settings.LibrarySortMode = NormalizeLibrarySortMode(Settings.LibrarySortMode);
         Library.Load();
         Glossary.Load();
         ReloadGlossary();
         Cache.Load();
         RefreshStorageWarning();
 
-        foreach (var g in Library.Games.OrderByDescending(x => x.LastLaunchAt).ThenBy(x => x.Title))
+        foreach (var g in OrderLibraryGames(Library.Games, LibrarySortMode))
             Games.Add(g);
 
         RebuildFilteredGames();
@@ -82,6 +83,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         RemoveGameCommand = new AsyncRelayCommand(RemoveGameAsync, () => SelectedGame != null);
         OpenGameFolderCommand = new RelayCommand(() => { if (SelectedGame != null) Ui.OpenFolder(SelectedGame.RootDir); }, () => SelectedGame != null);
         OpenDataFolderCommand = new RelayCommand(() => Ui.OpenFolder(AppPaths.DataDir));
+        ToggleFavoriteCommand = new RelayCommand(p => ToggleFavorite(p as GameEntry));
+        ToggleHiddenCommand = new RelayCommand(p => ToggleHidden(p as GameEntry));
         PickUnityFontCommand = new RelayCommand(() =>
         {
             var dlg = new Microsoft.Win32.OpenFileDialog
@@ -547,6 +550,10 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public AsyncRelayCommand RemoveGameCommand { get; }
     public RelayCommand OpenGameFolderCommand { get; }
     public RelayCommand OpenDataFolderCommand { get; }
+    /// <summary>切换收藏并保存；参数为 GameEntry（传库外副本时按 Id 定位库内对象）。</summary>
+    public RelayCommand ToggleFavoriteCommand { get; }
+    /// <summary>切换隐藏并保存；参数为 GameEntry（传库外副本时按 Id 定位库内对象）。</summary>
+    public RelayCommand ToggleHiddenCommand { get; }
 
     /// <summary>选 Unity 中文字体（TTF/OTF）。</summary>
     public RelayCommand PickUnityFontCommand { get; }
@@ -1758,14 +1765,212 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         Library.Load();
         RefreshStorageWarning();
         Games.Clear();
-        foreach (var g in Library.Games.OrderByDescending(x => x.LastLaunchAt).ThenBy(x => x.Title)) Games.Add(g);
+        foreach (var g in OrderLibraryGames(Library.Games, LibrarySortMode)) Games.Add(g);
         RebuildFilteredGames();
         OnPropertyChanged(nameof(GameCountText));
+        OnPropertyChanged(nameof(FavoriteCount));
+        OnPropertyChanged(nameof(HiddenCount));
         StatusText = Library.IsWriteBlocked
             ? "游戏库读取失败，已禁止写入并保留原文件；请稍后重试"
             : $"已刷新，共 {Games.Count} 个游戏";
         // 手动刷新/目录变化后同样补缺：已失败或用户清除过的条目由轻量记忆跳过，不会每次刷新重复读素材。
         ScheduleStartupCoverBackfill();
+    }
+
+    /// <summary>当前库内已收藏数量（只读统计，不改变“全部游戏”的计数口径）。</summary>
+    public int FavoriteCount => Games.Count(g => g.Favorite);
+    /// <summary>当前库内已隐藏数量（Games 是完整库集合；隐藏仅影响 FilteredGames 的默认可见性）。</summary>
+    public int HiddenCount => Games.Count(g => g.Hidden);
+
+    // ───────────── 游戏库收藏筛选 / 排序方式（持久化到 AppSettings） ─────────────
+
+    /// <summary>排序方式 0：收藏优先 → 最近启动降序 → 标题升序（默认，保持原有收藏排序）。</summary>
+    public const int LibrarySortFavoriteFirst = 0;
+    /// <summary>排序方式 1：最近启动降序 → 标题升序（不看收藏）。</summary>
+    public const int LibrarySortRecentlyLaunched = 1;
+    /// <summary>排序方式 2：名称 A→Z（同标题按最近启动降序）。</summary>
+    public const int LibrarySortTitleAsc = 2;
+    /// <summary>排序方式 3：名称 Z→A（同标题按最近启动降序）。</summary>
+    public const int LibrarySortTitleDesc = 3;
+
+    /// <summary>排序下拉选项；下标与 <see cref="LibrarySortMode"/> 一一对应（Length = 4）。</summary>
+    public IReadOnlyList<string> LibrarySortOptions { get; } = new[] { "收藏优先", "最近启动", "名称 A→Z", "名称 Z→A" };
+
+    /// <summary>非法/越界的排序值回落到默认 0，保证 ComboBox 下标与设置始终合法。</summary>
+    public static int NormalizeLibrarySortMode(int mode) =>
+        mode is >= LibrarySortFavoriteFirst and <= LibrarySortTitleDesc ? mode : LibrarySortFavoriteFirst;
+
+    /// <summary>
+    /// 排序方式（0..3）。切换时同步走 TrySaveSettings 持久化到 settings.json；失败则回滚旧值并提示失败（不假成功）。
+    /// </summary>
+    public int LibrarySortMode
+    {
+        get => NormalizeLibrarySortMode(Settings.LibrarySortMode);
+        set
+        {
+            var next = NormalizeLibrarySortMode(value);
+            var old = NormalizeLibrarySortMode(Settings.LibrarySortMode);
+            if (old == next)
+            {
+                if (value != next) OnPropertyChanged(); // 非法输入归一化后让控件回到合法下标
+                return;
+            }
+            Settings.LibrarySortMode = next;
+            if (!TrySaveSettings("保存排序方式", showDialog: false))
+            {
+                Settings.LibrarySortMode = old;
+                OnPropertyChanged();
+                StatusText = "排序方式未保存，已恢复为原来的排序（原设置未被覆盖）";
+                return;
+            }
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(LibrarySortDescription));
+            RebuildFilteredGames();
+            StatusText = LibrarySortDescription;
+        }
+    }
+
+    /// <summary>当前排序方式的中文说明（库页排序说明文本绑定它）。</summary>
+    public string LibrarySortDescription => LibrarySortMode switch
+    {
+        LibrarySortRecentlyLaunched => "排序：最近启动 ↓",
+        LibrarySortTitleAsc => "排序：名称 A→Z",
+        LibrarySortTitleDesc => "排序：名称 Z→A",
+        _ => "排序：收藏优先 · 最近启动 ↓"
+    };
+
+    /// <summary>
+    /// “仅显示收藏”筛选（覆盖所有排序方式）。切换时同步保存到 settings.json，失败回滚旧值并提示不假成功；
+    /// 成功后立刻重新过滤 FilteredGames（与搜索/卡片状态/标签筛选兼容：后两者由 Shell 按此顺序继续过滤）。
+    /// </summary>
+    public bool LibraryFavoriteOnly
+    {
+        get => Settings.LibraryFavoriteOnly;
+        set
+        {
+            if (Settings.LibraryFavoriteOnly == value) return;
+            Settings.LibraryFavoriteOnly = value;
+            if (!TrySaveSettings("保存收藏筛选", showDialog: false))
+            {
+                Settings.LibraryFavoriteOnly = !value;
+                OnPropertyChanged();
+                StatusText = "「仅显示收藏」未保存，已恢复为原来的显示范围（原设置未被覆盖）";
+                return;
+            }
+            OnPropertyChanged();
+            RebuildFilteredGames();
+            StatusText = value ? "已开启「仅显示收藏」" : "已关闭「仅显示收藏」，显示全部游戏";
+        }
+    }
+
+    /// <summary>
+    /// “显示已隐藏”开关（默认 false 时 FilteredGames 排除 Hidden=true 的游戏；开启后隐藏项按原排序位置显示）。
+    /// 与收藏筛选一致：同步保存 settings.json，失败回滚旧值并提示未保存（不调用 Ui.Error 弹框）。
+    /// </summary>
+    public bool LibraryShowHidden
+    {
+        get => Settings.LibraryShowHidden;
+        set
+        {
+            if (Settings.LibraryShowHidden == value) return;
+            Settings.LibraryShowHidden = value;
+            if (!TrySaveSettings("保存显示已隐藏", showDialog: false))
+            {
+                Settings.LibraryShowHidden = !value;
+                OnPropertyChanged();
+                StatusText = "「显示已隐藏」未保存，已恢复为原来的显示范围（原设置未被覆盖）";
+                return;
+            }
+            OnPropertyChanged();
+            RebuildFilteredGames();
+            StatusText = value ? "已开启「显示已隐藏」，已隐藏的游戏按原排序位置显示" : "已关闭「显示已隐藏」，隐藏的游戏不再显示";
+        }
+    }
+
+    /// <summary>库页空态说明：全部游戏都被隐藏时引导开启「显示已隐藏」；否则延续仅收藏/通用说明。</summary>
+    public string LibraryEmptyHint
+    {
+        get
+        {
+            if (!LibraryShowHidden && Games.Count > 0 && Games.All(g => g.Hidden))
+                return $"当前有 {HiddenCount} 个已隐藏的游戏，开启「显示已隐藏」可查看。";
+            return LibraryFavoriteOnly
+                ? (Games.Any(g => g.Favorite)
+                    ? "当前搜索或筛选条件下没有收藏的游戏，可清除条件后查看全部。"
+                    : "还没有收藏的游戏：点击卡片上的「☆ 收藏」加入收藏，之后可在这里只看收藏。")
+                : "当前搜索或筛选条件下没有游戏，可清除条件后查看全部。";
+        }
+    }
+
+    /// <summary>
+    /// 统一排序：0=收藏优先→最近启动↓→标题↑；1=最近启动↓→标题↑；2=名称 A→Z；3=名称 Z→A。
+    /// 标题沿用既有默认字符串比较（与旧 ThenBy(x => x.Title) 一致），同标题时以最近启动降序稳定次序。
+    /// </summary>
+    private static IEnumerable<GameEntry> OrderLibraryGames(IEnumerable<GameEntry> source, int sortMode) =>
+        NormalizeLibrarySortMode(sortMode) switch
+        {
+            LibrarySortRecentlyLaunched => source.OrderByDescending(g => g.LastLaunchAt).ThenBy(g => g.Title),
+            LibrarySortTitleAsc => source.OrderBy(g => g.Title).ThenByDescending(g => g.LastLaunchAt),
+            LibrarySortTitleDesc => source.OrderByDescending(g => g.Title).ThenByDescending(g => g.LastLaunchAt),
+            _ => source.OrderByDescending(g => g.Favorite).ThenByDescending(g => g.LastLaunchAt).ThenBy(g => g.Title)
+        };
+
+    /// <summary>
+    /// 收藏 / 取消收藏：走 Library.Save 的受控保存（三方合并、跨进程锁）。
+    /// 保存失败（StorageWriteException）时回滚 Favorite、Ui.Error/日志/状态栏均提示失败，不改变排序；成功后按收藏优先重建可见顺序。
+    /// </summary>
+    public bool ToggleFavorite(GameEntry? game)
+    {
+        if (game is null) return false;
+        var live = Library.Games.FirstOrDefault(g => string.Equals(g.Id, game.Id, StringComparison.OrdinalIgnoreCase));
+        if (live is null) return false;
+        var oldValue = live.Favorite;
+        live.Favorite = !oldValue;
+        if (!TrySaveLibrary("保存收藏状态"))
+        {
+            // 原磁盘文件未被覆盖；恢复本次点击前的 Favorite，不把未落盘的改变留在 UI/内存里。
+            live.Favorite = oldValue;
+            OnPropertyChanged(nameof(FavoriteCount));
+            StatusText = oldValue
+                ? "取消收藏未保存，已恢复为已收藏状态（原游戏库未被覆盖）"
+                : "收藏未保存，收藏状态未改变（原游戏库未被覆盖）";
+            return false;
+        }
+        StatusText = live.Favorite
+            ? $"已收藏《{live.DisplayTitle}》，已优先排在游戏库最前"
+            : $"已取消收藏《{live.DisplayTitle}》";
+        RebuildFilteredGames();
+        OnPropertyChanged(nameof(FavoriteCount));
+        return true;
+    }
+
+    /// <summary>
+    /// 隐藏 / 取消隐藏：只改 GameEntry.Hidden 并走 Library.Save 持久化，不删除库条目、游戏文件或翻译项目。
+    /// 保存失败（StorageWriteException）回滚 Hidden 并 Ui.Error/日志/状态栏提示，不改变顺序；
+    /// 成功后重建 FilteredGames 并按 LibraryShowHidden 决定是否从当前列表隐藏（Games/Library 仍保留该对象）。
+    /// </summary>
+    public bool ToggleHidden(GameEntry? game)
+    {
+        if (game is null) return false;
+        var live = Library.Games.FirstOrDefault(g => string.Equals(g.Id, game.Id, StringComparison.OrdinalIgnoreCase));
+        if (live is null) return false;
+        var oldValue = live.Hidden;
+        live.Hidden = !oldValue;
+        if (!TrySaveLibrary("保存隐藏状态"))
+        {
+            live.Hidden = oldValue;
+            OnPropertyChanged(nameof(HiddenCount));
+            StatusText = oldValue
+                ? "取消隐藏未保存，已恢复为已隐藏状态（原游戏库未被覆盖）"
+                : "隐藏未保存，隐藏状态未改变（原游戏库未被覆盖）";
+            return false;
+        }
+        StatusText = live.Hidden
+            ? $"已隐藏《{live.DisplayTitle}》，可在「显示已隐藏」中查看"
+            : $"已取消隐藏《{live.DisplayTitle}》";
+        RebuildFilteredGames();
+        OnPropertyChanged(nameof(HiddenCount));
+        return true;
     }
 
     private async Task RemoveGameAsync()
@@ -1783,6 +1988,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         SelectedGame = null;
         RebuildFilteredGames();
         OnPropertyChanged(nameof(GameCountText));
+        OnPropertyChanged(nameof(FavoriteCount));
+        OnPropertyChanged(nameof(HiddenCount));
         await Task.CompletedTask;
     }
 
@@ -1851,11 +2058,16 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         FilteredGames.Clear();
         var q = Games.AsEnumerable();
+        if (!LibraryShowHidden) q = q.Where(g => !g.Hidden);
+        if (LibraryFavoriteOnly) q = q.Where(g => g.Favorite);
         if (!string.IsNullOrWhiteSpace(SearchText))
             q = q.Where(g => g.DisplayTitle.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
                              g.Title.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
                              g.EngineName.Contains(SearchText, StringComparison.OrdinalIgnoreCase));
-        foreach (var g in q) FilteredGames.Add(g);
+        // 隐藏（默认排除）/仅收藏/搜索只决定命中集合且取交集；排序由当前选中的排序方式决定（隐藏项开启显示后保持原排序位置）。
+        foreach (var g in OrderLibraryGames(q, LibrarySortMode))
+            FilteredGames.Add(g);
+        OnPropertyChanged(nameof(LibraryEmptyHint));
     }
 
     // ───────────── 提取 ─────────────
@@ -2326,12 +2538,22 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                            (SelectedGame?.Id == item.GameId ? SelectedGame : null);
                 if (game is null) { item.Status = "游戏不在库中"; Record(item.Status); continue; }
 
+                // F-20：读取项目是不可中断的非翻译步骤，计入暂停门在途；暂停请求等它结束后才真正生效。
                 var project = Project is not null && Project.GameId == item.GameId
                     ? Project
-                    : await Task.Run(() => ProjectStore.Load(item.GameId));
+                    : await RunTaskControlInFlightStepAsync("读取项目",
+                        () => Task.Run(() => ProjectStore.Load(item.GameId)), _cts.Token,
+                        loaded =>
+                        {
+                            if (loaded is not null) SetTaskControlProject(loaded);
+                            // 加载为空（项目缺失/读取失败）时没有可落盘的新项目：不让暂停落盘误保存上一项的项目。
+                            else lock (_taskControlSync) _taskControlRunActive = false;
+                        });
                 if (project is null) { item.Status = "还没有提取文本"; Record(item.Status); continue; }
 
                 SetTaskControlProject(project);
+                // F-20：项目就绪后、进入回写/翻译前再过一次暂停门（暂停落在加载步骤上时在这里停住）。
+                await WaitTaskControlGateAsync(_cts.Token);
                 var files = item.MapIds.Select(MapCatalog.FileNameOf).ToHashSet(StringComparer.OrdinalIgnoreCase);
                 bool InFiles(Segment s) => files.Any(f => s.File.EndsWith(f, StringComparison.OrdinalIgnoreCase));
 
@@ -2345,7 +2567,9 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                     if (!adapter.CanPatch) { item.Status = game.EngineName + " 不支持回写"; Record(item.Status); continue; }
                     item.Status = $"回写 0/{ready.Count}";
                     BusyText = $"[{index}/{pending.Count}] {item.Label} 回写 {ready.Count} 处";
-                    var result = await PreviewAndApplyAsync(game, project, InFiles, item.Label, false, _cts.Token);
+                    // F-20：回写（预览确认/备份/写文件/保存项目）作为不可中断在途步骤；完成前不显示“已暂停”、不触发 Drained。
+                    var result = await RunTaskControlInFlightStepAsync("回写",
+                        () => PreviewAndApplyAsync(game, project, InFiles, item.Label, false, _cts.Token), _cts.Token);
                     if (result is null) { item.Status = "未写回"; Record(item.Status); continue; }
                     item.Done = result.ValuesChanged;
                     item.Status = result.Summary;
@@ -2391,6 +2615,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
                 if (Settings.AutoApplyAfterQueue)
                 {
+                    // F-20：自动回写前先过暂停门；写回本身同样作为不可中断在途步骤。
+                    await WaitTaskControlGateAsync(_cts.Token);
                     var adapter = EngineRegistry.Get(game.EngineId);
                     var ready = project.Segments
                         .Where(s => !s.Excluded && s.HasTranslation && s.Original != s.Translated && InFiles(s)).ToList();
@@ -2398,7 +2624,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                     {
                         item.Status = "自动回写中…";
                         BusyText = $"[{index}/{pending.Count}] {item.Label} 自动回写 {ready.Count} 处";
-                        var result = await PreviewAndApplyAsync(game, project, InFiles, item.Label, false, _cts.Token);
+                        var result = await RunTaskControlInFlightStepAsync("回写",
+                            () => PreviewAndApplyAsync(game, project, InFiles, item.Label, false, _cts.Token), _cts.Token);
                         if (result is null) { item.Status = "未写回"; Record(item.Status); continue; }
                         item.Status = "完成 + " + result.Summary;
                         if (game.Id == SelectedGame?.Id) RefreshBackupList();
@@ -2437,7 +2664,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
         finally
         {
-            EndTaskControl();
+            await EndTaskControlAsync();
             SaveQueue();
             _cts?.Dispose(); _cts = null;
         }
@@ -2532,7 +2759,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }
         finally
         {
-            EndTaskControl();
+            await EndTaskControlAsync();
             _cts?.Dispose(); _cts = null;
             ApplyFilter();
             // 翻译过程会累计术语命中次数，刷新一下表格（顺手把命中次数落盘）
@@ -4036,6 +4263,9 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         OnPropertyChanged(nameof(StatsText));
         OnPropertyChanged(nameof(CacheStats));
+        // F-18：TM 命中/已存计数也会在翻译、剪贴板/OCR、资产包导入、补丁回填后变化；
+        // 统一在统计刷新时通知，避免 TmStatusText 只在开关/导入时更新而滞后。
+        OnPropertyChanged(nameof(TmStatusText));
         RefreshPipeline();
     }
 
@@ -4078,10 +4308,33 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         }));
     }
 
+    /// <summary>F-23：VM 关闭前通知 UI 层取消在途剪贴板/OCR/重译操作（Shell 订阅后禁止新操作并取消当前操作 CTS）。</summary>
+    public event Action? ClipboardOperationShutdownRequested;
+
     public void OnClosing()
     {
         _timer.Stop();
         _settingsSaveTimer?.Stop();
+        // F-23：先取消在途剪贴板/OCR/重译，再有界等待底层翻译任务退出（≤2s，不无限等待、不强杀）。
+        // 剪贴板/OCR 文本翻译都经过 _clipboardTranslateGate；Wait 成功说明底层翻译已释放闸门，归还计数保持闸门可用。
+        // 截图/OCR 识别等 UI 续体不在此阻塞等待：Shell 已递增代际并关闭窗口，续体恢复后会因 IsCurrentRequest/IsAlive 失效或窗口已关而不写 UI。
+        try { ClipboardOperationShutdownRequested?.Invoke(); }
+        catch (Exception ex) { Log.Warn("关闭前取消剪贴板/OCR 操作异常：" + ex.Message); }
+        try
+        {
+            if (_clipboardTranslateGate.Wait(2000))
+                _clipboardTranslateGate.Release();
+            else
+                Log.Warn("关闭前等待剪贴板/OCR 翻译结束超时（2000ms），已安全 detach：后续结果不再写入窗口或 UI。");
+        }
+        catch (Exception ex) { Log.Warn("关闭前等待剪贴板/OCR 翻译异常：" + ex.Message); }
+        // H5/F-21：关闭前有界等待暂停落盘任务，避免进程退出截断“已保存”的暂停结果（正在运行的翻译由 F-23 生命周期处理）。
+        try
+        {
+            var pauseSave = TranslationPauseSaveTask;
+            if (pauseSave is not null && !pauseSave.IsCompleted) pauseSave.Wait(3000);
+        }
+        catch (Exception ex) { Log.Warn("关闭前等待暂停保存任务异常：" + ex.Message); }
         try { _projectLoadVersion++; _projectLoadCts?.Cancel(); _projectLoadCts?.Dispose(); _projectLoadCts = null; } catch { }
         _projectLoadBusyLease?.Dispose();
         _projectLoadBusyLease = null;

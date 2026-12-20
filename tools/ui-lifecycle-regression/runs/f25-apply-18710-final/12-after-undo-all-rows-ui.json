@@ -1,0 +1,28 @@
+{
+    "invokedAll":  true,
+    "allShown":  true,
+    "matchedTexts":  [
+                         "りんごを食べる",
+                         "アップルパイ",
+                         "バナナ",
+                         "みかん",
+                         "吃苹果",
+                         "苹果派",
+                         "香蕉",
+                         "苹果汁"
+                     ],
+    "undoButtonAfter":  {
+                            "name":  "撤销查找替换",
+                            "aid":  "",
+                            "help":  "撤销最近一次查找替换批次（恢复该批次所有条目的原译文并保存）",
+                            "enabled":  false,
+                            "offscreen":  false,
+                            "rect":  {
+                                         "x":  721,
+                                         "y":  464,
+                                         "w":  70,
+                                         "h":  23
+                                     }
+                        },
+    "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\ui-lifecycle-regression\\runs\\f25-apply-18710-final\\f25-apply-06-undone-all-rows.png"
+}

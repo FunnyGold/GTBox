@@ -1,0 +1,65 @@
+GTBox 1.87.10 F-25 筛选范围“应用替换 / 撤销替换”真实 UI 证据（隔离项目；Windows PowerShell 5.1 -STA）
+====================================================================================================
+证据目录: E:\Downloads\DeepSeek\GTBox\tools\ui-lifecycle-regression\runs\f25-apply-18710-final
+被测 exe: E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe
+版本: FileVersion=1.87.10.0 ProductVersion=1.87.10+f7b401073579de2aa369d17900535aa848919927 mtime=2026-12-20T13:23:32.7236296+08:00
+SHA256 exe 前/后: 2f23309d8309c04c14ef20f49dc512abfba67972709444a578fca9e86f0eb72e / 2f23309d8309c04c14ef20f49dc512abfba67972709444a578fca9e86f0eb72e
+SHA256 dll 前/后: 4950504d9ef28f8d7dce7cf767448f4e6d00c3c7f4c828d1776ab3719cbb7ab9 / 4950504d9ef28f8d7dce7cf767448f4e6d00c3c7f4c828d1776ab3719cbb7ab9
+检查: PASS=18 FAIL=0 共 18 项
+
+【隔离项目 4 条】
+f25-1 りんごを食べる→吃苹果（Failed=false）；f25-2 アップルパイ→苹果派（false）；f25-3 バナナ→香蕉（false）；f25-4 みかん→苹果汁（Failed=true，Error=隔离测试：模拟失败条目）
+数据目录: E:\Downloads\DeepSeek\gtbox-audit-20261220\ui-f25-apply\data-f25（不触碰真实数据/真实 Key/外网）
+
+【源码确认：应用/撤销是否弹确认框】
+src\GTBox.App\Views\ConstructivistShellWindow.xaml:890 应用按钮 Command="{Binding FindReplaceApplyCommand}"；:891 撤销按钮 Command="{Binding UndoFindReplaceCommand}"（AutomationProperties.Name="撤销查找替换"）
+src\GTBox.App\MainViewModel.FindReplace.cs:18 注释“本文件不弹任何确认框：UI 层先展示预览摘要/明细并让用户确认，再调用 ApplyFindReplaceAsync”；:361 ApplyFindReplaceAsync 直接应用并 await 保存；:450 UndoFindReplaceAsync 直接撤销并 await 保存；:243/:249 命令直调上述方法
+src\GTBox.App\Views\ConstructivistShellWindow.xaml.cs:702 OnProofreadPreviewClick 只调用 _vm.FindReplacePreviewForDefaultScope(TranslateRows.ToList())，仅预览；应用/撤销无代码后置确认拦截
+实测：真实鼠标点击“应用替换”与“撤销替换/撤销查找替换”后 900ms 监控窗口内新增顶层弹窗数均为 0，摘要直接更新并落盘。
+
+【项目文件三级快照】
+基线: 译文=«吃苹果|苹果派|香蕉|苹果汁» | SHA256=a97637ca1a439ee6c7dd0714cedd904618b5eb9a2b2eca2614966dd2c156e965 | 文件mtime=2026-12-20T14:08:38.8771595+08:00 | UpdatedAt=1797746918870 | Revision=1
+应用后: 译文=«吃苹果|苹果派|香蕉|梨汁» | SHA256=b49b9bbb83206503cd4768d7645ee7285a708d588c83f26b4d0ae37c5adf5d15 | 文件mtime=2026-12-20T14:08:49.9907141+08:00 | UpdatedAt=1797746929981 | Revision=2
+撤销后: 译文=«吃苹果|苹果派|香蕉|苹果汁» | SHA256=f29a94dad1969cb068efb570f1ee9e4b8546ac87a71fd9e7410c448996c20591 | 文件mtime=2026-12-20T14:08:56.3221722+08:00 | UpdatedAt=1797746936312 | Revision=3
+说明：撤销后 UpdatedAt(1797746936312)/Revision(3) 相较基线(UpdatedAt 1797746918870 / Revision 1) 递增，导致整文件 SHA 不等于基线；但 4 条 Segment 逐字段与基线完全一致（原文/译文/状态/错误均恢复），SHA 从应用后 b49b9bbb… 变为 f29a94da…，文件 mtime=14:08:56.322 已更新，证明撤销结果已落盘。
+
+【关键 UI 摘要与读数】
+筛选“失败 1”：列表仅 みかん / 苹果汁（其余 3 条不在列表）；整个项目范围 ToggleState On→Off；预览摘要：命中 1 处，可替换 1 处，涉及 1 条（扫描 1 条）。注意：当前范围仅是界面筛选后的 1 条（项目共 4 条）；明细「苹果汁 → 梨汁」。
+预览后磁盘 SHA/mtime 与基线一致，未修改。
+应用替换（真实鼠标点击，坐标 680,478，fgBefore=True，按钮可见可用）：摘要「已替换 1 处，涉及 1 条。（已保存到项目文件；现在有 1 批替换可撤销）」；磁盘译文 吃苹果|苹果派|香蕉|梨汁；其余 3 条 Segment 逐字段不变；f25-4 仅 Translated 变化，原文/Failed/Error 等不变。点击“全部 4”后 UIA 列表四行译文=吃苹果/苹果派/香蕉/梨汁。
+撤销替换（真实鼠标点击按钮 Name=撤销查找替换，坐标 756,476，fgBefore=True，按钮可见可用）：摘要「已撤销查找替换，恢复 1 条。（已保存到项目文件）」；磁盘 4 条 Segment 逐字段恢复基线；UIA 列表四行译文=吃苹果/苹果派/香蕉/苹果汁；撤销按钮随后 enabled=False（无可撤销批次）；进程存活、日志无 ERROR/FATAL/未处理异常、正常关闭。
+
+【非阻塞 UX 观察（如实记录，非核心失败）】
+应用后与撤销后，查找替换面板的最近预览明细仍显示旧条目「苹果汁 → 梨汁」（06-after-apply-ui.json / 10-after-undo-ui.json 的 allTexts 均含该条目）；核心数据、列表行、摘要与磁盘均正确。属预览明细保留的 UX 观察，未判定为产品 bug/未阻塞验收。
+
+【脚本迭代（非产品失败）】
+run1-text-only：14/18——译文单元格是 WPF TextBox(Edit/ValuePattern)，仅读 Text 控件漏掉译文，且整窗文本混入预览明细；
+run2-preview-entry-selector：16/18——预览明细 ItemsControl 也暴露为 List，整窗 List 文本混入“苹果汁 → 梨汁”；
+最终 f25-apply-18710-final：18/18 PASS——列表行只取 ListBox 行文本/Edit 值并排除“→”预览明细（预览明细保留在 03/06/10 UI JSON 中供核对）。
+
+【逐项检查结果】
+[PASS] F25A-ENV 被测 Debug exe/dll 版本与 SHA256 已记录（1.87.10） :: FileVersion=1.87.10.0；ProductVersion=1.87.10+f7b401073579de2aa369d17900535aa848919927；mtime=2026-12-20 13:23:32；exeSha=2f23309d8309c04c14ef20f49dc512abfba67972709444a578fca9e86f0eb72e；dllSha=4950504d9ef28f8d7dce7cf767448f4e6d00c3c7f4c828d1776ab3719cbb7ab9
+[PASS] F25A-00 隔离项目初始磁盘状态：4 条译文=吃苹果|苹果派|香蕉|苹果汁；仅 f25-4 Failed=true；基线 SHA/mtime 已记录 :: sha=a97637ca1a439ee6c7dd0714cedd904618b5eb9a2b2eca2614966dd2c156e965；mtime=2026-12-20T14:08:38.8771595+08:00；UpdatedAt=1797746918870；Revision=1；data=E:\Downloads\DeepSeek\gtbox-audit-20261220\ui-f25-apply\data-f25
+[PASS] F25A-01 隔离项目启动并进入翻译中心（GTBOX_NEWFRONT_PAGE=1） :: pid=28136；hwnd=0xA2090A；data=E:\Downloads\DeepSeek\gtbox-audit-20261220\ui-f25-apply\data-f25
+[PASS] F25A-02 翻译中心初始列表：全部 4 / 失败 1；4 条原文与译文可见（吃苹果/苹果派/香蕉/苹果汁） :: chip=全部 4 / 待翻译 0 / 已翻译 4 / 失败 1；可见行文本=りんごを食べる | アップルパイ | バナナ | みかん | 吃苹果 | 苹果派 | 香蕉 | 苹果汁
+[PASS] F25A-03 真实点击“失败 1”筛选 chip 后当前列表仅 1 条失败条目（みかん / 苹果汁），其余 3 条不在当前列表 :: invoked=True；筛选后可见行文本=みかん | 苹果汁
+[PASS] F25A-04 展开查找替换面板，真实 UIA 输入查找“苹果”/替换为“梨”并读回一致 :: invokedToggle=True；panelShown=True；查找内容=«苹果»；替换为=«梨»
+[PASS] F25A-05 取消勾选“整个项目范围”：ToggleState On → Off，CheckBox 仍可见可用 :: ToggleState前=On；ToggleState后=Off；rect=1323,428 87x30
+[PASS] F25A-06 取消整个项目范围后真实点击“预览查找替换”：命中 1 处/可替换 1 处/涉及 1 条/扫描 1 条，并带“当前范围仅是界面筛选后的 1 条（项目共 4 条）”子集警告；明细仅 苹果汁→梨汁 :: summary=«命中 1 处，可替换 1 处，涉及 1 条（扫描 1 条）。 注意：当前范围仅是界面筛选后的 1 条（项目共 4 条）；如需处理全部译文请先清除筛选或恢复默认的整个项目范围。»；警告=«命中 1 处，可替换 1 处，涉及 1 条（扫描 1 条）。 注意：当前范围仅是界面筛选后的 1 条（项目共 4 条）；如需处理全部译文请先清除筛选或恢复默认的整个项目范围。 / 当前筛选范围：1/4 条（仅当前翻译列表筛选结果/显示上限内条目；恢复“整个项目范围”可处理全部） / 当前范围仅是界面筛选后的 1 条（项目共 4 条）；如需处理全部译文请先清除筛选或恢复默认的整个项目范围。»；明细=«苹果汁  →  梨汁»
+[PASS] F25A-07 仅预览不应用：磁盘项目 SHA256/mtime 与基线一致，译文仍为 吃苹果|苹果派|香蕉|苹果汁 :: sha预览=a97637ca1a439ee6c7dd0714cedd904618b5eb9a2b2eca2614966dd2c156e965（基线=a97637ca1a439ee6c7dd0714cedd904618b5eb9a2b2eca2614966dd2c156e965）；mtime预览=2026-12-20T14:08:38.8771595+08:00（基线=2026-12-20T14:08:38.8771595+08:00）；译文=«吃苹果|苹果派|香蕉|苹果汁»
+[PASS] F25A-08 真实鼠标点击“应用替换”按钮（点击前 enabled/可见；源码确认命令直连无确认框）：900ms 内无确认弹窗，项目已保存摘要出现“已保存到项目文件/可撤销”，撤销按钮启用 :: applyButton=应用替换 enabled=True offscreen=False rect=645,464 70x27；mouseClick.ok=True fgBefore=True cursor=680,478；新增弹窗数=0；等待磁盘译文变化=True；保存摘要=«已替换 1 处，涉及 1 条。（已保存到项目文件；现在有 1 批替换可撤销）»；撤销按钮enabled=True
+[PASS] F25A-09 应用后磁盘：仅失败条目 f25-4 译文 苹果汁→梨汁；其余 3 条（吃苹果/苹果派/香蕉）逐字段不变，f25-4 的原文/Failed/Error 等也不变；项目文件 SHA/mtime 已变化（已落盘） :: 译文=«吃苹果|苹果派|香蕉|梨汁»；其余3条逐字段一致=True；f25-4非译文字段一致=True；SHA 前=a97637ca1a43 后=b49b9bbb8320；mtime 前=2026-12-20T14:08:38.8771595+08:00 后=2026-12-20T14:08:49.9907141+08:00；UpdatedAt 前=1797746918870 后=1797746929981；Revision 前=1 后=2；磁盘mtime等待后稳定=True
+[PASS] F25A-10 应用后真实点击“全部 4”核对内存/UI 列表：仍为 4 条，译文=吃苹果/苹果派/香蕉/梨汁，不再出现苹果汁（仅失败条目变化） :: invokedAll=True；可见行文本=りんごを食べる | アップルパイ | バナナ | みかん | 吃苹果 | 苹果派 | 香蕉 | 梨汁
+[PASS] F25A-11 真实鼠标点击“撤销替换/撤销查找替换”按钮（点击前 enabled/可见）：900ms 内无确认弹窗，撤销结果摘要出现“已保存到项目文件”，磁盘译文在超时内回到初始值 :: undoButton=撤销查找替换 enabled=True offscreen=False rect=721,464 70x23；mouseClick.ok=True fgBefore=True cursor=756,476；新增弹窗数=0；等待磁盘译文恢复=True；摘要=«已撤销查找替换，恢复 1 条。（已保存到项目文件）»
+[PASS] F25A-12 撤销后磁盘：4 条 Segment 逐字段恢复基线（吃苹果/苹果派/香蕉/苹果汁；原文/状态/错误均恢复）；项目文件 SHA/mtime 再次变化（撤销已落盘）；若项目级 UpdatedAt/Revision 元数据有变化则如实记录 :: 译文=«吃苹果|苹果派|香蕉|苹果汁»；4条Segment逐字段等于基线=True；SHA 应用后=b49b9bbb8320 撤销后=f29a94dad196 基线=a97637ca1a43；mtime 应用后=2026-12-20T14:08:49.9907141+08:00 撤销后=2026-12-20T14:08:56.3221722+08:00 基线=2026-12-20T14:08:38.8771595+08:00；UpdatedAt 基线=1797746918870 应用后=1797746929981 撤销后=1797746936312；Revision 基线=1 应用后=2 撤销后=3；全文件字节与基线相同=False
+[PASS] F25A-13 撤销后真实点击“全部 4”核对内存/UI 列表：4 条译文=吃苹果/苹果派/香蕉/苹果汁，不再出现梨汁；“撤销替换”按钮已置灰（无可撤销批次） :: invokedAll=True；可见行文本=りんごを食べる | アップルパイ | バナナ | みかん | 吃苹果 | 苹果派 | 香蕉 | 苹果汁；撤销按钮 enabled=False
+[PASS] F25A-14 应用/撤销全程后进程存活、应用日志无 ERROR/FATAL/未处理异常，最后正常关闭主窗退出 :: 应用/撤销后alive=True；日志行数=2；异常行=0；正常关闭=True
+[PASS] F25A-HASH 运行前后被测 Debug exe/dll SHA256 一致（未重建、未被替换） :: exe前=2f23309d8309c04c14ef20f49dc512abfba67972709444a578fca9e86f0eb72e；exe后=2f23309d8309c04c14ef20f49dc512abfba67972709444a578fca9e86f0eb72e；dll前=4950504d9ef28f8d7dce7cf767448f4e6d00c3c7f4c828d1776ab3719cbb7ab9；dll后=4950504d9ef28f8d7dce7cf767448f4e6d00c3c7f4c828d1776ab3719cbb7ab9
+[PASS] F25A-CLEAN 收尾后本测试启动的 GTBox pid 均无残留 :: 本测试启动=28136；残留=0
+
+【截图文件】
+docs/evidence/ui-f25-apply-01-preview-filtered.png（筛选 1 条+范围 Off+预览摘要）
+docs/evidence/ui-f25-apply-02-applied.png（应用后摘要/撤销按钮启用）
+docs/evidence/ui-f25-apply-03-applied-all-rows.png（应用后全部 4 行：仅失败条目梨汁）
+docs/evidence/ui-f25-apply-04-undone.png（撤销后摘要/撤销按钮置灰）
+docs/evidence/ui-f25-apply-05-undone-all-rows.png（撤销后全部 4 行恢复苹果汁）

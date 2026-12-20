@@ -1,0 +1,17 @@
+﻿DATA=C:\Users\Administrator\AppData\Local\Temp\gtbox-qf-f06-f07-af255dda49b34f88a6e1e70a4c4cf496 (isolated temp AppPaths)
+[PASS] F-06 正常链：探针 usage 由 Core 立即落盘 + 回调 1 次；逐项结果/显示文本不变 | ledger=11/7/1 cumulative=18 disk=11/7/1 callbacks=1 text=主引擎 OpenAI 兼容接口（推荐）（openai）：可用，418 ms，本轮 18 tokens || 备用 1 本地测试（回显）（echo）：可用，2 ms
+[PASS] F-06 链中途取消：首探针 usage 已入账并落盘、不重复、回调 1 次；取消继续向外传播 | reachedFallback=True canceled=True ledger=11/7/1 cumulative=18 disk=11/7/1 callbacks=1 reqs=POST /v1/chat/completions,POST /translate
+[PASS] F-06 被取消探针已拿到 usage：finally 入账 30/20（总计 41/27/2）恰好一次并落盘，回调 2 次 | reached=True canceled=True ledger=41/27/2 cumulative=68 disk=41/27/2 callbacks=2 calls=openai=1,libretranslate=1
+[PASS] F-06 后续探针抛异常：异常继续向外传，首探针 usage 21/9/30 仍在内存与磁盘各记一次，回调 1 次 | error=InvalidOperationException:probe factory boom ledger=21/9/1 cumulative=30 disk=21/9/1 callbacks=1
+[PASS] F-06 宿主回调抛异常：探测仍正常返回、usage 已落盘、回调只触发 1 次且不向外抛 | caught= calls=1 ledger=11/7/1 cumulative=18 disk=11/7/1
+[PASS] F-06 无 usage 探针：不写设置文件、不触发回调，结果仍 Ok | ok=True callbacks=0 settingsExists=False
+[PASS] F-06 失败探针带 usage：thinking_only 判不可用但 50/10/60 已入账落盘，回调 1 次 | kind=ThinkingOnly total=60 ledger=50/10/1 cumulative=60 disk=50/10/1 callbacks=1
+[PASS] F-07 PoC D：回退成功旧字段仍 0/0/0，Billed=50/10/60、BilledRequests=1，与总账 60 一致 | ok=True text=备用译文 fbUsed=True attempts=2/1 old=0/0/0 billed=50/10/60/1 ledger=50/10/1 cumulative=60 hooks=1
+[PASS] F-07 兼容：旧 6 参构造/解构/with 可用，新 Billed* 默认 0 且为 init 可选属性 | deconstruct=1/2/3 legacyBilled=0/0/0/0 copiedBilled=8/2/10/1
+[PASS] F-07 单次成功：旧字段 11/7/18 不变，Billed=11/7/18、BilledRequests=1，总账仅一组 | old=11/7/18 billed=11/7/18/1 ledger=11/7/1 cumulative=18 hooks=1
+[PASS] F-07 全链失败：旧字段=最后尝试 0/0/0，Billed 汇总已入账的 50/10/60/1，错误摘要含主备两段 | ok=False attempts=2 old=0/0/0 billed=50/10/60/1 ledger=50/10/1 cumulative=60 hooks=1
+[PASS] F-07 total 缺失兜底：主失败 usage 50/10/0 → 备用 Echo 成功，BilledTotal=60（按 prompt+completion），旧字段仍 0 | ok=True text=【译】你好世界 billed=50/10/60/1 ledger=50/10/1 cumulative=60 hooks=1
+[PASS] F-07 预算熔断：主失败 usage 105 入账一次并熔断（备用 0 请求），旧字段=80/25/105，Billed=80/25/105/1 | ok=False attempts=1 old=80/25/105 billed=80/25/105/1 libreCalls=0 ledger=80/25/1 cumulative=105 hooks=1
+[PASS] F-07 在途取消（无 usage）：快速失败、不尝试备用，旧字段与 Billed* 全 0，不触发 usage 回调 | reached=True ok=False err=The operation was canceled. attempts=1 billed=0/0/0/0 libreCalls=0 hooks=0
+[PASS] F-07 空文本/缓存命中/入口预算拦截：均 0 计费（Billed* 全 0），仅首次真实请求入账 11/7/18 一次 | requests=1 cacheHits=1 empty=0 first=18/1 hit=0/0 blocked=0/0 ledger=11/7/1 cumulative=18 hooks=1
+SUMMARY: 15/15 passed
