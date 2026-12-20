@@ -1,0 +1,118 @@
+{
+    "stamp":  "f23-f25-1879-r2",
+    "at":  "2026-12-20T13:05:39.5192581+08:00",
+    "repo":  "E:\\Downloads\\DeepSeek\\GTBox",
+    "exe":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+    "exeSha256":  "dc1c0d26f32495a9b46ffaed1da23f47f429234e170103bb2e217b06661f6570",
+    "dllSha256":  "43bf841515635bdf41a47df583b173a2c20295e63452295edc375c538d84d880",
+    "checks":  [
+                   {
+                       "id":  "F25-01",
+                       "desc":  "隔离项目启动并进入翻译中心（GTBOX_NEWFRONT_PAGE=1；PageIndex=1）",
+                       "ok":  true,
+                       "detail":  "pid=37180；data=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-f23-f25\\data-f25；project=projects\\ui-f25-demo.project.json",
+                       "at":  "2026-12-20T13:05:25.5006831+08:00"
+                   },
+                   {
+                       "id":  "F25-02",
+                       "desc":  "翻译中心加载隔离项目：筛选 chip 显示 全部 4、失败 1，列表可见 4 条的原文（りんごを食べる/アップルパイ/バナナ/みかん）",
+                       "ok":  true,
+                       "detail":  "chipReady=True；chip=全部 4 / 待翻译 0 / 已翻译 4 / 失败 1；可见行文本=りんごを食べる | アップルパイ | バナナ | みかん",
+                       "at":  "2026-12-20T13:05:28.6434090+08:00"
+                   },
+                   {
+                       "id":  "F25-03",
+                       "desc":  "真实点击翻译中心“失败”筛选 chip 后，当前列表仅显示失败条目 1 条（原文 みかん/译文 苹果汁），已译的 りんごを食べる、アップルパイ、バナナ 不在当前列表中",
+                       "ok":  true,
+                       "detail":  "invoked=True；筛选后可见行文本=みかん",
+                       "at":  "2026-12-20T13:05:30.4026243+08:00"
+                   },
+                   {
+                       "id":  "F25-04",
+                       "desc":  "打开“查找替换…”校对安全网面板，定位到可见 CheckBox“整个项目范围”，默认 ToggleState=On（勾选）",
+                       "ok":  false,
+                       "detail":  "panelOffscreen=True；CheckBox.Name=«»；AutomationId=«»；ToggleState=；enabled=；offscreen=；rect=, x；面板内 CheckBox：",
+                       "at":  "2026-12-20T13:05:36.5297538+08:00"
+                   },
+                   {
+                       "id":  "F25-05",
+                       "desc":  "在安全网面板输入查找“苹果”/替换为“梨”（真实 UIA ValuePattern，读回一致）",
+                       "ok":  false,
+                       "detail":  "查找内容=«»；替换为=«»",
+                       "at":  "2026-12-20T13:05:36.8909320+08:00"
+                   },
+                   {
+                       "id":  "F25-06",
+                       "desc":  "默认“整个项目范围”勾选时点击预览：全项目 4 条被扫描，命中 3 处/涉及 3 条（吃苹果、苹果派、苹果汁均命中）",
+                       "ok":  false,
+                       "detail":  "summary=«»；命中条数=；涉及=；扫描=",
+                       "at":  "2026-12-20T13:05:37.6675657+08:00"
+                   },
+                   {
+                       "id":  "F25-07",
+                       "desc":  "真实 Toggle CheckBox“整个项目范围”：On → Off（UIA ToggleState 读回 Off，仍可见可用）",
+                       "ok":  false,
+                       "detail":  "ToggleState=；rect=, x",
+                       "at":  "2026-12-20T13:05:37.6762628+08:00"
+                   },
+                   {
+                       "id":  "F25-08",
+                       "desc":  "取消勾选“整个项目范围”后，当前列表已筛选为“失败”1 条（苹果汁）：预览摘要应只扫描 1 条且命中 1 处，并带“当前范围仅是界面筛选后的 1 条”警告",
+                       "ok":  false,
+                       "detail":  "summary=«»；命中=；涉及=；扫描=",
+                       "at":  "2026-12-20T13:05:38.4366728+08:00"
+                   },
+                   {
+                       "id":  "F25-09",
+                       "desc":  "F25 范围有效性对照：取消“整个项目范围”后的预览摘要与勾选时不同（能反映当前翻译列表筛选范围）",
+                       "ok":  false,
+                       "detail":  "勾选时=«»；取消后=«»；相同=True",
+                       "at":  "2026-12-20T13:05:38.4420127+08:00"
+                   },
+                   {
+                       "id":  "F25-10",
+                       "desc":  "再次 Toggle CheckBox“整个项目范围”：Off → On（UIA ToggleState 读回 On）",
+                       "ok":  false,
+                       "detail":  "ToggleState=",
+                       "at":  "2026-12-20T13:05:38.4501067+08:00"
+                   },
+                   {
+                       "id":  "F25-11",
+                       "desc":  "重新勾选后再次预览恢复全项目范围（扫描 4 条、命中 3 处，无子集警告）",
+                       "ok":  false,
+                       "detail":  "summary=«»",
+                       "at":  "2026-12-20T13:05:39.1704874+08:00"
+                   },
+                   {
+                       "id":  "F25-12",
+                       "desc":  "仅预览未应用替换：隔离项目文件译文保持原样（吃苹果|苹果派|香蕉|苹果汁）",
+                       "ok":  true,
+                       "detail":  "磁盘译文=«吃苹果|苹果派|香蕉|苹果汁»",
+                       "at":  "2026-12-20T13:05:39.1789797+08:00"
+                   },
+                   {
+                       "id":  "HASH-01",
+                       "desc":  "运行前后被测 Debug exe/dll SHA256 一致（未重建、未被替换）",
+                       "ok":  true,
+                       "detail":  "exe前=dc1c0d26f32495a9b46ffaed1da23f47f429234e170103bb2e217b06661f6570；exe后=dc1c0d26f32495a9b46ffaed1da23f47f429234e170103bb2e217b06661f6570；dll前=43bf841515635bdf41a47df583b173a2c20295e63452295edc375c538d84d880；dll后=43bf841515635bdf41a47df583b173a2c20295e63452295edc375c538d84d880",
+                       "at":  "2026-12-20T13:05:39.4892809+08:00"
+                   },
+                   {
+                       "id":  "CLEAN-01",
+                       "desc":  "收尾后本测试启动过的 pid 均无残留 GTBox 进程",
+                       "ok":  true,
+                       "detail":  "本测试启动=37180；残留=0；同机其他 GTBox 进程(非本测试，未触碰)=",
+                       "at":  "2026-12-20T13:05:39.5143371+08:00"
+                   }
+               ],
+    "timeline":  [
+                     "13:05:23.062 [F25] 启动 E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe（GTBOX_DATA_DIR=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-f23-f25\\data-f25；GTBOX_NEWFRONT_PAGE=1）",
+                     "13:05:25.275 [F25] 主窗口就绪 pid=37180 hwnd=0x700626 title=«GTBox — 游戏翻译工作台»",
+                     "13:05:25.488 [F25] 主界面按钮就绪=True",
+                     "13:05:36.574 设置查找内容异常：You cannot call a method on a null-valued expression.",
+                     "13:05:36.576 设置替换为异常：You cannot call a method on a null-valued expression.",
+                     "13:05:37.672 Toggle Off 异常：You cannot call a method on a null-valued expression.",
+                     "13:05:38.446 Toggle On 异常：You cannot call a method on a null-valued expression.",
+                     "13:05:39.438 F25 主窗关闭完成=True"
+                 ]
+}

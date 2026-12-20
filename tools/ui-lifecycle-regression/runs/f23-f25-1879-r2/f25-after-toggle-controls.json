@@ -1,0 +1,631 @@
+{
+    "invokedToggle":  true,
+    "panelFound":  false,
+    "panelVisible":  false,
+    "controls":  [
+                     {
+                         "ct":  "Button",
+                         "name":  "命令面板 Ctrl+K",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  344,
+                                      "y":  916,
+                                      "w":  99,
+                                      "h":  34
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "折叠到任务栏",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1464,
+                                      "y":  113,
+                                      "w":  40,
+                                      "h":  28
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "放大或还原窗口",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1508,
+                                      "y":  113,
+                                      "w":  40,
+                                      "h":  28
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "关闭窗口",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1552,
+                                      "y":  113,
+                                      "w":  40,
+                                      "h":  28
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "漏翻检查",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1250,
+                                      "y":  210,
+                                      "w":  84,
+                                      "h":  35
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "试翻一段",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1342,
+                                      "y":  210,
+                                      "w":  84,
+                                      "h":  35
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "翻译并导出 JSON",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1434,
+                                      "y":  210,
+                                      "w":  136,
+                                      "h":  35
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "提取文本",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  578,
+                                      "y":  287,
+                                      "w":  88,
+                                      "h":  34
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "开始翻译",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  674,
+                                      "y":  287,
+                                      "w":  88,
+                                      "h":  34
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "停止翻译",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  770,
+                                      "y":  287,
+                                      "w":  54,
+                                      "h":  34
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "暂停或继续翻译",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  832,
+                                      "y":  287,
+                                      "w":  94,
+                                      "h":  34
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "导入译文",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  979,
+                                      "y":  287,
+                                      "w":  92,
+                                      "h":  34
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "导出CSV",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1079,
+                                      "y":  287,
+                                      "w":  80,
+                                      "h":  34
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "导出JSONL",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1165,
+                                      "y":  287,
+                                      "w":  97,
+                                      "h":  34
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "导出分片",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1268,
+                                      "y":  287,
+                                      "w":  76,
+                                      "h":  34
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "导出完整JSON",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1350,
+                                      "y":  287,
+                                      "w":  89,
+                                      "h":  34
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "整包翻译",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  578,
+                                      "y":  329,
+                                      "w":  76,
+                                      "h":  25
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "扫描重复原文",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  660,
+                                      "y":  329,
+                                      "w":  87,
+                                      "h":  25
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "补齐重复译文",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  753,
+                                      "y":  329,
+                                      "w":  87,
+                                      "h":  25
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "写回游戏文件",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  914,
+                                      "y":  329,
+                                      "w":  101,
+                                      "h":  25
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "撤销上次写回",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1021,
+                                      "y":  329,
+                                      "w":  87,
+                                      "h":  25
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "还原最近备份",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1114,
+                                      "y":  329,
+                                      "w":  97,
+                                      "h":  25
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "展开地图与队列面板",
+                         "aid":  "QueueMapToggleButton",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1225,
+                                      "y":  329,
+                                      "w":  87,
+                                      "h":  25
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "展开查找替换面板",
+                         "aid":  "ProofreadToggleButton",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1318,
+                                      "y":  329,
+                                      "w":  76,
+                                      "h":  25
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "剪贴板翻译",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1400,
+                                      "y":  329,
+                                      "w":  77,
+                                      "h":  25
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "截图取词翻译",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  695,
+                                      "y":  356,
+                                      "w":  76,
+                                      "h":  34
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "预估翻译费用",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  777,
+                                      "y":  356,
+                                      "w":  76,
+                                      "h":  34
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "导出翻译记忆术语资产包",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1163,
+                                      "y":  356,
+                                      "w":  87,
+                                      "h":  34
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "导入翻译记忆术语资产包",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1256,
+                                      "y":  356,
+                                      "w":  87,
+                                      "h":  34
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "导出可分享汉化补丁包",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1349,
+                                      "y":  356,
+                                      "w":  97,
+                                      "h":  34
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "导入可分享汉化补丁包",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1452,
+                                      "y":  356,
+                                      "w":  97,
+                                      "h":  34
+                                  }
+                     },
+                     {
+                         "ct":  "CheckBox",
+                         "name":  "汉化补丁导入仅精确匹配",
+                         "aid":  "GamePatchExactOnlyCheckBox",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  580,
+                                      "y":  392,
+                                      "w":  98,
+                                      "h":  16
+                                  }
+                     },
+                     {
+                         "ct":  "CheckBox",
+                         "name":  "启用翻译记忆",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  688,
+                                      "y":  392,
+                                      "w":  87,
+                                      "h":  16
+                                  }
+                     },
+                     {
+                         "ct":  "Edit",
+                         "name":  "查找内容",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  616,
+                                      "y":  428,
+                                      "w":  170,
+                                      "h":  30
+                                  }
+                     },
+                     {
+                         "ct":  "Edit",
+                         "name":  "替换为",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  833,
+                                      "y":  428,
+                                      "w":  170,
+                                      "h":  30
+                                  }
+                     },
+                     {
+                         "ct":  "CheckBox",
+                         "name":  "区分大小写",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1013,
+                                      "y":  428,
+                                      "w":  76,
+                                      "h":  30
+                                  }
+                     },
+                     {
+                         "ct":  "CheckBox",
+                         "name":  "全词",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1097,
+                                      "y":  428,
+                                      "w":  45,
+                                      "h":  30
+                                  }
+                     },
+                     {
+                         "ct":  "CheckBox",
+                         "name":  "正则",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1150,
+                                      "y":  428,
+                                      "w":  45,
+                                      "h":  30
+                                  }
+                     },
+                     {
+                         "ct":  "CheckBox",
+                         "name":  "保护控制码/占位符",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1203,
+                                      "y":  428,
+                                      "w":  112,
+                                      "h":  30
+                                  }
+                     },
+                     {
+                         "ct":  "CheckBox",
+                         "name":  "整个项目范围",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1323,
+                                      "y":  428,
+                                      "w":  87,
+                                      "h":  30
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "预览查找替换",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  590,
+                                      "y":  464,
+                                      "w":  49,
+                                      "h":  23
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "应用替换",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  645,
+                                      "y":  464,
+                                      "w":  70,
+                                      "h":  23
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "撤销查找替换",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  721,
+                                      "y":  464,
+                                      "w":  70,
+                                      "h":  23
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "撤销上条编辑",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  797,
+                                      "y":  464,
+                                      "w":  91,
+                                      "h":  23
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "全部 4",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  578,
+                                      "y":  676,
+                                      "w":  55,
+                                      "h":  43
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "待翻译 0",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  638,
+                                      "y":  676,
+                                      "w":  65,
+                                      "h":  43
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "已翻译 4",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  708,
+                                      "y":  676,
+                                      "w":  65,
+                                      "h":  43
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "失败 1",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  778,
+                                      "y":  676,
+                                      "w":  54,
+                                      "h":  43
+                                  }
+                     },
+                     {
+                         "ct":  "Edit",
+                         "name":  "搜索原文或译文",
+                         "aid":  "TranslateSearchBox",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1058,
+                                      "y":  676,
+                                      "w":  200,
+                                      "h":  43
+                                  }
+                     },
+                     {
+                         "ct":  "Edit",
+                         "name":  "",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  904,
+                                      "y":  771,
+                                      "w":  271,
+                                      "h":  34
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "翻译并导出 JSON",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1300,
+                                      "y":  879,
+                                      "w":  250,
+                                      "h":  35
+                                  }
+                     },
+                     {
+                         "ct":  "Button",
+                         "name":  "仅导出已译 JSON",
+                         "aid":  "",
+                         "offscreen":  false,
+                         "rect":  {
+                                      "x":  1300,
+                                      "y":  922,
+                                      "w":  250,
+                                      "h":  34
+                                  }
+                     }
+                 ]
+}

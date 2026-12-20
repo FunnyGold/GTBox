@@ -27,6 +27,10 @@ public sealed partial class MainViewModel
     private TranslationProject? _taskControlProject;
     private bool _taskControlQueueMode;
     private bool _taskControlRunActive;
+    // F-20：非翻译但不可中断的在途步骤（读取项目、回写）计数与阶段标签。
+    // 它们复用暂停门的 EnterAsync/Exit 名额，使暂停请求等到步骤真正收尾才显示“已暂停”并触发 Drained 落盘。
+    private int _taskControlInFlightSteps;
+    private string? _taskControlInFlightStepLabel;
     private volatile bool _lastPauseSaved;
     private int _pauseSaveCount;
     private int _pauseSaveFailures;
@@ -153,6 +157,49 @@ public sealed partial class MainViewModel
         await gate.WaitWhilePausedAsync(ct).ConfigureAwait(false);
     }
 
+    /// <summary>
+    /// F-20：把不可中断的非翻译步骤（读取项目、回写）包成暂停门在途步骤。
+    /// 未暂停时进入即占用一个在途名额；若此刻已暂停（或并发暂停请求先到），则在 EnterAsync 挂起，不执行该步骤。
+    /// 步骤完整收尾后释放名额：若暂停中且这是最后一个在途项，由 gate.Exit 触发 Drained 落盘；
+    /// 不取消也不强行中断磁盘读写。取消（停止）沿用同一 CancellationToken，只取消尚未放行的等待。
+    /// </summary>
+    private async Task<T> RunTaskControlInFlightStepAsync<T>(string stepLabel, Func<Task<T>> action, CancellationToken ct, Action<T>? completed = null)
+    {
+        var gate = _taskGate;
+        if (gate is null) return await action().ConfigureAwait(true);
+        await gate.EnterAsync(ct).ConfigureAwait(true);
+        lock (_taskControlSync)
+        {
+            _taskControlInFlightSteps++;
+            _taskControlInFlightStepLabel = stepLabel;
+            _taskControlRunActive = true;
+        }
+        NotifyTaskControlStateChanged();
+        try
+        {
+            var result = await action().ConfigureAwait(true);
+            completed?.Invoke(result);
+            return result;
+        }
+        finally
+        {
+            lock (_taskControlSync)
+            {
+                if (_taskControlInFlightSteps > 0) _taskControlInFlightSteps--;
+                if (_taskControlInFlightSteps == 0) _taskControlInFlightStepLabel = null;
+            }
+            // 暂停中且所有在途项（批次/步骤）都已收尾：Exit 触发 Drained，把当前项目落盘。
+            gate.Exit();
+            NotifyTaskControlStateChanged();
+        }
+    }
+
+    /// <summary>F-20：当前正在收尾的不可中断步骤标签（无则 null），供状态文案绑定实际阶段。</summary>
+    private string? GetTaskControlInFlightStepLabel()
+    {
+        lock (_taskControlSync) return _taskControlInFlightSteps > 0 ? _taskControlInFlightStepLabel : null;
+    }
+
     /// <summary>TranslationService.BeforeBatchAsync 钩子：暂停时挂起；放行后计为在途批次。</summary>
     private async Task TaskControlBeforeBatchAsync(CancellationToken ct)
     {
@@ -262,7 +309,10 @@ public sealed partial class MainViewModel
         if (gate is null || gate.IsPaused || _cts is { IsCancellationRequested: true }) return;
         _lastPauseSaved = false;
         gate.Pause(); // 若当前没有在途批次会同步触发 Drained（安排后台落盘）
-        StatusText = "正在暂停：等待在途请求收尾…";
+        var stepLabel = gate.ActiveBatches > 0 ? GetTaskControlInFlightStepLabel() : null;
+        StatusText = stepLabel is not null
+            ? $"正在暂停：正在完成当前{stepLabel}，完成后暂停…"
+            : "正在暂停：等待在途请求收尾…";
         NotifyTaskControlStateChanged();
     }
 
@@ -302,6 +352,10 @@ public sealed partial class MainViewModel
         if (_cts is { IsCancellationRequested: true }) return "正在停止…";
         var prefix = _taskControlQueueMode ? "队列" : "翻译";
         if (!gate.IsPaused) return $"{prefix}进行中";
+        // F-20：暂停落在不可中断的读项目/回写步骤上时，实际仍在收尾；不得提前显示“已暂停”。
+        var inFlightStep = gate.ActiveBatches > 0 ? GetTaskControlInFlightStepLabel() : null;
+        if (inFlightStep is not null)
+            return $"{prefix}正在暂停：正在完成当前{inFlightStep}，完成后暂停…";
         var runTokens = _taskControlService?.RunTotalTokens ?? 0;
         if (UsageLedger.IsBudgetReached(Settings, runTokens))
             return $"{prefix}已暂停：累计 token 已达预算上限，无法继续（请提高预算/清零累计，或停止任务）";

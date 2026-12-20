@@ -38,6 +38,9 @@ public partial class MainViewModel
     private bool _findReplaceProtectControlCodes = true;
     private int _findReplaceRegexTimeoutMs = FindReplaceEngine.DefaultRegexTimeoutMs;
     private bool _findReplaceScopeAllProject = true;
+    // F-25 新 Shell：翻译中心列表由 Shell 本地筛选（筛选 chip/搜索框）并从全量项目构建，不再同步 VM 旧 Segments。
+    // Shell 每次刷新列表后把当前可见（已筛选/截断）条数写入这里，供范围说明与预览警告使用。
+    private int? _findReplaceCurrentFilteredCount;
 
     /// <summary>数据被本模块改动并成功保存后触发（在调用线程/await 恢复线程上）。Shell 可订阅它刷新自己的行集合。</summary>
     public event Action? ProofreadDataChanged;
@@ -117,10 +120,20 @@ public partial class MainViewModel
             SyncProofreadProject();
             var project = Project;
             if (project is null) return "没有翻译项目";
+            var visible = _findReplaceCurrentFilteredCount ?? Segments.Count;
             return _findReplaceScopeAllProject
-                ? $"整个项目：{project.Segments.Count:N0} 条（不受筛选/列表显示上限影响）"
-                : $"当前筛选后的 Segments：{Segments.Count:N0}/{project.Segments.Count:N0} 条（可能被筛选或 3000 条上限截断）";
+            ? $"整个项目：{project.Segments.Count:N0} 条（不受筛选/列表显示上限影响）"
+            : $"当前筛选范围：{visible:N0}/{project.Segments.Count:N0} 条（仅当前翻译列表筛选结果/显示上限内条目；恢复“整个项目范围”可处理全部）";
         }
+    }
+
+    /// <summary>F-25：新 Shell 本地筛选后的当前列表条数（0..3000）。仅影响范围说明/子集警告；预览和实际扫描仍由调用方传入当前列表或全项目决定。</summary>
+    public void SetFindReplaceCurrentFilteredCount(int count)
+    {
+        count = Math.Max(0, count);
+        if (_findReplaceCurrentFilteredCount == count) return;
+        _findReplaceCurrentFilteredCount = count;
+        OnPropertyChanged(nameof(FindReplaceScopeText));
     }
 
     /// <summary>最近一次预览的范围警告（独立于长摘要，供界面醒目显示；无警告为空串）。</summary>
@@ -266,14 +279,14 @@ public partial class MainViewModel
     /// 不受当前筛选或界面 3000 条显示上限影响）；为 false 时扫描当前筛选后的 <see cref="Segments"/>。
     /// 预览与后续 <see cref="ApplyFindReplaceAsync"/> 使用同一份待应用预览及范围，摘要/警告明确标注实际范围。
     /// </summary>
-    public PreviewModel FindReplacePreviewForDefaultScope()
+    public PreviewModel FindReplacePreviewForDefaultScope(IEnumerable<Segment>? currentFilteredScope = null)
     {
         SyncProofreadProject();
         var project = Project;
         if (project is null) return PreviewFindReplace(Array.Empty<Segment>(), FindReplaceScopeKind.Explicit);
         return _findReplaceScopeAllProject
-            ? PreviewFindReplace(project.Segments, FindReplaceScopeKind.AllProject)
-            : PreviewFindReplace(Segments, FindReplaceScopeKind.CurrentFiltered);
+        ? PreviewFindReplace(project.Segments, FindReplaceScopeKind.AllProject)
+        : PreviewFindReplace((currentFilteredScope ?? Segments).ToList(), FindReplaceScopeKind.CurrentFiltered);
     }
 
     private enum FindReplaceScopeKind { Explicit, CurrentFiltered, AllProject }
@@ -288,19 +301,19 @@ public partial class MainViewModel
             return RememberPreview(none, "没有翻译项目。");
         }
 
-        var actualScope = scope ?? (kind == FindReplaceScopeKind.AllProject ? project.Segments : Segments);
-        var preview = FindReplaceEngine.Preview(project, actualScope, BuildFindReplaceOptions());
+    var actualScope = (scope ?? (kind == FindReplaceScopeKind.AllProject ? project.Segments : Segments)).ToList();
+    var preview = FindReplaceEngine.Preview(project, actualScope, BuildFindReplaceOptions());
 
         if (!preview.HasError)
         {
             var total = project.Segments.Count;
             if (kind == FindReplaceScopeKind.CurrentFiltered)
             {
-                var visible = Segments.Count;
-                if (visible < total && visible >= 3000)
-                    preview.Warnings.Add($"当前范围是界面筛选后的前 {visible:N0} 条（项目共 {total:N0} 条，列表已截断）；如需处理全部条目请先清除筛选，或恢复默认的整个项目范围。");
-                else if (visible < total)
-                    preview.Warnings.Add($"当前范围仅是界面筛选后的 {visible:N0} 条（项目共 {total:N0} 条）；如需处理全部译文请先清除筛选或恢复默认的整个项目范围。");
+        var visible = actualScope.Count;
+        if (visible < total && visible >= 3000)
+            preview.Warnings.Add($"当前范围是界面筛选后的前 {visible:N0} 条（项目共 {total:N0} 条，列表已截断）；如需处理全部条目请先清除筛选，或恢复默认的整个项目范围。");
+        else if (visible < total)
+            preview.Warnings.Add($"当前范围仅是界面筛选后的 {visible:N0} 条（项目共 {total:N0} 条）；如需处理全部译文请先清除筛选或恢复默认的整个项目范围。");
             }
             else if (kind == FindReplaceScopeKind.Explicit && preview.ScannedSegments < total)
             {
@@ -328,7 +341,9 @@ public partial class MainViewModel
     {
         _pendingFindReplacePreview = preview.HasChanges ? preview : null;
         _lastFindReplacePreview = preview;
-        _findReplaceSummary = summary;
+    _findReplaceSummary = summary;
+    OnPropertyChanged(nameof(FindReplaceScopeWarning));
+    OnPropertyChanged(nameof(FindReplaceScopeText));
         if (preview.HasError) StatusText = preview.Error;
         else if (preview.HasChanges) StatusText = "查找替换预览：" + preview.Summary + " 请确认后再应用。";
         else StatusText = preview.Summary;

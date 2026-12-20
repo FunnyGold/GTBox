@@ -1,0 +1,180 @@
+{
+    "stamp":  "f23-f25-1879-r1",
+    "at":  "2026-12-20T13:02:43.2552924+08:00",
+    "repo":  "E:\\Downloads\\DeepSeek\\GTBox",
+    "exe":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+    "exeSha256":  "dc1c0d26f32495a9b46ffaed1da23f47f429234e170103bb2e217b06661f6570",
+    "dllSha256":  "43bf841515635bdf41a47df583b173a2c20295e63452295edc375c538d84d880",
+    "checks":  [
+                   {
+                       "id":  "F23-A-UIA-01",
+                       "desc":  "[A-UIA] 隔离会话启动成功（本地假慢 openai 127.0.0.1:59883，delay=3500ms）",
+                       "ok":  true,
+                       "detail":  "pid=29104；data=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-f23-f25\\data-f23-A-UIA",
+                       "at":  "2026-12-20T13:02:21.3012842+08:00"
+                   },
+                   {
+                       "id":  "F23-A-UIA-02",
+                       "desc":  "[A-UIA] 真实 F9 慢请求在途：浮窗已显示加载态且 RetryButton 禁用（retryEnabled=False），译文未返回",
+                       "ok":  true,
+                       "detail":  "loadingSeen=True；overlay=0x62094E；source=«F23 slow inflight close A-UIA 4321»；target=«»；retryEnabled=False",
+                       "at":  "2026-12-20T13:02:22.8219426+08:00"
+                   },
+                   {
+                       "id":  "F23-A-UIA-03",
+                       "desc":  "[A-UIA] 关闭前确认慢服务真实在途：假服务已记录请求且尚未写回响应（3500ms 延迟内）",
+                       "ok":  false,
+                       "detail":  "seq=；请求文本=«»；responseBeforeClose=0",
+                       "at":  "2026-12-20T13:02:22.9072907+08:00"
+                   },
+                   {
+                       "id":  "F23-A-UIA-04",
+                       "desc":  "[A-UIA] 真实关闭主窗（WindowPattern.Close）后进程在 3 秒内完全退出（预期 ≤2s gate + 清理；不卡死）",
+                       "ok":  true,
+                       "detail":  "dispatchMs=9；mainWindowGoneMs=272；processExitMs=304；exitCode=0；closeError=«»",
+                       "at":  "2026-12-20T13:02:23.2668543+08:00"
+                   },
+                   {
+                       "id":  "F23-A-UIA-05",
+                       "desc":  "[A-UIA] 关闭后无残留 GTBox 进程（按 pid）",
+                       "ok":  true,
+                       "detail":  "pid=29104",
+                       "at":  "2026-12-20T13:02:23.2873786+08:00"
+                   },
+                   {
+                       "id":  "F23-A-UIA-06",
+                       "desc":  "[A-UIA] 关闭过程中未出现新的可见窗口（无异常/错误对话框）",
+                       "ok":  true,
+                       "detail":  "newWindows=0",
+                       "at":  "2026-12-20T13:02:23.2938136+08:00"
+                   },
+                   {
+                       "id":  "F23-A-UIA-07",
+                       "desc":  "[A-UIA] 关闭时请求确实仍在 3500ms 延迟中（关闭时刻早于服务端完成），服务端最终完成/断开该请求耗时≈延迟值",
+                       "ok":  false,
+                       "detail":  "closeAt=13:02:22.947；服务端收到请求 at=；最终行类型=；服务端耗时≈ms；行=",
+                       "at":  "2026-12-20T13:02:27.1653592+08:00"
+                   },
+                   {
+                       "id":  "F23-EXCEPTION",
+                       "desc":  "F23 执行未抛异常",
+                       "ok":  false,
+                       "detail":  "Cannot process argument transformation on parameter \u0027ok\u0027. Cannot convert value \"System.String\" to type \"System.Boolean\". Boolean parameters accept only Boolean values and numbers, such as $True, $False, 1 or 0.",
+                       "at":  "2026-12-20T13:02:27.2203350+08:00"
+                   },
+                   {
+                       "id":  "F25-01",
+                       "desc":  "隔离项目启动并进入翻译中心（GTBOX_NEWFRONT_PAGE=1；PageIndex=1）",
+                       "ok":  true,
+                       "detail":  "pid=33032；data=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-f23-f25\\data-f25；project=projects\\ui-f25-demo.project.json",
+                       "at":  "2026-12-20T13:02:29.7270150+08:00"
+                   },
+                   {
+                       "id":  "F25-02",
+                       "desc":  "翻译中心加载隔离项目：指标/筛选 chip 显示 全部 4、失败 1，列表可见 4 条的原文/译文",
+                       "ok":  false,
+                       "detail":  "chipReady=True；chip=全部 4 / 待翻译 0 / 已翻译 4 / 失败 1；可见行文本=りんごを食べる | アップルパイ | バナナ | みかん",
+                       "at":  "2026-12-20T13:02:32.8349760+08:00"
+                   },
+                   {
+                       "id":  "F25-03",
+                       "desc":  "真实点击翻译中心“失败”筛选 chip 后，当前列表仅显示失败条目 1 条（苹果汁），已译的“吃苹果/苹果派”和“香蕉”不在当前列表中",
+                       "ok":  false,
+                       "detail":  "invoked=True；筛选后可见行文本=みかん；ListItems=GTBox.App.Views.ConstructivistShellWindow+ShellNavItem | GTBox.App.Views.ConstructivistShellWindow+ShellNavItem | GTBox.App.Views.ConstructivistShellWindow+ShellNavItem | GTBox.App.Views.ConstructivistShellWindow+ShellNavItem | GTBox.App.Views.ConstructivistShellWindow+ShellNavItem | GTBox.App.Views.ConstructivistShellWindow+ShellNavItem | みかん",
+                       "at":  "2026-12-20T13:02:34.6597042+08:00"
+                   },
+                   {
+                       "id":  "F25-04",
+                       "desc":  "打开“查找替换…”校对安全网面板，定位到可见 CheckBox“整个项目范围”，默认 ToggleState=On（勾选）",
+                       "ok":  false,
+                       "detail":  "panelOffscreen=True；CheckBox.Name=«»；AutomationId=«»；ToggleState=；enabled=；offscreen=；rect=, x；面板内 CheckBox：",
+                       "at":  "2026-12-20T13:02:40.3019131+08:00"
+                   },
+                   {
+                       "id":  "F25-05",
+                       "desc":  "在安全网面板输入查找“苹果”/替换为“梨”（真实 UIA ValuePattern，读回一致）",
+                       "ok":  false,
+                       "detail":  "查找内容=«»；替换为=«»",
+                       "at":  "2026-12-20T13:02:40.6271278+08:00"
+                   },
+                   {
+                       "id":  "F25-06",
+                       "desc":  "默认“整个项目范围”勾选时点击预览：全项目 4 条被扫描，命中 3 处/涉及 3 条（吃苹果、苹果派、苹果汁均命中）",
+                       "ok":  false,
+                       "detail":  "summary=«»；命中条数=；涉及=；扫描=",
+                       "at":  "2026-12-20T13:02:41.4154345+08:00"
+                   },
+                   {
+                       "id":  "F25-07",
+                       "desc":  "真实 Toggle CheckBox“整个项目范围”：On → Off（UIA ToggleState 读回 Off，仍可见可用）",
+                       "ok":  false,
+                       "detail":  "ToggleState=；rect=, x",
+                       "at":  "2026-12-20T13:02:41.4238716+08:00"
+                   },
+                   {
+                       "id":  "F25-08",
+                       "desc":  "取消勾选“整个项目范围”后，当前列表已筛选为“失败”1 条（苹果汁）：预览摘要应只扫描 1 条且命中 1 处，并带“当前范围仅是界面筛选后的 1 条”警告",
+                       "ok":  false,
+                       "detail":  "summary=«»；命中=；涉及=；扫描=",
+                       "at":  "2026-12-20T13:02:42.1881170+08:00"
+                   },
+                   {
+                       "id":  "F25-09",
+                       "desc":  "F25 范围有效性对照：取消“整个项目范围”后的预览摘要与勾选时不同（能反映当前翻译列表筛选范围）",
+                       "ok":  false,
+                       "detail":  "勾选时=«»；取消后=«»；相同=True",
+                       "at":  "2026-12-20T13:02:42.1922337+08:00"
+                   },
+                   {
+                       "id":  "F25-10",
+                       "desc":  "再次 Toggle CheckBox“整个项目范围”：Off → On（UIA ToggleState 读回 On）",
+                       "ok":  false,
+                       "detail":  "ToggleState=",
+                       "at":  "2026-12-20T13:02:42.1996310+08:00"
+                   },
+                   {
+                       "id":  "F25-11",
+                       "desc":  "重新勾选后再次预览恢复全项目范围（扫描 4 条、命中 3 处，无子集警告）",
+                       "ok":  false,
+                       "detail":  "summary=«»",
+                       "at":  "2026-12-20T13:02:42.9201256+08:00"
+                   },
+                   {
+                       "id":  "F25-12",
+                       "desc":  "仅预览未应用替换：隔离项目文件译文保持原样（吃苹果|苹果派|香蕉|苹果汁）",
+                       "ok":  true,
+                       "detail":  "磁盘译文=«吃苹果|苹果派|香蕉|苹果汁»",
+                       "at":  "2026-12-20T13:02:42.9334981+08:00"
+                   },
+                   {
+                       "id":  "HASH-01",
+                       "desc":  "运行前后被测 Debug exe/dll SHA256 一致（未重建、未被替换）",
+                       "ok":  true,
+                       "detail":  "exe前=dc1c0d26f32495a9b46ffaed1da23f47f429234e170103bb2e217b06661f6570；exe后=dc1c0d26f32495a9b46ffaed1da23f47f429234e170103bb2e217b06661f6570；dll前=43bf841515635bdf41a47df583b173a2c20295e63452295edc375c538d84d880；dll后=43bf841515635bdf41a47df583b173a2c20295e63452295edc375c538d84d880",
+                       "at":  "2026-12-20T13:02:43.2377018+08:00"
+                   },
+                   {
+                       "id":  "CLEAN-01",
+                       "desc":  "收尾后无本测试残留 GTBox 进程",
+                       "ok":  false,
+                       "detail":  "GTBox 进程数=1：29048:",
+                       "at":  "2026-12-20T13:02:43.2502697+08:00"
+                   }
+               ],
+    "timeline":  [
+                     "13:02:18.606 假慢服务 ready=True port=59883 delay=3500ms pid=22368 log=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-f23-f25\\out\\fake-openai-slow-f23.log",
+                     "13:02:18.939 [F23-A-UIA] 启动 E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe（GTBOX_DATA_DIR=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-f23-f25\\data-f23-A-UIA；GTBOX_NEWFRONT_PAGE=1）",
+                     "13:02:21.007 [F23-A-UIA] 主窗口就绪 pid=29104 hwnd=0xCE0BC2 title=«GTBox — 游戏翻译工作台»",
+                     "13:02:21.289 [F23-A-UIA] 主界面按钮就绪=True",
+                     "13:02:27.216 F23 异常：Cannot process argument transformation on parameter \u0027ok\u0027. Cannot convert value \"System.String\" to type \"System.Boolean\". Boolean parameters accept only Boolean values and numbers, such as $True, $False, 1 or 0.\nat Run-F23Trial, E:\\Downloads\\DeepSeek\\GTBox\\tools\\ui-lifecycle-regression\\f23-f25-uia.ps1: line 424\r\nat \u003cScriptBlock\u003e, E:\\Downloads\\DeepSeek\\GTBox\\tools\\ui-lifecycle-regression\\f23-f25-uia.ps1: line 447",
+                     "13:02:27.243 假慢服务已停止 pid=22368",
+                     "13:02:27.303 [F25] 启动 E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe（GTBOX_DATA_DIR=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-f23-f25\\data-f25；GTBOX_NEWFRONT_PAGE=1）",
+                     "13:02:29.557 [F25] 主窗口就绪 pid=33032 hwnd=0xE40980 title=«GTBox — 游戏翻译工作台»",
+                     "13:02:29.723 [F25] 主界面按钮就绪=True",
+                     "13:02:40.311 设置查找内容异常：You cannot call a method on a null-valued expression.",
+                     "13:02:40.315 设置替换为异常：You cannot call a method on a null-valued expression.",
+                     "13:02:41.420 Toggle Off 异常：You cannot call a method on a null-valued expression.",
+                     "13:02:42.195 Toggle On 异常：You cannot call a method on a null-valued expression.",
+                     "13:02:43.192 F25 主窗关闭完成=True"
+                 ]
+}

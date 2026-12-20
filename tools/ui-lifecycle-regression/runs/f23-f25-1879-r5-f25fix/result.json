@@ -1,0 +1,255 @@
+{
+    "stamp":  "f23-f25-1879-r5-f25fix",
+    "at":  "2026-12-20T13:20:25.0944131+08:00",
+    "repo":  "E:\\Downloads\\DeepSeek\\GTBox",
+    "exe":  "E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+    "exeSha256":  "4a469d56e373a7394f921dbd3fb9fabb538ae57da59d349be0c49da42aeba461",
+    "dllSha256":  "0b187312c0a4c55d89b75d202b9dd9b939dda5ffdc416ab3d3755be980ee7d55",
+    "checks":  [
+                   {
+                       "id":  "F23-A-UIA-01",
+                       "desc":  "[A-UIA] 隔离会话启动成功（本地假慢 openai 127.0.0.1:59883，delay=3500ms）",
+                       "ok":  true,
+                       "detail":  "pid=21360；data=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-f23-f25\\data-f23-A-UIA",
+                       "at":  "2026-12-20T13:19:52.9715630+08:00"
+                   },
+                   {
+                       "id":  "F23-A-UIA-02",
+                       "desc":  "[A-UIA] 真实 F9 慢请求在途：浮窗已显示加载态且 RetryButton 禁用（retryEnabled=False），译文未返回",
+                       "ok":  true,
+                       "detail":  "loadingSeen=True；overlay=0x14B08CA；source=«F23 slow inflight close A-UIA 4321»；target=«»；retryEnabled=False",
+                       "at":  "2026-12-20T13:19:54.5217665+08:00"
+                   },
+                   {
+                       "id":  "F23-A-UIA-03",
+                       "desc":  "[A-UIA] 关闭前确认慢服务真实在途：假服务已记录请求且尚未写回响应（3500ms 延迟内）",
+                       "ok":  true,
+                       "detail":  "seq=1；请求文本=«F23 slow inflight close A-UIA 4321»；responseBeforeClose=0",
+                       "at":  "2026-12-20T13:19:54.5504110+08:00"
+                   },
+                   {
+                       "id":  "F23-A-UIA-04",
+                       "desc":  "[A-UIA] 真实关闭主窗（WindowPattern.Close）后进程在 3 秒内完全退出（预期 ≤2s gate + 清理；不卡死）",
+                       "ok":  true,
+                       "detail":  "dispatchMs=9；mainWindowGoneMs=243；processExitMs=275；exitCode=0；closeError=«»",
+                       "at":  "2026-12-20T13:19:54.8761287+08:00"
+                   },
+                   {
+                       "id":  "F23-A-UIA-05",
+                       "desc":  "[A-UIA] 关闭后无残留 GTBox 进程（按 pid；退出瞬间快照到 Wait ≤2s 复核）",
+                       "ok":  true,
+                       "detail":  "pid=21360；立刻采样仍在=True；≤2s 内消失=True",
+                       "at":  "2026-12-20T13:19:54.9216547+08:00"
+                   },
+                   {
+                       "id":  "F23-A-UIA-06",
+                       "desc":  "[A-UIA] 关闭过程中未出现新的可见窗口（无异常/错误对话框）",
+                       "ok":  true,
+                       "detail":  "newWindows=0",
+                       "at":  "2026-12-20T13:19:54.9269926+08:00"
+                   },
+                   {
+                       "id":  "F23-A-UIA-07",
+                       "desc":  "[A-UIA] 关闭时请求确实仍在 3500ms 延迟中（关闭时刻早于服务端完成），服务端最终完成/断开该请求耗时≈延迟值",
+                       "ok":  true,
+                       "detail":  "closeAt=13:19:54.586；服务端收到请求 at=2026-12-20T05:19:54.2720604+00:00；最终行类型=response；服务端耗时≈3540ms；行=[{\"seq\":1,\"path\":\"/v1/chat/completions\",\"method\":\"POST\",\"active\":1,\"texts\":[\"F23 slow inflight close A-UIA 4321\"],\"langLine\":\"源语言：日语；目标语言：简体中文\",\"type\":\"request\",\"at\":\"2026-12-20T05:19:54.2720604+00:00\",\"monoMs\":128066984},{\"seq\":1,\"count\":1,\"completedAt\":\"2026-12-20T05:19:57.8119408+00:00\",\"elapsedMs\":3541,\"promptTokens\":110,\"completionTokens\":55,\"totalTokens\":165,\"type\":\"response\",\"at\":\"2026-12-20T05:19:57.8119594+00:00\",\"monoMs\":128070515}]",
+                       "at":  "2026-12-20T13:19:58.5028800+08:00"
+                   },
+                   {
+                       "id":  "F23-A-UIA-08",
+                       "desc":  "[A-UIA] 应用日志无 ERROR/未处理异常；取消及时释放（可选 WARN: was canceled / 重试失败）或 2s 超时后安全 detach WARN",
+                       "ok":  true,
+                       "detail":  "日志行数=3；关闭相关=1 行；ERROR=0；安全detach警告=False；相关行：[13:19:54] WARN  本机服务：主引擎「OpenAI 兼容接口」失败（Unknown，第 1 次尝试）：The operation was canceled.",
+                       "at":  "2026-12-20T13:19:58.5330797+08:00"
+                   },
+                   {
+                       "id":  "F23-A-UIA-09",
+                       "desc":  "[A-UIA] 关闭时段 Windows 应用程序事件日志无 GTBox 崩溃/未处理异常/.NET Runtime 错误",
+                       "ok":  true,
+                       "detail":  "eventsInWindow=0；crashLike=0",
+                       "at":  "2026-12-20T13:19:58.8776009+08:00"
+                   },
+                   {
+                       "id":  "F23-B-WMCLOSE-01",
+                       "desc":  "[B-WMCLOSE] 隔离会话启动成功（本地假慢 openai 127.0.0.1:59883，delay=3500ms）",
+                       "ok":  true,
+                       "detail":  "pid=22732；data=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-f23-f25\\data-f23-B-WMCLOSE",
+                       "at":  "2026-12-20T13:20:01.6193051+08:00"
+                   },
+                   {
+                       "id":  "F23-B-WMCLOSE-02",
+                       "desc":  "[B-WMCLOSE] 真实 F9 慢请求在途：浮窗已显示加载态且 RetryButton 禁用（retryEnabled=False），译文未返回",
+                       "ok":  true,
+                       "detail":  "loadingSeen=True；overlay=0xED0B00；source=«F23 slow inflight close B-WMCLOSE 4321»；target=«»；retryEnabled=False",
+                       "at":  "2026-12-20T13:20:02.9402720+08:00"
+                   },
+                   {
+                       "id":  "F23-B-WMCLOSE-03",
+                       "desc":  "[B-WMCLOSE] 关闭前确认慢服务真实在途：假服务已记录请求且尚未写回响应（3500ms 延迟内）",
+                       "ok":  true,
+                       "detail":  "seq=2；请求文本=«F23 slow inflight close B-WMCLOSE 4321»；responseBeforeClose=0",
+                       "at":  "2026-12-20T13:20:02.9467360+08:00"
+                   },
+                   {
+                       "id":  "F23-B-WMCLOSE-04",
+                       "desc":  "[B-WMCLOSE] 真实关闭主窗（WM_CLOSE）后进程在 3 秒内完全退出（预期 ≤2s gate + 清理；不卡死）",
+                       "ok":  true,
+                       "detail":  "dispatchMs=6；mainWindowGoneMs=214；processExitMs=276；exitCode=0；closeError=«»",
+                       "at":  "2026-12-20T13:20:03.2529461+08:00"
+                   },
+                   {
+                       "id":  "F23-B-WMCLOSE-05",
+                       "desc":  "[B-WMCLOSE] 关闭后无残留 GTBox 进程（按 pid；退出瞬间快照到 Wait ≤2s 复核）",
+                       "ok":  true,
+                       "detail":  "pid=22732；立刻采样仍在=False；≤2s 内消失=True",
+                       "at":  "2026-12-20T13:20:03.2816514+08:00"
+                   },
+                   {
+                       "id":  "F23-B-WMCLOSE-06",
+                       "desc":  "[B-WMCLOSE] 关闭过程中未出现新的可见窗口（无异常/错误对话框）",
+                       "ok":  true,
+                       "detail":  "newWindows=0",
+                       "at":  "2026-12-20T13:20:03.2850281+08:00"
+                   },
+                   {
+                       "id":  "F23-B-WMCLOSE-07",
+                       "desc":  "[B-WMCLOSE] 关闭时请求确实仍在 3500ms 延迟中（关闭时刻早于服务端完成），服务端最终完成/断开该请求耗时≈延迟值",
+                       "ok":  true,
+                       "detail":  "closeAt=13:20:02.975；服务端收到请求 at=2026-12-20T05:20:02.8194723+00:00；最终行类型=response；服务端耗时≈3501ms；行=[{\"seq\":2,\"path\":\"/v1/chat/completions\",\"method\":\"POST\",\"active\":1,\"texts\":[\"F23 slow inflight close B-WMCLOSE 4321\"],\"langLine\":\"源语言：日语；目标语言：简体中文\",\"type\":\"request\",\"at\":\"2026-12-20T05:20:02.8194723+00:00\",\"monoMs\":128075531},{\"seq\":2,\"count\":1,\"completedAt\":\"2026-12-20T05:20:06.3203624+00:00\",\"elapsedMs\":3500,\"promptTokens\":110,\"completionTokens\":55,\"totalTokens\":165,\"type\":\"response\",\"at\":\"2026-12-20T05:20:06.3203730+00:00\",\"monoMs\":128079031}]",
+                       "at":  "2026-12-20T13:20:07.0239204+08:00"
+                   },
+                   {
+                       "id":  "F23-B-WMCLOSE-08",
+                       "desc":  "[B-WMCLOSE] 应用日志无 ERROR/未处理异常；取消及时释放（可选 WARN: was canceled / 重试失败）或 2s 超时后安全 detach WARN",
+                       "ok":  true,
+                       "detail":  "日志行数=3；关闭相关=1 行；ERROR=0；安全detach警告=False；相关行：[13:20:03] WARN  本机服务：主引擎「OpenAI 兼容接口」失败（Unknown，第 1 次尝试）：The operation was canceled.",
+                       "at":  "2026-12-20T13:20:07.0307566+08:00"
+                   },
+                   {
+                       "id":  "F23-B-WMCLOSE-09",
+                       "desc":  "[B-WMCLOSE] 关闭时段 Windows 应用程序事件日志无 GTBox 崩溃/未处理异常/.NET Runtime 错误",
+                       "ok":  true,
+                       "detail":  "eventsInWindow=0；crashLike=0",
+                       "at":  "2026-12-20T13:20:07.3054096+08:00"
+                   },
+                   {
+                       "id":  "F23-SUMMARY",
+                       "desc":  "F23 汇总：UIA WindowPattern.Close 与原生 PostMessage WM_CLOSE 两种真实主窗关闭在慢 F9 在途时均有界退出且无异常/崩溃弹窗",
+                       "ok":  true,
+                       "detail":  "exitMs: UIA=275；WM_CLOSE=276；max=276ms；慢延迟=3500ms",
+                       "at":  "2026-12-20T13:20:07.3432465+08:00"
+                   },
+                   {
+                       "id":  "F25-01",
+                       "desc":  "隔离项目启动并进入翻译中心（GTBOX_NEWFRONT_PAGE=1；PageIndex=1）",
+                       "ok":  true,
+                       "detail":  "pid=21276；data=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-f23-f25\\data-f25；project=projects\\ui-f25-demo.project.json",
+                       "at":  "2026-12-20T13:20:09.6486050+08:00"
+                   },
+                   {
+                       "id":  "F25-02",
+                       "desc":  "翻译中心加载隔离项目：筛选 chip 显示 全部 4、失败 1，列表可见 4 条的原文（りんごを食べる/アップルパイ/バナナ/みかん）",
+                       "ok":  true,
+                       "detail":  "chipReady=True；chip=全部 4 / 待翻译 0 / 已翻译 4 / 失败 1；可见行文本=りんごを食べる | アップルパイ | バナナ | みかん",
+                       "at":  "2026-12-20T13:20:12.6393164+08:00"
+                   },
+                   {
+                       "id":  "F25-03",
+                       "desc":  "真实点击翻译中心“失败”筛选 chip 后，当前列表仅显示失败条目 1 条（原文 みかん/译文 苹果汁），已译的 りんごを食べる、アップルパイ、バナナ 不在当前列表中",
+                       "ok":  true,
+                       "detail":  "invoked=True；筛选后可见行文本=みかん",
+                       "at":  "2026-12-20T13:20:14.4700581+08:00"
+                   },
+                   {
+                       "id":  "F25-04",
+                       "desc":  "打开“查找替换…”校对安全网面板，定位到可见 CheckBox“整个项目范围”，默认 ToggleState=On（勾选）",
+                       "ok":  true,
+                       "detail":  "invokedToggle=True；panelVisible=True；CheckBox.Name=«整个项目范围»；AutomationId=«»；ToggleState=On；enabled=True；offscreen=False；rect=1323,428 87x30；面板内 CheckBox：区分大小写=Off / 全词=Off / 正则=Off / 保护控制码/占位符=On / 整个项目范围=On",
+                       "at":  "2026-12-20T13:20:15.3788222+08:00"
+                   },
+                   {
+                       "id":  "F25-05",
+                       "desc":  "在安全网面板输入查找“苹果”/替换为“梨”（真实 UIA ValuePattern，读回一致）",
+                       "ok":  true,
+                       "detail":  "查找内容=«苹果»；替换为=«梨»",
+                       "at":  "2026-12-20T13:20:16.0844257+08:00"
+                   },
+                   {
+                       "id":  "F25-06",
+                       "desc":  "默认“整个项目范围”勾选时点击预览：全项目 4 条被扫描，命中 3 处/涉及 3 条（吃苹果、苹果派、苹果汁均命中）",
+                       "ok":  true,
+                       "detail":  "summary=«命中 3 处，可替换 3 处，涉及 3 条（扫描 4 条）。»；命中条数=3；涉及=3；扫描=4",
+                       "at":  "2026-12-20T13:20:18.6825949+08:00"
+                   },
+                   {
+                       "id":  "F25-07",
+                       "desc":  "真实 Toggle CheckBox“整个项目范围”：On → Off（UIA ToggleState 读回 Off，仍可见可用）",
+                       "ok":  true,
+                       "detail":  "ToggleState=Off；rect=1323,428 87x30",
+                       "at":  "2026-12-20T13:20:19.3323250+08:00"
+                   },
+                   {
+                       "id":  "F25-08",
+                       "desc":  "取消勾选“整个项目范围”后，当前列表已筛选为“失败”1 条（苹果汁）：预览摘要应只扫描 1 条且命中 1 处，并带“当前范围仅是界面筛选后的 1 条”警告",
+                       "ok":  true,
+                       "detail":  "summary=«命中 1 处，可替换 1 处，涉及 1 条（扫描 1 条）。 注意：当前范围仅是界面筛选后的 1 条（项目共 4 条）；如需处理全部译文请先清除筛选或恢复默认的整个项目范围。»；命中=1；涉及=1；扫描=1",
+                       "at":  "2026-12-20T13:20:21.7419460+08:00"
+                   },
+                   {
+                       "id":  "F25-09",
+                       "desc":  "F25 范围有效性对照：取消“整个项目范围”后的预览摘要与勾选时不同（能反映当前翻译列表筛选范围）",
+                       "ok":  true,
+                       "detail":  "勾选时=«命中 3 处，可替换 3 处，涉及 3 条（扫描 4 条）。»；取消后=«命中 1 处，可替换 1 处，涉及 1 条（扫描 1 条）。 注意：当前范围仅是界面筛选后的 1 条（项目共 4 条）；如需处理全部译文请先清除筛选或恢复默认的整个项目范围。»；相同=False",
+                       "at":  "2026-12-20T13:20:21.7497194+08:00"
+                   },
+                   {
+                       "id":  "F25-10",
+                       "desc":  "再次 Toggle CheckBox“整个项目范围”：Off → On（UIA ToggleState 读回 On）",
+                       "ok":  true,
+                       "detail":  "ToggleState=On",
+                       "at":  "2026-12-20T13:20:22.4027726+08:00"
+                   },
+                   {
+                       "id":  "F25-11",
+                       "desc":  "重新勾选后再次预览恢复全项目范围（扫描 4 条、命中 3 处，无子集警告）",
+                       "ok":  true,
+                       "detail":  "summary=«命中 3 处，可替换 3 处，涉及 3 条（扫描 4 条）。»",
+                       "at":  "2026-12-20T13:20:24.7506864+08:00"
+                   },
+                   {
+                       "id":  "F25-12",
+                       "desc":  "仅预览未应用替换：隔离项目文件译文保持原样（吃苹果|苹果派|香蕉|苹果汁）",
+                       "ok":  true,
+                       "detail":  "磁盘译文=«吃苹果|苹果派|香蕉|苹果汁»",
+                       "at":  "2026-12-20T13:20:24.7591175+08:00"
+                   },
+                   {
+                       "id":  "HASH-01",
+                       "desc":  "运行前后被测 Debug exe/dll SHA256 一致（未重建、未被替换）",
+                       "ok":  true,
+                       "detail":  "exe前=4a469d56e373a7394f921dbd3fb9fabb538ae57da59d349be0c49da42aeba461；exe后=4a469d56e373a7394f921dbd3fb9fabb538ae57da59d349be0c49da42aeba461；dll前=0b187312c0a4c55d89b75d202b9dd9b939dda5ffdc416ab3d3755be980ee7d55；dll后=0b187312c0a4c55d89b75d202b9dd9b939dda5ffdc416ab3d3755be980ee7d55",
+                       "at":  "2026-12-20T13:20:25.0531709+08:00"
+                   },
+                   {
+                       "id":  "CLEAN-01",
+                       "desc":  "收尾后本测试启动过的 pid 均无残留 GTBox 进程",
+                       "ok":  true,
+                       "detail":  "本测试启动=21360,22732,21276；残留=0；同机其他 GTBox 进程(非本测试，未触碰)=",
+                       "at":  "2026-12-20T13:20:25.0896640+08:00"
+                   }
+               ],
+    "timeline":  [
+                     "13:19:50.416 假慢服务 ready=True port=59883 delay=3500ms pid=17164 log=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-f23-f25\\out\\fake-openai-slow-f23.log",
+                     "13:19:50.751 [F23-A-UIA] 启动 E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe（GTBOX_DATA_DIR=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-f23-f25\\data-f23-A-UIA；GTBOX_NEWFRONT_PAGE=1）",
+                     "13:19:52.788 [F23-A-UIA] 主窗口就绪 pid=21360 hwnd=0x7707A8 title=«GTBox — 游戏翻译工作台»",
+                     "13:19:52.959 [F23-A-UIA] 主界面按钮就绪=True",
+                     "13:19:59.357 [F23-B-WMCLOSE] 启动 E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe（GTBOX_DATA_DIR=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-f23-f25\\data-f23-B-WMCLOSE；GTBOX_NEWFRONT_PAGE=1）",
+                     "13:20:01.237 [F23-B-WMCLOSE] 主窗口就绪 pid=22732 hwnd=0xEC0980 title=«GTBox — 游戏翻译工作台»",
+                     "13:20:01.616 [F23-B-WMCLOSE] 主界面按钮就绪=True",
+                     "13:20:07.359 假慢服务已停止 pid=17164",
+                     "13:20:07.437 [F25] 启动 E:\\Downloads\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe（GTBOX_DATA_DIR=E:\\Downloads\\DeepSeek\\gtbox-audit-20261220\\ui-f23-f25\\data-f25；GTBOX_NEWFRONT_PAGE=1）",
+                     "13:20:09.319 [F25] 主窗口就绪 pid=21276 hwnd=0x2220A06 title=«GTBox — 游戏翻译工作台»",
+                     "13:20:09.645 [F25] 主界面按钮就绪=True",
+                     "13:20:25.005 F25 主窗关闭完成=True"
+                 ]
+}

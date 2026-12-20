@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.87.9" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.87.10" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" Padding="8,5" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontSize="10.5" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -891,8 +891,10 @@
                                 <Button Command="{Binding UndoFindReplaceCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="12,3" MinHeight="0" Margin="0,0,6,4" ToolTip="撤销最近一次查找替换批次（恢复该批次所有条目的原译文并保存）" AutomationProperties.Name="撤销查找替换"><TextBlock Text="撤销替换" Foreground="#17140F" FontSize="10.5"/></Button>
                                 <Button Command="{Binding UndoLastTranslationEditCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="12,3" MinHeight="0" Margin="0,0,10,4" ToolTip="撤销当前选中条目最近一次编辑（先在译文框点选一条并修改/失焦）" AutomationProperties.Name="撤销上条编辑"><TextBlock Text="撤销上条编辑" Foreground="#17140F" FontSize="10.5"/></Button>
                                 <TextBlock Text="{Binding FindReplaceSummary}" Foreground="#17140F" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,10,4" TextWrapping="Wrap" MaxWidth="620"/>
-                            </WrapPanel>
-                            <TextBlock Text="{Binding LastTranslationEditUndo}" Foreground="#6E6758" FontSize="10.5" Margin="0,0,0,4" TextWrapping="Wrap"/>
+                        </WrapPanel>
+                        <TextBlock Text="{Binding FindReplaceScopeText, Mode=OneWay}" Foreground="#6E6758" FontSize="10" Margin="0,0,0,3" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding FindReplaceScopeWarning, Mode=OneWay}" Foreground="#C8251C" FontSize="10" Margin="0,0,0,4" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding LastTranslationEditUndo}" Foreground="#6E6758" FontSize="10.5" Margin="0,0,0,4" TextWrapping="Wrap"/>
                             <ScrollViewer MaxHeight="108" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                 <ItemsControl ItemsSource="{Binding LastFindReplacePreview.Entries}" AutomationProperties.Name="查找替换预览明细">
                                     <ItemsControl.ItemTemplate>

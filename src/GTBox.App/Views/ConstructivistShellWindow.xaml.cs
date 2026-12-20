@@ -703,8 +703,9 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     {
         try
         {
-            // F-25：默认整个项目（不受当前筛选/3000 条显示上限影响）；可在 VM.FindReplaceScopeAllProject 切换为当前筛选范围。
-            var preview = _vm.FindReplacePreviewForDefaultScope();
+            // F-25：默认整个项目（不受当前筛选/3000 条显示上限影响）；关闭“整个项目范围”时传入新 Shell 当前真正显示的筛选行，
+            // 而不是 VM 旧 Segments（新 Shell 的筛选/搜索只在本地 TranslateRows 上生效）。
+            var preview = _vm.FindReplacePreviewForDefaultScope(TranslateRows.ToList());
             if (!string.IsNullOrWhiteSpace(preview.Error))
                 ThemedDialog.Error(this, preview.Error, "查找替换预览");
         }
@@ -1126,8 +1127,10 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
                 TranslateLimitHint.Text = matched > displayLimit
                     ? $"当前匹配 {matched:N0} 条，列表仅显示前 {displayLimit:N0} 条，请用搜索或筛选缩小范围"
                     : "";
-            if (TranslateEmptyState is not null)
-                TranslateEmptyState.Visibility = matched == 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (TranslateEmptyState is not null)
+            TranslateEmptyState.Visibility = matched == 0 ? Visibility.Visible : Visibility.Collapsed;
+        // F-25：让范围说明/预览子集警告与实际当前翻译列表筛选结果一致（最多显示 displayLimit 条）。
+        _vm.SetFindReplaceCurrentFilteredCount(TranslateRows.Count);
         }
         catch { }
     }

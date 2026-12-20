@@ -2326,12 +2326,22 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                            (SelectedGame?.Id == item.GameId ? SelectedGame : null);
                 if (game is null) { item.Status = "游戏不在库中"; Record(item.Status); continue; }
 
+                // F-20：读取项目是不可中断的非翻译步骤，计入暂停门在途；暂停请求等它结束后才真正生效。
                 var project = Project is not null && Project.GameId == item.GameId
                     ? Project
-                    : await Task.Run(() => ProjectStore.Load(item.GameId));
+                    : await RunTaskControlInFlightStepAsync("读取项目",
+                        () => Task.Run(() => ProjectStore.Load(item.GameId)), _cts.Token,
+                        loaded =>
+                        {
+                            if (loaded is not null) SetTaskControlProject(loaded);
+                            // 加载为空（项目缺失/读取失败）时没有可落盘的新项目：不让暂停落盘误保存上一项的项目。
+                            else lock (_taskControlSync) _taskControlRunActive = false;
+                        });
                 if (project is null) { item.Status = "还没有提取文本"; Record(item.Status); continue; }
 
                 SetTaskControlProject(project);
+                // F-20：项目就绪后、进入回写/翻译前再过一次暂停门（暂停落在加载步骤上时在这里停住）。
+                await WaitTaskControlGateAsync(_cts.Token);
                 var files = item.MapIds.Select(MapCatalog.FileNameOf).ToHashSet(StringComparer.OrdinalIgnoreCase);
                 bool InFiles(Segment s) => files.Any(f => s.File.EndsWith(f, StringComparison.OrdinalIgnoreCase));
 
@@ -2345,7 +2355,9 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                     if (!adapter.CanPatch) { item.Status = game.EngineName + " 不支持回写"; Record(item.Status); continue; }
                     item.Status = $"回写 0/{ready.Count}";
                     BusyText = $"[{index}/{pending.Count}] {item.Label} 回写 {ready.Count} 处";
-                    var result = await PreviewAndApplyAsync(game, project, InFiles, item.Label, false, _cts.Token);
+                    // F-20：回写（预览确认/备份/写文件/保存项目）作为不可中断在途步骤；完成前不显示“已暂停”、不触发 Drained。
+                    var result = await RunTaskControlInFlightStepAsync("回写",
+                        () => PreviewAndApplyAsync(game, project, InFiles, item.Label, false, _cts.Token), _cts.Token);
                     if (result is null) { item.Status = "未写回"; Record(item.Status); continue; }
                     item.Done = result.ValuesChanged;
                     item.Status = result.Summary;
@@ -2391,6 +2403,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
                 if (Settings.AutoApplyAfterQueue)
                 {
+                    // F-20：自动回写前先过暂停门；写回本身同样作为不可中断在途步骤。
+                    await WaitTaskControlGateAsync(_cts.Token);
                     var adapter = EngineRegistry.Get(game.EngineId);
                     var ready = project.Segments
                         .Where(s => !s.Excluded && s.HasTranslation && s.Original != s.Translated && InFiles(s)).ToList();
@@ -2398,7 +2412,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                     {
                         item.Status = "自动回写中…";
                         BusyText = $"[{index}/{pending.Count}] {item.Label} 自动回写 {ready.Count} 处";
-                        var result = await PreviewAndApplyAsync(game, project, InFiles, item.Label, false, _cts.Token);
+                        var result = await RunTaskControlInFlightStepAsync("回写",
+                            () => PreviewAndApplyAsync(game, project, InFiles, item.Label, false, _cts.Token), _cts.Token);
                         if (result is null) { item.Status = "未写回"; Record(item.Status); continue; }
                         item.Status = "完成 + " + result.Summary;
                         if (game.Id == SelectedGame?.Id) RefreshBackupList();
