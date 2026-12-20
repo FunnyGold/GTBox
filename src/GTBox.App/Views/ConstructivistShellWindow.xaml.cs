@@ -439,6 +439,7 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         _tagFilterId = null;
         _tagFilterSignature = "";
         if (_vm.SearchText.Length > 0) _vm.SearchText = "";
+        if (_vm.LibraryFavoriteOnly) _vm.LibraryFavoriteOnly = false;
         if (ChipAllText?.Parent is Button allButton) UpdateChipGroup(allButton, "0");
         RefreshLibraryCards();
         RefreshTagFilters();

@@ -63,13 +63,14 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         _uiDispatcher = loadProjectsInBackground ? System.Windows.Application.Current?.Dispatcher : null;
         Settings = SettingsStore.Load();
         Backup.KeepCount = Math.Max(0, Settings.BackupKeepCount);
+        Settings.LibrarySortMode = NormalizeLibrarySortMode(Settings.LibrarySortMode);
         Library.Load();
         Glossary.Load();
         ReloadGlossary();
         Cache.Load();
         RefreshStorageWarning();
 
-        foreach (var g in Library.Games.OrderByDescending(x => x.Favorite).ThenByDescending(x => x.LastLaunchAt).ThenBy(x => x.Title))
+        foreach (var g in OrderLibraryGames(Library.Games, LibrarySortMode))
             Games.Add(g);
 
         RebuildFilteredGames();
@@ -1761,7 +1762,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         Library.Load();
         RefreshStorageWarning();
         Games.Clear();
-        foreach (var g in Library.Games.OrderByDescending(x => x.Favorite).ThenByDescending(x => x.LastLaunchAt).ThenBy(x => x.Title)) Games.Add(g);
+        foreach (var g in OrderLibraryGames(Library.Games, LibrarySortMode)) Games.Add(g);
         RebuildFilteredGames();
         OnPropertyChanged(nameof(GameCountText));
         OnPropertyChanged(nameof(FavoriteCount));
@@ -1774,6 +1775,107 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
     /// <summary>当前库内已收藏数量（只读统计，不改变“全部游戏”的计数口径）。</summary>
     public int FavoriteCount => Games.Count(g => g.Favorite);
+
+    // ───────────── 游戏库收藏筛选 / 排序方式（持久化到 AppSettings） ─────────────
+
+    /// <summary>排序方式 0：收藏优先 → 最近启动降序 → 标题升序（默认，保持原有收藏排序）。</summary>
+    public const int LibrarySortFavoriteFirst = 0;
+    /// <summary>排序方式 1：最近启动降序 → 标题升序（不看收藏）。</summary>
+    public const int LibrarySortRecentlyLaunched = 1;
+    /// <summary>排序方式 2：名称 A→Z（同标题按最近启动降序）。</summary>
+    public const int LibrarySortTitleAsc = 2;
+    /// <summary>排序方式 3：名称 Z→A（同标题按最近启动降序）。</summary>
+    public const int LibrarySortTitleDesc = 3;
+
+    /// <summary>排序下拉选项；下标与 <see cref="LibrarySortMode"/> 一一对应（Length = 4）。</summary>
+    public IReadOnlyList<string> LibrarySortOptions { get; } = new[] { "收藏优先", "最近启动", "名称 A→Z", "名称 Z→A" };
+
+    /// <summary>非法/越界的排序值回落到默认 0，保证 ComboBox 下标与设置始终合法。</summary>
+    public static int NormalizeLibrarySortMode(int mode) =>
+        mode is >= LibrarySortFavoriteFirst and <= LibrarySortTitleDesc ? mode : LibrarySortFavoriteFirst;
+
+    /// <summary>
+    /// 排序方式（0..3）。切换时同步走 TrySaveSettings 持久化到 settings.json；失败则回滚旧值并提示失败（不假成功）。
+    /// </summary>
+    public int LibrarySortMode
+    {
+        get => NormalizeLibrarySortMode(Settings.LibrarySortMode);
+        set
+        {
+            var next = NormalizeLibrarySortMode(value);
+            var old = NormalizeLibrarySortMode(Settings.LibrarySortMode);
+            if (old == next)
+            {
+                if (value != next) OnPropertyChanged(); // 非法输入归一化后让控件回到合法下标
+                return;
+            }
+            Settings.LibrarySortMode = next;
+            if (!TrySaveSettings("保存排序方式", showDialog: false))
+            {
+                Settings.LibrarySortMode = old;
+                OnPropertyChanged();
+                StatusText = "排序方式未保存，已恢复为原来的排序（原设置未被覆盖）";
+                return;
+            }
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(LibrarySortDescription));
+            RebuildFilteredGames();
+            StatusText = LibrarySortDescription;
+        }
+    }
+
+    /// <summary>当前排序方式的中文说明（库页排序说明文本绑定它）。</summary>
+    public string LibrarySortDescription => LibrarySortMode switch
+    {
+        LibrarySortRecentlyLaunched => "排序：最近启动 ↓",
+        LibrarySortTitleAsc => "排序：名称 A→Z",
+        LibrarySortTitleDesc => "排序：名称 Z→A",
+        _ => "排序：收藏优先 · 最近启动 ↓"
+    };
+
+    /// <summary>
+    /// “仅显示收藏”筛选（覆盖所有排序方式）。切换时同步保存到 settings.json，失败回滚旧值并提示不假成功；
+    /// 成功后立刻重新过滤 FilteredGames（与搜索/卡片状态/标签筛选兼容：后两者由 Shell 按此顺序继续过滤）。
+    /// </summary>
+    public bool LibraryFavoriteOnly
+    {
+        get => Settings.LibraryFavoriteOnly;
+        set
+        {
+            if (Settings.LibraryFavoriteOnly == value) return;
+            Settings.LibraryFavoriteOnly = value;
+            if (!TrySaveSettings("保存收藏筛选", showDialog: false))
+            {
+                Settings.LibraryFavoriteOnly = !value;
+                OnPropertyChanged();
+                StatusText = "「仅显示收藏」未保存，已恢复为原来的显示范围（原设置未被覆盖）";
+                return;
+            }
+            OnPropertyChanged();
+            RebuildFilteredGames();
+            StatusText = value ? "已开启「仅显示收藏」" : "已关闭「仅显示收藏」，显示全部游戏";
+        }
+    }
+
+    /// <summary>库页空态说明：只收藏开启且整个库都没有收藏时给出引导；其余沿用既有说明。</summary>
+    public string LibraryEmptyHint => LibraryFavoriteOnly
+        ? (Games.Any(g => g.Favorite)
+            ? "当前搜索或筛选条件下没有收藏的游戏，可清除条件后查看全部。"
+            : "还没有收藏的游戏：点击卡片上的「☆ 收藏」加入收藏，之后可在这里只看收藏。")
+        : "当前搜索或筛选条件下没有游戏，可清除条件后查看全部。";
+
+    /// <summary>
+    /// 统一排序：0=收藏优先→最近启动↓→标题↑；1=最近启动↓→标题↑；2=名称 A→Z；3=名称 Z→A。
+    /// 标题沿用既有默认字符串比较（与旧 ThenBy(x => x.Title) 一致），同标题时以最近启动降序稳定次序。
+    /// </summary>
+    private static IEnumerable<GameEntry> OrderLibraryGames(IEnumerable<GameEntry> source, int sortMode) =>
+        NormalizeLibrarySortMode(sortMode) switch
+        {
+            LibrarySortRecentlyLaunched => source.OrderByDescending(g => g.LastLaunchAt).ThenBy(g => g.Title),
+            LibrarySortTitleAsc => source.OrderBy(g => g.Title).ThenByDescending(g => g.LastLaunchAt),
+            LibrarySortTitleDesc => source.OrderByDescending(g => g.Title).ThenByDescending(g => g.LastLaunchAt),
+            _ => source.OrderByDescending(g => g.Favorite).ThenByDescending(g => g.LastLaunchAt).ThenBy(g => g.Title)
+        };
 
     /// <summary>
     /// 收藏 / 取消收藏：走 Library.Save 的受控保存（三方合并、跨进程锁）。
@@ -1819,6 +1921,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         SelectedGame = null;
         RebuildFilteredGames();
         OnPropertyChanged(nameof(GameCountText));
+        OnPropertyChanged(nameof(FavoriteCount));
         await Task.CompletedTask;
     }
 
@@ -1887,13 +1990,15 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     {
         FilteredGames.Clear();
         var q = Games.AsEnumerable();
+        if (LibraryFavoriteOnly) q = q.Where(g => g.Favorite);
         if (!string.IsNullOrWhiteSpace(SearchText))
             q = q.Where(g => g.DisplayTitle.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
                              g.Title.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
                              g.EngineName.Contains(SearchText, StringComparison.OrdinalIgnoreCase));
-        // 收藏优先；同组内保持原有 LastLaunchAt 降序、Title 升序。搜索只决定命中集合，不改变筛选后的相对顺序。
-        foreach (var g in q.OrderByDescending(x => x.Favorite).ThenByDescending(x => x.LastLaunchAt).ThenBy(x => x.Title))
+        // 搜索/仅收藏只决定命中集合；排序由当前选中的排序方式决定（默认仍为收藏优先→最近启动→标题）。
+        foreach (var g in OrderLibraryGames(q, LibrarySortMode))
             FilteredGames.Add(g);
+        OnPropertyChanged(nameof(LibraryEmptyHint));
     }
 
     // ───────────── 提取 ─────────────

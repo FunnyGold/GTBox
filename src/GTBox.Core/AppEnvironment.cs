@@ -148,6 +148,10 @@ public sealed class AppSettings
     public int TimeoutSeconds { get; set; } = 120;
     /// <summary>启动游戏后自动生成封面（素材优先，没有再截图）。</summary>
     public bool AutoCoverOnLaunch { get; set; } = true;
+    /// <summary>游戏库仅显示收藏（默认 false；旧 settings 缺该字段时按 false，保持显示全部）。</summary>
+    public bool LibraryFavoriteOnly { get; set; }
+    /// <summary>游戏库排序方式：0=收藏优先→最近启动→标题（默认）；1=最近启动→标题；2=名称 A→Z；3=名称 Z→A。旧 settings 缺字段按 0。</summary>
+    public int LibrarySortMode { get; set; }
     /// <summary>送翻前保护控制码（\N[1]、%1、&lt;br&gt; 之类），翻完还原。</summary>
     public bool ProtectControlCodes { get; set; } = true;
     /// <summary>更新清单地址（默认 GitHub Release 的 latest/download）。</summary>

@@ -266,16 +266,206 @@ internal static class Program
                 xaml.Contains("<DataTrigger Binding=\"{Binding IsFavorite}\" Value=\"True\">") && xaml.Contains("Text=\"{Binding FavoriteGlyph}\"") &&
                 xaml.Contains("Value=\"#C8251C\"") && xaml.Contains("Value=\"#FFFFFF\"") &&
                 code.Contains("FavoriteGlyph => IsFavorite ? \"★\" : \"☆\""), "IsFavorite");
-            Check("XAML：单行排序说明更新为收藏优先·最近启动", xaml.Contains("排序：收藏优先 · 最近启动 ↓"), "排序说明");
+            Check("XAML：排序说明已改为绑定 LibrarySortDescription", xaml.Contains("Text=\"{Binding LibrarySortDescription}\"") && vmCode.Contains("排序：收藏优先 · 最近启动 ↓"), "LibrarySortDescription");
             Check("XAML：既有「更多」按钮 AutomationId 保留", xaml.Contains("AutomationProperties.AutomationId=\"CardMoreButton\""), "CardMoreButton");
             Check("Shell：OnCardFavoriteClick 调 VM.ToggleFavorite + 通知卡片刷新",
                 code.Contains("_vm.ToggleFavorite(card.Game);") && code.Contains("card.NotifyFavoriteChanged();") && code.Contains("private void OnCardFavoriteClick"), "OnCardFavoriteClick");
             Check("Shell：卡片缓存条件包含 Favorite", code.Contains("old.Game.Favorite == g.Favorite"), "cache key");
             Check("VM：ToggleFavoriteCommand 初始化并公开", vmCode.Contains("ToggleFavoriteCommand = new RelayCommand(p => ToggleFavorite(p as GameEntry));") && vmCode.Contains("public RelayCommand ToggleFavoriteCommand { get; }"), "ToggleFavoriteCommand");
-            Check("VM：构造/Refresh 的 Games 排序为收藏优先→LastLaunchAt 降序→Title 升序",
-                vmCode.Contains("OrderByDescending(x => x.Favorite).ThenByDescending(x => x.LastLaunchAt).ThenBy(x => x.Title)"), "OrderByDescending(Favorite)");
+            Check("VM：构造/Refresh 通过统一排序器（默认收藏优先→LastLaunchAt 降序→Title 升序）",
+                vmCode.Contains("OrderLibraryGames(Library.Games, LibrarySortMode)") &&
+                vmCode.Contains("_ => source.OrderByDescending(g => g.Favorite).ThenByDescending(g => g.LastLaunchAt).ThenBy(g => g.Title)"), "OrderLibraryGames");
             Check("VM：收藏保存失败走 TrySaveLibrary(\"保存收藏状态\") 并回滚/给失败状态",
                 vmCode.Contains("TrySaveLibrary(\"保存收藏状态\")") && vmCode.Contains("live.Favorite = oldValue;") && vmCode.Contains("收藏未保存，收藏状态未改变"), "rollback");
+        }
+
+        Section("8. 收藏增强：仅显示收藏 + 排序方式 + 旧/新 settings 持久化与失败回滚");
+        var oldSettingsText = File.ReadAllText(AppPaths.SettingsFile, Encoding.UTF8);
+        Check("旧 settings.json 不含 LibraryFavoriteOnly/LibrarySortMode 新字段",
+            !oldSettingsText.Contains("LibraryFavoriteOnly") && !oldSettingsText.Contains("LibrarySortMode"), oldSettingsText);
+        Check("旧 settings 加载默认 LibraryFavoriteOnly=false、LibrarySortMode=0、4 个排序选项",
+            !vm3.LibraryFavoriteOnly && vm3.LibrarySortMode == 0 && vm3.LibrarySortOptions.Count == 4,
+            $"favoriteOnly={vm3.LibraryFavoriteOnly}; sortMode={vm3.LibrarySortMode}; options={string.Join("/", vm3.LibrarySortOptions)}");
+        Check("默认排序说明与顺序保持（Delta 收藏置顶）",
+            vm3.LibrarySortDescription == "排序：收藏优先 · 最近启动 ↓" && OrderLabel(vm3.FilteredGames) == "Delta,Omega,Alpha,Bravo,Kilo",
+            vm3.LibrarySortDescription + " | " + OrderLabel(vm3.FilteredGames));
+        Check("LibraryEmptyHint 默认沿用通用提示",
+            vm3.LibraryEmptyHint == "当前搜索或筛选条件下没有游戏，可清除条件后查看全部。", vm3.LibraryEmptyHint);
+
+        var changed = new List<string>();
+        void OnVmChanged(object? s, System.ComponentModel.PropertyChangedEventArgs e) { if (e.PropertyName is not null) changed.Add(e.PropertyName); }
+        vm3.PropertyChanged += OnVmChanged;
+
+        // 8.1 仅显示收藏：开启
+        changed.Clear();
+        vm3.LibraryFavoriteOnly = true;
+        Check("开启仅显示收藏：只保留已收藏的 Delta",
+            vm3.LibraryFavoriteOnly && OrderLabel(vm3.FilteredGames) == "Delta" && vm3.FilteredGames.All(g => g.Favorite),
+            OrderLabel(vm3.FilteredGames));
+        Check("开启仅显示收藏触发 LibraryFavoriteOnly / LibraryEmptyHint 属性通知",
+            changed.Contains(nameof(MainViewModel.LibraryFavoriteOnly)) && changed.Contains(nameof(MainViewModel.LibraryEmptyHint)),
+            string.Join(",", changed.Where(n => n.StartsWith("Library", StringComparison.Ordinal)).Distinct()));
+        var settingsOn = ReadSettings();
+        Check("settings.json 持久化 LibraryFavoriteOnly=true（并保留 AutoCoverOnLaunch=false）",
+            settingsOn.TryGetProperty("LibraryFavoriteOnly", out var foOn) && foOn.ValueKind == JsonValueKind.True &&
+            settingsOn.TryGetProperty("AutoCoverOnLaunch", out var autoOn) && autoOn.ValueKind == JsonValueKind.False,
+            "LibraryFavoriteOnly=" + (settingsOn.TryGetProperty("LibraryFavoriteOnly", out var foOn2) ? foOn2.GetRawText() : "缺失"));
+
+        // 8.2 仅收藏 + 搜索
+        vm3.SearchText = "l";
+        Check("仅收藏 + 搜索 l：只命中收藏 Delta（未收藏 Kilo 被排除）", OrderLabel(vm3.FilteredGames) == "Delta", OrderLabel(vm3.FilteredGames));
+        vm3.SearchText = "o";
+        Check("仅收藏 + 搜索 o：无命中为空（不崩），空态提示指向收藏",
+            vm3.FilteredGames.Count == 0 && vm3.LibraryEmptyHint.Contains("没有收藏的游戏"), vm3.LibraryEmptyHint);
+        vm3.SearchText = "";
+        Check("清空搜索恢复仅收藏结果 Delta", OrderLabel(vm3.FilteredGames) == "Delta", OrderLabel(vm3.FilteredGames));
+
+        // 8.3 关闭仅显示收藏
+        changed.Clear();
+        vm3.LibraryFavoriteOnly = false;
+        Check("关闭仅显示收藏：恢复全量并按默认收藏优先排序",
+            !vm3.LibraryFavoriteOnly && OrderLabel(vm3.FilteredGames) == "Delta,Omega,Alpha,Bravo,Kilo", OrderLabel(vm3.FilteredGames));
+        Check("关闭仅显示收藏触发属性通知并持久化 false",
+            changed.Contains(nameof(MainViewModel.LibraryFavoriteOnly)) && ReadSettings().GetProperty("LibraryFavoriteOnly").ValueKind == JsonValueKind.False,
+            "LibraryFavoriteOnly=" + ReadSettings().GetProperty("LibraryFavoriteOnly").GetRawText());
+
+        // 8.4 四档排序全量测试：Delta 已收藏、Omega=3000、Delta=2000、Alpha/Bravo=1500（同毫秒）、Kilo=1000
+        changed.Clear();
+        vm3.LibrarySortMode = 1;
+        Check("排序 1=最近启动：收藏不优先 → Omega,Delta,Alpha,Bravo,Kilo（同毫秒 Alpha<Bravo）",
+            vm3.LibrarySortMode == 1 && vm3.LibrarySortDescription == "排序：最近启动 ↓" && OrderLabel(vm3.FilteredGames) == "Omega,Delta,Alpha,Bravo,Kilo",
+            vm3.LibrarySortDescription + " | " + OrderLabel(vm3.FilteredGames));
+        Check("排序切换触发 LibrarySortMode / LibrarySortDescription 通知并持久化 mode=1",
+            changed.Contains(nameof(MainViewModel.LibrarySortMode)) && changed.Contains(nameof(MainViewModel.LibrarySortDescription)) &&
+            ReadSettings().GetProperty("LibrarySortMode").GetInt32() == 1, "LibrarySortMode=" + ReadSettings().GetProperty("LibrarySortMode").GetRawText());
+        vm3.LibrarySortMode = 2;
+        Check("排序 2=名称 A→Z → Alpha,Bravo,Delta,Kilo,Omega",
+            vm3.LibrarySortMode == 2 && vm3.LibrarySortDescription == "排序：名称 A→Z" && OrderLabel(vm3.FilteredGames) == "Alpha,Bravo,Delta,Kilo,Omega",
+            vm3.LibrarySortDescription + " | " + OrderLabel(vm3.FilteredGames));
+        Check("settings.json 持久化 LibrarySortMode=2", ReadSettings().GetProperty("LibrarySortMode").GetInt32() == 2, "LibrarySortMode=" + ReadSettings().GetProperty("LibrarySortMode").GetRawText());
+        vm3.LibrarySortMode = 3;
+        Check("排序 3=名称 Z→A → Omega,Kilo,Delta,Bravo,Alpha",
+            vm3.LibrarySortMode == 3 && vm3.LibrarySortDescription == "排序：名称 Z→A" && OrderLabel(vm3.FilteredGames) == "Omega,Kilo,Delta,Bravo,Alpha",
+            vm3.LibrarySortDescription + " | " + OrderLabel(vm3.FilteredGames));
+        Check("settings.json 持久化 LibrarySortMode=3", ReadSettings().GetProperty("LibrarySortMode").GetInt32() == 3, "LibrarySortMode=" + ReadSettings().GetProperty("LibrarySortMode").GetRawText());
+        vm3.LibrarySortMode = 0;
+        Check("排序 0=收藏优先：回到 Delta,Omega,Alpha,Bravo,Kilo 且说明恢复",
+            vm3.LibrarySortMode == 0 && vm3.LibrarySortDescription == "排序：收藏优先 · 最近启动 ↓" && OrderLabel(vm3.FilteredGames) == "Delta,Omega,Alpha,Bravo,Kilo",
+            vm3.LibrarySortDescription + " | " + OrderLabel(vm3.FilteredGames));
+
+        // 8.5 仅收藏 + 排序组合：额外收藏 Kilo；收藏子集 {Delta(2000), Kilo(1000)}
+        var kilo8 = vm3.Library.Games.Single(g => g.Id == "favorite-kilo");
+        Check("额外收藏 Kilo 成功（排序 0 全量 → Delta,Kilo,Omega,Alpha,Bravo）",
+            vm3.ToggleFavorite(kilo8) && vm3.FavoriteCount == 2 && OrderLabel(vm3.FilteredGames) == "Delta,Kilo,Omega,Alpha,Bravo", OrderLabel(vm3.FilteredGames));
+        vm3.LibraryFavoriteOnly = true;
+        Check("仅收藏 + 排序 0：收藏子集按最近启动降序 → Delta,Kilo",
+            OrderLabel(vm3.FilteredGames) == "Delta,Kilo" && vm3.FilteredGames.All(g => g.Favorite), OrderLabel(vm3.FilteredGames));
+        vm3.LibrarySortMode = 3;
+        Check("仅收藏 + 排序 3=名称 Z→A：收藏子集内倒序 → Kilo,Delta",
+            OrderLabel(vm3.FilteredGames) == "Kilo,Delta", OrderLabel(vm3.FilteredGames));
+        vm3.LibrarySortMode = 2;
+        Check("仅收藏 + 排序 2=名称 A→Z：收藏子集内正序 → Delta,Kilo",
+            OrderLabel(vm3.FilteredGames) == "Delta,Kilo", OrderLabel(vm3.FilteredGames));
+        vm3.LibrarySortMode = 1;
+        Check("仅收藏 + 排序 1=最近启动：收藏子集内仍为 Delta,Kilo（仅显示 Favorite=true）",
+            OrderLabel(vm3.FilteredGames) == "Delta,Kilo" && vm3.FilteredGames.All(g => g.Favorite), OrderLabel(vm3.FilteredGames));
+
+        // 8.6 settings 保存失败回滚：临时写坏 settings.json，使 SettingsStore.Save 抛 StorageWriteException
+        vm3.LibraryFavoriteOnly = false;
+        vm3.LibrarySortMode = 0;
+        Check("准备失败回滚测试：恢复 FavoriteOnly=false、sortMode=0 并落盘",
+            OrderLabel(vm3.FilteredGames) == "Delta,Kilo,Omega,Alpha,Bravo" && !vm3.LibraryFavoriteOnly && vm3.LibrarySortMode == 0,
+            OrderLabel(vm3.FilteredGames));
+        var goodSettingsBytes = File.ReadAllBytes(AppPaths.SettingsFile);
+        var corruptSettings = "{ \"LibrarySortMode\": 这不是合法 JSON";
+        WriteUtf8(AppPaths.SettingsFile, corruptSettings);
+        int errBefore8 = ui3.Errors.Count;
+        changed.Clear();
+        var logBefore8 = ReadLogs();
+        vm3.LibrarySortMode = 2;
+        Check("settings 损坏时设置排序失败并回滚：LibrarySortMode 仍 0、顺序不变",
+            vm3.LibrarySortMode == 0 && OrderLabel(vm3.FilteredGames) == "Delta,Kilo,Omega,Alpha,Bravo", vm3.LibrarySortMode + " | " + OrderLabel(vm3.FilteredGames));
+        Check("排序保存失败：属性通知回弹 + StatusText 明确未保存 + 日志记录",
+            changed.Contains(nameof(MainViewModel.LibrarySortMode)) && vm3.StatusText.Contains("排序方式未保存") && vm3.StatusText.Contains("已恢复为原来的排序") &&
+            ReadLogs().Length > logBefore8.Length && ReadLogs().Contains("保存排序方式失败"),
+            vm3.StatusText);
+        changed.Clear();
+        vm3.LibraryFavoriteOnly = true;
+        Check("settings 损坏时设置仅收藏失败并回滚：LibraryFavoriteOnly 仍 false、仍为全量",
+            !vm3.LibraryFavoriteOnly && OrderLabel(vm3.FilteredGames) == "Delta,Kilo,Omega,Alpha,Bravo" && vm3.FilteredGames.Count == 5,
+            vm3.LibraryFavoriteOnly + " | " + OrderLabel(vm3.FilteredGames));
+        Check("收藏筛选保存失败：属性通知回弹 + StatusText 明确未保存 + 日志记录",
+            changed.Contains(nameof(MainViewModel.LibraryFavoriteOnly)) && vm3.StatusText.Contains("未保存") && vm3.StatusText.Contains("显示范围") &&
+            ReadLogs().Contains("保存收藏筛选失败"),
+            vm3.StatusText);
+        Check("设置保存失败不弹模态框（设置类按既有模式仅日志/状态栏，不调用 Ui.Error）", ui3.Errors.Count == errBefore8, "Ui.Error 增量=" + (ui3.Errors.Count - errBefore8));
+        Check("settings 保存失败后磁盘仍为损坏文本（未被覆盖）", File.ReadAllText(AppPaths.SettingsFile, Encoding.UTF8) == corruptSettings, "len=" + File.ReadAllText(AppPaths.SettingsFile, Encoding.UTF8).Length);
+        File.WriteAllBytes(AppPaths.SettingsFile, goodSettingsBytes);
+
+        // 8.7 恢复后可保存；非法排序值归一化；重启持久化
+        vm3.LibrarySortMode = 2;
+        Check("恢复有效 settings 后排序保存成功：mode=2、名称 A→Z",
+            vm3.LibrarySortMode == 2 && OrderLabel(vm3.FilteredGames) == "Alpha,Bravo,Delta,Kilo,Omega" && ReadSettings().GetProperty("LibrarySortMode").GetInt32() == 2,
+            OrderLabel(vm3.FilteredGames));
+        vm3.LibrarySortMode = 99;
+        Check("非法排序值 99 归一化为 0（收藏优先）并落盘，不外泄越界设置",
+            vm3.LibrarySortMode == 0 && OrderLabel(vm3.FilteredGames) == "Delta,Kilo,Omega,Alpha,Bravo" && ReadSettings().GetProperty("LibrarySortMode").GetInt32() == 0,
+            OrderLabel(vm3.FilteredGames));
+        vm3.LibrarySortMode = 2;
+        vm3.LibraryFavoriteOnly = true;
+        Check("持久化前状态：mode=2 + FavoriteOnly=true → 仅收藏集按名称排序 Delta,Kilo",
+            vm3.LibrarySortMode == 2 && vm3.LibraryFavoriteOnly && OrderLabel(vm3.FilteredGames) == "Delta,Kilo", OrderLabel(vm3.FilteredGames));
+        var ui4 = new TestUi();
+        var vm4 = new MainViewModel(ui4);
+        Check("重启（新 VM）恢复 LibrarySortMode=2 + LibraryFavoriteOnly=true，仅显示收藏 Delta,Kilo",
+            vm4.LibrarySortMode == 2 && vm4.LibraryFavoriteOnly && vm4.FilteredGames.All(g => g.Favorite) && OrderLabel(vm4.FilteredGames) == "Delta,Kilo",
+            $"mode={vm4.LibrarySortMode}; favoriteOnly={vm4.LibraryFavoriteOnly}; list={OrderLabel(vm4.FilteredGames)}; desc={vm4.LibrarySortDescription}");
+        vm4.LibraryFavoriteOnly = false;
+        Check("新 VM 关闭仅收藏后按名称 A→Z 显示全量",
+            OrderLabel(vm4.FilteredGames) == "Alpha,Bravo,Delta,Kilo,Omega", OrderLabel(vm4.FilteredGames));
+        vm4.LibrarySortMode = 0;
+        Check("新 VM 切回排序 0：收藏项 Delta,Kilo 在前，其余保持最近启动降序",
+            OrderLabel(vm4.FilteredGames) == "Delta,Kilo,Omega,Alpha,Bravo", OrderLabel(vm4.FilteredGames));
+        vm3.PropertyChanged -= OnVmChanged;
+
+        Section("9. XAML/代码静态检查（收藏筛选/排序控件）");
+        var root2 = FindRepoRoot();
+        if (root2 is null) Check("找到仓库根做收藏增强静态检查", false, "未找到仓库");
+        else
+        {
+            var xaml = File.ReadAllText(Path.Combine(root2, "src", "GTBox.App", "Views", "ConstructivistShellWindow.xaml"));
+            var shellCode = File.ReadAllText(Path.Combine(root2, "src", "GTBox.App", "Views", "ConstructivistShellWindow.xaml.cs"));
+            var vmCode = File.ReadAllText(Path.Combine(root2, "src", "GTBox.App", "MainViewModel.cs"));
+            var coreCode = File.ReadAllText(Path.Combine(root2, "src", "GTBox.Core", "AppEnvironment.cs"));
+            Check("AppSettings：新增 LibraryFavoriteOnly 与 LibrarySortMode 两字段（旧 JSON 缺字段走默认）",
+                coreCode.Contains("public bool LibraryFavoriteOnly { get; set; }") && coreCode.Contains("public int LibrarySortMode { get; set; }"), "AppSettings");
+            Check("XAML：仅显示收藏 CheckBox 绑定 LibraryFavoriteOnly 且有中文 Name/Aid",
+                xaml.Contains("IsChecked=\"{Binding LibraryFavoriteOnly, Mode=TwoWay}\"") && xaml.Contains("Content=\"仅显示收藏\"") &&
+                xaml.Contains("AutomationProperties.AutomationId=\"LibraryFavoriteOnlyCheck\"") && xaml.Contains("AutomationProperties.Name=\"仅显示收藏\""), "LibraryFavoriteOnlyCheck");
+            Check("XAML：排序 ComboBox 宽 170、CCombo 样式、绑定 LibrarySortOptions/LibrarySortMode 且有 Aid",
+                xaml.Contains("Style=\"{StaticResource CCombo}\" Width=\"170\"") && xaml.Contains("ItemsSource=\"{Binding LibrarySortOptions}\"") &&
+                xaml.Contains("SelectedIndex=\"{Binding LibrarySortMode, Mode=TwoWay}\"") && xaml.Contains("AutomationProperties.AutomationId=\"LibrarySortCombo\"") &&
+                xaml.Contains("AutomationProperties.Name=\"排序方式\""), "LibrarySortCombo");
+            Check("XAML：排序说明文本绑定 LibrarySortDescription（不再写死默认排序文案）",
+                xaml.Contains("Text=\"{Binding LibrarySortDescription}\"") && !xaml.Contains("Text=\"排序：收藏优先 · 最近启动 ↓\""), "LibrarySortDescription");
+            Check("XAML：筛选/排序控件使用 CCheck/CCombo 并放在 WrapPanel（窄窗口换行）",
+                xaml.Contains("Style=\"{StaticResource CCheck}\" IsChecked=\"{Binding LibraryFavoriteOnly, Mode=TwoWay}\"") &&
+                xaml.Contains("<WrapPanel Grid.Row=\"3\" Margin=\"0,16,0,0\""), "WrapPanel");
+            Check("XAML：空态提示绑定 LibraryEmptyHint",
+                xaml.Contains("Text=\"{Binding LibraryEmptyHint}\"") && vmCode.Contains("还没有收藏的游戏：点击卡片上的「☆ 收藏」加入收藏"), "LibraryEmptyHint");
+            Check("Shell：清除搜索与筛选时一并复位 LibraryFavoriteOnly",
+                shellCode.Contains("if (_vm.LibraryFavoriteOnly) _vm.LibraryFavoriteOnly = false;"), "OnClearLibraryFiltersClick");
+            Check("VM：LibraryFavoriteOnly 用 g.Favorite 过滤并触发 RebuildFilteredGames",
+                vmCode.Contains("public bool LibraryFavoriteOnly") && vmCode.Contains("if (LibraryFavoriteOnly) q = q.Where(g => g.Favorite);"), "FavoriteOnly");
+            Check("VM：LibrarySortMode 归一化、四档排序与 LibrarySortOptions / LibrarySortDescription",
+                vmCode.Contains("public IReadOnlyList<string> LibrarySortOptions") && vmCode.Contains("public static int NormalizeLibrarySortMode") &&
+                vmCode.Contains("LibrarySortRecentlyLaunched => source.OrderByDescending(g => g.LastLaunchAt).ThenBy(g => g.Title)") &&
+                vmCode.Contains("LibrarySortTitleAsc => source.OrderBy(g => g.Title).ThenByDescending(g => g.LastLaunchAt)") &&
+                vmCode.Contains("LibrarySortTitleDesc => source.OrderByDescending(g => g.Title).ThenByDescending(g => g.LastLaunchAt)"), "OrderLibraryGames");
+            Check("VM：两个显示设置切换都走 TrySaveSettings 且失败回滚/提示未保存",
+                vmCode.Contains("TrySaveSettings(\"保存排序方式\", showDialog: false)") && vmCode.Contains("TrySaveSettings(\"保存收藏筛选\", showDialog: false)") &&
+                vmCode.Contains("Settings.LibrarySortMode = old;") && vmCode.Contains("Settings.LibraryFavoriteOnly = !value;") &&
+                vmCode.Contains("排序方式未保存，已恢复为原来的排序") && vmCode.Contains("「仅显示收藏」未保存，已恢复为原来的显示范围"), "settings rollback");
         }
     }
 
@@ -300,6 +490,12 @@ internal static class Program
     {
         var raw = File.ReadAllText(AppPaths.LibraryFile, Encoding.UTF8);
         return JsonSerializer.Deserialize<List<GameEntry>>(raw, new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new List<GameEntry>();
+    }
+
+    private static JsonElement ReadSettings()
+    {
+        using var doc = JsonDocument.Parse(File.ReadAllText(AppPaths.SettingsFile, Encoding.UTF8));
+        return doc.RootElement.Clone();
     }
 
     private static string ReadLogs()
