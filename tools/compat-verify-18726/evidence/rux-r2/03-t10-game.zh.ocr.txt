@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=· 退 出 游 戏
+BOX	365	668	208	53	· 退 出 游 戏

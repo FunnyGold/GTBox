@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using GTBox.Core.Models;
 
 namespace GTBox.Core.Engines;
@@ -167,6 +168,60 @@ public sealed class ElectronAdapter : IEngineAdapter
     }
 
     /// <summary>扫描 game/**/*.js 里的字符串字面量，挑"像文案"的作为只读条目（给运行时注入用）。</summary>
+    private static readonly Regex TemplateLiteralRx = new(@"`((?:\\.|[^`\\])*)`", RegexOptions.Compiled | RegexOptions.Singleline | RegexOptions.CultureInvariant);
+    private static readonly Regex TemplateWsRx = new(@"\s+", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    private static readonly Regex TemplateBlockEndRx = new(@"<br\s*/?>|</(?:div|p|li|h[1-6]|tr|button|label|section|article|header|footer|title|option|select|textarea|ul|ol|table|td|th)\s*>", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    private static readonly Regex TemplateStyleScriptRx = new(@"<(style|script)\b[^>]*>[\s\S]*?</\1\s*>", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    private static readonly Regex TemplateTagRx = new(@"<[^>]*>", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    private static readonly Regex TemplateHtmlTagRx = new(@"</?(?:div|span|p|br|b|i|em|strong|a|button|h[1-6]|ul|ol|li|label|section|article|header|footer|small|img|input|style|script|table|tr|td|th|option|select|textarea)\b[^>]*>", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    private static readonly Regex TemplateTitleLabelRx = new(@"^[A-Z][A-Za-z]{3,39}$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    /// <summary>
+    /// 模板字符串（反引号）里硬编码的 UI 文案：JsLiterals 为防误伤整体跳过模板字符串，欢迎页/弹窗的
+    /// innerHTML 模板与按钮标签就漏掉了。这里只收：① 含 HTML 标记的模板 → 去标签按块/换行拆成与
+    /// DOM 文本节点一致的整句（内联 &lt;b&gt;/&lt;a&gt; 合并进句子）；② 纯文案短标签（如 Continue）。
+    /// 带 ${…} 插值的行跳过（运行时求值后才成文，静态键匹配不上）；样式/脚本块不提取。
+    /// </summary>
+    // shortcut: 反引号用正则扫描（不解嵌套模板插值），只覆盖硬编码 HTML/纯文案标签；复杂 JSX/拼接 UI 需另做解析。
+    internal static List<string> ExtractTemplateUiTexts(string js, ExtractionOptions options)
+    {
+        var texts = new List<string>();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        void Add(string raw)
+        {
+            var s = TemplateWsRx.Replace(raw, " ").Trim();
+            if (s.Length < 2 || s.Length > 1000 || s.Contains("${") || s.Contains("{{")) return;
+            if (!TextFilter.ShouldTranslate(s, options)) return;
+            if (seen.Add(s)) texts.Add(s);
+        }
+        foreach (Match tm in TemplateLiteralRx.Matches(js))
+        {
+            var body = tm.Groups[1].Value;
+            if (string.IsNullOrWhiteSpace(body)) continue;
+            if (TemplateHtmlTagRx.IsMatch(body))
+            {
+                var html = TemplateStyleScriptRx.Replace(body, "\u0001");
+                html = TemplateBlockEndRx.Replace(html, "\u0001");
+                html = TemplateTagRx.Replace(html, "");
+                html = html.Replace("&nbsp;", " ").Replace("&amp;", "&").Replace("&lt;", "<").Replace("&gt;", ">")
+                           .Replace("&quot;", "\"").Replace("&#39;", "'").Replace("&#x27;", "'");
+                foreach (var line in html.Split('\u0001')) Add(line);
+            }
+            else if (TemplateHtmlTagRx.IsMatch(js))
+            {
+                var s = TemplateWsRx.Replace(body, " ").Trim();
+                if (s.Length < 4 || s.Length > 120 || s.IndexOfAny(new[] { '{', '}', '=', ';', '<', '>', '[', ']', ':', '/', '\\' }) >= 0) continue;
+                if (s.Any(char.IsDigit)) continue;
+                if (!char.IsUpper(s[0])) continue;   // 日志/引擎内部小写串不是 UI 标签
+                if (Regex.IsMatch(s, @"[a-z][A-Z]|[A-Z]{3,}[a-z]")) continue;   // 驼峰/缩写标识符（BackgroundCubeMaterial/PMREMGGXConvolution）
+                // 纯短标签（Continue/Loading 等）不是 LooksProse（无空格且短），只放行首字母大写的 UI 词；CSS/代码/标识符仍挡住。
+                if (!TwineDocument.LooksProse(s) && !TemplateTitleLabelRx.IsMatch(s)) continue;
+                Add(s);
+            }
+        }
+        return texts;
+    }
+
     private static int ScanJsUi(AsarArchive archive, ExtractionOptions options, ExtractionResult result, CancellationToken ct)
     {
         var added = 0;
@@ -201,6 +256,23 @@ public sealed class ElectronAdapter : IEngineAdapter
                         Kind = "runtime",
                         Speaker = ""
                     });
+                    added++;
+                }
+                var tplIdx = 0;
+                foreach (var s in ExtractTemplateUiTexts(text, options))
+                {
+                    var key = Overlay.OverlayPackage.Normalize(s);
+                    if (key.Length == 0 || !seen.Add(key)) continue;
+                    result.Segments.Add(new Segment
+                    {
+                        Id = $"el-js-tpl-{entry.Name.GetHashCode():x}-{tplIdx}",
+                        File = rel,
+                        Locator = $"js-tpl:{tplIdx}",
+                        Original = s,
+                        Kind = "runtime",
+                        Speaker = ""
+                    });
+                    tplIdx++;
                     added++;
                 }
             }

@@ -73,6 +73,20 @@ public static partial class SelfTest
                 string.Join(" | ", result.Segments.Take(3).Select(s => s.Original)));
             Check("asar：可写回（CanPatch=true）", adapter.CanPatch, "CanPatch=" + adapter.CanPatch);
 
+            // 模板字符串硬编码 UI（innerHTML 欢迎页/按钮短标签）：JsLiterals 跳过模板串，这里单独收。
+            var sampleJs = "const xn=`0.38.2`;let a=(e)=>e;r.innerHTML=`<div style=\"color:#fff\">A GAME BY DEV · v${xn}</div>" +
+                           "<div>Thank you for playing!<br>Sunmeadow Ranch is made by a solo developer. Every update,\\n and more.</div>" +
+                           "<div>Follow the development on <b style=\"color:#ff7a5c\">Patreon</b> to see the updates.</div>`;" +
+                           "a(`Support on Patreon`);a(`Continue`);const css=`display:flex;color:red`;";
+            var tpl = ElectronAdapter.ExtractTemplateUiTexts(sampleJs, new ExtractionOptions());
+            Check("Electron模板UI：提取innerHTML块文本与短按钮标签（Continue/Support）",
+                tpl.Contains("Thank you for playing!") && tpl.Contains("Continue") && tpl.Contains("Support on Patreon") &&
+                tpl.Any(t => t.StartsWith("Follow the development on Patreon to see")),
+                string.Join(" | ", tpl));
+            Check("Electron模板UI：跳插值行/样式、内联标签并入整句",
+                !tpl.Any(t => t.Contains("${xn}") || t.Contains("display:flex") || t.Contains("<b")),
+                $"{tpl.Count} 条");
+
             // ── 写回：备份 + 重打包 + 原子替换 ──
             var project = new TranslationProject
             {

@@ -33,6 +33,20 @@ public static partial class SelfTest
         Check("注入脚本：两套脚本都带统计出口",
             withEngine.Contains("__gtboxStats") && mvmz.Contains("__gtboxStats"), "");
 
+        // DOM 翻译兜底：句内换行不拆句（句末空白归分隔符 + 无标点多行逐行回退）、单内联标签锚点拆译。
+        Check("注入脚本：bySentences 句内换行归一/无标点多行回退存在",
+            withoutEngine.Contains("while (end < s.length && /\\s/.test(s[end])) end++;") &&
+            withoutEngine.Contains("parts.length <= 1 && !/[\\r\\n]/.test(t)") &&
+            withoutEngine.Contains("p.split(/(\\r?\\n)/)"),
+            "");
+        Check("注入脚本：单内联锚点拆译只改文本节点、保留原标签与原文映射",
+            withoutEngine.Contains("const walkInline = (root) =>") &&
+            withoutEngine.Contains("if (root.nodeType === 1) walkInline(root);") &&
+            withoutEngine.Contains("if (firstTime) orig.set(n, n.nodeValue);") &&
+            withoutEngine.Contains("h.indexOf(token)") &&
+            withoutEngine.Contains("INLINE_TAGS.test(only.tagName)"),
+            "");
+
         // —— 作弊模块（同一条注入通道）——
         var cheat = GTBox.Core.Engines.MvMzCheats.BuildInlineScript();
         Check("作弊注入：幂等守卫（重复注入不会二次包裹原型）",

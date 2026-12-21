@@ -364,11 +364,12 @@ static void usage() {
         L"用法: gtbox_inject64.exe --exe <godot.exe> --dll <bridge.dll> --receipt <jsonl>\n"
         L"       [--observe-ms 8000] [--graceful-unload] [--keep-running] [--early-inject] [--suspended-inject]\n"
         L"       [--args \"...\"] [--capture <jsonl>] [--map \"原文=>译文\"]... [--map-file <utf8-map-file>]... [--env K=V ...] [--report <json>]\n"
+        L"       [--control-file <path>]（观察期间该文件出现即提前结束观察并安全卸载；供宿主控制器按需停止）\n"
         L"说明: --capture/--map 自动创建仅本机命名共享内存；--suspended-inject 先挂起主线程，装钩子后恢复。\n");
 }
 
 int wmain(int argc, wchar_t** argv) {
-    std::wstring exe, dll, receipt, report, capture, extra_args;
+    std::wstring exe, dll, receipt, report, capture, extra_args, control_file;
     DWORD observe_ms = 8000;
     bool graceful = false, keep_running = false, early = false, suspended = false;
     std::vector<std::pair<std::wstring, std::wstring>> raw_maps;
@@ -382,6 +383,7 @@ int wmain(int argc, wchar_t** argv) {
         else if (a == L"--receipt") receipt = next();
         else if (a == L"--report") report = next();
         else if (a == L"--capture") capture = next();
+        else if (a == L"--control-file") control_file = next();
         else if (a == L"--args") extra_args = next();
         else if (a == L"--map-file") map_files.push_back(next());
         else if (a == L"--map") {
@@ -575,7 +577,17 @@ int wmain(int argc, wchar_t** argv) {
         ",\n  \"remote_probe_return\": " + std::to_string(probe_exit) +
         ",\n  \"remote_probe_calls\": " + std::to_string(probe_calls);
 
-    Sleep(observe_ms);
+    if (control_file.empty()) {
+        Sleep(observe_ms);
+    } else {
+        control_file = full_path(control_file);
+        ULONGLONG observe_start = GetTickCount64();
+        while (GetTickCount64() - observe_start < observe_ms) {
+            if (WaitForSingleObject(pi.hProcess, 0) == WAIT_OBJECT_0) break;
+            if (GetFileAttributesW(control_file.c_str()) != INVALID_FILE_ATTRIBUTES) break;
+            Sleep(50);
+        }
+    }
     DWORD alive_after_observe = WaitForSingleObject(pi.hProcess, 0) == WAIT_TIMEOUT;
     bool unloaded = false; bool unload_ok = false; DWORD unload_exit = 0; bool alive_after_unload = false;
     if (loaded && graceful) {

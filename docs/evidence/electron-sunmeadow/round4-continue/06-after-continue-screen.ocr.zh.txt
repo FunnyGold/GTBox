@@ -1,0 +1,15 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch SUNMEADOW RANCH C 创 满 home tO the farm ， and tO her ？ ． ， ， ， 吝 0 ． 俨 ， 继 续 游 戏 t 酊 试 》 阳 光 牧 场 新 的 旅 程 Space 开 始 会 game Chunchunmaru Dev 。 patreon.com/ctChunchunmaruDev 日 不 詒 Graphics Dev Toals 中 文
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	320	303	960	66	SUNMEADOW RANCH
+BOX	680	441	240	12	C 创 满 home tO the farm ， and tO her
+BOX	507	535	345	39	？ ． ， ， ， 吝 0 ． 俨 ， 继 续 游 戏
+BOX	749	587	117	16	t 酊 试 》 阳 光 牧 场
+BOX	749	615	102	25	新 的 旅 程
+BOX	814	657	40	12	Space
+BOX	870	657	28	13	开 始
+BOX	580	852	431	12	会 game Chunchunmaru Dev 。 patreon.com/ctChunchunmaruDev
+BOX	1425	851	39	12	日 不 詒
+BOX	1495	770	62	13	Graphics
+BOX	1490	812	67	10	Dev Toals
+BOX	1527	851	26	12	中 文

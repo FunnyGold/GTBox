@@ -8,7 +8,7 @@
 - `verify_bucket.py`：只读校验样本哈希/PE头/入口原始字节；M5支持 `godot_4_6_0_x64`（4入口）、`godot_4_7_2_mobhent_x64`（1入口）、`godot_4_4_1_goingflat_x64`（Label1 + RichTextLabel3入口），fail-closed；不运行目标。
 - `sample_window.py`：M3 前台连续截帧取证（隔离实验窗口）；配合本地离线 OCR 做回填前后画面比对。
 - `examples/`：映射文件示例 `m4-460-auto-zh.map`、`m4-472-clock-zh.map`、`m5-441-onboard-zh.map`（UTF-8 `原文=>译文`；`--map-file`运行中改文件会热重载）。
-- `evidence/`：原始证据副本：M2/M3/M4目录；**M5 `m5/`**：GoingFlat4.4.1完整Label捕获/年龄确认中文可见回填+OCR、4.4.1 Label/RichText绑定反汇编上下文、Mobhent4.7.2运行中热重载旧译→新译同轮证据。
+- `evidence/`：原始证据副本：M2/M3/M4/M5目录；**M6 `m6/`**：控制器 mock单测输出、未知桶拒绝日志、真实pone4.6控制器会话报告/回执/捕获/日志、Font::draw_string只读静态定位笔记。
 
 复现（需要已编译 `experimental/godot_bridge/out`；样本副本路径按实际替换）：
 

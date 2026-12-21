@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=u 2 ^ 0
+BOX	506	484	82	18	u 2 ^ 0

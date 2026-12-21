@@ -203,6 +203,7 @@ public static partial class SelfTest
             TestScanFolderRecursion();
             TestRenpyCheats(root);
             TestGenericTextFilter(root);
+            TestGenericJsonTolerance(root);
             TestPackedDataWarning(root);
             TestFilePackProbe(root);
             TestGodotEncryptedPack(root);

@@ -1,0 +1,6 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch (G T * in uo.38.2kfi Sunmeadow Ranch www.patreon.com/c/ChunchunmaruDev
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	659	249	286	14	(G T * in uo.38.2kfi
+BOX	632	384	143	12	Sunmeadow Ranch
+BOX	683	662	234	13	www.patreon.com/c/ChunchunmaruDev

@@ -1,0 +1,7 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch A GAME BY c HUNCHUNMRRU DEU VO. 38.2 Sunmeadow Ranch www.patrean.com/c/ChunchunmaruDev
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	621	238	266	8	A GAME BY c HUNCHUNMRRU DEU
+BOX	913	238	62	8	VO. 38.2
+BOX	640	369	144	12	Sunmeadow Ranch
+BOX	683	677	234	13	www.patrean.com/c/ChunchunmaruDev

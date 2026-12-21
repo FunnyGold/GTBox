@@ -1,0 +1,28 @@
+{
+  "GameId": "7e990f965d2d63f06fdcc0b37d5e0598",
+  "SourceExe": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-godot-runcopy\\pristine-bdcc\\BDCC.exe",
+  "SourcePack": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-godot-runcopy\\pristine-bdcc\\BDCC.pck",
+  "RunExe": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\release-18726-verify\\data\\cli-godot\\godot-run\\7e990f965d2d63f06fdcc0b37d5e0598\\BDCC.exe",
+  "Copied": [
+    "BDCC.exe",
+    "BDCC.pck"
+  ],
+  "SafeTextOnly": true,
+  "ValuesChanged": 210,
+  "FilesChanged": 1,
+  "ChangedPaths": [
+    "BDCC.pck"
+  ],
+  "FilledTranslations": 210,
+  "WrittenTranslations": 210,
+  "SkippedOrUnmatched": 0,
+  "ProjectEntriesTotal": 46801,
+  "ProjectEntriesByExt": {
+    ".json": 210,
+    ".tres": 1217,
+    ".tscn": 40840,
+    ".txt": 4534
+  },
+  "UnwrittenByReason": {},
+  "BuiltAt": "2026-12-22T03:00:53+08:00"
+}

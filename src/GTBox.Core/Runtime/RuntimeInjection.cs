@@ -133,14 +133,9 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
       const c = s[i];
       if (c === '。' || c === '！' || c === '？' || c === '.' || c === '!' || c === '?') {
         let end = i + 1;
-        while (end < s.length && (s[end] === ' ' || s[end] === '\t')) end++;
+        // 句末空白（含源文本里的换行/缩进）归到分隔符：句内换行不再把一句话拆碎，句间换行原样保留。
+        while (end < s.length && /\s/.test(s[end])) end++;
         out.push([s.slice(start, i + 1), s.slice(i + 1, end)]);
-        start = end; i = end; continue;
-      }
-      if (c === '\n' || c === '\r') {
-        let end = i + 1;
-        if (c === '\r' && s[end] === '\n') end++;
-        out.push([s.slice(start, i), s.slice(i, end)]);
         start = end; i = end; continue;
       }
       i++;
@@ -151,13 +146,21 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
 
   const bySentences = (t) => {
     const parts = sentenceParts(t);
-    if (parts.length <= 1) return null;
+    if (parts.length <= 1 && !/[\r\n]/.test(t)) return null;
     let out = '', changed = false;
     for (const [p, sep] of parts) {
       const h = dict[norm(p)];
       if (h !== undefined) {
         out += h; changed = true;
         out += /[。！？，、；：）」』]$/.test(h) ? sep.replace(/^[ \t]+/, '') : sep;
+      } else if (/[\r\n]/.test(p)) {
+        // 无标点/句内换行没命中整句时逐行回退；未命中的换行原样保留。
+        let lineOut = '', lineChanged = false;
+        for (const seg of p.split(/(\r?\n)/)) {
+          const lh = dict[norm(seg)];
+          if (lh !== undefined) { lineOut += lh; lineChanged = true; } else lineOut += seg;
+        }
+        out += lineOut + sep; changed = changed || lineChanged;
       } else { out += p + sep; }
     }
     return changed ? out : null;
@@ -255,8 +258,82 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
     stats.hits++;
   };
 
+  // 内联标签拆句兜底：整段 textContent 命中词典且只有 1 个简单内联子元素（如 <b>Patreon</b>）时，
+  // 按译文里仍原样出现的锚点片段拆前后文字，只改原文本节点；内联元素本身/事件/链接不动。
+  // shortcut: 只支持单层单内联片段且译文保留锚点字样；多链接或被改写的锚点先跳过，需要时再做跨节点对齐。
+  const INLINE_HOSTS = 'div,p,span,li,label,td,th,h1,h2,h3,h4,h5,h6,blockquote,figcaption,small';
+  const INLINE_TAGS = /^(?:A|ABBR|B|BDI|BDO|CITE|CODE|EM|I|KBD|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|TIME|U|VAR|BUTTON)$/;
+  const textNodesOf = (el) => {
+    const list = [];
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let x; while ((x = tw.nextNode())) if (x.nodeValue && x.nodeValue.trim()) list.push(x);
+    return list;
+  };
+  const walkInline = (root) => {
+    if (!stats.enabled || !root || root.nodeType !== 1) return;
+    const hosts = [];
+    if (root.matches && root.matches(INLINE_HOSTS)) hosts.push(root);
+    if (root.querySelectorAll) root.querySelectorAll(INLINE_HOSTS).forEach((e) => hosts.push(e));
+    for (const el of hosts) {
+      try {
+        if (!el.childElementCount || el.childElementCount !== 1) continue;
+        const only = el.firstElementChild;
+        if (!only || !INLINE_TAGS.test(only.tagName) || only.childElementCount > 1) continue;
+        if (el.closest('script,style,textarea,noscript,select,option') || el.isContentEditable) continue;
+        const full = el.textContent || '';
+        if (full.length > 1000) continue;
+        const key = norm(full);
+        const h = key ? dict[key] : undefined;
+        if (h === undefined || !h || h === full.trim()) continue;
+        const token = (only.textContent || '').trim();
+        if (!token || !full.includes(token)) continue;
+        const pos = h.indexOf(token);
+        if (pos < 0) continue;
+        const before = h.slice(0, pos), after = h.slice(pos + token.length);
+        const inside = new Set(textNodesOf(only));
+        let seenAnchor = false;
+        const beforeNodes = [], afterNodes = [];
+        const all = [];
+        const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        let x; while ((x = tw.nextNode())) { if (x.nodeValue && x.nodeValue.trim()) all.push(x); }
+        if (!all.length) continue;
+        for (const n of all) {
+          if (inside.has(n)) { seenAnchor = true; continue; }
+          (seenAnchor ? afterNodes : beforeNodes).push(n);
+        }
+        if (!beforeNodes.length && !afterNodes.length) continue;
+        if (!beforeNodes.length && before.trim()) continue;
+        if (!afterNodes.length && after.trim()) continue;
+        const setNodes = (list, text) => {
+          if (!list.length) return;
+          const target = list[list.length - 1];
+          for (const n of list) {
+            const next = n === target ? text : '';
+            if (n.nodeValue === next) continue;
+            const firstTime = !orig.has(n);
+            if (firstTime) orig.set(n, n.nodeValue);
+            n.nodeValue = next;
+            if (!firstTime) continue;
+            stats.hits++;
+            try {
+              const pel = n.parentElement;
+              if (pel) {
+                const r = pel.getBoundingClientRect();
+                const cs = getComputedStyle(pel);
+                if (r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden' && /[A-Za-z]{2,}/.test(orig.get(n) || '')) { stats.enNodes++; stats.enHits++; }
+              }
+            } catch (e) { }
+          }
+        };
+        setNodes(beforeNodes, before);
+        setNodes(afterNodes, after);
+      } catch (e) { }
+    }
+  };
+
   const walk = (root) => {
     if (!root) return;
+    if (root.nodeType === 1) walkInline(root);
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let n; while ((n = walker.nextNode())) applyNode(n);
   };

@@ -1,0 +1,9 @@
+{
+    "pid":  52280,
+    "ppid":  42248,
+    "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "cmd":  "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+    "sha256":  "123FA2FB5F2039170810E0C9685084C024DF1CBCFAD6E13C38F96286674D31CB",
+    "pathIsHInstall":  true,
+    "hashMatchesH":  true
+}

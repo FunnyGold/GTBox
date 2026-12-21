@@ -1,0 +1,167 @@
+[
+    {
+        "type":  "Text",
+        "name":  "GTBOX · 运行覆盖层",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1322,
+        "top":  186,
+        "width":  364,
+        "height":  11
+    },
+    {
+        "type":  "Text",
+        "name":  "Sunmeadow Ranch-win32-x64",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1322,
+        "top":  197,
+        "width":  364,
+        "height":  17
+    },
+    {
+        "type":  "Text",
+        "name":  "Electron 独立窗口 · CDP 附加（不改游戏文件）",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1322,
+        "top":  217,
+        "width":  364,
+        "height":  11
+    },
+    {
+        "type":  "Text",
+        "name":  "关闭 ×",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1694,
+        "top":  186,
+        "width":  32,
+        "height":  13
+    },
+    {
+        "type":  "Text",
+        "name":  "运行",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1334,
+        "top":  253,
+        "width":  22,
+        "height":  14
+    },
+    {
+        "type":  "Text",
+        "name":  "状态",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1390,
+        "top":  253,
+        "width":  22,
+        "height":  14
+    },
+    {
+        "type":  "Text",
+        "name":  "修改",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1446,
+        "top":  253,
+        "width":  22,
+        "height":  14
+    },
+    {
+        "type":  "Text",
+        "name":  "日志",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1502,
+        "top":  253,
+        "width":  22,
+        "height":  14
+    },
+    {
+        "type":  "Pane",
+        "name":  "",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1320,
+        "top":  292,
+        "width":  406,
+        "height":  409
+    },
+    {
+        "type":  "Text",
+        "name":  "运行时翻译：开（点击关闭）",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1330,
+        "top":  299,
+        "width":  116,
+        "height":  27
+    },
+    {
+        "type":  "Text",
+        "name":  "运行时统计",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1472,
+        "top":  299,
+        "width":  96,
+        "height":  22
+    },
+    {
+        "type":  "Text",
+        "name":  "截图",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1594,
+        "top":  299,
+        "width":  96,
+        "height":  22
+    },
+    {
+        "type":  "Text",
+        "name":  "结束游戏",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1330,
+        "top":  346,
+        "width":  96,
+        "height":  22
+    },
+    {
+        "type":  "Text",
+        "name":  "关闭工具栏",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1452,
+        "top":  346,
+        "width":  96,
+        "height":  22
+    },
+    {
+        "type":  "Text",
+        "name":  "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1320,
+        "top":  716,
+        "width":  406,
+        "height":  12
+    }
+]

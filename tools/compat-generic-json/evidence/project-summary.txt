@@ -1,0 +1,122 @@
+== baseline (pre-fix Debug CLI, isolated data-baseline) ==
+total=447 files=9
+dialogue/dialogue_alien.json	30
+dialogue/dialogue_android.json	18
+dialogue/dialogue_bratty.json	42
+dialogue/dialogue_bunny.json	29
+dialogue/dialogue_clown.json	26
+dialogue/dialogue_slime.json	15
+dialogue/dialogue_submissive.json	43
+dialogue/dialogue_tomboy.json	47
+language/lang_english.txt	197
+
+== final (post-fix Debug CLI, isolated data-final) ==
+total=537 files=11
+dialogue/dialogue_alien.json	30
+dialogue/dialogue_android.json	18
+dialogue/dialogue_bratty.json	42
+dialogue/dialogue_bunny.json	29
+dialogue/dialogue_clown.json	26
+dialogue/dialogue_priestess.json	23
+dialogue/dialogue_slime.json	15
+dialogue/dialogue_submissive.json	43
+dialogue/dialogue_tomboy.json	47
+dialogue/livestream.json	67
+language/lang_english.txt	197
+
+noise '<3' in final project: 0
+noise ':3' in final project: 0
+noise '8======D' in final project: 0
+
+== added 90 segments (final - baseline, by Id) ==
+added=90 removed=0
+dialogue/dialogue_priestess.json|intro[0]	We must be fruitful and multiply.
+dialogue/dialogue_priestess.json|intro[1]	Your [PARTNER] will make a perfect vessel for carrying my sacred offspring.
+dialogue/dialogue_priestess.json|intro[2]	You may watch us perform the ritual if you desire.
+dialogue/dialogue_priestess.json|sex_start[0]	Let us commence.
+dialogue/dialogue_priestess.json|sex_continue[0]	The ritual must continue to ensure a proper fertilization.
+dialogue/dialogue_priestess.json|moan[0]	Mmm~
+dialogue/dialogue_priestess.json|moan[1]	Ah~
+dialogue/dialogue_priestess.json|sex_halfway[0]	Goddess... bless this vessel with many children...
+dialogue/dialogue_priestess.json|sex_halfway[1]	I can feel a holy power building up within me...
+dialogue/dialogue_priestess.json|sex_orgasm[0]	Embrace the holy seed!
+dialogue/dialogue_priestess.json|sex_orgasm[1]	Bear my offspring!
+dialogue/dialogue_priestess.json|sex_after[0]	Good... very good.
+dialogue/dialogue_priestess.json|sex_after[1]	You have done well.
+dialogue/dialogue_priestess.json|sex_exhausted[0]	Perhaps we should stop here. [LOADS] loads should be sufficient.
+dialogue/dialogue_priestess.json|spank[0]	Mmph~! Thank you...
+dialogue/dialogue_priestess.json|spank[1]	Harder... I've been a bad girl...
+dialogue/dialogue_priestess.json|spank[2]	Forgive me for my sins...
+dialogue/dialogue_priestess.json|condom_on[0]	If you wish.
+dialogue/dialogue_priestess.json|condom_on[1]	This may hinder the ritual's progress...
+dialogue/dialogue_priestess.json|condom_off[0]	Much better...
+dialogue/dialogue_priestess.json|pullout[0]	How dare you interrupt the ritual?!
+dialogue/dialogue_priestess.json|touch_boobs[0]	You may drink my sacred milk if you desire...
+dialogue/dialogue_priestess.json|touch_boobs[1]	They feel good, don't they?
+dialogue/livestream.json|username_start[0]	juicy
+dialogue/livestream.json|username_start[1]	milky
+dialogue/livestream.json|username_start[2]	big
+dialogue/livestream.json|username_start[3]	cock
+dialogue/livestream.json|username_start[4]	pussy
+dialogue/livestream.json|username_start[5]	boob
+dialogue/livestream.json|username_start[6]	yummy
+dialogue/livestream.json|username_start[7]	slutty
+dialogue/livestream.json|username_start[8]	cum
+dialogue/livestream.json|username_start[9]	thick
+dialogue/livestream.json|username_start[10]	goth
+dialogue/livestream.json|username_start[11]	hung
+dialogue/livestream.json|username_start[12]	huge
+dialogue/livestream.json|username_start[13]	tiny
+dialogue/livestream.json|username_start[14]	sperm
+dialogue/livestream.json|username_start[15]	dommy
+dialogue/livestream.json|username_end[0]	cock
+dialogue/livestream.json|username_end[1]	daddy
+dialogue/livestream.json|username_end[2]	mommy
+dialogue/livestream.json|username_end[3]	lover
+dialogue/livestream.json|username_end[4]	futa
+dialogue/livestream.json|username_end[5]	femboy
+dialogue/livestream.json|username_end[6]	bimbo
+dialogue/livestream.json|username_end[7]	slut
+dialogue/livestream.json|username_end[8]	succubus
+dialogue/livestream.json|username_end[9]	kitty
+dialogue/livestream.json|username_end[10]	bunny
+dialogue/livestream.json|username_end[11]	machine
+dialogue/livestream.json|username_end[12]	tits
+dialogue/livestream.json|username_end[13]	booty
+dialogue/livestream.json|username_end[14]	cow
+dialogue/livestream.json|message_normal[0]	hello
+dialogue/livestream.json|message_normal[1]	hey guys
+dialogue/livestream.json|message_normal[2]	jerking off rn
+dialogue/livestream.json|message_normal[3]	stroking it
+dialogue/livestream.json|message_normal[5]	woah :O
+dialogue/livestream.json|message_normal[6]	haaiii
+dialogue/livestream.json|message_normal[8]	yummers
+dialogue/livestream.json|message_normal[9]	brb
+dialogue/livestream.json|message_normal[10]	i love boobs
+dialogue/livestream.json|message_normal[11]	i'm gay
+dialogue/livestream.json|message_normal[12]	subscribed
+dialogue/livestream.json|message_sex[0]	faster!!
+dialogue/livestream.json|message_sex[1]	i wish that was me...
+dialogue/livestream.json|message_sex[2]	such a great view
+dialogue/livestream.json|message_sex[3]	move the camera closer
+dialogue/livestream.json|message_sex[4]	i wish my cock was that big
+dialogue/livestream.json|message_sex[5]	so deep...
+dialogue/livestream.json|message_sex[6]	plap plap plap
+dialogue/livestream.json|message_sex_halfway[0]	orgasm incoming!!
+dialogue/livestream.json|message_sex_halfway[1]	almost there
+dialogue/livestream.json|message_orgasm[0]	god yes
+dialogue/livestream.json|message_orgasm[1]	oughh
+dialogue/livestream.json|message_orgasm[2]	cumming!!
+dialogue/livestream.json|message_orgasm[3]	yessssss
+dialogue/livestream.json|message_orgasm[4]	keep pumping!!
+dialogue/livestream.json|message_orgasm[5]	more!!
+dialogue/livestream.json|message_orgasm[6]	so much cum
+dialogue/livestream.json|message_orgasm[7]	get pregnant!!
+dialogue/livestream.json|message_orgasm[8]	POG
+dialogue/livestream.json|message_orgasm[9]	LESS GOOOO!!!
+dialogue/livestream.json|message_orgasm[10]	YEAHHH
+dialogue/livestream.json|message_waiting[0]	drooling
+dialogue/livestream.json|message_waiting[1]	such a huge cock!!
+dialogue/livestream.json|message_waiting[2]	stop teasing us and put it in!!
+dialogue/livestream.json|message_waiting[3]	guys how do i install modroom in 1.4
+dialogue/livestream.json|message_waiting[4]	i wanna suck it so bad

@@ -1,0 +1,5 @@
+priestess intro[0] = 我们要生养众多。
+priestess sex_orgasm[0] = 拥抱神圣的种子！
+livestream message_normal[0] = 你好
+livestream message_waiting[4] = 我太想吸它了
+livestream filtered noise preserved: message_normal[4]='<3', message_normal[7]=':3', message_waiting[5]='8======D'

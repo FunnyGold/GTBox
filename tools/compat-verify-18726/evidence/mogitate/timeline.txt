@@ -1,0 +1,30 @@
+02:38:22.464 验收 H 安装版：H:\Game\Other\GTBox\GTBox.exe | ProductVersion=1.87.26+70a21a351fe58d794853a83609ffab0ffdb6f2a3 | FileVersion=1.87.26.0 | SHA256=123FA2FB5F2039170810E0C9685084C024DF1CBCFAD6E13C38F96286674D31CB
+02:38:24.159 实际启动进程 PID=12840 path='H:\Game\Other\GTBox\GTBox.exe' sha256=123FA2FB5F2039170810E0C9685084C024DF1CBCFAD6E13C38F96286674D31CB pathIsHInstall=True data=E:\Downloads\DeepSeek\gtbox-compat-20261221\release-18726-verify\data\mogitate-h18726-H18726-default APPDATA=E:\Downloads\DeepSeek\gtbox-compat-20261221\release-18726-verify\home\mogitate-h18726-H18726-default\AppData\Roaming TEMP=E:\Downloads\DeepSeek\gtbox-compat-20261221\release-18726-verify\home\mogitate-h18726-H18726-default\Temp
+02:38:25.284 主窗出现 t+1.1s：hwnd=0x1120A38 pid=12840(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;83921e97-e1f5-498c-b117-5bf0b9c97c0b]' title='GTBox — 游戏翻译工作台' parent=0x0
+02:38:28.676 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+02:38:29.505 UIA 点击「注入运行」=True
+02:38:30.701 t+0.58s 覆盖层：hwnd=0xB05AE pid=12840(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;9e1c7f42-4279-4d23-a624-753bb4758192]' title='GTBox 覆盖层' parent=0x0
+02:38:30.709 t+0.58s GTBox 宿主顶层窗口：hwnd=0x1305EA pid=12840(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;61b4236c-7dfb-4ef4-baa0-008b673eb6ea]' title='GTBox · Mogitate' parent=0x0
+02:38:30.712 宿主窗口出现 t+0.58s hwnd=0x1305EA
+02:38:42.704 [t12] probeCheck tmpProbeDlls=0 tmpAll=0 gameProbeModules=0
+02:38:44.708 [t12] t+15.18s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=155.58 stdLuma=84.61 darkRatio=0.1349 nearWhite=0.1378 colors=1531
+02:38:44.715 [t12] OCR-zh(len=0)=
+02:38:44.720 [t12] OCR-en(len=0)=
+02:38:45.550 [t12] 子窗 0x210EC4 cls=Intermediate D3D Window title='' rect=328,140,1264,822 client=1264x822 winAspect=1.5377 relL/T/R/B=8/30/8/8 px meanLuma=153.62 stdLuma=85.8 dark=0.1519 white=0.1482 colors=1590
+02:38:45.551 [t12] 子窗OCR(len=7)=u 2 ^ 0
+02:38:45.557   [t12] hostdesc   SUB hwnd=0x17080C pid=12840 tid=10996 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x1305EA owner=0x0 rootOwner=0x1305EA style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+02:38:45.560   [t12] hostdesc     SUB hwnd=0x906F8 pid=12840 tid=10996 cls='Chrome_WidgetWin_0' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x17080C owner=0x0 rootOwner=0x1305EA style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+02:38:45.561   [t12] hostdesc         SUB hwnd=0x470E98 pid=21032 tid=35148 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x6E0E5A owner=0x0 rootOwner=0x1305EA style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+02:38:54.972 [t24] probeCheck tmpProbeDlls=0 tmpAll=0 gameProbeModules=0
+02:38:56.925 [t24] t+27.42s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=155.47 stdLuma=84.68 darkRatio=0.1349 nearWhite=0.1378 colors=1528
+02:38:56.926 [t24] OCR-zh(len=0)=
+02:38:56.928 [t24] OCR-en(len=0)=
+02:38:57.696 [t24] 子窗 0x210EC4 cls=Intermediate D3D Window title='' rect=328,140,1264,822 client=1264x822 winAspect=1.5377 relL/T/R/B=8/30/8/8 px meanLuma=153.54 stdLuma=85.85 dark=0.1519 white=0.1482 colors=1588
+02:38:57.698 [t24] 子窗OCR(len=7)=u 2 ^ 0
+02:38:57.700   [t24] hostdesc   SUB hwnd=0x17080C pid=12840 tid=10996 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x1305EA owner=0x0 rootOwner=0x1305EA style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+02:38:57.702   [t24] hostdesc     SUB hwnd=0x906F8 pid=12840 tid=10996 cls='Chrome_WidgetWin_0' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x17080C owner=0x0 rootOwner=0x1305EA style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+02:38:57.703   [t24] hostdesc         SUB hwnd=0x470E98 pid=21032 tid=35148 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x6E0E5A owner=0x0 rootOwner=0x1305EA style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+02:38:58.639 关闭测试：host-UIA-关闭 0x1305EA sent=True；隔离游戏进程=
+02:39:01.671 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=12840
+02:39:01.672 关闭观察毫秒：gameGoneMs=432 hostGoneMs=434 mainForegroundMs=434
+02:39:01.973 finally 清理本次验收 GTBox PID=12840

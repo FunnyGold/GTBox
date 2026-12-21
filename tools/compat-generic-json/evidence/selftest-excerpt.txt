@@ -1,0 +1,5 @@
+[PASS] 通用 JSON 容错：尾逗号/注释的数组与对象可提取，严格 JSON 不变，坏 JSON/代码仍告警跳过
+[PASS] 通用 JSON 容错：字符串里的 ,} 与 // 原样提取，注释文字不被当成正文
+[PASS] 通用 JSON 回写：Extract/Apply 同一容错，尾逗号/注释规范化为严格 JSON，译文写入且其余内容不变
+结果：通过 1450 / 1450  ? 全部通过
+日志：E:\Downloads\DeepSeek\gtbox-compat-20261221\generic-json-tolerance-20261222\selftest-env-rerun\data\logs\selftest-20261222-025511.log

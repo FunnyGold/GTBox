@@ -1,0 +1,7 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch • uo.38.2kfi Sunmeadow Ranch [GTiÄlJiit) www.patrean.com/c/ChunchunmaruDev
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	850	249	95	13	• uo.38.2kfi
+BOX	631	384	144	12	Sunmeadow Ranch
+BOX	710	607	87	22	[GTiÄlJiit)
+BOX	683	662	234	13	www.patrean.com/c/ChunchunmaruDev

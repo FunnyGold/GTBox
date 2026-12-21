@@ -1,0 +1,8 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch SUNMEADO\IV RANCH agog-ing heme to thF farm, and to her A game by Chunchunmaru Dev • patreoncom/ctChunchunmaruDev Graphics Dev Tools
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	320	303	960	66	SUNMEADO\IV RANCH
+BOX	666	441	254	16	agog-ing heme to thF farm, and to her
+BOX	580	852	431	12	A game by Chunchunmaru Dev • patreoncom/ctChunchunmaruDev
+BOX	1495	770	62	13	Graphics
+BOX	1490	812	67	10	Dev Tools

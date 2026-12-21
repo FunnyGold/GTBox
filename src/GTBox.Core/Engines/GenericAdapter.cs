@@ -15,6 +15,15 @@ public sealed class GenericAdapter : IEngineAdapter
 {
     private const long MaxFileBytes = 24L * 1024 * 1024;
 
+    // Extract/Apply 共用：容忍游戏外置 JSON 的尾逗号/注释；回写时 ToJsonString 会规范化为严格 JSON。
+    // shortcut: 仅放宽 System.Text.Json 原生支持的两项；单引号、无引号键、NaN 等仍解析失败并告警跳过，遇真实样本再评估。
+    private static readonly JsonDocumentOptions ReadJsonOptions = new()
+    {
+        AllowTrailingCommas = true,
+        CommentHandling = JsonCommentHandling.Skip
+    };
+    private static JsonNode? ParseJson(string text) => JsonNode.Parse(text, documentOptions: ReadJsonOptions);
+
     /// <summary>被当成“非游戏正文”跳过的文件数（日志/说明/模板/第三方库/主题配置等）。</summary>
     public int SkippedNoise { get; private set; }
 
@@ -40,7 +49,7 @@ public sealed class GenericAdapter : IEngineAdapter
                 if (ext == ".json")
                 {
                     var (text, _) = EncodingHelper.ReadText(file);
-                    var root = JsonNode.Parse(text);
+                    var root = ParseJson(text);
                     WalkJson(root, "", rel, options, result);
                 }
                 else
@@ -196,7 +205,7 @@ public sealed class GenericAdapter : IEngineAdapter
                 if (ext == ".json")
                 {
                     var (text, enc) = EncodingHelper.ReadText(path);
-                    var root = JsonNode.Parse(text);
+                    var root = ParseJson(text);
                     foreach (var seg in group)
                     {
                         if (!GenericTextFilter.IsLikelyGameText(seg.Original, new ExtractionOptions()))

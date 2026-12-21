@@ -1,0 +1,51 @@
+02:31:27.755 验收 H 安装版：H:\Game\Other\GTBox\GTBox.exe | ProductVersion=1.87.26+70a21a351fe58d794853a83609ffab0ffdb6f2a3 | FileVersion=1.87.26.0 | SHA256=123FA2FB5F2039170810E0C9685084C024DF1CBCFAD6E13C38F96286674D31CB
+02:31:29.576 实际启动进程 PID=18216 path='H:\Game\Other\GTBox\GTBox.exe' sha256=123FA2FB5F2039170810E0C9685084C024DF1CBCFAD6E13C38F96286674D31CB pathIsHInstall=True data=E:\Downloads\DeepSeek\gtbox-compat-20261221\release-18726-verify\data\rux-h18726-H18726-default-r2 APPDATA=E:\Downloads\DeepSeek\gtbox-compat-20261221\release-18726-verify\home\rux-h18726-H18726-default-r2\AppData\Roaming TEMP=E:\Downloads\DeepSeek\gtbox-compat-20261221\release-18726-verify\home\rux-h18726-H18726-default-r2\Temp
+02:31:31.555 主窗出现 t+2.0s：hwnd=0xB076A pid=18216(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;02bd5204-1214-4bb0-85b9-688e19dba02e]' title='GTBox — 游戏翻译工作台' parent=0x0
+02:31:35.034 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+02:31:35.868 UIA 点击「注入运行」=True
+02:31:36.463 t+0.01s GTBox 宿主顶层窗口：hwnd=0xB072C pid=18216(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;77fefbf3-1cf0-43d9-baa5-7da59a186aff]' title='GTBox · 鲁克斯利亚遗迹' parent=0x0
+02:31:36.467 宿主窗口出现 t+0.01s hwnd=0xB072C
+02:31:37.022 t+0.76s 游戏/启动器进程出现：PID=30260 parent=18216 name='Game.exe' path='E:\Downloads\DeepSeek\gtbox-compat-20261221\release-18726-verify\games\rux\Game.exe' cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\release-18726-verify\games\rux\Game.exe"'
+02:31:37.328 t+0.76s 覆盖层：hwnd=0x80402 pid=18216(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;b30c69b5-c3fd-48ee-8e56-b5ea54a64398]' title='GTBox 覆盖层' parent=0x0
+02:31:37.408 t+0.76s 游戏 PID=30260 窗口树变化：
+02:31:37.410     TOP hwnd=0x70722 pid=30260 tid=23020 cls='RGSS Player' title='鲁克斯利亚遗迹1.4  —CT汉化' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x70722 style=0x14CA0000 ex=0x00000100 rect=685,317,550,445 client=544x416 clientOrigin=688,343
+02:31:38.304 t+1.68s 游戏 PID=30260 窗口树变化：
+02:31:38.305     TOP hwnd=0x70722 pid=30260 tid=23020 cls='RGSS Player' title='鲁克斯利亚遗迹1.4  —CT汉化' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x70722 style=0x14CA0000 ex=0x00000100 rect=637,285,646,509 client=640x480 clientOrigin=640,311
+02:31:43.237 t+6.82s 游戏 PID=30260 窗口树变化：
+02:31:43.251 t+6.82s 宿主内出现游戏子窗口：    SUB hwnd=0x70722 pid=30260 tid=23020 cls='RGSS Player' title='鲁克斯利亚遗迹1.4  —CT汉化' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0xD0744 owner=0x0 rootOwner=0xB072C style=0x56000000 ex=0x00000000 rect=412,140,1096,822 client=1096x822 clientOrigin=412,140
+02:31:47.490 [t10] probeCheck tmpProbeDlls=0 tmpAll=0 gameProbeModules=0
+02:31:49.745 [t10] t+13.86s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=141.87 stdLuma=68.4 darkRatio=0.0053 nearWhite=0.0196 colors=2358
+02:31:49.755 [t10] OCR-zh(len=49)=0 克 斯 利 业 迹 三 酐 丿 ： 父 二 00744 》 新 的 游 戏 - 退 出 游 戏
+02:31:49.758 [t10] OCR-en(len=0)=
+02:31:50.684 [t10] 子窗 0x70722 cls=RGSS Player title='鲁克斯利亚遗迹1.4  —CT汉化' rect=412,140,1096,822 client=1096x822 winAspect=1.3333 relL/T/R/B=92/30/92/8 px meanLuma=126.47 stdLuma=59.11 dark=0.006 white=0.0245 colors=2570
+02:31:50.685 [t10] 子窗OCR(len=9)=· 退 出 游 戏
+02:31:50.687   [t10] hostdesc   SUB hwnd=0xD0744 pid=18216 tid=25720 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xB072C owner=0x0 rootOwner=0xB072C style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+02:31:59.332 [t22] probeCheck tmpProbeDlls=0 tmpAll=0 gameProbeModules=0
+02:32:01.435 [t22] t+25.56s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=141.8 stdLuma=68.48 darkRatio=0.0053 nearWhite=0.0196 colors=2355
+02:32:01.437 [t22] OCR-zh(len=49)=0 克 斯 利 业 迹 三 酐 丿 ： 父 二 00744 》 新 的 游 戏 短 退 出 游 戏
+02:32:01.439 [t22] OCR-en(len=0)=
+02:32:02.351 [t22] 子窗 0x70722 cls=RGSS Player title='鲁克斯利亚遗迹1.4  —CT汉化' rect=412,140,1096,822 client=1096x822 winAspect=1.3333 relL/T/R/B=92/30/92/8 px meanLuma=126.66 stdLuma=58.96 dark=0.006 white=0.0245 colors=2580
+02:32:02.352 [t22] 子窗OCR(len=23)=白 的 鲁 克 ， 亚 遗 迹 新 的 游 戏
+02:32:02.353   [t22] hostdesc   SUB hwnd=0xD0744 pid=18216 tid=25720 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xB072C owner=0x0 rootOwner=0xB072C style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+02:32:12.070 [t35] probeCheck tmpProbeDlls=0 tmpAll=0 gameProbeModules=0
+02:32:14.113 [t35] t+38.24s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=141.83 stdLuma=68.44 darkRatio=0.0053 nearWhite=0.0196 colors=2355
+02:32:14.115 [t35] OCR-zh(len=49)=0 克 斯 利 业 迹 三 酐 丿 ： 父 二 00744 》 新 的 游 戏 - 退 出 游 戏
+02:32:14.117 [t35] OCR-en(len=0)=
+02:32:15.229 [t35] 子窗 0x70722 cls=RGSS Player title='鲁克斯利亚遗迹1.4  —CT汉化' rect=412,140,1096,822 client=1096x822 winAspect=1.3333 relL/T/R/B=92/30/92/8 px meanLuma=126.67 stdLuma=58.96 dark=0.006 white=0.0247 colors=2581
+02:32:15.231 [t35] 子窗OCR(len=17)=的 鲁 克 ， 亚 遗 迹 一 0
+02:32:15.234   [t35] hostdesc   SUB hwnd=0xD0744 pid=18216 tid=25720 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xB072C owner=0x0 rootOwner=0xB072C style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+02:32:17.370 [t40] probeCheck tmpProbeDlls=0 tmpAll=0 gameProbeModules=0
+02:32:19.509 [t40] t+43.64s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=141.81 stdLuma=68.47 darkRatio=0.0053 nearWhite=0.0196 colors=2356
+02:32:19.510 [t40] OCR-zh(len=49)=0 克 斯 利 业 迹 三 酐 丿 ： 父 二 00744 》 新 的 游 戏 - 退 出 游 戏
+02:32:19.511 [t40] OCR-en(len=0)=
+02:32:20.403 [t40] 子窗 0x70722 cls=RGSS Player title='鲁克斯利亚遗迹1.4  —CT汉化' rect=412,140,1096,822 client=1096x822 winAspect=1.3333 relL/T/R/B=92/30/92/8 px meanLuma=126.64 stdLuma=58.97 dark=0.006 white=0.0245 colors=2583
+02:32:20.404 [t40] 子窗OCR(len=23)=白 的 鲁 克 ， 亚 遗 迹 新 的 游 戏
+02:32:20.405   [t40] hostdesc   SUB hwnd=0xD0744 pid=18216 tid=25720 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xB072C owner=0x0 rootOwner=0xB072C style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+02:32:20.575 GTBox 日志关键行（关闭前）：
+[02:31:36] INFO  [接管检查] 扫描 261 个进程，可读路径 245，同名 0，未命中 Game.exe
+[02:31:36] INFO  [启动器追踪] 启动前快照：可见进程 261 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）
+[02:31:42] INFO  嵌入宽高比：客户区 1.333，窗口 1.269，启动 1.778 → 按原生比例等比
+02:32:21.473 关闭测试：host-UIA-关闭 0xB072C sent=True；隔离游戏进程=30260
+02:32:24.458 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=18216
+02:32:24.459 关闭观察毫秒：gameGoneMs=350 hostGoneMs=352 mainForegroundMs=352
+02:32:24.793 finally 清理本次验收 GTBox PID=18216

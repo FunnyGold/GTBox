@@ -1,0 +1,6 @@
+用法：xunity --install --game <游戏目录> [--port 8731] [--from <BepInEx目录>] [--font <字体族或ttf>] [--tmp-font <TMP bundle>] [--il2cpp-auto] [--force]
+  字体：XUnity 只认**系统已装的字体族名**（如 Microsoft YaHei），GTBox 会自动挑一个中文字体
+
+  装什么：BepInEx（注入框架）+ XUnity.AutoTranslator（运行时替换文本）
+  第三方 dll 不在 GTBox 内分发：默认从官方 Release 下载，或 --from 指定本地目录
+  安装后会自动写好 AutoTranslatorConfig.ini（Endpoint=CustomTranslate，指向 xunity-serve）

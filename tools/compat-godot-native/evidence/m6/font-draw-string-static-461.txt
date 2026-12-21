@@ -1,0 +1,45 @@
+GTBox M6 — pone.exe Godot 4.6.0 x64 Font::draw_string 只读静态定位笔记
+样本: E:\Downloads\DeepSeek\gtbox-compat-20261221\godot-native\poc-pone\pone.exe
+方法: 自研/本地 Capstone x64 只读反汇编 + PE .pdata 边界；未安装 Font 钩子、未改渲染、未捕获文本。
+
+字符串（.rdata RVA；raw = RVA - 0x1C00）:
+  draw_string             RVA 0x4f4fcb7 (raw 0x4f4e0b7)
+  draw_multiline_string   RVA 0x4f4fcc3 (raw 0x4f4e0c3)
+  draw_string_outline     RVA 0x4f4fcd9 (raw 0x4f4e0d9)
+
+含 Font 绘制方法注册的代码函数区间（.pdata): 0x14cdbe0..0x14d529d (size 0x476bd)。
+该函数内可见多次 MethodBindT 构造/ClassDB::bind_methodfi 调用（call 0x142d83d40），
+并将 rax(成员函数/绑定目标) 写入 [r14+0x48]、this调整0写入 [r14+0x50]。
+
+draw_string 绑定点附近（RVA 0x14cff6a..0x14cffef）:
+  014cff8c: lea rax, [rip - 0xc253]        ; target RVA 0x14c3d40
+  014cff93: mov qword ptr [r14 + 0x48], rax
+  014cff9f: call ...                         ; MethodBind 初始化
+  014cffd3: mov rdx, r14
+  014cffde: lea r9, [rip + 0x3a7fcd2]        ; RVA 0x4f4fcb7 -> "draw_string"
+  014cffea: call 0x142d83d40                 ; ClassDB::bind_methodfi
+
+目标 0x14c3d40 入口原始字节（25B）:
+  55 57 56 53 f3 0f 10 44 24 50 44 8b 54 24 58 4c 8b 5c 24 60 48 8b 5c 24 68
+入口反汇编：
+  014c3d40 push rbp; push rdi; push rsi; push rbx
+  014c3d44 movss xmm0, dword ptr [rsp+0x50]
+  014c3d4a mov r10d, dword ptr [rsp+0x58]
+  014c3d4f mov r11, qword ptr [rsp+0x60]
+  014c3d54 mov rbx, qword ptr [rsp+0x68]
+  014c3d59 mov esi, dword ptr [rsp+0x70]
+  014c3d5d mov rax, rcx
+  014c3d60 mov rcx, rdx
+  014c3d63 mov edx, dword ptr [rsp+0x48]
+  014c3d67 cmp byte ptr [rax+0x34d], 0
+  014c3d6e je 0x1414c3db0
+  014c3d75 mov rbp, qword ptr [rax+0x2e0]
+  014c3d7c mov rax, qword ptr [rcx]
+  ... 后续间接 jmp rax（rax=[rax+0x1e0]）
+
+结论/风险:
+- 仅完成只读静态绑定定位，候选目标入口使用大量栈上传参/浮点参数与间接分派，可能为编译器生成的适配 wrapper；
+  与 Label::set_text(const String&) 的简单 rcx=this, rdx=&String 不同。未验证 String 文本参数所在槽位，不盲装/不宣称捕获。
+- 另外 draw_multiline_string/outline 同名注册点在函数内，本轮未逐一提取目标/未安装。
+- 现有 M6 pone 控制器真实运行 receipt 中 RichTextLabel add/append/set 调用于 Label 路径计数均为0，Font 未安装故无运行计数。
+- 下一步应读取公开 Godot4.6 font.cpp 完整签名，用测试工程/受控探针校准 wrapper ABI 后再考虑只读 hook；风险高，本轮不改渲染。

@@ -1,0 +1,1850 @@
+{
+    "verifier":  "release-18726-verifier",
+    "requestedInject":  "",
+    "key":  "rux",
+    "tag":  "H18726-default",
+    "title":  "鲁克斯利亚遗迹",
+    "engine":  "vxace",
+    "at":  "2026-12-22T02:24:54.0734676+08:00",
+    "requestedExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "appExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\release-18726-verify\\games\\rux\\Game.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\release-18726-verify\\games\\rux",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\release-18726-verify\\data\\rux-h18726-H18726-default",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\release-18726-verify\\home\\rux-h18726-H18726-default",
+    "observeAfterHostSec":  12,
+    "hBefore":  {
+                    "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                    "length":  72100891,
+                    "lastWriteTime":  "2026-12-22T01:50:36.0000000+08:00",
+                    "fileVersion":  "1.87.26.0",
+                    "productVersion":  "1.87.26+70a21a351fe58d794853a83609ffab0ffdb6f2a3",
+                    "sha256":  "123FA2FB5F2039170810E0C9685084C024DF1CBCFAD6E13C38F96286674D31CB"
+                },
+    "runtimeProcess":  {
+                           "pid":  52280,
+                           "ppid":  42248,
+                           "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                           "cmd":  "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+                           "sha256":  "123FA2FB5F2039170810E0C9685084C024DF1CBCFAD6E13C38F96286674D31CB",
+                           "pathIsHInstall":  true,
+                           "hashMatchesH":  true
+                       },
+    "appPid":  52280,
+    "preexistingGtbox":  [
+
+                         ],
+    "main":  {
+                 "hwnd":  "0x130676",
+                 "hwndValue":  1246838,
+                 "pid":  52280,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;86248d2b-d22a-4a06-9375-76dc9989713d]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "clickedInjectRun":  true,
+    "stages":  {
+                   "tree-8baec2":  {
+                                       "atSec":  0.83,
+                                       "pid":  53160,
+                                       "lines":  [
+                                                     "TOP hwnd=0x1C00C7A pid=53160 tid=51256 cls=\u0027RGSS Player\u0027 title=\u0027鲁克斯利亚遗迹1.4  —CT汉化\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x1C00C7A style=0x14CA0000 ex=0x00000100 rect=685,317,550,445 client=544x416 clientOrigin=688,343"
+                                                 ]
+                                   },
+                   "tree-8c0a6e":  {
+                                       "atSec":  1.68,
+                                       "pid":  53160,
+                                       "lines":  [
+                                                     "TOP hwnd=0x1C00C7A pid=53160 tid=51256 cls=\u0027RGSS Player\u0027 title=\u0027鲁克斯利亚遗迹1.4  —CT汉化\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x1C00C7A style=0x14CA0000 ex=0x00000100 rect=637,285,646,509 client=640x480 clientOrigin=640,311"
+                                                 ]
+                                   },
+                   "tree-663944":  {
+                                       "atSec":  6.39,
+                                       "pid":  53160,
+                                       "lines":  [
+
+                                                 ]
+                                   },
+                   "t10":  {
+                               "atSec":  10.18,
+                               "record":  {
+                                              "stage":  "t10",
+                                              "at":  "2026-12-22T02:25:14.5572047+08:00",
+                                              "elapsedSec":  11.33,
+                                              "host":  {
+                                                           "hwnd":  "0xFB0A42",
+                                                           "hwndValue":  16452162,
+                                                           "pid":  52280,
+                                                           "process":  "GTBox",
+                                                           "title":  "GTBox · 鲁克斯利亚遗迹",
+                                                           "cls":  "HwndWrapper[GTBox;;3f75a555-3d5d-4bd4-b8da-fe21b72fb70a]",
+                                                           "visible":  true,
+                                                           "enabled":  true,
+                                                           "iconic":  false,
+                                                           "zoomed":  false,
+                                                           "isTopLevel":  true,
+                                                           "parent":  "0x0",
+                                                           "owner":  "0x130676",
+                                                           "style":  "0x160F0000",
+                                                           "exStyle":  "0x00040100",
+                                                           "rect":  [
+                                                                        320,
+                                                                        110,
+                                                                        1280,
+                                                                        860
+                                                                    ],
+                                                           "client":  [
+                                                                          0,
+                                                                          0,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                           "clientScreen":  [
+                                                                                320,
+                                                                                110,
+                                                                                1280,
+                                                                                860
+                                                                            ]
+                                                       },
+                                              "hostDescendants":  [
+                                                                      {
+                                                                          "hwndValue":  6817468,
+                                                                          "hwnd":  "0x6806BC",
+                                                                          "pid":  52280,
+                                                                          "tid":  51932,
+                                                                          "cls":  "Static",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  1,
+                                                                          "parent":  "0xFB0A42",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xFB0A42",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  29363322,
+                                                                          "hwnd":  "0x1C00C7A",
+                                                                          "pid":  53160,
+                                                                          "tid":  51256,
+                                                                          "cls":  "RGSS Player",
+                                                                          "title":  "鲁克斯利亚遗迹1.4  —CT汉化",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  2,
+                                                                          "parent":  "0x6806BC",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xFB0A42",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       412,
+                                                                                       140,
+                                                                                       1096,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1096,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               412,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.3333333333333333,
+                                                                          "clientAspect":  1.3333333333333333
+                                                                      }
+                                                                  ],
+                                              "liveGamePids":  [
+                                                                   53160
+                                                               ],
+                                              "gameWindows":  [
+                                                                  {
+                                                                      "pid":  53160,
+                                                                      "tree":  [
+                                                                                   {
+                                                                                       "hwnd":  "0xC0372",
+                                                                                       "hwndValue":  787314,
+                                                                                       "pid":  53160,
+                                                                                       "cls":  "Static",
+                                                                                       "title":  "GroupyListen53160",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0x0",
+                                                                                       "owner":  "0x0",
+                                                                                       "style":  "0x84000001",
+                                                                                       "rect":  [
+                                                                                                    -16000,
+                                                                                                    -16000,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            -16000,
+                                                                                                            -16000
+                                                                                                        ]
+                                                                                   },
+                                                                                   {
+                                                                                       "hwnd":  "0x1FE0A14",
+                                                                                       "hwndValue":  33425940,
+                                                                                       "pid":  53160,
+                                                                                       "cls":  "MSCTFIME UI",
+                                                                                       "title":  "MSCTFIME UI",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0x1F0764",
+                                                                                       "owner":  "0x1F0764",
+                                                                                       "style":  "0x8C000000",
+                                                                                       "rect":  [
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            0,
+                                                                                                            0
+                                                                                                        ]
+                                                                                   },
+                                                                                   {
+                                                                                       "hwnd":  "0x1F0764",
+                                                                                       "hwndValue":  2033508,
+                                                                                       "pid":  53160,
+                                                                                       "cls":  "IME",
+                                                                                       "title":  "Default IME",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0xFB0A42",
+                                                                                       "owner":  "0xFB0A42",
+                                                                                       "style":  "0x8C000000",
+                                                                                       "rect":  [
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            0,
+                                                                                                            0
+                                                                                                        ]
+                                                                                   },
+                                                                                   {
+                                                                                       "hwnd":  "0xC0300",
+                                                                                       "hwndValue":  787200,
+                                                                                       "pid":  53160,
+                                                                                       "cls":  "IME",
+                                                                                       "title":  "Default IME",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0xC0372",
+                                                                                       "owner":  "0xC0372",
+                                                                                       "style":  "0x8C000000",
+                                                                                       "rect":  [
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            0,
+                                                                                                            0
+                                                                                                        ]
+                                                                                   }
+                                                                               ]
+                                                                  }
+                                                              ],
+                                              "foreground":  "0x1706C0",
+                                              "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\release-18726-verify\\evidence\\rux-h18726-H18726-default\\03-t10.png",
+                                              "pixels":  {
+                                                             "width":  1280,
+                                                             "height":  860,
+                                                             "meanLuma":  141.82,
+                                                             "stdLuma":  68.44,
+                                                             "darkRatio":  0.0053,
+                                                             "nearWhiteRatio":  0.0196,
+                                                             "distinctColors":  2353,
+                                                             "aspect":  1.4884
+                                                         },
+                                              "ocr":  {
+                                                          "zh":  {
+                                                                     "lang":  "zh-Hans-CN",
+                                                                     "rc":  0,
+                                                                     "text":  "0 克 斯 利 业 迹 三 酐 丿 ： 父 二 0 8 囗 5 0 新 的 游 戏 - 退 出 游 戏",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  10,
+                                                                                       "y":  5,
+                                                                                       "w":  108,
+                                                                                       "h":  16,
+                                                                                       "text":  "0 克 斯 利 业 迹"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1002,
+                                                                                       "y":  8,
+                                                                                       "w":  135,
+                                                                                       "h":  11,
+                                                                                       "text":  "三 酐 丿 ： 父 二 0 8 囗 5 0"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  532,
+                                                                                       "y":  627,
+                                                                                       "w":  161,
+                                                                                       "h":  39,
+                                                                                       "text":  "新 的 游 戏"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  464,
+                                                                                       "y":  708,
+                                                                                       "w":  229,
+                                                                                       "h":  40,
+                                                                                       "text":  "- 退 出 游 戏"
+                                                                                   }
+                                                                               ]
+                                                                 },
+                                                          "en":  {
+                                                                     "lang":  "en-US",
+                                                                     "rc":  0,
+                                                                     "text":  "",
+                                                                     "boxes":  [
+
+                                                                               ]
+                                                                 }
+                                                      },
+                                              "probeCheck":  {
+                                                                 "tmpProbeDlls":  [
+
+                                                                                  ],
+                                                                 "gameProbeModules":  [
+                                                                                          {
+                                                                                              "pid":  53160,
+                                                                                              "modules":  [
+
+                                                                                                          ]
+                                                                                          }
+                                                                                      ],
+                                                                 "tmpAll":  [
+
+                                                                            ]
+                                                             },
+                                              "embeddedGame":  {
+                                                                   "hwnd":  "0x1C00C7A",
+                                                                   "pid":  53160,
+                                                                   "cls":  "RGSS Player",
+                                                                   "title":  "鲁克斯利亚遗迹1.4  —CT汉化",
+                                                                   "rect":  [
+                                                                                412,
+                                                                                140,
+                                                                                1096,
+                                                                                822
+                                                                            ],
+                                                                   "client":  [
+                                                                                  1096,
+                                                                                  822
+                                                                              ],
+                                                                   "relLeft":  92,
+                                                                   "relTop":  30,
+                                                                   "relRight":  92,
+                                                                   "relBottom":  8,
+                                                                   "winAspect":  1.3333,
+                                                                   "clientAspect":  1.3333
+                                                               },
+                                              "gamePixels":  {
+                                                                 "width":  1096,
+                                                                 "height":  822,
+                                                                 "meanLuma":  39.6,
+                                                                 "stdLuma":  29.99,
+                                                                 "darkRatio":  0,
+                                                                 "nearWhiteRatio":  0,
+                                                                 "distinctColors":  74,
+                                                                 "aspect":  1.3333
+                                                             },
+                                              "gameOcr":  {
+                                                              "boxes":  [
+                                                                            {
+                                                                                "x":  347,
+                                                                                "y":  53,
+                                                                                "w":  419,
+                                                                                "h":  50,
+                                                                                "text":  "[GT 译 〗 Attention!"
+                                                                            },
+                                                                            {
+                                                                                "x":  138,
+                                                                                "y":  225,
+                                                                                "w":  816,
+                                                                                "h":  42,
+                                                                                "text":  "This game is intended FOR ADULTS ONLY!"
+                                                                            },
+                                                                            {
+                                                                                "x":  4,
+                                                                                "y":  277,
+                                                                                "w":  1085,
+                                                                                "h":  43,
+                                                                                "text":  "O u must be over the age Of 1 8 tO continue past this poin"
+                                                                            },
+                                                                            {
+                                                                                "x":  0,
+                                                                                "y":  330,
+                                                                                "w":  1096,
+                                                                                "h":  43,
+                                                                                "text":  "oroad range Of sexual scenarios, but iS primarily focused 《"
+                                                                            },
+                                                                            {
+                                                                                "x":  461,
+                                                                                "y":  384,
+                                                                                "w":  172,
+                                                                                "h":  33,
+                                                                                "text":  "and NTR."
+                                                                            },
+                                                                            {
+                                                                                "x":  0,
+                                                                                "y":  437,
+                                                                                "w":  1096,
+                                                                                "h":  42,
+                                                                                "text":  "， sexual encounter scenes a re avoidable and can be sl\u003cipp"
+                                                                            },
+                                                                            {
+                                                                                "x":  17,
+                                                                                "y":  489,
+                                                                                "w":  1059,
+                                                                                "h":  43,
+                                                                                "text":  "AII characters a re fictional and a re over 1 8 yea rs Of age."
+                                                                            },
+                                                                            {
+                                                                                "x":  308,
+                                                                                "y":  617,
+                                                                                "w":  89,
+                                                                                "h":  28,
+                                                                                "text":  "()T 译 〕"
+                                                                            },
+                                                                            {
+                                                                                "x":  417,
+                                                                                "y":  622,
+                                                                                "w":  11,
+                                                                                "h":  17,
+                                                                                "text":  "0"
+                                                                            },
+                                                                            {
+                                                                                "x":  627,
+                                                                                "y":  636,
+                                                                                "w":  208,
+                                                                                "h":  27,
+                                                                                "text":  "[GT 译 〕 Continu"
+                                                                            },
+                                                                            {
+                                                                                "x":  349,
+                                                                                "y":  656,
+                                                                                "w":  32,
+                                                                                "h":  23,
+                                                                                "text":  "u it"
+                                                                            }
+                                                                        ],
+                                                              "rc":  0,
+                                                              "raw":  "ENGINE=zh-Hans-CN\r\nTEXT=[GT 译 〗 Attention! This game is intended FOR ADULTS ONLY! O u must be over the age Of 1 8 tO continue past this poin oroad range Of sexual scenarios, but iS primarily focused 《 and NTR. ， sexual encounter scenes a re avoidable and can be sl\u003cipp AII characters a re fictional and a re over 1 8 yea rs Of age. ()T 译 〕 0 [GT 译 〕 Continu u it\r\nBOX\t347\t53\t419\t50\t[GT 译 〗 Attention!\r\nBOX\t138\t225\t816\t42\tThis game is intended FOR ADULTS ONLY!\r\nBOX\t4\t277\t1085\t43\tO u must be over the age Of 1 8 tO continue past this poin\r\nBOX\t0\t330\t1096\t43\toroad range Of sexual scenarios, but iS primarily focused 《\r\nBOX\t461\t384\t172\t33\tand NTR.\r\nBOX\t0\t437\t1096\t42\t， sexual encounter scenes a re avoidable and can be sl\u003cipp\r\nBOX\t17\t489\t1059\t43\tAII characters a re fictional and a re over 1 8 yea rs Of age.\r\nBOX\t308\t617\t89\t28\t()T 译 〕\r\nBOX\t417\t622\t11\t17\t0\r\nBOX\t627\t636\t208\t27\t[GT 译 〕 Continu\r\nBOX\t349\t656\t32\t23\tu it\r\n",
+                                                              "text":  "[GT 译 〗 Attention! This game is intended FOR ADULTS ONLY! O u must be over the age Of 1 8 tO continue past this poin oroad range Of sexual scenarios, but iS primarily focused 《 and NTR. ， sexual encounter scenes a re avoidable and can be sl\u003cipp AII characters a re fictional and a re over 1 8 yea rs Of age. ()T 译 〕 0 [GT 译 〕 Continu u it"
+                                                          }
+                                          }
+                           },
+                   "t22":  {
+                               "atSec":  22.05,
+                               "record":  {
+                                              "stage":  "t22",
+                                              "at":  "2026-12-22T02:25:26.2709338+08:00",
+                                              "elapsedSec":  23.04,
+                                              "host":  {
+                                                           "hwnd":  "0xFB0A42",
+                                                           "hwndValue":  16452162,
+                                                           "pid":  52280,
+                                                           "process":  "GTBox",
+                                                           "title":  "GTBox · 鲁克斯利亚遗迹",
+                                                           "cls":  "HwndWrapper[GTBox;;3f75a555-3d5d-4bd4-b8da-fe21b72fb70a]",
+                                                           "visible":  true,
+                                                           "enabled":  true,
+                                                           "iconic":  false,
+                                                           "zoomed":  false,
+                                                           "isTopLevel":  true,
+                                                           "parent":  "0x0",
+                                                           "owner":  "0x130676",
+                                                           "style":  "0x160F0000",
+                                                           "exStyle":  "0x00040100",
+                                                           "rect":  [
+                                                                        320,
+                                                                        110,
+                                                                        1280,
+                                                                        860
+                                                                    ],
+                                                           "client":  [
+                                                                          0,
+                                                                          0,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                           "clientScreen":  [
+                                                                                320,
+                                                                                110,
+                                                                                1280,
+                                                                                860
+                                                                            ]
+                                                       },
+                                              "hostDescendants":  [
+                                                                      {
+                                                                          "hwndValue":  6817468,
+                                                                          "hwnd":  "0x6806BC",
+                                                                          "pid":  52280,
+                                                                          "tid":  51932,
+                                                                          "cls":  "Static",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  1,
+                                                                          "parent":  "0xFB0A42",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xFB0A42",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  29363322,
+                                                                          "hwnd":  "0x1C00C7A",
+                                                                          "pid":  53160,
+                                                                          "tid":  51256,
+                                                                          "cls":  "RGSS Player",
+                                                                          "title":  "鲁克斯利亚遗迹1.4  —CT汉化",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  2,
+                                                                          "parent":  "0x6806BC",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xFB0A42",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       412,
+                                                                                       140,
+                                                                                       1096,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1096,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               412,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.3333333333333333,
+                                                                          "clientAspect":  1.3333333333333333
+                                                                      }
+                                                                  ],
+                                              "liveGamePids":  [
+                                                                   53160
+                                                               ],
+                                              "gameWindows":  [
+                                                                  {
+                                                                      "pid":  53160,
+                                                                      "tree":  [
+                                                                                   {
+                                                                                       "hwnd":  "0xC0372",
+                                                                                       "hwndValue":  787314,
+                                                                                       "pid":  53160,
+                                                                                       "cls":  "Static",
+                                                                                       "title":  "GroupyListen53160",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0x0",
+                                                                                       "owner":  "0x0",
+                                                                                       "style":  "0x84000001",
+                                                                                       "rect":  [
+                                                                                                    -16000,
+                                                                                                    -16000,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            -16000,
+                                                                                                            -16000
+                                                                                                        ]
+                                                                                   },
+                                                                                   {
+                                                                                       "hwnd":  "0x1FE0A14",
+                                                                                       "hwndValue":  33425940,
+                                                                                       "pid":  53160,
+                                                                                       "cls":  "MSCTFIME UI",
+                                                                                       "title":  "MSCTFIME UI",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0x1F0764",
+                                                                                       "owner":  "0x1F0764",
+                                                                                       "style":  "0x8C000000",
+                                                                                       "rect":  [
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            0,
+                                                                                                            0
+                                                                                                        ]
+                                                                                   },
+                                                                                   {
+                                                                                       "hwnd":  "0x1F0764",
+                                                                                       "hwndValue":  2033508,
+                                                                                       "pid":  53160,
+                                                                                       "cls":  "IME",
+                                                                                       "title":  "Default IME",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0xFB0A42",
+                                                                                       "owner":  "0xFB0A42",
+                                                                                       "style":  "0x8C000000",
+                                                                                       "rect":  [
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            0,
+                                                                                                            0
+                                                                                                        ]
+                                                                                   },
+                                                                                   {
+                                                                                       "hwnd":  "0xC0300",
+                                                                                       "hwndValue":  787200,
+                                                                                       "pid":  53160,
+                                                                                       "cls":  "IME",
+                                                                                       "title":  "Default IME",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0xC0372",
+                                                                                       "owner":  "0xC0372",
+                                                                                       "style":  "0x8C000000",
+                                                                                       "rect":  [
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            0,
+                                                                                                            0
+                                                                                                        ]
+                                                                                   }
+                                                                               ]
+                                                                  }
+                                                              ],
+                                              "foreground":  "0x9B0D6E",
+                                              "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\release-18726-verify\\evidence\\rux-h18726-H18726-default\\03-t22.png",
+                                              "pixels":  {
+                                                             "width":  1280,
+                                                             "height":  860,
+                                                             "meanLuma":  141.82,
+                                                             "stdLuma":  68.44,
+                                                             "darkRatio":  0.0053,
+                                                             "nearWhiteRatio":  0.0196,
+                                                             "distinctColors":  2353,
+                                                             "aspect":  1.4884
+                                                         },
+                                              "ocr":  {
+                                                          "zh":  {
+                                                                     "lang":  "zh-Hans-CN",
+                                                                     "rc":  0,
+                                                                     "text":  "0 克 斯 利 业 迹 三 酐 丿 ： 父 二 0 8 囗 5 0 新 的 游 戏 - 退 出 游 戏",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  10,
+                                                                                       "y":  5,
+                                                                                       "w":  108,
+                                                                                       "h":  16,
+                                                                                       "text":  "0 克 斯 利 业 迹"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1002,
+                                                                                       "y":  8,
+                                                                                       "w":  135,
+                                                                                       "h":  11,
+                                                                                       "text":  "三 酐 丿 ： 父 二 0 8 囗 5 0"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  532,
+                                                                                       "y":  627,
+                                                                                       "w":  161,
+                                                                                       "h":  39,
+                                                                                       "text":  "新 的 游 戏"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  464,
+                                                                                       "y":  708,
+                                                                                       "w":  229,
+                                                                                       "h":  40,
+                                                                                       "text":  "- 退 出 游 戏"
+                                                                                   }
+                                                                               ]
+                                                                 },
+                                                          "en":  {
+                                                                     "lang":  "en-US",
+                                                                     "rc":  0,
+                                                                     "text":  "",
+                                                                     "boxes":  [
+
+                                                                               ]
+                                                                 }
+                                                      },
+                                              "probeCheck":  {
+                                                                 "tmpProbeDlls":  [
+
+                                                                                  ],
+                                                                 "gameProbeModules":  [
+                                                                                          {
+                                                                                              "pid":  53160,
+                                                                                              "modules":  [
+
+                                                                                                          ]
+                                                                                          }
+                                                                                      ],
+                                                                 "tmpAll":  [
+
+                                                                            ]
+                                                             },
+                                              "embeddedGame":  {
+                                                                   "hwnd":  "0x1C00C7A",
+                                                                   "pid":  53160,
+                                                                   "cls":  "RGSS Player",
+                                                                   "title":  "鲁克斯利亚遗迹1.4  —CT汉化",
+                                                                   "rect":  [
+                                                                                412,
+                                                                                140,
+                                                                                1096,
+                                                                                822
+                                                                            ],
+                                                                   "client":  [
+                                                                                  1096,
+                                                                                  822
+                                                                              ],
+                                                                   "relLeft":  92,
+                                                                   "relTop":  30,
+                                                                   "relRight":  92,
+                                                                   "relBottom":  8,
+                                                                   "winAspect":  1.3333,
+                                                                   "clientAspect":  1.3333
+                                                               },
+                                              "gamePixels":  {
+                                                                 "width":  1096,
+                                                                 "height":  822,
+                                                                 "meanLuma":  39.6,
+                                                                 "stdLuma":  29.99,
+                                                                 "darkRatio":  0,
+                                                                 "nearWhiteRatio":  0,
+                                                                 "distinctColors":  74,
+                                                                 "aspect":  1.3333
+                                                             },
+                                              "gameOcr":  {
+                                                              "boxes":  [
+                                                                            {
+                                                                                "x":  347,
+                                                                                "y":  53,
+                                                                                "w":  419,
+                                                                                "h":  50,
+                                                                                "text":  "[GT 译 〗 Attention!"
+                                                                            },
+                                                                            {
+                                                                                "x":  138,
+                                                                                "y":  225,
+                                                                                "w":  816,
+                                                                                "h":  42,
+                                                                                "text":  "This game is intended FOR ADULTS ONLY!"
+                                                                            },
+                                                                            {
+                                                                                "x":  4,
+                                                                                "y":  277,
+                                                                                "w":  1085,
+                                                                                "h":  43,
+                                                                                "text":  "O u must be over the age Of 1 8 tO continue past this poin"
+                                                                            },
+                                                                            {
+                                                                                "x":  0,
+                                                                                "y":  330,
+                                                                                "w":  1096,
+                                                                                "h":  43,
+                                                                                "text":  "oroad range Of sexual scenarios, but iS primarily focused 《"
+                                                                            },
+                                                                            {
+                                                                                "x":  461,
+                                                                                "y":  384,
+                                                                                "w":  172,
+                                                                                "h":  33,
+                                                                                "text":  "and NTR."
+                                                                            },
+                                                                            {
+                                                                                "x":  0,
+                                                                                "y":  437,
+                                                                                "w":  1096,
+                                                                                "h":  42,
+                                                                                "text":  "， sexual encounter scenes a re avoidable and can be sl\u003cipp"
+                                                                            },
+                                                                            {
+                                                                                "x":  17,
+                                                                                "y":  489,
+                                                                                "w":  1059,
+                                                                                "h":  43,
+                                                                                "text":  "AII characters a re fictional and a re over 1 8 yea rs Of age."
+                                                                            },
+                                                                            {
+                                                                                "x":  308,
+                                                                                "y":  617,
+                                                                                "w":  89,
+                                                                                "h":  28,
+                                                                                "text":  "()T 译 〕"
+                                                                            },
+                                                                            {
+                                                                                "x":  417,
+                                                                                "y":  622,
+                                                                                "w":  11,
+                                                                                "h":  17,
+                                                                                "text":  "0"
+                                                                            },
+                                                                            {
+                                                                                "x":  627,
+                                                                                "y":  636,
+                                                                                "w":  208,
+                                                                                "h":  27,
+                                                                                "text":  "[GT 译 〕 Continu"
+                                                                            },
+                                                                            {
+                                                                                "x":  349,
+                                                                                "y":  656,
+                                                                                "w":  32,
+                                                                                "h":  23,
+                                                                                "text":  "u it"
+                                                                            }
+                                                                        ],
+                                                              "rc":  0,
+                                                              "raw":  "ENGINE=zh-Hans-CN\r\nTEXT=[GT 译 〗 Attention! This game is intended FOR ADULTS ONLY! O u must be over the age Of 1 8 tO continue past this poin oroad range Of sexual scenarios, but iS primarily focused 《 and NTR. ， sexual encounter scenes a re avoidable and can be sl\u003cipp AII characters a re fictional and a re over 1 8 yea rs Of age. ()T 译 〕 0 [GT 译 〕 Continu u it\r\nBOX\t347\t53\t419\t50\t[GT 译 〗 Attention!\r\nBOX\t138\t225\t816\t42\tThis game is intended FOR ADULTS ONLY!\r\nBOX\t4\t277\t1085\t43\tO u must be over the age Of 1 8 tO continue past this poin\r\nBOX\t0\t330\t1096\t43\toroad range Of sexual scenarios, but iS primarily focused 《\r\nBOX\t461\t384\t172\t33\tand NTR.\r\nBOX\t0\t437\t1096\t42\t， sexual encounter scenes a re avoidable and can be sl\u003cipp\r\nBOX\t17\t489\t1059\t43\tAII characters a re fictional and a re over 1 8 yea rs Of age.\r\nBOX\t308\t617\t89\t28\t()T 译 〕\r\nBOX\t417\t622\t11\t17\t0\r\nBOX\t627\t636\t208\t27\t[GT 译 〕 Continu\r\nBOX\t349\t656\t32\t23\tu it\r\n",
+                                                              "text":  "[GT 译 〗 Attention! This game is intended FOR ADULTS ONLY! O u must be over the age Of 1 8 tO continue past this poin oroad range Of sexual scenarios, but iS primarily focused 《 and NTR. ， sexual encounter scenes a re avoidable and can be sl\u003cipp AII characters a re fictional and a re over 1 8 yea rs Of age. ()T 译 〕 0 [GT 译 〕 Continu u it"
+                                                          }
+                                          }
+                           },
+                   "t35":  {
+                               "atSec":  35.11,
+                               "record":  {
+                                              "stage":  "t35",
+                                              "at":  "2026-12-22T02:25:39.2620373+08:00",
+                                              "elapsedSec":  36.03,
+                                              "host":  {
+                                                           "hwnd":  "0xFB0A42",
+                                                           "hwndValue":  16452162,
+                                                           "pid":  52280,
+                                                           "process":  "GTBox",
+                                                           "title":  "GTBox · 鲁克斯利亚遗迹",
+                                                           "cls":  "HwndWrapper[GTBox;;3f75a555-3d5d-4bd4-b8da-fe21b72fb70a]",
+                                                           "visible":  true,
+                                                           "enabled":  true,
+                                                           "iconic":  false,
+                                                           "zoomed":  false,
+                                                           "isTopLevel":  true,
+                                                           "parent":  "0x0",
+                                                           "owner":  "0x130676",
+                                                           "style":  "0x160F0000",
+                                                           "exStyle":  "0x00040100",
+                                                           "rect":  [
+                                                                        320,
+                                                                        110,
+                                                                        1280,
+                                                                        860
+                                                                    ],
+                                                           "client":  [
+                                                                          0,
+                                                                          0,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                           "clientScreen":  [
+                                                                                320,
+                                                                                110,
+                                                                                1280,
+                                                                                860
+                                                                            ]
+                                                       },
+                                              "hostDescendants":  [
+                                                                      {
+                                                                          "hwndValue":  6817468,
+                                                                          "hwnd":  "0x6806BC",
+                                                                          "pid":  52280,
+                                                                          "tid":  51932,
+                                                                          "cls":  "Static",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  1,
+                                                                          "parent":  "0xFB0A42",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xFB0A42",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  29363322,
+                                                                          "hwnd":  "0x1C00C7A",
+                                                                          "pid":  53160,
+                                                                          "tid":  51256,
+                                                                          "cls":  "RGSS Player",
+                                                                          "title":  "鲁克斯利亚遗迹1.4  —CT汉化",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  2,
+                                                                          "parent":  "0x6806BC",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xFB0A42",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       412,
+                                                                                       140,
+                                                                                       1096,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1096,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               412,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.3333333333333333,
+                                                                          "clientAspect":  1.3333333333333333
+                                                                      }
+                                                                  ],
+                                              "liveGamePids":  [
+                                                                   53160
+                                                               ],
+                                              "gameWindows":  [
+                                                                  {
+                                                                      "pid":  53160,
+                                                                      "tree":  [
+                                                                                   {
+                                                                                       "hwnd":  "0xC0372",
+                                                                                       "hwndValue":  787314,
+                                                                                       "pid":  53160,
+                                                                                       "cls":  "Static",
+                                                                                       "title":  "GroupyListen53160",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0x0",
+                                                                                       "owner":  "0x0",
+                                                                                       "style":  "0x84000001",
+                                                                                       "rect":  [
+                                                                                                    -16000,
+                                                                                                    -16000,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            -16000,
+                                                                                                            -16000
+                                                                                                        ]
+                                                                                   },
+                                                                                   {
+                                                                                       "hwnd":  "0x1FE0A14",
+                                                                                       "hwndValue":  33425940,
+                                                                                       "pid":  53160,
+                                                                                       "cls":  "MSCTFIME UI",
+                                                                                       "title":  "MSCTFIME UI",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0x1F0764",
+                                                                                       "owner":  "0x1F0764",
+                                                                                       "style":  "0x8C000000",
+                                                                                       "rect":  [
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            0,
+                                                                                                            0
+                                                                                                        ]
+                                                                                   },
+                                                                                   {
+                                                                                       "hwnd":  "0x1F0764",
+                                                                                       "hwndValue":  2033508,
+                                                                                       "pid":  53160,
+                                                                                       "cls":  "IME",
+                                                                                       "title":  "Default IME",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0xFB0A42",
+                                                                                       "owner":  "0xFB0A42",
+                                                                                       "style":  "0x8C000000",
+                                                                                       "rect":  [
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            0,
+                                                                                                            0
+                                                                                                        ]
+                                                                                   },
+                                                                                   {
+                                                                                       "hwnd":  "0xC0300",
+                                                                                       "hwndValue":  787200,
+                                                                                       "pid":  53160,
+                                                                                       "cls":  "IME",
+                                                                                       "title":  "Default IME",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0xC0372",
+                                                                                       "owner":  "0xC0372",
+                                                                                       "style":  "0x8C000000",
+                                                                                       "rect":  [
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            0,
+                                                                                                            0
+                                                                                                        ]
+                                                                                   }
+                                                                               ]
+                                                                  }
+                                                              ],
+                                              "foreground":  "0xFB0A42",
+                                              "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\release-18726-verify\\evidence\\rux-h18726-H18726-default\\03-t35.png",
+                                              "pixels":  {
+                                                             "width":  1280,
+                                                             "height":  860,
+                                                             "meanLuma":  141.79,
+                                                             "stdLuma":  68.47,
+                                                             "darkRatio":  0.0053,
+                                                             "nearWhiteRatio":  0.0196,
+                                                             "distinctColors":  2353,
+                                                             "aspect":  1.4884
+                                                         },
+                                              "ocr":  {
+                                                          "zh":  {
+                                                                     "lang":  "zh-Hans-CN",
+                                                                     "rc":  0,
+                                                                     "text":  "0 克 斯 利 业 迹 三 酐 丿 ： 父 二 0 8 囗 5 0 新 的 游 戏 - 退 出 游 戏",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  10,
+                                                                                       "y":  5,
+                                                                                       "w":  108,
+                                                                                       "h":  16,
+                                                                                       "text":  "0 克 斯 利 业 迹"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1002,
+                                                                                       "y":  8,
+                                                                                       "w":  135,
+                                                                                       "h":  11,
+                                                                                       "text":  "三 酐 丿 ： 父 二 0 8 囗 5 0"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  532,
+                                                                                       "y":  627,
+                                                                                       "w":  161,
+                                                                                       "h":  39,
+                                                                                       "text":  "新 的 游 戏"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  464,
+                                                                                       "y":  708,
+                                                                                       "w":  229,
+                                                                                       "h":  40,
+                                                                                       "text":  "- 退 出 游 戏"
+                                                                                   }
+                                                                               ]
+                                                                 },
+                                                          "en":  {
+                                                                     "lang":  "en-US",
+                                                                     "rc":  0,
+                                                                     "text":  "",
+                                                                     "boxes":  [
+
+                                                                               ]
+                                                                 }
+                                                      },
+                                              "probeCheck":  {
+                                                                 "tmpProbeDlls":  [
+
+                                                                                  ],
+                                                                 "gameProbeModules":  [
+                                                                                          {
+                                                                                              "pid":  53160,
+                                                                                              "modules":  [
+
+                                                                                                          ]
+                                                                                          }
+                                                                                      ],
+                                                                 "tmpAll":  [
+
+                                                                            ]
+                                                             },
+                                              "embeddedGame":  {
+                                                                   "hwnd":  "0x1C00C7A",
+                                                                   "pid":  53160,
+                                                                   "cls":  "RGSS Player",
+                                                                   "title":  "鲁克斯利亚遗迹1.4  —CT汉化",
+                                                                   "rect":  [
+                                                                                412,
+                                                                                140,
+                                                                                1096,
+                                                                                822
+                                                                            ],
+                                                                   "client":  [
+                                                                                  1096,
+                                                                                  822
+                                                                              ],
+                                                                   "relLeft":  92,
+                                                                   "relTop":  30,
+                                                                   "relRight":  92,
+                                                                   "relBottom":  8,
+                                                                   "winAspect":  1.3333,
+                                                                   "clientAspect":  1.3333
+                                                               },
+                                              "gamePixels":  {
+                                                                 "width":  1096,
+                                                                 "height":  822,
+                                                                 "meanLuma":  126.55,
+                                                                 "stdLuma":  59.03,
+                                                                 "darkRatio":  0.006,
+                                                                 "nearWhiteRatio":  0.0245,
+                                                                 "distinctColors":  2572,
+                                                                 "aspect":  1.3333
+                                                             },
+                                              "gameOcr":  {
+                                                              "boxes":  [
+
+                                                                        ],
+                                                              "rc":  0,
+                                                              "raw":  "ENGINE=zh-Hans-CN\r\nTEXT=\r\n",
+                                                              "text":  ""
+                                                          }
+                                          }
+                           }
+               },
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  0.01,
+                                "window":  {
+                                               "hwnd":  "0xFB0A42",
+                                               "hwndValue":  16452162,
+                                               "pid":  52280,
+                                               "process":  "GTBox",
+                                               "title":  "GTBox · 鲁克斯利亚遗迹",
+                                               "cls":  "HwndWrapper[GTBox;;3f75a555-3d5d-4bd4-b8da-fe21b72fb70a]",
+                                               "visible":  true,
+                                               "enabled":  true,
+                                               "iconic":  false,
+                                               "zoomed":  false,
+                                               "isTopLevel":  true,
+                                               "parent":  "0x0",
+                                               "owner":  "0x130676",
+                                               "style":  "0x160F0000",
+                                               "exStyle":  "0x00040100",
+                                               "rect":  [
+                                                            320,
+                                                            110,
+                                                            1280,
+                                                            860
+                                                        ],
+                                               "client":  [
+                                                              0,
+                                                              0,
+                                                              1280,
+                                                              860
+                                                          ],
+                                               "clientScreen":  [
+                                                                    320,
+                                                                    110,
+                                                                    1280,
+                                                                    860
+                                                                ]
+                                           }
+                            }
+                        ],
+    "hiddenTopWindows":  [
+                             {
+                                 "t":  0.83,
+                                 "kind":  "overlay",
+                                 "window":  {
+                                                "hwnd":  "0x420E98",
+                                                "hwndValue":  4329112,
+                                                "pid":  52280,
+                                                "process":  "GTBox",
+                                                "title":  "GTBox 覆盖层",
+                                                "cls":  "HwndWrapper[GTBox;;e4760285-c76f-4454-ab31-0ec0b9a604ff]",
+                                                "visible":  true,
+                                                "enabled":  true,
+                                                "iconic":  false,
+                                                "zoomed":  false,
+                                                "isTopLevel":  true,
+                                                "parent":  "0x0",
+                                                "owner":  "0xFB0A42",
+                                                "style":  "0x16080000",
+                                                "exStyle":  "0x00080000",
+                                                "rect":  [
+                                                             1514,
+                                                             194,
+                                                             64,
+                                                             44
+                                                         ],
+                                                "client":  [
+                                                               0,
+                                                               0,
+                                                               64,
+                                                               44
+                                                           ],
+                                                "clientScreen":  [
+                                                                     1514,
+                                                                     194,
+                                                                     64,
+                                                                     44
+                                                                 ]
+                                            }
+                             }
+                         ],
+    "processes":  [
+                      {
+                          "pid":  53160,
+                          "ppid":  52280,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\release-18726-verify\\games\\rux\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\release-18726-verify\\games\\rux\\Game.exe\"",
+                          "created":  "12/22/2026 02:25:03",
+                          "firstSeenSec":  0.83,
+                          "lastSeenSec":  35.11
+                      }
+                  ],
+    "gameProcessCounts":  [
+                              {
+                                  "t":  0.01,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  0.83,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  1.68,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  2.33,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  3.01,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  3.71,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  4.45,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  5.12,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  5.76,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  6.39,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  7.01,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  7.65,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  8.26,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  8.9,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  9.53,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  10.18,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  14.6,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  15.31,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  15.96,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  16.55,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  17.2,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  17.81,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  18.41,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  18.99,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  19.62,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  20.2,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  20.83,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  21.45,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  22.05,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  27.2,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  27.87,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  28.5,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  29.13,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  29.75,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  30.35,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  30.98,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  31.65,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  32.57,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  33.23,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  33.81,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  34.42,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              },
+                              {
+                                  "t":  35.11,
+                                  "pids":  [
+                                               53160
+                                           ]
+                              }
+                          ],
+    "embedded":  {
+                     "atSec":  6.39,
+                     "window":  {
+                                    "hwndValue":  29363322,
+                                    "hwnd":  "0x1C00C7A",
+                                    "pid":  53160,
+                                    "tid":  51256,
+                                    "cls":  "RGSS Player",
+                                    "title":  "鲁克斯利亚遗迹1.4  —CT汉化",
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "zoomed":  false,
+                                    "enabled":  true,
+                                    "topLevel":  false,
+                                    "depth":  2,
+                                    "parent":  "0x6806BC",
+                                    "owner":  "0x0",
+                                    "rootOwner":  "0xFB0A42",
+                                    "style":  "0x56000000",
+                                    "exStyle":  "0x00000000",
+                                    "rect":  [
+                                                 328,
+                                                 140,
+                                                 800,
+                                                 600
+                                             ],
+                                    "client":  [
+                                                   800,
+                                                   600
+                                               ],
+                                    "clientOrigin":  [
+                                                         328,
+                                                         140
+                                                     ],
+                                    "aspect":  1.3333333333333333,
+                                    "clientAspect":  1.3333333333333333
+                                }
+                 },
+    "timeline":  [
+                     "02:24:55.837 验收 H 安装版：H:\\Game\\Other\\GTBox\\GTBox.exe | ProductVersion=1.87.26+70a21a351fe58d794853a83609ffab0ffdb6f2a3 | FileVersion=1.87.26.0 | SHA256=123FA2FB5F2039170810E0C9685084C024DF1CBCFAD6E13C38F96286674D31CB",
+                     "02:24:57.670 实际启动进程 PID=52280 path=\u0027H:\\Game\\Other\\GTBox\\GTBox.exe\u0027 sha256=123FA2FB5F2039170810E0C9685084C024DF1CBCFAD6E13C38F96286674D31CB pathIsHInstall=True data=E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\release-18726-verify\\data\\rux-h18726-H18726-default APPDATA=E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\release-18726-verify\\home\\rux-h18726-H18726-default\\AppData\\Roaming TEMP=E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\release-18726-verify\\home\\rux-h18726-H18726-default\\Temp",
+                     "02:24:58.959 主窗出现 t+1.3s：hwnd=0x130676 pid=52280(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;86248d2b-d22a-4a06-9375-76dc9989713d]\u0027 title=\u0027GTBox — 游戏翻译工作台\u0027 parent=0x0",
+                     "02:25:02.369 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译",
+                     "02:25:03.225 UIA 点击「注入运行」=True",
+                     "02:25:03.875 t+0.01s GTBox 宿主顶层窗口：hwnd=0xFB0A42 pid=52280(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;3f75a555-3d5d-4bd4-b8da-fe21b72fb70a]\u0027 title=\u0027GTBox · 鲁克斯利亚遗迹\u0027 parent=0x0",
+                     "02:25:03.878 宿主窗口出现 t+0.01s hwnd=0xFB0A42",
+                     "02:25:04.467 t+0.83s 游戏/启动器进程出现：PID=53160 parent=52280 name=\u0027Game.exe\u0027 path=\u0027E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\release-18726-verify\\games\\rux\\Game.exe\u0027 cmd=\u0027\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\release-18726-verify\\games\\rux\\Game.exe\"\u0027",
+                     "02:25:04.723 t+0.83s 覆盖层：hwnd=0x420E98 pid=52280(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class=\u0027HwndWrapper[GTBox;;e4760285-c76f-4454-ab31-0ec0b9a604ff]\u0027 title=\u0027GTBox 覆盖层\u0027 parent=0x0",
+                     "02:25:04.788 t+0.83s 游戏 PID=53160 窗口树变化：",
+                     "02:25:04.790     TOP hwnd=0x1C00C7A pid=53160 tid=51256 cls=\u0027RGSS Player\u0027 title=\u0027鲁克斯利亚遗迹1.4  —CT汉化\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x1C00C7A style=0x14CA0000 ex=0x00000100 rect=685,317,550,445 client=544x416 clientOrigin=688,343",
+                     "02:25:05.431 t+1.68s 游戏 PID=53160 窗口树变化：",
+                     "02:25:05.433     TOP hwnd=0x1C00C7A pid=53160 tid=51256 cls=\u0027RGSS Player\u0027 title=\u0027鲁克斯利亚遗迹1.4  —CT汉化\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x1C00C7A style=0x14CA0000 ex=0x00000100 rect=637,285,646,509 client=640x480 clientOrigin=640,311",
+                     "02:25:10.110 t+6.39s 游戏 PID=53160 窗口树变化：",
+                     "02:25:10.122 t+6.39s 宿主内出现游戏子窗口：    SUB hwnd=0x1C00C7A pid=53160 tid=51256 cls=\u0027RGSS Player\u0027 title=\u0027鲁克斯利亚遗迹1.4  —CT汉化\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x6806BC owner=0x0 rootOwner=0xFB0A42 style=0x56000000 ex=0x00000000 rect=328,140,800,600 client=800x600 clientOrigin=328,140",
+                     "02:25:14.556 [t10] probeCheck tmpProbeDlls=0 tmpAll=0 gameProbeModules=0",
+                     "02:25:16.826 [t10] t+13.58s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=141.82 stdLuma=68.44 darkRatio=0.0053 nearWhite=0.0196 colors=2353",
+                     "02:25:16.836 [t10] OCR-zh(len=51)=0 克 斯 利 业 迹 三 酐 丿 ： 父 二 0 8 囗 5 0 新 的 游 戏 - 退 出 游 戏",
+                     "02:25:16.840 [t10] OCR-en(len=0)=",
+                     "02:25:17.701 [t10] 子窗 0x1C00C7A cls=RGSS Player title=\u0027鲁克斯利亚遗迹1.4  —CT汉化\u0027 rect=412,140,1096,822 client=1096x822 winAspect=1.3333 relL/T/R/B=92/30/92/8 px meanLuma=39.6 stdLuma=29.99 dark=0 white=0 colors=74",
+                     "02:25:17.702 [t10] 子窗OCR(len=338)=[GT 译 〗 Attention! This game is intended FOR ADULTS ONLY! O u must be over the age Of 1 8 tO continue past this poin oroad range Of sexual scenarios, but iS primarily focused 《 and NTR. ， sexual encounter scenes a re avoidable and can be sl\u003cipp AII characters a re fictional and a re over 1 8 yea rs Of age. ()T 译 〕 0 [GT 译 〕 Continu u it",
+                     "02:25:17.704   [t10] hostdesc   SUB hwnd=0x6806BC pid=52280 tid=51932 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xFB0A42 owner=0x0 rootOwner=0xFB0A42 style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "02:25:26.269 [t22] probeCheck tmpProbeDlls=0 tmpAll=0 gameProbeModules=0",
+                     "02:25:29.484 [t22] t+26.25s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=141.82 stdLuma=68.44 darkRatio=0.0053 nearWhite=0.0196 colors=2353",
+                     "02:25:29.485 [t22] OCR-zh(len=51)=0 克 斯 利 业 迹 三 酐 丿 ： 父 二 0 8 囗 5 0 新 的 游 戏 - 退 出 游 戏",
+                     "02:25:29.487 [t22] OCR-en(len=0)=",
+                     "02:25:30.295 [t22] 子窗 0x1C00C7A cls=RGSS Player title=\u0027鲁克斯利亚遗迹1.4  —CT汉化\u0027 rect=412,140,1096,822 client=1096x822 winAspect=1.3333 relL/T/R/B=92/30/92/8 px meanLuma=39.6 stdLuma=29.99 dark=0 white=0 colors=74",
+                     "02:25:30.297 [t22] 子窗OCR(len=338)=[GT 译 〗 Attention! This game is intended FOR ADULTS ONLY! O u must be over the age Of 1 8 tO continue past this poin oroad range Of sexual scenarios, but iS primarily focused 《 and NTR. ， sexual encounter scenes a re avoidable and can be sl\u003cipp AII characters a re fictional and a re over 1 8 yea rs Of age. ()T 译 〕 0 [GT 译 〕 Continu u it",
+                     "02:25:30.299   [t22] hostdesc   SUB hwnd=0x6806BC pid=52280 tid=51932 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xFB0A42 owner=0x0 rootOwner=0xFB0A42 style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "02:25:39.261 [t35] probeCheck tmpProbeDlls=0 tmpAll=0 gameProbeModules=0",
+                     "02:25:41.273 [t35] t+38.04s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=141.79 stdLuma=68.47 darkRatio=0.0053 nearWhite=0.0196 colors=2353",
+                     "02:25:41.275 [t35] OCR-zh(len=51)=0 克 斯 利 业 迹 三 酐 丿 ： 父 二 0 8 囗 5 0 新 的 游 戏 - 退 出 游 戏",
+                     "02:25:41.276 [t35] OCR-en(len=0)=",
+                     "02:25:42.152 [t35] 子窗 0x1C00C7A cls=RGSS Player title=\u0027鲁克斯利亚遗迹1.4  —CT汉化\u0027 rect=412,140,1096,822 client=1096x822 winAspect=1.3333 relL/T/R/B=92/30/92/8 px meanLuma=126.55 stdLuma=59.03 dark=0.006 white=0.0245 colors=2572",
+                     "02:25:42.153 [t35] 子窗OCR(len=0)=",
+                     "02:25:42.154   [t35] hostdesc   SUB hwnd=0x6806BC pid=52280 tid=51932 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xFB0A42 owner=0x0 rootOwner=0xFB0A42 style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "02:25:42.317 GTBox 日志关键行（关闭前）：\n[02:25:03] INFO  [接管检查] 扫描 271 个进程，可读路径 254，同名 0，未命中 Game.exe\n[02:25:03] INFO  [启动器追踪] 启动前快照：可见进程 271 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）\n[02:25:10] INFO  嵌入宽高比：客户区 1.333，窗口 1.269，启动 1.778 → 按原生比例等比",
+                     "02:25:43.049 关闭测试：host-UIA-关闭 0xFB0A42 sent=True；隔离游戏进程=53160",
+                     "02:25:46.383 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg=\u0027GTBox — 游戏翻译工作台\u0027 pid=52280",
+                     "02:25:46.384 关闭观察毫秒：gameGoneMs=345 hostGoneMs=346 mainForegroundMs=346",
+                     "02:25:46.722 finally 清理本次验收 GTBox PID=52280"
+                 ],
+    "close":  {
+                  "hostHwnd":  "0xFB0A42",
+                  "hostHwnds":  [
+                                    16452162
+                                ],
+                  "gamePidsBeforeClose":  [
+                                              53160
+                                          ],
+                  "appStillAliveBeforeClose":  true,
+                  "action":  "host-UIA-关闭 0xFB0A42",
+                  "sent":  true,
+                  "actionAt":  "2026-12-22T02:25:43.0489482+08:00",
+                  "observeMs":  1207,
+                  "gameGoneMs":  345,
+                  "hostGoneMs":  346,
+                  "mainForegroundMs":  346,
+                  "samples":  [
+                                  {
+                                      "ms":  346,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0x130676"
+                                  }
+                              ],
+                  "returnedToMain":  true,
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true,
+                                    "rect":  [
+                                                 320,
+                                                 110,
+                                                 1280,
+                                                 860
+                                             ]
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x130676",
+                                          "pid":  52280,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "mainButtonsAfterCount":  18
+              },
+    "after":  {
+                  "observedAt":  "2026-12-22T02:25:44.7569783+08:00",
+                  "appAlive":  true,
+                  "appPid":  52280,
+                  "appPath":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                  "oldHostWindowsAlive":  [
+
+                                          ],
+                  "hostVisibleTitles":  [
+
+                                        ],
+                  "residualGameProcesses":  [
+
+                                            ]
+              },
+    "finally":  {
+                    "at":  "2026-12-22T02:25:46.3856442+08:00",
+                    "killedGamePids":  [
+
+                                       ],
+                    "killedAppPid":  52280
+                },
+    "error":  "",
+    "status":  "observed",
+    "host":  {
+                 "hwnd":  "0xFB0A42",
+                 "hwndValue":  16452162,
+                 "pid":  52280,
+                 "process":  "GTBox",
+                 "title":  "GTBox · 鲁克斯利亚遗迹",
+                 "cls":  "HwndWrapper[GTBox;;3f75a555-3d5d-4bd4-b8da-fe21b72fb70a]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x130676",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "observedAtSec":  35.11,
+    "actions":  [
+
+                ],
+    "wait":  {
+                 "elapsedSec":  39.07,
+                 "hostAtSec":  0.01,
+                 "observedAtSec":  35.11,
+                 "observed":  true
+             },
+    "logKeyLines":  [
+                        "[02:25:03] INFO  [接管检查] 扫描 271 个进程，可读路径 254，同名 0，未命中 Game.exe",
+                        "[02:25:03] INFO  [启动器追踪] 启动前快照：可见进程 271 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）",
+                        "[02:25:10] INFO  嵌入宽高比：客户区 1.333，窗口 1.269，启动 1.778 → 按原生比例等比"
+                    ],
+    "finalResidual":  [
+                          {
+                              "ProcessId":  52280,
+                              "ParentProcessId":  42248,
+                              "Name":  "GTBox.exe",
+                              "ExecutablePath":  null
+                          }
+                      ],
+    "finishedAt":  "2026-12-22T02:25:47.0626692+08:00"
+}

@@ -1,0 +1,5 @@
+[FAIL] 注入脚本：单内联锚点拆译只改文本节点、保留原标签与原文映射
+[PASS] 通用 JSON 容错：尾逗号/注释的数组与对象可提取，严格 JSON 不变，坏 JSON/代码仍告警跳过  — 扫描 3 个文本文件，提取 6 条｜文件=dialogue/array.json,dialogue/object.json,dialogue/strict.json｜告警=dialogue/broken.json：Expected depth to be zero at the end of the JSON payload. There is an open JSON object or array that should be closed. LineNumber: 2 | BytePositionInLine: 31. | dialogue/code.json：'u' is an invalid start of a value. LineNumber: 0 | BytePositionInLine: 0. | 通用文本仅有限/非完整支持：只兜底扫描疑似正文/UI 的散装 JSON/CSV/TXT/KS/MD（已过滤日志、说明、模板、第三方库、颜色/路径/代码标识符等）；当前 6 条可能不是完整正文，改写后不一定被游戏读取。
+[PASS] 通用 JSON 容错：字符串里的 ,} 与 // 原样提取，注释文字不被当成正文  — dialogue/array.json::lines[0]=First array line. | dialogue/array.json::lines[1]=Second array line. | dialogue/object.json::quoted.literal=Keep ,} and // exactly. | dialogue/object.json::quoted.nested=Nested object text. | dialogue/strict.json::lines[0]=Strict JSON stays supported. | dialogue/strict.json::lines[1]=Another strict line.
+[PASS] 通用 JSON 回写：Extract/Apply 同一容错，尾逗号/注释规范化为严格 JSON，译文写入且其余内容不变  — 已更新 3 个文件、3 处文本｜arrayOk=True objectOk=True strictOk=True｜array={
+结果：通过 1449 / 1450  失败 1
