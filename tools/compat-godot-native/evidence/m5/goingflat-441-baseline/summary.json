@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "capture_file": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m5\\goingflat-441-baseline\\capture.jsonl",
+  "total_events": 32,
+  "text_applied_events": 0,
+  "bad_or_other_events": 0,
+  "readable_true": 32,
+  "readable_false": 0,
+  "nonempty_events": 9,
+  "empty_string_events": 23,
+  "unique_nonempty_texts": 9,
+  "by_hook": {
+    "Label::set_text": 32
+  },
+  "by_thread": {
+    "41904": 32
+  },
+  "unique_texts": [
+    {
+      "text": "ON THE RIG",
+      "count": 1,
+      "length": 10,
+      "first_call_index": null,
+      "first_tick_ms": 92006031,
+      "this": "0x1652E9CD010"
+    },
+    {
+      "text": "WAITING ON THE PHONE",
+      "count": 1,
+      "length": 20,
+      "first_call_index": null,
+      "first_tick_ms": 92006171,
+      "this": "0x1652CB24A20"
+    },
+    {
+      "text": "GOING\r\nFLAT",
+      "count": 1,
+      "length": 11,
+      "first_call_index": null,
+      "first_tick_ms": 92006218,
+      "this": "0x1652CFA8490"
+    },
+    {
+      "text": "Six months. One phone.",
+      "count": 1,
+      "length": 22,
+      "first_call_index": null,
+      "first_tick_ms": 92006218,
+      "this": "0x165275A9CF0"
+    },
+    {
+      "text": "BEFORE WE START",
+      "count": 1,
+      "length": 15,
+      "first_call_index": null,
+      "first_tick_ms": 92007593,
+      "this": "0x1652CB130A0"
+    },
+    {
+      "text": "Are you 18 or older?",
+      "count": 1,
+      "length": 20,
+      "first_call_index": null,
+      "first_tick_ms": 92007593,
+      "this": "0x1652CB1B080"
+    },
+    {
+      "text": "Going Flat is an adult story with explicit content.",
+      "count": 1,
+      "length": 51,
+      "first_call_index": null,
+      "first_tick_ms": 92007593,
+      "this": "0x1652DC7F030"
+    },
+    {
+      "text": "Yes, I'm 18 or older",
+      "count": 1,
+      "length": 20,
+      "first_call_index": null,
+      "first_tick_ms": 92007593,
+      "this": "0x16527236D70"
+    },
+    {
+      "text": "No",
+      "count": 1,
+      "length": 2,
+      "first_call_index": null,
+      "first_tick_ms": 92007593,
+      "this": "0x16539140040"
+    }
+  ],
+  "applied_events": []
+}

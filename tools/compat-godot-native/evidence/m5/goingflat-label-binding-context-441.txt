@@ -1,0 +1,69 @@
+--- around ref
+01622d24: xor      r8d, r8d
+01622d27: lea      r9, [rip + 0x36de0d5] ; [0x4d00e03] b'get_vertical_alignment'
+01622d2e: mov      qword ptr [rsp + 0x20], 0
+01622d37: mov      rdx, rax
+01622d3a: mov      ecx, 1
+01622d3f: call     0x142ac0980
+01622d44: movsxd   rax, dword ptr [rsp + 0x90]
+01622d4c: cmp      byte ptr [rbp + rax], 0
+01622d51: jne      0x141626a00
+01622d57: lea      rax, [rip - 0xdce] ; [0x1621f90]
+01622d5e: mov      rcx, rsi
+01622d61: mov      qword ptr [rsp + 0x90], 0
+01622d6d: mov      qword ptr [rsp + 0x98], 0
+01622d79: mov      qword ptr [rsp + 0xa0], 0
+01622d85: mov      qword ptr [rsp + 0x40], rax
+01622d8a: mov      qword ptr [rsp + 0x48], 0
+01622d93: call     0x143753370
+01622d98: mov      dword ptr [rsp + 0x28], 0
+01622da0: xor      r8d, r8d
+01622da3: lea      r9, [rip + 0x36de070] ; [0x4d00e1a] b'set_text'
+01622daa: mov      qword ptr [rsp + 0x20], 0
+01622db3: mov      rdx, rax
+--- around ref
+01622d27: lea      r9, [rip + 0x36de0d5] ; [0x4d00e03] b'get_vertical_alignment'
+01622d2e: mov      qword ptr [rsp + 0x20], 0
+01622d37: mov      rdx, rax
+01622d3a: mov      ecx, 1
+01622d3f: call     0x142ac0980
+01622d44: movsxd   rax, dword ptr [rsp + 0x90]
+01622d4c: cmp      byte ptr [rbp + rax], 0
+01622d51: jne      0x141626a00
+01622d57: lea      rax, [rip - 0xdce] ; [0x1621f90]
+01622d5e: mov      rcx, rsi
+01622d61: mov      qword ptr [rsp + 0x90], 0
+01622d6d: mov      qword ptr [rsp + 0x98], 0
+01622d79: mov      qword ptr [rsp + 0xa0], 0
+01622d85: mov      qword ptr [rsp + 0x40], rax
+01622d8a: mov      qword ptr [rsp + 0x48], 0
+01622d93: call     0x143753370
+01622d98: mov      dword ptr [rsp + 0x28], 0
+01622da0: xor      r8d, r8d
+01622da3: lea      r9, [rip + 0x36de070] ; [0x4d00e1a] b'set_text'
+01622daa: mov      qword ptr [rsp + 0x20], 0
+01622db3: mov      rdx, rax
+01622db6: mov      ecx, 1
+--- around ref
+01622d2e: mov      qword ptr [rsp + 0x20], 0
+01622d37: mov      rdx, rax
+01622d3a: mov      ecx, 1
+01622d3f: call     0x142ac0980
+01622d44: movsxd   rax, dword ptr [rsp + 0x90]
+01622d4c: cmp      byte ptr [rbp + rax], 0
+01622d51: jne      0x141626a00
+01622d57: lea      rax, [rip - 0xdce] ; [0x1621f90]
+01622d5e: mov      rcx, rsi
+01622d61: mov      qword ptr [rsp + 0x90], 0
+01622d6d: mov      qword ptr [rsp + 0x98], 0
+01622d79: mov      qword ptr [rsp + 0xa0], 0
+01622d85: mov      qword ptr [rsp + 0x40], rax
+01622d8a: mov      qword ptr [rsp + 0x48], 0
+01622d93: call     0x143753370
+01622d98: mov      dword ptr [rsp + 0x28], 0
+01622da0: xor      r8d, r8d
+01622da3: lea      r9, [rip + 0x36de070] ; [0x4d00e1a] b'set_text'
+01622daa: mov      qword ptr [rsp + 0x20], 0
+01622db3: mov      rdx, rax
+01622db6: mov      ecx, 1
+01622dbb: call     0x142ac0980

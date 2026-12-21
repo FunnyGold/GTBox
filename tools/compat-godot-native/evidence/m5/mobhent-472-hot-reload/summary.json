@@ -1,0 +1,1034 @@
+{
+  "schema": 1,
+  "capture_file": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m5\\mobhent-472-hot-reload\\capture.jsonl",
+  "total_events": 120,
+  "text_applied_events": 76,
+  "bad_or_other_events": 0,
+  "readable_true": 120,
+  "readable_false": 0,
+  "nonempty_events": 97,
+  "empty_string_events": 23,
+  "unique_nonempty_texts": 22,
+  "by_hook": {
+    "Label::set_text": 120
+  },
+  "by_thread": {
+    "28328": 120
+  },
+  "unique_texts": [
+    {
+      "text": "08:00",
+      "count": 51,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 94088796,
+      "this": "0x23BFC4AEA00"
+    },
+    {
+      "text": "Monday, 1 September · morning",
+      "count": 25,
+      "length": 30,
+      "first_call_index": null,
+      "first_tick_ms": 94088812,
+      "this": "0x23BFB434CE0"
+    },
+    {
+      "text": "Tap anywhere or pull the bar up",
+      "count": 2,
+      "length": 31,
+      "first_call_index": null,
+      "first_tick_ms": 94088812,
+      "this": "0x23BFB430060"
+    },
+    {
+      "text": "Drag icons around. Drop one on another to make a folder.",
+      "count": 1,
+      "length": 56,
+      "first_call_index": null,
+      "first_tick_ms": 94088390,
+      "this": "0x23BFB27F790"
+    },
+    {
+      "text": "CHAT",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 94088390,
+      "this": "0x23BFB837030"
+    },
+    {
+      "text": "GALLERY",
+      "count": 1,
+      "length": 7,
+      "first_call_index": null,
+      "first_tick_ms": 94088421,
+      "this": "0x23BFCD15470"
+    },
+    {
+      "text": "FEED",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 94088421,
+      "this": "0x23BFC227EF0"
+    },
+    {
+      "text": "CHAPTERS",
+      "count": 1,
+      "length": 8,
+      "first_call_index": null,
+      "first_tick_ms": 94088421,
+      "this": "0x23BFB3246F0"
+    },
+    {
+      "text": "SAVES",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 94088421,
+      "this": "0x23BFC348730"
+    },
+    {
+      "text": "COMMUNITY",
+      "count": 1,
+      "length": 9,
+      "first_call_index": null,
+      "first_tick_ms": 94088421,
+      "this": "0x23BFC2100A0"
+    },
+    {
+      "text": "SHOPPING",
+      "count": 1,
+      "length": 8,
+      "first_call_index": null,
+      "first_tick_ms": 94088421,
+      "this": "0x23BFCBAC820"
+    },
+    {
+      "text": "SYSTEM",
+      "count": 1,
+      "length": 6,
+      "first_call_index": null,
+      "first_tick_ms": 94088421,
+      "this": "0x23BFCBAE2C0"
+    },
+    {
+      "text": "GAMES",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 94088421,
+      "this": "0x23BFCBAF4D0"
+    },
+    {
+      "text": "RELATIONS",
+      "count": 1,
+      "length": 9,
+      "first_call_index": null,
+      "first_tick_ms": 94088421,
+      "this": "0x23BFCBB06E0"
+    },
+    {
+      "text": "1",
+      "count": 1,
+      "length": 1,
+      "first_call_index": null,
+      "first_tick_ms": 94088796,
+      "this": "0x23BFC375140"
+    },
+    {
+      "text": "OPEN APPS",
+      "count": 1,
+      "length": 9,
+      "first_call_index": null,
+      "first_tick_ms": 94088796,
+      "this": "0x23BFBA61430"
+    },
+    {
+      "text": "Nothing opened yet",
+      "count": 1,
+      "length": 18,
+      "first_call_index": null,
+      "first_tick_ms": 94088796,
+      "this": "0x23BFCB406A0"
+    },
+    {
+      "text": "4G",
+      "count": 1,
+      "length": 2,
+      "first_call_index": null,
+      "first_tick_ms": 94088796,
+      "this": "0x23BFCB41020"
+    },
+    {
+      "text": "18+",
+      "count": 1,
+      "length": 3,
+      "first_call_index": null,
+      "first_tick_ms": 94088812,
+      "this": "0x23BFB435670"
+    },
+    {
+      "text": "This game contains sexual content, explicit images and adult themes, including infidelity and NTR. It is intended for adults only. Infidelity and NTR are optional — your choices decide whether they happen.",
+      "count": 1,
+      "length": 207,
+      "first_call_index": null,
+      "first_tick_ms": 94088812,
+      "this": "0x23BFB436000"
+    },
+    {
+      "text": "All characters are fictional and 18 years of age or older. Any resemblance to real people is coincidental.",
+      "count": 1,
+      "length": 106,
+      "first_call_index": null,
+      "first_tick_ms": 94088812,
+      "this": "0x23BFB4309F0"
+    },
+    {
+      "text": "By continuing, you confirm that you are at least 18 years old (or the age of majority where you live) and that viewing such content is legal for you.",
+      "count": 1,
+      "length": 149,
+      "first_call_index": null,
+      "first_tick_ms": 94088812,
+      "this": "0x23BFB436990"
+    }
+  ],
+  "applied_events": [
+    {
+      "seq": 32,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94088796,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 34,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94088796,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 41,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94088812,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 43,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94088812,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 旧日期"
+    },
+    {
+      "seq": 53,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94089984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 55,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94089984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 57,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94089984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 旧日期"
+    },
+    {
+      "seq": 59,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94090984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 61,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94090984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 63,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94090984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 旧日期"
+    },
+    {
+      "seq": 65,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94091984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 67,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94091984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 69,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94091984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 旧日期"
+    },
+    {
+      "seq": 71,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94092984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 73,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94092984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 75,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94092984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 旧日期"
+    },
+    {
+      "seq": 77,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94093984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 79,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94093984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 81,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94093984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 旧日期"
+    },
+    {
+      "seq": 83,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94094984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 85,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94094984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 87,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94094984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 旧日期"
+    },
+    {
+      "seq": 89,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94095984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 91,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94095984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 93,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94095984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 旧日期"
+    },
+    {
+      "seq": 95,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94096984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 97,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94096984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 99,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94096984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 旧日期"
+    },
+    {
+      "seq": 101,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94097984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 103,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94097984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 105,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94097984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 旧日期"
+    },
+    {
+      "seq": 107,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94098984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 109,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94098984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 111,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94098984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 旧日期"
+    },
+    {
+      "seq": 113,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94099984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 115,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94099984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 117,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94099984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 旧日期"
+    },
+    {
+      "seq": 119,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94100984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 121,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94100984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 123,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94100984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 旧日期"
+    },
+    {
+      "seq": 125,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94101984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 127,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94101984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 旧译"
+    },
+    {
+      "seq": 129,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94101984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 旧日期"
+    },
+    {
+      "seq": 131,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94102984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 133,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94102984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 135,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94102984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 新日期"
+    },
+    {
+      "seq": 137,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94103984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 139,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94103984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 141,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94103984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 新日期"
+    },
+    {
+      "seq": 143,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94104984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 145,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94104984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 147,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94104984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 新日期"
+    },
+    {
+      "seq": 149,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94105984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 151,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94105984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 153,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94105984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 新日期"
+    },
+    {
+      "seq": 155,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94106984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 157,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94106984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 159,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94106984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 新日期"
+    },
+    {
+      "seq": 161,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94107984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 163,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94107984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 165,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94107984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 新日期"
+    },
+    {
+      "seq": 167,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94108984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 169,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94108984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 171,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94108984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 新日期"
+    },
+    {
+      "seq": 173,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94109984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 175,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94109984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 177,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94109984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 新日期"
+    },
+    {
+      "seq": 179,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94110984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 181,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94110984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 183,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94110984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 新日期"
+    },
+    {
+      "seq": 185,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94111984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 187,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94111984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 189,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94111984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 新日期"
+    },
+    {
+      "seq": 191,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94112984,
+      "hook": "Label::set_text",
+      "this": "0x23BFC4AEA00",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 193,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94112984,
+      "hook": "Label::set_text",
+      "this": "0x23BFBAAAD40",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 新译"
+    },
+    {
+      "seq": 195,
+      "pid": 24348,
+      "tid": 28328,
+      "tick_ms": 94112984,
+      "hook": "Label::set_text",
+      "this": "0x23BFB434CE0",
+      "map_index": 1,
+      "length": 18,
+      "text": "9月1日 新日期"
+    }
+  ]
+}

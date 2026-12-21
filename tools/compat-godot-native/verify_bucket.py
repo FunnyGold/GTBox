@@ -29,6 +29,18 @@ BUCKETS = [
             ("Label::set_text", 0x18911D0, 14, "415741565756534883ec404889cb"),
         ],
     },
+    {
+        "id": "godot_4_4_1_goingflat_x64", "sample": "GoingFlat.exe (Godot 4.4.1.stable.official)", "sha256": "6E1B3B97655176F1E3FF6852F82CE4ED868DE1A7E1715813DBE575DEA190A23A",
+        "file_size": 682295936, "image_size": 98934784,
+        "hooks": [
+            # 绑定锚点: Label::_bind_methods RVA0x1622b40; lea member ptr at0x1622d57 ->0x1621f90, "set_text" at0x1622da3。
+            # RichTextLabel::_bind_methods RVA0x16b94c0; helper(rax=target,rcx=name) at0x16b986f add_text /0x16b98a1 set_text /0x16bbab9 append_text。
+            ("RichTextLabel::add_text", 0x16B6A60, 19, "4157415641554154555756534881ec88000000"),
+            ("RichTextLabel::append_text", 0x16C53D0, 19, "4157415641554154555756534881ecf8020000"),
+            ("RichTextLabel::set_text", 0x16CD600, 19, "5756534883ec204889d6488b124889cb4885d2"),
+            ("Label::set_text", 0x1621F90, 17, "4154555756534883ec40488db968090000"),
+        ],
+    },
 ]
 
 

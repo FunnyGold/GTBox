@@ -59,7 +59,7 @@ def main():
                     print("  RAWPRINT " + printable(ctx)[:400])
                     if enc == "utf16le":
                         s = ctx[: len(ctx) // 2 * 2].decode("utf-16le", "replace")
-                        print("  UTF16 " + "".join(ch if ch >= 32 else "." for ch in s)[:260])
+                        print("  UTF16 " + "".join(ch if ord(ch) >= 32 else "." for ch in s)[:260])
                     start = i + max(1, len(pat))
         if args.utf16_list:
             for m in re.finditer(rb"(?:[\x20-\x7e]\x00){8,}", data):

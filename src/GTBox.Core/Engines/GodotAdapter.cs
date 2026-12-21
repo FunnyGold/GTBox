@@ -27,6 +27,54 @@ public sealed class GodotI18nRuntime
 }
 
 /// <summary>
+/// Godot 写回覆盖统计（2026-12-22）：让「已填译文 N 条 / 实际写入 M 条 / 跳过未匹配 K 条」可对账。
+/// 以前安全文本模式只报告改了哪些文件，Mobhent 已译 8693 实际只写 7987（少 706）在日志里完全看不出来；
+/// 同时把非白名单的 .tscn/.tres（文本场景/资源，需 Godot 资源系统重建）与
+/// 二进制 .gdc/.scn/.res 分开按扩展名计数，不再统称「二进制资源」。
+/// </summary>
+public sealed class GodotPatchStats
+{
+    /// <summary>已填译文总数（HasTranslation；含中文空白与与原文相同的条目）。</summary>
+    public int FilledTotal { get; set; }
+    /// <summary>译文与原文相同、无需写入的条数。</summary>
+    public int SameAsOriginal { get; set; }
+    /// <summary>File 既不是 pck| 也不是 i18n/ 的已填译文条数（写回器不处理）。</summary>
+    public int NonPckFilled { get; set; }
+    /// <summary>实际写入（进入本次成功落盘结果）的译文条数，与 PatchResult.ValuesChanged 对账。</summary>
+    public int Written { get; set; }
+    /// <summary>补丁文件是否已成功原子替换落盘（false 时 Build 不得报告成功）。</summary>
+    public bool Committed { get; set; }
+    public int I18nFilled { get; set; }
+    public int I18nWritten { get; set; }
+    /// <summary>项目全部条目的扩展名分布（pck| 条目取 ".ext"；i18n 表为 "i18n/*.json"；其它为 "非pck"）。</summary>
+    public SortedDictionary<string, int> AllByExt { get; } = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>已填译文的扩展名分布。</summary>
+    public SortedDictionary<string, int> FilledByExt { get; } = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>实际写入的扩展名分布。</summary>
+    public SortedDictionary<string, int> WrittenByExt { get; } = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>已填但未写入的原因 → 条数。</summary>
+    public SortedDictionary<string, int> UnwrittenByReason { get; } = new(StringComparer.Ordinal);
+    /// <summary>非安全白名单的 pck 条目：全部条数（含未翻译）按扩展名。</summary>
+    public SortedDictionary<string, int> UnsafeAllByExt { get; } = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>非安全白名单的 pck 条目：已填译文条数按扩展名。</summary>
+    public SortedDictionary<string, int> UnsafeFilledByExt { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public void AddReason(string reason, int count = 1)
+    {
+        if (count <= 0) return;
+        UnwrittenByReason.TryGetValue(reason, out var n);
+        UnwrittenByReason[reason] = n + count;
+    }
+
+    public void AddWritten(string extLabel, int count)
+    {
+        if (count <= 0) return;
+        WrittenByExt.TryGetValue(extLabel, out var n);
+        WrittenByExt[extLabel] = n + count;
+    }
+}
+
+/// <summary>
 /// Godot 游戏：读 <c>*.pck</c> 或 exe 末尾内嵌的 pck，**可写回**（重打包 pck；内嵌 pck 会整体重写 exe，写前备份）。
 ///
 /// 文本来源：
@@ -551,7 +599,8 @@ public sealed class GodotAdapter : IEngineAdapter
     /// 跳过 <c>.gdc/.scn/.res</c> 二进制（4.5+/4.6 的重压缩/定长替换可能改坏资源；安全副本补丁走这个模式）。
     /// </summary>
     public PatchResult ApplyCore(GameEntry game, TranslationProject project, PatchOptions options,
-        IProgress<string>? progress, CancellationToken ct, bool mergeI18nInPlace, bool safeTextOnly = false)
+        IProgress<string>? progress, CancellationToken ct, bool mergeI18nInPlace, bool safeTextOnly = false,
+        GodotPatchStats? statsArg = null)
     {
         var result = new PatchResult();
         var found = FindPack(game, out var packError);
@@ -571,14 +620,56 @@ public sealed class GodotAdapter : IEngineAdapter
             .Where(s => s.HasTranslation && s.Original != s.Translated && s.File.StartsWith("pck|"))
             .GroupBy(s => s.File, StringComparer.OrdinalIgnoreCase)
             .ToList();
+        // 覆盖统计：按「所有已填译文」对账（不只是进入写回循环的 pck| 组），
+        // 这样非白名单、i18n、键名/未匹配等每一类都能在警告里看到条数。
+        var stats = statsArg ?? new GodotPatchStats();
+        foreach (var seg in project.Segments)
+        {
+            var file = seg.File ?? "";
+            var label = ExtLabel(file);
+            Inc(stats.AllByExt, label);
+            var isPck = file.StartsWith("pck|", StringComparison.OrdinalIgnoreCase);
+            if (isPck)
+            {
+                var entryExt = Ext(file["pck|".Length..]);
+                var key = string.IsNullOrEmpty(entryExt) ? "(无扩展名)" : entryExt;
+                if (!SafeTextExt.Contains(key)) Inc(stats.UnsafeAllByExt, key);
+            }
+            if (!seg.HasTranslation) continue;
+            stats.FilledTotal++;
+            Inc(stats.FilledByExt, label);
+            var same = seg.Original == seg.Translated;
+            if (isPck)
+            {
+                var entryExt = Ext(file["pck|".Length..]);
+                var key = string.IsNullOrEmpty(entryExt) ? "(无扩展名)" : entryExt;
+                if (!SafeTextExt.Contains(key)) Inc(stats.UnsafeFilledByExt, key);
+            }
+            else if (file.StartsWith("i18n/", StringComparison.OrdinalIgnoreCase)) stats.I18nFilled++;
+            else stats.NonPckFilled++;
+            if (same)
+            {
+                stats.SameAsOriginal++;
+                stats.AddReason("译文与原文相同（无需写入）");
+                continue;
+            }
+            if (isPck)
+            {
+                var entryExt = Ext(file["pck|".Length..]);
+                var key = string.IsNullOrEmpty(entryExt) ? "(无扩展名)" : entryExt;
+                if (!SafeTextExt.Contains(key))
+                    stats.AddReason("不在安全写回白名单（未尝试写入，保持原文）");
+            }
+            else if (!file.StartsWith("i18n/", StringComparison.OrdinalIgnoreCase))
+            {
+                stats.AddReason("非 pck|/i18n/ 来源（写回器不处理）");
+            }
+        }
         // 安全文本模式：只留下纯文本条目组（.json/.csv/.txt/.po…）；二进制 .gdc/.scn/.res 整组排除，
         // 不进入下面的「解压-改-重压缩」或「定长替换」路径。
         var groups = safeTextOnly
             ? allGroups.Where(g => IsSafeTextEntry(g.Key["pck|".Length..])).ToList()
             : allGroups;
-        var skippedUnsafeGroups = safeTextOnly ? allGroups.Count - groups.Count : 0;
-        var skippedUnsafeSegments = skippedUnsafeGroups == 0 ? 0 : allGroups.Where(g => !IsSafeTextEntry(g.Key["pck|".Length..])).Sum(g => g.Count());
-
         // i18n 表：不做字符串替换，而是生成目标语言的整张表（键 = 原文哈希）
         var i18nSegs = project.Segments
             .Where(s => s.HasTranslation && s.Original != s.Translated &&
@@ -593,6 +684,7 @@ public sealed class GodotAdapter : IEngineAdapter
         {
             result.Warnings.Add($"标准 Godot 编译 i18n（.translation，{i18nRuntime.CompiledTranslations.Count} 个）：" +
                                 $"纯文本安全副本不能修改编译翻译表；已跳过 {i18nSegs.Count} 条 i18n 译文，写入 i18n/*.json 源表不会在游戏生效。");
+            stats.AddReason("标准编译翻译表 .translation 不可纯文本写入", i18nSegs.Count);
             i18nSegs.Clear();
         }
 
@@ -616,6 +708,7 @@ public sealed class GodotAdapter : IEngineAdapter
                     if (!builtinSource)
                     {
                         result.Warnings.Add($"{rel}：pck 里没有这张语言表，已跳过");
+                        stats.AddReason("pck 中缺少对应语言表", byFile.Count());
                         continue;
                     }
                     // 自读 JSON 的游戏若目标语言表尚未随包发布：新建整张目标语言表。
@@ -629,12 +722,13 @@ public sealed class GodotAdapter : IEngineAdapter
                 catch (Exception ex)
                 {
                     result.Warnings.Add($"{writeRel}：语言表解析失败（{ex.Message}），已跳过");
+                    stats.AddReason("语言表解析失败", byFile.Count());
                     continue;
                 }
                 int n = 0;
                 foreach (var seg in byFile)
                 {
-                    if (!builtinSource && table[seg.Locator] is null) continue;
+                    if (!builtinSource && table[seg.Locator] is null) { stats.AddReason("语言表中没有对应键"); continue; }
                     table[seg.Locator] = seg.Translated;
                     n++;
                 }
@@ -646,6 +740,8 @@ public sealed class GodotAdapter : IEngineAdapter
                 pending[writeRel] = Encoding.UTF8.GetBytes(json);
                 result.FilesChanged++;
                 result.ValuesChanged += n;
+                stats.AddWritten(I18nLabel, n);
+                stats.I18nWritten += n;
                 if (builtinSource)
                 {
                     progress?.Report($"{writeRel}：写入 {n} 条译文（英文内置、不读 en.json，改为合并目标语言表；需在游戏内切换语言）");
@@ -670,14 +766,18 @@ public sealed class GodotAdapter : IEngineAdapter
             pending[i18nTarget] = Encoding.UTF8.GetBytes(json);
             result.FilesChanged++;
             result.ValuesChanged += i18nSegs.Count;
+            stats.AddWritten(I18nLabel, i18nSegs.Count);
+            stats.I18nWritten += i18nSegs.Count;
             progress?.Report($"{i18nTarget}：写入 {i18nSegs.Count} 条译文（新建/更新语言表）");
         }
 
         if (groups.Count == 0 && pending.Count == 0)
         {
-            result.Warnings.Add(safeTextOnly && skippedUnsafeSegments > 0
-                ? $"安全文本模式：没有可写入的纯文本译文（已跳过 {skippedUnsafeGroups} 个二进制资源共 {skippedUnsafeSegments} 条，不改 .gdc/.scn/.res）"
+            stats.Written = 0;
+            result.Warnings.Add(safeTextOnly
+                ? "安全文本模式：没有可写入的纯文本译文（非白名单类型/未匹配明细见下，不改写、不重压缩）"
                 : "没有需要写回的译文");
+            AddCoverageWarnings(result, stats, safeTextOnly);
             return result;
         }
         var skippedBinary = 0;
@@ -691,7 +791,7 @@ public sealed class GodotAdapter : IEngineAdapter
             {
                 // 二进制资源：只做"定长替换"，长度不变 → 不需要重建变体表
                 var binEntry = pck.Find(entryPath);
-                if (binEntry is null) { result.Warnings.Add($"{entryPath}：pck 里没有这个文件，跳过"); continue; }
+                if (binEntry is null) { result.Warnings.Add($"{entryPath}：pck 里没有这个文件，跳过"); stats.AddReason("pck 中缺少对应条目", group.Count()); continue; }
                 var binRaw = pck.ReadData(binEntry);
                 // 压缩脚本：解压后改明文，改完再压回去（头 12 字节原样，解压后大小不变）
                 byte[]? gdcHeader = null;
@@ -700,9 +800,9 @@ public sealed class GodotAdapter : IEngineAdapter
                 var mutated = (byte[])bin.Clone();
                 foreach (var seg in group)
                 {
-                    if (seg.Kind == "other") { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 键名，跳过"); continue; }
-                    if (!TryParseOffset(seg.Locator, out var offset, out var byteLen)) { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 偏移无效，跳过"); continue; }
-                    if (offset < 0 || offset + byteLen > mutated.Length) { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 偏移越界，跳过"); continue; }
+                    if (seg.Kind == "other") { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 键名，跳过"); stats.AddReason("键名（不写回）"); continue; }
+                    if (!TryParseOffset(seg.Locator, out var offset, out var byteLen)) { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 偏移无效，跳过"); stats.AddReason("偏移无效"); continue; }
+                    if (offset < 0 || offset + byteLen > mutated.Length) { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 偏移越界，跳过"); stats.AddReason("偏移越界"); continue; }
 
                     var field = mutated.AsSpan(offset, byteLen);
                     // 长度前缀可能把尾部 NUL 也算进去了：把 NUL 尾巴留着，只在可见部分写译文
@@ -710,10 +810,10 @@ public sealed class GodotAdapter : IEngineAdapter
                     for (int k = byteLen - 1; k >= 0 && field[k] == 0; k--) nulTail++;
                     var visible = field[..(byteLen - nulTail)];
                     var origText = Encoding.UTF8.GetString(visible);
-                    if (origText != seg.Original) { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 原文不匹配，跳过"); continue; }        // 原文对不上（偏移过期/误判），绝不改
+                    if (origText != seg.Original) { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 原文不匹配，跳过"); stats.AddReason("二进制资源原文不匹配"); continue; }        // 原文对不上（偏移过期/误判），绝不改
 
                     var newBytes = Encoding.UTF8.GetBytes(seg.Translated);
-                    if (newBytes.Length > visible.Length) { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 译文超出定长字段"); tooLong++; continue; }
+                    if (newBytes.Length > visible.Length) { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 译文超出定长字段"); stats.AddReason("译文超出定长字段（.scn/.res 定长替换放不下）"); tooLong++; continue; }
                     newBytes.CopyTo(field);
                     for (int k = newBytes.Length; k < visible.Length; k++) field[k] = (byte)' ';   // 空格补齐
                     binaryChanged++;
@@ -723,27 +823,29 @@ public sealed class GodotAdapter : IEngineAdapter
                     pending[binEntry.Path.TrimStart('/')] =
                                 gdcHeader is null ? mutated : GodotScriptBin.Wrap(gdcHeader, mutated);
                     result.FilesChanged++;
+                    stats.AddWritten(ext, binaryChanged);
                     progress?.Report($"{entryPath}：{binaryChanged} 处（定长替换）");
                 }
                 continue;
             }
             if (!TextExt.Contains(ext))
             {
+                stats.AddReason("文件类型不支持写回", group.Count());
                 skippedBinary += group.Count();
                 continue;
             }
             var entry = pck.Find(entryPath);
-            if (entry is null) { result.Warnings.Add($"{entryPath}：pck 里没有这个文件，跳过"); continue; }
+            if (entry is null) { result.Warnings.Add($"{entryPath}：pck 里没有这个文件，跳过"); stats.AddReason("pck 中缺少对应条目", group.Count()); continue; }
 
             var text = Encoding.UTF8.GetString(entry.Data.Length > 0 ? entry.Data : pck.ReadData(entry));
             var updated = text;
             int changed = 0;
             foreach (var seg in group)
             {
-                if (seg.Kind == "other") { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 键名，跳过"); continue; }      // 键名不动
+                if (seg.Kind == "other") { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 键名，跳过"); stats.AddReason("键名（不写回）"); continue; }      // 键名不动
                 var needle = SerializeLiteral(seg.Original);
                 var replacement = SerializeLiteral(seg.Translated);
-                if (!updated.Contains(needle, StringComparison.Ordinal)) { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 找不到原文，跳过"); continue; }
+                if (!updated.Contains(needle, StringComparison.Ordinal)) { if (options.PreviewOnly) result.Warnings.Add($"{seg.File} · {seg.Locator} 找不到原文，跳过"); stats.AddReason("原文在文本中未匹配到（转义/重复/序列化写法不同）"); continue; }
                 updated = updated.Replace(needle, replacement, StringComparison.Ordinal);
                 changed++;
             }
@@ -755,6 +857,7 @@ public sealed class GodotAdapter : IEngineAdapter
                 catch (Exception ex)
                 {
                     result.Warnings.Add($"{entryPath}：替换后 JSON 不合法，已放弃（{ex.Message}）");
+                    stats.AddReason("替换后 JSON 不合法（整文件放弃）", changed);
                     continue;
                 }
             }
@@ -762,6 +865,7 @@ public sealed class GodotAdapter : IEngineAdapter
             pending[entry.Path.TrimStart('/')] = Encoding.UTF8.GetBytes(updated);
             result.ValuesChanged += changed;
             result.FilesChanged++;
+            stats.AddWritten(ext, changed);
             progress?.Report($"{entryPath}：{changed} 处");
         }
 
@@ -773,11 +877,10 @@ public sealed class GodotAdapter : IEngineAdapter
             result.Warnings.Add($"已用定长替换改写 .scn/.res 里的 {binaryChanged} 条文本（长度不变，多余部分补空格）。");
         if (skippedBinary > 0)
             result.Warnings.Add($"有 {skippedBinary} 条译文所在的文件类型不支持写回，已跳过。");
-        if (skippedUnsafeSegments > 0)
-            result.Warnings.Add($"安全文本模式：已跳过 {skippedUnsafeGroups} 个二进制资源（.gdc/.scn/.res）共 {skippedUnsafeSegments} 条译文，" +
-                                "这些条目保持原样、不改写不重压缩（需要它们显示中文需等 native hook / 专用方案）。");
+        stats.Written = result.ValuesChanged;
         if (pending.Count == 0)
         {
+            AddCoverageWarnings(result, stats, safeTextOnly);
             result.Warnings.Add("没有可写回的内容（文本条目里没匹配到原文，或都落在 .scn/.res 里）。");
             return result;
         }
@@ -858,9 +961,11 @@ public sealed class GodotAdapter : IEngineAdapter
                 catch { }
             }
             File.Move(temp, source, overwrite: true);
+            stats.Committed = true;
         }
         catch (Exception ex)
         {
+            stats.Written = 0;
             result.Warnings.Add("重打包 pck 失败，原文件未修改：" + ex.Message);
             try { if (File.Exists(temp)) File.Delete(temp); } catch { }
             return result;
@@ -872,7 +977,93 @@ public sealed class GodotAdapter : IEngineAdapter
 
         result.Warnings.Add($"已重打包 {Path.GetFileName(source)}，改了 {pending.Count} 个文本文件。" +
                             (result.BackupId is null ? "" : $"（备份：{result.BackupId}）"));
+        AddCoverageWarnings(result, stats, safeTextOnly);
         return result;
+    }
+
+    private const string I18nLabel = "i18n/*.json";
+
+    private static void Inc(SortedDictionary<string, int> map, string key, int n = 1)
+    {
+        map.TryGetValue(key, out var old);
+        map[key] = old + n;
+    }
+
+    /// <summary>统计用扩展名标签：pck| 条目为 ".ext"；i18n 表为 "i18n/*.json"；其它来源单独标出。</summary>
+    private static string ExtLabel(string file)
+    {
+        if (file.StartsWith("pck|", StringComparison.OrdinalIgnoreCase))
+        {
+            var ext = Ext(file["pck|".Length..]);
+            return string.IsNullOrEmpty(ext) ? "(无扩展名)" : ext;
+        }
+        if (file.StartsWith("i18n/", StringComparison.OrdinalIgnoreCase)) return I18nLabel;
+        return "非pck/i18n来源";
+    }
+
+    /// <summary>非白名单扩展名的准确类型描述（不再把 .tscn/.tres 文本场景/资源统称二进制资源）。</summary>
+    private static string NonSafeKindText(string ext) => ext switch
+    {
+        ".gdc" => "二进制编译脚本 .gdc",
+        ".scn" => "二进制场景 .scn",
+        ".res" => "二进制资源 .res",
+        ".tscn" => "文本场景 .tscn（文本格式，非 .gdc/.scn/.res，但需 Godot 资源系统重建）",
+        ".tres" => "文本资源 .tres（文本格式，非 .gdc/.scn/.res，但需 Godot 资源系统重建）",
+        ".gd" => "GDScript 源码 .gd",
+        ".translation" or ".remap" => "编译翻译表（.translation/.remap）",
+        "(无扩展名)" => "无扩展名条目",
+        _ => "其它非白名单 " + ext
+    };
+
+    /// <summary>
+    /// 安全副本（safeTextOnly）如实告警：已填 N 条中实际写入 M 条、跳过/未匹配 K 条（按原因），
+    /// 并分别按扩展名说明 .tscn/.tres（文本场景/资源，需资源系统重建）与 .gdc/.scn/.res（二进制）等非白名单类型。
+    /// 旧全量写回模式不追加这些警告，避免改变既有行为与测试口径。
+    /// </summary>
+    private static void AddCoverageWarnings(PatchResult result, GodotPatchStats stats, bool safeTextOnly)
+    {
+        if (!safeTextOnly) return;
+        var written = stats.Written;
+        var unwritten = Math.Max(0, stats.FilledTotal - written);
+        var parts = stats.UnwrittenByReason.Where(kv => kv.Value > 0)
+            .OrderByDescending(kv => kv.Value).ThenBy(kv => kv.Key, StringComparer.Ordinal)
+            .Select(kv => $"{kv.Key} {kv.Value} 条").ToList();
+        var reasonSum = stats.UnwrittenByReason.Values.Sum();
+        if (unwritten > reasonSum) parts.Add($"其它未归类 {unwritten - reasonSum} 条");
+        result.Warnings.Add($"已填译文 {stats.FilledTotal} 条：实际写入 {written} 条，跳过/未匹配 {unwritten} 条" +
+            (unwritten > 0 && parts.Count > 0 ? "（" + string.Join("；", parts) + "）" : "") + "。");
+
+        var total = stats.AllByExt.Values.Sum();
+        if (total == 0) return;
+        result.Warnings.Add("安全文本模式项目条目按扩展名（全部 " + total + " 条）：" +
+            string.Join("、", stats.AllByExt.OrderByDescending(kv => kv.Value).ThenBy(kv => kv.Key, StringComparer.Ordinal)
+                .Select(kv => $"{kv.Key} {kv.Value} 条")) + "。");
+
+        int unsafeTotal = stats.UnsafeAllByExt.Values.Sum();
+        int unsafeFilled = stats.UnsafeFilledByExt.Values.Sum();
+        if (unsafeTotal > 0)
+        {
+            var unsafeParts = stats.UnsafeAllByExt.OrderByDescending(kv => kv.Value).ThenBy(kv => kv.Key, StringComparer.Ordinal)
+                .Select(kv =>
+                {
+                    stats.UnsafeFilledByExt.TryGetValue(kv.Key, out var filled);
+                    return $"{NonSafeKindText(kv.Key)} {kv.Value} 条（其中已填译文 {filled} 条，本次不写入、保持原文）";
+                });
+            result.Warnings.Add($"非安全写回白名单的条目共 {unsafeTotal} 条：{string.Join("、", unsafeParts)}。" +
+                "安全文本白名单只含 .json/.csv/.txt/.tsv/.po/.pot 等纯文本与 i18n 表；" +
+                ".tscn/.tres 是文本场景/资源格式（不是二进制 .gdc/.scn/.res，但需要 Godot 资源系统重建，安全副本不改写）；" +
+                ".gdc/.scn/.res 是编译脚本/二进制场景/二进制资源，同样不改写、不重压缩。");
+        }
+
+        int unfilled = total - stats.FilledTotal;
+        if (unfilled > 0)
+        {
+            int untranslatedUnsafe = Math.Max(0, unsafeTotal - unsafeFilled);
+            int untranslatedOther = Math.Max(0, unfilled - untranslatedUnsafe);
+            result.Warnings.Add($"项目共 {total} 条，只有 {stats.FilledTotal} 条已填译文，其余 {unfilled} 条尚未翻译（不写入）：" +
+                $"其中非白名单类型 {untranslatedUnsafe} 条（安全副本不会写回，即使以后翻译也需原生桥/专用方案）、" +
+                $"白名单或 i18n 共 {untranslatedOther} 条（可安全写回，待翻译）。");
+        }
     }
 
     /// <summary>解析 Locator 里的 "o<偏移>:<字节长度>"。</summary>

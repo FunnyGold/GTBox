@@ -1,0 +1,10 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch • uo.38.2kfi Sunmeadow Ranch Every update, every scene and every new feature is bLüt my spare tüne. Follow the development on Patroon to see the newest updates ft•st, and to help fund better hardware for making this game — and the ones af-W• it. [GTiÄlJiit) www.patrean.com/c/ChunchunmaruDev
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	850	249	95	13	• uo.38.2kfi
+BOX	629	384	444	15	Sunmeadow Ranch Every update,
+BOX	563	415	474	15	every scene and every new feature is bLüt my spare tüne.
+BOX	534	455	532	14	Follow the development on Patroon to see the newest updates ft•st, and to
+BOX	545	482	510	14	help fund better hardware for making this game — and the ones af-W• it.
+BOX	710	607	87	22	[GTiÄlJiit)
+BOX	683	662	234	13	www.patrean.com/c/ChunchunmaruDev

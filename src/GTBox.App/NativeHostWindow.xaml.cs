@@ -123,6 +123,16 @@ public partial class NativeHostWindow : Window
         Closed += (_, _) => { try { _hwndWatch?.Stop(); } catch { } };
     }
 
+    /// <summary>
+    /// RGSS VX Ace 运行时注入改为显式 opt-in：只有 GTBOX_RGSS_INJECT=1 才自动加载探针。
+    /// 背景（2026-12-22）：探针 DLL（GTBoxRgssProbe32.dll）在嵌入后约 4s 被远程线程 LoadLibrary 进游戏进程；
+    /// 对鲁克斯利亚遗迹（RGSS300，4:3 640×480）会偶发让内嵌 RGSS Player 永久停在黑屏，
+    /// 而同一副本 GTBOX_RGSS_INJECT=0 时同几何（1096×822）正常显示标题菜单。默认关闭可避免该风险，
+    /// 需要 F8 修改器/实时地图时仍可安装补丁脚本，或显式设置 GTBOX_RGSS_INJECT=1 选择启用运行时注入。
+    /// </summary>
+    private static bool RgssRuntimeInjectionOptIn()
+        => string.Equals(Environment.GetEnvironmentVariable("GTBOX_RGSS_INJECT"), "1", StringComparison.Ordinal);
+
     private async Task InitRgssInjectionAsync()
     {
         try
@@ -133,7 +143,8 @@ public partial class NativeHostWindow : Window
             var client = await Task.Run(() => RgssInjectionClient.TryAttachByGameWindow(session.GameHwnd, session.Process));
             if (client is null) { Log("RGSS 注入桥加载失败（未找到 RGSS301/目标非 WOW64）；仍可使用补丁路径"); return; }
             // 等游戏完成启动/进入标题事件循环后再执行 Ruby；sayoko 启动耗时不稳定，较早执行曾出现黑屏/失败。
-            // 注：后续对照证实禁用注入（GTBOX_RGSS_INJECT=0）也会偶发启动黑屏，不能都归因于注入时序。
+            // 注意：仅在调用方已按 GTBOX_RGSS_INJECT=1 显式 opt-in 时才会走到这里；默认不加载探针 DLL。
+            if (_hostClosed || session.Process.HasExited || !ReferenceEquals(_session, session)) { client.Dispose(); return; }
             await Task.Delay(30000);
             if (_hostClosed || session.Process.HasExited) return;
             // 直接把完整的 RGSS VX Ace 作弊/修改器 Ruby（F8 面板、无敌/穿墙/不遇敌/移速/物品技能开关变量/地图传送 + MapProbe）
@@ -214,7 +225,7 @@ public partial class NativeHostWindow : Window
         sb.AppendLine("最后错误：" + (_lastError.Length > 0 ? _lastError : "无"));
         var rgssPatched = RgssCheats.IsInstalled(_game);
         var rgssInjected = _rgssInject is not null;
-        var rgssWillInject = RgssCheats.Supports(_game) && _game.EngineId == "vxace" && !rgssPatched && Environment.GetEnvironmentVariable("GTBOX_RGSS_INJECT") != "0";
+        var rgssWillInject = RgssCheats.Supports(_game) && _game.EngineId == "vxace" && !rgssPatched && RgssRuntimeInjectionOptIn();
         var rgssCheatCap = rgssInjected ? "运行时注入 ✓（F8）" : rgssWillInject ? "运行时注入（等待游戏就绪）" : rgssPatched ? "补丁脚本（F8）" : CheatInstallButton.Visibility == Visibility.Visible ? "脚本（需安装）" : "—";
         var rgssMapCap = rgssInjected ? "✓ RGSS 运行时注入" : rgssWillInject ? "等待注入就绪" : rgssPatched ? "✓ RGSS（补丁脚本）" : RgssCheats.Supports(_game) ? "需安装脚本" : "—";
         sb.AppendLine($"能力：运行 ✓ · 翻译 {(_apply is not null ? "写回" : "不适用")} · 作弊 {rgssCheatCap} · 实时地图 {rgssMapCap}");
@@ -243,7 +254,9 @@ public partial class NativeHostWindow : Window
         if (_game.EngineId == "vxace" && !RgssCheats.IsInstalled(_game))
             return _rgssInject is not null
                 ? "RGSS VX Ace：已启用运行时注入，游戏内按 F8 呼出修改器/地图传送；实时地图自动显示，无需安装脚本、不改 Game.ini。\n\n下方“安装作弊脚本”仅作兼容备选。"
-                : "RGSS VX Ace：运行时注入正在等待游戏启动稳定（约需30秒）；就绪后游戏内按 F8 呼出修改器，实时地图自动显示。\n\n下方“安装作弊脚本”仅作兼容备选。";
+                : RgssRuntimeInjectionOptIn() && !RgssCheats.IsInstalled(_game)
+                    ? "RGSS VX Ace：已通过 GTBOX_RGSS_INJECT=1 启用运行时注入，正在等待游戏启动稳定（约需30秒）；就绪后游戏内按 F8 呼出修改器，实时地图自动显示。\n\n下方“安装作弊脚本”仅作兼容备选。"
+                    : "RGSS VX Ace：运行时注入默认关闭（避免部分游戏加载探针后黑屏）。如需 F8 修改器/实时地图，请安装下方“作弊脚本”，或显式设置环境变量 GTBOX_RGSS_INJECT=1 后重启游戏。";
         return string.IsNullOrWhiteSpace(CheatHintText.Text)
             ? "「" + _game.EngineName + "」暂无作弊支持。"
             : CheatHintText.Text + "\n\n更多修改器功能以游戏内 F8 面板为准；RGSS 实时地图会在安装/更新作弊脚本后显示在下方。";
@@ -576,8 +589,8 @@ public partial class NativeHostWindow : Window
             {
                 ResizeSessionToHost();
             }
-            // RGSS VX Ace 默认优先走运行时注入（不写 Scripts*.rvdata2/Game.ini）；已装补丁/XP/VX 或显式禁用时保留补丁路径。
-            if (RgssCheats.Supports(_game) && _game.EngineId == "vxace" && !RgssCheats.IsInstalled(_game) && Environment.GetEnvironmentVariable("GTBOX_RGSS_INJECT") != "0")
+            // RGSS VX Ace 运行时注入默认关闭（opt-in：仅 GTBOX_RGSS_INJECT=1）；默认保留补丁脚本路径，不自动加载探针 DLL。
+            if (RgssCheats.Supports(_game) && _game.EngineId == "vxace" && !RgssCheats.IsInstalled(_game) && RgssRuntimeInjectionOptIn())
                 _ = InitRgssInjectionAsync();
             try
             {
@@ -995,7 +1008,7 @@ private void SetActionButtons(bool enabled)
             {
                 var installed = RgssCheats.IsInstalled(_game);
                 if (_game.EngineId == "vxace" && !installed)
-                    CheatHintText.Text = "RGSS VX Ace 默认运行时注入：启动完成后游戏内按 F8 呼出修改器（无需安装脚本、不改 Game.ini）；下方安装按钮仅作补丁备选。";
+                    CheatHintText.Text = "RGSS VX Ace 运行时注入默认关闭（探针加载曾致部分游戏黑屏）：可安装下方作弊脚本获得 F8 修改器；或显式设置环境变量 GTBOX_RGSS_INJECT=1 后重启游戏选择启用。";
                 else
                     CheatHintText.Text = installed
                         ? "已安装 RGSS 作弊脚本：游戏内按 F8 呼出（金钱/物品/技能/无敌/穿墙/移速…）。\n改的是脚本文件，所以每次改完要重启游戏才生效。"

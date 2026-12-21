@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "capture_file": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m5\\goingflat-441-map-zh\\capture.jsonl",
+  "total_events": 32,
+  "text_applied_events": 1,
+  "bad_or_other_events": 0,
+  "readable_true": 32,
+  "readable_false": 0,
+  "nonempty_events": 9,
+  "empty_string_events": 23,
+  "unique_nonempty_texts": 9,
+  "by_hook": {
+    "Label::set_text": 32
+  },
+  "by_thread": {
+    "37924": 32
+  },
+  "unique_texts": [
+    {
+      "text": "ON THE RIG",
+      "count": 1,
+      "length": 10,
+      "first_call_index": null,
+      "first_tick_ms": 92121500,
+      "this": "0x21ED1A3D010"
+    },
+    {
+      "text": "WAITING ON THE PHONE",
+      "count": 1,
+      "length": 20,
+      "first_call_index": null,
+      "first_tick_ms": 92121625,
+      "this": "0x21ED7CF0060"
+    },
+    {
+      "text": "GOING\r\nFLAT",
+      "count": 1,
+      "length": 11,
+      "first_call_index": null,
+      "first_tick_ms": 92121671,
+      "this": "0x21ED87ECE00"
+    },
+    {
+      "text": "Six months. One phone.",
+      "count": 1,
+      "length": 22,
+      "first_call_index": null,
+      "first_tick_ms": 92121671,
+      "this": "0x21ED6E2D470"
+    },
+    {
+      "text": "BEFORE WE START",
+      "count": 1,
+      "length": 15,
+      "first_call_index": null,
+      "first_tick_ms": 92123093,
+      "this": "0x21ED9945080"
+    },
+    {
+      "text": "Are you 18 or older?",
+      "count": 1,
+      "length": 20,
+      "first_call_index": null,
+      "first_tick_ms": 92123093,
+      "this": "0x21ED72B8060"
+    },
+    {
+      "text": "Going Flat is an adult story with explicit content.",
+      "count": 1,
+      "length": 51,
+      "first_call_index": null,
+      "first_tick_ms": 92123171,
+      "this": "0x21EE3B1F090"
+    },
+    {
+      "text": "Yes, I'm 18 or older",
+      "count": 1,
+      "length": 20,
+      "first_call_index": null,
+      "first_tick_ms": 92123171,
+      "this": "0x21ED1944040"
+    },
+    {
+      "text": "No",
+      "count": 1,
+      "length": 2,
+      "first_call_index": null,
+      "first_tick_ms": 92123171,
+      "this": "0x21ED9531040"
+    }
+  ],
+  "applied_events": [
+    {
+      "seq": 26,
+      "pid": 35208,
+      "tid": 37924,
+      "tick_ms": 92123093,
+      "hook": "Label::set_text",
+      "this": "0x21ED72B8060",
+      "map_index": 0,
+      "length": 41,
+      "text": "[GTBOX-441] 你是否已年满18周岁？"
+    }
+  ]
+}

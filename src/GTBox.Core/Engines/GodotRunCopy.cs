@@ -16,13 +16,16 @@ namespace GTBox.Core.Engines;
 ///
 /// 做法：
 ///  1) 在 GTBox 数据目录 <c>data\godot-run\&lt;gameId&gt;\</c> 下复制一份 exe + pck（独立运行副本；原目录一个字节不动）；
-///  2) 只对副本做「安全文本写回」：只改 .json/.csv/.txt/.po 等纯文本条目 + i18n 表，**跳过 .gdc/.scn/.res**；
+///  2) 只对副本做「安全文本写回」：只改 .json/.csv/.txt/.tsv/.po/.pot 等纯文本条目 + i18n 表；
+///     **不改写** .tscn/.tres 场景/资源（文本格式，但需要 Godot 资源系统重建）与 .gdc/.scn/.res 二进制；
 ///  3) 启动时运行副本的 exe（不需要 --main-pack，不需要改原游戏、不需要管理员权限）。
 ///  4) 卸载 = 删除 data\godot-run\&lt;gameId&gt;\ 整个目录。
 ///
-/// 边界：仅对「正文落在 JSON/CSV/TXT 等纯文本资源」的 Godot 游戏有效；正文嵌在 .gdc/.scn/.res 里的
-/// 条目保持原文（需要 native hook 或专用二进制方案，暂不支持）。多文件资源（exe 目录下的其它非 pck 数据文件、
-/// 子目录）暂不复制，只复制 exe + pck；若游戏依赖旁置数据文件，需要后续扩展复制清单。
+/// 边界：仅对「正文落在 JSON/CSV/TXT 等纯文本资源」的 Godot 游戏有效；正文在 .gdc/.scn/.res 或
+/// .tscn/.tres 等非白名单资源里的条目保持原文（需要 native hook 或专用资源重建方案，暂不支持）。
+/// 1.87.23 起会只读复制 exe 旁的其它运行文件（旁置 DLL、data_* 目录、资源目录等），原目录不改。
+/// 告警如实：已填译文 N 条中实际写入 M 条、跳过/未匹配 K 条都会输出（按原因、按扩展名），
+/// 不把 .tscn/.tres 文本场景/资源统称二进制，也不把「构建成功」当成「已证实可启动」。
 /// </summary>
 public static class GodotRunCopy
 {
@@ -87,7 +90,7 @@ public static class GodotRunCopy
             ((s.File ?? "").StartsWith("pck|", StringComparison.OrdinalIgnoreCase) && GodotAdapter.IsSafeTextEntry(s.File ?? "")
              || (s.File ?? "").StartsWith("i18n/", StringComparison.OrdinalIgnoreCase)));
         if (!hasSafeText)
-            return (false, "没有可写入的纯文本译文（.json/.csv/.txt/.po 等或 i18n）：这个游戏的译文都在 .gdc/.scn/.res 等二进制资源里，安全运行副本无法翻译（需等原生桥）；未创建副本。");
+            return (false, "没有可写入的纯文本译文（白名单 .json/.csv/.txt/.tsv/.po/.pot 或 i18n 表）：这个游戏的已填译文都位于非安全写回集合（.tscn/.tres 等需重建的场景/资源，或 .gdc/.scn/.res 等二进制资源；.txt 等白名单内尚未翻译），安全运行副本无法写入（需原生桥/专用方案）；未创建副本。");
         if (string.IsNullOrWhiteSpace(game.ExePath) || !File.Exists(game.ExePath))
             return (false, "找不到 Godot 主程序 exe：" + game.ExePath);
 
@@ -244,7 +247,7 @@ public static class GodotRunCopy
                 return (false, "复制 Godot 旁置运行文件失败：" + ex.Message);
             }
 
-            // 3) 只写安全文本：safeTextOnly=true，二进制 .gdc/.scn/.res 整组跳过、不动
+            // 3) 只写安全文本：safeTextOnly=true，非白名单扩展名（.tscn/.tres 场景/资源与 .gdc/.scn/.res 二进制）整组跳过、不动
             var runGame = new GameEntry
             {
                 Id = game.Id + "-runcopy",
@@ -254,19 +257,23 @@ public static class GodotRunCopy
                 EngineName = game.EngineName,
                 Title = game.Title
             };
+            var stats = new GodotPatchStats();
             var patch = new GodotAdapter().ApplyCore(runGame, project,
                 new PatchOptions { CreateBackup = false }, progress, ct,
-                mergeI18nInPlace: true, safeTextOnly: true);
+                mergeI18nInPlace: true, safeTextOnly: true, statsArg: stats);
             foreach (var w in patch.Warnings) progress?.Report("  ! " + w);
 
-            if (patch.ValuesChanged == 0 || patch.ChangedPaths.Count == 0)
+            if (!stats.Committed || patch.ValuesChanged == 0 || patch.ChangedPaths.Count == 0)
             {
                 var why = patch.Warnings.LastOrDefault() ?? "没有匹配到可写入的纯文本译文";
                 CleanupFailedDir();
-                return (false, "安全文本写回没有产生任何改动（只写 .json/.csv/.txt/.po 等 + i18n；.gdc/.scn/.res 不参与）：" + why);
+                return (false, "安全文本写回没有落盘（只写白名单 .json/.csv/.txt/.tsv/.po/.pot 等纯文本 + i18n；.tscn/.tres 场景/资源与 .gdc/.scn/.res 二进制不参与）：" + why);
             }
 
             // 4) 元数据（方便诊断/回归；不含任何用户数据）
+            var written = patch.ValuesChanged;
+            var skippedOrUnmatched = Math.Max(0, stats.FilledTotal - written);
+            var coverage = $"已填译文 {stats.FilledTotal} 条、实际写入 {written} 条、跳过/未匹配 {skippedOrUnmatched} 条";
             var meta = new RunCopyMeta
             {
                 GameId = game.Id,
@@ -278,6 +285,12 @@ public static class GodotRunCopy
                 ValuesChanged = patch.ValuesChanged,
                 FilesChanged = patch.FilesChanged,
                 ChangedPaths = patch.ChangedPaths.ToList(),
+                FilledTranslations = stats.FilledTotal,
+                WrittenTranslations = written,
+                SkippedOrUnmatched = skippedOrUnmatched,
+                ProjectEntriesTotal = stats.AllByExt.Values.Sum(),
+                ProjectEntriesByExt = new Dictionary<string, int>(stats.AllByExt, StringComparer.OrdinalIgnoreCase),
+                UnwrittenByReason = new Dictionary<string, int>(stats.UnwrittenByReason, StringComparer.Ordinal),
                 BuiltAt = DateTimeOffset.Now.ToString("yyyy-MM-ddTHH:mm:ssK")
             };
             File.WriteAllText(Path.Combine(dir, MetaName),
@@ -288,13 +301,14 @@ public static class GodotRunCopy
                 }), new UTF8Encoding(false));
 
             if (redirectsEnToTarget)
-                return (true, $"已生成安全运行副本（原游戏不改）：{dir}；改了 {patch.FilesChanged} 个纯文本文件、{patch.ValuesChanged} 处译文；" +
-                              "未改动 .gdc/.scn/.res 二进制。" +
+                return (true, $"已生成安全运行副本（原游戏不改）：{dir}；改了 {patch.FilesChanged} 个白名单纯文本文件、{written} 处译文；{coverage}；" +
+                              "未改动非白名单条目（.tscn/.tres 场景/资源需资源系统重建；.gdc/.scn/.res 二进制未改写未重压缩）。" +
                               $"注意：该游戏英文为内置文案（脚本含 English=built-in，不读取 i18n/en.json），i18n 译文已改写入目标语言表 " +
                               $"i18n/{targetLocale}.json（en.json 不会写入）；英文界面保持原文，不会自动变中文。" +
                               $"需在游戏内 Settings → Language 选择 {targetLangName} 后才会读取该语言表（不会自动切换；中文画面请切换后确认）。");
-            return (true, $"已生成安全运行副本（原游戏不改）：{dir}；改了 {patch.FilesChanged} 个纯文本文件、{patch.ValuesChanged} 处译文；" +
-                          "未改动 .gdc/.scn/.res 二进制。启动运行副本 exe 即可生效。");
+            return (true, $"已生成安全运行副本（原游戏不改）：{dir}；改了 {patch.FilesChanged} 个白名单纯文本文件、{written} 处译文；{coverage}；" +
+                          "未改动非白名单条目（.tscn/.tres 场景/资源需资源系统重建；.gdc/.scn/.res 二进制未改写未重压缩）。" +
+                          "启动运行副本 exe 即可生效（仅白名单纯文本与 i18n 文案；启动兼容性以真实启动验证为准）。");
         }
         catch (Exception ex)
         {
@@ -348,6 +362,12 @@ public static class GodotRunCopy
         public int ValuesChanged { get; set; }
         public int FilesChanged { get; set; }
         public List<string> ChangedPaths { get; set; } = new();
+        public int FilledTranslations { get; set; }
+        public int WrittenTranslations { get; set; }
+        public int SkippedOrUnmatched { get; set; }
+        public int ProjectEntriesTotal { get; set; }
+        public Dictionary<string, int> ProjectEntriesByExt { get; set; } = new();
+        public Dictionary<string, int> UnwrittenByReason { get; set; } = new();
         public string BuiltAt { get; set; } = "";
     }
 }

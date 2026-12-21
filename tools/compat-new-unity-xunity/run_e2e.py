@@ -106,6 +106,23 @@ def key(vk):
     user32.keybd_event(vk, 0, 2, 0)
 
 
+def send_key_action(val):
+    """支持单键（enter）或 XUnity 热键组合（alt+u / alt+r / alt+t / alt+q 等）。"""
+    parts = [p.strip().lower() for p in val.split('+') if p.strip()]
+    if len(parts) == 1:
+        key(VK[parts[0]])
+        return
+    mod_vk = {"alt": 0x12, "ctrl": 0x11, "shift": 0x10}
+    mods = [mod_vk[p] for p in parts[:-1] if p in mod_vk]
+    for m in mods:
+        user32.keybd_event(m, 0, 0, 0)
+        time.sleep(0.06)
+    key(VK[parts[-1]])
+    time.sleep(0.06)
+    for m in reversed(mods):
+        user32.keybd_event(m, 0, 2, 0)
+
+
 def ocr(path, lang):
     try:
         r = subprocess.run([OCR, path, lang], capture_output=True, timeout=45)
@@ -208,6 +225,9 @@ def main():
     env["LOCALAPPDATA"] = os.path.join(appdata, "LocalAppData")
     env["TEMP"] = env["TMP"] = os.path.join(appdata, "Temp")
     env["GTBOX_DATA_DIR"] = data
+    # Unity 的 PersistentDataPath 默认落在 %USERPROFILE%\AppData\LocalLow\<company>\<product>；
+    # 把 USERPROFILE 也指到隔离目录，避免警告页“已同意/分辨率”等设置写到宿主真实用户目录（本次取证发现后补上）。
+    env["USERPROFILE"] = appdata
 
     summary = {"exe": exe, "game": game, "data": data, "port": args.port, "startedAt": time.strftime("%Y-%m-%d %H:%M:%S"), "events": []}
 
@@ -283,7 +303,7 @@ def main():
                         x, y = [int(v) for v in val.split(",")]
                         click(hwnd, x, y)
                     elif op == "key":
-                        key(VK[val.lower()])
+                        send_key_action(val)
                     elif op == "dclick":
                         x, y = [int(v) for v in val.split(",")]
                         click(hwnd, x, y); time.sleep(0.08); click(hwnd, x, y)

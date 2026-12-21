@@ -67,3 +67,11 @@ python tools\compat-new-unity-xunity\fill_test_translations.py --project <隔离
 - `run_e2e.py` 增强：截图前 `ensure_foreground` 多次激活（避免并行 GUI 抢前台截错窗）；`--cli` 可传 Debug 输出 `.dll`（用 `dotnet` 启动后端，避免被并行代理按 `gtbox-cli` 进程名清理）。**端口必须与 `AutoTranslatorConfig.ini` 的 `[Custom] Url` 一致**（`--export` 不改端口）。
 - 真机结果：Bastion-deep 提取 226 条、警告富文本 365 字符+8 个菜单直提、SourceLang=en；警告正文 XUnity 5.6.1 仍不替换（只请求 `Attention!` 标题片段，正文 5 句从未请求；静态片段 key 命中但画面不变）——详见 `docs\evidence\bastion-xunity-deepen-2026-12-21.md`。A Small Village 回归 100 条/87 唯一、六菜单直提。
 - selftest：`--artifacts-path <隔离art> -c Debug` 构建 App 后，在 `<art>\bin\GTBox.App\debug\tests` 建指向仓库 `tests` 的 junction，设全新隔离 `GTBOX_DATA_DIR/APPDATA/LOCALAPPDATA/TEMP`，运行 `GTBox.exe --selftest`（全新目录避免 GlossaryTools 偶发文件锁）：本轮 **1439/1439 PASS**。
+
+## task-103 新增（XUnity 官方配置矩阵 + New Game 剧情 + `\=` 转义）
+
+- `run_config_matrix.py`：在隔离 `bastion-r3` 上逐个改 `AutoTranslatorConfig.ini` 并真机到警告页 OCR（`--no-server` 静态表）：v0 基线 / ForceMonoModHooks / IgnoreVirtualTextSetterCallingRules / DisableTextMeshProScrollInEffects / GeneratePartialTranslations / MaxCharactersPerTranslation=600 / HandleRichText=False+Max600 / ALT+U 手动 hooking / EnableTextPathLogging+OutputUntranslatableText / PersistRichTextMode=Fragment+Max600。结果全部只有按钮标记、警告正文仍英文（旧未转义 GTBox.txt 条件下）。
+- `fill_r3_newgame.py --project <隔离项目.json>`：给菜单/警告 + New Game 运行期自缓存回填的富文本对白/状态 key + `Ben:`/`Oh. Well, there it is.` 片段填【GT译】测试译文，再由修复后的 `xunity --export auto` 导出。
+- `run_e2e.py`：新增 `send_key_action`（`t:key:alt+u` 等 XUnity 热键）、`USERPROFILE` 也指向隔离 appdata（Unity `LocalLow\Impy\Bastion` 不再写到真实用户目录）。全屏 1920×1080 坐标：主菜单 New≈(205,80)、New Game 面板 Start≈(1125,832)；窗口 1280×750：Continue=(732,511)、New Game≈(270,155)、Start≈(724,532)。
+- **`UnityXUnity.cs` 转义修复**：XUnity 自动缓存把 key/value 的 `=` 写为 `\=`（`<color\=#B67844>`、`<sprite\=31>`）；Import/Purge 必须按第一个未转义 `=` 切分，Export 必须把 `=` 写为 `\=`；`SelfTest.XUnity.cs` +3 断言，Debug selftest **1442/1442 PASS**（给定基线 1440，新增 3 条全 PASS）。
+- New Game 真机：未补译时剧情 `Ben: Oh. Well, there it is.` → 后端 misses `Ben:`、`Oh. Well, there it is.`，自缓存落盘组合富文本行；修复回填+补译导出后再进：后端不再请求对白（静态命中），OCR `STDDBen: STDDOh. Well, there it is. GTCESki`/`囗 囗 DBen: …` → 测试标记已替换但剧情 TMP 字体缺中文字形显示为方块（tofu）；设 `FallbackFontTextMeshPro=Microsoft YaHei` 无效（`Could not find the TextMeshPro font asset: Microsoft YaHei`），需 TMP CJK font asset bundle（离线无、未下载）。报告：`docs\evidence\bastion-xunity-remaining-2026-12-21.md`。

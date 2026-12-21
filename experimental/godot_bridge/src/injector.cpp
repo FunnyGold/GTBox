@@ -142,13 +142,32 @@ struct ConsumerState {
     std::thread thread;
     uint64_t captured = 0, applied = 0, bad = 0, write_errors = 0;
     uint64_t max_lag_ms = 0, first_tick = 0, last_tick = 0;
+    uint64_t reload_attempts = 0, reload_success = 0, reload_errors = 0, reload_last_tick = 0;
+    uint64_t reload_events_before = 0;
 } g_consumer;
 static std::vector<std::pair<std::string, std::string>> g_maps_utf8;
+struct WatchSig { uint64_t size = 0; uint64_t mtime = 0; };
+static std::vector<std::wstring> g_watch_paths;
+static std::vector<WatchSig> g_watch_sig;
+static std::vector<std::pair<std::wstring, std::wstring>> g_cli_maps_raw;
+static bool g_hot_reload = false;
+
+static bool read_watch_sig(const std::wstring& path, WatchSig& sig) {
+    WIN32_FILE_ATTRIBUTE_DATA fad{};
+    if (!GetFileAttributesExW(path.c_str(), GetFileExInfoStandard, &fad)) return false;
+    sig.size = ((uint64_t)fad.nFileSizeHigh << 32) | fad.nFileSizeLow;
+    sig.mtime = ((uint64_t)fad.ftLastWriteTime.dwHighDateTime << 32) | fad.ftLastWriteTime.dwLowDateTime;
+    return true;
+}
+static bool encode_maps_utf8(const std::vector<std::pair<std::wstring, std::wstring>>& maps,
+                             std::vector<std::pair<std::string, std::string>>& out);
+static void write_maps_table(const std::vector<std::pair<std::string, std::string>>& maps, bool first);
 
 static void consumer_drain_once() {
     GtRingHeader* h = g_ring;
     if (!h) return;
-    static const char* hook_names[5] = {"RichTextLabel::add_text", "RichTextLabel::append_text", "RichTextLabel::set_text", "Label::set_text", "Label::set_text"};
+    static const char* hook_names[9] = {"RichTextLabel::add_text", "RichTextLabel::append_text", "RichTextLabel::set_text", "Label::set_text", "Label::set_text",
+                                        "RichTextLabel::add_text", "RichTextLabel::append_text", "RichTextLabel::set_text", "Label::set_text"};
     for (;;) {
         LONG64 pos = gtbox_atomic_load64(&h->head);
         GtSlot* s = &gtbox_slots(h)[pos % GTBOX_RING_SLOTS];
@@ -164,7 +183,7 @@ static void consumer_drain_once() {
         if (lag > g_consumer.max_lag_ms) g_consumer.max_lag_ms = lag;
         if (!g_consumer.first_tick) g_consumer.first_tick = now;
         g_consumer.last_tick = now;
-        if (c.length >= GTBOX_SLOT_TEXT_MAX || (c.type != GTBOX_EV_CAPTURED && c.type != GTBOX_EV_APPLIED) || c.flags >= 5) {
+        if (c.length >= GTBOX_SLOT_TEXT_MAX || (c.type != GTBOX_EV_CAPTURED && c.type != GTBOX_EV_APPLIED) || c.flags >= 9) {
             ++g_consumer.bad;
         } else {
             if (c.type == GTBOX_EV_CAPTURED) ++g_consumer.captured; else ++g_consumer.applied;
@@ -190,12 +209,81 @@ static void consumer_drain_once() {
     }
 }
 
+static void maybe_reload_maps() {
+    if (!g_hot_reload || g_watch_paths.empty()) return;
+    static uint64_t last_poll = 0;
+    uint64_t now = GetTickCount64();
+    if (last_poll && now - last_poll < 100) return;
+    last_poll = now;
+    bool changed = false;
+    std::vector<WatchSig> news(g_watch_paths.size());
+    for (size_t i = 0; i < g_watch_paths.size(); ++i) {
+        if (!read_watch_sig(g_watch_paths[i], news[i])) news[i] = WatchSig{};
+        if (news[i].size != g_watch_sig[i].size || news[i].mtime != g_watch_sig[i].mtime) changed = true;
+    }
+    if (!changed) return;
+    ++g_consumer.reload_attempts;
+    g_consumer.reload_last_tick = now;
+    g_consumer.reload_events_before = g_consumer.captured + g_consumer.applied;
+    std::vector<std::pair<std::wstring, std::wstring>> rebuilt = g_cli_maps_raw;
+    bool ok = true;
+    for (const auto& p : g_watch_paths) if (!load_map_file(p, rebuilt)) { ok = false; break; }
+    std::vector<std::pair<std::string, std::string>> utf8;
+    if (ok && encode_maps_utf8(rebuilt, utf8)) {
+        write_maps_table(utf8, false);
+        ++g_consumer.reload_success;
+        std::fwprintf(stderr, L"[injector] map hot reload applied: version=%u maps=%u (attempts=%llu)\n",
+                      GTBOX_SHM_VERSION, (unsigned)utf8.size(), (unsigned long long)g_consumer.reload_attempts);
+    } else {
+        ++g_consumer.reload_errors;
+        std::fwprintf(stderr, L"[injector] map hot reload rejected; keeping previous table\n");
+    }
+    g_watch_sig = news; // 失败也记录签名，等待下一次文件改动再试
+}
+
 static void consumer_loop() {
     while (!g_consumer.stop.load(std::memory_order_relaxed)) {
         consumer_drain_once();
+        maybe_reload_maps();
         std::this_thread::sleep_for(std::chrono::milliseconds(1));
     }
     consumer_drain_once();
+}
+
+static bool encode_maps_utf8(const std::vector<std::pair<std::wstring, std::wstring>>& maps,
+                             std::vector<std::pair<std::string, std::string>>& out) {
+    out.clear();
+    if (maps.size() > GTBOX_MAP_MAX) return false;
+    for (const auto& kv : maps) {
+        std::string from = narrow_utf8(kv.first.c_str());
+        std::string to = narrow_utf8(kv.second.c_str());
+        if (from.empty() || to.empty() || from.size() >= GTBOX_MAP_FROM_MAX || to.size() >= GTBOX_MAP_TO_MAX) return false;
+        out.emplace_back(from, to);
+    }
+    return true;
+}
+
+static void write_maps_table(const std::vector<std::pair<std::string, std::string>>& maps, bool first) {
+    if (!first) {
+        LONG64 gen = gtbox_atomic_load64(&g_ring->map_generation);
+        if (gen & 1) gen += 1; // 不应发生（单写者清理）
+        InterlockedExchange64(&g_ring->map_generation, gen + 1); // 奇数：写入中
+        _ReadWriteBarrier();
+    }
+    memset((void*)g_ring->maps, 0, sizeof(g_ring->maps));
+    for (size_t i = 0; i < maps.size(); ++i) {
+        GtMapping& m = g_ring->maps[i];
+        m.enabled = 1; m.from_len = (uint32_t)maps[i].first.size(); m.to_len = (uint32_t)maps[i].second.size();
+        memcpy(m.from, maps[i].first.data(), m.from_len); memcpy(m.to, maps[i].second.data(), m.to_len);
+    }
+    InterlockedExchange(&g_ring->translate_enabled, maps.empty() ? 0 : 1);
+    g_ring->map_count = (uint32_t)maps.size();
+    if (!first) {
+        _ReadWriteBarrier();
+        LONG64 gen = gtbox_atomic_load64(&g_ring->map_generation);
+        InterlockedExchange64(&g_ring->map_generation, (gen & ~1LL) + 2); // 偶数：新表稳定发布
+    }
+    g_maps_utf8 = maps;
 }
 
 static bool setup_shm(const std::vector<std::pair<std::wstring, std::wstring>>& maps) {
@@ -212,21 +300,12 @@ static bool setup_shm(const std::vector<std::pair<std::wstring, std::wstring>>& 
     g_ring->header_size = GTBOX_SHM_HEADER_SIZE;
     GtSlot* slots = gtbox_slots(g_ring);
     for (uint32_t i = 0; i < GTBOX_RING_SLOTS; ++i) slots[i].seq = (LONG64)i;
-    g_ring->translate_enabled = maps.empty() ? 0 : 1;
-    g_ring->map_count = (uint32_t)maps.size();
-    g_maps_utf8.clear();
-    for (size_t i = 0; i < maps.size(); ++i) {
-        std::string from = narrow_utf8(maps[i].first.c_str());
-        std::string to = narrow_utf8(maps[i].second.c_str());
-        if (from.empty() || to.empty() || from.size() >= GTBOX_MAP_FROM_MAX || to.size() >= GTBOX_MAP_TO_MAX || maps.size() > GTBOX_MAP_MAX) {
-            std::fwprintf(stderr, L"映射过长或非法（最多 %u 条，from<=%u bytes，to<=%u bytes）\n", GTBOX_MAP_MAX, GTBOX_MAP_FROM_MAX - 1, GTBOX_MAP_TO_MAX - 1);
-            return false;
-        }
-        GtMapping& m = g_ring->maps[i];
-        m.enabled = 1; m.from_len = (uint32_t)from.size(); m.to_len = (uint32_t)to.size();
-        memcpy(m.from, from.data(), from.size()); memcpy(m.to, to.data(), to.size());
-        g_maps_utf8.emplace_back(from, to);
+    std::vector<std::pair<std::string, std::string>> utf8maps;
+    if (!encode_maps_utf8(maps, utf8maps)) {
+        std::fwprintf(stderr, L"映射过长或非法（最多 %u 条，from<=%u bytes，to<=%u bytes）\n", GTBOX_MAP_MAX, GTBOX_MAP_FROM_MAX - 1, GTBOX_MAP_TO_MAX - 1);
+        return false;
     }
+    write_maps_table(utf8maps, true);
     g_ring->magic = GTBOX_SHM_MAGIC; // 内容就绪后发布 magic
     SetEnvironmentVariableW(L"GTBOX_GODOT_SHM", g_shm_name.c_str());
     return true;
@@ -269,6 +348,11 @@ static void append_shm_report(std::string& json, bool consumer_joined) {
         ",\n  \"ring_head\": " + std::to_string(head) +
         ",\n  \"ring_unconsumed\": " + std::to_string(tail - head) +
         ",\n  \"ring_consumer_max_read_lag_ms\": " + std::to_string(g_consumer.max_lag_ms) +
+        ",\n  \"map_hot_reload_enabled\": " + std::string(g_hot_reload ? "true" : "false") +
+        ",\n  \"map_reload_attempts\": " + std::to_string(g_consumer.reload_attempts) +
+        ",\n  \"map_reload_success\": " + std::to_string(g_consumer.reload_success) +
+        ",\n  \"map_reload_errors\": " + std::to_string(g_consumer.reload_errors) +
+        ",\n  \"map_generation\": " + std::to_string(gtbox_atomic_load64(&g_ring->map_generation)) +
         ",\n  \"hook_path_qpc_frequency\": " + std::to_string((unsigned long long)freq.QuadPart) +
         ",\n  \"hook_path_qpc_samples\": " + std::to_string(qsamples) +
         ",\n  \"hook_path_avg_us\": " + std::to_string(avg_us) +
@@ -319,9 +403,15 @@ int wmain(int argc, wchar_t** argv) {
     }
     exe = full_path(exe); dll = full_path(dll); receipt = full_path(receipt);
     if (!exe.size() || !dll.size() || !receipt.size() || !file_exists(exe) || !file_exists(dll)) { usage(); return 64; }
-    for (const auto& mf : map_files) {
-        if (!load_map_file(full_path(mf), raw_maps)) return 64;
+    g_cli_maps_raw = raw_maps;
+    for (auto& mf : map_files) {
+        std::wstring fp = full_path(mf);
+        if (!load_map_file(fp, raw_maps)) return 64;
+        g_watch_paths.push_back(fp);
     }
+    g_hot_reload = !g_watch_paths.empty();
+    g_watch_sig.resize(g_watch_paths.size());
+    for (size_t i = 0; i < g_watch_paths.size(); ++i) read_watch_sig(g_watch_paths[i], g_watch_sig[i]);
     if (!capture.empty()) { capture = full_path(capture); DeleteFileW(capture.c_str()); }
     std::wstring dll_name = dll.substr(dll.find_last_of(L"\\/") + 1);
     SetEnvironmentVariableW(L"GTBOX_GODOT_RECEIPT", receipt.c_str());

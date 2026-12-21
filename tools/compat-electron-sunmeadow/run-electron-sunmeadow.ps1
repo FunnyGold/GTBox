@@ -18,7 +18,10 @@ param(
     [double]$WaitSec = 24,
     [switch]$KeepOpen,
     [switch]$RealClickInject,
-    [string]$AppDirOverride = ''
+    [string]$AppDirOverride = '',
+    [string]$SeedProjectFrom = '',
+    [switch]$DeepProbe,
+    [double]$DeepProbeAt = 20
 )
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
@@ -30,6 +33,8 @@ Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
 . (Join-Path $Repo 'tools\compat-triage\common.ps1')
+$ElectronToolsDir = $PSScriptRoot
+
 
 $script:OcrExe = Join-Path $Repo 'tools\compat-other-engine\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
 $Base = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron'
@@ -97,6 +102,10 @@ namespace ElectronProbe {
 '@
 }
 
+if (-not ('ElectronProbe.Cdp2' -as [type])) {
+    Add-Type -TypeDefinition ([IO.File]::ReadAllText((Join-Path $ElectronToolsDir 'CdpProbe.cs'), [Text.Encoding]::UTF8))
+}
+. (Join-Path $ElectronToolsDir 'CdpDeepProbe.ps1')
 function Save-JsonFile([string]$Path, $Object, [int]$Depth = 30) {
     $dir = Split-Path -Parent $Path
     if ($dir -and -not (Test-Path -LiteralPath $dir)) { [void](New-Item -ItemType Directory -Force -Path $dir) }
@@ -224,7 +233,9 @@ function Save-GameShots([long]$HwndValue, [string]$Prefix, $Rec, [switch]$Screen
         $st = [CompatTriage.WinProbe]::Stats($pw)
         $oc = Get-Ocr $pw 'en-US'
         Write-Text "$Prefix-printwindow.ocr.txt" $oc.raw
-        $item.shots += [ordered]@{ kind = 'PrintWindow(PW_RENDERFULLCONTENT=2)'; ok = $ok; file = (Split-Path -Leaf $pw); stats = $st; ocrEngineRc = $oc.rc; ocrTextLen = $oc.text.Length; ocrText = $oc.text }
+        $ocz = Get-Ocr $pw 'zh-Hans-CN'
+        Write-Text "$Prefix-printwindow.ocr.zh.txt" $ocz.raw
+        $item.shots += [ordered]@{ kind = 'PrintWindow(PW_RENDERFULLCONTENT=2)'; ok = $ok; file = (Split-Path -Leaf $pw); stats = $st; ocrEngineRc = $oc.rc; ocrTextLen = $oc.text.Length; ocrText = $oc.text; ocrZhEngineRc = $ocz.rc; ocrTextZh = $ocz.text }
         Note ("PrintWindow ok={0} {1}x{2} meanLuma={3} std={4} darkRatio={5} nearWhiteRatio={6} colors={7}; OCR(len={8})={9}" -f $ok, $st.width, $st.height, $st.meanLuma, $st.stdLuma, $st.darkRatio, $st.nearWhiteRatio, $st.distinctColors, $oc.text.Length, $oc.text.Substring(0, [Math]::Min(300, $oc.text.Length)))
     } catch { $item.shots += [ordered]@{ kind = 'PrintWindow(PW_RENDERFULLCONTENT=2)'; error = $_.Exception.Message }; Note "PrintWindow 失败：$($_.Exception.Message)" }
     if ($ScreenToo) {
@@ -237,7 +248,9 @@ function Save-GameShots([long]$HwndValue, [string]$Prefix, $Rec, [switch]$Screen
                 $st2 = [CompatTriage.WinProbe]::Stats($scr)
                 $oc2 = Get-Ocr $scr 'en-US'
                 Write-Text "$Prefix-screen.ocr.txt" $oc2.raw
-                $item.shots += [ordered]@{ kind = 'CopyFromScreen'; ok = $ok2; file = (Split-Path -Leaf $scr); stats = $st2; ocrText = $oc2.text; fgBefore = $fgBefore; fgAfter = $fgAfter }
+                $ocz2 = Get-Ocr $scr 'zh-Hans-CN'
+                Write-Text "$Prefix-screen.ocr.zh.txt" $ocz2.raw
+                $item.shots += [ordered]@{ kind = 'CopyFromScreen'; ok = $ok2; file = (Split-Path -Leaf $scr); stats = $st2; ocrText = $oc2.text; ocrTextZh = $ocz2.text; fgBefore = $fgBefore; fgAfter = $fgAfter }
                 Note ("CopyFromScreen ok={0} {1}x{2} meanLuma={3} std={4} darkRatio={5} nearWhiteRatio={6} colors={7}; OCR(len={8})={9}; fgAfter='{10}'" -f $ok2, $st2.width, $st2.height, $st2.meanLuma, $st2.stdLuma, $st2.darkRatio, $st2.nearWhiteRatio, $st2.distinctColors, $oc2.text.Length, $oc2.text.Substring(0, [Math]::Min(300, $oc2.text.Length)), $fgAfter.title)
             } else { $item.shots += [ordered]@{ kind = 'CopyFromScreen'; ok = $ok2; error = 'capture returned false or file missing' }; Note "CopyFromScreen 未取得文件：ok=$ok2 fileExists=$(Test-Path -LiteralPath $scr)" }
         } catch { $item.shots += [ordered]@{ kind = 'CopyFromScreen'; error = $_.Exception.Message }; Note "CopyFromScreen 失败：$($_.Exception.Message)" }
@@ -279,6 +292,12 @@ $entry = [ordered]@{
     Notes = 'compat-electron-sunmeadow isolated copy'; Favorite = $false; Hidden = $false; RunInJapanese = $false; TagIds = @()
 }
 Save-JsonFile (Join-Path $data 'library.json') @($entry) 12
+if ($SeedProjectFrom) {
+    if (-not (Test-Path -LiteralPath $SeedProjectFrom)) { throw "缺少测试译文项目种子：$SeedProjectFrom" }
+    $dstProj = Join-Path $data ("projects\" + $gid + ".project.json")
+    Copy-Item -LiteralPath $SeedProjectFrom -Destination $dstProj -Force
+    Note "已放置测试译文项目种子：$SeedProjectFrom => $dstProj"
+}
 $envMap = @{
     APPDATA = (Join-Path $homeBase 'AppData\Roaming'); LOCALAPPDATA = (Join-Path $homeBase 'AppData\Local')
     TEMP = (Join-Path $homeBase 'Temp'); TMP = (Join-Path $homeBase 'Temp')
@@ -304,7 +323,7 @@ try {
     $app = [System.Diagnostics.Process]::Start($psi)
     $appPid = $app.Id
     $rec.appPid = $appPid
-    Note "GTBox 1.87.24 隔离启动 PID=$appPid（data=$data）"
+    $appVer = ''; try { $appVer = (Get-Content -LiteralPath (Join-Path $AppDir 'build-info.json') -Raw -Encoding UTF8 | ConvertFrom-Json).version } catch { }; Note "GTBox $appVer 隔离启动 PID=$appPid（data=$data；exe=$script:AppExe）"
     $swApp = [Diagnostics.Stopwatch]::StartNew()
     while ($swApp.Elapsed.TotalSeconds -lt 40) {
         if ($app.HasExited) { break }
@@ -349,7 +368,7 @@ try {
     if (-not $clicked) { throw "未点中「注入运行」按钮：$($mainBtns -join ' | ')" }
 
     $sw = [Diagnostics.Stopwatch]::StartNew()
-    $gameWin = $null; $capturedAt = @(); $didAction = $false; $actionAtSec = 0.0; $capturePlan = @(2, 6, 12, 19, 24); $nextCaptureIdx = 0
+    $gameWin = $null; $capturedAt = @(); $didAction = $false; $actionAtSec = 0.0; $capturePlan = @(2, 6, 12, 19, 24); $nextCaptureIdx = 0; $deepDone = $false
     $lastSnapAt = -99.0; $captureTimes = @()
     while ($sw.Elapsed.TotalSeconds -lt $WaitSec) {
         $gt = [Math]::Round($sw.Elapsed.TotalSeconds, 2)
@@ -405,6 +424,20 @@ try {
                         $rec.cdp += $snap
                         Save-JsonFile (Join-Path $ev '06-cdp.json') $snap
                         Note ("t+{0:0.0}s CDP 127.0.0.1:{1}：json/list len={2} version={3} evaluate={4} errors=[{5}]" -f $gt, $port, $(if ($snap.jsonListRaw) { $snap.jsonListRaw.Length } else { 0 }), $snap.jsonVersionRaw, $(if ($snap.evaluateRaw) { $snap.evaluateRaw } else { '' }), ($snap.errors -join '; '))
+                    }
+                }
+                if ($DeepProbe -and -not $deepDone -and $gt -ge $DeepProbeAt) {
+                    $deepDone = $true
+                    $mainProcD = $tracked | Where-Object { [string]$_.CommandLine -match '--remote-debugging-port=(\d+)' } | Select-Object -First 1
+                    if ($mainProcD) {
+                        $dport = [int]([regex]::Match([string]$mainProcD.CommandLine, '--remote-debugging-port=(\d+)').Groups[1].Value)
+                        $dp = Get-DeepProbe $dport 1800
+                        $dp['atSec'] = $gt
+                        $rec['deepProbe'] = $dp
+                        Save-JsonFile (Join-Path $ev '06-cdp-deep.json') $dp
+                        $ds = $dp.summary
+                        Note ("t+{0:0.0}s CDP深度探针：statsRaw={1}；console={2} exception={3} log={4}；elements={5} canvases={6}/{7} hasReact={8}；gtboxKeys=[{9}]；markedDomNodes={10}；markedBodyText={11}；errors=[{12}]" -f $gt, $(if ($dp.gtboxStatsRaw) { $dp.gtboxStatsRaw } else { '' }), $ds.consoleEventCount, $ds.exceptionEventCount, $ds.logEventCount, $ds.totalElements, $ds.visibleCanvases, $ds.canvases, $ds.hasReact, ($ds.gtboxKeys -join ','), (@($ds.markedTextNodes).Count), $ds.markedInBodyText, ($dp.errors -join '; '))
+                        if (@($ds.markedTextNodes).Count -gt 0) { Note ("CDP深度探针 标记译文DOM节点：" + ((@($ds.markedTextNodes) | Select-Object -First 12) -join ' | ')) }
                     }
                 }
             }

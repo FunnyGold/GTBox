@@ -25,6 +25,7 @@ $ocrExe = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\R
 $samples = @{
     'brokensky'   = @{ relExe = 'BrokenSky.exe'; engine = 'renpy'; engineName = "Ren'Py"; title = 'BrokenSky'; observe = 26.0 }
     'wife2wench'  = @{ relExe = 'FromWifetoWench.exe'; engine = 'renpy'; engineName = "Ren'Py"; title = 'FromWifetoWench'; observe = 18.0 }
+    'heroine'     = @{ relExe = 'TheHeroine.exe'; engine = 'renpy'; engineName = "Ren'Py"; title = 'TheHeroine'; observe = 18.0 }
     'kagachi'     = @{ relExe = 'kagachikai.exe'; engine = 'kirikiri'; engineName = 'Kirikiri 2 / Z'; title = 'Kagachi-Sama'; observe = 8.0 }
     'bakin'       = @{ relExe = 'bakinplayer.exe'; engine = 'generic'; engineName = '通用文本'; title = 'Soware'; observe = 12.0 }
     'holedweller' = @{ relExe = 'HoleDweller.exe'; engine = 'generic'; engineName = '通用文本'; title = 'HoleDweller'; observe = 12.0 }

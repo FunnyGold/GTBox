@@ -1,0 +1,5 @@
+[injector] shm=Local\GTBoxGodotBridge_48496_94083046 maps=2 capture=E:\Downloads\DeepSeek\gtbox-compat-20261221\godot-native\m4-mobhent\evidence\m5-hot-reload-v3\capture.jsonl
+[injector] pid=24348 self_x64=1 suspended=1 exe=E:\Downloads\DeepSeek\gtbox-compat-20261221\godot-native\m4-mobhent\Mobhent.exe
+[injector] [injector] CreateRemoteThread(LoadLibraryW): dispatched=1 exit=0x32220000 module_loaded=1 base=0x7FFE32220000 size=49152
+[injector] CREATE_SUSPENDED bootstrap_seen=1 ResumeThread(prev_count=1)
+[injector] 

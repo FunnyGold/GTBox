@@ -90,7 +90,7 @@ public static class DriveNative {
 $fix = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\vn-custom\fix'
 $gameRoot = Join-Path $fix "games\$Key"
 $gameRootSlash = [IO.Path]::GetFullPath($gameRoot).TrimEnd('\') + '\'
-$exeName = if ($Key -eq 'brokensky') { 'BrokenSky.exe' } else { 'FromWifetoWench.exe' }
+$exeName = if ($Key -eq 'brokensky') { 'BrokenSky.exe' } elseif ($Key -eq 'heroine') { 'TheHeroine.exe' } else { 'FromWifetoWench.exe' }
 $outDir = Join-Path $fix "evidence\body-$Key-driver"
 if (Test-Path -LiteralPath $outDir) { Remove-Item -LiteralPath $outDir -Recurse -Force }
 [void](New-Item -ItemType Directory -Force -Path $outDir)
@@ -159,7 +159,7 @@ function ClickBox($shot, $box) {
     $x = [int]($shot.game.rect[0] + $box.x + $box.w / 2); $y = [int]($shot.game.rect[1] + $box.y + $box.h / 2)
     [void][DriveNative]::Click($x, $y); Note ("  CLICK box center screen=({0},{1}) text='{2}' box=({3},{4},{5},{6})" -f $x, $y, $box.text, $box.x, $box.y, $box.w, $box.h)
 }
-function HasMarker($shot) { return (($shot.zh.text + ' ' + $shot.en.text) -match '实测|实 测|测】|重要提示|你认真的吗|酒馆女招待|乡绅|圣女|丹顿|男主角的名字|取名为|你知道她的名字') }
+function HasMarker($shot) { $n = (($shot.zh.text + ' ' + $shot.en.text) -replace '\s+', ''); return ($n -match '实测|测〗|测】|重要提示|浏览器|开发者|早期版本|莉莉|本游戏中的一切|年满18|自己边玩边摸索|最后一件事|你认真的吗|酒馆女招待|乡绅|圣女|丹顿|男主角的名字|取名为|你知道她的名字') }
 
 function Scan-BrokenSkyStart($shot) {
     $gi = $shot.game
@@ -197,30 +197,58 @@ function Scan-BrokenSkyStart($shot) {
 $script:sw = [Diagnostics.Stopwatch]::StartNew()
 try {
     if ($Key -eq 'brokensky') {
-        $appeared = $false; $firstAt = 0.0
+        $appeared = $false; $firstAt = 0.0; $bsAge = $false; $bsStarted = $false; $bsSuccessAt = -1.0; $bsEmpty = 0; $bsLastClick = 0.0
         while ($script:sw.Elapsed.TotalSeconds -lt $TimeoutSec) {
+            $t = $script:sw.Elapsed.TotalSeconds
             $st = Get-GameWindow
             if ($st -and -not $appeared) { $appeared = $true; $firstAt = $script:sw.Elapsed.TotalSeconds; Note ("t+{0:0.00}s 首次看到 H 宿主内 SDL_app 子窗：title='{1}' rect={2}" -f $firstAt, $st.game.title, ($st.game.rect -join ',')); Start-Sleep -Milliseconds 3500 }
             if (-not $st) { Start-Sleep -Milliseconds 250; continue }
             [void][CompatTriage.WinProbe]::ActivateWindow([IntPtr]$st.host.hwndValue)
             $shot = Shot 'bs'
-            $all = $shot.zh.text + ' ' + $shot.en.text
-            $isAge = (($shot.zh.text -match '年满|同意继续|是的|实测.*(18|岁)') -or ($shot.en.text -match 'Yes, I am|at least 18'))
+            $zh = $shot.zh.text; $en = $shot.en.text; $all = $zh + ' ' + $en
+            $zhN = $zh -replace '\s+', ''; $enN = $en -replace '\s+', ''; $allN = $zhN + ' ' + $enN
+            if ($bsStarted) {
+                if ($bsSuccessAt -lt 0 -and (HasMarker $shot)) { $bsSuccessAt = $t; Note ("  判定：Start后正常say画面出现中文/实测 OCR（t+{0:0.00}s）：{1}" -f $t, $zh) }
+                if ($bsSuccessAt -ge 0 -and $t -lt ($bsSuccessAt + 12.0)) {
+                    if (($t - $bsLastClick) -gt 1.8) { ClickRel $shot 0.25 0.35; $bsLastClick = $t }
+                    Start-Sleep -Milliseconds 900; continue
+                }
+                if ($ObserveUntilSec -gt 0 -and $t -lt $ObserveUntilSec) { Start-Sleep -Milliseconds 2500; continue }
+                break
+            }
+            $isAge = (($zhN -match '年满|同意继续|是的|Withallthatsaid|atleast18|areyou.*18') -or ($enN -match 'Yes,Iam|atleast18|Withallthatsaid'))
             if ($isAge) {
-                $cand = @($shot.zh.boxes | Where-Object { $_.text -match '实测|是的|年满|同意|继续|18' -and $_.y -gt 0.18 * $shot.game.rect[3] -and $_.y -lt 0.72 * $shot.game.rect[3] } | Sort-Object @{ Expression = { $_.y }; Descending = $true })
-                if ($cand.Count -gt 0) { ClickBox $shot $cand[0] } else { ClickRel $shot 0.5 0.44 }
-                Note '  判定：年龄确认选项 → 点选第一项'; Start-Sleep -Milliseconds 2600; continue
+                $cand = @($shot.zh.boxes | Where-Object { ($_.text -replace '\s+', '') -match '实测|测〗|是的|年满|同意|继续' -and $_.y -gt 0.18 * $shot.game.rect[3] -and $_.y -lt 0.72 * $shot.game.rect[3] } | Sort-Object @{ Expression = { $_.y }; Descending = $true })
+                if ($cand.Count -gt 0) { ClickBox $shot $cand[0] } else { ClickRel $shot 0.24 0.35 }
+                Note '  判定：年龄确认选项 → 点选第一项'; $bsAge = $true; Start-Sleep -Milliseconds 2600; continue
+            }
+            $titleOnly = ($allN -match 'BrokenSky|ROKENSKY|开始游戏') -and ($zhN -notmatch '重要提示|你正尝试|虽然游戏|你好|本游戏|这是游戏|是的|莉莉|三名|冒险|乡绅|圣女|酒馆|开发者|最后一件事|年满') -and (($enN -replace 'BrokenSky|ROKENSKY|[^A-Za-z]','').Length -lt 14)
+            if ($titleOnly) {
+                Note ("  判定：主菜单标题画面（titleOnly={0}）→ 开始悬停扫描 Start 热区" -f $titleOnly)
+                $scan = Scan-BrokenSkyStart $shot
+                if ($scan) {
+                    Start-Sleep -Milliseconds 2500; $verify = Shot 'bs-after-start'
+                    if (HasMarker $verify) { $bsStarted = $true; $bsSuccessAt = $script:sw.Elapsed.TotalSeconds; Note ("  判定：悬停点击 Start 成功，出现正常say中文/实测 OCR：{0}" -f $verify.zh.text) }
+                    else { Note '  悬停点击后尚未见标记对白，继续循环' }
+                }
+                Start-Sleep -Milliseconds 1000; continue
             }
             if (HasMarker $shot) { ClickRel $shot 0.5 0.5; Start-Sleep -Milliseconds 1700; continue }
-            # 无「实测」标记：可能是片头影片黑屏或已进入主菜单；先用 EN 文本/亮度特征区分，空文本点一次尝试跳过影片
-            $plain = ($shot.zh.text + $shot.en.text).Trim()
-            if ($plain.Length -lt 3) { Note '  判定：无文字（影片/过渡）→ 点击跳过'; ClickRel $shot 0.5 0.5; Start-Sleep -Milliseconds 2000; continue }
-            Note '  判定：进入主菜单/非对白画面 → 开始悬停扫描 Start 热区'
-            $scan = Scan-BrokenSkyStart $shot
-            if ($scan) { Start-Sleep -Milliseconds 2500; $verify = Shot 'bs-after-start'; if (HasMarker $verify) { Note '  悬停点击后已出现带「实测」标记的对白画面'; Start-Sleep -Milliseconds 1500; continue } else { Note '  悬停点击后尚未见标记对白，继续循环' } }
+            $plain = $all.Trim()
+            if ($plain.Length -lt 3) {
+                if ($bsAge) { $bsEmpty++ } else { $bsEmpty = 0 }
+                if ($bsEmpty -ge 3) {
+                    Note '  判定：年龄确认后连续空帧（影片结束）→ 尝试主菜单悬停扫描'
+                    if (Scan-BrokenSkyStart $shot) { Start-Sleep -Milliseconds 2500; $verify = Shot 'bs-after-start'; if (HasMarker $verify) { $bsStarted = $true; $bsSuccessAt = $script:sw.Elapsed.TotalSeconds; Note ("  判定：悬停点击 Start 成功，出现正常say中文/实测 OCR：{0}" -f $verify.zh.text) } }
+                    $bsEmpty = 0; Start-Sleep -Milliseconds 1000; continue
+                }
+                Note '  判定：无文字（影片/过渡）→ 点击跳过'; ClickRel $shot 0.5 0.5; Start-Sleep -Milliseconds 2000; continue
+            }
+            Note '  判定：非对白画面（无实测）→ 尝试悬停扫描 Start 热区'
+            if (Scan-BrokenSkyStart $shot) { Start-Sleep -Milliseconds 2500; $verify = Shot 'bs-after-start'; if (HasMarker $verify) { $bsStarted = $true; $bsSuccessAt = $script:sw.Elapsed.TotalSeconds; Note ("  判定：悬停点击 Start 成功，出现正常say中文/实测 OCR：{0}" -f $verify.zh.text) } }
             Start-Sleep -Milliseconds 1000
         }
-    } else {
+    } elseif ($Key -eq 'wife2wench') {
         $phase = 0; $clickAfter = 0; $successAt = -1.0; $lastClick = -100.0
         while ($script:sw.Elapsed.TotalSeconds -lt $TimeoutSec) {
             $st = Get-GameWindow
@@ -289,6 +317,35 @@ try {
                 }
                 if ($ObserveUntilSec -gt 0 -and $t -lt $ObserveUntilSec) { Start-Sleep -Milliseconds 2500; continue }
                 break
+            }
+        }
+    } else {
+        # TheHeroine 回归：只验证既有中文游戏被新 overlay/FontGroup 包后标题/菜单/快捷栏/正文仍带【实测】正常显示
+        $phase = 0; $hSuccessAt = -1.0; $hLastClick = -100.0
+        while ($script:sw.Elapsed.TotalSeconds -lt $TimeoutSec) {
+            $t = $script:sw.Elapsed.TotalSeconds
+            $st = Get-GameWindow
+            if (-not $st) { Start-Sleep -Milliseconds 250; continue }
+            [void][CompatTriage.WinProbe]::ActivateWindow([IntPtr]$st.host.hwndValue)
+            $shot = Shot 'heroine'
+            $zh = $shot.zh.text; $en = $shot.en.text; $n = ($zh + ' ' + $en) -replace '\s+', ''
+            if ($phase -eq 0) {
+                if ($n -match '开始游戏|读取游戏|画廊|设置|退出|TheHeroine|Vendetta|实测') {
+                    Note ("  heroine 标题/菜单画面 OCR：{0}" -f $zh.Substring(0, [Math]::Min(200, $zh.Length)))
+                    $btn = @($shot.zh.boxes | Where-Object { ($_.text -replace '\s+', '') -match '开始游戏|开始|Start' } | Sort-Object y)
+                    if ($btn.Count -gt 0) { ClickBox $shot $btn[0]; $phase = 1; $hLastClick = $t; Note '  heroine 点击「开始游戏」'; Start-Sleep -Milliseconds 2800; continue }
+                }
+                Start-Sleep -Milliseconds 900; continue
+            }
+            if ($phase -eq 1) {
+                if ($n -match '实测|测〗|测】') {
+                    if ($hSuccessAt -lt 0) { $hSuccessAt = $t; Note ("  heroine 进入正文后出现带实测的中文 OCR（t+{0:0.00}s）：{1}" -f $t, $zh.Substring(0, [Math]::Min(260, $zh.Length))) }
+                    if ($t -lt ($hSuccessAt + 10.0)) { if (($t - $hLastClick) -gt 1.8) { ClickRel $shot 0.25 0.35; $hLastClick = $t }; Start-Sleep -Milliseconds 900; continue }
+                    if ($ObserveUntilSec -gt 0 -and $t -lt $ObserveUntilSec) { Start-Sleep -Milliseconds 2500; continue }
+                    break
+                }
+                if (($t - $hLastClick) -gt 1.8) { ClickRel $shot 0.25 0.35; $hLastClick = $t }
+                Start-Sleep -Milliseconds 900; continue
             }
         }
     }

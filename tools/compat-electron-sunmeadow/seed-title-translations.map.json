@@ -1,0 +1,71 @@
+{
+    "sourceProject":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\data\\cli-extract\\projects\\b4c6a973c4d3b1de6d884b4e5ff12497.project.json",
+    "note":  "static test map only, no provider/network",
+    "mappings":  [
+                     {
+                         "original":  "Sunmeadow Ranch",
+                         "translated":  "【GT测试】阳光牧场",
+                         "source":  "extracted-project"
+                     },
+                     {
+                         "original":  "SUNMEADOW RANCH",
+                         "translated":  "【GT测试】阳光牧场标题",
+                         "source":  "extracted-project"
+                     },
+                     {
+                         "original":  "Your farm",
+                         "translated":  "【GT测试】你的农场",
+                         "source":  "extracted-project"
+                     },
+                     {
+                         "original":  "Loading",
+                         "translated":  "【GT测试】载入中",
+                         "source":  "extracted-project"
+                     },
+                     {
+                         "original":  "Chunchunmaru Dev",
+                         "translated":  "【GT测试】春春丸开发",
+                         "source":  "extracted-project"
+                     },
+                     {
+                         "original":  "A game by Chunchunmaru Dev · patreon.com/c/ChunchunmaruDev",
+                         "translated":  "【GT测试】春春丸开发出品 · 赞助见下方",
+                         "source":  "extracted-project"
+                     },
+                     {
+                         "original":  "Continue",
+                         "translated":  "【GT测试】继续游戏",
+                         "source":  "manual-test-map"
+                     },
+                     {
+                         "original":  "Support on Patreon",
+                         "translated":  "【GT测试】赞助开发者",
+                         "source":  "manual-test-map"
+                     },
+                     {
+                         "original":  "Thank you for playing!",
+                         "translated":  "【GT测试】感谢游玩",
+                         "source":  "manual-test-map"
+                     },
+                     {
+                         "original":  "A GAME BY CHUNCHUNMARU DEV · v0.38.2",
+                         "translated":  "【GT测试】春春丸开发 · v0.38.2版",
+                         "source":  "manual-test-map"
+                     },
+                     {
+                         "original":  "Sunmeadow Ranch is made by a solo developer.",
+                         "translated":  "【GT测试】Sunmeadow Ranch 由独立开发者制作。",
+                         "source":  "manual-test-map"
+                     },
+                     {
+                         "original":  "Every update, every scene and every new feature is built in my spare time.",
+                         "translated":  "【GT测试】每次更新、每个场景、每个新功能都在业余时间完成。",
+                         "source":  "manual-test-map"
+                     },
+                     {
+                         "original":  "Follow the development on Patreon to see the newest updates first, and to help fund better hardware for making this game — and the ones after it.",
+                         "translated":  "【GT测试】在 Patreon 关注开发，第一时间看到更新，并帮助改善制作游戏的硬件。",
+                         "source":  "manual-test-map"
+                     }
+                 ]
+}

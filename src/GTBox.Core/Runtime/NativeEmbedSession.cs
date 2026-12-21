@@ -401,7 +401,9 @@ public sealed class NativeEmbedSession : IDisposable
                 throw new TimeoutException("等不到游戏主窗口（可能启动很慢或被安全软件拦截）");
             }
             // RGSS VX Ace 的窗口会早于引擎首帧初始化出现；若宿主立刻 SetParent/改窗口样式，实测偶发停在黑屏。
-            // 等引擎把首帧/标题画面初始化稳定后再把窗口交给宿主嵌入。
+            // 等引擎把首帧/标题画面初始化稳定后再把窗口交给宿主嵌入（保守保留 6s）。
+            // 注：2026-12-22 对鲁克斯利亚遗迹实测裸启动 t+3.2s 已有标题，6s 嵌入本身正常；triage 对照显示黑屏
+            // 与之后 RGSS 探针 DLL 的远程加载链路相关，已在 NativeHostWindow 将运行时注入改为 GTBOX_RGSS_INJECT=1 显式 opt-in。
             if (game.EngineId == "vxace")
             {
                 await Task.Delay(6000, ct);

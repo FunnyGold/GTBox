@@ -1,0 +1,14 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Sunmeadow Ranch （ 6 T 测 试 ] 春 春 丸 开 发 。 0 ． 3 ． 2 版 〖 测 试 〗 阳 光 牧 场 标 题 试 〗 感 谢 游 玩 （ 测 试 〗 Sunm••dow 由 独 丷 开 发 者 制 作 。 Eu•ry u Jer 驴 scene and wery new f•atur• is t my SPare 囊 旧 ． Follow 儲 0 dev 0 旧 nt on Patr•on 0 the newest updates frst ， and tO № 犖 better hardware for making 儲 me _ and 儲 0 ones a 代 it. 〖 釘 测 试 〕 赞 助 开 发 者 （ 测 试 〕 继 续 游 戏 www.patrean.com/c/ChunchunmaruDev
+BOX	19	9	10	12	0
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	659	249	286	14	（ 6 T 测 试 ] 春 春 丸 开 发 。 0 ． 3 ． 2 版
+BOX	593	278	434	40	〖 测 试 〗 阳 光 牧 场 标 题
+BOX	767	349	127	20	试 〗 感 谢 游 玩
+BOX	538	378	486	21	（ 测 试 〗 Sunm••dow 由 独 丷 开 发 者 制 作 。 Eu•ry u
+BOX	575	415	462	15	Jer 驴 scene and wery new f•atur• is t my SPare 囊 旧 ．
+BOX	534	455	532	14	Follow 儲 0 dev 0 旧 nt on Patr•on 0 the newest updates frst ， and tO
+BOX	545	482	510	14	№ 犖 better hardware for making 儲 me _ and 儲 0 ones a 代 it.
+BOX	698	541	215	22	〖 釘 测 试 〕 赞 助 开 发 者
+BOX	710	607	191	22	（ 测 试 〕 继 续 游 戏
+BOX	683	662	234	13	www.patrean.com/c/ChunchunmaruDev

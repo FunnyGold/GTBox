@@ -6,7 +6,7 @@
 #include <stdint.h>
 
 static constexpr uint32_t GTBOX_SHM_MAGIC = 0x33425447u; // 'GTB3'
-static constexpr uint32_t GTBOX_SHM_VERSION = 1u;
+static constexpr uint32_t GTBOX_SHM_VERSION = 2u; // M5: 增加映射表 seqlock generation（运行时热重载）
 static constexpr uint32_t GTBOX_SHM_SIZE = 1024u * 1024u;
 static constexpr uint32_t GTBOX_SHM_HEADER_SIZE = 4096u;
 static constexpr uint32_t GTBOX_RING_SLOTS = 1024u;
@@ -57,13 +57,14 @@ struct alignas(64) GtRingHeader {
     volatile LONG64 dropped_full;
     volatile LONG translate_enabled;
     volatile LONG target_pid;
+    volatile LONG64 map_generation;   // 偶数稳定、奇数写入中；宿主单写者，DLL读者做 seqlock 快照
     volatile LONG64 qpc_total;        // Hook 关键路径（捕获/映射/发布，不含原函数）QPC ticks 总和
     volatile LONG64 qpc_max;
     volatile LONG64 qpc_samples;
     uint32_t map_count;
     uint32_t reserved0;
     GtMapping maps[GTBOX_MAP_MAX];
-    uint8_t reserved[GTBOX_SHM_HEADER_SIZE - 96 - GTBOX_MAP_MAX * sizeof(GtMapping)];
+    uint8_t reserved[GTBOX_SHM_HEADER_SIZE - 104 - GTBOX_MAP_MAX * sizeof(GtMapping)];
 };
 static_assert(sizeof(GtRingHeader) <= GTBOX_SHM_HEADER_SIZE, "GtRingHeader too large");
 
