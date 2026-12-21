@@ -1,0 +1,250 @@
+{
+    "key":  "kiri-taimanin",
+    "engine":  "kirikiri",
+    "title":  "[Gal.官中] 对魔忍风雪-対魔忍ユキカゼ",
+    "at":  "2026-12-21T08:34:04.7057270+08:00",
+    "tag":  "gui",
+    "closeMode":  "game",
+    "status":  "ran",
+    "main":  {
+                 "hwnd":  "0xB0BFA",
+                 "hwndValue":  723962,
+                 "pid":  25828,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;dc2bf1d0-2530-47d7-ae1a-f3a0d3732c0e]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "overlay":  {
+                    "hwnd":  "0x230886",
+                    "hwndValue":  2295942,
+                    "pid":  25828,
+                    "process":  "GTBox",
+                    "title":  "GTBox 覆盖层",
+                    "cls":  "HwndWrapper[GTBox;;4aad7edc-fbe0-40e6-a67d-feeeb1ec5cd5]",
+                    "visible":  true,
+                    "enabled":  true,
+                    "iconic":  false,
+                    "zoomed":  false,
+                    "isTopLevel":  true,
+                    "parent":  "0x0",
+                    "owner":  "0x2B0B8A",
+                    "style":  "0x16080000",
+                    "exStyle":  "0x00080000",
+                    "rect":  [
+                                 1514,
+                                 194,
+                                 64,
+                                 44
+                             ],
+                    "client":  [
+                                   0,
+                                   0,
+                                   64,
+                                   44
+                               ],
+                    "clientScreen":  [
+                                         1514,
+                                         194,
+                                         64,
+                                         44
+                                     ]
+                },
+    "host":  {
+                 "hwnd":  "0x2B0B8A",
+                 "hwndValue":  2821002,
+                 "pid":  25828,
+                 "process":  "GTBox",
+                 "title":  "GTBox · [Gal.官中] 对魔忍风雪-対魔忍ユキカゼ",
+                 "cls":  "HwndWrapper[GTBox;;5216bb16-e4ef-41fc-807b-05f6e5c9f695]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0xB0BFA",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "embedded":  {
+                     "hwnd":  "0x4D0B40",
+                     "hwndValue":  5049152,
+                     "pid":  29356,
+                     "process":  "Taimanin_Yukikaze",
+                     "title":  "对魔忍雪风",
+                     "cls":  "TApplication",
+                     "visible":  true,
+                     "enabled":  true,
+                     "iconic":  false,
+                     "zoomed":  false,
+                     "isTopLevel":  false,
+                     "parent":  "0x1E0BAA",
+                     "owner":  "0x0",
+                     "style":  "0x56000000",
+                     "exStyle":  "0x00000000",
+                     "rect":  [
+                                  328,
+                                  195,
+                                  1264,
+                                  711
+                              ],
+                     "client":  [
+                                    0,
+                                    0,
+                                    1264,
+                                    711
+                                ],
+                     "clientScreen":  [
+                                          328,
+                                          195,
+                                          1264,
+                                          711
+                                      ]
+                 },
+    "gameProcs":  [
+                      {
+                          "atSec":  1.6,
+                          "pid":  29356,
+                          "ppid":  25828,
+                          "name":  "Taimanin_Yukikaze.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\kiri-taimanin\\Taimanin_Yukikaze.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\kiri-taimanin\\Taimanin_Yukikaze.exe\""
+                      }
+                  ],
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  0.6,
+                                "hwnd":  "0x2B0B8A",
+                                "cls":  "HwndWrapper[GTBox;;5216bb16-e4ef-41fc-807b-05f6e5c9f695]",
+                                "title":  "GTBox · [Gal.官中] 对魔忍风雪-対魔忍ユキカゼ",
+                                "rect":  [
+                                             320,
+                                             110,
+                                             1280,
+                                             860
+                                         ],
+                                "pid":  25828,
+                                "owner":  "0xB0BFA"
+                            }
+                        ],
+    "dialogs":  [
+
+                ],
+    "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\evidence\\kiri-taimanin\\gui\\03-host.png",
+    "ocrText":  "0 [ G ． 官 中 ] NG 凵 SH PLEASE SELECT A LANGUAGE 体 中 文 ALWAYS AS K 繁 體 中",
+    "pixels":  {
+                   "width":  1280,
+                   "height":  860,
+                   "meanLuma":  61.97,
+                   "stdLuma":  95.92,
+                   "darkRatio":  0.531,
+                   "nearWhiteRatio":  0.0305,
+                   "distinctColors":  109,
+                   "aspect":  1.4884
+               },
+    "close":  {
+                  "closeMode":  "game",
+                  "gamePidsBeforeClose":  [
+                                              29356
+                                          ],
+                  "action":  "game-window 0x4D0B40 pid=29356 cls=\u0027TApplication\u0027 title=\u0027对魔忍雪风\u0027",
+                  "sent":  true,
+                  "actionAt":  "2026-12-21T08:34:25.0734426+08:00",
+                  "observeMs":  10180,
+                  "gameGoneMs":  -1,
+                  "hostGoneMs":  -1,
+                  "mainForegroundMs":  -1,
+                  "gameConfirmDialogs":  [
+
+                                         ],
+                  "gameExitedAfterGameClose":  false,
+                  "hostExitedAfterGameClose":  false,
+                  "returnedToMain":  false,
+                  "aliveGamePidsAfter":  [
+                                             29356
+                                         ],
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  false
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x8E0AB0",
+                                          "pid":  29356,
+                                          "process":  "Taimanin_Yukikaze",
+                                          "title":  "确认"
+                                      },
+                  "hostStillAlive":  [
+                                         "0x2B0B8A"
+                                     ],
+                  "mainButtonsAfterCount":  21,
+                  "secondRoundHostClose":  {
+                                               "gameGoneMs":  2654,
+                                               "mainForegroundMs":  2666,
+                                               "aliveGamePidsAfter":  [
+
+                                                                      ]
+                                           }
+              },
+    "appPid":  25828,
+    "clickedInjectRun":  true,
+    "wait":  {
+                 "elapsedSec":  11.51,
+                 "hostAtSec":  0.62576429999999994,
+                 "embeddedAtSec":  3.2350119999999998,
+                 "firstGameProcAtSec":  1.6057145,
+                 "observed":  true
+             },
+    "hostSeen":  true,
+    "embeddedSeen":  true,
+    "finishedAt":  "2026-12-21T08:34:40.7733254+08:00",
+    "leftPidsByFinally":  [
+
+                          ]
+}

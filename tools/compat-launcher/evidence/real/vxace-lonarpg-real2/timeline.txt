@@ -1,0 +1,19 @@
+09:39:41.089 GTBox(Debug隔离构建) 启动 PID=32276 data=E:\Downloads\DeepSeek\gtbox-compat-20261221\launcher-embed-fix\runtime\data\vxace-lonarpg-real2
+09:39:43.221 主窗出现 t+2.1s：hwnd=0x440BC8 pid=32276(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;4eb97eb0-2486-4109-a7ca-403ec44a356d]' title='GTBox — 游戏翻译工作台' parent=0x0
+09:39:46.628 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+09:39:47.441 UIA 点击「注入运行」=True
+09:39:48.713 t+1.27s GTBox 顶层新窗口：hwnd=0x2E0B82 pid=32276(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;77c22f7a-aa8a-404f-a367-f92dcc6de2ff]' title='GTBox · LonaRPG' parent=0x0
+09:39:48.718 宿主窗口出现 t+1.27s hwnd=0x2E0B82
+09:39:49.250 t+1.81s 游戏进程出现 PID=29580 parent=32276 path='E:\Downloads\DeepSeek\gtbox-compat-20261221\launcher-embed-fix\runtime\games\vxace-lonarpg\Game.exe' cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\launcher-embed-fix\runtime\games\vxace-lonarpg\Game.exe"'
+09:39:55.223 t+7.78s 宿主内出现游戏子窗口：hwnd=0x340944 pid=29580(Game) vis=True icon=False rect=328,190,1264,722 client=1264x722 class='RGSS Player' title='B.0.10.4.1' parent=0x4E0870
+09:39:58.714 t+11.26s 宿主截图 meanLuma=36.28 std=83.82 darkRatio=0.8262 colors=60; OCR(len=49)=0 LonaRPG 已 酐 丿 ： 父 二 0 E037 的 LOROING 1 到 IT IPC
+09:39:58.896 宿主按钮：最小化 | 最大化 | 关闭
+09:39:58.898 宿主文本前60：GT | LonaRPG | 已嵌入（父窗口 0x4E0870）
+09:39:59.242 GTBox 日志关键行：
+[09:39:48] INFO  [接管检查] 扫描 251 个进程，可读路径 235，同名 0，未命中 Game.exe
+[09:39:48] INFO  [启动器追踪] 启动前快照：可见进程 251 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）
+[09:39:54] INFO  嵌入宽高比：客户区 1.751，窗口 1.751，启动 1.778 → 按原生比例等比
+09:39:59.903 关闭测试：向嵌入的游戏窗口 0x340944（pid=29580 title='B.0.10.4.1'）发 WM_CLOSE sent=True
+09:40:00.290 第一轮关闭观察：gameGoneMs=283 hostGoneMs=332 mainForegroundMs=332 aliveGamePids= hostAlive=False mainFg=True
+09:40:00.363 关闭后最终：aliveGamePids= hostStillAlive=False mainAfter.visible=True isForeground=True fg='GTBox — 游戏翻译工作台' pid=32276
+09:40:01.751 关闭后主窗按钮数=18

@@ -1,0 +1,45 @@
+﻿
+### info
+游戏：sachiko
+目录：E:\Downloads\DeepSeek\gtbox-compat-20261221\godot\samples\sachiko
+引擎：Godot（godot）  可提取=True  可回写=True
+项目：1179 条，已翻译 1179，待翻译 0
+存档目录：未找到
+
+正在提取：sachiko（Godot）
+  .godot/exported/133200997/export-a94d9f6cb48ca89894fc5df2fa434568-theme.res：3 条
+  data/art_list.json：662 条
+  data/endings.json：4 条
+  data/gallery.json：33 条
+  data/game.json：10 条
+  data/horror.json：5 条
+  data/opening.json：3 条
+  data/story.json：331 条
+  scripts/confirm_dialog.gdc：3 条
+  scripts/gallery.gdc：5 条
+  scripts/settings.gdc：5 条
+  scripts/stage.gdc：2 条
+  scripts/story.gdc：2 条
+  scripts/title.gdc：7 条
+扫描 38 个资源（pck 内共 898 个文件），提取 1179 条
+  ! data/stages.json：An item with the same key has already been added. Key: possessed (Parameter 'key')
+  ! pck 来源：SachikoNoKoufukuron.exe（exe 内嵌），Godot 4.7.0，pck v4；扫了 30 个二进制资源 + 9 个文本文件，其中 i18n 译文表单独处理（收下 0 条）。
+  ! Godot 写回：文本条目（.json/.csv/.txt/PO）与 i18n 语言表可重打包；.scn/.res 只能定长替换（译文不能比原文长）；内嵌在 exe 里的 pck 会整体重写 exe（写前自动备份）。
+
+
+### segments total=1179; by source: pck=1179
+
+### run-copy
+项目 1179 条，已翻译 1179；开始生成安全运行副本（只写纯文本，跳过 .gdc/.scn/.res）…
+  data/art_list.json：192 处
+  data/endings.json：4 处
+  data/gallery.json：33 处
+  data/game.json：10 处
+  data/horror.json：5 处
+  data/opening.json：3 处
+  data/stages.json：81 处
+  data/story.json：329 处
+    ! 安全文本模式：已跳过 7 个二进制资源（.gdc/.scn/.res）共 27 条译文，这些条目保持原样、不改写不重压缩（需要它们显示中文需等 native hook / 专用方案）。
+    ! 已重打包 SachikoNoKoufukuron.exe，改了 8 个文本文件。
+已生成安全运行副本（原游戏不改）：E:\Downloads\DeepSeek\gtbox-compat-20261221\godot-visual\data-ext\godot-run\986ec39d1ea81ded96952ee4f29d16b0；改了 8 个纯文本文件、657 处译文；未改动 .gdc/.scn/.res 二进制。启动运行副本 exe 即可生效。（4.4s）
+

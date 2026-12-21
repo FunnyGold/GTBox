@@ -1,0 +1,17 @@
+{
+  "GameId": "661cf2e5d3e0c701fb960fe09d6e1469",
+  "SourceExe": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot\\work\\pone-pristine\\pone.exe",
+  "SourcePack": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot\\work\\pone-pristine\\pone.pck",
+  "RunExe": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\main-gui-godot\\data\\godot-run\\661cf2e5d3e0c701fb960fe09d6e1469\\pone.exe",
+  "Copied": [
+    "pone.exe",
+    "pone.pck"
+  ],
+  "SafeTextOnly": true,
+  "ValuesChanged": 381,
+  "FilesChanged": 6,
+  "ChangedPaths": [
+    "pone.pck"
+  ],
+  "BuiltAt": "2026-12-21T07:14:44+08:00"
+}

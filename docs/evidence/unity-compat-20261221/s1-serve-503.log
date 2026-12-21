@@ -1,0 +1,10 @@
+项目：game（121 条，可用译文 0 条）
+引擎：Unity（a86d3800）
+
+XUnity 后端已启动：http://127.0.0.1:18771/
+  AutoTranslatorConfig.ini 里设：[Service] Endpoint=CustomTranslate  [Custom] Url=http://127.0.0.1:18771/
+  命中返回译文；未命中回 HTTP 503（XUnity 不缓存，但连续 5 次未命中会关闭翻译端点，需重启游戏）
+  Ctrl+C 结束。
+
+  未命中累计 2
+  未命中累计 5

@@ -1,0 +1,16 @@
+[
+    {
+        "ProcessId":  17628,
+        "ParentProcessId":  21136,
+        "Name":  "GTBox.exe",
+        "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-launcher\\build\\src-snapshot\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+        "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-launcher\\build\\src-snapshot\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe\""
+    },
+    {
+        "ProcessId":  17676,
+        "ParentProcessId":  17628,
+        "Name":  "Game.exe",
+        "ExecutablePath":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\launcher-embed-fix\\runtime\\games\\vxace-sayoko\\Game.exe",
+        "CommandLine":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\launcher-embed-fix\\runtime\\games\\vxace-sayoko\\Game.exe\""
+    }
+]

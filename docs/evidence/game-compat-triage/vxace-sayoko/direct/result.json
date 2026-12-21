@@ -1,0 +1,105 @@
+{
+    "key":  "vxace-sayoko",
+    "engine":  "vxace",
+    "title":  "sayoko",
+    "exe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\vxace-sayoko\\Game.exe",
+    "at":  "2026-12-21T08:07:06.7014636+08:00",
+    "status":  "alive",
+    "rootPid":  28008,
+    "rootExitCode":  null,
+    "window":  {
+                   "hwnd":  "0x110C70",
+                   "hwndValue":  1117296,
+                   "pid":  28008,
+                   "process":  "Game",
+                   "title":  "Sayoko ~ The Summer we Wished Upon the Stars ~",
+                   "cls":  "RGSS Player",
+                   "visible":  true,
+                   "enabled":  true,
+                   "iconic":  false,
+                   "zoomed":  false,
+                   "isTopLevel":  true,
+                   "parent":  "0x0",
+                   "owner":  "0x0",
+                   "style":  "0x14CA0000",
+                   "exStyle":  "0x00000100",
+                   "rect":  [
+                                685,
+                                317,
+                                550,
+                                445
+                            ],
+                   "client":  [
+                                  0,
+                                  0,
+                                  544,
+                                  416
+                              ],
+                   "clientScreen":  [
+                                        688,
+                                        343,
+                                        544,
+                                        416
+                                    ]
+               },
+    "windowsSeen":  [
+                        {
+                            "atSec":  0.8,
+                            "hwnd":  "0x110C70",
+                            "pid":  28008,
+                            "process":  "Game",
+                            "cls":  "RGSS Player",
+                            "title":  "Sayoko ~ The Summer we Wished Upon the Stars ~",
+                            "rect":  [
+                                         685,
+                                         317,
+                                         550,
+                                         445
+                                     ],
+                            "client":  [
+                                           688,
+                                           343,
+                                           544,
+                                           416
+                                       ]
+                        }
+                    ],
+    "childPids":  [
+
+                  ],
+    "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\evidence\\vxace-sayoko\\direct\\start.png",
+    "ocrText":  "",
+    "pixels":  {
+                   "width":  550,
+                   "height":  445,
+                   "meanLuma":  111.08,
+                   "stdLuma":  10.4,
+                   "darkRatio":  0,
+                   "nearWhiteRatio":  0,
+                   "distinctColors":  215,
+                   "aspect":  1.236
+               },
+    "close":  {
+                  "at":  "2026-12-21T08:07:15.6751418+08:00",
+                  "sent":  true,
+                  "exited":  true,
+                  "elapsedMs":  421,
+                  "forcedKill":  false,
+                  "residual":  [
+
+                               ],
+                  "windowsAfter":  [
+
+                                   ],
+                  "rootExitCode":  0
+              },
+    "rootExited":  false,
+    "alivePidsAtEnd":  [
+                           28008
+                       ],
+    "observeSeconds":  8.23,
+    "trackedPids":  [
+                        28008
+                    ],
+    "finishedAt":  "2026-12-21T08:07:16.4809091+08:00"
+}

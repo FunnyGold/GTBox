@@ -6,7 +6,8 @@
 - `drive_window.py`（系统 Python + Pillow）：激活实验游戏窗口、前台键盘/鼠标输入、游戏窗口矩形截屏。只在隔离副本窗口上使用。
 - `analyze_capture.py`：解析桥的 `text_captured` JSONL，汇总事件、可读性、非空/唯一文本。
 - `verify_bucket.py`：只读校验样本 SHA-256/PE 头/四个入口原始字节是否匹配硬编码版本桶（fail-closed 的依据）；不运行目标。
-- `evidence/`：本轮原始证据副本：`milestone1/`（生命周期注入/卸载）、`final-capture/`（182 条捕获回执、摘要、报告与截屏）、`static-anchors.txt`（自研静态分析的反汇编锚点）。
+- `sample_window.py`：M3 前台连续截帧取证（隔离实验窗口）；配合本地离线 OCR 做回填前后画面比对。
+- `evidence/`：原始证据副本：M2 的 `milestone1/`、`final-capture/`、`static-anchors.txt`；**M3 的 `m3/`**：自测、纯异步捕获、30s 浸泡、无映射基线、`Auto→自动档` 中文回填（OCR `自动档`）、真实对白对象替换、`ocr-rapidocr.json`、`auto-region-diff.json` 及帧截图。
 
 复现（需要已编译 `experimental/godot_bridge/out`；样本副本路径按实际替换）：
 
@@ -18,9 +19,9 @@ experimental/godot_bridge/out/gtbox_inject64.exe `
   --receipt "$env:GTBOX_NATIVE_ROOT\evidence\rerun\receipt.jsonl" `
   --capture "$env:GTBOX_NATIVE_ROOT\evidence\rerun\capture.jsonl" `
   --report "$env:GTBOX_NATIVE_ROOT\evidence\rerun\injection.json" `
-  --observe-ms 24000 --early-inject --graceful-unload `
+  --observe-ms 15000 --suspended-inject --graceful-unload --map "Auto=>自动档" `
   --args "--windowed --resolution 1024x576" `
   --env "APPDATA=$env:GTBOX_NATIVE_ROOT\appdata" --env "LOCALAPPDATA=$env:GTBOX_NATIVE_ROOT\localappdata"
 ```
 
-本轮最终捕获是在注入后由 `drive_window.py` 激活窗口，发送 `enter`、`space`、`enter`、点击窗口内坐标约 `(520,340)`、再 `space`、`enter`，从而进入对话/状态界面的；没有修改存档或游戏文件。
+M3 回填证明使用 `--map "Auto=>自动档"`（不带 `--map` 即回退原文）；30s 浸泡用 `drive_window.py` 连续点击右上设置按钮。M3 报告：`docs/evidence/godot-native-bridge-m3-2026-12-21.md`。

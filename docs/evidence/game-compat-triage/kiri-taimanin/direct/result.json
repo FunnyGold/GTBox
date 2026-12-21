@@ -1,0 +1,152 @@
+{
+    "key":  "kiri-taimanin",
+    "engine":  "kirikiri",
+    "title":  "[Gal.官中] 对魔忍风雪-対魔忍ユキカゼ",
+    "exe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\kiri-taimanin\\Taimanin_Yukikaze.exe",
+    "at":  "2026-12-21T08:06:45.9125603+08:00",
+    "status":  "alive",
+    "rootPid":  29176,
+    "rootExitCode":  null,
+    "window":  {
+                   "hwnd":  "0x170B8E",
+                   "hwndValue":  1510286,
+                   "pid":  29176,
+                   "process":  "Taimanin_Yukikaze",
+                   "title":  "对魔忍雪风",
+                   "cls":  "TTVPWindowForm",
+                   "visible":  true,
+                   "enabled":  true,
+                   "iconic":  false,
+                   "zoomed":  false,
+                   "isTopLevel":  true,
+                   "parent":  "0x0",
+                   "owner":  "0x35097C",
+                   "style":  "0x16CA0000",
+                   "exStyle":  "0x00010110",
+                   "rect":  [
+                                443,
+                                123,
+                                1034,
+                                834
+                            ],
+                   "client":  [
+                                  0,
+                                  0,
+                                  1028,
+                                  772
+                              ],
+                   "clientScreen":  [
+                                        446,
+                                        182,
+                                        1028,
+                                        772
+                                    ]
+               },
+    "windowsSeen":  [
+                        {
+                            "atSec":  1.6,
+                            "hwnd":  "0x170B8E",
+                            "pid":  29176,
+                            "process":  "Taimanin_Yukikaze",
+                            "cls":  "TTVPWindowForm",
+                            "title":  "Taimanin Yukikaze",
+                            "rect":  [
+                                         443,
+                                         123,
+                                         1034,
+                                         834
+                                     ],
+                            "client":  [
+                                           446,
+                                           182,
+                                           1028,
+                                           772
+                                       ]
+                        },
+                        {
+                            "atSec":  2.7,
+                            "hwnd":  "0x170B8E",
+                            "pid":  29176,
+                            "process":  "Taimanin_Yukikaze",
+                            "cls":  "TTVPWindowForm",
+                            "title":  "对魔忍雪风",
+                            "rect":  [
+                                         443,
+                                         123,
+                                         1034,
+                                         834
+                                     ],
+                            "client":  [
+                                           446,
+                                           182,
+                                           1028,
+                                           772
+                                       ]
+                        }
+                    ],
+    "childPids":  [
+
+                  ],
+    "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\evidence\\kiri-taimanin\\direct\\start.png",
+    "ocrText":  "NG 凵 SH PLEASE SELECT A LANGUAGE 体 中 ALWAYS AS K 繁 體 中",
+    "pixels":  {
+                   "width":  1034,
+                   "height":  834,
+                   "meanLuma":  18.39,
+                   "stdLuma":  49.9,
+                   "darkRatio":  0.6604,
+                   "nearWhiteRatio":  0.0396,
+                   "distinctColors":  95,
+                   "aspect":  1.2398
+               },
+    "close":  {
+                  "at":  "2026-12-21T08:06:55.8764692+08:00",
+                  "sent":  true,
+                  "exited":  false,
+                  "elapsedMs":  8253,
+                  "forcedKill":  true,
+                  "residual":  [
+
+                               ],
+                  "windowsAfter":  [
+                                       {
+                                           "hwnd":  "0x30C0C",
+                                           "pid":  29176,
+                                           "cls":  "TTVPWindowForm",
+                                           "title":  "确认",
+                                           "rect":  [
+                                                        857,
+                                                        483,
+                                                        206,
+                                                        113
+                                                    ]
+                                       },
+                                       {
+                                           "hwnd":  "0x170B8E",
+                                           "pid":  29176,
+                                           "cls":  "TTVPWindowForm",
+                                           "title":  "对魔忍雪风",
+                                           "rect":  [
+                                                        443,
+                                                        123,
+                                                        1034,
+                                                        834
+                                                    ]
+                                       }
+                                   ],
+                  "afterCloseOcr":  "",
+                  "killedPids":  [
+                                     29176
+                                 ],
+                  "rootExitCode":  -1
+              },
+    "rootExited":  false,
+    "alivePidsAtEnd":  [
+                           29176
+                       ],
+    "observeSeconds":  9.01,
+    "trackedPids":  [
+                        29176
+                    ],
+    "finishedAt":  "2026-12-21T08:07:06.6694870+08:00"
+}

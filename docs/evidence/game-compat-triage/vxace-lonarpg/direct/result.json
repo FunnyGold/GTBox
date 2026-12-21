@@ -1,0 +1,125 @@
+{
+    "key":  "vxace-lonarpg",
+    "engine":  "vxace",
+    "title":  "LonaRPG",
+    "exe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\vxace-lonarpg\\Game.exe",
+    "at":  "2026-12-21T08:07:16.5166307+08:00",
+    "status":  "alive",
+    "rootPid":  29456,
+    "rootExitCode":  null,
+    "window":  {
+                   "hwnd":  "0x80B86",
+                   "hwndValue":  527238,
+                   "pid":  29456,
+                   "process":  "Game",
+                   "title":  "B.0.10.4.1",
+                   "cls":  "RGSS Player",
+                   "visible":  true,
+                   "enabled":  true,
+                   "iconic":  false,
+                   "zoomed":  false,
+                   "isTopLevel":  true,
+                   "parent":  "0x0",
+                   "owner":  "0x0",
+                   "style":  "0x14CA0000",
+                   "exStyle":  "0x00000100",
+                   "rect":  [
+                                637,
+                                345,
+                                646,
+                                389
+                            ],
+                   "client":  [
+                                  0,
+                                  0,
+                                  640,
+                                  360
+                              ],
+                   "clientScreen":  [
+                                        640,
+                                        371,
+                                        640,
+                                        360
+                                    ]
+               },
+    "windowsSeen":  [
+                        {
+                            "atSec":  0.8,
+                            "hwnd":  "0x80B86",
+                            "pid":  29456,
+                            "process":  "Game",
+                            "cls":  "RGSS Player",
+                            "title":  "B.0.10.4.1",
+                            "rect":  [
+                                         685,
+                                         317,
+                                         550,
+                                         445
+                                     ],
+                            "client":  [
+                                           688,
+                                           343,
+                                           544,
+                                           416
+                                       ]
+                        },
+                        {
+                            "atSec":  5.4,
+                            "hwnd":  "0x80B86",
+                            "pid":  29456,
+                            "process":  "Game",
+                            "cls":  "RGSS Player",
+                            "title":  "B.0.10.4.1",
+                            "rect":  [
+                                         637,
+                                         345,
+                                         646,
+                                         389
+                                     ],
+                            "client":  [
+                                           640,
+                                           371,
+                                           640,
+                                           360
+                                       ]
+                        }
+                    ],
+    "childPids":  [
+
+                  ],
+    "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\evidence\\vxace-lonarpg\\direct\\start.png",
+    "ocrText":  "",
+    "pixels":  {
+                   "width":  646,
+                   "height":  389,
+                   "meanLuma":  118.3,
+                   "stdLuma":  23.65,
+                   "darkRatio":  0,
+                   "nearWhiteRatio":  0.0001,
+                   "distinctColors":  238,
+                   "aspect":  1.6607
+               },
+    "close":  {
+                  "at":  "2026-12-21T08:07:26.2670676+08:00",
+                  "sent":  true,
+                  "exited":  true,
+                  "elapsedMs":  349,
+                  "forcedKill":  false,
+                  "residual":  [
+
+                               ],
+                  "windowsAfter":  [
+
+                                   ],
+                  "rootExitCode":  0
+              },
+    "rootExited":  false,
+    "alivePidsAtEnd":  [
+                           29456
+                       ],
+    "observeSeconds":  8.59,
+    "trackedPids":  [
+                        29456
+                    ],
+    "finishedAt":  "2026-12-21T08:07:27.1485436+08:00"
+}

@@ -1,0 +1,16 @@
+08:25:45.352 GTBox 启动 PID=28572（隔离 data=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\data\vxace-sayoko-gui；APPDATA=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\runtime\home\vxace-sayoko-gui\AppData\Roaming）
+08:25:48.932 主窗出现 t+3.5s：hwnd=0xD0C28 pid=28572(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;25524a36-9210-4e8c-92ef-4386d2abe6a5]' title='GTBox — 游戏翻译工作台' parent=0x0
+08:25:53.203 UIA 点击「注入运行」=True；开始等待宿主/嵌入…
+08:25:54.675 t+1.5s GTBox 顶层新窗口：hwnd=0x220BC0 pid=28572(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;bf5c7a55-5287-45bb-9b99-e38c24c79894]' title='GTBox · sayoko' parent=0x0
+08:25:55.379 t+2.2s 游戏进程出现：PID=27964 parent=28572 name=Game.exe path='E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\vxace-sayoko\Game.exe' cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\vxace-sayoko\Game.exe"'
+08:25:56.210 t+3.0s 出现覆盖层窗口：hwnd=0x2D085E pid=28572(GTBox) vis=True icon=False rect=1514,194,64,44 client=64x44 class='HwndWrapper[GTBox;;a9646160-be60-41cf-9d7e-6c6f8615fb37]' title='GTBox 覆盖层' parent=0x0
+08:26:01.102 t+7.9s 宿主子窗（嵌入/WebView）：hwnd=0x120B8C pid=27964(Game) vis=True icon=False rect=422,140,1075,822 client=1075x822 class='RGSS Player' title='Sayoko ~ The Summer we Wished Upon the Stars ~' parent=0x5302DC
+08:26:02.766 t+9.5s 宿主截图 meanLuma=47.32 std=86.91 darkRatio=0.5509 colors=60; OCR(len=24)=三 酐 丿 飞 ： 父 到 二 0 巧 3 00
+08:26:02.920 宿主按钮：最小化 | 最大化 | 关闭
+08:26:02.922 宿主文本前60：GT | sayoko | 已嵌入（父窗口 0x5302DC）
+08:26:03.614 GTBox 日志尾(最后30行)：
+[08:25:53] INFO  [接管检查] 扫描 274 个进程，可读路径 257，同名 0，未命中 Game.exe
+[08:26:00] INFO  嵌入宽高比：客户区 1.308，窗口 1.236，启动 1.778 → 按原生比例等比
+08:26:04.537 关闭测试：game-window 0x120B8C pid=27964 cls='RGSS Player' title='Sayoko ~ The Summer we Wished Upon the Stars ~'（sent=True），closeMode=game
+08:26:04.949 关闭观察：gameGoneMs=229 hostGoneMs=232 mainForegroundMs=265 mainAfter.visible=True iconic=False isForeground=True fg='GTBox — 游戏翻译工作台' pid=28572; aliveGamePids=; hostStillAlive=
+08:26:06.285 关闭后主窗按钮数=18；主窗仍存活=True

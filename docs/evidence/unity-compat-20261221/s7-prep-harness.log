@@ -1,0 +1,13 @@
+SUMMARY=Unity：已导出 41 条到 GTBox.txt（zh）；后端已起 http://127.0.0.1:18771/（没翻的串原样返回，不会让 XUnity 停翻；可用 xunity --import 把这些原文回填进项目），ServiceUrl 已写回并校验；实时查询命中；若游戏进程在本次准备前已启动，需重启游戏才会读取新端口
+BackendUrl=http://127.0.0.1:18771/
+BackendVerified=True
+ServiceUrlWritten=True
+HasServer=True
+progress t=5s hits=1 misses=0
+progress t=10s hits=1 misses=0
+progress t=15s hits=1 misses=0
+progress t=20s hits=1 misses=0
+progress t=25s hits=3 misses=0
+progress t=30s hits=3 misses=0
+progress t=35s hits=3 misses=0
+progress t=40s hits=3 misses=0

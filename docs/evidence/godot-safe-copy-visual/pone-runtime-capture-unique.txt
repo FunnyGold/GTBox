@@ -1,0 +1,50 @@
+#None	0
+#None	Auto
+#None	Back
+#None	Slow
+#None	Slow+
+#None	Med.
+#None	Med.+
+#None	Fast
+#None	Fast+
+#None	speed
+#None	force
+#None	ratio
+#None	curve
+#None	Stroke
+#None	Manual
+#None	(Hold and Drag)
+#None	Depth
+#None	Force
+#None	human
+#None	tone
+#None	lightness
+#None	opacity
+#None	Npc Opacity
+#None	Master Volume
+#None	BGM Volume
+#None	SFX Volume
+#None	Voice Volume
+#None	Fullscreen
+#None	Ask Pen Type
+#None	Tooltips
+#None	Monoc. NPCs
+#None	Ah, I do hope you saved some energy for round two, dear!
+#None	insert
+#None	npc
+#None	toy
+#None	ctrl
+#None	auto
+#None	Pregnant: Yes - not yours
+Partners: 0
+Vag. penetrations: 0
+Anal penetrations: 0
+Partner orgasms: 0
+Cum on body: 0
+Cum in pussy: 0
+Cum in ass: 0
+#None	anal
+#None	vaginal
+#None	pen.
+#None	hotdog
+#None	any

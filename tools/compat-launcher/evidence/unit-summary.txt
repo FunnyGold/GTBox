@@ -1,0 +1,67 @@
+
+=== launcher-same-exe-embed-close ===
+PASS 同 exe 启动器：接管新出现的子进程 :: elapsed=1607ms
+PASS 同 exe 启动器：未走单实例重试
+PASS LauncherPid 记录 root，session.Process 是子进程 :: root=31888 target=1944
+PASS 取得子进程真实可见 HWND :: hwnd=0xB0C36
+PASS HWND 属于被接管的子进程 :: hwndPid=1944 sessionPid=1944
+PASS 不是 AdoptedExisting
+PASS root 只启动一次（不重复启动两轮） :: rootInvocations=1
+PASS 恰好一个子进程且 PID 一致 :: children=1 childPid=1944
+PASS 子进程窗口可正常嵌入宿主（SetParent） :: 已嵌入游戏窗口
+PASS 关闭游戏窗口 → 被接管子进程 Exited（宿主 WatchGameProcess 可自动关宿主） :: hasExited=True
+PASS 关游戏/清理后 root+child 均无残留 :: left=
+
+=== launcher-subdir-child-stop-tree ===
+PASS 子目录 exe 启动器：接管后代子进程 :: elapsed=1459ms
+PASS session.Process 指向 lib\win 子进程 :: root=30640 target=22892
+PASS 接管的真实路径位于同根子目录 :: E:\Downloads\DeepSeek\GTBox\tools\compat-launcher\runtime\unit\games\launcher-subdir-child-stop-tree\lib\win\FakeLauncher.exe
+PASS 取得子进程可见 HWND
+PASS root 只启动一次且无重试 :: rootInvocations=1
+PASS Stop(killGame=true) 结束已接管子进程与同根进程树，无残留 :: stopElapsed=133ms left=
+
+=== launcher-child-appears-after-root-exit ===
+PASS root 退出约 1.7s 后才出现的子进程被宽限捕获 :: elapsed=2752ms
+PASS 中间 shell + 真正子进程各只出现一次 :: root=1 spawner=1 child=1
+PASS session.Process/HWND 指向后出现的子进程 :: root=17868 target=28476 hwnd=0x1D0C1C
+PASS Stop 清理 root/spawner/child 本次进程 :: left=
+
+=== normal-engine-root-keeps-own-window ===
+PASS 普通引擎 root 自己出窗：不误接管子进程
+PASS session.Process 仍是原 root :: pid=30704
+PASS 取得 root 真实窗口
+PASS Stop 结束 root 并清掉其辅助子进程，无残留 :: left=
+
+=== alive-child-without-window-times-out-and-cleans ===
+PASS 存活但不出窗的子进程：等超时并报明确错误 :: TimeoutException / 启动器子进程已运行（PID=29520），但等不到它的可见主窗口（可能启动很慢或被安全软件拦截）
+PASS 存活候选一旦发现就等窗口到 deadline（不再提前重试） :: elapsed=6312ms
+PASS 超时失败前没有重试/重复子进程 :: root=1 child=1
+PASS 失败清理掉无窗口子进程，不留孤儿 :: left=
+
+=== exit0-no-child-single-retry ===
+PASS 确认无候选后才报 exit=0 失败 :: InvalidOperationException / 游戏启动后自己退出了（exit=0）：常见原因是它已经在跑（单实例游戏会直接退出），或需要先在本机正常跑通一次（缺运行库/要过登入器）（启动器退出后宽限内未发现本次新出现的同根子进程）
+PASS 唯一一次重试：root 恰好启动两次 :: rootInvocations=2 elapsed=24825ms
+PASS 重试/失败后无残留 :: left=
+
+=== exit7-no-child-no-retry ===
+PASS 非 0 退出且无候选：报真实退出码 :: InvalidOperationException / 游戏启动后退出了（exit=7），可能缺运行库或被安全软件拦下（启动器退出后宽限内未发现本次新出现的同根子进程）
+PASS 非 0 快速退出不重试（保持原语义） :: rootInvocations=1 elapsed=3330ms
+
+=== preexisting-same-root-bystander-untouched ===
+PASS 预置同根既有进程已启动 :: bystanderPid=29324
+PASS 新启动的子进程被接管，既有同根 PID 不在候选中 :: target=31792 bystander=29324
+PASS Stop 清理本次进程后，启动前已有的同根进程仍存活（不误杀）
+PASS 仅既有 bystander 留下，本次 root/child 已清空 :: left=29324:FakeLauncher.exe
+
+=== adopted-existing-never-killed ===
+PASS 既有游戏已自行出窗 :: pid=28912
+PASS StartAsync 走 AdoptedExisting 接管既有实例 :: pid=28912
+PASS AdoptedExisting 即使 Stop(true)/Dispose 也绝不被结束
+PASS 接管既有实例不会额外启动 root
+
+=== cancel-while-waiting-child-window-cleans ===
+PASS 等待子进程出窗期间取消 → OperationCanceledException :: TaskCanceledException
+PASS 取消后本次 root/子进程均被清理 :: left=
+PASS 取消前未发生重试 :: root=1 child=1
+
+结果：通过 45 / 45，失败 0，耗时 51.2s

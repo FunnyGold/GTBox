@@ -1,0 +1,11 @@
+ENGINE=zh-Hans-CN
+TEXT=0 灯 忍 雪 风 NG 凵 SH PLEASE SELECT A LANGUAGE 体 中 文 ALWAYS AS K 鼕 體 中 文 已 酐 丿 ： 父 二 0x1 E 〕 三 酐 丿 ： 父 二 1 E 〕 體 中
+BOX	10	5	84	16	0 灯 忍 雪 风
+BOX	508	431	59	12	NG 凵 SH
+BOX	629	359	303	15	PLEASE SELECT A LANGUAGE
+BOX	767	428	48	16	体 中 文
+BOX	747	499	103	12	ALWAYS AS K
+BOX	997	428	65	18	鼕 體 中 文
+BOX	1641	8	136	11	已 酐 丿 ： 父 二 0x1 E 〕
+BOX	1321	118	136	11	三 酐 丿 ： 父 二 1 E 〕
+BOX	1335	538	30	16	體 中

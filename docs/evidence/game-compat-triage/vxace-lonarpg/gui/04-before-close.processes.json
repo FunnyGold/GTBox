@@ -1,0 +1,16 @@
+[
+    {
+        "ProcessId":  30708,
+        "ParentProcessId":  27456,
+        "Name":  "GTBox.exe",
+        "ExecutablePath":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\app\\GTBox.exe",
+        "CommandLine":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\app\\GTBox.exe\""
+    },
+    {
+        "ProcessId":  27864,
+        "ParentProcessId":  30708,
+        "Name":  "Game.exe",
+        "ExecutablePath":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\vxace-lonarpg\\Game.exe",
+        "CommandLine":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\vxace-lonarpg\\Game.exe\""
+    }
+]

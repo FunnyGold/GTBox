@@ -1,0 +1,496 @@
+{
+    "gtTop":  [
+                  {
+                      "hwnd":  "0x230886",
+                      "hwndValue":  2295942,
+                      "pid":  25828,
+                      "process":  "GTBox",
+                      "title":  "GTBox 覆盖层",
+                      "cls":  "HwndWrapper[GTBox;;4aad7edc-fbe0-40e6-a67d-feeeb1ec5cd5]",
+                      "visible":  true,
+                      "enabled":  true,
+                      "iconic":  false,
+                      "zoomed":  false,
+                      "isTopLevel":  true,
+                      "parent":  "0x0",
+                      "owner":  "0x2B0B8A",
+                      "style":  "0x16080000",
+                      "exStyle":  "0x00080000",
+                      "rect":  [
+                                   1514,
+                                   194,
+                                   64,
+                                   44
+                               ],
+                      "client":  [
+                                     0,
+                                     0,
+                                     64,
+                                     44
+                                 ],
+                      "clientScreen":  [
+                                           1514,
+                                           194,
+                                           64,
+                                           44
+                                       ]
+                  },
+                  {
+                      "hwnd":  "0x2B0B8A",
+                      "hwndValue":  2821002,
+                      "pid":  25828,
+                      "process":  "GTBox",
+                      "title":  "GTBox · [Gal.官中] 对魔忍风雪-対魔忍ユキカゼ",
+                      "cls":  "HwndWrapper[GTBox;;5216bb16-e4ef-41fc-807b-05f6e5c9f695]",
+                      "visible":  true,
+                      "enabled":  true,
+                      "iconic":  false,
+                      "zoomed":  false,
+                      "isTopLevel":  true,
+                      "parent":  "0x0",
+                      "owner":  "0xB0BFA",
+                      "style":  "0x160F0000",
+                      "exStyle":  "0x00040100",
+                      "rect":  [
+                                   320,
+                                   110,
+                                   1280,
+                                   860
+                               ],
+                      "client":  [
+                                     0,
+                                     0,
+                                     1280,
+                                     860
+                                 ],
+                      "clientScreen":  [
+                                           320,
+                                           110,
+                                           1280,
+                                           860
+                                       ]
+                  },
+                  {
+                      "hwnd":  "0xB0BFA",
+                      "hwndValue":  723962,
+                      "pid":  25828,
+                      "process":  "GTBox",
+                      "title":  "GTBox — 游戏翻译工作台",
+                      "cls":  "HwndWrapper[GTBox;;dc2bf1d0-2530-47d7-ae1a-f3a0d3732c0e]",
+                      "visible":  true,
+                      "enabled":  true,
+                      "iconic":  false,
+                      "zoomed":  false,
+                      "isTopLevel":  true,
+                      "parent":  "0x0",
+                      "owner":  "0x0",
+                      "style":  "0x160F0000",
+                      "exStyle":  "0x00040100",
+                      "rect":  [
+                                   320,
+                                   110,
+                                   1280,
+                                   860
+                               ],
+                      "client":  [
+                                     0,
+                                     0,
+                                     1280,
+                                     860
+                                 ],
+                      "clientScreen":  [
+                                           320,
+                                           110,
+                                           1280,
+                                           860
+                                       ]
+                  }
+              ],
+    "others":  [
+                   {
+                       "hwnd":  "0xF0C3C",
+                       "hwndValue":  986172,
+                       "pid":  29356,
+                       "process":  "Taimanin_Yukikaze",
+                       "title":  "对魔忍雪风",
+                       "cls":  "TTVPWindowForm",
+                       "visible":  true,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x4D0B40",
+                       "style":  "0x16CA0000",
+                       "exStyle":  "0x00010110",
+                       "rect":  [
+                                    443,
+                                    123,
+                                    1034,
+                                    834
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      1028,
+                                      772
+                                  ],
+                       "clientScreen":  [
+                                            446,
+                                            182,
+                                            1028,
+                                            772
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0xF0BA6",
+                       "hwndValue":  986022,
+                       "pid":  29356,
+                       "process":  "Taimanin_Yukikaze",
+                       "title":  "媑棦媑棦 Control",
+                       "cls":  "TTVPMainForm",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x4D0B40",
+                       "style":  "0x06C80000",
+                       "exStyle":  "0x00000180",
+                       "rect":  [
+                                    182,
+                                    182,
+                                    137,
+                                    51
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      131,
+                                      22
+                                  ],
+                       "clientScreen":  [
+                                            185,
+                                            208,
+                                            131,
+                                            22
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x2F0A60",
+                       "hwndValue":  3082848,
+                       "pid":  29356,
+                       "process":  "Taimanin_Yukikaze",
+                       "title":  "GroupyListen29356",
+                       "cls":  "Static",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000001",
+                       "exStyle":  "0x080000A0",
+                       "rect":  [
+                                    -16000,
+                                    -16000,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            -16000,
+                                            -16000,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x130C42",
+                       "hwndValue":  1248322,
+                       "pid":  29356,
+                       "process":  "Taimanin_Yukikaze",
+                       "title":  "",
+                       "cls":  "TPUtilWindow",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000000",
+                       "exStyle":  "0x00000080",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x1D0BAE",
+                       "hwndValue":  1903534,
+                       "pid":  29356,
+                       "process":  "Taimanin_Yukikaze",
+                       "title":  "",
+                       "cls":  "TPUtilWindow",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000000",
+                       "exStyle":  "0x00000080",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x460AD6",
+                       "hwndValue":  4590294,
+                       "pid":  29356,
+                       "process":  "Taimanin_Yukikaze",
+                       "title":  "",
+                       "cls":  "TPUtilWindow",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000000",
+                       "exStyle":  "0x00000080",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x530952",
+                       "hwndValue":  5441874,
+                       "pid":  29356,
+                       "process":  "Taimanin_Yukikaze",
+                       "title":  "",
+                       "cls":  "TPUtilWindow",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000000",
+                       "exStyle":  "0x00000080",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x410936",
+                       "hwndValue":  4262198,
+                       "pid":  29356,
+                       "process":  "Taimanin_Yukikaze",
+                       "title":  "",
+                       "cls":  "TPUtilWindow",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000000",
+                       "exStyle":  "0x00000080",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0xB0C14",
+                       "hwndValue":  723988,
+                       "pid":  29356,
+                       "process":  "Taimanin_Yukikaze",
+                       "title":  "MSCTFIME UI",
+                       "cls":  "MSCTFIME UI",
+                       "visible":  false,
+                       "enabled":  false,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x2A0B58",
+                       "owner":  "0x2A0B58",
+                       "style":  "0x8C000000",
+                       "exStyle":  "0x00000000",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x2A0B58",
+                       "hwndValue":  2755416,
+                       "pid":  29356,
+                       "process":  "Taimanin_Yukikaze",
+                       "title":  "Default IME",
+                       "cls":  "IME",
+                       "visible":  false,
+                       "enabled":  false,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0xF0C3C",
+                       "owner":  "0xF0C3C",
+                       "style":  "0x8C000000",
+                       "exStyle":  "0x00000000",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x3D0A08",
+                       "hwndValue":  4000264,
+                       "pid":  29356,
+                       "process":  "Taimanin_Yukikaze",
+                       "title":  "Default IME",
+                       "cls":  "IME",
+                       "visible":  false,
+                       "enabled":  false,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x2F0A60",
+                       "owner":  "0x2F0A60",
+                       "style":  "0x8C000000",
+                       "exStyle":  "0x00000000",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   }
+               ]
+}

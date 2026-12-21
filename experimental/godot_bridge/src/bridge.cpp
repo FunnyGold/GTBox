@@ -4,6 +4,10 @@
 #include <winternl.h>
 #include <tlhelp32.h>
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <intrin.h>
+#include "shm_ring.h"
 
 static HMODULE g_self = nullptr;
 static HANDLE g_stop_event = nullptr;
@@ -12,7 +16,8 @@ static volatile LONG g_worker_done = 0;
 static volatile LONG g_probe_calls = 0;
 static wchar_t g_dll_path[MAX_PATH]{};
 static wchar_t g_receipt_path[MAX_PATH]{};
-static wchar_t g_capture_path[MAX_PATH]{};
+static HANDLE g_shm_handle = nullptr;
+static GtRingHeader* g_shm = nullptr;
 
 // ---- 自研最小 x64 内联 detour（仅本 POC 的三个已验证入口）----
 // 目标函数前 14~19 字节均为无 RIP 相对寻址的序言；搬迁到独立跳板后绝对跳回。
@@ -31,8 +36,9 @@ struct HookSlot {
 static volatile LONG g_in_hook = 0;
 static volatile LONG g_hook_active = 0;
 static volatile LONG g_hook_guard = 0;
-static volatile LONG g_capture_events = 0;
 static BYTE* g_hook_page = nullptr;
+static HANDLE g_frozen_handles[512]{};
+static DWORD g_frozen_count = 0;
 
 static const unsigned char kAddPrologue[] = { 0x41,0x57,0x41,0x56,0x41,0x55,0x41,0x54,0x55,0x57,0x56,0x53,0x48,0x81,0xEC,0xC8,0x00,0x00,0x00 };
 static const unsigned char kAppendPrologue[] = { 0x41,0x57,0x41,0x56,0x41,0x55,0x41,0x54,0x55,0x57,0x56,0x53,0x48,0x81,0xEC,0xF8,0x02,0x00,0x00 };
@@ -95,23 +101,117 @@ static void emit_event(const wchar_t* event, const wchar_t* extra = L"") {
     append_line(line);
 }
 
-static void emit_capture_line(const wchar_t* line) {
-    if (!g_capture_path[0]) return;
-    HANDLE f = CreateFileW(g_capture_path, FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
-                           nullptr, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
-    if (f == INVALID_HANDLE_VALUE) return;
-    int n = WideCharToMultiByte(CP_UTF8, 0, line, -1, nullptr, 0, nullptr, nullptr);
-    if (n > 1) {
-        char* u = (char*)HeapAlloc(GetProcessHeap(), 0, (SIZE_T)n);
-        if (u) {
-            WideCharToMultiByte(CP_UTF8, 0, line, -1, u, n, nullptr, nullptr);
-            DWORD written = 0;
-            WriteFile(f, u, (DWORD)(n - 1), &written, nullptr);
-            WriteFile(f, "\n", 1, &written, nullptr);
-            HeapFree(GetProcessHeap(), 0, u);
-        }
+// ---- 自有共享内存无锁有界环形槽（仅本地内存，无网络/无游戏线程文件 I/O）----
+static void close_shm() {
+    if (g_shm) { UnmapViewOfFile(g_shm); g_shm = nullptr; }
+    if (g_shm_handle) { CloseHandle(g_shm_handle); g_shm_handle = nullptr; }
+}
+
+static bool open_shm() {
+    wchar_t name[256]{};
+    DWORD n = GetEnvironmentVariableW(L"GTBOX_GODOT_SHM", name, 256);
+    if (!n || n >= 256) return false;
+    g_shm_handle = OpenFileMappingW(FILE_MAP_READ | FILE_MAP_WRITE, FALSE, name);
+    if (!g_shm_handle) return false;
+    g_shm = (GtRingHeader*)MapViewOfFile(g_shm_handle, FILE_MAP_READ | FILE_MAP_WRITE, 0, 0, GTBOX_SHM_SIZE);
+    if (!g_shm) { CloseHandle(g_shm_handle); g_shm_handle = nullptr; return false; }
+    if (g_shm->magic != GTBOX_SHM_MAGIC || g_shm->version != GTBOX_SHM_VERSION ||
+        g_shm->slot_count != GTBOX_RING_SLOTS || g_shm->header_size != GTBOX_SHM_HEADER_SIZE) {
+        close_shm();
+        return false;
     }
-    CloseHandle(f);
+    return true;
+}
+
+static size_t utf32_to_utf8(const unsigned int* cps, size_t count, char* out, size_t cap) {
+    size_t j = 0;
+    for (size_t i = 0; i < count; ++i) {
+        unsigned int c = cps[i];
+        if (c == 0) break;
+        if (c > 0x10FFFF || (c >= 0xD800 && c <= 0xDFFF)) c = 0xFFFD;
+        unsigned char tmp[4]; size_t n = 0;
+        if (c < 0x80) { tmp[0] = (unsigned char)c; n = 1; }
+        else if (c < 0x800) { tmp[0] = (unsigned char)(0xC0 | (c >> 6)); tmp[1] = (unsigned char)(0x80 | (c & 0x3F)); n = 2; }
+        else if (c < 0x10000) { tmp[0] = (unsigned char)(0xE0 | (c >> 12)); tmp[1] = (unsigned char)(0x80 | ((c >> 6) & 0x3F)); tmp[2] = (unsigned char)(0x80 | (c & 0x3F)); n = 3; }
+        else { tmp[0] = (unsigned char)(0xF0 | (c >> 18)); tmp[1] = (unsigned char)(0x80 | ((c >> 12) & 0x3F)); tmp[2] = (unsigned char)(0x80 | ((c >> 6) & 0x3F)); tmp[3] = (unsigned char)(0x80 | (c & 0x3F)); n = 4; }
+        if (j + n >= cap) break;
+        memcpy(out + j, tmp, n); j += n;
+    }
+    out[j] = 0;
+    return j;
+}
+
+static size_t utf8_to_utf32(const char* s, size_t len, unsigned int* out, size_t cap) {
+    size_t i = 0, j = 0;
+    while (i < len && j + 1 < cap) {
+        unsigned char c = (unsigned char)s[i];
+        unsigned int cp = 0xFFFD; size_t n = 1;
+        if (c < 0x80) { cp = c; n = 1; }
+        else if ((c & 0xE0) == 0xC0 && i + 1 < len) { cp = ((c & 0x1F) << 6) | (s[i + 1] & 0x3F); n = 2; }
+        else if ((c & 0xF0) == 0xE0 && i + 2 < len) { cp = ((c & 0x0F) << 12) | ((s[i + 1] & 0x3F) << 6) | (s[i + 2] & 0x3F); n = 3; }
+        else if ((c & 0xF8) == 0xF0 && i + 3 < len) { cp = ((c & 0x07) << 18) | ((s[i + 1] & 0x3F) << 12) | ((s[i + 2] & 0x3F) << 6) | (s[i + 3] & 0x3F); n = 4; }
+        if (cp > 0x10FFFF || (cp >= 0xD800 && cp <= 0xDFFF)) cp = 0xFFFD;
+        out[j++] = cp; i += n;
+    }
+    out[j] = 0;
+    return j;
+}
+
+static bool publish_slot(uint32_t type, uint32_t hook_index, uint32_t map_index,
+                         uint64_t self, uint64_t arg, const char* text, uint32_t len, uint64_t tick) {
+    GtRingHeader* h = g_shm;
+    if (!h || len >= GTBOX_SLOT_TEXT_MAX) return false;
+    LONG64 pos = 0; bool claimed = false;
+    for (int attempt = 0; attempt < 16; ++attempt) {
+        LONG64 tail = gtbox_atomic_load64(&h->tail);
+        LONG64 head = gtbox_atomic_load64(&h->head);
+        if (tail - head >= (LONG64)GTBOX_RING_SLOTS) {
+            InterlockedIncrement64(&h->dropped_full);
+            return false;
+        }
+        if (InterlockedCompareExchange64(&h->tail, tail + 1, tail) == tail) { pos = tail; claimed = true; break; }
+    }
+    if (!claimed) { InterlockedIncrement64(&h->dropped_full); return false; }
+    GtSlot* s = &gtbox_slots(h)[pos % GTBOX_RING_SLOTS];
+    // 有界队列不变式：tail-head<SLOTS 时该槽必已被消费者释放（seq==pos）。只自旋等待内存可见性。
+    for (int spin = 0; gtbox_atomic_load64(&s->seq) != pos && spin < 100000; ++spin) _mm_pause();
+    if (gtbox_atomic_load64(&s->seq) != pos) { InterlockedIncrement64(&h->dropped_full); return false; }
+    s->type = type;
+    s->length = len;
+    s->tick_ms = tick;
+    s->pid = GetCurrentProcessId();
+    s->tid = GetCurrentThreadId();
+    s->map_index = map_index;
+    s->flags = hook_index;
+    s->object = self;
+    s->arg_object = arg;
+    if (len) memcpy(s->text, text, len);
+    s->text[len] = 0;
+    InterlockedExchange64(&s->seq, pos + 1); // 发布屏障：先写完槽内容，再让消费者看到
+    if (type == GTBOX_EV_CAPTURED) InterlockedIncrement64(&h->produced_captured);
+    if (type == GTBOX_EV_APPLIED) InterlockedIncrement64(&h->produced_applied);
+    return true;
+}
+
+// GTBox 自有假翻译目标 String：仅在匹配内置映射时调用。
+// Godot 4.6 CowData<char32_t> 实测布局：[base+0]=refcount,[+8]=capacity,[+16]=size（含 NUL）,[+32]=UTF-32。
+// Memory::alloc_static(false) 在 release 下就是 malloc，因此 UCRT malloc 的块可被引擎引用计数/释放。
+// POC 故意保留初始引用（不 decrement），避免自建对象析构路径风险；每个命中的映射只泄漏约数百字节。
+static uint64_t make_pinned_godot_string_utf8(const char* utf8, uint32_t len) {
+    unsigned int cps[257]{};
+    size_t count = utf8_to_utf32(utf8, len, cps, 256);
+    size_t size = count + 1;       // 含终止 NUL，与实测 size=length('hide')+1=5 一致
+    size_t capacity = count + 2;
+    uint8_t* base = (uint8_t*)calloc(1, 32 + capacity * sizeof(unsigned int));
+    if (!base) return 0;
+    *(uint64_t*)(base + 0) = 1;
+    *(uint64_t*)(base + 8) = capacity;
+    *(uint64_t*)(base + 16) = size;
+    *(uint64_t*)(base + 24) = 0;
+    unsigned int* data = (unsigned int*)(base + 32);
+    if (count) memcpy(data, cps, count * sizeof(unsigned int));
+    data[count] = 0;
+    return (uint64_t)(ULONG_PTR)data;
 }
 
 static bool safe_read(const void* src, void* dst, size_t len) {
@@ -134,62 +234,71 @@ static bool safe_read(const void* src, void* dst, size_t len) {
     return true;
 }
 
-// 只读捕获：Godot 4.6 CowData<char32_t> 的 String 首字段为数据指针；实测头布局为
-//   [data-32]=引用计数 [data-24]=capacity [data-16]=size [data-8]=hash [data]=char32_t[]。
-// 每次读取均先用 VirtualQuery 校验可读性并限制长度；不可读时记录 readable=false，不抛异常。
-static void capture_text_probe(HookSlot& h, void* self, const void* str_obj) {
-    if (InterlockedIncrement(&g_hook_guard) != 1) { InterlockedDecrement(&g_hook_guard); return; } // 防重入
-    InterlockedIncrement(&g_in_hook);
-    LONG call_index = InterlockedIncrement(&h.calls);
-    if (call_index <= 4096 && g_capture_path[0]) {
-        wchar_t hook_w[64]{};
-        MultiByteToWideChar(CP_UTF8, 0, h.ticket, -1, hook_w, 64);
-        ULONG_PTR data = 0;
-        bool obj_ok = safe_read(str_obj, &data, sizeof(data));
-        const ULONG64 kMaxChars = 512;
-        ULONG64 length = 0;
-        wchar_t decoded[513]{};
-        bool decoded_ok = false;
-        if (obj_ok && data >= 0x10000 && data < 0x0000800000000000ULL) {
-            ULONG64 sz = 0;
-            if (safe_read((const void*)(data - 16), &sz, sizeof(sz)) && sz <= kMaxChars) {
-                length = sz;
-                if (sz == 0) {
-                    decoded_ok = true;
-                } else {
-                    unsigned int cps[kMaxChars]{};
-                    if (safe_read((const void*)data, cps, (size_t)sz * sizeof(unsigned int))) {
-                        size_t out = 0;
-                        for (ULONG64 i = 0; i < sz && out + 2 < 513; ++i) {
-                            unsigned int c = cps[i];
-                            if (c == 0) break;
-                            if (c > 0x10FFFF) c = 0xFFFD;
-                            if (c <= 0xFFFF) decoded[out++] = (wchar_t)c;
-                            else { c -= 0x10000; decoded[out++] = (wchar_t)(0xD800 + (c >> 10)); decoded[out++] = (wchar_t)(0xDC00 + (c & 0x3FF)); }
-                        }
-                        decoded[out] = 0;
-                        decoded_ok = true;
-                    }
+// 只读解码原始 String（Godot 4.6 CowData<char32_t>）：[data-16]=size（含末尾 NUL），[data]=char32_t[]。
+static bool read_string_codepoints(const void* str_obj, unsigned int* cps, size_t cap, size_t& count, uint64_t& raw_size) {
+    count = 0; raw_size = 0;
+    uint64_t data = 0;
+    if (!safe_read(str_obj, &data, sizeof(data))) return false;
+    if (data == 0) { cps[0] = 0; return true; } // 空 String 的 _ptr 为 nullptr
+    if (data < 0x10000 || data >= 0x0000800000000000ULL) return false;
+    uint64_t sz = 0;
+    if (!safe_read((const void*)(data - 16), &sz, sizeof(sz)) || sz == 0 || sz > cap) return false;
+    raw_size = sz;
+    unsigned int tmp[513]{};
+    if (!safe_read((const void*)data, tmp, (size_t)sz * sizeof(unsigned int))) return false;
+    while (count < sz && tmp[count] != 0) ++count;
+    if (count) memcpy(cps, tmp, count * sizeof(unsigned int));
+    cps[count] = 0;
+    return true;
+}
+
+// 观测/可选回填核心：只执行一次环形槽发布（无文件/无等待）；仅当命中共享内存中的内置映射时，
+// 在栈上返回一个自建 Godot String 数据指针，由替换入口传给原函数。绝不修改调用者原 String。
+static const void* capture_prepare(HookSlot& h, void* self, const void* str_obj, ULONG_PTR* out_custom_data) {
+    *out_custom_data = 0;
+    const void* original_arg = str_obj;
+    if (!g_shm) return original_arg;
+    if (InterlockedIncrement(&g_hook_guard) != 1) { InterlockedDecrement(&g_hook_guard); return original_arg; }
+    LARGE_INTEGER q0{}, q1{};
+    QueryPerformanceCounter(&q0);
+    InterlockedIncrement(&h.calls);
+    uint64_t tick = GetTickCount64();
+    unsigned int cps[513]{};
+    size_t count = 0; uint64_t raw_size = 0;
+    if (read_string_codepoints(str_obj, cps, 513, count, raw_size)) {
+        char orig_utf8[GTBOX_SLOT_TEXT_MAX]{};
+        uint32_t orig_len = (uint32_t)utf32_to_utf8(cps, count, orig_utf8, sizeof(orig_utf8));
+        uint32_t hidx = (uint32_t)(&h - g_hooks);
+        uint64_t self_addr = (uint64_t)(ULONG_PTR)self;
+        uint64_t arg_addr = (uint64_t)(ULONG_PTR)str_obj;
+        publish_slot(GTBOX_EV_CAPTURED, hidx, GTBOX_NO_MAP, self_addr, arg_addr, orig_utf8, orig_len, tick);
+        if (gtbox_atomic_load32(&g_shm->translate_enabled)) {
+            uint32_t maps = g_shm->map_count;
+            if (maps > GTBOX_MAP_MAX) maps = GTBOX_MAP_MAX;
+            for (uint32_t i = 0; i < maps; ++i) {
+                GtMapping& m = g_shm->maps[i];
+                if (!m.enabled || m.from_len != orig_len || m.from_len >= GTBOX_MAP_FROM_MAX ||
+                    m.to_len == 0 || m.to_len >= GTBOX_MAP_TO_MAX) continue;
+                if (memcmp(m.from, orig_utf8, orig_len) != 0) continue;
+                uint64_t data = make_pinned_godot_string_utf8(m.to, m.to_len);
+                if (data) {
+                    *out_custom_data = (ULONG_PTR)data;
+                    publish_slot(GTBOX_EV_APPLIED, hidx, i, self_addr, arg_addr, m.to, m.to_len, tick);
                 }
+                break;
             }
-        } else if (obj_ok && data == 0) {
-            decoded_ok = true; // 空 String：CowData::_ptr == nullptr
         }
-        wchar_t escaped[1300]{};
-        json_escape(decoded, escaped, 1300);
-        wchar_t line[4096]{};
-        swprintf(line, 4096,
-            L"{\"schema\":1,\"event\":\"text_captured\",\"hook\":\"%s\",\"call_index\":%ld,\"pid\":%lu,\"tid\":%lu,"
-            L"\"tick_ms\":%llu,\"this\":\"0x%llX\",\"object\":\"0x%llX\",\"readable\":%s,"
-            L"\"length\":%llu,\"text\":\"%s\"}",
-            hook_w, call_index, GetCurrentProcessId(), GetCurrentThreadId(), GetTickCount64(),
-            (unsigned long long)(ULONG_PTR)self, (unsigned long long)(ULONG_PTR)str_obj,
-            decoded_ok ? L"true" : L"false", (unsigned long long)length, escaped);
-        emit_capture_line(line);
-        InterlockedIncrement(&g_capture_events);
     }
-    InterlockedDecrement(&g_in_hook);
+    QueryPerformanceCounter(&q1);
+    LONG64 dt = q1.QuadPart - q0.QuadPart;
+    if (dt > 0) {
+        InterlockedExchangeAdd64(&g_shm->qpc_total, dt);
+        InterlockedIncrement64(&g_shm->qpc_samples);
+        LONG64 old = gtbox_atomic_load64(&g_shm->qpc_max);
+        while (dt > old && InterlockedCompareExchange64(&g_shm->qpc_max, dt, old) != old) old = gtbox_atomic_load64(&g_shm->qpc_max);
+    }
     InterlockedDecrement(&g_hook_guard);
+    return original_arg;
 }
 
 static void HookAddText(void* self, const void* str);
@@ -229,10 +338,55 @@ static bool install_one(HookSlot& h, BYTE* module_base, void* detour) {
     return true;
 }
 
-static void uninstall_all_hooks() {
-    if (!InterlockedCompareExchange(&g_hook_active, 0, 0)) return;
-    // 等正在执行的 detour 退出（典型几十 ns~数 ms；最多等 500ms）。
-    for (int i = 0; i < 500 && InterlockedCompareExchange(&g_in_hook, 0, 0) != 0; ++i) Sleep(1);
+static volatile LONG g_restore_threads = 0;
+static volatile LONG g_restore_attempts = 0;
+
+static void suspend_other_threads() {
+    g_frozen_count = 0;
+    DWORD pid = GetCurrentProcessId(), self_tid = GetCurrentThreadId();
+    HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
+    if (snap == INVALID_HANDLE_VALUE) return;
+    THREADENTRY32 te{}; te.dwSize = sizeof(te);
+    if (Thread32First(snap, &te)) {
+        do {
+            if (te.th32OwnerProcessID == pid && te.th32ThreadID != self_tid && g_frozen_count < 512) {
+                HANDLE th = OpenThread(THREAD_SUSPEND_RESUME | THREAD_QUERY_LIMITED_INFORMATION, FALSE, te.th32ThreadID);
+                if (th) {
+                    if (SuspendThread(th) != (DWORD)-1) g_frozen_handles[g_frozen_count++] = th;
+                    else CloseHandle(th);
+                }
+            }
+        } while (Thread32Next(snap, &te));
+    }
+    CloseHandle(snap);
+}
+
+static void resume_other_threads() {
+    for (DWORD i = g_frozen_count; i > 0; --i) {
+        ResumeThread(g_frozen_handles[i - 1]);
+        CloseHandle(g_frozen_handles[i - 1]);
+        g_frozen_handles[i - 1] = nullptr;
+    }
+    g_frozen_count = 0;
+}
+
+// 停止世界式恢复：先等活动 detour 归零，再挂起同进程其它线程并复核；原子恢复原始入口后才恢复线程。
+// 这样不会在游戏线程可能正执行目标入口/仍在 detour 栈帧中时恢复字节或卸载 DLL。
+static bool uninstall_all_hooks() {
+    if (!InterlockedCompareExchange(&g_hook_active, 0, 0)) return true;
+    bool quiesced = false; int attempt = 0;
+    for (attempt = 0; attempt < 50 && !quiesced; ++attempt) {
+        for (int w = 0; w < 500 && gtbox_atomic_load32(&g_in_hook) != 0; ++w) Sleep(1);
+        suspend_other_threads();
+        if (gtbox_atomic_load32(&g_in_hook) == 0) quiesced = true;
+        else { resume_other_threads(); Sleep(1); }
+    }
+    if (!quiesced) {
+        emit_event(L"hooks_restore_failed", L"\"reason\":\"could_not_quiesce_active_detour\"");
+        return false;
+    }
+    InterlockedExchange(&g_restore_threads, (LONG)g_frozen_count);
+    InterlockedExchange(&g_restore_attempts, attempt);
     HMODULE base = GetModuleHandleW(nullptr);
     for (int i = 0; i < 4; ++i) {
         HookSlot& h = g_hooks[i];
@@ -246,15 +400,27 @@ static void uninstall_all_hooks() {
             VirtualProtect(target, h.expected_len, old, &dummy);
         }
     }
+    resume_other_threads();
     InterlockedExchange(&g_hook_active, 0);
+    return true;
 }
 
 static void emit_hook_stats() {
-    wchar_t extra[512]{};
-    swprintf(extra, 512,
-        L"\"x64_pe\":true,\"capture_events\":%ld,\"hooks_installed\":%ld,\"add_text_calls\":%ld,"
+    wchar_t extra[1024]{};
+    LONG64 produced_captured = g_shm ? gtbox_atomic_load64(&g_shm->produced_captured) : 0;
+    LONG64 produced_applied = g_shm ? gtbox_atomic_load64(&g_shm->produced_applied) : 0;
+    LONG64 dropped = g_shm ? gtbox_atomic_load64(&g_shm->dropped_full) : 0;
+    LONG64 qtotal = g_shm ? gtbox_atomic_load64(&g_shm->qpc_total) : 0;
+    LONG64 qmax = g_shm ? gtbox_atomic_load64(&g_shm->qpc_max) : 0;
+    LONG64 qsamples = g_shm ? gtbox_atomic_load64(&g_shm->qpc_samples) : 0;
+    swprintf(extra, 1024,
+        L"\"x64_pe\":true,\"capture_events\":%lld,\"shm_attached\":%d,\"produced_applied\":%lld,\"dropped_full\":%lld,"
+        L"\"qpc_total\":%lld,\"qpc_max\":%lld,\"qpc_samples\":%lld,\"restore_threads_suspended\":%ld,\"restore_quiesce_attempts\":%ld,"
+        L"\"hooks_installed\":%ld,\"add_text_calls\":%ld,"
         L"\"append_text_calls\":%ld,\"set_text_calls\":%ld,\"label_set_text_calls\":%ld,\"hook_guard\":%ld",
-        g_capture_events, InterlockedCompareExchange(&g_hook_active, 0, 0),
+        produced_captured, g_shm ? 1 : 0, produced_applied, dropped, qtotal, qmax, qsamples,
+        InterlockedCompareExchange(&g_restore_threads, 0, 0), InterlockedCompareExchange(&g_restore_attempts, 0, 0),
+        InterlockedCompareExchange(&g_hook_active, 0, 0),
         InterlockedCompareExchange(&g_hooks[0].calls, 0, 0), InterlockedCompareExchange(&g_hooks[1].calls, 0, 0),
         InterlockedCompareExchange(&g_hooks[2].calls, 0, 0), InterlockedCompareExchange(&g_hooks[3].calls, 0, 0),
         InterlockedCompareExchange(&g_hook_guard, 0, 0));
@@ -262,9 +428,12 @@ static void emit_hook_stats() {
 }
 
 static void install_known_text_hooks() {
-    // 只在显式给出 capture 路径时开启；否则保持纯模块加载探测（最小权限/最小副作用）。
-    DWORD env_len = GetEnvironmentVariableW(L"GTBOX_GODOT_CAPTURE", g_capture_path, MAX_PATH);
-    if (!env_len || env_len >= MAX_PATH) { g_capture_path[0] = 0; return; }
+    // 只在注入器显式提供自有共享内存通道时开启观测/回填；否则保持纯模块加载探测（最小权限/最小副作用）。
+    if (!open_shm()) {
+        DWORD env_len = GetEnvironmentVariableW(L"GTBOX_GODOT_SHM", nullptr, 0);
+        emit_event(L"hooks_skipped", env_len ? L"\"reason\":\"shm_open_or_layout_failed\"" : L"\"reason\":\"no_shm_channel_requested\"");
+        return;
+    }
     HMODULE main_mod = GetModuleHandleW(nullptr);
     wchar_t exe_path[MAX_PATH]{};
     GetModuleFileNameW(main_mod, exe_path, MAX_PATH);
@@ -307,22 +476,35 @@ static void install_known_text_hooks() {
     emit_event(L"hooks_installed", L"\"bucket\":\"godot_4_6_0_x64\",\"add_rva\":\"0x17c1070\",\"append_rva\":\"0x17d88d0\",\"set_rva\":\"0x17e1ed0\",\"label_set_rva\":\"0x170be30\"");
 }
 
-// 观测模式替换入口：只读记录参数后原样转发（原函数返回值/绘制行为不变）。
+// 观测/可选回填替换入口：无映射时原样转发；有映射时仅把 rdx 指向自有临时 String，原参数不动。
+// g_in_hook 覆盖整个 detour（含原函数执行期间），卸载恢复字节前必须等它归零。
 __attribute__((noinline)) static void HookAddText(void* self, const void* str) {
-    capture_text_probe(g_hooks[0], self, str);
-    ((void(*)(void*, const void*))g_hooks[0].trampoline)(self, str);
+    InterlockedIncrement(&g_in_hook);
+    ULONG_PTR custom = 0;
+    const void* orig = capture_prepare(g_hooks[0], self, str, &custom);
+    ((void(*)(void*, const void*))g_hooks[0].trampoline)(self, custom ? (const void*)&custom : orig);
+    InterlockedDecrement(&g_in_hook);
 }
 __attribute__((noinline)) static void HookAppendText(void* self, const void* str) {
-    capture_text_probe(g_hooks[1], self, str);
-    ((void(*)(void*, const void*))g_hooks[1].trampoline)(self, str);
+    InterlockedIncrement(&g_in_hook);
+    ULONG_PTR custom = 0;
+    const void* orig = capture_prepare(g_hooks[1], self, str, &custom);
+    ((void(*)(void*, const void*))g_hooks[1].trampoline)(self, custom ? (const void*)&custom : orig);
+    InterlockedDecrement(&g_in_hook);
 }
 __attribute__((noinline)) static void HookSetText(void* self, const void* str) {
-    capture_text_probe(g_hooks[2], self, str);
-    ((void(*)(void*, const void*))g_hooks[2].trampoline)(self, str);
+    InterlockedIncrement(&g_in_hook);
+    ULONG_PTR custom = 0;
+    const void* orig = capture_prepare(g_hooks[2], self, str, &custom);
+    ((void(*)(void*, const void*))g_hooks[2].trampoline)(self, custom ? (const void*)&custom : orig);
+    InterlockedDecrement(&g_in_hook);
 }
 __attribute__((noinline)) static void HookLabelSetText(void* self, const void* str) {
-    capture_text_probe(g_hooks[3], self, str);
-    ((void(*)(void*, const void*))g_hooks[3].trampoline)(self, str);
+    InterlockedIncrement(&g_in_hook);
+    ULONG_PTR custom = 0;
+    const void* orig = capture_prepare(g_hooks[3], self, str, &custom);
+    ((void(*)(void*, const void*))g_hooks[3].trampoline)(self, custom ? (const void*)&custom : orig);
+    InterlockedDecrement(&g_in_hook);
 }
 
 static void emit_environment() {
@@ -388,7 +570,8 @@ extern "C" __declspec(dllexport) DWORD WINAPI GodotBridgeGetProbeCalls() {
 }
 
 extern "C" __declspec(dllexport) BOOL WINAPI GodotBridgeRequestUnload() {
-    uninstall_all_hooks();
+    BOOL restored = uninstall_all_hooks() ? TRUE : FALSE;
+    if (!restored) return FALSE;
     if (g_stop_event) SetEvent(g_stop_event);
     if (g_worker) WaitForSingleObject(g_worker, 4000);
     return (BOOL)g_worker_done;
@@ -419,6 +602,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID) {
         }
         emit_event(L"dll_detached");
         if (g_stop_event) { CloseHandle(g_stop_event); g_stop_event = nullptr; }
+        close_shm();
         g_self = nullptr;
     }
     return TRUE;

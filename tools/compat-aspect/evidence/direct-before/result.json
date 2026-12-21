@@ -1,0 +1,187 @@
+{
+    "exe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\aspect-fix\\games\\kiri-taimanin\\Taimanin_Yukikaze.exe",
+    "workDir":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\aspect-fix\\games\\kiri-taimanin",
+    "outDir":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\aspect-fix\\evidence\\direct-before",
+    "observeSec":  11,
+    "startedAt":  "2026-12-21T10:00:33.6153663+08:00",
+    "status":  "done",
+    "pid":  28368,
+    "targetHwnd":  "0x4C0B4E",
+    "targetClass":  "TTVPWindowForm",
+    "targetRect":  [
+                       443,
+                       123,
+                       1034,
+                       834
+                   ],
+    "targetClient":  [
+                         1028,
+                         772
+                     ],
+    "targetClientOrigin":  [
+                               446,
+                               182
+                           ],
+    "targetAspect":  1.3316,
+    "screenSize":  [
+                       1920,
+                       1080
+                   ],
+    "windowPixels":  {
+                         "width":  1034,
+                         "height":  834,
+                         "meanLuma":  18.34,
+                         "stdLuma":  49.97,
+                         "darkRatio":  0.6604,
+                         "nearWhiteRatio":  0.0396,
+                         "distinctColors":  92,
+                         "aspect":  1.2398
+                     },
+    "exitedOnClose":  false,
+    "changes":  [
+                    {
+                        "t":  0.06,
+                        "index":  1,
+                        "windows":  [
+                                        "TOP hwnd=0x5D0866 pid=28368 tid=31024 cls=\u0027TApplication\u0027 title=\u0027Taimanin_yukikaze\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x5D0866 style=0x84CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566",
+                                        "TOP hwnd=0x300B96 pid=28368 tid=31024 cls=\u0027IME\u0027 title=\u0027Default IME\u0027 vis=False iconic=False zoomed=False enabled=False top=True depth=0 parent=0x5D0866 owner=0x5D0866 rootOwner=0x5D0866 style=0x8C000000 ex=0x00000000 rect=0,0,0,0 client=0x0 clientOrigin=0,0"
+                                    ],
+                        "other":  [
+
+                                  ]
+                    },
+                    {
+                        "t":  0.27,
+                        "index":  2,
+                        "windows":  [
+                                        "TOP hwnd=0x250B3E pid=28368 tid=31024 cls=\u0027TTVPMainForm\u0027 title=\u0027媑棦媑棦 Control\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x5D0866 rootOwner=0x250B3E style=0x06C80000 ex=0x00000180 rect=182,182,137,51 client=131x22 clientOrigin=185,208",
+                                        "TOP hwnd=0x5B0AF8 pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x5B0AF8 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x4F09D6 pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x4F09D6 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x5D0866 pid=28368 tid=31024 cls=\u0027TApplication\u0027 title=\u0027媑棦媑棦\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x5D0866 style=0x84CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566",
+                                        "TOP hwnd=0x300B96 pid=28368 tid=31024 cls=\u0027IME\u0027 title=\u0027Default IME\u0027 vis=False iconic=False zoomed=False enabled=False top=True depth=0 parent=0x5D0866 owner=0x5D0866 rootOwner=0x5D0866 style=0x8C000000 ex=0x00000000 rect=0,0,0,0 client=0x0 clientOrigin=0,0"
+                                    ],
+                        "other":  [
+
+                                  ]
+                    },
+                    {
+                        "t":  0.48,
+                        "index":  3,
+                        "windows":  [
+                                        "TOP hwnd=0x4B0B4E pid=28368 tid=31024 cls=\u0027TTVPWindowForm\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x5D0866 rootOwner=0x4B0B4E style=0x06CF0000 ex=0x00010100 rect=26,26,323,227 client=307x155 clientOrigin=34,90",
+                                        "  SUB hwnd=0x220BCE pid=28368 tid=31024 cls=\u0027TScrollBox\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=False depth=1 parent=0x4B0B4E owner=0x0 rootOwner=0x4B0B4E style=0x46000000 ex=0x00010200 rect=34,90,307,155 client=303x151 clientOrigin=36,92",
+                                        "TOP hwnd=0x250B3E pid=28368 tid=31024 cls=\u0027TTVPMainForm\u0027 title=\u0027媑棦媑棦 Control\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x5D0866 rootOwner=0x250B3E style=0x06C80000 ex=0x00000180 rect=182,182,137,51 client=131x22 clientOrigin=185,208",
+                                        "TOP hwnd=0x5B0AF8 pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x5B0AF8 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x4F09D6 pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x4F09D6 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x5D0866 pid=28368 tid=31024 cls=\u0027TApplication\u0027 title=\u0027Taimanin Yukikaze\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x5D0866 style=0x84CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566",
+                                        "TOP hwnd=0x300B96 pid=28368 tid=31024 cls=\u0027IME\u0027 title=\u0027Default IME\u0027 vis=False iconic=False zoomed=False enabled=False top=True depth=0 parent=0x5D0866 owner=0x5D0866 rootOwner=0x5D0866 style=0x8C000000 ex=0x00000000 rect=0,0,0,0 client=0x0 clientOrigin=0,0"
+                                    ],
+                        "other":  [
+
+                                  ]
+                    },
+                    {
+                        "t":  0.79,
+                        "index":  4,
+                        "windows":  [
+                                        "TOP hwnd=0x170BEA pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x170BEA style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x4C0B4E pid=28368 tid=31024 cls=\u0027TTVPWindowForm\u0027 title=\u0027Taimanin Yukikaze\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x5D0866 rootOwner=0x4C0B4E style=0x06CA0000 ex=0x00010100 rect=26,26,1034,834 client=1028x772 clientOrigin=29,85",
+                                        "  SUB hwnd=0x230BCE pid=28368 tid=31024 cls=\u0027TScrollBox\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=False depth=1 parent=0x4C0B4E owner=0x0 rootOwner=0x4C0B4E style=0x46000000 ex=0x00010200 rect=29,85,1028,772 client=1024x768 clientOrigin=31,87",
+                                        "TOP hwnd=0x250B3E pid=28368 tid=31024 cls=\u0027TTVPMainForm\u0027 title=\u0027媑棦媑棦 Control\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x5D0866 rootOwner=0x250B3E style=0x06C80000 ex=0x00000180 rect=182,182,137,51 client=131x22 clientOrigin=185,208",
+                                        "TOP hwnd=0x5B0AF8 pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x5B0AF8 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x4F09D6 pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x4F09D6 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x5D0866 pid=28368 tid=31024 cls=\u0027TApplication\u0027 title=\u0027Taimanin Yukikaze\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x5D0866 style=0x84CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566",
+                                        "TOP hwnd=0x300B96 pid=28368 tid=31024 cls=\u0027IME\u0027 title=\u0027Default IME\u0027 vis=False iconic=False zoomed=False enabled=False top=True depth=0 parent=0x5D0866 owner=0x5D0866 rootOwner=0x5D0866 style=0x8C000000 ex=0x00000000 rect=0,0,0,0 client=0x0 clientOrigin=0,0"
+                                    ],
+                        "other":  [
+
+                                  ]
+                    },
+                    {
+                        "t":  0.99,
+                        "index":  5,
+                        "windows":  [
+                                        "TOP hwnd=0x260B2A pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x260B2A style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x1D0C48 pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x1D0C48 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x170BEA pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x170BEA style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x4C0B4E pid=28368 tid=31024 cls=\u0027TTVPWindowForm\u0027 title=\u0027Taimanin Yukikaze\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x5D0866 rootOwner=0x4C0B4E style=0x06CA0000 ex=0x00010100 rect=26,26,1034,834 client=1028x772 clientOrigin=29,85",
+                                        "  SUB hwnd=0x230BCE pid=28368 tid=31024 cls=\u0027TScrollBox\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=False depth=1 parent=0x4C0B4E owner=0x0 rootOwner=0x4C0B4E style=0x46000000 ex=0x00010200 rect=29,85,1028,772 client=1024x768 clientOrigin=31,87",
+                                        "TOP hwnd=0x250B3E pid=28368 tid=31024 cls=\u0027TTVPMainForm\u0027 title=\u0027媑棦媑棦 Control\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x5D0866 rootOwner=0x250B3E style=0x06C80000 ex=0x00000180 rect=182,182,137,51 client=131x22 clientOrigin=185,208",
+                                        "TOP hwnd=0x5B0AF8 pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x5B0AF8 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x4F09D6 pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x4F09D6 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x5D0866 pid=28368 tid=31024 cls=\u0027TApplication\u0027 title=\u0027Taimanin Yukikaze\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x5D0866 style=0x84CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566",
+                                        "TOP hwnd=0x300B96 pid=28368 tid=31024 cls=\u0027IME\u0027 title=\u0027Default IME\u0027 vis=False iconic=False zoomed=False enabled=False top=True depth=0 parent=0x5D0866 owner=0x5D0866 rootOwner=0x5D0866 style=0x8C000000 ex=0x00000000 rect=0,0,0,0 client=0x0 clientOrigin=0,0"
+                                    ],
+                        "other":  [
+
+                                  ]
+                    },
+                    {
+                        "t":  1.14,
+                        "index":  6,
+                        "windows":  [
+                                        "TOP hwnd=0x4C0B4E pid=28368 tid=31024 cls=\u0027TTVPWindowForm\u0027 title=\u0027Taimanin Yukikaze\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x5D0866 rootOwner=0x4C0B4E style=0x16CA0000 ex=0x00010110 rect=443,123,1034,834 client=1028x772 clientOrigin=446,182",
+                                        "  SUB hwnd=0x230BCE pid=28368 tid=31024 cls=\u0027TScrollBox\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x4C0B4E owner=0x0 rootOwner=0x4C0B4E style=0x56000000 ex=0x00010200 rect=446,182,1028,772 client=1024x768 clientOrigin=448,184",
+                                        "TOP hwnd=0x250B3E pid=28368 tid=31024 cls=\u0027TTVPMainForm\u0027 title=\u0027媑棦媑棦 Control\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x5D0866 rootOwner=0x250B3E style=0x06C80000 ex=0x00000180 rect=182,182,137,51 client=131x22 clientOrigin=185,208",
+                                        "TOP hwnd=0x5D0866 pid=28368 tid=31024 cls=\u0027TApplication\u0027 title=\u0027Taimanin Yukikaze\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x5D0866 style=0x94CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566",
+                                        "TOP hwnd=0x1B0C6E pid=28368 tid=30892 cls=\u0027Static\u0027 title=\u0027GroupyListen28368\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x1B0C6E style=0x84000001 ex=0x080000A0 rect=-16000,-16000,0,0 client=0x0 clientOrigin=-16000,-16000",
+                                        "TOP hwnd=0x260B2A pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x260B2A style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x1D0C48 pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x1D0C48 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x170BEA pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x170BEA style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x5B0AF8 pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x5B0AF8 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x4F09D6 pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x4F09D6 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x6308D6 pid=28368 tid=31024 cls=\u0027MSCTFIME UI\u0027 title=\u0027MSCTFIME UI\u0027 vis=False iconic=False zoomed=False enabled=False top=True depth=0 parent=0x300B96 owner=0x300B96 rootOwner=0x4C0B4E style=0x8C000000 ex=0x00000000 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x300B96 pid=28368 tid=31024 cls=\u0027IME\u0027 title=\u0027Default IME\u0027 vis=False iconic=False zoomed=False enabled=False top=True depth=0 parent=0x4C0B4E owner=0x4C0B4E rootOwner=0x4C0B4E style=0x8C000000 ex=0x00000000 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x3508D0 pid=28368 tid=30892 cls=\u0027IME\u0027 title=\u0027Default IME\u0027 vis=False iconic=False zoomed=False enabled=False top=True depth=0 parent=0x1B0C6E owner=0x1B0C6E rootOwner=0x1B0C6E style=0x8C000000 ex=0x00000000 rect=0,0,0,0 client=0x0 clientOrigin=0,0"
+                                    ],
+                        "other":  [
+
+                                  ]
+                    },
+                    {
+                        "t":  1.47,
+                        "index":  7,
+                        "windows":  [
+                                        "TOP hwnd=0x4C0B4E pid=28368 tid=31024 cls=\u0027TTVPWindowForm\u0027 title=\u0027Taimanin Yukikaze\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x5D0866 rootOwner=0x4C0B4E style=0x16CA0000 ex=0x00010110 rect=443,123,1034,834 client=1028x772 clientOrigin=446,182",
+                                        "  SUB hwnd=0x230BCE pid=28368 tid=31024 cls=\u0027TScrollBox\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x4C0B4E owner=0x0 rootOwner=0x4C0B4E style=0x56000000 ex=0x00010200 rect=446,182,1028,772 client=1024x768 clientOrigin=448,184",
+                                        "TOP hwnd=0x250B3E pid=28368 tid=31024 cls=\u0027TTVPMainForm\u0027 title=\u0027媑棦媑棦 Control\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x5D0866 rootOwner=0x250B3E style=0x06C80000 ex=0x00000180 rect=182,182,137,51 client=131x22 clientOrigin=185,208",
+                                        "TOP hwnd=0x5D0866 pid=28368 tid=31024 cls=\u0027TApplication\u0027 title=\u0027对魔忍雪风\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x5D0866 style=0x94CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566",
+                                        "TOP hwnd=0x1B0C6E pid=28368 tid=30892 cls=\u0027Static\u0027 title=\u0027GroupyListen28368\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x1B0C6E style=0x84000001 ex=0x080000A0 rect=-16000,-16000,0,0 client=0x0 clientOrigin=-16000,-16000",
+                                        "TOP hwnd=0x260B2A pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x260B2A style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x1D0C48 pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x1D0C48 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x170BEA pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x170BEA style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x5B0AF8 pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x5B0AF8 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x4F09D6 pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x4F09D6 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x6308D6 pid=28368 tid=31024 cls=\u0027MSCTFIME UI\u0027 title=\u0027MSCTFIME UI\u0027 vis=False iconic=False zoomed=False enabled=False top=True depth=0 parent=0x300B96 owner=0x300B96 rootOwner=0x4C0B4E style=0x8C000000 ex=0x00000000 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x300B96 pid=28368 tid=31024 cls=\u0027IME\u0027 title=\u0027Default IME\u0027 vis=False iconic=False zoomed=False enabled=False top=True depth=0 parent=0x4C0B4E owner=0x4C0B4E rootOwner=0x4C0B4E style=0x8C000000 ex=0x00000000 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x3508D0 pid=28368 tid=30892 cls=\u0027IME\u0027 title=\u0027Default IME\u0027 vis=False iconic=False zoomed=False enabled=False top=True depth=0 parent=0x1B0C6E owner=0x1B0C6E rootOwner=0x1B0C6E style=0x8C000000 ex=0x00000000 rect=0,0,0,0 client=0x0 clientOrigin=0,0"
+                                    ],
+                        "other":  [
+
+                                  ]
+                    },
+                    {
+                        "t":  2.5,
+                        "index":  8,
+                        "windows":  [
+                                        "TOP hwnd=0x4C0B4E pid=28368 tid=31024 cls=\u0027TTVPWindowForm\u0027 title=\u0027对魔忍雪风\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x5D0866 rootOwner=0x4C0B4E style=0x16CA0000 ex=0x00010110 rect=443,123,1034,834 client=1028x772 clientOrigin=446,182",
+                                        "  SUB hwnd=0x230BCE pid=28368 tid=31024 cls=\u0027TScrollBox\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x4C0B4E owner=0x0 rootOwner=0x4C0B4E style=0x56000000 ex=0x00010200 rect=446,182,1028,772 client=1024x768 clientOrigin=448,184",
+                                        "TOP hwnd=0x250B3E pid=28368 tid=31024 cls=\u0027TTVPMainForm\u0027 title=\u0027媑棦媑棦 Control\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x5D0866 rootOwner=0x250B3E style=0x06C80000 ex=0x00000180 rect=182,182,137,51 client=131x22 clientOrigin=185,208",
+                                        "TOP hwnd=0x5D0866 pid=28368 tid=31024 cls=\u0027TApplication\u0027 title=\u0027对魔忍雪风\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x5D0866 style=0x94CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566",
+                                        "TOP hwnd=0x1B0C6E pid=28368 tid=30892 cls=\u0027Static\u0027 title=\u0027GroupyListen28368\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x1B0C6E style=0x84000001 ex=0x080000A0 rect=-16000,-16000,0,0 client=0x0 clientOrigin=-16000,-16000",
+                                        "TOP hwnd=0x260B2A pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x260B2A style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x1D0C48 pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x1D0C48 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x170BEA pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x170BEA style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x5B0AF8 pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x5B0AF8 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x4F09D6 pid=28368 tid=31024 cls=\u0027TPUtilWindow\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x4F09D6 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x6308D6 pid=28368 tid=31024 cls=\u0027MSCTFIME UI\u0027 title=\u0027MSCTFIME UI\u0027 vis=False iconic=False zoomed=False enabled=False top=True depth=0 parent=0x300B96 owner=0x300B96 rootOwner=0x4C0B4E style=0x8C000000 ex=0x00000000 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x300B96 pid=28368 tid=31024 cls=\u0027IME\u0027 title=\u0027Default IME\u0027 vis=False iconic=False zoomed=False enabled=False top=True depth=0 parent=0x4C0B4E owner=0x4C0B4E rootOwner=0x4C0B4E style=0x8C000000 ex=0x00000000 rect=0,0,0,0 client=0x0 clientOrigin=0,0",
+                                        "TOP hwnd=0x3508D0 pid=28368 tid=30892 cls=\u0027IME\u0027 title=\u0027Default IME\u0027 vis=False iconic=False zoomed=False enabled=False top=True depth=0 parent=0x1B0C6E owner=0x1B0C6E rootOwner=0x1B0C6E style=0x8C000000 ex=0x00000000 rect=0,0,0,0 client=0x0 clientOrigin=0,0"
+                                    ],
+                        "other":  [
+
+                                  ]
+                    }
+                ],
+    "finishedAt":  "2026-12-21T10:00:51.4190766+08:00"
+}

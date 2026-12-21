@@ -1,0 +1,38 @@
+{
+    "key":  "electron-sunmeadow",
+    "engine":  "electron",
+    "title":  "Sunmeadow Ranch-win32-x64",
+    "exe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\electron-sunmeadow\\Sunmeadow Ranch.exe",
+    "at":  "2026-12-21T08:16:59.7681738+08:00",
+    "status":  "exited-early",
+    "rootPid":  29372,
+    "rootExitCode":  0,
+    "window":  null,
+    "windowsSeen":  [
+
+                    ],
+    "childPids":  [
+
+                  ],
+    "dialogsSeen":  [
+
+                    ],
+    "dialogActions":  [
+
+                      ],
+    "screenshot":  "",
+    "ocrText":  "",
+    "pixels":  null,
+    "close":  {
+
+              },
+    "rootExited":  true,
+    "alivePidsAtEnd":  [
+
+                       ],
+    "observeSeconds":  2.67,
+    "trackedPids":  [
+                        29372
+                    ],
+    "finishedAt":  "2026-12-21T08:17:03.1342269+08:00"
+}

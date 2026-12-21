@@ -1,0 +1,17 @@
+08:26:44.618 GTBox 启动 PID=29964（隔离 data=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\data\kiri-hero4-gui；APPDATA=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\runtime\home\kiri-hero4-gui\AppData\Roaming）
+08:26:47.792 主窗出现 t+3.1s：hwnd=0x37097C pid=29964(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;f7b6e826-658f-4380-bead-151d6f3ad340]' title='GTBox — 游戏翻译工作台' parent=0x0
+08:26:51.864 UIA 点击「注入运行」=True；开始等待宿主/嵌入…
+08:26:52.631 t+0.8s GTBox 顶层新窗口：hwnd=0x1B0B3E pid=29964(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;9b9a364e-7522-425f-82d7-d948911b7602]' title='GTBox · [汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）' parent=0x0
+08:26:53.223 t+1.4s 出现覆盖层窗口：hwnd=0xD0C18 pid=29964(GTBox) vis=True icon=False rect=1514,194,64,44 client=64x44 class='HwndWrapper[GTBox;;05640a6e-ee72-4d58-a17e-f08bc4979e70]' title='GTBox 覆盖层' parent=0x0
+08:26:53.711 t+1.8s 游戏进程出现：PID=21628 parent=29324 name=犯され勇者Ⅳ～ANOTHER STORY～.exe path='E:\Downloads\deepseek\gtbox-compat-20261221\triage\games\kiri-hero4\犯され勇者Ⅳ～another story～.exe' cmd='"E:\Downloads\deepseek\gtbox-compat-20261221\triage\games\kiri-hero4\犯され勇者Ⅳ～another story～.exe" -debugwin=no'
+08:26:56.461 t+4.6s 游戏进程出现：PID=26064 parent=29964 name=犯され勇者Ⅳ～ANOTHER STORY～.exe path='E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\kiri-hero4\犯され勇者Ⅳ～ANOTHER STORY～.exe' cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\kiri-hero4\犯され勇者Ⅳ～ANOTHER STORY～.exe"'
+08:26:57.381 t+5.5s 游戏进程出现：PID=27060 parent=26064 name=犯され勇者Ⅳ～ANOTHER STORY～.exe path='E:\Downloads\deepseek\gtbox-compat-20261221\triage\games\kiri-hero4\犯され勇者Ⅳ～another story～.exe' cmd='"E:\Downloads\deepseek\gtbox-compat-20261221\triage\games\kiri-hero4\犯され勇者Ⅳ～another story～.exe" -debugwin=no'
+08:27:03.180 t+11.3s 宿主截图 meanLuma=234.14 std=30.91 darkRatio=0 colors=82; OCR(len=92)=0 又 化 ] 侵 犯 的 IV —ANOTHER STORY 、 （ 犯 扎 者 《 V 、 厶 NOTHER STORY—) 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕
+08:27:03.308 宿主按钮：最小化 | 最大化 | 关闭
+08:27:03.310 宿主文本前60：GT | [汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～） | 原生窗口嵌入（按引擎准备运行时翻译）
+08:27:04.274 GTBox 日志尾(最后30行)：
+[08:26:52] INFO  [接管检查] 扫描 265 个进程，可读路径 248，同名 0，未命中 犯され勇者Ⅳ～ANOTHER STORY～.exe
+[08:26:52] WARN  游戏启动后立刻退出（exit=0）：可能是上一个实例还没完全释放，等 3 秒重试一次
+08:27:05.264 关闭测试：host-UIA-关闭 0x1B0B3E（sent=True），closeMode=host
+08:27:16.090 关闭观察：gameGoneMs=-1 hostGoneMs=479 mainForegroundMs=511 mainAfter.visible=True iconic=False isForeground=True fg='GTBox — 游戏翻译工作台' pid=29964; aliveGamePids=21628,27060; hostStillAlive=
+08:27:17.385 关闭后主窗按钮数=18；主窗仍存活=True

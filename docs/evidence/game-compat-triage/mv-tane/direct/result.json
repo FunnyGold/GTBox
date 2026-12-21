@@ -1,0 +1,133 @@
+{
+    "key":  "mv-tane",
+    "engine":  "mv",
+    "title":  "[RPG.官中] 种付勇者传2 種付け勇者伝2 官方中文版demo",
+    "exe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\mv-tane\\Game.exe",
+    "at":  "2026-12-21T08:09:35.3574743+08:00",
+    "status":  "alive",
+    "rootPid":  22668,
+    "rootExitCode":  null,
+    "window":  {
+                   "hwnd":  "0x20BE8",
+                   "hwndValue":  134120,
+                   "pid":  22668,
+                   "process":  "Game",
+                   "title":  "種付勇者傳2",
+                   "cls":  "Chrome_WidgetWin_1",
+                   "visible":  true,
+                   "enabled":  true,
+                   "iconic":  false,
+                   "zoomed":  false,
+                   "isTopLevel":  true,
+                   "parent":  "0x0",
+                   "owner":  "0x0",
+                   "style":  "0x16CF0000",
+                   "exStyle":  "0x00000100",
+                   "rect":  [
+                                312,
+                                160,
+                                1296,
+                                759
+                            ],
+                   "client":  [
+                                  0,
+                                  0,
+                                  1280,
+                                  720
+                              ],
+                   "clientScreen":  [
+                                        320,
+                                        191,
+                                        1280,
+                                        720
+                                    ]
+               },
+    "windowsSeen":  [
+                        {
+                            "atSec":  3.3,
+                            "hwnd":  "0x20BE8",
+                            "pid":  22668,
+                            "process":  "Game",
+                            "cls":  "Chrome_WidgetWin_1",
+                            "title":  "{種付勇者傳2}",
+                            "rect":  [
+                                         544,
+                                         208,
+                                         832,
+                                         663
+                                     ],
+                            "client":  [
+                                           552,
+                                           239,
+                                           816,
+                                           624
+                                       ]
+                        },
+                        {
+                            "atSec":  5.3,
+                            "hwnd":  "0x20BE8",
+                            "pid":  22668,
+                            "process":  "Game",
+                            "cls":  "Chrome_WidgetWin_1",
+                            "title":  "種付勇者傳2",
+                            "rect":  [
+                                         312,
+                                         160,
+                                         1296,
+                                         759
+                                     ],
+                            "client":  [
+                                           320,
+                                           191,
+                                           1280,
+                                           720
+                                       ]
+                        }
+                    ],
+    "childPids":  [
+                      12916,
+                      29276,
+                      24724
+                  ],
+    "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\evidence\\mv-tane\\direct\\start.png",
+    "ocrText":  "",
+    "pixels":  {
+                   "width":  1296,
+                   "height":  759,
+                   "meanLuma":  69.64,
+                   "stdLuma":  65.59,
+                   "darkRatio":  0.1062,
+                   "nearWhiteRatio":  0.0105,
+                   "distinctColors":  1812,
+                   "aspect":  1.7075
+               },
+    "close":  {
+                  "at":  "2026-12-21T08:09:47.5542425+08:00",
+                  "sent":  true,
+                  "exited":  true,
+                  "elapsedMs":  385,
+                  "forcedKill":  false,
+                  "residual":  [
+
+                               ],
+                  "windowsAfter":  [
+
+                                   ],
+                  "rootExitCode":  0
+              },
+    "rootExited":  false,
+    "alivePidsAtEnd":  [
+                           22668,
+                           12916,
+                           29276,
+                           24724
+                       ],
+    "observeSeconds":  10.54,
+    "trackedPids":  [
+                        22668,
+                        12916,
+                        29276,
+                        24724
+                    ],
+    "finishedAt":  "2026-12-21T08:09:48.3466449+08:00"
+}

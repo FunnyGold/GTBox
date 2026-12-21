@@ -1,0 +1,19 @@
+09:25:22.866 GTBox(Debug隔离构建) 启动 PID=28840 data=E:\Downloads\DeepSeek\gtbox-compat-20261221\launcher-embed-fix\runtime\data\vxace-lonarpg-real1
+09:25:25.557 主窗出现 t+2.6s：hwnd=0x1E0C7A pid=28840(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;d246f835-601a-42f9-aa6d-a22b8282553a]' title='GTBox — 游戏翻译工作台' parent=0x0
+09:25:29.012 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+09:25:29.840 UIA 点击「注入运行」=True
+09:25:31.218 t+1.37s GTBox 顶层新窗口：hwnd=0x3E0B3A pid=28840(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;455b1bb8-49ae-48a5-8af3-345b36c7c55e]' title='GTBox · LonaRPG' parent=0x0
+09:25:31.222 宿主窗口出现 t+1.38s hwnd=0x3E0B3A
+09:25:31.595 t+1.75s 游戏进程出现 PID=21764 parent=28840 path='E:\Downloads\DeepSeek\gtbox-compat-20261221\launcher-embed-fix\runtime\games\vxace-lonarpg\Game.exe' cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\launcher-embed-fix\runtime\games\vxace-lonarpg\Game.exe"'
+09:25:37.392 t+7.55s 宿主内出现游戏子窗口：hwnd=0x5E0822 pid=21764(Game) vis=True icon=False rect=965,485,646,389 client=646x389 class='RGSS Player' title='B.0.10.4.1' parent=0x0
+09:25:41.620 t+11.77s 宿主截图 meanLuma=40.67 std=87.93 darkRatio=0.8077 colors=68; OCR(len=48)=0 LonaRPG 已 酐 丿 ： 父 二 0x1 E0320 LOROING IEIT CHS
+09:25:41.833 宿主按钮：最小化 | 最大化 | 关闭
+09:25:41.836 宿主文本前60：GT | LonaRPG | 已嵌入（父窗口 0x1E0B2C）
+09:25:42.177 GTBox 日志关键行：
+[09:25:30] INFO  [接管检查] 扫描 264 个进程，可读路径 247，同名 0，未命中 Game.exe
+[09:25:30] INFO  [启动器追踪] 启动前快照：可见进程 265 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）
+[09:25:36] INFO  嵌入宽高比：客户区 1.778，窗口 1.661，启动 1.778 → 按设计比例等比处理
+09:25:42.832 关闭测试：向嵌入的游戏窗口 0x5E0822（pid=21764 title='B.0.10.4.1'）发 WM_CLOSE sent=True
+09:25:43.221 第一轮关闭观察：gameGoneMs=282 hostGoneMs=-1 mainForegroundMs=291 aliveGamePids= hostAlive=False mainFg=True
+09:25:43.303 关闭后最终：aliveGamePids= hostStillAlive=False mainAfter.visible=True isForeground=True fg='GTBox — 游戏翻译工作台' pid=28840
+09:25:44.668 关闭后主窗按钮数=18

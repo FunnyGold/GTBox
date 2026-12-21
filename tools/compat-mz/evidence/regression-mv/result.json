@@ -1,0 +1,236 @@
+{
+    "key":  "mv-nursery",
+    "engine":  "mv",
+    "title":  "A Nursery Tale Story",
+    "at":  "2026-12-21T09:31:11.4644767+08:00",
+    "tag":  "mzfix-regress-mv",
+    "closeMode":  "host",
+    "status":  "ran",
+    "main":  {
+                 "hwnd":  "0x420AF4",
+                 "hwndValue":  4328180,
+                 "pid":  31044,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;6e6af5a4-43c7-4405-9c8a-7593554d7c03]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "overlay":  {
+                    "hwnd":  "0x540AF8",
+                    "hwndValue":  5507832,
+                    "pid":  31044,
+                    "process":  "GTBox",
+                    "title":  "GTBox 覆盖层",
+                    "cls":  "HwndWrapper[GTBox;;b9f8d3ce-bbc4-489a-bff2-7921d07684a0]",
+                    "visible":  true,
+                    "enabled":  true,
+                    "iconic":  false,
+                    "zoomed":  false,
+                    "isTopLevel":  true,
+                    "parent":  "0x0",
+                    "owner":  "0x51097E",
+                    "style":  "0x16080000",
+                    "exStyle":  "0x00080000",
+                    "rect":  [
+                                 1514,
+                                 194,
+                                 64,
+                                 44
+                             ],
+                    "client":  [
+                                   0,
+                                   0,
+                                   64,
+                                   44
+                               ],
+                    "clientScreen":  [
+                                         1514,
+                                         194,
+                                         64,
+                                         44
+                                     ]
+                },
+    "host":  {
+                 "hwnd":  "0x51097E",
+                 "hwndValue":  5310846,
+                 "pid":  31044,
+                 "process":  "GTBox",
+                 "title":  "GTBox · A Nursery Tale Story",
+                 "cls":  "HwndWrapper[GTBox;;e1d21394-e969-402d-9ef8-4077d35737ae]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x420AF4",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "embedded":  {
+                     "hwnd":  "0x2A0BDC",
+                     "hwndValue":  2755548,
+                     "pid":  25872,
+                     "process":  "msedgewebview2",
+                     "title":  "Chrome Legacy Window",
+                     "cls":  "Chrome_RenderWidgetHostHWND",
+                     "visible":  true,
+                     "enabled":  true,
+                     "iconic":  false,
+                     "zoomed":  false,
+                     "isTopLevel":  false,
+                     "parent":  "0x230B2A",
+                     "owner":  "0x0",
+                     "style":  "0x56300000",
+                     "exStyle":  "0x00000020",
+                     "rect":  [
+                                  328,
+                                  140,
+                                  1264,
+                                  822
+                              ],
+                     "client":  [
+                                    0,
+                                    0,
+                                    1264,
+                                    822
+                                ],
+                     "clientScreen":  [
+                                          328,
+                                          140,
+                                          1264,
+                                          822
+                                      ]
+                 },
+    "gameProcs":  [
+
+                  ],
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  0.9,
+                                "hwnd":  "0x51097E",
+                                "cls":  "HwndWrapper[GTBox;;e1d21394-e969-402d-9ef8-4077d35737ae]",
+                                "title":  "GTBox · A Nursery Tale Story",
+                                "rect":  [
+                                             320,
+                                             110,
+                                             1280,
+                                             860
+                                         ],
+                                "pid":  31044,
+                                "owner":  "0x420AF4"
+                            }
+                        ],
+    "dialogs":  [
+
+                ],
+    "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\evidence\\mv-nursery\\mzfix-regress-mv\\03-host.png",
+    "ocrText":  "0 厶 Nursery Tale Story ¯KNurscny 了 昆 St 。 新 游 戏 继 续 游 戏 回 想 乇 一 ： 《 艹 的 000 《 ： 神",
+    "pixels":  {
+                   "width":  1280,
+                   "height":  860,
+                   "meanLuma":  65.83,
+                   "stdLuma":  59.92,
+                   "darkRatio":  0.1399,
+                   "nearWhiteRatio":  0.0273,
+                   "distinctColors":  703,
+                   "aspect":  1.4884
+               },
+    "close":  {
+                  "closeMode":  "host",
+                  "gamePidsBeforeClose":  [
+
+                                          ],
+                  "action":  "host-UIA-关闭 0x51097E",
+                  "sent":  true,
+                  "actionAt":  "2026-12-21T09:31:41.3953319+08:00",
+                  "observeMs":  10075,
+                  "gameGoneMs":  -1,
+                  "hostGoneMs":  186,
+                  "mainForegroundMs":  206,
+                  "gameConfirmDialogs":  [
+
+                                         ],
+                  "gameExitedAfterGameClose":  false,
+                  "hostExitedAfterGameClose":  true,
+                  "returnedToMain":  true,
+                  "aliveGamePidsAfter":  [
+
+                                         ],
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x420AF4",
+                                          "pid":  31044,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "hostStillAlive":  [
+
+                                     ],
+                  "mainButtonsAfterCount":  18
+              },
+    "appPid":  31044,
+    "clickedInjectRun":  true,
+    "wait":  {
+                 "elapsedSec":  21.94,
+                 "hostAtSec":  0.95934559999999991,
+                 "embeddedAtSec":  1.6467806999999999,
+                 "firstGameProcAtSec":  -1,
+                 "observed":  true
+             },
+    "hostSeen":  true,
+    "embeddedSeen":  true,
+    "finishedAt":  "2026-12-21T09:31:53.6472955+08:00",
+    "leftPidsByFinally":  [
+
+                          ]
+}

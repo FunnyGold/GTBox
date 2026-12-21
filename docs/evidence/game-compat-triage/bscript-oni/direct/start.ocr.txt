@@ -1,0 +1,4 @@
+ENGINE=zh-Hans-CN
+TEXT=競 莛 競 50 厁 T 偵 1 幺 L2 《 風 《 T
+BOX	33	57	104	10	競 莛 競 50 厁 T
+BOX	37	73	188	10	偵 1 幺 L2 《 風 《 T

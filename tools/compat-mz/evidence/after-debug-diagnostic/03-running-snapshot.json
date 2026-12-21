@@ -1,0 +1,288 @@
+{
+    "atSec":  37.8,
+    "gtTopWindows":  [
+                         {
+                             "hwnd":  "0x550A22",
+                             "hwndValue":  5573154,
+                             "pid":  31660,
+                             "process":  "GTBox",
+                             "title":  "GTBox 覆盖层",
+                             "cls":  "HwndWrapper[GTBox;;6be89747-76b9-4cec-be77-97ecd07c5ac6]",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  true,
+                             "parent":  "0x0",
+                             "owner":  "0x9706BE",
+                             "style":  "0x16080000",
+                             "exStyle":  "0x00080000",
+                             "rect":  [
+                                          1514,
+                                          194,
+                                          64,
+                                          44
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            64,
+                                            44
+                                        ],
+                             "clientScreen":  [
+                                                  1514,
+                                                  194,
+                                                  64,
+                                                  44
+                                              ]
+                         },
+                         {
+                             "hwnd":  "0x9706BE",
+                             "hwndValue":  9897662,
+                             "pid":  31660,
+                             "process":  "GTBox",
+                             "title":  "GTBox · Mogitate Bearing Fruit v1.01",
+                             "cls":  "HwndWrapper[GTBox;;53b07596-178d-414f-9a5c-24dd81dcc8b1]",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  true,
+                             "parent":  "0x0",
+                             "owner":  "0x510906",
+                             "style":  "0x160F0000",
+                             "exStyle":  "0x00040100",
+                             "rect":  [
+                                          320,
+                                          110,
+                                          1280,
+                                          860
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1280,
+                                            860
+                                        ],
+                             "clientScreen":  [
+                                                  320,
+                                                  110,
+                                                  1280,
+                                                  860
+                                              ]
+                         },
+                         {
+                             "hwnd":  "0x510906",
+                             "hwndValue":  5310726,
+                             "pid":  31660,
+                             "process":  "GTBox",
+                             "title":  "GTBox — 游戏翻译工作台",
+                             "cls":  "HwndWrapper[GTBox;;8bd2d421-96c1-4d4a-aa75-50bd2a1a0323]",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  true,
+                             "parent":  "0x0",
+                             "owner":  "0x0",
+                             "style":  "0x160F0000",
+                             "exStyle":  "0x00040100",
+                             "rect":  [
+                                          320,
+                                          110,
+                                          1280,
+                                          860
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1280,
+                                            860
+                                        ],
+                             "clientScreen":  [
+                                                  320,
+                                                  110,
+                                                  1280,
+                                                  860
+                                              ]
+                         }
+                     ],
+    "hostChildren":  [
+                         {
+                             "hwnd":  "0x9A0B76",
+                             "hwndValue":  10095478,
+                             "pid":  31660,
+                             "process":  "GTBox",
+                             "title":  "",
+                             "cls":  "Static",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  false,
+                             "parent":  "0x9706BE",
+                             "owner":  "0x0",
+                             "style":  "0x52000000",
+                             "exStyle":  "0x00000020",
+                             "rect":  [
+                                          328,
+                                          140,
+                                          1264,
+                                          822
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1264,
+                                            822
+                                        ],
+                             "clientScreen":  [
+                                                  328,
+                                                  140,
+                                                  1264,
+                                                  822
+                                              ]
+                         },
+                         {
+                             "hwnd":  "0x680B40",
+                             "hwndValue":  6818624,
+                             "pid":  31660,
+                             "process":  "GTBox",
+                             "title":  "",
+                             "cls":  "Chrome_WidgetWin_0",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  false,
+                             "parent":  "0x9A0B76",
+                             "owner":  "0x0",
+                             "style":  "0x56010000",
+                             "exStyle":  "0x00000000",
+                             "rect":  [
+                                          328,
+                                          140,
+                                          1264,
+                                          822
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1264,
+                                            822
+                                        ],
+                             "clientScreen":  [
+                                                  328,
+                                                  140,
+                                                  1264,
+                                                  822
+                                              ]
+                         },
+                         {
+                             "hwnd":  "0x880712",
+                             "hwndValue":  8914706,
+                             "pid":  31968,
+                             "process":  "msedgewebview2",
+                             "title":  "春花结实好时光 v1.01",
+                             "cls":  "Chrome_WidgetWin_1",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  false,
+                             "parent":  "0x680B40",
+                             "owner":  "0x0",
+                             "style":  "0x56000000",
+                             "exStyle":  "0x00200000",
+                             "rect":  [
+                                          328,
+                                          140,
+                                          1264,
+                                          822
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1264,
+                                            822
+                                        ],
+                             "clientScreen":  [
+                                                  328,
+                                                  140,
+                                                  1264,
+                                                  822
+                                              ]
+                         },
+                         {
+                             "hwnd":  "0x780B64",
+                             "hwndValue":  7867236,
+                             "pid":  31968,
+                             "process":  "msedgewebview2",
+                             "title":  "Chrome Legacy Window",
+                             "cls":  "Chrome_RenderWidgetHostHWND",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  false,
+                             "parent":  "0x880712",
+                             "owner":  "0x0",
+                             "style":  "0x56300000",
+                             "exStyle":  "0x00000020",
+                             "rect":  [
+                                          328,
+                                          140,
+                                          1264,
+                                          822
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1264,
+                                            822
+                                        ],
+                             "clientScreen":  [
+                                                  328,
+                                                  140,
+                                                  1264,
+                                                  822
+                                              ]
+                         },
+                         {
+                             "hwnd":  "0x490A08",
+                             "hwndValue":  4786696,
+                             "pid":  32180,
+                             "process":  "msedgewebview2",
+                             "title":  "",
+                             "cls":  "Intermediate D3D Window",
+                             "visible":  true,
+                             "enabled":  false,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  false,
+                             "parent":  "0x880712",
+                             "owner":  "0x0",
+                             "style":  "0x5C000000",
+                             "exStyle":  "0x00280024",
+                             "rect":  [
+                                          328,
+                                          140,
+                                          1264,
+                                          822
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1264,
+                                            822
+                                        ],
+                             "clientScreen":  [
+                                                  328,
+                                                  140,
+                                                  1264,
+                                                  822
+                                              ]
+                         }
+                     ],
+    "foreground":  "0x9706BE"
+}

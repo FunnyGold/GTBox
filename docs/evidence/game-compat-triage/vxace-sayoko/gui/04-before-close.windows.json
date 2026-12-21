@@ -1,0 +1,251 @@
+{
+    "gtTop":  [
+                  {
+                      "hwnd":  "0x2D085E",
+                      "hwndValue":  2951262,
+                      "pid":  28572,
+                      "process":  "GTBox",
+                      "title":  "GTBox 覆盖层",
+                      "cls":  "HwndWrapper[GTBox;;a9646160-be60-41cf-9d7e-6c6f8615fb37]",
+                      "visible":  true,
+                      "enabled":  true,
+                      "iconic":  false,
+                      "zoomed":  false,
+                      "isTopLevel":  true,
+                      "parent":  "0x0",
+                      "owner":  "0x220BC0",
+                      "style":  "0x16080000",
+                      "exStyle":  "0x00080000",
+                      "rect":  [
+                                   1514,
+                                   194,
+                                   64,
+                                   44
+                               ],
+                      "client":  [
+                                     0,
+                                     0,
+                                     64,
+                                     44
+                                 ],
+                      "clientScreen":  [
+                                           1514,
+                                           194,
+                                           64,
+                                           44
+                                       ]
+                  },
+                  {
+                      "hwnd":  "0x220BC0",
+                      "hwndValue":  2231232,
+                      "pid":  28572,
+                      "process":  "GTBox",
+                      "title":  "GTBox · sayoko",
+                      "cls":  "HwndWrapper[GTBox;;bf5c7a55-5287-45bb-9b99-e38c24c79894]",
+                      "visible":  true,
+                      "enabled":  true,
+                      "iconic":  false,
+                      "zoomed":  false,
+                      "isTopLevel":  true,
+                      "parent":  "0x0",
+                      "owner":  "0xD0C28",
+                      "style":  "0x160F0000",
+                      "exStyle":  "0x00040100",
+                      "rect":  [
+                                   320,
+                                   110,
+                                   1280,
+                                   860
+                               ],
+                      "client":  [
+                                     0,
+                                     0,
+                                     1280,
+                                     860
+                                 ],
+                      "clientScreen":  [
+                                           320,
+                                           110,
+                                           1280,
+                                           860
+                                       ]
+                  },
+                  {
+                      "hwnd":  "0xD0C28",
+                      "hwndValue":  855080,
+                      "pid":  28572,
+                      "process":  "GTBox",
+                      "title":  "GTBox — 游戏翻译工作台",
+                      "cls":  "HwndWrapper[GTBox;;25524a36-9210-4e8c-92ef-4386d2abe6a5]",
+                      "visible":  true,
+                      "enabled":  true,
+                      "iconic":  false,
+                      "zoomed":  false,
+                      "isTopLevel":  true,
+                      "parent":  "0x0",
+                      "owner":  "0x0",
+                      "style":  "0x160F0000",
+                      "exStyle":  "0x00040100",
+                      "rect":  [
+                                   320,
+                                   110,
+                                   1280,
+                                   860
+                               ],
+                      "client":  [
+                                     0,
+                                     0,
+                                     1280,
+                                     860
+                                 ],
+                      "clientScreen":  [
+                                           320,
+                                           110,
+                                           1280,
+                                           860
+                                       ]
+                  }
+              ],
+    "others":  [
+                   {
+                       "hwnd":  "0x250B9A",
+                       "hwndValue":  2427802,
+                       "pid":  27964,
+                       "process":  "Game",
+                       "title":  "GroupyListen27964",
+                       "cls":  "Static",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000001",
+                       "exStyle":  "0x080000A0",
+                       "rect":  [
+                                    -16000,
+                                    -16000,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            -16000,
+                                            -16000,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x51092C",
+                       "hwndValue":  5310764,
+                       "pid":  27964,
+                       "process":  "Game",
+                       "title":  "MSCTFIME UI",
+                       "cls":  "MSCTFIME UI",
+                       "visible":  false,
+                       "enabled":  false,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x530AA0",
+                       "owner":  "0x530AA0",
+                       "style":  "0x8C000000",
+                       "exStyle":  "0x00000000",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x530AA0",
+                       "hwndValue":  5442208,
+                       "pid":  27964,
+                       "process":  "Game",
+                       "title":  "Default IME",
+                       "cls":  "IME",
+                       "visible":  false,
+                       "enabled":  false,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x120B8C",
+                       "owner":  "0x120B8C",
+                       "style":  "0x8C000000",
+                       "exStyle":  "0x00000000",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x100BB0",
+                       "hwndValue":  1051568,
+                       "pid":  27964,
+                       "process":  "Game",
+                       "title":  "Default IME",
+                       "cls":  "IME",
+                       "visible":  false,
+                       "enabled":  false,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x250B9A",
+                       "owner":  "0x250B9A",
+                       "style":  "0x8C000000",
+                       "exStyle":  "0x00000000",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   }
+               ]
+}

@@ -1,0 +1,16 @@
+08:27:19.005 GTBox 启动 PID=30708（隔离 data=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\data\vxace-lonarpg-gui；APPDATA=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\runtime\home\vxace-lonarpg-gui\AppData\Roaming）
+08:27:22.341 主窗出现 t+3.3s：hwnd=0x210C4C pid=30708(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;ecb8295b-3e57-452f-9b2b-5fd090b8d5e8]' title='GTBox — 游戏翻译工作台' parent=0x0
+08:27:26.129 UIA 点击「注入运行」=True；开始等待宿主/嵌入…
+08:27:26.857 t+0.7s GTBox 顶层新窗口：hwnd=0x1C0B52 pid=30708(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;4ab8bcd8-1971-422d-bde0-ad4b889ea527]' title='GTBox · LonaRPG' parent=0x0
+08:27:27.519 t+1.4s 出现覆盖层窗口：hwnd=0xE0C54 pid=30708(GTBox) vis=True icon=False rect=1514,194,64,44 client=64x44 class='HwndWrapper[GTBox;;775f384a-8257-4f8c-92af-a09ac8cc0c09]' title='GTBox 覆盖层' parent=0x0
+08:27:27.842 t+1.7s 游戏进程出现：PID=27864 parent=30708 name=Game.exe path='E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\vxace-lonarpg\Game.exe' cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\vxace-lonarpg\Game.exe"'
+08:27:33.939 t+7.8s 宿主子窗（嵌入/WebView）：hwnd=0xA40716 pid=27864(Game) vis=True icon=False rect=328,190,1264,722 client=1264x722 class='RGSS Player' title='B.0.10.4.1' parent=0x34096A
+08:27:37.518 t+11.4s 宿主截图 meanLuma=36.26 std=83.78 darkRatio=0.8261 colors=68; OCR(len=50)=0 LonaRPG 已 酐 丿 ： 父 二 0x34 日 g6 LOROING 1 到 IT CHS
+08:27:37.827 宿主按钮：最小化 | 最大化 | 关闭
+08:27:37.866 宿主文本前60：GT | LonaRPG | 已嵌入（父窗口 0x34096A）
+08:27:38.537 GTBox 日志尾(最后30行)：
+[08:27:26] INFO  [接管检查] 扫描 269 个进程，可读路径 250，同名 0，未命中 Game.exe
+[08:27:33] INFO  嵌入宽高比：客户区 1.751，窗口 1.751，启动 1.778 → 按原生比例等比
+08:27:39.479 关闭测试：game-window 0xA40716 pid=27864 cls='RGSS Player' title='B.0.10.4.1'（sent=True），closeMode=game
+08:27:39.953 关闭观察：gameGoneMs=250 hostGoneMs=395 mainForegroundMs=272 mainAfter.visible=True iconic=False isForeground=True fg='GTBox — 游戏翻译工作台' pid=30708; aliveGamePids=; hostStillAlive=
+08:27:41.328 关闭后主窗按钮数=18；主窗仍存活=True

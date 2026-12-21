@@ -1,0 +1,329 @@
+{
+    "atSec":  9.81,
+    "gtTopWindows":  [
+                         {
+                             "hwnd":  "0x59083C",
+                             "hwndValue":  5834812,
+                             "pid":  32108,
+                             "process":  "GTBox",
+                             "title":  "GTBox 覆盖层",
+                             "cls":  "HwndWrapper[GTBox;;02b921cf-9d2f-4300-9809-005dd98bb94b]",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  true,
+                             "parent":  "0x0",
+                             "owner":  "0x2B0B3E",
+                             "style":  "0x16080000",
+                             "exStyle":  "0x00080000",
+                             "rect":  [
+                                          1514,
+                                          194,
+                                          64,
+                                          44
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            64,
+                                            44
+                                        ],
+                             "clientScreen":  [
+                                                  1514,
+                                                  194,
+                                                  64,
+                                                  44
+                                              ]
+                         },
+                         {
+                             "hwnd":  "0x2B0B3E",
+                             "hwndValue":  2820926,
+                             "pid":  32108,
+                             "process":  "GTBox",
+                             "title":  "GTBox · [汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）",
+                             "cls":  "HwndWrapper[GTBox;;aad03eb4-c5cb-4731-8aad-c016f427bb5a]",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  true,
+                             "parent":  "0x0",
+                             "owner":  "0x4208FC",
+                             "style":  "0x160F0000",
+                             "exStyle":  "0x00040100",
+                             "rect":  [
+                                          320,
+                                          110,
+                                          1280,
+                                          860
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1280,
+                                            860
+                                        ],
+                             "clientScreen":  [
+                                                  320,
+                                                  110,
+                                                  1280,
+                                                  860
+                                              ]
+                         },
+                         {
+                             "hwnd":  "0x4208FC",
+                             "hwndValue":  4327676,
+                             "pid":  32108,
+                             "process":  "GTBox",
+                             "title":  "GTBox — 游戏翻译工作台",
+                             "cls":  "HwndWrapper[GTBox;;6d90b224-28f7-4a95-9fd0-8431652f520c]",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  true,
+                             "parent":  "0x0",
+                             "owner":  "0x0",
+                             "style":  "0x160F0000",
+                             "exStyle":  "0x00040100",
+                             "rect":  [
+                                          320,
+                                          110,
+                                          1280,
+                                          860
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1280,
+                                            860
+                                        ],
+                             "clientScreen":  [
+                                                  320,
+                                                  110,
+                                                  1280,
+                                                  860
+                                              ]
+                         }
+                     ],
+    "hostChildren":  [
+                         {
+                             "hwnd":  "0x530B88",
+                             "hwndValue":  5442440,
+                             "pid":  32108,
+                             "process":  "GTBox",
+                             "title":  "",
+                             "cls":  "Static",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  false,
+                             "parent":  "0x2B0B3E",
+                             "owner":  "0x0",
+                             "style":  "0x56000000",
+                             "exStyle":  "0x00000000",
+                             "rect":  [
+                                          328,
+                                          140,
+                                          1264,
+                                          822
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1264,
+                                            822
+                                        ],
+                             "clientScreen":  [
+                                                  328,
+                                                  140,
+                                                  1264,
+                                                  822
+                                              ]
+                         },
+                         {
+                             "hwnd":  "0x3D0A60",
+                             "hwndValue":  4000352,
+                             "pid":  26076,
+                             "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                             "title":  "被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化",
+                             "cls":  "TTVPWindowForm",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  false,
+                             "parent":  "0x530B88",
+                             "owner":  "0x230C6E",
+                             "style":  "0x56000000",
+                             "exStyle":  "0x00010010",
+                             "rect":  [
+                                          448,
+                                          167,
+                                          1024,
+                                          768
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1024,
+                                            768
+                                        ],
+                             "clientScreen":  [
+                                                  448,
+                                                  167,
+                                                  1024,
+                                                  768
+                                              ]
+                         },
+                         {
+                             "hwnd":  "0x340AFC",
+                             "hwndValue":  3410684,
+                             "pid":  26076,
+                             "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                             "title":  "",
+                             "cls":  "TScrollBox",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  false,
+                             "parent":  "0x3D0A60",
+                             "owner":  "0x0",
+                             "style":  "0x56000000",
+                             "exStyle":  "0x00010000",
+                             "rect":  [
+                                          448,
+                                          167,
+                                          1024,
+                                          768
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1024,
+                                            768
+                                        ],
+                             "clientScreen":  [
+                                                  448,
+                                                  167,
+                                                  1024,
+                                                  768
+                                              ]
+                         }
+                     ],
+    "hostDescendants":  [
+                            {
+                                "hwndValue":  5442440,
+                                "hwnd":  "0x530B88",
+                                "pid":  32108,
+                                "tid":  24064,
+                                "cls":  "Static",
+                                "title":  "",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  1,
+                                "parent":  "0x2B0B3E",
+                                "owner":  "0x0",
+                                "rootOwner":  "0x2B0B3E",
+                                "style":  "0x56000000",
+                                "exStyle":  "0x00000000",
+                                "rect":  [
+                                             328,
+                                             140,
+                                             1264,
+                                             822
+                                         ],
+                                "client":  [
+                                               1264,
+                                               822
+                                           ],
+                                "clientOrigin":  [
+                                                     328,
+                                                     140
+                                                 ],
+                                "aspect":  1.5377128953771289,
+                                "clientAspect":  1.5377128953771289
+                            },
+                            {
+                                "hwndValue":  4000352,
+                                "hwnd":  "0x3D0A60",
+                                "pid":  26076,
+                                "tid":  31376,
+                                "cls":  "TTVPWindowForm",
+                                "title":  "被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  2,
+                                "parent":  "0x530B88",
+                                "owner":  "0x230C6E",
+                                "rootOwner":  "0x2B0B3E",
+                                "style":  "0x56000000",
+                                "exStyle":  "0x00010010",
+                                "rect":  [
+                                             448,
+                                             167,
+                                             1024,
+                                             768
+                                         ],
+                                "client":  [
+                                               1024,
+                                               768
+                                           ],
+                                "clientOrigin":  [
+                                                     448,
+                                                     167
+                                                 ],
+                                "aspect":  1.3333333333333333,
+                                "clientAspect":  1.3333333333333333
+                            },
+                            {
+                                "hwndValue":  3410684,
+                                "hwnd":  "0x340AFC",
+                                "pid":  26076,
+                                "tid":  31376,
+                                "cls":  "TScrollBox",
+                                "title":  "",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  3,
+                                "parent":  "0x3D0A60",
+                                "owner":  "0x0",
+                                "rootOwner":  "0x2B0B3E",
+                                "style":  "0x56000000",
+                                "exStyle":  "0x00010000",
+                                "rect":  [
+                                             448,
+                                             167,
+                                             1024,
+                                             768
+                                         ],
+                                "client":  [
+                                               1024,
+                                               768
+                                           ],
+                                "clientOrigin":  [
+                                                     448,
+                                                     167
+                                                 ],
+                                "aspect":  1.3333333333333333,
+                                "clientAspect":  1.3333333333333333
+                            }
+                        ],
+    "aspectGamePid":  26700,
+    "aspectGameTree":  {
+
+                       },
+    "foreground":  "0x3D0A60"
+}

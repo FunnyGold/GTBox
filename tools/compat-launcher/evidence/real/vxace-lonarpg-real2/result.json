@@ -1,0 +1,211 @@
+{
+    "key":  "vxace-lonarpg",
+    "tag":  "real2",
+    "title":  "LonaRPG",
+    "engine":  "vxace",
+    "at":  "2026-12-21T09:39:41.0308023+08:00",
+    "closeMode":  "game",
+    "appExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-launcher\\build\\src-snapshot\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\launcher-embed-fix\\runtime\\games\\vxace-lonarpg\\Game.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\launcher-embed-fix\\runtime\\games\\vxace-lonarpg",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\launcher-embed-fix\\runtime\\data\\vxace-lonarpg-real2",
+    "status":  "ran",
+    "main":  {
+                 "hwnd":  "0x440BC8",
+                 "hwndValue":  4459464,
+                 "pid":  32276,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;4eb97eb0-2486-4109-a7ca-403ec44a356d]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "host":  {
+                 "hwnd":  "0x2E0B82",
+                 "hwndValue":  3017602,
+                 "pid":  32276,
+                 "process":  "GTBox",
+                 "title":  "GTBox · LonaRPG",
+                 "cls":  "HwndWrapper[GTBox;;77c22f7a-aa8a-404f-a367-f92dcc6de2ff]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x440BC8",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "embedded":  {
+                     "hwnd":  "0x340944",
+                     "hwndValue":  3410244,
+                     "pid":  29580,
+                     "process":  "Game",
+                     "title":  "B.0.10.4.1",
+                     "cls":  "RGSS Player",
+                     "visible":  true,
+                     "enabled":  true,
+                     "iconic":  false,
+                     "zoomed":  false,
+                     "isTopLevel":  false,
+                     "parent":  "0x4E0870",
+                     "owner":  "0x0",
+                     "style":  "0x56000000",
+                     "exStyle":  "0x00000000",
+                     "rect":  [
+                                  328,
+                                  190,
+                                  1264,
+                                  722
+                              ],
+                     "client":  [
+                                    0,
+                                    0,
+                                    1264,
+                                    722
+                                ],
+                     "clientScreen":  [
+                                          328,
+                                          190,
+                                          1264,
+                                          722
+                                      ]
+                 },
+    "clickedInjectRun":  true,
+    "gameProcs":  [
+                      {
+                          "atSec":  1.79,
+                          "pid":  29580,
+                          "ppid":  32276,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\launcher-embed-fix\\runtime\\games\\vxace-lonarpg\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\launcher-embed-fix\\runtime\\games\\vxace-lonarpg\\Game.exe\""
+                      }
+                  ],
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  1.26,
+                                "hwnd":  "0x2E0B82",
+                                "cls":  "HwndWrapper[GTBox;;77c22f7a-aa8a-404f-a367-f92dcc6de2ff]",
+                                "title":  "GTBox · LonaRPG",
+                                "rect":  [
+                                             320,
+                                             110,
+                                             1280,
+                                             860
+                                         ],
+                                "pid":  32276,
+                                "owner":  "0x440BC8"
+                            }
+                        ],
+    "wait":  {
+                 "elapsedSec":  11.46,
+                 "hostAtSec":  1.27,
+                 "embeddedAtSec":  11.46,
+                 "firstGameProcAtSec":  1.78,
+                 "observed":  true
+             },
+    "hostSeen":  true,
+    "embeddedSeen":  true,
+    "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-launcher\\evidence\\real\\vxace-lonarpg-real2\\03-host.png",
+    "ocrText":  "0 LonaRPG 已 酐 丿 ： 父 二 0 E037 的 LOROING 1 到 IT IPC",
+    "pixels":  {
+                   "width":  1280,
+                   "height":  860,
+                   "meanLuma":  36.28,
+                   "stdLuma":  83.82,
+                   "darkRatio":  0.8262,
+                   "nearWhiteRatio":  0.0002,
+                   "distinctColors":  60,
+                   "aspect":  1.4884
+               },
+    "close":  {
+                  "gamePidsBeforeClose":  [
+                                              29580
+                                          ],
+                  "hostBeforeHwnd":  "0x2E0B82",
+                  "action":  "game-window WM_CLOSE",
+                  "firstRound":  {
+                                     "mainForegroundMs":  332,
+                                     "gameGoneMs":  283,
+                                     "elapsedMs":  332,
+                                     "hostGoneMs":  332
+                                 },
+                  "aliveGamePidsAfter":  [
+
+                                         ],
+                  "hostStillAlive":  false,
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x440BC8",
+                                          "pid":  32276,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "returnedToMain":  true,
+                  "mainButtonsAfterCount":  18
+              },
+    "gtboxLogKeyLines":  [
+                             "[09:39:48] INFO  [接管检查] 扫描 251 个进程，可读路径 235，同名 0，未命中 Game.exe",
+                             "[09:39:48] INFO  [启动器追踪] 启动前快照：可见进程 251 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）",
+                             "[09:39:54] INFO  嵌入宽高比：客户区 1.751，窗口 1.751，启动 1.778 → 按原生比例等比"
+                         ],
+    "aliveGamePidsAtFinish":  [
+
+                              ],
+    "leftPidsByFinally":  [
+
+                          ],
+    "finishedAt":  "2026-12-21T09:40:02.1493755+08:00",
+    "appPid":  32276,
+    "verdict":  "PASS"
+}

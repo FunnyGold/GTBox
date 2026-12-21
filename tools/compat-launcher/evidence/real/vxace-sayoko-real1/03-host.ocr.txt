@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=已 酐 丿 ： 父 二 0 50E 厶 0 The · s 认 e 么 巧 0 〗 OOFAGS
+BOX	999	8	138	11	已 酐 丿 ： 父 二 0 50E 厶 0
+BOX	255	274	798	37	The · s 认 e 么 巧
+BOX	799	764	298	47	0 〗 OOFAGS

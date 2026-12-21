@@ -1,0 +1,129 @@
+{
+ "_meta": {
+  "isolated_data_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-visual\\data-ext",
+  "isolated_godot_run": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-visual\\data-ext\\godot-run",
+  "source_samples_readonly": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot\\samples",
+  "note": "测试译文为确定性标记【中】汉化测试文本：+原文前40字符，不是真实翻译；只作回写/显示验证"
+ },
+ "pone-pinkie": {
+  "engine": "Godot 4.6.0 pck v3；禁用 path overrides",
+  "extracted": 410,
+  "filled": 410,
+  "safe_copy": {
+   "status": "ok",
+   "values_changed": 381,
+   "files_changed": 6,
+   "changed_paths": [
+    "pone.pck"
+   ],
+   "skipped_binary_resources": 11,
+   "skipped_binary_segments": 29,
+   "source_hashes": {
+    "exe": "5dc964cb67814202519041cbfd833afcfd1d6dfeb815dc824876d9891f718bb8",
+    "pck": "acf7b01e62ac6029fe2e263d85cdf2c83827711ae92a963619f1fc41e497b803"
+   },
+   "runcopy_hashes": {
+    "exe": "5dc964cb67814202519041cbfd833afcfd1d6dfeb815dc824876d9891f718bb8",
+    "pck": "098947f4d47ff52680ee042a288cb9c5ded6850a2f7797a632979f3855dd6be4"
+   },
+   "pck_contains_marker_utf8_count": 381
+  },
+  "visual": {
+   "main_window": "Pone / Engine 1040x615, 存活 5~29s；foreground=True",
+   "dialogue_chinese_ocr": "未取得",
+   "settings_menu_ocr_en": [
+    "Fullscreen",
+    "Ask Pen Type",
+    "Tooltips",
+    "Monoc. NPCs",
+    "Npc Opacity",
+    "Master Volume",
+    "BGM Volume",
+    "SFX Volume",
+    "Voice Volume"
+   ],
+   "runtime_label_capture": {
+    "events_text_captured": 181,
+    "non_ascii": 0,
+    "nonhide": 45,
+    "unique_nonhide": 43,
+    "note": "全部英文/ASCII；包含 rarity 的 round two 句（该句亦为 gui.scn 默认文本）与设置/状态字符串；不能作为中文画面证据"
+   }
+  }
+ },
+ "sachiko": {
+  "engine": "Godot 4.7.0 pck v4；内嵌 pck 单 exe",
+  "extracted": 1179,
+  "filled": 1179,
+  "extract_warning": "data/stages.json：An item with the same key has already been added. Key: possessed",
+  "safe_copy": {
+   "status": "ok",
+   "values_changed": 657,
+   "files_changed": 8,
+   "changed_paths": [
+    "SachikoNoKoufukuron.exe"
+   ],
+   "skipped_binary_resources": 7,
+   "skipped_binary_segments": 27,
+   "meta": {
+    "GameId": "986ec39d1ea81ded96952ee4f29d16b0",
+    "Copied": [
+     "SachikoNoKoufukuron.exe"
+    ],
+    "SafeTextOnly": true,
+    "ValuesChanged": 657,
+    "FilesChanged": 8
+   },
+   "runcopy_exe_sha256": "4b22a63731937811db6ed776138295de769bfd3eb49c100b52ff35b052b38ae5",
+   "source_exe_sha256": "61574ce160b3f86947055829fa0fa97156970a6544b3febff813cc97ed2b43f3"
+  },
+  "visual": {
+   "runcheck_8s": "进程未退出但无可枚举可见窗口（no window for pid）",
+   "runcheck_20s": "t≈20.4s 出现可见窗口 Engine 1360x795 foreground=True，至 t≈24.6s 存活",
+   "stdout": "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org / OpenGL API 3.3.0 NVIDIA 539.56 - Compatibility - Using Device: NVIDIA - Tesla P4",
+   "stderr_bytes": 0,
+   "ocr_zh_titlebar": "£ [ 中 ] 汉 化 测 文 本 ： 幸 子 幸 福 論",
+   "ocr_zh_other_lines": [
+    "隸 C 趵 力 、 島",
+    "芊 十 夕 芊 十 夕 丿 一 設 定 終 了"
+   ],
+   "note": "标题栏 OCR 出现译文标记，证明副本标题文字实际显示中文测试译文；其余界面仍为原文/乱码，不能说明剧情对白显示"
+  }
+ },
+ "interdimensional": {
+  "engine": "Godot 4.6.3 pck v3；内嵌 pck 单 exe",
+  "extracted": 966,
+  "filled": 966,
+  "safe_copy": {
+   "status": "failed_no_text_written",
+   "values_changed": 0,
+   "files_changed": 0,
+   "skipped_binary_resources": 119,
+   "skipped_binary_segments": 966,
+   "residual_dir": "46d3e98767ddd6d158589b88c0fda40a（仅 InterdimensionalTFRogueWIN.exe，无 gtbox-run-copy.json）",
+   "message": "安全文本写回没有产生任何改动（只写 .json/.csv/.txt/.po 等 + i18n；.gdc/.scn/.res 不参与）"
+  }
+ },
+ "zombie-survival": {
+  "engine": "Godot；pck 文件表加密（flags 0x3），GTBox 无密钥",
+  "extracted": 0,
+  "safe_copy": {
+   "status": "not_attempted_no_project",
+   "message": "没有提取到文本：未写入项目文件"
+  }
+ },
+ "succubus-manor": {
+  "engine": "Godot 3.3.2 pck v1；Succ.exe + Succ.pck",
+  "extracted": 4611,
+  "filled": 4611,
+  "safe_copy": {
+   "status": "failed_no_text_written",
+   "values_changed": 0,
+   "files_changed": 0,
+   "skipped_binary_resources": 17,
+   "skipped_binary_segments": 4611,
+   "residual_dir": "be0f01c7330c6c6efca9cdbc08226959（仅 Succ.exe/Succ.pck，无 gtbox-run-copy.json）",
+   "message": "安全文本模式：没有可写入的纯文本译文"
+  }
+ }
+}

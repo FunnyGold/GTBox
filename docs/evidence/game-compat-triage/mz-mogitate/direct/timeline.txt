@@ -1,0 +1,17 @@
+08:15:45.827 裸启动 E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\mz-mogitate\Game.exe PID=19884 cwd=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\mz-mogitate (APPDATA 隔离到 E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\runtime\home\mz-mogitate-direct\AppData\Roaming)
+08:15:46.482 t+0.6s 发现子进程 PID=27756 Game.exe cmd=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\mz-mogitate\Game.exe --type=crashpad-handler "--user-data-dir=E:\Downloads\DeepSeek\gtbox-compat-202612
+08:15:46.484 t+0.6s 发现子进程 PID=28420 Game.exe cmd=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\mz-mogitate\Game.exe --type=crashpad-handler "--user-data-dir=E:\Downloads\DeepSeek\gtbox-compat-202612
+08:15:47.918 t+2.1s 可见窗口：hwnd=0xC0C44 pid=19884(Game) vis=True icon=False rect=544,208,832,663 client=816x655 class='Chrome_WidgetWin_1' title='春花结实好时光 v1.01' parent=0x0
+08:15:48.009 t+2.1s rootAlive=True live=19884,27756,28420 tracked=19884,27756,28420 windows=1 dialogs=0
+08:15:48.603 t+2.7s 发现子进程 PID=23756 Game.exe cmd="E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\mz-mogitate\Game.exe" --type=gpu-process --field-trial-handle=1696,1581429981536336635,591760560499946
+08:15:48.605 t+2.7s 发现子进程 PID=15748 Game.exe cmd="E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\mz-mogitate\Game.exe" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-han
+08:15:48.606 t+2.7s 发现子进程 PID=24788 Game.exe cmd="E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\mz-mogitate\Game.exe" --type=utility --utility-sub-type=storage.mojom.StorageService --field-trial-han
+08:15:48.607 t+2.7s 发现子进程 PID=13604 Game.exe cmd="E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\mz-mogitate\Game.exe" --type=renderer --no-sandbox --file-url-path-alias="/gen=E:\Downloads\DeepSeek\g
+08:15:48.608 t+2.7s 发现子进程 PID=28428 Game.exe cmd="E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\mz-mogitate\Game.exe" --type=utility --utility-sub-type=audio.mojom.AudioService --field-trial-handle=
+08:15:50.957 t+5.1s rootAlive=True live=19884,27756,28420,23756,15748,24788,13604,28428 tracked=19884,27756,28420,23756,15748,24788,13604,28428 windows=1 dialogs=0
+08:16:00.987 t+15.1s 发现子进程 PID=15936 Game.exe cmd="E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\mz-mogitate\Game.exe" --type=utility --utility-sub-type=chrome.mojom.UtilWin --field-trial-handle=1696
+08:16:05.205 t+19.3s 截图: 像素 meanLuma=168.05 std=73.54 darkRatio=0.0015 colors=1572; OCR(len=51)=花 结 好 光 v1•01 重 新 开 始 继 续 游 戏 选 项 回 想 模 式 阅 读 我 结 束
+08:16:05.208 t+19.3s rootAlive=True live=19884,27756,28420,23756,15748,24788,13604,28428,15936 tracked=19884,27756,28420,23756,15748,24788,13604,28428,15936 windows=1 dialogs=0
+08:16:12.000 裸启动存活并出现可见主窗口：hwnd=0xC0C44 pid=19884(Game) vis=True icon=False rect=544,208,832,663 client=816x655 class='Chrome_WidgetWin_1' title='春花结实好时光 v1.01' parent=0x0；rootExitCode=；alive=19884,27756,28420,23756,15748,24788,13604,28428,15936，总耗时 23.07s
+08:16:12.009 向主窗口 0xC0C44 发送 WM_CLOSE；等待进程树退出最多 6s
+08:16:12.967 关闭结果：sent=True exited=True elapsedMs=483 forcedKill=False rootExitCode=0 residual=

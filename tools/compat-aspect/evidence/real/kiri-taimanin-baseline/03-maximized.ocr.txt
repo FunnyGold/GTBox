@@ -1,0 +1,10 @@
+ENGINE=zh-Hans-CN
+TEXT=0 灯 忍 雪 风 0 灯 0 忍 雪 风 NG 凵 SH 三 酐 丿 ： 父 到 二 23 囗 《 42 ： PLEASE SELECT A LANGUAGE 体 中 文 ALWAYS AS K 繁 體 中 文
+BOX	10	5	84	16	0 灯 忍 雪 风
+BOX	330	115	84	16	0 灯 0 忍 雪 风
+BOX	688	583	59	12	NG 凵 SH
+BOX	1642	7	135	12	三 酐 丿 ： 父 到 二 23 囗 《 42 ：
+BOX	809	511	303	15	PLEASE SELECT A LANGUAGE
+BOX	947	580	48	16	体 中 文
+BOX	927	651	103	12	ALWAYS AS K
+BOX	1177	580	65	16	繁 體 中 文

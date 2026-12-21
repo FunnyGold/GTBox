@@ -1,0 +1,236 @@
+{
+    "key":  "twine-ashfall",
+    "engine":  "twine",
+    "title":  "Ashfall RPG v0.6.4",
+    "at":  "2026-12-21T09:32:29.8951959+08:00",
+    "tag":  "mzfix-regress-twine",
+    "closeMode":  "host",
+    "status":  "ran",
+    "main":  {
+                 "hwnd":  "0x5209AC",
+                 "hwndValue":  5376428,
+                 "pid":  29608,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;0007fa00-9443-4c8c-a22a-951a388e6aac]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "overlay":  {
+                    "hwnd":  "0x4C0870",
+                    "hwndValue":  4982896,
+                    "pid":  29608,
+                    "process":  "GTBox",
+                    "title":  "GTBox 覆盖层",
+                    "cls":  "HwndWrapper[GTBox;;5cbc17f2-3fb9-4492-a8c5-b90a6f41a75d]",
+                    "visible":  true,
+                    "enabled":  true,
+                    "iconic":  false,
+                    "zoomed":  false,
+                    "isTopLevel":  true,
+                    "parent":  "0x0",
+                    "owner":  "0x230900",
+                    "style":  "0x16080000",
+                    "exStyle":  "0x00080000",
+                    "rect":  [
+                                 1514,
+                                 194,
+                                 64,
+                                 44
+                             ],
+                    "client":  [
+                                   0,
+                                   0,
+                                   64,
+                                   44
+                               ],
+                    "clientScreen":  [
+                                         1514,
+                                         194,
+                                         64,
+                                         44
+                                     ]
+                },
+    "host":  {
+                 "hwnd":  "0x230900",
+                 "hwndValue":  2296064,
+                 "pid":  29608,
+                 "process":  "GTBox",
+                 "title":  "GTBox · Ashfall RPG v0.6.4",
+                 "cls":  "HwndWrapper[GTBox;;c482745e-af4c-46c1-8b2e-20025e11fe37]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x5209AC",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "embedded":  {
+                     "hwnd":  "0x820920",
+                     "hwndValue":  8522016,
+                     "pid":  29420,
+                     "process":  "msedgewebview2",
+                     "title":  "Chrome Legacy Window",
+                     "cls":  "Chrome_RenderWidgetHostHWND",
+                     "visible":  true,
+                     "enabled":  true,
+                     "iconic":  false,
+                     "zoomed":  false,
+                     "isTopLevel":  false,
+                     "parent":  "0x290B90",
+                     "owner":  "0x0",
+                     "style":  "0x56300000",
+                     "exStyle":  "0x00000020",
+                     "rect":  [
+                                  328,
+                                  140,
+                                  1264,
+                                  822
+                              ],
+                     "client":  [
+                                    0,
+                                    0,
+                                    1264,
+                                    822
+                                ],
+                     "clientScreen":  [
+                                          328,
+                                          140,
+                                          1264,
+                                          822
+                                      ]
+                 },
+    "gameProcs":  [
+
+                  ],
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  1.4,
+                                "hwnd":  "0x230900",
+                                "cls":  "HwndWrapper[GTBox;;c482745e-af4c-46c1-8b2e-20025e11fe37]",
+                                "title":  "GTBox · Ashfall RPG v0.6.4",
+                                "rect":  [
+                                             320,
+                                             110,
+                                             1280,
+                                             860
+                                         ],
+                                "pid":  29608,
+                                "owner":  "0x5209AC"
+                            }
+                        ],
+    "dialogs":  [
+
+                ],
+    "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\evidence\\twine-ashfall\\mzfix-regress-twine\\03-host.png",
+    "ocrText":  "0 AshtaII RPG VO 生 6 生 4 ASHFALL - - 》 ． Ashfall RPG iS a survival hO or game for adults. lt contains graphic violence and gore, body “ or death ， disease, captivity ， sexual content between ul ， and references tO sexual violenæ and pregnancy resulting from it. Nothing explicit drawn, but t 》 祀 切 t matter iS ou 引 y and without flinching. ThiS is a work Of fiction_ Nothing here is advice ， and nothing here real- 《 AM OLDER, AND 丨 u DE 嗎 涨 0 里 立 # 亘 开",
+    "pixels":  {
+                   "width":  1280,
+                   "height":  860,
+                   "meanLuma":  43.4,
+                   "stdLuma":  48.57,
+                   "darkRatio":  0.0065,
+                   "nearWhiteRatio":  0,
+                   "distinctColors":  302,
+                   "aspect":  1.4884
+               },
+    "close":  {
+                  "closeMode":  "host",
+                  "gamePidsBeforeClose":  [
+
+                                          ],
+                  "action":  "host-UIA-关闭 0x230900",
+                  "sent":  true,
+                  "actionAt":  "2026-12-21T09:32:56.0656663+08:00",
+                  "observeMs":  10028,
+                  "gameGoneMs":  -1,
+                  "hostGoneMs":  156,
+                  "mainForegroundMs":  177,
+                  "gameConfirmDialogs":  [
+
+                                         ],
+                  "gameExitedAfterGameClose":  false,
+                  "hostExitedAfterGameClose":  true,
+                  "returnedToMain":  true,
+                  "aliveGamePidsAfter":  [
+
+                                         ],
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x5209AC",
+                                          "pid":  29608,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "hostStillAlive":  [
+
+                                     ],
+                  "mainButtonsAfterCount":  18
+              },
+    "appPid":  29608,
+    "clickedInjectRun":  true,
+    "wait":  {
+                 "elapsedSec":  18.18,
+                 "hostAtSec":  1.4007923,
+                 "embeddedAtSec":  1.9925775,
+                 "firstGameProcAtSec":  -1,
+                 "observed":  true
+             },
+    "hostSeen":  true,
+    "embeddedSeen":  true,
+    "finishedAt":  "2026-12-21T09:33:08.2683750+08:00",
+    "leftPidsByFinally":  [
+
+                          ]
+}

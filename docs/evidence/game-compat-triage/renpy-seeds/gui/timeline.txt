@@ -1,0 +1,14 @@
+08:34:40.964 GTBox 启动 PID=7272（隔离 data=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\data\renpy-seeds-gui；APPDATA=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\runtime\home\renpy-seeds-gui\AppData\Roaming）
+08:34:43.754 主窗出现 t+2.8s：hwnd=0x3C0996 pid=7272(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;da77ae4e-574b-4bfe-8670-5af9892452a1]' title='GTBox — 游戏翻译工作台' parent=0x0
+08:34:47.473 UIA 点击「注入运行」=True；开始等待宿主/嵌入…
+08:34:48.075 t+0.6s GTBox 顶层新窗口：hwnd=0x2C0B8A pid=7272(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;c4d21927-2838-420c-b88e-7a2ad0e343ef]' title='GTBox · seeds-of-chaos-0.4.16-pc' parent=0x0
+08:34:48.650 t+1.2s 出现覆盖层窗口：hwnd=0xB0C32 pid=7272(GTBox) vis=True icon=False rect=1514,194,64,44 client=64x44 class='HwndWrapper[GTBox;;b359662f-7072-43e4-b6a8-684117837470]' title='GTBox 覆盖层' parent=0x0
+08:34:48.956 t+1.5s 游戏进程出现：PID=26048 parent=7272 name=seeds-of-chaos.exe path='E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\renpy-seeds\seeds-of-chaos.exe' cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\renpy-seeds\seeds-of-chaos.exe"'
+08:34:58.613 t+11.1s 宿主截图 meanLuma=234.63 std=29.4 darkRatio=0 colors=51; OCR(len=52)=0 edS-Of-ChaOS-O.4.16-pc 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕
+08:34:58.737 宿主按钮：最小化 | 最大化 | 关闭
+08:34:58.739 宿主文本前60：GT | seeds-of-chaos-0.4.16-pc | 原生窗口嵌入（按引擎准备运行时翻译）
+08:34:59.212 GTBox 日志尾(最后30行)：
+[08:34:48] INFO  [接管检查] 扫描 254 个进程，可读路径 238，同名 0，未命中 seeds-of-chaos.exe
+08:34:59.779 关闭测试：host-UIA-关闭 0x2C0B8A（sent=True），closeMode=host
+08:35:09.847 关闭观察：gameGoneMs=4394 hostGoneMs=242 mainForegroundMs=261 mainAfter.visible=True iconic=False isForeground=True fg='GTBox — 游戏翻译工作台' pid=7272; aliveGamePids=; hostStillAlive=
+08:35:11.154 关闭后主窗按钮数=18；主窗仍存活=True

@@ -1,0 +1,243 @@
+{
+    "key":  "renpy-seeds",
+    "engine":  "renpy",
+    "title":  "seeds-of-chaos-0.4.16-pc",
+    "at":  "2026-12-21T08:37:40.4108972+08:00",
+    "tag":  "gui2",
+    "closeMode":  "host",
+    "status":  "ran",
+    "main":  {
+                 "hwnd":  "0x120BD6",
+                 "hwndValue":  1182678,
+                 "pid":  22360,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;80494881-d0f7-43de-8df1-19b4277fe97f]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "overlay":  {
+                    "hwnd":  "0x480AD6",
+                    "hwndValue":  4721366,
+                    "pid":  22360,
+                    "process":  "GTBox",
+                    "title":  "GTBox 覆盖层",
+                    "cls":  "HwndWrapper[GTBox;;32b9fe85-c80c-4d38-b8ba-4415bd0701a8]",
+                    "visible":  true,
+                    "enabled":  true,
+                    "iconic":  false,
+                    "zoomed":  false,
+                    "isTopLevel":  true,
+                    "parent":  "0x0",
+                    "owner":  "0x710AE2",
+                    "style":  "0x16080000",
+                    "exStyle":  "0x00080000",
+                    "rect":  [
+                                 1514,
+                                 194,
+                                 64,
+                                 44
+                             ],
+                    "client":  [
+                                   0,
+                                   0,
+                                   64,
+                                   44
+                               ],
+                    "clientScreen":  [
+                                         1514,
+                                         194,
+                                         64,
+                                         44
+                                     ]
+                },
+    "host":  {
+                 "hwnd":  "0x710AE2",
+                 "hwndValue":  7408354,
+                 "pid":  22360,
+                 "process":  "GTBox",
+                 "title":  "GTBox · seeds-of-chaos-0.4.16-pc",
+                 "cls":  "HwndWrapper[GTBox;;ab1413aa-35a9-4a1c-b5a2-cefa4c6432ea]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x120BD6",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "embedded":  {
+                     "hwnd":  "0x2E0B58",
+                     "hwndValue":  3017560,
+                     "pid":  24876,
+                     "process":  "seeds-of-chaos",
+                     "title":  "Seeds of Chaos",
+                     "cls":  "SDL_app",
+                     "visible":  true,
+                     "enabled":  true,
+                     "iconic":  false,
+                     "zoomed":  false,
+                     "isTopLevel":  false,
+                     "parent":  "0x5908F8",
+                     "owner":  "0x0",
+                     "style":  "0x56000000",
+                     "exStyle":  "0x00000000",
+                     "rect":  [
+                                  328,
+                                  195,
+                                  1264,
+                                  711
+                              ],
+                     "client":  [
+                                    0,
+                                    0,
+                                    1264,
+                                    711
+                                ],
+                     "clientScreen":  [
+                                          328,
+                                          195,
+                                          1264,
+                                          711
+                                      ]
+                 },
+    "gameProcs":  [
+                      {
+                          "atSec":  1.6,
+                          "pid":  24876,
+                          "ppid":  22360,
+                          "name":  "seeds-of-chaos.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\renpy-seeds\\seeds-of-chaos.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\renpy-seeds\\seeds-of-chaos.exe\""
+                      }
+                  ],
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  0.6,
+                                "hwnd":  "0x710AE2",
+                                "cls":  "HwndWrapper[GTBox;;ab1413aa-35a9-4a1c-b5a2-cefa4c6432ea]",
+                                "title":  "GTBox · seeds-of-chaos-0.4.16-pc",
+                                "rect":  [
+                                             320,
+                                             110,
+                                             1280,
+                                             860
+                                         ],
+                                "pid":  22360,
+                                "owner":  "0x120BD6"
+                            }
+                        ],
+    "dialogs":  [
+
+                ],
+    "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\evidence\\renpy-seeds\\gui2\\03-host.png",
+    "ocrText":  "0 edS-Of-ChaOS-O.4.16-pc 已 酐 丿 ： 父 二 0 巧 g 日 3 〕",
+    "pixels":  {
+                   "width":  1280,
+                   "height":  860,
+                   "meanLuma":  240.36,
+                   "stdLuma":  30.33,
+                   "darkRatio":  0,
+                   "nearWhiteRatio":  0.8034,
+                   "distinctColors":  58,
+                   "aspect":  1.4884
+               },
+    "close":  {
+                  "closeMode":  "host",
+                  "gamePidsBeforeClose":  [
+                                              24876
+                                          ],
+                  "action":  "host-UIA-关闭 0x710AE2",
+                  "sent":  true,
+                  "actionAt":  "2026-12-21T08:38:16.5869562+08:00",
+                  "observeMs":  10004,
+                  "gameGoneMs":  2793,
+                  "hostGoneMs":  2953,
+                  "mainForegroundMs":  2817,
+                  "gameConfirmDialogs":  [
+
+                                         ],
+                  "gameExitedAfterGameClose":  true,
+                  "hostExitedAfterGameClose":  true,
+                  "returnedToMain":  true,
+                  "aliveGamePidsAfter":  [
+
+                                         ],
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x120BD6",
+                                          "pid":  22360,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "hostStillAlive":  [
+
+                                     ],
+                  "mainButtonsAfterCount":  18
+              },
+    "appPid":  22360,
+    "clickedInjectRun":  true,
+    "wait":  {
+                 "elapsedSec":  27.37,
+                 "hostAtSec":  0.5848493,
+                 "embeddedAtSec":  15.004099,
+                 "firstGameProcAtSec":  1.584015,
+                 "observed":  true
+             },
+    "hostSeen":  true,
+    "embeddedSeen":  true,
+    "finishedAt":  "2026-12-21T08:38:28.8723397+08:00",
+    "leftPidsByFinally":  [
+
+                          ]
+}

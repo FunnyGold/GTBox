@@ -1,0 +1,12 @@
+08:40:30.453 GTBox 启动 PID=23280（隔离 data=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\data\mz-mogitate-gui2；APPDATA=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\runtime\home\mz-mogitate-gui2\AppData\Roaming）
+08:40:33.926 主窗出现 t+3.4s：hwnd=0x2C0886 pid=23280(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;6a9fab90-ff21-4ccd-bf0c-e94f4fa1b23e]' title='GTBox — 游戏翻译工作台' parent=0x0
+08:40:38.171 UIA 点击「注入运行」=True；开始等待宿主/嵌入…
+08:40:40.801 t+2.6s 出现覆盖层窗口：hwnd=0x540B40 pid=23280(GTBox) vis=True icon=False rect=1514,194,64,44 client=64x44 class='HwndWrapper[GTBox;;d9a83e5e-2f78-490d-969b-7cc82e27637d]' title='GTBox 覆盖层' parent=0x0
+08:40:40.839 t+2.7s GTBox 顶层新窗口：hwnd=0x990AB4 pid=23280(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;bcd8f2aa-9d24-4eb2-948c-d9214dd58274]' title='GTBox · Mogitate Bearing Fruit v1.01' parent=0x0
+08:40:41.397 t+3.2s 宿主子窗（嵌入/WebView）：hwnd=0x100C3C pid=25052(msedgewebview2) vis=True icon=False rect=328,140,1264,822 client=1264x822 class='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' parent=0xE0C1A
+08:41:23.018 t+44.8s 宿主截图 meanLuma=9.39 std=42.73 darkRatio=0.9395 colors=37; OCR(len=30)=Mogitate Bearing Fruit v 1 刀 1
+08:41:23.242 宿主按钮：最小化 | 最大化 | 关闭
+08:41:23.243 宿主文本前60：GT | Mogitate Bearing Fruit v1.01 | 本地静态服务
+08:41:24.377 关闭测试：host-UIA-关闭 0x990AB4（sent=True），closeMode=host
+08:41:34.475 关闭观察：gameGoneMs=-1 hostGoneMs=311 mainForegroundMs=209 mainAfter.visible=True iconic=False isForeground=True fg='GTBox — 游戏翻译工作台' pid=23280; aliveGamePids=; hostStillAlive=
+08:41:35.773 关闭后主窗按钮数=18；主窗仍存活=True

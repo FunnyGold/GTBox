@@ -1,0 +1,44 @@
+10:30:13.308 GTBox(Debug隔离构建) 启动 PID=32108 data=E:\Downloads\DeepSeek\gtbox-compat-20261221\aspect-fix\runtime\data\kiri-hero4-fix2
+10:30:15.643 主窗出现 t+2.3s：hwnd=0x4208FC pid=32108(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;6d90b224-28f7-4a95-9fd0-8431652f520c]' title='GTBox — 游戏翻译工作台' parent=0x0
+10:30:19.093 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+10:30:19.931 UIA 点击「注入运行」=True
+10:30:21.014 t+1.08s GTBox 顶层新窗口：hwnd=0x2B0B3E pid=32108(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;aad03eb4-c5cb-4731-8aad-c016f427bb5a]' title='GTBox · [汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）' parent=0x0
+10:30:21.021 宿主窗口出现 t+1.09s hwnd=0x2B0B3E
+10:30:21.378 t+1.44s 游戏进程出现 PID=26700 parent=32108 path='E:\Downloads\DeepSeek\gtbox-compat-20261221\aspect-fix\games\kiri-hero4\犯され勇者Ⅳ～ANOTHER STORY～.exe' cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\aspect-fix\games\kiri-hero4\犯され勇者Ⅳ～ANOTHER STORY～.exe"'
+10:30:21.402 t+1.46s [aspect] game pid=26700 window tree changed (hostSeen=True):
+10:30:22.179 t+2.25s 游戏进程出现 PID=26076 parent=26700 path='E:\Downloads\deepseek\gtbox-compat-20261221\aspect-fix\games\kiri-hero4\犯され勇者Ⅳ～another story～.exe' cmd='"E:\Downloads\deepseek\gtbox-compat-20261221\aspect-fix\games\kiri-hero4\犯され勇者Ⅳ～another story～.exe" -debugwin=no'
+10:30:22.263 t+2.32s [aspect] game pid=26076 window tree changed (hostSeen=True):
+10:30:22.265     TOP hwnd=0x3D0A60 pid=26076 tid=31376 cls='TTVPWindowForm' title='被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化' vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x230C6E rootOwner=0x3D0A60 style=0x06CA0000 ex=0x00010100 rect=960,540,1030,797 client=1024x768 clientOrigin=963,566
+10:30:22.271       SUB hwnd=0x340AFC pid=26076 tid=31376 cls='TScrollBox' title='' vis=False iconic=False zoomed=False enabled=True top=False depth=1 parent=0x3D0A60 owner=0x0 rootOwner=0x3D0A60 style=0x46000000 ex=0x00010000 rect=963,566,1024,768 client=1024x768 clientOrigin=963,566
+10:30:22.273     TOP hwnd=0xCD06B8 pid=26076 tid=31376 cls='TTVPMainForm' title='媑棦媑棦 Control' vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x230C6E rootOwner=0xCD06B8 style=0x06C80000 ex=0x00000180 rect=286,286,137,51 client=131x22 clientOrigin=289,312
+10:30:22.274     TOP hwnd=0x230C6E pid=26076 tid=31376 cls='TApplication' title='被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化' vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x230C6E style=0x84CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566
+10:30:23.057 t+3.12s [aspect] game pid=26076 window tree changed (hostSeen=True):
+10:30:23.059     TOP hwnd=0x3D0A60 pid=26076 tid=31376 cls='TTVPWindowForm' title='被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x230C6E rootOwner=0x3D0A60 style=0x16CA0000 ex=0x00010110 rect=445,141,1030,797 client=1024x768 clientOrigin=448,167
+10:30:23.060       SUB hwnd=0x340AFC pid=26076 tid=31376 cls='TScrollBox' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x3D0A60 owner=0x0 rootOwner=0x3D0A60 style=0x56000000 ex=0x00010000 rect=448,167,1024,768 client=1024x768 clientOrigin=448,167
+10:30:23.061     TOP hwnd=0xCD06B8 pid=26076 tid=31376 cls='TTVPMainForm' title='媑棦媑棦 Control' vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x230C6E rootOwner=0xCD06B8 style=0x06C80000 ex=0x00000180 rect=286,286,137,51 client=131x22 clientOrigin=289,312
+10:30:23.063     TOP hwnd=0x230C6E pid=26076 tid=31376 cls='TApplication' title='被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x230C6E style=0x94CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566
+10:30:24.544 t+4.61s [aspect] game pid=26076 window tree changed (hostSeen=True):
+10:30:24.546     TOP hwnd=0xCD06B8 pid=26076 tid=31376 cls='TTVPMainForm' title='媑棦媑棦 Control' vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x230C6E rootOwner=0xCD06B8 style=0x06C80000 ex=0x00000180 rect=286,286,137,51 client=131x22 clientOrigin=289,312
+10:30:24.547     TOP hwnd=0x230C6E pid=26076 tid=31376 cls='TApplication' title='被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x230C6E style=0x94CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566
+10:30:24.590 t+4.66s 宿主内出现游戏子窗口：hwnd=0x340AFC pid=26076(犯され勇者Ⅳ～ANOTHER STORY～) vis=True icon=False rect=448,167,1024,768 client=1024x768 class='TScrollBox' title='' parent=0x3D0A60
+10:30:25.326 t+5.39s [aspect] game pid=26076 window tree changed (hostSeen=True):
+10:30:25.328     TOP hwnd=0xCD06B8 pid=26076 tid=31376 cls='TTVPMainForm' title='媑棦媑棦 Control' vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x230C6E rootOwner=0xCD06B8 style=0x06C80000 ex=0x00000180 rect=286,286,137,51 client=131x22 clientOrigin=289,312
+10:30:25.330     TOP hwnd=0x230C6E pid=26076 tid=31376 cls='TApplication' title='被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x230C6E style=0x94CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566
+10:30:29.835 03-window-tree.txt saved
+10:30:29.845   [hostdesc]     SUB hwnd=0x3D0A60 pid=26076 tid=31376 cls='TTVPWindowForm' title='被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x530B88 owner=0x230C6E rootOwner=0x2B0B3E style=0x56000000 ex=0x00010010 rect=448,167,1024,768 client=1024x768 clientOrigin=448,167
+10:30:29.847   [hostdesc]       SUB hwnd=0x340AFC pid=26076 tid=31376 cls='TScrollBox' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=3 parent=0x3D0A60 owner=0x0 rootOwner=0x2B0B3E style=0x56000000 ex=0x00010000 rect=448,167,1024,768 client=1024x768 clientOrigin=448,167
+10:30:31.605 t+11.66s 宿主截图 meanLuma=123.18 std=96.61 darkRatio=0.1619 colors=3000; OCR(len=153)=0 又 化 ] 侵 犯 的 IV —ANOTHER STORY 、 （ 犯 扎 者 《 V 、 厶 NOTHER STORY—) 已 酐 丿 ： 父 二 0 巧 3 日 B 〕 一 STOR'i' 、 OSTART OOPTION C G; MODE-. •REPLAY'= GAME END •EXTRA
+10:30:31.765 宿主按钮：最小化 | 最大化 | 关闭
+10:30:31.767 宿主文本前60：GT | [汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～） | 已嵌入（父窗口 0x530B88）
+10:30:32.100 GTBox 日志关键行：
+[10:30:20] INFO  [接管检查] 扫描 254 个进程，可读路径 238，同名 0，未命中 犯され勇者Ⅳ～ANOTHER STORY～.exe
+[10:30:20] INFO  [启动器追踪] 启动前快照：可见进程 254 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）
+[10:30:21] INFO  [启动器追踪] 启动器 PID=26700 已退出（exit=0）：先查本次新出现且位于同根目录的子进程，不当作单实例失败立即重试
+[10:30:21] INFO  [启动器追踪] 发现本次新出现的同根进程 PID=26076 parent=26700 路径=E:\Downloads\DeepSeek\gtbox-compat-20261221\aspect-fix\games\kiri-hero4\犯され勇者Ⅳ～ANOTHER STORY～.exe → 计入本次启动归属（用于接管/清理）
+[10:30:21] INFO  [启动器追踪] 已锁定启动器子进程 PID=26076（parent=26700，同根且为本次启动器产生），尚未出现可见主窗口，继续等窗口到超时…
+[10:30:23] INFO  检测到启动器子进程 PID=26076（parent=26700，路径=E:\Downloads\DeepSeek\gtbox-compat-20261221\aspect-fix\games\kiri-hero4\犯され勇者Ⅳ～ANOTHER STORY～.exe）已有可见窗口 HWND=0x3D0A60；启动器 PID=26700 已退出（exit=0）→ 接管为会话真正的游戏进程
+[10:30:23] INFO  嵌入宽高比：客户区 1.333，窗口 1.292，启动 1.778 → 按原生比例等比
+10:30:32.715 关闭测试：host-UIA-关闭 0x2B0B3E
+10:30:35.686 第一轮关闭观察：gameGoneMs=2694 hostGoneMs=2885 mainForegroundMs=2726 aliveGamePids= hostAlive=False mainFg=True
+10:30:35.753 关闭后最终：aliveGamePids= hostStillAlive=False mainAfter.visible=True isForeground=True fg='GTBox — 游戏翻译工作台' pid=32108
+10:30:37.049 关闭后主窗按钮数=18

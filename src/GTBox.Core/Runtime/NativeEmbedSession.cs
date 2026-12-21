@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+using System.Text;
 using GTBox.Core.Launching;
 using GTBox.Core.Models;
 
@@ -33,6 +34,15 @@ public sealed class NativeEmbedSession : IDisposable
     /// <summary>这次是接管了已经在跑的游戏窗口（而不是新启动的）。</summary>
     public bool AdoptedExisting { get; init; }
 
+    /// <summary>启动器自己退出后，本次改由它新产生的同根子进程作为真实游戏进程（被侵犯的勇者IV 等启动器壳）。</summary>
+    public bool TookOverLauncherChild { get; }
+
+    /// <summary>发生启动器→子进程接管时，原启动器 PID；否则为 0。</summary>
+    public int LauncherPid { get; }
+
+    /// <summary>启动器快速退出且确认没有可接管子进程后，是否执行过唯一一次重试。</summary>
+    public bool RetriedLaunch { get; }
+
     /// <summary>本次启动时传给游戏的分辨率（物理像素），界面用来显示/排查。</summary>
     public (int width, int height) LastLaunchSize { get; init; }
 
@@ -42,12 +52,18 @@ public sealed class NativeEmbedSession : IDisposable
     private long _styleBefore;
     private long _exStyleBefore;
     private bool _disposed;
+    private readonly LaunchState? _launch;
 
-    private NativeEmbedSession(GameEntry game, Process process, IntPtr hwnd)
+    private NativeEmbedSession(GameEntry game, Process process, IntPtr hwnd, LaunchState? launch = null,
+        int launcherPid = 0, bool tookOverLauncherChild = false, bool retriedLaunch = false)
     {
         Game = game;
         Process = process;
         GameHwnd = hwnd;
+        _launch = launch;
+        LauncherPid = launcherPid;
+        TookOverLauncherChild = tookOverLauncherChild;
+        RetriedLaunch = retriedLaunch;
         _styleBefore = GetWindowLongPtr(hwnd, GWL_STYLE).ToInt64();
         _exStyleBefore = GetWindowLongPtr(hwnd, GWL_EXSTYLE).ToInt64();
     }
@@ -84,7 +100,12 @@ public sealed class NativeEmbedSession : IDisposable
                     "检测到该游戏已在运行：自研日区启动只能对 GTBox 新建的进程生效，请先关闭正在运行的游戏，再以日区启动。");
             }
             Log.Info($"检测到 {Path.GetFileName(game.ExePath)} 已在运行，直接接管现有窗口");
-            return new NativeEmbedSession(game, adopted, adopted.MainWindowHandle)
+            // P1-Kirikiri：优先用与 StartAsync 相同的窗口挑选（严格→放宽 owner→可用 MainWindowHandle）。
+            // 直接落到 MainWindowHandle 会拿到 Kirikiri 0×0 的 TApplication 壳，而不是 TTVPWindowForm。
+            var adoptedHwnd = PickGameWindow(adopted);
+            if (adoptedHwnd == IntPtr.Zero) adoptedHwnd = UsableMainWindowHandle(adopted);
+            if (adoptedHwnd == IntPtr.Zero) adoptedHwnd = adopted.MainWindowHandle;
+            return new NativeEmbedSession(game, adopted, adoptedHwnd)
             {
                 LastLaunchSize = launchSize,
                 AdoptedExisting = true,
@@ -94,6 +115,10 @@ public sealed class NativeEmbedSession : IDisposable
 
         // 默认 UseShellExecute=false：实测 shell 启动在本机会卡几十秒（新拷贝的大 exe 尤其明显），
         // 直接 CreateProcess 秒开。只有直接启动失败（如需要提权）才退回 shell。
+        var rootDir = Path.GetDirectoryName(Path.GetFullPath(game.ExePath))!;
+        // 启动前快照：PID→创建时间。之后只接受“不在快照里、创建时间晚于本次启动”的同根进程，
+        // 避免把用户先前就在跑的游戏/工具当成启动器子进程接管或清理。
+        var snapshot = await Task.Run(() => CaptureLaunchSnapshot(rootDir), ct);
         var psi = new ProcessStartInfo
         {
             FileName = game.ExePath,
@@ -116,17 +141,8 @@ public sealed class NativeEmbedSession : IDisposable
         {
             // Process.Start 在杀软扫描大 exe 时可能阻塞几十秒；放后台线程，避免卡死界面
             var exeName = Path.GetFileNameWithoutExtension(game.ExePath);
-            // P1-A（M-5）：记下启动前已存在的同名 PID，慢启动兜底只接受“本次新出现 + 完整 exe 路径一致”的进程。
-            var preExisting = new HashSet<int>();
-            try
-            {
-                foreach (var old in Process.GetProcessesByName(exeName))
-                {
-                    preExisting.Add(old.Id);
-                    try { old.Dispose(); } catch { }
-                }
-            }
-            catch { }
+            // P1-A（M-5）：慢启动兜底只接受“本次新出现 + 完整 exe 路径一致”的进程；
+            // 启动前 PID 快照（含创建时间）已在上方统一采集。
             var startTask = Task.Run(() =>
             {
                 try { return Process.Start(psi); }
@@ -165,7 +181,7 @@ public sealed class NativeEmbedSession : IDisposable
                         }
                         catch { }
                     }
-                    proc = TryPickNewlyLaunched(game, exeName, preExisting);
+                    proc = TryPickNewlyLaunched(game, exeName, snapshot);
                     if (proc is null) await Task.Delay(500, ct);
                 }
                 if (proc is null)
@@ -189,66 +205,199 @@ public sealed class NativeEmbedSession : IDisposable
             }
         }
 
+        // 本次启动的归属账本：root 与后来新出现的同根进程都按「PID + 创建时间」记账；
+        // 停止/失败时只清理账本里的进程，绝不按进程名/目录批量杀，既有进程或其它目录不会进入账本。
+        var state = new LaunchState(rootDir, Path.GetFullPath(game.ExePath));
+        RegisterRoot(state, proc);
         var deadline = DateTime.UtcNow + (timeout ?? TimeSpan.FromSeconds(90));
         var gameHwnd = IntPtr.Zero;
         var retriedAfterQuickExit = false;
+        var attemptSnapshot = snapshot;
+        var root = proc;
+        var tookOverLauncherChild = false;
+        var exitLogged = false;
+        int? rootExitCodeForError = null;
+        int pendingChildPid = 0;
         try
         {
             while (DateTime.UtcNow < deadline)
             {
                 ct.ThrowIfCancellationRequested();
-                if (proc.HasExited)
+                var rootExited = false;
+                try { rootExited = root.HasExited; } catch { rootExited = true; }
+                if (!rootExited)
                 {
-                    // 实测：刚关掉游戏就立刻再点「运行」，单实例/带锁的游戏会立刻 exit=0（锁还没释放）。
-                    // 等 3 秒重试一次，能救掉这类"用户手快了"的情况。
-                    if (proc.ExitCode == 0 && !retriedAfterQuickExit)
+                    root.Refresh();
+                    // RGSS / 部分引擎的 MainWindowHandle 可能指向隐藏外壳：优先枚举真实可见窗口
+                    gameHwnd = PickGameWindow(root);
+                    if (gameHwnd == IntPtr.Zero) gameHwnd = UsableMainWindowHandle(root);
+                    if (gameHwnd != IntPtr.Zero)
                     {
-                        retriedAfterQuickExit = true;
-                        Log.Warn("游戏启动后立刻退出（exit=0）：可能是上一个实例还没完全释放，等 3 秒重试一次");
-                        await Task.Delay(3000, ct);
+                        proc = root;
+                        if (retriedAfterQuickExit) Log.Info($"重试启动的游戏主窗口已出现：PID={root.Id} HWND=0x{gameHwnd.ToInt64():X}");
+                        break;
+                    }
+                    // root 还活着且还没出窗：只登记它本次新产生的同根进程（供停止/失败清理），绝不抢先接管。
+                    if (!useLocale)
+                    {
                         try
                         {
-                            if (useLocale)
+                            var liveRows = QueryProcessTable();
+                            DiscoverNewSameRoot(state, attemptSnapshot, liveRows, root.Id);
+                        }
+                        catch { }
+                    }
+                    await Task.Delay(350, ct);
+                    continue;
+                }
+
+                // ── root 退出 ──
+                var exitCode = 0;
+                try { exitCode = root.ExitCode; } catch { }
+                rootExitCodeForError = exitCode;
+                if (!exitLogged)
+                {
+                    exitLogged = true;
+                    Log.Info($"[启动器追踪] 启动器 PID={root.Id} 已退出（exit={exitCode}）：先查本次新出现且位于同根目录的子进程，不当作单实例失败立即重试");
+                }
+
+                if (useLocale)
+                {
+                    // 自研日区启动只认可带回执且 ACP/LCID 校验通过的进程；launcher 子进程不继承该保证，不在这里接管。
+                    // 保留原行为：exit=0 时等 3 秒完整重做一次注入+回执校验。
+                    if (exitCode == 0 && !retriedAfterQuickExit)
+                    {
+                        retriedAfterQuickExit = true;
+                        Log.Warn("自研日区启动进程很快退出（exit=0）：等 3 秒重试一次");
+                        await Task.Delay(3000, ct);
+                        try { root.Dispose(); } catch { }
+                        var retryLocale = await Task.Run(() => OwnLocaleSupport.LaunchProcess(game, embedArgs), ct);
+                        if (!retryLocale.Ok || retryLocale.Process is null)
+                            throw new InvalidOperationException(retryLocale.Message);
+                        proc = retryLocale.Process;
+                        root = proc;
+                        RegisterRoot(state, proc);
+                        exitLogged = false;
+                        rootExitCodeForError = null;
+                        deadline = DateTime.UtcNow + TimeSpan.FromSeconds(60);
+                        continue;
+                    }
+                    break;
+                }
+
+                // 非日区：root 退出后进入宽限观察。子进程可能比 root 晚一两秒才出现/才出窗。
+                var handoffStarted = DateTime.UtcNow;
+                var handoffDeadline = handoffStarted + LauncherHandoffGrace;
+                var pendingPid = 0;
+                var pendingLogged = false;
+                var waitBucketLogged = -1;
+                var adoptedChild = false;
+                var handoffTimedOut = false;
+                while (true)
+                {
+                    ct.ThrowIfCancellationRequested();
+                    if (DateTime.UtcNow >= deadline) { handoffTimedOut = true; break; }
+                    List<ProcInfo> rows;
+                    try { rows = QueryProcessTable(); }
+                    catch { rows = new List<ProcInfo>(); }
+                    var ours = DiscoverNewSameRoot(state, attemptSnapshot, rows, root.Id);
+                    var picks = BuildLauncherPicks(state, ours, rows, root.Id);
+                    var pick = PickLauncherCandidate(picks, pendingPid);
+                    if (pick is not null)
+                    {
+                        pendingChildPid = pick.Value.Info.Pid;
+                        if (pick.Value.Hwnd != IntPtr.Zero)
+                        {
+                            var child = TryOpenVerifiedProcess(pick.Value.Info);
+                            if (child is not null)
                             {
-                                // 自研日区启动：旧进程已退出，重新做一次完整的注入 + 回执校验（不能退化成普通启动）。
-                                try { proc.Dispose(); } catch { }
-                                var retryLocale = await Task.Run(() => OwnLocaleSupport.LaunchProcess(game, embedArgs), ct);
-                                if (!retryLocale.Ok || retryLocale.Process is null)
-                                    throw new InvalidOperationException(retryLocale.Message);
-                                proc = retryLocale.Process;
-                                deadline = DateTime.UtcNow + TimeSpan.FromSeconds(60);
-                                continue;
-                            }
-                            var retry = Process.Start(psi);
-                            if (retry is not null && !retry.HasExited)
-                            {
-                                proc = retry;
-                                deadline = DateTime.UtcNow + TimeSpan.FromSeconds(60);
-                                continue;
+                                var attribution = pick.Value.Strong ? "启动器子进程" : "同根新进程（弱归属：非启动器直系后代但为本次新出现且已有可见窗口）";
+                                Log.Info($"检测到{attribution} PID={pick.Value.Info.Pid}（parent={pick.Value.Info.ParentPid}，路径={pick.Value.Info.Path}）已有可见窗口 HWND=0x{pick.Value.Hwnd.ToInt64():X}；启动器 PID={root.Id} 已退出（exit={exitCode}）→ 接管为会话真正的游戏进程");
+                                try { root.Dispose(); } catch { }
+                                proc = child;
+                                tookOverLauncherChild = true;
+                                gameHwnd = pick.Value.Hwnd;
+                                adoptedChild = true;
+                                break;
                             }
                         }
-                        catch (OperationCanceledException) { throw; }
-                        catch (Exception ex) { Log.Warn("重试启动失败：" + ex.Message); }
+                        if (!pendingLogged || pendingPid != pick.Value.Info.Pid)
+                        {
+                            pendingPid = pick.Value.Info.Pid;
+                            pendingLogged = true;
+                            var kind = pick.Value.Strong ? "启动器子进程" : "同根新出现进程（弱归属）";
+                            Log.Info($"[启动器追踪] 已锁定{kind} PID={pick.Value.Info.Pid}（parent={pick.Value.Info.ParentPid}，{(pick.Value.Strong ? "同根且为本次启动器产生" : "同根路径")}），尚未出现可见主窗口，继续等窗口到超时…");
+                        }
+                        var waitedSec = (int)(DateTime.UtcNow - handoffStarted).TotalSeconds;
+                        var bucket = waitedSec / 10;
+                        if (waitedSec >= 10 && bucket != waitBucketLogged)
+                        {
+                            waitBucketLogged = bucket;
+                            Log.Info($"仍在等待启动器子进程 PID={pendingPid} 的主窗口…（已等待 {waitedSec} 秒）");
+                        }
+                        await Task.Delay(400, ct);
+                        continue;
                     }
-                    var tail = GameLogTail.Read(game);
-                    if (!string.IsNullOrWhiteSpace(tail)) Log.Warn("游戏日志：\n" + tail);
-                    var exitMessage = proc.ExitCode == 0
-                        ? "游戏启动后自己退出了（exit=0）：常见原因是它已经在跑（单实例游戏会直接退出），" +
-                          "或需要先在本机正常跑通一次（缺运行库/要过登入器）"
-                        : "游戏启动后退出了（exit=" + proc.ExitCode + "），可能缺运行库或被安全软件拦下";
-                    if (useLocale) exitMessage = "自研日区启动（已收到回执）的" + exitMessage;
-                    throw new InvalidOperationException(exitMessage + (string.IsNullOrWhiteSpace(tail) ? "" : "\n\n" + tail));
+
+                    // 当前没有任何存活的本次新同根子进程。
+                    pendingChildPid = 0;
+                    if (DateTime.UtcNow < handoffDeadline && DateTime.UtcNow < deadline)
+                    {
+                        await Task.Delay(350, ct);
+                        continue;
+                    }
+                    break;
                 }
-                proc.Refresh();
-                // RGSS / 部分引擎的 MainWindowHandle 可能指向隐藏外壳：优先枚举真实可见窗口
-                gameHwnd = PickGameWindow(proc);
-                if (gameHwnd == IntPtr.Zero) gameHwnd = proc.MainWindowHandle;
-                if (gameHwnd != IntPtr.Zero) break;
-                await Task.Delay(400, ct);
+                if (adoptedChild) break;
+                if (handoffTimedOut) break;
+
+                // 宽限内确认没有任何存活候选：才允许走原来的“单实例未释放等 3 秒重试一次”。
+                Log.Warn($"启动器 PID={root.Id} 已退出（exit={exitCode}），宽限 {LauncherHandoffGrace.TotalSeconds:0.#} 秒内没有发现本次新出现且存活的同根子进程");
+                CleanupOwnedRemaining(state, root.Id);
+                if (exitCode == 0 && !retriedAfterQuickExit)
+                {
+                    retriedAfterQuickExit = true;
+                    Log.Warn("游戏启动后立刻退出（exit=0）且没有可接管的子进程：可能是上一个实例还没完全释放，等 3 秒重试一次");
+                    await Task.Delay(3000, ct);
+                    state.RetireOwned();
+                    try { root.Dispose(); } catch { }
+                    attemptSnapshot = await Task.Run(() => CaptureLaunchSnapshot(rootDir), ct);
+                    Process? retry = null;
+                    try { retry = Process.Start(psi); }
+                    catch (OperationCanceledException) { throw; }
+                    catch (Exception ex) { Log.Warn("重试启动失败：" + ex.Message); }
+                    if (retry is not null)
+                    {
+                        proc = retry;
+                        root = retry;
+                        RegisterRoot(state, proc);
+                        exitLogged = false;
+                        rootExitCodeForError = null;
+                        pendingChildPid = 0;
+                        deadline = DateTime.UtcNow + TimeSpan.FromSeconds(60);
+                        Log.Info($"重试启动已发出：PID={retry.Id}（仅此一次）");
+                        continue;
+                    }
+                }
+                break;
             }
+
             if (gameHwnd == IntPtr.Zero)
             {
-                try { proc.Kill(true); } catch { }
+                if (pendingChildPid != 0)
+                    throw new TimeoutException($"启动器子进程已运行（PID={pendingChildPid}），但等不到它的可见主窗口（可能启动很慢或被安全软件拦截）");
+                if (rootExitCodeForError is int code)
+                {
+                    var tail = GameLogTail.Read(game);
+                    if (!string.IsNullOrWhiteSpace(tail)) Log.Warn("游戏日志：\n" + tail);
+                    var exitMessage = code == 0
+                        ? "游戏启动后自己退出了（exit=0）：常见原因是它已经在跑（单实例游戏会直接退出），" +
+                          "或需要先在本机正常跑通一次（缺运行库/要过登入器）"
+                        : "游戏启动后退出了（exit=" + code + "），可能缺运行库或被安全软件拦下";
+                    if (useLocale) exitMessage = "自研日区启动（已收到回执）的" + exitMessage;
+                    else exitMessage += "（启动器退出后宽限内未发现本次新出现的同根子进程）";
+                    throw new InvalidOperationException(exitMessage + (string.IsNullOrWhiteSpace(tail) ? "" : "\n\n" + tail));
+                }
                 throw new TimeoutException("等不到游戏主窗口（可能启动很慢或被安全软件拦截）");
             }
             // RGSS VX Ace 的窗口会早于引擎首帧初始化出现；若宿主立刻 SetParent/改窗口样式，实测偶发停在黑屏。
@@ -259,7 +408,8 @@ public sealed class NativeEmbedSession : IDisposable
                 if (proc.HasExited) throw new InvalidOperationException("游戏在初始化期间退出了");
                 if (!IsWindow(gameHwnd)) throw new InvalidOperationException("游戏窗口在初始化期间消失");
             }
-            return new NativeEmbedSession(game, proc, gameHwnd)
+            return new NativeEmbedSession(game, proc, gameHwnd, state,
+                tookOverLauncherChild ? state.RootPid : 0, tookOverLauncherChild, retriedAfterQuickExit)
             {
                 LastLaunchSize = launchSize,
                 DesignAspect = launchSize.Item2 > 0 ? (double)launchSize.Item1 / launchSize.Item2 : 0
@@ -267,9 +417,9 @@ public sealed class NativeEmbedSession : IDisposable
         }
         catch
         {
-            // 失败/超时/取消：清理本会话启动的真实目标进程（连同其进程树），不留孤儿。
-            try { if (!proc.HasExited) { proc.Kill(true); proc.WaitForExit(3000); } } catch { }
-            try { proc.Dispose(); } catch { }
+            // 失败/超时/取消：清理本会话启动的 root、已接管/已产生的同根子进程（连同各自进程树），不留孤儿；
+            // 启动前快照里的既有进程从未进入 state.Owned，不在这里的清理范围内。
+            CleanupOwnedForFailure(state, proc);
             throw;
         }
     }
@@ -296,6 +446,17 @@ public sealed class NativeEmbedSession : IDisposable
             // 而客户区 1280×720=1.778），拿外框比例去“等比”会把 16:9 画面塞成 1.707 的窗口，画面被轻微拉伸。
             var haveClient = GetClientRect(GameHwnd, out var cr) && cr.Right > cr.Left && cr.Bottom > cr.Top;
             var haveWindow = GetWindowRect(GameHwnd, out var wr) && wr.Right > wr.Left && wr.Bottom > wr.Top;
+            // P1-Kirikiri：TTVPWindowForm 内的 1024×768 画面不随窗口尺寸缩放（放大窗口只会在右/下留空白，
+            // 缩小窗口只会裁掉右下）。因此记住嵌入前的原生客户区尺寸，Resize 时保持 1:1 像素大小并居中，
+            // 不再把它等比放大到宿主容器。其它引擎仍走下面的 FitAspect 等比放大。
+            if (haveClient && string.Equals(Game.EngineId, "kirikiri", StringComparison.OrdinalIgnoreCase) &&
+                IsWindowClass(GameHwnd, "TTVPWindowForm"))
+            {
+                _keepNativeClientSize = true;
+                _nativeClientWidth = cr.Right - cr.Left;
+                _nativeClientHeight = cr.Bottom - cr.Top;
+                Log.Info($"Kirikiri 原生客户区 {_nativeClientWidth}×{_nativeClientHeight}：保持画面 1:1 像素并在宿主内居中（不放大、不裁切）");
+            }
             var clientAspect = haveClient ? (double)(cr.Right - cr.Left) / (cr.Bottom - cr.Top) : 0;
             var windowAspect = haveWindow ? (double)(wr.Right - wr.Left) / (wr.Bottom - wr.Top) : 0;
             var aspect = clientAspect > 0 ? clientAspect : windowAspect;
@@ -310,7 +471,7 @@ public sealed class NativeEmbedSession : IDisposable
                          (trustworthy ? "按原生比例等比" : "按设计比例等比处理"));
             }
         }
-        catch { }
+        catch (Exception ex) { Log.Warn("嵌入宽高比探测失败：" + ex.Message); }
 
         HostHwnd = host;
         long style = _styleBefore;
@@ -331,6 +492,15 @@ public sealed class NativeEmbedSession : IDisposable
 
         IsEmbedded = true;
         GameIsDpiUnaware = GetProcessDpiAwareness(GameHwnd) == 0;
+        // Kirikiri：嵌入后的第一次摆放就按原生客户区尺寸居中，避免先被缩成 800×600 再还原的瞬态。
+        if (_keepNativeClientSize && _nativeClientWidth > 0 && _nativeClientHeight > 0 &&
+            GetClientRect(host, out var hostCr) && hostCr.Right > hostCr.Left && hostCr.Bottom > hostCr.Top)
+        {
+            _lastWidth = _nativeClientWidth;
+            _lastHeight = _nativeClientHeight;
+            _lastX = (hostCr.Right - hostCr.Left - _lastWidth) / 2;
+            _lastY = (hostCr.Bottom - hostCr.Top - _lastHeight) / 2;
+        }
         MoveWindow(GameHwnd, _lastX, _lastY, Math.Max(64, _lastWidth), Math.Max(64, _lastHeight), true);
         SetForegroundWindow(GameHwnd);
         return (true, "已嵌入游戏窗口");
@@ -339,6 +509,20 @@ public sealed class NativeEmbedSession : IDisposable
     private int _lastWidth = 800, _lastHeight = 600;
     // 记住摆放的位置：ReapplyChrome（去标题栏）也会 MoveWindow，不能重新变成 (0,0)
     private int _lastX, _lastY;
+    // P1-Kirikiri：画面不随窗口缩放的引擎 → 固定为嵌入前原生客户区尺寸，在宿主面板内居中。
+    private bool _keepNativeClientSize;
+    private int _nativeClientWidth, _nativeClientHeight;
+
+    private static bool IsWindowClass(IntPtr hwnd, string expectedClassName)
+    {
+        try
+        {
+            var sb = new StringBuilder(128);
+            if (GetClassNameW(hwnd, sb, sb.Capacity) <= 0) return false;
+            return string.Equals(sb.ToString(), expectedClassName, StringComparison.Ordinal);
+        }
+        catch { return false; }
+    }
 
     /// <summary>把窗口样式还原成嵌入前的样子（嵌入失败时用）。</summary>
     private void RestoreStyle()
@@ -403,14 +587,14 @@ public sealed class NativeEmbedSession : IDisposable
     /// <summary>
     /// P1-A（M-5）：慢启动兜底用——只接受同一完整 exe 路径、且不在启动前 PID 快照里的进程（本次新启动）。
     /// </summary>
-    private static Process? TryPickNewlyLaunched(GameEntry game, string exeName, HashSet<int> preExisting)
+    private static Process? TryPickNewlyLaunched(GameEntry game, string exeName, LaunchSnapshot snapshot)
     {
         try
         {
             var full = Path.GetFullPath(game.ExePath);
             foreach (var p in Process.GetProcessesByName(exeName))
             {
-                if (preExisting.Contains(p.Id)) { try { p.Dispose(); } catch { } continue; }
+                if (snapshot.Pids.ContainsKey(p.Id)) { try { p.Dispose(); } catch { } continue; }
                 try
                 {
                     var path = p.MainModule?.FileName;
@@ -485,7 +669,15 @@ public sealed class NativeEmbedSession : IDisposable
         // （例如 4:3/16:10），此时仍按启动面板比例 FitAspect 会把画面错误拉伸。GameAspect=0 表示
         // 窗口比例等于启动比例或不可信，这时才回退到 DesignAspect。
         var lockedAspect = GameAspect > 0 ? GameAspect : DesignAspect;
-        if (lockedAspect > 0 && !stretch)
+        if (!stretch && _keepNativeClientSize && _nativeClientWidth > 0 && _nativeClientHeight > 0)
+        {
+            // P1-Kirikiri：窗口大小变化时 TTVPWindowForm 内部的 1024×768 画面不会跟着缩放（实测始终 1:1
+            // 绘在左上）：放大窗口只会右/下留白，缩小窗口只会裁掉右下。保持嵌入前原生客户区尺寸，在面板
+            // 内居中（容器比原生小时居中裁剪，不拉伸）；窗口缩放/最大化时比例不变。
+            box = ((width - _nativeClientWidth) / 2, (height - _nativeClientHeight) / 2,
+                _nativeClientWidth, _nativeClientHeight);
+        }
+        else if (lockedAspect > 0 && !stretch)
         {
             // 锁定设计比例：不放大到面板，按比例放进去并居中（黑边看起来才对称）
             var (w, h) = EmbedDisplay.FitAspect(lockedAspect, width, height);
@@ -583,6 +775,13 @@ public sealed class NativeEmbedSession : IDisposable
 
     public void Stop(bool killGame)
     {
+        // P1-A（M-4）：接管来的既存进程不归本会话所有，即使调用方传 killGame=true 也绝不结束它。
+        if (AdoptedExisting)
+        {
+            if (!killGame) Detach();
+            try { Process.Dispose(); } catch { }
+            return;
+        }
         if (killGame)
         {
             try
@@ -593,11 +792,28 @@ public sealed class NativeEmbedSession : IDisposable
                     try { if (GameHwnd != IntPtr.Zero && IsWindow(GameHwnd)) PostMessage(GameHwnd, 0x0010, IntPtr.Zero, IntPtr.Zero); } catch { }
                     if (!Process.WaitForExit(2500))
                     {
-                        try { if (!Process.HasExited) { Process.Kill(true); Process.WaitForExit(5000); } } catch { }
+                        try
+                        {
+                            if (!Process.HasExited)
+                            {
+                                Log.Info($"会话进程未响应关闭请求，强制结束进程树 PID={SafePid(Process)}");
+                                Process.Kill(true); Process.WaitForExit(5000);
+                            }
+                        }
+                        catch (Exception ex) { Log.Warn("强制结束会话进程失败：" + ex.Message); }
                     }
                 }
             }
             catch { }
+            // 根进程已退出时 Process 是接管的子进程；还要清掉账本里剩余的本次产生进程（启动器、辅助进程、尚未出窗的候选）。
+            // CleanupOwnedRemaining 逐个核对创建时间，PID 被复用的无关进程 / 启动前已存在的进程不会被误杀。
+            if (_launch is not null)
+            {
+                var targetAlive = false;
+                try { targetAlive = !Process.HasExited; } catch { }
+                try { CleanupOwnedRemaining(_launch, targetAlive ? 0 : SafePid(Process)); }
+                catch (Exception ex) { Log.Warn("清理本次启动相关进程失败：" + ex.Message); }
+            }
         }
         else
         {
@@ -612,9 +828,494 @@ public sealed class NativeEmbedSession : IDisposable
         _disposed = true;
         try { Detach(); } catch { }
         // P1-A（M-4）：接管来的既存进程不归宿主所有，Dispose 也只断开不结束。
-        try { if (!Process.HasExited) Stop(!AdoptedExisting); } catch { }
+        if (!AdoptedExisting)
+        {
+            var alive = false;
+            try { alive = !Process.HasExited; } catch { }
+            if (alive) { try { Stop(true); } catch { } }
+            else if (_launch is not null)
+            {
+                // 目标进程自己先退出了，也把本次启动产生的其余同根进程收干净。
+                try { CleanupOwnedRemaining(_launch, SafePid(Process)); } catch { }
+            }
+        }
         try { Process.Dispose(); } catch { }
     }
+
+    // ── 启动器 → 子进程追踪（按「PID + 创建时间」归属，绝不按名字/目录批量杀） ──
+
+    /// <summary>启动器 root 退出后，等本次新产生的同根子进程出现/出窗的宽限期。</summary>
+    private static readonly TimeSpan LauncherHandoffGrace = TimeSpan.FromSeconds(10);
+    /// <summary>进程创建时间只做“不早于本次启动”的归属校验，给系统时钟/时间戳精度留 2 秒余量。</summary>
+    private const long LauncherCreationSlackTicks = 2 * TimeSpan.TicksPerSecond;
+
+    private readonly record struct ProcInfo(int Pid, int ParentPid, string? Path, long StartFileTime);
+
+    private sealed class LaunchSnapshot
+    {
+        /// <summary>启动前所有可见 PID → 创建时间（FILETIME UTC）；同 PID 被复用后创建时间会不同。</summary>
+        public Dictionary<int, long> Pids { get; } = new();
+    }
+
+    private readonly struct CandidatePick
+    {
+        public ProcInfo Info { get; }
+        public bool Strong { get; }
+        public IntPtr Hwnd { get; }
+        public CandidatePick(ProcInfo info, bool strong, IntPtr hwnd) { Info = info; Strong = strong; Hwnd = hwnd; }
+    }
+
+    private sealed class LaunchState
+    {
+        public LaunchState(string rootDir, string gameExeFull) { RootDir = rootDir; GameExeFull = gameExeFull; }
+        public string RootDir { get; }
+        public string GameExeFull { get; }
+        public int RootPid { get; set; }
+        public long RootStartFileTime { get; set; }
+        /// <summary>本次启动产生的 root 与同根新进程：PID → 创建时间 FILETIME（100ns UTC）。</summary>
+        public Dictionary<int, long> Owned { get; } = new();
+        /// <summary>上一次尝试结束后已经清理/退役的进程，不允许重试期间被再次接管或清理。</summary>
+        public Dictionary<int, long> Retired { get; } = new();
+        public void RetireOwned()
+        {
+            foreach (var kv in Owned) Retired[kv.Key] = kv.Value;
+        }
+    }
+
+    private static LaunchSnapshot CaptureLaunchSnapshot(string rootDir)
+    {
+        var snapshot = new LaunchSnapshot();
+        try
+        {
+            var rows = QueryProcessTable();
+            var related = 0;
+            foreach (var row in rows)
+            {
+                snapshot.Pids[row.Pid] = row.StartFileTime;
+                if (row.Path is not null && IsUnderDirectory(row.Path, rootDir)) related++;
+            }
+            Log.Info($"[启动器追踪] 启动前快照：可见进程 {rows.Count} 个，其中位于游戏根目录 {related} 个（PID+创建时间已记录，既有进程不作为本次候选）");
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("[启动器追踪] 启动前进程快照失败：" + ex.Message);
+        }
+        return snapshot;
+    }
+
+    private static void RegisterRoot(LaunchState state, Process proc)
+    {
+        var pid = SafePid(proc);
+        state.RootPid = pid;
+        long ft = 0;
+        try { ft = GetProcessStartFileTime(pid); } catch { }
+        if (ft == 0)
+        {
+            try { ft = proc.StartTime.ToUniversalTime().ToFileTimeUtc(); } catch { }
+        }
+        if (ft != 0)
+        {
+            state.RootStartFileTime = ft;
+            if (pid > 0) state.Owned[pid] = ft;
+        }
+        else
+        {
+            // 读不到创建时间：只以“现在”作为子进程创建时间下限；root 自身仍由 Process 对象负责结束。
+            state.RootStartFileTime = DateTime.UtcNow.ToFileTimeUtc();
+        }
+    }
+
+    /// <summary>
+    /// 从当前进程表里挑出“本次启动新出现、可读完整路径、位于同一游戏根目录（含子目录）、创建时间不早于本次启动”
+    /// 且不在启动前快照/上一轮退役名单里的进程，并把首次发现的进程记入 state.Owned。
+    /// 只覆盖自 本次 root 启动以来新出现的同根进程；既有进程从未进入账本。
+    /// </summary>
+    private static List<ProcInfo> DiscoverNewSameRoot(LaunchState state, LaunchSnapshot snapshot, List<ProcInfo> rows, int rootPid)
+    {
+        var ours = new List<ProcInfo>();
+        try
+        {
+            var self = Environment.ProcessId;
+            foreach (var row in rows)
+            {
+                if (row.Pid <= 4 || row.Pid == self || row.Pid == rootPid) continue;
+                if (row.Path is null || !IsUnderDirectory(row.Path, state.RootDir)) continue;
+                if (row.StartFileTime <= 0) continue;
+                if (!IsNewSinceSnapshot(row, snapshot)) continue;
+                if (state.Retired.TryGetValue(row.Pid, out var retiredFt) && retiredFt == row.StartFileTime) continue;
+                if (row.StartFileTime < state.RootStartFileTime - LauncherCreationSlackTicks) continue;
+                if (!state.Owned.TryGetValue(row.Pid, out var ownedFt) || ownedFt != row.StartFileTime)
+                {
+                    state.Owned[row.Pid] = row.StartFileTime;
+                    Log.Info($"[启动器追踪] 发现本次新出现的同根进程 PID={row.Pid} parent={row.ParentPid} 路径={row.Path} → 计入本次启动归属（用于接管/清理）");
+                }
+                ours.Add(row);
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("[启动器追踪] 枚举本次新同根进程失败：" + ex.Message);
+        }
+        return ours;
+    }
+
+    private static bool IsNewSinceSnapshot(ProcInfo row, LaunchSnapshot snapshot)
+    {
+        if (!snapshot.Pids.TryGetValue(row.Pid, out var oldFt)) return true;
+        // 同一 PID：创建时间一致就是启动前已存在的进程；只有明确不同的创建时间（PID 复用）才算新进程。
+        return oldFt != 0 && row.StartFileTime != 0 && oldFt != row.StartFileTime;
+    }
+
+    private static List<CandidatePick> BuildLauncherPicks(LaunchState state, List<ProcInfo> ours, List<ProcInfo> allRows, int rootPid)
+    {
+        var picks = new List<CandidatePick>();
+        var parentOf = new Dictionary<int, int>();
+        foreach (var row in allRows)
+        {
+            try { parentOf[row.Pid] = row.ParentPid; } catch { }
+        }
+        foreach (var row in ours)
+        {
+            if (row.Pid == rootPid) continue;
+            if (!state.Owned.TryGetValue(row.Pid, out var ownedFt) || ownedFt != row.StartFileTime) continue;
+            var strong = IsDescendantOf(row.Pid, rootPid, parentOf) ||
+                         string.Equals(row.Path, state.GameExeFull, StringComparison.OrdinalIgnoreCase);
+            // 严格枚举（排除 owner/工具窗）优先；部分引擎（实测 Kirikiri TTVPWindowForm）的主窗带 owner，
+            // 对“启动器新产生的同根子进程”允许放宽 owner 条件（仍要求可见顶层、非工具窗、面积 >10000 像素²）。
+            var hwnd = PickGameWindowByPid(row.Pid);
+            if (hwnd == IntPtr.Zero) hwnd = PickCandidateWindowByPid(row.Pid);
+            picks.Add(new CandidatePick(row, strong, hwnd));
+        }
+        return picks;
+    }
+
+    /// <summary>沿父 PID 链向上找启动器 root。root 已退出不在进程表里也没关系：直接比较候选的 ParentPid 即可。</summary>
+    private static bool IsDescendantOf(int pid, int ancestorPid, Dictionary<int, int> parentOf)
+    {
+        var cur = pid;
+        for (var depth = 0; depth < 32; depth++)
+        {
+            if (!parentOf.TryGetValue(cur, out var parent)) return false;
+            if (parent == ancestorPid) return true;
+            if (parent <= 4 || parent == cur) return false;
+            cur = parent;
+        }
+        return false;
+    }
+
+    private static CandidatePick? PickLauncherCandidate(List<CandidatePick> picks, int preferredPid)
+    {
+        if (picks.Count == 0) return null;
+        CandidatePick? best = null;
+        // 1) 有可见窗口的“强归属”候选（root 后代或与 root 同一 exe 路径）优先。
+        foreach (var p in picks)
+        {
+            if (p.Hwnd == IntPtr.Zero || !p.Strong) continue;
+            if (best is null || EarlierCandidate(p, best.Value)) best = p;
+        }
+        if (best is not null) return best;
+
+        // 2) 强归属候选还活着（只是尚未出窗）：锁定最早的那个或当前已锁定的，继续等窗。
+        var anyStrong = false;
+        CandidatePick? preferredStrong = null;
+        CandidatePick? earliestStrong = null;
+        foreach (var p in picks)
+        {
+            if (!p.Strong) continue;
+            anyStrong = true;
+            if (p.Info.Pid == preferredPid) preferredStrong = p;
+            if (earliestStrong is null || EarlierCandidate(p, earliestStrong.Value)) earliestStrong = p;
+        }
+        if (anyStrong) return preferredStrong ?? earliestStrong;
+
+        // 3) 没有强归属候选时，才接受已有可见窗口的“弱归属”同根新进程（例如经中间 shell 启动、父链已断）。
+        foreach (var p in picks)
+        {
+            if (p.Hwnd == IntPtr.Zero) continue;
+            if (best is null || EarlierCandidate(p, best.Value)) best = p;
+        }
+        if (best is not null) return best;
+
+        // 4) 只有弱归属候选存活且未出窗：保持当前锁定，否则取最早创建的。
+        foreach (var p in picks) if (p.Info.Pid == preferredPid) return p;
+        foreach (var p in picks)
+        {
+            if (best is null || EarlierCandidate(p, best.Value)) best = p;
+        }
+        return best;
+    }
+
+    private static bool EarlierCandidate(CandidatePick a, CandidatePick b)
+        => a.Info.StartFileTime != b.Info.StartFileTime
+            ? a.Info.StartFileTime < b.Info.StartFileTime
+            : a.Info.Pid < b.Info.Pid;
+
+    private static Process? TryOpenVerifiedProcess(ProcInfo info)
+    {
+        try
+        {
+            var p = Process.GetProcessById(info.Pid);
+            try
+            {
+                if (p.HasExited) { p.Dispose(); return null; }
+                var actual = GetProcessStartFileTime(info.Pid);
+                if (actual != 0 && info.StartFileTime != 0 && actual != info.StartFileTime)
+                {
+                    p.Dispose();
+                    return null;   // PID 在选取与打开之间被复用：拒绝认领
+                }
+                return p;
+            }
+            catch
+            {
+                try { p.Dispose(); } catch { }
+                return null;
+            }
+        }
+        catch { return null; }
+    }
+
+    /// <summary>强制清理账本里仍存活、且创建时间与记账一致的本次启动产生进程（及其进程树）。</summary>
+    private static void CleanupOwnedRemaining(LaunchState state, int excludePid)
+    {
+        // 停止前再补扫一次：root/真实游戏进程正常响应 WM_CLOSE 自行退出时不会走 Kill(true) 的树清理，
+        // 它在本会话期间派生、尚未出窗的辅助进程可能还没来得及被轮询登记；按“启动器后代 + 本次创建时间”
+        // 补记到账本后再逐个结束（不是启动器后代、启动前已有、其它目录的进程一律不进入账本）。
+        try { TrackOwnedDescendants(state); } catch { }
+        var self = Environment.ProcessId;
+        foreach (var kv in state.Owned.ToArray())
+        {
+            var pid = kv.Key;
+            var expectedFt = kv.Value;
+            if (pid <= 4 || pid == self || pid == excludePid) continue;
+            try
+            {
+                Process p;
+                try { p = Process.GetProcessById(pid); }
+                catch { continue; }   // 已退出
+                using (p)
+                {
+                    if (p.HasExited) continue;
+                    var actualFt = GetProcessStartFileTime(pid);
+                    if (actualFt == 0 || expectedFt == 0 || actualFt != expectedFt)
+                    {
+                        // 读不到或创建时间不一致：宁可漏杀也不误杀被复用的 PID。
+                        Log.Warn($"[启动器追踪] 跳过 PID={pid}：创建时间与本次归属账本不一致或不可读（不误杀）");
+                        continue;
+                    }
+                    Log.Info($"[启动器追踪] 清理本次启动相关进程 PID={pid}（创建时间匹配，结束进程树）");
+                    try
+                    {
+                        p.Kill(true);
+                        p.WaitForExit(3000);
+                    }
+                    catch (Exception ex)
+                    {
+                        try { if (!p.HasExited) Log.Warn($"[启动器追踪] 结束 PID={pid} 失败：{ex.Message}"); } catch { }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Warn($"[启动器追踪] 清理 PID={pid} 出错：{ex.Message}");
+            }
+        }
+    }
+
+    private static void TrackOwnedDescendants(LaunchState state)
+    {
+        if (state.Owned.Count == 0) return;
+        var rows = QueryProcessTable();
+        var parentOf = new Dictionary<int, int>();
+        var byPid = new Dictionary<int, ProcInfo>();
+        foreach (var row in rows)
+        {
+            try { parentOf[row.Pid] = row.ParentPid; byPid[row.Pid] = row; } catch { }
+        }
+        var self = Environment.ProcessId;
+        foreach (var row in rows)
+        {
+            if (row.Pid <= 4 || row.Pid == self) continue;
+            if (state.Owned.ContainsKey(row.Pid)) continue;
+            if (row.Path is null || !IsUnderDirectory(row.Path, state.RootDir)) continue;
+            if (row.StartFileTime <= 0) continue;
+            if (row.StartFileTime < state.RootStartFileTime - LauncherCreationSlackTicks) continue;
+            if (!IsDescendantOfAnyOwned(row, parentOf, byPid, state)) continue;
+            state.Owned[row.Pid] = row.StartFileTime;
+            Log.Info($"[启动器追踪] 停止/清理前补齐本次启动派生的后代进程 PID={row.Pid} parent={row.ParentPid} 路径={row.Path}");
+        }
+    }
+
+    private static bool IsDescendantOfAnyOwned(ProcInfo row, Dictionary<int, int> parentOf,
+        Dictionary<int, ProcInfo> byPid, LaunchState state)
+    {
+        var cur = row.Pid;
+        for (var depth = 0; depth < 32; depth++)
+        {
+            if (!parentOf.TryGetValue(cur, out var parent)) return false;
+            if (state.Owned.TryGetValue(parent, out var ownedFt))
+            {
+                if (byPid.TryGetValue(parent, out var parentRow))
+                {
+                    // 父 PID 当前仍存在：必须与账本记录的创建时间一致，防止 PID 复用后误认。
+                    if (parentRow.StartFileTime != ownedFt) return false;
+                }
+                else if (row.StartFileTime < ownedFt - LauncherCreationSlackTicks)
+                {
+                    // 父进程已退出（ParentPid 只是历史残留）：子进程不可能早于父进程创建。
+                    return false;
+                }
+                // 只有在本根目录内、且为本次启动派生的进程才算（前面已校验路径与创建时间）。
+                return true;
+            }
+            if (parent <= 4 || parent == cur) return false;
+            cur = parent;
+        }
+        return false;
+    }
+
+    private static void CleanupOwnedForFailure(LaunchState state, Process? target)
+    {
+        try
+        {
+            if (target is not null)
+            {
+                try
+                {
+                    if (!target.HasExited)
+                    {
+                        Log.Info($"[启动器追踪] 启动失败，结束会话目标进程树 PID={SafePid(target)}");
+                        target.Kill(true);
+                        target.WaitForExit(3000);
+                    }
+                }
+                catch { }
+            }
+        }
+        catch { }
+        try { CleanupOwnedRemaining(state, target is not null ? SafePid(target) : 0); } catch { }
+        try { target?.Dispose(); } catch { }
+    }
+
+    private static bool IsUnderDirectory(string path, string directory)
+    {
+        try
+        {
+            var dir = Path.GetFullPath(directory).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+                      + Path.DirectorySeparatorChar;
+            var full = Path.GetFullPath(path);
+            return full.StartsWith(dir, StringComparison.OrdinalIgnoreCase);
+        }
+        catch { return false; }
+    }
+
+    private static long GetProcessStartFileTime(int pid)
+    {
+        if (pid <= 0) return 0;
+        var h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, (uint)pid);
+        if (h == IntPtr.Zero) return 0;
+        try
+        {
+            if (!GetProcessTimes(h, out var creation, out _, out _, out _)) return 0;
+            return ((long)creation.dwHighDateTime << 32) | creation.dwLowDateTime;
+        }
+        finally { CloseHandle(h); }
+    }
+
+    private static List<ProcInfo> QueryProcessTable()
+    {
+        var list = new List<ProcInfo>();
+        var snap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+        if (snap == IntPtr.Zero || snap == new IntPtr(-1))
+        {
+            // 极少数受限环境拿不到 Toolhelp：退回 Process API（拿不到父 PID，仍可用路径+创建时间做弱归属）。
+            foreach (var p in Process.GetProcesses())
+            {
+                try
+                {
+                    string? path = null;
+                    try { path = p.MainModule?.FileName; } catch { }
+                    long ft = 0;
+                    try { ft = p.StartTime.ToUniversalTime().ToFileTimeUtc(); } catch { }
+                    list.Add(new ProcInfo(SafePid(p), 0, path, ft));
+                }
+                catch { }
+                finally { try { p.Dispose(); } catch { } }
+            }
+            return list;
+        }
+        try
+        {
+            var pe = new PROCESSENTRY32W { dwSize = (uint)Marshal.SizeOf<PROCESSENTRY32W>(), szExeFile = string.Empty };
+            if (Process32FirstW(snap, ref pe))
+            {
+                do
+                {
+                    var pid = (int)pe.th32ProcessID;
+                    var ppid = (int)pe.th32ParentProcessID;
+                    string? path = null;
+                    long ft = 0;
+                    if (pid > 4)
+                    {
+                        var h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, (uint)pid);
+                        if (h != IntPtr.Zero)
+                        {
+                            try
+                            {
+                                path = TryQueryProcessPath(h);
+                                if (GetProcessTimes(h, out var creation, out _, out _, out _))
+                                    ft = ((long)creation.dwHighDateTime << 32) | creation.dwLowDateTime;
+                            }
+                            finally { CloseHandle(h); }
+                        }
+                    }
+                    list.Add(new ProcInfo(pid, ppid, path, ft));
+                } while (Process32NextW(snap, ref pe));
+            }
+        }
+        finally { CloseHandle(snap); }
+        return list;
+    }
+
+    private static string? TryQueryProcessPath(IntPtr process)
+    {
+        foreach (var capacity in new[] { 1024, 32768 })
+        {
+            var sb = new StringBuilder(capacity);
+            uint size = (uint)capacity;
+            if (QueryFullProcessImageNameW(process, 0, sb, ref size)) return sb.ToString();
+        }
+        return null;
+    }
+
+    private const uint TH32CS_SNAPPROCESS = 0x00000002;
+    private const uint PROCESS_QUERY_LIMITED_INFORMATION = 0x1000;
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct FILETIME { public uint dwLowDateTime; public uint dwHighDateTime; }
+
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct PROCESSENTRY32W
+    {
+        public uint dwSize;
+        public uint cntUsage;
+        public uint th32ProcessID;
+        public UIntPtr th32DefaultHeapID;
+        public uint th32ModuleID;
+        public uint cntThreads;
+        public uint th32ParentProcessID;
+        public int pcPriClassBase;
+        public uint dwFlags;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 260)] public string szExeFile;
+    }
+
+    [DllImport("kernel32.dll", SetLastError = true)] private static extern IntPtr CreateToolhelp32Snapshot(uint dwFlags, uint th32ProcessID);
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)] private static extern bool Process32FirstW(IntPtr hSnapshot, ref PROCESSENTRY32W lppe);
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)] private static extern bool Process32NextW(IntPtr hSnapshot, ref PROCESSENTRY32W lppe);
+    [DllImport("kernel32.dll", SetLastError = true)] private static extern bool CloseHandle(IntPtr hObject);
+    [DllImport("kernel32.dll", SetLastError = true)] private static extern IntPtr OpenProcess(uint dwDesiredAccess, bool bInheritHandle, uint dwProcessId);
+    [DllImport("kernel32.dll", SetLastError = true)] private static extern bool GetProcessTimes(IntPtr hProcess, out FILETIME lpCreationTime, out FILETIME lpExitTime, out FILETIME lpKernelTime, out FILETIME lpUserTime);
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)] private static extern bool QueryFullProcessImageNameW(IntPtr hProcess, uint dwFlags, StringBuilder lpExeName, ref uint lpdwSize);
 
     // ── Win32 ──
 
@@ -623,18 +1324,64 @@ public sealed class NativeEmbedSession : IDisposable
     /// P1-A（M-9）：排除 owner/工具窗口，优先带标题的窗口；启动画面/Media 子窗不再压过真正主窗。
     /// </summary>
     private static IntPtr PickGameWindow(Process proc)
+        => PickGameWindowByPid(SafePid(proc));
+
+    private static IntPtr PickGameWindowByPid(int processId)
+    {
+        // P1-Kirikiri（对魔忍雪风）：实际承载画面的 TTVPWindowForm 是 TApplication 的 owned 顶层窗口；
+        // TApplication 是 0×0 的 VCL 应用壳（WS_VISIBLE 且带标题，Process.MainWindowHandle 会指向它）。
+        // 严格枚举排除 owner → 返回 0 → 旧调用方回退 MainWindowHandle，把 0×0 壳 SetParent/MoveWindow
+        // 成宿主大小，而 TTVPWindowForm 仍是独立顶层窗口浮在外面（看起来像"内容被拉伸"）。
+        // 因此严格枚举为空时放宽 owner（仍要求可见顶层、非工具窗、面积 >10000 像素²），与 launcher 子进程同口径。
+        var hwnd = PickVisibleMainWindowByPid(processId, allowOwned: false);
+        if (hwnd == IntPtr.Zero) hwnd = PickVisibleMainWindowByPid(processId, allowOwned: true);
+        return hwnd;
+    }
+
+    private static IntPtr PickCandidateWindowByPid(int processId)
+        => PickVisibleMainWindowByPid(processId, allowOwned: true);
+
+    /// <summary>MainWindowHandle 兜底前的可用性校验：可见、非工具窗、顶层、面积 >10000 像素²。
+    /// 拒绝 Kirikiri 的 0×0 TApplication 壳，避免把壳当成游戏窗口嵌入。</summary>
+    private static bool IsUsableTopLevelGameWindow(IntPtr hwnd)
+    {
+        try
+        {
+            if (hwnd == IntPtr.Zero || !IsWindow(hwnd) || !IsWindowVisible(hwnd)) return false;
+            var ex = GetWindowLongPtr(hwnd, GWL_EXSTYLE).ToInt64();
+            if ((ex & WS_EX_TOOLWINDOW) != 0) return false;
+            if (!GetWindowRect(hwnd, out var r)) return false;
+            var area = (long)(r.Right - r.Left) * (r.Bottom - r.Top);
+            return area > 10000;
+        }
+        catch { return false; }
+    }
+
+    private static IntPtr UsableMainWindowHandle(Process proc)
+    {
+        try
+        {
+            var h = proc.MainWindowHandle;
+            return IsUsableTopLevelGameWindow(h) ? h : IntPtr.Zero;
+        }
+        catch { return IntPtr.Zero; }
+    }
+
+    private static IntPtr PickVisibleMainWindowByPid(int processId, bool allowOwned)
     {
         IntPtr best = IntPtr.Zero;
         long bestArea = 0;
         var bestScore = long.MinValue;
+        if (processId <= 0) return IntPtr.Zero;
+        var wantedPid = (uint)processId;
         try
         {
             EnumWindows((h, _) =>
             {
                 GetWindowThreadProcessId(h, out var pid);
-                if (pid != (uint)proc.Id) return true;
+                if (pid != wantedPid) return true;
                 if (!IsWindowVisible(h)) return true;
-                if (GetWindow(h, GW_OWNER) != IntPtr.Zero) return true;
+                if (!allowOwned && GetWindow(h, GW_OWNER) != IntPtr.Zero) return true;
                 var ex = GetWindowLongPtr(h, GWL_EXSTYLE).ToInt64();
                 if ((ex & WS_EX_TOOLWINDOW) != 0) return true;
                 if (!GetWindowRect(h, out var r)) return true;
@@ -665,6 +1412,7 @@ public sealed class NativeEmbedSession : IDisposable
         try
         {
             fresh = PickGameWindow(Process);
+            if (fresh == IntPtr.Zero) fresh = UsableMainWindowHandle(Process);
             if (fresh == IntPtr.Zero) fresh = Process.MainWindowHandle;
             if (fresh == IntPtr.Zero) return false;
             _styleBefore = GetWindowLongPtr(fresh, GWL_STYLE).ToInt64();
@@ -722,6 +1470,7 @@ public sealed class NativeEmbedSession : IDisposable
     [DllImport("user32.dll")] private static extern bool IsWindow(IntPtr hWnd);
     [DllImport("user32.dll")] private static extern IntPtr GetWindow(IntPtr hWnd, uint uCmd);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetWindowTextLength(IntPtr hWnd);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetClassNameW(IntPtr hWnd, StringBuilder lpClassName, int nMaxCount);
     [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
     [DllImport("user32.dll")] private static extern bool GetClientRect(IntPtr hWnd, out RECT rect);
     [DllImport("user32.dll")] private static extern IntPtr MonitorFromWindow(IntPtr hWnd, uint flags);

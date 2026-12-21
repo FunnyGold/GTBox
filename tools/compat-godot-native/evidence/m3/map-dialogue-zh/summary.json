@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "capture_file": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m3\\map-dialogue-zh\\capture.jsonl",
+  "total_events": 182,
+  "text_applied_events": 1,
+  "bad_or_other_events": 0,
+  "readable_true": 182,
+  "readable_false": 0,
+  "nonempty_events": 100,
+  "empty_string_events": 82,
+  "unique_nonempty_texts": 44,
+  "by_hook": {
+    "Label::set_text": 182
+  },
+  "by_thread": {
+    "28016": 182
+  },
+  "unique_texts": [
+    {
+      "text": "hide",
+      "count": 54,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32845421,
+      "this": "0x286B95FD050"
+    },
+    {
+      "text": "0",
+      "count": 4,
+      "length": 1,
+      "first_call_index": null,
+      "first_tick_ms": 32845421,
+      "this": "0x286ABCB2DA0"
+    },
+    {
+      "text": "Auto",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32845421,
+      "this": "0x286BC4566B0"
+    },
+    {
+      "text": "Back",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32845421,
+      "this": "0x286BC4577B0"
+    },
+    {
+      "text": "Slow",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32845421,
+      "this": "0x286BC3865F0"
+    },
+    {
+      "text": "Slow+",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 32845421,
+      "this": "0x286ABDC0D90"
+    },
+    {
+      "text": "Med.",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32845421,
+      "this": "0x286ABDBF260"
+    },
+    {
+      "text": "Med.+",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 32845421,
+      "this": "0x286ABDBCE20"
+    },
+    {
+      "text": "Fast",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32845421,
+      "this": "0x286ABDBA9E0"
+    },
+    {
+      "text": "Fast+",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 32845421,
+      "this": "0x286ABDBFB70"
+    },
+    {
+      "text": "speed",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 32845421,
+      "this": "0x286ABDBE040"
+    },
+    {
+      "text": "force",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 32845421,
+      "this": "0x286ABDB97C0"
+    },
+    {
+      "text": "ratio",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 32845421,
+      "this": "0x286ABDBBC00"
+    },
+    {
+      "text": "curve",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 32845421,
+      "this": "0x286ABDBD730"
+    },
+    {
+      "text": "Stroke",
+      "count": 1,
+      "length": 6,
+      "first_call_index": null,
+      "first_tick_ms": 32845421,
+      "this": "0x286ABDBA0D0"
+    },
+    {
+      "text": "Manual",
+      "count": 1,
+      "length": 6,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286ABDBE950"
+    },
+    {
+      "text": "(Hold and Drag)",
+      "count": 1,
+      "length": 15,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286ABDC0480"
+    },
+    {
+      "text": "Depth",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286ABDBC510"
+    },
+    {
+      "text": "Force",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA8B4D00"
+    },
+    {
+      "text": "human",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA8B28C0"
+    },
+    {
+      "text": "tone",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA8BA7A0"
+    },
+    {
+      "text": "lightness",
+      "count": 1,
+      "length": 9,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA8B31D0"
+    },
+    {
+      "text": "opacity",
+      "count": 1,
+      "length": 7,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA8BB0B0"
+    },
+    {
+      "text": "Npc Opacity",
+      "count": 1,
+      "length": 11,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA8BB9C0"
+    },
+    {
+      "text": "Master Volume",
+      "count": 1,
+      "length": 13,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA8B43F0"
+    },
+    {
+      "text": "BGM Volume",
+      "count": 1,
+      "length": 10,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA8BCBE0"
+    },
+    {
+      "text": "SFX Volume",
+      "count": 1,
+      "length": 10,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA8BE710"
+    },
+    {
+      "text": "Voice Volume",
+      "count": 1,
+      "length": 12,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA8BF020"
+    },
+    {
+      "text": "Fullscreen",
+      "count": 1,
+      "length": 10,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA8C0240"
+    },
+    {
+      "text": "Ask Pen Type",
+      "count": 1,
+      "length": 12,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA8C0B50"
+    },
+    {
+      "text": "Tooltips",
+      "count": 1,
+      "length": 8,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA8BD4F0"
+    },
+    {
+      "text": "Monoc. NPCs",
+      "count": 1,
+      "length": 11,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA8C1460"
+    },
+    {
+      "text": "Ah, I do hope you saved some energy for round two, dear!",
+      "count": 1,
+      "length": 56,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA81E4F0"
+    },
+    {
+      "text": "insert",
+      "count": 1,
+      "length": 6,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA81EE00"
+    },
+    {
+      "text": "npc",
+      "count": 1,
+      "length": 3,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA81DBE0"
+    },
+    {
+      "text": "toy",
+      "count": 1,
+      "length": 3,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA821B50"
+    },
+    {
+      "text": "ctrl",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA81D2D0"
+    },
+    {
+      "text": "auto",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA820930"
+    },
+    {
+      "text": "Pregnant: Yes - not yours\nPartners: 0\nVag. penetrations: 0\nAnal penetrations: 0\nPartner orgasms: 0\nCum on body: 0\nCum in pussy: 0\nCum in ass: 0",
+      "count": 1,
+      "length": 143,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA8251B0"
+    },
+    {
+      "text": "anal",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA822D70"
+    },
+    {
+      "text": "vaginal",
+      "count": 1,
+      "length": 7,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA825AC0"
+    },
+    {
+      "text": "pen.",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA826CE0"
+    },
+    {
+      "text": "hotdog",
+      "count": 1,
+      "length": 6,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA81F710"
+    },
+    {
+      "text": "any",
+      "count": 1,
+      "length": 3,
+      "first_call_index": null,
+      "first_tick_ms": 32845437,
+      "this": "0x286BA8275F0"
+    }
+  ],
+  "applied_events": [
+    {
+      "seq": 134,
+      "pid": 23992,
+      "tid": 28016,
+      "tick_ms": 32845437,
+      "hook": "Label::set_text",
+      "this": "0x286BA81E4F0",
+      "map_index": 0,
+      "length": 86,
+      "text": "[GTBOX-ZH] 啊，我真希望你还留了些精力来应付第二轮呢，亲爱的！"
+    }
+  ]
+}

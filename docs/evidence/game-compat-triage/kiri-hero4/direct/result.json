@@ -1,0 +1,133 @@
+{
+    "key":  "kiri-hero4",
+    "engine":  "kirikiri",
+    "title":  "[汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）",
+    "exe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\kiri-hero4\\犯され勇者Ⅳ～ANOTHER STORY～.exe",
+    "at":  "2026-12-21T08:06:22.9268281+08:00",
+    "status":  "alive",
+    "rootPid":  28836,
+    "rootExitCode":  0,
+    "window":  {
+                   "hwnd":  "0x2A09D4",
+                   "hwndValue":  2755028,
+                   "pid":  28884,
+                   "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                   "title":  "被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化",
+                   "cls":  "TTVPWindowForm",
+                   "visible":  true,
+                   "enabled":  true,
+                   "iconic":  false,
+                   "zoomed":  false,
+                   "isTopLevel":  true,
+                   "parent":  "0x0",
+                   "owner":  "0x1D0954",
+                   "style":  "0x16CA0000",
+                   "exStyle":  "0x00010110",
+                   "rect":  [
+                                445,
+                                141,
+                                1030,
+                                797
+                            ],
+                   "client":  [
+                                  0,
+                                  0,
+                                  1024,
+                                  768
+                              ],
+                   "clientScreen":  [
+                                        448,
+                                        167,
+                                        1024,
+                                        768
+                                    ]
+               },
+    "windowsSeen":  [
+                        {
+                            "atSec":  3.1,
+                            "hwnd":  "0x2A09D4",
+                            "pid":  28884,
+                            "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                            "cls":  "TTVPWindowForm",
+                            "title":  "被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化",
+                            "rect":  [
+                                         445,
+                                         141,
+                                         1030,
+                                         797
+                                     ],
+                            "client":  [
+                                           448,
+                                           167,
+                                           1024,
+                                           768
+                                       ]
+                        }
+                    ],
+    "childPids":  [
+                      28884
+                  ],
+    "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\evidence\\kiri-hero4\\direct\\start.png",
+    "ocrText":  "． 0 被 犯 的 者 IV 一 众 NO 仆 ERSTOR 、 \u0027 一 黑 庙 汊 化",
+    "pixels":  {
+                   "width":  1030,
+                   "height":  797,
+                   "meanLuma":  4.82,
+                   "stdLuma":  11.74,
+                   "darkRatio":  0.8327,
+                   "nearWhiteRatio":  0.0006,
+                   "distinctColors":  38,
+                   "aspect":  1.2923
+               },
+    "close":  {
+                  "at":  "2026-12-21T08:06:34.7430268+08:00",
+                  "sent":  true,
+                  "exited":  false,
+                  "elapsedMs":  8391,
+                  "forcedKill":  true,
+                  "residual":  [
+
+                               ],
+                  "windowsAfter":  [
+                                       {
+                                           "hwnd":  "0x90B5E",
+                                           "pid":  28884,
+                                           "cls":  "TTVPWindowForm",
+                                           "title":  "",
+                                           "rect":  [
+                                                        807,
+                                                        456,
+                                                        306,
+                                                        166
+                                                    ]
+                                       },
+                                       {
+                                           "hwnd":  "0x2A09D4",
+                                           "pid":  28884,
+                                           "cls":  "TTVPWindowForm",
+                                           "title":  "被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化",
+                                           "rect":  [
+                                                        445,
+                                                        141,
+                                                        1030,
+                                                        797
+                                                    ]
+                                       }
+                                   ],
+                  "afterCloseOcr":  "． 0 被 犯 的 者 IV 一 众 NO 仆 ERSTOR 、 \u0027 一 黑 庙 汊 化 一 STOR\u0027i\u0027 、 OSTART ?CLOAD OOPT 《 ON C G„ MODE-. •REPLAY3 GAME END •EXTRA",
+                  "killedPids":  [
+                                     28884
+                                 ],
+                  "rootExitCode":  0
+              },
+    "rootExited":  true,
+    "alivePidsAtEnd":  [
+                           28884
+                       ],
+    "observeSeconds":  10.8,
+    "trackedPids":  [
+                        28836,
+                        28884
+                    ],
+    "finishedAt":  "2026-12-21T08:06:45.8218985+08:00"
+}

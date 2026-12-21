@@ -1,0 +1,12 @@
+09:31:11.710 GTBox 启动 PID=31044（隔离 data=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\data\mv-nursery-mzfix-regress-mv；APPDATA=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\runtime\home\mv-nursery-mzfix-regress-mv\AppData\Roaming）
+09:31:14.258 主窗出现 t+2.5s：hwnd=0x420AF4 pid=31044(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;6e6af5a4-43c7-4405-9c8a-7593554d7c03]' title='GTBox — 游戏翻译工作台' parent=0x0
+09:31:18.292 UIA 点击「注入运行」=True；开始等待宿主/嵌入…
+09:31:19.250 t+1.0s GTBox 顶层新窗口：hwnd=0x51097E pid=31044(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;e1d21394-e969-402d-9ef8-4077d35737ae]' title='GTBox · A Nursery Tale Story' parent=0x0
+09:31:19.943 t+1.6s 宿主子窗（嵌入/WebView）：hwnd=0x2A0BDC pid=25872(msedgewebview2) vis=True icon=False rect=328,140,1264,822 client=1264x822 class='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' parent=0x230B2A
+09:31:20.532 t+2.2s 出现覆盖层窗口：hwnd=0x540AF8 pid=31044(GTBox) vis=True icon=False rect=1514,194,64,44 client=64x44 class='HwndWrapper[GTBox;;b9f8d3ce-bbc4-489a-bff2-7921d07684a0]' title='GTBox 覆盖层' parent=0x0
+09:31:39.999 t+21.7s 宿主截图 meanLuma=65.83 std=59.92 darkRatio=0.1399 colors=703; OCR(len=81)=0 厶 Nursery Tale Story ¯KNurscny 了 昆 St 。 新 游 戏 继 续 游 戏 回 想 乇 一 ： 《 艹 的 000 《 ： 神
+09:31:40.223 宿主按钮：最小化 | 最大化 | 关闭
+09:31:40.226 宿主文本前60：GT | A Nursery Tale Story | 本地静态服务
+09:31:41.396 关闭测试：host-UIA-关闭 0x51097E（sent=True），closeMode=host
+09:31:51.534 关闭观察：gameGoneMs=-1 hostGoneMs=186 mainForegroundMs=206 mainAfter.visible=True iconic=False isForeground=True fg='GTBox — 游戏翻译工作台' pid=31044; aliveGamePids=; hostStillAlive=
+09:31:52.877 关闭后主窗按钮数=18；主窗仍存活=True

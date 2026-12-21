@@ -1,0 +1,52 @@
+{
+    "key":  "renpy-heroparty",
+    "engine":  "renpy",
+    "title":  "HeroPartyMustFall",
+    "exe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\renpy-heroparty\\HeroPartyMustFall.exe",
+    "at":  "2026-12-21T08:17:42.6065627+08:00",
+    "status":  "alive-no-window",
+    "rootPid":  22964,
+    "rootExitCode":  0,
+    "window":  null,
+    "windowsSeen":  [
+
+                    ],
+    "childPids":  [
+                      1736
+                  ],
+    "dialogsSeen":  [
+
+                    ],
+    "dialogActions":  [
+
+                      ],
+    "screenshot":  "",
+    "ocrText":  "",
+    "pixels":  null,
+    "close":  {
+                  "at":  "2026-12-21T08:17:57.7278507+08:00",
+                  "sent":  false,
+                  "exited":  false,
+                  "elapsedMs":  -1,
+                  "forcedKill":  false,
+                  "residual":  [
+
+                               ],
+                  "windowsAfter":  [
+
+                                   ],
+                  "dialogsAfter":  [
+
+                                   ]
+              },
+    "rootExited":  true,
+    "alivePidsAtEnd":  [
+                           1736
+                       ],
+    "observeSeconds":  14.58,
+    "trackedPids":  [
+                        22964,
+                        1736
+                    ],
+    "finishedAt":  "2026-12-21T08:17:57.9940665+08:00"
+}

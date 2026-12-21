@@ -1,0 +1,228 @@
+{
+    "key":  "kiri-hero4",
+    "engine":  "kirikiri",
+    "title":  "[汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）",
+    "at":  "2026-12-21T08:26:44.3173953+08:00",
+    "tag":  "gui",
+    "closeMode":  "host",
+    "status":  "ran",
+    "main":  {
+                 "hwnd":  "0x37097C",
+                 "hwndValue":  3606908,
+                 "pid":  29964,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;f7b6e826-658f-4380-bead-151d6f3ad340]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "overlay":  {
+                    "hwnd":  "0xD0C18",
+                    "hwndValue":  855064,
+                    "pid":  29964,
+                    "process":  "GTBox",
+                    "title":  "GTBox 覆盖层",
+                    "cls":  "HwndWrapper[GTBox;;05640a6e-ee72-4d58-a17e-f08bc4979e70]",
+                    "visible":  true,
+                    "enabled":  true,
+                    "iconic":  false,
+                    "zoomed":  false,
+                    "isTopLevel":  true,
+                    "parent":  "0x0",
+                    "owner":  "0x1B0B3E",
+                    "style":  "0x16080000",
+                    "exStyle":  "0x00080000",
+                    "rect":  [
+                                 1514,
+                                 194,
+                                 64,
+                                 44
+                             ],
+                    "client":  [
+                                   0,
+                                   0,
+                                   64,
+                                   44
+                               ],
+                    "clientScreen":  [
+                                         1514,
+                                         194,
+                                         64,
+                                         44
+                                     ]
+                },
+    "host":  {
+                 "hwnd":  "0x1B0B3E",
+                 "hwndValue":  1772350,
+                 "pid":  29964,
+                 "process":  "GTBox",
+                 "title":  "GTBox · [汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）",
+                 "cls":  "HwndWrapper[GTBox;;9b9a364e-7522-425f-82d7-d948911b7602]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x37097C",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "embedded":  null,
+    "gameProcs":  [
+                      {
+                          "atSec":  1.8,
+                          "pid":  21628,
+                          "ppid":  29324,
+                          "name":  "犯され勇者Ⅳ～ANOTHER STORY～.exe",
+                          "path":  "E:\\Downloads\\deepseek\\gtbox-compat-20261221\\triage\\games\\kiri-hero4\\犯され勇者Ⅳ～another story～.exe",
+                          "cmd":  "\"E:\\Downloads\\deepseek\\gtbox-compat-20261221\\triage\\games\\kiri-hero4\\犯され勇者Ⅳ～another story～.exe\" -debugwin=no"
+                      },
+                      {
+                          "atSec":  4.6,
+                          "pid":  26064,
+                          "ppid":  29964,
+                          "name":  "犯され勇者Ⅳ～ANOTHER STORY～.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\kiri-hero4\\犯され勇者Ⅳ～ANOTHER STORY～.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\kiri-hero4\\犯され勇者Ⅳ～ANOTHER STORY～.exe\""
+                      },
+                      {
+                          "atSec":  5.5,
+                          "pid":  27060,
+                          "ppid":  26064,
+                          "name":  "犯され勇者Ⅳ～ANOTHER STORY～.exe",
+                          "path":  "E:\\Downloads\\deepseek\\gtbox-compat-20261221\\triage\\games\\kiri-hero4\\犯され勇者Ⅳ～another story～.exe",
+                          "cmd":  "\"E:\\Downloads\\deepseek\\gtbox-compat-20261221\\triage\\games\\kiri-hero4\\犯され勇者Ⅳ～another story～.exe\" -debugwin=no"
+                      }
+                  ],
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  0.8,
+                                "hwnd":  "0x1B0B3E",
+                                "cls":  "HwndWrapper[GTBox;;9b9a364e-7522-425f-82d7-d948911b7602]",
+                                "title":  "GTBox · [汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）",
+                                "rect":  [
+                                             320,
+                                             110,
+                                             1280,
+                                             860
+                                         ],
+                                "pid":  29964,
+                                "owner":  "0x37097C"
+                            }
+                        ],
+    "dialogs":  [
+
+                ],
+    "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\evidence\\kiri-hero4\\gui\\03-host.png",
+    "ocrText":  "0 又 化 ] 侵 犯 的 IV —ANOTHER STORY 、 （ 犯 扎 者 《 V 、 厶 NOTHER STORY—) 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+    "pixels":  {
+                   "width":  1280,
+                   "height":  860,
+                   "meanLuma":  234.14,
+                   "stdLuma":  30.91,
+                   "darkRatio":  0,
+                   "nearWhiteRatio":  0,
+                   "distinctColors":  82,
+                   "aspect":  1.4884
+               },
+    "close":  {
+                  "closeMode":  "host",
+                  "gamePidsBeforeClose":  [
+                                              21628,
+                                              27060
+                                          ],
+                  "action":  "host-UIA-关闭 0x1B0B3E",
+                  "sent":  true,
+                  "actionAt":  "2026-12-21T08:27:05.2642531+08:00",
+                  "observeMs":  10280,
+                  "gameGoneMs":  -1,
+                  "hostGoneMs":  479,
+                  "mainForegroundMs":  511,
+                  "gameConfirmDialogs":  [
+
+                                         ],
+                  "gameExitedAfterGameClose":  false,
+                  "hostExitedAfterGameClose":  true,
+                  "returnedToMain":  true,
+                  "aliveGamePidsAfter":  [
+                                             21628,
+                                             27060
+                                         ],
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x37097C",
+                                          "pid":  29964,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "hostStillAlive":  [
+
+                                     ],
+                  "mainButtonsAfterCount":  18
+              },
+    "appPid":  29964,
+    "clickedInjectRun":  true,
+    "wait":  {
+                 "elapsedSec":  11.45,
+                 "hostAtSec":  0.7675934,
+                 "embeddedAtSec":  -1,
+                 "firstGameProcAtSec":  1.8463889999999998,
+                 "observed":  true
+             },
+    "hostSeen":  true,
+    "embeddedSeen":  false,
+    "finishedAt":  "2026-12-21T08:27:18.8383463+08:00",
+    "leftPidsByFinally":  [
+                              21628,
+                              27060
+                          ]
+}

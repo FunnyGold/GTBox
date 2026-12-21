@@ -1,0 +1,12 @@
+08:06:45.995 裸启动 E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\kiri-taimanin\Taimanin_Yukikaze.exe PID=29176 cwd=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\kiri-taimanin (APPDATA 隔离到 E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\runtime\home\kiri-taimanin-direct\AppData\Roaming)
+08:06:46.635 t+0.6s rootAlive=True rootExit=? live=29176 tracked=29176 windows=0
+08:06:47.644 t+1.6s 可见窗口：hwnd=0x170B8E pid=29176(Taimanin_Yukikaze) vis=True icon=False rect=443,123,1034,834 client=1028x772 class='TTVPWindowForm' title='Taimanin Yukikaze' parent=0x0
+08:06:47.693 t+1.7s rootAlive=True rootExit=? live=29176 tracked=29176 windows=1
+08:06:48.713 t+2.7s 可见窗口：hwnd=0x170B8E pid=29176(Taimanin_Yukikaze) vis=True icon=False rect=443,123,1034,834 client=1028x772 class='TTVPWindowForm' title='对魔忍雪风' parent=0x0
+08:06:53.932 t+7.9s 截图: 像素 meanLuma=18.39 std=49.9 darkRatio=0.6604 colors=95; OCR(len=54)=NG 凵 SH PLEASE SELECT A LANGUAGE 体 中 ALWAYS AS K 繁 體 中
+08:06:55.874 裸启动存活并出现可见主窗口：hwnd=0x170B8E pid=29176(Taimanin_Yukikaze) vis=True icon=False rect=443,123,1034,834 client=1028x772 class='TTVPWindowForm' title='对魔忍雪风' parent=0x0；rootExitCode=；alive=29176，总耗时 9.01s
+08:06:55.876 向主窗口 0x170B8E 发送 WM_CLOSE；等待进程树退出最多 8s
+08:07:04.986 WM_CLOSE 后仍可见窗口：0x30C0C pid=29176 '确认' rect=857,483,206,113 ; 0x170B8E pid=29176 '对魔忍雪风' rect=443,123,1034,834
+08:07:05.995 关闭后窗口 OCR=
+08:07:05.998 WM_CLOSE 后 8s 仍有进程：29176；仅强杀本次隔离副本进程树
+08:07:06.645 关闭结果：sent=True exited=False elapsedMs=8253 forcedKill=True rootExitCode=-1 residual=

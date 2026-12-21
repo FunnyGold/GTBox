@@ -1,0 +1,16 @@
+[
+    {
+        "ProcessId":  31620,
+        "ParentProcessId":  27564,
+        "Name":  "GTBox.exe",
+        "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-aspect\\build\\src-snapshot\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+        "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-aspect\\build\\src-snapshot\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe\""
+    },
+    {
+        "ProcessId":  10764,
+        "ParentProcessId":  31620,
+        "Name":  "Taimanin_Yukikaze.exe",
+        "ExecutablePath":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\aspect-fix\\games\\kiri-taimanin\\Taimanin_Yukikaze.exe",
+        "CommandLine":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\aspect-fix\\games\\kiri-taimanin\\Taimanin_Yukikaze.exe\""
+    }
+]

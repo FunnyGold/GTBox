@@ -1,0 +1,183 @@
+{
+    "atSec":  9.63,
+    "gtTopWindows":  [
+                         {
+                             "hwnd":  "0x2F0A76",
+                             "hwndValue":  3082870,
+                             "pid":  32276,
+                             "process":  "GTBox",
+                             "title":  "GTBox 覆盖层",
+                             "cls":  "HwndWrapper[GTBox;;68cfca2b-fc43-42cd-a8ba-ddd141d58066]",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  true,
+                             "parent":  "0x0",
+                             "owner":  "0x2E0B82",
+                             "style":  "0x16080000",
+                             "exStyle":  "0x00080000",
+                             "rect":  [
+                                          1514,
+                                          194,
+                                          64,
+                                          44
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            64,
+                                            44
+                                        ],
+                             "clientScreen":  [
+                                                  1514,
+                                                  194,
+                                                  64,
+                                                  44
+                                              ]
+                         },
+                         {
+                             "hwnd":  "0x2E0B82",
+                             "hwndValue":  3017602,
+                             "pid":  32276,
+                             "process":  "GTBox",
+                             "title":  "GTBox · LonaRPG",
+                             "cls":  "HwndWrapper[GTBox;;77c22f7a-aa8a-404f-a367-f92dcc6de2ff]",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  true,
+                             "parent":  "0x0",
+                             "owner":  "0x440BC8",
+                             "style":  "0x160F0000",
+                             "exStyle":  "0x00040100",
+                             "rect":  [
+                                          320,
+                                          110,
+                                          1280,
+                                          860
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1280,
+                                            860
+                                        ],
+                             "clientScreen":  [
+                                                  320,
+                                                  110,
+                                                  1280,
+                                                  860
+                                              ]
+                         },
+                         {
+                             "hwnd":  "0x440BC8",
+                             "hwndValue":  4459464,
+                             "pid":  32276,
+                             "process":  "GTBox",
+                             "title":  "GTBox — 游戏翻译工作台",
+                             "cls":  "HwndWrapper[GTBox;;4eb97eb0-2486-4109-a7ca-403ec44a356d]",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  true,
+                             "parent":  "0x0",
+                             "owner":  "0x0",
+                             "style":  "0x160F0000",
+                             "exStyle":  "0x00040100",
+                             "rect":  [
+                                          320,
+                                          110,
+                                          1280,
+                                          860
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1280,
+                                            860
+                                        ],
+                             "clientScreen":  [
+                                                  320,
+                                                  110,
+                                                  1280,
+                                                  860
+                                              ]
+                         }
+                     ],
+    "hostChildren":  [
+                         {
+                             "hwnd":  "0x4E0870",
+                             "hwndValue":  5113968,
+                             "pid":  32276,
+                             "process":  "GTBox",
+                             "title":  "",
+                             "cls":  "Static",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  false,
+                             "parent":  "0x2E0B82",
+                             "owner":  "0x0",
+                             "style":  "0x56000000",
+                             "exStyle":  "0x00000000",
+                             "rect":  [
+                                          328,
+                                          140,
+                                          1264,
+                                          822
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1264,
+                                            822
+                                        ],
+                             "clientScreen":  [
+                                                  328,
+                                                  140,
+                                                  1264,
+                                                  822
+                                              ]
+                         },
+                         {
+                             "hwnd":  "0x340944",
+                             "hwndValue":  3410244,
+                             "pid":  29580,
+                             "process":  "Game",
+                             "title":  "B.0.10.4.1",
+                             "cls":  "RGSS Player",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  false,
+                             "parent":  "0x4E0870",
+                             "owner":  "0x0",
+                             "style":  "0x56000000",
+                             "exStyle":  "0x00000000",
+                             "rect":  [
+                                          328,
+                                          190,
+                                          1264,
+                                          722
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1264,
+                                            722
+                                        ],
+                             "clientScreen":  [
+                                                  328,
+                                                  190,
+                                                  1264,
+                                                  722
+                                              ]
+                         }
+                     ],
+    "foreground":  "0x340944"
+}

@@ -1,0 +1,8 @@
+ENGINE=zh-Hans-CN
+TEXT=Mogitate Bearing Fruit v 1 刀 1 重 新 开 始 继 续 游 戏 选 项 回 想 模 式 阅 读 我
+BOX	35	8	184	11	Mogitate Bearing Fruit v 1 刀 1
+BOX	853	477	94	23	重 新 开 始
+BOX	853	521	94	23	继 续 游 戏
+BOX	877	565	46	23	选 项
+BOX	854	609	93	22	回 想 模 式
+BOX	866	653	70	23	阅 读 我

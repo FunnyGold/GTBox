@@ -1,0 +1,236 @@
+{
+    "key":  "mz-mogitate",
+    "engine":  "mz",
+    "title":  "Mogitate Bearing Fruit v1.01",
+    "at":  "2026-12-21T09:00:12.0518014+08:00",
+    "tag":  "mzdiag-baseline1",
+    "closeMode":  "host",
+    "status":  "ran",
+    "main":  {
+                 "hwnd":  "0x650B64",
+                 "hwndValue":  6622052,
+                 "pid":  25212,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;6cd6fc1b-8232-438f-97b7-5d2fe46c1f92]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "overlay":  {
+                    "hwnd":  "0x160C6C",
+                    "hwndValue":  1444972,
+                    "pid":  25212,
+                    "process":  "GTBox",
+                    "title":  "GTBox 覆盖层",
+                    "cls":  "HwndWrapper[GTBox;;6be725e8-786a-4bb7-adfd-3662c8a94346]",
+                    "visible":  true,
+                    "enabled":  true,
+                    "iconic":  false,
+                    "zoomed":  false,
+                    "isTopLevel":  true,
+                    "parent":  "0x0",
+                    "owner":  "0x150B18",
+                    "style":  "0x16080000",
+                    "exStyle":  "0x00080000",
+                    "rect":  [
+                                 1514,
+                                 194,
+                                 64,
+                                 44
+                             ],
+                    "client":  [
+                                   0,
+                                   0,
+                                   64,
+                                   44
+                               ],
+                    "clientScreen":  [
+                                         1514,
+                                         194,
+                                         64,
+                                         44
+                                     ]
+                },
+    "host":  {
+                 "hwnd":  "0x150B18",
+                 "hwndValue":  1379096,
+                 "pid":  25212,
+                 "process":  "GTBox",
+                 "title":  "GTBox · Mogitate Bearing Fruit v1.01",
+                 "cls":  "HwndWrapper[GTBox;;5848f535-f968-44ed-b754-3bee0e11bd44]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x650B64",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "embedded":  {
+                     "hwnd":  "0x450890",
+                     "hwndValue":  4524176,
+                     "pid":  29184,
+                     "process":  "msedgewebview2",
+                     "title":  "Chrome Legacy Window",
+                     "cls":  "Chrome_RenderWidgetHostHWND",
+                     "visible":  true,
+                     "enabled":  true,
+                     "iconic":  false,
+                     "zoomed":  false,
+                     "isTopLevel":  false,
+                     "parent":  "0x1F0BAE",
+                     "owner":  "0x0",
+                     "style":  "0x56300000",
+                     "exStyle":  "0x00000020",
+                     "rect":  [
+                                  328,
+                                  140,
+                                  1264,
+                                  822
+                              ],
+                     "client":  [
+                                    0,
+                                    0,
+                                    1264,
+                                    822
+                                ],
+                     "clientScreen":  [
+                                          328,
+                                          140,
+                                          1264,
+                                          822
+                                      ]
+                 },
+    "gameProcs":  [
+
+                  ],
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  1.2,
+                                "hwnd":  "0x150B18",
+                                "cls":  "HwndWrapper[GTBox;;5848f535-f968-44ed-b754-3bee0e11bd44]",
+                                "title":  "GTBox · Mogitate Bearing Fruit v1.01",
+                                "rect":  [
+                                             320,
+                                             110,
+                                             1280,
+                                             860
+                                         ],
+                                "pid":  25212,
+                                "owner":  "0x650B64"
+                            }
+                        ],
+    "dialogs":  [
+
+                ],
+    "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\evidence\\mz-mogitate\\mzdiag-baseline1\\03-host.png",
+    "ocrText":  "Mogitate Bearing Fruit v 1 刀 1",
+    "pixels":  {
+                   "width":  1280,
+                   "height":  860,
+                   "meanLuma":  9.39,
+                   "stdLuma":  42.73,
+                   "darkRatio":  0.9395,
+                   "nearWhiteRatio":  0,
+                   "distinctColors":  37,
+                   "aspect":  1.4884
+               },
+    "close":  {
+                  "closeMode":  "host",
+                  "gamePidsBeforeClose":  [
+
+                                          ],
+                  "action":  "host-UIA-关闭 0x150B18",
+                  "sent":  true,
+                  "actionAt":  "2026-12-21T09:00:55.2230143+08:00",
+                  "observeMs":  10043,
+                  "gameGoneMs":  -1,
+                  "hostGoneMs":  293,
+                  "mainForegroundMs":  317,
+                  "gameConfirmDialogs":  [
+
+                                         ],
+                  "gameExitedAfterGameClose":  false,
+                  "hostExitedAfterGameClose":  true,
+                  "returnedToMain":  true,
+                  "aliveGamePidsAfter":  [
+
+                                         ],
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x650B64",
+                                          "pid":  25212,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "hostStillAlive":  [
+
+                                     ],
+                  "mainButtonsAfterCount":  18
+              },
+    "appPid":  25212,
+    "clickedInjectRun":  true,
+    "wait":  {
+                 "elapsedSec":  31.47,
+                 "hostAtSec":  1.1783744,
+                 "embeddedAtSec":  1.8592487,
+                 "firstGameProcAtSec":  -1,
+                 "observed":  true
+             },
+    "hostSeen":  true,
+    "embeddedSeen":  true,
+    "finishedAt":  "2026-12-21T09:01:07.4359077+08:00",
+    "leftPidsByFinally":  [
+
+                          ]
+}

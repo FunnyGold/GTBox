@@ -1,0 +1,6 @@
+host window: hwnd=0x2B0B3E pid=32108(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;aad03eb4-c5cb-4731-8aad-c016f427bb5a]' title='GTBox · [汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）' parent=0x0
+--- host descendants (all, any pid) ---
+  SUB hwnd=0x530B88 pid=32108 tid=24064 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x2B0B3E owner=0x0 rootOwner=0x2B0B3E style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+    SUB hwnd=0x3D0A60 pid=26076 tid=31376 cls='TTVPWindowForm' title='被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x530B88 owner=0x230C6E rootOwner=0x2B0B3E style=0x56000000 ex=0x00010010 rect=448,167,1024,768 client=1024x768 clientOrigin=448,167
+      SUB hwnd=0x340AFC pid=26076 tid=31376 cls='TScrollBox' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=3 parent=0x3D0A60 owner=0x0 rootOwner=0x2B0B3E style=0x56000000 ex=0x00010000 rect=448,167,1024,768 client=1024x768 clientOrigin=448,167
+--- game pid 26700 top-level + descendants ---

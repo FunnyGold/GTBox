@@ -1,0 +1,35 @@
+{
+    "hwnd":  "0x110C4C",
+    "hwndValue":  1117260,
+    "pid":  28864,
+    "process":  "GTBox",
+    "title":  "GTBox — 游戏翻译工作台",
+    "cls":  "HwndWrapper[GTBox;;a93b1012-6a61-4022-a488-fec18c72ba38]",
+    "visible":  true,
+    "enabled":  true,
+    "iconic":  false,
+    "zoomed":  false,
+    "isTopLevel":  true,
+    "parent":  "0x0",
+    "owner":  "0x0",
+    "style":  "0x160F0000",
+    "exStyle":  "0x00040100",
+    "rect":  [
+                 320,
+                 110,
+                 1280,
+                 860
+             ],
+    "client":  [
+                   0,
+                   0,
+                   1280,
+                   860
+               ],
+    "clientScreen":  [
+                         320,
+                         110,
+                         1280,
+                         860
+                     ]
+}

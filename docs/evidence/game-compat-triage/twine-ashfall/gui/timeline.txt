@@ -1,0 +1,12 @@
+08:32:55.564 GTBox 启动 PID=25492（隔离 data=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\data\twine-ashfall-gui；APPDATA=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\runtime\home\twine-ashfall-gui\AppData\Roaming）
+08:32:58.361 主窗出现 t+2.8s：hwnd=0x6D0AE2 pid=25492(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;ff6615b2-24ee-4ebe-969e-6ff800c0ddd4]' title='GTBox — 游戏翻译工作台' parent=0x0
+08:33:02.041 UIA 点击「注入运行」=True；开始等待宿主/嵌入…
+08:33:03.160 t+1.1s 出现覆盖层窗口：hwnd=0x510A38 pid=25492(GTBox) vis=True icon=False rect=104,104,64,44 client=64x44 class='HwndWrapper[GTBox;;e59b4fd6-caea-48c7-8d45-4a8161530f4a]' title='GTBox 覆盖层' parent=0x0
+08:33:03.168 t+1.1s GTBox 顶层新窗口：hwnd=0xA0C14 pid=25492(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;07132a3a-a480-46c6-9e24-d8620016a6fe]' title='GTBox · Ashfall RPG v0.6.4' parent=0x0
+08:33:04.541 t+2.5s 宿主子窗（嵌入/WebView）：hwnd=0x260B24 pid=21144(msedgewebview2) vis=True icon=False rect=328,140,1264,822 client=1264x822 class='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' parent=0x1D0B84
+08:33:15.723 t+13.7s 宿主截图 meanLuma=43.2 std=48.47 darkRatio=0.0065 colors=292; OCR(len=447)=0 AshtaII RPG VO 生 6 生 4 ASHFALL - - 》 ． Ashfall RPG iS a survival hO or game for adults. lt contains graphic violence and gore, body “ or death ， disease, captivity ， sexual content between ul ， and references tO sexual en and pregnanw res
+08:33:15.906 宿主按钮：最小化 | 最大化 | 关闭
+08:33:15.908 宿主文本前60：GT | Ashfall RPG v0.6.4 | 单文件直开
+08:33:17.437 关闭测试：host-UIA-关闭 0xA0C14（sent=True），closeMode=host
+08:33:27.507 关闭观察：gameGoneMs=-1 hostGoneMs=265 mainForegroundMs=290 mainAfter.visible=True iconic=False isForeground=True fg='GTBox — 游戏翻译工作台' pid=25492; aliveGamePids=; hostStillAlive=
+08:33:28.863 关闭后主窗按钮数=18；主窗仍存活=True

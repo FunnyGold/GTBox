@@ -1,0 +1,12 @@
+08:06:23.054 裸启动 E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\kiri-hero4\犯され勇者Ⅳ～ANOTHER STORY～.exe PID=28836 cwd=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\kiri-hero4 (APPDATA 隔离到 E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\runtime\home\kiri-hero4-direct\AppData\Roaming)
+08:06:23.743 t+0.7s rootAlive=False rootExit=0 live= tracked=28836 windows=0
+08:06:25.391 t+2.3s 宽限重查发现子进程存活：28884
+08:06:26.255 t+3.2s 可见窗口：hwnd=0x2A09D4 pid=28884(犯され勇者Ⅳ～ANOTHER STORY～) vis=True icon=False rect=445,141,1030,797 client=1024x768 class='TTVPWindowForm' title='被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化' parent=0x0
+08:06:26.313 t+3.2s rootAlive=False rootExit=0 live=28884 tracked=28836,28884 windows=1
+08:06:31.705 t+8.6s 截图: 像素 meanLuma=4.82 std=11.74 darkRatio=0.8327 colors=38; OCR(len=44)=． 0 被 犯 的 者 IV 一 众 NO 仆 ERSTOR 、 ' 一 黑 庙 汊 化
+08:06:34.739 裸启动存活并出现可见主窗口：hwnd=0x2A09D4 pid=28884(犯され勇者Ⅳ～ANOTHER STORY～) vis=True icon=False rect=445,141,1030,797 client=1024x768 class='TTVPWindowForm' title='被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化' parent=0x0；rootExitCode=0；alive=28884，总耗时 10.8s
+08:06:34.749 向主窗口 0x2A09D4 发送 WM_CLOSE；等待进程树退出最多 8s
+08:06:43.948 WM_CLOSE 后仍可见窗口：0x90B5E pid=28884 '' rect=807,456,306,166 ; 0x2A09D4 pid=28884 '被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化' rect=445,141,1030,797
+08:06:45.096 关闭后窗口 OCR=． 0 被 犯 的 者 IV 一 众 NO 仆 ERSTOR 、 ' 一 黑 庙 汊 化 一 STOR'i' 、 OSTART ?CLOAD OOPT 《 ON C G„ MODE-. •REPLAY3 GAME END •EXTRA
+08:06:45.101 WM_CLOSE 后 8s 仍有进程：28884；仅强杀本次隔离副本进程树
+08:06:45.788 关闭结果：sent=True exited=False elapsedMs=8391 forcedKill=True rootExitCode=0 residual=

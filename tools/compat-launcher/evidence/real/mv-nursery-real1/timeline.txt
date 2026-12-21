@@ -1,0 +1,14 @@
+09:27:28.385 GTBox(Debug隔离构建) 启动 PID=15240 data=E:\Downloads\DeepSeek\gtbox-compat-20261221\launcher-embed-fix\runtime\data\mv-nursery-real1
+09:27:30.769 主窗出现 t+2.3s：hwnd=0x44092E pid=15240(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;c66a8c5e-9b55-4e2f-b2d6-9472fe2a3657]' title='GTBox — 游戏翻译工作台' parent=0x0
+09:27:34.256 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+09:27:35.106 UIA 点击「注入运行」=True
+09:27:36.560 t+1.45s GTBox 顶层新窗口：hwnd=0x1B0C3E pid=15240(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;cebb2ce5-f9e1-440d-a19c-73883fab0568]' title='GTBox · A Nursery Tale Story' parent=0x0
+09:27:36.565 宿主窗口出现 t+1.45s hwnd=0x1B0C3E
+09:27:37.029 t+1.92s 宿主内出现游戏子窗口：hwnd=0x280B96 pid=22080(msedgewebview2) vis=True icon=False rect=328,140,1264,822 client=1264x822 class='Intermediate D3D Window' title='' parent=0xAD067E
+09:27:46.850 t+11.72s 宿主截图 meanLuma=65.75 std=59.87 darkRatio=0.1399 colors=702; OCR(len=81)=0 厶 Nursery Tale Story ¯KNurscny 了 昆 St 。 新 游 戏 继 续 游 戏 回 想 乇 一 ： 《 艹 的 000 《 ： 神
+09:27:47.059 宿主按钮：最小化 | 最大化 | 关闭
+09:27:47.061 宿主文本前60：GT | A Nursery Tale Story | 本地静态服务
+09:27:47.987 关闭测试：host-UIA-关闭 0x1B0C3E
+09:27:48.460 第一轮关闭观察：gameGoneMs=-1 hostGoneMs=408 mainForegroundMs=215 aliveGamePids= hostAlive=False mainFg=True
+09:27:48.516 关闭后最终：aliveGamePids= hostStillAlive=False mainAfter.visible=True isForeground=True fg='GTBox — 游戏翻译工作台' pid=15240
+09:27:49.797 关闭后主窗按钮数=18

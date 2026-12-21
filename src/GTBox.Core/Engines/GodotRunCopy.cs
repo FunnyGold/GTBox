@@ -81,6 +81,13 @@ public static class GodotRunCopy
     {
         if (project is null || project.Segments.All(s => string.IsNullOrWhiteSpace(s.Translated)))
             return (false, "还没有译文：先 extract + translate（至少要有 JSON/CSV/TXT 等纯文本条目的译文）。");
+        // 先看项目里是否真有安全文本译文：若译文全在 .gdc/.scn/.res 等二进制资源里，
+        // 不复制大 exe/pck、也不创建残留目录，直接说明安全副本无法处理（需等原生桥）。
+        var hasSafeText = project.Segments.Any(s => s.HasTranslation && s.Original != s.Translated &&
+            ((s.File ?? "").StartsWith("pck|", StringComparison.OrdinalIgnoreCase) && GodotAdapter.IsSafeTextEntry(s.File ?? "")
+             || (s.File ?? "").StartsWith("i18n/", StringComparison.OrdinalIgnoreCase)));
+        if (!hasSafeText)
+            return (false, "没有可写入的纯文本译文（.json/.csv/.txt/.po 等或 i18n）：这个游戏的译文都在 .gdc/.scn/.res 等二进制资源里，安全运行副本无法翻译（需等原生桥）；未创建副本。");
         if (string.IsNullOrWhiteSpace(game.ExePath) || !File.Exists(game.ExePath))
             return (false, "找不到 Godot 主程序 exe：" + game.ExePath);
 
@@ -95,6 +102,18 @@ public static class GodotRunCopy
         if (!dir.StartsWith(RunRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
             return (false, "运行副本目录异常，已中止：" + dir);
 
+        // 失败时清掉本次写到一半的目录，避免留下没有元数据/无法启动的半成品副本。
+        void CleanupFailedDir()
+        {
+            try
+            {
+                var full = Path.GetFullPath(dir);
+                if (full.StartsWith(RunRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) &&
+                    Directory.Exists(full))
+                    Directory.Delete(full, true);
+            }
+            catch { }
+        }
         try
         {
             if (Directory.Exists(dir)) Directory.Delete(dir, true);
@@ -142,6 +161,7 @@ public static class GodotRunCopy
             if (patch.ValuesChanged == 0 || patch.ChangedPaths.Count == 0)
             {
                 var why = patch.Warnings.LastOrDefault() ?? "没有匹配到可写入的纯文本译文";
+                CleanupFailedDir();
                 return (false, "安全文本写回没有产生任何改动（只写 .json/.csv/.txt/.po 等 + i18n；.gdc/.scn/.res 不参与）：" + why);
             }
 
@@ -171,6 +191,7 @@ public static class GodotRunCopy
         }
         catch (Exception ex)
         {
+            CleanupFailedDir();
             return (false, "生成安全运行副本失败：" + ex.Message);
         }
     }

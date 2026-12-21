@@ -1,0 +1,8 @@
+08:07:16.560 裸启动 E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\vxace-lonarpg\Game.exe PID=29456 cwd=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\vxace-lonarpg (APPDATA 隔离到 E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\runtime\home\vxace-lonarpg-direct\AppData\Roaming)
+08:07:17.324 t+0.8s 可见窗口：hwnd=0x80B86 pid=29456(Game) vis=True icon=False rect=685,317,550,445 client=544x416 class='RGSS Player' title='B.0.10.4.1' parent=0x0
+08:07:17.336 t+0.8s rootAlive=True rootExit=? live=29456 tracked=29456 windows=1
+08:07:21.973 t+5.4s 可见窗口：hwnd=0x80B86 pid=29456(Game) vis=True icon=False rect=637,345,646,389 client=640x360 class='RGSS Player' title='B.0.10.4.1' parent=0x0
+08:07:23.060 t+6.5s 截图: 像素 meanLuma=118.3 std=23.65 darkRatio=0 colors=238; OCR(len=0)=
+08:07:25.885 裸启动存活并出现可见主窗口：hwnd=0x80B86 pid=29456(Game) vis=True icon=False rect=637,345,646,389 client=640x360 class='RGSS Player' title='B.0.10.4.1' parent=0x0；rootExitCode=；alive=29456，总耗时 8.59s
+08:07:26.268 向主窗口 0x80B86 发送 WM_CLOSE；等待进程树退出最多 8s
+08:07:27.132 关闭结果：sent=True exited=True elapsedMs=349 forcedKill=False rootExitCode=0 residual=

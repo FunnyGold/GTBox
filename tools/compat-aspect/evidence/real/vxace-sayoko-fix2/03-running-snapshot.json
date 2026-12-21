@@ -1,0 +1,398 @@
+{
+    "atSec":  8.54,
+    "gtTopWindows":  [
+                         {
+                             "hwnd":  "0x5B083C",
+                             "hwndValue":  5965884,
+                             "pid":  27656,
+                             "process":  "GTBox",
+                             "title":  "GTBox 覆盖层",
+                             "cls":  "HwndWrapper[GTBox;;008b4bad-1476-4b78-bdfb-f82086cd4465]",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  true,
+                             "parent":  "0x0",
+                             "owner":  "0x4308FC",
+                             "style":  "0x16080000",
+                             "exStyle":  "0x00080000",
+                             "rect":  [
+                                          1514,
+                                          194,
+                                          64,
+                                          44
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            64,
+                                            44
+                                        ],
+                             "clientScreen":  [
+                                                  1514,
+                                                  194,
+                                                  64,
+                                                  44
+                                              ]
+                         },
+                         {
+                             "hwnd":  "0x4308FC",
+                             "hwndValue":  4393212,
+                             "pid":  27656,
+                             "process":  "GTBox",
+                             "title":  "GTBox · sayoko",
+                             "cls":  "HwndWrapper[GTBox;;c76661ef-21af-4b38-92d2-d362d186eeb5]",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  true,
+                             "parent":  "0x0",
+                             "owner":  "0x4A096A",
+                             "style":  "0x160F0000",
+                             "exStyle":  "0x00040100",
+                             "rect":  [
+                                          320,
+                                          110,
+                                          1280,
+                                          860
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1280,
+                                            860
+                                        ],
+                             "clientScreen":  [
+                                                  320,
+                                                  110,
+                                                  1280,
+                                                  860
+                                              ]
+                         },
+                         {
+                             "hwnd":  "0x4A096A",
+                             "hwndValue":  4852074,
+                             "pid":  27656,
+                             "process":  "GTBox",
+                             "title":  "GTBox — 游戏翻译工作台",
+                             "cls":  "HwndWrapper[GTBox;;301d430d-1fe1-4712-bb3b-232e27d5e867]",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  true,
+                             "parent":  "0x0",
+                             "owner":  "0x0",
+                             "style":  "0x160F0000",
+                             "exStyle":  "0x00040100",
+                             "rect":  [
+                                          320,
+                                          110,
+                                          1280,
+                                          860
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1280,
+                                            860
+                                        ],
+                             "clientScreen":  [
+                                                  320,
+                                                  110,
+                                                  1280,
+                                                  860
+                                              ]
+                         }
+                     ],
+    "hostChildren":  [
+                         {
+                             "hwnd":  "0x630A22",
+                             "hwndValue":  6490658,
+                             "pid":  27656,
+                             "process":  "GTBox",
+                             "title":  "",
+                             "cls":  "Static",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  false,
+                             "parent":  "0x4308FC",
+                             "owner":  "0x0",
+                             "style":  "0x56000000",
+                             "exStyle":  "0x00000000",
+                             "rect":  [
+                                          328,
+                                          140,
+                                          1264,
+                                          822
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1264,
+                                            822
+                                        ],
+                             "clientScreen":  [
+                                                  328,
+                                                  140,
+                                                  1264,
+                                                  822
+                                              ]
+                         },
+                         {
+                             "hwnd":  "0x290C42",
+                             "hwndValue":  2690114,
+                             "pid":  29908,
+                             "process":  "Game",
+                             "title":  "Sayoko ~ The Summer we Wished Upon the Stars ~",
+                             "cls":  "RGSS Player",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  false,
+                             "parent":  "0x630A22",
+                             "owner":  "0x0",
+                             "style":  "0x56000000",
+                             "exStyle":  "0x00000000",
+                             "rect":  [
+                                          422,
+                                          140,
+                                          1075,
+                                          822
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1075,
+                                            822
+                                        ],
+                             "clientScreen":  [
+                                                  422,
+                                                  140,
+                                                  1075,
+                                                  822
+                                              ]
+                         }
+                     ],
+    "hostDescendants":  [
+                            {
+                                "hwndValue":  6490658,
+                                "hwnd":  "0x630A22",
+                                "pid":  27656,
+                                "tid":  25500,
+                                "cls":  "Static",
+                                "title":  "",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  1,
+                                "parent":  "0x4308FC",
+                                "owner":  "0x0",
+                                "rootOwner":  "0x4308FC",
+                                "style":  "0x56000000",
+                                "exStyle":  "0x00000000",
+                                "rect":  [
+                                             328,
+                                             140,
+                                             1264,
+                                             822
+                                         ],
+                                "client":  [
+                                               1264,
+                                               822
+                                           ],
+                                "clientOrigin":  [
+                                                     328,
+                                                     140
+                                                 ],
+                                "aspect":  1.5377128953771289,
+                                "clientAspect":  1.5377128953771289
+                            },
+                            {
+                                "hwndValue":  2690114,
+                                "hwnd":  "0x290C42",
+                                "pid":  29908,
+                                "tid":  9372,
+                                "cls":  "RGSS Player",
+                                "title":  "Sayoko ~ The Summer we Wished Upon the Stars ~",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  2,
+                                "parent":  "0x630A22",
+                                "owner":  "0x0",
+                                "rootOwner":  "0x4308FC",
+                                "style":  "0x56000000",
+                                "exStyle":  "0x00000000",
+                                "rect":  [
+                                             422,
+                                             140,
+                                             1075,
+                                             822
+                                         ],
+                                "client":  [
+                                               1075,
+                                               822
+                                           ],
+                                "clientOrigin":  [
+                                                     422,
+                                                     140
+                                                 ],
+                                "aspect":  1.3077858880778588,
+                                "clientAspect":  1.3077858880778588
+                            }
+                        ],
+    "aspectGamePid":  29908,
+    "aspectGameTree":  [
+                           {
+                               "hwndValue":  2427966,
+                               "hwnd":  "0x250C3E",
+                               "pid":  29908,
+                               "tid":  23056,
+                               "cls":  "Static",
+                               "title":  "GroupyListen29908",
+                               "visible":  false,
+                               "iconic":  false,
+                               "zoomed":  false,
+                               "enabled":  true,
+                               "topLevel":  true,
+                               "depth":  0,
+                               "parent":  "0x0",
+                               "owner":  "0x0",
+                               "rootOwner":  "0x250C3E",
+                               "style":  "0x84000001",
+                               "exStyle":  "0x080000A0",
+                               "rect":  [
+                                            -16000,
+                                            -16000,
+                                            0,
+                                            0
+                                        ],
+                               "client":  [
+                                              0,
+                                              0
+                                          ],
+                               "clientOrigin":  [
+                                                    -16000,
+                                                    -16000
+                                                ],
+                               "aspect":  0,
+                               "clientAspect":  0
+                           },
+                           {
+                               "hwndValue":  7473366,
+                               "hwnd":  "0x7208D6",
+                               "pid":  29908,
+                               "tid":  9372,
+                               "cls":  "MSCTFIME UI",
+                               "title":  "MSCTFIME UI",
+                               "visible":  false,
+                               "iconic":  false,
+                               "zoomed":  false,
+                               "enabled":  false,
+                               "topLevel":  true,
+                               "depth":  0,
+                               "parent":  "0x59092E",
+                               "owner":  "0x59092E",
+                               "rootOwner":  "0x4308FC",
+                               "style":  "0x8C000000",
+                               "exStyle":  "0x00000000",
+                               "rect":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                               "client":  [
+                                              0,
+                                              0
+                                          ],
+                               "clientOrigin":  [
+                                                    0,
+                                                    0
+                                                ],
+                               "aspect":  0,
+                               "clientAspect":  0
+                           },
+                           {
+                               "hwndValue":  5835054,
+                               "hwnd":  "0x59092E",
+                               "pid":  29908,
+                               "tid":  9372,
+                               "cls":  "IME",
+                               "title":  "Default IME",
+                               "visible":  false,
+                               "iconic":  false,
+                               "zoomed":  false,
+                               "enabled":  false,
+                               "topLevel":  true,
+                               "depth":  0,
+                               "parent":  "0x290C42",
+                               "owner":  "0x290C42",
+                               "rootOwner":  "0x4308FC",
+                               "style":  "0x8C000000",
+                               "exStyle":  "0x00000000",
+                               "rect":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                               "client":  [
+                                              0,
+                                              0
+                                          ],
+                               "clientOrigin":  [
+                                                    0,
+                                                    0
+                                                ],
+                               "aspect":  0,
+                               "clientAspect":  0
+                           },
+                           {
+                               "hwndValue":  3410982,
+                               "hwnd":  "0x340C26",
+                               "pid":  29908,
+                               "tid":  23056,
+                               "cls":  "IME",
+                               "title":  "Default IME",
+                               "visible":  false,
+                               "iconic":  false,
+                               "zoomed":  false,
+                               "enabled":  false,
+                               "topLevel":  true,
+                               "depth":  0,
+                               "parent":  "0x250C3E",
+                               "owner":  "0x250C3E",
+                               "rootOwner":  "0x250C3E",
+                               "style":  "0x8C000000",
+                               "exStyle":  "0x00000000",
+                               "rect":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                               "client":  [
+                                              0,
+                                              0
+                                          ],
+                               "clientOrigin":  [
+                                                    0,
+                                                    0
+                                                ],
+                               "aspect":  0,
+                               "clientAspect":  0
+                           }
+                       ],
+    "foreground":  "0x290C42"
+}

@@ -20,7 +20,7 @@
 - 默认且唯一主窗口是新的 `ConstructivistShellWindow`（构成主义/包豪斯纸墨语言：墨色侧栏、红 GT 块、01–05 编号导航、直角粗墨边）。旧 `MainWindow.xaml`、旧 `HostOverlayWindow` 与旧 `MapPopupWindow` 已从工作区删除，仅在 Git 历史保留。
 - 六个主页面：01 游戏库（搜索/状态筛选/真实进度卡片、自定义标签库/筛选、扫描文件夹进度条与取消、方形“更多”菜单：打标签… / 日区启动 / 删除仅移库）、02 翻译中心（四筛选+计数、搜索、译文行可直接改并失焦保存、进度卡、漏翻检查）、03 术语表（本游戏/通用、编辑、批量启用停用/锁定解锁/删除、导入导出/冲突/替换旧译法）、04 工具箱（外部文件、存档修改+作弊插件、PCK 工具、Unity 汉化包、原生内存、译文清洗全部真实页签）、05 设置（翻译引擎/运行参数/数据与备份/外观与字体/本地服务五分区）、06 更新与关于。
 - 运行时覆盖层为新 `ConstructivistHostOverlayWindow`：Electron、Native、Runtime 三处宿主均使用它；含悬浮 GT 按钮（拖动/吸附/位置持久化/透明度/大小/自动淡出/隐藏按钮保留热键/自定义热键）、运行/状态/修改/日志/地图页、实时动作与状态、MV/MZ 快速修改器、地图网格摘要+事件筛选+坐标传送、04E 独立小地图浮窗、04K 首用引导。支持 `Ctrl+K`（或侧栏“命令面板”按钮）打开命令面板。
-- 验证：1.87.21 最新 selftest **1399/1399**（Debug）；游戏库 UIA 验收 25/0/0 为跨两次实跑聚合；自研日区启动六项探针（原生 x64/x86、.NET Framework 4.8 x64/x86、.NET 8 x64/x86）全部通过，托管目标为实验性；真实 MV/Godot 回归与未验证边界见 `docs\P0真机验收-2026-12-16.md` 与 `docs\evidence` 下最新报告。
+- 验证：1.87.22 最新 selftest **1399/1399**（Debug）；游戏库 UIA 验收 25/0/0 为跨两次实跑聚合；自研日区启动六项探针（原生 x64/x86、.NET Framework 4.8 x64/x86、.NET 8 x64/x86）全部通过，托管目标为实验性；真实 MV/Godot 回归与未验证边界见 `docs\P0真机验收-2026-12-16.md` 与 `docs\evidence` 下最新报告。
 - 控制入口：无参数启动新 Shell；`--new-frontend` 同；`--new-overlay-runtime-preview` 启动新覆盖层演示冒烟（env `GTBOX_NEW_OVERLAY_OPEN=1` 展开，`GTBOX_NEW_OVERLAY_TAB=run|state|cheat|log|map`，`GTBOX_NEW_OVERLAY_MAP_FILTER=0..4`，`GTBOX_NEW_OVERLAY_MINIMAP=1`，`GTBOX_NEW_OVERLAY_SKIP_GUIDE=1`）。
 
 ---
@@ -84,7 +84,7 @@
 
 ## 快速开始
 
-1. 解压 `GTBox-1.87.21-win-x64.zip`，双击 `GTBox.exe`
+1. 解压 `GTBox-1.87.22-win-x64.zip`，双击 `GTBox.exe`
 2. 把游戏的 `Game.exe`（或整个游戏文件夹）拖进窗口
 3. 「翻译中心」→ 选目标语言与引擎 → 点流程条第 1 步「提取」
 4. 先用「MyMemory（免费）」试翻看效果，满意后到「设置」填 DeepSeek API Key，换引擎全量翻译
@@ -190,8 +190,8 @@ GTBox/
 
 ## 下载
 
-- 安装版（推荐，支持自动更新）：[GTBox-1.87.21-Setup.exe](https://github.com/FunnyGold/GTBox/releases/latest)
-- 绿色版（解压即用，不自动升级）：[GTBox-1.87.21-win-x64.zip](https://github.com/FunnyGold/GTBox/releases/latest)
+- 安装版（推荐，支持自动更新）：[GTBox-1.87.22-Setup.exe](https://github.com/FunnyGold/GTBox/releases/latest)
+- 绿色版（解压即用，不自动升级）：[GTBox-1.87.22-win-x64.zip](https://github.com/FunnyGold/GTBox/releases/latest)
 
 安装版会自己检查更新：启动 3 秒后静默比对 `gtbox-update.json`，发现新版弹窗显示说明，
 一键下载 → SHA-256 校验 → 静默升级 → 自动重启。绿色版只会打开下载页，不会偷偷装到别处。

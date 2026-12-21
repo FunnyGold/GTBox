@@ -1,0 +1,5 @@
+08:17:00.082 裸启动 E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\electron-sunmeadow\Sunmeadow Ranch.exe PID=29372 cwd=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\electron-sunmeadow (APPDATA 隔离到 E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\runtime\home\electron-sunmeadow-direct\AppData\Roaming)
+08:17:01.008 t+0.9s rootAlive=True live=29372 tracked=29372 windows=0 dialogs=0
+08:17:01.623 t+1.5s rootAlive=False live= tracked=29372 windows=0 dialogs=0
+08:17:02.786 t+2.7s 进程树（含子进程宽限重查）已全部退出
+08:17:03.112 裸启动未存活：全部进程退出，rootExitCode=0，总耗时 2.67s

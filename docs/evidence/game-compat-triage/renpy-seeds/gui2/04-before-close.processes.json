@@ -1,0 +1,16 @@
+[
+    {
+        "ProcessId":  22360,
+        "ParentProcessId":  27892,
+        "Name":  "GTBox.exe",
+        "ExecutablePath":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\app\\GTBox.exe",
+        "CommandLine":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\app\\GTBox.exe\""
+    },
+    {
+        "ProcessId":  24876,
+        "ParentProcessId":  22360,
+        "Name":  "seeds-of-chaos.exe",
+        "ExecutablePath":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\renpy-seeds\\seeds-of-chaos.exe",
+        "CommandLine":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\renpy-seeds\\seeds-of-chaos.exe\""
+    }
+]

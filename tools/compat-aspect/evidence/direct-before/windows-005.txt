@@ -1,0 +1,13 @@
+t+0.99s windows (pid 28368; all top-level + descendants incl. hidden):
+TOP hwnd=0x260B2A pid=28368 tid=31024 cls='TPUtilWindow' title='' vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x260B2A style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0
+TOP hwnd=0x1D0C48 pid=28368 tid=31024 cls='TPUtilWindow' title='' vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x1D0C48 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0
+TOP hwnd=0x170BEA pid=28368 tid=31024 cls='TPUtilWindow' title='' vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x170BEA style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0
+TOP hwnd=0x4C0B4E pid=28368 tid=31024 cls='TTVPWindowForm' title='Taimanin Yukikaze' vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x5D0866 rootOwner=0x4C0B4E style=0x06CA0000 ex=0x00010100 rect=26,26,1034,834 client=1028x772 clientOrigin=29,85
+  SUB hwnd=0x230BCE pid=28368 tid=31024 cls='TScrollBox' title='' vis=False iconic=False zoomed=False enabled=True top=False depth=1 parent=0x4C0B4E owner=0x0 rootOwner=0x4C0B4E style=0x46000000 ex=0x00010200 rect=29,85,1028,772 client=1024x768 clientOrigin=31,87
+TOP hwnd=0x250B3E pid=28368 tid=31024 cls='TTVPMainForm' title='媑棦媑棦 Control' vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x5D0866 rootOwner=0x250B3E style=0x06C80000 ex=0x00000180 rect=182,182,137,51 client=131x22 clientOrigin=185,208
+TOP hwnd=0x5B0AF8 pid=28368 tid=31024 cls='TPUtilWindow' title='' vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x5B0AF8 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0
+TOP hwnd=0x4F09D6 pid=28368 tid=31024 cls='TPUtilWindow' title='' vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x4F09D6 style=0x84000000 ex=0x00000080 rect=0,0,0,0 client=0x0 clientOrigin=0,0
+TOP hwnd=0x5D0866 pid=28368 tid=31024 cls='TApplication' title='Taimanin Yukikaze' vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x5D0866 style=0x84CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566
+TOP hwnd=0x300B96 pid=28368 tid=31024 cls='IME' title='Default IME' vis=False iconic=False zoomed=False enabled=False top=True depth=0 parent=0x5D0866 owner=0x5D0866 rootOwner=0x5D0866 style=0x8C000000 ex=0x00000000 rect=0,0,0,0 client=0x0 clientOrigin=0,0
+# system TTVPWindowForm/TApplication not in pid#
+

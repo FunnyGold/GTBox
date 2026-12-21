@@ -1,0 +1,123 @@
+[
+    {
+        "type":  "Window",
+        "name":  "GTBox 覆盖层",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1514,
+        "top":  194,
+        "width":  64,
+        "height":  44
+    },
+    {
+        "type":  "Text",
+        "name":  "GT",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1533,
+        "top":  206,
+        "width":  26,
+        "height":  20
+    },
+    {
+        "type":  "Custom",
+        "name":  "",
+        "aid":  "Root",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  320,
+        "top":  110,
+        "width":  1280,
+        "height":  28
+    },
+    {
+        "type":  "Text",
+        "name":  "GT",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  332,
+        "top":  119,
+        "width":  12,
+        "height":  9
+    },
+    {
+        "type":  "Text",
+        "name":  "seeds-of-chaos-0.4.16-pc",
+        "aid":  "HeadingText",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  354,
+        "top":  116,
+        "width":  902,
+        "height":  14
+    },
+    {
+        "type":  "Text",
+        "name":  "原生窗口嵌入（按引擎准备运行时翻译）",
+        "aid":  "SubheadingText",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1266,
+        "top":  116,
+        "width":  198,
+        "height":  14
+    },
+    {
+        "type":  "Button",
+        "name":  "最小化",
+        "aid":  "MinButton",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1474,
+        "top":  110,
+        "width":  42,
+        "height":  26
+    },
+    {
+        "type":  "Button",
+        "name":  "最大化",
+        "aid":  "MaxButton",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1516,
+        "top":  110,
+        "width":  42,
+        "height":  26
+    },
+    {
+        "type":  "Button",
+        "name":  "关闭",
+        "aid":  "CloseButton",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1558,
+        "top":  110,
+        "width":  42,
+        "height":  26
+    },
+    {
+        "type":  "Pane",
+        "name":  "",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  328,
+        "top":  140,
+        "width":  1264,
+        "height":  822
+    },
+    {
+        "type":  "Pane",
+        "name":  "",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  328,
+        "top":  140,
+        "width":  1264,
+        "height":  822
+    }
+]

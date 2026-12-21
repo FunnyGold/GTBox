@@ -34,7 +34,11 @@ public sealed class XUnityBackendServer : IDisposable
     private long _misses;
     private int _missStatus = 200;
 
-    /// <summary>没命中时返回的 HTTP 状态码。200=原样返回；503=让 XUnity 别缓存（补译后重启即生效）。</summary>
+    /// <summary>
+    /// 没命中时返回的 HTTP 状态码。200=原样返回原文（XUnity 不会停翻，但会写「原文=原文」自缓存占位，
+    /// 用 UnityXUnity.Import 回填 + Export 清理）；503=空体让 XUnity 不缓存，但 XUnity 5.6.1 连续 5 次失败
+    /// 会 Shutting down translator endpoint（实测主菜单 9 个未命中即停翻），只建议给已翻完的词典用。
+    /// </summary>
     public int MissStatus
     {
         get => _missStatus;

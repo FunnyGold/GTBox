@@ -1,0 +1,16 @@
+{
+  "GameId": "986ec39d1ea81ded96952ee4f29d16b0",
+  "SourceExe": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot\\samples\\sachiko\\SachikoNoKoufukuron.exe",
+  "SourcePack": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot\\samples\\sachiko\\SachikoNoKoufukuron.exe",
+  "RunExe": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-visual\\data-ext\\godot-run\\986ec39d1ea81ded96952ee4f29d16b0\\SachikoNoKoufukuron.exe",
+  "Copied": [
+    "SachikoNoKoufukuron.exe"
+  ],
+  "SafeTextOnly": true,
+  "ValuesChanged": 657,
+  "FilesChanged": 8,
+  "ChangedPaths": [
+    "SachikoNoKoufukuron.exe"
+  ],
+  "BuiltAt": "2026-12-21T08:19:16+08:00"
+}

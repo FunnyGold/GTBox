@@ -1,0 +1,19 @@
+09:22:54.676 GTBox(Debug隔离构建) 启动 PID=17628 data=E:\Downloads\DeepSeek\gtbox-compat-20261221\launcher-embed-fix\runtime\data\vxace-sayoko-real1
+09:22:57.043 主窗出现 t+2.3s：hwnd=0x3E0886 pid=17628(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;331075d0-2dbe-4f80-a635-b4d8d9a9ea8f]' title='GTBox — 游戏翻译工作台' parent=0x0
+09:23:00.456 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+09:23:01.283 UIA 点击「注入运行」=True
+09:23:02.883 t+1.60s GTBox 顶层新窗口：hwnd=0x180C56 pid=17628(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;6b4eafb9-5bce-4ce3-b071-f69c88569178]' title='GTBox · sayoko' parent=0x0
+09:23:02.888 宿主窗口出现 t+1.60s hwnd=0x180C56
+09:23:03.414 t+2.13s 游戏进程出现 PID=17676 parent=17628 path='E:\Downloads\DeepSeek\gtbox-compat-20261221\launcher-embed-fix\runtime\games\vxace-sayoko\Game.exe' cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\launcher-embed-fix\runtime\games\vxace-sayoko\Game.exe"'
+09:23:09.333 t+8.05s 宿主内出现游戏子窗口：hwnd=0x1100810 pid=17676(Game) vis=True icon=False rect=422,140,1075,822 client=1075x822 class='RGSS Player' title='Sayoko ~ The Summer we Wished Upon the Stars ~' parent=0xA60BAC
+09:23:13.358 t+12.06s 宿主截图 meanLuma=204.99 std=50.32 darkRatio=0.0001 colors=1436; OCR(len=48)=已 酐 丿 ： 父 二 0 50E 厶 0 The · s 认 e 么 巧 0 〗 OOFAGS
+09:23:13.511 宿主按钮：最小化 | 最大化 | 关闭
+09:23:13.513 宿主文本前60：GT | sayoko | 已嵌入（父窗口 0xA60BAC）
+09:23:13.885 GTBox 日志关键行：
+[09:23:01] INFO  [接管检查] 扫描 258 个进程，可读路径 242，同名 0，未命中 Game.exe
+[09:23:01] INFO  [启动器追踪] 启动前快照：可见进程 258 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）
+[09:23:08] INFO  嵌入宽高比：客户区 1.308，窗口 1.236，启动 1.778 → 按原生比例等比
+09:23:14.562 关闭测试：向嵌入的游戏窗口 0x1100810（pid=17676 title='Sayoko ~ The Summer we Wished Upon the Stars ~'）发 WM_CLOSE sent=True
+09:23:14.917 第一轮关闭观察：gameGoneMs=69 hostGoneMs=258 mainForegroundMs=258 aliveGamePids= hostAlive=False mainFg=True
+09:23:14.994 关闭后最终：aliveGamePids= hostStillAlive=False mainAfter.visible=True isForeground=True fg='GTBox — 游戏翻译工作台' pid=17628
+09:23:16.660 关闭后主窗按钮数=18

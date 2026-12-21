@@ -1,0 +1,289 @@
+{
+    "key":  "bscript-oni",
+    "engine":  "bsscript",
+    "title":  "鬼父～愛娘強制発情～",
+    "exe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\bscript-oni\\oni.exe",
+    "at":  "2026-12-21T08:14:34.3548625+08:00",
+    "status":  "alive-no-window",
+    "rootPid":  27480,
+    "rootExitCode":  null,
+    "window":  null,
+    "windowsSeen":  [
+                        {
+                            "atSec":  1.1,
+                            "hwnd":  "0xF605E6",
+                            "pid":  27480,
+                            "process":  "oni",
+                            "cls":  "#32770",
+                            "title":  "妋擣",
+                            "rect":  [
+                                         828,
+                                         474,
+                                         270,
+                                         185
+                                     ],
+                            "client":  [
+                                           831,
+                                           500,
+                                           264,
+                                           156
+                                       ]
+                        },
+                        {
+                            "atSec":  2.7,
+                            "hwnd":  "0xF705E6",
+                            "pid":  27480,
+                            "process":  "oni",
+                            "cls":  "#32770",
+                            "title":  "error",
+                            "rect":  [
+                                         847,
+                                         490,
+                                         232,
+                                         153
+                                     ],
+                            "client":  [
+                                           850,
+                                           516,
+                                           226,
+                                           124
+                                       ]
+                        },
+                        {
+                            "atSec":  4.1,
+                            "hwnd":  "0xD0C1C",
+                            "pid":  27480,
+                            "process":  "oni",
+                            "cls":  "#32770",
+                            "title":  "婼晝",
+                            "rect":  [
+                                         816,
+                                         482,
+                                         295,
+                                         169
+                                     ],
+                            "client":  [
+                                           819,
+                                           508,
+                                           289,
+                                           140
+                                       ]
+                        }
+                    ],
+    "childPids":  [
+
+                  ],
+    "dialogsSeen":  [
+                        {
+                            "hwnd":  "0xF605E6",
+                            "hwndValue":  16123366,
+                            "title":  "妋擣",
+                            "rect":  [
+                                         828,
+                                         474,
+                                         270,
+                                         185
+                                     ],
+                            "texts":  [
+                                          "棉ń競塘競饙s偄傑偡丅\n妋擣偵1乣2暘傎偳偐偐傞応崌偑偁傝傑偡丅\nOK无垒傪墴偟丄偟偽傜偔偍懸偪偔偩偝偄丅"
+                                      ],
+                            "decodedJa":  "ﾃﾞｨｽｸのﾁｪｯｸを行います。\n確認に1～2分ほどかかる場合があります。\nOKﾎﾞﾀﾝを押し、しばらくお待ちください。",
+                            "buttons":  [
+                                            {
+                                                "hwnd":  "0x4D0A0A",
+                                                "hwndValue":  5048842,
+                                                "text":  "确定",
+                                                "rect":  [
+                                                             989,
+                                                             616,
+                                                             88,
+                                                             28
+                                                         ]
+                                            }
+                                        ],
+                            "atSec":  1.2
+                        },
+                        {
+                            "hwnd":  "0xF705E6",
+                            "hwndValue":  16188902,
+                            "title":  "error",
+                            "rect":  [
+                                         847,
+                                         490,
+                                         232,
+                                         153
+                                     ],
+                            "texts":  [
+                                          "僎乕儉僨傿僗僋傪妋擣偱偒傑偣傫丅"
+                                      ],
+                            "decodedJa":  "ゲームディスクを確認できません。",
+                            "buttons":  [
+                                            {
+                                                "hwnd":  "0x4E0A0A",
+                                                "hwndValue":  5114378,
+                                                "text":  "确定",
+                                                "rect":  [
+                                                             969,
+                                                             600,
+                                                             88,
+                                                             28
+                                                         ]
+                                            }
+                                        ],
+                            "atSec":  2.7
+                        },
+                        {
+                            "hwnd":  "0xD0C1C",
+                            "hwndValue":  855068,
+                            "title":  "婼晝",
+                            "rect":  [
+                                         816,
+                                         482,
+                                         295,
+                                         169
+                                     ],
+                            "texts":  [
+                                          "无效的窗口句柄。\r\n : 僾儘僥僋僩偺擣徹偵幐攕偟傑偟偨丅"
+                                      ],
+                            "decodedJa":  "ﾎﾞﾐｧｵﾄｴｰｿﾚｾ莖奛｣\r\n : プロテクトの認証に失敗しました。",
+                            "buttons":  [
+                                            {
+                                                "hwnd":  "0x1A0B96",
+                                                "hwndValue":  1706902,
+                                                "text":  "确定",
+                                                "rect":  [
+                                                             999,
+                                                             608,
+                                                             88,
+                                                             28
+                                                         ]
+                                            }
+                                        ],
+                            "atSec":  4.1
+                        }
+                    ],
+    "dialogActions":  [
+                          {
+                              "atSec":  1.3,
+                              "hwnd":  "0xF605E6",
+                              "button":  "确定",
+                              "buttonHwnd":  "0x4D0A0A",
+                              "sent":  true,
+                              "method":  "BM_CLICK"
+                          },
+                          {
+                              "atSec":  2.7,
+                              "hwnd":  "0xF705E6",
+                              "button":  "确定",
+                              "buttonHwnd":  "0x4E0A0A",
+                              "sent":  true,
+                              "method":  "BM_CLICK"
+                          }
+                      ],
+    "screenshot":  "",
+    "ocrText":  "",
+    "pixels":  null,
+    "close":  {
+                  "at":  "2026-12-21T08:15:08.7962746+08:00",
+                  "sent":  true,
+                  "exited":  true,
+                  "elapsedMs":  347,
+                  "forcedKill":  false,
+                  "residual":  [
+
+                               ],
+                  "windowsAfter":  [
+
+                                   ],
+                  "dialogsAfter":  [
+
+                                   ],
+                  "rootExitCode":  -1
+              },
+    "rootExited":  false,
+    "alivePidsAtEnd":  [
+                           27480
+                       ],
+    "observeSeconds":  32.47,
+    "trackedPids":  [
+                        27480
+                    ],
+    "dialog":  {
+                   "window":  {
+                                  "hwnd":  "0xD0C1C",
+                                  "hwndValue":  855068,
+                                  "pid":  27480,
+                                  "process":  "oni",
+                                  "title":  "婼晝",
+                                  "cls":  "#32770",
+                                  "visible":  true,
+                                  "enabled":  true,
+                                  "iconic":  false,
+                                  "zoomed":  false,
+                                  "isTopLevel":  true,
+                                  "parent":  "0x0",
+                                  "owner":  "0x0",
+                                  "style":  "0x94C801C5",
+                                  "exStyle":  "0x00010101",
+                                  "rect":  [
+                                               816,
+                                               482,
+                                               295,
+                                               169
+                                           ],
+                                  "client":  [
+                                                 0,
+                                                 0,
+                                                 289,
+                                                 140
+                                             ],
+                                  "clientScreen":  [
+                                                       819,
+                                                       508,
+                                                       289,
+                                                       140
+                                                   ]
+                              },
+                   "info":  {
+                                "hwnd":  "0xD0C1C",
+                                "hwndValue":  855068,
+                                "title":  "婼晝",
+                                "rect":  [
+                                             816,
+                                             482,
+                                             295,
+                                             169
+                                         ],
+                                "texts":  [
+                                              "无效的窗口句柄。\r\n : 僾儘僥僋僩偺擣徹偵幐攕偟傑偟偨丅"
+                                          ],
+                                "decodedJa":  "ﾎﾞﾐｧｵﾄｴｰｿﾚｾ莖奛｣\r\n : プロテクトの認証に失敗しました。",
+                                "buttons":  [
+                                                {
+                                                    "hwnd":  "0x1A0B96",
+                                                    "hwndValue":  1706902,
+                                                    "text":  "确定",
+                                                    "rect":  [
+                                                                 999,
+                                                                 608,
+                                                                 88,
+                                                                 28
+                                                             ]
+                                                }
+                                            ]
+                            },
+                   "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\evidence\\bscript-oni\\direct\\dialog.png",
+                   "ocrText":  "无效的@二到枞",
+                   "pixels":  {
+                                  "width":  295,
+                                  "height":  169,
+                                  "meanLuma":  199.17,
+                                  "stdLuma":  89.97,
+                                  "darkRatio":  0.0123,
+                                  "nearWhiteRatio":  0.4628,
+                                  "distinctColors":  329,
+                                  "aspect":  1.7456
+                              }
+               },
+    "finishedAt":  "2026-12-21T08:15:09.5189815+08:00"
+}

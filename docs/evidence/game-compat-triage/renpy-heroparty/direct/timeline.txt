@@ -1,0 +1,5 @@
+08:17:42.626 裸启动 E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\renpy-heroparty\HeroPartyMustFall.exe PID=22964 cwd=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\renpy-heroparty (APPDATA 隔离到 E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\runtime\home\renpy-heroparty-direct\AppData\Roaming)
+08:17:42.943 t+0.3s 发现子进程 PID=1736 HeroPartyMustFall.exe cmd="E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\renpy-heroparty\\lib\\windows-i686\\HeroPartyMustFall.exe"
+08:17:43.197 t+0.6s rootAlive=False live=1736 tracked=22964,1736 windows=0 dialogs=0
+08:17:57.725 裸启动存活但未找到可见主窗口（PID=1736），总耗时 14.58s
+08:17:57.728 没有可发送 WM_CLOSE 的窗口，保留结果供人工判断

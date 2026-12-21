@@ -1,0 +1,46 @@
+// GTBox 导出的 XUnity.AutoTranslator 译文表
+// 游戏：game    目标语言：zh-CN    导出：2026-12-21 08:40
+// 用法：把这一整个 Translation 目录放到  BepInEx\Translation\  下（或游戏根目录\Translation\），
+//       游戏里 XUnity 的语言设置选对应的 zh-CN，重启游戏即生效。
+// 注意：游戏里第一次运行需要 XUnity 已完成初始化；同一条原文只写一次。
+1. Empty=【GT译】1. Empty
+1280 x 720 @ 60Hz=【GT译】1280 x 720 @ 60Hz
+2. Empty=【GT译】2. Empty
+3. Empty=【GT译】3. Empty
+4. Empty=【GT译】4. Empty
+5. Empty=【GT译】5. Empty
+6. Empty=【GT译】6. Empty
+7. Empty=【GT译】7. Empty
+8. Empty=【GT译】8. Empty
+9. Empty=【GT译】9. Empty
+BASIC=【GT译】BASIC
+BASIC SETTINGS=【GT译】BASIC SETTINGS
+CG GALLERY=【GT译】CG GALLERY
+CLOSE=【GT译】CLOSE
+CONTINUE=【GT译】CONTINUE
+CREDITS=【GT译】CREDITS
+Copyright © 2019 NTRMAN, All Rights Reserved.=【GT译】Copyright © 2019 NTRMAN, All Rights Reserved.
+EXIT=【GT译】EXIT
+EXTERNAL SCRIPTS=【GT译】EXTERNAL SCRIPTS
+English=【GT译】English
+Enter text...=【GT译】Enter text...
+LOAD=【GT译】LOAD
+Language=【GT译】Language
+NEW GAME=【GT译】NEW GAME
+NO=【GT译】NO
+Q.LOAD=【GT译】Q.LOAD
+QUICK LOAD=【GT译】QUICK LOAD
+RETURN=【GT译】RETURN
+Resolution=【GT译】Resolution
+SAVE=【GT译】SAVE
+SCENE GALLERY=【GT译】SCENE GALLERY
+SCRIPT NAVIGATOR=【GT译】SCRIPT NAVIGATOR
+SETTINGS=【GT译】SETTINGS
+SOUND=【GT译】SOUND
+SUBMIT=【GT译】SUBMIT
+Screen mode=【GT译】Screen mode
+TEXT=【GT译】TEXT
+W I P=【GT译】W I P
+Windowed=【GT译】Windowed
+YES=【GT译】YES
+v0.7a=【GT译】v0.7a

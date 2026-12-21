@@ -1,0 +1,16 @@
+[
+    {
+        "ProcessId":  28572,
+        "ParentProcessId":  24000,
+        "Name":  "GTBox.exe",
+        "ExecutablePath":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\app\\GTBox.exe",
+        "CommandLine":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\app\\GTBox.exe\""
+    },
+    {
+        "ProcessId":  27964,
+        "ParentProcessId":  28572,
+        "Name":  "Game.exe",
+        "ExecutablePath":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\vxace-sayoko\\Game.exe",
+        "CommandLine":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\vxace-sayoko\\Game.exe\""
+    }
+]

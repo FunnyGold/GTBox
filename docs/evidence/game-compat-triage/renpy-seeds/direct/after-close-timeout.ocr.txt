@@ -1,0 +1,9 @@
+ENGINE=zh-Hans-CN
+TEXT=Seeds of Chaos SEEDSoæHAOS S t a r t G a m e Help Load G a m e Quit G a m e OVL'NUS N 01 R E G A M 巧
+BOX	38	11	81	9	Seeds of Chaos
+BOX	87	394	945	94	SEEDSoæHAOS
+BOX	154	638	130	14	S t a r t G a m e
+BOX	194	705	54	22	Help
+BOX	465	635	126	17	Load G a m e
+BOX	775	706	124	20	Quit G a m e
+BOX	1371	887	192	13	OVL'NUS N 01 R E G A M 巧

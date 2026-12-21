@@ -1,0 +1,4 @@
+[injector] shm=Local\GTBoxGodotBridge_29180_33080921 maps=0 capture=E:\Downloads\DeepSeek\gtbox-compat-20261221\godot-visual\out\native-obs1\capture.jsonl
+[injector] pid=23956 self_x64=1 suspended=0 exe=E:\Downloads\DeepSeek\gtbox-compat-20261221\godot-visual\work\pone-runcopy\pone.exe
+[injector] [injector] CreateRemoteThread(LoadLibraryW): dispatched=1 exit=0x1BE70000 module_loaded=1 base=0x7FFE1BE70000 size=45056
+[injector] 

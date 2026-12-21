@@ -1,0 +1,3 @@
+{"index": 0, "t": 20.42, "op": "base", "arg": "", "hwnd": 2231202, "foreground": true, "shot": "step000-t20.4.png", "size": [1360, 795], "note": ""}
+{"index": 1, "t": 23.34, "op": "wait", "arg": "2", "hwnd": 2231202, "foreground": true, "shot": "step001-t23.3.png", "size": [1360, 795], "note": ""}
+{"index": 2, "t": 24.59, "op": "final", "arg": "", "hwnd": 2231202, "foreground": true, "shot": "step002-t24.6.png", "size": [1360, 795], "note": ""}

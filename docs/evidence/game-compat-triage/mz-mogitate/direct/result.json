@@ -1,0 +1,137 @@
+{
+    "key":  "mz-mogitate",
+    "engine":  "mz",
+    "title":  "Mogitate Bearing Fruit v1.01",
+    "exe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\mz-mogitate\\Game.exe",
+    "at":  "2026-12-21T08:15:45.7073535+08:00",
+    "status":  "alive",
+    "rootPid":  19884,
+    "rootExitCode":  null,
+    "window":  {
+                   "hwnd":  "0xC0C44",
+                   "hwndValue":  789572,
+                   "pid":  19884,
+                   "process":  "Game",
+                   "title":  "春花结实好时光 v1.01",
+                   "cls":  "Chrome_WidgetWin_1",
+                   "visible":  true,
+                   "enabled":  true,
+                   "iconic":  false,
+                   "zoomed":  false,
+                   "isTopLevel":  true,
+                   "parent":  "0x0",
+                   "owner":  "0x0",
+                   "style":  "0x16CF0000",
+                   "exStyle":  "0x00000100",
+                   "rect":  [
+                                544,
+                                208,
+                                832,
+                                663
+                            ],
+                   "client":  [
+                                  0,
+                                  0,
+                                  816,
+                                  655
+                              ],
+                   "clientScreen":  [
+                                        552,
+                                        208,
+                                        816,
+                                        655
+                                    ]
+               },
+    "windowsSeen":  [
+                        {
+                            "atSec":  2,
+                            "hwnd":  "0xC0C44",
+                            "pid":  19884,
+                            "process":  "Game",
+                            "cls":  "Chrome_WidgetWin_1",
+                            "title":  "春花结实好时光 v1.01",
+                            "rect":  [
+                                         544,
+                                         208,
+                                         832,
+                                         663
+                                     ],
+                            "client":  [
+                                           552,
+                                           208,
+                                           816,
+                                           655
+                                       ]
+                        }
+                    ],
+    "childPids":  [
+                      27756,
+                      28420,
+                      23756,
+                      15748,
+                      24788,
+                      13604,
+                      28428,
+                      15936
+                  ],
+    "dialogsSeen":  [
+
+                    ],
+    "dialogActions":  [
+
+                      ],
+    "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\evidence\\mz-mogitate\\direct\\start.png",
+    "ocrText":  "花 结 好 光 v1•01 重 新 开 始 继 续 游 戏 选 项 回 想 模 式 阅 读 我 结 束",
+    "pixels":  {
+                   "width":  832,
+                   "height":  663,
+                   "meanLuma":  168.05,
+                   "stdLuma":  73.54,
+                   "darkRatio":  0.0015,
+                   "nearWhiteRatio":  0.1693,
+                   "distinctColors":  1572,
+                   "aspect":  1.2549
+               },
+    "close":  {
+                  "at":  "2026-12-21T08:16:12.0035589+08:00",
+                  "sent":  true,
+                  "exited":  true,
+                  "elapsedMs":  483,
+                  "forcedKill":  false,
+                  "residual":  [
+
+                               ],
+                  "windowsAfter":  [
+
+                                   ],
+                  "dialogsAfter":  [
+
+                                   ],
+                  "rootExitCode":  0
+              },
+    "rootExited":  false,
+    "alivePidsAtEnd":  [
+                           19884,
+                           27756,
+                           28420,
+                           23756,
+                           15748,
+                           24788,
+                           13604,
+                           28428,
+                           15936
+                       ],
+    "observeSeconds":  23.07,
+    "trackedPids":  [
+                        19884,
+                        27756,
+                        28420,
+                        23756,
+                        15748,
+                        24788,
+                        13604,
+                        28428,
+                        15936
+                    ],
+    "finishedAt":  "2026-12-21T08:16:13.0886531+08:00"
+}

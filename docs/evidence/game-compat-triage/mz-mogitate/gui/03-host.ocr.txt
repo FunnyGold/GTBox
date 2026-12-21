@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=Mogitate Bearing Fruit v 1 刀 1
+BOX	35	8	184	11	Mogitate Bearing Fruit v 1 刀 1

@@ -1,0 +1,44 @@
+=== frame #0 op=base arg= shot=step000-t7.1.png diff_base=0
+=== frame #6 op=point arg=30,502 shot=step006-t13.4.png diff_base=88133
+--- ocr_zh ---
+ENGINE=zh-Hans-CN
+TEXT=rullscreen Ask Pen Type Tooltips Monoc. NPCS Npc Opacity MaSter Volume BGM Volume 5 尸 × Volume Voice Volume
+BOX	179	391	75	12	rullscreen
+BOX	179	428	99	16	Ask Pen Type
+BOX	179	465	59	16	Tooltips
+BOX	179	502	93	12	Monoc. NPCS
+BOX	204	535	92	15	Npc Opacity
+BOX	350	391	111	13	MaSter Volume
+BOX	359	440	92	13	BGM Volume
+BOX	359	487	89	13	5 尸 × Volume
+BOX	359	535	97	13	Voice Volume
+--- ocr_en ---
+ENGINE=en-US
+TEXT=Fullscreen Ask Pen Type Tooltips Monoc. NPCs Npc Opacity Master Volume BGM Volume SPX Volume Voice Volume
+BOX	179	391	75	12	Fullscreen
+BOX	179	428	99	16	Ask Pen Type
+BOX	179	465	59	16	Tooltips
+BOX	179	502	93	12	Monoc. NPCs
+BOX	204	535	92	15	Npc Opacity
+BOX	350	391	111	13	Master Volume
+BOX	359	440	92	13	BGM Volume
+BOX	359	487	89	13	SPX Volume
+BOX	359	535	97	13	Voice Volume
+=== frame #13 op=point arg=86,524 shot=step013-t20.8.png diff_base=57133
+--- ocr_zh ---
+ENGINE=zh-Hans-CN
+TEXT=Po 仳
+BOX	16	48	26	10	Po 仳
+--- ocr_en ---
+ENGINE=en-US
+TEXT=pone
+BOX	16	48	26	10	pone
+=== frame #17 op=point arg=58,546 shot=step017-t24.9.png diff_base=162595
+--- ocr_zh ---
+ENGINE=zh-Hans-CN
+TEXT=
+--- ocr_en ---
+ENGINE=en-US
+TEXT=lign tne hide
+BOX	188	474	86	18	lign tne
+BOX	47	544	68	25	hide

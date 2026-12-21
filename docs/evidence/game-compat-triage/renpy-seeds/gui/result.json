@@ -1,0 +1,209 @@
+{
+    "key":  "renpy-seeds",
+    "engine":  "renpy",
+    "title":  "seeds-of-chaos-0.4.16-pc",
+    "at":  "2026-12-21T08:34:40.8753762+08:00",
+    "tag":  "gui",
+    "closeMode":  "game",
+    "status":  "ran",
+    "main":  {
+                 "hwnd":  "0x3C0996",
+                 "hwndValue":  3934614,
+                 "pid":  7272,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;da77ae4e-574b-4bfe-8670-5af9892452a1]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "overlay":  {
+                    "hwnd":  "0xB0C32",
+                    "hwndValue":  724018,
+                    "pid":  7272,
+                    "process":  "GTBox",
+                    "title":  "GTBox 覆盖层",
+                    "cls":  "HwndWrapper[GTBox;;b359662f-7072-43e4-b6a8-684117837470]",
+                    "visible":  true,
+                    "enabled":  true,
+                    "iconic":  false,
+                    "zoomed":  false,
+                    "isTopLevel":  true,
+                    "parent":  "0x0",
+                    "owner":  "0x2C0B8A",
+                    "style":  "0x16080000",
+                    "exStyle":  "0x00080000",
+                    "rect":  [
+                                 1514,
+                                 194,
+                                 64,
+                                 44
+                             ],
+                    "client":  [
+                                   0,
+                                   0,
+                                   64,
+                                   44
+                               ],
+                    "clientScreen":  [
+                                         1514,
+                                         194,
+                                         64,
+                                         44
+                                     ]
+                },
+    "host":  {
+                 "hwnd":  "0x2C0B8A",
+                 "hwndValue":  2886538,
+                 "pid":  7272,
+                 "process":  "GTBox",
+                 "title":  "GTBox · seeds-of-chaos-0.4.16-pc",
+                 "cls":  "HwndWrapper[GTBox;;c4d21927-2838-420c-b88e-7a2ad0e343ef]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x3C0996",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "embedded":  null,
+    "gameProcs":  [
+                      {
+                          "atSec":  1.5,
+                          "pid":  26048,
+                          "ppid":  7272,
+                          "name":  "seeds-of-chaos.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\renpy-seeds\\seeds-of-chaos.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\renpy-seeds\\seeds-of-chaos.exe\""
+                      }
+                  ],
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  0.6,
+                                "hwnd":  "0x2C0B8A",
+                                "cls":  "HwndWrapper[GTBox;;c4d21927-2838-420c-b88e-7a2ad0e343ef]",
+                                "title":  "GTBox · seeds-of-chaos-0.4.16-pc",
+                                "rect":  [
+                                             320,
+                                             110,
+                                             1280,
+                                             860
+                                         ],
+                                "pid":  7272,
+                                "owner":  "0x3C0996"
+                            }
+                        ],
+    "dialogs":  [
+
+                ],
+    "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\evidence\\renpy-seeds\\gui\\03-host.png",
+    "ocrText":  "0 edS-Of-ChaOS-O.4.16-pc 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+    "pixels":  {
+                   "width":  1280,
+                   "height":  860,
+                   "meanLuma":  234.63,
+                   "stdLuma":  29.4,
+                   "darkRatio":  0,
+                   "nearWhiteRatio":  0,
+                   "distinctColors":  51,
+                   "aspect":  1.4884
+               },
+    "close":  {
+                  "closeMode":  "game",
+                  "gamePidsBeforeClose":  [
+                                              26048
+                                          ],
+                  "action":  "host-UIA-关闭 0x2C0B8A",
+                  "sent":  true,
+                  "actionAt":  "2026-12-21T08:34:59.7793434+08:00",
+                  "observeMs":  10020,
+                  "gameGoneMs":  4394,
+                  "hostGoneMs":  242,
+                  "mainForegroundMs":  261,
+                  "gameConfirmDialogs":  [
+
+                                         ],
+                  "gameExitedAfterGameClose":  true,
+                  "hostExitedAfterGameClose":  true,
+                  "returnedToMain":  true,
+                  "aliveGamePidsAfter":  [
+
+                                         ],
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x3C0996",
+                                          "pid":  7272,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "hostStillAlive":  [
+
+                                     ],
+                  "mainButtonsAfterCount":  18
+              },
+    "appPid":  7272,
+    "clickedInjectRun":  true,
+    "wait":  {
+                 "elapsedSec":  11.27,
+                 "hostAtSec":  0.6021369,
+                 "embeddedAtSec":  -1,
+                 "firstGameProcAtSec":  1.4831355,
+                 "observed":  true
+             },
+    "hostSeen":  true,
+    "embeddedSeen":  false,
+    "finishedAt":  "2026-12-21T08:35:12.0216211+08:00",
+    "leftPidsByFinally":  [
+
+                          ]
+}

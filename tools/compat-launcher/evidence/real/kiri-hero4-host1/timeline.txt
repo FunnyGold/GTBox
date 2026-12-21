@@ -1,0 +1,23 @@
+09:21:12.337 GTBox(Debug隔离构建) 启动 PID=25744 data=E:\Downloads\DeepSeek\gtbox-compat-20261221\launcher-embed-fix\runtime\data\kiri-hero4-host1
+09:21:14.391 主窗出现 t+2.0s：hwnd=0xA20AB0 pid=25744(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;24bbe83c-88df-4bfa-8f75-f9faffd4c2d3]' title='GTBox — 游戏翻译工作台' parent=0x0
+09:21:17.831 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+09:21:18.654 UIA 点击「注入运行」=True
+09:21:19.772 t+1.12s GTBox 顶层新窗口：hwnd=0x3F0B58 pid=25744(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;96838b08-cff7-48a4-b6c3-2408ff4800e3]' title='GTBox · [汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）' parent=0x0
+09:21:19.776 宿主窗口出现 t+1.12s hwnd=0x3F0B58
+09:21:20.988 t+2.33s 游戏进程出现 PID=23448 parent=6128 path='E:\Downloads\deepseek\gtbox-compat-20261221\launcher-embed-fix\runtime\games\kiri-hero4\犯され勇者Ⅳ～another story～.exe' cmd='"E:\Downloads\deepseek\gtbox-compat-20261221\launcher-embed-fix\runtime\games\kiri-hero4\犯され勇者Ⅳ～another story～.exe" -debugwin=no'
+09:21:22.727 t+4.07s 宿主内出现游戏子窗口：hwnd=0x4C0890 pid=23448(犯され勇者Ⅳ～ANOTHER STORY～) vis=True icon=False rect=412,140,1096,822 client=1096x822 class='TScrollBox' title='' parent=0x6808F8
+09:21:30.132 t+11.47s 宿主截图 meanLuma=98.2 std=93.78 darkRatio=0.2591 colors=2978; OCR(len=159)=0 又 化 ] 侵 犯 的 萏 IV —ANOTHER STORY 一 （ 犯 扎 者 《 V —ANOTHER STORY-) 三 酐 丿 飞 ： 父 到 二 24 囗 已 到 一 STOR& 、 OSTART Æ-OAD •OPT 《 ON C GÄ MODE-. •REPLAY= GAME END •EXTRA
+09:21:30.372 宿主按钮：最小化 | 最大化 | 关闭
+09:21:30.374 宿主文本前60：GT | [汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～） | 已嵌入（父窗口 0x240BAE）
+09:21:30.723 GTBox 日志关键行：
+[09:21:19] INFO  [接管检查] 扫描 255 个进程，可读路径 239，同名 0，未命中 犯され勇者Ⅳ～ANOTHER STORY～.exe
+[09:21:19] INFO  [启动器追踪] 启动前快照：可见进程 255 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）
+[09:21:19] INFO  [启动器追踪] 发现本次新出现的同根进程 PID=23448 parent=6128 路径=E:\Downloads\DeepSeek\gtbox-compat-20261221\launcher-embed-fix\runtime\games\kiri-hero4\犯され勇者Ⅳ～ANOTHER STORY～.exe → 计入本次启动归属（用于接管/清理）
+[09:21:20] INFO  [启动器追踪] 启动器 PID=6128 已退出（exit=0）：先查本次新出现且位于同根目录的子进程，不当作单实例失败立即重试
+[09:21:20] INFO  [启动器追踪] 已锁定启动器子进程 PID=23448（parent=6128，同根且为本次启动器产生），尚未出现可见主窗口，继续等窗口到超时…
+[09:21:21] INFO  检测到启动器子进程 PID=23448（parent=6128，路径=E:\Downloads\DeepSeek\gtbox-compat-20261221\launcher-embed-fix\runtime\games\kiri-hero4\犯され勇者Ⅳ～ANOTHER STORY～.exe）已有可见窗口 HWND=0x6808F8；启动器 PID=6128 已退出（exit=0）→ 接管为会话真正的游戏进程
+[09:21:21] INFO  嵌入宽高比：客户区 1.333，窗口 1.292，启动 1.778 → 按原生比例等比
+09:21:31.498 关闭测试：host-UIA-关闭 0x3F0B58
+09:21:34.367 第一轮关闭观察：gameGoneMs=2606 hostGoneMs=2777 mainForegroundMs=2777 aliveGamePids= hostAlive=False mainFg=True
+09:21:34.439 关闭后最终：aliveGamePids= hostStillAlive=False mainAfter.visible=True isForeground=True fg='GTBox — 游戏翻译工作台' pid=25744
+09:21:35.721 关闭后主窗按钮数=18

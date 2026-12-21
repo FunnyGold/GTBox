@@ -1,0 +1,11 @@
+08:17:03.251 裸启动 E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\renpy-seeds\seeds-of-chaos.exe PID=28384 cwd=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\renpy-seeds (APPDATA 隔离到 E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\runtime\home\renpy-seeds-direct\AppData\Roaming)
+08:17:03.816 t+0.6s rootAlive=True live=28384 tracked=28384 windows=0 dialogs=0
+08:17:20.603 t+17.3s 可见窗口：hwnd=0x2408FC pid=28384(seeds-of-chaos) vis=True icon=False rect=168,68,1584,921 client=1568x882 class='SDL_app' title='Seeds of Chaos' parent=0x0
+08:17:20.642 t+17.4s rootAlive=True live=28384 tracked=28384 windows=1 dialogs=0
+08:17:29.200 t+25.9s 截图: 像素 meanLuma=230.56 std=69.01 darkRatio=0.0095 colors=142; OCR(len=9)=0 《 Chaos
+08:17:31.596 裸启动存活并出现可见主窗口：hwnd=0x2408FC pid=28384(seeds-of-chaos) vis=True icon=False rect=168,68,1584,921 client=1568x882 class='SDL_app' title='Seeds of Chaos' parent=0x0；rootExitCode=；alive=28384，总耗时 27.69s
+08:17:31.603 向主窗口 0x2408FC 发送 WM_CLOSE；等待进程树退出最多 8s
+08:17:40.498 WM_CLOSE 后仍可见窗口：0x2408FC pid=28384 'Seeds of Chaos' rect=168,68,1584,921
+08:17:41.869 关闭后窗口 OCR=Seeds of Chaos SEEDSoæHAOS S t a r t G a m e Help Load G a m e Quit G a m e OVL'NUS N 01 R E G A M 巧
+08:17:41.875 WM_CLOSE 后 8s 仍有进程：28384；仅强杀本次隔离副本进程树
+08:17:42.551 关闭结果：sent=True exited=False elapsedMs=8256 forcedKill=True rootExitCode=-1 residual=

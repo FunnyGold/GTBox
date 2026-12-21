@@ -1,0 +1,243 @@
+{
+    "key":  "vxace-sayoko",
+    "engine":  "vxace",
+    "title":  "sayoko",
+    "at":  "2026-12-21T08:25:44.8643376+08:00",
+    "tag":  "gui",
+    "closeMode":  "game",
+    "status":  "ran",
+    "main":  {
+                 "hwnd":  "0xD0C28",
+                 "hwndValue":  855080,
+                 "pid":  28572,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;25524a36-9210-4e8c-92ef-4386d2abe6a5]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "overlay":  {
+                    "hwnd":  "0x2D085E",
+                    "hwndValue":  2951262,
+                    "pid":  28572,
+                    "process":  "GTBox",
+                    "title":  "GTBox 覆盖层",
+                    "cls":  "HwndWrapper[GTBox;;a9646160-be60-41cf-9d7e-6c6f8615fb37]",
+                    "visible":  true,
+                    "enabled":  true,
+                    "iconic":  false,
+                    "zoomed":  false,
+                    "isTopLevel":  true,
+                    "parent":  "0x0",
+                    "owner":  "0x220BC0",
+                    "style":  "0x16080000",
+                    "exStyle":  "0x00080000",
+                    "rect":  [
+                                 1514,
+                                 194,
+                                 64,
+                                 44
+                             ],
+                    "client":  [
+                                   0,
+                                   0,
+                                   64,
+                                   44
+                               ],
+                    "clientScreen":  [
+                                         1514,
+                                         194,
+                                         64,
+                                         44
+                                     ]
+                },
+    "host":  {
+                 "hwnd":  "0x220BC0",
+                 "hwndValue":  2231232,
+                 "pid":  28572,
+                 "process":  "GTBox",
+                 "title":  "GTBox · sayoko",
+                 "cls":  "HwndWrapper[GTBox;;bf5c7a55-5287-45bb-9b99-e38c24c79894]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0xD0C28",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "embedded":  {
+                     "hwnd":  "0x120B8C",
+                     "hwndValue":  1182604,
+                     "pid":  27964,
+                     "process":  "Game",
+                     "title":  "Sayoko ~ The Summer we Wished Upon the Stars ~",
+                     "cls":  "RGSS Player",
+                     "visible":  true,
+                     "enabled":  true,
+                     "iconic":  false,
+                     "zoomed":  false,
+                     "isTopLevel":  false,
+                     "parent":  "0x5302DC",
+                     "owner":  "0x0",
+                     "style":  "0x56000000",
+                     "exStyle":  "0x00000000",
+                     "rect":  [
+                                  422,
+                                  140,
+                                  1075,
+                                  822
+                              ],
+                     "client":  [
+                                    0,
+                                    0,
+                                    1075,
+                                    822
+                                ],
+                     "clientScreen":  [
+                                          422,
+                                          140,
+                                          1075,
+                                          822
+                                      ]
+                 },
+    "gameProcs":  [
+                      {
+                          "atSec":  2.1,
+                          "pid":  27964,
+                          "ppid":  28572,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\vxace-sayoko\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\vxace-sayoko\\Game.exe\""
+                      }
+                  ],
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  1.5,
+                                "hwnd":  "0x220BC0",
+                                "cls":  "HwndWrapper[GTBox;;bf5c7a55-5287-45bb-9b99-e38c24c79894]",
+                                "title":  "GTBox · sayoko",
+                                "rect":  [
+                                             320,
+                                             110,
+                                             1280,
+                                             860
+                                         ],
+                                "pid":  28572,
+                                "owner":  "0xD0C28"
+                            }
+                        ],
+    "dialogs":  [
+
+                ],
+    "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\evidence\\vxace-sayoko\\gui\\03-host.png",
+    "ocrText":  "三 酐 丿 飞 ： 父 到 二 0 巧 3 00",
+    "pixels":  {
+                   "width":  1280,
+                   "height":  860,
+                   "meanLuma":  47.32,
+                   "stdLuma":  86.91,
+                   "darkRatio":  0.5509,
+                   "nearWhiteRatio":  0,
+                   "distinctColors":  60,
+                   "aspect":  1.4884
+               },
+    "close":  {
+                  "closeMode":  "game",
+                  "gamePidsBeforeClose":  [
+                                              27964
+                                          ],
+                  "action":  "game-window 0x120B8C pid=27964 cls=\u0027RGSS Player\u0027 title=\u0027Sayoko ~ The Summer we Wished Upon the Stars ~\u0027",
+                  "sent":  true,
+                  "actionAt":  "2026-12-21T08:26:04.5363365+08:00",
+                  "observeMs":  303,
+                  "gameGoneMs":  229,
+                  "hostGoneMs":  232,
+                  "mainForegroundMs":  265,
+                  "gameConfirmDialogs":  [
+
+                                         ],
+                  "gameExitedAfterGameClose":  true,
+                  "hostExitedAfterGameClose":  true,
+                  "returnedToMain":  true,
+                  "aliveGamePidsAfter":  [
+
+                                         ],
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0xD0C28",
+                                          "pid":  28572,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "hostStillAlive":  [
+
+                                     ],
+                  "mainButtonsAfterCount":  18
+              },
+    "appPid":  28572,
+    "clickedInjectRun":  true,
+    "wait":  {
+                 "elapsedSec":  9.72,
+                 "hostAtSec":  1.4735847,
+                 "embeddedAtSec":  7.8957368,
+                 "firstGameProcAtSec":  2.1754677,
+                 "observed":  true
+             },
+    "hostSeen":  true,
+    "embeddedSeen":  true,
+    "finishedAt":  "2026-12-21T08:26:07.1699148+08:00",
+    "leftPidsByFinally":  [
+
+                          ]
+}

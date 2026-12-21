@@ -1,0 +1,17 @@
+08:34:05.010 GTBox 启动 PID=25828（隔离 data=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\data\kiri-taimanin-gui；APPDATA=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\runtime\home\kiri-taimanin-gui\AppData\Roaming）
+08:34:08.076 主窗出现 t+3.0s：hwnd=0xB0BFA pid=25828(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;dc2bf1d0-2530-47d7-ae1a-f3a0d3732c0e]' title='GTBox — 游戏翻译工作台' parent=0x0
+08:34:12.278 UIA 点击「注入运行」=True；开始等待宿主/嵌入…
+08:34:12.903 t+0.6s GTBox 顶层新窗口：hwnd=0x2B0B8A pid=25828(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;5216bb16-e4ef-41fc-807b-05f6e5c9f695]' title='GTBox · [Gal.官中] 对魔忍风雪-対魔忍ユキカゼ' parent=0x0
+08:34:13.425 t+1.1s 出现覆盖层窗口：hwnd=0x230886 pid=25828(GTBox) vis=True icon=False rect=1514,194,64,44 client=64x44 class='HwndWrapper[GTBox;;4aad7edc-fbe0-40e6-a67d-feeeb1ec5cd5]' title='GTBox 覆盖层' parent=0x0
+08:34:13.884 t+1.6s 游戏进程出现：PID=29356 parent=25828 name=Taimanin_Yukikaze.exe path='E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\kiri-taimanin\Taimanin_Yukikaze.exe' cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\kiri-taimanin\Taimanin_Yukikaze.exe"'
+08:34:15.517 t+3.2s 宿主子窗（嵌入/WebView）：hwnd=0x4D0B40 pid=29356(Taimanin_Yukikaze) vis=True icon=False rect=328,195,1264,711 client=1264x711 class='TApplication' title='对魔忍雪风' parent=0x1E0BAA
+08:34:23.642 t+11.4s 宿主截图 meanLuma=61.97 std=95.92 darkRatio=0.531 colors=109; OCR(len=70)=0 [ G ． 官 中 ] NG 凵 SH PLEASE SELECT A LANGUAGE 体 中 文 ALWAYS AS K 繁 體 中
+08:34:23.783 宿主按钮：最小化 | 最大化 | 关闭
+08:34:23.785 宿主文本前60：GT | [Gal.官中] 对魔忍风雪-対魔忍ユキカゼ | 已嵌入（父窗口 0x1E0BAA）
+08:34:24.418 GTBox 日志尾(最后30行)：
+[08:34:12] INFO  [接管检查] 扫描 252 个进程，可读路径 236，同名 0，未命中 Taimanin_Yukikaze.exe
+08:34:25.073 关闭测试：game-window 0x4D0B40 pid=29356 cls='TApplication' title='对魔忍雪风'（sent=True），closeMode=game
+08:34:35.510 关闭观察：gameGoneMs=-1 hostGoneMs=-1 mainForegroundMs=-1 mainAfter.visible=True iconic=False isForeground=False fg='确认' pid=29356; aliveGamePids=29356; hostStillAlive=0x2B0B8A
+08:34:37.025 关闭后主窗按钮数=21；主窗仍存活=True
+08:34:37.239 第二轮：关闭宿主 0x2B0B8A（UIA/ WM_CLOSE sent=True）
+08:34:39.920 第二轮关闭宿主后：gameGoneMs=2654 mainForegroundMs=2666 activeGame=

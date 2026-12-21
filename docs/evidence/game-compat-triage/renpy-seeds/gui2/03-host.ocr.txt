@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=0 edS-Of-ChaOS-O.4.16-pc 已 酐 丿 ： 父 二 0 巧 g 日 3 〕
+BOX	10	5	16	16	0
+BOX	50	8	146	11	edS-Of-ChaOS-O.4.16-pc
+BOX	1004	8	133	11	已 酐 丿 ： 父 二 0 巧 g 日 3 〕

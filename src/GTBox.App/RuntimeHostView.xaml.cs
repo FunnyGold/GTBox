@@ -156,6 +156,7 @@ public partial class RuntimeHostView : UserControl
                     if (!attempt.Committed || !IsAttemptCurrent(attempt)) return;
                     Log("导航完成 success=" + e.IsSuccess);
                     if (!e.IsSuccess) return;
+                    FocusGameWebView(attempt);
                     await Task.Delay(1200, attempt.Token);
                     if (!attempt.Committed || !IsAttemptCurrent(attempt)) return;
                     await InjectAsync(attempt);
@@ -182,6 +183,7 @@ public partial class RuntimeHostView : UserControl
             CurrentGameTitle = game.DisplayTitle;
             IsRunning = true;
             attempt.Committed = true;
+            Dispatcher.BeginInvoke(new Action(() => FocusGameWebView(attempt)), System.Windows.Threading.DispatcherPriority.Input);
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
@@ -240,6 +242,18 @@ public partial class RuntimeHostView : UserControl
         {
             if (attempt.Committed && IsAttemptCurrent(attempt)) Log("注入失败：" + ex.Message);
         }
+    }
+
+    /// <summary>RMMZ 只在 document.hasFocus() 为真时更新场景；启动完成后把键盘焦点交还游戏画面。</summary>
+    private void FocusGameWebView(AttemptState attempt)
+    {
+        var web = attempt.Web;
+        if (web?.CoreWebView2 is null || !attempt.Committed || !IsAttemptCurrent(attempt)) return;
+        try
+        {
+            if (Window.GetWindow(this) is { IsActive: true }) web.Focus();
+        }
+        catch { }
     }
 
     private async Task SendChunksAsync(AttemptState attempt, CoreWebView2 core, string name, IReadOnlyDictionary<string, string> map)

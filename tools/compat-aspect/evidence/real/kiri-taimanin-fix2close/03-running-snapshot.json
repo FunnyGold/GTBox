@@ -1,0 +1,713 @@
+{
+    "atSec":  8.65,
+    "gtTopWindows":  [
+                         {
+                             "hwnd":  "0x1F0C6E",
+                             "hwndValue":  2034798,
+                             "pid":  27472,
+                             "process":  "GTBox",
+                             "title":  "GTBox 覆盖层",
+                             "cls":  "HwndWrapper[GTBox;;61bb19c4-0c03-4019-8621-18cc1805bdfd]",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  true,
+                             "parent":  "0x0",
+                             "owner":  "0x1B0C3C",
+                             "style":  "0x16080000",
+                             "exStyle":  "0x00080000",
+                             "rect":  [
+                                          1514,
+                                          194,
+                                          64,
+                                          44
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            64,
+                                            44
+                                        ],
+                             "clientScreen":  [
+                                                  1514,
+                                                  194,
+                                                  64,
+                                                  44
+                                              ]
+                         },
+                         {
+                             "hwnd":  "0x1B0C3C",
+                             "hwndValue":  1772604,
+                             "pid":  27472,
+                             "process":  "GTBox",
+                             "title":  "GTBox · 对魔忍雪风",
+                             "cls":  "HwndWrapper[GTBox;;14669e72-95c7-45df-94f8-81b875ed0b27]",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  true,
+                             "parent":  "0x0",
+                             "owner":  "0x56083C",
+                             "style":  "0x160F0000",
+                             "exStyle":  "0x00040100",
+                             "rect":  [
+                                          320,
+                                          110,
+                                          1280,
+                                          860
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1280,
+                                            860
+                                        ],
+                             "clientScreen":  [
+                                                  320,
+                                                  110,
+                                                  1280,
+                                                  860
+                                              ]
+                         },
+                         {
+                             "hwnd":  "0x56083C",
+                             "hwndValue":  5638204,
+                             "pid":  27472,
+                             "process":  "GTBox",
+                             "title":  "GTBox — 游戏翻译工作台",
+                             "cls":  "HwndWrapper[GTBox;;f0c4a050-ab1d-417b-9aee-8474130d1e21]",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  true,
+                             "parent":  "0x0",
+                             "owner":  "0x0",
+                             "style":  "0x160F0000",
+                             "exStyle":  "0x00040100",
+                             "rect":  [
+                                          320,
+                                          110,
+                                          1280,
+                                          860
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1280,
+                                            860
+                                        ],
+                             "clientScreen":  [
+                                                  320,
+                                                  110,
+                                                  1280,
+                                                  860
+                                              ]
+                         }
+                     ],
+    "hostChildren":  [
+                         {
+                             "hwnd":  "0x5F0AF8",
+                             "hwndValue":  6228728,
+                             "pid":  27472,
+                             "process":  "GTBox",
+                             "title":  "",
+                             "cls":  "Static",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  false,
+                             "parent":  "0x1B0C3C",
+                             "owner":  "0x0",
+                             "style":  "0x56000000",
+                             "exStyle":  "0x00000000",
+                             "rect":  [
+                                          328,
+                                          140,
+                                          1264,
+                                          822
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1264,
+                                            822
+                                        ],
+                             "clientScreen":  [
+                                                  328,
+                                                  140,
+                                                  1264,
+                                                  822
+                                              ]
+                         },
+                         {
+                             "hwnd":  "0x270BDA",
+                             "hwndValue":  2558938,
+                             "pid":  13168,
+                             "process":  "Taimanin_Yukikaze",
+                             "title":  "对魔忍雪风",
+                             "cls":  "TTVPWindowForm",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  false,
+                             "parent":  "0x5F0AF8",
+                             "owner":  "0x10B05E6",
+                             "style":  "0x56000000",
+                             "exStyle":  "0x00010010",
+                             "rect":  [
+                                          446,
+                                          165,
+                                          1028,
+                                          772
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1028,
+                                            772
+                                        ],
+                             "clientScreen":  [
+                                                  446,
+                                                  165,
+                                                  1028,
+                                                  772
+                                              ]
+                         },
+                         {
+                             "hwnd":  "0x380BB2",
+                             "hwndValue":  3673010,
+                             "pid":  13168,
+                             "process":  "Taimanin_Yukikaze",
+                             "title":  "",
+                             "cls":  "TScrollBox",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  false,
+                             "parent":  "0x270BDA",
+                             "owner":  "0x0",
+                             "style":  "0x56000000",
+                             "exStyle":  "0x00010200",
+                             "rect":  [
+                                          446,
+                                          165,
+                                          1028,
+                                          772
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            1024,
+                                            768
+                                        ],
+                             "clientScreen":  [
+                                                  448,
+                                                  167,
+                                                  1024,
+                                                  768
+                                              ]
+                         }
+                     ],
+    "hostDescendants":  [
+                            {
+                                "hwndValue":  6228728,
+                                "hwnd":  "0x5F0AF8",
+                                "pid":  27472,
+                                "tid":  29560,
+                                "cls":  "Static",
+                                "title":  "",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  1,
+                                "parent":  "0x1B0C3C",
+                                "owner":  "0x0",
+                                "rootOwner":  "0x1B0C3C",
+                                "style":  "0x56000000",
+                                "exStyle":  "0x00000000",
+                                "rect":  [
+                                             328,
+                                             140,
+                                             1264,
+                                             822
+                                         ],
+                                "client":  [
+                                               1264,
+                                               822
+                                           ],
+                                "clientOrigin":  [
+                                                     328,
+                                                     140
+                                                 ],
+                                "aspect":  1.5377128953771289,
+                                "clientAspect":  1.5377128953771289
+                            },
+                            {
+                                "hwndValue":  2558938,
+                                "hwnd":  "0x270BDA",
+                                "pid":  13168,
+                                "tid":  29020,
+                                "cls":  "TTVPWindowForm",
+                                "title":  "对魔忍雪风",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  2,
+                                "parent":  "0x5F0AF8",
+                                "owner":  "0x10B05E6",
+                                "rootOwner":  "0x1B0C3C",
+                                "style":  "0x56000000",
+                                "exStyle":  "0x00010010",
+                                "rect":  [
+                                             446,
+                                             165,
+                                             1028,
+                                             772
+                                         ],
+                                "client":  [
+                                               1028,
+                                               772
+                                           ],
+                                "clientOrigin":  [
+                                                     446,
+                                                     165
+                                                 ],
+                                "aspect":  1.3316062176165804,
+                                "clientAspect":  1.3316062176165804
+                            },
+                            {
+                                "hwndValue":  3673010,
+                                "hwnd":  "0x380BB2",
+                                "pid":  13168,
+                                "tid":  29020,
+                                "cls":  "TScrollBox",
+                                "title":  "",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  3,
+                                "parent":  "0x270BDA",
+                                "owner":  "0x0",
+                                "rootOwner":  "0x1B0C3C",
+                                "style":  "0x56000000",
+                                "exStyle":  "0x00010200",
+                                "rect":  [
+                                             446,
+                                             165,
+                                             1028,
+                                             772
+                                         ],
+                                "client":  [
+                                               1024,
+                                               768
+                                           ],
+                                "clientOrigin":  [
+                                                     448,
+                                                     167
+                                                 ],
+                                "aspect":  1.3316062176165804,
+                                "clientAspect":  1.3333333333333333
+                            }
+                        ],
+    "aspectGamePid":  13168,
+    "aspectGameTree":  [
+                           {
+                               "hwndValue":  3017766,
+                               "hwnd":  "0x2E0C26",
+                               "pid":  13168,
+                               "tid":  29020,
+                               "cls":  "TTVPMainForm",
+                               "title":  "媑棦媑棦 Control",
+                               "visible":  false,
+                               "iconic":  false,
+                               "zoomed":  false,
+                               "enabled":  true,
+                               "topLevel":  true,
+                               "depth":  0,
+                               "parent":  "0x0",
+                               "owner":  "0x10B05E6",
+                               "rootOwner":  "0x2E0C26",
+                               "style":  "0x06C80000",
+                               "exStyle":  "0x00000180",
+                               "rect":  [
+                                            182,
+                                            182,
+                                            137,
+                                            51
+                                        ],
+                               "client":  [
+                                              131,
+                                              22
+                                          ],
+                               "clientOrigin":  [
+                                                    185,
+                                                    208
+                                                ],
+                               "aspect":  2.6862745098039214,
+                               "clientAspect":  5.9545454545454541
+                           },
+                           {
+                               "hwndValue":  17499622,
+                               "hwnd":  "0x10B05E6",
+                               "pid":  13168,
+                               "tid":  29020,
+                               "cls":  "TApplication",
+                               "title":  "对魔忍雪风",
+                               "visible":  true,
+                               "iconic":  false,
+                               "zoomed":  false,
+                               "enabled":  true,
+                               "topLevel":  true,
+                               "depth":  0,
+                               "parent":  "0x0",
+                               "owner":  "0x0",
+                               "rootOwner":  "0x10B05E6",
+                               "style":  "0x94CA0000",
+                               "exStyle":  "0x00000100",
+                               "rect":  [
+                                            960,
+                                            540,
+                                            0,
+                                            0
+                                        ],
+                               "client":  [
+                                              0,
+                                              0
+                                          ],
+                               "clientOrigin":  [
+                                                    963,
+                                                    566
+                                                ],
+                               "aspect":  0,
+                               "clientAspect":  0
+                           },
+                           {
+                               "hwndValue":  6228514,
+                               "hwnd":  "0x5F0A22",
+                               "pid":  13168,
+                               "tid":  30204,
+                               "cls":  "Static",
+                               "title":  "GroupyListen13168",
+                               "visible":  false,
+                               "iconic":  false,
+                               "zoomed":  false,
+                               "enabled":  true,
+                               "topLevel":  true,
+                               "depth":  0,
+                               "parent":  "0x0",
+                               "owner":  "0x0",
+                               "rootOwner":  "0x5F0A22",
+                               "style":  "0x84000001",
+                               "exStyle":  "0x080000A0",
+                               "rect":  [
+                                            -16000,
+                                            -16000,
+                                            0,
+                                            0
+                                        ],
+                               "client":  [
+                                              0,
+                                              0
+                                          ],
+                               "clientOrigin":  [
+                                                    -16000,
+                                                    -16000
+                                                ],
+                               "aspect":  0,
+                               "clientAspect":  0
+                           },
+                           {
+                               "hwndValue":  3738208,
+                               "hwnd":  "0x390A60",
+                               "pid":  13168,
+                               "tid":  29020,
+                               "cls":  "TPUtilWindow",
+                               "title":  "",
+                               "visible":  false,
+                               "iconic":  false,
+                               "zoomed":  false,
+                               "enabled":  true,
+                               "topLevel":  true,
+                               "depth":  0,
+                               "parent":  "0x0",
+                               "owner":  "0x0",
+                               "rootOwner":  "0x390A60",
+                               "style":  "0x84000000",
+                               "exStyle":  "0x00000080",
+                               "rect":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                               "client":  [
+                                              0,
+                                              0
+                                          ],
+                               "clientOrigin":  [
+                                                    0,
+                                                    0
+                                                ],
+                               "aspect":  0,
+                               "clientAspect":  0
+                           },
+                           {
+                               "hwndValue":  6032112,
+                               "hwnd":  "0x5C0AF0",
+                               "pid":  13168,
+                               "tid":  29020,
+                               "cls":  "TPUtilWindow",
+                               "title":  "",
+                               "visible":  false,
+                               "iconic":  false,
+                               "zoomed":  false,
+                               "enabled":  true,
+                               "topLevel":  true,
+                               "depth":  0,
+                               "parent":  "0x0",
+                               "owner":  "0x0",
+                               "rootOwner":  "0x5C0AF0",
+                               "style":  "0x84000000",
+                               "exStyle":  "0x00000080",
+                               "rect":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                               "client":  [
+                                              0,
+                                              0
+                                          ],
+                               "clientOrigin":  [
+                                                    0,
+                                                    0
+                                                ],
+                               "aspect":  0,
+                               "clientAspect":  0
+                           },
+                           {
+                               "hwndValue":  3935016,
+                               "hwnd":  "0x3C0B28",
+                               "pid":  13168,
+                               "tid":  29020,
+                               "cls":  "TPUtilWindow",
+                               "title":  "",
+                               "visible":  false,
+                               "iconic":  false,
+                               "zoomed":  false,
+                               "enabled":  true,
+                               "topLevel":  true,
+                               "depth":  0,
+                               "parent":  "0x0",
+                               "owner":  "0x0",
+                               "rootOwner":  "0x3C0B28",
+                               "style":  "0x84000000",
+                               "exStyle":  "0x00000080",
+                               "rect":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                               "client":  [
+                                              0,
+                                              0
+                                          ],
+                               "clientOrigin":  [
+                                                    0,
+                                                    0
+                                                ],
+                               "aspect":  0,
+                               "clientAspect":  0
+                           },
+                           {
+                               "hwndValue":  2100286,
+                               "hwnd":  "0x200C3E",
+                               "pid":  13168,
+                               "tid":  29020,
+                               "cls":  "TPUtilWindow",
+                               "title":  "",
+                               "visible":  false,
+                               "iconic":  false,
+                               "zoomed":  false,
+                               "enabled":  true,
+                               "topLevel":  true,
+                               "depth":  0,
+                               "parent":  "0x0",
+                               "owner":  "0x0",
+                               "rootOwner":  "0x200C3E",
+                               "style":  "0x84000000",
+                               "exStyle":  "0x00000080",
+                               "rect":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                               "client":  [
+                                              0,
+                                              0
+                                          ],
+                               "clientOrigin":  [
+                                                    0,
+                                                    0
+                                                ],
+                               "aspect":  0,
+                               "clientAspect":  0
+                           },
+                           {
+                               "hwndValue":  3083366,
+                               "hwnd":  "0x2F0C66",
+                               "pid":  13168,
+                               "tid":  29020,
+                               "cls":  "TPUtilWindow",
+                               "title":  "",
+                               "visible":  false,
+                               "iconic":  false,
+                               "zoomed":  false,
+                               "enabled":  true,
+                               "topLevel":  true,
+                               "depth":  0,
+                               "parent":  "0x0",
+                               "owner":  "0x0",
+                               "rootOwner":  "0x2F0C66",
+                               "style":  "0x84000000",
+                               "exStyle":  "0x00000080",
+                               "rect":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                               "client":  [
+                                              0,
+                                              0
+                                          ],
+                               "clientOrigin":  [
+                                                    0,
+                                                    0
+                                                ],
+                               "aspect":  0,
+                               "clientAspect":  0
+                           },
+                           {
+                               "hwndValue":  6097568,
+                               "hwnd":  "0x5D0AA0",
+                               "pid":  13168,
+                               "tid":  29020,
+                               "cls":  "MSCTFIME UI",
+                               "title":  "MSCTFIME UI",
+                               "visible":  false,
+                               "iconic":  false,
+                               "zoomed":  false,
+                               "enabled":  false,
+                               "topLevel":  true,
+                               "depth":  0,
+                               "parent":  "0x56092E",
+                               "owner":  "0x56092E",
+                               "rootOwner":  "0x1B0C3C",
+                               "style":  "0x8C000000",
+                               "exStyle":  "0x00000000",
+                               "rect":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                               "client":  [
+                                              0,
+                                              0
+                                          ],
+                               "clientOrigin":  [
+                                                    0,
+                                                    0
+                                                ],
+                               "aspect":  0,
+                               "clientAspect":  0
+                           },
+                           {
+                               "hwndValue":  5638446,
+                               "hwnd":  "0x56092E",
+                               "pid":  13168,
+                               "tid":  29020,
+                               "cls":  "IME",
+                               "title":  "Default IME",
+                               "visible":  false,
+                               "iconic":  false,
+                               "zoomed":  false,
+                               "enabled":  false,
+                               "topLevel":  true,
+                               "depth":  0,
+                               "parent":  "0x270BDA",
+                               "owner":  "0x270BDA",
+                               "rootOwner":  "0x1B0C3C",
+                               "style":  "0x8C000000",
+                               "exStyle":  "0x00000000",
+                               "rect":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                               "client":  [
+                                              0,
+                                              0
+                                          ],
+                               "clientOrigin":  [
+                                                    0,
+                                                    0
+                                                ],
+                               "aspect":  0,
+                               "clientAspect":  0
+                           },
+                           {
+                               "hwndValue":  3869062,
+                               "hwnd":  "0x3B0986",
+                               "pid":  13168,
+                               "tid":  30204,
+                               "cls":  "IME",
+                               "title":  "Default IME",
+                               "visible":  false,
+                               "iconic":  false,
+                               "zoomed":  false,
+                               "enabled":  false,
+                               "topLevel":  true,
+                               "depth":  0,
+                               "parent":  "0x5F0A22",
+                               "owner":  "0x5F0A22",
+                               "rootOwner":  "0x5F0A22",
+                               "style":  "0x8C000000",
+                               "exStyle":  "0x00000000",
+                               "rect":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                               "client":  [
+                                              0,
+                                              0
+                                          ],
+                               "clientOrigin":  [
+                                                    0,
+                                                    0
+                                                ],
+                               "aspect":  0,
+                               "clientAspect":  0
+                           }
+                       ],
+    "foreground":  "0x270BDA"
+}

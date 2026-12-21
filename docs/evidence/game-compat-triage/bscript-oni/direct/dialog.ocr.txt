@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=无效的@二到枞
+BOX	68	57	81	12	无效的@二到枞

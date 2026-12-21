@@ -1,0 +1,391 @@
+{
+    "gtTop":  [
+                  {
+                      "hwnd":  "0x3F0978",
+                      "hwndValue":  4131192,
+                      "pid":  24244,
+                      "process":  "GTBox",
+                      "title":  "GTBox 覆盖层",
+                      "cls":  "HwndWrapper[GTBox;;cca34f99-98b4-4f9b-99b0-faee8dfbe20b]",
+                      "visible":  true,
+                      "enabled":  true,
+                      "iconic":  false,
+                      "zoomed":  false,
+                      "isTopLevel":  true,
+                      "parent":  "0x0",
+                      "owner":  "0x1A0B88",
+                      "style":  "0x16080000",
+                      "exStyle":  "0x00080008",
+                      "rect":  [
+                                   1674,
+                                   175,
+                                   64,
+                                   44
+                               ],
+                      "client":  [
+                                     0,
+                                     0,
+                                     64,
+                                     44
+                                 ],
+                      "clientScreen":  [
+                                           1674,
+                                           175,
+                                           64,
+                                           44
+                                       ]
+                  },
+                  {
+                      "hwnd":  "0x1A0B88",
+                      "hwndValue":  1706888,
+                      "pid":  24244,
+                      "process":  "GTBox",
+                      "title":  "GTBox — 游戏翻译工作台",
+                      "cls":  "HwndWrapper[GTBox;;8f334e97-331a-41f2-afbe-a4cbf4c48702]",
+                      "visible":  true,
+                      "enabled":  true,
+                      "iconic":  false,
+                      "zoomed":  false,
+                      "isTopLevel":  true,
+                      "parent":  "0x0",
+                      "owner":  "0x0",
+                      "style":  "0x160F0000",
+                      "exStyle":  "0x00040100",
+                      "rect":  [
+                                   320,
+                                   110,
+                                   1280,
+                                   860
+                               ],
+                      "client":  [
+                                     0,
+                                     0,
+                                     1280,
+                                     860
+                                 ],
+                      "clientScreen":  [
+                                           320,
+                                           110,
+                                           1280,
+                                           860
+                                       ]
+                  }
+              ],
+    "others":  [
+                   {
+                       "hwnd":  "0x31091C",
+                       "hwndValue":  3213596,
+                       "pid":  23096,
+                       "process":  "Sunmeadow Ranch",
+                       "title":  "Sunmeadow Ranch",
+                       "cls":  "Chrome_WidgetWin_1",
+                       "visible":  true,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x16CF0000",
+                       "exStyle":  "0x00000100",
+                       "rect":  [
+                                    160,
+                                    90,
+                                    1600,
+                                    900
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      1584,
+                                      861
+                                  ],
+                       "clientScreen":  [
+                                            168,
+                                            121,
+                                            1584,
+                                            861
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x3C084A",
+                       "hwndValue":  3934282,
+                       "pid":  23096,
+                       "process":  "Sunmeadow Ranch",
+                       "title":  "GroupyListen23096",
+                       "cls":  "Static",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000001",
+                       "exStyle":  "0x080000A0",
+                       "rect":  [
+                                    -16000,
+                                    -16000,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            -16000,
+                                            -16000,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x2E0B8A",
+                       "hwndValue":  3017610,
+                       "pid":  23096,
+                       "process":  "Sunmeadow Ranch",
+                       "title":  "",
+                       "cls":  "Chrome_WidgetWin_0",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x06CF0000",
+                       "exStyle":  "0x00000100",
+                       "rect":  [
+                                    104,
+                                    104,
+                                    1440,
+                                    789
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      1424,
+                                      750
+                                  ],
+                       "clientScreen":  [
+                                            112,
+                                            135,
+                                            1424,
+                                            750
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x4C0A9E",
+                       "hwndValue":  4983454,
+                       "pid":  23096,
+                       "process":  "Sunmeadow Ranch",
+                       "title":  "",
+                       "cls":  "Base_PowerMessageWindow",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000000",
+                       "exStyle":  "0x08000000",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x2D0BD2",
+                       "hwndValue":  2952146,
+                       "pid":  23096,
+                       "process":  "Sunmeadow Ranch",
+                       "title":  "MSCTFIME UI",
+                       "cls":  "MSCTFIME UI",
+                       "visible":  false,
+                       "enabled":  false,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x970AB4",
+                       "owner":  "0x970AB4",
+                       "style":  "0x8C000000",
+                       "exStyle":  "0x00000000",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x970AB4",
+                       "hwndValue":  9898676,
+                       "pid":  23096,
+                       "process":  "Sunmeadow Ranch",
+                       "title":  "Default IME",
+                       "cls":  "IME",
+                       "visible":  false,
+                       "enabled":  false,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x31091C",
+                       "owner":  "0x31091C",
+                       "style":  "0x8C000000",
+                       "exStyle":  "0x00000000",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x3F082C",
+                       "hwndValue":  4130860,
+                       "pid":  23096,
+                       "process":  "Sunmeadow Ranch",
+                       "title":  "Default IME",
+                       "cls":  "IME",
+                       "visible":  false,
+                       "enabled":  false,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x3C084A",
+                       "owner":  "0x3C084A",
+                       "style":  "0x8C000000",
+                       "exStyle":  "0x00000000",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x470AD6",
+                       "hwndValue":  4655830,
+                       "pid":  30560,
+                       "process":  "Sunmeadow Ranch",
+                       "title":  "",
+                       "cls":  "Chrome_WidgetWin_0",
+                       "visible":  false,
+                       "enabled":  false,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x8C000000",
+                       "exStyle":  "0x00000080",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x4E0B40",
+                       "hwndValue":  5114688,
+                       "pid":  30560,
+                       "process":  "Sunmeadow Ranch",
+                       "title":  "Default IME",
+                       "cls":  "IME",
+                       "visible":  false,
+                       "enabled":  false,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x470AD6",
+                       "owner":  "0x470AD6",
+                       "style":  "0x8C000000",
+                       "exStyle":  "0x00000000",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   }
+               ]
+}

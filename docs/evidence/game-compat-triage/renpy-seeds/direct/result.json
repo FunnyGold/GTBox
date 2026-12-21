@@ -1,0 +1,129 @@
+{
+    "key":  "renpy-seeds",
+    "engine":  "renpy",
+    "title":  "seeds-of-chaos-0.4.16-pc",
+    "exe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\renpy-seeds\\seeds-of-chaos.exe",
+    "at":  "2026-12-21T08:17:03.1979558+08:00",
+    "status":  "alive",
+    "rootPid":  28384,
+    "rootExitCode":  null,
+    "window":  {
+                   "hwnd":  "0x2408FC",
+                   "hwndValue":  2361596,
+                   "pid":  28384,
+                   "process":  "seeds-of-chaos",
+                   "title":  "Seeds of Chaos",
+                   "cls":  "SDL_app",
+                   "visible":  true,
+                   "enabled":  true,
+                   "iconic":  false,
+                   "zoomed":  false,
+                   "isTopLevel":  true,
+                   "parent":  "0x0",
+                   "owner":  "0x0",
+                   "style":  "0x16CF0000",
+                   "exStyle":  "0x00000100",
+                   "rect":  [
+                                168,
+                                68,
+                                1584,
+                                921
+                            ],
+                   "client":  [
+                                  0,
+                                  0,
+                                  1568,
+                                  882
+                              ],
+                   "clientScreen":  [
+                                        176,
+                                        99,
+                                        1568,
+                                        882
+                                    ]
+               },
+    "windowsSeen":  [
+                        {
+                            "atSec":  17.3,
+                            "hwnd":  "0x2408FC",
+                            "pid":  28384,
+                            "process":  "seeds-of-chaos",
+                            "cls":  "SDL_app",
+                            "title":  "Seeds of Chaos",
+                            "rect":  [
+                                         168,
+                                         68,
+                                         1584,
+                                         921
+                                     ],
+                            "client":  [
+                                           176,
+                                           99,
+                                           1568,
+                                           882
+                                       ]
+                        }
+                    ],
+    "childPids":  [
+
+                  ],
+    "dialogsSeen":  [
+
+                    ],
+    "dialogActions":  [
+
+                      ],
+    "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\evidence\\renpy-seeds\\direct\\start.png",
+    "ocrText":  "0 《 Chaos",
+    "pixels":  {
+                   "width":  1584,
+                   "height":  921,
+                   "meanLuma":  230.56,
+                   "stdLuma":  69.01,
+                   "darkRatio":  0.0095,
+                   "nearWhiteRatio":  0.881,
+                   "distinctColors":  142,
+                   "aspect":  1.7199
+               },
+    "close":  {
+                  "at":  "2026-12-21T08:17:31.5994081+08:00",
+                  "sent":  true,
+                  "exited":  false,
+                  "elapsedMs":  8256,
+                  "forcedKill":  true,
+                  "residual":  [
+
+                               ],
+                  "windowsAfter":  [
+                                       {
+                                           "hwnd":  "0x2408FC",
+                                           "pid":  28384,
+                                           "cls":  "SDL_app",
+                                           "title":  "Seeds of Chaos",
+                                           "rect":  [
+                                                        168,
+                                                        68,
+                                                        1584,
+                                                        921
+                                                    ]
+                                       }
+                                   ],
+                  "dialogsAfter":  [
+
+                                   ],
+                  "afterCloseOcr":  "Seeds of Chaos SEEDSoæHAOS S t a r t G a m e Help Load G a m e Quit G a m e OVL\u0027NUS N 01 R E G A M 巧",
+                  "killedPids":  [
+                                     28384
+                                 ],
+                  "rootExitCode":  -1
+              },
+    "rootExited":  false,
+    "alivePidsAtEnd":  [
+                           28384
+                       ],
+    "observeSeconds":  27.69,
+    "trackedPids":  [
+                        28384
+                    ],
+    "finishedAt":  "2026-12-21T08:17:42.5694069+08:00"
+}

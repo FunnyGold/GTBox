@@ -1,0 +1,14 @@
+08:14:34.459 裸启动 E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\bscript-oni\oni.exe PID=27480 cwd=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\bscript-oni (APPDATA 隔离到 E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\runtime\home\bscript-oni-direct\AppData\Roaming)
+08:14:35.607 t+1.1s 可见窗口：hwnd=0xF605E6 pid=27480(oni) vis=True icon=False rect=828,474,270,185 client=264x156 class='#32770' title='妋擣' parent=0x0
+08:14:35.712 t+1.2s 启动对话框 [#32770] title='妋擣' text='棉ń競塘競饙s偄傑偡丅 妋擣偵1乣2暘傎偳偐偐傞応崌偑偁傝傑偡丅 OK无垒傪墴偟丄偟偽傜偔偍懸偪偔偩偝偄丅' decoded='ﾃﾞｨｽｸのﾁｪｯｸを行います。 確認に1～2分ほどかかる場合があります。 OKﾎﾞﾀﾝを押し、しばらくお待ちください。' buttons=[确定]
+08:14:35.781 t+1.3s 自动点击启动对话框按钮「确定」（BM_CLICK sent=True）
+08:14:36.222 t+1.7s rootAlive=True live=27480 tracked=27480 windows=1 dialogs=1
+08:14:37.169 t+2.7s 可见窗口：hwnd=0xF705E6 pid=27480(oni) vis=True icon=False rect=847,490,232,153 client=226x124 class='#32770' title='error' parent=0x0
+08:14:37.212 t+2.7s 启动对话框 [#32770] title='error' text='僎乕儉僨傿僗僋傪妋擣偱偒傑偣傫丅' decoded='ゲームディスクを確認できません。' buttons=[确定]
+08:14:37.250 t+2.7s 自动点击启动对话框按钮「确定」（BM_CLICK sent=True）
+08:14:38.576 t+4.1s 可见窗口：hwnd=0xD0C1C pid=27480(oni) vis=True icon=False rect=816,482,295,169 client=289x140 class='#32770' title='婼晝' parent=0x0
+08:14:38.638 t+4.1s 启动对话框 [#32770] title='婼晝' text='无效的窗口句柄。  : 僾儘僥僋僩偺擣徹偵幐攕偟傑偟偨丅' decoded='ﾎﾞﾐｧｵﾄｴｰｿﾚｾ莖奛｣  : プロテクトの認証に失敗しました。' buttons=[确定]
+08:15:08.789 附加对话框窗口：hwnd=0xD0C1C pid=27480(oni) vis=True icon=False rect=816,482,295,169 client=289x140 class='#32770' title='婼晝' parent=0x0；控件文本='无效的窗口句柄。  : 僾儘僥僋僩偺擣徹偵幐攕偟傑偟偨丅'；OCR=无效的@二到枞
+08:15:08.793 裸启动存活但未找到可见主窗口（PID=27480），总耗时 32.47s
+08:15:08.800 向主窗口 0xD0C1C 发送 WM_CLOSE；等待进程树退出最多 5s
+08:15:09.495 关闭结果：sent=True exited=True elapsedMs=347 forcedKill=False rootExitCode=-1 residual=

@@ -107,13 +107,14 @@ public static class XUnityCommand
 
         if (o.TryGetValue("import", out var importDir))
         {
-            var (matched, entries, files) = UnityXUnity.Import(project, importDir);
+            var (matched, entries, files) = UnityXUnity.Import(project, importDir, out var added);
             if (!ProjectStore.Save(project))
             {
                 ProjectCliAccess.PrintSaveFailureHint(game.Id, "保存失败或被外部版本冲突拒绝；本次导入未覆盖磁盘。");
                 return 2;
             }
-            Console.WriteLine($"读了 {files.Count} 个文件、{entries} 条译文，匹配到 {matched} 条片段（已保存项目）。");
+            Console.WriteLine($"读了 {files.Count} 个文件、{entries} 条缓存条目，匹配到已有 {matched} 条片段" +
+                              (added > 0 ? $"，回填新增 {added} 条待译/缓存原文" : "") + "（已保存项目）。");
             return 0;
         }
 

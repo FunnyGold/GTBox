@@ -1,4 +1,6 @@
-// GTBox clean-room x64 外部注入/回执验证器（仅 Win32 API）。
+// GTBox clean-room x64 外部注入/本地共享内存通道验证器（仅 Win32 API + C++ 标准库）。
+// M3: --suspended-inject 在游戏主线程仍挂起时装钩子；共享内存环形槽由本进程独立线程非阻塞消费为 JSONL；
+// --map "原文=>译文" 预装假翻译映射由 DLL 在原 set_text 调用线程替换参数（默认不启用映射）。
 #include <windows.h>
 #include <tlhelp32.h>
 #include <cstdio>
@@ -6,6 +8,10 @@
 #include <cwchar>
 #include <string>
 #include <vector>
+#include <thread>
+#include <atomic>
+#include <chrono>
+#include "shm_ring.h"
 
 struct ModuleInfo { ULONG_PTR base; DWORD size; std::wstring name; std::wstring path; };
 
@@ -41,6 +47,8 @@ static std::string json_escape_ascii(const std::string& in) {
         else if (c == '\n') out += "\\n";
         else if (c == '\r') out += "\\r";
         else if (c == '\t') out += "\\t";
+        else if (c == '\b') out += "\\b";
+        else if (c == '\f') out += "\\f";
         else if (c < 0x20) { wchar_t b[8]; swprintf(b, 8, L"\\u%04x", (unsigned)c); out += narrow_utf8(b); }
         else out.push_back((char)c);
     }
@@ -81,17 +89,162 @@ static RemoteCall remote_call(HANDLE hp, LPVOID fn, LPVOID arg) {
     return rc;
 }
 
+// ---- 注入器侧共享内存/消费者（游戏线程只写这段内存，独立线程负责读与落盘）----
+static HANDLE g_shm_mapping = nullptr;
+static GtRingHeader* g_ring = nullptr;
+static std::wstring g_shm_name;
+struct ConsumerState {
+    HANDLE file = INVALID_HANDLE_VALUE;
+    std::atomic<bool> stop{false};
+    std::thread thread;
+    uint64_t captured = 0, applied = 0, bad = 0, write_errors = 0;
+    uint64_t max_lag_ms = 0, first_tick = 0, last_tick = 0;
+} g_consumer;
+static std::vector<std::pair<std::string, std::string>> g_maps_utf8;
+
+static void consumer_drain_once() {
+    GtRingHeader* h = g_ring;
+    if (!h) return;
+    static const char* hook_names[4] = {"RichTextLabel::add_text", "RichTextLabel::append_text", "RichTextLabel::set_text", "Label::set_text"};
+    for (;;) {
+        LONG64 pos = gtbox_atomic_load64(&h->head);
+        GtSlot* s = &gtbox_slots(h)[pos % GTBOX_RING_SLOTS];
+        if (gtbox_atomic_load64(&s->seq) != pos + 1) break;
+        GtSlot c{};
+        c.type = s->type; c.length = s->length; c.tick_ms = s->tick_ms; c.pid = s->pid; c.tid = s->tid;
+        c.map_index = s->map_index; c.flags = s->flags; c.object = s->object; c.arg_object = s->arg_object;
+        uint32_t len = c.length < GTBOX_SLOT_TEXT_MAX ? c.length : GTBOX_SLOT_TEXT_MAX - 1;
+        if (len) memcpy(c.text, s->text, len);
+        c.text[len] = 0;
+        uint64_t now = GetTickCount64();
+        uint64_t lag = now >= c.tick_ms ? now - c.tick_ms : 0;
+        if (lag > g_consumer.max_lag_ms) g_consumer.max_lag_ms = lag;
+        if (!g_consumer.first_tick) g_consumer.first_tick = now;
+        g_consumer.last_tick = now;
+        if (c.length >= GTBOX_SLOT_TEXT_MAX || (c.type != GTBOX_EV_CAPTURED && c.type != GTBOX_EV_APPLIED) || c.flags >= 4) {
+            ++g_consumer.bad;
+        } else {
+            if (c.type == GTBOX_EV_CAPTURED) ++g_consumer.captured; else ++g_consumer.applied;
+            if (g_consumer.file != INVALID_HANDLE_VALUE) {
+                std::string line = "{\"schema\":1,\"event\":\"";
+                line += (c.type == GTBOX_EV_APPLIED ? "text_applied" : "text_captured");
+                line += "\",\"channel\":\"shm_ring\",\"seq\":" + std::to_string(pos) +
+                    ",\"hook\":\"" + hook_names[c.flags] + "\",\"pid\":" + std::to_string(c.pid) +
+                    ",\"tid\":" + std::to_string(c.tid) + ",\"tick_ms\":" + std::to_string(c.tick_ms);
+                wchar_t hex[64]{};
+                swprintf(hex, 64, L"0x%llX", (unsigned long long)c.object);
+                line += ",\"this\":\"" + narrow_utf8(hex) + "\"";
+                swprintf(hex, 64, L"0x%llX", (unsigned long long)c.arg_object);
+                line += ",\"arg_object\":\"" + narrow_utf8(hex) + "\"";
+                if (c.type == GTBOX_EV_APPLIED) line += ",\"map_index\":" + std::to_string(c.map_index) + ",\"applied\":true";
+                line += ",\"length\":" + std::to_string(c.length) + ",\"text\":\"" + json_escape_ascii(std::string(c.text, c.length)) + "\"}\n";
+                DWORD wr = 0;
+                if (!WriteFile(g_consumer.file, line.data(), (DWORD)line.size(), &wr, nullptr) || wr != line.size()) ++g_consumer.write_errors;
+            }
+        }
+        InterlockedExchange64(&s->seq, pos + GTBOX_RING_SLOTS); // 释放槽
+        InterlockedIncrement64(&h->head);
+    }
+}
+
+static void consumer_loop() {
+    while (!g_consumer.stop.load(std::memory_order_relaxed)) {
+        consumer_drain_once();
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
+    consumer_drain_once();
+}
+
+static bool setup_shm(const std::vector<std::pair<std::wstring, std::wstring>>& maps) {
+    wchar_t name[160]{};
+    swprintf(name, 160, L"Local\\GTBoxGodotBridge_%lu_%llu", GetCurrentProcessId(), GetTickCount64());
+    g_shm_name = name;
+    g_shm_mapping = CreateFileMappingW(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE, 0, GTBOX_SHM_SIZE, g_shm_name.c_str());
+    if (!g_shm_mapping) { std::fwprintf(stderr, L"CreateFileMappingW 失败: %lu\n", GetLastError()); return false; }
+    g_ring = (GtRingHeader*)MapViewOfFile(g_shm_mapping, FILE_MAP_ALL_ACCESS, 0, 0, GTBOX_SHM_SIZE);
+    if (!g_ring) { std::fwprintf(stderr, L"MapViewOfFile 失败: %lu\n", GetLastError()); return false; }
+    memset(g_ring, 0, GTBOX_SHM_SIZE);
+    g_ring->version = GTBOX_SHM_VERSION;
+    g_ring->slot_count = GTBOX_RING_SLOTS;
+    g_ring->header_size = GTBOX_SHM_HEADER_SIZE;
+    GtSlot* slots = gtbox_slots(g_ring);
+    for (uint32_t i = 0; i < GTBOX_RING_SLOTS; ++i) slots[i].seq = (LONG64)i;
+    g_ring->translate_enabled = maps.empty() ? 0 : 1;
+    g_ring->map_count = (uint32_t)maps.size();
+    g_maps_utf8.clear();
+    for (size_t i = 0; i < maps.size(); ++i) {
+        std::string from = narrow_utf8(maps[i].first.c_str());
+        std::string to = narrow_utf8(maps[i].second.c_str());
+        if (from.empty() || to.empty() || from.size() >= GTBOX_MAP_FROM_MAX || to.size() >= GTBOX_MAP_TO_MAX || maps.size() > GTBOX_MAP_MAX) {
+            std::fwprintf(stderr, L"映射过长或非法（最多 %u 条，from<=%u bytes，to<=%u bytes）\n", GTBOX_MAP_MAX, GTBOX_MAP_FROM_MAX - 1, GTBOX_MAP_TO_MAX - 1);
+            return false;
+        }
+        GtMapping& m = g_ring->maps[i];
+        m.enabled = 1; m.from_len = (uint32_t)from.size(); m.to_len = (uint32_t)to.size();
+        memcpy(m.from, from.data(), from.size()); memcpy(m.to, to.data(), to.size());
+        g_maps_utf8.emplace_back(from, to);
+    }
+    g_ring->magic = GTBOX_SHM_MAGIC; // 内容就绪后发布 magic
+    SetEnvironmentVariableW(L"GTBOX_GODOT_SHM", g_shm_name.c_str());
+    return true;
+}
+
+static void append_shm_report(std::string& json, bool consumer_joined) {
+    if (!g_ring) return;
+    LONG64 tail = gtbox_atomic_load64(&g_ring->tail);
+    LONG64 head = gtbox_atomic_load64(&g_ring->head);
+    LONG64 produced_cap = gtbox_atomic_load64(&g_ring->produced_captured);
+    LONG64 produced_app = gtbox_atomic_load64(&g_ring->produced_applied);
+    LONG64 dropped = gtbox_atomic_load64(&g_ring->dropped_full);
+    LONG64 qtotal = gtbox_atomic_load64(&g_ring->qpc_total);
+    LONG64 qmax = gtbox_atomic_load64(&g_ring->qpc_max);
+    LONG64 qsamples = gtbox_atomic_load64(&g_ring->qpc_samples);
+    LARGE_INTEGER freq{}; QueryPerformanceFrequency(&freq);
+    double avg_us = (qsamples > 0 && freq.QuadPart > 0) ? (double)qtotal / (double)qsamples * 1e6 / (double)freq.QuadPart : 0.0;
+    double max_us = freq.QuadPart > 0 ? (double)qmax * 1e6 / (double)freq.QuadPart : 0.0;
+    uint64_t read_cap = consumer_joined ? g_consumer.captured : 0;
+    uint64_t read_app = consumer_joined ? g_consumer.applied : 0;
+    json += ",\n  \"shm_channel\": true"
+        ",\n  \"shm_layout_version\": " + std::to_string(GTBOX_SHM_VERSION) +
+        ",\n  \"shm_slots\": " + std::to_string(GTBOX_RING_SLOTS) +
+        ",\n  \"shm_is_loopback_network\": false"
+        ",\n  \"translation_maps_enabled\": " + std::string(g_ring->translate_enabled ? "true" : "false") +
+        ",\n  \"translation_maps_configured\": [";
+    for (size_t i = 0; i < g_maps_utf8.size(); ++i) {
+        if (i) json += ", ";
+        json += "{\"from\":\"" + json_escape_ascii(g_maps_utf8[i].first) + "\",\"to\":\"" + json_escape_ascii(g_maps_utf8[i].second) + "\"}";
+    }
+    json += "]"
+        ",\n  \"ring_produced_captured\": " + std::to_string(produced_cap) +
+        ",\n  \"ring_produced_applied\": " + std::to_string(produced_app) +
+        ",\n  \"ring_consumed_captured\": " + std::to_string(read_cap) +
+        ",\n  \"ring_consumed_applied\": " + std::to_string(read_app) +
+        ",\n  \"ring_consumer_bad_events\": " + std::to_string(g_consumer.bad) +
+        ",\n  \"ring_consumer_write_errors\": " + std::to_string(g_consumer.write_errors) +
+        ",\n  \"ring_dropped_full\": " + std::to_string(dropped) +
+        ",\n  \"ring_tail\": " + std::to_string(tail) +
+        ",\n  \"ring_head\": " + std::to_string(head) +
+        ",\n  \"ring_unconsumed\": " + std::to_string(tail - head) +
+        ",\n  \"ring_consumer_max_read_lag_ms\": " + std::to_string(g_consumer.max_lag_ms) +
+        ",\n  \"hook_path_qpc_frequency\": " + std::to_string((unsigned long long)freq.QuadPart) +
+        ",\n  \"hook_path_qpc_samples\": " + std::to_string(qsamples) +
+        ",\n  \"hook_path_avg_us\": " + std::to_string(avg_us) +
+        ",\n  \"hook_path_max_us\": " + std::to_string(max_us);
+}
+
 static void usage() {
     std::fwprintf(stderr,
         L"用法: gtbox_inject64.exe --exe <godot.exe> --dll <bridge.dll> --receipt <jsonl>\n"
-        L"       [--observe-ms 8000] [--graceful-unload] [--keep-running] [--early-inject] [--args \"...\"] [--capture <jsonl>] [--env K=V ...]\n"
-        L"       [--report <json>]\n");
+        L"       [--observe-ms 8000] [--graceful-unload] [--keep-running] [--early-inject] [--suspended-inject]\n"
+        L"       [--args \"...\"] [--capture <jsonl>] [--map \"原文=>译文\"]... [--env K=V ...] [--report <json>]\n"
+        L"说明: --capture/--map 自动创建仅本机命名共享内存；--suspended-inject 先挂起主线程，装钩子后恢复。\n");
 }
 
 int wmain(int argc, wchar_t** argv) {
     std::wstring exe, dll, receipt, report, capture, extra_args;
     DWORD observe_ms = 8000;
-    bool graceful = false, keep_running = false, early = false;
+    bool graceful = false, keep_running = false, early = false, suspended = false;
+    std::vector<std::pair<std::wstring, std::wstring>> raw_maps;
     std::vector<std::pair<std::wstring, std::wstring>> extra_env;
     for (int i = 1; i < argc; ++i) {
         std::wstring a = argv[i];
@@ -102,44 +255,66 @@ int wmain(int argc, wchar_t** argv) {
         else if (a == L"--report") report = next();
         else if (a == L"--capture") capture = next();
         else if (a == L"--args") extra_args = next();
+        else if (a == L"--map") {
+            std::wstring kv = next(); size_t at = kv.find(L"=>");
+            if (at == std::wstring::npos || at == 0 || at + 2 >= kv.size() || raw_maps.size() >= GTBOX_MAP_MAX) {
+                std::fwprintf(stderr, L"--map 格式须为 \"原文=>译文\"，最多 %u 条\n", GTBOX_MAP_MAX); return 64;
+            }
+            raw_maps.emplace_back(kv.substr(0, at), kv.substr(at + 2));
+        }
         else if (a == L"--observe-ms") observe_ms = (DWORD)_wtoi(next().c_str());
         else if (a == L"--graceful-unload") graceful = true;
         else if (a == L"--keep-running") keep_running = true;
         else if (a == L"--early-inject") early = true;
+        else if (a == L"--suspended-inject") suspended = true;
         else if (a == L"--env") {
             std::wstring kv = next(); size_t eq = kv.find(L'=');
             if (eq != std::wstring::npos) extra_env.emplace_back(kv.substr(0, eq), kv.substr(eq + 1));
         } else { std::fwprintf(stderr, L"未知参数: %s\n", a.c_str()); usage(); return 64; }
     }
     exe = full_path(exe); dll = full_path(dll); receipt = full_path(receipt);
-    if (!file_exists(exe) || !file_exists(dll) || !exe.size() || !dll.size() || !receipt.size()) { usage(); return 64; }
+    if (!exe.size() || !dll.size() || !receipt.size() || !file_exists(exe) || !file_exists(dll)) { usage(); return 64; }
+    if (!capture.empty()) { capture = full_path(capture); DeleteFileW(capture.c_str()); }
     std::wstring dll_name = dll.substr(dll.find_last_of(L"\\/") + 1);
     SetEnvironmentVariableW(L"GTBOX_GODOT_RECEIPT", receipt.c_str());
-    if (!capture.empty()) {
-        capture = full_path(capture);
-        DeleteFileW(capture.c_str());
-        SetEnvironmentVariableW(L"GTBOX_GODOT_CAPTURE", capture.c_str());
-    }
     for (auto& kv : extra_env) SetEnvironmentVariableW(kv.first.c_str(), kv.second.c_str());
     DeleteFileW(receipt.c_str());
 
+    bool want_shm = !capture.empty() || !raw_maps.empty();
+    bool consumer_started = false;
+    if (want_shm) {
+        if (!setup_shm(raw_maps)) {
+            if (g_ring) { UnmapViewOfFile(g_ring); g_ring = nullptr; }
+            if (g_shm_mapping) { CloseHandle(g_shm_mapping); g_shm_mapping = nullptr; }
+            return 65;
+        }
+        if (!capture.empty()) {
+            g_consumer.file = CreateFileW(capture.c_str(), FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                                          nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+            if (g_consumer.file == INVALID_HANDLE_VALUE) { std::fwprintf(stderr, L"无法创建捕获文件: %lu\n", GetLastError()); return 66; }
+        }
+        g_consumer.stop.store(false);
+        g_consumer.thread = std::thread(consumer_loop);
+        consumer_started = true;
+        std::wprintf(L"[injector] shm=%s maps=%u capture=%s\n", g_shm_name.c_str(), (unsigned)raw_maps.size(), capture.empty() ? L"(none)" : capture.c_str());
+    }
+
     DWORD mypid = GetCurrentProcessId();
-    BOOL self64 = FALSE;
-    IsWow64Process(GetCurrentProcess(), &self64);
+    BOOL self64 = FALSE; IsWow64Process(GetCurrentProcess(), &self64);
     std::wstring cmd = quoted(exe) + (extra_args.empty() ? L"" : L" " + extra_args);
     STARTUPINFOW si{}; si.cb = sizeof(si);
     PROCESS_INFORMATION pi{};
-    DWORD flags = CREATE_UNICODE_ENVIRONMENT;
+    DWORD flags = CREATE_UNICODE_ENVIRONMENT | (suspended ? CREATE_SUSPENDED : 0);
     if (!CreateProcessW(exe.c_str(), cmd.data(), nullptr, nullptr, FALSE, flags, nullptr, dirname(exe).c_str(), &si, &pi)) {
-        std::fwprintf(stderr, L"CreateProcessW 失败: %lu\n", GetLastError()); return 2;
+        std::fwprintf(stderr, L"CreateProcessW 失败: %lu\n", GetLastError());
+        if (consumer_started) { g_consumer.stop.store(true); g_consumer.thread.join(); consumer_started = false; }
+        return 2;
     }
-    std::wprintf(L"[injector] pid=%lu self_x64=%d exe=%s\n", pi.dwProcessId, self64 ? 0 : 1, exe.c_str());
-    // 等样本完成基本初始化（窗口/模块）；失败时不注入，保持进程状态可解释。
-    bool has_window = false;
-    DWORD waited = 0;
-    while (!early && waited < 6000) {
+    if (g_ring) g_ring->target_pid = (LONG)pi.dwProcessId;
+    std::wprintf(L"[injector] pid=%lu self_x64=%d suspended=%d exe=%s\n", pi.dwProcessId, self64 ? 0 : 1, suspended ? 1 : 0, exe.c_str());
+    bool has_window = false; DWORD waited = 0;
+    while (!early && !suspended && waited < 6000) {
         if (WaitForSingleObject(pi.hProcess, 50) == WAIT_OBJECT_0) break;
-        if (GetWindowThreadProcessId(GetConsoleWindow(), nullptr) == 0 && false) {}
         struct Ctx { DWORD pid; bool found; } ctx{pi.dwProcessId, false};
         EnumWindows([](HWND hw, LPARAM lp) -> BOOL {
             auto* c = (Ctx*)lp; DWORD p = 0; GetWindowThreadProcessId(hw, &p);
@@ -155,6 +330,7 @@ int wmain(int argc, wchar_t** argv) {
     if (!alive_before) {
         DWORD code = 0; GetExitCodeProcess(pi.hProcess, &code);
         std::fwprintf(stderr, L"样本在注入前退出，exit=0x%lX\n", code);
+        if (consumer_started) { g_consumer.stop.store(true); g_consumer.thread.join(); }
         CloseHandle(pi.hThread); CloseHandle(pi.hProcess); return 3;
     }
     HANDLE hp = OpenProcess(PROCESS_CREATE_THREAD | PROCESS_QUERY_INFORMATION | PROCESS_VM_OPERATION |
@@ -170,6 +346,7 @@ int wmain(int argc, wchar_t** argv) {
         ",\n  \"target_is_wow64\": " + (target_wow ? "true" : "false") +
         ",\n  \"target_session\": " + std::to_string(target_session) +
         ",\n  \"injector_session\": " + std::to_string(my_session) +
+        ",\n  \"requested_suspended_injection\": " + (suspended ? "true" : "false") +
         ",\n  \"window_seen_before_injection\": " + (has_window ? "true" : "false") +
         ",\n  \"exe_path\": \"" + json_escape_ascii(narrow_utf8(exe.c_str())) + "\""
         ",\n  \"dll_path\": \"" + json_escape_ascii(narrow_utf8(dll.c_str())) + "\"";
@@ -183,8 +360,7 @@ int wmain(int argc, wchar_t** argv) {
     LPVOID load_lib = (LPVOID)GetProcAddress(k32, "LoadLibraryW");
     LPVOID free_lib = (LPVOID)GetProcAddress(k32, "FreeLibrary");
     LPVOID get_last_error = (LPVOID)GetProcAddress(k32, "GetLastError");
-    DWORD err_inject = 0;
-    RemoteCall lr{};
+    DWORD err_inject = 0; RemoteCall lr{};
     if (wrote) {
         SetLastError(0);
         lr = remote_call(hp, load_lib, remote_mem);
@@ -196,7 +372,6 @@ int wmain(int argc, wchar_t** argv) {
     }
     bool loaded = find_module(pi.dwProcessId, dll_name.c_str(), mi);
     if (loaded) {
-        // 查询目标 PE 是否允许外部线程执行 LoadLibrary（普通权限；无保护/反作弊语境）。
         std::wprintf(L"[injector] CreateRemoteThread(LoadLibraryW): dispatched=%d exit=0x%lX module_loaded=%d base=0x%llX size=%lu\n",
                      lr.ok, lr.exit, loaded, (unsigned long long)mi.base, loaded ? mi.size : 0);
     }
@@ -210,7 +385,6 @@ int wmain(int argc, wchar_t** argv) {
         ",\n  \"module_base\": \"0x" + [&]() { wchar_t b[32]; swprintf(b, 32, L"%llX", (unsigned long long)mi.base); return narrow_utf8(b); }() + "\"" +
         ",\n  \"module_size\": " + std::to_string(loaded ? mi.size : 0);
 
-    // 等模块工作线程写出 worker_started/environment（最多 3 秒），再调用导出探针。
     auto count_event = [&](const wchar_t* ev) -> int {
         HANDLE f = CreateFileW(receipt.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
         if (f == INVALID_HANDLE_VALUE) return 0;
@@ -221,6 +395,24 @@ int wmain(int argc, wchar_t** argv) {
         while ((pos = data.find(u, pos)) != std::string::npos) { ++n; pos += u.size(); }
         return n;
     };
+
+    // 主线程仍 CREATE_SUSPENDED 时，等 DLL 工作线程完成入口字节校验/安装（或明确跳过）后再恢复主线程。
+    bool bootstrap_seen = false; bool resumed_ok = false; DWORD resume_prev = 0;
+    if (suspended) {
+        if (loaded) {
+            for (int i = 0; i < 120; ++i) {
+                if (count_event(L"\"hooks_installed\"") || count_event(L"\"hooks_skipped\"")) { bootstrap_seen = true; break; }
+                Sleep(50);
+            }
+        }
+        resume_prev = ResumeThread(pi.hThread);
+        resumed_ok = resume_prev != (DWORD)-1;
+        std::wprintf(L"[injector] CREATE_SUSPENDED bootstrap_seen=%d ResumeThread(prev_count=%lu)\n", bootstrap_seen ? 1 : 0, resume_prev);
+    }
+    json += ",\n  \"hooks_bootstrap_seen_before_resume\": " + std::string(bootstrap_seen ? "true" : "false") +
+        ",\n  \"primary_thread_resumed\": " + std::string(resumed_ok ? "true" : "false") +
+        ",\n  \"resume_previous_suspend_count\": " + std::to_string(resume_prev);
+
     DWORD probe_exit = 0; bool probe_ok = false; DWORD probe_calls = 0;
     if (loaded) {
         for (int i = 0; i < 40 && count_event(L"\"callback_heartbeat\"") == 0; ++i) Sleep(50);
@@ -239,7 +431,7 @@ int wmain(int argc, wchar_t** argv) {
             }
             FreeLibrary(local_copy);
         }
-        Sleep(200);
+        Sleep(100);
     }
     json += ",\n  \"remote_probe_ok\": " + std::string(probe_ok ? "true" : "false") +
         ",\n  \"remote_probe_return\": " + std::to_string(probe_exit) +
@@ -259,13 +451,24 @@ int wmain(int argc, wchar_t** argv) {
             FreeLibrary(local_copy);
         }
     }
-    if (loaded) {
+    if (loaded && (unload_ok || !graceful)) {
         RemoteCall fr = remote_call(hp, free_lib, (LPVOID)mi.base);
         unload_exit = fr.exit;
         Sleep(200);
         ModuleInfo after{};
         unloaded = !find_module(pi.dwProcessId, dll_name.c_str(), after);
         alive_after_unload = WaitForSingleObject(pi.hProcess, 0) == WAIT_TIMEOUT;
+    } else if (loaded && graceful && !unload_ok) {
+        unload_exit = 0; alive_after_unload = WaitForSingleObject(pi.hProcess, 0) == WAIT_TIMEOUT;
+    }
+    if (loaded && !graceful) { unloaded = !find_module(pi.dwProcessId, dll_name.c_str(), before); alive_after_unload = WaitForSingleObject(pi.hProcess, 0) == WAIT_TIMEOUT; }
+    // 等消费者最后一次清空环形槽，再停止线程。
+    if (consumer_started) {
+        Sleep(150);
+        g_consumer.stop.store(true);
+        g_consumer.thread.join();
+        consumer_started = false;
+        if (g_consumer.file != INVALID_HANDLE_VALUE) { FlushFileBuffers(g_consumer.file); CloseHandle(g_consumer.file); g_consumer.file = INVALID_HANDLE_VALUE; }
     }
     json += ",\n  \"alive_after_observe\": " + std::string(alive_after_observe ? "true" : "false") +
         ",\n  \"unload_requested\": " + std::string(graceful ? "true" : "false") +
@@ -273,6 +476,7 @@ int wmain(int argc, wchar_t** argv) {
         ",\n  \"freelibrary_exit\": " + std::to_string(unload_exit) +
         ",\n  \"module_unloaded\": " + std::string(unloaded ? "true" : "false") +
         ",\n  \"alive_after_unload\": " + std::string(alive_after_unload ? "true" : "false");
+    append_shm_report(json, true);
 
     if (loaded && keep_running) {
         json += ",\n  \"left_running_for_manual_inspection\": true\n}\n";
@@ -294,7 +498,8 @@ int wmain(int argc, wchar_t** argv) {
     if (remote_mem) VirtualFreeEx(hp, remote_mem, 0, MEM_RELEASE);
     CloseHandle(hp); CloseHandle(pi.hThread); CloseHandle(pi.hProcess);
     if (!report.empty()) write_utf8_file(report, json);
-    std::wprintf(L"[injector] 结果: loaded=%d probe_ok=%d probe_calls=%lu alive_after_observe=%d worker_clean=%d unloaded=%d alive_after_unload=%d\n",
-                 loaded, probe_ok, probe_calls, alive_after_observe, unload_ok, unloaded, alive_after_unload);
-    return (loaded && probe_ok && alive_after_observe && unloaded && alive_after_unload) ? 0 : 10;
+    std::wprintf(L"[injector] 结果: loaded=%d probe_ok=%d probe_calls=%lu alive_after_observe=%d worker_clean=%d unloaded=%d alive_after_unload=%d shm_cap=%llu shm_app=%llu\n",
+                 loaded, probe_ok, probe_calls, alive_after_observe, unload_ok, unloaded, alive_after_unload,
+                 (unsigned long long)g_consumer.captured, (unsigned long long)g_consumer.applied);
+    return (loaded && probe_ok && alive_after_observe && unloaded && alive_after_unload && g_consumer.write_errors == 0) ? 0 : 10;
 }

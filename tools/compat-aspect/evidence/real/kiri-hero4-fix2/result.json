@@ -1,0 +1,343 @@
+{
+    "key":  "kiri-hero4",
+    "tag":  "fix2",
+    "title":  "[汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）",
+    "engine":  "kirikiri",
+    "at":  "2026-12-21T10:30:13.2447034+08:00",
+    "closeMode":  "host",
+    "appExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-aspect\\build\\src-snapshot\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\aspect-fix\\games\\kiri-hero4\\犯され勇者Ⅳ～ANOTHER STORY～.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\aspect-fix\\games\\kiri-hero4",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\aspect-fix\\runtime\\data\\kiri-hero4-fix2",
+    "status":  "ran",
+    "main":  {
+                 "hwnd":  "0x4208FC",
+                 "hwndValue":  4327676,
+                 "pid":  32108,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;6d90b224-28f7-4a95-9fd0-8431652f520c]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "host":  {
+                 "hwnd":  "0x2B0B3E",
+                 "hwndValue":  2820926,
+                 "pid":  32108,
+                 "process":  "GTBox",
+                 "title":  "GTBox · [汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）",
+                 "cls":  "HwndWrapper[GTBox;;aad03eb4-c5cb-4731-8aad-c016f427bb5a]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x4208FC",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "embedded":  {
+                     "hwnd":  "0x340AFC",
+                     "hwndValue":  3410684,
+                     "pid":  26076,
+                     "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                     "title":  "",
+                     "cls":  "TScrollBox",
+                     "visible":  true,
+                     "enabled":  true,
+                     "iconic":  false,
+                     "zoomed":  false,
+                     "isTopLevel":  false,
+                     "parent":  "0x3D0A60",
+                     "owner":  "0x0",
+                     "style":  "0x56000000",
+                     "exStyle":  "0x00010000",
+                     "rect":  [
+                                  448,
+                                  167,
+                                  1024,
+                                  768
+                              ],
+                     "client":  [
+                                    0,
+                                    0,
+                                    1024,
+                                    768
+                                ],
+                     "clientScreen":  [
+                                          448,
+                                          167,
+                                          1024,
+                                          768
+                                      ]
+                 },
+    "clickedInjectRun":  true,
+    "gameProcs":  [
+                      {
+                          "atSec":  1.43,
+                          "pid":  26700,
+                          "ppid":  32108,
+                          "name":  "犯され勇者Ⅳ～ANOTHER STORY～.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\aspect-fix\\games\\kiri-hero4\\犯され勇者Ⅳ～ANOTHER STORY～.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\aspect-fix\\games\\kiri-hero4\\犯され勇者Ⅳ～ANOTHER STORY～.exe\""
+                      },
+                      {
+                          "atSec":  2.25,
+                          "pid":  26076,
+                          "ppid":  26700,
+                          "name":  "犯され勇者Ⅳ～ANOTHER STORY～.exe",
+                          "path":  "E:\\Downloads\\deepseek\\gtbox-compat-20261221\\aspect-fix\\games\\kiri-hero4\\犯され勇者Ⅳ～another story～.exe",
+                          "cmd":  "\"E:\\Downloads\\deepseek\\gtbox-compat-20261221\\aspect-fix\\games\\kiri-hero4\\犯され勇者Ⅳ～another story～.exe\" -debugwin=no"
+                      }
+                  ],
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  1.07,
+                                "hwnd":  "0x2B0B3E",
+                                "cls":  "HwndWrapper[GTBox;;aad03eb4-c5cb-4731-8aad-c016f427bb5a]",
+                                "title":  "GTBox · [汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）",
+                                "rect":  [
+                                             320,
+                                             110,
+                                             1280,
+                                             860
+                                         ],
+                                "pid":  32108,
+                                "owner":  "0x4208FC"
+                            }
+                        ],
+    "wait":  {
+                 "elapsedSec":  11.84,
+                 "hostAtSec":  1.09,
+                 "embeddedAtSec":  11.84,
+                 "firstGameProcAtSec":  1.43,
+                 "observed":  true
+             },
+    "hostSeen":  true,
+    "embeddedSeen":  true,
+    "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-aspect\\evidence\\real\\kiri-hero4-fix2\\03-host.png",
+    "ocrText":  "0 又 化 ] 侵 犯 的 IV —ANOTHER STORY 、 （ 犯 扎 者 《 V 、 厶 NOTHER STORY—) 已 酐 丿 ： 父 二 0 巧 3 日 B 〕 一 STOR\u0027i\u0027 、 OSTART OOPTION C G; MODE-. •REPLAY\u0027= GAME END •EXTRA",
+    "pixels":  {
+                   "width":  1280,
+                   "height":  860,
+                   "meanLuma":  123.18,
+                   "stdLuma":  96.61,
+                   "darkRatio":  0.1619,
+                   "nearWhiteRatio":  0.0215,
+                   "distinctColors":  3000,
+                   "aspect":  1.4884
+               },
+    "aspectWindows":  [
+                          {
+                              "t":  2.32,
+                              "pid":  26076,
+                              "line":  "TOP hwnd=0x3D0A60 pid=26076 tid=31376 cls=\u0027TTVPWindowForm\u0027 title=\u0027被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x230C6E rootOwner=0x3D0A60 style=0x06CA0000 ex=0x00010100 rect=960,540,1030,797 client=1024x768 clientOrigin=963,566"
+                          },
+                          {
+                              "t":  2.32,
+                              "pid":  26076,
+                              "line":  "  SUB hwnd=0x340AFC pid=26076 tid=31376 cls=\u0027TScrollBox\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=False depth=1 parent=0x3D0A60 owner=0x0 rootOwner=0x3D0A60 style=0x46000000 ex=0x00010000 rect=963,566,1024,768 client=1024x768 clientOrigin=963,566"
+                          },
+                          {
+                              "t":  2.32,
+                              "pid":  26076,
+                              "line":  "TOP hwnd=0xCD06B8 pid=26076 tid=31376 cls=\u0027TTVPMainForm\u0027 title=\u0027媑棦媑棦 Control\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x230C6E rootOwner=0xCD06B8 style=0x06C80000 ex=0x00000180 rect=286,286,137,51 client=131x22 clientOrigin=289,312"
+                          },
+                          {
+                              "t":  2.32,
+                              "pid":  26076,
+                              "line":  "TOP hwnd=0x230C6E pid=26076 tid=31376 cls=\u0027TApplication\u0027 title=\u0027被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x230C6E style=0x84CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566"
+                          },
+                          {
+                              "t":  3.12,
+                              "pid":  26076,
+                              "line":  "TOP hwnd=0x3D0A60 pid=26076 tid=31376 cls=\u0027TTVPWindowForm\u0027 title=\u0027被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x230C6E rootOwner=0x3D0A60 style=0x16CA0000 ex=0x00010110 rect=445,141,1030,797 client=1024x768 clientOrigin=448,167"
+                          },
+                          {
+                              "t":  3.12,
+                              "pid":  26076,
+                              "line":  "  SUB hwnd=0x340AFC pid=26076 tid=31376 cls=\u0027TScrollBox\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x3D0A60 owner=0x0 rootOwner=0x3D0A60 style=0x56000000 ex=0x00010000 rect=448,167,1024,768 client=1024x768 clientOrigin=448,167"
+                          },
+                          {
+                              "t":  3.12,
+                              "pid":  26076,
+                              "line":  "TOP hwnd=0xCD06B8 pid=26076 tid=31376 cls=\u0027TTVPMainForm\u0027 title=\u0027媑棦媑棦 Control\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x230C6E rootOwner=0xCD06B8 style=0x06C80000 ex=0x00000180 rect=286,286,137,51 client=131x22 clientOrigin=289,312"
+                          },
+                          {
+                              "t":  3.12,
+                              "pid":  26076,
+                              "line":  "TOP hwnd=0x230C6E pid=26076 tid=31376 cls=\u0027TApplication\u0027 title=\u0027被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x230C6E style=0x94CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566"
+                          },
+                          {
+                              "t":  4.61,
+                              "pid":  26076,
+                              "line":  "TOP hwnd=0xCD06B8 pid=26076 tid=31376 cls=\u0027TTVPMainForm\u0027 title=\u0027媑棦媑棦 Control\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x230C6E rootOwner=0xCD06B8 style=0x06C80000 ex=0x00000180 rect=286,286,137,51 client=131x22 clientOrigin=289,312"
+                          },
+                          {
+                              "t":  4.61,
+                              "pid":  26076,
+                              "line":  "TOP hwnd=0x230C6E pid=26076 tid=31376 cls=\u0027TApplication\u0027 title=\u0027被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x230C6E style=0x94CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566"
+                          },
+                          {
+                              "t":  5.39,
+                              "pid":  26076,
+                              "line":  "TOP hwnd=0xCD06B8 pid=26076 tid=31376 cls=\u0027TTVPMainForm\u0027 title=\u0027媑棦媑棦 Control\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x230C6E rootOwner=0xCD06B8 style=0x06C80000 ex=0x00000180 rect=286,286,137,51 client=131x22 clientOrigin=289,312"
+                          },
+                          {
+                              "t":  5.39,
+                              "pid":  26076,
+                              "line":  "TOP hwnd=0x230C6E pid=26076 tid=31376 cls=\u0027TApplication\u0027 title=\u0027被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x230C6E style=0x94CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566"
+                          }
+                      ],
+    "aspectStages":  [
+                         {
+                             "t":  1.46,
+                             "pid":  26700,
+                             "hostSeen":  true,
+                             "lines":  [
+
+                                       ]
+                         },
+                         {
+                             "t":  2.32,
+                             "pid":  26076,
+                             "hostSeen":  true,
+                             "lines":  [
+                                           "TOP hwnd=0x3D0A60 pid=26076 tid=31376 cls=\u0027TTVPWindowForm\u0027 title=\u0027被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x230C6E rootOwner=0x3D0A60 style=0x06CA0000 ex=0x00010100 rect=960,540,1030,797 client=1024x768 clientOrigin=963,566",
+                                           "  SUB hwnd=0x340AFC pid=26076 tid=31376 cls=\u0027TScrollBox\u0027 title=\u0027\u0027 vis=False iconic=False zoomed=False enabled=True top=False depth=1 parent=0x3D0A60 owner=0x0 rootOwner=0x3D0A60 style=0x46000000 ex=0x00010000 rect=963,566,1024,768 client=1024x768 clientOrigin=963,566",
+                                           "TOP hwnd=0xCD06B8 pid=26076 tid=31376 cls=\u0027TTVPMainForm\u0027 title=\u0027媑棦媑棦 Control\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x230C6E rootOwner=0xCD06B8 style=0x06C80000 ex=0x00000180 rect=286,286,137,51 client=131x22 clientOrigin=289,312",
+                                           "TOP hwnd=0x230C6E pid=26076 tid=31376 cls=\u0027TApplication\u0027 title=\u0027被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x230C6E style=0x84CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566"
+                                       ]
+                         },
+                         {
+                             "t":  3.12,
+                             "pid":  26076,
+                             "hostSeen":  true,
+                             "lines":  [
+                                           "TOP hwnd=0x3D0A60 pid=26076 tid=31376 cls=\u0027TTVPWindowForm\u0027 title=\u0027被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x230C6E rootOwner=0x3D0A60 style=0x16CA0000 ex=0x00010110 rect=445,141,1030,797 client=1024x768 clientOrigin=448,167",
+                                           "  SUB hwnd=0x340AFC pid=26076 tid=31376 cls=\u0027TScrollBox\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x3D0A60 owner=0x0 rootOwner=0x3D0A60 style=0x56000000 ex=0x00010000 rect=448,167,1024,768 client=1024x768 clientOrigin=448,167",
+                                           "TOP hwnd=0xCD06B8 pid=26076 tid=31376 cls=\u0027TTVPMainForm\u0027 title=\u0027媑棦媑棦 Control\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x230C6E rootOwner=0xCD06B8 style=0x06C80000 ex=0x00000180 rect=286,286,137,51 client=131x22 clientOrigin=289,312",
+                                           "TOP hwnd=0x230C6E pid=26076 tid=31376 cls=\u0027TApplication\u0027 title=\u0027被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x230C6E style=0x94CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566"
+                                       ]
+                         },
+                         {
+                             "t":  4.61,
+                             "pid":  26076,
+                             "hostSeen":  true,
+                             "lines":  [
+                                           "TOP hwnd=0xCD06B8 pid=26076 tid=31376 cls=\u0027TTVPMainForm\u0027 title=\u0027媑棦媑棦 Control\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x230C6E rootOwner=0xCD06B8 style=0x06C80000 ex=0x00000180 rect=286,286,137,51 client=131x22 clientOrigin=289,312",
+                                           "TOP hwnd=0x230C6E pid=26076 tid=31376 cls=\u0027TApplication\u0027 title=\u0027被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x230C6E style=0x94CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566"
+                                       ]
+                         },
+                         {
+                             "t":  5.39,
+                             "pid":  26076,
+                             "hostSeen":  true,
+                             "lines":  [
+                                           "TOP hwnd=0xCD06B8 pid=26076 tid=31376 cls=\u0027TTVPMainForm\u0027 title=\u0027媑棦媑棦 Control\u0027 vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x230C6E rootOwner=0xCD06B8 style=0x06C80000 ex=0x00000180 rect=286,286,137,51 client=131x22 clientOrigin=289,312",
+                                           "TOP hwnd=0x230C6E pid=26076 tid=31376 cls=\u0027TApplication\u0027 title=\u0027被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x230C6E style=0x94CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566"
+                                       ]
+                         }
+                     ],
+    "aspectGamePid":  26700,
+    "aspectSamples":  [
+
+                      ],
+    "exitDialogs":  [
+
+                    ],
+    "close":  {
+                  "gamePidsBeforeClose":  [
+                                              26076
+                                          ],
+                  "hostBeforeHwnd":  "0x2B0B3E",
+                  "action":  "host-UIA-关闭 0x2B0B3E",
+                  "firstRound":  {
+                                     "mainForegroundMs":  2726,
+                                     "gameGoneMs":  2694,
+                                     "elapsedMs":  2915,
+                                     "hostGoneMs":  2885
+                                 },
+                  "aliveGamePidsAfter":  [
+
+                                         ],
+                  "hostStillAlive":  false,
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x4208FC",
+                                          "pid":  32108,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "returnedToMain":  true,
+                  "mainButtonsAfterCount":  18
+              },
+    "gtboxLogKeyLines":  [
+                             "[10:30:20] INFO  [接管检查] 扫描 254 个进程，可读路径 238，同名 0，未命中 犯され勇者Ⅳ～ANOTHER STORY～.exe",
+                             "[10:30:20] INFO  [启动器追踪] 启动前快照：可见进程 254 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）",
+                             "[10:30:21] INFO  [启动器追踪] 启动器 PID=26700 已退出（exit=0）：先查本次新出现且位于同根目录的子进程，不当作单实例失败立即重试",
+                             "[10:30:21] INFO  [启动器追踪] 发现本次新出现的同根进程 PID=26076 parent=26700 路径=E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\aspect-fix\\games\\kiri-hero4\\犯され勇者Ⅳ～ANOTHER STORY～.exe → 计入本次启动归属（用于接管/清理）",
+                             "[10:30:21] INFO  [启动器追踪] 已锁定启动器子进程 PID=26076（parent=26700，同根且为本次启动器产生），尚未出现可见主窗口，继续等窗口到超时…",
+                             "[10:30:23] INFO  检测到启动器子进程 PID=26076（parent=26700，路径=E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\aspect-fix\\games\\kiri-hero4\\犯され勇者Ⅳ～ANOTHER STORY～.exe）已有可见窗口 HWND=0x3D0A60；启动器 PID=26700 已退出（exit=0）→ 接管为会话真正的游戏进程",
+                             "[10:30:23] INFO  嵌入宽高比：客户区 1.333，窗口 1.292，启动 1.778 → 按原生比例等比",
+                             "[10:30:35] INFO  会话进程未响应关闭请求，强制结束进程树 PID=26076"
+                         ],
+    "aliveGamePidsAtFinish":  [
+
+                              ],
+    "leftPidsByFinally":  [
+
+                          ],
+    "finishedAt":  "2026-12-21T10:30:37.4223928+08:00",
+    "appPid":  32108,
+    "verdict":  "PASS"
+}

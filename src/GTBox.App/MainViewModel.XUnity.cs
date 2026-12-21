@@ -65,7 +65,8 @@ public partial class MainViewModel
 
         try
         {
-            var (matched, entries, files) = await Task.Run(() => UnityXUnity.Import(project, dir));
+            int added = 0;
+            var (matched, entries, files) = await Task.Run(() => UnityXUnity.Import(project, dir, out added));
             if (entries == 0)
             {
                 Ui.Info("这个目录里没读到译文（XUnity 的译文表是「原文=译文」一行一条的 .txt）。");
@@ -76,8 +77,9 @@ public partial class MainViewModel
             RefreshPipeline();
             RefreshCommands();
             StatusText = $"已导入 XUnity 译文：匹配 {matched} 条";
-            Ui.Info($"读了 {files.Count} 个文件、{entries} 条译文，匹配到项目里的 {matched} 条。" +
-                    (matched == 0 ? "\n\n一条都没匹配上：多半是原文和游戏里的实际文本不完全一致（大小写/空格/换行）。" : ""));
+            Ui.Info($"读了 {files.Count} 个文件、{entries} 条缓存条目，匹配到项目里已有 {matched} 条" +
+                    (added > 0 ? $"，回填新增 {added} 条原文（XUnity 缓存里项目还没有的文本；原文=原文的自缓存只回填为待翻译）" : "") + "。" +
+                    (matched == 0 && added == 0 ? "\n\n一条都没匹配上：多半是原文和游戏里的实际文本不完全一致（大小写/空格/换行）。" : ""));
         }
         catch (Exception ex)
         {

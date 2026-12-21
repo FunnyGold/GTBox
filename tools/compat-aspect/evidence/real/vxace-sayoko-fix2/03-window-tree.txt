@@ -1,0 +1,9 @@
+host window: hwnd=0x4308FC pid=27656(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;c76661ef-21af-4b38-92d2-d362d186eeb5]' title='GTBox · sayoko' parent=0x0
+--- host descendants (all, any pid) ---
+  SUB hwnd=0x630A22 pid=27656 tid=25500 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x4308FC owner=0x0 rootOwner=0x4308FC style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+    SUB hwnd=0x290C42 pid=29908 tid=9372 cls='RGSS Player' title='Sayoko ~ The Summer we Wished Upon the Stars ~' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x630A22 owner=0x0 rootOwner=0x4308FC style=0x56000000 ex=0x00000000 rect=422,140,1075,822 client=1075x822 clientOrigin=422,140
+--- game pid 29908 top-level + descendants ---
+TOP hwnd=0x250C3E pid=29908 tid=23056 cls='Static' title='GroupyListen29908' vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x250C3E style=0x84000001 ex=0x080000A0 rect=-16000,-16000,0,0 client=0x0 clientOrigin=-16000,-16000
+TOP hwnd=0x7208D6 pid=29908 tid=9372 cls='MSCTFIME UI' title='MSCTFIME UI' vis=False iconic=False zoomed=False enabled=False top=True depth=0 parent=0x59092E owner=0x59092E rootOwner=0x4308FC style=0x8C000000 ex=0x00000000 rect=0,0,0,0 client=0x0 clientOrigin=0,0
+TOP hwnd=0x59092E pid=29908 tid=9372 cls='IME' title='Default IME' vis=False iconic=False zoomed=False enabled=False top=True depth=0 parent=0x290C42 owner=0x290C42 rootOwner=0x4308FC style=0x8C000000 ex=0x00000000 rect=0,0,0,0 client=0x0 clientOrigin=0,0
+TOP hwnd=0x340C26 pid=29908 tid=23056 cls='IME' title='Default IME' vis=False iconic=False zoomed=False enabled=False top=True depth=0 parent=0x250C3E owner=0x250C3E rootOwner=0x250C3E style=0x8C000000 ex=0x00000000 rect=0,0,0,0 client=0x0 clientOrigin=0,0

@@ -1,0 +1,7 @@
+ENGINE=zh-Hans-CN
+TEXT=一 个 車 谣 故 事 ¯ANurscny 了 昆 St 。 新 游 戏 续 游 戏 回 想 乇 一
+BOX	38	8	72	12	一 个 車 谣 故 事
+BOX	11	186	1094	141	¯ANurscny 了 昆 St 。
+BOX	552	497	84	28	新 游 戏
+BOX	580	533	84	28	续 游 戏
+BOX	554	570	108	26	回 想 乇 一

@@ -1,0 +1,105 @@
+[Message:   BepInEx] BepInEx 5.4.23.2 - A Small Village (2019/6/23 3:16:34)
+[Info   :   BepInEx] Running under Unity v2019.1.0.2698131
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.17020
+[Info   :   BepInEx] Supports SRE: False
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.2]
+[Info   :   BepInEx] 1 patcher plugin loaded
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 2 plugins to load
+[Info   :   BepInEx] Loading [XUnity Auto Translator 5.6.1]
+[Info   :XUnity.AutoTranslator] Version of TextMesh Pro: 1.4.0.
+[Info   :XUnity.AutoTranslator] The default backend for google translate was overwritten.
+[Info   :XUnity.AutoTranslator] Loaded XUnity.AutoTranslator into Unity [2019.1.0f2] game.
+[Info   :   BepInEx] Loading [XUnity Resource Redirector 2.1.0]
+[Message:   BepInEx] Chainloader startup complete
+[Info   :XUnity.AutoTranslator] Skipping plugin scan because no plugin-specific translations has been registered.
+[Error  :XUnity.AutoTranslator] Error occurred while retrieving translation.
+System.Net.WebException: The remote server returned an error: (503) No Translation.
+  at System.Net.HttpWebRequest.EndGetResponse (System.IAsyncResult asyncResult) [0x00058] in <9eab73f5583e4ab3921ff80e74ccdb29>:0 
+  at System.Net.HttpWebRequest.GetResponse () [0x0000e] in <9eab73f5583e4ab3921ff80e74ccdb29>:0 
+  at XUnity.AutoTranslator.Plugin.Core.Web.Internal.ConnectionTrackingWebClient.GetWebResponse (System.Net.WebRequest request) [0x00000] in <a817674367164b35a3ed6bcad64cb5db>:0 
+  at XUnity.AutoTranslator.Plugin.Core.Web.XUnityWebClient.GetWebResponse (System.Net.WebRequest request) [0x00000] in <a817674367164b35a3ed6bcad64cb5db>:0 
+  at XUnity.AutoTranslator.Plugin.Core.Web.Internal.ConnectionTrackingWebClient.DownloadDataCore (System.Uri address, System.Object userToken) [0x0005c] in <a817674367164b35a3ed6bcad64cb5db>:0 
+  at XUnity.AutoTranslator.Plugin.Core.Web.Internal.ConnectionTrackingWebClient.<DownloadStringAsync>b__72_0 (System.Object state) [0x00007] in <a817674367164b35a3ed6bcad64cb5db>:0 
+[Error  :XUnity.AutoTranslator] Failed: 'SCRIPT NAVIGATOR'
+[Error  :XUnity.AutoTranslator] Error occurred while retrieving translation.
+System.Net.WebException: The remote server returned an error: (503) No Translation.
+  at System.Net.HttpWebRequest.EndGetResponse (System.IAsyncResult asyncResult) [0x00058] in <9eab73f5583e4ab3921ff80e74ccdb29>:0 
+  at System.Net.HttpWebRequest.GetResponse () [0x0000e] in <9eab73f5583e4ab3921ff80e74ccdb29>:0 
+  at XUnity.AutoTranslator.Plugin.Core.Web.Internal.ConnectionTrackingWebClient.GetWebResponse (System.Net.WebRequest request) [0x00000] in <a817674367164b35a3ed6bcad64cb5db>:0 
+  at XUnity.AutoTranslator.Plugin.Core.Web.XUnityWebClient.GetWebResponse (System.Net.WebRequest request) [0x00000] in <a817674367164b35a3ed6bcad64cb5db>:0 
+  at XUnity.AutoTranslator.Plugin.Core.Web.Internal.ConnectionTrackingWebClient.DownloadDataCore (System.Uri address, System.Object userToken) [0x0005c] in <a817674367164b35a3ed6bcad64cb5db>:0 
+  at XUnity.AutoTranslator.Plugin.Core.Web.Internal.ConnectionTrackingWebClient.<DownloadStringAsync>b__72_0 (System.Object state) [0x00007] in <a817674367164b35a3ed6bcad64cb5db>:0 
+[Error  :XUnity.AutoTranslator] Failed: 'Select a script to play'
+[Error  :XUnity.AutoTranslator] Error occurred while retrieving translation.
+System.Net.WebException: The remote server returned an error: (503) No Translation.
+  at System.Net.HttpWebRequest.EndGetResponse (System.IAsyncResult asyncResult) [0x00058] in <9eab73f5583e4ab3921ff80e74ccdb29>:0 
+  at System.Net.HttpWebRequest.GetResponse () [0x0000e] in <9eab73f5583e4ab3921ff80e74ccdb29>:0 
+  at XUnity.AutoTranslator.Plugin.Core.Web.Internal.ConnectionTrackingWebClient.GetWebResponse (System.Net.WebRequest request) [0x00000] in <a817674367164b35a3ed6bcad64cb5db>:0 
+  at XUnity.AutoTranslator.Plugin.Core.Web.XUnityWebClient.GetWebResponse (System.Net.WebRequest request) [0x00000] in <a817674367164b35a3ed6bcad64cb5db>:0 
+  at XUnity.AutoTranslator.Plugin.Core.Web.Internal.ConnectionTrackingWebClient.DownloadDataCore (System.Uri address, System.Object userToken) [0x0005c] in <a817674367164b35a3ed6bcad64cb5db>:0 
+  at XUnity.AutoTranslator.Plugin.Core.Web.Internal.ConnectionTrackingWebClient.<DownloadStringAsync>b__72_0 (System.Object state) [0x00007] in <a817674367164b35a3ed6bcad64cb5db>:0 
+[Error  :XUnity.AutoTranslator] Failed: 'CG GALLERY'
+[Error  :XUnity.AutoTranslator] Error occurred while retrieving translation.
+System.Net.WebException: The remote server returned an error: (503) No Translation.
+  at System.Net.HttpWebRequest.EndGetResponse (System.IAsyncResult asyncResult) [0x00058] in <9eab73f5583e4ab3921ff80e74ccdb29>:0 
+  at System.Net.HttpWebRequest.GetResponse () [0x0000e] in <9eab73f5583e4ab3921ff80e74ccdb29>:0 
+  at XUnity.AutoTranslator.Plugin.Core.Web.Internal.ConnectionTrackingWebClient.GetWebResponse (System.Net.WebRequest request) [0x00000] in <a817674367164b35a3ed6bcad64cb5db>:0 
+  at XUnity.AutoTranslator.Plugin.Core.Web.XUnityWebClient.GetWebResponse (System.Net.WebRequest request) [0x00000] in <a817674367164b35a3ed6bcad64cb5db>:0 
+  at XUnity.AutoTranslator.Plugin.Core.Web.Internal.ConnectionTrackingWebClient.DownloadDataCore (System.Uri address, System.Object userToken) [0x0005c] in <a817674367164b35a3ed6bcad64cb5db>:0 
+  at XUnity.AutoTranslator.Plugin.Core.Web.Internal.ConnectionTrackingWebClient.<DownloadStringAsync>b__72_0 (System.Object state) [0x00007] in <a817674367164b35a3ed6bcad64cb5db>:0 
+[Error  :XUnity.AutoTranslator] Failed: 'CLOSE'
+[Error  :XUnity.AutoTranslator] Error occurred while retrieving translation.
+System.Net.WebException: The remote server returned an error: (503) No Translation.
+  at System.Net.HttpWebRequest.EndGetResponse (System.IAsyncResult asyncResult) [0x00058] in <9eab73f5583e4ab3921ff80e74ccdb29>:0 
+  at System.Net.HttpWebRequest.GetResponse () [0x0000e] in <9eab73f5583e4ab3921ff80e74ccdb29>:0 
+  at XUnity.AutoTranslator.Plugin.Core.Web.Internal.ConnectionTrackingWebClient.GetWebResponse (System.Net.WebRequest request) [0x00000] in <a817674367164b35a3ed6bcad64cb5db>:0 
+  at XUnity.AutoTranslator.Plugin.Core.Web.XUnityWebClient.GetWebResponse (System.Net.WebRequest request) [0x00000] in <a817674367164b35a3ed6bcad64cb5db>:0 
+  at XUnity.AutoTranslator.Plugin.Core.Web.Internal.ConnectionTrackingWebClient.DownloadDataCore (System.Uri address, System.Object userToken) [0x0005c] in <a817674367164b35a3ed6bcad64cb5db>:0 
+  at XUnity.AutoTranslator.Plugin.Core.Web.Internal.ConnectionTrackingWebClient.<DownloadStringAsync>b__72_0 (System.Object state) [0x00007] in <a817674367164b35a3ed6bcad64cb5db>:0 
+[Error  :XUnity.AutoTranslator] Failed: 'RETURN'
+[Error  :XUnity.AutoTranslator] 5 or more consecutive errors occurred. Shutting down translator endpoint.
+[Warning:XUnity.AutoTranslator] Dequeued: 'Confirmation message.'
+[Warning:XUnity.AutoTranslator] Dequeued: 'YES'
+[Warning:XUnity.AutoTranslator] Dequeued: 'NO'
+[Warning:XUnity.AutoTranslator] Dequeued: 'EXTERNAL SCRIPTS'
+[Warning:XUnity.AutoTranslator] Dequeued: 'Select a script to play'
+[Warning:XUnity.AutoTranslator] Dequeued: 'Q.LOAD'
+[Warning:XUnity.AutoTranslator] Dequeued: 'LOAD'
+[Warning:XUnity.AutoTranslator] Dequeued: 'SAVE'
+[Warning:XUnity.AutoTranslator] Dequeued: 'QUICK LOAD'
+[Warning:XUnity.AutoTranslator] Dequeued: 'BASIC'
+[Warning:XUnity.AutoTranslator] Dequeued: 'TEXT'
+[Warning:XUnity.AutoTranslator] Dequeued: 'SOUND'
+[Warning:XUnity.AutoTranslator] Dequeued: 'BASIC SETTINGS'
+[Warning:XUnity.AutoTranslator] Dequeued: 'Language'
+[Warning:XUnity.AutoTranslator] Dequeued: 'English'
+[Warning:XUnity.AutoTranslator] Dequeued: 'Screen mode'
+[Warning:XUnity.AutoTranslator] Dequeued: 'Windowed'
+[Warning:XUnity.AutoTranslator] Dequeued: 'Resolution'
+[Warning:XUnity.AutoTranslator] Dequeued: '1280 x 720 @ 60Hz'
+[Warning:XUnity.AutoTranslator] Dequeued: 'v0.7a'
+[Warning:XUnity.AutoTranslator] Dequeued: 'Copyright © 2019 NTRMAN, All Rights Reserved.'
+[Warning:XUnity.AutoTranslator] Dequeued: 'NEW GAME'
+[Warning:XUnity.AutoTranslator] Dequeued: 'CONTINUE'
+[Warning:XUnity.AutoTranslator] Dequeued: 'SETTINGS'
+[Warning:XUnity.AutoTranslator] Dequeued: 'W I P'
+[Warning:XUnity.AutoTranslator] Dequeued: 'SCENE GALLERY'
+[Warning:XUnity.AutoTranslator] Dequeued: 'CREDITS'
+[Warning:XUnity.AutoTranslator] Dequeued: 'EXIT'
+[Warning:XUnity.AutoTranslator] Dequeued: 'Enter text...'
+[Warning:XUnity.AutoTranslator] Dequeued: 'SUBMIT'
+[Warning:XUnity.AutoTranslator] Dequeued: '1. Empty'
+[Warning:XUnity.AutoTranslator] Dequeued: '2. Empty'
+[Warning:XUnity.AutoTranslator] Dequeued: '3. Empty'
+[Warning:XUnity.AutoTranslator] Dequeued: '4. Empty'
+[Warning:XUnity.AutoTranslator] Dequeued: '5. Empty'
+[Warning:XUnity.AutoTranslator] Dequeued: '6. Empty'
+[Warning:XUnity.AutoTranslator] Dequeued: '7. Empty'
+[Warning:XUnity.AutoTranslator] Dequeued: '8. Empty'
+[Warning:XUnity.AutoTranslator] Dequeued: '9. Empty'

@@ -1,0 +1,56 @@
+{
+  "f006-01800ms.png": {
+    "auto_region_xyxy": [
+      850,
+      170,
+      1010,
+      245
+    ],
+    "changed_pixels_over_threshold_15": 1813,
+    "changed_bbox_xyxy": [
+      875,
+      194,
+      958,
+      225
+    ],
+    "full_frame_changed_pixels_over_threshold_15": 5058,
+    "full_frame_pixels": 639600,
+    "note": "两次独立运行的相同阶段截图；全屏动画像素有少量差异，但Auto标签矩形内固定1813像素稳定变化。"
+  },
+  "f012-03600ms.png": {
+    "auto_region_xyxy": [
+      850,
+      170,
+      1010,
+      245
+    ],
+    "changed_pixels_over_threshold_15": 1813,
+    "changed_bbox_xyxy": [
+      875,
+      194,
+      958,
+      225
+    ],
+    "full_frame_changed_pixels_over_threshold_15": 3548,
+    "full_frame_pixels": 639600,
+    "note": "两次独立运行的相同阶段截图；全屏动画像素有少量差异，但Auto标签矩形内固定1813像素稳定变化。"
+  },
+  "f015-04500ms.png": {
+    "auto_region_xyxy": [
+      850,
+      170,
+      1010,
+      245
+    ],
+    "changed_pixels_over_threshold_15": 1813,
+    "changed_bbox_xyxy": [
+      875,
+      194,
+      958,
+      225
+    ],
+    "full_frame_changed_pixels_over_threshold_15": 3743,
+    "full_frame_pixels": 639600,
+    "note": "两次独立运行的相同阶段截图；全屏动画像素有少量差异，但Auto标签矩形内固定1813像素稳定变化。"
+  }
+}

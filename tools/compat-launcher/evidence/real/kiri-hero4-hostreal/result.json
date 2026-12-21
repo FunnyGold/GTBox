@@ -1,0 +1,189 @@
+{
+    "key":  "kiri-hero4",
+    "tag":  "hostreal",
+    "title":  "[汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）",
+    "engine":  "kirikiri",
+    "at":  "2026-12-21T09:17:37.5569947+08:00",
+    "closeMode":  "host",
+    "appExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-launcher\\build\\src-snapshot\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\launcher-embed-fix\\runtime\\games\\kiri-hero4\\犯され勇者Ⅳ～ANOTHER STORY～.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\launcher-embed-fix\\runtime\\games\\kiri-hero4",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\launcher-embed-fix\\runtime\\data\\kiri-hero4-hostreal",
+    "status":  "not-embedded",
+    "main":  {
+                 "hwnd":  "0x10D0810",
+                 "hwndValue":  17631248,
+                 "pid":  1340,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;fcb32767-3d63-418c-9bb2-bd00b2ed4732]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "host":  {
+                 "hwnd":  "0x410B8A",
+                 "hwndValue":  4262794,
+                 "pid":  1340,
+                 "process":  "GTBox",
+                 "title":  "GTBox · [汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）",
+                 "cls":  "HwndWrapper[GTBox;;f9cc14f1-672f-4953-8565-95fe06a70540]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x10D0810",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "embedded":  null,
+    "clickedInjectRun":  true,
+    "gameProcs":  [
+                      {
+                          "atSec":  1.47,
+                          "pid":  28296,
+                          "ppid":  1340,
+                          "name":  "犯され勇者Ⅳ～ANOTHER STORY～.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\launcher-embed-fix\\runtime\\games\\kiri-hero4\\犯され勇者Ⅳ～ANOTHER STORY～.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\launcher-embed-fix\\runtime\\games\\kiri-hero4\\犯され勇者Ⅳ～ANOTHER STORY～.exe\""
+                      },
+                      {
+                          "atSec":  2.36,
+                          "pid":  19124,
+                          "ppid":  28296,
+                          "name":  "犯され勇者Ⅳ～ANOTHER STORY～.exe",
+                          "path":  "E:\\Downloads\\deepseek\\gtbox-compat-20261221\\launcher-embed-fix\\runtime\\games\\kiri-hero4\\犯され勇者Ⅳ～another story～.exe",
+                          "cmd":  "\"E:\\Downloads\\deepseek\\gtbox-compat-20261221\\launcher-embed-fix\\runtime\\games\\kiri-hero4\\犯され勇者Ⅳ～another story～.exe\" -debugwin=no"
+                      }
+                  ],
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  1.1,
+                                "hwnd":  "0x410B8A",
+                                "cls":  "HwndWrapper[GTBox;;f9cc14f1-672f-4953-8565-95fe06a70540]",
+                                "title":  "GTBox · [汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）",
+                                "rect":  [
+                                             320,
+                                             110,
+                                             1280,
+                                             860
+                                         ],
+                                "pid":  1340,
+                                "owner":  "0x10D0810"
+                            }
+                        ],
+    "wait":  {
+                 "elapsedSec":  10.96,
+                 "hostAtSec":  1.12,
+                 "embeddedAtSec":  -1,
+                 "firstGameProcAtSec":  1.47,
+                 "observed":  true
+             },
+    "hostSeen":  true,
+    "embeddedSeen":  false,
+    "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-launcher\\evidence\\real\\kiri-hero4-hostreal\\03-host.png",
+    "ocrText":  "0 又 化 ] 侵 犯 的 IV —ANOTHER STORY 、 （ 犯 扎 者 《 V 、 厶 NOTHER STORY—) 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+    "pixels":  {
+                   "width":  1280,
+                   "height":  860,
+                   "meanLuma":  234.14,
+                   "stdLuma":  30.91,
+                   "darkRatio":  0,
+                   "nearWhiteRatio":  0,
+                   "distinctColors":  82,
+                   "aspect":  1.4884
+               },
+    "close":  {
+                  "gamePidsBeforeClose":  [
+                                              19124
+                                          ],
+                  "hostBeforeHwnd":  "0x410B8A",
+                  "action":  "host-UIA-关闭 0x410B8A",
+                  "firstRound":  {
+                                     "mainForegroundMs":  318,
+                                     "gameGoneMs":  -1,
+                                     "elapsedMs":  12278,
+                                     "hostGoneMs":  312
+                                 },
+                  "aliveGamePidsAfter":  [
+                                             19124
+                                         ],
+                  "hostStillAlive":  false,
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x10D0810",
+                                          "pid":  1340,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "returnedToMain":  true,
+                  "mainButtonsAfterCount":  18
+              },
+    "gtboxLogKeyLines":  [
+                             "[09:17:45] INFO  [接管检查] 扫描 255 个进程，可读路径 239，同名 0，未命中 犯され勇者Ⅳ～ANOTHER STORY～.exe",
+                             "[09:17:45] INFO  [启动器追踪] 启动前快照：可见进程 255 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）",
+                             "[09:17:46] INFO  [启动器追踪] 启动器 PID=28296 已退出（exit=0）：先查本次新出现且位于同根目录的子进程，不当作单实例失败立即重试",
+                             "[09:17:46] INFO  [启动器追踪] 发现本次新出现的同根进程 PID=19124 parent=28296 路径=E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\launcher-embed-fix\\runtime\\games\\kiri-hero4\\犯され勇者Ⅳ～ANOTHER STORY～.exe → 计入本次启动归属（用于接管/清理）",
+                             "[09:17:46] INFO  [启动器追踪] 已锁定启动器子进程 PID=19124（parent=28296，同根且为本次启动器产生），尚未出现可见主窗口，继续等窗口到超时…",
+                             "[09:18:11] WARN  启动器 PID=28296 已退出（exit=0），宽限 10 秒内没有发现本次新出现且存活的同根子进程",
+                             "[09:18:11] WARN  游戏启动后立刻退出（exit=0）且没有可接管的子进程：可能是上一个实例还没完全释放，等 3 秒重试一次"
+                         ],
+    "aliveGamePidsAtFinish":  [
+
+                              ],
+    "leftPidsByFinally":  [
+                              19124
+                          ],
+    "finishedAt":  "2026-12-21T09:18:11.8484707+08:00",
+    "appPid":  1340,
+    "verdict":  "CHECK"
+}

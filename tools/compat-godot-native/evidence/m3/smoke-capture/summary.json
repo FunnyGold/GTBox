@@ -1,0 +1,373 @@
+{
+  "schema": 1,
+  "capture_file": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m3\\smoke-capture\\capture.jsonl",
+  "total_events": 182,
+  "text_applied_events": 0,
+  "bad_or_other_events": 0,
+  "readable_true": 182,
+  "readable_false": 0,
+  "nonempty_events": 100,
+  "empty_string_events": 82,
+  "unique_nonempty_texts": 44,
+  "by_hook": {
+    "Label::set_text": 182
+  },
+  "by_thread": {
+    "19968": 182
+  },
+  "unique_texts": [
+    {
+      "text": "hide",
+      "count": 54,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E2FB462C0"
+    },
+    {
+      "text": "0",
+      "count": 4,
+      "length": 1,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E3186AE90"
+    },
+    {
+      "text": "Auto",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E31873AE0"
+    },
+    {
+      "text": "Back",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E318753D0"
+    },
+    {
+      "text": "Slow",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E318775C0"
+    },
+    {
+      "text": "Slow+",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E22913370"
+    },
+    {
+      "text": "Med.",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E22912A60"
+    },
+    {
+      "text": "Med.+",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E22910620"
+    },
+    {
+      "text": "Fast",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E2290C6B0"
+    },
+    {
+      "text": "Fast+",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E2290E1E0"
+    },
+    {
+      "text": "speed",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E22910F30"
+    },
+    {
+      "text": "force",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E22911840"
+    },
+    {
+      "text": "ratio",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E2290EAF0"
+    },
+    {
+      "text": "curve",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E22912150"
+    },
+    {
+      "text": "Stroke",
+      "count": 1,
+      "length": 6,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E22913C80"
+    },
+    {
+      "text": "Manual",
+      "count": 1,
+      "length": 6,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E2290CFC0"
+    },
+    {
+      "text": "(Hold and Drag)",
+      "count": 1,
+      "length": 15,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E2290D8D0"
+    },
+    {
+      "text": "Depth",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E2290F400"
+    },
+    {
+      "text": "Force",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E2290FD10"
+    },
+    {
+      "text": "human",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E31226EC0"
+    },
+    {
+      "text": "tone",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E31220200"
+    },
+    {
+      "text": "lightness",
+      "count": 1,
+      "length": 9,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E312280E0"
+    },
+    {
+      "text": "opacity",
+      "count": 1,
+      "length": 7,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E31221420"
+    },
+    {
+      "text": "Npc Opacity",
+      "count": 1,
+      "length": 11,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E312289F0"
+    },
+    {
+      "text": "Master Volume",
+      "count": 1,
+      "length": 13,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E31229300"
+    },
+    {
+      "text": "BGM Volume",
+      "count": 1,
+      "length": 10,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E31221D30"
+    },
+    {
+      "text": "SFX Volume",
+      "count": 1,
+      "length": 10,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E31229C10"
+    },
+    {
+      "text": "Voice Volume",
+      "count": 1,
+      "length": 12,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E31222640"
+    },
+    {
+      "text": "Fullscreen",
+      "count": 1,
+      "length": 10,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E3122A520"
+    },
+    {
+      "text": "Ask Pen Type",
+      "count": 1,
+      "length": 12,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E3122B740"
+    },
+    {
+      "text": "Tooltips",
+      "count": 1,
+      "length": 8,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E3122C960"
+    },
+    {
+      "text": "Monoc. NPCs",
+      "count": 1,
+      "length": 11,
+      "first_call_index": null,
+      "first_tick_ms": 32600968,
+      "this": "0x21E3122DB80"
+    },
+    {
+      "text": "Ah, I do hope you saved some energy for round two, dear!",
+      "count": 1,
+      "length": 56,
+      "first_call_index": null,
+      "first_tick_ms": 32600984,
+      "this": "0x21E31165330"
+    },
+    {
+      "text": "insert",
+      "count": 1,
+      "length": 6,
+      "first_call_index": null,
+      "first_tick_ms": 32600984,
+      "this": "0x21E3116BFF0"
+    },
+    {
+      "text": "npc",
+      "count": 1,
+      "length": 3,
+      "first_call_index": null,
+      "first_tick_ms": 32600984,
+      "this": "0x21E3116D210"
+    },
+    {
+      "text": "toy",
+      "count": 1,
+      "length": 3,
+      "first_call_index": null,
+      "first_tick_ms": 32600984,
+      "this": "0x21E31166E60"
+    },
+    {
+      "text": "ctrl",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32600984,
+      "this": "0x21E31166550"
+    },
+    {
+      "text": "auto",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32600984,
+      "this": "0x21E31167770"
+    },
+    {
+      "text": "Pregnant: Yes - not yours\nPartners: 0\nVag. penetrations: 0\nAnal penetrations: 0\nPartner orgasms: 0\nCum on body: 0\nCum in pussy: 0\nCum in ass: 0",
+      "count": 1,
+      "length": 143,
+      "first_call_index": null,
+      "first_tick_ms": 32600984,
+      "this": "0x21E311692A0"
+    },
+    {
+      "text": "anal",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32600984,
+      "this": "0x21E31168080"
+    },
+    {
+      "text": "vaginal",
+      "count": 1,
+      "length": 7,
+      "first_call_index": null,
+      "first_tick_ms": 32600984,
+      "this": "0x21E3116E430"
+    },
+    {
+      "text": "pen.",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 32600984,
+      "this": "0x21E3116ED40"
+    },
+    {
+      "text": "hotdog",
+      "count": 1,
+      "length": 6,
+      "first_call_index": null,
+      "first_tick_ms": 32600984,
+      "this": "0x21E3116FF60"
+    },
+    {
+      "text": "any",
+      "count": 1,
+      "length": 3,
+      "first_call_index": null,
+      "first_tick_ms": 32600984,
+      "this": "0x21E31170870"
+    }
+  ],
+  "applied_events": []
+}

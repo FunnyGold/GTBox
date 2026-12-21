@@ -22,6 +22,8 @@ public partial class NativeHostWindow : Window
     private readonly GameEntry _game;
     private readonly Func<Task<(bool ok, string message)>>? _apply;
     private readonly Func<Task<(bool ok, string message)>>? _restore;
+    /// <summary>Godot 安全运行副本模式：原游戏不改；禁止侧栏/覆盖层“应用译文”再对原件全量写回（4.5+ 压缩二进制可能损坏）。</summary>
+    private bool IsSafeRunCopy => _prep?.RunCopyGame is not null;
     private readonly bool _autoTest;
     private readonly string? _autoShot;
     private NativeEmbedSession? _session;
@@ -326,9 +328,10 @@ public partial class NativeHostWindow : Window
     {
         var list = new List<HostOverlayAction>
         {
-            new() { Label = "应用译文", Category = "run", Visual = "primary",
-                    Enabled = _apply is not null && !_actionBusy,
-                    DisabledReason = _apply is null ? "当前没有可用的回写入口" : "正在处理上一个操作",
+        new() { Label = "应用译文", Category = "run", Visual = "primary",
+            Enabled = _apply is not null && !_actionBusy && !IsSafeRunCopy,
+            DisabledReason = IsSafeRunCopy ? "安全运行副本模式：原游戏不改；请更新译文后重新点「注入运行」重建副本"
+                : _apply is null ? "当前没有可用的回写入口" : "正在处理上一个操作",
                     Confirm = _session is not null
                         ? "游戏正在运行，文件可能被占用，回写可能只写进一部分。\n\n建议先「结束游戏」再回写。仍要继续吗？"
                         : null,
@@ -476,6 +479,8 @@ public partial class NativeHostWindow : Window
             {
                 launchGame = runCopyGame;
                 Log("安全运行副本：" + runCopyGame.ExePath + "（原游戏不改）");
+                // 安全副本模式禁止再手动对原游戏全量写回（尤其 Godot 4.5+ 的压缩 .gdc/.scn 可能损坏）。
+                ApplyButton.IsEnabled = false;
             }
             if (_prep.Failure != GTBox.Core.Runtime.RuntimeTranslationPrep.GodotFailure.None)
             {
@@ -849,10 +854,17 @@ public partial class NativeHostWindow : Window
 
     private Task ApplyFromOverlayAsync() => ApplyCoreAsync(true);
 
-    private async Task ApplyCoreAsync(bool confirmedByOverlay)
+private async Task ApplyCoreAsync(bool confirmedByOverlay)
+{
+    if (_actionBusy) return;
+    if (_apply is null) { Log("当前没有可用的回写入口"); return; }
+    if (IsSafeRunCopy)
     {
-        if (_actionBusy) return;
-        if (_apply is null) { Log("当前没有可用的回写入口"); return; }
+        const string msg = "当前使用 Godot 安全运行副本：不会改写原游戏文件；请更新译文后重新点「注入运行」重建副本。";
+        Log(msg);
+        Notify(msg, true);
+        return;
+    }
         if (!confirmedByOverlay && _session is not null && !ThemedDialog.Confirm(this,
                 "游戏正在运行，文件可能被占用，回写可能只写进一部分。\n\n建议先「结束游戏」再回写。仍要继续吗？", "应用译文"))
             return;
@@ -895,11 +907,11 @@ public partial class NativeHostWindow : Window
         finally { _actionBusy = false; SetActionButtons(true); }
     }
 
-    private void SetActionButtons(bool enabled)
-    {
-        ApplyButton.IsEnabled = enabled;
-        RestoreButton.IsEnabled = enabled;
-    }
+private void SetActionButtons(bool enabled)
+{
+    ApplyButton.IsEnabled = enabled && !IsSafeRunCopy;
+    RestoreButton.IsEnabled = enabled;
+}
 
     private async void OnReEmbedClick(object sender, RoutedEventArgs e)
     {

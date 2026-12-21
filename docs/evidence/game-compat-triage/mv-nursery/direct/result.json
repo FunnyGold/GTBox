@@ -1,0 +1,113 @@
+{
+    "key":  "mv-nursery",
+    "engine":  "mv",
+    "title":  "A Nursery Tale Story",
+    "exe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\mv-nursery\\Game.exe",
+    "at":  "2026-12-21T08:09:20.9864882+08:00",
+    "status":  "alive",
+    "rootPid":  27572,
+    "rootExitCode":  null,
+    "window":  {
+                   "hwnd":  "0x5F0AE2",
+                   "hwndValue":  6228706,
+                   "pid":  27572,
+                   "process":  "Game",
+                   "title":  "一个童谣故事",
+                   "cls":  "Chrome_WidgetWin_1",
+                   "visible":  true,
+                   "enabled":  true,
+                   "iconic":  false,
+                   "zoomed":  false,
+                   "isTopLevel":  true,
+                   "parent":  "0x0",
+                   "owner":  "0x0",
+                   "style":  "0x16CF0000",
+                   "exStyle":  "0x00000100",
+                   "rect":  [
+                                312,
+                                160,
+                                1296,
+                                759
+                            ],
+                   "client":  [
+                                  0,
+                                  0,
+                                  1280,
+                                  720
+                              ],
+                   "clientScreen":  [
+                                        320,
+                                        191,
+                                        1280,
+                                        720
+                                    ]
+               },
+    "windowsSeen":  [
+                        {
+                            "atSec":  4.4,
+                            "hwnd":  "0x5F0AE2",
+                            "pid":  27572,
+                            "process":  "Game",
+                            "cls":  "Chrome_WidgetWin_1",
+                            "title":  "一个童谣故事",
+                            "rect":  [
+                                         312,
+                                         160,
+                                         1296,
+                                         759
+                                     ],
+                            "client":  [
+                                           320,
+                                           191,
+                                           1280,
+                                           720
+                                       ]
+                        }
+                    ],
+    "childPids":  [
+                      28596,
+                      26676,
+                      22872
+                  ],
+    "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\evidence\\mv-nursery\\direct\\start.png",
+    "ocrText":  "一 个 車 谣 故 事 ¯ANurscny 了 昆 St 。 新 游 戏 续 游 戏 回 想 乇 一",
+    "pixels":  {
+                   "width":  1296,
+                   "height":  759,
+                   "meanLuma":  66.24,
+                   "stdLuma":  49.04,
+                   "darkRatio":  0.0247,
+                   "nearWhiteRatio":  0.0279,
+                   "distinctColors":  733,
+                   "aspect":  1.7075
+               },
+    "close":  {
+                  "at":  "2026-12-21T08:09:34.4312905+08:00",
+                  "sent":  true,
+                  "exited":  true,
+                  "elapsedMs":  411,
+                  "forcedKill":  false,
+                  "residual":  [
+
+                               ],
+                  "windowsAfter":  [
+
+                                   ],
+                  "rootExitCode":  0
+              },
+    "rootExited":  false,
+    "alivePidsAtEnd":  [
+                           27572,
+                           28596,
+                           26676,
+                           22872
+                       ],
+    "observeSeconds":  11.67,
+    "trackedPids":  [
+                        27572,
+                        28596,
+                        26676,
+                        22872
+                    ],
+    "finishedAt":  "2026-12-21T08:09:35.2993708+08:00"
+}

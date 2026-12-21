@@ -1,0 +1,986 @@
+{
+    "gtTop":  [
+                  {
+                      "hwnd":  "0xD0C18",
+                      "hwndValue":  855064,
+                      "pid":  29964,
+                      "process":  "GTBox",
+                      "title":  "GTBox 覆盖层",
+                      "cls":  "HwndWrapper[GTBox;;05640a6e-ee72-4d58-a17e-f08bc4979e70]",
+                      "visible":  true,
+                      "enabled":  true,
+                      "iconic":  false,
+                      "zoomed":  false,
+                      "isTopLevel":  true,
+                      "parent":  "0x0",
+                      "owner":  "0x1B0B3E",
+                      "style":  "0x16080000",
+                      "exStyle":  "0x00080000",
+                      "rect":  [
+                                   1514,
+                                   194,
+                                   64,
+                                   44
+                               ],
+                      "client":  [
+                                     0,
+                                     0,
+                                     64,
+                                     44
+                                 ],
+                      "clientScreen":  [
+                                           1514,
+                                           194,
+                                           64,
+                                           44
+                                       ]
+                  },
+                  {
+                      "hwnd":  "0x1B0B3E",
+                      "hwndValue":  1772350,
+                      "pid":  29964,
+                      "process":  "GTBox",
+                      "title":  "GTBox · [汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）",
+                      "cls":  "HwndWrapper[GTBox;;9b9a364e-7522-425f-82d7-d948911b7602]",
+                      "visible":  true,
+                      "enabled":  true,
+                      "iconic":  false,
+                      "zoomed":  false,
+                      "isTopLevel":  true,
+                      "parent":  "0x0",
+                      "owner":  "0x37097C",
+                      "style":  "0x160F0000",
+                      "exStyle":  "0x00040100",
+                      "rect":  [
+                                   320,
+                                   110,
+                                   1280,
+                                   860
+                               ],
+                      "client":  [
+                                     0,
+                                     0,
+                                     1280,
+                                     860
+                                 ],
+                      "clientScreen":  [
+                                           320,
+                                           110,
+                                           1280,
+                                           860
+                                       ]
+                  },
+                  {
+                      "hwnd":  "0x37097C",
+                      "hwndValue":  3606908,
+                      "pid":  29964,
+                      "process":  "GTBox",
+                      "title":  "GTBox — 游戏翻译工作台",
+                      "cls":  "HwndWrapper[GTBox;;f7b6e826-658f-4380-bead-151d6f3ad340]",
+                      "visible":  true,
+                      "enabled":  true,
+                      "iconic":  false,
+                      "zoomed":  false,
+                      "isTopLevel":  true,
+                      "parent":  "0x0",
+                      "owner":  "0x0",
+                      "style":  "0x160F0000",
+                      "exStyle":  "0x00040100",
+                      "rect":  [
+                                   320,
+                                   110,
+                                   1280,
+                                   860
+                               ],
+                      "client":  [
+                                     0,
+                                     0,
+                                     1280,
+                                     860
+                                 ],
+                      "clientScreen":  [
+                                           320,
+                                           110,
+                                           1280,
+                                           860
+                                       ]
+                  }
+              ],
+    "others":  [
+                   {
+                       "hwnd":  "0x4309CA",
+                       "hwndValue":  4393418,
+                       "pid":  21628,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "",
+                       "cls":  "TPUtilWindow",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000000",
+                       "exStyle":  "0x00000080",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x3D0AF4",
+                       "hwndValue":  4000500,
+                       "pid":  21628,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "",
+                       "cls":  "TPUtilWindow",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000000",
+                       "exStyle":  "0x00000080",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x2A0BF0",
+                       "hwndValue":  2755568,
+                       "pid":  21628,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化",
+                       "cls":  "TTVPWindowForm",
+                       "visible":  true,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x33083C",
+                       "style":  "0x16CA0000",
+                       "exStyle":  "0x00010110",
+                       "rect":  [
+                                    445,
+                                    141,
+                                    1030,
+                                    797
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      1024,
+                                      768
+                                  ],
+                       "clientScreen":  [
+                                            448,
+                                            167,
+                                            1024,
+                                            768
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x430A6C",
+                       "hwndValue":  4393580,
+                       "pid":  21628,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "媑棦媑棦 Control",
+                       "cls":  "TTVPMainForm",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x33083C",
+                       "style":  "0x06C80000",
+                       "exStyle":  "0x00000180",
+                       "rect":  [
+                                    286,
+                                    286,
+                                    137,
+                                    51
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      131,
+                                      22
+                                  ],
+                       "clientScreen":  [
+                                            289,
+                                            312,
+                                            131,
+                                            22
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x33083C",
+                       "hwndValue":  3344444,
+                       "pid":  21628,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化",
+                       "cls":  "TApplication",
+                       "visible":  true,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x94CA0000",
+                       "exStyle":  "0x00000100",
+                       "rect":  [
+                                    960,
+                                    540,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            963,
+                                            566,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x34086E",
+                       "hwndValue":  3410030,
+                       "pid":  21628,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "GroupyListen21628",
+                       "cls":  "Static",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000001",
+                       "exStyle":  "0x080000A0",
+                       "rect":  [
+                                    -16000,
+                                    -16000,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            -16000,
+                                            -16000,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x110C2A",
+                       "hwndValue":  1117226,
+                       "pid":  21628,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "",
+                       "cls":  "TPUtilWindow",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000000",
+                       "exStyle":  "0x00000080",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x390A36",
+                       "hwndValue":  3738166,
+                       "pid":  21628,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "",
+                       "cls":  "TPUtilWindow",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000000",
+                       "exStyle":  "0x00000080",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x3C0B22",
+                       "hwndValue":  3935010,
+                       "pid":  21628,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "",
+                       "cls":  "TPUtilWindow",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000000",
+                       "exStyle":  "0x00000080",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x420892",
+                       "hwndValue":  4327570,
+                       "pid":  21628,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "GDI+ Window (犯され勇者Ⅳ～another story～.exe)",
+                       "cls":  "GDI+ Hook Window Class",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000000",
+                       "exStyle":  "0x00000000",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    1,
+                                    1
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      1,
+                                      1
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            1,
+                                            1
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x260A56",
+                       "hwndValue":  2493014,
+                       "pid":  21628,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "",
+                       "cls":  "TPUtilWindow",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000000",
+                       "exStyle":  "0x00000080",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x2A0BA2",
+                       "hwndValue":  2755490,
+                       "pid":  21628,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "",
+                       "cls":  "TPUtilWindow",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000000",
+                       "exStyle":  "0x00000080",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x230BC0",
+                       "hwndValue":  2296768,
+                       "pid":  21628,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "MSCTFIME UI",
+                       "cls":  "MSCTFIME UI",
+                       "visible":  false,
+                       "enabled":  false,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x4008AE",
+                       "owner":  "0x4008AE",
+                       "style":  "0x8C000000",
+                       "exStyle":  "0x00000000",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x4008AE",
+                       "hwndValue":  4196526,
+                       "pid":  21628,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "Default IME",
+                       "cls":  "IME",
+                       "visible":  false,
+                       "enabled":  false,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x2A0BF0",
+                       "owner":  "0x2A0BF0",
+                       "style":  "0x8C000000",
+                       "exStyle":  "0x00000000",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x70C46",
+                       "hwndValue":  461894,
+                       "pid":  21628,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "Default IME",
+                       "cls":  "IME",
+                       "visible":  false,
+                       "enabled":  false,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x34086E",
+                       "owner":  "0x34086E",
+                       "style":  "0x8C000000",
+                       "exStyle":  "0x00000000",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0xD0BE8",
+                       "hwndValue":  855016,
+                       "pid":  21628,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "Default IME",
+                       "cls":  "IME",
+                       "visible":  false,
+                       "enabled":  false,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x420892",
+                       "owner":  "0x420892",
+                       "style":  "0x8C000000",
+                       "exStyle":  "0x00000000",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x2B0BC4",
+                       "hwndValue":  2821060,
+                       "pid":  27060,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "GroupyListen27060",
+                       "cls":  "Static",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000001",
+                       "exStyle":  "0x080000A0",
+                       "rect":  [
+                                    -16000,
+                                    -16000,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            -16000,
+                                            -16000,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x2B0B3A",
+                       "hwndValue":  2820922,
+                       "pid":  27060,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "Information",
+                       "cls":  "#32770",
+                       "visible":  true,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x5B0822",
+                       "owner":  "0x5B0822",
+                       "style":  "0x94C801C5",
+                       "exStyle":  "0x00010101",
+                       "rect":  [
+                                    730,
+                                    482,
+                                    468,
+                                    169
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      462,
+                                      140
+                                  ],
+                       "clientScreen":  [
+                                            733,
+                                            508,
+                                            462,
+                                            140
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x5B0AB6",
+                       "hwndValue":  5966518,
+                       "pid":  27060,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "媑棦媑棦 Control",
+                       "cls":  "TTVPMainForm",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x5B0822",
+                       "style":  "0x06C80000",
+                       "exStyle":  "0x00000180",
+                       "rect":  [
+                                    286,
+                                    286,
+                                    137,
+                                    51
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      131,
+                                      22
+                                  ],
+                       "clientScreen":  [
+                                            289,
+                                            312,
+                                            131,
+                                            22
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x5B0822",
+                       "hwndValue":  5965858,
+                       "pid":  27060,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "被侵犯的勇者Ⅳ～ANOTHER STORY～ 黑猫汉化",
+                       "cls":  "TApplication",
+                       "visible":  false,
+                       "enabled":  false,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x8CCA0000",
+                       "exStyle":  "0x00000100",
+                       "rect":  [
+                                    960,
+                                    540,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            963,
+                                            566,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x7C082E",
+                       "hwndValue":  8128558,
+                       "pid":  27060,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "",
+                       "cls":  "TPUtilWindow",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000000",
+                       "exStyle":  "0x00000080",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x2709C0",
+                       "hwndValue":  2558400,
+                       "pid":  27060,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "",
+                       "cls":  "TPUtilWindow",
+                       "visible":  false,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x84000000",
+                       "exStyle":  "0x00000080",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0xD0C02",
+                       "hwndValue":  855042,
+                       "pid":  27060,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "Default IME",
+                       "cls":  "IME",
+                       "visible":  false,
+                       "enabled":  false,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x2B0BC4",
+                       "owner":  "0x2B0BC4",
+                       "style":  "0x8C000000",
+                       "exStyle":  "0x00000000",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x74066E",
+                       "hwndValue":  7603822,
+                       "pid":  27060,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "MSCTFIME UI",
+                       "cls":  "MSCTFIME UI",
+                       "visible":  false,
+                       "enabled":  false,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x540972",
+                       "owner":  "0x540972",
+                       "style":  "0x8C000000",
+                       "exStyle":  "0x00000000",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   },
+                   {
+                       "hwnd":  "0x540972",
+                       "hwndValue":  5507442,
+                       "pid":  27060,
+                       "process":  "犯され勇者Ⅳ～ANOTHER STORY～",
+                       "title":  "Default IME",
+                       "cls":  "IME",
+                       "visible":  false,
+                       "enabled":  false,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x2B0B3A",
+                       "owner":  "0x2B0B3A",
+                       "style":  "0x8C000000",
+                       "exStyle":  "0x00000000",
+                       "rect":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                  ],
+                       "clientScreen":  [
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ]
+                   }
+               ]
+}

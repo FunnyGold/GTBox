@@ -1,0 +1,21 @@
+﻿
+### info
+游戏：zombie-survival
+目录：E:\Downloads\DeepSeek\gtbox-compat-20261221\godot\samples\zombie-survival
+引擎：Godot（godot）  可提取=True  可回写=True
+项目：尚未提取
+存档目录：未找到
+
+
+### extract
+正在提取：zombie-survival（Godot）
+没有可读的 Godot 数据包
+  ! ⚠ 找到了 Godot 数据包，但读不了：ZombieSurvivalGame.exe：这个 pck 的文件表是加密的（导出时用了加密密钥）。GTBox 没有密钥，读不了里面的文件列表；只有游戏作者能提供。这不是格式版本问题，是作者主动加密。
+没有提取到文本：未写入项目文件。
+
+
+### segments total=1179; by source: pck=1179
+
+### run-copy
+还没有译文：先跑 extract + translate。
+

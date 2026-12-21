@@ -146,6 +146,8 @@ public partial class RuntimeHostWindow : Window
                 OverlayDiagnostics, OverlayCheatText, hasOverlayMap ? () => _mapSnapshot : null, TeleportMapAsync,
                 isMvMzHost ? (Func<string, Task<(bool ok, string msg)>>)ExecuteModifierAsync : null,
                 isMvMzHost ? (Func<Task<RuntimeModifierState?>>)ReadModifierStateAsync : null);
+            // 悬浮球只是辅助窗口：不能抢走游戏 WebView 的前台焦点，否则 RMMZ 会因 isGameActive()=false 停更场景。
+            _overlay.ShowActivated = false;
             _overlay.Show();
             _overlay.FollowHost();
             var created = _overlay;
@@ -158,6 +160,19 @@ public partial class RuntimeHostWindow : Window
             };
         }
         catch (Exception ex) { Log("悬浮面板创建失败：" + ex.Message); }
+    }
+
+    /// <summary>RMMZ 只在 document.hasFocus() 为真时更新场景；初始化/导航后把键盘焦点交还游戏画面。</summary>
+    private void FocusGameWebView(bool activateHost)
+    {
+        var web = _web;
+        if (web?.CoreWebView2 is null || _hostClosed) return;
+        try
+        {
+            if (activateHost && !IsActive) Activate();
+            if (IsActive) web.Focus();
+        }
+        catch (Exception ex) { Trace("聚焦游戏画面失败：" + ex.Message); }
     }
 
     private string OverlaySummary()
@@ -606,6 +621,8 @@ public partial class RuntimeHostWindow : Window
             var env = await CoreWebView2Environment.CreateAsync(null, udf);
             await web.EnsureCoreWebView2Async(env);
             if (!ReferenceEquals(_web, web)) return; // 初始化期间窗口已关闭：静默放弃，不碰新生命周期/空字段
+            Dispatcher.BeginInvoke(new Action(() => { if (ReferenceEquals(_web, web)) FocusGameWebView(true); }),
+                System.Windows.Threading.DispatcherPriority.Input);
             if (_plan.Mode == RuntimeHostMode.StaticHttp && !string.IsNullOrWhiteSpace(_plan.ServeRoot))
             {
                 try
@@ -682,6 +699,7 @@ public partial class RuntimeHostWindow : Window
                     return;
                 }
                 _gameSpeedReplayAttempted = false; // 新页面或刷新后允许恢复一次已保存的游戏变速偏好
+                FocusGameWebView(false);
                 await Task.Delay(1200);
                 if (!ReferenceEquals(_web, web) || _hostClosed) return;
                 try

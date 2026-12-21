@@ -1,0 +1,239 @@
+{
+    "key":  "vxace-sayoko",
+    "tag":  "fix2",
+    "title":  "sayoko",
+    "engine":  "vxace",
+    "at":  "2026-12-21T10:31:43.9691153+08:00",
+    "closeMode":  "game",
+    "appExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-aspect\\build\\src-snapshot\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\aspect-fix\\games\\vxace-sayoko\\Game.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\aspect-fix\\games\\vxace-sayoko",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\aspect-fix\\runtime\\data\\vxace-sayoko-fix2",
+    "status":  "ran",
+    "main":  {
+                 "hwnd":  "0x4A096A",
+                 "hwndValue":  4852074,
+                 "pid":  27656,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;301d430d-1fe1-4712-bb3b-232e27d5e867]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "host":  {
+                 "hwnd":  "0x4308FC",
+                 "hwndValue":  4393212,
+                 "pid":  27656,
+                 "process":  "GTBox",
+                 "title":  "GTBox · sayoko",
+                 "cls":  "HwndWrapper[GTBox;;c76661ef-21af-4b38-92d2-d362d186eeb5]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x4A096A",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "embedded":  {
+                     "hwnd":  "0x290C42",
+                     "hwndValue":  2690114,
+                     "pid":  29908,
+                     "process":  "Game",
+                     "title":  "Sayoko ~ The Summer we Wished Upon the Stars ~",
+                     "cls":  "RGSS Player",
+                     "visible":  true,
+                     "enabled":  true,
+                     "iconic":  false,
+                     "zoomed":  false,
+                     "isTopLevel":  false,
+                     "parent":  "0x630A22",
+                     "owner":  "0x0",
+                     "style":  "0x56000000",
+                     "exStyle":  "0x00000000",
+                     "rect":  [
+                                  422,
+                                  140,
+                                  1075,
+                                  822
+                              ],
+                     "client":  [
+                                    0,
+                                    0,
+                                    1075,
+                                    822
+                                ],
+                     "clientScreen":  [
+                                          422,
+                                          140,
+                                          1075,
+                                          822
+                                      ]
+                 },
+    "clickedInjectRun":  true,
+    "gameProcs":  [
+                      {
+                          "atSec":  2.11,
+                          "pid":  29908,
+                          "ppid":  27656,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\aspect-fix\\games\\vxace-sayoko\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\aspect-fix\\games\\vxace-sayoko\\Game.exe\""
+                      }
+                  ],
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  1.66,
+                                "hwnd":  "0x4308FC",
+                                "cls":  "HwndWrapper[GTBox;;c76661ef-21af-4b38-92d2-d362d186eeb5]",
+                                "title":  "GTBox · sayoko",
+                                "rect":  [
+                                             320,
+                                             110,
+                                             1280,
+                                             860
+                                         ],
+                                "pid":  27656,
+                                "owner":  "0x4A096A"
+                            }
+                        ],
+    "wait":  {
+                 "elapsedSec":  10.15,
+                 "hostAtSec":  1.68,
+                 "embeddedAtSec":  10.15,
+                 "firstGameProcAtSec":  2.1,
+                 "observed":  true
+             },
+    "hostSeen":  true,
+    "embeddedSeen":  true,
+    "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-aspect\\evidence\\real\\vxace-sayoko-fix2\\03-host.png",
+    "ocrText":  "已 酐 丿 ： 父 二 0 3 日 A22 〕",
+    "pixels":  {
+                   "width":  1280,
+                   "height":  860,
+                   "meanLuma":  246.74,
+                   "stdLuma":  31.61,
+                   "darkRatio":  0,
+                   "nearWhiteRatio":  0.7998,
+                   "distinctColors":  54,
+                   "aspect":  1.4884
+               },
+    "aspectWindows":  [
+
+                      ],
+    "aspectStages":  [
+                         {
+                             "t":  2.19,
+                             "pid":  29908,
+                             "hostSeen":  true,
+                             "lines":  [
+
+                                       ]
+                         },
+                         {
+                             "t":  7.39,
+                             "pid":  29908,
+                             "hostSeen":  true,
+                             "lines":  [
+
+                                       ]
+                         }
+                     ],
+    "aspectGamePid":  29908,
+    "aspectSamples":  [
+
+                      ],
+    "exitDialogs":  [
+
+                    ],
+    "close":  {
+                  "gamePidsBeforeClose":  [
+                                              29908
+                                          ],
+                  "hostBeforeHwnd":  "0x4308FC",
+                  "action":  "host-UIA-关闭 0x4308FC",
+                  "firstRound":  {
+                                     "mainForegroundMs":  324,
+                                     "gameGoneMs":  317,
+                                     "elapsedMs":  363,
+                                     "hostGoneMs":  321
+                                 },
+                  "aliveGamePidsAfter":  [
+
+                                         ],
+                  "hostStillAlive":  false,
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x4A096A",
+                                          "pid":  27656,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "returnedToMain":  true,
+                  "mainButtonsAfterCount":  18
+              },
+    "gtboxLogKeyLines":  [
+                             "[10:31:51] INFO  [接管检查] 扫描 254 个进程，可读路径 238，同名 0，未命中 Game.exe",
+                             "[10:31:51] INFO  [启动器追踪] 启动前快照：可见进程 254 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）",
+                             "[10:31:57] INFO  嵌入宽高比：客户区 1.308，窗口 1.236，启动 1.778 → 按原生比例等比"
+                         ],
+    "aliveGamePidsAtFinish":  [
+
+                              ],
+    "leftPidsByFinally":  [
+
+                          ],
+    "finishedAt":  "2026-12-21T10:32:04.3527585+08:00",
+    "appPid":  27656,
+    "verdict":  "PASS"
+}

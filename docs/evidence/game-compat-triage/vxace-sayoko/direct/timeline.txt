@@ -1,0 +1,7 @@
+08:07:06.747 裸启动 E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\vxace-sayoko\Game.exe PID=28008 cwd=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games\vxace-sayoko (APPDATA 隔离到 E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\runtime\home\vxace-sayoko-direct\AppData\Roaming)
+08:07:07.564 t+0.8s 可见窗口：hwnd=0x110C70 pid=28008(Game) vis=True icon=False rect=685,317,550,445 client=544x416 class='RGSS Player' title='Sayoko ~ The Summer we Wished Upon the Stars ~' parent=0x0
+08:07:07.568 t+0.8s rootAlive=True rootExit=? live=28008 tracked=28008 windows=1
+08:07:13.166 t+6.4s 截图: 像素 meanLuma=111.08 std=10.4 darkRatio=0 colors=215; OCR(len=0)=
+08:07:15.674 裸启动存活并出现可见主窗口：hwnd=0x110C70 pid=28008(Game) vis=True icon=False rect=685,317,550,445 client=544x416 class='RGSS Player' title='Sayoko ~ The Summer we Wished Upon the Stars ~' parent=0x0；rootExitCode=；alive=28008，总耗时 8.23s
+08:07:15.676 向主窗口 0x110C70 发送 WM_CLOSE；等待进程树退出最多 8s
+08:07:16.462 关闭结果：sent=True exited=True elapsedMs=421 forcedKill=False rootExitCode=0 residual=
