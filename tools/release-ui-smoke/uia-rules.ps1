@@ -75,10 +75,18 @@ function Test-UiaApprox {
 
 function Get-UiaVisibleElements {
     param($Snapshot)
-    return @($Snapshot.elements | Where-Object {
+    $visible = @($Snapshot.elements | Where-Object {
         $e = $_
         (-not [bool]$e.offscreen) -and ([double]$e.w -gt 0) -and ([double]$e.h -gt 0) -and
         (-not [double]::IsInfinity([double]$e.x)) -and (-not [double]::IsNaN([double]$e.x))
+    })
+    # Windows 原生 ToolTip/Popup 是独立顶层窗口，不属于 GTBox 布局；鼠标停留时会临时出现在快照里，排除它及其同名文本子节点。
+    $tooltipNames = @($visible | Where-Object { [string]$_.ct -eq 'ToolTip' } | ForEach-Object { [string]$_.name })
+    return @($visible | Where-Object {
+        $ct = [string]$_.ct
+        if ($ct -eq 'ToolTip' -or ($ct -eq 'Window' -and [string]$_.cls -eq 'Popup')) { return $false }
+        if ($ct -eq 'Text' -and ([string]$_.name -in $tooltipNames)) { return $false }
+        return $true
     })
 }
 

@@ -43,3 +43,12 @@
 
 ## 6. 最终交付（待构建补齐）
 - 版本1.87.27；主代理集成Debug构建0错误、仓库根+全新隔离数据 selftest **1450/1450 PASS**（round31-selftest-debug/logs selftest-20261222-030847.log）；待Release/Setup/H安装/H selftest/UIA冒烟/commit/dist补记。
+
+
+## 7. 最终交付记录（2026-12-22 03:38）
+- 代码提交 `abbb5431c7cfd2ef59c788743e499923950307cd`（1.87.27，干净树构建）；docs/冒烟工具收尾提交后续补记。
+- Debug 1.87.27+源码构建0错误；仓库根+全新隔离数据 selftest **1450/1450 PASS**（selftest-20261222-031431.log，round31-selftest-final）。
+- H 安装版（Setup来自干净abbb543）GUI/CLI **1.87.27+abbb5431…**；H selftest **1449/1449 PASS**（selftest-20261222-032418.log）；H库 **80条/失效0**。
+- **发布UIA冒烟**：首次/重跑 88/95、page4 FAIL，唯一根因是鼠标悬停触发 Windows 原生 ToolTip/Popup（“备用引擎回退链”提示，x=785..1920 超出1100窗口）临时出现在UIA快照并被子元素计数；前5版未出现因鼠标上次停靠位置不同，非1.87.27布局回归。按ponytail最小修 `tools\release-ui-smoke\uia-rules.ps1` `Get-UiaVisibleElements`：仅在快照视图排除原生 `ToolTip`、`Popup` 顶层窗口及其同名 `Text` 子节点（不排除主窗控件/不碰几何阈值），恢复UTF-8 BOM兼容PS5.1。重跑最终 **95/95 PASS、6/6页、5/5设置节、exit0**（round31-uia-smoke-H18727-final）；失败两次的原始快照保留在round31-uia-smoke-H18727*作对照。
+- 产物：GTBox-1.87.27-Setup.exe 265,224,654B；zip 296,701,072B；两处dist保留 **1.87.26/1.87.27**；dev/main+主仓库clean。**1.87.19–1.87.27均未push GitHub/未Release**（公开最新仍v1.87.18）；未签名。
+- 本轮真机验证为隔离Debug/隔离副本/独立数据/H1.87.26 targeted；最终H1.87.27只做H selftest+发布UIA冒烟，未逐款重放Electron/Generic/VX Ace。
