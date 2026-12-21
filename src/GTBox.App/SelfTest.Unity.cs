@@ -107,6 +107,45 @@ public static partial class SelfTest
             Check("Unity：时长:说话人:台词 对话脚本不按普通句强收（待按显示串解析）",
                 !deepTexts.Any(t => t.Contains("most enticing clue")), "");
 
+            // P2 保留：收窄单字母/点号/TitleCase 规则后，真实短句/UI/对白不误删；原对象/属性/路径噪声仍过滤。
+            var keep = new[]
+            {
+                "Press X to continue.", "Press Z to interact with objects.", "Visit example.com for more information.",
+                "Attack Enemy", "Plan B failed, but we keep moving.", "Do you know what e.g. means?",
+                "She graded it a C yesterday."
+            };
+            var keepNoise = new[]
+            {
+                "Face Color", "LiberationSans SDF Material", "NE-l", "Text title", "b card b", "Main Camera",
+                "F care", "b disc on", "B - exit", "tile (g)", "Base Layer.switch view", "Text (TMP)",
+                "Legacy Shaders/VertexLit", "Glitch Intensity", "Transition Progress"
+            };
+            var retain = Path.Combine(root, "retain");
+            Directory.CreateDirectory(Path.Combine(retain, "Retain_Data"));
+            File.WriteAllBytes(Path.Combine(retain, "Retain_Data", "level0"), BuildBlock(keep.Concat(keepNoise).ToArray()));
+            var retainGame = new GameEntry
+            {
+                Id = "selftest-unity-retain", Title = "UnityRetain", EngineId = "unity", EngineName = "Unity",
+                ExePath = Path.Combine(retain, "Game.exe"), RootDir = retain
+            };
+            var retainTexts = adapter.Extract(retainGame, new ExtractionOptions(), new Progress<string>(), default).Segments.Select(s => s.Original).ToList();
+            Check("Unity：收窄噪声规则后保留真实短句/UI/对白 7 条（level 场景）",
+                keep.All(retainTexts.Contains), string.Join(" || ", keep.Where(t => !retainTexts.Contains(t))));
+            Check("Unity：收窄噪声规则后原对象/属性/单字母/点号噪声仍过滤（level 场景）",
+                keepNoise.All(t => !retainTexts.Contains(t)), string.Join(" || ", keepNoise.Where(retainTexts.Contains)));
+            var retainAssets = Path.Combine(root, "retain-assets");
+            Directory.CreateDirectory(Path.Combine(retainAssets, "Retain_Data"));
+            File.WriteAllBytes(Path.Combine(retainAssets, "Retain_Data", "resources.assets"), BuildBlock(keep.Concat(keepNoise).ToArray()));
+            var retainAssetsGame = new GameEntry
+            {
+                Id = "selftest-unity-retain-assets", Title = "UnityRetainAssets", EngineId = "unity", EngineName = "Unity",
+                ExePath = Path.Combine(retainAssets, "Game.exe"), RootDir = retainAssets
+            };
+            var retainAssetTexts = adapter.Extract(retainAssetsGame, new ExtractionOptions(), new Progress<string>(), default).Segments.Select(s => s.Original).ToList();
+            Check("Unity：收窄噪声规则后保留 7 条且原噪声仍过滤（assets 路径）",
+                keep.All(retainAssetTexts.Contains) && keepNoise.All(t => !retainAssetTexts.Contains(t)),
+                $"缺保留: {string.Join(" | ", keep.Where(t => !retainAssetTexts.Contains(t)))}；漏噪声: {string.Join(" | ", keepNoise.Where(retainAssetTexts.Contains))}");
+
             Directory.Delete(root, true);
         }
         catch (Exception ex)

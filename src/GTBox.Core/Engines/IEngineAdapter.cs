@@ -37,7 +37,7 @@ public static class EngineCatalog
 {
     /// <summary>generic 的有限能力说明：提取、info、库/警告文案共用，避免把兜底扫描说成“支持”。</summary>
     public const string LimitedGenericNote =
-        "通用文本仅有限/非完整支持：只能兜底扫描疑似正文/UI 的散装 JSON/CSV/TXT/KS/MD" +
+        "通用文本仅有限/非完整支持：只能兜底扫描疑似正文/UI 的散装 JSON/CSV/TXT/KS" +
         "（已过滤日志、说明、模板、第三方库、DataTL/MTool dump、颜色/路径/纯数字/代码标识符等）；" +
         "可能不是游戏正文，改写后不一定生效。";
 
@@ -60,7 +60,7 @@ public static class EngineCatalog
         new() { Id = "bsscript", Name = "BISHOP（BSScript）", Family = "视觉小说", CanExtract = true, CanPatch = true, Note = "bsx.dat：NUL 结尾的 SJIS/GBK 字符串，回写只允许等长或更短" },
         new() { Id = "srpg", Name = "SRPG Studio", Family = "其它", CanExtract = false, CanPatch = false, ReadOnly = true, Note = "暂不支持" },
         new() { Id = "generic", Name = "通用文本", Family = "通用", CanExtract = true, CanPatch = true,
-            Note = "有限/非完整支持：仅兜底扫描疑似正文/UI 的散装 JSON/CSV/TXT/KS/MD（过滤日志/说明/模板/第三方库/颜色/路径/代码标识符），可能非游戏正文，改写后不一定生效" },
+            Note = "有限/非完整支持：仅兜底扫描疑似正文/UI 的散装 JSON/CSV/TXT/KS（过滤日志/说明/模板/第三方库/颜色/路径/代码标识符），可能非游戏正文，改写后不一定生效" },
     };
 
     public static EngineInfo Get(string id) => All.FirstOrDefault(e => e.Id == id) ?? All[^1];

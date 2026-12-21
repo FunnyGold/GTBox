@@ -109,6 +109,80 @@ class ControllerTests(unittest.TestCase):
                 ctl.start()
             self.assertTrue((self.state / "stop.control").exists())
 
+    def test_stop_before_start_rejected(self):
+        ctl = controller.GodotBridgeController(self.game, self.map, self.state)
+        self.assertEqual(ctl.health()["state"], "not_started")
+        with self.assertRaisesRegex(controller.BridgeError, "not started"):
+            ctl.stop()
+        self.assertEqual(FakePopen.launched, [])
+
+    def test_stop_timeout_then_retry_and_repeated_stop(self):
+        class SlowPopen(FakePopen):
+            def __init__(self, cmd, **kwargs):
+                super().__init__(cmd, **kwargs)
+                self.release = False
+            def poll(self):
+                return super().poll() if self.release else None
+            def wait(self, timeout=None):
+                if not self.release:
+                    raise subprocess.TimeoutExpired(self.cmd, timeout)
+                return super().wait(timeout)
+        with mock.patch.object(controller.subprocess, "run", return_value=self._ok_verify()), \
+             mock.patch.object(controller.subprocess, "Popen", SlowPopen), \
+             mock.patch.object(controller, "_pid_alive", return_value=True):
+            ctl = controller.GodotBridgeController(self.game, self.map, self.state)
+            ctl.start()
+            with self.assertRaisesRegex(controller.BridgeError, "safe stop timed out"):
+                ctl.stop(timeout_s=0.01)
+            self.assertTrue((self.state / "stop.control").exists())
+            self.assertEqual(ctl.health()["state"], "running")  # timeout does not falsely claim stopped
+            ctl.proc.release = True
+            first = ctl.stop(timeout_s=2)
+            second = ctl.stop(timeout_s=2)  # idempotent repeated stop returns same report
+            self.assertEqual(first, second)
+            self.assertEqual(ctl.health()["state"], "stopped_clean")
+
+    def test_health_exposes_target_when_injector_killed_without_report(self):
+        with mock.patch.object(controller.subprocess, "run", return_value=self._ok_verify()), \
+             mock.patch.object(controller.subprocess, "Popen", FakePopen), \
+             mock.patch.object(controller, "_pid_alive", return_value=True):
+            ctl = controller.GodotBridgeController(self.game, self.map, self.state)
+            ctl.start()
+            ctl.proc.returncode = 1  # injector killed; no report written; target still alive
+            h = ctl.health()
+            self.assertEqual(h["state"], "failed")
+            self.assertFalse(h["report_ready"])
+            self.assertIs(h["target_alive"], True)
+            with self.assertRaisesRegex(controller.BridgeError, "without report"):
+                ctl.stop(timeout_s=0.1)
+            # stop cannot clean an already-dead injector; health must keep exposing the live target.
+            self.assertIs(ctl.health()["target_alive"], True)
+
+    def test_single_use_and_new_instance_fresh_state(self):
+        with mock.patch.object(controller.subprocess, "run", return_value=self._ok_verify()), \
+             mock.patch.object(controller.subprocess, "Popen", FakePopen), \
+             mock.patch.object(controller, "_pid_alive", return_value=True):
+            first = controller.GodotBridgeController(self.game, self.map, self.state)
+            first.start(); first.stop()
+            with self.assertRaisesRegex(controller.BridgeError, "already started"):
+                first.start()
+            with self.assertRaisesRegex(controller.BridgeError, "already contains"):
+                controller.GodotBridgeController(self.game, self.map, self.state)
+            second = controller.GodotBridgeController(self.game, self.map, Path(self.tmp.name) / "session2")
+            self.assertEqual(second.start()["state"], "running")
+            self.assertEqual(second.stop(timeout_s=2)["module_unloaded"], True)
+
+    def test_target_early_exit_health_degraded(self):
+        with mock.patch.object(controller.subprocess, "run", return_value=self._ok_verify()), \
+             mock.patch.object(controller.subprocess, "Popen", FakePopen), \
+             mock.patch.object(controller, "_pid_alive", side_effect=[True, False, False]):
+            ctl = controller.GodotBridgeController(self.game, self.map, self.state)
+            self.assertEqual(ctl.start()["state"], "running")
+            h = ctl.health()
+            self.assertEqual(h["state"], "degraded")
+            self.assertIs(h["target_alive"], False)
+            ctl._close_logs()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -1,5 +1,5 @@
 ﻿param(
-    [string]$Version = "1.87.29",
+    [string]$Version = "1.87.30",
     [switch]$SkipZip,
     # 仅本地实验：允许脏工作树构建；产物会写入 sourceTreeClean=false，发布脚本必然拒绝。
     [switch]$AllowDirtyBuild
@@ -90,7 +90,10 @@ foreach ($arch in @("x64", "x86")) {
 Write-Host "== 附带文档 ==" -ForegroundColor Cyan
 Copy-Item "README.md" $outDir -Force
 New-Item -ItemType Directory -Force -Path (Join-Path $outDir "docs") | Out-Null
-Copy-Item "docs\*" (Join-Path $outDir "docs") -Recurse -Force
+# 开发/验收证据（docs\evidence，含大量真机截图）留在仓库，不进发布包；其余面向用户文档照旧。
+Get-ChildItem "docs" -Force | Where-Object { $_.Name -ne "evidence" } | ForEach-Object {
+    Copy-Item $_.FullName (Join-Path $outDir "docs") -Recurse -Force
+}
 if (Test-Path "_analysis") {
     New-Item -ItemType Directory -Force -Path (Join-Path $outDir "_analysis") | Out-Null
     Copy-Item "_analysis\*.md" (Join-Path $outDir "_analysis") -Force

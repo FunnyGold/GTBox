@@ -1,10 +1,10 @@
 ﻿#requires -Version 5.1
 # 隔离 Debug 构建 --selftest：数据/APPDATA/TEMP 全在外部 lonarpg\selftest-fix；tests 只读 junction 到仓库。
-param([string]$OutName = 'selftest-fix')
+param([string]$OutName = 'selftest-fix', [string]$AppLeaf = 'fix-debug')
 $ErrorActionPreference = 'Stop'
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 $root = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\lonarpg'
-$fx = Join-Path $root 'app\fix-debug'
+$fx = Join-Path $root ("app\" + $AppLeaf)
 $st = Join-Path $root $OutName
 $logs = Join-Path $root 'evidence'
 if (Test-Path -LiteralPath $st) { Remove-Item -LiteralPath $st -Recurse -Force }

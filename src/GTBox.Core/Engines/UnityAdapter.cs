@@ -29,7 +29,7 @@ public sealed class UnityAdapter : IEngineAdapter
         "full window", "fullscreen", "full screen", "windowed", "window mode", "master volume", "music volume",
         "sfx volume", "sound volume", "resolution", "language", "audio", "video", "graphics", "controls",
         "key bindings", "edit deck", "accept and continue", "end the adventure", "leave game", "return to title",
-        "back to title", "back to menu", "game over",
+        "back to title", "back to menu", "game over", "attack enemy",
         // Naninovel/视觉小说常见设置与存档槽标签（A Small Village 回归实测）
         "basic", "basic settings", "external scripts", "quick load", "quick save", "q.load", "q.save", "cg gallery",
         "bgm volume", "voice volume", "actor name", "author name", "character name", "load game", "save game",
@@ -79,6 +79,12 @@ public sealed class UnityAdapter : IEngineAdapter
     {
         "libertationsans", "liberation", "sans", "packard", "antique", "chelsea", "festival", "lilly", "monofont",
         "monofonts", "regular", "bold", "italic",
+    };
+    /// <summary>只在 TitleCase 短标题噪声规则里算技术词的 effect/shader 参数名（不参与普通句子判定）。shortcut: 新 shader/effect 对象名泄漏时补此词表或改用组件上下文判定。</summary>
+    private static readonly HashSet<string> ObjectNameWords = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "glitch", "intensity", "perform", "screen", "shifting", "soft", "particles", "near", "far", "fade",
+        "transition", "parameters", "progress",
     };
     private static readonly HashSet<string> FunctionWords = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -352,7 +358,6 @@ public sealed class UnityAdapter : IEngineAdapter
         if (s.Contains(" SDF", StringComparison.Ordinal)) return true;   // LiberationSans SDF / Chelsea SDF Atlas…
         var split = s.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         if (split.Length <= 6 && (s.Contains("Atlas", StringComparison.Ordinal) || s.Contains("Material", StringComparison.Ordinal))) return true;
-        if (System.Text.RegularExpressions.Regex.IsMatch(s, @"[a-z]\.[a-z]")) return true;
         // GUID / 16 进制串
         if (s.Length >= 32 && s.All(c => Uri.IsHexDigit(c))) return true;
         // 对象名里的短括号后缀："tile (g)" / "Text (TMP)" / "Info Text (1)"
@@ -360,18 +365,26 @@ public sealed class UnityAdapter : IEngineAdapter
         if (split.Length >= 1)
         {
             if (System.Text.RegularExpressions.Regex.IsMatch(split[0], @"^[A-Za-z]-")) return true;  // B-end turn / T-u …
-            foreach (var rawWord in split)
-            {
-                var cw = rawWord.Trim('.', ',', ';', ':', '!', '?', '"', '\'', '(', ')');
-                if (cw.Length != 1 || !char.IsLetter(cw[0])) continue;
-                if (cw[0] is 'I' or 'i' or 'A' or 'a') continue;
-                return true;   // "B - exit" / "F care" / "b card b" / "r door"
-            }
             var low = split.Select(CleanWord).ToArray();
             var first = low[0];
             var endsPunct = s.TrimEnd().EndsWith('.') || s.TrimEnd().EndsWith('!') || s.TrimEnd().EndsWith('?') ||
                             s.TrimEnd().EndsWith('…') || s.TrimEnd().EndsWith(':') || s.TrimEnd().EndsWith('：');
             var hasFunction = low.Any(w => FunctionWords.Contains(w));
+            // 点号拼接（Base Layer.switch view）只在没有句子线索时算噪声；网址/缩写（example.com / e.g.）留在句子里
+            if (System.Text.RegularExpressions.Regex.IsMatch(s, @"[a-z]\.[a-z]") && !hasFunction && !endsPunct) return true;
+            // Shader/资源路径名（Legacy Shaders/VertexLit / Particles/Standard Unlit）：只在短标题且无句子线索时过滤
+            if (s.Contains('/') && !hasFunction && !endsPunct) return true;
+            // 单字母对象名（b card b / F care / B - exit）仅在无可读句子线索时过滤；Press X to continue. / Plan B failed 保留
+            if (!endsPunct)
+            {
+                foreach (var rawWord in split)
+                {
+                    var cw = rawWord.Trim('.', ',', ';', ':', '!', '?', '"', '\'', '(', ')');
+                    if (cw.Length != 1 || !char.IsLetter(cw[0])) continue;
+                    if (cw[0] is 'I' or 'i' or 'A' or 'a') continue;
+                    return true;   // "B - exit" / "F care" / "b card b" / "r door"
+                }
+            }
             // Text cost / card Image / deck cards / score Text / guest chip …
             if (split.Length <= 6 && ControlPrefixes.Contains(first) && !hasFunction && !endsPunct) return true;
             // TMP fallback emoji 纹理名：Grinning face / Smiling face with smiling eyes / Face with tears of joy
@@ -383,9 +396,10 @@ public sealed class UnityAdapter : IEngineAdapter
                 return true;
             var props = low.Count(lw => PropertyWords.Contains(lw));
             if (props >= 2 && !endsPunct) return true;
-            // 标题式材质/字体/对象名（Liberation Sans / Packard Antique / Main Camera / Music Source）：无虚词、无句末标点的短标题串
+            // 标题式材质/字体/对象名：只收窄到含属性/控件/字体技术词的短标题串，不再把所有 TitleCase 短语当对象名（Attack Enemy 等保留）
             if (split.Length <= 6 && !hasFunction && !endsPunct &&
-                split.All(t => t.Length > 0 && (char.IsUpper(t[0]) || char.IsDigit(t[0]))))
+                split.All(t => t.Length > 0 && (char.IsUpper(t[0]) || char.IsDigit(t[0]))) &&
+                low.Any(lw => PropertyWords.Contains(lw) || ControlWords.Contains(lw) || FontWords.Contains(lw) || ObjectNameWords.Contains(lw)))
                 return true;
         }
         // 全大写常量 / 类型名（PureCamelCase 且无空格）；UI 白名单在上面已经放行

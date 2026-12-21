@@ -125,6 +125,30 @@ public static partial class SelfTest
             srv.TryTakeMiss(out var missKey) && missKey == "Not Translated",
             $"r4={r4} misses={srv.Misses}");
 
+        // P2：GUI 不消费历史时每队列只保留最近 512 条，丢最旧；累计统计与逐条取出语义不变。
+        using var bounded = new XUnityBackendServer { MissStatus = 200 };
+        bounded.Load(project);
+        Check("XUnity 后端：有界历史测试服务可启动", bounded.Start(0), bounded.Url);
+        string GetBounded(string text)
+        {
+            using var wc = new System.Net.WebClient { Encoding = Encoding.UTF8 };
+            return wc.DownloadString(bounded.Url + "?from=en&to=zh&text=" + Uri.EscapeDataString(text));
+        }
+        const int burst = 520;
+        for (var i = 0; i < burst; i++) GetBounded("Miss " + i);
+        for (var i = 0; i < burst; i++) GetBounded(i % 2 == 0 ? "Start New Game" : "Load Game");
+        var keptHits = new List<(string source, string translated)>();
+        while (bounded.TryTakeHit(out var keptHit)) keptHits.Add(keptHit);
+        var keptMisses = new List<string>();
+        while (bounded.TryTakeMiss(out var keptMiss)) keptMisses.Add(keptMiss);
+        Check("XUnity 后端：不消费的命中/未命中历史各限 512 条、保留最新且累计统计不变",
+            bounded.Hits == burst && bounded.Misses == burst &&
+            keptHits.Count == 512 && keptHits[0] == ("Start New Game", "开始新游戏") &&
+            keptHits[^1] == ("Load Game", "读取存档") && bounded.LastHit == ("Load Game", "读取存档") &&
+            keptMisses.Count == 512 && keptMisses[0] == "Miss " + (burst - 512) && keptMisses[^1] == "Miss " + (burst - 1) &&
+            !bounded.TryTakeHit(out _) && !bounded.TryTakeMiss(out _),
+            $"hits={bounded.Hits} misses={bounded.Misses} keptHits={keptHits.Count} keptMisses={keptMisses.Count}");
+
         // XUnity 文本表转义：key/value 中的 '=' 会写成 '\='（TMP 富文本 <color\=#..>/<sprite\=31>）；只能按第一个未转义的 '=' 切分。
         var escDir = Path.Combine(root, "XUnityEscape");
         if (Directory.Exists(escDir)) Directory.Delete(escDir, true);

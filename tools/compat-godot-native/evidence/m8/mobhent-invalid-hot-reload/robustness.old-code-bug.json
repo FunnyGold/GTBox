@@ -1,0 +1,120 @@
+{
+  "case": "invalid_hot_reload_old_code",
+  "steps": [
+    {
+      "name": "valid_initial",
+      "wait": "3 old applied",
+      "stats": {
+        "captured": 48,
+        "applied_total": 4,
+        "old_applied": 4,
+        "last_applied": "9月1日 星期一 上午",
+        "reload_applied_lines": 0,
+        "reload_rejected_lines": 0
+      }
+    },
+    {
+      "name": "bad_format",
+      "health": {
+        "state": "running",
+        "bucket": "godot_4_7_2_mobhent_x64",
+        "pid": 18532,
+        "hooks_installed": true,
+        "skipped_reason": null,
+        "injector_exit_code": null,
+        "target_alive": true,
+        "report_ready": false,
+        "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m8-hot-invalid-old\\session"
+      },
+      "stats": {
+        "captured": 48,
+        "applied_total": 4,
+        "old_applied": 4,
+        "last_applied": "9月1日 星期一 上午",
+        "reload_applied_lines": 0,
+        "reload_rejected_lines": 1
+      }
+    },
+    {
+      "name": "empty_file",
+      "health": {
+        "state": "running",
+        "bucket": "godot_4_7_2_mobhent_x64",
+        "pid": 18532,
+        "hooks_installed": true,
+        "skipped_reason": null,
+        "injector_exit_code": null,
+        "target_alive": true,
+        "report_ready": false,
+        "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m8-hot-invalid-old\\session"
+      },
+      "stats": {
+        "captured": 51,
+        "applied_total": 4,
+        "old_applied": 4,
+        "last_applied": "9月1日 星期一 上午",
+        "reload_applied_lines": 1,
+        "reload_rejected_lines": 1
+      }
+    },
+    {
+      "name": "missing_file",
+      "health": {
+        "state": "running",
+        "bucket": "godot_4_7_2_mobhent_x64",
+        "pid": 18532,
+        "hooks_installed": true,
+        "skipped_reason": null,
+        "injector_exit_code": null,
+        "target_alive": true,
+        "report_ready": false,
+        "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m8-hot-invalid-old\\session"
+      },
+      "stats": {
+        "captured": 54,
+        "applied_total": 4,
+        "old_applied": 4,
+        "last_applied": "9月1日 星期一 上午",
+        "reload_applied_lines": 1,
+        "reload_rejected_lines": 2
+      }
+    }
+  ],
+  "start": {
+    "state": "running",
+    "bucket": "godot_4_7_2_mobhent_x64",
+    "pid": 18532,
+    "hooks_installed": true,
+    "skipped_reason": null,
+    "injector_exit_code": null,
+    "target_alive": true,
+    "report_ready": false,
+    "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m8-hot-invalid-old\\session"
+  },
+  "stop_result": "ok",
+  "report_maps": [],
+  "reload_stats": {
+    "map_reload_attempts": 3,
+    "map_reload_success": 1,
+    "map_reload_errors": 2,
+    "map_generation": 2,
+    "ring_produced_captured": 57,
+    "ring_consumed_captured": 57,
+    "ring_produced_applied": 4,
+    "ring_consumed_applied": 4,
+    "alive_after_observe": true,
+    "module_unloaded": true,
+    "alive_after_unload": true
+  },
+  "health_after": {
+    "state": "stopped_clean",
+    "bucket": "godot_4_7_2_mobhent_x64",
+    "pid": 18532,
+    "hooks_installed": true,
+    "skipped_reason": null,
+    "injector_exit_code": 0,
+    "target_alive": null,
+    "report_ready": true,
+    "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m8-hot-invalid-old\\session"
+  }
+}

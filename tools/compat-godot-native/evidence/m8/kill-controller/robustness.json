@@ -1,0 +1,35 @@
+﻿{
+    "case":  "force_kill_controller",
+    "controller_pid":  31548,
+    "injector_pid":  53376,
+    "target_pid":  33304,
+    "start_health":  {
+                         "state":  "running",
+                         "bucket":  "godot_4_6_0_x64",
+                         "pid":  33304,
+                         "hooks_installed":  true,
+                         "skipped_reason":  null,
+                         "injector_exit_code":  null,
+                         "target_alive":  true,
+                         "report_ready":  false,
+                         "state_dir":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m8-kill-controller-v2\\session"
+                     },
+    "before_kill_dll_module":  "gtbox_godot_bridge.dll",
+    "after_controller_kill_injector_alive":  true,
+    "after_controller_kill_target_alive":  true,
+    "after_controller_kill_dll_module":  "gtbox_godot_bridge.dll",
+    "after_controller_kill_report_exists":  false,
+    "manual_stop_via_control_file":  "stop.control",
+    "report_fields":  {
+                          "alive_after_observe":  true,
+                          "unload_worker_clean":  true,
+                          "module_unloaded":  true,
+                          "alive_after_unload":  true,
+                          "terminated_by_test_harness":  true,
+                          "ring_produced_captured":  181,
+                          "ring_consumed_captured":  181,
+                          "ring_produced_applied":  1
+                      },
+    "after_manual_stop_injector_alive":  false,
+    "after_manual_stop_target_alive":  false
+}

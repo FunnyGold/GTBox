@@ -8,7 +8,7 @@
 - `verify_bucket.py`：只读校验样本哈希/PE头/入口原始字节；M5支持 `godot_4_6_0_x64`（4入口）、`godot_4_7_2_mobhent_x64`（1入口）、`godot_4_4_1_goingflat_x64`（Label1 + RichTextLabel3入口），fail-closed；不运行目标。
 - `sample_window.py`：M3 前台连续截帧取证（隔离实验窗口）；配合本地离线 OCR 做回填前后画面比对。
 - `examples/`：映射文件示例 `m4-460-auto-zh.map`、`m4-472-clock-zh.map`、`m5-441-onboard-zh.map`（UTF-8 `原文=>译文`；`--map-file`运行中改文件会热重载）。
-- `evidence/`：原始证据副本：M2/M3/M4/M5/M6目录；**M7 `m7/`**：M6最终controller真实回归Mobhent4.7.2与GoingFlat4.4.1的会话报告、回执、捕获、摘要、stop.control与controller.stdout记录。
+- `evidence/`：原始证据副本：M2/M3/M4/M5/M6/M7目录；**M8 `m8/`**：控制器健壮性矩阵的9项单测输出、游戏早退/控制语义超时重试重复stop/强杀injector或controller风险、坏格式-空-缺失热更新旧码bug与修复证据、最终GoingFlat回归。
 
 复现（需要已编译 `experimental/godot_bridge/out`；样本副本路径按实际替换）：
 

@@ -34,8 +34,12 @@ public sealed class GodotI18nRuntime
 /// </summary>
 public sealed class GodotPatchStats
 {
-    /// <summary>已填译文总数（HasTranslation；含中文空白与与原文相同的条目）。</summary>
+    /// <summary>未排除且已填译文的总数（HasTranslation；含中文空白与与原文相同的条目）。</summary>
     public int FilledTotal { get; set; }
+    /// <summary>已填译文但被 Excluded 排除的条数（不写入，也不计入 FilledTotal）。</summary>
+    public int ExcludedFilled { get; set; }
+    /// <summary>ExcludedFilled 中属于非安全白名单 pck 条目的数量。</summary>
+    public int ExcludedUnsafeFilled { get; set; }
     /// <summary>译文与原文相同、无需写入的条数。</summary>
     public int SameAsOriginal { get; set; }
     /// <summary>File 既不是 pck| 也不是 i18n/ 的已填译文条数（写回器不处理）。</summary>
@@ -48,7 +52,7 @@ public sealed class GodotPatchStats
     public int I18nWritten { get; set; }
     /// <summary>项目全部条目的扩展名分布（pck| 条目取 ".ext"；i18n 表为 "i18n/*.json"；其它为 "非pck"）。</summary>
     public SortedDictionary<string, int> AllByExt { get; } = new(StringComparer.OrdinalIgnoreCase);
-    /// <summary>已填译文的扩展名分布。</summary>
+    /// <summary>未排除且已填译文的扩展名分布。</summary>
     public SortedDictionary<string, int> FilledByExt { get; } = new(StringComparer.OrdinalIgnoreCase);
     /// <summary>实际写入的扩展名分布。</summary>
     public SortedDictionary<string, int> WrittenByExt { get; } = new(StringComparer.OrdinalIgnoreCase);
@@ -56,7 +60,7 @@ public sealed class GodotPatchStats
     public SortedDictionary<string, int> UnwrittenByReason { get; } = new(StringComparer.Ordinal);
     /// <summary>非安全白名单的 pck 条目：全部条数（含未翻译）按扩展名。</summary>
     public SortedDictionary<string, int> UnsafeAllByExt { get; } = new(StringComparer.OrdinalIgnoreCase);
-    /// <summary>非安全白名单的 pck 条目：已填译文条数按扩展名。</summary>
+    /// <summary>非安全白名单的 pck 条目：未排除且已填译文条数按扩展名。</summary>
     public SortedDictionary<string, int> UnsafeFilledByExt { get; } = new(StringComparer.OrdinalIgnoreCase);
 
     public void AddReason(string reason, int count = 1)
@@ -617,7 +621,7 @@ public sealed class GodotAdapter : IEngineAdapter
         var embedded = pck.IsEmbedded;
 
         var allGroups = project.Segments
-            .Where(s => s.HasTranslation && s.Original != s.Translated && s.File.StartsWith("pck|"))
+            .Where(s => !s.Excluded && s.HasTranslation && s.Original != s.Translated && s.File.StartsWith("pck|"))
             .GroupBy(s => s.File, StringComparer.OrdinalIgnoreCase)
             .ToList();
         // 覆盖统计：按「所有已填译文」对账（不只是进入写回循环的 pck| 组），
@@ -636,6 +640,13 @@ public sealed class GodotAdapter : IEngineAdapter
                 if (!SafeTextExt.Contains(key)) Inc(stats.UnsafeAllByExt, key);
             }
             if (!seg.HasTranslation) continue;
+            if (seg.Excluded)
+            {
+                stats.ExcludedFilled++;
+                if (isPck && !SafeTextExt.Contains(Ext(file["pck|".Length..])))
+                    stats.ExcludedUnsafeFilled++;
+                continue;
+            }
             stats.FilledTotal++;
             Inc(stats.FilledByExt, label);
             var same = seg.Original == seg.Translated;
@@ -672,7 +683,7 @@ public sealed class GodotAdapter : IEngineAdapter
             : allGroups;
         // i18n 表：不做字符串替换，而是生成目标语言的整张表（键 = 原文哈希）
         var i18nSegs = project.Segments
-            .Where(s => s.HasTranslation && s.Original != s.Translated &&
+            .Where(s => !s.Excluded && s.HasTranslation && s.Original != s.Translated &&
                         s.File.StartsWith("i18n/", StringComparison.OrdinalIgnoreCase))
             .ToList();
         var targetLocale = (project.TargetLang ?? "zh_CN").Replace('-', '_');
@@ -1016,7 +1027,7 @@ public sealed class GodotAdapter : IEngineAdapter
     };
 
     /// <summary>
-    /// 安全副本（safeTextOnly）如实告警：已填 N 条中实际写入 M 条、跳过/未匹配 K 条（按原因），
+    /// 安全副本（safeTextOnly）如实告警：已填 N 条（不含 Excluded，已排除项另报）中实际写入 M 条、跳过/未匹配 K 条（按原因），
     /// 并分别按扩展名说明 .tscn/.tres（文本场景/资源，需资源系统重建）与 .gdc/.scn/.res（二进制）等非白名单类型。
     /// 旧全量写回模式不追加这些警告，避免改变既有行为与测试口径。
     /// </summary>
@@ -1032,6 +1043,8 @@ public sealed class GodotAdapter : IEngineAdapter
         if (unwritten > reasonSum) parts.Add($"其它未归类 {unwritten - reasonSum} 条");
         result.Warnings.Add($"已填译文 {stats.FilledTotal} 条：实际写入 {written} 条，跳过/未匹配 {unwritten} 条" +
             (unwritten > 0 && parts.Count > 0 ? "（" + string.Join("；", parts) + "）" : "") + "。");
+        if (stats.ExcludedFilled > 0)
+            result.Warnings.Add($"已排除 {stats.ExcludedFilled} 条已填译文（不写入、不计入已填统计）。");
 
         var total = stats.AllByExt.Values.Sum();
         if (total == 0) return;
@@ -1055,10 +1068,10 @@ public sealed class GodotAdapter : IEngineAdapter
                 ".gdc/.scn/.res 是编译脚本/二进制场景/二进制资源，同样不改写、不重压缩。");
         }
 
-        int unfilled = total - stats.FilledTotal;
+        int unfilled = Math.Max(0, total - stats.FilledTotal - stats.ExcludedFilled);
         if (unfilled > 0)
         {
-            int untranslatedUnsafe = Math.Max(0, unsafeTotal - unsafeFilled);
+            int untranslatedUnsafe = Math.Max(0, unsafeTotal - unsafeFilled - stats.ExcludedUnsafeFilled);
             int untranslatedOther = Math.Max(0, unfilled - untranslatedUnsafe);
             result.Warnings.Add($"项目共 {total} 条，只有 {stats.FilledTotal} 条已填译文，其余 {unfilled} 条尚未翻译（不写入）：" +
                 $"其中非白名单类型 {untranslatedUnsafe} 条（安全副本不会写回，即使以后翻译也需原生桥/专用方案）、" +

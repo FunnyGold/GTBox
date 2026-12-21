@@ -7,7 +7,7 @@ using GTBox.Core.Storage;
 namespace GTBox.Core.Engines;
 
 /// <summary>
-/// 通用兜底：只扫描“可能是游戏正文/UI”的散装 JSON / TXT / CSV / KS / MD 文本，并支持把这些明文文件回写。
+/// 通用兜底：只扫描“可能是游戏正文/UI”的散装 JSON / TXT / CSV / KS 文本，并支持把这些明文文件回写。
 /// 这是有限/非完整支持：日志、说明/许可/教程/模板、第三方库、DataTL/MTool dump、主题颜色、路径、纯数字、代码标识符等一律不提取；
 /// 即使提取到若干条目，也可能不是游戏正文，改写后不一定被游戏读取。
 /// </summary>
@@ -91,7 +91,7 @@ public sealed class GenericAdapter : IEngineAdapter
         }
         else
         {
-            result.Warnings.Add("通用文本仅有限/非完整支持：只兜底扫描疑似正文/UI 的散装 JSON/CSV/TXT/KS/MD（已过滤日志、说明、模板、第三方库、颜色/路径/代码标识符等）；" +
+            result.Warnings.Add("通用文本仅有限/非完整支持：只兜底扫描疑似正文/UI 的散装 JSON/CSV/TXT/KS（已过滤日志、说明、模板、第三方库、颜色/路径/代码标识符等）；" +
                                 $"当前 {result.Segments.Count} 条可能不是完整正文，改写后不一定被游戏读取。");
         }
         Log.Info(result.Summary);
@@ -307,7 +307,7 @@ public sealed class GenericAdapter : IEngineAdapter
 /// </summary>
 public static class GenericTextFilter
 {
-    public static readonly string[] Extensions = { ".json", ".txt", ".csv", ".ks", ".md" };
+    public static readonly string[] Extensions = { ".json", ".txt", ".csv", ".ks" };
 
     private static Regex Rx(string pattern, bool ignoreCase = true) => new(pattern,
         RegexOptions.Compiled | RegexOptions.CultureInvariant | (ignoreCase ? RegexOptions.IgnoreCase : RegexOptions.None));

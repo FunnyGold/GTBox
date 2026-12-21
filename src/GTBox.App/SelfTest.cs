@@ -210,6 +210,7 @@ public static partial class SelfTest
             TestGodotEncryptedPack(root);
             TestGodotOverlay(root);
             TestGodotOverlayGate();
+            TestGodotPatchStats(root);
             TestOcr();
             TestXUnityExport();
             TestUnitySettings();
@@ -805,6 +806,7 @@ public static partial class SelfTest
         W("data/bakinplayer_log.txt", "20:34:19 Find localization: ja / Supported languages: zh\n12:00:01 ERROR missing texture\n");
         W("data/翻译文件.json", "{\"ボス用_1\":\"头目用_1\"}");
         W("README.md", "# Read me\nHow to mod dialogue in\n");
+        W("dialogue/story.md", "Hello there, traveler!\nStart Game\n");
         W("マニュアル.txt", "ゲームの遊び方\n...");
         W("ライセンス情報.txt", "ライセンス情報\n...");
         W("MTool挂载翻译文件&使用教程.txt", "MTool挂载说明\n");
@@ -840,6 +842,13 @@ public static partial class SelfTest
         Check("通用过滤：日志/说明/模板/第三方库/DataTL/MTool/颜色/纯数字/路径/标识符 全部未泄漏且给出有限支持提示",
             noiseLeaked is null && string.Join(" | ", res.Warnings).Contains("有限/非完整支持") && res.Summary.Contains("已跳过"),
             noiseLeaked?.Original ?? res.Summary);
+        Check("通用过滤：.md 不再是通用扫描扩展名（不枚举、不产出条目、文案不虚报）",
+            !GenericTextFilter.Extensions.Contains(".md") &&
+            !GenericTextFilter.IsAllowedFile("dialogue/story.md") &&
+            !files.Any(f => f.EndsWith(".md", StringComparison.OrdinalIgnoreCase)) &&
+            !string.Join(" | ", res.Warnings).Contains("MD") &&
+            !EngineCatalog.Get("generic").Note.Contains("MD"),
+            string.Join(",", GenericTextFilter.Extensions));
 
         var noiseDir = Path.Combine(root, "GenericNoiseOnly");
         if (Directory.Exists(noiseDir)) Directory.Delete(noiseDir, true);

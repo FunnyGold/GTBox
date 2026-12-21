@@ -227,7 +227,11 @@ static void maybe_reload_maps() {
     g_consumer.reload_events_before = g_consumer.captured + g_consumer.applied;
     std::vector<std::pair<std::wstring, std::wstring>> rebuilt = g_cli_maps_raw;
     bool ok = true;
-    for (const auto& p : g_watch_paths) if (!load_map_file(p, rebuilt)) { ok = false; break; }
+    for (const auto& p : g_watch_paths) {
+        size_t before = rebuilt.size();
+        // An empty/comment-only map is not a valid translation of the old table to "no mappings".
+        if (!load_map_file(p, rebuilt) || rebuilt.size() == before) { ok = false; break; }
+    }
     std::vector<std::pair<std::string, std::string>> utf8;
     if (ok && encode_maps_utf8(rebuilt, utf8)) {
         write_maps_table(utf8, false);

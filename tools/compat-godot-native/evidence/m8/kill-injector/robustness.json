@@ -1,0 +1,40 @@
+{
+  "case": "force_kill_injector_fixed_controller",
+  "start": {
+    "state": "running",
+    "bucket": "godot_4_6_0_x64",
+    "pid": 26352,
+    "hooks_installed": true,
+    "skipped_reason": null,
+    "injector_exit_code": null,
+    "target_alive": true,
+    "report_ready": false,
+    "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m8-kill-injector-fixed\\session"
+  },
+  "modules_before_kill": [
+    "gtbox_godot_bridge.dll"
+  ],
+  "modules_before_err": "",
+  "killed_injector_pid": 40532,
+  "injector_returncode": 1,
+  "health_after_kill": {
+    "state": "failed",
+    "bucket": "godot_4_6_0_x64",
+    "pid": 26352,
+    "hooks_installed": true,
+    "skipped_reason": null,
+    "injector_exit_code": 1,
+    "target_alive": true,
+    "report_ready": false,
+    "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m8-kill-injector-fixed\\session"
+  },
+  "actual_target_alive": true,
+  "modules_after_kill": [
+    "gtbox_godot_bridge.dll"
+  ],
+  "modules_after_err": "",
+  "report_exists": false,
+  "manual_cleanup_taskkill_rc": 0,
+  "manual_cleanup_out": "SUCCESS: The process with PID 26352 has been terminated.",
+  "target_alive_after_manual_cleanup": false
+}

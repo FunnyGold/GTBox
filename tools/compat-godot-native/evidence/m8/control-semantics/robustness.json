@@ -1,0 +1,179 @@
+{
+  "case": "control_semantics_real_pone",
+  "before_start_health": {
+    "state": "not_started",
+    "bucket": null,
+    "pid": null,
+    "hooks_installed": false,
+    "skipped_reason": null,
+    "injector_exit_code": null,
+    "target_alive": null,
+    "report_ready": false,
+    "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m8-control-semantics\\session_timeout"
+  },
+  "before_start_stop": "BridgeError: not started",
+  "start": {
+    "state": "running",
+    "bucket": "godot_4_6_0_x64",
+    "pid": 29984,
+    "hooks_installed": true,
+    "skipped_reason": null,
+    "injector_exit_code": null,
+    "target_alive": true,
+    "report_ready": false,
+    "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m8-control-semantics\\session_timeout"
+  },
+  "repeated_stop_session": {},
+  "tiny_timeout": "BridgeError: safe stop timed out after 0.0001s; injector pid=29260 left intact",
+  "health_after_timeout": {
+    "state": "running",
+    "bucket": "godot_4_6_0_x64",
+    "pid": 29984,
+    "hooks_installed": true,
+    "skipped_reason": null,
+    "injector_exit_code": null,
+    "target_alive": true,
+    "report_ready": false,
+    "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m8-control-semantics\\session_timeout"
+  },
+  "retry_stop_after_timeout_ok": true,
+  "retry_summary": {
+    "target_pid": 29984,
+    "ring_produced_captured": 0,
+    "ring_consumed_captured": 0,
+    "ring_produced_applied": 0,
+    "ring_consumed_applied": 0,
+    "ring_dropped_full": 0,
+    "alive_after_observe": true,
+    "unload_worker_clean": true,
+    "module_unloaded": true,
+    "alive_after_unload": true
+  },
+  "health_after_clean": {
+    "state": "stopped_clean",
+    "bucket": "godot_4_6_0_x64",
+    "pid": 29984,
+    "hooks_installed": true,
+    "skipped_reason": null,
+    "injector_exit_code": 0,
+    "target_alive": null,
+    "report_ready": true,
+    "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m8-control-semantics\\session_timeout"
+  },
+  "repeated_stop_same_report": true,
+  "repeated_stop_summary": {
+    "target_pid": 29984,
+    "ring_produced_captured": 0,
+    "ring_consumed_captured": 0,
+    "ring_produced_applied": 0,
+    "ring_consumed_applied": 0,
+    "ring_dropped_full": 0,
+    "alive_after_observe": true,
+    "unload_worker_clean": true,
+    "module_unloaded": true,
+    "alive_after_unload": true
+  },
+  "same_instance_restart": "BridgeError: controller already started",
+  "reuse_state_dir": "BridgeError: state_dir already contains receipt.jsonl; use a fresh directory",
+  "runs": [
+    {
+      "name": "session_run2",
+      "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m8-control-semantics\\session_run2",
+      "start": {
+        "state": "running",
+        "bucket": "godot_4_6_0_x64",
+        "pid": 176,
+        "hooks_installed": true,
+        "skipped_reason": null,
+        "injector_exit_code": null,
+        "target_alive": true,
+        "report_ready": false,
+        "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m8-control-semantics\\session_run2"
+      },
+      "health_before_stop": {
+        "state": "running",
+        "bucket": "godot_4_6_0_x64",
+        "pid": 176,
+        "hooks_installed": true,
+        "skipped_reason": null,
+        "injector_exit_code": null,
+        "target_alive": true,
+        "report_ready": false,
+        "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m8-control-semantics\\session_run2"
+      },
+      "summary": {
+        "target_pid": 176,
+        "ring_produced_captured": 182,
+        "ring_consumed_captured": 182,
+        "ring_produced_applied": 1,
+        "ring_consumed_applied": 1,
+        "ring_dropped_full": 0,
+        "alive_after_observe": true,
+        "unload_worker_clean": true,
+        "module_unloaded": true,
+        "alive_after_unload": true
+      },
+      "health_after": {
+        "state": "stopped_clean",
+        "bucket": "godot_4_6_0_x64",
+        "pid": 176,
+        "hooks_installed": true,
+        "skipped_reason": null,
+        "injector_exit_code": 0,
+        "target_alive": null,
+        "report_ready": true,
+        "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m8-control-semantics\\session_run2"
+      }
+    },
+    {
+      "name": "session_run3",
+      "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m8-control-semantics\\session_run3",
+      "start": {
+        "state": "running",
+        "bucket": "godot_4_6_0_x64",
+        "pid": 46976,
+        "hooks_installed": true,
+        "skipped_reason": null,
+        "injector_exit_code": null,
+        "target_alive": true,
+        "report_ready": false,
+        "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m8-control-semantics\\session_run3"
+      },
+      "health_before_stop": {
+        "state": "running",
+        "bucket": "godot_4_6_0_x64",
+        "pid": 46976,
+        "hooks_installed": true,
+        "skipped_reason": null,
+        "injector_exit_code": null,
+        "target_alive": true,
+        "report_ready": false,
+        "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m8-control-semantics\\session_run3"
+      },
+      "summary": {
+        "target_pid": 46976,
+        "ring_produced_captured": 182,
+        "ring_consumed_captured": 182,
+        "ring_produced_applied": 1,
+        "ring_consumed_applied": 1,
+        "ring_dropped_full": 0,
+        "alive_after_observe": true,
+        "unload_worker_clean": true,
+        "module_unloaded": true,
+        "alive_after_unload": true
+      },
+      "health_after": {
+        "state": "stopped_clean",
+        "bucket": "godot_4_6_0_x64",
+        "pid": 46976,
+        "hooks_installed": true,
+        "skipped_reason": null,
+        "injector_exit_code": 0,
+        "target_alive": null,
+        "report_ready": true,
+        "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m8-control-semantics\\session_run3"
+      }
+    }
+  ],
+  "unique_state_dirs": true
+}

@@ -186,11 +186,12 @@ class GodotBridgeController:
         pid = installed.get("pid") if installed else (events[0].get("pid") if events else None)
         rc = self.proc.poll() if self.proc else None
         report = _read_json(self.report)
+        # A killed injector cannot write a report; still probe the target so callers see the orphan risk.
+        target_alive = _pid_alive(pid) if pid and (rc is None or report is None) else None
         if self.proc is None:
             state = "not_started"
         elif rc is None:
-            alive = _pid_alive(pid) if pid else None
-            state = "running" if installed and alive is not False else ("degraded" if skipped or alive is False else "starting")
+            state = "running" if installed and target_alive is not False else ("degraded" if skipped or target_alive is False else "starting")
         elif rc == 0 and report and report.get("module_unloaded") and report.get("alive_after_unload"):
             state = "stopped_clean"
         elif report and report.get("terminated_by_test_harness"):
@@ -199,7 +200,7 @@ class GodotBridgeController:
             state = "failed"
         return {"state": state, "bucket": installed.get("bucket") if installed else None,
                 "pid": pid, "hooks_installed": bool(installed), "skipped_reason": skipped.get("reason") if skipped else None,
-                "injector_exit_code": rc, "target_alive": _pid_alive(pid) if pid and rc is None else None,
+                "injector_exit_code": rc, "target_alive": target_alive,
                 "report_ready": report is not None, "state_dir": str(self.state_dir)}
 
     def stop(self, timeout_s: float = 20.0) -> dict:
