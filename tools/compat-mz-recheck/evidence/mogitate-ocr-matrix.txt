@@ -1,0 +1,28 @@
+H1.87.24 t30 [whole-window] TEXT=Mogitate Bearing Fruit VI 刀 1 继 续 游 戏 i 选 项 回 想 模 式 阅 读 我
+H1.87.24 t30 [menu-crop-native] TEXT=重 新 开 始 继 续 游 戏 选 项 回 想 模 式 阅 读 我
+H1.87.24 t30 [menu-crop-2x] TEXT=重 新 开 始 继 续 游 戏 选 项 回 想 模 式 阅 读 我
+H1.87.24 t30 [canvas-2x] TEXT=重 新 开 始 继 续 游 戏 选 项 回 想 模 式 阅 读 我
+H1.87.24 t30 [canvas-down816x624] TEXT=重 新 开 始 继 续 游 戏 回 想 模 式 阅 读 我
+H1.87.24 t45 [whole-window] TEXT=
+H1.87.24 t45 [menu-crop-native] TEXT=重 新 开 始 继 续 游 戏 选 项 回 想 模 式 阅 读 我
+H1.87.24 t45 [menu-crop-2x] TEXT=重 新 开 始 继 续 游 戏 选 项 回 想 模 式 阅 读 我
+H1.87.24 t45 [canvas-2x] TEXT=继 续 游 戏 选 项 回 想 模 式 阅 读 我
+H1.87.24 t45 [canvas-down816x624] TEXT=重 新 开 始 继 续 游 戏 回 想 模 式 阅 读 我
+H1.87.24 t60 [whole-window] TEXT=
+H1.87.24 t60 [menu-crop-native] TEXT=重 新 开 始 继 续 游 戏 选 项 回 想 模 式 阅 读 我
+H1.87.24 t60 [menu-crop-2x] TEXT=重 新 开 始 继 续 游 戏 选 项 回 想 模 式 阅 读 我
+H1.87.24 t60 [canvas-2x] TEXT=0 重 新 开 始 继 续 游 戏 选 项 回 想 模 式 阅 读 我 0
+H1.87.24 t60 [canvas-down816x624] TEXT=重 新 开 始 “ 续 游 戏 回 想 模 式 阅 读 我
+H1.87.24 t75 [whole-window] TEXT=
+H1.87.24 t75 [menu-crop-native] TEXT=重 新 开 始 继 续 游 戏 选 项 回 想 模 式 阅 读 我
+H1.87.24 t75 [menu-crop-2x] TEXT=重 新 开 始 了 继 续 游 戏 选 项 回 想 模 式 阅 读 我
+H1.87.24 t75 [canvas-2x] TEXT=重 新 开 始 继 续 游 戏 选 项 回 想 模 式 阅 读 我
+H1.87.24 t75 [canvas-down816x624] TEXT=重 新 开 始 继 续 游 戏 回 想 模 式 阅 读 我
+--- 1.87.23 existing before-recheck frame, crop variants ---
+1.87.23 [whole-window] TEXT=
+1.87.23 [menu-native] TEXT=重 新 开 始 继 续 游 戏 选 项 回 想 模 式 阅 读 我
+1.87.23 [menu-2x] TEXT=了 重 新 开 始 继 续 游 戏 选 项 回 想 模 式 阅 读 我
+1.87.23 [canvas-2x] TEXT=重 新 开 始 继 续 游 戏 ． 选 项 回 想 模 式 阅 读 我
+1.87.23 [canvas-down816x624] TEXT=重 新 开 始 继 续 游 戏 回 想 模 式 阅 读 我
+--- 1.87.22 baseline whole-window ---
+1.87.22 [whole-window] TEXT=Mogitate Bearing Fruit v 1 刀 1 重 新 开 始 继 续 游 戏 选 项 回 想 模 式 阅 读 我

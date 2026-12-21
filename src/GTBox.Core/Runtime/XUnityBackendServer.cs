@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
@@ -29,6 +30,13 @@ public sealed class XUnityBackendServer : IDisposable
     /// <summary>最近一次命中：原文 → 译文（界面拿去显示"刚翻了什么"）。</summary>
     public (string source, string translated)? LastHit { get; private set; }
     public bool Running => _listener is not null;
+
+    private readonly ConcurrentQueue<(string source, string translated)> _hitHistory = new();
+    /// <summary>逐条命中的 FIFO 历史；消费一次即出队。与单值 LastHit 并存，避免轮询间隔内多条并发命中只看到最后一条。</summary>
+    public bool TryTakeHit(out (string source, string translated) hit) => _hitHistory.TryDequeue(out hit);
+    private readonly ConcurrentQueue<string> _missHistory = new();
+    /// <summary>逐条未命中的原文 FIFO（200 原样返回/503 空体都会记）；便于看“游戏到底向后台要了哪些串”。</summary>
+    public bool TryTakeMiss(out string source) => _missHistory.TryDequeue(out source!);
 
     private long _hits;
     private long _misses;
@@ -258,11 +266,13 @@ public sealed class XUnityBackendServer : IDisposable
                 translated = found;
                 Interlocked.Increment(ref _hits);
                 LastHit = (key2, found);
+                _hitHistory.Enqueue((key2, found));
             }
             else
             {
                 translated = text;
                 Interlocked.Increment(ref _misses);
+                if (key2.Length > 0) _missHistory.Enqueue(key2);
                 if (MissStatus != 200) { status = MissStatus; translated = ""; }
             }
 

@@ -1,5 +1,8 @@
 using System.IO;
+using System.Text;
+using GTBox.Core.CommandLine;
 using GTBox.Core.Models;
+using GTBox.Core.Runtime;
 using GTBox.Core.Translation;
 
 namespace GTBox.App;
@@ -69,5 +72,57 @@ public static partial class SelfTest
         UnityXUnity.Import(back, multi);
         Check("XUnity 多行文本往返", back.Segments[0].Translated == "第一行\n第二行",
             (back.Segments[0].Translated ?? "(空)").Replace("\n", "\\n"));
+
+        // 旧版 Extract 把英文 Unity 项目 SourceLang 错写成模型默认 ja；Import 只在几乎全英文、无 CJK 片段时纠正。
+        var legacyEn = new TranslationProject
+        {
+            GameId = "test-unity-en", GameTitle = "T", EngineId = "unity", SourceLang = "ja", TargetLang = "zh-CN",
+            Segments = Enumerable.Range(0, 24).Select(i => new Segment
+            {
+                Id = "s" + i, File = "x", Locator = i.ToString(), Original = $"Line number {i} is an English sentence.", Kind = "message"
+            }).ToList()
+        };
+        Check("XUnity 旧项目源语言纠偏：英文 Unity 项目 ja→en",
+            UnityXUnity.NormalizeLegacySourceLanguage(legacyEn) && legacyEn.SourceLang == "en", legacyEn.SourceLang ?? "");
+        var legacyJa = new TranslationProject
+        {
+            GameId = "test-unity-ja", GameTitle = "T", EngineId = "unity", SourceLang = "ja", TargetLang = "zh-CN",
+            Segments = Enumerable.Range(0, 24).Select(i => new Segment
+            {
+                Id = "j" + i, File = "x", Locator = i.ToString(), Original = $"これは日本語の台詞です {i}", Kind = "message"
+            }).ToList()
+        };
+        Check("XUnity 源语言纠偏：含日文原文的旧项目保持 ja",
+            !UnityXUnity.NormalizeLegacySourceLanguage(legacyJa) && legacyJa.SourceLang == "ja", legacyJa.SourceLang ?? "");
+
+        // 安装日志文案：离线包自带 XUnity 时，首次安装是“随 BepInEx 一并复制安装”，不能说“已装，跳过”。
+        var firstInstallNote = XUnityInstallCommand.DescribeXUnityInstall(false, true, false);
+        Check("XUnity 安装文案：首次离线安装不再误报已装跳过",
+            firstInstallNote.Contains("随 BepInEx") && !firstInstallNote.Contains("跳过"), firstInstallNote);
+
+        // 后端命中历史：连续 3 次命中（同一 500ms 窗口内多条）都应能逐条取出；未命中 200 仍返回原文并计 Misses。
+        using var srv = new XUnityBackendServer { MissStatus = 200 };
+        srv.Load(project);
+        srv.Start(0);
+        string Get(string text)
+        {
+            using var wc = new System.Net.WebClient { Encoding = Encoding.UTF8 };
+            return wc.DownloadString(srv.Url + "?from=en&to=zh&text=" + Uri.EscapeDataString(text));
+        }
+        var r1 = Get("Start New Game");
+        var r2 = Get("Load Game");
+        var r3 = Get("Start New Game");
+        var r4 = Get("Not Translated");
+        var drained = new List<(string source, string translated)>();
+        while (srv.TryTakeHit(out var hit)) drained.Add(hit);
+        Check("XUnity 后端：多条命中逐条入历史不丢行",
+            srv.Hits == 3 && drained.Count == 3 && drained.Count(h => h.source == "Start New Game") == 2 &&
+            drained.Count(h => h.source == "Load Game" && h.translated == "读取存档") == 1 &&
+            r1 == "开始新游戏" && r2 == "读取存档" && r3 == "开始新游戏",
+            $"hits={srv.Hits} drained={drained.Count}");
+        Check("XUnity 后端：未命中 200 返回原文仍计 Misses（不停翻行为不变）",
+            r4 == "Not Translated" && srv.Misses == 1 && srv.MissStatus == 200 &&
+            srv.TryTakeMiss(out var missKey) && missKey == "Not Translated",
+            $"r4={r4} misses={srv.Misses}");
     }
 }

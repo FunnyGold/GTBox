@@ -64,6 +64,49 @@ public static partial class SelfTest
                 !adapter.CanPatch && patch.FilesChanged == 0 && patch.Warnings.Any(w => w.Contains("没有改动")),
                 patch.Warnings.FirstOrDefault() ?? "(无)");
 
+            // ── 深化：levelN 场景 TMP 富文本多行正文 / 短 UI 白名单 / 属性·对象名噪声 / 重复去重 ──
+            var deep = Path.Combine(root, "deep");
+            var deepData = Path.Combine(deep, "Deep_Data");
+            Directory.CreateDirectory(deepData);
+            var warning = "<color=#FFCC99><size=14>Attention!</size></color>\n\n\n" +
+                          "This game is intended FOR ADULTS ONLY!\n" +
+                          "You must be over the age of 18 to continue past this point.\n" +
+                          "It contains a broad range of sexual scenarios, but is primarily focused on voyeurism and NTR.\n" +
+                          "The sexual encounter scenes are avoidable and can be skipped.\n" +
+                          "All characters are fictional and are over 18 years of age.";
+            File.WriteAllBytes(Path.Combine(deepData, "level0"), BuildBlock(
+                warning, "NEW GAME", "Continue", "Display Mode:", "wet floor", "Draw cards from your deck.",
+                "Face Color", "LiberationSans SDF Material", "Text title", "b card b", "Main Camera", "NE-l",
+                "Face Color", "wet floor",
+                "31:Lizzie: Hmm, a most enticing clue! ;53:Naomi: (Does she really have to crawl on all fours?)"));
+            File.WriteAllBytes(Path.Combine(deepData, "resources.assets"), BuildBlock(
+                "Font Material", "Border Color", "Smiling face with smiling eyes", "Packard Antique Bold", "Liberation Sans",
+                "SCENE GALLERY", "SETTINGS", "Orc pair", "wet floor"));
+            var deepGame = new GameEntry
+            {
+                Id = "selftest-unity-deep", Title = "UnityDeep", EngineId = "unity", EngineName = "Unity",
+                ExePath = Path.Combine(deep, "Game.exe"), RootDir = deep
+            };
+            var deepResult = adapter.Extract(deepGame, new ExtractionOptions(), new Progress<string>(), default);
+            var deepTexts = deepResult.Segments.Select(s => s.Original).ToList();
+            Check("Unity：levelN 的 TMP 富文本多行正文被提取且保留标签",
+                deepTexts.Any(t => t.Contains("<color=#FFCC99><size=14>Attention!</size></color>") && t.Contains("voyeurism and NTR")),
+                $"共 {deepTexts.Count} 条");
+            Check("Unity：短 UI 白名单（NEW GAME/Continue/Display Mode:/SCENE GALLERY/SETTINGS）",
+                new[] { "NEW GAME", "Continue", "Display Mode:", "SCENE GALLERY", "SETTINGS" }.All(deepTexts.Contains),
+                string.Join(" | ", deepTexts.Where(t => t.Length <= 18).Take(8)));
+            var deepNoise = new[] { "Face Color", "LiberationSans SDF Material", "Text title", "b card b", "Main Camera",
+                                    "NE-l", "Font Material", "Border Color", "Smiling face with smiling eyes", "Packard Antique Bold", "Liberation Sans" };
+            Check("Unity：TMP·Shader 属性/字体/对象名/ID 噪声被过滤",
+                deepNoise.All(t => !deepTexts.Contains(t)),
+                string.Join(" || ", deepNoise.Where(deepTexts.Contains).Take(4)));
+            Check("Unity：重复原文去重，真实卡牌/句子仍保留",
+                deepTexts.Count(t => t == "wet floor") == 1 && deepTexts.Contains("Orc pair") &&
+                deepTexts.Contains("Draw cards from your deck.") && deepTexts.Count(t => t == "Face Color") == 0,
+                $"wet floor×{deepTexts.Count(t => t == "wet floor")}，总 {deepTexts.Count} 条");
+            Check("Unity：时长:说话人:台词 对话脚本不按普通句强收（待按显示串解析）",
+                !deepTexts.Any(t => t.Contains("most enticing clue")), "");
+
             Directory.Delete(root, true);
         }
         catch (Exception ex)

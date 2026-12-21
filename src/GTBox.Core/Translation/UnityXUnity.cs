@@ -162,7 +162,38 @@ public static class UnityXUnity
             if (added > 0)
                 GTBox.Core.Log.Info($"XUnity 导入：回填新增 {added} 条运行时缓存原文（真实译文 {map.Count} 条，自缓存占位 {selfCached.Count} 条）");
         }
+        var oldSourceLang = project.SourceLang;
+        if (NormalizeLegacySourceLanguage(project))
+            GTBox.Core.Log.Info($"XUnity 导入：项目源语言原为 {oldSourceLang}（旧版 Extract 默认值），片段几乎全为拉丁英文，已纠正为 en");
         return (matched, map.Count + selfCached.Count, files);
+    }
+
+    /// <summary>
+    /// 兼容旧版 Extract 新建项目未写 SourceLang 的情况（模型默认 "ja"，英文 Unity 游戏会被错标成日语）。
+    /// 只在：引擎为 unity、SourceLang 为空/auto/ja、至少 20 条拉丁原文、且项目里没有假名/汉字/谚文片段时改为 en。
+    /// 真正的日文/中文游戏（哪怕混有英文 UI）含 CJK 文案，不会触发；显式 SourceLang 其它值也不动。
+    /// 新项目的主修复在 Cli.Extract（写入 extractOptions.SourceLang，默认 en）。
+    /// </summary>
+    public static bool NormalizeLegacySourceLanguage(TranslationProject project)
+    {
+        if (project is null) return false;
+        if (!string.Equals(project.EngineId, "unity", StringComparison.OrdinalIgnoreCase)) return false;
+        var src = (project.SourceLang ?? "").Trim();
+        if (!(src.Length == 0 || src.Equals("auto", StringComparison.OrdinalIgnoreCase) || src.Equals("ja", StringComparison.OrdinalIgnoreCase)))
+            return false;
+        int latin = 0, cjk = 0;
+        foreach (var seg in project.Segments)
+        {
+            var t = seg.Original ?? "";
+            if (t.Length == 0) continue;
+            var k = t.Count(c => c >= '\u3040' && c <= '\u30ff' || c >= '\u4e00' && c <= '\u9fff' || c >= '\uac00' && c <= '\ud7af');
+            if (k >= 2) { cjk++; continue; }
+            var le = t.Count(c => c >= 'A' && c <= 'Z' || c >= 'a' && c <= 'z');
+            if (le >= 3 && le >= t.Length * 0.4) latin++;
+        }
+        if (latin < 20 || cjk != 0) return false;
+        project.SourceLang = "en";
+        return true;
     }
 
     /// <summary>

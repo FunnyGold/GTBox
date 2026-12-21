@@ -1,0 +1,84 @@
+{
+    "info":  {
+                 "hwnd":  "0x1B0CF0",
+                 "hwndValue":  1772784,
+                 "pid":  40004,
+                 "process":  "GTBox",
+                 "title":  "GTBox",
+                 "cls":  "#32770",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x4B0CB8",
+                 "owner":  "0x4B0CB8",
+                 "style":  "0x94C801C5",
+                 "exStyle":  "0x00010109",
+                 "rect":  [
+                              740,
+                              474,
+                              455,
+                              195
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                439,
+                                156
+                            ],
+                 "clientScreen":  [
+                                      748,
+                                      505,
+                                      439,
+                                      156
+                                  ]
+             },
+    "uia":  [
+                {
+                    "type":  "Pane",
+                    "name":  "是(Y)",
+                    "aid":  "6",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  983,
+                    "top":  621,
+                    "width":  88,
+                    "height":  28
+                },
+                {
+                    "type":  "Pane",
+                    "name":  "否(N)",
+                    "aid":  "7",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1081,
+                    "top":  621,
+                    "width":  88,
+                    "height":  28
+                },
+                {
+                    "type":  "Pane",
+                    "name":  "",
+                    "aid":  "20",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  773,
+                    "top":  533,
+                    "width":  32,
+                    "height":  32
+                },
+                {
+                    "type":  "Pane",
+                    "name":  "关闭后将仅断开 CDP 连接，游戏会继续运行，运行时翻译也会停止。\n\n确定关闭悬浮工具栏吗？",
+                    "aid":  "65535",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  813,
+                    "top":  533,
+                    "width":  338,
+                    "height":  50
+                }
+            ],
+    "atSec":  52.36
+}

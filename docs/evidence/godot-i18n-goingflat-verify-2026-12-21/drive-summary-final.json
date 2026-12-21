@@ -1,0 +1,3277 @@
+{
+  "exe": "E:\\Downloads\\DeepSeek\\gtbox-audit-20261218\\round28-goingflat-data\\godot-run\\2666dcdd787afe4d8daecfd4b8d80d93\\GoingFlat.exe",
+  "out": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-godot-i18n-verify\\screenshots\\goingflat-zh-verify",
+  "appdata": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-godot-i18n-verify\\runtime\\goingflat-zh-verify4",
+  "events": [
+    {
+      "act": "launch",
+      "pid": 45464,
+      "cmd": [
+        "E:\\Downloads\\DeepSeek\\gtbox-audit-20261218\\round28-goingflat-data\\godot-run\\2666dcdd787afe4d8daecfd4b8d80d93\\GoingFlat.exe",
+        "--windowed",
+        "--resolution",
+        "1024x576"
+      ],
+      "t": 0.0
+    },
+    {
+      "act": "window",
+      "hwnd": "0x1180686",
+      "rect": [
+        440,
+        221,
+        1480,
+        836
+      ],
+      "size": [
+        1040,
+        615
+      ],
+      "offset": [
+        8,
+        31
+      ],
+      "popenElapsed": 7.34,
+      "t": 7.26
+    },
+    {
+      "act": "state",
+      "state": "unknown",
+      "step": 1,
+      "text": "G 四 Flat",
+      "t": 11.28
+    },
+    {
+      "act": "state",
+      "state": "age",
+      "step": 2,
+      "text": "Going Flat 22 ： BEFORE WE StART AreoY0 u 18 or older? GOing F 《 is a n adult stO ry with explicit content. 0 0 0 0 0 0 0 0 Yes, l'm 18 or older NO 0",
+      "t": 13.23
+    },
+    {
+      "act": "click_age",
+      "step": 2,
+      "box": {
+        "x": 178,
+        "y": 838,
+        "w": 208,
+        "h": 21,
+        "text": "Yes, l'm 18 or older"
+      },
+      "t": 13.23
+    },
+    {
+      "act": "click",
+      "img": [
+        282.0,
+        848.5
+      ],
+      "client": [
+        274,
+        818
+      ],
+      "offset": [
+        8,
+        31
+      ]
+    },
+    {
+      "act": "state",
+      "state": "content",
+      "step": 3,
+      "text": "Going Flat 22 ： CONTENT 0 Adult themes This stO ry contains infid elity, sexual content and strong language. Every character is an adult. Nothing here is real. 《 understand",
+      "t": 15.35
+    },
+    {
+      "act": "click_content",
+      "step": 4,
+      "box": {
+        "x": 213,
+        "y": 922,
+        "w": 138,
+        "h": 17,
+        "text": "《 understand"
+      },
+      "t": 17.3
+    },
+    {
+      "act": "click",
+      "img": [
+        282.0,
+        930.5
+      ],
+      "client": [
+        274,
+        900
+      ],
+      "offset": [
+        8,
+        31
+      ]
+    },
+    {
+      "act": "state",
+      "state": "update",
+      "step": 5,
+      "text": "Going Flat Experimental New in this update Short animated clips, with sound, now play in c hats, posts and calls. They are still experimental. Animated clips Clip SO und You can change bOth any time in Settings. Continue",
+      "t": 19.5
+    },
+    {
+      "act": "click_update",
+      "step": 6,
+      "box": {
+        "x": 235,
+        "y": 705,
+        "w": 95,
+        "h": 17,
+        "text": "Continue"
+      },
+      "t": 21.47
+    },
+    {
+      "act": "click",
+      "img": [
+        282.5,
+        713.5
+      ],
+      "client": [
+        274,
+        682
+      ],
+      "offset": [
+        8,
+        31
+      ]
+    },
+    {
+      "act": "state",
+      "state": "main",
+      "step": 7,
+      "text": "Going Flat 22 ： 飠 ON £ STRY GOING FLAT 0 0 New ga me Saves Load a save or replay any day Settings 0 Desk mode 0 0 0 Language Quit Support on Patreon vO ． 4 ． 0 。 Patreon 0",
+      "t": 23.58
+    },
+    {
+      "act": "click_language",
+      "step": 8,
+      "box": {
+        "x": 353,
+        "y": 748,
+        "w": 108,
+        "h": 21,
+        "text": "Language"
+      },
+      "t": 27.82
+    },
+    {
+      "act": "click",
+      "img": [
+        407.0,
+        758.5
+      ],
+      "client": [
+        399,
+        728
+      ],
+      "offset": [
+        8,
+        31
+      ]
+    },
+    {
+      "act": "state",
+      "state": "lang_menu",
+      "step": 10,
+      "text": "Going Flat 22 ： 四 PHONE SETTINGS Language EngIish Türkqe 0 Deutsch Portugués (Brasil) PYCCKhL4 EspahoI Franqais 日 本 語 Back",
+      "t": 29.88
+    },
+    {
+      "act": "wheel",
+      "mode": "sys",
+      "count": 1,
+      "step": 10,
+      "t": 29.88
+    },
+    {
+      "act": "simplified_anchor",
+      "step": 11,
+      "cy": 846.5,
+      "box": {
+        "x": 64,
+        "y": 836,
+        "w": 94,
+        "h": 21,
+        "text": "简 体 中 文"
+      },
+      "t": 32.98
+    },
+    {
+      "act": "click_simplified",
+      "step": 13,
+      "box": {
+        "x": 64,
+        "y": 836,
+        "w": 94,
+        "h": 21,
+        "text": "简 体 中 文"
+      },
+      "back": {
+        "x": 255,
+        "y": 922,
+        "w": 54,
+        "h": 17,
+        "text": "Back"
+      },
+      "waitedStableSeconds": 3.24,
+      "t": 38.27
+    },
+    {
+      "act": "click",
+      "img": [
+        111.0,
+        846.5
+      ],
+      "client": [
+        103,
+        816
+      ],
+      "offset": [
+        8,
+        31
+      ]
+    },
+    {
+      "act": "state",
+      "state": "zh_marker",
+      "step": 15,
+      "text": "Going Flat 22 ： 四 〖 0 〕 以 生 0 0 冫 PHONE SETTINGS 中 汉 化 测 试 文 本 ： 0 0 Language 0 English 0 Tü rkqe Deutsch portu gu@s (Brasil) PYCCK14L4 Espaä01 0 〔 中 〗 汉 化 测 试 文 本 ： Back 0 0",
+      "t": 42.02
+    },
+    {
+      "act": "ZH_MARKER_FIRST_SEEN",
+      "step": 15,
+      "cjk": 18,
+      "text": "Going Flat 22 ： 四 〖 0 〕 以 生 0 0 冫 PHONE SETTINGS 中 汉 化 测 试 文 本 ： 0 0 Language 0 English 0 Tü rkqe Deutsch portu gu@s (Brasil) PYCCK14L4 Espaä01 0 〔 中 〗 汉 化 测 试 文 本 ： Back 0 0",
+      "t": 42.02
+    },
+    {
+      "act": "post_zh_langpage",
+      "step": 18,
+      "hasMarker": true,
+      "cjk": 15,
+      "text": "Going Flat 22 ： 四 中 PHONE SETTINGS 汉 化 测 试 文 本 ： Language English Tü rkqe Deutsch 0 portu gu@s (Brasil) PYCCK14L4 Espaä01 〔 中 〗 汉 化 测 试 文 本 ： Back 0 0 0",
+      "t": 52.09
+    },
+    {
+      "act": "click_zh_back",
+      "step": 18,
+      "box": {
+        "x": 155,
+        "y": 920,
+        "w": 269,
+        "h": 22,
+        "text": "〔 中 〗 汉 化 测 试 文 本 ： Back"
+      },
+      "t": 52.09
+    },
+    {
+      "act": "click",
+      "img": [
+        289.5,
+        931.0
+      ],
+      "client": [
+        282,
+        900
+      ],
+      "offset": [
+        8,
+        31
+      ]
+    },
+    {
+      "act": "post_zh_after_back",
+      "step": 19,
+      "state": "zh_marker",
+      "text": "Going Flat 22 ： 四 00 〕 卫 《 《 訓 lli 《 文 ： A 州 0 GOING 0 FLAT 0 0 〔 中 〗 氵 又 化 测 试 文 本 ： New game 〖 中 〗 汉 化 测 试 文 本 ： Saves 〔 中 〕 汉 化 测 试 文 本 ： Load a save or re play a n 灬 〖 中 〗 汉 化 测 试 文 本 ： Setti ngs 〖 中 〗 汉 化 测 试 文 本 ： Desk:mode 〖 中 〗 汉 化 测 试 文 本 ： Language 〖 中 〗 汉 化 测 试 文 本 ： Quit 〔 中 〕 汊 化 测 试 文 本 ： Supporton Patreon VO.4.O 庵 〔 中 〕 汉 化 试 文 本 ： Patreon 0",
+      "t": 58.1
+    },
+    {
+      "act": "click_zh_language_again",
+      "step": 19,
+      "box": {
+        "x": 354,
+        "y": 766,
+        "w": 107,
+        "h": 24,
+        "text": "Language"
+      },
+      "t": 58.1
+    },
+    {
+      "act": "click",
+      "img": [
+        407.5,
+        778.0
+      ],
+      "client": [
+        400,
+        747
+      ],
+      "offset": [
+        8,
+        31
+      ]
+    },
+    {
+      "act": "post_zh_settings_again",
+      "step": 20,
+      "state": "zh_marker",
+      "text": "Going Flat 22 ： 四 中 PHONE SETTINGS 汉 化 测 试 文 本 ： Language 0 English Tü rkqe Deutsch portu gu@s (Brasil) PYCCK14L4 Espaä01 〔 中 〗 汉 化 测 试 文 本 ： Back 0 0",
+      "t": 63.69
+    },
+    {
+      "act": "click_zh_back_again",
+      "step": 20,
+      "box": {
+        "x": 155,
+        "y": 920,
+        "w": 269,
+        "h": 22,
+        "text": "〔 中 〗 汉 化 测 试 文 本 ： Back"
+      },
+      "t": 63.69
+    },
+    {
+      "act": "click",
+      "img": [
+        289.5,
+        931.0
+      ],
+      "client": [
+        282,
+        900
+      ],
+      "offset": [
+        8,
+        31
+      ]
+    },
+    {
+      "act": "post_zh_final",
+      "step": 21,
+      "state": "zh_marker",
+      "text": "Going Flat 22 ： 四 00 〕 卫 《 《 訓 lli 《 文 ： A 州 0 GOING 0 FLAT 0 0 0 0 0 〔 中 〗 氵 又 化 测 试 文 本 ： New game 〖 中 〗 汉 化 测 试 文 本 ： Saves 〔 中 〕 汉 化 测 试 文 本 ： Load a save or re play a n 灬 〖 中 〗 汉 化 测 试 文 本 ： 0 Setti ngs 〖 中 〗 汉 化 测 试 文 本 ： Desk mode 〗 汉 化 测 试 文 本 ： Language 〖 中 〗 汉 化 测 试 文 本 ： Quit 0 0 〔 中 〕 汊 化 测 试 文 本 ： Supporton Patreon VO.4.O 庵 〔 中 〕 汉 化 试 文 本 ： Patreon",
+      "t": 69.43
+    },
+    {
+      "act": "loop_end",
+      "alive": true,
+      "exitCode": null,
+      "t": 69.43
+    },
+    {
+      "act": "after_close",
+      "alive": false,
+      "exitCode": 0,
+      "t": 69.93
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "t": 11.28,
+      "tag": "poll",
+      "shot": "step-01-poll.png",
+      "capture": "PrintWindow",
+      "size": [
+        1040,
+        615
+      ],
+      "text_zh": "G 四 Flat",
+      "boxes_zh": [
+        {
+          "x": 13,
+          "y": 53,
+          "w": 54,
+          "h": 14,
+          "text": "G 四 Flat"
+        }
+      ],
+      "cjkCount": 1,
+      "markerHits": {
+        "【中】": false,
+        "汉化": false,
+        "测试文本": false,
+        "汉化测试文本": false
+      },
+      "hasMarker": false
+    },
+    {
+      "step": 2,
+      "t": 13.23,
+      "tag": "poll",
+      "shot": "step-02-poll.png",
+      "capture": "PrintWindow",
+      "size": [
+        563,
+        1011
+      ],
+      "text_zh": "Going Flat 22 ： BEFORE WE StART AreoY0 u 18 or older? GOing F 《 is a n adult stO ry with explicit content. 0 0 0 0 0 0 0 0 Yes, l'm 18 or older NO 0",
+      "boxes_zh": [
+        {
+          "x": 38,
+          "y": 11,
+          "w": 54,
+          "h": 12,
+          "text": "Going Flat"
+        },
+        {
+          "x": 30,
+          "y": 48,
+          "w": 23,
+          "h": 16,
+          "text": "22 ："
+        },
+        {
+          "x": 40,
+          "y": 146,
+          "w": 107,
+          "h": 14,
+          "text": "BEFORE WE StART"
+        },
+        {
+          "x": 38,
+          "y": 188,
+          "w": 446,
+          "h": 68,
+          "text": "AreoY0 u 18 or older?"
+        },
+        {
+          "x": 40,
+          "y": 267,
+          "w": 401,
+          "h": 21,
+          "text": "GOing F 《 is a n adult stO ry with explicit"
+        },
+        {
+          "x": 40,
+          "y": 300,
+          "w": 83,
+          "h": 16,
+          "text": "content."
+        },
+        {
+          "x": 173,
+          "y": 312,
+          "w": 10,
+          "h": 10,
+          "text": "0"
+        },
+        {
+          "x": 207,
+          "y": 453,
+          "w": 21,
+          "h": 21,
+          "text": "0"
+        },
+        {
+          "x": 57,
+          "y": 605,
+          "w": 14,
+          "h": 15,
+          "text": "0"
+        },
+        {
+          "x": 404,
+          "y": 306,
+          "w": 13,
+          "h": 14,
+          "text": "0"
+        },
+        {
+          "x": 450,
+          "y": 535,
+          "w": 21,
+          "h": 22,
+          "text": "0"
+        },
+        {
+          "x": 407,
+          "y": 620,
+          "w": 13,
+          "h": 13,
+          "text": "0"
+        },
+        {
+          "x": 443,
+          "y": 630,
+          "w": 20,
+          "h": 20,
+          "text": "0"
+        },
+        {
+          "x": 335,
+          "y": 767,
+          "w": 14,
+          "h": 14,
+          "text": "0"
+        },
+        {
+          "x": 178,
+          "y": 838,
+          "w": 208,
+          "h": 21,
+          "text": "Yes, l'm 18 or older"
+        },
+        {
+          "x": 267,
+          "y": 922,
+          "w": 30,
+          "h": 17,
+          "text": "NO"
+        },
+        {
+          "x": 196,
+          "y": 977,
+          "w": 16,
+          "h": 17,
+          "text": "0"
+        }
+      ],
+      "cjkCount": 0,
+      "markerHits": {
+        "【中】": false,
+        "汉化": false,
+        "测试文本": false,
+        "汉化测试文本": false
+      },
+      "hasMarker": false
+    },
+    {
+      "step": 3,
+      "t": 15.35,
+      "tag": "poll",
+      "shot": "step-03-poll.png",
+      "capture": "PrintWindow",
+      "size": [
+        563,
+        1011
+      ],
+      "text_zh": "Going Flat 22 ： CONTENT 0 Adult themes This stO ry contains infid elity, sexual content and strong language. Every character is an adult. Nothing here is real. 《 understand",
+      "boxes_zh": [
+        {
+          "x": 38,
+          "y": 11,
+          "w": 54,
+          "h": 12,
+          "text": "Going Flat"
+        },
+        {
+          "x": 30,
+          "y": 48,
+          "w": 23,
+          "h": 16,
+          "text": "22 ："
+        },
+        {
+          "x": 40,
+          "y": 149,
+          "w": 74,
+          "h": 11,
+          "text": "CONTENT 0"
+        },
+        {
+          "x": 38,
+          "y": 189,
+          "w": 300,
+          "h": 48,
+          "text": "Adult themes"
+        },
+        {
+          "x": 40,
+          "y": 267,
+          "w": 452,
+          "h": 21,
+          "text": "This stO ry contains infid elity, sexual content"
+        },
+        {
+          "x": 40,
+          "y": 298,
+          "w": 437,
+          "h": 22,
+          "text": "and strong language. Every character is an"
+        },
+        {
+          "x": 40,
+          "y": 330,
+          "w": 268,
+          "h": 21,
+          "text": "adult. Nothing here is real."
+        },
+        {
+          "x": 213,
+          "y": 922,
+          "w": 138,
+          "h": 17,
+          "text": "《 understand"
+        }
+      ],
+      "cjkCount": 0,
+      "markerHits": {
+        "【中】": false,
+        "汉化": false,
+        "测试文本": false,
+        "汉化测试文本": false
+      },
+      "hasMarker": false
+    },
+    {
+      "step": 4,
+      "t": 17.3,
+      "tag": "poll",
+      "shot": "step-04-poll.png",
+      "capture": "PrintWindow",
+      "size": [
+        563,
+        1011
+      ],
+      "text_zh": "Going Flat 22 ： CONTENT 0 Adult themes This stO ry contains infid elity, sexual content and strong language. Every character isran adult. Nothing here is real. 0 0 0 0 《 understand 0 0 0 0 0 0 0",
+      "boxes_zh": [
+        {
+          "x": 38,
+          "y": 11,
+          "w": 54,
+          "h": 12,
+          "text": "Going Flat"
+        },
+        {
+          "x": 30,
+          "y": 48,
+          "w": 23,
+          "h": 16,
+          "text": "22 ："
+        },
+        {
+          "x": 40,
+          "y": 149,
+          "w": 74,
+          "h": 11,
+          "text": "CONTENT 0"
+        },
+        {
+          "x": 38,
+          "y": 189,
+          "w": 300,
+          "h": 46,
+          "text": "Adult themes"
+        },
+        {
+          "x": 40,
+          "y": 267,
+          "w": 452,
+          "h": 21,
+          "text": "This stO ry contains infid elity, sexual content"
+        },
+        {
+          "x": 40,
+          "y": 298,
+          "w": 437,
+          "h": 22,
+          "text": "and strong language. Every character isran"
+        },
+        {
+          "x": 40,
+          "y": 330,
+          "w": 268,
+          "h": 21,
+          "text": "adult. Nothing here is real."
+        },
+        {
+          "x": 335,
+          "y": 411,
+          "w": 18,
+          "h": 18,
+          "text": "0"
+        },
+        {
+          "x": 292,
+          "y": 525,
+          "w": 20,
+          "h": 20,
+          "text": "0"
+        },
+        {
+          "x": 274,
+          "y": 546,
+          "w": 11,
+          "h": 11,
+          "text": "0"
+        },
+        {
+          "x": 20,
+          "y": 849,
+          "w": 15,
+          "h": 16,
+          "text": "0"
+        },
+        {
+          "x": 213,
+          "y": 922,
+          "w": 138,
+          "h": 17,
+          "text": "《 understand"
+        },
+        {
+          "x": 433,
+          "y": 348,
+          "w": 19,
+          "h": 19,
+          "text": "0"
+        },
+        {
+          "x": 481,
+          "y": 389,
+          "w": 21,
+          "h": 20,
+          "text": "0"
+        },
+        {
+          "x": 431,
+          "y": 614,
+          "w": 14,
+          "h": 15,
+          "text": "0"
+        },
+        {
+          "x": 443,
+          "y": 668,
+          "w": 17,
+          "h": 18,
+          "text": "0"
+        },
+        {
+          "x": 432,
+          "y": 791,
+          "w": 21,
+          "h": 21,
+          "text": "0"
+        },
+        {
+          "x": 534,
+          "y": 420,
+          "w": 13,
+          "h": 13,
+          "text": "0"
+        },
+        {
+          "x": 516,
+          "y": 833,
+          "w": 20,
+          "h": 20,
+          "text": "0"
+        }
+      ],
+      "cjkCount": 0,
+      "markerHits": {
+        "【中】": false,
+        "汉化": false,
+        "测试文本": false,
+        "汉化测试文本": false
+      },
+      "hasMarker": false
+    },
+    {
+      "step": 5,
+      "t": 19.5,
+      "tag": "poll",
+      "shot": "step-05-poll.png",
+      "capture": "PrintWindow",
+      "size": [
+        563,
+        1011
+      ],
+      "text_zh": "Going Flat Experimental New in this update Short animated clips, with sound, now play in c hats, posts and calls. They are still experimental. Animated clips Clip SO und You can change bOth any time in Settings. Continue 100 ％",
+      "boxes_zh": [
+        {
+          "x": 38,
+          "y": 11,
+          "w": 54,
+          "h": 12,
+          "text": "Going Flat"
+        },
+        {
+          "x": 77,
+          "y": 289,
+          "w": 89,
+          "h": 14,
+          "text": "Experimental"
+        },
+        {
+          "x": 68,
+          "y": 327,
+          "w": 272,
+          "h": 36,
+          "text": "New in this update"
+        },
+        {
+          "x": 68,
+          "y": 384,
+          "w": 407,
+          "h": 20,
+          "text": "Short animated clips, with sound, now play in"
+        },
+        {
+          "x": 68,
+          "y": 412,
+          "w": 321,
+          "h": 19,
+          "text": "c hats, posts and calls. They are still"
+        },
+        {
+          "x": 68,
+          "y": 440,
+          "w": 122,
+          "h": 19,
+          "text": "experimental."
+        },
+        {
+          "x": 86,
+          "y": 503,
+          "w": 145,
+          "h": 20,
+          "text": "Animated clips"
+        },
+        {
+          "x": 87,
+          "y": 559,
+          "w": 103,
+          "h": 19,
+          "text": "Clip SO und"
+        },
+        {
+          "x": 68,
+          "y": 649,
+          "w": 328,
+          "h": 16,
+          "text": "You can change bOth any time in Settings."
+        },
+        {
+          "x": 235,
+          "y": 705,
+          "w": 95,
+          "h": 17,
+          "text": "Continue"
+        },
+        {
+          "x": 431,
+          "y": 558,
+          "w": 49,
+          "h": 14,
+          "text": "100 ％"
+        }
+      ],
+      "cjkCount": 0,
+      "markerHits": {
+        "【中】": false,
+        "汉化": false,
+        "测试文本": false,
+        "汉化测试文本": false
+      },
+      "hasMarker": false
+    },
+    {
+      "step": 6,
+      "t": 21.47,
+      "tag": "poll",
+      "shot": "step-06-poll.png",
+      "capture": "PrintWindow",
+      "size": [
+        563,
+        1011
+      ],
+      "text_zh": "Going Flat Experimental New in this update Short animated clips, with sound, now play in c hats, posts and calls. They are still experimental. Animated clips Clip SO und You can change bOth any time in Settings. Continue 100 ％",
+      "boxes_zh": [
+        {
+          "x": 38,
+          "y": 11,
+          "w": 54,
+          "h": 12,
+          "text": "Going Flat"
+        },
+        {
+          "x": 77,
+          "y": 289,
+          "w": 89,
+          "h": 14,
+          "text": "Experimental"
+        },
+        {
+          "x": 68,
+          "y": 327,
+          "w": 272,
+          "h": 36,
+          "text": "New in this update"
+        },
+        {
+          "x": 68,
+          "y": 384,
+          "w": 407,
+          "h": 20,
+          "text": "Short animated clips, with sound, now play in"
+        },
+        {
+          "x": 68,
+          "y": 412,
+          "w": 321,
+          "h": 19,
+          "text": "c hats, posts and calls. They are still"
+        },
+        {
+          "x": 68,
+          "y": 440,
+          "w": 122,
+          "h": 19,
+          "text": "experimental."
+        },
+        {
+          "x": 86,
+          "y": 503,
+          "w": 145,
+          "h": 20,
+          "text": "Animated clips"
+        },
+        {
+          "x": 87,
+          "y": 559,
+          "w": 103,
+          "h": 19,
+          "text": "Clip SO und"
+        },
+        {
+          "x": 68,
+          "y": 649,
+          "w": 328,
+          "h": 16,
+          "text": "You can change bOth any time in Settings."
+        },
+        {
+          "x": 235,
+          "y": 705,
+          "w": 95,
+          "h": 17,
+          "text": "Continue"
+        },
+        {
+          "x": 431,
+          "y": 558,
+          "w": 49,
+          "h": 14,
+          "text": "100 ％"
+        }
+      ],
+      "cjkCount": 0,
+      "markerHits": {
+        "【中】": false,
+        "汉化": false,
+        "测试文本": false,
+        "汉化测试文本": false
+      },
+      "hasMarker": false
+    },
+    {
+      "step": 7,
+      "t": 23.58,
+      "tag": "poll",
+      "shot": "step-07-poll.png",
+      "capture": "PrintWindow",
+      "size": [
+        563,
+        1011
+      ],
+      "text_zh": "Going Flat 22 ： 飠 ON £ STRY GOING FLAT 0 0 New ga me Saves Load a save or replay any day Settings 0 Desk mode 0 0 0 Language Quit Support on Patreon vO ． 4 ． 0 。 Patreon 0",
+      "boxes_zh": [
+        {
+          "x": 38,
+          "y": 11,
+          "w": 54,
+          "h": 12,
+          "text": "Going Flat"
+        },
+        {
+          "x": 30,
+          "y": 48,
+          "w": 23,
+          "h": 16,
+          "text": "22 ："
+        },
+        {
+          "x": 39,
+          "y": 123,
+          "w": 92,
+          "h": 12,
+          "text": "飠 ON £ STRY"
+        },
+        {
+          "x": 44,
+          "y": 187,
+          "w": 252,
+          "h": 87,
+          "text": "GOING"
+        },
+        {
+          "x": 45,
+          "y": 307,
+          "w": 205,
+          "h": 86,
+          "text": "FLAT"
+        },
+        {
+          "x": 306,
+          "y": 419,
+          "w": 20,
+          "h": 21,
+          "text": "0"
+        },
+        {
+          "x": 304,
+          "y": 443,
+          "w": 11,
+          "h": 11,
+          "text": "0"
+        },
+        {
+          "x": 224,
+          "y": 579,
+          "w": 116,
+          "h": 21,
+          "text": "New ga me"
+        },
+        {
+          "x": 114,
+          "y": 653,
+          "w": 66,
+          "h": 17,
+          "text": "Saves"
+        },
+        {
+          "x": 114,
+          "y": 679,
+          "w": 215,
+          "h": 15,
+          "text": "Load a save or replay any day"
+        },
+        {
+          "x": 111,
+          "y": 747,
+          "w": 91,
+          "h": 22,
+          "text": "Settings"
+        },
+        {
+          "x": 187,
+          "y": 772,
+          "w": 11,
+          "h": 11,
+          "text": "0"
+        },
+        {
+          "x": 96,
+          "y": 829,
+          "w": 123,
+          "h": 17,
+          "text": "Desk mode"
+        },
+        {
+          "x": 66,
+          "y": 838,
+          "w": 10,
+          "h": 10,
+          "text": "0"
+        },
+        {
+          "x": 476,
+          "y": 261,
+          "w": 20,
+          "h": 21,
+          "text": "0"
+        },
+        {
+          "x": 449,
+          "y": 316,
+          "w": 19,
+          "h": 19,
+          "text": "0"
+        },
+        {
+          "x": 353,
+          "y": 748,
+          "w": 108,
+          "h": 21,
+          "text": "Language"
+        },
+        {
+          "x": 384,
+          "y": 828,
+          "w": 46,
+          "h": 19,
+          "text": "Quit"
+        },
+        {
+          "x": 202,
+          "y": 907,
+          "w": 190,
+          "h": 19,
+          "text": "Support on Patreon"
+        },
+        {
+          "x": 223,
+          "y": 959,
+          "w": 116,
+          "h": 11,
+          "text": "vO ． 4 ． 0 。 Patreon"
+        },
+        {
+          "x": 539,
+          "y": 940,
+          "w": 16,
+          "h": 17,
+          "text": "0"
+        }
+      ],
+      "cjkCount": 1,
+      "markerHits": {
+        "【中】": false,
+        "汉化": false,
+        "测试文本": false,
+        "汉化测试文本": false
+      },
+      "hasMarker": false
+    },
+    {
+      "step": 8,
+      "t": 25.56,
+      "tag": "poll",
+      "shot": "step-08-poll.png",
+      "capture": "PrintWindow",
+      "size": [
+        563,
+        1011
+      ],
+      "text_zh": "Going Flat 22 ： 飠 ON £ STRY GOING 0 FLAT 0 0 0 New ga me Saves Load a save or replay any day Settings Desk mode 0 0 0 0 Language Quit 0 Support on Patreon v 4 ． 0 。 Patreon 0",
+      "boxes_zh": [
+        {
+          "x": 38,
+          "y": 11,
+          "w": 54,
+          "h": 12,
+          "text": "Going Flat"
+        },
+        {
+          "x": 30,
+          "y": 48,
+          "w": 23,
+          "h": 16,
+          "text": "22 ："
+        },
+        {
+          "x": 39,
+          "y": 123,
+          "w": 92,
+          "h": 12,
+          "text": "飠 ON £ STRY"
+        },
+        {
+          "x": 44,
+          "y": 187,
+          "w": 252,
+          "h": 87,
+          "text": "GOING"
+        },
+        {
+          "x": 288,
+          "y": 294,
+          "w": 11,
+          "h": 11,
+          "text": "0"
+        },
+        {
+          "x": 45,
+          "y": 307,
+          "w": 204,
+          "h": 86,
+          "text": "FLAT"
+        },
+        {
+          "x": 308,
+          "y": 378,
+          "w": 20,
+          "h": 22,
+          "text": "0"
+        },
+        {
+          "x": 123,
+          "y": 479,
+          "w": 16,
+          "h": 15,
+          "text": "0"
+        },
+        {
+          "x": 285,
+          "y": 524,
+          "w": 12,
+          "h": 12,
+          "text": "0"
+        },
+        {
+          "x": 224,
+          "y": 579,
+          "w": 116,
+          "h": 21,
+          "text": "New ga me"
+        },
+        {
+          "x": 114,
+          "y": 653,
+          "w": 66,
+          "h": 17,
+          "text": "Saves"
+        },
+        {
+          "x": 114,
+          "y": 679,
+          "w": 215,
+          "h": 15,
+          "text": "Load a save or replay any day"
+        },
+        {
+          "x": 111,
+          "y": 747,
+          "w": 91,
+          "h": 22,
+          "text": "Settings"
+        },
+        {
+          "x": 96,
+          "y": 829,
+          "w": 123,
+          "h": 17,
+          "text": "Desk mode"
+        },
+        {
+          "x": 488,
+          "y": 220,
+          "w": 19,
+          "h": 19,
+          "text": "0"
+        },
+        {
+          "x": 459,
+          "y": 284,
+          "w": 19,
+          "h": 19,
+          "text": "0"
+        },
+        {
+          "x": 427,
+          "y": 425,
+          "w": 10,
+          "h": 9,
+          "text": "0"
+        },
+        {
+          "x": 462,
+          "y": 507,
+          "w": 11,
+          "h": 11,
+          "text": "0"
+        },
+        {
+          "x": 353,
+          "y": 748,
+          "w": 108,
+          "h": 21,
+          "text": "Language"
+        },
+        {
+          "x": 384,
+          "y": 828,
+          "w": 46,
+          "h": 19,
+          "text": "Quit"
+        },
+        {
+          "x": 534,
+          "y": 860,
+          "w": 17,
+          "h": 17,
+          "text": "0"
+        },
+        {
+          "x": 202,
+          "y": 907,
+          "w": 190,
+          "h": 19,
+          "text": "Support on Patreon"
+        },
+        {
+          "x": 223,
+          "y": 959,
+          "w": 116,
+          "h": 13,
+          "text": "v 4 ． 0 。 Patreon"
+        },
+        {
+          "x": 351,
+          "y": 970,
+          "w": 16,
+          "h": 15,
+          "text": "0"
+        }
+      ],
+      "cjkCount": 1,
+      "markerHits": {
+        "【中】": false,
+        "汉化": false,
+        "测试文本": false,
+        "汉化测试文本": false
+      },
+      "hasMarker": false
+    },
+    {
+      "step": 9,
+      "t": 26.3,
+      "tag": "main-before-language-en",
+      "shot": "step-09-main-before-language-en.png",
+      "capture": "PrintWindow",
+      "size": [
+        563,
+        1011
+      ],
+      "text_zh": "Going Flat 22 ： 飠 ON £ STRY GOING FLAT 0 0 0 New ga me Saves Load a save or replay any day Settings Desk mode 0 0 0 0 Language Quit 0 Support on Patreon vO ． 4 ． 0 。 Patreon",
+      "boxes_zh": [
+        {
+          "x": 38,
+          "y": 11,
+          "w": 54,
+          "h": 12,
+          "text": "Going Flat"
+        },
+        {
+          "x": 30,
+          "y": 48,
+          "w": 23,
+          "h": 16,
+          "text": "22 ："
+        },
+        {
+          "x": 39,
+          "y": 123,
+          "w": 92,
+          "h": 12,
+          "text": "飠 ON £ STRY"
+        },
+        {
+          "x": 44,
+          "y": 187,
+          "w": 252,
+          "h": 87,
+          "text": "GOING"
+        },
+        {
+          "x": 45,
+          "y": 307,
+          "w": 204,
+          "h": 86,
+          "text": "FLAT"
+        },
+        {
+          "x": 309,
+          "y": 364,
+          "w": 21,
+          "h": 21,
+          "text": "0"
+        },
+        {
+          "x": 131,
+          "y": 454,
+          "w": 15,
+          "h": 16,
+          "text": "0"
+        },
+        {
+          "x": 285,
+          "y": 475,
+          "w": 12,
+          "h": 12,
+          "text": "0"
+        },
+        {
+          "x": 224,
+          "y": 579,
+          "w": 116,
+          "h": 21,
+          "text": "New ga me"
+        },
+        {
+          "x": 114,
+          "y": 653,
+          "w": 66,
+          "h": 17,
+          "text": "Saves"
+        },
+        {
+          "x": 114,
+          "y": 679,
+          "w": 215,
+          "h": 15,
+          "text": "Load a save or replay any day"
+        },
+        {
+          "x": 111,
+          "y": 747,
+          "w": 91,
+          "h": 22,
+          "text": "Settings"
+        },
+        {
+          "x": 96,
+          "y": 829,
+          "w": 123,
+          "h": 17,
+          "text": "Desk mode"
+        },
+        {
+          "x": 298,
+          "y": 739,
+          "w": 21,
+          "h": 22,
+          "text": "0"
+        },
+        {
+          "x": 483,
+          "y": 203,
+          "w": 20,
+          "h": 19,
+          "text": "0"
+        },
+        {
+          "x": 458,
+          "y": 271,
+          "w": 18,
+          "h": 19,
+          "text": "0"
+        },
+        {
+          "x": 463,
+          "y": 493,
+          "w": 11,
+          "h": 11,
+          "text": "0"
+        },
+        {
+          "x": 353,
+          "y": 748,
+          "w": 108,
+          "h": 21,
+          "text": "Language"
+        },
+        {
+          "x": 384,
+          "y": 828,
+          "w": 46,
+          "h": 19,
+          "text": "Quit"
+        },
+        {
+          "x": 534,
+          "y": 827,
+          "w": 18,
+          "h": 18,
+          "text": "0"
+        },
+        {
+          "x": 202,
+          "y": 907,
+          "w": 190,
+          "h": 19,
+          "text": "Support on Patreon"
+        },
+        {
+          "x": 223,
+          "y": 959,
+          "w": 116,
+          "h": 11,
+          "text": "vO ． 4 ． 0 。 Patreon"
+        }
+      ],
+      "text_en": "Going Flat 2228 A PHONE STRY GOING FLAT New game Saves Load a save or replay any day Settings Desk mode O Language Quit Support on Patreon vO.4.O • Patreon",
+      "text_zoom_zh": "A PHONE STORY GOING 0 FLAT 0 0 0 N ew game Saves Load a sa ve or replay a ny day 0 Settings Desk mode 0 0 0 0 0 Language Quit 0 Support on Patreon vO ． 4 ． 0 ． Patreon",
+      "cjkCount": 1,
+      "markerHits": {
+        "【中】": false,
+        "汉化": false,
+        "测试文本": false,
+        "汉化测试文本": false
+      },
+      "hasMarker": false
+    },
+    {
+      "step": 10,
+      "t": 29.88,
+      "tag": "poll",
+      "shot": "step-10-poll.png",
+      "capture": "PrintWindow",
+      "size": [
+        563,
+        1011
+      ],
+      "text_zh": "Going Flat 22 ： 四 PHONE SETTINGS Language EngIish Türkqe 0 Deutsch Portugués (Brasil) PYCCKhL4 EspahoI Franqais 日 本 語 Back",
+      "boxes_zh": [
+        {
+          "x": 38,
+          "y": 11,
+          "w": 54,
+          "h": 12,
+          "text": "Going Flat"
+        },
+        {
+          "x": 30,
+          "y": 48,
+          "w": 43,
+          "h": 16,
+          "text": "22 ： 四"
+        },
+        {
+          "x": 40,
+          "y": 98,
+          "w": 99,
+          "h": 13,
+          "text": "PHONE SETTINGS"
+        },
+        {
+          "x": 41,
+          "y": 142,
+          "w": 203,
+          "h": 47,
+          "text": "Language"
+        },
+        {
+          "x": 64,
+          "y": 234,
+          "w": 83,
+          "h": 24,
+          "text": "EngIish"
+        },
+        {
+          "x": 63,
+          "y": 313,
+          "w": 80,
+          "h": 23,
+          "text": "Türkqe"
+        },
+        {
+          "x": 63,
+          "y": 356,
+          "w": 11,
+          "h": 11,
+          "text": "0"
+        },
+        {
+          "x": 64,
+          "y": 471,
+          "w": 94,
+          "h": 17,
+          "text": "Deutsch"
+        },
+        {
+          "x": 64,
+          "y": 546,
+          "w": 206,
+          "h": 26,
+          "text": "Portugués (Brasil)"
+        },
+        {
+          "x": 64,
+          "y": 627,
+          "w": 98,
+          "h": 23,
+          "text": "PYCCKhL4"
+        },
+        {
+          "x": 64,
+          "y": 706,
+          "w": 90,
+          "h": 23,
+          "text": "EspahoI"
+        },
+        {
+          "x": 64,
+          "y": 783,
+          "w": 97,
+          "h": 24,
+          "text": "Franqais"
+        },
+        {
+          "x": 66,
+          "y": 859,
+          "w": 68,
+          "h": 22,
+          "text": "日 本 語"
+        },
+        {
+          "x": 255,
+          "y": 922,
+          "w": 54,
+          "h": 17,
+          "text": "Back"
+        }
+      ],
+      "cjkCount": 4,
+      "markerHits": {
+        "【中】": false,
+        "汉化": false,
+        "测试文本": false,
+        "汉化测试文本": false
+      },
+      "hasMarker": false
+    },
+    {
+      "step": 11,
+      "t": 32.98,
+      "tag": "poll",
+      "shot": "step-11-poll.png",
+      "capture": "PrintWindow",
+      "size": [
+        563,
+        1011
+      ],
+      "text_zh": "Going Flat 22 ： 四 PHONE SETTINGS Language Türkqe Deutsch Portugués (Brasil) PYCCKL'th EspafioI Franqais 日 本 語 简 体 中 文 Back 0 0",
+      "boxes_zh": [
+        {
+          "x": 38,
+          "y": 11,
+          "w": 54,
+          "h": 12,
+          "text": "Going Flat"
+        },
+        {
+          "x": 30,
+          "y": 48,
+          "w": 43,
+          "h": 16,
+          "text": "22 ： 四"
+        },
+        {
+          "x": 40,
+          "y": 98,
+          "w": 99,
+          "h": 13,
+          "text": "PHONE SETTINGS"
+        },
+        {
+          "x": 41,
+          "y": 142,
+          "w": 203,
+          "h": 47,
+          "text": "Language"
+        },
+        {
+          "x": 63,
+          "y": 210,
+          "w": 80,
+          "h": 24,
+          "text": "Türkqe"
+        },
+        {
+          "x": 64,
+          "y": 368,
+          "w": 94,
+          "h": 18,
+          "text": "Deutsch"
+        },
+        {
+          "x": 64,
+          "y": 444,
+          "w": 206,
+          "h": 25,
+          "text": "Portugués (Brasil)"
+        },
+        {
+          "x": 64,
+          "y": 524,
+          "w": 98,
+          "h": 24,
+          "text": "PYCCKL'th"
+        },
+        {
+          "x": 64,
+          "y": 603,
+          "w": 90,
+          "h": 23,
+          "text": "EspafioI"
+        },
+        {
+          "x": 64,
+          "y": 681,
+          "w": 97,
+          "h": 24,
+          "text": "Franqais"
+        },
+        {
+          "x": 66,
+          "y": 757,
+          "w": 68,
+          "h": 22,
+          "text": "日 本 語"
+        },
+        {
+          "x": 64,
+          "y": 836,
+          "w": 94,
+          "h": 21,
+          "text": "简 体 中 文"
+        },
+        {
+          "x": 255,
+          "y": 922,
+          "w": 54,
+          "h": 18,
+          "text": "Back"
+        },
+        {
+          "x": 370,
+          "y": 971,
+          "w": 12,
+          "h": 12,
+          "text": "0"
+        },
+        {
+          "x": 510,
+          "y": 193,
+          "w": 13,
+          "h": 11,
+          "text": "0"
+        }
+      ],
+      "cjkCount": 8,
+      "markerHits": {
+        "【中】": false,
+        "汉化": false,
+        "测试文本": false,
+        "汉化测试文本": false
+      },
+      "hasMarker": false
+    },
+    {
+      "step": 12,
+      "t": 34.59,
+      "tag": "poll",
+      "shot": "step-12-poll.png",
+      "capture": "PrintWindow",
+      "size": [
+        563,
+        1011
+      ],
+      "text_zh": "Going Flat 22 ： 四 PHONE SETTINGS Language Türkqe Deutsch Portugués (Brasil) PYCCKL'th EspafioI Franqais 日 本 語 0 简 体 中 文 Back 0",
+      "boxes_zh": [
+        {
+          "x": 38,
+          "y": 11,
+          "w": 54,
+          "h": 12,
+          "text": "Going Flat"
+        },
+        {
+          "x": 30,
+          "y": 48,
+          "w": 43,
+          "h": 16,
+          "text": "22 ： 四"
+        },
+        {
+          "x": 40,
+          "y": 98,
+          "w": 99,
+          "h": 13,
+          "text": "PHONE SETTINGS"
+        },
+        {
+          "x": 41,
+          "y": 142,
+          "w": 203,
+          "h": 47,
+          "text": "Language"
+        },
+        {
+          "x": 63,
+          "y": 210,
+          "w": 80,
+          "h": 24,
+          "text": "Türkqe"
+        },
+        {
+          "x": 64,
+          "y": 368,
+          "w": 94,
+          "h": 18,
+          "text": "Deutsch"
+        },
+        {
+          "x": 64,
+          "y": 444,
+          "w": 206,
+          "h": 25,
+          "text": "Portugués (Brasil)"
+        },
+        {
+          "x": 64,
+          "y": 524,
+          "w": 98,
+          "h": 24,
+          "text": "PYCCKL'th"
+        },
+        {
+          "x": 64,
+          "y": 603,
+          "w": 90,
+          "h": 23,
+          "text": "EspafioI"
+        },
+        {
+          "x": 64,
+          "y": 681,
+          "w": 97,
+          "h": 24,
+          "text": "Franqais"
+        },
+        {
+          "x": 66,
+          "y": 757,
+          "w": 68,
+          "h": 22,
+          "text": "日 本 語"
+        },
+        {
+          "x": 39,
+          "y": 799,
+          "w": 16,
+          "h": 17,
+          "text": "0"
+        },
+        {
+          "x": 64,
+          "y": 836,
+          "w": 94,
+          "h": 21,
+          "text": "简 体 中 文"
+        },
+        {
+          "x": 255,
+          "y": 922,
+          "w": 54,
+          "h": 17,
+          "text": "Back"
+        },
+        {
+          "x": 420,
+          "y": 918,
+          "w": 10,
+          "h": 11,
+          "text": "0"
+        }
+      ],
+      "cjkCount": 8,
+      "markerHits": {
+        "【中】": false,
+        "汉化": false,
+        "测试文本": false,
+        "汉化测试文本": false
+      },
+      "hasMarker": false
+    },
+    {
+      "step": 13,
+      "t": 36.22,
+      "tag": "poll",
+      "shot": "step-13-poll.png",
+      "capture": "PrintWindow",
+      "size": [
+        563,
+        1011
+      ],
+      "text_zh": "Going Flat 22 ： 四 PHONE SETTINGS Language Türkqe Deutsch Portugués (Brasil) PYCCKL'th EspafioI Franqais 日 本 語 简 体 中 文 Back 0",
+      "boxes_zh": [
+        {
+          "x": 38,
+          "y": 11,
+          "w": 54,
+          "h": 12,
+          "text": "Going Flat"
+        },
+        {
+          "x": 30,
+          "y": 48,
+          "w": 43,
+          "h": 16,
+          "text": "22 ： 四"
+        },
+        {
+          "x": 40,
+          "y": 98,
+          "w": 99,
+          "h": 13,
+          "text": "PHONE SETTINGS"
+        },
+        {
+          "x": 41,
+          "y": 142,
+          "w": 203,
+          "h": 47,
+          "text": "Language"
+        },
+        {
+          "x": 63,
+          "y": 210,
+          "w": 80,
+          "h": 24,
+          "text": "Türkqe"
+        },
+        {
+          "x": 64,
+          "y": 368,
+          "w": 94,
+          "h": 18,
+          "text": "Deutsch"
+        },
+        {
+          "x": 64,
+          "y": 444,
+          "w": 206,
+          "h": 25,
+          "text": "Portugués (Brasil)"
+        },
+        {
+          "x": 64,
+          "y": 524,
+          "w": 98,
+          "h": 24,
+          "text": "PYCCKL'th"
+        },
+        {
+          "x": 64,
+          "y": 603,
+          "w": 90,
+          "h": 23,
+          "text": "EspafioI"
+        },
+        {
+          "x": 64,
+          "y": 681,
+          "w": 97,
+          "h": 24,
+          "text": "Franqais"
+        },
+        {
+          "x": 66,
+          "y": 757,
+          "w": 68,
+          "h": 22,
+          "text": "日 本 語"
+        },
+        {
+          "x": 64,
+          "y": 836,
+          "w": 94,
+          "h": 21,
+          "text": "简 体 中 文"
+        },
+        {
+          "x": 255,
+          "y": 922,
+          "w": 54,
+          "h": 17,
+          "text": "Back"
+        },
+        {
+          "x": 314,
+          "y": 934,
+          "w": 12,
+          "h": 12,
+          "text": "0"
+        }
+      ],
+      "cjkCount": 8,
+      "markerHits": {
+        "【中】": false,
+        "汉化": false,
+        "测试文本": false,
+        "汉化测试文本": false
+      },
+      "hasMarker": false
+    },
+    {
+      "step": 14,
+      "t": 36.92,
+      "tag": "lang-menu-stable-before-zh",
+      "shot": "step-14-lang-menu-stable-before-zh.png",
+      "capture": "PrintWindow",
+      "size": [
+        563,
+        1011
+      ],
+      "text_zh": "Going Flat 22 ： 四 PHONE SETTINGS Langu age Türkqe Deutsch Portugués (Brasil) PYCCKL'th EspafioI 0 Franqais 日 本 語 简 体 中 文 Back 0",
+      "boxes_zh": [
+        {
+          "x": 38,
+          "y": 11,
+          "w": 54,
+          "h": 12,
+          "text": "Going Flat"
+        },
+        {
+          "x": 30,
+          "y": 48,
+          "w": 43,
+          "h": 16,
+          "text": "22 ： 四"
+        },
+        {
+          "x": 40,
+          "y": 98,
+          "w": 99,
+          "h": 13,
+          "text": "PHONE SETTINGS"
+        },
+        {
+          "x": 41,
+          "y": 142,
+          "w": 203,
+          "h": 47,
+          "text": "Langu age"
+        },
+        {
+          "x": 63,
+          "y": 210,
+          "w": 80,
+          "h": 24,
+          "text": "Türkqe"
+        },
+        {
+          "x": 64,
+          "y": 368,
+          "w": 94,
+          "h": 18,
+          "text": "Deutsch"
+        },
+        {
+          "x": 64,
+          "y": 444,
+          "w": 206,
+          "h": 25,
+          "text": "Portugués (Brasil)"
+        },
+        {
+          "x": 64,
+          "y": 524,
+          "w": 98,
+          "h": 24,
+          "text": "PYCCKL'th"
+        },
+        {
+          "x": 64,
+          "y": 603,
+          "w": 90,
+          "h": 23,
+          "text": "EspafioI"
+        },
+        {
+          "x": 29,
+          "y": 629,
+          "w": 17,
+          "h": 17,
+          "text": "0"
+        },
+        {
+          "x": 64,
+          "y": 681,
+          "w": 97,
+          "h": 24,
+          "text": "Franqais"
+        },
+        {
+          "x": 66,
+          "y": 757,
+          "w": 68,
+          "h": 22,
+          "text": "日 本 語"
+        },
+        {
+          "x": 64,
+          "y": 836,
+          "w": 94,
+          "h": 21,
+          "text": "简 体 中 文"
+        },
+        {
+          "x": 255,
+          "y": 922,
+          "w": 54,
+          "h": 17,
+          "text": "Back"
+        },
+        {
+          "x": 450,
+          "y": 976,
+          "w": 11,
+          "h": 11,
+          "text": "0"
+        }
+      ],
+      "text_en": "Going Flat 2229 PHONE SETTINGS Language Türkqe Deutsch Portugués (Brasil) PYCCKhV1 Espanol Franqais Back",
+      "text_zoom_zh": "PHONE SETTINGS Language Türkqe Deutsch Portugués (Brasil) PYCCKhh Espahol Franqais 日 本 語 简 体 中 文 Back 0",
+      "cjkCount": 8,
+      "markerHits": {
+        "【中】": false,
+        "汉化": false,
+        "测试文本": false,
+        "汉化测试文本": false
+      },
+      "hasMarker": false
+    },
+    {
+      "step": 15,
+      "t": 42.02,
+      "tag": "poll",
+      "shot": "step-15-poll.png",
+      "capture": "PrintWindow",
+      "size": [
+        563,
+        1011
+      ],
+      "text_zh": "Going Flat 22 ： 四 〖 0 〕 以 生 0 0 冫 PHONE SETTINGS 中 汉 化 测 试 文 本 ： 0 0 Language 0 English 0 Tü rkqe Deutsch portu gu@s (Brasil) PYCCK14L4 Espaä01 0 〔 中 〗 汉 化 测 试 文 本 ： Back 0 0",
+      "boxes_zh": [
+        {
+          "x": 38,
+          "y": 11,
+          "w": 54,
+          "h": 12,
+          "text": "Going Flat"
+        },
+        {
+          "x": 30,
+          "y": 48,
+          "w": 43,
+          "h": 16,
+          "text": "22 ： 四"
+        },
+        {
+          "x": 50,
+          "y": 103,
+          "w": 254,
+          "h": 16,
+          "text": "〖 0 〕 以 生 0 0 冫 PHONE SETTINGS"
+        },
+        {
+          "x": 92,
+          "y": 175,
+          "w": 39,
+          "h": 44,
+          "text": "中"
+        },
+        {
+          "x": 185,
+          "y": 175,
+          "w": 302,
+          "h": 44,
+          "text": "汉 化 测 试 文 本 ："
+        },
+        {
+          "x": 122,
+          "y": 251,
+          "w": 19,
+          "h": 17,
+          "text": "0"
+        },
+        {
+          "x": 280,
+          "y": 264,
+          "w": 24,
+          "h": 21,
+          "text": "0"
+        },
+        {
+          "x": 41,
+          "y": 268,
+          "w": 203,
+          "h": 46,
+          "text": "Language"
+        },
+        {
+          "x": 364,
+          "y": 338,
+          "w": 11,
+          "h": 11,
+          "text": "0"
+        },
+        {
+          "x": 64,
+          "y": 377,
+          "w": 83,
+          "h": 25,
+          "text": "English"
+        },
+        {
+          "x": 22,
+          "y": 440,
+          "w": 10,
+          "h": 10,
+          "text": "0"
+        },
+        {
+          "x": 63,
+          "y": 455,
+          "w": 77,
+          "h": 27,
+          "text": "Tü rkqe"
+        },
+        {
+          "x": 64,
+          "y": 612,
+          "w": 92,
+          "h": 21,
+          "text": "Deutsch"
+        },
+        {
+          "x": 64,
+          "y": 689,
+          "w": 205,
+          "h": 27,
+          "text": "portu gu@s (Brasil)"
+        },
+        {
+          "x": 64,
+          "y": 771,
+          "w": 96,
+          "h": 24,
+          "text": "PYCCK14L4"
+        },
+        {
+          "x": 64,
+          "y": 847,
+          "w": 91,
+          "h": 26,
+          "text": "Espaä01"
+        },
+        {
+          "x": 124,
+          "y": 881,
+          "w": 10,
+          "h": 10,
+          "text": "0"
+        },
+        {
+          "x": 155,
+          "y": 920,
+          "w": 269,
+          "h": 22,
+          "text": "〔 中 〗 汉 化 测 试 文 本 ： Back"
+        },
+        {
+          "x": 537,
+          "y": 233,
+          "w": 17,
+          "h": 16,
+          "text": "0"
+        },
+        {
+          "x": 510,
+          "y": 511,
+          "w": 13,
+          "h": 13,
+          "text": "0"
+        }
+      ],
+      "cjkCount": 18,
+      "markerHits": {
+        "【中】": false,
+        "汉化": true,
+        "测试文本": true,
+        "汉化测试文本": true
+      },
+      "hasMarker": true
+    },
+    {
+      "step": 16,
+      "t": 42.77,
+      "tag": "zh-first-seen-en-zoom",
+      "shot": "step-16-zh-first-seen-en-zoom.png",
+      "capture": "PrintWindow",
+      "size": [
+        563,
+        1011
+      ],
+      "text_zh": "Going Flat 22 ： 四 〖 0 〕 以 生 0 0 ： PHONE SETTINGS 中 汉 化 测 试 文 本 ： 0 Language 0 English 0 、 Tü rkqe Deutsch portu gu@s (Brasil) 0 PYCCK14L4 Espaä01 〔 中 〗 汉 化 测 试 文 本 ： Back 0",
+      "boxes_zh": [
+        {
+          "x": 38,
+          "y": 11,
+          "w": 54,
+          "h": 12,
+          "text": "Going Flat"
+        },
+        {
+          "x": 30,
+          "y": 48,
+          "w": 43,
+          "h": 16,
+          "text": "22 ： 四"
+        },
+        {
+          "x": 50,
+          "y": 103,
+          "w": 143,
+          "h": 16,
+          "text": "〖 0 〕 以 生 0 0 ："
+        },
+        {
+          "x": 204,
+          "y": 106,
+          "w": 100,
+          "h": 12,
+          "text": "PHONE SETTINGS"
+        },
+        {
+          "x": 92,
+          "y": 175,
+          "w": 39,
+          "h": 44,
+          "text": "中"
+        },
+        {
+          "x": 185,
+          "y": 175,
+          "w": 302,
+          "h": 46,
+          "text": "汉 化 测 试 文 本 ："
+        },
+        {
+          "x": 119,
+          "y": 238,
+          "w": 18,
+          "h": 18,
+          "text": "0"
+        },
+        {
+          "x": 41,
+          "y": 268,
+          "w": 203,
+          "h": 46,
+          "text": "Language"
+        },
+        {
+          "x": 366,
+          "y": 284,
+          "w": 10,
+          "h": 10,
+          "text": "0"
+        },
+        {
+          "x": 64,
+          "y": 377,
+          "w": 83,
+          "h": 25,
+          "text": "English"
+        },
+        {
+          "x": 34,
+          "y": 413,
+          "w": 14,
+          "h": 11,
+          "text": "0 、"
+        },
+        {
+          "x": 63,
+          "y": 455,
+          "w": 77,
+          "h": 27,
+          "text": "Tü rkqe"
+        },
+        {
+          "x": 64,
+          "y": 612,
+          "w": 92,
+          "h": 21,
+          "text": "Deutsch"
+        },
+        {
+          "x": 64,
+          "y": 689,
+          "w": 205,
+          "h": 27,
+          "text": "portu gu@s (Brasil)"
+        },
+        {
+          "x": 43,
+          "y": 730,
+          "w": 17,
+          "h": 16,
+          "text": "0"
+        },
+        {
+          "x": 64,
+          "y": 771,
+          "w": 96,
+          "h": 24,
+          "text": "PYCCK14L4"
+        },
+        {
+          "x": 64,
+          "y": 847,
+          "w": 91,
+          "h": 26,
+          "text": "Espaä01"
+        },
+        {
+          "x": 155,
+          "y": 920,
+          "w": 269,
+          "h": 22,
+          "text": "〔 中 〗 汉 化 测 试 文 本 ： Back"
+        },
+        {
+          "x": 510,
+          "y": 511,
+          "w": 13,
+          "h": 13,
+          "text": "0"
+        }
+      ],
+      "text_en": "Going Flat 2229 PHONE SETTINGS Language English Türkqe Deutsch Portugues (Brasil) PyccKhi Espaäol Back",
+      "text_zoom_zh": "〖 0 〕 0 《 0 则 0 文 0 ： ． PHONE SETTINGS （ 中 〕 汉 化 测 试 文 本 ： 0 Language English Tü rkge Deutsch Portugu@s (BrasiI) 0 PYCCKVIVI Espafi01 0 0 〖 中 〗 汉 化 测 试 文 本 ： Back",
+      "cjkCount": 17,
+      "markerHits": {
+        "【中】": false,
+        "汉化": true,
+        "测试文本": true,
+        "汉化测试文本": true
+      },
+      "hasMarker": true
+    },
+    {
+      "step": 17,
+      "t": 47.59,
+      "tag": "poll",
+      "shot": "step-17-poll.png",
+      "capture": "PrintWindow",
+      "size": [
+        563,
+        1011
+      ],
+      "text_zh": "Going Flat 22 ： 四 〖 0 〕 以 生 0 0 ： PHONE SETTINGS 中 汉 化 测 试 文 本 ： Language English Tü rkqe Deutsch portu gu@s (Brasil) PYCCK14L4 0 Espaä01 〔 中 〗 汉 化 测 试 文 本 ： Back 0 0",
+      "boxes_zh": [
+        {
+          "x": 38,
+          "y": 11,
+          "w": 54,
+          "h": 12,
+          "text": "Going Flat"
+        },
+        {
+          "x": 30,
+          "y": 48,
+          "w": 43,
+          "h": 16,
+          "text": "22 ： 四"
+        },
+        {
+          "x": 50,
+          "y": 103,
+          "w": 143,
+          "h": 16,
+          "text": "〖 0 〕 以 生 0 0 ："
+        },
+        {
+          "x": 204,
+          "y": 106,
+          "w": 100,
+          "h": 12,
+          "text": "PHONE SETTINGS"
+        },
+        {
+          "x": 92,
+          "y": 175,
+          "w": 39,
+          "h": 44,
+          "text": "中"
+        },
+        {
+          "x": 185,
+          "y": 175,
+          "w": 302,
+          "h": 44,
+          "text": "汉 化 测 试 文 本 ："
+        },
+        {
+          "x": 41,
+          "y": 268,
+          "w": 203,
+          "h": 46,
+          "text": "Language"
+        },
+        {
+          "x": 64,
+          "y": 377,
+          "w": 83,
+          "h": 25,
+          "text": "English"
+        },
+        {
+          "x": 63,
+          "y": 455,
+          "w": 77,
+          "h": 27,
+          "text": "Tü rkqe"
+        },
+        {
+          "x": 64,
+          "y": 612,
+          "w": 92,
+          "h": 21,
+          "text": "Deutsch"
+        },
+        {
+          "x": 64,
+          "y": 689,
+          "w": 205,
+          "h": 27,
+          "text": "portu gu@s (Brasil)"
+        },
+        {
+          "x": 64,
+          "y": 771,
+          "w": 96,
+          "h": 24,
+          "text": "PYCCK14L4"
+        },
+        {
+          "x": 377,
+          "y": 813,
+          "w": 14,
+          "h": 11,
+          "text": "0"
+        },
+        {
+          "x": 64,
+          "y": 847,
+          "w": 91,
+          "h": 26,
+          "text": "Espaä01"
+        },
+        {
+          "x": 155,
+          "y": 920,
+          "w": 269,
+          "h": 22,
+          "text": "〔 中 〗 汉 化 测 试 文 本 ： Back"
+        },
+        {
+          "x": 277,
+          "y": 978,
+          "w": 17,
+          "h": 17,
+          "text": "0"
+        },
+        {
+          "x": 510,
+          "y": 511,
+          "w": 13,
+          "h": 13,
+          "text": "0"
+        }
+      ],
+      "cjkCount": 17,
+      "markerHits": {
+        "【中】": false,
+        "汉化": true,
+        "测试文本": true,
+        "汉化测试文本": true
+      },
+      "hasMarker": true
+    },
+    {
+      "step": 18,
+      "t": 50.58,
+      "tag": "zh-lang-page",
+      "shot": "step-18-zh-lang-page.png",
+      "capture": "PrintWindow",
+      "size": [
+        563,
+        1011
+      ],
+      "text_zh": "Going Flat 22 ： 四 中 PHONE SETTINGS 汉 化 测 试 文 本 ： Language English Tü rkqe Deutsch 0 portu gu@s (Brasil) PYCCK14L4 Espaä01 〔 中 〗 汉 化 测 试 文 本 ： Back 0 0 0",
+      "boxes_zh": [
+        {
+          "x": 38,
+          "y": 11,
+          "w": 54,
+          "h": 12,
+          "text": "Going Flat"
+        },
+        {
+          "x": 30,
+          "y": 48,
+          "w": 43,
+          "h": 16,
+          "text": "22 ： 四"
+        },
+        {
+          "x": 92,
+          "y": 175,
+          "w": 39,
+          "h": 44,
+          "text": "中"
+        },
+        {
+          "x": 204,
+          "y": 106,
+          "w": 100,
+          "h": 12,
+          "text": "PHONE SETTINGS"
+        },
+        {
+          "x": 185,
+          "y": 175,
+          "w": 302,
+          "h": 44,
+          "text": "汉 化 测 试 文 本 ："
+        },
+        {
+          "x": 41,
+          "y": 268,
+          "w": 203,
+          "h": 46,
+          "text": "Language"
+        },
+        {
+          "x": 64,
+          "y": 377,
+          "w": 83,
+          "h": 25,
+          "text": "English"
+        },
+        {
+          "x": 63,
+          "y": 455,
+          "w": 77,
+          "h": 27,
+          "text": "Tü rkqe"
+        },
+        {
+          "x": 64,
+          "y": 612,
+          "w": 92,
+          "h": 21,
+          "text": "Deutsch"
+        },
+        {
+          "x": 16,
+          "y": 682,
+          "w": 12,
+          "h": 13,
+          "text": "0"
+        },
+        {
+          "x": 64,
+          "y": 689,
+          "w": 205,
+          "h": 27,
+          "text": "portu gu@s (Brasil)"
+        },
+        {
+          "x": 64,
+          "y": 771,
+          "w": 96,
+          "h": 24,
+          "text": "PYCCK14L4"
+        },
+        {
+          "x": 64,
+          "y": 847,
+          "w": 91,
+          "h": 26,
+          "text": "Espaä01"
+        },
+        {
+          "x": 155,
+          "y": 920,
+          "w": 269,
+          "h": 22,
+          "text": "〔 中 〗 汉 化 测 试 文 本 ： Back"
+        },
+        {
+          "x": 502,
+          "y": 269,
+          "w": 13,
+          "h": 12,
+          "text": "0"
+        },
+        {
+          "x": 510,
+          "y": 511,
+          "w": 13,
+          "h": 13,
+          "text": "0"
+        },
+        {
+          "x": 503,
+          "y": 731,
+          "w": 21,
+          "h": 20,
+          "text": "0"
+        }
+      ],
+      "text_en": "Going Flat 2229 PHONE SETTINGS Language English Türkqe Deutsch Portugues (Brasil) PyccKhi Espaäol Back",
+      "text_zoom_zh": "〖 0 〕 0@泓 0 文 0 ： ． PHONE SETTINGS （ 中 〕 汉 化 测 试 文 本 ： Language English Tü rkge Deutsch 0 Portugu@s (BrasiI) PYCCKVIVI Espafi01 〖 中 〗 汉 化 测 试 文 本 ： Back 0 0 0",
+      "cjkCount": 15,
+      "markerHits": {
+        "【中】": false,
+        "汉化": true,
+        "测试文本": true,
+        "汉化测试文本": true
+      },
+      "hasMarker": true
+    },
+    {
+      "step": 19,
+      "t": 56.37,
+      "tag": "zh-after-back",
+      "shot": "step-19-zh-after-back.png",
+      "capture": "PrintWindow",
+      "size": [
+        563,
+        1011
+      ],
+      "text_zh": "Going Flat 22 ： 四 00 〕 卫 《 《 訓 lli 《 文 ： A 州 0 GOING 0 FLAT 0 0 〔 中 〗 氵 又 化 测 试 文 本 ： New game 〖 中 〗 汉 化 测 试 文 本 ： Saves 〔 中 〕 汉 化 测 试 文 本 ： Load a save or re play a n 灬 〖 中 〗 汉 化 测 试 文 本 ： Setti ngs 〖 中 〗 汉 化 测 试 文 本 ： Desk:mode 〖 中 〗 汉 化 测 试 文 本 ： Language 〖 中 〗 汉 化 测 试 文 本 ： Quit 〔 中 〕 汊 化 测 试 文 本 ： Supporton Patreon VO.4.O 庵 〔 中 〕 汉 化 试 文 本 ： Patreon 0",
+      "boxes_zh": [
+        {
+          "x": 38,
+          "y": 11,
+          "w": 54,
+          "h": 12,
+          "text": "Going Flat"
+        },
+        {
+          "x": 30,
+          "y": 48,
+          "w": 43,
+          "h": 16,
+          "text": "22 ： 四"
+        },
+        {
+          "x": 50,
+          "y": 128,
+          "w": 188,
+          "h": 16,
+          "text": "00 〕 卫 《 《 訓 lli 《 文 ： A 州 0"
+        },
+        {
+          "x": 43,
+          "y": 201,
+          "w": 253,
+          "h": 86,
+          "text": "GOING"
+        },
+        {
+          "x": 321,
+          "y": 275,
+          "w": 12,
+          "h": 12,
+          "text": "0"
+        },
+        {
+          "x": 45,
+          "y": 321,
+          "w": 204,
+          "h": 88,
+          "text": "FLAT"
+        },
+        {
+          "x": 54,
+          "y": 426,
+          "w": 16,
+          "h": 16,
+          "text": "0"
+        },
+        {
+          "x": 77,
+          "y": 466,
+          "w": 19,
+          "h": 19,
+          "text": "0"
+        },
+        {
+          "x": 124,
+          "y": 573,
+          "w": 329,
+          "h": 26,
+          "text": "〔 中 〗 氵 又 化 测 试 文 本 ： New game"
+        },
+        {
+          "x": 127,
+          "y": 647,
+          "w": 279,
+          "h": 22,
+          "text": "〖 中 〗 汉 化 测 试 文 本 ： Saves"
+        },
+        {
+          "x": 123,
+          "y": 677,
+          "w": 327,
+          "h": 17,
+          "text": "〔 中 〕 汉 化 测 试 文 本 ： Load a save or re play a n 灬"
+        },
+        {
+          "x": 58,
+          "y": 726,
+          "w": 199,
+          "h": 23,
+          "text": "〖 中 〗 汉 化 测 试 文 本 ："
+        },
+        {
+          "x": 113,
+          "y": 766,
+          "w": 90,
+          "h": 24,
+          "text": "Setti ngs"
+        },
+        {
+          "x": 58,
+          "y": 807,
+          "w": 199,
+          "h": 23,
+          "text": "〖 中 〗 汉 化 测 试 文 本 ："
+        },
+        {
+          "x": 97,
+          "y": 847,
+          "w": 122,
+          "h": 20,
+          "text": "Desk:mode"
+        },
+        {
+          "x": 307,
+          "y": 726,
+          "w": 198,
+          "h": 23,
+          "text": "〖 中 〗 汉 化 测 试 文 本 ："
+        },
+        {
+          "x": 354,
+          "y": 766,
+          "w": 107,
+          "h": 24,
+          "text": "Language"
+        },
+        {
+          "x": 307,
+          "y": 807,
+          "w": 198,
+          "h": 23,
+          "text": "〖 中 〗 汉 化 测 试 文 本 ："
+        },
+        {
+          "x": 383,
+          "y": 847,
+          "w": 48,
+          "h": 24,
+          "text": "Quit"
+        },
+        {
+          "x": 111,
+          "y": 902,
+          "w": 383,
+          "h": 22,
+          "text": "〔 中 〕 汊 化 测 试 文 本 ： Supporton Patreon"
+        },
+        {
+          "x": 143,
+          "y": 956,
+          "w": 276,
+          "h": 15,
+          "text": "VO.4.O 庵 〔 中 〕 汉 化 试 文 本 ： Patreon"
+        },
+        {
+          "x": 37,
+          "y": 986,
+          "w": 20,
+          "h": 17,
+          "text": "0"
+        }
+      ],
+      "text_en": "Going Flat 2229 APHONESTm GOING FLAT o New game Saves Load a save or replay an••• Settings Deskmode Language Quit Support on Patreon vo.4.O • Patreon",
+      "text_zoom_zh": "〔 生 } 龙 @ 《 文 ： A PHONE STORY GOING 0 FLAT 0 0 〖 中 〗 汉 化 测 试 文 本 ： N ew game 〖 中 〗 汉 化 测 试 文 本 ： Saves 〖 中 〗 汉 化 测 试 文 本 ： Load save or re play a n ． 灬 〖 中 〗 汉 化 测 试 文 本 ： Settings 〖 中 〗 汉 化 测 试 文 本 ： DesktTnode 〖 中 〗 汉 化 测 试 文 本 ： Language 〖 中 〗 汉 化 测 试 文 本 ： Quit 〖 中 〕 汉 化 测 试 文 本 ： Support on Patreon vO ， 4 ， 0 · 〖 中 〗 汉 化 涮 试 文 本 ： Patreon 0",
+      "cjkCount": 70,
+      "markerHits": {
+        "【中】": false,
+        "汉化": true,
+        "测试文本": true,
+        "汉化测试文本": true
+      },
+      "hasMarker": true
+    },
+    {
+      "step": 20,
+      "t": 62.25,
+      "tag": "zh-settings-again",
+      "shot": "step-20-zh-settings-again.png",
+      "capture": "PrintWindow",
+      "size": [
+        563,
+        1011
+      ],
+      "text_zh": "Going Flat 22 ： 四 中 PHONE SETTINGS 汉 化 测 试 文 本 ： Language 0 English Tü rkqe Deutsch portu gu@s (Brasil) PYCCK14L4 Espaä01 〔 中 〗 汉 化 测 试 文 本 ： Back 0 0",
+      "boxes_zh": [
+        {
+          "x": 38,
+          "y": 11,
+          "w": 54,
+          "h": 12,
+          "text": "Going Flat"
+        },
+        {
+          "x": 30,
+          "y": 48,
+          "w": 43,
+          "h": 16,
+          "text": "22 ： 四"
+        },
+        {
+          "x": 92,
+          "y": 175,
+          "w": 39,
+          "h": 44,
+          "text": "中"
+        },
+        {
+          "x": 204,
+          "y": 106,
+          "w": 100,
+          "h": 12,
+          "text": "PHONE SETTINGS"
+        },
+        {
+          "x": 185,
+          "y": 175,
+          "w": 302,
+          "h": 47,
+          "text": "汉 化 测 试 文 本 ："
+        },
+        {
+          "x": 41,
+          "y": 268,
+          "w": 203,
+          "h": 46,
+          "text": "Language"
+        },
+        {
+          "x": 378,
+          "y": 280,
+          "w": 12,
+          "h": 12,
+          "text": "0"
+        },
+        {
+          "x": 64,
+          "y": 377,
+          "w": 83,
+          "h": 25,
+          "text": "English"
+        },
+        {
+          "x": 63,
+          "y": 455,
+          "w": 77,
+          "h": 27,
+          "text": "Tü rkqe"
+        },
+        {
+          "x": 64,
+          "y": 612,
+          "w": 92,
+          "h": 21,
+          "text": "Deutsch"
+        },
+        {
+          "x": 64,
+          "y": 689,
+          "w": 205,
+          "h": 27,
+          "text": "portu gu@s (Brasil)"
+        },
+        {
+          "x": 64,
+          "y": 771,
+          "w": 96,
+          "h": 24,
+          "text": "PYCCK14L4"
+        },
+        {
+          "x": 64,
+          "y": 847,
+          "w": 91,
+          "h": 26,
+          "text": "Espaä01"
+        },
+        {
+          "x": 155,
+          "y": 920,
+          "w": 269,
+          "h": 22,
+          "text": "〔 中 〗 汉 化 测 试 文 本 ： Back"
+        },
+        {
+          "x": 533,
+          "y": 329,
+          "w": 20,
+          "h": 19,
+          "text": "0"
+        },
+        {
+          "x": 510,
+          "y": 511,
+          "w": 13,
+          "h": 13,
+          "text": "0"
+        }
+      ],
+      "text_en": "Going Flat 2229 PHONE SETTINGS Language English Türkqe Deutsch Portugues (Brasil) PyccKhi Espaäol O Back",
+      "text_zoom_zh": "〖 0 〕 0 《 0 则 0 文 0 ： ． PHONE SETTINGS （ 中 〕 汉 化 测 试 文 本 ： Language 0 English Tü rkge Deutsch Portugu@s (BrasiI) PYCCKVIVI Espafi01 〖 中 〗 汉 化 测 试 文 本 ： Back 0",
+      "cjkCount": 15,
+      "markerHits": {
+        "【中】": false,
+        "汉化": true,
+        "测试文本": true,
+        "汉化测试文本": true
+      },
+      "hasMarker": true
+    },
+    {
+      "step": 21,
+      "t": 67.73,
+      "tag": "zh-main-final",
+      "shot": "step-21-zh-main-final.png",
+      "capture": "PrintWindow",
+      "size": [
+        563,
+        1011
+      ],
+      "text_zh": "Going Flat 22 ： 四 00 〕 卫 《 《 訓 lli 《 文 ： A 州 0 GOING 0 FLAT 0 0 0 0 0 〔 中 〗 氵 又 化 测 试 文 本 ： New game 〖 中 〗 汉 化 测 试 文 本 ： Saves 〔 中 〕 汉 化 测 试 文 本 ： Load a save or re play a n 灬 〖 中 〗 汉 化 测 试 文 本 ： 0 Setti ngs 〖 中 〗 汉 化 测 试 文 本 ： Desk mode 〗 汉 化 测 试 文 本 ： Language 〖 中 〗 汉 化 测 试 文 本 ： Quit 0 0 〔 中 〕 汊 化 测 试 文 本 ： Supporton Patreon VO.4.O 庵 〔 中 〕 汉 化 试 文 本 ： Patreon",
+      "boxes_zh": [
+        {
+          "x": 38,
+          "y": 11,
+          "w": 54,
+          "h": 12,
+          "text": "Going Flat"
+        },
+        {
+          "x": 30,
+          "y": 48,
+          "w": 43,
+          "h": 16,
+          "text": "22 ： 四"
+        },
+        {
+          "x": 50,
+          "y": 128,
+          "w": 188,
+          "h": 16,
+          "text": "00 〕 卫 《 《 訓 lli 《 文 ： A 州 0"
+        },
+        {
+          "x": 44,
+          "y": 201,
+          "w": 252,
+          "h": 86,
+          "text": "GOING"
+        },
+        {
+          "x": 343,
+          "y": 213,
+          "w": 19,
+          "h": 17,
+          "text": "0"
+        },
+        {
+          "x": 45,
+          "y": 321,
+          "w": 204,
+          "h": 86,
+          "text": "FLAT"
+        },
+        {
+          "x": 323,
+          "y": 390,
+          "w": 17,
+          "h": 18,
+          "text": "0"
+        },
+        {
+          "x": 315,
+          "y": 426,
+          "w": 14,
+          "h": 13,
+          "text": "0"
+        },
+        {
+          "x": 97,
+          "y": 450,
+          "w": 10,
+          "h": 10,
+          "text": "0"
+        },
+        {
+          "x": 284,
+          "y": 458,
+          "w": 13,
+          "h": 13,
+          "text": "0"
+        },
+        {
+          "x": 120,
+          "y": 482,
+          "w": 19,
+          "h": 19,
+          "text": "0"
+        },
+        {
+          "x": 124,
+          "y": 573,
+          "w": 329,
+          "h": 26,
+          "text": "〔 中 〗 氵 又 化 测 试 文 本 ： New game"
+        },
+        {
+          "x": 127,
+          "y": 647,
+          "w": 279,
+          "h": 22,
+          "text": "〖 中 〗 汉 化 测 试 文 本 ： Saves"
+        },
+        {
+          "x": 123,
+          "y": 677,
+          "w": 327,
+          "h": 17,
+          "text": "〔 中 〕 汉 化 测 试 文 本 ： Load a save or re play a n 灬"
+        },
+        {
+          "x": 58,
+          "y": 726,
+          "w": 199,
+          "h": 23,
+          "text": "〖 中 〗 汉 化 测 试 文 本 ："
+        },
+        {
+          "x": 114,
+          "y": 750,
+          "w": 11,
+          "h": 11,
+          "text": "0"
+        },
+        {
+          "x": 113,
+          "y": 766,
+          "w": 90,
+          "h": 24,
+          "text": "Setti ngs"
+        },
+        {
+          "x": 58,
+          "y": 807,
+          "w": 199,
+          "h": 23,
+          "text": "〖 中 〗 汉 化 测 试 文 本 ："
+        },
+        {
+          "x": 97,
+          "y": 846,
+          "w": 122,
+          "h": 20,
+          "text": "Desk mode"
+        },
+        {
+          "x": 339,
+          "y": 726,
+          "w": 166,
+          "h": 23,
+          "text": "〗 汉 化 测 试 文 本 ："
+        },
+        {
+          "x": 354,
+          "y": 766,
+          "w": 107,
+          "h": 24,
+          "text": "Language"
+        },
+        {
+          "x": 307,
+          "y": 807,
+          "w": 198,
+          "h": 23,
+          "text": "〖 中 〗 汉 化 测 试 文 本 ："
+        },
+        {
+          "x": 383,
+          "y": 847,
+          "w": 48,
+          "h": 24,
+          "text": "Quit"
+        },
+        {
+          "x": 516,
+          "y": 413,
+          "w": 11,
+          "h": 11,
+          "text": "0"
+        },
+        {
+          "x": 526,
+          "y": 849,
+          "w": 22,
+          "h": 22,
+          "text": "0"
+        },
+        {
+          "x": 111,
+          "y": 902,
+          "w": 383,
+          "h": 22,
+          "text": "〔 中 〕 汊 化 测 试 文 本 ： Supporton Patreon"
+        },
+        {
+          "x": 143,
+          "y": 956,
+          "w": 276,
+          "h": 15,
+          "text": "VO.4.O 庵 〔 中 〕 汉 化 试 文 本 ： Patreon"
+        }
+      ],
+      "text_en": "Going Flat 2229 APHONESTm GOING FLAT o New game Saves Load a save or replay an••• Settings Desk mode Language Quit o Support on Patreon vo.4.O • Patreon",
+      "text_zoom_zh": "〔 生 } 龙 @ 《 文 ： A PHONE STORY GOING 0 FLAT 0 0 0 0 0 0 〖 中 〗 汉 化 测 试 文 本 ： N ew game 〖 中 〗 汉 化 测 试 文 本 ： Saves 〖 中 〗 汉 化 测 试 文 本 ： Load save or re play a n ． 灬 〖 中 〗 汉 化 测 试 文 本 ： 0 Settings 〖 中 〗 汉 化 测 试 文 本 ： Desk mode 〗 汉 化 测 试 文 本 ： Language 〖 中 〗 汉 化 测 试 文 本 ： Quit 0 〖 中 〕 汉 化 测 试 文 本 ： Support on Patreon vO ， 4 ， 0 · 〖 中 〗 汉 化 涮 试 文 本 ： Patreon",
+      "cjkCount": 69,
+      "markerHits": {
+        "【中】": false,
+        "汉化": true,
+        "测试文本": true,
+        "汉化测试文本": true
+      },
+      "hasMarker": true
+    }
+  ],
+  "switched": true,
+  "wheelMode": "sys",
+  "wheelCount": 1,
+  "stdoutTail": "Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org\r\nOpenGL API 3.3.0 NVIDIA 539.56 - Compatibility - Using Device: NVIDIA - Tesla P4\r\n\r\n",
+  "stderrTail": ""
+}

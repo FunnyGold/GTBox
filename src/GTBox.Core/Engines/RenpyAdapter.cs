@@ -12,9 +12,10 @@ namespace GTBox.Core.Engines;
 /// </summary>
 public sealed class RenpyAdapter : IEngineAdapter
 {
-    // 说话人（可选） + 双引号字符串 + 可选冒号（菜单项）或 if 条件冒号（条件选项），允许尾部注释。
+    // 说话人（可选：标识符，或带文本标签的引号说话人如 "{color=#BC544B}Voice...{/color}"） + 双引号字符串 + 可选冒号（菜单项）或 if 条件冒号（条件选项），允许尾部注释。
+    // Ren'Py 允许 say 语句的 who 直接是字符串字面量（动态角色名/带颜色标签的声部）；旧正则只认标识符，导致 charactercreation.rpy 的整段开场对白漏提。
     private static readonly Regex SayLine = new(
-        "^(?<head>\\s*(?<who>[A-Za-z_][\\w.]*)?\\s*)\"(?<text>(?:[^\"\\\\]|\\\\.)*)\"(?<tail>\\s*(?::|if\\s+[^\\r\\n:]+:)?\\s*(?:#.*)?)$",
+        "^(?<head>\\s*(?:(?<who>[A-Za-z_][\\w.]*)|\"(?<whoq>(?:[^\"\\\\]|\\\\.)*)\")?\\s*)\"(?<text>(?:[^\"\\\\]|\\\\.)*)\"(?<tail>\\s*(?::|if\\s+[^\\r\\n:]+:)?\\s*(?:#.*)?)$",
         RegexOptions.Compiled);
 
     // Ren'Py 界面文案在 rpyc 的 pickle 里常原样保存为 _("开始游戏") / __("...")（带包装），
@@ -174,7 +175,7 @@ public sealed class RenpyAdapter : IEngineAdapter
                 Locator = (i + 1).ToString(),
                 Original = content,
                 Kind = m.Groups["tail"].Value.Contains(':') ? "choice" : "message",
-                Speaker = m.Groups["who"].Value
+                Speaker = m.Groups["who"].Success ? m.Groups["who"].Value : m.Groups["whoq"].Value
             });
             added++;
         }

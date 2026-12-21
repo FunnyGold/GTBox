@@ -1,0 +1,84 @@
+{
+    "info":  {
+                 "hwnd":  "0x12E0C36",
+                 "hwndValue":  19794998,
+                 "pid":  33724,
+                 "process":  "GTBox",
+                 "title":  "GTBox",
+                 "cls":  "#32770",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x130E7A",
+                 "owner":  "0x130E7A",
+                 "style":  "0x94C801C5",
+                 "exStyle":  "0x00010109",
+                 "rect":  [
+                              842,
+                              482,
+                              251,
+                              179
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                235,
+                                140
+                            ],
+                 "clientScreen":  [
+                                      850,
+                                      513,
+                                      235,
+                                      140
+                                  ]
+             },
+    "uia":  [
+                {
+                    "type":  "Pane",
+                    "name":  "是(Y)",
+                    "aid":  "6",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  882,
+                    "top":  613,
+                    "width":  88,
+                    "height":  28
+                },
+                {
+                    "type":  "Pane",
+                    "name":  "否(N)",
+                    "aid":  "7",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  978,
+                    "top":  613,
+                    "width":  88,
+                    "height":  28
+                },
+                {
+                    "type":  "Pane",
+                    "name":  "",
+                    "aid":  "20",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  875,
+                    "top":  541,
+                    "width":  32,
+                    "height":  32
+                },
+                {
+                    "type":  "Pane",
+                    "name":  "结束游戏进程？",
+                    "aid":  "65535",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  915,
+                    "top":  549,
+                    "width":  133,
+                    "height":  18
+                }
+            ],
+    "atSec":  56.72
+}

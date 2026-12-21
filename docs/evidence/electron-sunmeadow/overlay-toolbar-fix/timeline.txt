@@ -1,0 +1,61 @@
+22:53:40.099 GTBox 1.87.24 隔离启动 PID=40004（data=E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron\data\electron-sunmeadow-overlay-toolbar-fix）
+22:53:42.775 主窗出现 t+2.6s：hwnd=0x310CFA pid=40004(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;353be54e-368f-4222-a487-5e5e918b7f40]' title='GTBox — 游戏翻译工作台' parent=0x0
+22:53:47.012 注入前把我方 GTBox 主窗置前：fg='GTBox — 游戏翻译工作台'(GTBox) hwnd=0x310CFA；是我方主窗=True
+22:53:47.186 UIA 点击「注入运行」=True；等待 Electron 进程/独立窗口…（当前主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作）
+22:53:48.268 t+0.0s 覆盖层出现：hwnd=0x4B0CB8 pid=40004(GTBox) vis=True icon=False rect=1842,54,64,44 client=64x44 class='HwndWrapper[GTBox;;be6a7240-e2ad-4363-b468-db92eed5f78a]' title='GTBox 覆盖层' parent=0x0
+22:53:48.899 t+1.4s 游戏进程出现：PID=48004 parent=40004 type=main cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron\games\electron-sunmeadow\Sunmeadow Ranch.exe" --remote-debugging-port=49443'
+22:53:48.910 t+1.4s 游戏进程出现：PID=34200 parent=48004 type=gpu-process cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron\games\electron-sunmeadow\Sunmeadow Ranch.exe" --type=gpu-process --user-data-dir="C:\Users\Administrator\AppData\Roaming\Sunmeadow Ranch" --gpu-preferences=UAAAAAAAAADgAAAEAAAAAAAAAAAAAAAAAABgAAEAAAAAAA'
+22:53:48.912 t+1.4s 游戏进程出现：PID=50072 parent=48004 type=utility cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron\games\electron-sunmeadow\Sunmeadow Ranch.exe" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=zh-CN --service-sandbox-type=none --user-data-dir="C:\Users\Administrator\AppData\Roam'
+22:53:48.914 t+1.4s 游戏进程出现：PID=50528 parent=48004 type=renderer cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron\games\electron-sunmeadow\Sunmeadow Ranch.exe" --type=renderer --user-data-dir="C:\Users\Administrator\AppData\Roaming\Sunmeadow Ranch" --standard-schemes=app --secure-schemes=app --cors-schemes=app --fe'
+22:53:49.671 t+1.4s 独立游戏窗口出现：hwnd=0x430CBA pid=48004(Sunmeadow Ranch) vis=True icon=False rect=160,90,1600,900 client=1584x861 class='Chrome_WidgetWin_1' title='Sunmeadow Ranch' parent=0x0
+22:53:54.039 PrintWindow ok=True 1600x900 meanLuma=14.7 std=10.05 darkRatio=0 nearWhiteRatio=0 colors=44; OCR(len=30)=Sunmeadow Ranch Smm•adow Ranch
+22:53:56.663 PrintWindow ok=True 1600x900 meanLuma=14.67 std=9.86 darkRatio=0 nearWhiteRatio=0 colors=43; OCR(len=30)=Sunmeadow Ranch Smm•adow Ranch
+22:53:57.900 CopyFromScreen ok=True 1600x900 meanLuma=15.13 std=11.92 darkRatio=0.004 nearWhiteRatio=0 colors=65; OCR(len=30)=Sunmeadow Ranch Smm•adow Ranch; fgAfter='Sunmeadow Ranch'
+22:53:59.992 t+7.2s CDP 127.0.0.1:49443：json/list len=410 version={
+   "Browser": "Chrome/130.0.6723.191",
+   "Protocol-Version": "1.3",
+   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) SunmeadowRanch/0.38.2 Chrome/130.0.6723.191 Electron/33.4.11 Safari/537.36",
+   "V8-Version": "13.0.245.25",
+   "WebKit-Version": "537.36 (@489e8d697bf90ea3b7a7d5268ca2f253b19ed60c)",
+   "webSocketDebuggerUrl": "ws://127.0.0.1:49443/devtools/browser/61952250-a77c-4dd7-acc1-a87cf137bea8"
+}
+ evaluate={"id":1,"result":{"result":{"type":"string","value":"{\"title\":\"Sunmeadow Ranch\",\"url\":\"app://game/game.html?campaign=sunmeadow-ranch\",\"readyState\":\"complete\",\"bodyText\":\"Sunmeadow Ranch\\n\u51c6\u5907\u5c31\u7eea\\nSunmeadow Ranch\\nYour farm\\n08:00\\n\u6e05\u6668\\nN\\nA GAME BY CHUNCHUNMARU DEV \u00b7 v0.38.2\\nSUNMEADOW RANCH\\nThank you for playing!\\nSunmeadow Ranch is made by a solo developer. Every update, every scene and every new feature is built in my spare time.\\nFollow the development on Patreon to see the newest updates first, and to help fund better hardware for making this game \u2014 and the ones after it.\\nSupport on Patreon\\nContinue\\nwww.patreon.com/c/ChunchunmaruDev\",\"htmlLen\":443597,\"images\":1,\"canvases\":33,\"videos\":1,\"links\":0,\"buttons\":[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"],\"vite\":false}"}}} errors=[]
+22:54:02.785 PrintWindow ok=True 1600x900 meanLuma=26.71 std=26.04 darkRatio=0 nearWhiteRatio=0.0002 colors=89; OCR(len=406)=Sunmeadow Ranch A 6 RME BY c HUNCHUNMRRU DEU VO. 38.2 SUNMEADOW RANCH Thank you for playmg! Smmeadow Ranch is made by a solo deuüp«. Every update, •wry scene and every new feature is in my spare tme. Follow the developrnent on Patnon to see the newest updates frst, and to help fund better hardware f
+22:54:07.329 CDP(late) evaluate={"id":1,"result":{"result":{"type":"string","value":"{\"title\":\"Sunmeadow Ranch\",\"url\":\"app://game/game.html?campaign=sunmeadow-ranch\",\"readyState\":\"complete\",\"bodyText\":\"Sunmeadow Ranch\\nYour farm\\n08:00\\n\u6e05\u6668\\nN\\nA GAME BY CHUNCHUNMARU DEV \u00b7 v0.38.2\\nSUNMEADOW RANCH\\nThank you for playing!\\nSunmeadow Ranch is made by a solo developer. Every update, every scene and every new feature is built in my spare time.\\nFollow the development on Patreon to see the newest updates first, and to help fund better hardware for making this game \u2014 and the ones after it.\\nSupport on Patreon\\nContinue\\nwww.patreon.com/c/ChunchunmaruDev\",\"htmlLen\":443280,\"images\":1,\"canvases\":33,\"videos\":1,\"links\":0,\"buttons\":[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"],\"vite\":false}"}}} errors=[]
+22:54:25.745 关闭前：trackedGamePids=48004,34200,50072,50528；覆盖层=hwnd=0x4B0CB8 pid=40004(GTBox) vis=True icon=False rect=1674,175,64,44 client=64x44 class='HwndWrapper[GTBox;;be6a7240-e2ad-4363-b468-db92eed5f78a]' title='GTBox 覆盖层' parent=0x0；fg='Sunmeadow Ranch'
+22:54:25.752 logs 目录暂无 *.log
+22:54:26.247 动作前主动置前我方游戏窗口后：fg='Sunmeadow Ranch'(Sunmeadow Ranch) hwnd=0x430CBA；是我方游戏窗口=True
+22:54:27.563 第 1 次：真实点击悬浮按钮中心 (1706,197)（覆盖层 1674,175,64,44；点击前 fg='GTBox 覆盖层'）
+22:54:29.263 面板打开后：覆盖层=hwnd=0x4B0CB8 pid=40004(GTBox) vis=True icon=False rect=1308,175,430,560 client=430x560 class='HwndWrapper[GTBox;;be6a7240-e2ad-4363-b468-db92eed5f78a]' title='GTBox 覆盖层' parent=0x0；fg='GTBox 覆盖层'
+22:54:30.142 覆盖层面板 UIA 可见文本/控件：
+  [Text] GTBOX · 运行覆盖层 (1322,186,364x11)
+  [Text] Sunmeadow Ranch-win32-x64 (1322,197,364x17)
+  [Text] Electron 独立窗口 · CDP 附加（不改游戏文件） (1322,217,364x11)
+  [Text] 关闭 × (1694,186,32x13)
+  [Text] 运行 (1334,253,22x14)
+  [Text] 状态 (1390,253,22x14)
+  [Text] 修改 (1446,253,22x14)
+  [Text] 日志 (1502,253,22x14)
+  [Text] 运行时翻译：无可用译文 (1330,299,116x22)
+  [Text] 运行时统计 (1472,299,96x22)
+  [Text] 截图 (1594,299,96x22)
+  [Text] 结束游戏 (1330,341,96x22)
+  [Text] 关闭工具栏 (1452,341,96x22)
+  [Text] 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接 (1320,716,406x12)
+22:54:30.874 第 1 次：UIA 定位动作「关闭工具栏」type=Text rect=(1452,341,96x22) → 真实点击 (1500,352)
+22:54:32.382 等待 1310ms 后确认框出现：hwnd=0x1B0CF0 cls=#32770 title='GTBox' rect=740,474,455,195
+22:54:32.482 确认框出现 hwnd=0x1B0CF0 title='GTBox' rect=740,474,455,195; 文本/按钮：
+  [Pane] 是(Y)
+  [Pane] 否(N)
+  [Pane] 关闭后将仅断开 CDP 连接，游戏会继续运行，运行时翻译也会停止。
+
+确定关闭悬浮工具栏吗？
+22:54:38.584 UIA 未点到「是」，退路 WM_COMMAND IDYES sent=True
+22:54:39.400 确认框消失等待=811ms
+22:54:39.402 动作发送：clicked=关闭工具栏（ dispatched=True ）；开始观察…
+22:54:40.348 动作后 t+0ms：aliveGame=[48004,34200,50072,50528] overlayVisible=False main.vis=True fg='GTBox — 游戏翻译工作台'(GTBox) hwnd=0x310CFA
+22:54:55.631 观察结束（15395ms）：gameGoneMs=-1 overlayGoneMs=0 mainForegroundMs=0；aliveGame=[48004,34200,50072,50528]；overlayStillVisible=False；mainAfter.vis=True iconic=False isForeground=True；fg='GTBox — 游戏翻译工作台'(GTBox) hwnd=0x310CFA；GTBoxAlive=True
+22:55:15.293 动作后主窗截图：meanLuma=188.22 std=82.13 colors=238；OCR(len=367)=GTBox GT 游 工 作 台 更 新 与 关 于 本 t 元 先 ． 运 《 主 入 VI · 87 。 2 # 命 令 囟 板 Ctrl+K GT30x - 游 0 譯 工 怍 台 L18RARY 。 游 戏 库 游 戏 库 1 个 游 。 1 个 可 运 行 。 拖 入 游 戏 立 # 或 Game.exe 豇 添 蘢 1 1 可 西 亍 （ 目 最 存 〕 已 译 完 0 翻 译 中 未
+22:55:15.456 动作后整屏截图：meanLuma=113.8 std=100.73 colors=299
+22:55:18.419 再等 2s：residualGamePids=[48004,34200,50072,50528]；overlayVisible=False；fg='GTBox — 游戏翻译工作台'；main.vis=True enabled=True isForeground=True
+22:55:18.514 动作后 CDP 探测：evaluate={"id":1,"result":{"result":{"type":"string","value":"{\"title\":\"Sunmeadow Ranch\",\"url\":\"app://game/game.html?campaign=sunmeadow-ranch\",\"readyState\":\"complete\",\"bodyText\":\"Sunmeadow Ranch\\nYour farm\\n08:00\\n\u6e05\u6668\\nN\\nA GAME BY CHUNCHUNMARU DEV \u00b7 v0.38.2\\nSUNMEADOW RANCH\\nThank you for playing!\\nSunmeadow Ranch is made by a solo developer. Every update, every scene and every new feature is built in my spare time.\\nFollow the development on Patreon to see the newest updates first, and to help fund better hardware for making this game \u2014 and the ones after it.\\nSupport on Patreon\\nContinue\\nwww.patreon.com/c/ChunchunmaruDev\",\"htmlLen\":443280,\"images\":1,\"canvases\":33,\"videos\":1,\"links\":0,\"buttons\":[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"],\"vite\":false}"}}} errors=[]

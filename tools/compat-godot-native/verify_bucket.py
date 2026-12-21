@@ -1,24 +1,34 @@
 #!/usr/bin/env python3
-"""只读校验 Godot 4.6.0 x64 样本与 POC 内置版本桶的入口字节是否一致。
+"""只读校验 Godot 4.6.0 / 4.7.2 x64 样本与 POC 内置版本桶的入口字节是否一致。
 
 不执行目标，不修改目标，不复制任何参考软件代码。仅标准库。
-用法: python verify_bucket.py <pone.exe>
+用法: python verify_bucket.py <pone.exe|Mobhent.exe>
 """
 import hashlib
 import struct
 import sys
 
-SAMPLE_SHA256 = "5DC964CB67814202519041CBFD833AFCFD1D6DFEB815DC824876D9891F718BB8"
-HOOKS = [
-    # 名称, RVA, 搬迁长度, 期望入口字节
-    ("RichTextLabel::add_text", 0x17C1070, 19,
-     "4157415641554154555756534881ecc8000000"),
-    ("RichTextLabel::append_text", 0x17D88D0, 19,
-     "4157415641554154555756534881ecf8020000"),
-    ("RichTextLabel::set_text", 0x17E1ED0, 14,
-     "534883ec304989d0488b124889cb"),
-    ("Label::set_text", 0x170BE30, 19,
-     "41565756534883ec484889cb488d89d8070000"),
+BUCKETS = [
+    {
+        "id": "godot_4_6_0_x64", "sample": "pone.exe", "sha256": "5DC964CB67814202519041CBFD833AFCFD1D6DFEB815DC824876D9891F718BB8",
+        "file_size": 104437248, "image_size": 105877504,
+        "hooks": [
+            # 名称, RVA, 搬迁长度, 期望入口字节
+            ("RichTextLabel::add_text", 0x17C1070, 19, "4157415641554154555756534881ecc8000000"),
+            ("RichTextLabel::append_text", 0x17D88D0, 19, "4157415641554154555756534881ecf8020000"),
+            ("RichTextLabel::set_text", 0x17E1ED0, 14, "534883ec304989d0488b124889cb"),
+            ("Label::set_text", 0x170BE30, 19, "41565756534883ec484889cb488d89d8070000"),
+        ],
+    },
+    {
+        "id": "godot_4_7_2_mobhent_x64", "sample": "Mobhent.exe (Godot 4.7.2.stable.official)", "sha256": "6908C8C776D92CED51075ACAE33E6D1DB57FF1FD1C7E850F47EC4BAA46E58CE5",
+        "file_size": 477538104, "image_size": 110854144,
+        "hooks": [
+            # 绑定锚点: Label::_bind_methods RVA0x188c0a0; lea function ptr at0x188c457; lea "set_text" RVA0x5358042 at0x188c4aa。
+            # 4.7.2 RichTextLabel 采用闭包/helper 绑定，不是直接成员指针，本桶仅验证并安装 Label::set_text。
+            ("Label::set_text", 0x18911D0, 14, "415741565756534883ec404889cb"),
+        ],
+    },
 ]
 
 
@@ -59,14 +69,17 @@ def main():
     sha = hashlib.sha256(data).hexdigest().upper()
     print(f"file={path}\nbytes={len(data)} sha256={sha}\nmachine=0x{machine:04x} magic=0x{magic:04x} "
           f"size_of_image=0x{image_size:x}")
-    ok = (sha == SAMPLE_SHA256 and machine == 0x8664 and magic == 0x20B
-          and image_size == 105877504 and len(data) == 104437248)
-    print(f"known_godot_4_6_0_x64_bucket={ok}")
-    for name, rva, length, expected in HOOKS:
+    bucket = next((b for b in BUCKETS if b["sha256"] == sha and b["file_size"] == len(data)), None)
+    if bucket is None:
+        print("known_bucket=False (unknown sample hash/size; fail-closed)")
+        return 1
+    ok = (machine == 0x8664 and magic == 0x20B and image_size == bucket["image_size"] and len(data) == bucket["file_size"])
+    print(f"bucket={bucket['id']} known_bucket={bucket is not None} header_matches={ok}")
+    for name, rva, length, expected in bucket["hooks"]:
         raw = rva_to_raw(rva, sections)
         actual = data[raw:raw + length].hex() if raw is not None else None
         match = actual == expected
-        print(f"{name}: rva=0x{rva:x} raw=0x{raw:x} stolen={length} bytes={actual} "
+        print(f"{name}: rva=0x{rva:x} raw={hex(raw) if raw is not None else None} stolen={length} bytes={actual} "
               f"matches_bucket={match}")
         ok = ok and match
     return 0 if ok else 1

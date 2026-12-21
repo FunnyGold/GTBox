@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "capture_file": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m4\\mobhent-map-472-zh\\capture.jsonl",
+  "total_events": 81,
+  "text_applied_events": 1,
+  "bad_or_other_events": 0,
+  "readable_true": 81,
+  "readable_false": 0,
+  "nonempty_events": 58,
+  "empty_string_events": 23,
+  "unique_nonempty_texts": 22,
+  "by_hook": {
+    "Label::set_text": 81
+  },
+  "by_thread": {
+    "33124": 81
+  },
+  "unique_texts": [
+    {
+      "text": "08:00",
+      "count": 25,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 85120546,
+      "this": "0x16EB8743E20"
+    },
+    {
+      "text": "Monday, 1 September · morning",
+      "count": 12,
+      "length": 30,
+      "first_call_index": null,
+      "first_tick_ms": 85120562,
+      "this": "0x16EB6B02060"
+    },
+    {
+      "text": "Tap anywhere or pull the bar up",
+      "count": 2,
+      "length": 31,
+      "first_call_index": null,
+      "first_tick_ms": 85120546,
+      "this": "0x16EB6B05030"
+    },
+    {
+      "text": "Drag icons around. Drop one on another to make a folder.",
+      "count": 1,
+      "length": 56,
+      "first_call_index": null,
+      "first_tick_ms": 85120000,
+      "this": "0x16EB6AB4DD0"
+    },
+    {
+      "text": "CHAT",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 85120015,
+      "this": "0x16EB6EFF8D0"
+    },
+    {
+      "text": "GALLERY",
+      "count": 1,
+      "length": 7,
+      "first_call_index": null,
+      "first_tick_ms": 85120046,
+      "this": "0x16EB6A6B8A0"
+    },
+    {
+      "text": "FEED",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 85120046,
+      "this": "0x16EB8BE7D10"
+    },
+    {
+      "text": "CHAPTERS",
+      "count": 1,
+      "length": 8,
+      "first_call_index": null,
+      "first_tick_ms": 85120046,
+      "this": "0x16EB6D2B460"
+    },
+    {
+      "text": "SAVES",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 85120046,
+      "this": "0x16EB8887730"
+    },
+    {
+      "text": "COMMUNITY",
+      "count": 1,
+      "length": 9,
+      "first_call_index": null,
+      "first_tick_ms": 85120046,
+      "this": "0x16EB6B4B5D0"
+    },
+    {
+      "text": "SHOPPING",
+      "count": 1,
+      "length": 8,
+      "first_call_index": null,
+      "first_tick_ms": 85120046,
+      "this": "0x16EB791E4F0"
+    },
+    {
+      "text": "SYSTEM",
+      "count": 1,
+      "length": 6,
+      "first_call_index": null,
+      "first_tick_ms": 85120046,
+      "this": "0x16EB6B86700"
+    },
+    {
+      "text": "GAMES",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 85120046,
+      "this": "0x16EB6B97B50"
+    },
+    {
+      "text": "RELATIONS",
+      "count": 1,
+      "length": 9,
+      "first_call_index": null,
+      "first_tick_ms": 85120046,
+      "this": "0x16EB6B98D60"
+    },
+    {
+      "text": "1",
+      "count": 1,
+      "length": 1,
+      "first_call_index": null,
+      "first_tick_ms": 85120546,
+      "this": "0x16EB874CB10"
+    },
+    {
+      "text": "OPEN APPS",
+      "count": 1,
+      "length": 9,
+      "first_call_index": null,
+      "first_tick_ms": 85120546,
+      "this": "0x16EB6DBE1B0"
+    },
+    {
+      "text": "Nothing opened yet",
+      "count": 1,
+      "length": 18,
+      "first_call_index": null,
+      "first_tick_ms": 85120546,
+      "this": "0x16EB6FB1010"
+    },
+    {
+      "text": "4G",
+      "count": 1,
+      "length": 2,
+      "first_call_index": null,
+      "first_tick_ms": 85120546,
+      "this": "0x16EB87434A0"
+    },
+    {
+      "text": "18+",
+      "count": 1,
+      "length": 3,
+      "first_call_index": null,
+      "first_tick_ms": 85120562,
+      "this": "0x16EB6B08000"
+    },
+    {
+      "text": "This game contains sexual content, explicit images and adult themes, including infidelity and NTR. It is intended for adults only. Infidelity and NTR are optional — your choices decide whether they happen.",
+      "count": 1,
+      "length": 207,
+      "first_call_index": null,
+      "first_tick_ms": 85120562,
+      "this": "0x16EB6B059C0"
+    },
+    {
+      "text": "All characters are fictional and 18 years of age or older. Any resemblance to real people is coincidental.",
+      "count": 1,
+      "length": 106,
+      "first_call_index": null,
+      "first_tick_ms": 85120562,
+      "this": "0x16EB6B06350"
+    },
+    {
+      "text": "By continuing, you confirm that you are at least 18 years old (or the age of majority where you live) and that viewing such content is legal for you.",
+      "count": 1,
+      "length": 149,
+      "first_call_index": null,
+      "first_tick_ms": 85120562,
+      "this": "0x16EB6B08990"
+    }
+  ],
+  "applied_events": [
+    {
+      "seq": 47,
+      "pid": 50544,
+      "tid": 33124,
+      "tick_ms": 85120562,
+      "hook": "Label::set_text",
+      "this": "0x16EB6B06350",
+      "map_index": 0,
+      "length": 81,
+      "text": "[GTBOX-472] 所有角色均为虚构且已成年。如有雷同，纯属巧合。"
+    }
+  ]
+}

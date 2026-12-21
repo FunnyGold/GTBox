@@ -69,6 +69,49 @@ static std::wstring full_path(const std::wstring& p) {
 }
 static std::wstring quoted(const std::wstring& p) { return L"\"" + p + L"\""; }
 
+static bool utf8_to_wide(const std::string& s, std::wstring& out) {
+    if (s.empty()) { out.clear(); return true; }
+    int n = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, s.data(), (int)s.size(), nullptr, 0);
+    if (n <= 0) return false;
+    out.assign((size_t)n, L'\0');
+    return MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, s.data(), (int)s.size(), out.data(), n) == n;
+}
+
+static std::string trim_ascii(const std::string& s) {
+    size_t a = 0, b = s.size();
+    while (a < b && (s[a] == ' ' || s[a] == '\t' || s[a] == '\r')) ++a;
+    while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\t' || s[b - 1] == '\r')) --b;
+    return s.substr(a, b - a);
+}
+
+// 本地 UTF-8 映射文件：每行 "原文=>译文"，# 开始为注释，空行忽略；最多 GTBOX_MAP_MAX 条。
+static bool load_map_file(const std::wstring& path, std::vector<std::pair<std::wstring, std::wstring>>& maps) {
+    HANDLE f = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (f == INVALID_HANDLE_VALUE) { std::fwprintf(stderr, L"无法读取映射文件 %s: %lu\n", path.c_str(), GetLastError()); return false; }
+    LARGE_INTEGER sz{}; if (!GetFileSizeEx(f, &sz) || sz.QuadPart < 0 || sz.QuadPart > 256 * 1024) { CloseHandle(f); std::fwprintf(stderr, L"映射文件为空/过大\n"); return false; }
+    std::string data((size_t)sz.QuadPart, '\0'); DWORD rd = 0;
+    BOOL ok = ReadFile(f, data.data(), (DWORD)data.size(), &rd, nullptr); CloseHandle(f);
+    if (!ok || rd != data.size()) { std::fwprintf(stderr, L"读取映射文件失败\n"); return false; }
+    if (data.size() >= 3 && (unsigned char)data[0] == 0xEF && (unsigned char)data[1] == 0xBB && (unsigned char)data[2] == 0xBF) data.erase(0, 3);
+    size_t pos = 0; int line_no = 0;
+    while (pos <= data.size()) {
+        size_t nl = data.find('\n', pos); std::string line = data.substr(pos, nl == std::string::npos ? std::string::npos : nl - pos); ++line_no;
+        line = trim_ascii(line);
+        if (!line.empty() && line[0] != '#') {
+            size_t at = line.find("=>");
+            if (at == std::string::npos) { std::fwprintf(stderr, L"映射文件第 %d 行缺少 =>\n", line_no); return false; }
+            std::string a = trim_ascii(line.substr(0, at)), b = trim_ascii(line.substr(at + 2));
+            std::wstring wa, wb;
+            if (a.empty() || b.empty() || !utf8_to_wide(a, wa) || !utf8_to_wide(b, wb)) { std::fwprintf(stderr, L"映射文件第 %d 行 UTF-8/内容无效\n", line_no); return false; }
+            if (maps.size() >= GTBOX_MAP_MAX) { std::fwprintf(stderr, L"映射总数超过 %u\n", GTBOX_MAP_MAX); return false; }
+            maps.emplace_back(wa, wb);
+        }
+        if (nl == std::string::npos) break;
+        pos = nl + 1;
+    }
+    return true;
+}
+
 static bool write_utf8_file(const std::wstring& path, const std::string& s) {
     HANDLE h = CreateFileW(path.c_str(), GENERIC_WRITE, FILE_SHARE_READ, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
     if (h == INVALID_HANDLE_VALUE) return false;
@@ -105,7 +148,7 @@ static std::vector<std::pair<std::string, std::string>> g_maps_utf8;
 static void consumer_drain_once() {
     GtRingHeader* h = g_ring;
     if (!h) return;
-    static const char* hook_names[4] = {"RichTextLabel::add_text", "RichTextLabel::append_text", "RichTextLabel::set_text", "Label::set_text"};
+    static const char* hook_names[5] = {"RichTextLabel::add_text", "RichTextLabel::append_text", "RichTextLabel::set_text", "Label::set_text", "Label::set_text"};
     for (;;) {
         LONG64 pos = gtbox_atomic_load64(&h->head);
         GtSlot* s = &gtbox_slots(h)[pos % GTBOX_RING_SLOTS];
@@ -121,7 +164,7 @@ static void consumer_drain_once() {
         if (lag > g_consumer.max_lag_ms) g_consumer.max_lag_ms = lag;
         if (!g_consumer.first_tick) g_consumer.first_tick = now;
         g_consumer.last_tick = now;
-        if (c.length >= GTBOX_SLOT_TEXT_MAX || (c.type != GTBOX_EV_CAPTURED && c.type != GTBOX_EV_APPLIED) || c.flags >= 4) {
+        if (c.length >= GTBOX_SLOT_TEXT_MAX || (c.type != GTBOX_EV_CAPTURED && c.type != GTBOX_EV_APPLIED) || c.flags >= 5) {
             ++g_consumer.bad;
         } else {
             if (c.type == GTBOX_EV_CAPTURED) ++g_consumer.captured; else ++g_consumer.applied;
@@ -236,7 +279,7 @@ static void usage() {
     std::fwprintf(stderr,
         L"用法: gtbox_inject64.exe --exe <godot.exe> --dll <bridge.dll> --receipt <jsonl>\n"
         L"       [--observe-ms 8000] [--graceful-unload] [--keep-running] [--early-inject] [--suspended-inject]\n"
-        L"       [--args \"...\"] [--capture <jsonl>] [--map \"原文=>译文\"]... [--env K=V ...] [--report <json>]\n"
+        L"       [--args \"...\"] [--capture <jsonl>] [--map \"原文=>译文\"]... [--map-file <utf8-map-file>]... [--env K=V ...] [--report <json>]\n"
         L"说明: --capture/--map 自动创建仅本机命名共享内存；--suspended-inject 先挂起主线程，装钩子后恢复。\n");
 }
 
@@ -245,6 +288,7 @@ int wmain(int argc, wchar_t** argv) {
     DWORD observe_ms = 8000;
     bool graceful = false, keep_running = false, early = false, suspended = false;
     std::vector<std::pair<std::wstring, std::wstring>> raw_maps;
+    std::vector<std::wstring> map_files;
     std::vector<std::pair<std::wstring, std::wstring>> extra_env;
     for (int i = 1; i < argc; ++i) {
         std::wstring a = argv[i];
@@ -255,6 +299,7 @@ int wmain(int argc, wchar_t** argv) {
         else if (a == L"--report") report = next();
         else if (a == L"--capture") capture = next();
         else if (a == L"--args") extra_args = next();
+        else if (a == L"--map-file") map_files.push_back(next());
         else if (a == L"--map") {
             std::wstring kv = next(); size_t at = kv.find(L"=>");
             if (at == std::wstring::npos || at == 0 || at + 2 >= kv.size() || raw_maps.size() >= GTBOX_MAP_MAX) {
@@ -274,6 +319,9 @@ int wmain(int argc, wchar_t** argv) {
     }
     exe = full_path(exe); dll = full_path(dll); receipt = full_path(receipt);
     if (!exe.size() || !dll.size() || !receipt.size() || !file_exists(exe) || !file_exists(dll)) { usage(); return 64; }
+    for (const auto& mf : map_files) {
+        if (!load_map_file(full_path(mf), raw_maps)) return 64;
+    }
     if (!capture.empty()) { capture = full_path(capture); DeleteFileW(capture.c_str()); }
     std::wstring dll_name = dll.substr(dll.find_last_of(L"\\/") + 1);
     SetEnvironmentVariableW(L"GTBOX_GODOT_RECEIPT", receipt.c_str());

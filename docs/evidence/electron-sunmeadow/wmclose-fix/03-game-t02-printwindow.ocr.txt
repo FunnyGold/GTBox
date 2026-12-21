@@ -1,0 +1,4 @@
+ENGINE=en-US
+TEXT=Sun meadow Ranch Smm•adow Ranch
+BOX	38	11	101	9	Sun meadow Ranch
+BOX	711	441	178	16	Smm•adow Ranch

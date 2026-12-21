@@ -1,0 +1,25 @@
+ENGINE=zh-Hans-CN
+TEXT=A PHONE STORY GOING 0 FLAT 0 0 0 N ew game Saves Load a sa ve or replay a ny day 0 Settings Desk mode 0 0 0 0 0 Language Quit 0 Support on Patreon vO ． 4 ． 0 ． Patreon
+BOX	79	126	183	24	A PHONE STORY
+BOX	88	256	504	176	GOING
+BOX	599	350	16	19	0
+BOX	89	495	410	171	FLAT
+BOX	619	608	40	41	0
+BOX	262	788	31	31	0
+BOX	570	830	24	24	0
+BOX	448	1038	231	42	N ew game
+BOX	227	1186	133	35	Saves
+BOX	227	1238	431	29	Load a sa ve or replay a ny day
+BOX	967	289	38	34	0
+BOX	222	1374	183	45	Settings
+BOX	192	1538	246	35	Desk mode
+BOX	241	1613	33	29	0
+BOX	596	1358	43	43	0
+BOX	916	423	36	36	0
+BOX	865	613	18	18	0
+BOX	926	866	21	21	0
+BOX	706	1376	216	43	Language
+BOX	768	1536	92	39	Quit
+BOX	1069	1535	34	34	0
+BOX	404	1695	380	38	Support on Patreon
+BOX	446	1798	231	22	vO ． 4 ． 0 ． Patreon

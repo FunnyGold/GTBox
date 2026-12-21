@@ -379,9 +379,17 @@ public static class Cli
         Console.WriteLine($"正在提取：{game.Title}（{game.EngineName}）");
         var extractOptions = new ExtractionOptions { IncludeUnityLiterals = o.ContainsKey("literals"), SourceLang = o.TryGetValue("from", out var fromLang) ? fromLang : "en" };
         var result = adapter.Extract(game, extractOptions, new Progress<string>(m => Console.WriteLine("  " + m)), CancellationToken.None);
+        // 新建项目才写源语言：显式 --from 优先；Unity 未指定时用提取到的正文猜一次（全英文游戏不会再落到模型默认 ja）；
+        // 其它引擎保持原来的 en/--from 语义，已有项目（含旧版误标 ja 的项目）不在这里覆盖。
+        var newSourceLang = o.ContainsKey("from")
+            ? extractOptions.SourceLang
+            : game.EngineId == "unity"
+                ? GTBox.Core.Engines.TextFilter.GuessLanguage(result.Segments.Select(s => s.Original ?? ""))
+                : extractOptions.SourceLang ?? "en";
         var project = tokenLoaded ?? ProjectStore.Load(game.Id) ?? new TranslationProject
         {
             GameId = game.Id, GameTitle = game.DisplayTitle, EngineId = game.EngineId,
+            SourceLang = newSourceLang ?? "en",
             CreatedAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
         };
         Console.WriteLine(result.Summary);

@@ -1,0 +1,8 @@
+ENGINE=en-US
+TEXT=NTR Hunter-1.4.0 New Game [Confinue) Options GTdox . Sunmeadow Ranch-win32-x64
+BOX	35	8	111	9	NTR Hunter-1.4.0
+BOX	83	502	159	25	New Game
+BOX	76	564	152	40	[Confinue)
+BOX	83	632	115	32	Options
+BOX	1002	79	35	6	GTdox .
+BOX	1002	90	246	11	Sunmeadow Ranch-win32-x64

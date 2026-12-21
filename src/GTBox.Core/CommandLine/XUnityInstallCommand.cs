@@ -91,6 +91,10 @@ public static class XUnityInstallCommand
         }
 
         var ok = true;
+        var installedBepThisRun = false;
+        var pluginsDir = Path.Combine(path, "BepInEx", "plugins");
+        var hadXUnityBefore = Directory.Exists(pluginsDir) &&
+                             Directory.EnumerateFiles(pluginsDir, "*XUnity*", SearchOption.AllDirectories).Any();
 
         // ① BepInEx
         var hasDoorstop = File.Exists(Path.Combine(path, "winhttp.dll")) || File.Exists(Path.Combine(path, "version.dll"));
@@ -100,10 +104,12 @@ public static class XUnityInstallCommand
             if (!string.IsNullOrWhiteSpace(fromDir) && Directory.Exists(Path.Combine(fromDir, "BepInEx")))
             {
                 ok &= CopyBepInExFrom(fromDir, path);
+                if (ok) installedBepThisRun = true;
             }
             else
             {
                 ok &= InstallZip(il2cpp ? BepInEx6Il2CppUrl : BepInEx5Url, path, il2cpp ? "BepInEx 6 (IL2CPP)" : "BepInEx 5");
+                if (ok) installedBepThisRun = true;
             }
         }
         else
@@ -127,10 +133,16 @@ public static class XUnityInstallCommand
                 ok &= InstallZip(il2cpp ? XUnityIl2CppUrl : XUnityBepInExUrl, path,
                     il2cpp ? "XUnity (IL2CPP)" : "XUnity.AutoTranslator");
             }
+            if (ok)
+                Console.WriteLine("  XUnity：" + DescribeXUnityInstall(hadXUnityBefore, installedBepThisRun, force));
         }
         else
         {
-            Console.WriteLine("  XUnity：已装，跳过（--force 可重装）");
+            // 离线 --from 的 BepInEx 目录自带 plugins\XUnity.AutoTranslator 时，CopyBepInExFrom 已把它带进来了；
+            // 这不是“以前就装过、这次跳过”，而是本次刚随 BepInEx 复制安装完成。
+            Console.WriteLine("  XUnity：" + (installedBepThisRun && !hadXUnityBefore
+                ? DescribeXUnityInstall(false, true, false)
+                : "已装，跳过（--force 可重装）"));
         }
 
         if (!ok)
@@ -167,6 +179,17 @@ public static class XUnityInstallCommand
         Console.WriteLine("  3) 从 GTBox 启动游戏（或直接双击），画面就会显示中文");
         Console.WriteLine("  卸载：删掉 winhttp.dll / doorstop_config.ini / BepInEx 目录 即可");
         return 0;
+    }
+
+    /// <summary>
+    /// 首次 xunity --install 的真实情况说明。离线 --from 的 BepInEx 目录常自带 plugins\XUnity.AutoTranslator，
+    /// CopyBepInExFrom 已把它带进游戏；随后检查 hasXUnity=true 不能再说“已装，跳过”（那是本次刚装好的）。
+    /// </summary>
+    internal static string DescribeXUnityInstall(bool hadXUnityBefore, bool installedBepInExThisRun, bool force)
+    {
+        if (hadXUnityBefore) return "已按 --force 重新安装/复制";
+        if (installedBepInExThisRun) return "已随 BepInEx 一并复制安装完成";
+        return "已安装完成";
     }
 
     /// <summary>

@@ -1,0 +1,14 @@
+ENGINE=zh-Hans-CN
+TEXT=PHONE SETTINGS Language Türkqe Deutsch Portugués (Brasil) PYCCKhh Espahol Franqais 日 本 語 简 体 中 文 Back 0
+BOX	80	76	199	26	PHONE SETTINGS
+BOX	82	165	406	92	Language
+BOX	126	300	160	48	Türkqe
+BOX	127	616	190	36	Deutsch
+BOX	127	767	412	51	Portugués (Brasil)
+BOX	127	930	197	46	PYCCKhh
+BOX	127	1087	181	46	Espahol
+BOX	127	1242	194	47	Franqais
+BOX	132	1393	136	46	日 本 語
+BOX	128	1551	188	44	简 体 中 文
+BOX	511	1723	107	35	Back
+BOX	901	1832	21	21	0

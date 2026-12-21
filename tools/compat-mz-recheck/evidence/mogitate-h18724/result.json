@@ -1,0 +1,1761 @@
+{
+    "verifier":  "mz-recheck-1.87.24",
+    "key":  "mz-mogitate",
+    "title":  "Mogitate Bearing Fruit v1.01",
+    "engine":  "mz",
+    "at":  "2026-12-21T22:16:47.7538719+08:00",
+    "requestedExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "appExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\mz-mogitate\\Game.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\mz-mogitate",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\data\\mz-mogitate-h18724",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\home\\mz-mogitate-h18724",
+    "observeAfterHostSec":  45,
+    "hBefore":  {
+                    "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                    "length":  72086731,
+                    "lastWriteTime":  "2026-12-21T21:28:46.0000000+08:00",
+                    "fileVersion":  "1.87.24.0",
+                    "productVersion":  "1.87.24+6de8e2ea126e2d695fd43af3ceb495f4066c4f31",
+                    "sha256":  "1EB823F101C6D1BA7AD97731057012D53FC22CF554EA9099BBD1517FF8635CDE"
+                },
+    "runtimeProcess":  {
+                           "pid":  37408,
+                           "ppid":  47836,
+                           "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                           "cmd":  "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+                           "sha256":  "1EB823F101C6D1BA7AD97731057012D53FC22CF554EA9099BBD1517FF8635CDE",
+                           "pathIsHInstall":  true,
+                           "hashMatchesH":  true
+                       },
+    "appPid":  37408,
+    "preexistingGtbox":  [
+
+                         ],
+    "main":  {
+                 "hwnd":  "0x410C9A",
+                 "hwndValue":  4263066,
+                 "pid":  37408,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;6539bb02-1b0b-4119-b2fa-9358173b485d]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "clickedInjectRun":  true,
+    "stages":  {
+                   "t30":  {
+                               "atSec":  31.62,
+                               "plannedSec":  30,
+                               "record":  {
+                                              "stage":  "t30",
+                                              "at":  "2026-12-21T22:17:31.4491033+08:00",
+                                              "elapsedSec":  34.44,
+                                              "host":  {
+                                                           "hwnd":  "0xA309E4",
+                                                           "hwndValue":  10684900,
+                                                           "pid":  37408,
+                                                           "process":  "GTBox",
+                                                           "title":  "GTBox · Mogitate Bearing Fruit v1.01",
+                                                           "cls":  "HwndWrapper[GTBox;;56f064de-366f-4145-97a5-3623b6b734ac]",
+                                                           "visible":  true,
+                                                           "enabled":  true,
+                                                           "iconic":  false,
+                                                           "zoomed":  false,
+                                                           "isTopLevel":  true,
+                                                           "parent":  "0x0",
+                                                           "owner":  "0x410C9A",
+                                                           "style":  "0x160F0000",
+                                                           "exStyle":  "0x00040100",
+                                                           "rect":  [
+                                                                        320,
+                                                                        110,
+                                                                        1280,
+                                                                        860
+                                                                    ],
+                                                           "client":  [
+                                                                          0,
+                                                                          0,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                           "clientScreen":  [
+                                                                                320,
+                                                                                110,
+                                                                                1280,
+                                                                                860
+                                                                            ]
+                                                       },
+                                              "hostDescendants":  [
+                                                                      {
+                                                                          "hwndValue":  4656280,
+                                                                          "hwnd":  "0x470C98",
+                                                                          "pid":  37408,
+                                                                          "tid":  47824,
+                                                                          "cls":  "Static",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  1,
+                                                                          "parent":  "0xA309E4",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xA309E4",
+                                                                          "style":  "0x52000000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  7539744,
+                                                                          "hwnd":  "0x730C20",
+                                                                          "pid":  37408,
+                                                                          "tid":  47824,
+                                                                          "cls":  "Chrome_WidgetWin_0",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  2,
+                                                                          "parent":  "0x470C98",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xA309E4",
+                                                                          "style":  "0x56010000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  18614574,
+                                                                          "hwnd":  "0x11C092E",
+                                                                          "pid":  42236,
+                                                                          "tid":  37520,
+                                                                          "cls":  "Chrome_WidgetWin_1",
+                                                                          "title":  "春花结实好时光 v1.01",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  3,
+                                                                          "parent":  "0x730C20",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xA309E4",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00200000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  19859848,
+                                                                          "hwnd":  "0x12F0988",
+                                                                          "pid":  42236,
+                                                                          "tid":  37520,
+                                                                          "cls":  "Chrome_RenderWidgetHostHWND",
+                                                                          "title":  "Chrome Legacy Window",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x11C092E",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xA309E4",
+                                                                          "style":  "0x56300000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  7867268,
+                                                                          "hwnd":  "0x780B84",
+                                                                          "pid":  45072,
+                                                                          "tid":  41584,
+                                                                          "cls":  "Intermediate D3D Window",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  false,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x11C092E",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xA309E4",
+                                                                          "style":  "0x5C000000",
+                                                                          "exStyle":  "0x00280024",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      }
+                                                                  ],
+                                              "liveGamePids":  [
+
+                                                               ],
+                                              "gameWindows":  [
+
+                                                              ],
+                                              "foreground":  "0x5B0B24",
+                                              "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\evidence\\mz-mogitate-h18724\\03-t30.png",
+                                              "pixels":  {
+                                                             "width":  1280,
+                                                             "height":  860,
+                                                             "meanLuma":  155.34,
+                                                             "stdLuma":  84.7,
+                                                             "darkRatio":  0.135,
+                                                             "nearWhiteRatio":  0.1378,
+                                                             "distinctColors":  1530,
+                                                             "aspect":  1.4884
+                                                         },
+                                              "ocr":  {
+                                                          "zh":  {
+                                                                     "lang":  "zh-Hans-CN",
+                                                                     "rc":  0,
+                                                                     "text":  "Mogitate Bearing Fruit VI 刀 1 继 续 游 戏 i 选 项 回 想 模 式 阅 读 我",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  35,
+                                                                                       "y":  8,
+                                                                                       "w":  184,
+                                                                                       "h":  11,
+                                                                                       "text":  "Mogitate Bearing Fruit VI 刀 1"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  920,
+                                                                                       "y":  542,
+                                                                                       "w":  214,
+                                                                                       "h":  38,
+                                                                                       "text":  "继 续 游 戏 i"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  952,
+                                                                                       "y":  604,
+                                                                                       "w":  60,
+                                                                                       "h":  30,
+                                                                                       "text":  "选 项"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  922,
+                                                                                       "y":  662,
+                                                                                       "w":  123,
+                                                                                       "h":  30,
+                                                                                       "text":  "回 想 模 式"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  937,
+                                                                                       "y":  720,
+                                                                                       "w":  92,
+                                                                                       "h":  30,
+                                                                                       "text":  "阅 读 我"
+                                                                                   }
+                                                                               ]
+                                                                 },
+                                                          "en":  {
+                                                                     "lang":  "en-US",
+                                                                     "rc":  0,
+                                                                     "text":  "Mogitate Bearing Fruit vl.01",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  35,
+                                                                                       "y":  8,
+                                                                                       "w":  184,
+                                                                                       "h":  11,
+                                                                                       "text":  "Mogitate Bearing Fruit vl.01"
+                                                                                   }
+                                                                               ]
+                                                                 }
+                                                      }
+                                          }
+                           },
+                   "t45":  {
+                               "atSec":  46.36,
+                               "plannedSec":  45,
+                               "record":  {
+                                              "stage":  "t45",
+                                              "at":  "2026-12-21T22:17:47.2934823+08:00",
+                                              "elapsedSec":  50.28,
+                                              "host":  {
+                                                           "hwnd":  "0xA309E4",
+                                                           "hwndValue":  10684900,
+                                                           "pid":  37408,
+                                                           "process":  "GTBox",
+                                                           "title":  "GTBox · Mogitate Bearing Fruit v1.01",
+                                                           "cls":  "HwndWrapper[GTBox;;56f064de-366f-4145-97a5-3623b6b734ac]",
+                                                           "visible":  true,
+                                                           "enabled":  true,
+                                                           "iconic":  false,
+                                                           "zoomed":  false,
+                                                           "isTopLevel":  true,
+                                                           "parent":  "0x0",
+                                                           "owner":  "0x410C9A",
+                                                           "style":  "0x160F0000",
+                                                           "exStyle":  "0x00040100",
+                                                           "rect":  [
+                                                                        320,
+                                                                        110,
+                                                                        1280,
+                                                                        860
+                                                                    ],
+                                                           "client":  [
+                                                                          0,
+                                                                          0,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                           "clientScreen":  [
+                                                                                320,
+                                                                                110,
+                                                                                1280,
+                                                                                860
+                                                                            ]
+                                                       },
+                                              "hostDescendants":  [
+                                                                      {
+                                                                          "hwndValue":  4656280,
+                                                                          "hwnd":  "0x470C98",
+                                                                          "pid":  37408,
+                                                                          "tid":  47824,
+                                                                          "cls":  "Static",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  1,
+                                                                          "parent":  "0xA309E4",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xA309E4",
+                                                                          "style":  "0x52000000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  7539744,
+                                                                          "hwnd":  "0x730C20",
+                                                                          "pid":  37408,
+                                                                          "tid":  47824,
+                                                                          "cls":  "Chrome_WidgetWin_0",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  2,
+                                                                          "parent":  "0x470C98",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xA309E4",
+                                                                          "style":  "0x56010000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  18614574,
+                                                                          "hwnd":  "0x11C092E",
+                                                                          "pid":  42236,
+                                                                          "tid":  37520,
+                                                                          "cls":  "Chrome_WidgetWin_1",
+                                                                          "title":  "春花结实好时光 v1.01",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  3,
+                                                                          "parent":  "0x730C20",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xA309E4",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00200000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  19859848,
+                                                                          "hwnd":  "0x12F0988",
+                                                                          "pid":  42236,
+                                                                          "tid":  37520,
+                                                                          "cls":  "Chrome_RenderWidgetHostHWND",
+                                                                          "title":  "Chrome Legacy Window",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x11C092E",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xA309E4",
+                                                                          "style":  "0x56300000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  7867268,
+                                                                          "hwnd":  "0x780B84",
+                                                                          "pid":  45072,
+                                                                          "tid":  41584,
+                                                                          "cls":  "Intermediate D3D Window",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  false,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x11C092E",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xA309E4",
+                                                                          "style":  "0x5C000000",
+                                                                          "exStyle":  "0x00280024",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      }
+                                                                  ],
+                                              "liveGamePids":  [
+
+                                                               ],
+                                              "gameWindows":  [
+
+                                                              ],
+                                              "foreground":  "0xA309E4",
+                                              "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\evidence\\mz-mogitate-h18724\\03-t45.png",
+                                              "pixels":  {
+                                                             "width":  1280,
+                                                             "height":  860,
+                                                             "meanLuma":  155.32,
+                                                             "stdLuma":  84.72,
+                                                             "darkRatio":  0.135,
+                                                             "nearWhiteRatio":  0.1378,
+                                                             "distinctColors":  1526,
+                                                             "aspect":  1.4884
+                                                         },
+                                              "ocr":  {
+                                                          "zh":  {
+                                                                     "lang":  "zh-Hans-CN",
+                                                                     "rc":  0,
+                                                                     "text":  "",
+                                                                     "boxes":  [
+
+                                                                               ]
+                                                                 },
+                                                          "en":  {
+                                                                     "lang":  "en-US",
+                                                                     "rc":  0,
+                                                                     "text":  "",
+                                                                     "boxes":  [
+
+                                                                               ]
+                                                                 }
+                                                      }
+                                          }
+                           },
+                   "t60":  {
+                               "atSec":  60.92,
+                               "plannedSec":  60,
+                               "record":  {
+                                              "stage":  "t60",
+                                              "at":  "2026-12-21T22:18:00.5469904+08:00",
+                                              "elapsedSec":  63.54,
+                                              "host":  {
+                                                           "hwnd":  "0xA309E4",
+                                                           "hwndValue":  10684900,
+                                                           "pid":  37408,
+                                                           "process":  "GTBox",
+                                                           "title":  "GTBox · Mogitate Bearing Fruit v1.01",
+                                                           "cls":  "HwndWrapper[GTBox;;56f064de-366f-4145-97a5-3623b6b734ac]",
+                                                           "visible":  true,
+                                                           "enabled":  true,
+                                                           "iconic":  false,
+                                                           "zoomed":  false,
+                                                           "isTopLevel":  true,
+                                                           "parent":  "0x0",
+                                                           "owner":  "0x410C9A",
+                                                           "style":  "0x160F0000",
+                                                           "exStyle":  "0x00040100",
+                                                           "rect":  [
+                                                                        320,
+                                                                        110,
+                                                                        1280,
+                                                                        860
+                                                                    ],
+                                                           "client":  [
+                                                                          0,
+                                                                          0,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                           "clientScreen":  [
+                                                                                320,
+                                                                                110,
+                                                                                1280,
+                                                                                860
+                                                                            ]
+                                                       },
+                                              "hostDescendants":  [
+                                                                      {
+                                                                          "hwndValue":  4656280,
+                                                                          "hwnd":  "0x470C98",
+                                                                          "pid":  37408,
+                                                                          "tid":  47824,
+                                                                          "cls":  "Static",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  1,
+                                                                          "parent":  "0xA309E4",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xA309E4",
+                                                                          "style":  "0x52000000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  7539744,
+                                                                          "hwnd":  "0x730C20",
+                                                                          "pid":  37408,
+                                                                          "tid":  47824,
+                                                                          "cls":  "Chrome_WidgetWin_0",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  2,
+                                                                          "parent":  "0x470C98",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xA309E4",
+                                                                          "style":  "0x56010000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  18614574,
+                                                                          "hwnd":  "0x11C092E",
+                                                                          "pid":  42236,
+                                                                          "tid":  37520,
+                                                                          "cls":  "Chrome_WidgetWin_1",
+                                                                          "title":  "春花结实好时光 v1.01",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  3,
+                                                                          "parent":  "0x730C20",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xA309E4",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00200000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  19859848,
+                                                                          "hwnd":  "0x12F0988",
+                                                                          "pid":  42236,
+                                                                          "tid":  37520,
+                                                                          "cls":  "Chrome_RenderWidgetHostHWND",
+                                                                          "title":  "Chrome Legacy Window",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x11C092E",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xA309E4",
+                                                                          "style":  "0x56300000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  7867268,
+                                                                          "hwnd":  "0x780B84",
+                                                                          "pid":  45072,
+                                                                          "tid":  41584,
+                                                                          "cls":  "Intermediate D3D Window",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  false,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x11C092E",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xA309E4",
+                                                                          "style":  "0x5C000000",
+                                                                          "exStyle":  "0x00280024",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      }
+                                                                  ],
+                                              "liveGamePids":  [
+
+                                                               ],
+                                              "gameWindows":  [
+
+                                                              ],
+                                              "foreground":  "0xA309E4",
+                                              "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\evidence\\mz-mogitate-h18724\\03-t60.png",
+                                              "pixels":  {
+                                                             "width":  1280,
+                                                             "height":  860,
+                                                             "meanLuma":  155.45,
+                                                             "stdLuma":  84.63,
+                                                             "darkRatio":  0.135,
+                                                             "nearWhiteRatio":  0.1378,
+                                                             "distinctColors":  1539,
+                                                             "aspect":  1.4884
+                                                         },
+                                              "ocr":  {
+                                                          "zh":  {
+                                                                     "lang":  "zh-Hans-CN",
+                                                                     "rc":  0,
+                                                                     "text":  "",
+                                                                     "boxes":  [
+
+                                                                               ]
+                                                                 },
+                                                          "en":  {
+                                                                     "lang":  "en-US",
+                                                                     "rc":  0,
+                                                                     "text":  "",
+                                                                     "boxes":  [
+
+                                                                               ]
+                                                                 }
+                                                      }
+                                          }
+                           },
+                   "t75":  {
+                               "atSec":  76.5,
+                               "plannedSec":  75,
+                               "record":  {
+                                              "stage":  "t75",
+                                              "at":  "2026-12-21T22:18:15.7134175+08:00",
+                                              "elapsedSec":  78.7,
+                                              "host":  {
+                                                           "hwnd":  "0xA309E4",
+                                                           "hwndValue":  10684900,
+                                                           "pid":  37408,
+                                                           "process":  "GTBox",
+                                                           "title":  "GTBox · Mogitate Bearing Fruit v1.01",
+                                                           "cls":  "HwndWrapper[GTBox;;56f064de-366f-4145-97a5-3623b6b734ac]",
+                                                           "visible":  true,
+                                                           "enabled":  true,
+                                                           "iconic":  false,
+                                                           "zoomed":  false,
+                                                           "isTopLevel":  true,
+                                                           "parent":  "0x0",
+                                                           "owner":  "0x410C9A",
+                                                           "style":  "0x160F0000",
+                                                           "exStyle":  "0x00040100",
+                                                           "rect":  [
+                                                                        320,
+                                                                        110,
+                                                                        1280,
+                                                                        860
+                                                                    ],
+                                                           "client":  [
+                                                                          0,
+                                                                          0,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                           "clientScreen":  [
+                                                                                320,
+                                                                                110,
+                                                                                1280,
+                                                                                860
+                                                                            ]
+                                                       },
+                                              "hostDescendants":  [
+                                                                      {
+                                                                          "hwndValue":  4656280,
+                                                                          "hwnd":  "0x470C98",
+                                                                          "pid":  37408,
+                                                                          "tid":  47824,
+                                                                          "cls":  "Static",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  1,
+                                                                          "parent":  "0xA309E4",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xA309E4",
+                                                                          "style":  "0x52000000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  7539744,
+                                                                          "hwnd":  "0x730C20",
+                                                                          "pid":  37408,
+                                                                          "tid":  47824,
+                                                                          "cls":  "Chrome_WidgetWin_0",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  2,
+                                                                          "parent":  "0x470C98",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xA309E4",
+                                                                          "style":  "0x56010000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  18614574,
+                                                                          "hwnd":  "0x11C092E",
+                                                                          "pid":  42236,
+                                                                          "tid":  37520,
+                                                                          "cls":  "Chrome_WidgetWin_1",
+                                                                          "title":  "春花结实好时光 v1.01",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  3,
+                                                                          "parent":  "0x730C20",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xA309E4",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00200000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  19859848,
+                                                                          "hwnd":  "0x12F0988",
+                                                                          "pid":  42236,
+                                                                          "tid":  37520,
+                                                                          "cls":  "Chrome_RenderWidgetHostHWND",
+                                                                          "title":  "Chrome Legacy Window",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x11C092E",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xA309E4",
+                                                                          "style":  "0x56300000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  7867268,
+                                                                          "hwnd":  "0x780B84",
+                                                                          "pid":  45072,
+                                                                          "tid":  41584,
+                                                                          "cls":  "Intermediate D3D Window",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  false,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x11C092E",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xA309E4",
+                                                                          "style":  "0x5C000000",
+                                                                          "exStyle":  "0x00280024",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      }
+                                                                  ],
+                                              "liveGamePids":  [
+
+                                                               ],
+                                              "gameWindows":  [
+
+                                                              ],
+                                              "foreground":  "0xA309E4",
+                                              "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\evidence\\mz-mogitate-h18724\\03-t75.png",
+                                              "pixels":  {
+                                                             "width":  1280,
+                                                             "height":  860,
+                                                             "meanLuma":  155.47,
+                                                             "stdLuma":  84.59,
+                                                             "darkRatio":  0.135,
+                                                             "nearWhiteRatio":  0.1378,
+                                                             "distinctColors":  1535,
+                                                             "aspect":  1.4884
+                                                         },
+                                              "ocr":  {
+                                                          "zh":  {
+                                                                     "lang":  "zh-Hans-CN",
+                                                                     "rc":  0,
+                                                                     "text":  "",
+                                                                     "boxes":  [
+
+                                                                               ]
+                                                                 },
+                                                          "en":  {
+                                                                     "lang":  "en-US",
+                                                                     "rc":  0,
+                                                                     "text":  "",
+                                                                     "boxes":  [
+
+                                                                               ]
+                                                                 }
+                                                      }
+                                          }
+                           }
+               },
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  0.83,
+                                "window":  {
+                                               "hwnd":  "0xA309E4",
+                                               "hwndValue":  10684900,
+                                               "pid":  37408,
+                                               "process":  "GTBox",
+                                               "title":  "GTBox · Mogitate Bearing Fruit v1.01",
+                                               "cls":  "HwndWrapper[GTBox;;56f064de-366f-4145-97a5-3623b6b734ac]",
+                                               "visible":  true,
+                                               "enabled":  true,
+                                               "iconic":  false,
+                                               "zoomed":  false,
+                                               "isTopLevel":  true,
+                                               "parent":  "0x0",
+                                               "owner":  "0x410C9A",
+                                               "style":  "0x160F0000",
+                                               "exStyle":  "0x00040100",
+                                               "rect":  [
+                                                            320,
+                                                            110,
+                                                            1280,
+                                                            860
+                                                        ],
+                                               "client":  [
+                                                              0,
+                                                              0,
+                                                              1280,
+                                                              860
+                                                          ],
+                                               "clientScreen":  [
+                                                                    320,
+                                                                    110,
+                                                                    1280,
+                                                                    860
+                                                                ]
+                                           }
+                            }
+                        ],
+    "hiddenTopWindows":  [
+                             {
+                                 "t":  0.83,
+                                 "kind":  "overlay",
+                                 "window":  {
+                                                "hwnd":  "0x8F0840",
+                                                "hwndValue":  9373760,
+                                                "pid":  37408,
+                                                "process":  "GTBox",
+                                                "title":  "GTBox 覆盖层",
+                                                "cls":  "HwndWrapper[GTBox;;6a5c53fc-ea27-46a3-9510-79b3c7071fc2]",
+                                                "visible":  true,
+                                                "enabled":  true,
+                                                "iconic":  false,
+                                                "zoomed":  false,
+                                                "isTopLevel":  true,
+                                                "parent":  "0x0",
+                                                "owner":  "0xA309E4",
+                                                "style":  "0x16080000",
+                                                "exStyle":  "0x00080000",
+                                                "rect":  [
+                                                             1514,
+                                                             194,
+                                                             64,
+                                                             44
+                                                         ],
+                                                "client":  [
+                                                               0,
+                                                               0,
+                                                               64,
+                                                               44
+                                                           ],
+                                                "clientScreen":  [
+                                                                     1514,
+                                                                     194,
+                                                                     64,
+                                                                     44
+                                                                 ]
+                                            }
+                             }
+                         ],
+    "processes":  [
+
+                  ],
+    "gameProcessCounts":  [
+                              {
+                                  "t":  0,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  0.83,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  1.99,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  2.92,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  3.81,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  4.71,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  5.64,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  6.56,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  7.54,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  8.5,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  9.45,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  10.43,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  11.42,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  12.54,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  13.51,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  14.49,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  15.45,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  16.45,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  17.44,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  18.42,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  19.4,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  20.39,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  21.38,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  22.51,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  23.59,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  24.65,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  25.67,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  26.72,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  27.7,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  28.78,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  29.7,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  30.66,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  31.62,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  37.44,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  38.71,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  40.62,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  41.76,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  43.01,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  46.36,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  54.34,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  55.74,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  57.09,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  58.45,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  59.75,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  60.92,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  65.88,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  67.16,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  68.3,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  69.48,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  70.68,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  71.87,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  73.06,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  74.28,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  75.49,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  76.5,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  80.9,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  82.04,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  83.04,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  84.05,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  85.14,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  86.14,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  87.16,
+                                  "pids":  [
+
+                                           ]
+                              }
+                          ],
+    "embedded":  null,
+    "timeline":  [
+                     "22:16:49.364 验收 H 安装版：H:\\Game\\Other\\GTBox\\GTBox.exe | ProductVersion=1.87.24+6de8e2ea126e2d695fd43af3ceb495f4066c4f31 | FileVersion=1.87.24.0 | SHA256=1EB823F101C6D1BA7AD97731057012D53FC22CF554EA9099BBD1517FF8635CDE",
+                     "22:16:51.081 实际启动进程 PID=37408 path=\u0027H:\\Game\\Other\\GTBox\\GTBox.exe\u0027 sha256=1EB823F101C6D1BA7AD97731057012D53FC22CF554EA9099BBD1517FF8635CDE pathIsHInstall=True data=E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\data\\mz-mogitate-h18724 APPDATA=E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\home\\mz-mogitate-h18724\\AppData\\Roaming TEMP=E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\home\\mz-mogitate-h18724\\Temp",
+                     "22:16:52.648 主窗出现 t+1.5s：hwnd=0x410C9A pid=37408(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;6539bb02-1b0b-4119-b2fa-9358173b485d]\u0027 title=\u0027GTBox — 游戏翻译工作台\u0027 parent=0x0",
+                     "22:16:56.180 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译",
+                     "22:16:57.005 UIA 点击「注入运行」=True",
+                     "22:16:58.824 t+0.83s 覆盖层：hwnd=0x8F0840 pid=37408(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class=\u0027HwndWrapper[GTBox;;6a5c53fc-ea27-46a3-9510-79b3c7071fc2]\u0027 title=\u0027GTBox 覆盖层\u0027 parent=0x0",
+                     "22:16:58.830 t+0.83s GTBox 宿主顶层窗口：hwnd=0xA309E4 pid=37408(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;56f064de-366f-4145-97a5-3623b6b734ac]\u0027 title=\u0027GTBox · Mogitate Bearing Fruit v1.01\u0027 parent=0x0",
+                     "22:16:58.833 宿主窗口出现 t+0.83s hwnd=0xA309E4",
+                     "22:17:34.269 [t30] t+37.24s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=155.34 stdLuma=84.7 darkRatio=0.135 nearWhite=0.1378 colors=1530",
+                     "22:17:34.282 [t30] OCR-zh(len=57)=Mogitate Bearing Fruit VI 刀 1 继 续 游 戏 i 选 项 回 想 模 式 阅 读 我",
+                     "22:17:34.288 [t30] OCR-en(len=28)=Mogitate Bearing Fruit vl.01",
+                     "22:17:34.300   [t30] hostdesc   SUB hwnd=0x470C98 pid=37408 tid=47824 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xA309E4 owner=0x0 rootOwner=0xA309E4 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:17:34.305   [t30] hostdesc     SUB hwnd=0x730C20 pid=37408 tid=47824 cls=\u0027Chrome_WidgetWin_0\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x470C98 owner=0x0 rootOwner=0xA309E4 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:17:34.307   [t30] hostdesc         SUB hwnd=0x12F0988 pid=42236 tid=37520 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x11C092E owner=0x0 rootOwner=0xA309E4 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:17:51.216 [t45] t+54.21s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=155.32 stdLuma=84.72 darkRatio=0.135 nearWhite=0.1378 colors=1526",
+                     "22:17:51.219 [t45] OCR-zh(len=0)=",
+                     "22:17:51.222 [t45] OCR-en(len=0)=",
+                     "22:17:51.225   [t45] hostdesc   SUB hwnd=0x470C98 pid=37408 tid=47824 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xA309E4 owner=0x0 rootOwner=0xA309E4 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:17:51.226   [t45] hostdesc     SUB hwnd=0x730C20 pid=37408 tid=47824 cls=\u0027Chrome_WidgetWin_0\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x470C98 owner=0x0 rootOwner=0xA309E4 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:17:51.228   [t45] hostdesc         SUB hwnd=0x12F0988 pid=42236 tid=37520 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x11C092E owner=0x0 rootOwner=0xA309E4 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:18:02.758 [t60] t+65.75s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=155.45 stdLuma=84.63 darkRatio=0.135 nearWhite=0.1378 colors=1539",
+                     "22:18:02.762 [t60] OCR-zh(len=0)=",
+                     "22:18:02.763 [t60] OCR-en(len=0)=",
+                     "22:18:02.766   [t60] hostdesc   SUB hwnd=0x470C98 pid=37408 tid=47824 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xA309E4 owner=0x0 rootOwner=0xA309E4 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:18:02.768   [t60] hostdesc     SUB hwnd=0x730C20 pid=37408 tid=47824 cls=\u0027Chrome_WidgetWin_0\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x470C98 owner=0x0 rootOwner=0xA309E4 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:18:02.771   [t60] hostdesc         SUB hwnd=0x12F0988 pid=42236 tid=37520 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x11C092E owner=0x0 rootOwner=0xA309E4 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:18:17.776 [t75] t+80.77s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=155.47 stdLuma=84.59 darkRatio=0.135 nearWhite=0.1378 colors=1535",
+                     "22:18:17.779 [t75] OCR-zh(len=0)=",
+                     "22:18:17.780 [t75] OCR-en(len=0)=",
+                     "22:18:17.782   [t75] hostdesc   SUB hwnd=0x470C98 pid=37408 tid=47824 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xA309E4 owner=0x0 rootOwner=0xA309E4 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:18:17.783   [t75] hostdesc     SUB hwnd=0x730C20 pid=37408 tid=47824 cls=\u0027Chrome_WidgetWin_0\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x470C98 owner=0x0 rootOwner=0xA309E4 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:18:17.785   [t75] hostdesc         SUB hwnd=0x12F0988 pid=42236 tid=37520 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x11C092E owner=0x0 rootOwner=0xA309E4 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:18:26.773 关闭测试：host-UIA-关闭 0xA309E4 sent=True；隔离游戏进程=",
+                     "22:18:30.828 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg=\u0027GTBox — 游戏翻译工作台\u0027 pid=37408",
+                     "22:18:30.829 关闭观察毫秒：gameGoneMs=528 hostGoneMs=597 mainForegroundMs=597",
+                     "22:18:31.264 finally 清理本次验收 GTBox PID=37408"
+                 ],
+    "close":  {
+                  "hostHwnd":  "0xA309E4",
+                  "hostHwnds":  [
+                                    10684900
+                                ],
+                  "gamePidsBeforeClose":  [
+
+                                          ],
+                  "appStillAliveBeforeClose":  true,
+                  "action":  "host-UIA-关闭 0xA309E4",
+                  "sent":  true,
+                  "actionAt":  "2026-12-21T22:18:26.7726162+08:00",
+                  "observeMs":  1823,
+                  "gameGoneMs":  528,
+                  "hostGoneMs":  597,
+                  "mainForegroundMs":  597,
+                  "samples":  [
+                                  {
+                                      "ms":  597,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0x410C9A"
+                                  }
+                              ],
+                  "returnedToMain":  true,
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true,
+                                    "rect":  [
+                                                 320,
+                                                 110,
+                                                 1280,
+                                                 860
+                                             ]
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x410C9A",
+                                          "pid":  37408,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "mainButtonsAfterCount":  18
+              },
+    "after":  {
+                  "observedAt":  "2026-12-21T22:18:29.0441187+08:00",
+                  "appAlive":  true,
+                  "appPid":  37408,
+                  "appPath":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                  "oldHostWindowsAlive":  [
+
+                                          ],
+                  "hostVisibleTitles":  [
+
+                                        ],
+                  "residualGameProcesses":  [
+
+                                            ]
+              },
+    "finally":  {
+                    "at":  "2026-12-21T22:18:30.8313921+08:00",
+                    "killedGamePids":  [
+
+                                       ],
+                    "killedAppPid":  37408
+                },
+    "error":  "",
+    "status":  "observed",
+    "host":  {
+                 "hwnd":  "0xA309E4",
+                 "hwndValue":  10684900,
+                 "pid":  37408,
+                 "process":  "GTBox",
+                 "title":  "GTBox · Mogitate Bearing Fruit v1.01",
+                 "cls":  "HwndWrapper[GTBox;;56f064de-366f-4145-97a5-3623b6b734ac]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x410C9A",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "observedAtSec":  76.5,
+    "wait":  {
+                 "elapsedSec":  88.19,
+                 "hostAtSec":  0.83,
+                 "observedAtSec":  76.5,
+                 "observed":  true
+             },
+    "finalResidual":  [
+
+                      ],
+    "finishedAt":  "2026-12-21T22:18:31.6576125+08:00"
+}

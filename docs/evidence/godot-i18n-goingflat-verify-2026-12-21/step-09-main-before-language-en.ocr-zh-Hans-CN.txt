@@ -1,0 +1,24 @@
+ENGINE=zh-Hans-CN
+TEXT=Going Flat 22 ： 飠 ON £ STRY GOING FLAT 0 0 0 New ga me Saves Load a save or replay any day Settings Desk mode 0 0 0 0 Language Quit 0 Support on Patreon vO ． 4 ． 0 。 Patreon
+BOX	38	11	54	12	Going Flat
+BOX	30	48	23	16	22 ：
+BOX	39	123	92	12	飠 ON £ STRY
+BOX	44	187	252	87	GOING
+BOX	45	307	204	86	FLAT
+BOX	309	364	21	21	0
+BOX	131	454	15	16	0
+BOX	285	475	12	12	0
+BOX	224	579	116	21	New ga me
+BOX	114	653	66	17	Saves
+BOX	114	679	215	15	Load a save or replay any day
+BOX	111	747	91	22	Settings
+BOX	96	829	123	17	Desk mode
+BOX	298	739	21	22	0
+BOX	483	203	20	19	0
+BOX	458	271	18	19	0
+BOX	463	493	11	11	0
+BOX	353	748	108	21	Language
+BOX	384	828	46	19	Quit
+BOX	534	827	18	18	0
+BOX	202	907	190	19	Support on Patreon
+BOX	223	959	116	11	vO ． 4 ． 0 。 Patreon

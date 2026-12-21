@@ -1,0 +1,18 @@
+ENGINE=en-US
+TEXT=Going Flat 2229 APHONESTm GOING FLAT o New game Saves Load a save or replay an••• Settings Desk mode Language Quit o Support on Patreon vo.4.O • Patreon
+BOX	38	11	54	12	Going Flat
+BOX	30	48	43	16	2229
+BOX	204	131	91	12	APHONESTm
+BOX	44	201	252	86	GOING
+BOX	45	321	204	86	FLAT
+BOX	120	482	19	19	o
+BOX	338	575	115	24	New game
+BOX	341	649	65	18	Saves
+BOX	265	678	190	16	Load a save or replay an•••
+BOX	113	766	90	24	Settings
+BOX	97	846	122	20	Desk mode
+BOX	354	766	107	24	Language
+BOX	383	847	48	24	Quit
+BOX	526	849	22	22	o
+BOX	301	904	193	20	Support on Patreon
+BOX	143	957	276	13	vo.4.O • Patreon

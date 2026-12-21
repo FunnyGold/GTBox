@@ -319,6 +319,9 @@ public sealed class ElectronHostController
         _translationEnabled = false;
         OpenHosts.Remove(this);
         try { Closed?.Invoke(this, EventArgs.Empty); } catch { }
+        // 覆盖层关闭（游戏自行退出/结束游戏/关闭工具栏/标题栏关闭）后把 GTBox 主界面还原并带回前台；
+        // Electron 窗口退出后系统会把焦点交给其他程序，若不主动还原，主窗会留在后台像“关不掉”。
+        try { NativeHostWindow.ReturnShellToFront(_overlay); } catch { }
 
         // 覆盖层关闭（包括游戏自行退出导致的关闭）：若还有会话，只断开 CDP，不结束游戏进程。
         // 结束游戏/关闭工具栏路径在 await 前已把 _session 取走，因此不会重复 StopAsync。

@@ -1,0 +1,30 @@
+22:37:03.215 验收 H 安装版：H:\Game\Other\GTBox\GTBox.exe | ProductVersion=1.87.24+6de8e2ea126e2d695fd43af3ceb495f4066c4f31 | FileVersion=1.87.24.0 | SHA256=1EB823F101C6D1BA7AD97731057012D53FC22CF554EA9099BBD1517FF8635CDE
+22:37:05.918 实际启动进程 PID=33796 path='H:\Game\Other\GTBox\GTBox.exe' sha256=1EB823F101C6D1BA7AD97731057012D53FC22CF554EA9099BBD1517FF8635CDE pathIsHInstall=True data=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\mzrecheck\data\princess-h18724 APPDATA=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\mzrecheck\home\princess-h18724\AppData\Roaming TEMP=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\mzrecheck\home\princess-h18724\Temp
+22:37:08.727 主窗出现 t+2.8s：hwnd=0xA20840 pid=33796(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;fc7acb22-b555-4c22-978e-a45eaecd9110]' title='GTBox — 游戏翻译工作台' parent=0x0
+22:37:12.326 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+22:37:13.293 UIA 点击「注入运行」=True
+22:37:16.681 t+1.63s 覆盖层：hwnd=0xEE0836 pid=33796(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;6f8cf3a9-9eec-46d0-9219-063724547ee1]' title='GTBox 覆盖层' parent=0x0
+22:37:16.688 t+1.63s GTBox 宿主顶层窗口：hwnd=0x190DD0 pid=33796(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;bb195c4a-0c9f-448e-8c1a-1e0817f3f330]' title='GTBox · [RPG.AI汉化] 连公主大人也能做到' parent=0x0
+22:37:16.695 宿主窗口出现 t+1.63s hwnd=0x190DD0
+22:37:52.351 [t30] t+39.03s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=144.71 stdLuma=90.21 darkRatio=0.176 nearWhite=0.1347 colors=1767
+22:37:52.366 [t30] OCR-zh(len=77)=0 [RPG.AI}R 化 ] 连 公 主 大 人 也 能 到 ， 百 ， 了 一 亟 也 二 彐 一 一 厶 囗 丿 丆 亻 二 彐 一 才 丿 彐 冫
+22:37:52.374 [t30] OCR-en(len=8)=iJ-n eff
+22:37:52.387   [t30] hostdesc   SUB hwnd=0x310D52 pid=33796 tid=49952 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x190DD0 owner=0x0 rootOwner=0x190DD0 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:37:52.391   [t30] hostdesc     SUB hwnd=0x1050C5C pid=33796 tid=49952 cls='Chrome_WidgetWin_0' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x310D52 owner=0x0 rootOwner=0x190DD0 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:37:52.393   [t30] hostdesc         SUB hwnd=0x130DFC pid=48896 tid=47172 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0xC40A6C owner=0x0 rootOwner=0x190DD0 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:38:11.618 [t42] t+58.32s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=144.16 stdLuma=90.52 darkRatio=0.176 nearWhite=0.1347 colors=1752
+22:38:11.783 [t42] OCR-zh(len=77)=0 [RPG.AI}R 化 ] 连 公 主 大 人 也 能 到 ， 百 ， 了 一 亟 也 二 彐 一 一 厶 囗 丿 丆 亻 二 彐 一 才 丿 彐 冫
+22:38:11.804 [t42] OCR-en(len=8)=iJ-n eff
+22:38:11.827   [t42] hostdesc   SUB hwnd=0x310D52 pid=33796 tid=49952 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x190DD0 owner=0x0 rootOwner=0x190DD0 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:38:11.846   [t42] hostdesc     SUB hwnd=0x1050C5C pid=33796 tid=49952 cls='Chrome_WidgetWin_0' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x310D52 owner=0x0 rootOwner=0x190DD0 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:38:11.850   [t42] hostdesc         SUB hwnd=0x130DFC pid=48896 tid=47172 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0xC40A6C owner=0x0 rootOwner=0x190DD0 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:38:41.966 [t55] t+88.67s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=144.77 stdLuma=90.2 darkRatio=0.176 nearWhite=0.1347 colors=1774
+22:38:41.982 [t55] OCR-zh(len=77)=0 [RPG.AI}R 化 ] 连 公 主 大 人 也 能 到 ， 百 ， 了 一 亟 也 二 彐 一 一 厶 囗 丿 丆 亻 二 彐 一 才 丿 彐 冫
+22:38:41.993 [t55] OCR-en(len=8)=iJ-n eff
+22:38:42.000   [t55] hostdesc   SUB hwnd=0x310D52 pid=33796 tid=49952 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x190DD0 owner=0x0 rootOwner=0x190DD0 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:38:42.013   [t55] hostdesc     SUB hwnd=0x1050C5C pid=33796 tid=49952 cls='Chrome_WidgetWin_0' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x310D52 owner=0x0 rootOwner=0x190DD0 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:38:42.016   [t55] hostdesc         SUB hwnd=0x130DFC pid=48896 tid=47172 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0xC40A6C owner=0x0 rootOwner=0x190DD0 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:38:53.484 关闭测试：host-UIA-关闭 0x190DD0 sent=True；隔离游戏进程=
+22:38:59.751 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=33796
+22:38:59.752 关闭观察毫秒：gameGoneMs=1713 hostGoneMs=1717 mainForegroundMs=1717
+22:39:00.572 finally 清理本次验收 GTBox PID=33796

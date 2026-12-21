@@ -1,0 +1,14 @@
+ENGINE=en-US
+TEXT=Sun meadow Ranch A 6 RME BY c HUNCHUNMRRU DEU VO. 38.2 SUNMEADOW RANCH Thank you for playmg! Smmeadow Ranch is made by a solo deuüp«. Every update, •wry scene and every new feature is in my spare tme. Follow the developrnent on Patnon to see the newest updates frst, and to help fund better hardware for making this game — and the ones af-W• it. Support on Patreon Continue www.patrean.com/c/ChunchunmaruDev
+BOX	38	11	101	9	Sun meadow Ranch
+BOX	621	289	266	8	A 6 RME BY c HUNCHUNMRRU DEU
+BOX	913	289	62	8	VO. 38.2
+BOX	648	326	302	22	SUNMEADOW RANCH
+BOX	716	390	168	15	Thank you for playmg!
+BOX	536	420	528	15	Smmeadow Ranch is made by a solo deuüp«. Every update, •wry
+BOX	588	451	424	15	scene and every new feature is in my spare tme.
+BOX	534	491	532	14	Follow the developrnent on Patnon to see the newest updates frst, and to
+BOX	545	518	510	14	help fund better hardware for making this game — and the ones af-W• it.
+BOX	636	579	178	15	Support on Patreon
+BOX	885	579	77	12	Continue
+BOX	683	626	234	13	www.patrean.com/c/ChunchunmaruDev

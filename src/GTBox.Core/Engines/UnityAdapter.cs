@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using GTBox.Core.Models;
 
 namespace GTBox.Core.Engines;
@@ -16,6 +16,82 @@ public sealed class UnityAdapter : IEngineAdapter
     private const int MaxStringLength = 2000;
     /// <summary>最多扫多少解压后的字节，避免个别巨型包跑太久。</summary>
     private const long MaxScanBytes = 512L * 1024 * 1024;
+
+    // ───── 短 UI 标签 / TMP·Shader 属性噪声 词表（按词判定，不是“全大写都收/都丢”）─────
+    /// <summary>明确的按钮/菜单短标签（忽略大小写、结尾冒号/句点）。只对这张白名单放开单 token 与全大写限制，避免大写类型名/枚举名混入。</summary>
+    private static readonly HashSet<string> ShortUiLabels = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "new game", "new game+", "continue", "continue game", "load", "load game", "save", "save game", "save changes",
+        "settings", "options", "quit", "exit", "quit game", "exit game", "back", "resume", "restart", "retry", "play",
+        "start", "start game", "gallery", "scene gallery", "credits", "high scores", "leaderboard", "achievements",
+        "tutorial", "help", "about", "main menu", "apply", "confirm", "submit", "cancel", "close", "yes", "no", "ok",
+        "skip", "next", "previous", "enter", "return", "finish", "reset", "delete", "overwrite", "display mode",
+        "full window", "fullscreen", "full screen", "windowed", "window mode", "master volume", "music volume",
+        "sfx volume", "sound volume", "resolution", "language", "audio", "video", "graphics", "controls",
+        "key bindings", "edit deck", "accept and continue", "end the adventure", "leave game", "return to title",
+        "back to title", "back to menu", "game over",
+        // Naninovel/视觉小说常见设置与存档槽标签（A Small Village 回归实测）
+        "basic", "basic settings", "external scripts", "quick load", "quick save", "q.load", "q.save", "cg gallery",
+        "bgm volume", "voice volume", "actor name", "author name", "character name", "load game", "save game",
+        "new save", "load save", "auto mode", "auto", "system", "config", "preferences", "display", "sound",
+        "english", "japanese", "chinese", "simplified chinese", "traditional chinese", "korean", "french", "german",
+        "spanish", "italian", "russian", "portuguese", "polish", "turkish", "thai", "vietnamese", "indonesian",
+        "ukrainian", "czech", "dutch", "swedish", "norwegian", "danish", "finnish", "hungarian", "romanian",
+        "greek", "arabic", "hebrew", "hindi",
+    };
+
+    /// <summary>TMP / UGUI / Shader 序列化属性名里的技术词（多词短资源名出现 ≥2 个属性词且无句末标点即视为材质/Shader 噪声）。</summary>
+    private static readonly HashSet<string> PropertyWords = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "scale", "bump", "face", "clip", "rect", "cull", "mode", "base", "layer", "color", "colors", "mask", "font",
+        "fonts", "atlas", "normal", "map", "stencil", "id", "bevel", "clamp", "width", "height", "offset", "offsetx",
+        "offsety", "roundness", "dilate", "texture", "light", "angle", "weight", "bold", "italic", "outline", "softness",
+        "softnessx", "softnessy", "thickness", "uv", "speed", "rotation", "gradient", "presets", "sprite", "assets",
+        "settings", "tmp", "style", "sheet", "default", "use", "alpha", "perspective", "correction", "vertex",
+        "coordinates", "char", "characters", "leading", "following", "linebreaking", "drop", "shadow", "material",
+        "materials", "reflection", "cubemap", "ratioa", "ratiob", "ratioc", "ratio", "glow", "underlay", "inner",
+        "outer", "fallback", "mobile", "distance", "field", "antialiased", "ramp", "tiling", "size", "spacing", "margins",
+        "wrap", "autosize", "align", "lines", "page", "mesh", "hard", "sharp", "vertical", "horizontal",
+        "horizontaloverflow", "verticaloverflow", "overflow", "ellipsis", "richtext", "enablewordwrapping",
+        "raycasttarget", "padding", "blend", "cmp", "src", "dst", "op", "zwrite", "ztest", "stencilcomp", "stencilop",
+        "stencilreadmask", "stencilwritemask", "colormask", "fillamount", "fillcenter", "fillmethod", "fillorigin",
+        "smoothspeed", "minvalue", "maxvalue", "whole", "offsetmin", "offsetmax", "anchoredposition", "anchoredposition3d",
+        "anchorsiz", "deltasize", "pivot", "localscale", "x", "y", "z", "w", "border", "comparison", "operation",
+    };
+
+    /// <summary>资源里的控件/对象名常用词（Text cost / card Image / deck cards / score Text…），与句末标点/虚词条件联合判定。</summary>
+    private static readonly HashSet<string> ControlWords = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "text", "card", "deck", "image", "button", "buttons", "btn", "img", "icon", "label", "frame", "panel", "area",
+        "source", "camera", "window", "view", "info", "score", "story", "hint", "room", "actor", "result", "guest",
+        "hand", "hover", "stack", "tile", "sliding", "handle", "fill", "act", "doors", "door", "work", "audit", "face",
+        "title", "cost", "below", "effect", "care", "task", "stats", "tempt", "daily", "menu", "menus", "main", "music",
+        "sound", "characters", "buttons", "item", "items", "checkmark", "background",
+    };
+    private static readonly HashSet<string> ControlPrefixes = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "text", "card", "deck", "image", "button", "buttons", "btn", "img", "icon", "label", "frame", "panel", "area",
+        "source", "camera", "window", "title", "cost", "below", "effect", "info", "score", "story", "hint", "room",
+        "actor", "result", "guest", "hand", "hover", "stack", "tile", "sliding", "handle", "fill", "act", "door",
+        "doors", "work", "audit", "menu", "menus", "face", "grinning", "smiling", "item",
+    };
+    private static readonly HashSet<string> FontWords = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "libertationsans", "liberation", "sans", "packard", "antique", "chelsea", "festival", "lilly", "monofont",
+        "monofonts", "regular", "bold", "italic",
+    };
+    private static readonly HashSet<string> FunctionWords = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "a", "an", "the", "of", "to", "in", "on", "at", "by", "for", "from", "with", "and", "or", "but", "not", "no",
+        "nor", "is", "are", "was", "were", "be", "been", "being", "am", "do", "does", "did", "have", "has", "had",
+        "will", "would", "can", "could", "should", "shall", "may", "might", "must", "you", "your", "yours", "i", "me",
+        "my", "we", "our", "us", "he", "she", "it", "its", "they", "them", "their", "this", "that", "these", "those",
+        "there", "here", "as", "if", "than", "then", "so", "because", "when", "where", "who", "whom", "which", "what",
+        "how", "why", "all", "any", "some", "more", "most", "other", "such", "only", "own", "same", "too", "very",
+        "just", "also", "into", "over", "under", "after", "before", "about", "against", "between", "through", "during",
+    };
+    private static readonly System.Text.RegularExpressions.Regex RichTagRegex =
+        new(@"<[^>\r\n]{1,120}>", System.Text.RegularExpressions.RegexOptions.Compiled);
 
     public string Id => "unity";
     public string DisplayName => "Unity";
@@ -42,6 +118,8 @@ public sealed class UnityAdapter : IEngineAdapter
         ScanMonoAssemblies(game, options, result, progress, ct);
 
         long scanned = 0;
+        // 同一原文（如 TMP 材质属性、同一句提示）会在多个资源里重复序列化；项目按原文翻译，一次即可。
+        var seen = new HashSet<string>(StringComparer.Ordinal);
         foreach (var (path, isBundle) in sources)
         {
             ct.ThrowIfCancellationRequested();
@@ -80,7 +158,7 @@ public sealed class UnityAdapter : IEngineAdapter
                         scanned += chunk.Length;
                         var rel = $"unity|{name}#块{index++}";
                         int before = result.Segments.Count;
-                        ScanBytes(chunk, rel, options, result);
+                        ScanBytes(chunk, rel, options, result, seen, false);
                         result.FilesScanned++;
                         var added = result.Segments.Count - before;
                         if (added > 0) progress?.Report($"{rel}：{added} 条");
@@ -92,7 +170,10 @@ public sealed class UnityAdapter : IEngineAdapter
                     if (scanned + bytes.Length > MaxScanBytes) bytes = bytes[..(int)Math.Max(0, MaxScanBytes - scanned)];
                     scanned += bytes.Length;
                     int before = result.Segments.Count;
-                    ScanBytes(bytes, "unity|" + name, options, result);
+                    // Unity 的场景/关卡序列化文件叫 level0、level1…（无扩展名），TMP m_text 与剧情 UI 在这里；
+                    // 它们不像普通 .assets 那样满是 Shader 属性，用稍宽的“场景自然语言”规则。
+                    var sceneFile = System.Text.RegularExpressions.Regex.IsMatch(name, @"^level\d+$");
+                    ScanBytes(bytes, "unity|" + name, options, result, seen, sceneFile);
                     result.FilesScanned++;
                     var added = result.Segments.Count - before;
                     if (added > 0) progress?.Report($"{name}：{added} 条");
@@ -167,12 +248,27 @@ public sealed class UnityAdapter : IEngineAdapter
                 }
                 catch { }
             }
+            // 桌面 Unity 把场景序列化在 *_Data/levelN（无扩展名）。只收严格的 level<数字>，不碰 config/资源旁的杂项。
+            foreach (var dir in dirs.Distinct())
+            {
+                try
+                {
+                    foreach (var f in Directory.EnumerateFiles(dir, "level*", SearchOption.TopDirectoryOnly))
+                    {
+                        var fn = Path.GetFileName(f);
+                        if (!System.Text.RegularExpressions.Regex.IsMatch(fn, @"^level\d+$")) continue;
+                        if (seen.Add(Path.GetFullPath(f))) list.Add((f, false));
+                    }
+                }
+                catch { }
+            }
         }
         return list;
     }
 
-    /// <summary>扫"u32 长度 + UTF-8"字符串（Unity 的 string 序列化格式）。</summary>
-    private static void ScanBytes(byte[] data, string rel, ExtractionOptions options, ExtractionResult result)
+    /// <summary>扫"u32 长度 + UTF-8"字符串（Unity 的 string 序列化格式）。<paramref name="sceneFile"/> 为 levelN 场景文件。</summary>
+    private static void ScanBytes(byte[] data, string rel, ExtractionOptions options, ExtractionResult result,
+        HashSet<string> seen, bool sceneFile)
     {
         var span = data.AsSpan();
         var strict = new UTF8Encoding(false, throwOnInvalidBytes: true);
@@ -187,8 +283,20 @@ public sealed class UnityAdapter : IEngineAdapter
             catch (DecoderFallbackException) { continue; }
             if (text.IndexOf('\0') >= 0) continue;
 
-            if (!LooksLikeProse(text) || !TextFilter.ShouldTranslate(text, options)) continue;
-            if (LooksLikeUnityNoise(text)) continue;
+            var knownUi = IsKnownUiLabel(text);
+            if (!knownUi)
+            {
+                if (sceneFile)
+                {
+                    if (!LooksLikeSceneText(text)) continue;
+                }
+                else
+                {
+                    if (!LooksLikeProse(text) || LooksLikeUnityNoise(text)) continue;
+                }
+            }
+            if (!TextFilter.ShouldTranslate(text, options)) continue;
+            if (!seen.Add(text.Trim())) continue;
 
             result.Segments.Add(new Segment
             {
@@ -202,17 +310,85 @@ public sealed class UnityAdapter : IEngineAdapter
         }
     }
 
-    /// <summary>Unity 引擎内部/资源路径/类型名，不是剧情。</summary>
+    private static string NormalizeUiLabel(string s)
+    {
+        var t = s.Trim().TrimEnd(':', '：', '.', '…', '!', '！', '?', '？', ' ');
+        t = System.Text.RegularExpressions.Regex.Replace(t, @"\s+", " ").Trim();
+        return t.ToLowerInvariant();
+    }
+
+    /// <summary>是否明确在按钮/菜单短标签白名单里（大小写不敏感、忽略结尾冒号/句点）。</summary>
+    private static bool IsKnownUiLabel(string s)
+    {
+        if (s.Length > 48) return false;
+        var raw = s.Trim();
+        if (ShortUiLabels.Contains(NormalizeUiLabel(raw))) return true;
+        // 选项按钮 / 存档槽 / 分辨率这类格式固定的 UI 文案（不要把任意带数字的短串都收进来）
+        if (System.Text.RegularExpressions.Regex.IsMatch(raw, @"^(?:option|slot)\s+[A-Za-z0-9]$", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+            return true;
+        if (System.Text.RegularExpressions.Regex.IsMatch(raw, @"^\d+\.\s*(?:empty|new|empty slot|no data)$", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+            return true;
+        if (System.Text.RegularExpressions.Regex.IsMatch(raw, @"^\d{3,4}\s*[x×]\s*\d{3,4}(?:\s*@\s*\d+\s*Hz)?$", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+            return true;
+        return false;
+    }
+
+    private static string CleanWord(string w)
+        => w.Trim(' ', '.', ',', ';', ':', '!', '?', '(', ')', '[', ']', '{', '}', '"', '\'', '…', '-', '–', '—').ToLowerInvariant();
+
+    /// <summary>TMP 富文本整段判定/场景文案判定时去掉 &lt;color&gt;&lt;size&gt;&lt;sprite&gt; 标签，只用于判自然语言；原文（key）仍保留标签。</summary>
+    private static string StripRichTags(string s) => RichTagRegex.Replace(s, " ");
+
+    /// <summary>Unity 引擎内部/资源路径/类型名/TMP·Shader 属性名，不是剧情。</summary>
     private static bool LooksLikeUnityNoise(string s)
     {
+        if (IsKnownUiLabel(s)) return false;
         if (s.StartsWith("UnityEngine.") || s.StartsWith("UnityEditor.") || s.StartsWith("Assets/") ||
             s.StartsWith("Packages/") || s.StartsWith("Library/") || s.StartsWith("resources/") ||
-            s.StartsWith("m_") || s.Contains(".cs") && s.Length < 40)
+            s.StartsWith("m_") || s.StartsWith("TextMeshPro/") || s.Contains(".cs") && s.Length < 40)
             return true;
         if (s.Contains("://") || s.Contains("\\")) return true;
+        if (s.EndsWith("/", StringComparison.Ordinal) || s.Contains(", Assembly-", StringComparison.Ordinal)) return true;
+        if (s.Contains(" SDF", StringComparison.Ordinal)) return true;   // LiberationSans SDF / Chelsea SDF Atlas…
+        var split = s.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (split.Length <= 6 && (s.Contains("Atlas", StringComparison.Ordinal) || s.Contains("Material", StringComparison.Ordinal))) return true;
+        if (System.Text.RegularExpressions.Regex.IsMatch(s, @"[a-z]\.[a-z]")) return true;
         // GUID / 16 进制串
         if (s.Length >= 32 && s.All(c => Uri.IsHexDigit(c))) return true;
-        // 全大写常量 / 类型名（PureCamelCase 且无空格）
+        // 对象名里的短括号后缀："tile (g)" / "Text (TMP)" / "Info Text (1)"
+        if (System.Text.RegularExpressions.Regex.IsMatch(s, @"\([^)]{1,4}\)")) return true;
+        if (split.Length >= 1)
+        {
+            if (System.Text.RegularExpressions.Regex.IsMatch(split[0], @"^[A-Za-z]-")) return true;  // B-end turn / T-u …
+            foreach (var rawWord in split)
+            {
+                var cw = rawWord.Trim('.', ',', ';', ':', '!', '?', '"', '\'', '(', ')');
+                if (cw.Length != 1 || !char.IsLetter(cw[0])) continue;
+                if (cw[0] is 'I' or 'i' or 'A' or 'a') continue;
+                return true;   // "B - exit" / "F care" / "b card b" / "r door"
+            }
+            var low = split.Select(CleanWord).ToArray();
+            var first = low[0];
+            var endsPunct = s.TrimEnd().EndsWith('.') || s.TrimEnd().EndsWith('!') || s.TrimEnd().EndsWith('?') ||
+                            s.TrimEnd().EndsWith('…') || s.TrimEnd().EndsWith(':') || s.TrimEnd().EndsWith('：');
+            var hasFunction = low.Any(w => FunctionWords.Contains(w));
+            // Text cost / card Image / deck cards / score Text / guest chip …
+            if (split.Length <= 6 && ControlPrefixes.Contains(first) && !hasFunction && !endsPunct) return true;
+            // TMP fallback emoji 纹理名：Grinning face / Smiling face with smiling eyes / Face with tears of joy
+            if ((first == "face" || first == "grinning" || first == "smiling") && split.Length <= 7 &&
+                (s.Contains("face", StringComparison.OrdinalIgnoreCase) || s.Contains("joy", StringComparison.OrdinalIgnoreCase)))
+                return true;
+            // Face Color / Stencil Comparison / Scale X / Default Style Sheet / Bevel Offset …
+            if (low.Length >= 2 && low.All(lw => lw.Length > 0 && (PropertyWords.Contains(lw) || ControlWords.Contains(lw) || FontWords.Contains(lw))))
+                return true;
+            var props = low.Count(lw => PropertyWords.Contains(lw));
+            if (props >= 2 && !endsPunct) return true;
+            // 标题式材质/字体/对象名（Liberation Sans / Packard Antique / Main Camera / Music Source）：无虚词、无句末标点的短标题串
+            if (split.Length <= 6 && !hasFunction && !endsPunct &&
+                split.All(t => t.Length > 0 && (char.IsUpper(t[0]) || char.IsDigit(t[0]))))
+                return true;
+        }
+        // 全大写常量 / 类型名（PureCamelCase 且无空格）；UI 白名单在上面已经放行
         if (!s.Any(char.IsWhiteSpace))
         {
             if (s.All(c => char.IsUpper(c) || char.IsDigit(c) || c == '_')) return true;
@@ -225,40 +401,86 @@ public sealed class UnityAdapter : IEngineAdapter
     }
 
     /// <summary>
+    /// levelN 场景/关卡序列化文件里的自然语言候选：TMP 富文本多行正文、多行纯文本、句子/帮助/提示、短 UI 白名单。
+    /// 刻意不放开裸标识符、对象名、时长:说话人:台词 对话脚本（后者需按显示串解析，见报告）。
+    /// </summary>
+    private static bool LooksLikeSceneText(string s)
+    {
+        var raw = s.Trim();
+        if (raw.Length < 2 || raw.Length > 2000) return false;
+        if (IsKnownUiLabel(raw)) return true;
+        if (raw.Contains("{0}") || raw.Contains("{1}") || raw.Contains("=>") || raw.Contains("::") || raw.Contains("://")) return false;
+        if (raw[0] == '<' && raw.Contains('>'))
+        {
+            var plain = StripRichTags(raw);
+            var lines = plain.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            var joined = string.Join(" ", lines);
+            var letters = joined.Count(char.IsLetter);
+            if (letters < 16) return false;
+            if (lines.Length >= 2 || joined.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length >= 4)
+                return !LooksLikeUnityNoise(raw);
+            return false;
+        }
+        if (raw.Contains('\n') || raw.Contains('\r'))
+        {
+            var joined = string.Join(" ", raw.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+            return joined.Count(char.IsLetter) >= 24 && !LooksLikeUnityNoise(raw);
+        }
+        if (!LooksLikeProse(raw) || LooksLikeUnityNoise(raw)) return false;
+        var words = raw.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var hasFunc = words.Any(w => FunctionWords.Contains(CleanWord(w)));
+        var endsPunct = raw.TrimEnd().EndsWith('.') || raw.TrimEnd().EndsWith('!') || raw.TrimEnd().EndsWith('?') ||
+                        raw.TrimEnd().EndsWith('…') || raw.TrimEnd().EndsWith(':') || raw.TrimEnd().EndsWith('：');
+        var letters2 = raw.Count(char.IsLetter);
+        if (endsPunct && words.Length >= 3 && letters2 >= 12) return true;
+        if (letters2 >= 20 && words.Length >= 4 && (hasFunc || endsPunct)) return true;
+        if (endsPunct && words.Length >= 2 && letters2 >= 20) return true;
+        if (letters2 >= 28 && hasFunc && words.Length >= 5) return true;
+        return false;
+    }
+
+    /// <summary>
     /// 像自然语言。Unity 的二进制数据里"随便 4 个字节当长度"也能解出可打印串，
     /// 所以这里比 Godot 那边严得多：要么有 CJK，要么是"多个词 + 高字母占比 + 有元音"。
+    /// TMP 富文本（以 &lt;color&gt;/&lt;size&gt;/&lt;sprite&gt; 开头）先剥标签再判定，原文保留标签供 XUnity 精确匹配。
     /// </summary>
     private static bool LooksLikeProse(string s)
     {
         if (s.Length < MinStringLength) return false;
         if (s.Contains('\uFFFD') || s.Contains('\u0000')) return false;
-        if (!char.IsLetter(s[0]) && s[0] != '"' && s[0] != '\'' && s[0] != '[') return false;
+        var candidate = s;
+        if (s[0] == '<')
+        {
+            candidate = System.Text.RegularExpressions.Regex.Replace(StripRichTags(s), @"[ \t]+", " ").Trim();
+            if (candidate.Length < MinStringLength) return false;
+        }
+        if (!char.IsLetter(candidate[0]) && candidate[0] != '"' && candidate[0] != '\'' && candidate[0] != '[') return false;
 
         // 太长的字符重复（"NNNNNNN"）基本是压缩数据
         char prev = '\0';
         int run = 0;
-        foreach (var c in s)
+        foreach (var c in candidate)
         {
             if (c == prev) { if (++run >= 4) return false; }
             else { run = 1; prev = c; }
         }
 
-        var letters = s.Count(char.IsLetter);
+        var letters = candidate.Count(char.IsLetter);
         if (letters < 3) return false;
-        if (letters < s.Length * 0.6) return false;
+        if (letters < candidate.Length * 0.6) return false;
 
         // CJK：直接算文案
-        if (s.Count(c => c >= '\u3040' && c <= '\u30ff' || c >= '\u4e00' && c <= '\u9fff') >= 2)
+        if (candidate.Count(c => c >= '\u3040' && c <= '\u30ff' || c >= '\u4e00' && c <= '\u9fff') >= 2)
             return true;
 
         // 拉丁：至少两个词，且含元音（排除 "4HYbovxyyy" 这种）
-        var words = s.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+        var words = candidate.Split(' ', StringSplitOptions.RemoveEmptyEntries)
                      .Count(w => w.Count(char.IsLetter) >= 1);
         if (words < 2) return false;
-        var hasVowel = s.Any(c => "aeiouAEIOU".Contains(c));
+        var hasVowel = candidate.Any(c => "aeiouAEIOU".Contains(c));
         if (!hasVowel) return false;
-        // 大写占比过高（如 "BHYBOVXY"）不像句子
-        var upper = s.Count(char.IsUpper);
+        // 大写占比过高（如 "BHYBOVXY"）不像句子；已知 UI 白名单在调用处已绕过
+        var upper = candidate.Count(char.IsUpper);
         return upper <= letters * 0.6;
     }
 
@@ -450,7 +672,8 @@ public sealed class UnityAdapter : IEngineAdapter
         ExtractionResult result, HashSet<string> seen)
     {
         var text = raw.Trim('\r', '\n', '\t', ' ');
-        if (text.Length < 8 || text.Length > 400) return;
+        if (text.Length < 2 || text.Length > 400) return;
+        if (!IsKnownUiLabel(text) && text.Length < 8) return;
         if (!LooksLikeMonoDialogue(text, options)) return;
         if (!seen.Add(text)) return;
         result.Segments.Add(new Segment
@@ -466,6 +689,8 @@ public sealed class UnityAdapter : IEngineAdapter
     /// <summary>是否为"给人看"的文案：过滤类型名/路径/键名/代码/技术名。</summary>
     private static bool LooksLikeMonoDialogue(string text, ExtractionOptions options)
     {
+        // 短 UI 标签（Quit/Continue/New Game/Settings…）在 C# 字面量里也常见；只对明确白名单放开短/全大写限制。
+        if (IsKnownUiLabel(text)) return TextFilter.ShouldTranslate(text, options);
         if (text.Contains('/') && !text.Contains(' ')) return false;
         if (text.Contains('\\') || text.Contains("::") || text.Contains("=>")) return false;
         // 日志/异常模板："{0} is not registered"、"ObjectPool: {0} object pooled" 这类不是剧情

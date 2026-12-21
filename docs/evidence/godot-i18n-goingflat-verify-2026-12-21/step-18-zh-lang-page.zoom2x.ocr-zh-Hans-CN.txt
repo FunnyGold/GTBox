@@ -1,0 +1,16 @@
+ENGINE=zh-Hans-CN
+TEXT=〖 0 〕 0@泓 0 文 0 ： ． PHONE SETTINGS （ 中 〕 汉 化 测 试 文 本 ： Language English Tü rkge Deutsch 0 Portugu@s (BrasiI) PYCCKVIVI Espafi01 〖 中 〗 汉 化 测 试 文 本 ： Back 0 0 0
+BOX	100	86	507	31	〖 0 〕 0@泓 0 文 0 ： ． PHONE SETTINGS
+BOX	142	227	832	92	（ 中 〕 汉 化 测 试 文 本 ：
+BOX	82	416	407	92	Language
+BOX	128	633	166	51	English
+BOX	125	790	155	55	Tü rkge
+BOX	128	1104	184	42	Deutsch
+BOX	32	1245	24	24	0
+BOX	128	1259	410	53	Portugu@s (BrasiI)
+BOX	128	1422	192	48	PYCCKVIVI
+BOX	128	1574	182	52	Espafi01
+BOX	310	1720	537	45	〖 中 〗 汉 化 测 试 文 本 ： Back
+BOX	1005	418	24	24	0
+BOX	1005	1342	43	39	0
+BOX	1081	1483	22	22	0

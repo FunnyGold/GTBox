@@ -1,0 +1,17 @@
+ENGINE=en-US
+TEXT=Going Flat 2228 A PHONE STRY GOING FLAT New game Saves Load a save or replay any day Settings Desk mode O Language Quit Support on Patreon vO.4.O • Patreon
+BOX	38	11	54	12	Going Flat
+BOX	30	48	43	16	2228
+BOX	39	123	92	12	A PHONE STRY
+BOX	44	187	252	87	GOING
+BOX	45	307	204	86	FLAT
+BOX	224	579	116	21	New game
+BOX	114	653	66	17	Saves
+BOX	114	679	215	15	Load a save or replay any day
+BOX	111	747	91	22	Settings
+BOX	96	829	123	17	Desk mode
+BOX	298	739	21	22	O
+BOX	353	748	108	21	Language
+BOX	384	828	46	19	Quit
+BOX	202	907	190	19	Support on Patreon
+BOX	223	959	116	11	vO.4.O • Patreon

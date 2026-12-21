@@ -1,0 +1,10 @@
+GTBox M4 高频替换运行内存单点观测（非泄漏曲线；以 hook_stats 分配/复用/释放计数为主证据）
+时间：2026-12-21 22:46+08（进程启动时间记录 22:46:02）
+目标：pid 45844，隔离 Mobhent.exe (Godot 4.7.2, 477,538,104 B)
+映射来源：tools/compat-godot-native/examples/m4-472-clock-zh.map（--map-file）
+观测时：正在运行，capture.jsonl 实时 562 行，captured=303，applied=259
+Process.WorkingSet64 ≈ 618.7 MiB
+Process.PrivateMemorySize64 ≈ 727.6 MiB
+结论边界：整个游戏进程含引擎/资源/地图缓存，单点内存不能证明泄漏趋势；最终以脚本结束时 hook_stats 的
+pinned_allocations=2, pinned_reuses=269, pinned_release_decremented=2, pinned_release_left_to_engine=2
+以及 315/315 捕获、271/271 应用、0 drop、alive/unload 存活说明缓存复用与引用归还行为。

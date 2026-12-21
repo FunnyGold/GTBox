@@ -1,0 +1,7 @@
+ENGINE=zh-Hans-CN
+TEXT=Mogitate Bearing Fruit VI 刀 1 继 续 游 戏 i 选 项 回 想 模 式 阅 读 我
+BOX	35	8	184	11	Mogitate Bearing Fruit VI 刀 1
+BOX	920	542	214	38	继 续 游 戏 i
+BOX	952	604	60	30	选 项
+BOX	922	662	123	30	回 想 模 式
+BOX	937	720	92	30	阅 读 我

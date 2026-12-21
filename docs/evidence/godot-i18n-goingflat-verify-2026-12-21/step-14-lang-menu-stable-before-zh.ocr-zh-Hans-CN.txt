@@ -1,0 +1,17 @@
+ENGINE=zh-Hans-CN
+TEXT=Going Flat 22 ： 四 PHONE SETTINGS Langu age Türkqe Deutsch Portugués (Brasil) PYCCKL'th EspafioI 0 Franqais 日 本 語 简 体 中 文 Back 0
+BOX	38	11	54	12	Going Flat
+BOX	30	48	43	16	22 ： 四
+BOX	40	98	99	13	PHONE SETTINGS
+BOX	41	142	203	47	Langu age
+BOX	63	210	80	24	Türkqe
+BOX	64	368	94	18	Deutsch
+BOX	64	444	206	25	Portugués (Brasil)
+BOX	64	524	98	24	PYCCKL'th
+BOX	64	603	90	23	EspafioI
+BOX	29	629	17	17	0
+BOX	64	681	97	24	Franqais
+BOX	66	757	68	22	日 本 語
+BOX	64	836	94	21	简 体 中 文
+BOX	255	922	54	17	Back
+BOX	450	976	11	11	0

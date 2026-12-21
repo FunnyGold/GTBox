@@ -1,0 +1,11 @@
+ENGINE=zh-Hans-CN
+TEXT=PokeBreeder POKE BREEDERO T 已 Oemo d@铌 I PRESS STRRT Patreon 目 日 characters in this game 已 r 已 + ． Üiscord
+BOX	35	8	83	9	PokeBreeder
+BOX	168	213	318	85	POKE
+BOX	181	304	329	51	BREEDERO
+BOX	277	386	105	19	T 已 Oemo
+BOX	315	421	49	15	d@铌 I
+BOX	264	589	131	19	PRESS STRRT
+BOX	87	727	84	19	Patreon
+BOX	451	727	375	23	目 日 characters in this game 已 r 已 + ．
+BOX	1126	727	78	19	Üiscord

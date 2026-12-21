@@ -1,0 +1,21 @@
+ENGINE=zh-Hans-CN
+TEXT=Going Flat 22 ： 四 〖 0 〕 以 生 0 0 ： PHONE SETTINGS 中 汉 化 测 试 文 本 ： 0 Language 0 English 0 、 Tü rkqe Deutsch portu gu@s (Brasil) 0 PYCCK14L4 Espaä01 〔 中 〗 汉 化 测 试 文 本 ： Back 0
+BOX	38	11	54	12	Going Flat
+BOX	30	48	43	16	22 ： 四
+BOX	50	103	143	16	〖 0 〕 以 生 0 0 ：
+BOX	204	106	100	12	PHONE SETTINGS
+BOX	92	175	39	44	中
+BOX	185	175	302	46	汉 化 测 试 文 本 ：
+BOX	119	238	18	18	0
+BOX	41	268	203	46	Language
+BOX	366	284	10	10	0
+BOX	64	377	83	25	English
+BOX	34	413	14	11	0 、
+BOX	63	455	77	27	Tü rkqe
+BOX	64	612	92	21	Deutsch
+BOX	64	689	205	27	portu gu@s (Brasil)
+BOX	43	730	17	16	0
+BOX	64	771	96	24	PYCCK14L4
+BOX	64	847	91	26	Espaä01
+BOX	155	920	269	22	〔 中 〗 汉 化 测 试 文 本 ： Back
+BOX	510	511	13	13	0

@@ -39,21 +39,35 @@ static volatile LONG g_hook_guard = 0;
 static BYTE* g_hook_page = nullptr;
 static HANDLE g_frozen_handles[512]{};
 static DWORD g_frozen_count = 0;
+// M4：每个映射槽最多缓存一个自建 Godot String 缓冲区，反复回填复用，不在热路径持续泄漏。
+// 卸载停止世界阶段归还本桥持有的那份初始引用；若 Label 仍持有（refcount 余量>0），由引擎之后自行释放。
+static volatile LONG64 g_pinned_data[GTBOX_MAP_MAX]{};
+static volatile LONG g_pinned_allocations = 0;
+static volatile LONG g_pinned_reuses = 0;
+static volatile LONG g_pinned_release_decremented = 0;
+static volatile LONG g_pinned_release_zero_freed = 0;
+static volatile LONG g_pinned_release_left_to_engine = 0;
 
 static const unsigned char kAddPrologue[] = { 0x41,0x57,0x41,0x56,0x41,0x55,0x41,0x54,0x55,0x57,0x56,0x53,0x48,0x81,0xEC,0xC8,0x00,0x00,0x00 };
 static const unsigned char kAppendPrologue[] = { 0x41,0x57,0x41,0x56,0x41,0x55,0x41,0x54,0x55,0x57,0x56,0x53,0x48,0x81,0xEC,0xF8,0x02,0x00,0x00 };
 static const unsigned char kSetPrologue[] = { 0x53,0x48,0x83,0xEC,0x30,0x49,0x89,0xD0,0x48,0x8B,0x12,0x48,0x89,0xCB };
 static const unsigned char kLabelSetPrologue[] = { 0x41,0x56,0x57,0x56,0x53,0x48,0x83,0xEC,0x48,0x48,0x89,0xCB,0x48,0x8D,0x89,0xD8,0x07,0x00,0x00 };
-static HookSlot g_hooks[4] = {
+// Godot 4.7.2 stable (Mobhent.exe image 0x69B8000): Label::set_text RVA 0x18911d0。
+// 入口前14字节恰为完整指令边界：push r15/r14/rdi/rsi/rbx; sub rsp,40; mov rbx,rcx。
+static const unsigned char kLabel472Prologue[] = { 0x41,0x57,0x41,0x56,0x57,0x56,0x53,0x48,0x83,0xEC,0x40,0x48,0x89,0xCB };
+static const int kHookCount = 5;
+static HookSlot g_hooks[kHookCount] = {
     { "RichTextLabel::add_text", "add_text", 0x17c1070, kAddPrologue, sizeof(kAddPrologue), {}, nullptr, 0, 0 },
     { "RichTextLabel::append_text", "append_text", 0x17d88d0, kAppendPrologue, sizeof(kAppendPrologue), {}, nullptr, 0, 0 },
     { "RichTextLabel::set_text", "set_text", 0x17e1ed0, kSetPrologue, sizeof(kSetPrologue), {}, nullptr, 0, 0 },
     { "Label::set_text", "label_set_text", 0x170be30, kLabelSetPrologue, sizeof(kLabelSetPrologue), {}, nullptr, 0, 0 },
+    { "Label::set_text (Godot 4.7.2)", "label_set_text", 0x18911d0, kLabel472Prologue, sizeof(kLabel472Prologue), {}, nullptr, 0, 0 },
 };
 
 // 已知目标：Godot 4.6.0 x64 release 模板（pone.exe 104,437,248 B，PE ImageBase 0x140000000）。
 // 运行时只按 RVA 定位；不依赖 ASLR 后的固定基址。
 static const DWORD kGodot460ImageSize = 105877504u;
+static const DWORD kMobhent472ImageSize = 0x69B8000u; // 110,854,144 B，Godot 4.7.2.stable.official
 
 static void json_escape(const wchar_t* in, wchar_t* out, size_t cap) {
     size_t j = 0;
@@ -280,7 +294,16 @@ static const void* capture_prepare(HookSlot& h, void* self, const void* str_obj,
                 if (!m.enabled || m.from_len != orig_len || m.from_len >= GTBOX_MAP_FROM_MAX ||
                     m.to_len == 0 || m.to_len >= GTBOX_MAP_TO_MAX) continue;
                 if (memcmp(m.from, orig_utf8, orig_len) != 0) continue;
-                uint64_t data = make_pinned_godot_string_utf8(m.to, m.to_len);
+                uint64_t data = (uint64_t)gtbox_atomic_load64(&g_pinned_data[i]);
+                if (data) {
+                    InterlockedIncrement(&g_pinned_reuses); // 同一映射复用同一合法 String 缓冲区
+                } else {
+                    data = make_pinned_godot_string_utf8(m.to, m.to_len);
+                    if (data) {
+                        InterlockedExchange64(&g_pinned_data[i], (LONG64)data);
+                        InterlockedIncrement(&g_pinned_allocations);
+                    }
+                }
                 if (data) {
                     *out_custom_data = (ULONG_PTR)data;
                     publish_slot(GTBOX_EV_APPLIED, hidx, i, self_addr, arg_addr, m.to, m.to_len, tick);
@@ -305,6 +328,7 @@ static void HookAddText(void* self, const void* str);
 static void HookAppendText(void* self, const void* str);
 static void HookSetText(void* self, const void* str);
 static void HookLabelSetText(void* self, const void* str);
+static void HookMobhentLabelSetText(void* self, const void* str);
 
 static bool install_one(HookSlot& h, BYTE* module_base, void* detour) {
     BYTE* target = module_base + h.rva;
@@ -314,7 +338,7 @@ static bool install_one(HookSlot& h, BYTE* module_base, void* detour) {
     // 跳板：搬迁原始序言 + FF25 00000000 [target+len]。
     BYTE* tr = g_hook_page + (DWORD)(h.rva & 0x3FFF) * 0 + 0x100 * (&h - g_hooks) + 0x80;
     // 简单分配到页内槽位，避免复杂指针算术。
-    for (int i = 0; i < 4; ++i) if (&g_hooks[i] == &h) tr = g_hook_page + 0x100 * i;
+    for (int i = 0; i < kHookCount; ++i) if (&g_hooks[i] == &h) tr = g_hook_page + 0x100 * i;
     memcpy(tr, h.saved, h.expected_len);
     BYTE* p = tr + h.expected_len;
     p[0]=0xFF; p[1]=0x25; p[2]=0; p[3]=0; p[4]=0; p[5]=0;
@@ -340,6 +364,25 @@ static bool install_one(HookSlot& h, BYTE* module_base, void* detour) {
 
 static volatile LONG g_restore_threads = 0;
 static volatile LONG g_restore_attempts = 0;
+
+// 只在同进程其它线程已挂起、原入口字节已恢复、g_in_hook==0 时调用：归还桥持有的 pinned 引用。
+static void release_pinned_buffers_locked() {
+    for (uint32_t i = 0; i < GTBOX_MAP_MAX; ++i) {
+        ULONG_PTR data = (ULONG_PTR)InterlockedExchange64(&g_pinned_data[i], 0);
+        if (!data) continue;
+        unsigned char* base = (unsigned char*)(data - 32);
+        // CowData<char32_t> 实测 refcount 为 base 起始的 64 位原子计数；我们只减掉自己持有的那1份。
+        LONG64 before = InterlockedExchangeAdd64((volatile LONG64*)base, -1);
+        InterlockedIncrement(&g_pinned_release_decremented);
+        if (before == 1) {
+            free(base); // 减前仅剩本桥1份，之后无引擎引用；此块由本桥 calloc 分配
+            InterlockedIncrement(&g_pinned_release_zero_freed);
+        } else if (before > 1) {
+            // 减后仍>=1：Label（或引擎副本）持有剩余引用，块保持有效，最终由引擎最后一个引用的 _unref 释放。
+            InterlockedIncrement(&g_pinned_release_left_to_engine);
+        } // before<=0 为不可能的正常状态：不 free，避免误释放。
+    }
+}
 
 static void suspend_other_threads() {
     g_frozen_count = 0;
@@ -388,7 +431,7 @@ static bool uninstall_all_hooks() {
     InterlockedExchange(&g_restore_threads, (LONG)g_frozen_count);
     InterlockedExchange(&g_restore_attempts, attempt);
     HMODULE base = GetModuleHandleW(nullptr);
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < kHookCount; ++i) {
         HookSlot& h = g_hooks[i];
         if (!InterlockedCompareExchange(&h.installed, 0, 1)) continue;
         BYTE* target = (BYTE*)base + h.rva;
@@ -400,29 +443,35 @@ static bool uninstall_all_hooks() {
             VirtualProtect(target, h.expected_len, old, &dummy);
         }
     }
+    release_pinned_buffers_locked(); // 线程仍全部挂起且入口已恢复，安全归还自建 String 的初始引用
     resume_other_threads();
     InterlockedExchange(&g_hook_active, 0);
     return true;
 }
 
 static void emit_hook_stats() {
-    wchar_t extra[1024]{};
+    wchar_t extra[1536]{};
     LONG64 produced_captured = g_shm ? gtbox_atomic_load64(&g_shm->produced_captured) : 0;
     LONG64 produced_applied = g_shm ? gtbox_atomic_load64(&g_shm->produced_applied) : 0;
     LONG64 dropped = g_shm ? gtbox_atomic_load64(&g_shm->dropped_full) : 0;
     LONG64 qtotal = g_shm ? gtbox_atomic_load64(&g_shm->qpc_total) : 0;
     LONG64 qmax = g_shm ? gtbox_atomic_load64(&g_shm->qpc_max) : 0;
     LONG64 qsamples = g_shm ? gtbox_atomic_load64(&g_shm->qpc_samples) : 0;
-    swprintf(extra, 1024,
+    swprintf(extra, 1536,
         L"\"x64_pe\":true,\"capture_events\":%lld,\"shm_attached\":%d,\"produced_applied\":%lld,\"dropped_full\":%lld,"
         L"\"qpc_total\":%lld,\"qpc_max\":%lld,\"qpc_samples\":%lld,\"restore_threads_suspended\":%ld,\"restore_quiesce_attempts\":%ld,"
         L"\"hooks_installed\":%ld,\"add_text_calls\":%ld,"
-        L"\"append_text_calls\":%ld,\"set_text_calls\":%ld,\"label_set_text_calls\":%ld,\"hook_guard\":%ld",
+        L"\"append_text_calls\":%ld,\"set_text_calls\":%ld,\"label_set_text_calls\":%ld,\"mobhent_label_set_text_calls\":%ld,"
+        L"\"pinned_allocations\":%ld,\"pinned_reuses\":%ld,\"pinned_release_decremented\":%ld,\"pinned_release_zero_freed\":%ld,\"pinned_release_left_to_engine\":%ld,\"hook_guard\":%ld",
         produced_captured, g_shm ? 1 : 0, produced_applied, dropped, qtotal, qmax, qsamples,
         InterlockedCompareExchange(&g_restore_threads, 0, 0), InterlockedCompareExchange(&g_restore_attempts, 0, 0),
         InterlockedCompareExchange(&g_hook_active, 0, 0),
         InterlockedCompareExchange(&g_hooks[0].calls, 0, 0), InterlockedCompareExchange(&g_hooks[1].calls, 0, 0),
         InterlockedCompareExchange(&g_hooks[2].calls, 0, 0), InterlockedCompareExchange(&g_hooks[3].calls, 0, 0),
+        InterlockedCompareExchange(&g_hooks[4].calls, 0, 0),
+        InterlockedCompareExchange(&g_pinned_allocations, 0, 0), InterlockedCompareExchange(&g_pinned_reuses, 0, 0),
+        InterlockedCompareExchange(&g_pinned_release_decremented, 0, 0), InterlockedCompareExchange(&g_pinned_release_zero_freed, 0, 0),
+        InterlockedCompareExchange(&g_pinned_release_left_to_engine, 0, 0),
         InterlockedCompareExchange(&g_hook_guard, 0, 0));
     emit_event(L"hook_stats", extra);
 }
@@ -440,10 +489,6 @@ static void install_known_text_hooks() {
     wchar_t exe_name[MAX_PATH]{};
     const wchar_t* slash = wcsrchr(exe_path, L'\\');
     lstrcpynW(exe_name, slash ? slash + 1 : exe_path, MAX_PATH);
-    if (_wcsicmp(exe_name, L"pone.exe") != 0) {
-        emit_event(L"hooks_skipped", L"\"reason\":\"bundle_not_registered_for_this_executable\"");
-        return;
-    }
     HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPMODULE | TH32CS_SNAPMODULE32, GetCurrentProcessId());
     MODULEENTRY32W me{}; me.dwSize = sizeof(me);
     DWORD image_size = 0;
@@ -451,29 +496,51 @@ static void install_known_text_hooks() {
         if (Module32FirstW(snap, &me)) image_size = (DWORD)me.modBaseSize;
         CloseHandle(snap);
     }
-    if (image_size != kGodot460ImageSize) {
-        emit_event(L"hooks_skipped", L"\"reason\":\"image_size_not_godot_4_6_0_bucket\"");
+    // 版本分桶严格按 exe 名 + 运行时映像大小选择；未知组合 fail-closed。
+    int bucket = -1;
+    if (_wcsicmp(exe_name, L"pone.exe") == 0 && image_size == kGodot460ImageSize) bucket = 0;
+    else if (_wcsicmp(exe_name, L"Mobhent.exe") == 0 && image_size == kMobhent472ImageSize) bucket = 1;
+    else {
+        wchar_t extra[256]{};
+        swprintf(extra, 256, L"\"reason\":\"unregistered_executable_or_image_size\",\"image_size\":%lu", (unsigned long)image_size);
+        emit_event(L"hooks_skipped", extra);
         return;
     }
     g_hook_page = (BYTE*)VirtualAlloc(nullptr, 4096, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE);
     if (!g_hook_page) { emit_event(L"hooks_skipped", L"\"reason\":\"trampoline_alloc_failed\""); return; }
     // 一次性安装：任何失败均回滚已安装项并保持游戏原样。
     BYTE* base = (BYTE*)main_mod;
-    BOOL ok0 = install_one(g_hooks[0], base, (void*)&HookAddText);
-    BOOL ok1 = install_one(g_hooks[1], base, (void*)&HookAppendText);
-    BOOL ok2 = install_one(g_hooks[2], base, (void*)&HookSetText);
-    BOOL ok3 = install_one(g_hooks[3], base, (void*)&HookLabelSetText);
-    if (!(ok0 && ok1 && ok2 && ok3)) {
+    if (bucket == 0) {
+        BOOL ok0 = install_one(g_hooks[0], base, (void*)&HookAddText);
+        BOOL ok1 = install_one(g_hooks[1], base, (void*)&HookAppendText);
+        BOOL ok2 = install_one(g_hooks[2], base, (void*)&HookSetText);
+        BOOL ok3 = install_one(g_hooks[3], base, (void*)&HookLabelSetText);
+        if (!(ok0 && ok1 && ok2 && ok3)) {
+            // 只回滚已经改写的项（uninstall 会恢复其原始字节）。
+            InterlockedExchange(&g_hook_active, 1);
+            uninstall_all_hooks();
+            wchar_t extra[160]{};
+            swprintf(extra, 160, L"\"reason\":\"entry_bytes_mismatch\",\"add\":%d,\"append\":%d,\"set\":%d,\"label_set\":%d", ok0, ok1, ok2, ok3);
+            emit_event(L"hooks_skipped", extra);
+            return;
+        }
+        InterlockedExchange(&g_hook_active, 1);
+        emit_event(L"hooks_installed", L"\"bucket\":\"godot_4_6_0_x64\",\"add_rva\":\"0x17c1070\",\"append_rva\":\"0x17d88d0\",\"set_rva\":\"0x17e1ed0\",\"label_set_rva\":\"0x170be30\"");
+        return;
+    }
+    // bucket 1: Godot 4.7.2.stable.official / Mobhent.exe，仅先装已由绑定锚点核验的 Label::set_text。
+    BOOL ok4 = install_one(g_hooks[4], base, (void*)&HookMobhentLabelSetText);
+    if (!ok4) {
         // 只回滚已经改写的项（uninstall 会恢复其原始字节）。
         InterlockedExchange(&g_hook_active, 1);
         uninstall_all_hooks();
-        wchar_t extra[128]{};
-        swprintf(extra, 160, L"\"reason\":\"entry_bytes_mismatch\",\"add\":%d,\"append\":%d,\"set\":%d,\"label_set\":%d", ok0, ok1, ok2, ok3);
+        wchar_t extra[160]{};
+        swprintf(extra, 160, L"\"reason\":\"entry_bytes_mismatch\",\"mobhent_label_set\":%d", ok4);
         emit_event(L"hooks_skipped", extra);
         return;
     }
     InterlockedExchange(&g_hook_active, 1);
-    emit_event(L"hooks_installed", L"\"bucket\":\"godot_4_6_0_x64\",\"add_rva\":\"0x17c1070\",\"append_rva\":\"0x17d88d0\",\"set_rva\":\"0x17e1ed0\",\"label_set_rva\":\"0x170be30\"");
+    emit_event(L"hooks_installed", L"\"bucket\":\"godot_4_7_2_mobhent_x64\",\"label_set_rva\":\"0x18911d0\",\"image_size\":110854144");
 }
 
 // 观测/可选回填替换入口：无映射时原样转发；有映射时仅把 rdx 指向自有临时 String，原参数不动。
@@ -504,6 +571,13 @@ __attribute__((noinline)) static void HookLabelSetText(void* self, const void* s
     ULONG_PTR custom = 0;
     const void* orig = capture_prepare(g_hooks[3], self, str, &custom);
     ((void(*)(void*, const void*))g_hooks[3].trampoline)(self, custom ? (const void*)&custom : orig);
+    InterlockedDecrement(&g_in_hook);
+}
+__attribute__((noinline)) static void HookMobhentLabelSetText(void* self, const void* str) {
+    InterlockedIncrement(&g_in_hook);
+    ULONG_PTR custom = 0;
+    const void* orig = capture_prepare(g_hooks[4], self, str, &custom);
+    ((void(*)(void*, const void*))g_hooks[4].trampoline)(self, custom ? (const void*)&custom : orig);
     InterlockedDecrement(&g_in_hook);
 }
 

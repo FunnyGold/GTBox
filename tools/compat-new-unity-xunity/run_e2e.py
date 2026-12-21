@@ -80,6 +80,17 @@ def activate(hwnd):
     return user32.GetForegroundWindow() == hwnd
 
 
+def ensure_foreground(hwnd, tries=4):
+    """其他并行任务/桌面窗口可能抢前台；截图前多试几次激活，避免截到别的窗口。"""
+    for i in range(tries):
+        if activate(hwnd):
+            time.sleep(0.45)
+            if user32.GetForegroundWindow() == hwnd:
+                return True, i + 1
+        time.sleep(0.35)
+    return False, tries
+
+
 def click(hwnd, x, y):
     l, t, _, _ = rect(hwnd)
     user32.SetCursorPos(l + x, t + y)
@@ -206,9 +217,13 @@ def main():
     if not args.no_server:
         be_out = open(os.path.join(out, "backend-stdout.log"), "wb")
         be_err = open(os.path.join(out, "backend-stderr.log"), "wb")
-        srv = subprocess.Popen([args.cli, "--cli", "xunity-serve", "--game", game, "--port", str(args.port),
+        # --cli 可以是 apphost exe，也可以是 Debug 输出的 .dll（用 dotnet 启动，进程名 dotnet.exe，
+        # 避免被并行代理按 gtbox-cli 进程名清理时误杀正在取证的后端）。
+        cli_bin = os.path.abspath(args.cli)
+        cli_cmd = (["dotnet", cli_bin] if cli_bin.lower().endswith(".dll") else [cli_bin])
+        srv = subprocess.Popen(cli_cmd + ["--cli", "xunity-serve", "--game", game, "--port", str(args.port),
                                 "--miss-status", str(args.miss_status)],
-                               cwd=os.path.dirname(args.cli), env=env, stdin=subprocess.DEVNULL,
+                               cwd=os.path.dirname(cli_bin), env=env, stdin=subprocess.DEVNULL,
                                stdout=be_out, stderr=be_err, creationflags=subprocess.CREATE_NEW_PROCESS_GROUP)
         summary["backendPid"] = srv.pid
         ready = False
@@ -290,8 +305,9 @@ def main():
                     hwnd = w["hwnd"]
                     l, t, r, b = rect(hwnd)
                     ev["window"] = {"hwnd": hex(hwnd), "class": w["cls"], "title": w["title"], "rect": [l, t, r, b], "size": [r - l, b - t]}
-                    fg = activate(hwnd)
+                    fg, tries = ensure_foreground(hwnd)
                     ev["foreground"] = fg
+                    ev["foregroundTries"] = tries
                     shot = os.path.join(out, f"shot-t{target:g}.png")
                     try:
                         im = ImageGrab.grab(bbox=(l, t, r, b), all_screens=True)

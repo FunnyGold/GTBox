@@ -1,0 +1,30 @@
+22:30:28.681 验收 H 安装版：H:\Game\Other\GTBox\GTBox.exe | ProductVersion=1.87.24+6de8e2ea126e2d695fd43af3ceb495f4066c4f31 | FileVersion=1.87.24.0 | SHA256=1EB823F101C6D1BA7AD97731057012D53FC22CF554EA9099BBD1517FF8635CDE
+22:30:30.529 实际启动进程 PID=47400 path='H:\Game\Other\GTBox\GTBox.exe' sha256=1EB823F101C6D1BA7AD97731057012D53FC22CF554EA9099BBD1517FF8635CDE pathIsHInstall=True data=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\mzrecheck\data\ntrhunter-h18724 APPDATA=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\mzrecheck\home\ntrhunter-h18724\AppData\Roaming TEMP=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\mzrecheck\home\ntrhunter-h18724\Temp
+22:30:32.181 主窗出现 t+1.6s：hwnd=0x380DB8 pid=47400(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;ae44bcdd-9a9a-43cc-a1c5-0cee0d3a0db4]' title='GTBox — 游戏翻译工作台' parent=0x0
+22:30:35.698 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+22:30:36.527 UIA 点击「注入运行」=True
+22:30:38.982 t+1.03s 覆盖层：hwnd=0x380E24 pid=47400(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;c537f0d2-0db3-45ec-8544-f006d532789c]' title='GTBox 覆盖层' parent=0x0
+22:30:38.991 t+1.03s GTBox 宿主顶层窗口：hwnd=0xC40712 pid=47400(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;bb342761-fea1-4d4c-883f-6769e28af30f]' title='GTBox · NTR Hunter-1.4.0' parent=0x0
+22:30:38.994 宿主窗口出现 t+1.03s hwnd=0xC40712
+22:31:13.805 [t30] t+37.25s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=100.76 stdLuma=62.46 darkRatio=0.1271 nearWhite=0.0154 colors=944
+22:31:13.817 [t30] OCR-zh(len=44)=NTR Hunter•I.4.O New Game [Confinuei Options
+22:31:13.822 [t30] OCR-en(len=44)=NTR Hunter-1.4.0 New Game [Confinue) Options
+22:31:13.834   [t30] hostdesc   SUB hwnd=0x1140B96 pid=47400 tid=26284 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xC40712 owner=0x0 rootOwner=0xC40712 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:31:13.839   [t30] hostdesc     SUB hwnd=0x1D305E6 pid=47400 tid=26284 cls='Chrome_WidgetWin_0' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x1140B96 owner=0x0 rootOwner=0xC40712 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:31:13.842   [t30] hostdesc         SUB hwnd=0x8E0BB0 pid=29624 tid=48852 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x920D7E owner=0x0 rootOwner=0xC40712 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:31:29.548 [t45] t+53.02s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=100.23 stdLuma=61.82 darkRatio=0.1271 nearWhite=0.0153 colors=927
+22:31:29.551 [t45] OCR-zh(len=44)=NTR Hunter•I.4.O New Game [Confinuei Options
+22:31:29.554 [t45] OCR-en(len=44)=NTR Hunter-1.4.0 New Game [Confinue) Options
+22:31:29.557   [t45] hostdesc   SUB hwnd=0x1140B96 pid=47400 tid=26284 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xC40712 owner=0x0 rootOwner=0xC40712 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:31:29.559   [t45] hostdesc     SUB hwnd=0x1D305E6 pid=47400 tid=26284 cls='Chrome_WidgetWin_0' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x1140B96 owner=0x0 rootOwner=0xC40712 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:31:29.560   [t45] hostdesc         SUB hwnd=0x8E0BB0 pid=29624 tid=48852 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x920D7E owner=0x0 rootOwner=0xC40712 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:31:46.117 [t60] t+69.59s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=112.64 stdLuma=72.64 darkRatio=0.1231 nearWhite=0.0116 colors=906
+22:31:46.119 [t60] OCR-zh(len=122)=NTR Hunter•I.4.O New Game [Confinuei Options 酊 x ， 运 行 覆 老 Sunmeadow Ranch-win32-x64 独 口 。 CDP 加 （ 不 戏 文 件 } 0 回 回 回 一 亠 匚
+22:31:46.121 [t60] OCR-en(len=78)=NTR Hunter-1.4.0 New Game [Confinue) Options GTdox . Sunmeadow Ranch-win32-x64
+22:31:46.124   [t60] hostdesc   SUB hwnd=0x1140B96 pid=47400 tid=26284 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xC40712 owner=0x0 rootOwner=0xC40712 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:31:46.125   [t60] hostdesc     SUB hwnd=0x1D305E6 pid=47400 tid=26284 cls='Chrome_WidgetWin_0' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x1140B96 owner=0x0 rootOwner=0xC40712 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:31:46.126   [t60] hostdesc         SUB hwnd=0x8E0BB0 pid=29624 tid=48852 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x920D7E owner=0x0 rootOwner=0xC40712 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:31:54.831 关闭测试：host-UIA-关闭 0xC40712 sent=True；隔离游戏进程=
+22:31:59.721 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=47400
+22:31:59.725 关闭观察毫秒：gameGoneMs=827 hostGoneMs=830 mainForegroundMs=830
+22:32:00.241 finally 清理本次验收 GTBox PID=47400

@@ -58,3 +58,12 @@ python tools\compat-new-unity-xunity\fill_test_translations.py --project <隔离
 - GALs（Unity 6000.0.71f1 IL2CPP）：H 安装器正确识别 IL2CPP 并拒绝（需 BepInEx 6 Unity.IL2CPP + XUnity IL2CPP 构建）；
   强行复制现有离线 BepInEx 5.4.23.2（Doorstop 4.3.0）+ XUnity 5.6.1（Mono）后，游戏仍能正常到标题并正常关闭，
   本地 `WINHTTP.dll` 已加载但无任何 Mono/BepInEx/0Harmony/XUnity/Il2CppInterop 模块，未生成 `BepInEx\LogOutput.log` → 当前离线包不可用。
+
+## task-97 深化新增（Bastion 警告正文/短 UI/SourceLang/日志修复）
+
+- `probe_strings.py --root <dir|file> --terms ... [--utf16-list]`：只读字节搜索，定位 `Bastion_Data\level0` 里的 TMP 富文本/对话脚本。
+- `analyze_levels.py --data <*_Data> --out <dir>`、`simulate_filter.py --data <*_Data> --assets-json <project.json> --out <dir>`：在 Python 里预演 level* 候选与 UnityAdapter 过滤规则（审阅噪声/召回）。
+- `fill_bastion_deep.py --project <隔离项目.json>`：给新提取的警告富文本/菜单短 UI/若干长句填 `【GT译】` 测试译文，随后 `xunity --export auto`。
+- `run_e2e.py` 增强：截图前 `ensure_foreground` 多次激活（避免并行 GUI 抢前台截错窗）；`--cli` 可传 Debug 输出 `.dll`（用 `dotnet` 启动后端，避免被并行代理按 `gtbox-cli` 进程名清理）。**端口必须与 `AutoTranslatorConfig.ini` 的 `[Custom] Url` 一致**（`--export` 不改端口）。
+- 真机结果：Bastion-deep 提取 226 条、警告富文本 365 字符+8 个菜单直提、SourceLang=en；警告正文 XUnity 5.6.1 仍不替换（只请求 `Attention!` 标题片段，正文 5 句从未请求；静态片段 key 命中但画面不变）——详见 `docs\evidence\bastion-xunity-deepen-2026-12-21.md`。A Small Village 回归 100 条/87 唯一、六菜单直提。
+- selftest：`--artifacts-path <隔离art> -c Debug` 构建 App 后，在 `<art>\bin\GTBox.App\debug\tests` 建指向仓库 `tests` 的 junction，设全新隔离 `GTBOX_DATA_DIR/APPDATA/LOCALAPPDATA/TEMP`，运行 `GTBox.exe --selftest`（全新目录避免 GlossaryTools 偶发文件锁）：本轮 **1439/1439 PASS**。

@@ -1,0 +1,11 @@
+ENGINE=zh-Hans-CN
+TEXT=NTR Hunter•I.4.O New Game [Confinuei Options 酊 x ， 运 行 覆 老 Sunmeadow Ranch-win32-x64 独 口 。 CDP 加 （ 不 戏 文 件 } 0 回 回 回 一 亠 匚
+BOX	35	8	111	9	NTR Hunter•I.4.O
+BOX	83	502	159	25	New Game
+BOX	76	564	152	32	[Confinuei
+BOX	83	632	115	32	Options
+BOX	1002	77	89	9	酊 x ， 运 行 覆 老
+BOX	1002	90	246	11	Sunmeadow Ranch-win32-x64
+BOX	1049	107	164	10	独 口 。 CDP 加 （ 不 戏 文 件 }
+BOX	1000	136	218	29	0 回 回 回
+BOX	1000	182	280	37	一 亠 匚

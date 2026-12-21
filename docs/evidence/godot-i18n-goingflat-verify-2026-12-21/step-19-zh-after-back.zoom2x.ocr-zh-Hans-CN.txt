@@ -1,0 +1,22 @@
+ENGINE=zh-Hans-CN
+TEXT=〔 生 } 龙 @ 《 文 ： A PHONE STORY GOING 0 FLAT 0 0 〖 中 〗 汉 化 测 试 文 本 ： N ew game 〖 中 〗 汉 化 测 试 文 本 ： Saves 〖 中 〗 汉 化 测 试 文 本 ： Load save or re play a n ． 灬 〖 中 〗 汉 化 测 试 文 本 ： Settings 〖 中 〗 汉 化 测 试 文 本 ： DesktTnode 〖 中 〗 汉 化 测 试 文 本 ： Language 〖 中 〗 汉 化 测 试 文 本 ： Quit 〖 中 〕 汉 化 测 试 文 本 ： Support on Patreon vO ， 4 ， 0 · 〖 中 〗 汉 化 涮 试 文 本 ： Patreon 0
+BOX	101	136	489	32	〔 生 } 龙 @ 《 文 ： A PHONE STORY
+BOX	88	280	504	176	GOING
+BOX	642	432	23	22	0
+BOX	88	520	416	200	FLAT
+BOX	109	734	31	30	0
+BOX	155	812	37	37	0
+BOX	247	1027	659	50	〖 中 〗 汉 化 测 试 文 本 ： N ew game
+BOX	255	1174	556	44	〖 中 〗 汉 化 测 试 文 本 ： Saves
+BOX	245	1235	665	33	〖 中 〗 汉 化 测 试 文 本 ： Load save or re play a n ． 灬
+BOX	116	1333	397	45	〖 中 〗 汉 化 测 试 文 本 ：
+BOX	225	1411	181	49	Settings
+BOX	116	1495	397	45	〖 中 〗 汉 化 测 试 文 本 ：
+BOX	194	1573	244	43	DesktTnode
+BOX	614	1333	397	45	〖 中 〗 汉 化 测 试 文 本 ：
+BOX	707	1413	214	47	Language
+BOX	614	1495	397	45	〖 中 〗 汉 化 测 试 文 本 ：
+BOX	766	1573	95	49	Quit
+BOX	222	1684	766	44	〖 中 〕 汉 化 测 试 文 本 ： Support on Patreon
+BOX	287	1792	551	29	vO ， 4 ， 0 · 〖 中 〗 汉 化 涮 试 文 本 ： Patreon
+BOX	73	1852	41	34	0

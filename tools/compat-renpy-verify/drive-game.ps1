@@ -29,6 +29,9 @@ public static class DriveNative {
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr h, System.Text.StringBuilder sb, int n);
     [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
     [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out RECT r);
+    [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr p, EnumProc cb, IntPtr l);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr h, System.Text.StringBuilder sb, int n);
+    [DllImport("user32.dll")] static extern bool PostMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
     [StructLayout(LayoutKind.Sequential)] public struct RECT { public int L, T, R, B; }
     delegate bool EnumProc(IntPtr h, IntPtr l);
     public static long FindHost(int pid) {
@@ -44,6 +47,21 @@ public static class DriveNative {
         return found;
     }
     public static int[] RectOf(long hwnd) { RECT r; if (!GetWindowRect(new IntPtr(hwnd), out r)) return new int[0]; return new int[] { r.L, r.T, r.R - r.L, r.B - r.T }; }
+    public static long FindGame(long hostHwnd) {
+        long found = 0;
+        EnumChildWindows(new IntPtr(hostHwnd), (h, l) => {
+            var sb = new System.Text.StringBuilder(128); GetClassName(h, sb, 128);
+            if (sb.ToString() == "SDL_app" && IsWindowVisible(h)) { RECT r; if (GetWindowRect(h, out r) && r.R - r.L > 900 && r.B - r.T > 500) { found = h.ToInt64(); return false; } }
+            return true;
+        }, IntPtr.Zero);
+        return found;
+    }
+    public static bool PostEnter(long hwnd) {
+        IntPtr h = new IntPtr(hwnd);
+        bool a = PostMessage(h, 0x0100, (IntPtr)0x0D, (IntPtr)0x001C0001); Thread.Sleep(60);
+        PostMessage(h, 0x0102, (IntPtr)0x0D, (IntPtr)0x001C0001); Thread.Sleep(60);
+        return PostMessage(h, 0x0101, (IntPtr)0x0D, (IntPtr)0xC01C0001);
+    }
     public static void Move(int x, int y) { SetCursorPos(x, y); Thread.Sleep(25); mouse_event(1, 1, 0, 0, UIntPtr.Zero); Thread.Sleep(25); mouse_event(1, 0, 0, 0, UIntPtr.Zero); }
     public static void Click(int x, int y, int hold = 80) {
         SetCursorPos(x, y); Thread.Sleep(100);
@@ -141,7 +159,7 @@ function ClickBox($shot, $box) {
     $x = [int]($shot.game.rect[0] + $box.x + $box.w / 2); $y = [int]($shot.game.rect[1] + $box.y + $box.h / 2)
     [void][DriveNative]::Click($x, $y); Note ("  CLICK box center screen=({0},{1}) text='{2}' box=({3},{4},{5},{6})" -f $x, $y, $box.text, $box.x, $box.y, $box.w, $box.h)
 }
-function HasMarker($shot) { return (($shot.zh.text + ' ' + $shot.en.text) -match '实测|实测|实 测|实测|实 测|GT|测】|测\]|实') }
+function HasMarker($shot) { return (($shot.zh.text + ' ' + $shot.en.text) -match '实测|实 测|测】|重要提示|你认真的吗|酒馆女招待|乡绅|圣女|丹顿|男主角的名字|取名为|你知道她的名字') }
 
 function Scan-BrokenSkyStart($shot) {
     $gi = $shot.game
@@ -227,6 +245,10 @@ try {
                 $phase = 2; Note ("  判定：已离开主菜单（OCR长度 zh={0} en={1}）" -f $zh.Length, $en.Length)
             }
             if ($phase -eq 2) {
+                $txt = $zh + ' ' + $en
+                if ($txt -match 'Are you sure you want to quit|你确定要退出|确定要退出') {
+                    [DriveNative]::Key(0x1B); Note '  判定：退出确认框 → 发送 Escape 取消（不按 Enter）'; Start-Sleep -Milliseconds 1800; continue
+                }
                 if ($looksAgree) {
                     $gh = $shot.game.rect[3]
                     $ab = @($shot.zh.boxes | Where-Object { $_.text -match '(?i)continue' -and $_.y -gt 0.2 * $gh -and $_.y -lt 0.55 * $gh -and $_.text -notmatch '(?i)clicking' } | Sort-Object y)
@@ -234,18 +256,37 @@ try {
                     Note '  判定：同意条款画面 → 点击 (1) Continue 复选框'; Start-Sleep -Milliseconds 2600; continue
                 }
                 if ($looksMenu) { $phase = 1; Note '  又回到主菜单'; continue }
-                if (($zh + ' ' + $en) -match 'Enter the name|Enter your name|你.*名字') {
-                    [DriveNative]::Key(0x0D); Note '  判定：名称输入框 → 发送 Enter 接受默认名'; Start-Sleep -Milliseconds 2500; continue
+                if ($txt -match 'Enter the name|Enter your name|Enter a name') {
+                    $ghw = [DriveNative]::FindGame([long]$shot.host.hwndValue)
+                    $posted = $false
+                    if ($ghw -ne 0) { $posted = [DriveNative]::PostEnter($ghw) }
+                    if (-not $posted) { [DriveNative]::Key(0x0D) }
+                    Note ("  判定：名称输入框 → 向 SDL 子窗 hwnd=0x{0:X} PostMessage Enter 接受默认名 posted={1}" -f $ghw, $posted); Start-Sleep -Milliseconds 2600; continue
+                }
+                # 角色确认菜单：第一项 Yep./Sure is.（已译成带【实测】的纯中文）——用鼠标点选项框，绝不盲按 Enter
+                $isWifeChoice = ($txt -match 'Yep\.|Actually, can I change|Sure is\.|Uhh\.\.\. let me fix|没错。|其实，我可以改一下吗|正是。|让我改一下')
+                if ($isWifeChoice) {
+                    $gh = $shot.game.rect[3]
+                    $cb = @($shot.zh.boxes | Where-Object { $_.text -match '没错|正是|其实，我可以改|让我改一下' -and $_.y -gt 0.15 * $gh -and $_.y -lt 0.8 * $gh } | Sort-Object y)
+                    if ($cb.Count -eq 0) { $cb = @($shot.en.boxes | Where-Object { $_.text -match '(?i)Yep|Sure is|Actually, can I change|Uhh' -and $_.y -gt 0.15 * $gh -and $_.y -lt 0.8 * $gh } | Sort-Object y) }
+                    if ($cb.Count -gt 0) { ClickBox $shot $cb[0] } else { ClickRel $shot 0.5 0.46 }
+                    Note '  判定：角色确认菜单 → 点击第一项'; Start-Sleep -Milliseconds 2600; continue
                 }
                 if ((HasMarker $shot) -and $zh.Length -gt 6) {
                     $phase = 3; $successAt = $t; Note ("  判定：正文画面已出现带「实测」的中文 OCR（t+{0:0.00}s）：{1}" -f $t, $zh)
                 } else {
-                    if (($t - $lastClick) -gt 1.4) { [DriveNative]::Key(0x0D); Note '  KEY Enter 推进对白'; $lastClick = $t }
-                    Start-Sleep -Milliseconds 900
+                    # 只用鼠标点击左上空白区推进 say/pause，避免 Enter 激活底部快捷菜单按钮
+                    if (($t - $lastClick) -gt 1.6) { ClickRel $shot 0.25 0.35; $lastClick = $t }
+                    Start-Sleep -Milliseconds 1000
                 }
                 continue
             }
             if ($phase -eq 3) {
+                # 命中第一句后继续真实点击 10 秒，捕捉带角色名的后续 say 中文帧，然后冻结在最后一句供宿主 observed 截图
+                if ($t -lt ($successAt + 10.0)) {
+                    if (($t - $lastClick) -gt 1.7) { ClickRel $shot 0.25 0.35; $lastClick = $t }
+                    Start-Sleep -Milliseconds 800; continue
+                }
                 if ($ObserveUntilSec -gt 0 -and $t -lt $ObserveUntilSec) { Start-Sleep -Milliseconds 2500; continue }
                 break
             }

@@ -1,0 +1,9 @@
+ENGINE=en-US
+TEXT=PokeBreeder BREEDER. Tech Demo Update I Patreon All characters in this game are 18+. Discord
+BOX	35	8	83	9	PokeBreeder
+BOX	181	304	329	51	BREEDER.
+BOX	277	386	105	19	Tech Demo
+BOX	296	421	68	18	Update I
+BOX	87	727	84	19	Patreon
+BOX	451	727	375	23	All characters in this game are 18+.
+BOX	1126	727	78	19	Discord

@@ -1,0 +1,13 @@
+ENGINE=en-US
+TEXT=Going Flat 2229 PHONE SETTINGS Language English Türkqe Deutsch Portugues (Brasil) PyccKhi Espaäol Back
+BOX	38	11	54	12	Going Flat
+BOX	30	48	43	16	2229
+BOX	204	106	100	12	PHONE SETTINGS
+BOX	41	268	203	46	Language
+BOX	64	377	83	25	English
+BOX	63	455	77	27	Türkqe
+BOX	64	612	92	21	Deutsch
+BOX	64	689	205	27	Portugues (Brasil)
+BOX	64	768	96	27	PyccKhi
+BOX	64	847	91	26	Espaäol
+BOX	370	921	54	19	Back

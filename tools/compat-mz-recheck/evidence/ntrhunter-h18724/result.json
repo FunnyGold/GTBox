@@ -1,0 +1,1567 @@
+{
+    "verifier":  "mz-recheck-1.87.24",
+    "key":  "ntrhunter",
+    "title":  "NTR Hunter-1.4.0",
+    "engine":  "mz",
+    "at":  "2026-12-21T22:30:27.0985294+08:00",
+    "requestedExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "appExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\ntrhunter\\Game.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\ntrhunter",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\data\\ntrhunter-h18724",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\home\\ntrhunter-h18724",
+    "observeAfterHostSec":  38,
+    "hBefore":  {
+                    "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                    "length":  72086731,
+                    "lastWriteTime":  "2026-12-21T21:28:46.0000000+08:00",
+                    "fileVersion":  "1.87.24.0",
+                    "productVersion":  "1.87.24+6de8e2ea126e2d695fd43af3ceb495f4066c4f31",
+                    "sha256":  "1EB823F101C6D1BA7AD97731057012D53FC22CF554EA9099BBD1517FF8635CDE"
+                },
+    "runtimeProcess":  {
+                           "pid":  47400,
+                           "ppid":  48728,
+                           "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                           "cmd":  "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+                           "sha256":  "1EB823F101C6D1BA7AD97731057012D53FC22CF554EA9099BBD1517FF8635CDE",
+                           "pathIsHInstall":  true,
+                           "hashMatchesH":  true
+                       },
+    "appPid":  47400,
+    "preexistingGtbox":  [
+
+                         ],
+    "main":  {
+                 "hwnd":  "0x380DB8",
+                 "hwndValue":  3673528,
+                 "pid":  47400,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;ae44bcdd-9a9a-43cc-a1c5-0cee0d3a0db4]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "clickedInjectRun":  true,
+    "stages":  {
+                   "t30":  {
+                               "atSec":  31.54,
+                               "plannedSec":  30,
+                               "record":  {
+                                              "stage":  "t30",
+                                              "at":  "2026-12-21T22:31:11.1962399+08:00",
+                                              "elapsedSec":  34.67,
+                                              "host":  {
+                                                           "hwnd":  "0xC40712",
+                                                           "hwndValue":  12846866,
+                                                           "pid":  47400,
+                                                           "process":  "GTBox",
+                                                           "title":  "GTBox · NTR Hunter-1.4.0",
+                                                           "cls":  "HwndWrapper[GTBox;;bb342761-fea1-4d4c-883f-6769e28af30f]",
+                                                           "visible":  true,
+                                                           "enabled":  true,
+                                                           "iconic":  false,
+                                                           "zoomed":  false,
+                                                           "isTopLevel":  true,
+                                                           "parent":  "0x0",
+                                                           "owner":  "0x380DB8",
+                                                           "style":  "0x160F0000",
+                                                           "exStyle":  "0x00040100",
+                                                           "rect":  [
+                                                                        320,
+                                                                        110,
+                                                                        1280,
+                                                                        860
+                                                                    ],
+                                                           "client":  [
+                                                                          0,
+                                                                          0,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                           "clientScreen":  [
+                                                                                320,
+                                                                                110,
+                                                                                1280,
+                                                                                860
+                                                                            ]
+                                                       },
+                                              "hostDescendants":  [
+                                                                      {
+                                                                          "hwndValue":  18090902,
+                                                                          "hwnd":  "0x1140B96",
+                                                                          "pid":  47400,
+                                                                          "tid":  26284,
+                                                                          "cls":  "Static",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  1,
+                                                                          "parent":  "0xC40712",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xC40712",
+                                                                          "style":  "0x52000000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  30606822,
+                                                                          "hwnd":  "0x1D305E6",
+                                                                          "pid":  47400,
+                                                                          "tid":  26284,
+                                                                          "cls":  "Chrome_WidgetWin_0",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  2,
+                                                                          "parent":  "0x1140B96",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xC40712",
+                                                                          "style":  "0x56010000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  9571710,
+                                                                          "hwnd":  "0x920D7E",
+                                                                          "pid":  29624,
+                                                                          "tid":  48852,
+                                                                          "cls":  "Chrome_WidgetWin_1",
+                                                                          "title":  "NTR Hunter: Hisako\u0027s Secret (v.1.4.0) (Steam Version)",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  3,
+                                                                          "parent":  "0x1D305E6",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xC40712",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00200000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  9309104,
+                                                                          "hwnd":  "0x8E0BB0",
+                                                                          "pid":  29624,
+                                                                          "tid":  48852,
+                                                                          "cls":  "Chrome_RenderWidgetHostHWND",
+                                                                          "title":  "Chrome Legacy Window",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x920D7E",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xC40712",
+                                                                          "style":  "0x56300000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  18680110,
+                                                                          "hwnd":  "0x11D092E",
+                                                                          "pid":  47412,
+                                                                          "tid":  45416,
+                                                                          "cls":  "Intermediate D3D Window",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  false,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x920D7E",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xC40712",
+                                                                          "style":  "0x5C000000",
+                                                                          "exStyle":  "0x00280024",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      }
+                                                                  ],
+                                              "liveGamePids":  [
+
+                                                               ],
+                                              "gameWindows":  [
+
+                                                              ],
+                                              "foreground":  "0x540C5A",
+                                              "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\evidence\\ntrhunter-h18724\\03-t30.png",
+                                              "pixels":  {
+                                                             "width":  1280,
+                                                             "height":  860,
+                                                             "meanLuma":  100.76,
+                                                             "stdLuma":  62.46,
+                                                             "darkRatio":  0.1271,
+                                                             "nearWhiteRatio":  0.0154,
+                                                             "distinctColors":  944,
+                                                             "aspect":  1.4884
+                                                         },
+                                              "ocr":  {
+                                                          "zh":  {
+                                                                     "lang":  "zh-Hans-CN",
+                                                                     "rc":  0,
+                                                                     "text":  "NTR Hunter•I.4.O New Game [Confinuei Options",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  35,
+                                                                                       "y":  8,
+                                                                                       "w":  111,
+                                                                                       "h":  9,
+                                                                                       "text":  "NTR Hunter•I.4.O"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  83,
+                                                                                       "y":  502,
+                                                                                       "w":  159,
+                                                                                       "h":  25,
+                                                                                       "text":  "New Game"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  76,
+                                                                                       "y":  564,
+                                                                                       "w":  152,
+                                                                                       "h":  32,
+                                                                                       "text":  "[Confinuei"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  83,
+                                                                                       "y":  632,
+                                                                                       "w":  115,
+                                                                                       "h":  32,
+                                                                                       "text":  "Options"
+                                                                                   }
+                                                                               ]
+                                                                 },
+                                                          "en":  {
+                                                                     "lang":  "en-US",
+                                                                     "rc":  0,
+                                                                     "text":  "NTR Hunter-1.4.0 New Game [Confinue) Options",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  35,
+                                                                                       "y":  8,
+                                                                                       "w":  111,
+                                                                                       "h":  9,
+                                                                                       "text":  "NTR Hunter-1.4.0"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  83,
+                                                                                       "y":  502,
+                                                                                       "w":  159,
+                                                                                       "h":  25,
+                                                                                       "text":  "New Game"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  76,
+                                                                                       "y":  564,
+                                                                                       "w":  152,
+                                                                                       "h":  40,
+                                                                                       "text":  "[Confinue)"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  83,
+                                                                                       "y":  632,
+                                                                                       "w":  115,
+                                                                                       "h":  32,
+                                                                                       "text":  "Options"
+                                                                                   }
+                                                                               ]
+                                                                 }
+                                                      }
+                                          }
+                           },
+                   "t45":  {
+                               "atSec":  47.37,
+                               "plannedSec":  45,
+                               "record":  {
+                                              "stage":  "t45",
+                                              "at":  "2026-12-21T22:31:27.0505532+08:00",
+                                              "elapsedSec":  50.52,
+                                              "host":  {
+                                                           "hwnd":  "0xC40712",
+                                                           "hwndValue":  12846866,
+                                                           "pid":  47400,
+                                                           "process":  "GTBox",
+                                                           "title":  "GTBox · NTR Hunter-1.4.0",
+                                                           "cls":  "HwndWrapper[GTBox;;bb342761-fea1-4d4c-883f-6769e28af30f]",
+                                                           "visible":  true,
+                                                           "enabled":  true,
+                                                           "iconic":  false,
+                                                           "zoomed":  false,
+                                                           "isTopLevel":  true,
+                                                           "parent":  "0x0",
+                                                           "owner":  "0x380DB8",
+                                                           "style":  "0x160F0000",
+                                                           "exStyle":  "0x00040100",
+                                                           "rect":  [
+                                                                        320,
+                                                                        110,
+                                                                        1280,
+                                                                        860
+                                                                    ],
+                                                           "client":  [
+                                                                          0,
+                                                                          0,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                           "clientScreen":  [
+                                                                                320,
+                                                                                110,
+                                                                                1280,
+                                                                                860
+                                                                            ]
+                                                       },
+                                              "hostDescendants":  [
+                                                                      {
+                                                                          "hwndValue":  18090902,
+                                                                          "hwnd":  "0x1140B96",
+                                                                          "pid":  47400,
+                                                                          "tid":  26284,
+                                                                          "cls":  "Static",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  1,
+                                                                          "parent":  "0xC40712",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xC40712",
+                                                                          "style":  "0x52000000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  30606822,
+                                                                          "hwnd":  "0x1D305E6",
+                                                                          "pid":  47400,
+                                                                          "tid":  26284,
+                                                                          "cls":  "Chrome_WidgetWin_0",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  2,
+                                                                          "parent":  "0x1140B96",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xC40712",
+                                                                          "style":  "0x56010000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  9571710,
+                                                                          "hwnd":  "0x920D7E",
+                                                                          "pid":  29624,
+                                                                          "tid":  48852,
+                                                                          "cls":  "Chrome_WidgetWin_1",
+                                                                          "title":  "NTR Hunter: Hisako\u0027s Secret (v.1.4.0) (Steam Version)",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  3,
+                                                                          "parent":  "0x1D305E6",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xC40712",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00200000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  9309104,
+                                                                          "hwnd":  "0x8E0BB0",
+                                                                          "pid":  29624,
+                                                                          "tid":  48852,
+                                                                          "cls":  "Chrome_RenderWidgetHostHWND",
+                                                                          "title":  "Chrome Legacy Window",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x920D7E",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xC40712",
+                                                                          "style":  "0x56300000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  18680110,
+                                                                          "hwnd":  "0x11D092E",
+                                                                          "pid":  47412,
+                                                                          "tid":  45416,
+                                                                          "cls":  "Intermediate D3D Window",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  false,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x920D7E",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xC40712",
+                                                                          "style":  "0x5C000000",
+                                                                          "exStyle":  "0x00280024",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      }
+                                                                  ],
+                                              "liveGamePids":  [
+
+                                                               ],
+                                              "gameWindows":  [
+
+                                                              ],
+                                              "foreground":  "0xC40712",
+                                              "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\evidence\\ntrhunter-h18724\\03-t45.png",
+                                              "pixels":  {
+                                                             "width":  1280,
+                                                             "height":  860,
+                                                             "meanLuma":  100.23,
+                                                             "stdLuma":  61.82,
+                                                             "darkRatio":  0.1271,
+                                                             "nearWhiteRatio":  0.0153,
+                                                             "distinctColors":  927,
+                                                             "aspect":  1.4884
+                                                         },
+                                              "ocr":  {
+                                                          "zh":  {
+                                                                     "lang":  "zh-Hans-CN",
+                                                                     "rc":  0,
+                                                                     "text":  "NTR Hunter•I.4.O New Game [Confinuei Options",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  35,
+                                                                                       "y":  8,
+                                                                                       "w":  111,
+                                                                                       "h":  9,
+                                                                                       "text":  "NTR Hunter•I.4.O"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  83,
+                                                                                       "y":  502,
+                                                                                       "w":  159,
+                                                                                       "h":  25,
+                                                                                       "text":  "New Game"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  76,
+                                                                                       "y":  564,
+                                                                                       "w":  152,
+                                                                                       "h":  32,
+                                                                                       "text":  "[Confinuei"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  83,
+                                                                                       "y":  632,
+                                                                                       "w":  115,
+                                                                                       "h":  32,
+                                                                                       "text":  "Options"
+                                                                                   }
+                                                                               ]
+                                                                 },
+                                                          "en":  {
+                                                                     "lang":  "en-US",
+                                                                     "rc":  0,
+                                                                     "text":  "NTR Hunter-1.4.0 New Game [Confinue) Options",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  35,
+                                                                                       "y":  8,
+                                                                                       "w":  111,
+                                                                                       "h":  9,
+                                                                                       "text":  "NTR Hunter-1.4.0"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  83,
+                                                                                       "y":  502,
+                                                                                       "w":  159,
+                                                                                       "h":  25,
+                                                                                       "text":  "New Game"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  76,
+                                                                                       "y":  564,
+                                                                                       "w":  152,
+                                                                                       "h":  40,
+                                                                                       "text":  "[Confinue)"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  83,
+                                                                                       "y":  632,
+                                                                                       "w":  115,
+                                                                                       "h":  32,
+                                                                                       "text":  "Options"
+                                                                                   }
+                                                                               ]
+                                                                 }
+                                                      }
+                                          }
+                           },
+                   "t60":  {
+                               "atSec":  61.35,
+                               "plannedSec":  60,
+                               "record":  {
+                                              "stage":  "t60",
+                                              "at":  "2026-12-21T22:31:41.7487828+08:00",
+                                              "elapsedSec":  65.22,
+                                              "host":  {
+                                                           "hwnd":  "0xC40712",
+                                                           "hwndValue":  12846866,
+                                                           "pid":  47400,
+                                                           "process":  "GTBox",
+                                                           "title":  "GTBox · NTR Hunter-1.4.0",
+                                                           "cls":  "HwndWrapper[GTBox;;bb342761-fea1-4d4c-883f-6769e28af30f]",
+                                                           "visible":  true,
+                                                           "enabled":  true,
+                                                           "iconic":  false,
+                                                           "zoomed":  false,
+                                                           "isTopLevel":  true,
+                                                           "parent":  "0x0",
+                                                           "owner":  "0x380DB8",
+                                                           "style":  "0x160F0000",
+                                                           "exStyle":  "0x00040100",
+                                                           "rect":  [
+                                                                        320,
+                                                                        110,
+                                                                        1280,
+                                                                        860
+                                                                    ],
+                                                           "client":  [
+                                                                          0,
+                                                                          0,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                           "clientScreen":  [
+                                                                                320,
+                                                                                110,
+                                                                                1280,
+                                                                                860
+                                                                            ]
+                                                       },
+                                              "hostDescendants":  [
+                                                                      {
+                                                                          "hwndValue":  18090902,
+                                                                          "hwnd":  "0x1140B96",
+                                                                          "pid":  47400,
+                                                                          "tid":  26284,
+                                                                          "cls":  "Static",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  1,
+                                                                          "parent":  "0xC40712",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xC40712",
+                                                                          "style":  "0x52000000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  30606822,
+                                                                          "hwnd":  "0x1D305E6",
+                                                                          "pid":  47400,
+                                                                          "tid":  26284,
+                                                                          "cls":  "Chrome_WidgetWin_0",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  2,
+                                                                          "parent":  "0x1140B96",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xC40712",
+                                                                          "style":  "0x56010000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  9571710,
+                                                                          "hwnd":  "0x920D7E",
+                                                                          "pid":  29624,
+                                                                          "tid":  48852,
+                                                                          "cls":  "Chrome_WidgetWin_1",
+                                                                          "title":  "NTR Hunter: Hisako\u0027s Secret (v.1.4.0) (Steam Version)",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  3,
+                                                                          "parent":  "0x1D305E6",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xC40712",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00200000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  9309104,
+                                                                          "hwnd":  "0x8E0BB0",
+                                                                          "pid":  29624,
+                                                                          "tid":  48852,
+                                                                          "cls":  "Chrome_RenderWidgetHostHWND",
+                                                                          "title":  "Chrome Legacy Window",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x920D7E",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xC40712",
+                                                                          "style":  "0x56300000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  18680110,
+                                                                          "hwnd":  "0x11D092E",
+                                                                          "pid":  47412,
+                                                                          "tid":  45416,
+                                                                          "cls":  "Intermediate D3D Window",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  false,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x920D7E",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0xC40712",
+                                                                          "style":  "0x5C000000",
+                                                                          "exStyle":  "0x00280024",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      }
+                                                                  ],
+                                              "liveGamePids":  [
+
+                                                               ],
+                                              "gameWindows":  [
+
+                                                              ],
+                                              "foreground":  "0x2E0D08",
+                                              "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\evidence\\ntrhunter-h18724\\03-t60.png",
+                                              "pixels":  {
+                                                             "width":  1280,
+                                                             "height":  860,
+                                                             "meanLuma":  112.64,
+                                                             "stdLuma":  72.64,
+                                                             "darkRatio":  0.1231,
+                                                             "nearWhiteRatio":  0.0116,
+                                                             "distinctColors":  906,
+                                                             "aspect":  1.4884
+                                                         },
+                                              "ocr":  {
+                                                          "zh":  {
+                                                                     "lang":  "zh-Hans-CN",
+                                                                     "rc":  0,
+                                                                     "text":  "NTR Hunter•I.4.O New Game [Confinuei Options 酊 x ， 运 行 覆 老 Sunmeadow Ranch-win32-x64 独 口 。 CDP 加 （ 不 戏 文 件 } 0 回 回 回 一 亠 匚",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  35,
+                                                                                       "y":  8,
+                                                                                       "w":  111,
+                                                                                       "h":  9,
+                                                                                       "text":  "NTR Hunter•I.4.O"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  83,
+                                                                                       "y":  502,
+                                                                                       "w":  159,
+                                                                                       "h":  25,
+                                                                                       "text":  "New Game"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  76,
+                                                                                       "y":  564,
+                                                                                       "w":  152,
+                                                                                       "h":  32,
+                                                                                       "text":  "[Confinuei"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  83,
+                                                                                       "y":  632,
+                                                                                       "w":  115,
+                                                                                       "h":  32,
+                                                                                       "text":  "Options"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1002,
+                                                                                       "y":  77,
+                                                                                       "w":  89,
+                                                                                       "h":  9,
+                                                                                       "text":  "酊 x ， 运 行 覆 老"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1002,
+                                                                                       "y":  90,
+                                                                                       "w":  246,
+                                                                                       "h":  11,
+                                                                                       "text":  "Sunmeadow Ranch-win32-x64"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1049,
+                                                                                       "y":  107,
+                                                                                       "w":  164,
+                                                                                       "h":  10,
+                                                                                       "text":  "独 口 。 CDP 加 （ 不 戏 文 件 }"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1000,
+                                                                                       "y":  136,
+                                                                                       "w":  218,
+                                                                                       "h":  29,
+                                                                                       "text":  "0 回 回 回"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1000,
+                                                                                       "y":  182,
+                                                                                       "w":  280,
+                                                                                       "h":  37,
+                                                                                       "text":  "一 亠 匚"
+                                                                                   }
+                                                                               ]
+                                                                 },
+                                                          "en":  {
+                                                                     "lang":  "en-US",
+                                                                     "rc":  0,
+                                                                     "text":  "NTR Hunter-1.4.0 New Game [Confinue) Options GTdox . Sunmeadow Ranch-win32-x64",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  35,
+                                                                                       "y":  8,
+                                                                                       "w":  111,
+                                                                                       "h":  9,
+                                                                                       "text":  "NTR Hunter-1.4.0"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  83,
+                                                                                       "y":  502,
+                                                                                       "w":  159,
+                                                                                       "h":  25,
+                                                                                       "text":  "New Game"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  76,
+                                                                                       "y":  564,
+                                                                                       "w":  152,
+                                                                                       "h":  40,
+                                                                                       "text":  "[Confinue)"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  83,
+                                                                                       "y":  632,
+                                                                                       "w":  115,
+                                                                                       "h":  32,
+                                                                                       "text":  "Options"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1002,
+                                                                                       "y":  79,
+                                                                                       "w":  35,
+                                                                                       "h":  6,
+                                                                                       "text":  "GTdox ."
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1002,
+                                                                                       "y":  90,
+                                                                                       "w":  246,
+                                                                                       "h":  11,
+                                                                                       "text":  "Sunmeadow Ranch-win32-x64"
+                                                                                   }
+                                                                               ]
+                                                                 }
+                                                      }
+                                          }
+                           }
+               },
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  1.03,
+                                "window":  {
+                                               "hwnd":  "0xC40712",
+                                               "hwndValue":  12846866,
+                                               "pid":  47400,
+                                               "process":  "GTBox",
+                                               "title":  "GTBox · NTR Hunter-1.4.0",
+                                               "cls":  "HwndWrapper[GTBox;;bb342761-fea1-4d4c-883f-6769e28af30f]",
+                                               "visible":  true,
+                                               "enabled":  true,
+                                               "iconic":  false,
+                                               "zoomed":  false,
+                                               "isTopLevel":  true,
+                                               "parent":  "0x0",
+                                               "owner":  "0x380DB8",
+                                               "style":  "0x160F0000",
+                                               "exStyle":  "0x00040100",
+                                               "rect":  [
+                                                            320,
+                                                            110,
+                                                            1280,
+                                                            860
+                                                        ],
+                                               "client":  [
+                                                              0,
+                                                              0,
+                                                              1280,
+                                                              860
+                                                          ],
+                                               "clientScreen":  [
+                                                                    320,
+                                                                    110,
+                                                                    1280,
+                                                                    860
+                                                                ]
+                                           }
+                            }
+                        ],
+    "hiddenTopWindows":  [
+                             {
+                                 "t":  1.03,
+                                 "kind":  "overlay",
+                                 "window":  {
+                                                "hwnd":  "0x380E24",
+                                                "hwndValue":  3673636,
+                                                "pid":  47400,
+                                                "process":  "GTBox",
+                                                "title":  "GTBox 覆盖层",
+                                                "cls":  "HwndWrapper[GTBox;;c537f0d2-0db3-45ec-8544-f006d532789c]",
+                                                "visible":  true,
+                                                "enabled":  true,
+                                                "iconic":  false,
+                                                "zoomed":  false,
+                                                "isTopLevel":  true,
+                                                "parent":  "0x0",
+                                                "owner":  "0xC40712",
+                                                "style":  "0x16080000",
+                                                "exStyle":  "0x00080000",
+                                                "rect":  [
+                                                             1514,
+                                                             194,
+                                                             64,
+                                                             44
+                                                         ],
+                                                "client":  [
+                                                               0,
+                                                               0,
+                                                               64,
+                                                               44
+                                                           ],
+                                                "clientScreen":  [
+                                                                     1514,
+                                                                     194,
+                                                                     64,
+                                                                     44
+                                                                 ]
+                                            }
+                             }
+                         ],
+    "processes":  [
+
+                  ],
+    "gameProcessCounts":  [
+                              {
+                                  "t":  0,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  1.03,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  2.65,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  3.64,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  4.7,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  5.74,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  6.77,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  8.31,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  9.48,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  10.61,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  11.72,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  13.23,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  14.22,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  15.28,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  16.59,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  17.79,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  18.79,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  19.77,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  20.75,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  22.35,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  23.73,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  24.84,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  25.95,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  27.17,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  28.74,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  30.2,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  31.54,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  37.45,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  38.84,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  40.21,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  41.69,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  43.16,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  44.48,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  45.89,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  47.37,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  53.16,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  54.61,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  56.29,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  57.88,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  59.57,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  61.35,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  69.72,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  71.35,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  72.88,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  74.51,
+                                  "pids":  [
+
+                                           ]
+                              }
+                          ],
+    "embedded":  null,
+    "timeline":  [
+                     "22:30:28.681 验收 H 安装版：H:\\Game\\Other\\GTBox\\GTBox.exe | ProductVersion=1.87.24+6de8e2ea126e2d695fd43af3ceb495f4066c4f31 | FileVersion=1.87.24.0 | SHA256=1EB823F101C6D1BA7AD97731057012D53FC22CF554EA9099BBD1517FF8635CDE",
+                     "22:30:30.529 实际启动进程 PID=47400 path=\u0027H:\\Game\\Other\\GTBox\\GTBox.exe\u0027 sha256=1EB823F101C6D1BA7AD97731057012D53FC22CF554EA9099BBD1517FF8635CDE pathIsHInstall=True data=E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\data\\ntrhunter-h18724 APPDATA=E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\home\\ntrhunter-h18724\\AppData\\Roaming TEMP=E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\home\\ntrhunter-h18724\\Temp",
+                     "22:30:32.181 主窗出现 t+1.6s：hwnd=0x380DB8 pid=47400(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;ae44bcdd-9a9a-43cc-a1c5-0cee0d3a0db4]\u0027 title=\u0027GTBox — 游戏翻译工作台\u0027 parent=0x0",
+                     "22:30:35.698 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译",
+                     "22:30:36.527 UIA 点击「注入运行」=True",
+                     "22:30:38.982 t+1.03s 覆盖层：hwnd=0x380E24 pid=47400(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class=\u0027HwndWrapper[GTBox;;c537f0d2-0db3-45ec-8544-f006d532789c]\u0027 title=\u0027GTBox 覆盖层\u0027 parent=0x0",
+                     "22:30:38.991 t+1.03s GTBox 宿主顶层窗口：hwnd=0xC40712 pid=47400(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;bb342761-fea1-4d4c-883f-6769e28af30f]\u0027 title=\u0027GTBox · NTR Hunter-1.4.0\u0027 parent=0x0",
+                     "22:30:38.994 宿主窗口出现 t+1.03s hwnd=0xC40712",
+                     "22:31:13.805 [t30] t+37.25s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=100.76 stdLuma=62.46 darkRatio=0.1271 nearWhite=0.0154 colors=944",
+                     "22:31:13.817 [t30] OCR-zh(len=44)=NTR Hunter•I.4.O New Game [Confinuei Options",
+                     "22:31:13.822 [t30] OCR-en(len=44)=NTR Hunter-1.4.0 New Game [Confinue) Options",
+                     "22:31:13.834   [t30] hostdesc   SUB hwnd=0x1140B96 pid=47400 tid=26284 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xC40712 owner=0x0 rootOwner=0xC40712 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:31:13.839   [t30] hostdesc     SUB hwnd=0x1D305E6 pid=47400 tid=26284 cls=\u0027Chrome_WidgetWin_0\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x1140B96 owner=0x0 rootOwner=0xC40712 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:31:13.842   [t30] hostdesc         SUB hwnd=0x8E0BB0 pid=29624 tid=48852 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x920D7E owner=0x0 rootOwner=0xC40712 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:31:29.548 [t45] t+53.02s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=100.23 stdLuma=61.82 darkRatio=0.1271 nearWhite=0.0153 colors=927",
+                     "22:31:29.551 [t45] OCR-zh(len=44)=NTR Hunter•I.4.O New Game [Confinuei Options",
+                     "22:31:29.554 [t45] OCR-en(len=44)=NTR Hunter-1.4.0 New Game [Confinue) Options",
+                     "22:31:29.557   [t45] hostdesc   SUB hwnd=0x1140B96 pid=47400 tid=26284 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xC40712 owner=0x0 rootOwner=0xC40712 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:31:29.559   [t45] hostdesc     SUB hwnd=0x1D305E6 pid=47400 tid=26284 cls=\u0027Chrome_WidgetWin_0\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x1140B96 owner=0x0 rootOwner=0xC40712 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:31:29.560   [t45] hostdesc         SUB hwnd=0x8E0BB0 pid=29624 tid=48852 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x920D7E owner=0x0 rootOwner=0xC40712 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:31:46.117 [t60] t+69.59s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=112.64 stdLuma=72.64 darkRatio=0.1231 nearWhite=0.0116 colors=906",
+                     "22:31:46.119 [t60] OCR-zh(len=122)=NTR Hunter•I.4.O New Game [Confinuei Options 酊 x ， 运 行 覆 老 Sunmeadow Ranch-win32-x64 独 口 。 CDP 加 （ 不 戏 文 件 } 0 回 回 回 一 亠 匚",
+                     "22:31:46.121 [t60] OCR-en(len=78)=NTR Hunter-1.4.0 New Game [Confinue) Options GTdox . Sunmeadow Ranch-win32-x64",
+                     "22:31:46.124   [t60] hostdesc   SUB hwnd=0x1140B96 pid=47400 tid=26284 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xC40712 owner=0x0 rootOwner=0xC40712 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:31:46.125   [t60] hostdesc     SUB hwnd=0x1D305E6 pid=47400 tid=26284 cls=\u0027Chrome_WidgetWin_0\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x1140B96 owner=0x0 rootOwner=0xC40712 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:31:46.126   [t60] hostdesc         SUB hwnd=0x8E0BB0 pid=29624 tid=48852 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x920D7E owner=0x0 rootOwner=0xC40712 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:31:54.831 关闭测试：host-UIA-关闭 0xC40712 sent=True；隔离游戏进程=",
+                     "22:31:59.721 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg=\u0027GTBox — 游戏翻译工作台\u0027 pid=47400",
+                     "22:31:59.725 关闭观察毫秒：gameGoneMs=827 hostGoneMs=830 mainForegroundMs=830",
+                     "22:32:00.241 finally 清理本次验收 GTBox PID=47400"
+                 ],
+    "close":  {
+                  "hostHwnd":  "0xC40712",
+                  "hostHwnds":  [
+                                    12846866
+                                ],
+                  "gamePidsBeforeClose":  [
+
+                                          ],
+                  "appStillAliveBeforeClose":  true,
+                  "action":  "host-UIA-关闭 0xC40712",
+                  "sent":  true,
+                  "actionAt":  "2026-12-21T22:31:54.8305977+08:00",
+                  "observeMs":  2409,
+                  "gameGoneMs":  827,
+                  "hostGoneMs":  830,
+                  "mainForegroundMs":  830,
+                  "samples":  [
+                                  {
+                                      "ms":  830,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0x380DB8"
+                                  }
+                              ],
+                  "returnedToMain":  true,
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true,
+                                    "rect":  [
+                                                 320,
+                                                 110,
+                                                 1280,
+                                                 860
+                                             ]
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x380DB8",
+                                          "pid":  47400,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "mainButtonsAfterCount":  18
+              },
+    "after":  {
+                  "observedAt":  "2026-12-21T22:31:57.8800023+08:00",
+                  "appAlive":  true,
+                  "appPid":  47400,
+                  "appPath":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                  "oldHostWindowsAlive":  [
+
+                                          ],
+                  "hostVisibleTitles":  [
+
+                                        ],
+                  "residualGameProcesses":  [
+
+                                            ]
+              },
+    "finally":  {
+                    "at":  "2026-12-21T22:31:59.7267950+08:00",
+                    "killedGamePids":  [
+
+                                       ],
+                    "killedAppPid":  47400
+                },
+    "error":  "",
+    "status":  "observed",
+    "host":  {
+                 "hwnd":  "0xC40712",
+                 "hwndValue":  12846866,
+                 "pid":  47400,
+                 "process":  "GTBox",
+                 "title":  "GTBox · NTR Hunter-1.4.0",
+                 "cls":  "HwndWrapper[GTBox;;bb342761-fea1-4d4c-883f-6769e28af30f]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x380DB8",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "observedAtSec":  61.35,
+    "wait":  {
+                 "elapsedSec":  75.97,
+                 "hostAtSec":  1.03,
+                 "observedAtSec":  61.35,
+                 "observed":  true
+             },
+    "finalResidual":  [
+
+                      ],
+    "finishedAt":  "2026-12-21T22:32:00.7557423+08:00"
+}

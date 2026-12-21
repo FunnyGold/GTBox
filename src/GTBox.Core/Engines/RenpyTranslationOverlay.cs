@@ -33,7 +33,36 @@ public sealed class RenpyOverlayPlan
 public static class RenpyTranslationOverlay
 {
     public const string FileName = "gtbox_translations.rpy";
+    public const string CjkFontName = "gtbox_cjk_font.ttf";
     public const string Header = "# GTBox 译文覆盖层（自动生成，删除本文件即可卸载；不要手改）";
+
+    /// <summary>
+    /// 从本机 Windows 字体目录复制一份中文 TrueType 字体到隔离游戏的 game 目录（仅本地使用、不随安装包分发），
+    /// 供覆盖层的 FontGroup 做 CJK 字形回退。优先单文件 TTF（simhei/Deng），其次 OTF/TTC；找不到则跳过，
+    /// 中文仍会被 filter 替换但可能显示为方框。
+    /// </summary>
+    private static bool EnsureCjkFont(string gameDir)
+    {
+        try
+        {
+            var dst = Path.Combine(gameDir, CjkFontName);
+            if (File.Exists(dst) && new FileInfo(dst).Length > 100000) return true;
+            var fontsDir = Environment.GetFolderPath(Environment.SpecialFolder.Fonts);
+            if (string.IsNullOrWhiteSpace(fontsDir) || !Directory.Exists(fontsDir))
+                fontsDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "Fonts");
+            foreach (var name in new[] { "simhei.ttf", "Deng.ttf", "msyh.ttc", "simsun.ttc", "NotoSansCJK-Regular.otf", "SourceHanSansCN-Regular.otf", "simfang.ttf" })
+            {
+                var src = Path.Combine(fontsDir, name);
+                if (!File.Exists(src)) continue;
+                var tmp = dst + ".tmp";
+                File.Copy(src, tmp, true);
+                File.Move(tmp, dst, true);
+                return true;
+            }
+        }
+        catch { }
+        return false;
+    }
 
     public static string? GameDir(GameEntry game)
     {
@@ -221,7 +250,29 @@ public static class RenpyTranslationOverlay
         sb.Append("            except Exception:\n");
         sb.Append("                pass\n");
         sb.Append("        return _gtbox_say_translations.get(_gtbox_s, _gtbox_s)\n");
-        sb.Append("    config.say_menu_text_filter = _gtbox_say_filter\n\n");
+        sb.Append("    config.say_menu_text_filter = _gtbox_say_filter\n");
+        // 中文字形回退：不少英文 Ren'Py 游戏的界面/对白字体（如 Wife 的 Gentium/Philosopher、BrokenSky 的 DejaVuSans）
+        // 不含 CJK 字形，filter 命中后中文只会显示成 □□□□。把同目录的 GTBox 中文字体作为 FontGroup 回退：
+        // 非 CJK 仍用游戏原字体，CJK 区间改用中文字体；不改游戏任何原脚本/字体文件。
+        sb.Append("    import os as _gtbox_os\n");
+        sb.Append("    _gtbox_cjk = \"gtbox_cjk_font.ttf\"\n");
+        sb.Append("    if _gtbox_os.path.exists(_gtbox_os.path.join(config.gamedir, _gtbox_cjk)):\n");
+        sb.Append("        _gtbox_font_cache = {}\n");
+        sb.Append("        for _gtbox_sn in (\"default\", \"say_dialogue\", \"say_label\", \"say_thought\", \"namebox\", \"namebox_label\", \"input\", \"button_text\", \"choice_button_text\", \"choice_label\", \"nvl_dialogue\", \"notify_text\", \"menu_text\"):\n");
+        sb.Append("            try:\n");
+        sb.Append("                _gtbox_st = getattr(style, _gtbox_sn)\n");
+        sb.Append("                _gtbox_of = getattr(_gtbox_st, \"font\", None)\n");
+        sb.Append("                if _gtbox_of and isinstance(_gtbox_of, str):\n");
+        sb.Append("                    if _gtbox_of not in _gtbox_font_cache:\n");
+        sb.Append("                        _gtbox_fg = FontGroup()\n");
+        sb.Append("                        _gtbox_fg.add(_gtbox_cjk, 0x2E80, 0x9FFF)\n");
+        sb.Append("                        _gtbox_fg.add(_gtbox_cjk, 0xF900, 0xFAFF)\n");
+        sb.Append("                        _gtbox_fg.add(_gtbox_cjk, 0xFF00, 0xFFEF)\n");
+        sb.Append("                        _gtbox_fg.add(_gtbox_of, None, None)\n");
+        sb.Append("                        _gtbox_font_cache[_gtbox_of] = _gtbox_fg\n");
+        sb.Append("                    _gtbox_st.font = _gtbox_font_cache[_gtbox_of]\n");
+        sb.Append("            except Exception:\n");
+        sb.Append("                pass\n\n");
     }
 
     /// <summary>
@@ -351,8 +402,9 @@ public static class RenpyTranslationOverlay
             File.Move(tmp, path, true);
             // 旧 .rpyc 若比新 .rpy 新，Ren'Py 可能仍用旧编译结果 → 直接删掉让它重编
             DeleteCompiled(path);
+            EnsureCjkFont(dir);
             int entries = plan.TotalEntries;
-            return (true, $"已生成 {FileName}（{Describe(plan)}；重启游戏生效；删除 {FileName} 与 .rpyc 即可卸载）", entries);
+            return (true, $"已生成 {FileName}（{Describe(plan)}；重启游戏生效；删除 {FileName}、同名 .rpyc 与 {CjkFontName} 即可卸载）", entries);
         }
         catch (Exception ex) { return (false, "写入失败：" + ex.Message, 0); }
     }
@@ -376,6 +428,7 @@ public static class RenpyTranslationOverlay
             File.WriteAllText(path, content, new UTF8Encoding(false));
             // 旧 .rpyc 若比新 .rpy 新，Ren'Py 可能仍用旧编译结果 → 直接删掉让它重编
             DeleteCompiled(path);
+            EnsureCjkFont(dir);
             int entries = content.Split('\n').Count(l => l.TrimStart().StartsWith("old \"", StringComparison.Ordinal));
             return (true, $"已生成 {FileName}（{entries} 条译文，重启游戏生效）", entries);
         }
@@ -390,7 +443,7 @@ public static class RenpyTranslationOverlay
         try
         {
             var removed = new List<string>();
-            foreach (var p in new[] { path, Path.ChangeExtension(path, ".rpyc") })
+            foreach (var p in new[] { path, Path.ChangeExtension(path, ".rpyc"), Path.Combine(Path.GetDirectoryName(path)!, CjkFontName) })
             {
                 if (!File.Exists(p)) continue;
                 File.Delete(p);

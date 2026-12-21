@@ -1,0 +1,1615 @@
+{
+    "verifier":  "mz-recheck-1.87.24",
+    "key":  "pokebreeder",
+    "title":  "PokeBreeder",
+    "engine":  "mz",
+    "at":  "2026-12-21T22:39:04.0771701+08:00",
+    "requestedExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "appExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\pokebreeder\\PokeBreeder.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\games\\pokebreeder",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\data\\pokebreeder-h18724",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\home\\pokebreeder-h18724",
+    "observeAfterHostSec":  38,
+    "hBefore":  {
+                    "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                    "length":  72086731,
+                    "lastWriteTime":  "2026-12-21T21:28:46.0000000+08:00",
+                    "fileVersion":  "1.87.24.0",
+                    "productVersion":  "1.87.24+6de8e2ea126e2d695fd43af3ceb495f4066c4f31",
+                    "sha256":  "1EB823F101C6D1BA7AD97731057012D53FC22CF554EA9099BBD1517FF8635CDE"
+                },
+    "runtimeProcess":  {
+                           "pid":  45536,
+                           "ppid":  46856,
+                           "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                           "cmd":  "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+                           "sha256":  "1EB823F101C6D1BA7AD97731057012D53FC22CF554EA9099BBD1517FF8635CDE",
+                           "pathIsHInstall":  true,
+                           "hashMatchesH":  true
+                       },
+    "appPid":  45536,
+    "preexistingGtbox":  [
+                             {
+                                 "ProcessId":  46240,
+                                 "ParentProcessId":  47368,
+                                 "Name":  "GTBox.exe",
+                                 "ExecutablePath":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\app\\GTBox.exe",
+                                 "CommandLine":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\app\\GTBox.exe\""
+                             }
+                         ],
+    "main":  {
+                 "hwnd":  "0x190E0C",
+                 "hwndValue":  1641996,
+                 "pid":  45536,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;3dc58b31-c10b-4220-8fe8-f4552c2885c5]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "clickedInjectRun":  true,
+    "stages":  {
+                   "t20":  {
+                               "atSec":  23.36,
+                               "plannedSec":  20,
+                               "record":  {
+                                              "stage":  "t20",
+                                              "at":  "2026-12-21T22:39:42.2495104+08:00",
+                                              "elapsedSec":  25.61,
+                                              "host":  {
+                                                           "hwnd":  "0x910C8E",
+                                                           "hwndValue":  9505934,
+                                                           "pid":  45536,
+                                                           "process":  "GTBox",
+                                                           "title":  "GTBox · PokeBreeder",
+                                                           "cls":  "HwndWrapper[GTBox;;b7551bb0-60d6-4e57-ad2b-dbf26b5980b9]",
+                                                           "visible":  true,
+                                                           "enabled":  true,
+                                                           "iconic":  false,
+                                                           "zoomed":  false,
+                                                           "isTopLevel":  true,
+                                                           "parent":  "0x0",
+                                                           "owner":  "0x190E0C",
+                                                           "style":  "0x160F0000",
+                                                           "exStyle":  "0x00040100",
+                                                           "rect":  [
+                                                                        320,
+                                                                        110,
+                                                                        1280,
+                                                                        860
+                                                                    ],
+                                                           "client":  [
+                                                                          0,
+                                                                          0,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                           "clientScreen":  [
+                                                                                320,
+                                                                                110,
+                                                                                1280,
+                                                                                860
+                                                                            ]
+                                                       },
+                                              "hostDescendants":  [
+                                                                      {
+                                                                          "hwndValue":  3345672,
+                                                                          "hwnd":  "0x330D08",
+                                                                          "pid":  45536,
+                                                                          "tid":  49128,
+                                                                          "cls":  "Static",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  1,
+                                                                          "parent":  "0x910C8E",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x910C8E",
+                                                                          "style":  "0x52000000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  1904154,
+                                                                          "hwnd":  "0x1D0E1A",
+                                                                          "pid":  45536,
+                                                                          "tid":  49128,
+                                                                          "cls":  "Chrome_WidgetWin_0",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  2,
+                                                                          "parent":  "0x330D08",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x910C8E",
+                                                                          "style":  "0x56010000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  9308450,
+                                                                          "hwnd":  "0x8E0922",
+                                                                          "pid":  29552,
+                                                                          "tid":  43440,
+                                                                          "cls":  "Chrome_WidgetWin_1",
+                                                                          "title":  "PokeBreeder",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  3,
+                                                                          "parent":  "0x1D0E1A",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x910C8E",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00200000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  1773080,
+                                                                          "hwnd":  "0x1B0E18",
+                                                                          "pid":  29552,
+                                                                          "tid":  43440,
+                                                                          "cls":  "Chrome_RenderWidgetHostHWND",
+                                                                          "title":  "Chrome Legacy Window",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x8E0922",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x910C8E",
+                                                                          "style":  "0x56300000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  19007790,
+                                                                          "hwnd":  "0x122092E",
+                                                                          "pid":  45972,
+                                                                          "tid":  42188,
+                                                                          "cls":  "Intermediate D3D Window",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  false,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x8E0922",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x910C8E",
+                                                                          "style":  "0x5C000000",
+                                                                          "exStyle":  "0x00280024",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      }
+                                                                  ],
+                                              "liveGamePids":  [
+
+                                                               ],
+                                              "gameWindows":  [
+
+                                                              ],
+                                              "foreground":  "0xA30840",
+                                              "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\evidence\\pokebreeder-h18724\\03-t20.png",
+                                              "pixels":  {
+                                                             "width":  1280,
+                                                             "height":  860,
+                                                             "meanLuma":  93.33,
+                                                             "stdLuma":  69.4,
+                                                             "darkRatio":  0.0033,
+                                                             "nearWhiteRatio":  0.0462,
+                                                             "distinctColors":  2192,
+                                                             "aspect":  1.4884
+                                                         },
+                                              "ocr":  {
+                                                          "zh":  {
+                                                                     "lang":  "zh-Hans-CN",
+                                                                     "rc":  0,
+                                                                     "text":  "PokeBreeder POKE BREEDERO T 已 Oemo d@铌 I PRESS STRRT Patreon 目 日 characters in this game 已 r 已 + ． Üiscord",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  35,
+                                                                                       "y":  8,
+                                                                                       "w":  83,
+                                                                                       "h":  9,
+                                                                                       "text":  "PokeBreeder"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  168,
+                                                                                       "y":  213,
+                                                                                       "w":  318,
+                                                                                       "h":  85,
+                                                                                       "text":  "POKE"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  181,
+                                                                                       "y":  304,
+                                                                                       "w":  329,
+                                                                                       "h":  51,
+                                                                                       "text":  "BREEDERO"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  277,
+                                                                                       "y":  386,
+                                                                                       "w":  105,
+                                                                                       "h":  19,
+                                                                                       "text":  "T 已 Oemo"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  315,
+                                                                                       "y":  421,
+                                                                                       "w":  49,
+                                                                                       "h":  15,
+                                                                                       "text":  "d@铌 I"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  264,
+                                                                                       "y":  589,
+                                                                                       "w":  131,
+                                                                                       "h":  19,
+                                                                                       "text":  "PRESS STRRT"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  87,
+                                                                                       "y":  727,
+                                                                                       "w":  84,
+                                                                                       "h":  19,
+                                                                                       "text":  "Patreon"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  451,
+                                                                                       "y":  727,
+                                                                                       "w":  375,
+                                                                                       "h":  23,
+                                                                                       "text":  "目 日 characters in this game 已 r 已 + ．"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1126,
+                                                                                       "y":  727,
+                                                                                       "w":  78,
+                                                                                       "h":  19,
+                                                                                       "text":  "Üiscord"
+                                                                                   }
+                                                                               ]
+                                                                 },
+                                                          "en":  {
+                                                                     "lang":  "en-US",
+                                                                     "rc":  0,
+                                                                     "text":  "PokeBreeder BREEDER. Tech Demo Update I PRESS START Patreon All characters in this game are 18+. Discord",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  35,
+                                                                                       "y":  8,
+                                                                                       "w":  83,
+                                                                                       "h":  9,
+                                                                                       "text":  "PokeBreeder"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  181,
+                                                                                       "y":  304,
+                                                                                       "w":  329,
+                                                                                       "h":  51,
+                                                                                       "text":  "BREEDER."
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  277,
+                                                                                       "y":  386,
+                                                                                       "w":  105,
+                                                                                       "h":  19,
+                                                                                       "text":  "Tech Demo"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  296,
+                                                                                       "y":  421,
+                                                                                       "w":  68,
+                                                                                       "h":  18,
+                                                                                       "text":  "Update I"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  264,
+                                                                                       "y":  589,
+                                                                                       "w":  131,
+                                                                                       "h":  19,
+                                                                                       "text":  "PRESS START"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  87,
+                                                                                       "y":  727,
+                                                                                       "w":  84,
+                                                                                       "h":  19,
+                                                                                       "text":  "Patreon"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  451,
+                                                                                       "y":  727,
+                                                                                       "w":  375,
+                                                                                       "h":  23,
+                                                                                       "text":  "All characters in this game are 18+."
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1126,
+                                                                                       "y":  727,
+                                                                                       "w":  78,
+                                                                                       "h":  19,
+                                                                                       "text":  "Discord"
+                                                                                   }
+                                                                               ]
+                                                                 }
+                                                      }
+                                          }
+                           },
+                   "t30":  {
+                               "atSec":  33.46,
+                               "plannedSec":  30,
+                               "record":  {
+                                              "stage":  "t30",
+                                              "at":  "2026-12-21T22:39:52.0701632+08:00",
+                                              "elapsedSec":  35.43,
+                                              "host":  {
+                                                           "hwnd":  "0x910C8E",
+                                                           "hwndValue":  9505934,
+                                                           "pid":  45536,
+                                                           "process":  "GTBox",
+                                                           "title":  "GTBox · PokeBreeder",
+                                                           "cls":  "HwndWrapper[GTBox;;b7551bb0-60d6-4e57-ad2b-dbf26b5980b9]",
+                                                           "visible":  true,
+                                                           "enabled":  true,
+                                                           "iconic":  false,
+                                                           "zoomed":  false,
+                                                           "isTopLevel":  true,
+                                                           "parent":  "0x0",
+                                                           "owner":  "0x190E0C",
+                                                           "style":  "0x160F0000",
+                                                           "exStyle":  "0x00040100",
+                                                           "rect":  [
+                                                                        320,
+                                                                        110,
+                                                                        1280,
+                                                                        860
+                                                                    ],
+                                                           "client":  [
+                                                                          0,
+                                                                          0,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                           "clientScreen":  [
+                                                                                320,
+                                                                                110,
+                                                                                1280,
+                                                                                860
+                                                                            ]
+                                                       },
+                                              "hostDescendants":  [
+                                                                      {
+                                                                          "hwndValue":  3345672,
+                                                                          "hwnd":  "0x330D08",
+                                                                          "pid":  45536,
+                                                                          "tid":  49128,
+                                                                          "cls":  "Static",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  1,
+                                                                          "parent":  "0x910C8E",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x910C8E",
+                                                                          "style":  "0x52000000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  1904154,
+                                                                          "hwnd":  "0x1D0E1A",
+                                                                          "pid":  45536,
+                                                                          "tid":  49128,
+                                                                          "cls":  "Chrome_WidgetWin_0",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  2,
+                                                                          "parent":  "0x330D08",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x910C8E",
+                                                                          "style":  "0x56010000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  9308450,
+                                                                          "hwnd":  "0x8E0922",
+                                                                          "pid":  29552,
+                                                                          "tid":  43440,
+                                                                          "cls":  "Chrome_WidgetWin_1",
+                                                                          "title":  "PokeBreeder",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  3,
+                                                                          "parent":  "0x1D0E1A",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x910C8E",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00200000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  1773080,
+                                                                          "hwnd":  "0x1B0E18",
+                                                                          "pid":  29552,
+                                                                          "tid":  43440,
+                                                                          "cls":  "Chrome_RenderWidgetHostHWND",
+                                                                          "title":  "Chrome Legacy Window",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x8E0922",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x910C8E",
+                                                                          "style":  "0x56300000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  19007790,
+                                                                          "hwnd":  "0x122092E",
+                                                                          "pid":  45972,
+                                                                          "tid":  42188,
+                                                                          "cls":  "Intermediate D3D Window",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  false,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x8E0922",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x910C8E",
+                                                                          "style":  "0x5C000000",
+                                                                          "exStyle":  "0x00280024",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      }
+                                                                  ],
+                                              "liveGamePids":  [
+
+                                                               ],
+                                              "gameWindows":  [
+
+                                                              ],
+                                              "foreground":  "0x910C8E",
+                                              "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\evidence\\pokebreeder-h18724\\03-t30.png",
+                                              "pixels":  {
+                                                             "width":  1280,
+                                                             "height":  860,
+                                                             "meanLuma":  90.59,
+                                                             "stdLuma":  66.98,
+                                                             "darkRatio":  0.0034,
+                                                             "nearWhiteRatio":  0.0339,
+                                                             "distinctColors":  2190,
+                                                             "aspect":  1.4884
+                                                         },
+                                              "ocr":  {
+                                                          "zh":  {
+                                                                     "lang":  "zh-Hans-CN",
+                                                                     "rc":  0,
+                                                                     "text":  "PokeBreeder POKE BREEDERO T 已 Oemo d@铌 I Patreon 目 日 characters in this game 已 r 已 + ． Üiscord",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  35,
+                                                                                       "y":  8,
+                                                                                       "w":  83,
+                                                                                       "h":  9,
+                                                                                       "text":  "PokeBreeder"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  168,
+                                                                                       "y":  213,
+                                                                                       "w":  318,
+                                                                                       "h":  85,
+                                                                                       "text":  "POKE"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  181,
+                                                                                       "y":  304,
+                                                                                       "w":  329,
+                                                                                       "h":  51,
+                                                                                       "text":  "BREEDERO"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  277,
+                                                                                       "y":  386,
+                                                                                       "w":  105,
+                                                                                       "h":  19,
+                                                                                       "text":  "T 已 Oemo"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  315,
+                                                                                       "y":  421,
+                                                                                       "w":  49,
+                                                                                       "h":  15,
+                                                                                       "text":  "d@铌 I"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  87,
+                                                                                       "y":  727,
+                                                                                       "w":  84,
+                                                                                       "h":  19,
+                                                                                       "text":  "Patreon"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  451,
+                                                                                       "y":  727,
+                                                                                       "w":  375,
+                                                                                       "h":  23,
+                                                                                       "text":  "目 日 characters in this game 已 r 已 + ．"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1126,
+                                                                                       "y":  727,
+                                                                                       "w":  78,
+                                                                                       "h":  19,
+                                                                                       "text":  "Üiscord"
+                                                                                   }
+                                                                               ]
+                                                                 },
+                                                          "en":  {
+                                                                     "lang":  "en-US",
+                                                                     "rc":  0,
+                                                                     "text":  "PokeBreeder BREEDER. Tech Demo Update I Patreon All characters in this game are 18+. Discord",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  35,
+                                                                                       "y":  8,
+                                                                                       "w":  83,
+                                                                                       "h":  9,
+                                                                                       "text":  "PokeBreeder"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  181,
+                                                                                       "y":  304,
+                                                                                       "w":  329,
+                                                                                       "h":  51,
+                                                                                       "text":  "BREEDER."
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  277,
+                                                                                       "y":  386,
+                                                                                       "w":  105,
+                                                                                       "h":  19,
+                                                                                       "text":  "Tech Demo"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  296,
+                                                                                       "y":  421,
+                                                                                       "w":  68,
+                                                                                       "h":  18,
+                                                                                       "text":  "Update I"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  87,
+                                                                                       "y":  727,
+                                                                                       "w":  84,
+                                                                                       "h":  19,
+                                                                                       "text":  "Patreon"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  451,
+                                                                                       "y":  727,
+                                                                                       "w":  375,
+                                                                                       "h":  23,
+                                                                                       "text":  "All characters in this game are 18+."
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1126,
+                                                                                       "y":  727,
+                                                                                       "w":  78,
+                                                                                       "h":  19,
+                                                                                       "text":  "Discord"
+                                                                                   }
+                                                                               ]
+                                                                 }
+                                                      }
+                                          }
+                           },
+                   "t40":  {
+                               "atSec":  43.65,
+                               "plannedSec":  40,
+                               "record":  {
+                                              "stage":  "t40",
+                                              "at":  "2026-12-21T22:40:02.7263369+08:00",
+                                              "elapsedSec":  46.08,
+                                              "host":  {
+                                                           "hwnd":  "0x910C8E",
+                                                           "hwndValue":  9505934,
+                                                           "pid":  45536,
+                                                           "process":  "GTBox",
+                                                           "title":  "GTBox · PokeBreeder",
+                                                           "cls":  "HwndWrapper[GTBox;;b7551bb0-60d6-4e57-ad2b-dbf26b5980b9]",
+                                                           "visible":  true,
+                                                           "enabled":  true,
+                                                           "iconic":  false,
+                                                           "zoomed":  false,
+                                                           "isTopLevel":  true,
+                                                           "parent":  "0x0",
+                                                           "owner":  "0x190E0C",
+                                                           "style":  "0x160F0000",
+                                                           "exStyle":  "0x00040100",
+                                                           "rect":  [
+                                                                        320,
+                                                                        110,
+                                                                        1280,
+                                                                        860
+                                                                    ],
+                                                           "client":  [
+                                                                          0,
+                                                                          0,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                           "clientScreen":  [
+                                                                                320,
+                                                                                110,
+                                                                                1280,
+                                                                                860
+                                                                            ]
+                                                       },
+                                              "hostDescendants":  [
+                                                                      {
+                                                                          "hwndValue":  3345672,
+                                                                          "hwnd":  "0x330D08",
+                                                                          "pid":  45536,
+                                                                          "tid":  49128,
+                                                                          "cls":  "Static",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  1,
+                                                                          "parent":  "0x910C8E",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x910C8E",
+                                                                          "style":  "0x52000000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  1904154,
+                                                                          "hwnd":  "0x1D0E1A",
+                                                                          "pid":  45536,
+                                                                          "tid":  49128,
+                                                                          "cls":  "Chrome_WidgetWin_0",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  2,
+                                                                          "parent":  "0x330D08",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x910C8E",
+                                                                          "style":  "0x56010000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  9308450,
+                                                                          "hwnd":  "0x8E0922",
+                                                                          "pid":  29552,
+                                                                          "tid":  43440,
+                                                                          "cls":  "Chrome_WidgetWin_1",
+                                                                          "title":  "PokeBreeder",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  3,
+                                                                          "parent":  "0x1D0E1A",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x910C8E",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00200000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  1773080,
+                                                                          "hwnd":  "0x1B0E18",
+                                                                          "pid":  29552,
+                                                                          "tid":  43440,
+                                                                          "cls":  "Chrome_RenderWidgetHostHWND",
+                                                                          "title":  "Chrome Legacy Window",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x8E0922",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x910C8E",
+                                                                          "style":  "0x56300000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  19007790,
+                                                                          "hwnd":  "0x122092E",
+                                                                          "pid":  45972,
+                                                                          "tid":  42188,
+                                                                          "cls":  "Intermediate D3D Window",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  false,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x8E0922",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x910C8E",
+                                                                          "style":  "0x5C000000",
+                                                                          "exStyle":  "0x00280024",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      }
+                                                                  ],
+                                              "liveGamePids":  [
+
+                                                               ],
+                                              "gameWindows":  [
+
+                                                              ],
+                                              "foreground":  "0x910C8E",
+                                              "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\evidence\\pokebreeder-h18724\\03-t40.png",
+                                              "pixels":  {
+                                                             "width":  1280,
+                                                             "height":  860,
+                                                             "meanLuma":  93.33,
+                                                             "stdLuma":  69.4,
+                                                             "darkRatio":  0.0033,
+                                                             "nearWhiteRatio":  0.0462,
+                                                             "distinctColors":  2192,
+                                                             "aspect":  1.4884
+                                                         },
+                                              "ocr":  {
+                                                          "zh":  {
+                                                                     "lang":  "zh-Hans-CN",
+                                                                     "rc":  0,
+                                                                     "text":  "PokeBreeder POKE BREEDERO T 已 Oemo d@铌 I PRESS STRRT Patreon 目 日 characters in this game 已 r 已 + ． Üiscord",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  35,
+                                                                                       "y":  8,
+                                                                                       "w":  83,
+                                                                                       "h":  9,
+                                                                                       "text":  "PokeBreeder"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  168,
+                                                                                       "y":  213,
+                                                                                       "w":  318,
+                                                                                       "h":  85,
+                                                                                       "text":  "POKE"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  181,
+                                                                                       "y":  304,
+                                                                                       "w":  329,
+                                                                                       "h":  51,
+                                                                                       "text":  "BREEDERO"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  277,
+                                                                                       "y":  386,
+                                                                                       "w":  105,
+                                                                                       "h":  19,
+                                                                                       "text":  "T 已 Oemo"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  315,
+                                                                                       "y":  421,
+                                                                                       "w":  49,
+                                                                                       "h":  15,
+                                                                                       "text":  "d@铌 I"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  264,
+                                                                                       "y":  589,
+                                                                                       "w":  131,
+                                                                                       "h":  19,
+                                                                                       "text":  "PRESS STRRT"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  87,
+                                                                                       "y":  727,
+                                                                                       "w":  84,
+                                                                                       "h":  19,
+                                                                                       "text":  "Patreon"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  451,
+                                                                                       "y":  727,
+                                                                                       "w":  375,
+                                                                                       "h":  23,
+                                                                                       "text":  "目 日 characters in this game 已 r 已 + ．"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1126,
+                                                                                       "y":  727,
+                                                                                       "w":  78,
+                                                                                       "h":  19,
+                                                                                       "text":  "Üiscord"
+                                                                                   }
+                                                                               ]
+                                                                 },
+                                                          "en":  {
+                                                                     "lang":  "en-US",
+                                                                     "rc":  0,
+                                                                     "text":  "PokeBreeder BREEDER. Tech Demo Update I PRESS START Patreon All characters in this game are 18+. Discord",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  35,
+                                                                                       "y":  8,
+                                                                                       "w":  83,
+                                                                                       "h":  9,
+                                                                                       "text":  "PokeBreeder"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  181,
+                                                                                       "y":  304,
+                                                                                       "w":  329,
+                                                                                       "h":  51,
+                                                                                       "text":  "BREEDER."
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  277,
+                                                                                       "y":  386,
+                                                                                       "w":  105,
+                                                                                       "h":  19,
+                                                                                       "text":  "Tech Demo"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  296,
+                                                                                       "y":  421,
+                                                                                       "w":  68,
+                                                                                       "h":  18,
+                                                                                       "text":  "Update I"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  264,
+                                                                                       "y":  589,
+                                                                                       "w":  131,
+                                                                                       "h":  19,
+                                                                                       "text":  "PRESS START"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  87,
+                                                                                       "y":  727,
+                                                                                       "w":  84,
+                                                                                       "h":  19,
+                                                                                       "text":  "Patreon"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  451,
+                                                                                       "y":  727,
+                                                                                       "w":  375,
+                                                                                       "h":  23,
+                                                                                       "text":  "All characters in this game are 18+."
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1126,
+                                                                                       "y":  727,
+                                                                                       "w":  78,
+                                                                                       "h":  19,
+                                                                                       "text":  "Discord"
+                                                                                   }
+                                                                               ]
+                                                                 }
+                                                      }
+                                          }
+                           }
+               },
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  3.13,
+                                "window":  {
+                                               "hwnd":  "0x910C8E",
+                                               "hwndValue":  9505934,
+                                               "pid":  45536,
+                                               "process":  "GTBox",
+                                               "title":  "GTBox · PokeBreeder",
+                                               "cls":  "HwndWrapper[GTBox;;b7551bb0-60d6-4e57-ad2b-dbf26b5980b9]",
+                                               "visible":  true,
+                                               "enabled":  true,
+                                               "iconic":  false,
+                                               "zoomed":  false,
+                                               "isTopLevel":  true,
+                                               "parent":  "0x0",
+                                               "owner":  "0x190E0C",
+                                               "style":  "0x160F0000",
+                                               "exStyle":  "0x00040100",
+                                               "rect":  [
+                                                            320,
+                                                            110,
+                                                            1280,
+                                                            860
+                                                        ],
+                                               "client":  [
+                                                              0,
+                                                              0,
+                                                              1280,
+                                                              860
+                                                          ],
+                                               "clientScreen":  [
+                                                                    320,
+                                                                    110,
+                                                                    1280,
+                                                                    860
+                                                                ]
+                                           }
+                            }
+                        ],
+    "hiddenTopWindows":  [
+                             {
+                                 "t":  3.13,
+                                 "kind":  "overlay",
+                                 "window":  {
+                                                "hwnd":  "0x50EA6",
+                                                "hwndValue":  331430,
+                                                "pid":  45536,
+                                                "process":  "GTBox",
+                                                "title":  "GTBox 覆盖层",
+                                                "cls":  "HwndWrapper[GTBox;;0b5d2f0f-54a3-4e14-ba62-b581c5900ae2]",
+                                                "visible":  true,
+                                                "enabled":  true,
+                                                "iconic":  false,
+                                                "zoomed":  false,
+                                                "isTopLevel":  true,
+                                                "parent":  "0x0",
+                                                "owner":  "0x910C8E",
+                                                "style":  "0x16080000",
+                                                "exStyle":  "0x00080000",
+                                                "rect":  [
+                                                             1514,
+                                                             194,
+                                                             64,
+                                                             44
+                                                         ],
+                                                "client":  [
+                                                               0,
+                                                               0,
+                                                               64,
+                                                               44
+                                                           ],
+                                                "clientScreen":  [
+                                                                     1514,
+                                                                     194,
+                                                                     64,
+                                                                     44
+                                                                 ]
+                                            }
+                             }
+                         ],
+    "processes":  [
+
+                  ],
+    "gameProcessCounts":  [
+                              {
+                                  "t":  0,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  3.13,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  5.25,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  6.62,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  8.96,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  10.69,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  12.58,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  14.13,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  15.46,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  16.61,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  17.77,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  18.87,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  19.96,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  21.17,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  22.32,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  23.36,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  28,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  29.29,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  30.4,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  31.41,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  32.41,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  33.46,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  37.64,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  38.6,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  39.57,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  40.65,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  41.65,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  42.63,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  43.65,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  48.48,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  49.66,
+                                  "pids":  [
+
+                                           ]
+                              }
+                          ],
+    "embedded":  null,
+    "timeline":  [
+                     "22:39:06.586 验收 H 安装版：H:\\Game\\Other\\GTBox\\GTBox.exe | ProductVersion=1.87.24+6de8e2ea126e2d695fd43af3ceb495f4066c4f31 | FileVersion=1.87.24.0 | SHA256=1EB823F101C6D1BA7AD97731057012D53FC22CF554EA9099BBD1517FF8635CDE",
+                     "22:39:09.465 实际启动进程 PID=45536 path=\u0027H:\\Game\\Other\\GTBox\\GTBox.exe\u0027 sha256=1EB823F101C6D1BA7AD97731057012D53FC22CF554EA9099BBD1517FF8635CDE pathIsHInstall=True data=E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\data\\pokebreeder-h18724 APPDATA=E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\home\\pokebreeder-h18724\\AppData\\Roaming TEMP=E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\mzrecheck\\home\\pokebreeder-h18724\\Temp",
+                     "22:39:11.894 主窗出现 t+2.4s：hwnd=0x190E0C pid=45536(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;3dc58b31-c10b-4220-8fe8-f4552c2885c5]\u0027 title=\u0027GTBox — 游戏翻译工作台\u0027 parent=0x0",
+                     "22:39:15.547 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译",
+                     "22:39:16.638 UIA 点击「注入运行」=True",
+                     "22:39:21.664 t+3.13s 覆盖层：hwnd=0x50EA6 pid=45536(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class=\u0027HwndWrapper[GTBox;;0b5d2f0f-54a3-4e14-ba62-b581c5900ae2]\u0027 title=\u0027GTBox 覆盖层\u0027 parent=0x0",
+                     "22:39:21.673 t+3.13s GTBox 宿主顶层窗口：hwnd=0x910C8E pid=45536(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;b7551bb0-60d6-4e57-ad2b-dbf26b5980b9]\u0027 title=\u0027GTBox · PokeBreeder\u0027 parent=0x0",
+                     "22:39:21.679 宿主窗口出现 t+3.13s hwnd=0x910C8E",
+                     "22:39:44.466 [t20] t+27.80s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=93.33 stdLuma=69.4 darkRatio=0.0033 nearWhite=0.0462 colors=2192",
+                     "22:39:44.477 [t20] OCR-zh(len=106)=PokeBreeder POKE BREEDERO T 已 Oemo d@铌 I PRESS STRRT Patreon 目 日 characters in this game 已 r 已 + ． Üiscord",
+                     "22:39:44.482 [t20] OCR-en(len=104)=PokeBreeder BREEDER. Tech Demo Update I PRESS START Patreon All characters in this game are 18+. Discord",
+                     "22:39:44.495   [t20] hostdesc   SUB hwnd=0x330D08 pid=45536 tid=49128 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x910C8E owner=0x0 rootOwner=0x910C8E style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:39:44.497   [t20] hostdesc     SUB hwnd=0x1D0E1A pid=45536 tid=49128 cls=\u0027Chrome_WidgetWin_0\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x330D08 owner=0x0 rootOwner=0x910C8E style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:39:44.511   [t20] hostdesc         SUB hwnd=0x1B0E18 pid=29552 tid=43440 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x8E0922 owner=0x0 rootOwner=0x910C8E style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:39:54.152 [t30] t+37.51s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=90.59 stdLuma=66.98 darkRatio=0.0034 nearWhite=0.0339 colors=2190",
+                     "22:39:54.154 [t30] OCR-zh(len=94)=PokeBreeder POKE BREEDERO T 已 Oemo d@铌 I Patreon 目 日 characters in this game 已 r 已 + ． Üiscord",
+                     "22:39:54.158 [t30] OCR-en(len=92)=PokeBreeder BREEDER. Tech Demo Update I Patreon All characters in this game are 18+. Discord",
+                     "22:39:54.160   [t30] hostdesc   SUB hwnd=0x330D08 pid=45536 tid=49128 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x910C8E owner=0x0 rootOwner=0x910C8E style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:39:54.161   [t30] hostdesc     SUB hwnd=0x1D0E1A pid=45536 tid=49128 cls=\u0027Chrome_WidgetWin_0\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x330D08 owner=0x0 rootOwner=0x910C8E style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:39:54.163   [t30] hostdesc         SUB hwnd=0x1B0E18 pid=29552 tid=43440 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x8E0922 owner=0x0 rootOwner=0x910C8E style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:40:04.995 [t40] t+48.35s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=93.33 stdLuma=69.4 darkRatio=0.0033 nearWhite=0.0462 colors=2192",
+                     "22:40:04.996 [t40] OCR-zh(len=106)=PokeBreeder POKE BREEDERO T 已 Oemo d@铌 I PRESS STRRT Patreon 目 日 characters in this game 已 r 已 + ． Üiscord",
+                     "22:40:04.998 [t40] OCR-en(len=104)=PokeBreeder BREEDER. Tech Demo Update I PRESS START Patreon All characters in this game are 18+. Discord",
+                     "22:40:05.000   [t40] hostdesc   SUB hwnd=0x330D08 pid=45536 tid=49128 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x910C8E owner=0x0 rootOwner=0x910C8E style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:40:05.001   [t40] hostdesc     SUB hwnd=0x1D0E1A pid=45536 tid=49128 cls=\u0027Chrome_WidgetWin_0\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x330D08 owner=0x0 rootOwner=0x910C8E style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:40:05.002   [t40] hostdesc         SUB hwnd=0x1B0E18 pid=29552 tid=43440 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x8E0922 owner=0x0 rootOwner=0x910C8E style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "22:40:09.572 关闭测试：host-UIA-关闭 0x910C8E sent=True；隔离游戏进程=",
+                     "22:40:13.893 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg=\u0027GTBox — 游戏翻译工作台\u0027 pid=45536",
+                     "22:40:13.895 关闭观察毫秒：gameGoneMs=668 hostGoneMs=670 mainForegroundMs=670",
+                     "22:40:14.354 finally 清理本次验收 GTBox PID=45536"
+                 ],
+    "close":  {
+                  "hostHwnd":  "0x910C8E",
+                  "hostHwnds":  [
+                                    9505934
+                                ],
+                  "gamePidsBeforeClose":  [
+
+                                          ],
+                  "appStillAliveBeforeClose":  true,
+                  "action":  "host-UIA-关闭 0x910C8E",
+                  "sent":  true,
+                  "actionAt":  "2026-12-21T22:40:09.5717866+08:00",
+                  "observeMs":  1824,
+                  "gameGoneMs":  668,
+                  "hostGoneMs":  670,
+                  "mainForegroundMs":  670,
+                  "samples":  [
+                                  {
+                                      "ms":  670,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0x190E0C"
+                                  }
+                              ],
+                  "returnedToMain":  true,
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true,
+                                    "rect":  [
+                                                 320,
+                                                 110,
+                                                 1280,
+                                                 860
+                                             ]
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x190E0C",
+                                          "pid":  45536,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "mainButtonsAfterCount":  18
+              },
+    "after":  {
+                  "observedAt":  "2026-12-21T22:40:11.9551439+08:00",
+                  "appAlive":  true,
+                  "appPid":  45536,
+                  "appPath":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                  "oldHostWindowsAlive":  [
+
+                                          ],
+                  "hostVisibleTitles":  [
+
+                                        ],
+                  "residualGameProcesses":  [
+
+                                            ]
+              },
+    "finally":  {
+                    "at":  "2026-12-21T22:40:13.8970113+08:00",
+                    "killedGamePids":  [
+
+                                       ],
+                    "killedAppPid":  45536
+                },
+    "error":  "",
+    "status":  "observed",
+    "host":  {
+                 "hwnd":  "0x910C8E",
+                 "hwndValue":  9505934,
+                 "pid":  45536,
+                 "process":  "GTBox",
+                 "title":  "GTBox · PokeBreeder",
+                 "cls":  "HwndWrapper[GTBox;;b7551bb0-60d6-4e57-ad2b-dbf26b5980b9]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x190E0C",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "observedAtSec":  43.65,
+    "wait":  {
+                 "elapsedSec":  50.84,
+                 "hostAtSec":  3.13,
+                 "observedAtSec":  43.65,
+                 "observed":  true
+             },
+    "finalResidual":  [
+
+                      ],
+    "finishedAt":  "2026-12-21T22:40:14.8420464+08:00"
+}

@@ -1,0 +1,24 @@
+ENGINE=zh-Hans-CN
+TEXT=Going Flat 22 ： 四 00 〕 卫 《 《 訓 lli 《 文 ： A 州 0 GOING 0 FLAT 0 0 〔 中 〗 氵 又 化 测 试 文 本 ： New game 〖 中 〗 汉 化 测 试 文 本 ： Saves 〔 中 〕 汉 化 测 试 文 本 ： Load a save or re play a n 灬 〖 中 〗 汉 化 测 试 文 本 ： Setti ngs 〖 中 〗 汉 化 测 试 文 本 ： Desk:mode 〖 中 〗 汉 化 测 试 文 本 ： Language 〖 中 〗 汉 化 测 试 文 本 ： Quit 〔 中 〕 汊 化 测 试 文 本 ： Supporton Patreon VO.4.O 庵 〔 中 〕 汉 化 试 文 本 ： Patreon 0
+BOX	38	11	54	12	Going Flat
+BOX	30	48	43	16	22 ： 四
+BOX	50	128	188	16	00 〕 卫 《 《 訓 lli 《 文 ： A 州 0
+BOX	43	201	253	86	GOING
+BOX	321	275	12	12	0
+BOX	45	321	204	88	FLAT
+BOX	54	426	16	16	0
+BOX	77	466	19	19	0
+BOX	124	573	329	26	〔 中 〗 氵 又 化 测 试 文 本 ： New game
+BOX	127	647	279	22	〖 中 〗 汉 化 测 试 文 本 ： Saves
+BOX	123	677	327	17	〔 中 〕 汉 化 测 试 文 本 ： Load a save or re play a n 灬
+BOX	58	726	199	23	〖 中 〗 汉 化 测 试 文 本 ：
+BOX	113	766	90	24	Setti ngs
+BOX	58	807	199	23	〖 中 〗 汉 化 测 试 文 本 ：
+BOX	97	847	122	20	Desk:mode
+BOX	307	726	198	23	〖 中 〗 汉 化 测 试 文 本 ：
+BOX	354	766	107	24	Language
+BOX	307	807	198	23	〖 中 〗 汉 化 测 试 文 本 ：
+BOX	383	847	48	24	Quit
+BOX	111	902	383	22	〔 中 〕 汊 化 测 试 文 本 ： Supporton Patreon
+BOX	143	956	276	15	VO.4.O 庵 〔 中 〕 汉 化 试 文 本 ： Patreon
+BOX	37	986	20	17	0

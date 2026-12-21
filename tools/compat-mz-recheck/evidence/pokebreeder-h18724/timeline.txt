@@ -1,0 +1,30 @@
+22:39:06.586 验收 H 安装版：H:\Game\Other\GTBox\GTBox.exe | ProductVersion=1.87.24+6de8e2ea126e2d695fd43af3ceb495f4066c4f31 | FileVersion=1.87.24.0 | SHA256=1EB823F101C6D1BA7AD97731057012D53FC22CF554EA9099BBD1517FF8635CDE
+22:39:09.465 实际启动进程 PID=45536 path='H:\Game\Other\GTBox\GTBox.exe' sha256=1EB823F101C6D1BA7AD97731057012D53FC22CF554EA9099BBD1517FF8635CDE pathIsHInstall=True data=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\mzrecheck\data\pokebreeder-h18724 APPDATA=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\mzrecheck\home\pokebreeder-h18724\AppData\Roaming TEMP=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\mzrecheck\home\pokebreeder-h18724\Temp
+22:39:11.894 主窗出现 t+2.4s：hwnd=0x190E0C pid=45536(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;3dc58b31-c10b-4220-8fe8-f4552c2885c5]' title='GTBox — 游戏翻译工作台' parent=0x0
+22:39:15.547 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+22:39:16.638 UIA 点击「注入运行」=True
+22:39:21.664 t+3.13s 覆盖层：hwnd=0x50EA6 pid=45536(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;0b5d2f0f-54a3-4e14-ba62-b581c5900ae2]' title='GTBox 覆盖层' parent=0x0
+22:39:21.673 t+3.13s GTBox 宿主顶层窗口：hwnd=0x910C8E pid=45536(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;b7551bb0-60d6-4e57-ad2b-dbf26b5980b9]' title='GTBox · PokeBreeder' parent=0x0
+22:39:21.679 宿主窗口出现 t+3.13s hwnd=0x910C8E
+22:39:44.466 [t20] t+27.80s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=93.33 stdLuma=69.4 darkRatio=0.0033 nearWhite=0.0462 colors=2192
+22:39:44.477 [t20] OCR-zh(len=106)=PokeBreeder POKE BREEDERO T 已 Oemo d@铌 I PRESS STRRT Patreon 目 日 characters in this game 已 r 已 + ． Üiscord
+22:39:44.482 [t20] OCR-en(len=104)=PokeBreeder BREEDER. Tech Demo Update I PRESS START Patreon All characters in this game are 18+. Discord
+22:39:44.495   [t20] hostdesc   SUB hwnd=0x330D08 pid=45536 tid=49128 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x910C8E owner=0x0 rootOwner=0x910C8E style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:39:44.497   [t20] hostdesc     SUB hwnd=0x1D0E1A pid=45536 tid=49128 cls='Chrome_WidgetWin_0' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x330D08 owner=0x0 rootOwner=0x910C8E style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:39:44.511   [t20] hostdesc         SUB hwnd=0x1B0E18 pid=29552 tid=43440 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x8E0922 owner=0x0 rootOwner=0x910C8E style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:39:54.152 [t30] t+37.51s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=90.59 stdLuma=66.98 darkRatio=0.0034 nearWhite=0.0339 colors=2190
+22:39:54.154 [t30] OCR-zh(len=94)=PokeBreeder POKE BREEDERO T 已 Oemo d@铌 I Patreon 目 日 characters in this game 已 r 已 + ． Üiscord
+22:39:54.158 [t30] OCR-en(len=92)=PokeBreeder BREEDER. Tech Demo Update I Patreon All characters in this game are 18+. Discord
+22:39:54.160   [t30] hostdesc   SUB hwnd=0x330D08 pid=45536 tid=49128 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x910C8E owner=0x0 rootOwner=0x910C8E style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:39:54.161   [t30] hostdesc     SUB hwnd=0x1D0E1A pid=45536 tid=49128 cls='Chrome_WidgetWin_0' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x330D08 owner=0x0 rootOwner=0x910C8E style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:39:54.163   [t30] hostdesc         SUB hwnd=0x1B0E18 pid=29552 tid=43440 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x8E0922 owner=0x0 rootOwner=0x910C8E style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:40:04.995 [t40] t+48.35s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=93.33 stdLuma=69.4 darkRatio=0.0033 nearWhite=0.0462 colors=2192
+22:40:04.996 [t40] OCR-zh(len=106)=PokeBreeder POKE BREEDERO T 已 Oemo d@铌 I PRESS STRRT Patreon 目 日 characters in this game 已 r 已 + ． Üiscord
+22:40:04.998 [t40] OCR-en(len=104)=PokeBreeder BREEDER. Tech Demo Update I PRESS START Patreon All characters in this game are 18+. Discord
+22:40:05.000   [t40] hostdesc   SUB hwnd=0x330D08 pid=45536 tid=49128 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x910C8E owner=0x0 rootOwner=0x910C8E style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:40:05.001   [t40] hostdesc     SUB hwnd=0x1D0E1A pid=45536 tid=49128 cls='Chrome_WidgetWin_0' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x330D08 owner=0x0 rootOwner=0x910C8E style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:40:05.002   [t40] hostdesc         SUB hwnd=0x1B0E18 pid=29552 tid=43440 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x8E0922 owner=0x0 rootOwner=0x910C8E style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+22:40:09.572 关闭测试：host-UIA-关闭 0x910C8E sent=True；隔离游戏进程=
+22:40:13.893 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=45536
+22:40:13.895 关闭观察毫秒：gameGoneMs=668 hostGoneMs=670 mainForegroundMs=670
+22:40:14.354 finally 清理本次验收 GTBox PID=45536

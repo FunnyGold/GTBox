@@ -1,0 +1,4 @@
+ENGINE=en-US
+TEXT=iJ-n eff
+BOX	595	223	194	76	iJ-n
+BOX	729	298	37	31	eff

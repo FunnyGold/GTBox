@@ -108,14 +108,17 @@ public static class XunityServeCommand
         while (true)
         {
             Thread.Sleep(500);
-            if (server.Hits != lastHits || server.Misses != lastMisses)
+            // 逐条排空命中历史：500ms 内的并发命中都打印出来（旧实现只看单值 LastHit，会漏掉同一窗口里的前几条）。
+            while (server.TryTakeHit(out var h))
             {
-                var hit = server.LastHit;
-                if (server.Hits != lastHits && hit is { } h)
-                    Console.WriteLine($"  命中 {Shorten(h.source, 44)}  →  {Shorten(h.translated, 28)}   [{server.Hits}/{server.Misses}]");
-                else if (server.Misses != lastMisses)
-                    Console.WriteLine($"  未命中累计 {server.Misses}");
-                lastHits = server.Hits;
+                Console.WriteLine($"  命中 {Shorten(h.source, 44)}  →  {Shorten(h.translated, 28)}   [{server.Hits}/{server.Misses}]");
+                lastHits++;
+            }
+            while (server.TryTakeMiss(out var missKey))
+                Console.WriteLine($"  未命中 {Shorten(missKey, 44)}");
+            if (server.Misses != lastMisses)
+            {
+                Console.WriteLine($"  未命中累计 {server.Misses}");
                 lastMisses = server.Misses;
             }
             if (once) break;
