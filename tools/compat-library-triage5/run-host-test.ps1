@@ -1,5 +1,5 @@
 ﻿#requires -Version 5.1
-# H1.87.27 库未测样本 triage：真实 H 安装版 + library5 隔离副本/data/home。
+# H1.87.28 库未测样本 triage：真实 H 安装版 + library5 隔离副本/data/home。
 # 支持多时点采样、子窗裁切 OCR、真实点击/按键/滚轮；只读 H 安装 exe，数据全部隔离。
 param(
     [Parameter(Mandatory = $true)][string]$Key,
@@ -45,6 +45,7 @@ $samples = @{
     'genes'      = @{ relExe = 'GoG_V_0603.exe'; engine = 'generic'; engineName = '资料打进 exe 的游戏（暂不支持）'; title = 'Genes_of_Glory_v0.6.0.3_WINDOWS'; observe = 22.0 }
     'immortal'   = @{ relExe = 'AboveImmortalRealms.exe'; engine = 'unity'; engineName = 'Unity'; title = 'Above The Immortality Realm'; observe = 22.0 }
     'phereon'    = @{ relExe = 'PortalsOfPhereon.exe'; engine = 'unity'; engineName = 'Unity'; title = 'Portals Of Phereon'; observe = 22.0 }
+    'phereon-nodoorstop' = @{ relExe = 'PortalsOfPhereon.exe'; engine = 'unity'; engineName = 'Unity'; title = 'Portals Of Phereon'; observe = 22.0 }
     'mother'     = @{ relExe = 'Mother Lessons Mitsuko.exe'; engine = 'unity'; engineName = 'Unity'; title = "Mother's_Lessons_v1.0（杂兵七夜汉化版本）"; observe = 22.0 }
     'lustvoyage' = @{ relExe = 'VoyageOfLust.exe'; engine = 'unity'; engineName = 'Unity'; title = 'The Lust Voyage v1.04'; observe = 22.0 }
 }
@@ -58,9 +59,9 @@ $gameExe = Join-Path $gameRoot $s.relExe
 if (-not (Test-Path -LiteralPath $gameExe)) { throw "隔离副本不存在：$gameExe" }
 $gameRootSlash = [IO.Path]::GetFullPath($gameRoot).TrimEnd('\') + '\'
 $tagSuffix = if ($Tag) { "-$Tag" } else { '' }
-$dataDir = Join-Path $runnerRoot "data\$Key-h18727$tagSuffix"
-$homeDir = Join-Path $runnerRoot "home\$Key-h18727$tagSuffix"
-$evDir = Join-Path $runnerRoot "evidence\$Key-h18727$tagSuffix"
+$dataDir = Join-Path $runnerRoot "data\$Key-h18728$tagSuffix"
+$homeDir = Join-Path $runnerRoot "home\$Key-h18728$tagSuffix"
+$evDir = Join-Path $runnerRoot "evidence\$Key-h18728$tagSuffix"
 
 function Assert-OurPath([string]$p) {
     $full = [IO.Path]::GetFullPath($p)
@@ -156,8 +157,16 @@ function Save-Stage([string]$stage, [string]$langTag = 'zh-Hans-CN') {
         stage = $stage; at = (Now-Iso); elapsedSec = [math]::Round($script:sw.Elapsed.TotalSeconds, 2)
         host = $hw; hostDescendants = @([CompatAspect.WinAspect]::Descendants([long]$hw.hwndValue)); liveGamePids = @($live | ForEach-Object { [int]$_.ProcessId })
         gameWindows = @(); foreground = [CompatTriage.WinProbe]::Hex([CompatTriage.WinProbe]::GetForegroundWindow())
-        screenshot = ''; pixels = $null; ocr = [ordered]@{}
+        screenshot = ''; pixels = $null; ocr = [ordered]@{}; procStats = @(); foreignGtbox = @(); foregroundAtStage = $null
     }
+    $fgStage = [CompatTriage.WinProbe]::Info([CompatTriage.WinProbe]::GetForegroundWindow(), $true)
+    $stageRec.foregroundAtStage = [ordered]@{ pid = $fgStage.pid; process = $fgStage.process; title = $fgStage.title }
+    $stageRec.foreignGtbox = @($allProc | Where-Object { $_.Name -ieq 'GTBox.exe' -and [int]$_.ProcessId -ne $script:appPid } | ForEach-Object { [ordered]@{ pid = [int]$_.ProcessId; path = $_.ExecutablePath } })
+    foreach ($spid in (@($script:appPid) + @($live | ForEach-Object { [int]$_.ProcessId }))) {
+        $gpObj = Get-Process -Id $spid -ErrorAction SilentlyContinue
+        if ($gpObj) { $stageRec.procStats += [ordered]@{ pid = $spid; name = $gpObj.ProcessName; responding = $gpObj.Responding; cpuSec = [math]::Round([double]$gpObj.CPU, 2); workingSetMB = [math]::Round([double]$gpObj.WorkingSet64 / 1MB, 1); privateMB = [math]::Round([double]$gpObj.PrivateMemorySize64 / 1MB, 1); threads = $gpObj.Threads.Count; handles = $gpObj.HandleCount } }
+    }
+    Note ("  [$stage] procStats=" + (($stageRec.procStats | ForEach-Object { "$($_.name)#$($_.pid):responding=$($_.responding),cpu=$($_.cpuSec)s,ws=$($_.workingSetMB)MB,priv=$($_.privateMB)MB,threads=$($_.threads)" }) -join ' | ') + " fgStage=$($stageRec.foregroundAtStage.process)#$($stageRec.foregroundAtStage.pid) foreignGtbox=$($stageRec.foreignGtbox.Count)")
     foreach ($lp in $live) { $stageRec.gameWindows += [ordered]@{ pid = [int]$lp.ProcessId; tree = @([CompatAspect.WinAspect]::AllOfPid([int]$lp.ProcessId) | ForEach-Object { Convert-Aspect $_ }) } }
     Save-Json (Join-Path $evDir ("03-" + $stage + ".geometry.json")) $stageRec
     $png = Join-Path $evDir ("03-" + $stage + ".png")
@@ -261,22 +270,18 @@ $seenHostSigs = @{}
 $seenHidden = @{}
 $script:aspectSigs = @{}
 try {
-    # 并发等待：只把 H 安装版自身视为占用，不杀/不等待其它子任务自建隔离副本；关闭后仍以 PID/标题核对前台。
-    $isHProc = { param($proc) $proc.ExecutablePath -and ([IO.Path]::GetFullPath([string]$proc.ExecutablePath) -ieq $hExe) }
+    # 严格无并发：启动前等待所有 GTBox.exe（H 或其它子任务副本）归零；运行中出现的其它 GTBox 记入证据，绝不终止它们。
     $allBefore = @(Get-AllProcesses)
     $swFree = [Diagnostics.Stopwatch]::StartNew()
-    $otherGtbox = @($allBefore | Where-Object { $_.Name -ieq 'GTBox.exe' -and -not (& $isHProc $_) })
-    $existing = @($allBefore | Where-Object { $_.Name -ieq 'GTBox.exe' -and (& $isHProc $_) })
-    while ($existing.Count -gt 0 -and $swFree.Elapsed.TotalSeconds -lt $WaitFreeSec) {
+    while (@($allBefore | Where-Object { $_.Name -ieq 'GTBox.exe' }).Count -gt 0 -and $swFree.Elapsed.TotalSeconds -lt $WaitFreeSec) {
         Start-Sleep -Milliseconds 2000
         $allBefore = @(Get-AllProcesses)
-        $otherGtbox = @($allBefore | Where-Object { $_.Name -ieq 'GTBox.exe' -and -not (& $isHProc $_) })
-        $existing = @($allBefore | Where-Object { $_.Name -ieq 'GTBox.exe' -and (& $isHProc $_) })
     }
     $rec.waitedForFreeSec = [math]::Round($swFree.Elapsed.TotalSeconds, 1)
-    $rec.otherGtboxAtStart = @($otherGtbox | Select-Object ProcessId, ExecutablePath)
+    $existing = @($allBefore | Where-Object { $_.Name -ieq 'GTBox.exe' })
     $rec.preexistingGtbox = @($existing | Select-Object ProcessId, ParentProcessId, Name, ExecutablePath, CommandLine)
-    if ($existing.Count -gt 0) { throw "检测到已有 H 安装版 GTBox.exe 进程，为防串扰中止：$($existing.ProcessId -join ',')" }
+    if ($existing.Count -gt 0) { throw "检测到已有 GTBox.exe 进程，为防串扰中止：$($existing.ProcessId -join ',')" }
+    $rec.otherVisibleAppsBefore = @($allBefore | Where-Object { $_.Name -match 'PortalsOfPhereon|VoyageOfLust|Mother Lessons|LonaRPG|Sunmeadow|msedgewebview2' } | Select-Object ProcessId, Name, ExecutablePath)
     $hInfo = Get-Item -LiteralPath $hExe
     $hHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $hExe).Hash
     $rec.hBefore = [ordered]@{ path = $hExe; length = $hInfo.Length; lastWriteTime = $hInfo.LastWriteTime.ToString('o'); fileVersion = $hInfo.VersionInfo.FileVersion; productVersion = $hInfo.VersionInfo.ProductVersion; sha256 = $hHash }
@@ -529,6 +534,7 @@ try {
     $close['returnedToMain'] = ($miFinal.visible -and -not $miFinal.iconic -and $fgFinal.ToInt64() -eq $mainHwndLong)
     $close['mainAfter'] = [ordered]@{ visible = $miFinal.visible; iconic = $miFinal.iconic; enabled = $miFinal.enabled; isForeground = ($fgFinal.ToInt64() -eq $mainHwndLong); rect = $miFinal.rect }
     $close['foregroundAfter'] = [ordered]@{ hwnd = [CompatTriage.WinProbe]::Hex($fgFinal); pid = $fgInfo.pid; process = $fgInfo.process; title = $fgInfo.title }
+    $close['foregroundAfterIsOwnPid'] = ([int]$fgInfo.pid -eq [int]$script:appPid)
     $rec.after = [ordered]@{ observedAt = Now-Iso; appAlive = $appAlive; appPid = if ($appNow.Count -gt 0) { [int]$appNow[0].ProcessId } else { 0 }; appPath = if ($appNow.Count -gt 0) { $appNow[0].ExecutablePath } else { '' }; oldHostWindowsAlive = $oldHostsAlive; hostVisibleTitles = @([CompatTriage.WinProbe]::WindowsOf($script:appPid) | Where-Object { $_.visible -and $_.title -like 'GTBox · *' } | ForEach-Object title); residualGameProcesses = @($gameAfter | Select-Object ProcessId, ParentProcessId, Name, ExecutablePath, CommandLine) }
     if ($miFinal.visible) {
         [void][CompatTriage.WinProbe]::Capture([IntPtr]$mainHwndLong, (Join-Path $evDir '05-after-close.png'), $true)

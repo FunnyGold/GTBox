@@ -13,4 +13,6 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\compat-library-tri
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\compat-library-triage5\run-host-test.ps1 -Key phereon -SampleOffsets '8,16,24' -WaitSec 32 -Tag long
 ```
 
-已知限制：仅单轮 triage；`phereon` H 嵌入近黑静止为 P0 候选待延长/参数对照确认；`mother` 首轮被并发 H 覆盖污染作废；`lustvoyage` H 未执行（仅裸启）。
+已知限制（task-114）：`phereon` H1.87.27 嵌入近黑静止为 P0 候选；`mother` 首轮被并发 H 覆盖污染作废；`lustvoyage` H 未执行（仅裸启）。
+
+Round6（task-120，H1.87.28 `h18728`）更新：脚本版本标签改为 `h18728`，新增严格启动前零 `GTBox.exe` 等待、逐时点 `procStats/foreignGtbox/foregroundAtStage`、`close.foregroundAfterIsOwnPid`；`bare-launch.ps1` 新增 `-ChildArgs` 与 `-Tag`、GTBox 预检；样本键新增 `phereon-nodoorstop`（仅外部隔离副本 `enabled=false`，原配置备份 `.task120-orig`）。结果：Phereon 正常副本 t10~110 与禁 Doorstop 副本 r2 均通过，Mother's Lessons r6 与 Lust Voyage r2 干净轮通过；详见 `docs\evidence\library-coverage-triage6-2026-12-22.md`。`coverage.md` 更新为已测52/部分8/未测20。

@@ -1,0 +1,8 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch SUNMEADOW sunm"dbw, ' • patreoncom/c/ChunchunmaruDev RANCH -H-E%XR
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	320	303	600	66	SUNMEADOW
+BOX	712	584	99	20	sunm"dbw, '
+BOX	725	852	232	12	• patreoncom/c/ChunchunmaruDev
+BOX	962	303	318	66	RANCH
+BOX	1468	808	89	16	-H-E%XR

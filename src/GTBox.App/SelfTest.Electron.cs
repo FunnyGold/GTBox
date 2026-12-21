@@ -88,6 +88,13 @@ public static partial class SelfTest
             Check("Electron模板UI：跳未解析插值/样式、内联标签并入整句",
                 !tpl.Any(t => t.Contains("${xn}") || t.Contains("display:flex") || t.Contains("<b")) && dynTpl.Count == 0,
                 $"{tpl.Count} 条");
+            var attrTpl = ElectronAdapter.ExtractTemplateUiTexts(
+                "const h=`<div id=\"app\">Welcome</div>`;const t=`Player ${id} joined`;const who=\"Guest\";const u=`Hello ${who}`;",
+                new ExtractionOptions());
+            Check("Electron模板UI：只折 JS 字符串常量，不把 HTML 属性 id=\"app\" 折进可见 ${id}",
+                attrTpl.Contains("Welcome") && attrTpl.Contains("Hello Guest") &&
+                !attrTpl.Any(t => t.Contains("Player app") || t.Contains("${id}")),
+                string.Join(" | ", attrTpl));
 
             // ── 写回：备份 + 重打包 + 原子替换 ──
             var project = new TranslationProject

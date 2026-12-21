@@ -208,6 +208,9 @@ public static class RenpyTranslationOverlay
             sb.Append("界面字符串 = ").Append(strings.Count).Append(" 条（translate ").Append(lang).Append(" strings）\n");
             if (runtimeTexts.Count > 0) sb.Append("# 屏幕/输入运行时常量 = ").Append(runtimeTexts.Count).Append(" 条（Text/renpy.input 钩子）\n");
             AppendLanguageSwitch(sb, lang);
+            // 无论 say/ui/runtime 哪种组合，只要写了覆盖层就定义 CJK FontGroup 回退与 _gtbox_wrap_font；
+            // 旧实现只在 say>0 的 AppendSayFilter 里写，ui-only/runtime-only 会缺字体甚至引用未定义函数。
+            AppendFontFallback(sb);
             if (say.Count > 0) AppendSayFilter(sb, say);
             if (runtimeTexts.Count > 0) AppendRuntimeTexts(sb, runtimeTexts);
             if (strings.Count > 0)
@@ -266,7 +269,7 @@ public static class RenpyTranslationOverlay
         sb.Append("        if not getattr(_gtbox_text_cls, \"_gtbox_rt_patched\", False):\n");
         sb.Append("            _gtbox_text_init = _gtbox_text_cls.__init__\n");
         sb.Append("            def _gtbox_text_init_rt(self, text, *args, **kwargs):\n");
-        sb.Append("                if isinstance(text, str):\n");
+        sb.Append("                if isinstance(text, _gtbox_string_types):\n");
         sb.Append("                    text = _gtbox_rt_translations.get(text, text)\n");
         sb.Append("                _gtbox_wf = globals().get(\"_gtbox_wrap_font\")\n");
         sb.Append("                if _gtbox_wf is not None and kwargs.get(\"font\"):\n");
@@ -279,7 +282,7 @@ public static class RenpyTranslationOverlay
         sb.Append("    try:\n");
         sb.Append("        _gtbox_orig_renpy_input = renpy.input\n");
         sb.Append("        def _gtbox_input_rt(prompt=\"\", *args, **kwargs):\n");
-        sb.Append("            if isinstance(prompt, str):\n");
+        sb.Append("            if isinstance(prompt, _gtbox_string_types):\n");
         sb.Append("                prompt = _gtbox_rt_translations.get(prompt, prompt)\n");
         sb.Append("            return _gtbox_orig_renpy_input(prompt, *args, **kwargs)\n");
         sb.Append("        renpy.input = _gtbox_input_rt\n");
@@ -303,16 +306,27 @@ public static class RenpyTranslationOverlay
         sb.Append("            except Exception:\n");
         sb.Append("                pass\n");
         sb.Append("        return _gtbox_say_translations.get(_gtbox_s, _gtbox_s)\n");
-        sb.Append("    config.say_menu_text_filter = _gtbox_say_filter\n");
+        sb.Append("    config.say_menu_text_filter = _gtbox_say_filter\n\n");
+    }
+
+    // 中文字形回退独立成块：say/ui/runtime 任意组合都生成一次，避免缺字体/未定义 _gtbox_wrap_font。
+    private static void AppendFontFallback(StringBuilder sb)
+    {
         // 中文字形回退：不少英文 Ren'Py 游戏的界面/对白字体（如 Wife 的 Gentium/Philosopher、BrokenSky 的 DejaVuSans）
         // 不含 CJK 字形，filter 命中后中文只会显示成 □□□□。把同目录的 GTBox 中文字体作为 FontGroup 回退：
         // 非 CJK 仍用游戏原字体，CJK 区间改用中文字体；不改游戏任何原脚本/字体文件。
+        sb.Append("init 999 python:\n");
+        // Ren'Py 7 是 Python 2：str 是字节串、unicode 是文本；Ren'Py 8/Python 3 只有 str。用元组兼容两者。
+        sb.Append("    try:\n");
+        sb.Append("        _gtbox_string_types = (str, unicode)\n");
+        sb.Append("    except NameError:\n");
+        sb.Append("        _gtbox_string_types = (str,)\n");
         sb.Append("    import os as _gtbox_os\n");
         sb.Append("    _gtbox_cjk = \"gtbox_cjk_font.ttf\"\n");
         sb.Append("    _gtbox_font_cache = {}\n");
         sb.Append("    def _gtbox_wrap_font(_gtbox_of):\n");
         sb.Append("        try:\n");
-        sb.Append("            if not isinstance(_gtbox_of, str) or not _gtbox_of: return _gtbox_of\n");
+        sb.Append("            if not isinstance(_gtbox_of, _gtbox_string_types) or not _gtbox_of: return _gtbox_of\n");
         sb.Append("            if not _gtbox_os.path.exists(_gtbox_os.path.join(config.gamedir, _gtbox_cjk)): return _gtbox_of\n");
         sb.Append("            if _gtbox_of not in _gtbox_font_cache:\n");
         sb.Append("                _gtbox_fg = FontGroup()\n");

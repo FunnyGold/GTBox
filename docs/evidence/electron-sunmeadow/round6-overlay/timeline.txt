@@ -1,0 +1,43 @@
+05:12:44.744 已放置测试译文项目种子：E:\Downloads\DeepSeek\GTBox\tools\compat-electron-sunmeadow\seed-r6-typerwriter.project.json => E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron\data\electron-sunmeadow-round6-overlay\projects\b4c6a973c4d3b1de6d884b4e5ff12497.project.json
+05:12:44.917 GTBox  隔离启动 PID=12424（data=E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron\data\electron-sunmeadow-round6-overlay；exe=E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron\app-r6\GTBox.exe）
+05:12:47.317 主窗出现 t+2.4s：hwnd=0x2705B8 pid=12424(GTBox) vis=True icon=False rect=320,110,1280,860 client=1280x860 class='HwndWrapper[GTBox;;d7816bc3-7773-44ee-b3f5-a9b28f9cf1cd]' title='GTBox — 游戏翻译工作台' parent=0x0
+05:12:51.526 注入前把我方 GTBox 主窗置前：fg='GTBox — 游戏翻译工作台'(GTBox) hwnd=0x2705B8；是我方主窗=True
+05:12:51.700 UIA 点击「注入运行」=True；等待 Electron 进程/独立窗口…（当前主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 0 | 不可运行 0 | 更多操作）
+05:12:53.783 t+1.6s 游戏进程出现：PID=53508 parent=12424 type=main cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron\games\electron-sunmeadow\Sunmeadow Ranch.exe" --remote-debugging-port=55257'
+05:12:54.170 t+1.6s 覆盖层出现：hwnd=0xD0F50 pid=12424(GTBox) vis=True icon=False rect=1842,54,64,44 client=64x44 class='HwndWrapper[GTBox;;21388858-3792-409a-8df7-e3a4ce843be9]' title='GTBox 覆盖层' parent=0x0
+05:12:54.324 t+1.6s 独立游戏窗口出现：hwnd=0x450B8E pid=53508(Sunmeadow Ranch) vis=True icon=False rect=160,90,1600,900 client=1584x861 class='Chrome_WidgetWin_1' title='Sunmeadow Ranch' parent=0x0
+05:12:55.282 t+3.3s 游戏进程出现：PID=24628 parent=53508 type=gpu-process cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron\games\electron-sunmeadow\Sunmeadow Ranch.exe" --type=gpu-process --user-data-dir="C:\Users\Administrator\AppData\Roaming\Sunmeadow Ranch" --gpu-preferences=UAAAAAAAAADgAAAEAAAAAAAAAAAAAAAAAABgAAEAAAAAAA'
+05:12:55.284 t+3.3s 游戏进程出现：PID=44236 parent=53508 type=utility cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron\games\electron-sunmeadow\Sunmeadow Ranch.exe" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=zh-CN --service-sandbox-type=none --user-data-dir="C:\Users\Administrator\AppData\Roam'
+05:12:55.286 t+3.3s 游戏进程出现：PID=13928 parent=53508 type=renderer cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron\games\electron-sunmeadow\Sunmeadow Ranch.exe" --type=renderer --user-data-dir="C:\Users\Administrator\AppData\Roaming\Sunmeadow Ranch" --standard-schemes=app --secure-schemes=app --cors-schemes=app --fe'
+05:12:58.690 PrintWindow ok=True 1600x900 meanLuma=14.4 std=7.3 darkRatio=0 nearWhiteRatio=0 colors=37; OCR(len=16)=Sun meadow Ranch
+05:13:01.223 PrintWindow ok=True 1600x900 meanLuma=14.77 std=10.41 darkRatio=0 nearWhiteRatio=0 colors=51; OCR(len=16)=Sun meadow Ranch
+05:13:03.593 CopyFromScreen ok=True 1600x900 meanLuma=15.15 std=12.14 darkRatio=0.004 nearWhiteRatio=0 colors=69; OCR(len=15)=Sunmeadow Ranch; fgAfter='Sunmeadow Ranch'
+05:13:06.937 t+7.3s CDP 127.0.0.1:55257：json/list len=410 version={
+   "Browser": "Chrome/130.0.6723.191",
+   "Protocol-Version": "1.3",
+   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) SunmeadowRanch/0.38.2 Chrome/130.0.6723.191 Electron/33.4.11 Safari/537.36",
+   "V8-Version": "13.0.245.25",
+   "WebKit-Version": "537.36 (@489e8d697bf90ea3b7a7d5268ca2f253b19ed60c)",
+   "webSocketDebuggerUrl": "ws://127.0.0.1:55257/devtools/browser/600b9d5d-194b-4f72-80ce-a033bdecd489"
+}
+ evaluate={"id":1,"result":{"result":{"type":"string","value":"{\"title\":\"Sunmeadow Ranch\",\"url\":\"app://game/game.html?campaign=sunmeadow-ranch\",\"readyState\":\"complete\",\"bodyText\":\"\u3010GT\u6d4b\u8bd5\u3011\u9633\u5149\u7267\u573a\\n\u51c6\u5907\u5c31\u7eea\\n\u3010GT\u6d4b\u8bd5\u3011\u9633\u5149\u7267\u573a\\n\u3010GT\u6d4b\u8bd5\u3011\u4f60\u7684\u519c\u573a\\n08:00\\n\u6e05\u6668\\nN\\n\u3010GT\u6d4b\u8bd5\u3011\u6625\u6625\u4e38\u5f00\u53d1 \u00b7 v0.38.2\u7248\\n\u3010GT\u6d4b\u8bd5\u3011\u9633\u5149\u7267\u573a\u6807\u9898\\n\u3010GT\u6d4b\u8bd5\u3011\u611f\u8c22\u6e38\u73a9\\n\u3010GT\u6d4b\u8bd5\u3011Sunmeadow Ranch \u7531\u72ec\u7acb\u5f00\u53d1\u8005\u5236\u4f5c\u3002\u6bcf\u4e00\u6b21\u66f4\u65b0\u3001\u6bcf\u4e00\u4e2a\u573a\u666f\u3001\u6bcf\u4e00\u9879\u65b0\u529f\u80fd\uff0c\u90fd\u662f\u6211\u5728\u4e1a\u4f59\u65f6\u95f4\u5b8c\u6210\u7684\u3002\\n\u3010GT\u6d4b\u8bd5\u3011\u5728 Patreon \u5173\u6ce8\u5f00\u53d1\u8fdb\u5c55\uff0c\u7b2c\u4e00\u65f6\u95f4\u770b\u5230\u6700\u65b0\u66f4\u65b0\uff0c\u5e76\u5e2e\u52a9\u6539\u5584\u5236\u4f5c\u8fd9\u6b3e\u6e38\u620f\u7684\u786c\u4ef6\u3002\\n\u3010GT\u6d4b\u8bd5\u3011\u8d5e\u52a9\u5f00\u53d1\u8005\\n\u3010GT\u6d4b\u8bd5\u3011\u7ee7\u7eed\u6e38\u620f\\nwww.patreon.com/c/ChunchunmaruDev\",\"htmlLen\":443366,\"images\":1,\"canvases\":33,\"videos\":1,\"links\":0,\"buttons\":[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"],\"vite\":false}"}}} errors=[]
+05:13:10.615 PrintWindow ok=True 1600x900 meanLuma=27.98 std=29.09 darkRatio=0 nearWhiteRatio=0.0005 colors=133; OCR(len=79)=Sun meadow Ranch • uo.38.2kfi Sunmeadow Ranch www.patrean.com/c/ChunchunmaruDev
+05:13:13.644 PrintWindow ok=True 1600x900 meanLuma=27.98 std=29.15 darkRatio=0 nearWhiteRatio=0.0005 colors=133; OCR(len=78)=Sunmeadow Ranch • uo.38.2kfi Sunmeadow Ranch www.patrean.com/c/ChunchunmaruDev
+05:13:16.342 CopyFromScreen ok=True 1600x900 meanLuma=48.4 std=32.83 darkRatio=0.0305 nearWhiteRatio=0 colors=776; OCR(len=65)=Sunmeadow Ranch SUNMEADO\IV RANCH Sunmeaeow Rage-I • O: • -H-E%XR; fgAfter='Sunmeadow Ranch'
+05:13:20.118 PrintWindow ok=True 1600x900 meanLuma=48.32 std=33.85 darkRatio=0.0299 nearWhiteRatio=0 colors=731; OCR(len=82)=Sunmeadow Ranch SUNMEADOW sunm"dbw, ' • patreoncom/c/ChunchunmaruDev RANCH -H-E%XR
+05:13:20.665 t+28.7s 游戏进程出现：PID=43688 parent=53508 type=utility cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron\games\electron-sunmeadow\Sunmeadow Ranch.exe" --type=utility --utility-sub-type=audio.mojom.AudioService --lang=zh-CN --service-sandbox-type=audio --video-capture-use-gpu-memory-buffer --user-data-dir="'
+05:14:10.263 CDP(late) evaluate={"id":1,"result":{"result":{"type":"string","value":"{\"title\":\"Sunmeadow Ranch\",\"url\":\"app://game/game.html?campaign=sunmeadow-ranch\",\"readyState\":\"complete\",\"bodyText\":\"Claire stayed behind and ran Sunmeadow Ranch \u2014 the little farm his late father left them \u2014 all on her own.\",\"htmlLen\":463722,\"images\":1,\"canvases\":61,\"videos\":1,\"links\":0,\"buttons\":[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"],\"vite\":false}"}}} errors=[]
+05:14:20.416 关闭前：trackedGamePids=53508,24628,44236,13928,43688；覆盖层=hwnd=0xD0F50 pid=12424(GTBox) vis=True icon=False rect=1674,175,64,44 client=64x44 class='HwndWrapper[GTBox;;21388858-3792-409a-8df7-e3a4ce843be9]' title='GTBox 覆盖层' parent=0x0；fg='Sunmeadow Ranch'
+05:14:20.465 GTBox 日志尾(末40行)：
+### gtbox-20261222.log
+[05:12:52] INFO  列表只显示前 3000 条（当前筛选共 15698 条）；请用搜索缩小范围
+05:14:20.941 动作前主动置前我方游戏窗口后：fg='Sunmeadow Ranch'(Sunmeadow Ranch) hwnd=0x450B8E；是我方游戏窗口=True
+05:14:20.959 动作发送：game-window hwnd=0x450B8E pid=53508 title='Sunmeadow Ranch'（ dispatched=True ）；开始观察…
+05:14:21.456 动作后 t+2ms：aliveGame=[53508,24628] overlayVisible=True main.vis=True fg='GTBox 覆盖层'(GTBox) hwnd=0xD0F50
+05:14:22.654 动作后 t+1163ms：aliveGame=[53508,24628] overlayVisible=True main.vis=True fg='GTBox — 游戏翻译工作台'(GTBox) hwnd=0x2705B8
+05:14:33.296 动作后 t+11961ms：aliveGame=[] overlayVisible=False main.vis=True fg='GTBoxCoverTest'(GTBox) hwnd=0xD00BFA
+05:14:35.667 动作后 t+14340ms：aliveGame=[] overlayVisible=False main.vis=True fg='GTBox — 游戏翻译工作台'(GTBox) hwnd=0x2705B8
+05:14:36.620 观察结束（15273ms）：gameGoneMs=1805 overlayGoneMs=1805 mainForegroundMs=1163；aliveGame=[]；overlayStillVisible=False；mainAfter.vis=True iconic=False isForeground=True；fg='GTBox — 游戏翻译工作台'(GTBox) hwnd=0x2705B8；GTBoxAlive=True
+05:14:43.439 动作后主窗截图：meanLuma=188.18 std=82.18 colors=243；OCR(len=351)=GTBox GT 游 工 作 台 更 新 与 关 于 本 t 元 先 ． 运 《 主 入 命 令 囟 板 Ctrl+K GT30x - 游 0 譯 工 怍 台 L18RARY 。 游 戏 库 游 戏 库 1 个 游 。 1 个 可 运 行 。 拖 入 游 戏 立 # 或 Game.exe 豇 添 蘢 1 1 可 西 亍 （ 目 最 存 〕 已 译 完 0 翻 译 中 未 翻 译 0 不 可 运 行
+05:14:43.580 动作后整屏截图：meanLuma=116.4 std=99.28 colors=296
+05:14:45.956 再等 2s：residualGamePids=[]；overlayVisible=False；fg='GTBox — 游戏翻译工作台'；main.vis=True enabled=True isForeground=True

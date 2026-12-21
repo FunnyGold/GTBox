@@ -1,0 +1,58 @@
+﻿## HEAD=38cf2a3 date=2026-12-22T05:28:21.7682623+08:00
+
+## node real HEAD script (node_check.js)
+script returned: ok installed: true
+T1 inline with standalone-translatable prefix (expected whole: 现在开始支持 Patreon): "立即 Patreon"
+T2 inline normal (expected: 点击这里继续): "Click 这里 to continue"
+T3 bySentences two lines with punctuation (expected keep newline): "第一行。\n第二行。"
+T4 trailing newline after single key (expected preserve newline): "继续\n"
+T2 after simulated characterData observer: "Click 这里 to continue"
+stats: {"installed":true,"enabled":true,"enginePatchRequested":false,"scriptVersion":"p0-3","hits":4,"sentenceHits":1,"subHits":0,"attrHits":0,"enNodes":9,"enHits":4,"uiHits":0,"looked":10,"misses":5,"nodes":6,"enginePatched":false,"windowBasePatched":false,"bitmapPatched":false,"messageWrapped":false,"messageHits":0,"engineHits":0,"cheatInstalled":false,"cheatPanelOpened":false}
+
+## apiharness renpy
+
+=== RenPy font fallback emitted only when SayEntries>0 (HEAD c290582) ===
+uiOnly: Say=0 String=1 Runtime=0 len=183 hasFontGroup=False hasWrapFont=False hasCjkFileName=False needsWrite=True
+runtimeOnly: Say=0 String=0 Runtime=1 len=1410 hasFontGroup=False hasWrapFont=True hasCjkFileName=False needsWrite=True
+sayOnly: Say=1 String=0 Runtime=0 len=1976 hasFontGroup=True hasWrapFont=True hasCjkFileName=True needsWrite=True
+sayPlusUi: Say=1 String=1 Runtime=0 len=2036 hasFontGroup=True hasWrapFont=True hasCjkFileName=True needsWrite=True
+runtimeOnly contains isinstance(text, str): True
+runtimeOnly contains renpy.input patch: True
+
+## apiharness xunity
+
+=== UnityXUnity Export->Import roundtrip with trailing backslash / backslash-before-equals key ===
+--- exported lines ---
+Ends with backslash \\=译文0
+Has \\\\= inside=译文1
+Normal <sprite\\=5> key=译文2
+imported: matched=0 entries=2 added=2
+  recovered original=[Has \\] translated=[ inside=译文1]
+  recovered original=[Normal <sprite=5> key] translated=[译文2]
+purge removed=0
+
+## apiharness xunityserver
+
+=== XUnityBackendServer history queues grow when caller never drains (GUI RuntimeTranslationPrep never calls TryTake*) ===
+url=http://127.0.0.1:50459/ Hits=2 Misses=3 queuedHits=2 queuedMisses=3
+after 200 more misses: Hits=2 Misses=203 queuedHits=2 queuedMisses=203 (no consumer drained them)
+
+## apiharness unity
+
+=== UnityAdapter.Extract (HEAD c290582): over-broad LooksLikeUnityNoise on realistic UI/dialogue ===
+  [DROPPED] Press X to continue.
+  [DROPPED] Press Z to interact with objects.
+  [DROPPED] Visit example.com for more information.
+  [DROPPED] Attack Enemy
+  [KEPT] Visit the old cabin tonight.
+  [DROPPED] Plan B failed, but we keep moving.
+  [DROPPED] Do you know what e.g. means?
+  [KEPT] Take the A train downtown.
+  [DROPPED] She graded it a C yesterday.
+
+## apiharness electron
+
+=== ElectronAdapter.ExtractTemplateUiTexts (HEAD c290582): HTML entity double-decode / attribute constant folding ===
+amp-lt: Use <b> to make bold
+html attr fold: Player app joined | Welcome
+script/style quoted tags: Hello world friend

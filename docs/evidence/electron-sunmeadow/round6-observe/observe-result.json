@@ -1,0 +1,1077 @@
+﻿{
+    "startedAt":  "2026-12-22T05:05:48.4364401+08:00",
+    "samples":  [
+                    {
+                        "ms":  180,
+                        "at":  "05:05:58.183",
+                        "data":  {
+                                     "uiClass":  "lu-root lu-root--story lu-root--title lu-root--nohud lu-root--dialog",
+                                     "dlgClass":  "lu-dialog lu-stage is-open",
+                                     "dlgRect":  [
+                                                     0,
+                                                     0,
+                                                     1584,
+                                                     861
+                                                 ],
+                                     "panelRect":  [
+                                                       20,
+                                                       713,
+                                                       992,
+                                                       124
+                                                   ],
+                                     "textRect":  [
+                                                      68,
+                                                      761,
+                                                      896,
+                                                      32
+                                                  ],
+                                     "textStyle":  {
+                                                       "display":  "block",
+                                                       "position":  "absolute",
+                                                       "fontSize":  "22px",
+                                                       "lineHeight":  "32px",
+                                                       "color":  "rgb(243, 234, 215)",
+                                                       "overflow":  "visible",
+                                                       "whiteSpace":  "normal"
+                                                   },
+                                     "innerText":  "For five years, Ethan worked in the city — far from home, far from Claire, his wife.",
+                                     "textContent":  "For five years, Ethan worked in the city — far from home, far from Claire, his wife.",
+                                     "spanCount":  68,
+                                     "onCount":  0,
+                                     "firstSpans":  [
+                                                        "\u003cspan class=\"lu-c\"\u003eF\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c\"\u003eo\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c\"\u003er\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c\"\u003ef\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c\"\u003ei\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c\"\u003ev\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c\"\u003ee\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c\"\u003ey\u003c/span\u003e"
+                                                    ],
+                                     "lastSpans":  [
+                                                       "\u003cspan class=\"lu-c\"\u003ei\u003c/span\u003e",
+                                                       "\u003cspan class=\"lu-c\"\u003ef\u003c/span\u003e",
+                                                       "\u003cspan class=\"lu-c\"\u003ee\u003c/span\u003e",
+                                                       "\u003cspan class=\"lu-c\"\u003e.\u003c/span\u003e"
+                                                   ],
+                                     "textHtml":  "\u003cdiv class=\"lu-dialog__text g tx fx-soft cjk wrap\" aria-live=\"polite\" style=\"font-family: \u0026quot;Lu J Body\u0026quot;, \u0026quot;Lu G Body\u0026quot;, \u0026quot;Noto Sans SC\u0026quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); ",
+                                     "askText":  "",
+                                     "mutCount":  39,
+                                     "mutsTail":  [
+                                                      {
+                                                          "t":  33964,
+                                                          "type":  "childList",
+                                                          "added":  1,
+                                                          "removed":  0,
+                                                          "target":  "lu-ranch-tools g grp"
+                                                      },
+                                                      {
+                                                          "t":  33964,
+                                                          "type":  "childList",
+                                                          "added":  1,
+                                                          "removed":  0,
+                                                          "target":  "lu-ranch-tools g grp"
+                                                      },
+                                                      {
+                                                          "t":  33964,
+                                                          "type":  "childList",
+                                                          "added":  1,
+                                                          "removed":  0,
+                                                          "target":  "lu-ranch-tools g grp"
+                                                      },
+                                                      {
+                                                          "t":  33964,
+                                                          "type":  "childList",
+                                                          "added":  1,
+                                                          "removed":  0,
+                                                          "target":  "lu-ranch-tools g grp"
+                                                      },
+                                                      {
+                                                          "t":  33964,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-root lu-root--story lu-root--title lu-root--noh",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  33964,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-dialog lu-stage is-open",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  33964,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-dialog lu-stage is-open",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  33964,
+                                                          "type":  "childList",
+                                                          "added":  33,
+                                                          "removed":  0,
+                                                          "target":  "lu-dialog__text g tx fx-soft cjk wrap"
+                                                      },
+                                                      {
+                                                          "t":  33964,
+                                                          "type":  "attributes",
+                                                          "target":  "g lu-dialog__next",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  33964,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-dialog__text g tx fx-soft cjk wrap",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  33964,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-dialog__text g tx fx-soft cjk wrap",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  33964,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-dialog__text g tx fx-soft cjk wrap",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  33964,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-dialog__text g tx fx-soft cjk wrap",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  33964,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-dialog__text g tx fx-soft cjk wrap",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  33964,
+                                                          "type":  "childList",
+                                                          "added":  1,
+                                                          "removed":  0,
+                                                          "target":  "lu-dialog__art"
+                                                      },
+                                                      {
+                                                          "t":  33964,
+                                                          "type":  "childList",
+                                                          "added":  1,
+                                                          "removed":  0,
+                                                          "target":  "lu-dialog__art"
+                                                      },
+                                                      {
+                                                          "t":  33964,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-root lu-root--story lu-root--title lu-root--noh",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  33966,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-dialog__text g tx fx-soft cjk wrap",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  33966,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-dialog__text g tx fx-soft cjk wrap",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  33966,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-dialog__text g tx fx-soft cjk wrap",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  33966,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-dialog__text g tx fx-soft cjk wrap",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  33966,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-dialog__text g tx fx-soft cjk wrap",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  33966,
+                                                          "type":  "childList",
+                                                          "added":  0,
+                                                          "removed":  2,
+                                                          "target":  "lu-dialog__art"
+                                                      },
+                                                      {
+                                                          "t":  33966,
+                                                          "type":  "childList",
+                                                          "added":  1,
+                                                          "removed":  0,
+                                                          "target":  "lu-dialog__art"
+                                                      },
+                                                      {
+                                                          "t":  33966,
+                                                          "type":  "childList",
+                                                          "added":  1,
+                                                          "removed":  0,
+                                                          "target":  "lu-dialog__art"
+                                                      }
+                                                  ],
+                                     "body":  "For five years, Ethan worked in the city — far from home, far from Claire, his wife.\n【GT测试】阳光牧场标题\n【GT测试】回到农场，回到她的身边\n继续游戏\nSunmeadow Ranch · 0:02:34\n新的旅程\n选择\nSpace\n开始\n【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev\nL\n1\n2\n3\n4\n5"
+                                 }
+                    },
+                    {
+                        "ms":  500,
+                        "at":  "05:05:59.720",
+                        "data":  null
+                    },
+                    {
+                        "ms":  1100,
+                        "at":  "05:06:01.231",
+                        "data":  {
+                                     "uiClass":  "lu-root lu-root--story lu-root--nohud lu-root--dialog",
+                                     "dlgClass":  "lu-dialog lu-stage is-open",
+                                     "dlgRect":  [
+                                                     0,
+                                                     0,
+                                                     1584,
+                                                     861
+                                                 ],
+                                     "panelRect":  [
+                                                       20,
+                                                       705,
+                                                       992,
+                                                       124
+                                                   ],
+                                     "textRect":  [
+                                                      68,
+                                                      753,
+                                                      896,
+                                                      32
+                                                  ],
+                                     "textStyle":  {
+                                                       "display":  "block",
+                                                       "position":  "absolute",
+                                                       "fontSize":  "22px",
+                                                       "lineHeight":  "32px",
+                                                       "color":  "rgb(243, 234, 215)",
+                                                       "overflow":  "visible",
+                                                       "whiteSpace":  "normal"
+                                                   },
+                                     "innerText":  "For five years, Ethan worked in the city — far from home, far from Claire, his wife.",
+                                     "textContent":  "For five years, Ethan worked in the city — far from home, far from Claire, his wife.",
+                                     "spanCount":  68,
+                                     "onCount":  68,
+                                     "firstSpans":  [
+                                                        "\u003cspan class=\"lu-c is-on\"\u003eF\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003eo\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003er\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ef\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ei\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ev\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ee\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ey\u003c/span\u003e"
+                                                    ],
+                                     "lastSpans":  [
+                                                       "\u003cspan class=\"lu-c is-on\"\u003ei\u003c/span\u003e",
+                                                       "\u003cspan class=\"lu-c is-on\"\u003ef\u003c/span\u003e",
+                                                       "\u003cspan class=\"lu-c is-on\"\u003ee\u003c/span\u003e",
+                                                       "\u003cspan class=\"lu-c is-on\"\u003e.\u003c/span\u003e"
+                                                   ],
+                                     "textHtml":  "\u003cdiv class=\"lu-dialog__text g tx fx-soft cjk wrap\" aria-live=\"polite\" style=\"font-family: \u0026quot;Lu J Body\u0026quot;, \u0026quot;Lu G Body\u0026quot;, \u0026quot;Noto Sans SC\u0026quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); ",
+                                     "askText":  "",
+                                     "mutCount":  123,
+                                     "mutsTail":  [
+                                                      {
+                                                          "t":  35447,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35447,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35640,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35640,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35640,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35693,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35737,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35737,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35737,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35781,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35781,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35815,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35815,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35876,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35876,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35909,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36047,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36101,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36101,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36132,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36132,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36164,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36202,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36202,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36202,
+                                                          "type":  "attributes",
+                                                          "target":  "g lu-dialog__next is-on",
+                                                          "attr":  "class"
+                                                      }
+                                                  ],
+                                     "body":  "【GT测试】阳光牧场\n【GT测试】你的农场\nFor five years, Ethan worked in the city — far from home, far from Claire, his wife."
+                                 }
+                    },
+                    {
+                        "ms":  2200,
+                        "at":  "05:06:02.742",
+                        "data":  {
+                                     "uiClass":  "lu-root lu-root--story lu-root--nohud lu-root--dialog",
+                                     "dlgClass":  "lu-dialog lu-stage is-open",
+                                     "dlgRect":  [
+                                                     0,
+                                                     0,
+                                                     1584,
+                                                     861
+                                                 ],
+                                     "panelRect":  [
+                                                       20,
+                                                       705,
+                                                       992,
+                                                       124
+                                                   ],
+                                     "textRect":  [
+                                                      68,
+                                                      753,
+                                                      896,
+                                                      32
+                                                  ],
+                                     "textStyle":  {
+                                                       "display":  "block",
+                                                       "position":  "absolute",
+                                                       "fontSize":  "22px",
+                                                       "lineHeight":  "32px",
+                                                       "color":  "rgb(243, 234, 215)",
+                                                       "overflow":  "visible",
+                                                       "whiteSpace":  "normal"
+                                                   },
+                                     "innerText":  "For five years, Ethan worked in the city — far from home, far from Claire, his wife.",
+                                     "textContent":  "For five years, Ethan worked in the city — far from home, far from Claire, his wife.",
+                                     "spanCount":  68,
+                                     "onCount":  68,
+                                     "firstSpans":  [
+                                                        "\u003cspan class=\"lu-c is-on\"\u003eF\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003eo\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003er\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ef\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ei\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ev\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ee\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ey\u003c/span\u003e"
+                                                    ],
+                                     "lastSpans":  [
+                                                       "\u003cspan class=\"lu-c is-on\"\u003ei\u003c/span\u003e",
+                                                       "\u003cspan class=\"lu-c is-on\"\u003ef\u003c/span\u003e",
+                                                       "\u003cspan class=\"lu-c is-on\"\u003ee\u003c/span\u003e",
+                                                       "\u003cspan class=\"lu-c is-on\"\u003e.\u003c/span\u003e"
+                                                   ],
+                                     "textHtml":  "\u003cdiv class=\"lu-dialog__text g tx fx-soft cjk wrap\" aria-live=\"polite\" style=\"font-family: \u0026quot;Lu J Body\u0026quot;, \u0026quot;Lu G Body\u0026quot;, \u0026quot;Noto Sans SC\u0026quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); ",
+                                     "askText":  "",
+                                     "mutCount":  125,
+                                     "mutsTail":  [
+                                                      {
+                                                          "t":  35640,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35640,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35640,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35693,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35737,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35737,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35737,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35781,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35781,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35815,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35815,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35876,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35876,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35909,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36047,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36101,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36101,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36132,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36132,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36164,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36202,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36202,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36202,
+                                                          "type":  "attributes",
+                                                          "target":  "g lu-dialog__next is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  37978,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-banner is-out",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  37978,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-banner is-out",
+                                                          "attr":  "class"
+                                                      }
+                                                  ],
+                                     "body":  "【GT测试】阳光牧场\n【GT测试】你的农场\nFor five years, Ethan worked in the city — far from home, far from Claire, his wife."
+                                 }
+                    },
+                    {
+                        "ms":  4000,
+                        "at":  "05:06:04.264",
+                        "data":  {
+                                     "uiClass":  "lu-root lu-root--story lu-root--nohud lu-root--dialog",
+                                     "dlgClass":  "lu-dialog lu-stage is-open",
+                                     "dlgRect":  [
+                                                     0,
+                                                     0,
+                                                     1584,
+                                                     861
+                                                 ],
+                                     "panelRect":  [
+                                                       20,
+                                                       705,
+                                                       992,
+                                                       124
+                                                   ],
+                                     "textRect":  [
+                                                      68,
+                                                      753,
+                                                      896,
+                                                      32
+                                                  ],
+                                     "textStyle":  {
+                                                       "display":  "block",
+                                                       "position":  "absolute",
+                                                       "fontSize":  "22px",
+                                                       "lineHeight":  "32px",
+                                                       "color":  "rgb(243, 234, 215)",
+                                                       "overflow":  "visible",
+                                                       "whiteSpace":  "normal"
+                                                   },
+                                     "innerText":  "For five years, Ethan worked in the city — far from home, far from Claire, his wife.",
+                                     "textContent":  "For five years, Ethan worked in the city — far from home, far from Claire, his wife.",
+                                     "spanCount":  68,
+                                     "onCount":  68,
+                                     "firstSpans":  [
+                                                        "\u003cspan class=\"lu-c is-on\"\u003eF\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003eo\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003er\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ef\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ei\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ev\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ee\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ey\u003c/span\u003e"
+                                                    ],
+                                     "lastSpans":  [
+                                                       "\u003cspan class=\"lu-c is-on\"\u003ei\u003c/span\u003e",
+                                                       "\u003cspan class=\"lu-c is-on\"\u003ef\u003c/span\u003e",
+                                                       "\u003cspan class=\"lu-c is-on\"\u003ee\u003c/span\u003e",
+                                                       "\u003cspan class=\"lu-c is-on\"\u003e.\u003c/span\u003e"
+                                                   ],
+                                     "textHtml":  "\u003cdiv class=\"lu-dialog__text g tx fx-soft cjk wrap\" aria-live=\"polite\" style=\"font-family: \u0026quot;Lu J Body\u0026quot;, \u0026quot;Lu G Body\u0026quot;, \u0026quot;Noto Sans SC\u0026quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); ",
+                                     "askText":  "",
+                                     "mutCount":  126,
+                                     "mutsTail":  [
+                                                      {
+                                                          "t":  35640,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35640,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35693,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35737,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35737,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35737,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35781,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35781,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35815,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35815,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35876,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35876,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35909,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36047,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36101,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36101,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36132,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36132,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36164,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36202,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36202,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36202,
+                                                          "type":  "attributes",
+                                                          "target":  "g lu-dialog__next is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  37978,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-banner is-out",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  37978,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-banner is-out",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  39104,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-banner",
+                                                          "attr":  "class"
+                                                      }
+                                                  ],
+                                     "body":  "For five years, Ethan worked in the city — far from home, far from Claire, his wife."
+                                 }
+                    },
+                    {
+                        "ms":  6000,
+                        "at":  "05:06:05.776",
+                        "data":  {
+                                     "uiClass":  "lu-root lu-root--story lu-root--nohud lu-root--dialog",
+                                     "dlgClass":  "lu-dialog lu-stage is-open",
+                                     "dlgRect":  [
+                                                     0,
+                                                     0,
+                                                     1584,
+                                                     861
+                                                 ],
+                                     "panelRect":  [
+                                                       20,
+                                                       705,
+                                                       992,
+                                                       124
+                                                   ],
+                                     "textRect":  [
+                                                      68,
+                                                      753,
+                                                      896,
+                                                      32
+                                                  ],
+                                     "textStyle":  {
+                                                       "display":  "block",
+                                                       "position":  "absolute",
+                                                       "fontSize":  "22px",
+                                                       "lineHeight":  "32px",
+                                                       "color":  "rgb(243, 234, 215)",
+                                                       "overflow":  "visible",
+                                                       "whiteSpace":  "normal"
+                                                   },
+                                     "innerText":  "For five years, Ethan worked in the city — far from home, far from Claire, his wife.",
+                                     "textContent":  "For five years, Ethan worked in the city — far from home, far from Claire, his wife.",
+                                     "spanCount":  68,
+                                     "onCount":  68,
+                                     "firstSpans":  [
+                                                        "\u003cspan class=\"lu-c is-on\"\u003eF\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003eo\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003er\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ef\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ei\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ev\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ee\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ey\u003c/span\u003e"
+                                                    ],
+                                     "lastSpans":  [
+                                                       "\u003cspan class=\"lu-c is-on\"\u003ei\u003c/span\u003e",
+                                                       "\u003cspan class=\"lu-c is-on\"\u003ef\u003c/span\u003e",
+                                                       "\u003cspan class=\"lu-c is-on\"\u003ee\u003c/span\u003e",
+                                                       "\u003cspan class=\"lu-c is-on\"\u003e.\u003c/span\u003e"
+                                                   ],
+                                     "textHtml":  "\u003cdiv class=\"lu-dialog__text g tx fx-soft cjk wrap\" aria-live=\"polite\" style=\"font-family: \u0026quot;Lu J Body\u0026quot;, \u0026quot;Lu G Body\u0026quot;, \u0026quot;Noto Sans SC\u0026quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); ",
+                                     "askText":  "",
+                                     "mutCount":  126,
+                                     "mutsTail":  [
+                                                      {
+                                                          "t":  35640,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35640,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35693,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35737,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35737,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35737,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35781,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35781,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35815,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35815,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35876,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35876,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  35909,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36047,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36101,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36101,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36132,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36132,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36164,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36202,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36202,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-c is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  36202,
+                                                          "type":  "attributes",
+                                                          "target":  "g lu-dialog__next is-on",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  37978,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-banner is-out",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  37978,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-banner is-out",
+                                                          "attr":  "class"
+                                                      },
+                                                      {
+                                                          "t":  39104,
+                                                          "type":  "attributes",
+                                                          "target":  "lu-banner",
+                                                          "attr":  "class"
+                                                      }
+                                                  ],
+                                     "body":  "For five years, Ethan worked in the city — far from home, far from Claire, his wife."
+                                 }
+                    }
+                ],
+    "error":  null,
+    "finishedAt":  "2026-12-22T05:06:05.7790045+08:00"
+}

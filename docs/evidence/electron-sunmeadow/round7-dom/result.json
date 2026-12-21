@@ -1,0 +1,2185 @@
+{
+    "key":  "electron-sunmeadow",
+    "mode":  "wmclose",
+    "tag":  "round7-dom",
+    "at":  "2026-12-22T05:42:14.8317104+08:00",
+    "appExe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\app-r7\\GTBox.exe",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\games\\electron-sunmeadow\\Sunmeadow Ranch.exe",
+    "isolatedData":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\data\\electron-sunmeadow-round7-dom",
+    "env":  {
+                "LOCALAPPDATA":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\runtime\\home\\round7-dom\\AppData\\Local",
+                "TEMP":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\runtime\\home\\round7-dom\\Temp",
+                "TMP":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\runtime\\home\\round7-dom\\Temp",
+                "APPDATA":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\runtime\\home\\round7-dom\\AppData\\Roaming"
+            },
+    "status":  "PASS",
+    "main":  {
+                 "hwnd":  "0xA20CCE",
+                 "hwndValue":  10620110,
+                 "pid":  32416,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;43735f08-c165-4597-a7af-16138f282a4c]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "clickedInjectRun":  true,
+    "firstGameProcSec":  1.61,
+    "firstGameWindowSec":  1.61,
+    "windows":  [
+                    {
+                        "atSec":  1.61,
+                        "game":  {
+                                     "hwnd":  "0x4502C4",
+                                     "hwndValue":  4522692,
+                                     "pid":  46168,
+                                     "process":  "Sunmeadow Ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "cls":  "Chrome_WidgetWin_1",
+                                     "visible":  true,
+                                     "enabled":  true,
+                                     "iconic":  false,
+                                     "zoomed":  false,
+                                     "isTopLevel":  true,
+                                     "parent":  "0x0",
+                                     "owner":  "0x0",
+                                     "style":  "0x16CF0000",
+                                     "exStyle":  "0x00000100",
+                                     "rect":  [
+                                                  160,
+                                                  90,
+                                                  1600,
+                                                  900
+                                              ],
+                                     "client":  [
+                                                    0,
+                                                    0,
+                                                    1584,
+                                                    861
+                                                ],
+                                     "clientScreen":  [
+                                                          168,
+                                                          121,
+                                                          1584,
+                                                          861
+                                                      ]
+                                 },
+                        "overlay":  {
+                                        "hwnd":  "0x110FC2",
+                                        "hwndValue":  1118146,
+                                        "pid":  32416,
+                                        "process":  "GTBox",
+                                        "title":  "GTBox 覆盖层",
+                                        "cls":  "HwndWrapper[GTBox;;bb3e9dfc-d090-4863-8e8b-96c82c513dd9]",
+                                        "visible":  true,
+                                        "enabled":  true,
+                                        "iconic":  false,
+                                        "zoomed":  false,
+                                        "isTopLevel":  true,
+                                        "parent":  "0x0",
+                                        "owner":  "0xA20CCE",
+                                        "style":  "0x16080000",
+                                        "exStyle":  "0x00080008",
+                                        "rect":  [
+                                                     1842,
+                                                     54,
+                                                     64,
+                                                     44
+                                                 ],
+                                        "client":  [
+                                                       0,
+                                                       0,
+                                                       64,
+                                                       44
+                                                   ],
+                                        "clientScreen":  [
+                                                             1842,
+                                                             54,
+                                                             64,
+                                                             44
+                                                         ]
+                                    },
+                        "foreground":  {
+                                           "hwnd":  "0x4502C4",
+                                           "hwndValue":  4522692,
+                                           "pid":  46168,
+                                           "process":  "Sunmeadow Ranch",
+                                           "title":  "Sunmeadow Ranch",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "rect":  [
+                                                        160,
+                                                        90,
+                                                        1600,
+                                                        900
+                                                    ]
+                                       },
+                        "gamePids":  [
+                                         46168
+                                     ]
+                    },
+                    {
+                        "atSec":  3.99,
+                        "game":  {
+                                     "hwnd":  "0x4502C4",
+                                     "hwndValue":  4522692,
+                                     "pid":  46168,
+                                     "process":  "Sunmeadow Ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "cls":  "Chrome_WidgetWin_1",
+                                     "visible":  true,
+                                     "enabled":  true,
+                                     "iconic":  false,
+                                     "zoomed":  false,
+                                     "isTopLevel":  true,
+                                     "parent":  "0x0",
+                                     "owner":  "0x0",
+                                     "style":  "0x16CF0000",
+                                     "exStyle":  "0x00000100",
+                                     "rect":  [
+                                                  160,
+                                                  90,
+                                                  1600,
+                                                  900
+                                              ],
+                                     "client":  [
+                                                    0,
+                                                    0,
+                                                    1584,
+                                                    861
+                                                ],
+                                     "clientScreen":  [
+                                                          168,
+                                                          121,
+                                                          1584,
+                                                          861
+                                                      ]
+                                 },
+                        "overlay":  {
+                                        "hwnd":  "0x110FC2",
+                                        "hwndValue":  1118146,
+                                        "pid":  32416,
+                                        "process":  "GTBox",
+                                        "title":  "GTBox 覆盖层",
+                                        "cls":  "HwndWrapper[GTBox;;bb3e9dfc-d090-4863-8e8b-96c82c513dd9]",
+                                        "visible":  true,
+                                        "enabled":  true,
+                                        "iconic":  false,
+                                        "zoomed":  false,
+                                        "isTopLevel":  true,
+                                        "parent":  "0x0",
+                                        "owner":  "0xA20CCE",
+                                        "style":  "0x16080000",
+                                        "exStyle":  "0x00080008",
+                                        "rect":  [
+                                                     1674,
+                                                     175,
+                                                     64,
+                                                     44
+                                                 ],
+                                        "client":  [
+                                                       0,
+                                                       0,
+                                                       64,
+                                                       44
+                                                   ],
+                                        "clientScreen":  [
+                                                             1674,
+                                                             175,
+                                                             64,
+                                                             44
+                                                         ]
+                                    },
+                        "foreground":  {
+                                           "hwnd":  "0x4502C4",
+                                           "hwndValue":  4522692,
+                                           "pid":  46168,
+                                           "process":  "Sunmeadow Ranch",
+                                           "title":  "Sunmeadow Ranch",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "rect":  [
+                                                        160,
+                                                        90,
+                                                        1600,
+                                                        900
+                                                    ]
+                                       },
+                        "gamePids":  [
+                                         46168,
+                                         52588,
+                                         47872,
+                                         35424
+                                     ]
+                    },
+                    {
+                        "atSec":  6.9,
+                        "game":  {
+                                     "hwnd":  "0x4502C4",
+                                     "hwndValue":  4522692,
+                                     "pid":  46168,
+                                     "process":  "Sunmeadow Ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "cls":  "Chrome_WidgetWin_1",
+                                     "visible":  true,
+                                     "enabled":  true,
+                                     "iconic":  false,
+                                     "zoomed":  false,
+                                     "isTopLevel":  true,
+                                     "parent":  "0x0",
+                                     "owner":  "0x0",
+                                     "style":  "0x16CF0000",
+                                     "exStyle":  "0x00000100",
+                                     "rect":  [
+                                                  160,
+                                                  90,
+                                                  1600,
+                                                  900
+                                              ],
+                                     "client":  [
+                                                    0,
+                                                    0,
+                                                    1584,
+                                                    861
+                                                ],
+                                     "clientScreen":  [
+                                                          168,
+                                                          121,
+                                                          1584,
+                                                          861
+                                                      ]
+                                 },
+                        "overlay":  {
+                                        "hwnd":  "0x110FC2",
+                                        "hwndValue":  1118146,
+                                        "pid":  32416,
+                                        "process":  "GTBox",
+                                        "title":  "GTBox 覆盖层",
+                                        "cls":  "HwndWrapper[GTBox;;bb3e9dfc-d090-4863-8e8b-96c82c513dd9]",
+                                        "visible":  true,
+                                        "enabled":  true,
+                                        "iconic":  false,
+                                        "zoomed":  false,
+                                        "isTopLevel":  true,
+                                        "parent":  "0x0",
+                                        "owner":  "0xA20CCE",
+                                        "style":  "0x16080000",
+                                        "exStyle":  "0x00080008",
+                                        "rect":  [
+                                                     1674,
+                                                     175,
+                                                     64,
+                                                     44
+                                                 ],
+                                        "client":  [
+                                                       0,
+                                                       0,
+                                                       64,
+                                                       44
+                                                   ],
+                                        "clientScreen":  [
+                                                             1674,
+                                                             175,
+                                                             64,
+                                                             44
+                                                         ]
+                                    },
+                        "foreground":  {
+                                           "hwnd":  "0x4502C4",
+                                           "hwndValue":  4522692,
+                                           "pid":  46168,
+                                           "process":  "Sunmeadow Ranch",
+                                           "title":  "Sunmeadow Ranch",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "rect":  [
+                                                        160,
+                                                        90,
+                                                        1600,
+                                                        900
+                                                    ]
+                                       },
+                        "gamePids":  [
+                                         46168,
+                                         52588,
+                                         47872,
+                                         35424
+                                     ]
+                    },
+                    {
+                        "atSec":  12.58,
+                        "game":  {
+                                     "hwnd":  "0x4502C4",
+                                     "hwndValue":  4522692,
+                                     "pid":  46168,
+                                     "process":  "Sunmeadow Ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "cls":  "Chrome_WidgetWin_1",
+                                     "visible":  true,
+                                     "enabled":  true,
+                                     "iconic":  false,
+                                     "zoomed":  false,
+                                     "isTopLevel":  true,
+                                     "parent":  "0x0",
+                                     "owner":  "0x0",
+                                     "style":  "0x16CF0000",
+                                     "exStyle":  "0x00000100",
+                                     "rect":  [
+                                                  160,
+                                                  90,
+                                                  1600,
+                                                  900
+                                              ],
+                                     "client":  [
+                                                    0,
+                                                    0,
+                                                    1584,
+                                                    861
+                                                ],
+                                     "clientScreen":  [
+                                                          168,
+                                                          121,
+                                                          1584,
+                                                          861
+                                                      ]
+                                 },
+                        "overlay":  {
+                                        "hwnd":  "0x110FC2",
+                                        "hwndValue":  1118146,
+                                        "pid":  32416,
+                                        "process":  "GTBox",
+                                        "title":  "GTBox 覆盖层",
+                                        "cls":  "HwndWrapper[GTBox;;bb3e9dfc-d090-4863-8e8b-96c82c513dd9]",
+                                        "visible":  true,
+                                        "enabled":  true,
+                                        "iconic":  false,
+                                        "zoomed":  false,
+                                        "isTopLevel":  true,
+                                        "parent":  "0x0",
+                                        "owner":  "0xA20CCE",
+                                        "style":  "0x16080000",
+                                        "exStyle":  "0x00080008",
+                                        "rect":  [
+                                                     1674,
+                                                     175,
+                                                     64,
+                                                     44
+                                                 ],
+                                        "client":  [
+                                                       0,
+                                                       0,
+                                                       64,
+                                                       44
+                                                   ],
+                                        "clientScreen":  [
+                                                             1674,
+                                                             175,
+                                                             64,
+                                                             44
+                                                         ]
+                                    },
+                        "foreground":  {
+                                           "hwnd":  "0x4502C4",
+                                           "hwndValue":  4522692,
+                                           "pid":  46168,
+                                           "process":  "Sunmeadow Ranch",
+                                           "title":  "Sunmeadow Ranch",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "rect":  [
+                                                        160,
+                                                        90,
+                                                        1600,
+                                                        900
+                                                    ]
+                                       },
+                        "gamePids":  [
+                                         46168,
+                                         52588,
+                                         47872,
+                                         35424
+                                     ]
+                    },
+                    {
+                        "atSec":  15.24,
+                        "game":  {
+                                     "hwnd":  "0x4502C4",
+                                     "hwndValue":  4522692,
+                                     "pid":  46168,
+                                     "process":  "Sunmeadow Ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "cls":  "Chrome_WidgetWin_1",
+                                     "visible":  true,
+                                     "enabled":  true,
+                                     "iconic":  false,
+                                     "zoomed":  false,
+                                     "isTopLevel":  true,
+                                     "parent":  "0x0",
+                                     "owner":  "0x0",
+                                     "style":  "0x16CF0000",
+                                     "exStyle":  "0x00000100",
+                                     "rect":  [
+                                                  160,
+                                                  90,
+                                                  1600,
+                                                  900
+                                              ],
+                                     "client":  [
+                                                    0,
+                                                    0,
+                                                    1584,
+                                                    861
+                                                ],
+                                     "clientScreen":  [
+                                                          168,
+                                                          121,
+                                                          1584,
+                                                          861
+                                                      ]
+                                 },
+                        "overlay":  {
+                                        "hwnd":  "0x110FC2",
+                                        "hwndValue":  1118146,
+                                        "pid":  32416,
+                                        "process":  "GTBox",
+                                        "title":  "GTBox 覆盖层",
+                                        "cls":  "HwndWrapper[GTBox;;bb3e9dfc-d090-4863-8e8b-96c82c513dd9]",
+                                        "visible":  true,
+                                        "enabled":  true,
+                                        "iconic":  false,
+                                        "zoomed":  false,
+                                        "isTopLevel":  true,
+                                        "parent":  "0x0",
+                                        "owner":  "0xA20CCE",
+                                        "style":  "0x16080000",
+                                        "exStyle":  "0x00080008",
+                                        "rect":  [
+                                                     1674,
+                                                     175,
+                                                     64,
+                                                     44
+                                                 ],
+                                        "client":  [
+                                                       0,
+                                                       0,
+                                                       64,
+                                                       44
+                                                   ],
+                                        "clientScreen":  [
+                                                             1674,
+                                                             175,
+                                                             64,
+                                                             44
+                                                         ]
+                                    },
+                        "foreground":  {
+                                           "hwnd":  "0x4502C4",
+                                           "hwndValue":  4522692,
+                                           "pid":  46168,
+                                           "process":  "Sunmeadow Ranch",
+                                           "title":  "Sunmeadow Ranch",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "rect":  [
+                                                        160,
+                                                        90,
+                                                        1600,
+                                                        900
+                                                    ]
+                                       },
+                        "gamePids":  [
+                                         46168,
+                                         52588,
+                                         47872,
+                                         35424
+                                     ]
+                    },
+                    {
+                        "atSec":  18.63,
+                        "game":  {
+                                     "hwnd":  "0x4502C4",
+                                     "hwndValue":  4522692,
+                                     "pid":  46168,
+                                     "process":  "Sunmeadow Ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "cls":  "Chrome_WidgetWin_1",
+                                     "visible":  true,
+                                     "enabled":  true,
+                                     "iconic":  false,
+                                     "zoomed":  false,
+                                     "isTopLevel":  true,
+                                     "parent":  "0x0",
+                                     "owner":  "0x0",
+                                     "style":  "0x16CF0000",
+                                     "exStyle":  "0x00000100",
+                                     "rect":  [
+                                                  160,
+                                                  90,
+                                                  1600,
+                                                  900
+                                              ],
+                                     "client":  [
+                                                    0,
+                                                    0,
+                                                    1584,
+                                                    861
+                                                ],
+                                     "clientScreen":  [
+                                                          168,
+                                                          121,
+                                                          1584,
+                                                          861
+                                                      ]
+                                 },
+                        "overlay":  {
+                                        "hwnd":  "0x110FC2",
+                                        "hwndValue":  1118146,
+                                        "pid":  32416,
+                                        "process":  "GTBox",
+                                        "title":  "GTBox 覆盖层",
+                                        "cls":  "HwndWrapper[GTBox;;bb3e9dfc-d090-4863-8e8b-96c82c513dd9]",
+                                        "visible":  true,
+                                        "enabled":  true,
+                                        "iconic":  false,
+                                        "zoomed":  false,
+                                        "isTopLevel":  true,
+                                        "parent":  "0x0",
+                                        "owner":  "0xA20CCE",
+                                        "style":  "0x16080000",
+                                        "exStyle":  "0x00080008",
+                                        "rect":  [
+                                                     1674,
+                                                     175,
+                                                     64,
+                                                     44
+                                                 ],
+                                        "client":  [
+                                                       0,
+                                                       0,
+                                                       64,
+                                                       44
+                                                   ],
+                                        "clientScreen":  [
+                                                             1674,
+                                                             175,
+                                                             64,
+                                                             44
+                                                         ]
+                                    },
+                        "foreground":  {
+                                           "hwnd":  "0x4502C4",
+                                           "hwndValue":  4522692,
+                                           "pid":  46168,
+                                           "process":  "Sunmeadow Ranch",
+                                           "title":  "Sunmeadow Ranch",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "rect":  [
+                                                        160,
+                                                        90,
+                                                        1600,
+                                                        900
+                                                    ]
+                                       },
+                        "gamePids":  [
+                                         46168,
+                                         52588,
+                                         47872,
+                                         35424
+                                     ]
+                    },
+                    {
+                        "atSec":  21.41,
+                        "game":  {
+                                     "hwnd":  "0x4502C4",
+                                     "hwndValue":  4522692,
+                                     "pid":  46168,
+                                     "process":  "Sunmeadow Ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "cls":  "Chrome_WidgetWin_1",
+                                     "visible":  true,
+                                     "enabled":  true,
+                                     "iconic":  false,
+                                     "zoomed":  false,
+                                     "isTopLevel":  true,
+                                     "parent":  "0x0",
+                                     "owner":  "0x0",
+                                     "style":  "0x16CF0000",
+                                     "exStyle":  "0x00000100",
+                                     "rect":  [
+                                                  160,
+                                                  90,
+                                                  1600,
+                                                  900
+                                              ],
+                                     "client":  [
+                                                    0,
+                                                    0,
+                                                    1584,
+                                                    861
+                                                ],
+                                     "clientScreen":  [
+                                                          168,
+                                                          121,
+                                                          1584,
+                                                          861
+                                                      ]
+                                 },
+                        "overlay":  {
+                                        "hwnd":  "0x110FC2",
+                                        "hwndValue":  1118146,
+                                        "pid":  32416,
+                                        "process":  "GTBox",
+                                        "title":  "GTBox 覆盖层",
+                                        "cls":  "HwndWrapper[GTBox;;bb3e9dfc-d090-4863-8e8b-96c82c513dd9]",
+                                        "visible":  true,
+                                        "enabled":  true,
+                                        "iconic":  false,
+                                        "zoomed":  false,
+                                        "isTopLevel":  true,
+                                        "parent":  "0x0",
+                                        "owner":  "0xA20CCE",
+                                        "style":  "0x16080000",
+                                        "exStyle":  "0x00080008",
+                                        "rect":  [
+                                                     1674,
+                                                     175,
+                                                     64,
+                                                     44
+                                                 ],
+                                        "client":  [
+                                                       0,
+                                                       0,
+                                                       64,
+                                                       44
+                                                   ],
+                                        "clientScreen":  [
+                                                             1674,
+                                                             175,
+                                                             64,
+                                                             44
+                                                         ]
+                                    },
+                        "foreground":  {
+                                           "hwnd":  "0x4502C4",
+                                           "hwndValue":  4522692,
+                                           "pid":  46168,
+                                           "process":  "Sunmeadow Ranch",
+                                           "title":  "Sunmeadow Ranch",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "rect":  [
+                                                        160,
+                                                        90,
+                                                        1600,
+                                                        900
+                                                    ]
+                                       },
+                        "gamePids":  [
+                                         46168,
+                                         52588,
+                                         47872,
+                                         35424
+                                     ]
+                    },
+                    {
+                        "atSec":  26.35,
+                        "game":  {
+                                     "hwnd":  "0x4502C4",
+                                     "hwndValue":  4522692,
+                                     "pid":  46168,
+                                     "process":  "Sunmeadow Ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "cls":  "Chrome_WidgetWin_1",
+                                     "visible":  true,
+                                     "enabled":  true,
+                                     "iconic":  false,
+                                     "zoomed":  false,
+                                     "isTopLevel":  true,
+                                     "parent":  "0x0",
+                                     "owner":  "0x0",
+                                     "style":  "0x16CF0000",
+                                     "exStyle":  "0x00000100",
+                                     "rect":  [
+                                                  160,
+                                                  90,
+                                                  1600,
+                                                  900
+                                              ],
+                                     "client":  [
+                                                    0,
+                                                    0,
+                                                    1584,
+                                                    861
+                                                ],
+                                     "clientScreen":  [
+                                                          168,
+                                                          121,
+                                                          1584,
+                                                          861
+                                                      ]
+                                 },
+                        "overlay":  {
+                                        "hwnd":  "0x110FC2",
+                                        "hwndValue":  1118146,
+                                        "pid":  32416,
+                                        "process":  "GTBox",
+                                        "title":  "GTBox 覆盖层",
+                                        "cls":  "HwndWrapper[GTBox;;bb3e9dfc-d090-4863-8e8b-96c82c513dd9]",
+                                        "visible":  true,
+                                        "enabled":  true,
+                                        "iconic":  false,
+                                        "zoomed":  false,
+                                        "isTopLevel":  true,
+                                        "parent":  "0x0",
+                                        "owner":  "0xA20CCE",
+                                        "style":  "0x16080000",
+                                        "exStyle":  "0x00080008",
+                                        "rect":  [
+                                                     1674,
+                                                     175,
+                                                     64,
+                                                     44
+                                                 ],
+                                        "client":  [
+                                                       0,
+                                                       0,
+                                                       64,
+                                                       44
+                                                   ],
+                                        "clientScreen":  [
+                                                             1674,
+                                                             175,
+                                                             64,
+                                                             44
+                                                         ]
+                                    },
+                        "foreground":  {
+                                           "hwnd":  "0x4502C4",
+                                           "hwndValue":  4522692,
+                                           "pid":  46168,
+                                           "process":  "Sunmeadow Ranch",
+                                           "title":  "Sunmeadow Ranch",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "rect":  [
+                                                        160,
+                                                        90,
+                                                        1600,
+                                                        900
+                                                    ]
+                                       },
+                        "gamePids":  [
+                                         46168,
+                                         52588,
+                                         47872,
+                                         35424
+                                     ]
+                    },
+                    {
+                        "atSec":  28.91,
+                        "game":  {
+                                     "hwnd":  "0x4502C4",
+                                     "hwndValue":  4522692,
+                                     "pid":  46168,
+                                     "process":  "Sunmeadow Ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "cls":  "Chrome_WidgetWin_1",
+                                     "visible":  true,
+                                     "enabled":  true,
+                                     "iconic":  false,
+                                     "zoomed":  false,
+                                     "isTopLevel":  true,
+                                     "parent":  "0x0",
+                                     "owner":  "0x0",
+                                     "style":  "0x16CF0000",
+                                     "exStyle":  "0x00000100",
+                                     "rect":  [
+                                                  160,
+                                                  90,
+                                                  1600,
+                                                  900
+                                              ],
+                                     "client":  [
+                                                    0,
+                                                    0,
+                                                    1584,
+                                                    861
+                                                ],
+                                     "clientScreen":  [
+                                                          168,
+                                                          121,
+                                                          1584,
+                                                          861
+                                                      ]
+                                 },
+                        "overlay":  {
+                                        "hwnd":  "0x110FC2",
+                                        "hwndValue":  1118146,
+                                        "pid":  32416,
+                                        "process":  "GTBox",
+                                        "title":  "GTBox 覆盖层",
+                                        "cls":  "HwndWrapper[GTBox;;bb3e9dfc-d090-4863-8e8b-96c82c513dd9]",
+                                        "visible":  true,
+                                        "enabled":  true,
+                                        "iconic":  false,
+                                        "zoomed":  false,
+                                        "isTopLevel":  true,
+                                        "parent":  "0x0",
+                                        "owner":  "0xA20CCE",
+                                        "style":  "0x16080000",
+                                        "exStyle":  "0x00080008",
+                                        "rect":  [
+                                                     1674,
+                                                     175,
+                                                     64,
+                                                     44
+                                                 ],
+                                        "client":  [
+                                                       0,
+                                                       0,
+                                                       64,
+                                                       44
+                                                   ],
+                                        "clientScreen":  [
+                                                             1674,
+                                                             175,
+                                                             64,
+                                                             44
+                                                         ]
+                                    },
+                        "foreground":  {
+                                           "hwnd":  "0x4502C4",
+                                           "hwndValue":  4522692,
+                                           "pid":  46168,
+                                           "process":  "Sunmeadow Ranch",
+                                           "title":  "Sunmeadow Ranch",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "rect":  [
+                                                        160,
+                                                        90,
+                                                        1600,
+                                                        900
+                                                    ]
+                                       },
+                        "gamePids":  [
+                                         46168,
+                                         52588,
+                                         47872,
+                                         35424
+                                     ]
+                    },
+                    {
+                        "atSec":  31.46,
+                        "game":  {
+                                     "hwnd":  "0x4502C4",
+                                     "hwndValue":  4522692,
+                                     "pid":  46168,
+                                     "process":  "Sunmeadow Ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "cls":  "Chrome_WidgetWin_1",
+                                     "visible":  true,
+                                     "enabled":  true,
+                                     "iconic":  false,
+                                     "zoomed":  false,
+                                     "isTopLevel":  true,
+                                     "parent":  "0x0",
+                                     "owner":  "0x0",
+                                     "style":  "0x16CF0000",
+                                     "exStyle":  "0x00000100",
+                                     "rect":  [
+                                                  160,
+                                                  90,
+                                                  1600,
+                                                  900
+                                              ],
+                                     "client":  [
+                                                    0,
+                                                    0,
+                                                    1584,
+                                                    861
+                                                ],
+                                     "clientScreen":  [
+                                                          168,
+                                                          121,
+                                                          1584,
+                                                          861
+                                                      ]
+                                 },
+                        "overlay":  {
+                                        "hwnd":  "0x110FC2",
+                                        "hwndValue":  1118146,
+                                        "pid":  32416,
+                                        "process":  "GTBox",
+                                        "title":  "GTBox 覆盖层",
+                                        "cls":  "HwndWrapper[GTBox;;bb3e9dfc-d090-4863-8e8b-96c82c513dd9]",
+                                        "visible":  true,
+                                        "enabled":  true,
+                                        "iconic":  false,
+                                        "zoomed":  false,
+                                        "isTopLevel":  true,
+                                        "parent":  "0x0",
+                                        "owner":  "0xA20CCE",
+                                        "style":  "0x16080000",
+                                        "exStyle":  "0x00080008",
+                                        "rect":  [
+                                                     1674,
+                                                     175,
+                                                     64,
+                                                     44
+                                                 ],
+                                        "client":  [
+                                                       0,
+                                                       0,
+                                                       64,
+                                                       44
+                                                   ],
+                                        "clientScreen":  [
+                                                             1674,
+                                                             175,
+                                                             64,
+                                                             44
+                                                         ]
+                                    },
+                        "foreground":  {
+                                           "hwnd":  "0x4502C4",
+                                           "hwndValue":  4522692,
+                                           "pid":  46168,
+                                           "process":  "Sunmeadow Ranch",
+                                           "title":  "Sunmeadow Ranch",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "rect":  [
+                                                        160,
+                                                        90,
+                                                        1600,
+                                                        900
+                                                    ]
+                                       },
+                        "gamePids":  [
+                                         46168,
+                                         52588,
+                                         47872,
+                                         35424
+                                     ]
+                    },
+                    {
+                        "atSec":  34.11,
+                        "game":  {
+                                     "hwnd":  "0x4502C4",
+                                     "hwndValue":  4522692,
+                                     "pid":  46168,
+                                     "process":  "Sunmeadow Ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "cls":  "Chrome_WidgetWin_1",
+                                     "visible":  true,
+                                     "enabled":  true,
+                                     "iconic":  false,
+                                     "zoomed":  false,
+                                     "isTopLevel":  true,
+                                     "parent":  "0x0",
+                                     "owner":  "0x0",
+                                     "style":  "0x16CF0000",
+                                     "exStyle":  "0x00000100",
+                                     "rect":  [
+                                                  160,
+                                                  90,
+                                                  1600,
+                                                  900
+                                              ],
+                                     "client":  [
+                                                    0,
+                                                    0,
+                                                    1584,
+                                                    861
+                                                ],
+                                     "clientScreen":  [
+                                                          168,
+                                                          121,
+                                                          1584,
+                                                          861
+                                                      ]
+                                 },
+                        "overlay":  {
+                                        "hwnd":  "0x110FC2",
+                                        "hwndValue":  1118146,
+                                        "pid":  32416,
+                                        "process":  "GTBox",
+                                        "title":  "GTBox 覆盖层",
+                                        "cls":  "HwndWrapper[GTBox;;bb3e9dfc-d090-4863-8e8b-96c82c513dd9]",
+                                        "visible":  true,
+                                        "enabled":  true,
+                                        "iconic":  false,
+                                        "zoomed":  false,
+                                        "isTopLevel":  true,
+                                        "parent":  "0x0",
+                                        "owner":  "0xA20CCE",
+                                        "style":  "0x16080000",
+                                        "exStyle":  "0x00080008",
+                                        "rect":  [
+                                                     1674,
+                                                     175,
+                                                     64,
+                                                     44
+                                                 ],
+                                        "client":  [
+                                                       0,
+                                                       0,
+                                                       64,
+                                                       44
+                                                   ],
+                                        "clientScreen":  [
+                                                             1674,
+                                                             175,
+                                                             64,
+                                                             44
+                                                         ]
+                                    },
+                        "foreground":  {
+                                           "hwnd":  "0x4502C4",
+                                           "hwndValue":  4522692,
+                                           "pid":  46168,
+                                           "process":  "Sunmeadow Ranch",
+                                           "title":  "Sunmeadow Ranch",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "rect":  [
+                                                        160,
+                                                        90,
+                                                        1600,
+                                                        900
+                                                    ]
+                                       },
+                        "gamePids":  [
+                                         46168,
+                                         52588,
+                                         47872,
+                                         35424
+                                     ]
+                    },
+                    {
+                        "atSec":  36.77,
+                        "game":  {
+                                     "hwnd":  "0x4502C4",
+                                     "hwndValue":  4522692,
+                                     "pid":  46168,
+                                     "process":  "Sunmeadow Ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "cls":  "Chrome_WidgetWin_1",
+                                     "visible":  true,
+                                     "enabled":  true,
+                                     "iconic":  false,
+                                     "zoomed":  false,
+                                     "isTopLevel":  true,
+                                     "parent":  "0x0",
+                                     "owner":  "0x0",
+                                     "style":  "0x16CF0000",
+                                     "exStyle":  "0x00000100",
+                                     "rect":  [
+                                                  160,
+                                                  90,
+                                                  1600,
+                                                  900
+                                              ],
+                                     "client":  [
+                                                    0,
+                                                    0,
+                                                    1584,
+                                                    861
+                                                ],
+                                     "clientScreen":  [
+                                                          168,
+                                                          121,
+                                                          1584,
+                                                          861
+                                                      ]
+                                 },
+                        "overlay":  {
+                                        "hwnd":  "0x110FC2",
+                                        "hwndValue":  1118146,
+                                        "pid":  32416,
+                                        "process":  "GTBox",
+                                        "title":  "GTBox 覆盖层",
+                                        "cls":  "HwndWrapper[GTBox;;bb3e9dfc-d090-4863-8e8b-96c82c513dd9]",
+                                        "visible":  true,
+                                        "enabled":  true,
+                                        "iconic":  false,
+                                        "zoomed":  false,
+                                        "isTopLevel":  true,
+                                        "parent":  "0x0",
+                                        "owner":  "0xA20CCE",
+                                        "style":  "0x16080000",
+                                        "exStyle":  "0x00080008",
+                                        "rect":  [
+                                                     1674,
+                                                     175,
+                                                     64,
+                                                     44
+                                                 ],
+                                        "client":  [
+                                                       0,
+                                                       0,
+                                                       64,
+                                                       44
+                                                   ],
+                                        "clientScreen":  [
+                                                             1674,
+                                                             175,
+                                                             64,
+                                                             44
+                                                         ]
+                                    },
+                        "foreground":  {
+                                           "hwnd":  "0x4502C4",
+                                           "hwndValue":  4522692,
+                                           "pid":  46168,
+                                           "process":  "Sunmeadow Ranch",
+                                           "title":  "Sunmeadow Ranch",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "rect":  [
+                                                        160,
+                                                        90,
+                                                        1600,
+                                                        900
+                                                    ]
+                                       },
+                        "gamePids":  [
+                                         46168,
+                                         52588,
+                                         47872,
+                                         35424
+                                     ]
+                    },
+                    {
+                        "atSec":  39.38,
+                        "game":  {
+                                     "hwnd":  "0x4502C4",
+                                     "hwndValue":  4522692,
+                                     "pid":  46168,
+                                     "process":  "Sunmeadow Ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "cls":  "Chrome_WidgetWin_1",
+                                     "visible":  true,
+                                     "enabled":  true,
+                                     "iconic":  false,
+                                     "zoomed":  false,
+                                     "isTopLevel":  true,
+                                     "parent":  "0x0",
+                                     "owner":  "0x0",
+                                     "style":  "0x16CF0000",
+                                     "exStyle":  "0x00000100",
+                                     "rect":  [
+                                                  160,
+                                                  90,
+                                                  1600,
+                                                  900
+                                              ],
+                                     "client":  [
+                                                    0,
+                                                    0,
+                                                    1584,
+                                                    861
+                                                ],
+                                     "clientScreen":  [
+                                                          168,
+                                                          121,
+                                                          1584,
+                                                          861
+                                                      ]
+                                 },
+                        "overlay":  {
+                                        "hwnd":  "0x110FC2",
+                                        "hwndValue":  1118146,
+                                        "pid":  32416,
+                                        "process":  "GTBox",
+                                        "title":  "GTBox 覆盖层",
+                                        "cls":  "HwndWrapper[GTBox;;bb3e9dfc-d090-4863-8e8b-96c82c513dd9]",
+                                        "visible":  true,
+                                        "enabled":  true,
+                                        "iconic":  false,
+                                        "zoomed":  false,
+                                        "isTopLevel":  true,
+                                        "parent":  "0x0",
+                                        "owner":  "0xA20CCE",
+                                        "style":  "0x16080000",
+                                        "exStyle":  "0x00080008",
+                                        "rect":  [
+                                                     1674,
+                                                     175,
+                                                     64,
+                                                     44
+                                                 ],
+                                        "client":  [
+                                                       0,
+                                                       0,
+                                                       64,
+                                                       44
+                                                   ],
+                                        "clientScreen":  [
+                                                             1674,
+                                                             175,
+                                                             64,
+                                                             44
+                                                         ]
+                                    },
+                        "foreground":  {
+                                           "hwnd":  "0x4502C4",
+                                           "hwndValue":  4522692,
+                                           "pid":  46168,
+                                           "process":  "Sunmeadow Ranch",
+                                           "title":  "Sunmeadow Ranch",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "rect":  [
+                                                        160,
+                                                        90,
+                                                        1600,
+                                                        900
+                                                    ]
+                                       },
+                        "gamePids":  [
+                                         46168,
+                                         52588,
+                                         47872,
+                                         35424
+                                     ]
+                    },
+                    {
+                        "atSec":  42,
+                        "game":  {
+                                     "hwnd":  "0x4502C4",
+                                     "hwndValue":  4522692,
+                                     "pid":  46168,
+                                     "process":  "Sunmeadow Ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "cls":  "Chrome_WidgetWin_1",
+                                     "visible":  true,
+                                     "enabled":  true,
+                                     "iconic":  false,
+                                     "zoomed":  false,
+                                     "isTopLevel":  true,
+                                     "parent":  "0x0",
+                                     "owner":  "0x0",
+                                     "style":  "0x16CF0000",
+                                     "exStyle":  "0x00000100",
+                                     "rect":  [
+                                                  160,
+                                                  90,
+                                                  1600,
+                                                  900
+                                              ],
+                                     "client":  [
+                                                    0,
+                                                    0,
+                                                    1584,
+                                                    861
+                                                ],
+                                     "clientScreen":  [
+                                                          168,
+                                                          121,
+                                                          1584,
+                                                          861
+                                                      ]
+                                 },
+                        "overlay":  {
+                                        "hwnd":  "0x110FC2",
+                                        "hwndValue":  1118146,
+                                        "pid":  32416,
+                                        "process":  "GTBox",
+                                        "title":  "GTBox 覆盖层",
+                                        "cls":  "HwndWrapper[GTBox;;bb3e9dfc-d090-4863-8e8b-96c82c513dd9]",
+                                        "visible":  true,
+                                        "enabled":  true,
+                                        "iconic":  false,
+                                        "zoomed":  false,
+                                        "isTopLevel":  true,
+                                        "parent":  "0x0",
+                                        "owner":  "0xA20CCE",
+                                        "style":  "0x16080000",
+                                        "exStyle":  "0x00080008",
+                                        "rect":  [
+                                                     1674,
+                                                     175,
+                                                     64,
+                                                     44
+                                                 ],
+                                        "client":  [
+                                                       0,
+                                                       0,
+                                                       64,
+                                                       44
+                                                   ],
+                                        "clientScreen":  [
+                                                             1674,
+                                                             175,
+                                                             64,
+                                                             44
+                                                         ]
+                                    },
+                        "foreground":  {
+                                           "hwnd":  "0x4502C4",
+                                           "hwndValue":  4522692,
+                                           "pid":  46168,
+                                           "process":  "Sunmeadow Ranch",
+                                           "title":  "Sunmeadow Ranch",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "rect":  [
+                                                        160,
+                                                        90,
+                                                        1600,
+                                                        900
+                                                    ]
+                                       },
+                        "gamePids":  [
+                                         46168,
+                                         52588,
+                                         47872,
+                                         35424
+                                     ]
+                    },
+                    {
+                        "atSec":  44.52,
+                        "game":  {
+                                     "hwnd":  "0x4502C4",
+                                     "hwndValue":  4522692,
+                                     "pid":  46168,
+                                     "process":  "Sunmeadow Ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "cls":  "Chrome_WidgetWin_1",
+                                     "visible":  true,
+                                     "enabled":  true,
+                                     "iconic":  false,
+                                     "zoomed":  false,
+                                     "isTopLevel":  true,
+                                     "parent":  "0x0",
+                                     "owner":  "0x0",
+                                     "style":  "0x16CF0000",
+                                     "exStyle":  "0x00000100",
+                                     "rect":  [
+                                                  160,
+                                                  90,
+                                                  1600,
+                                                  900
+                                              ],
+                                     "client":  [
+                                                    0,
+                                                    0,
+                                                    1584,
+                                                    861
+                                                ],
+                                     "clientScreen":  [
+                                                          168,
+                                                          121,
+                                                          1584,
+                                                          861
+                                                      ]
+                                 },
+                        "overlay":  {
+                                        "hwnd":  "0x110FC2",
+                                        "hwndValue":  1118146,
+                                        "pid":  32416,
+                                        "process":  "GTBox",
+                                        "title":  "GTBox 覆盖层",
+                                        "cls":  "HwndWrapper[GTBox;;bb3e9dfc-d090-4863-8e8b-96c82c513dd9]",
+                                        "visible":  true,
+                                        "enabled":  true,
+                                        "iconic":  false,
+                                        "zoomed":  false,
+                                        "isTopLevel":  true,
+                                        "parent":  "0x0",
+                                        "owner":  "0xA20CCE",
+                                        "style":  "0x16080000",
+                                        "exStyle":  "0x00080008",
+                                        "rect":  [
+                                                     1674,
+                                                     175,
+                                                     64,
+                                                     44
+                                                 ],
+                                        "client":  [
+                                                       0,
+                                                       0,
+                                                       64,
+                                                       44
+                                                   ],
+                                        "clientScreen":  [
+                                                             1674,
+                                                             175,
+                                                             64,
+                                                             44
+                                                         ]
+                                    },
+                        "foreground":  {
+                                           "hwnd":  "0x3F06C0",
+                                           "hwndValue":  4130496,
+                                           "pid":  26728,
+                                           "process":  "GTBox",
+                                           "title":  "GTBox · FromWifetoWench",
+                                           "cls":  "HwndWrapper[GTBox;;d9ac10a4-6abd-4f1b-ad99-9a175ed0d2c2]",
+                                           "rect":  [
+                                                        320,
+                                                        110,
+                                                        1280,
+                                                        860
+                                                    ]
+                                       },
+                        "gamePids":  [
+                                         46168,
+                                         52588,
+                                         47872,
+                                         35424
+                                     ]
+                    },
+                    {
+                        "atSec":  47.02,
+                        "game":  {
+                                     "hwnd":  "0x4502C4",
+                                     "hwndValue":  4522692,
+                                     "pid":  46168,
+                                     "process":  "Sunmeadow Ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "cls":  "Chrome_WidgetWin_1",
+                                     "visible":  true,
+                                     "enabled":  true,
+                                     "iconic":  false,
+                                     "zoomed":  false,
+                                     "isTopLevel":  true,
+                                     "parent":  "0x0",
+                                     "owner":  "0x0",
+                                     "style":  "0x16CF0000",
+                                     "exStyle":  "0x00000100",
+                                     "rect":  [
+                                                  160,
+                                                  90,
+                                                  1600,
+                                                  900
+                                              ],
+                                     "client":  [
+                                                    0,
+                                                    0,
+                                                    1584,
+                                                    861
+                                                ],
+                                     "clientScreen":  [
+                                                          168,
+                                                          121,
+                                                          1584,
+                                                          861
+                                                      ]
+                                 },
+                        "overlay":  {
+                                        "hwnd":  "0x110FC2",
+                                        "hwndValue":  1118146,
+                                        "pid":  32416,
+                                        "process":  "GTBox",
+                                        "title":  "GTBox 覆盖层",
+                                        "cls":  "HwndWrapper[GTBox;;bb3e9dfc-d090-4863-8e8b-96c82c513dd9]",
+                                        "visible":  true,
+                                        "enabled":  true,
+                                        "iconic":  false,
+                                        "zoomed":  false,
+                                        "isTopLevel":  true,
+                                        "parent":  "0x0",
+                                        "owner":  "0xA20CCE",
+                                        "style":  "0x16080000",
+                                        "exStyle":  "0x00080008",
+                                        "rect":  [
+                                                     1674,
+                                                     175,
+                                                     64,
+                                                     44
+                                                 ],
+                                        "client":  [
+                                                       0,
+                                                       0,
+                                                       64,
+                                                       44
+                                                   ],
+                                        "clientScreen":  [
+                                                             1674,
+                                                             175,
+                                                             64,
+                                                             44
+                                                         ]
+                                    },
+                        "foreground":  {
+                                           "hwnd":  "0x3F06C0",
+                                           "hwndValue":  4130496,
+                                           "pid":  26728,
+                                           "process":  "GTBox",
+                                           "title":  "GTBox · FromWifetoWench",
+                                           "cls":  "HwndWrapper[GTBox;;d9ac10a4-6abd-4f1b-ad99-9a175ed0d2c2]",
+                                           "rect":  [
+                                                        320,
+                                                        110,
+                                                        1280,
+                                                        860
+                                                    ]
+                                       },
+                        "gamePids":  [
+                                         46168,
+                                         52588,
+                                         47872,
+                                         35424
+                                     ]
+                    }
+                ],
+    "processesSeen":  [
+                          {
+                              "atSec":  1.61,
+                              "pid":  46168,
+                              "ppid":  32416,
+                              "type":  "main",
+                              "name":  "Sunmeadow Ranch.exe",
+                              "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\games\\electron-sunmeadow\\Sunmeadow Ranch.exe",
+                              "cmd":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\games\\electron-sunmeadow\\Sunmeadow Ranch.exe\" --remote-debugging-port=52668"
+                          },
+                          {
+                              "atSec":  3.21,
+                              "pid":  52588,
+                              "ppid":  46168,
+                              "type":  "gpu-process",
+                              "name":  "Sunmeadow Ranch.exe",
+                              "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\games\\electron-sunmeadow\\Sunmeadow Ranch.exe",
+                              "cmd":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\games\\electron-sunmeadow\\Sunmeadow Ranch.exe\" --type=gpu-process --user-data-dir=\"C:\\Users\\Administrator\\AppData\\Roaming\\Sunmeadow Ranch\" --gpu-preferences=UAAAAAAAAADgAAAEAAAAAAAAAAAAAAAAAABgAAEAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAEAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAA --field-trial-handle=1768,i,13457731951849937635,13702431009933033764,262144 --disable-features=SpareRendererForSitePerProcess,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version --mojo-platform-channel-handle=1760 /prefetch:2"
+                          },
+                          {
+                              "atSec":  3.21,
+                              "pid":  47872,
+                              "ppid":  46168,
+                              "type":  "utility",
+                              "name":  "Sunmeadow Ranch.exe",
+                              "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\games\\electron-sunmeadow\\Sunmeadow Ranch.exe",
+                              "cmd":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\games\\electron-sunmeadow\\Sunmeadow Ranch.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=zh-CN --service-sandbox-type=none --user-data-dir=\"C:\\Users\\Administrator\\AppData\\Roaming\\Sunmeadow Ranch\" --standard-schemes=app --secure-schemes=app --cors-schemes=app --fetch-schemes=app --streaming-schemes=app --field-trial-handle=2608,i,13457731951849937635,13702431009933033764,262144 --disable-features=SpareRendererForSitePerProcess,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version --mojo-platform-channel-handle=2508 /prefetch:11"
+                          },
+                          {
+                              "atSec":  3.21,
+                              "pid":  35424,
+                              "ppid":  46168,
+                              "type":  "renderer",
+                              "name":  "Sunmeadow Ranch.exe",
+                              "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\games\\electron-sunmeadow\\Sunmeadow Ranch.exe",
+                              "cmd":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\games\\electron-sunmeadow\\Sunmeadow Ranch.exe\" --type=renderer --user-data-dir=\"C:\\Users\\Administrator\\AppData\\Roaming\\Sunmeadow Ranch\" --standard-schemes=app --secure-schemes=app --cors-schemes=app --fetch-schemes=app --streaming-schemes=app --app-path=\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\games\\electron-sunmeadow\\resources\\app.asar\" --enable-sandbox --remote-debugging-port=52668 --video-capture-use-gpu-memory-buffer --lang=zh-CN --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1797778887128557 --launch-time-ticks=110457255152 --field-trial-handle=3280,i,13457731951849937635,13702431009933033764,262144 --disable-features=SpareRendererForSitePerProcess,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version --mojo-platform-channel-handle=3264 /prefetch:1"
+                          }
+                      ],
+    "overlayEvents":  [
+                          {
+                              "atSec":  1.61,
+                              "event":  "visible",
+                              "info":  {
+                                           "hwnd":  "0x110FC2",
+                                           "hwndValue":  1118146,
+                                           "pid":  32416,
+                                           "process":  "GTBox",
+                                           "title":  "GTBox 覆盖层",
+                                           "cls":  "HwndWrapper[GTBox;;bb3e9dfc-d090-4863-8e8b-96c82c513dd9]",
+                                           "visible":  true,
+                                           "enabled":  true,
+                                           "iconic":  false,
+                                           "zoomed":  false,
+                                           "isTopLevel":  true,
+                                           "parent":  "0x0",
+                                           "owner":  "0xA20CCE",
+                                           "style":  "0x16080000",
+                                           "exStyle":  "0x00080008",
+                                           "rect":  [
+                                                        1842,
+                                                        54,
+                                                        64,
+                                                        44
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          64,
+                                                          44
+                                                      ],
+                                           "clientScreen":  [
+                                                                1842,
+                                                                54,
+                                                                64,
+                                                                44
+                                                            ]
+                                       }
+                          }
+                      ],
+    "captures":  [
+                     {
+                         "at":  "2026-12-22T05:42:26.7569027+08:00",
+                         "hwnd":  "0x4502C4",
+                         "shots":  [
+                                       {
+                                           "kind":  "PrintWindow(PW_RENDERFULLCONTENT=2)",
+                                           "ok":  true,
+                                           "file":  "03-game-t02-printwindow.png",
+                                           "stats":  {
+                                                         "width":  1600,
+                                                         "height":  900,
+                                                         "meanLuma":  14.61,
+                                                         "stdLuma":  9.85,
+                                                         "darkRatio":  0,
+                                                         "nearWhiteRatio":  0,
+                                                         "distinctColors":  50,
+                                                         "aspect":  1.7778
+                                                     },
+                                           "ocrEngineRc":  0,
+                                           "ocrTextLen":  15,
+                                           "ocrText":  "Sunmeadow Ranch",
+                                           "ocrZhEngineRc":  0,
+                                           "ocrTextZh":  "0 Sunmeadow Ranch 0 〖 测 试 〗 阳 光 牧 场 正 在 绘 制 纹 理"
+                                       }
+                                   ]
+                     },
+                     {
+                         "at":  "2026-12-22T05:42:30.0551143+08:00",
+                         "hwnd":  "0x4502C4",
+                         "shots":  [
+                                       {
+                                           "kind":  "PrintWindow(PW_RENDERFULLCONTENT=2)",
+                                           "ok":  true,
+                                           "file":  "03-game-t06-printwindow.png",
+                                           "stats":  {
+                                                         "width":  1600,
+                                                         "height":  900,
+                                                         "meanLuma":  14.75,
+                                                         "stdLuma":  10.51,
+                                                         "darkRatio":  0,
+                                                         "nearWhiteRatio":  0,
+                                                         "distinctColors":  51,
+                                                         "aspect":  1.7778
+                                                     },
+                                           "ocrEngineRc":  0,
+                                           "ocrTextLen":  15,
+                                           "ocrText":  "Sunmeadow Ranch",
+                                           "ocrZhEngineRc":  0,
+                                           "ocrTextZh":  "0 Sunmeadow Ranch 0 〖 测 试 〗 阳 光 牧 场 正 在 唤 醒 村 民"
+                                       },
+                                       {
+                                           "kind":  "CopyFromScreen",
+                                           "ok":  true,
+                                           "file":  "03-game-t06-screen.png",
+                                           "stats":  {
+                                                         "width":  1600,
+                                                         "height":  900,
+                                                         "meanLuma":  15.14,
+                                                         "stdLuma":  12.08,
+                                                         "darkRatio":  0.004,
+                                                         "nearWhiteRatio":  0,
+                                                         "distinctColors":  69,
+                                                         "aspect":  1.7778
+                                                     },
+                                           "ocrText":  "Sunmeadow Ranch",
+                                           "ocrTextZh":  "0 Sunmeadow Ranch 0 〖 测 试 〗 阳 光 牧 场 正 在 唤 醒 村 民",
+                                           "fgBefore":  {
+                                                            "hwnd":  "0x4502C4",
+                                                            "hwndValue":  4522692,
+                                                            "pid":  46168,
+                                                            "process":  "Sunmeadow Ranch",
+                                                            "title":  "Sunmeadow Ranch",
+                                                            "cls":  "Chrome_WidgetWin_1",
+                                                            "rect":  [
+                                                                         160,
+                                                                         90,
+                                                                         1600,
+                                                                         900
+                                                                     ]
+                                                        },
+                                           "fgAfter":  {
+                                                           "hwnd":  "0x4502C4",
+                                                           "hwndValue":  4522692,
+                                                           "pid":  46168,
+                                                           "process":  "Sunmeadow Ranch",
+                                                           "title":  "Sunmeadow Ranch",
+                                                           "cls":  "Chrome_WidgetWin_1",
+                                                           "rect":  [
+                                                                        160,
+                                                                        90,
+                                                                        1600,
+                                                                        900
+                                                                    ]
+                                                       }
+                                       }
+                                   ]
+                     },
+                     {
+                         "at":  "2026-12-22T05:42:35.3660919+08:00",
+                         "hwnd":  "0x4502C4",
+                         "shots":  [
+                                       {
+                                           "kind":  "PrintWindow(PW_RENDERFULLCONTENT=2)",
+                                           "ok":  true,
+                                           "file":  "03-game-t12-printwindow.png",
+                                           "stats":  {
+                                                         "width":  1600,
+                                                         "height":  900,
+                                                         "meanLuma":  14.74,
+                                                         "stdLuma":  10.35,
+                                                         "darkRatio":  0,
+                                                         "nearWhiteRatio":  0,
+                                                         "distinctColors":  50,
+                                                         "aspect":  1.7778
+                                                     },
+                                           "ocrEngineRc":  0,
+                                           "ocrTextLen":  15,
+                                           "ocrText":  "Sunmeadow Ranch",
+                                           "ocrZhEngineRc":  0,
+                                           "ocrTextZh":  "0 Sunmeadow Ranch 0 〖 测 试 〗 阳 光 牧 场 正 在 预 热 灯 笼"
+                                       }
+                                   ]
+                     },
+                     {
+                         "at":  "2026-12-22T05:42:44.1489637+08:00",
+                         "hwnd":  "0x4502C4",
+                         "shots":  [
+                                       {
+                                           "kind":  "PrintWindow(PW_RENDERFULLCONTENT=2)",
+                                           "ok":  true,
+                                           "file":  "03-game-t19-printwindow.png",
+                                           "stats":  {
+                                                         "width":  1600,
+                                                         "height":  900,
+                                                         "meanLuma":  28.03,
+                                                         "stdLuma":  29.26,
+                                                         "darkRatio":  0,
+                                                         "nearWhiteRatio":  0.0005,
+                                                         "distinctColors":  142,
+                                                         "aspect":  1.7778
+                                                     },
+                                           "ocrEngineRc":  0,
+                                           "ocrTextLen":  78,
+                                           "ocrText":  "Sunmeadow Ranch • uo.38.2kfi Sunmeadow Ranch www.patrean.com/c/ChunchunmaruDev",
+                                           "ocrZhEngineRc":  0,
+                                           "ocrTextZh":  "0 Sunmeadow Ranch （ 6 T 测 试 ] 春 春 丸 开 发 。 0 ． 3 ． 2 版 〖 测 试 〗 阳 光 牧 场 标 题 试 〗 感 谢 游 玩 〖 研 测 试 〕 Sunm•adow Ranch 由 独 立 开 发 者 制 作 。 每 一 次 更 新 、 每 一 个 场 景 、 每 一 项 新 功 能 ， 都 是 我 在 业 余 时 间 完 成 的 。 （ 测 试 〕 在 〖 测 试 〗 赞 助 平 台 关 注 开 发 进 展 ， 第 一 时 间 看 到 最 新 更 新 ， 并 帮 助 改 善 制 作 这 款 游 戏 的 硬 件 。 釘 测 赞 助 开 （ 测 试 〕 继 续 游 戏 www.patrean.com/c/ChunchunmaruDev"
+                                       },
+                                       {
+                                           "kind":  "CopyFromScreen",
+                                           "ok":  true,
+                                           "file":  "03-game-t19-screen.png",
+                                           "stats":  {
+                                                         "width":  1600,
+                                                         "height":  900,
+                                                         "meanLuma":  28.4,
+                                                         "stdLuma":  29.7,
+                                                         "darkRatio":  0,
+                                                         "nearWhiteRatio":  0.0005,
+                                                         "distinctColors":  158,
+                                                         "aspect":  1.7778
+                                                     },
+                                           "ocrText":  "Sunmeadow Ranch • uo.38.2kfi Sunmeadow Ranch www.patrean.com/c/ChunchunmaruDev",
+                                           "ocrTextZh":  "0 Sunmeadow Ranch （ 6 T 测 试 ] 春 春 丸 开 发 。 0 ． 3 ． 2 版 〖 测 试 〗 阳 光 牧 场 标 题 试 〗 感 谢 游 玩 〖 研 测 试 〕 Sunm•adow Ranch 由 独 立 开 发 者 制 作 。 每 一 次 更 新 、 每 一 个 场 景 、 每 一 项 新 功 能 ， 都 是 我 在 业 余 时 间 完 成 的 。 （ 测 试 〕 在 〖 测 试 〗 赞 助 平 台 关 注 开 发 进 展 ， 第 一 时 间 看 到 最 新 更 新 ， 并 帮 助 改 善 制 作 这 款 游 戏 的 硬 件 。 釘 测 赞 助 开 （ 测 试 〕 继 续 游 戏 www.patrean.com/c/ChunchunmaruDev",
+                                           "fgBefore":  {
+                                                            "hwnd":  "0x4502C4",
+                                                            "hwndValue":  4522692,
+                                                            "pid":  46168,
+                                                            "process":  "Sunmeadow Ranch",
+                                                            "title":  "Sunmeadow Ranch",
+                                                            "cls":  "Chrome_WidgetWin_1",
+                                                            "rect":  [
+                                                                         160,
+                                                                         90,
+                                                                         1600,
+                                                                         900
+                                                                     ]
+                                                        },
+                                           "fgAfter":  {
+                                                           "hwnd":  "0x4502C4",
+                                                           "hwndValue":  4522692,
+                                                           "pid":  46168,
+                                                           "process":  "Sunmeadow Ranch",
+                                                           "title":  "Sunmeadow Ranch",
+                                                           "cls":  "Chrome_WidgetWin_1",
+                                                           "rect":  [
+                                                                        160,
+                                                                        90,
+                                                                        1600,
+                                                                        900
+                                                                    ]
+                                                       }
+                                       }
+                                   ]
+                     },
+                     {
+                         "at":  "2026-12-22T05:42:49.0214660+08:00",
+                         "hwnd":  "0x4502C4",
+                         "shots":  [
+                                       {
+                                           "kind":  "PrintWindow(PW_RENDERFULLCONTENT=2)",
+                                           "ok":  true,
+                                           "file":  "03-game-t24-printwindow.png",
+                                           "stats":  {
+                                                         "width":  1600,
+                                                         "height":  900,
+                                                         "meanLuma":  28.03,
+                                                         "stdLuma":  29.26,
+                                                         "darkRatio":  0,
+                                                         "nearWhiteRatio":  0.0005,
+                                                         "distinctColors":  142,
+                                                         "aspect":  1.7778
+                                                     },
+                                           "ocrEngineRc":  0,
+                                           "ocrTextLen":  78,
+                                           "ocrText":  "Sunmeadow Ranch • uo.38.2kfi Sunmeadow Ranch www.patrean.com/c/ChunchunmaruDev",
+                                           "ocrZhEngineRc":  0,
+                                           "ocrTextZh":  "0 Sunmeadow Ranch （ 6 T 测 试 ] 春 春 丸 开 发 。 0 ． 3 ． 2 版 〖 测 试 〗 阳 光 牧 场 标 题 试 〗 感 谢 游 玩 〖 研 测 试 〕 Sunm•adow Ranch 由 独 立 开 发 者 制 作 。 每 一 次 更 新 、 每 一 个 场 景 、 每 一 项 新 功 能 ， 都 是 我 在 业 余 时 间 完 成 的 。 （ 测 试 〕 在 〖 测 试 〗 赞 助 平 台 关 注 开 发 进 展 ， 第 一 时 间 看 到 最 新 更 新 ， 并 帮 助 改 善 制 作 这 款 游 戏 的 硬 件 。 釘 测 赞 助 开 （ 测 试 〕 继 续 游 戏 www.patrean.com/c/ChunchunmaruDev"
+                                       }
+                                   ]
+                     }
+                 ],
+    "cdp":  [
+                {
+                    "at":  "2026-12-22T05:42:34.0401159+08:00",
+                    "port":  52668,
+                    "httpVersion":  null,
+                    "jsonListRaw":  "[ {\r\n   \"description\": \"\",\r\n   \"devtoolsFrontendUrl\": \"/devtools/inspector.html?ws=127.0.0.1:52668/devtools/page/922708F149158FC967EA2F8A5400E7E0\",\r\n   \"id\": \"922708F149158FC967EA2F8A5400E7E0\",\r\n   \"title\": \"Sunmeadow Ranch\",\r\n   \"type\": \"page\",\r\n   \"url\": \"app://game/game.html?campaign=sunmeadow-ranch\",\r\n   \"webSocketDebuggerUrl\": \"ws://127.0.0.1:52668/devtools/page/922708F149158FC967EA2F8A5400E7E0\"\r\n} ]\r\n",
+                    "jsonVersionRaw":  "{\r\n   \"Browser\": \"Chrome/130.0.6723.191\",\r\n   \"Protocol-Version\": \"1.3\",\r\n   \"User-Agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) SunmeadowRanch/0.38.2 Chrome/130.0.6723.191 Electron/33.4.11 Safari/537.36\",\r\n   \"V8-Version\": \"13.0.245.25\",\r\n   \"WebKit-Version\": \"537.36 (@489e8d697bf90ea3b7a7d5268ca2f253b19ed60c)\",\r\n   \"webSocketDebuggerUrl\": \"ws://127.0.0.1:52668/devtools/browser/8746c771-e150-4ad4-86c5-073638732a7b\"\r\n}\r\n",
+                    "evaluateRaw":  "{\"id\":1,\"result\":{\"result\":{\"type\":\"string\",\"value\":\"{\\\"title\\\":\\\"Sunmeadow Ranch\\\",\\\"url\\\":\\\"app://game/game.html?campaign=sunmeadow-ranch\\\",\\\"readyState\\\":\\\"complete\\\",\\\"bodyText\\\":\\\"\\u3010GT\\u6d4b\\u8bd5\\u3011\\u9633\\u5149\\u7267\\u573a\\\\n\\u6b63\\u5728\\u9884\\u70ed\\u706f\\u7b3c\\\\n\\u3010GT\\u6d4b\\u8bd5\\u3011\\u9633\\u5149\\u7267\\u573a\\\\n\\u3010GT\\u6d4b\\u8bd5\\u3011\\u4f60\\u7684\\u519c\\u573a\\\\n17:12\\\\n\\u5915\\u7167\\\\nN\\\",\\\"htmlLen\\\":440923,\\\"images\\\":1,\\\"canvases\\\":33,\\\"videos\\\":1,\\\"links\\\":0,\\\"buttons\\\":[\\\"\\\",\\\"\\\",\\\"\\\",\\\"\\\",\\\"\\\",\\\"\\\",\\\"\\\",\\\"\\\",\\\"\\\",\\\"\\\",\\\"\\\",\\\"\\\"],\\\"vite\\\":false}\"}}}",
+                    "statsRaw":  "{\"id\":1,\"result\":{\"result\":{\"type\":\"string\",\"value\":\"{\\\"installed\\\":true,\\\"enabled\\\":true,\\\"enginePatchRequested\\\":false,\\\"scriptVersion\\\":\\\"p0-3\\\",\\\"hits\\\":11,\\\"sentenceHits\\\":0,\\\"subHits\\\":0,\\\"attrHits\\\":0,\\\"enNodes\\\":106,\\\"enHits\\\":7,\\\"uiHits\\\":8,\\\"looked\\\":1789,\\\"misses\\\":1755,\\\"nodes\\\":958,\\\"enginePatched\\\":false,\\\"windowBasePatched\\\":false,\\\"bitmapPatched\\\":false,\\\"messageWrapped\\\":false,\\\"messageHits\\\":0,\\\"engineHits\\\":0,\\\"typewriterHits\\\":0,\\\"typewriterOverlay\\\":false,\\\"cheatInstalled\\\":false,\\\"cheatPanelOpened\\\":false}\"}}}",
+                    "errors":  [
+
+                               ],
+                    "atSec":  6.9
+                },
+                {
+                    "at":  "2026-12-22T05:43:10.0358701+08:00",
+                    "port":  52668,
+                    "httpVersion":  null,
+                    "jsonListRaw":  "[ {\r\n   \"description\": \"\",\r\n   \"devtoolsFrontendUrl\": \"/devtools/inspector.html?ws=127.0.0.1:52668/devtools/page/922708F149158FC967EA2F8A5400E7E0\",\r\n   \"id\": \"922708F149158FC967EA2F8A5400E7E0\",\r\n   \"title\": \"Sunmeadow Ranch\",\r\n   \"type\": \"page\",\r\n   \"url\": \"app://game/game.html?campaign=sunmeadow-ranch\",\r\n   \"webSocketDebuggerUrl\": \"ws://127.0.0.1:52668/devtools/page/922708F149158FC967EA2F8A5400E7E0\"\r\n} ]\r\n",
+                    "jsonVersionRaw":  "{\r\n   \"Browser\": \"Chrome/130.0.6723.191\",\r\n   \"Protocol-Version\": \"1.3\",\r\n   \"User-Agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) SunmeadowRanch/0.38.2 Chrome/130.0.6723.191 Electron/33.4.11 Safari/537.36\",\r\n   \"V8-Version\": \"13.0.245.25\",\r\n   \"WebKit-Version\": \"537.36 (@489e8d697bf90ea3b7a7d5268ca2f253b19ed60c)\",\r\n   \"webSocketDebuggerUrl\": \"ws://127.0.0.1:52668/devtools/browser/8746c771-e150-4ad4-86c5-073638732a7b\"\r\n}\r\n",
+                    "evaluateRaw":  "{\"id\":1,\"result\":{\"result\":{\"type\":\"string\",\"value\":\"{\\\"title\\\":\\\"Sunmeadow Ranch\\\",\\\"url\\\":\\\"app://game/game.html?campaign=sunmeadow-ranch\\\",\\\"readyState\\\":\\\"complete\\\",\\\"bodyText\\\":\\\"\\u3010GT\\u6d4b\\u8bd5\\u3011\\u9633\\u5149\\u7267\\u573a\\\\n\\u3010GT\\u6d4b\\u8bd5\\u3011\\u4f60\\u7684\\u519c\\u573a\\\\n08:00\\\\n\\u6e05\\u6668\\\\nN\\\\n\\u3010GT\\u6d4b\\u8bd5\\u3011\\u6625\\u6625\\u4e38\\u5f00\\u53d1 \\u00b7 v0.38.2\\u7248\\\\n\\u3010GT\\u6d4b\\u8bd5\\u3011\\u9633\\u5149\\u7267\\u573a\\u6807\\u9898\\\\n\\u3010GT\\u6d4b\\u8bd5\\u3011\\u611f\\u8c22\\u6e38\\u73a9\\\\n\\u3010GT\\u6d4b\\u8bd5\\u3011Sunmeadow Ranch \\u7531\\u72ec\\u7acb\\u5f00\\u53d1\\u8005\\u5236\\u4f5c\\u3002\\u6bcf\\u4e00\\u6b21\\u66f4\\u65b0\\u3001\\u6bcf\\u4e00\\u4e2a\\u573a\\u666f\\u3001\\u6bcf\\u4e00\\u9879\\u65b0\\u529f\\u80fd\\uff0c\\u90fd\\u662f\\u6211\\u5728\\u4e1a\\u4f59\\u65f6\\u95f4\\u5b8c\\u6210\\u7684\\u3002\\\\n\\u3010GT\\u6d4b\\u8bd5\\u3011\\u5728 \\u3010\\u6d4b\\u8bd5\\u3011\\u8d5e\\u52a9\\u5e73\\u53f0 \\u5173\\u6ce8\\u5f00\\u53d1\\u8fdb\\u5c55\\uff0c\\u7b2c\\u4e00\\u65f6\\u95f4\\u770b\\u5230\\u6700\\u65b0\\u66f4\\u65b0\\uff0c\\u5e76\\u5e2e\\u52a9\\u6539\\u5584\\u5236\\u4f5c\\u8fd9\\u6b3e\\u6e38\\u620f\\u7684\\u786c\\u4ef6\\u3002\\\\n\\u3010GT\\u6d4b\\u8bd5\\u3011\\u8d5e\\u52a9\\u5f00\\u53d1\\u8005\\\\n\\u3010GT\\u6d4b\\u8bd5\\u3011\\u7ee7\\u7eed\\u6e38\\u620f\\\\nwww.patreon.com/c/ChunchunmaruDev\\\",\\\"htmlLen\\\":443055,\\\"images\\\":1,\\\"canvases\\\":33,\\\"videos\\\":1,\\\"links\\\":0,\\\"buttons\\\":[\\\"\\\",\\\"\\\",\\\"\\\",\\\"\\\",\\\"\\\",\\\"\\\",\\\"\\\",\\\"\\\",\\\"\\\",\\\"\\\",\\\"\\\",\\\"\\\"],\\\"vite\\\":false}\"}}}",
+                    "statsRaw":  "{\"id\":1,\"result\":{\"result\":{\"type\":\"string\",\"value\":\"{\\\"installed\\\":true,\\\"enabled\\\":true,\\\"enginePatchRequested\\\":false,\\\"scriptVersion\\\":\\\"p0-3\\\",\\\"hits\\\":20,\\\"sentenceHits\\\":0,\\\"subHits\\\":0,\\\"attrHits\\\":0,\\\"enNodes\\\":124,\\\"enHits\\\":16,\\\"uiHits\\\":13,\\\"looked\\\":2882,\\\"misses\\\":2557,\\\"nodes\\\":962,\\\"enginePatched\\\":false,\\\"windowBasePatched\\\":false,\\\"bitmapPatched\\\":false,\\\"messageWrapped\\\":false,\\\"messageHits\\\":0,\\\"engineHits\\\":0,\\\"typewriterHits\\\":0,\\\"typewriterOverlay\\\":false,\\\"cheatInstalled\\\":false,\\\"cheatPanelOpened\\\":false}\"}}}",
+                    "errors":  [
+
+                               ],
+                    "atSec":  55.26
+                }
+            ],
+    "action":  {
+                   "actionAtSec":  64.01,
+                   "action":  "PostMessage WM_CLOSE → Electron 独立游戏窗口",
+                   "target":  {
+                                  "hwnd":  "0x4502C4",
+                                  "hwndValue":  4522692,
+                                  "pid":  46168,
+                                  "process":  "Sunmeadow Ranch",
+                                  "title":  "Sunmeadow Ranch",
+                                  "cls":  "Chrome_WidgetWin_1",
+                                  "visible":  true,
+                                  "enabled":  true,
+                                  "iconic":  false,
+                                  "zoomed":  false,
+                                  "isTopLevel":  true,
+                                  "parent":  "0x0",
+                                  "owner":  "0x0",
+                                  "style":  "0x16CF0000",
+                                  "exStyle":  "0x00000100",
+                                  "rect":  [
+                                               160,
+                                               90,
+                                               1600,
+                                               900
+                                           ],
+                                  "client":  [
+                                                 0,
+                                                 0,
+                                                 1584,
+                                                 861
+                                             ],
+                                  "clientScreen":  [
+                                                       168,
+                                                       121,
+                                                       1584,
+                                                       861
+                                                   ]
+                              },
+                   "dispatched":  true,
+                   "observeMs":  15769,
+                   "gameGoneMs":  1458,
+                   "overlayGoneMs":  1458,
+                   "mainForegroundMs":  1458,
+                   "foregroundSeq":  [
+                                         {
+                                             "ms":  3,
+                                             "fg":  {
+                                                        "hwnd":  "0x110FC2",
+                                                        "hwndValue":  1118146,
+                                                        "pid":  32416,
+                                                        "process":  "GTBox",
+                                                        "title":  "GTBox 覆盖层",
+                                                        "cls":  "HwndWrapper[GTBox;;bb3e9dfc-d090-4863-8e8b-96c82c513dd9]",
+                                                        "rect":  [
+                                                                     1842,
+                                                                     54,
+                                                                     64,
+                                                                     44
+                                                                 ]
+                                                    }
+                                         },
+                                         {
+                                             "ms":  1458,
+                                             "fg":  {
+                                                        "hwnd":  "0xA20CCE",
+                                                        "hwndValue":  10620110,
+                                                        "pid":  32416,
+                                                        "process":  "GTBox",
+                                                        "title":  "GTBox — 游戏翻译工作台",
+                                                        "cls":  "HwndWrapper[GTBox;;43735f08-c165-4597-a7af-16138f282a4c]",
+                                                        "rect":  [
+                                                                     320,
+                                                                     110,
+                                                                     1280,
+                                                                     860
+                                                                 ]
+                                                    }
+                                         }
+                                     ],
+                   "aliveGamePidsAfter":  [
+
+                                          ],
+                   "aliveGameAfter":  [
+
+                                      ],
+                   "overlayAfter":  [
+
+                                    ],
+                   "mainAfter":  {
+                                     "visible":  true,
+                                     "iconic":  false,
+                                     "enabled":  true,
+                                     "rect":  [
+                                                  320,
+                                                  110,
+                                                  1280,
+                                                  860
+                                              ],
+                                     "isForeground":  true
+                                 },
+                   "foregroundAfter":  {
+                                           "hwnd":  "0xA20CCE",
+                                           "hwndValue":  10620110,
+                                           "pid":  32416,
+                                           "process":  "GTBox",
+                                           "title":  "GTBox — 游戏翻译工作台",
+                                           "cls":  "HwndWrapper[GTBox;;43735f08-c165-4597-a7af-16138f282a4c]",
+                                           "rect":  [
+                                                        320,
+                                                        110,
+                                                        1280,
+                                                        860
+                                                    ]
+                                       },
+                   "appAliveAfter":  true,
+                   "mainAfterScreenshot":  {
+                                               "file":  "07-after-main.png",
+                                               "stats":  {
+                                                             "width":  1280,
+                                                             "height":  860,
+                                                             "meanLuma":  188.18,
+                                                             "stdLuma":  82.2,
+                                                             "darkRatio":  0,
+                                                             "nearWhiteRatio":  0.0009,
+                                                             "distinctColors":  245,
+                                                             "aspect":  1.4884
+                                                         },
+                                               "ocrText":  "GTBox GT 游 工 作 台 更 新 与 关 于 本 t 元 先 ． 运 《 主 入 命 令 囟 板 Ctrl+K GT30x - 游 0 譯 工 怍 台 L18RARY 。 游 戏 库 游 戏 库 1 个 游 。 1 个 可 运 行 。 拖 入 游 戏 立 # 或 Game.exe 豇 添 蘢 1 1 可 西 亍 （ 目 最 存 〕 已 译 完 0 翻 译 中 未 翻 译 0 不 可 运 行 0 Electron Sunmeadow. 0 囗 仅 显 的 囗 显 示 已 收 0 先 已 目 ： 收 0 总 先 · 丑 丘 动 1 Electron 15700 条 · 。 可 运 行 注 入 运 行 开 始 到 译 护 虱 八 游 熨 仁 买 Game 上 晒 加 Ctrl+K 品 令 板"
+                                           },
+                   "desktopAfterStats":  {
+                                             "width":  1920,
+                                             "height":  1080,
+                                             "meanLuma":  116.06,
+                                             "stdLuma":  99.25,
+                                             "darkRatio":  0,
+                                             "nearWhiteRatio":  0.0026,
+                                             "distinctColors":  300,
+                                             "aspect":  1.7778
+                                         },
+                   "residualAfterExtra2s":  [
+
+                                            ],
+                   "overlayAfterExtra2s":  [
+
+                                           ],
+                   "foregroundAfterExtra2s":  {
+                                                  "hwnd":  "0xA20CCE",
+                                                  "hwndValue":  10620110,
+                                                  "pid":  32416,
+                                                  "process":  "GTBox",
+                                                  "title":  "GTBox — 游戏翻译工作台",
+                                                  "cls":  "HwndWrapper[GTBox;;43735f08-c165-4597-a7af-16138f282a4c]",
+                                                  "rect":  [
+                                                               320,
+                                                               110,
+                                                               1280,
+                                                               860
+                                                           ]
+                                              },
+                   "mainAfterExtra2s":  {
+                                            "hwnd":  "0xA20CCE",
+                                            "hwndValue":  10620110,
+                                            "pid":  32416,
+                                            "process":  "GTBox",
+                                            "title":  "GTBox — 游戏翻译工作台",
+                                            "cls":  "HwndWrapper[GTBox;;43735f08-c165-4597-a7af-16138f282a4c]",
+                                            "visible":  true,
+                                            "enabled":  true,
+                                            "iconic":  false,
+                                            "zoomed":  false,
+                                            "isTopLevel":  true,
+                                            "parent":  "0x0",
+                                            "owner":  "0x0",
+                                            "style":  "0x160F0000",
+                                            "exStyle":  "0x00040100",
+                                            "rect":  [
+                                                         320,
+                                                         110,
+                                                         1280,
+                                                         860
+                                                     ],
+                                            "client":  [
+                                                           0,
+                                                           0,
+                                                           1280,
+                                                           860
+                                                       ],
+                                            "clientScreen":  [
+                                                                 320,
+                                                                 110,
+                                                                 1280,
+                                                                 860
+                                                             ]
+                                        }
+               },
+    "close":  {
+
+              },
+    "logs":  [
+
+             ],
+    "errors":  [
+
+               ],
+    "appPid":  32416,
+    "mainForegroundBeforeInject":  true,
+    "fgBeforeInject":  {
+                           "hwnd":  "0xA20CCE",
+                           "hwndValue":  10620110,
+                           "pid":  32416,
+                           "process":  "GTBox",
+                           "title":  "GTBox — 游戏翻译工作台",
+                           "cls":  "HwndWrapper[GTBox;;43735f08-c165-4597-a7af-16138f282a4c]",
+                           "rect":  [
+                                        320,
+                                        110,
+                                        1280,
+                                        860
+                                    ]
+                       },
+    "overlay":  {
+                    "hwnd":  "0x110FC2",
+                    "hwndValue":  1118146,
+                    "pid":  32416,
+                    "process":  "GTBox",
+                    "title":  "GTBox 覆盖层",
+                    "cls":  "HwndWrapper[GTBox;;bb3e9dfc-d090-4863-8e8b-96c82c513dd9]",
+                    "visible":  true,
+                    "enabled":  true,
+                    "iconic":  false,
+                    "zoomed":  false,
+                    "isTopLevel":  true,
+                    "parent":  "0x0",
+                    "owner":  "0xA20CCE",
+                    "style":  "0x16080000",
+                    "exStyle":  "0x00080008",
+                    "rect":  [
+                                 1842,
+                                 54,
+                                 64,
+                                 44
+                             ],
+                    "client":  [
+                                   0,
+                                   0,
+                                   64,
+                                   44
+                               ],
+                    "clientScreen":  [
+                                         1842,
+                                         54,
+                                         64,
+                                         44
+                                     ]
+                },
+    "gameWindow":  {
+                       "hwnd":  "0x4502C4",
+                       "hwndValue":  4522692,
+                       "pid":  46168,
+                       "process":  "Sunmeadow Ranch",
+                       "title":  "Sunmeadow Ranch",
+                       "cls":  "Chrome_WidgetWin_1",
+                       "visible":  true,
+                       "enabled":  true,
+                       "iconic":  false,
+                       "zoomed":  false,
+                       "isTopLevel":  true,
+                       "parent":  "0x0",
+                       "owner":  "0x0",
+                       "style":  "0x16CF0000",
+                       "exStyle":  "0x00000100",
+                       "rect":  [
+                                    160,
+                                    90,
+                                    1600,
+                                    900
+                                ],
+                       "client":  [
+                                      0,
+                                      0,
+                                      1584,
+                                      861
+                                  ],
+                       "clientScreen":  [
+                                            168,
+                                            121,
+                                            1584,
+                                            861
+                                        ]
+                   },
+    "cdpPort":  52668,
+    "wait":  {
+                 "elapsedSec":  55.18,
+                 "firstGameProcSec":  1.61,
+                 "firstGameWindowSec":  1.61
+             },
+    "fgBeforeAction":  {
+                           "hwnd":  "0x4502C4",
+                           "hwndValue":  4522692,
+                           "pid":  46168,
+                           "process":  "Sunmeadow Ranch",
+                           "title":  "Sunmeadow Ranch",
+                           "cls":  "Chrome_WidgetWin_1",
+                           "rect":  [
+                                        160,
+                                        90,
+                                        1600,
+                                        900
+                                    ]
+                       },
+    "fgBeforeActionIsOurGame":  true,
+    "finishedAt":  "2026-12-22T05:43:45.1449281+08:00",
+    "leftGamePids":  [
+
+                     ]
+}

@@ -80,6 +80,8 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
     try { if (domTimer !== null) clearInterval(domTimer); } catch (e) { }
     try { if (engineTimer !== null) clearInterval(engineTimer); } catch (e) { }
     domObserver = null; catchTimer = null; domTimer = null; engineTimer = null;
+    try { if (typeHost) typeHost.remove(); } catch (e) { }
+    typeHost = null; typeBox = null; typeKey = '';
     // 先把 DOM 文本/属性还原成原文，新脚本才能用新词典重新翻译（否则旧译文不是词典键，会留在页面上）。
     stats.enabled = false;
     try { if (document.body) { walk(document.body); walkAttrs(document.body); } } catch (e) { }
@@ -215,6 +217,12 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
     const t = n.nodeValue;
     if (!t || !t.trim()) return;
     stats.looked++;
+    // walkInline 拆译的节点由 inlineOwned 接管：启用时不得再按片段原文复用 translateText，否则把整句拆译覆盖回“立即…”；
+    // 关闭时仍按 orig 还原各节点原文；重开由 walkInline 先重新拆译。
+    if (inlineOwned.has(n)) {
+      if (!stats.enabled) { const back = orig.get(n); if (back !== undefined && n.nodeValue !== back) n.nodeValue = back; }
+      return;
+    }
     if (orig.has(n)) {
 
       if (stats.enabled) {
@@ -259,10 +267,11 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
   };
 
   // 内联标签拆句兜底：整段 textContent 命中词典且只有 1 个简单内联子元素（如 <b>Patreon</b>）时，
-  // 按译文里仍原样出现的锚点片段拆前后文字，只改原文本节点；内联元素本身/事件/链接不动。
-  // shortcut: 只支持单层单内联片段且译文保留锚点字样；多链接或被改写的锚点先跳过，需要时再做跨节点对齐。
+  // 按译文里仍原样出现（或可用锚点自身词典翻译）的片段拆前后文字，只改原文本节点；内联元素本身/事件/链接不动。
+  // shortcut: 只支持单层单内联片段且译文保留锚点原文或其词典译文；多链接/复杂改写先跳过，需要时再做跨节点对齐。
   const INLINE_HOSTS = 'div,p,span,li,label,td,th,h1,h2,h3,h4,h5,h6,blockquote,figcaption,small';
   const INLINE_TAGS = /^(?:A|ABBR|B|BDI|BDO|CITE|CODE|EM|I|KBD|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|TIME|U|VAR|BUTTON)$/;
+  const inlineOwned = new WeakSet();
   const textNodesOf = (el) => {
     const list = [];
     const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -287,9 +296,17 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
         if (h === undefined || !h || h === full.trim()) continue;
         const token = (only.textContent || '').trim();
         if (!token || !full.includes(token)) continue;
-        const pos = h.indexOf(token);
-        if (pos < 0) continue;
-        const before = h.slice(0, pos), after = h.slice(pos + token.length);
+        let tokenOut = token;
+        let pos = h.indexOf(token);
+        if (pos < 0) {
+          // 译文把内联词也译了（here→这里）：用锚点自己的词典译文定位，保留内联元素只改其文字。
+          const th = dict[norm(token)];
+          if (!th) continue;
+          tokenOut = th;
+          pos = h.indexOf(tokenOut);
+          if (pos < 0) continue;
+        }
+        const before = h.slice(0, pos), after = h.slice(pos + tokenOut.length);
         const inside = new Set(textNodesOf(only));
         let seenAnchor = false;
         const beforeNodes = [], afterNodes = [];
@@ -308,6 +325,7 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
           if (!list.length) return;
           const target = list[list.length - 1];
           for (const n of list) {
+            inlineOwned.add(n);
             const next = n === target ? text : '';
             if (n.nodeValue === next) continue;
             const firstTime = !orig.has(n);
@@ -327,6 +345,8 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
         };
         setNodes(beforeNodes, before);
         setNodes(afterNodes, after);
+        for (const n of inside) inlineOwned.add(n);
+        if (tokenOut !== token) setNodes(Array.from(inside), tokenOut);
       } catch (e) { }
     }
   };
@@ -365,12 +385,74 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
     if (root.querySelectorAll) root.querySelectorAll('[title],[aria-label],[placeholder],[alt]').forEach(applyAttr);
   };
 
+  // —— Luminati 逐字对话只读字幕：`.lu-dialog__text` 每字符一个 span.lu-c（空格是文本节点），逐节点只有 1 字符；
+  // 这里按整句 innerText 查词典，不改原 span/类/推进，只在我们自己的 Shadow DOM 覆盖层显示译文，随换句/关闭/开关更新。
+  // shortcut: 只覆盖 Luminati 已打开对话框正文 `.lu-dialog__text` 的整句（不做 ask 文本/选项/动态未收录台词），需要时再扩展。
+  let typeHost = null, typeBox = null, typeKey = '';
+  const ensureTypeOverlay = () => {
+    if (typeBox) return typeBox;
+    try {
+      typeHost = document.createElement('div');
+      typeHost.id = '__gtbox_type_overlay';
+      typeHost.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2147483646;';
+      const root = typeHost.attachShadow ? typeHost.attachShadow({ mode: 'open' }) : typeHost;
+      typeBox = document.createElement('div');
+      typeBox.style.cssText = 'position:fixed;display:none;box-sizing:border-box;pointer-events:none;user-select:none;font-family:"Microsoft YaHei","Noto Sans SC",sans-serif;font-weight:600;font-size:21px;line-height:1.45;color:#ffe9b0;background:rgba(22,16,28,0.97);border:1px solid rgba(201,162,74,0.85);border-radius:4px;padding:3px 10px;text-align:left;white-space:normal;word-break:break-word;text-shadow:0 1px 0 #000;box-shadow:0 2px 8px rgba(0,0,0,0.55);';
+      root.appendChild(typeBox);
+      (document.documentElement || document.body).appendChild(typeHost);
+    } catch (e) { typeBox = null; typeHost = null; }
+    return typeBox;
+  };
+  const hideTypeOverlay = () => {
+    typeKey = '';
+    try { if (typeBox) typeBox.style.display = 'none'; } catch (e) { }
+  };
+  const placeTypeOverlay = (box, el) => {
+    const r = el.getBoundingClientRect();
+    const vw = window.innerWidth || 1280, vh = window.innerHeight || 720;
+    box.style.minWidth = Math.max(0, Math.min(Math.round(r.width), vw - 16)) + 'px';
+    box.style.minHeight = Math.max(0, Math.round(r.height)) + 'px';
+    box.style.left = '0px'; box.style.top = '0px';
+    const br = box.getBoundingClientRect();
+    let left = Math.round(r.left), top = Math.round(r.top);
+    if (left + br.width > vw - 8) left = Math.max(8, vw - 8 - Math.round(br.width));
+    if (top + br.height > vh - 8) top = Math.max(8, vh - 8 - Math.round(br.height));
+    box.style.left = Math.max(8, left) + 'px';
+    box.style.top = Math.max(8, top) + 'px';
+  };
+  const updateTypeOverlay = () => {
+    try {
+      if (!stats.enabled) { if (typeBox) typeBox.style.display = 'none'; return; }
+      const el = document.querySelector('#luminati-ui .lu-dialog.is-open .lu-dialog__text');
+      if (!el) { hideTypeOverlay(); return; }
+      const raw = (el.innerText || el.textContent || '').trim();
+      const key = norm(raw);
+      const h = key ? dict[key] : undefined;
+      if (!h) { hideTypeOverlay(); return; }
+      const box = ensureTypeOverlay();
+      if (!box) return;
+      if (typeKey !== key || box.style.display === 'none' || !box.textContent) {
+        box.textContent = h;
+        box.style.display = 'block';
+        placeTypeOverlay(box, el);
+        if (typeKey !== key) {
+          typeKey = key;
+          stats.typewriterHits = (stats.typewriterHits || 0) + 1;
+          stats.hits++;
+        }
+      } else {
+        placeTypeOverlay(box, el);
+      }
+    } catch (e) { }
+  };
+
   // document-start 注入（CDP 的 addScriptToEvaluateOnNewDocument）时 document.body 还是 null，
   // 直接 observe 会抛 TypeError 让整个脚本中断（__gtboxStats 就挂不上了）。
   // 所以 DOM 这部分延后到 body 出现再启动；MV/MZ 的 canvas 本来也不依赖它。
   const startDom = () => {
     walk(document.body);
     walkAttrs(document.body);
+    try { updateTypeOverlay(); } catch (e) { }
     domObserver = new MutationObserver((muts) => {
       if (!stats.enabled) return;
       for (const m of muts) {
@@ -381,6 +463,7 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
           else if (a.nodeType === 3) applyNode(a);
         }
       }
+      try { updateTypeOverlay(); } catch (e) { }
     });
     domObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
 
@@ -391,6 +474,7 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
       if (!stats.enabled) { clearInterval(catchTimer); return; }
       walk(document.body);
       walkAttrs(document.body);
+      try { updateTypeOverlay(); } catch (e) { }
       if (++catchUp > 8) clearInterval(catchTimer);
     }, 1500);
   };
@@ -555,6 +639,7 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
     if (!stats.installed) return false;
     stats.enabled = !!on;
     if (document.body) { walk(document.body); walkAttrs(document.body); }
+    try { updateTypeOverlay(); } catch (e) { }
     if (stats.enabled) {
       // 审计 High：关闭时 unpatchEngine 会把 enginePatched 置 false；
       // 再开启必须重新挂 Window_Base/Bitmap/Window_Message，而不是只在 enginePatched==true 时才调用。
@@ -584,6 +669,8 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
     messageWrapped: !!(window.Window_Message && window.Window_Message.__gtboxMsgPatched),
     messageHits: stats.messageHits || 0,
     engineHits: stats.engineHits || 0,
+    typewriterHits: stats.typewriterHits || 0,
+    typewriterOverlay: !!(typeBox && typeBox.style.display !== 'none' && typeBox.textContent),
     // 作弊面板是否已随注入挂上（MV/MZ 才有；面板本身默认不显示，热键呼出）
     cheatInstalled: !!window.__gtboxCheatInstalled,
     cheatPanelOpened: !!(window.__gtboxCheatPanelOpen)

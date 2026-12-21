@@ -1,0 +1,4 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch 〖 GT 测 试 〗 克 莱 尔 留 了 下 来 ， 独 自 经 营 阳 光 牧 场 一 一 他 已 故 父 亲 留 给 他 们 的 小 农 场 。
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	98	777	763	21	〖 GT 测 试 〗 克 莱 尔 留 了 下 来 ， 独 自 经 营 阳 光 牧 场 一 一 他 已 故 父 亲 留 给 他 们 的 小 农 场 。

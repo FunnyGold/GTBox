@@ -2,7 +2,7 @@
 
 - 来源：`H:\Game\Other\GTBox\data\library.json`（只读；80 条，ExePath 均存在）；未修改库、原件或 H 数据。
 - 判定口径：**已测**=既有 `docs/evidence/*2026-12-21/22*.md` 或本轮有真实启动/注入证据；**部分**=仅裸启、仅静态提取/安全副本诊断、或本轮受并发污染待复测（均不等于通过）；**未测**=未见运行证据（引擎分类来自库内 EngineId/EngineName，不代表已实测验证）。
-- 统计：已测 **49** / 部分 **11** / 未测 **20**（合计 80）。
+- 统计：已测 **52** / 部分 **8** / 未测 **20**（合计 80）。
 
 ## 未测（20）
 
@@ -29,23 +29,20 @@
 | 43 | mv | 無知っ娘マオと堕落の街 | MV 無知っ娘マオと堕落の街（1.494GB；game-compat-triage 明列未测） |
 | 73 | mv | My_Girlfriend_Advanced_to_the_Dancer_Class_and_She_Buffs_Everybody | MV My_Girlfriend_Advanced...（Sana v1.2，0.504GB；证据仅 library-paths 扫描，未见运行证据） |
 
-## 部分（11）
+## 部分（8）
 
 | # | 引擎 | 标题 | 判定依据 / 备注 |
 |---|---|---|---|
 | 6 | mv | [RPG.官中] 种付勇者传2 種付け勇者伝2 官方中文版demo | MV 种付勇者传2 demo：仅裸启通过（new-games-unity-rpg/game-compat-triage），H 注入未验 |
 | 22 | renpy | HeroPartyMustFall | RenPy HeroPartyMustFall：仅裸启失败（样本自带 traceback: could not find label start）；H 未验 |
 | 23 | godot | InterdimensionalTFRogueWIN | Godot InterdimensionalTFRogueWIN：new-games-godot 仅静态（文本全在二进制资源，无可用安全副本），未真机 |
-| 26 | unity | Mother's_Lessons_v1.0（杂兵七夜汉化版本） | Unity Mono+Naninovel+预装ReiPatcher/AutoTranslator Mother's Lessons：本轮裸启通过；H 首轮 t24 被并发另一 H 窗口覆盖污染，待无并发复测 |
-| 28 | unity | Portals Of Phereon | Unity Mono+BepInEx Portals Of Phereon：本轮裸启通过；H 嵌入后近黑静止（P0候选，待延长/对照复现） |
 | 29 | godot | Project Hadal V0.2.5 | Godot Project Hadal：godot-real-compat 仅安全副本历史实测被闸拦（4.5+ 重压缩 p_buffer 失败），H 注入未验 |
 | 31 | godot | Sachiko's Theory of Happiness | Godot Sachiko：godot-safe-copy-visual 仅安全副本裸启到副本窗口（OCR 仅标题栏中文），H 注入未验 |
-| 38 | unity | The Lust Voyage v1.04 | Unity Mono The Lust Voyage：本轮裸启通过（菜单 OCR）；H 注入两次因其它 H 进程占用未执行，待验 |
 | 42 | godot | ZombieSurvivalGame-v0.2-windows | Godot ZombieSurvivalGame：godot-real-compat 仅静态（PCK 文件表加密提取 0 条），未真机 |
 | 44 | bsscript | 鬼父～愛娘強制発情～ | BSScript 鬼父：game-compat-triage 仅裸启，样本自身保护认证失败；H 未测（不是产品黑屏证据） |
 | 45 | godot | 魅魔庄园 - SUCCUBUS MANORV0.97 | Godot 魅魔庄园 Succubus Manor：仅静态（v1/Godot 3 安全副本被闸拦，未真机 H） |
 
-## 已测（49）
+## 已测（52）
 
 | # | 引擎 | 标题 | 判定依据 / 备注 |
 |---|---|---|---|
@@ -59,10 +56,13 @@
 | 21 | godot | Going Flat | Godot Going Flat：godot-i18n-goingflat* / godot-safe-copy-visual（i18n 汉化画面验证） |
 | 24 | vxace | LonaRPG | VX Ace LonaRPG：game-compat-triage（裸启/H 嵌入/关闭通过） |
 | 25 | mz | Mogitate Bearing Fruit v1.01 | MZ Mogitate：mz-host-blackscreen / mz-recheck（黑屏根因修复+回归） |
+| 26 | unity | Mother's_Lessons_v1.0（杂兵七夜汉化版本） | Unity Mono+Naninovel+预装ReiPatcher/AutoTranslator Mother's Lessons：round6 H1.87.28 无并发重测 pass（嵌入1264×711，t24~50菜单OCR稳定，关闭983ms回主窗、残留0）；首轮污染作废 |
 | 27 | godot | ponedec-pinkie | Godot ponedec-pinkie：godot-real-compat / godot-safe-copy-visual / native桥回归 |
+| 28 | unity | Portals Of Phereon | Unity Mono+BepInEx Portals Of Phereon：round6 H1.87.28 无并发长采样t10~110 pass（中文免责声明OCR/455色，关闭1473ms回主窗、残留0；H1.87.27近黑未复现）；禁Doorstop副本clean r2亦pass |
 | 32 | vxace | sayoko | VX Ace sayoko：game-compat-triage（裸启/嵌入比例/关闭通过） |
 | 35 | renpy | seeds-of-chaos-0.4.16-pc | RenPy seeds-of-chaos：game-compat-triage（裸启/嵌入/关闭通过；正文未验） |
 | 36 | electron | Sunmeadow Ranch-win32-x64 | Electron Sunmeadow Ranch：electron-sunmeadow*（真机启动/翻译注入/DOM/关闭） |
+| 38 | unity | The Lust Voyage v1.04 | Unity Mono The Lust Voyage：round6 H1.87.28 无并发clean r2 pass（嵌入1264×711，t24~36英文菜单OCR，关闭975ms回主窗、残留0）；首轮t24/36有外来GTBox污染作废；裸启通过 |
 | 41 | renpy | TheHeroine-0.1.6.5-pc | RenPy TheHeroine：renpy-brokensky-theheroine（旧中文游戏回归） |
 | 46 | godot | agent_feminine_0.5.0 | Godot 4.4.1 agent_feminine：new-games-godot / safe-copy-visual（已有真机/静态覆盖） |
 | 47 | mz | [RPG.AI汉化] 连公主大人也能做到 | MZ 连公主大人也能做到：new-games-unity-rpg / mz-nw-compat（既有覆盖） |

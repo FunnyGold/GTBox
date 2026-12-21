@@ -1,0 +1,12 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch SUNMEADOW RANCH [ 灧 试 ] 回 到 农 场 ， 回 到 她 的 身 边 。 到 继 续 游 戏 0 一 《 床 、 ！ 《 哣 ． 。 SunmeaeouJ 1 ． 0 。 新 的 旅 程 ． 0 ． 一 O 选 择 Spa 疒 鬯 〖 釘 测 试 ] 画 面 设 （ 釘 测 试 ] 开 发 者 工 具
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	320	303	960	66	SUNMEADOW RANCH
+BOX	689	439	230	14	[ 灧 试 ] 回 到 农 场 ， 回 到 她 的 身 边 。
+BOX	714	548	589	37	到 继 续 游 戏 0 一 《 床 、 ！ 《 哣 ． 。
+BOX	712	591	160	10	SunmeaeouJ 1 ． 0 。
+BOX	749	615	107	25	新 的 旅 程 ．
+BOX	635	655	153	20	0 ． 一 O 选 择
+BOX	814	657	40	12	Spa 疒 鬯
+BOX	1406	766	133	16	〖 釘 测 试 ] 画 面 设
+BOX	1389	808	168	16	（ 釘 测 试 ] 开 发 者 工 具

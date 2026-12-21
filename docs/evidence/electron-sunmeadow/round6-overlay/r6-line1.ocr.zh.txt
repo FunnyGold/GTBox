@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch 〖 测 试 〗 阳 光 牧 场 〖 GT 测 试 〗 五 年 来 ， 伊 森 在 城 市 工 作 一 一 远 离 家 乡 ， 远 离 妻 子 克 莱 尔 。
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	639	156	310	35	〖 测 试 〗 阳 光 牧 场
+BOX	98	793	637	21	〖 GT 测 试 〗 五 年 来 ， 伊 森 在 城 市 工 作 一 一 远 离 家 乡 ， 远 离 妻 子 克 莱 尔 。

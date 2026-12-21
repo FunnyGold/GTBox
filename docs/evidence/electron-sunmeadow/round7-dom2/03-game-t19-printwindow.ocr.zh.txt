@@ -1,0 +1,13 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Sunmeadow Ranch SUNMEADOW RANCH Thank 驴 ou for p y 9 ！ Smmeadow Ranch m•de by 0 SO deuüp«. Euery update, 0 地 scene and 驴 new f•atur• is t in my SPar• 囔 旧 ． Follow 儲 0 deu 0 nt on Patn 1 0 the newest updates frst ， and tO № 犖 better hardware for making 儲 me 一 and 儲 0 ones a 代 it. Support on Patreon Continue www.patrean.com/c/ChunchunmaruDev
+BOX	19	9	10	12	0
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	648	326	302	22	SUNMEADOW RANCH
+BOX	716	390	168	15	Thank 驴 ou for p y 9 ！
+BOX	536	420	511	15	Smmeadow Ranch m•de by 0 SO deuüp«. Euery update, 0 地
+BOX	588	451	424	15	scene and 驴 new f•atur• is t in my SPar• 囔 旧 ．
+BOX	534	491	532	14	Follow 儲 0 deu 0 nt on Patn 1 0 the newest updates frst ， and tO
+BOX	545	518	510	14	№ 犖 better hardware for making 儲 me 一 and 儲 0 ones a 代 it.
+BOX	636	579	178	15	Support on Patreon
+BOX	885	579	77	12	Continue
+BOX	683	626	234	13	www.patrean.com/c/ChunchunmaruDev

@@ -1,0 +1,898 @@
+﻿{
+    "startedAt":  "2026-12-22T05:13:08.9102419+08:00",
+    "samples":  [
+                    {
+                        "label":  "title-before",
+                        "at":  "05:13:10.697",
+                        "data":  {
+                                     "uiClass":  "lu-root lu-root--story",
+                                     "dlgClass":  "lu-dialog lu-stage",
+                                     "textRect":  [
+                                                      0,
+                                                      149,
+                                                      0,
+                                                      0
+                                                  ],
+                                     "text":  "",
+                                     "spanCount":  0,
+                                     "onCount":  0,
+                                     "firstSpans":  [
+
+                                                    ],
+                                     "overlayHost":  false,
+                                     "overlayText":  null,
+                                     "overlayDisplay":  null,
+                                     "overlayRect":  null,
+                                     "overlayMinW":  null,
+                                     "overlayMinH":  null,
+                                     "overlayInBody":  false,
+                                     "bodyText":  "【GT测试】阳光牧场\n【GT测试】你的农场\n08:00\n清晨\nN\n【GT测试】春春丸开发 · v0.38.2版\n【GT测试】阳光牧场标题\n【GT测试】感谢游玩\n【GT测试】Sunmeadow Ranch 由独立开发者制作。每一次更新、每一个场景、每一项新功能，都是我在业余时间完成的。\n【GT测试】在 Patreon 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。\n【GT测试】赞助开发者\n【GT测试】继续游戏\nwww.patreon.com/c/ChunchunmaruDev",
+                                     "stats":  {
+                                                   "installed":  true,
+                                                   "enabled":  true,
+                                                   "enginePatchRequested":  false,
+                                                   "scriptVersion":  "p0-3",
+                                                   "hits":  19,
+                                                   "sentenceHits":  0,
+                                                   "subHits":  0,
+                                                   "attrHits":  0,
+                                                   "enNodes":  124,
+                                                   "enHits":  14,
+                                                   "uiHits":  11,
+                                                   "looked":  2447,
+                                                   "misses":  2362,
+                                                   "nodes":  962,
+                                                   "enginePatched":  false,
+                                                   "windowBasePatched":  false,
+                                                   "bitmapPatched":  false,
+                                                   "messageWrapped":  false,
+                                                   "messageHits":  0,
+                                                   "engineHits":  0,
+                                                   "typewriterHits":  0,
+                                                   "typewriterOverlay":  false,
+                                                   "cheatInstalled":  false,
+                                                   "cheatPanelOpened":  false
+                                               }
+                                 }
+                    },
+                    {
+                        "label":  "choice-after-continue",
+                        "at":  "05:13:13.130",
+                        "data":  {
+                                     "uiClass":  "lu-root lu-root--story lu-root--title",
+                                     "dlgClass":  "lu-dialog lu-stage",
+                                     "textRect":  [
+                                                      0,
+                                                      149,
+                                                      0,
+                                                      0
+                                                  ],
+                                     "text":  "",
+                                     "spanCount":  0,
+                                     "onCount":  0,
+                                     "firstSpans":  [
+
+                                                    ],
+                                     "overlayHost":  false,
+                                     "overlayText":  null,
+                                     "overlayDisplay":  null,
+                                     "overlayRect":  null,
+                                     "overlayMinW":  null,
+                                     "overlayMinH":  null,
+                                     "overlayInBody":  false,
+                                     "bodyText":  "【GT测试】阳光牧场标题\n【GT测试】回到农场，回到她的身边\n继续游戏\nSunmeadow Ranch · 0:03:07\n新的旅程\n选择\nSpace\n开始\n【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev\nL\n【GT测试】开发者工具\n【GT测试】画面设置",
+                                     "stats":  {
+                                                   "installed":  true,
+                                                   "enabled":  true,
+                                                   "enginePatchRequested":  false,
+                                                   "scriptVersion":  "p0-3",
+                                                   "hits":  26,
+                                                   "sentenceHits":  0,
+                                                   "subHits":  0,
+                                                   "attrHits":  0,
+                                                   "enNodes":  159,
+                                                   "enHits":  21,
+                                                   "uiHits":  11,
+                                                   "looked":  2523,
+                                                   "misses":  2420,
+                                                   "nodes":  994,
+                                                   "enginePatched":  false,
+                                                   "windowBasePatched":  false,
+                                                   "bitmapPatched":  false,
+                                                   "messageWrapped":  false,
+                                                   "messageHits":  0,
+                                                   "engineHits":  0,
+                                                   "typewriterHits":  0,
+                                                   "typewriterOverlay":  false,
+                                                   "cheatInstalled":  false,
+                                                   "cheatPanelOpened":  false
+                                               }
+                                 }
+                    },
+                    {
+                        "label":  "line1-early",
+                        "at":  "05:13:18.554",
+                        "data":  null
+                    },
+                    {
+                        "label":  "line1-mid",
+                        "at":  "05:13:19.036",
+                        "data":  null
+                    },
+                    {
+                        "label":  "line1-stable",
+                        "at":  "05:13:20.289",
+                        "data":  null
+                    },
+                    {
+                        "label":  "line2-early",
+                        "at":  "05:13:25.708",
+                        "data":  {
+                                     "uiClass":  "lu-root lu-root--story lu-root--nohud lu-root--dialog",
+                                     "dlgClass":  "lu-dialog lu-stage is-open",
+                                     "textRect":  [
+                                                      68,
+                                                      737,
+                                                      896,
+                                                      64
+                                                  ],
+                                     "text":  "They married just before he left. Since then, their marriage lived on phone screens and one visit a month.",
+                                     "spanCount":  88,
+                                     "onCount":  4,
+                                     "firstSpans":  [
+                                                        "\u003cspan class=\"lu-c is-on\"\u003eT\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003eh\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ee\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ey\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c\"\u003em\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c\"\u003ea\u003c/span\u003e"
+                                                    ],
+                                     "overlayHost":  true,
+                                     "overlayText":  "【GT测试】他们在他离开前不久结了婚。从那以后，他们的婚姻只存在于电话屏幕和每月一次的探望里。",
+                                     "overlayDisplay":  "block",
+                                     "overlayRect":  [
+                                                         68,
+                                                         737,
+                                                         996,
+                                                         64
+                                                     ],
+                                     "overlayMinW":  "896px",
+                                     "overlayMinH":  "64px",
+                                     "overlayInBody":  false,
+                                     "bodyText":  "They married just before he left. Since then, their marriage lived on phone screens and one visit a month.",
+                                     "stats":  {
+                                                   "installed":  true,
+                                                   "enabled":  true,
+                                                   "enginePatchRequested":  false,
+                                                   "scriptVersion":  "p0-3",
+                                                   "hits":  30,
+                                                   "sentenceHits":  0,
+                                                   "subHits":  0,
+                                                   "attrHits":  0,
+                                                   "enNodes":  166,
+                                                   "enHits":  23,
+                                                   "uiHits":  11,
+                                                   "looked":  2690,
+                                                   "misses":  2581,
+                                                   "nodes":  1120,
+                                                   "enginePatched":  false,
+                                                   "windowBasePatched":  false,
+                                                   "bitmapPatched":  false,
+                                                   "messageWrapped":  false,
+                                                   "messageHits":  0,
+                                                   "engineHits":  0,
+                                                   "typewriterHits":  2,
+                                                   "typewriterOverlay":  true,
+                                                   "cheatInstalled":  false,
+                                                   "cheatPanelOpened":  false
+                                               }
+                                 }
+                    },
+                    {
+                        "label":  "line2-mid",
+                        "at":  "05:13:26.330",
+                        "data":  {
+                                     "uiClass":  "lu-root lu-root--story lu-root--nohud lu-root--dialog",
+                                     "dlgClass":  "lu-dialog lu-stage is-open",
+                                     "textRect":  [
+                                                      68,
+                                                      737,
+                                                      896,
+                                                      64
+                                                  ],
+                                     "text":  "They married just before he left. Since then, their marriage lived on phone screens and one visit a month.",
+                                     "spanCount":  88,
+                                     "onCount":  28,
+                                     "firstSpans":  [
+                                                        "\u003cspan class=\"lu-c is-on\"\u003eT\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003eh\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ee\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ey\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003em\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ea\u003c/span\u003e"
+                                                    ],
+                                     "overlayHost":  true,
+                                     "overlayText":  "【GT测试】他们在他离开前不久结了婚。从那以后，他们的婚姻只存在于电话屏幕和每月一次的探望里。",
+                                     "overlayDisplay":  "block",
+                                     "overlayRect":  [
+                                                         68,
+                                                         737,
+                                                         996,
+                                                         64
+                                                     ],
+                                     "overlayMinW":  "896px",
+                                     "overlayMinH":  "64px",
+                                     "overlayInBody":  false,
+                                     "bodyText":  "They married just before he left. Since then, their marriage lived on phone screens and one visit a month.",
+                                     "stats":  {
+                                                   "installed":  true,
+                                                   "enabled":  true,
+                                                   "enginePatchRequested":  false,
+                                                   "scriptVersion":  "p0-3",
+                                                   "hits":  30,
+                                                   "sentenceHits":  0,
+                                                   "subHits":  0,
+                                                   "attrHits":  0,
+                                                   "enNodes":  166,
+                                                   "enHits":  23,
+                                                   "uiHits":  11,
+                                                   "looked":  2690,
+                                                   "misses":  2581,
+                                                   "nodes":  1120,
+                                                   "enginePatched":  false,
+                                                   "windowBasePatched":  false,
+                                                   "bitmapPatched":  false,
+                                                   "messageWrapped":  false,
+                                                   "messageHits":  0,
+                                                   "engineHits":  0,
+                                                   "typewriterHits":  2,
+                                                   "typewriterOverlay":  true,
+                                                   "cheatInstalled":  false,
+                                                   "cheatPanelOpened":  false
+                                               }
+                                 }
+                    },
+                    {
+                        "label":  "line2-stable",
+                        "at":  "05:13:27.471",
+                        "data":  {
+                                     "uiClass":  "lu-root lu-root--story lu-root--nohud lu-root--dialog",
+                                     "dlgClass":  "lu-dialog lu-stage is-open",
+                                     "textRect":  [
+                                                      68,
+                                                      737,
+                                                      896,
+                                                      64
+                                                  ],
+                                     "text":  "They married just before he left. Since then, their marriage lived on phone screens and one visit a month.",
+                                     "spanCount":  88,
+                                     "onCount":  70,
+                                     "firstSpans":  [
+                                                        "\u003cspan class=\"lu-c is-on\"\u003eT\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003eh\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ee\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ey\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003em\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ea\u003c/span\u003e"
+                                                    ],
+                                     "overlayHost":  true,
+                                     "overlayText":  "【GT测试】他们在他离开前不久结了婚。从那以后，他们的婚姻只存在于电话屏幕和每月一次的探望里。",
+                                     "overlayDisplay":  "block",
+                                     "overlayRect":  [
+                                                         68,
+                                                         737,
+                                                         996,
+                                                         64
+                                                     ],
+                                     "overlayMinW":  "896px",
+                                     "overlayMinH":  "64px",
+                                     "overlayInBody":  false,
+                                     "bodyText":  "They married just before he left. Since then, their marriage lived on phone screens and one visit a month.",
+                                     "stats":  {
+                                                   "installed":  true,
+                                                   "enabled":  true,
+                                                   "enginePatchRequested":  false,
+                                                   "scriptVersion":  "p0-3",
+                                                   "hits":  30,
+                                                   "sentenceHits":  0,
+                                                   "subHits":  0,
+                                                   "attrHits":  0,
+                                                   "enNodes":  166,
+                                                   "enHits":  23,
+                                                   "uiHits":  11,
+                                                   "looked":  2690,
+                                                   "misses":  2581,
+                                                   "nodes":  1120,
+                                                   "enginePatched":  false,
+                                                   "windowBasePatched":  false,
+                                                   "bitmapPatched":  false,
+                                                   "messageWrapped":  false,
+                                                   "messageHits":  0,
+                                                   "engineHits":  0,
+                                                   "typewriterHits":  2,
+                                                   "typewriterOverlay":  true,
+                                                   "cheatInstalled":  false,
+                                                   "cheatPanelOpened":  false
+                                               }
+                                 }
+                    },
+                    {
+                        "label":  "line3-stable",
+                        "at":  "05:13:36.332",
+                        "data":  {
+                                     "uiClass":  "lu-root lu-root--story lu-root--nohud lu-root--dialog",
+                                     "dlgClass":  "lu-dialog lu-stage is-open",
+                                     "textRect":  [
+                                                      68,
+                                                      737,
+                                                      896,
+                                                      64
+                                                  ],
+                                     "text":  "Claire stayed behind and ran Sunmeadow Ranch — the little farm his late father left them — all on her own.",
+                                     "spanCount":  86,
+                                     "onCount":  74,
+                                     "firstSpans":  [
+                                                        "\u003cspan class=\"lu-c is-on\"\u003eC\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003el\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ea\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ei\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003er\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ee\u003c/span\u003e"
+                                                    ],
+                                     "overlayHost":  true,
+                                     "overlayText":  "【GT测试】克莱尔留了下来，独自经营阳光牧场——他已故父亲留给他们的小农场。",
+                                     "overlayDisplay":  "block",
+                                     "overlayRect":  [
+                                                         68,
+                                                         737,
+                                                         896,
+                                                         64
+                                                     ],
+                                     "overlayMinW":  "896px",
+                                     "overlayMinH":  "64px",
+                                     "overlayInBody":  false,
+                                     "bodyText":  "Claire stayed behind and ran Sunmeadow Ranch — the little farm his late father left them — all on her own.",
+                                     "stats":  {
+                                                   "installed":  true,
+                                                   "enabled":  true,
+                                                   "enginePatchRequested":  false,
+                                                   "scriptVersion":  "p0-3",
+                                                   "hits":  31,
+                                                   "sentenceHits":  0,
+                                                   "subHits":  0,
+                                                   "attrHits":  0,
+                                                   "enNodes":  166,
+                                                   "enHits":  23,
+                                                   "uiHits":  11,
+                                                   "looked":  2776,
+                                                   "misses":  2667,
+                                                   "nodes":  1120,
+                                                   "enginePatched":  false,
+                                                   "windowBasePatched":  false,
+                                                   "bitmapPatched":  false,
+                                                   "messageWrapped":  false,
+                                                   "messageHits":  0,
+                                                   "engineHits":  0,
+                                                   "typewriterHits":  3,
+                                                   "typewriterOverlay":  true,
+                                                   "cheatInstalled":  false,
+                                                   "cheatPanelOpened":  false
+                                               }
+                                 }
+                    },
+                    {
+                        "label":  "toggle-off",
+                        "at":  "05:13:42.223",
+                        "data":  {
+                                     "uiClass":  "lu-root lu-root--story lu-root--nohud lu-root--dialog",
+                                     "dlgClass":  "lu-dialog lu-stage is-open",
+                                     "textRect":  [
+                                                      68,
+                                                      737,
+                                                      896,
+                                                      64
+                                                  ],
+                                     "text":  "Claire stayed behind and ran Sunmeadow Ranch — the little farm his late father left them — all on her own.",
+                                     "spanCount":  86,
+                                     "onCount":  86,
+                                     "firstSpans":  [
+                                                        "\u003cspan class=\"lu-c is-on\"\u003eC\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003el\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ea\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ei\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003er\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ee\u003c/span\u003e"
+                                                    ],
+                                     "overlayHost":  true,
+                                     "overlayText":  "【GT测试】克莱尔留了下来，独自经营阳光牧场——他已故父亲留给他们的小农场。",
+                                     "overlayDisplay":  "none",
+                                     "overlayRect":  [
+                                                         0,
+                                                         0,
+                                                         0,
+                                                         0
+                                                     ],
+                                     "overlayMinW":  "896px",
+                                     "overlayMinH":  "64px",
+                                     "overlayInBody":  false,
+                                     "bodyText":  "Claire stayed behind and ran Sunmeadow Ranch — the little farm his late father left them — all on her own.",
+                                     "stats":  {
+                                                   "installed":  true,
+                                                   "enabled":  false,
+                                                   "enginePatchRequested":  false,
+                                                   "scriptVersion":  "p0-3",
+                                                   "hits":  31,
+                                                   "sentenceHits":  0,
+                                                   "subHits":  0,
+                                                   "attrHits":  0,
+                                                   "enNodes":  166,
+                                                   "enHits":  23,
+                                                   "uiHits":  11,
+                                                   "looked":  3081,
+                                                   "misses":  2667,
+                                                   "nodes":  1120,
+                                                   "enginePatched":  false,
+                                                   "windowBasePatched":  false,
+                                                   "bitmapPatched":  false,
+                                                   "messageWrapped":  false,
+                                                   "messageHits":  0,
+                                                   "engineHits":  0,
+                                                   "typewriterHits":  3,
+                                                   "typewriterOverlay":  false,
+                                                   "cheatInstalled":  false,
+                                                   "cheatPanelOpened":  false
+                                               }
+                                 }
+                    },
+                    {
+                        "label":  "toggle-on",
+                        "at":  "05:13:43.519",
+                        "data":  {
+                                     "uiClass":  "lu-root lu-root--story lu-root--nohud lu-root--dialog",
+                                     "dlgClass":  "lu-dialog lu-stage is-open",
+                                     "textRect":  [
+                                                      68,
+                                                      737,
+                                                      896,
+                                                      64
+                                                  ],
+                                     "text":  "Claire stayed behind and ran Sunmeadow Ranch — the little farm his late father left them — all on her own.",
+                                     "spanCount":  86,
+                                     "onCount":  86,
+                                     "firstSpans":  [
+                                                        "\u003cspan class=\"lu-c is-on\"\u003eC\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003el\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ea\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ei\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003er\u003c/span\u003e",
+                                                        "\u003cspan class=\"lu-c is-on\"\u003ee\u003c/span\u003e"
+                                                    ],
+                                     "overlayHost":  true,
+                                     "overlayText":  "【GT测试】克莱尔留了下来，独自经营阳光牧场——他已故父亲留给他们的小农场。",
+                                     "overlayDisplay":  "block",
+                                     "overlayRect":  [
+                                                         68,
+                                                         737,
+                                                         896,
+                                                         64
+                                                     ],
+                                     "overlayMinW":  "896px",
+                                     "overlayMinH":  "64px",
+                                     "overlayInBody":  false,
+                                     "bodyText":  "Claire stayed behind and ran Sunmeadow Ranch — the little farm his late father left them — all on her own.",
+                                     "stats":  {
+                                                   "installed":  true,
+                                                   "enabled":  true,
+                                                   "enginePatchRequested":  false,
+                                                   "scriptVersion":  "p0-3",
+                                                   "hits":  31,
+                                                   "sentenceHits":  0,
+                                                   "subHits":  0,
+                                                   "attrHits":  0,
+                                                   "enNodes":  167,
+                                                   "enHits":  23,
+                                                   "uiHits":  13,
+                                                   "looked":  3394,
+                                                   "misses":  2964,
+                                                   "nodes":  1120,
+                                                   "enginePatched":  false,
+                                                   "windowBasePatched":  false,
+                                                   "bitmapPatched":  false,
+                                                   "messageWrapped":  false,
+                                                   "messageHits":  0,
+                                                   "engineHits":  0,
+                                                   "typewriterHits":  3,
+                                                   "typewriterOverlay":  true,
+                                                   "cheatInstalled":  false,
+                                                   "cheatPanelOpened":  false
+                                               }
+                                 }
+                    }
+                ],
+    "shots":  [
+                  {
+                      "label":  "choice",
+                      "info":  {
+                                   "printWindow":  {
+                                                       "ok":  true,
+                                                       "stats":  {
+                                                                     "width":  1600,
+                                                                     "height":  900,
+                                                                     "meanLuma":  50.98,
+                                                                     "stdLuma":  31.13,
+                                                                     "darkRatio":  0.018,
+                                                                     "nearWhiteRatio":  0,
+                                                                     "distinctColors":  846,
+                                                                     "aspect":  1.7778
+                                                                 },
+                                                       "ocr":  {
+                                                                   "en-US":  "Sunmeadow Ranch SUN.MEADO\\IV -H-E%XR",
+                                                                   "zh-Hans-CN":  "Sunmeadow Ranch SUNMEADOW RANCH 〖 测 试 ] 画 面 设 （ 釘 测 试 ] 开 发 者 工 具"
+                                                               }
+                                                   },
+                                   "screen":  {
+                                                  "ok":  true,
+                                                  "stats":  {
+                                                                "width":  1600,
+                                                                "height":  900,
+                                                                "meanLuma":  36.86,
+                                                                "stdLuma":  76.73,
+                                                                "darkRatio":  0.6508,
+                                                                "nearWhiteRatio":  0.0019,
+                                                                "distinctColors":  379,
+                                                                "aspect":  1.7778
+                                                            },
+                                                  "ocr":  {
+                                                              "en-US":  "Sun meadow Ranch LonaRPG COAOCNG.. -H-E%XR",
+                                                              "zh-Hans-CN":  "Sunmeadow Ranch LonaRPG 已 酐 丿 ： 父 到 二 40 囗 7 》 CO 0 工 NG · ， 《 试 ] 画 面 设 置 ] 开 发 者 工 具 中 文"
+                                                          }
+                                              }
+                               }
+                  },
+                  {
+                      "label":  "line1",
+                      "info":  {
+                                   "printWindow":  {
+                                                       "ok":  true,
+                                                       "stats":  {
+                                                                     "width":  1600,
+                                                                     "height":  900,
+                                                                     "meanLuma":  100.41,
+                                                                     "stdLuma":  52.36,
+                                                                     "darkRatio":  0,
+                                                                     "nearWhiteRatio":  0.0002,
+                                                                     "distinctColors":  2649,
+                                                                     "aspect":  1.7778
+                                                                 },
+                                                       "ocr":  {
+                                                                   "en-US":  "Sunmeadow Ranch",
+                                                                   "zh-Hans-CN":  "Sunmeadow Ranch 。 (\u0027 笛 测 试 〗 阳 畀 牧 坊 卜 〖 GT 测 试 〗 五 年 来 ， 伊 森 在 城 市 工 作 一 一 远 离 家 乡 ， 远 离 妻 子 克 莱 尔 。"
+                                                               }
+                                                   },
+                                   "screen":  {
+                                                  "ok":  true,
+                                                  "stats":  {
+                                                                "width":  1600,
+                                                                "height":  900,
+                                                                "meanLuma":  100.51,
+                                                                "stdLuma":  52.92,
+                                                                "darkRatio":  0,
+                                                                "nearWhiteRatio":  0.0001,
+                                                                "distinctColors":  2719,
+                                                                "aspect":  1.7778
+                                                            },
+                                                  "ocr":  {
+                                                              "en-US":  "Sunmeadow Ranch (GTilJEtl",
+                                                              "zh-Hans-CN":  "Sunmeadow Ranch 〖 测 试 〗 阳 光 牧 场 〖 GT 测 试 〗 五 年 来 ， 伊 森 在 城 市 工 作 一 一 远 离 家 乡 ， 远 离 妻 子 克 莱 尔 。"
+                                                          }
+                                              }
+                               }
+                  },
+                  {
+                      "label":  "line2",
+                      "info":  {
+                                   "printWindow":  {
+                                                       "ok":  true,
+                                                       "stats":  {
+                                                                     "width":  1600,
+                                                                     "height":  900,
+                                                                     "meanLuma":  101.17,
+                                                                     "stdLuma":  53.58,
+                                                                     "darkRatio":  0.0005,
+                                                                     "nearWhiteRatio":  0.0002,
+                                                                     "distinctColors":  2740,
+                                                                     "aspect":  1.7778
+                                                                 },
+                                                       "ocr":  {
+                                                                   "en-US":  "Sunmeadow Ranch",
+                                                                   "zh-Hans-CN":  "Sunmeadow Ranch 〖 GT 测 试 〗 他 们 在 他 离 开 前 不 久 结 了 婚 。 从 那 以 后 ， 他 们 的 婚 姻 只 存 在 于 电 话 屏 幕 和 每 月 一 次 的 探 望 里 。"
+                                                               }
+                                                   },
+                                   "screen":  {
+                                                  "ok":  true,
+                                                  "stats":  {
+                                                                "width":  1600,
+                                                                "height":  900,
+                                                                "meanLuma":  101.14,
+                                                                "stdLuma":  53.28,
+                                                                "darkRatio":  0.0006,
+                                                                "nearWhiteRatio":  0.0001,
+                                                                "distinctColors":  2734,
+                                                                "aspect":  1.7778
+                                                            },
+                                                  "ocr":  {
+                                                              "en-US":  "Sunmeadow Ranch",
+                                                              "zh-Hans-CN":  "Sunmeadow Ranch 〖 GT 测 试 〗 他 们 在 他 离 开 前 不 久 结 了 婚 。 从 那 以 后 ， 他 们 的 婚 姻 只 存 在 于 电 话 屏 幕 和 每 月 一 次 的 探 望 里 。"
+                                                          }
+                                              }
+                               }
+                  },
+                  {
+                      "label":  "line3",
+                      "info":  {
+                                   "printWindow":  {
+                                                       "ok":  true,
+                                                       "stats":  {
+                                                                     "width":  1600,
+                                                                     "height":  900,
+                                                                     "meanLuma":  100.96,
+                                                                     "stdLuma":  53.47,
+                                                                     "darkRatio":  0.0001,
+                                                                     "nearWhiteRatio":  0.0001,
+                                                                     "distinctColors":  2730,
+                                                                     "aspect":  1.7778
+                                                                 },
+                                                       "ocr":  {
+                                                                   "en-US":  "Sunmeadow Ranch",
+                                                                   "zh-Hans-CN":  "Sunmeadow Ranch 〖 GT 测 试 〗 克 莱 尔 留 了 下 来 ， 独 自 经 营 阳 光 牧 场 一 一 他 已 故 父 亲 留 给 他 们 的 小 农 场 。"
+                                                               }
+                                                   },
+                                   "screen":  {
+                                                  "ok":  true,
+                                                  "stats":  {
+                                                                "width":  1600,
+                                                                "height":  900,
+                                                                "meanLuma":  100.98,
+                                                                "stdLuma":  53.27,
+                                                                "darkRatio":  0.0001,
+                                                                "nearWhiteRatio":  0,
+                                                                "distinctColors":  2758,
+                                                                "aspect":  1.7778
+                                                            },
+                                                  "ocr":  {
+                                                              "en-US":  "Sunmeadow Ranch",
+                                                              "zh-Hans-CN":  "Sunmeadow Ranch 〖 GT 测 试 〗 克 莱 尔 留 了 下 来 ， 独 自 经 营 阳 光 牧 场 一 一 他 已 故 父 亲 留 给 他 们 的 小 农 场 。"
+                                                          }
+                                              }
+                               }
+                  }
+              ],
+    "deep":  {
+                 "statsRaw":  "{\"installed\":true,\"enabled\":true,\"enginePatchRequested\":false,\"scriptVersion\":\"p0-3\",\"hits\":30,\"sentenceHits\":0,\"subHits\":0,\"attrHits\":0,\"enNodes\":166,\"enHits\":23,\"uiHits\":11,\"looked\":2690,\"misses\":2581,\"nodes\":1120,\"enginePatched\":false,\"windowBasePatched\":false,\"bitmapPatched\":false,\"messageWrapped\":false,\"messageHits\":0,\"engineHits\":0,\"typewriterHits\":2,\"typewriterOverlay\":true,\"cheatInstalled\":false,\"cheatPanelOpened\":false}",
+                 "events":  [
+                                {
+                                    "method":  "Runtime.consoleAPICalled",
+                                    "type":  "info",
+                                    "text":  "[Luminati] content text: zh/campaigns/sunmeadow-ranch: not in the index — stays English"
+                                },
+                                {
+                                    "method":  "Runtime.consoleAPICalled",
+                                    "type":  "warning",
+                                    "text":  "THREE.WebGLProgram: Program Info Log: C:\\fakepath(513,3-49): warning X3557: loop only executes for 1 iteration(s), forcing loop to unroll\nC:\\fakepath(518,3-49): warning X3557: loop only executes for 1 iteration(s), forcing loop to unroll\nC:\\fakepath(513,3-49): warning X3557: loop only executes for 1 iteration(s), forcing loop to unroll\nC:\\fakepath(518,3-49): warning X3557: loop only executes for 1 iteration(s), forcing loop to unroll\n\n\n\u0000"
+                                }
+                            ],
+                 "eventCounts":  {
+                                     "Runtime.consoleAPICalled":  2,
+                                     "Runtime.executionContextCreated":  2
+                                 },
+                 "errors":  [
+
+                            ],
+                 "summary":  {
+                                 "totalElements":  1120,
+                                 "textNodeCountCaptured":  260,
+                                 "visibleTextNodes":  88,
+                                 "markedTextNodes":  [
+                                                         "【GT测试】阳光牧场",
+                                                         "【GT测试】你的农场",
+                                                         "【GT测试】阳光牧场",
+                                                         "【GT测试】你的农场",
+                                                         "【GT测试】阳光牧场标题",
+                                                         "【GT测试】回到农场，回到她的身边",
+                                                         "【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev"
+                                                     ],
+                                 "canvases":  61,
+                                 "visibleCanvases":  37,
+                                 "hasReact":  false,
+                                 "reactOnRoot":  [
+
+                                                 ],
+                                 "reactOnBody":  [
+
+                                                 ],
+                                 "bodyKeys":  [
+
+                                              ],
+                                 "roots":  [
+                                               {
+                                                   "tag":  "DIV",
+                                                   "id":  "app",
+                                                   "cls":  "",
+                                                   "rk":  [
+
+                                                          ],
+                                                   "kids":  1
+                                               }
+                                           ],
+                                 "scripts":  [
+                                                 {
+                                                     "src":  "app://game/assets/game-DadOw2v6.js",
+                                                     "type":  "module",
+                                                     "inline":  0
+                                                 },
+                                                 {
+                                                     "src":  "",
+                                                     "type":  "",
+                                                     "inline":  6122
+                                                 }
+                                             ],
+                                 "resources":  [
+                                                   "https://fonts.googleapis.com/css2?family=Jersey+10\u0026family=Jersey+15\u0026family=Tiny5\u0026display=block",
+                                                   "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900\u0026display=block",
+                                                   "https://fonts.gstatic.com/s/jersey10/v4/GftH7vZKsggXMf9n_J5n_5jh.woff2",
+                                                   "https://fonts.gstatic.com/s/jersey15/v4/_6_9EDzuROGsUuk2TWjiZYAg.woff2",
+                                                   "https://fonts.gstatic.com/s/tiny5/v4/KFPmCnmCvdGT7gY17YjFsqU5P8HylYh0cHNgqfzNZyHYWuYMFEKbbJNjBFkz328200F85S8o1EvtViA7-Im-3J_pQp09C2aSrrZT8wI5Bw.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.57.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.57.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.57.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.108.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.115.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.116.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.107.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.116.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.114.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.110.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.111.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.112.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.108.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.115.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.106.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.114.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.113.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.105.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.106.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.108.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.111.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.110.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.112.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.115.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.116.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.106.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.110.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.111.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.112.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.114.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.105.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.113.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.105.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.113.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.27.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.30.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.47.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.51.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.79.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.101.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.104.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.87.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.109.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALRLoKI.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.30.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.47.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.27.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.51.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.79.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.101.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.104.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.87.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.107.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.109.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALRLoKI.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.30.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.27.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.47.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.51.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.79.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.101.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.104.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.87.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.107.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.109.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALRLoKI.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.42.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.48.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.54.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.68.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.78.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.83.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.100.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.102.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.103.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.42.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.48.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.68.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.54.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.78.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.83.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.100.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.103.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.102.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.42.woff2",
+                                                   "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.48.woff2"
+                                               ],
+                                 "gtboxKeys":  [
+                                                   "__gtbox",
+                                                   "__gtboxDispose",
+                                                   "__gtboxSetEnabled",
+                                                   "__gtboxStats",
+                                                   "__gtboxDict",
+                                                   "__gtboxNorm"
+                                               ],
+                                 "gtboxInstalled":  true,
+                                 "gtboxDictKeys":  21,
+                                 "gtboxStatsType":  "function",
+                                 "stats":  {
+                                               "installed":  true,
+                                               "enabled":  true,
+                                               "enginePatchRequested":  false,
+                                               "scriptVersion":  "p0-3",
+                                               "hits":  30,
+                                               "sentenceHits":  0,
+                                               "subHits":  0,
+                                               "attrHits":  0,
+                                               "enNodes":  166,
+                                               "enHits":  23,
+                                               "uiHits":  11,
+                                               "looked":  2690,
+                                               "misses":  2581,
+                                               "nodes":  1120,
+                                               "enginePatched":  false,
+                                               "windowBasePatched":  false,
+                                               "bitmapPatched":  false,
+                                               "messageWrapped":  false,
+                                               "messageHits":  0,
+                                               "engineHits":  0,
+                                               "typewriterHits":  2,
+                                               "typewriterOverlay":  true,
+                                               "cheatInstalled":  false,
+                                               "cheatPanelOpened":  false
+                                           },
+                                 "consoleEventCount":  2,
+                                 "exceptionEventCount":  0,
+                                 "logEventCount":  0,
+                                 "markedInBodyText":  false
+                             }
+             },
+    "errors":  [
+
+               ],
+    "port":  55257,
+    "gamePid":  53508,
+    "fgBeforeSpace1":  {
+                           "title":  "Sunmeadow Ranch",
+                           "isOurGame":  true
+                       },
+    "toggleReturn":  {
+                         "off":  "False",
+                         "on":  "True"
+                     },
+    "finishedAt":  "2026-12-22T05:13:43.5208633+08:00"
+}

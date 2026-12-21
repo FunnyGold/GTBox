@@ -1,0 +1,6 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch SUNMEADO\IV RANCH Sunmeaeow Rage-I • O: • -H-E%XR
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	320	286	960	83	SUNMEADO\IV RANCH
+BOX	712	591	160	17	Sunmeaeow Rage-I • O: •
+BOX	1467	808	90	16	-H-E%XR

@@ -176,6 +176,7 @@ public sealed class ElectronAdapter : IEngineAdapter
     private static readonly Regex TemplateHtmlTagRx = new(@"</?(?:div|span|p|br|b|i|em|strong|a|button|h[1-6]|ul|ol|li|label|section|article|header|footer|small|img|input|style|script|table|tr|td|th|option|select|textarea)\b[^>]*>", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     private static readonly Regex TemplateTitleLabelRx = new(@"^[A-Z][A-Za-z]{3,39}$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
     private static readonly Regex TemplateInterpIdentRx = new(@"\$\{\s*([A-Za-z_$][\w$]*)\s*\}", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    private static readonly Regex TemplateQuotedRx = new(@"'(?:\\[\s\S]|[^'\\\r\n])*'|""(?:\\[\s\S]|[^""\\\r\n])*""", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
     /// <summary>
     /// 模板字符串（反引号）里硬编码的 UI 文案：JsLiterals 为防误伤整体跳过模板字符串，欢迎页/弹窗的
@@ -191,6 +192,9 @@ public sealed class ElectronAdapter : IEngineAdapter
         var seen = new HashSet<string>(StringComparer.Ordinal);
         var bodies = new List<string>();
         foreach (Match tm in TemplateLiteralRx.Matches(js)) bodies.Add(tm.Groups[1].Value);
+        // 只在 JS 代码区找“标识符=字面量”：模板/字符串字面量整体抹成等长空格，HTML 属性 id="app" 不再被当成常量。
+        var jsCode = TemplateLiteralRx.Replace(js, m => new string(' ', m.Length));
+        jsCode = TemplateQuotedRx.Replace(jsCode, m => new string(' ', m.Length));
         var consts = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var b in bodies)
         {
@@ -198,10 +202,19 @@ public sealed class ElectronAdapter : IEngineAdapter
             {
                 var name = im.Groups[1].Value;
                 if (consts.ContainsKey(name)) continue;
-                var cm = Regex.Match(js, @"(?:^|[;,{(\s])" + Regex.Escape(name) + @"\s*=\s*(?:`([^`$\r\n]{1,80})`|'([^'\\\r\n]{1,80})'|""([^""\\\r\n]{1,80})"")");
-                if (!cm.Success) continue;
-                var value = cm.Groups[1].Success ? cm.Groups[1].Value : (cm.Groups[2].Success ? cm.Groups[2].Value : cm.Groups[3].Value);
-                if (value.Length is > 0 and <= 80) consts[name] = value;
+                var am = Regex.Match(jsCode, @"(?:^|[;,{(\s])" + Regex.Escape(name) + @"\s*=");
+                if (!am.Success) continue;
+                var p = am.Index + am.Length;
+                while (p < js.Length && (js[p] == ' ' || js[p] == '\t')) p++;
+                if (p >= js.Length) continue;
+                var q = js[p];
+                if (q != '`' && q != '\'' && q != '"') continue;
+                var end = js.IndexOf(q, p + 1);
+                if (end < 0) continue;
+                var value = js.Substring(p + 1, end - p - 1);
+                if (value.Length is < 1 or > 80) continue;
+                if (value.IndexOf('$') >= 0 || value.IndexOf('\\') >= 0 || value.IndexOf('\n') >= 0 || value.IndexOf('\r') >= 0) continue;
+                consts[name] = value;
             }
         }
         void Add(string raw)

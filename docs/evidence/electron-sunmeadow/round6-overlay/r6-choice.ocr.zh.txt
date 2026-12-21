@@ -1,0 +1,9 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch LonaRPG 已 酐 丿 ： 父 到 二 40 囗 7 》 CO 0 工 NG · ， 《 试 ] 画 面 设 置 ] 开 发 者 工 具 中 文
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	195	28	58	9	LonaRPG
+BOX	1164	27	133	12	已 酐 丿 ： 父 到 二 40 囗 7 》
+BOX	673	527	258	39	CO 0 工 NG · ，
+BOX	1444	766	114	16	《 试 ] 画 面 设 置
+BOX	1451	808	106	16	] 开 发 者 工 具
+BOX	1527	851	26	12	中 文

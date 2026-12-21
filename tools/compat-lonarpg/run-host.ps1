@@ -68,7 +68,8 @@ if ($ObserveAfterHostSec -lt 0) { $ObserveAfterHostSec = [double]$s.observe }
 if (-not (Test-Path -LiteralPath $hExe)) { throw "H 安装版不存在：$hExe" }
 if (-not (Test-Path -LiteralPath $ocrExe)) { throw "OcrRead.exe 不存在：$ocrExe" }
 if (-not $GameRoot) { $gameRoot = Join-Path $runnerRoot "games\$Key" } else { $gameRoot = [IO.Path]::GetFullPath($GameRoot) }
-if (-not $gameRoot.StartsWith($runnerRoot, [StringComparison]::OrdinalIgnoreCase)) { throw "游戏副本必须位于隔离根下：$gameRoot" }
+$compatRoot = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\'
+if (-not $gameRoot.StartsWith($compatRoot, [StringComparison]::OrdinalIgnoreCase)) { throw "游戏副本必须位于兼容隔离根下：$gameRoot" }
 $gameExe = Join-Path $gameRoot $s.relExe
 if (-not (Test-Path -LiteralPath $gameExe)) { throw "隔离副本不存在：$gameExe" }
 $gameRootSlash = [IO.Path]::GetFullPath($gameRoot).TrimEnd('\') + '\'
@@ -174,7 +175,16 @@ function Save-Stage([string]$stage, [string]$langTag = 'zh-Hans-CN') {
         screenshot = ''; pixels = $null; ocr = [ordered]@{}
     }
     foreach ($lp in $live) { $stageRec.gameWindows += [ordered]@{ pid = [int]$lp.ProcessId; tree = @([CompatAspect.WinAspect]::AllOfPid([int]$lp.ProcessId) | ForEach-Object { Convert-Aspect $_ }) } }
+    $stageRec['gameProcs'] = @($live | ForEach-Object {
+        try {
+            $gp2 = Get-Process -Id ([int]$_.ProcessId) -ErrorAction Stop
+            $r = [ordered]@{ pid = [int]$gp2.Id; cpuSec = [math]::Round([double]$gp2.CPU, 2); wsMb = [math]::Round($gp2.WorkingSet64 / 1MB, 1); privMb = [math]::Round($gp2.PrivateMemorySize64 / 1MB, 1); threads = $gp2.Threads.Count; responding = [bool]$gp2.Responding }
+            $gp2.Dispose(); $r
+        } catch { $null }
+    } | Where-Object { $_ })
+    if (@($stageRec.gameProcs).Count -gt 0) { $script:gpLine = ($stageRec.gameProcs | ForEach-Object { "pid=$($_.pid) cpuSec=$($_.cpuSec) ws=$($_.wsMb)MB priv=$($_.privMb)MB thr=$($_.threads) respond=$($_.responding)" }) -join '; ' }
     Save-Json (Join-Path $evDir ("03-" + $stage + ".geometry.json")) $stageRec
+    if ($script:gpLine) { Note ("[$stage] 进程 " + $script:gpLine) }
     $png = Join-Path $evDir ("03-" + $stage + ".png")
     if ([CompatTriage.WinProbe]::Capture($hHwnd, $png, $true)) {
         $stageRec.screenshot = $png

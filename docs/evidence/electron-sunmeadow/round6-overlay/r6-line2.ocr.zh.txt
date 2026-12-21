@@ -1,0 +1,4 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch 〖 GT 测 试 〗 他 们 在 他 离 开 前 不 久 结 了 婚 。 从 那 以 后 ， 他 们 的 婚 姻 只 存 在 于 电 话 屏 幕 和 每 月 一 次 的 探 望 里 。
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	98	777	949	21	〖 GT 测 试 〗 他 们 在 他 离 开 前 不 久 结 了 婚 。 从 那 以 后 ， 他 们 的 婚 姻 只 存 在 于 电 话 屏 幕 和 每 月 一 次 的 探 望 里 。

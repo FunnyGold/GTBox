@@ -122,6 +122,7 @@ public static partial class SelfTest
             TestMv(root);
             TestMz(root);
             TestRenpy(root);
+            TestRenpyOverlayCombos();
             TestTyrano(root);
             TestRgss(root);
             TestFont(root);

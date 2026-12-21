@@ -5,6 +5,8 @@
     [string]$ShotTimes = '8,18,28',
     [string]$ClickRegex = '',
     [double]$ClickAfter = 8,
+    [string]$ChildArgs = '',
+    [string]$Tag = '',
     [switch]$NoActivate
 )
 # 裸启动隔离副本（不经 GTBox）：捕获真实游戏窗口、截图、OCR、点击、退出码。
@@ -25,8 +27,10 @@ if (-not $ExeRel) {
 $gameExe = Join-Path $gameRoot $ExeRel
 if (-not (Test-Path -LiteralPath $gameExe)) { throw "copy exe missing: $gameExe" }
 $gameRootSlash = [IO.Path]::GetFullPath($gameRoot).TrimEnd('\') + '\'
-$evDir = Join-Path $scratch "evidence\bare-$Key-h18727"
-$homeDir = Join-Path $scratch "home\bare-$Key-h18727"
+$tagSuffix = if ($Tag) { "-$Tag" } else { '' }
+$evDir = Join-Path $scratch "evidence\bare-$Key-h18728$tagSuffix"
+$homeDir = Join-Path $scratch "home\bare-$Key-h18728$tagSuffix"
+if (@(Get-CimInstance Win32_Process -Filter "Name='GTBox.exe'").Count -gt 0) { throw '已有 GTBox.exe 占用，拒绝裸启以保持无并发证据' }
 if (Test-Path -LiteralPath $evDir) { Remove-Item -LiteralPath $evDir -Recurse -Force }
 [void](New-Item -ItemType Directory -Force -Path $evDir)
 foreach ($d in @('AppData\Roaming', 'AppData\Local', 'Temp')) { [void](New-Item -ItemType Directory -Force -Path (Join-Path $homeDir $d)) }
@@ -67,12 +71,13 @@ $psi = New-Object System.Diagnostics.ProcessStartInfo
 $psi.FileName = $gameExe
 $psi.WorkingDirectory = $gameRoot
 $psi.UseShellExecute = $false
+$psi.Arguments = $ChildArgs
 $psi.EnvironmentVariables['APPDATA'] = (Join-Path $homeDir 'AppData\Roaming')
 $psi.EnvironmentVariables['LOCALAPPDATA'] = (Join-Path $homeDir 'AppData\Local')
 $psi.EnvironmentVariables['TEMP'] = (Join-Path $homeDir 'Temp')
 $psi.EnvironmentVariables['TMP'] = (Join-Path $homeDir 'Temp')
 $psi.EnvironmentVariables['USERPROFILE'] = $homeDir
-Note "BARE key=$Key exe=$gameExe APPDATA=$($psi.EnvironmentVariables['APPDATA']) TEMP=$($psi.EnvironmentVariables['TEMP'])"
+Note "BARE key=$Key exe=$gameExe args='$ChildArgs' APPDATA=$($psi.EnvironmentVariables['APPDATA']) TEMP=$($psi.EnvironmentVariables['TEMP'])"
 $app = [System.Diagnostics.Process]::Start($psi)
 Note "PID=$($app.Id) started"
 $sw = [Diagnostics.Stopwatch]::StartNew()

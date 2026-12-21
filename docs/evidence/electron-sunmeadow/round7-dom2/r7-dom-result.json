@@ -1,0 +1,283 @@
+﻿{
+    "startedAt":  "2026-12-22T05:44:32.2141684+08:00",
+    "before":  {
+                   "title":  "Sunmeadow Ranch",
+                   "url":  "app://game/game.html?campaign=sunmeadow-ranch",
+                   "body":  "【GT测试】阳光牧场\n准备就绪\n【GT测试】阳光牧场\n【GT测试】你的农场\n08:00\n清晨\nN\n【GT测试】春春丸开发 · v0.38.2版\n【GT测试】阳光牧场标题\n【GT测试】感谢游玩\n【GT测试】Sunmeadow Ranch 由独立开发者制作。每一次更新、每一个场景、每一项新功能，都是我在业余时间完成的。\n【GT测试】在 【测试】赞助平台 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。\n【GT测试】赞助开发者\n【GT测试】继续游戏\nwww.patreon.com/c/ChunchunmaruDev",
+                   "bolds":  [
+                                 {
+                                     "text":  "【测试】赞助平台",
+                                     "html":  "\u003cb style=\"color:#ff7a5c\"\u003e【测试】赞助平台\u003c/b\u003e",
+                                     "parentText":  "【GT测试】在 【测试】赞助平台 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。"
+                                 }
+                             ],
+                   "hitEls":  [
+                                  {
+                                      "tag":  "DIV",
+                                      "cls":  "lu-root lu-root--story",
+                                      "text":  "\n  \n    \n  \n  \n    \n  \n  \n    \n  \n\n      \n        \n          \n          \n        \n      \n      \n      长按Esc跳过【GT测试】阳光牧场【GT测试】你的农场08:00清晨操作WASD移动Shift (tap)奔跑Space交谈／查看FEnter选择回答QE旋转镜头ZX缩放（或滚轮）NTab世界地图B日志I背包O存档 / 读档C日历K狩猎图鉴P拍照模式M音乐调试面板H隐藏操作说明H显示操作说明NF\n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n        --FPS\n        -- ms\n      \n    ",
+                                      "html":  "\u003cdiv id=\"luminati-ui\" class=\"lu-root lu-root--story\" data-lu-scale=\"crisp\" style=\"--g-ink0: #07080f; --g-ink1: #0c1022; --g-ink2: #141a36; --g-ink3: #1a2242; --g-ink4: #2a3462; --g-ink5: #6f7aa6; --g-g0: #3e2a10; --g-g1: #6e4f1e; --g-g2: #8c6a32; --g-g3: #c9a45c; --g-g4: #e8cf8a; --g-g5: #f4e3b3; --g-gs0: #3e2a10; --g-gs1: #6e4f1e; --g-gs2: #b8904a; --g-dm1: #6a5a3c; --g-dm2: #4c4231; --g-dm3: #332d26; --g-tx1: #f3ead7; --g-tx2: #c6bda9; --g-tx3: #8f897d; --g-sel: #fff6e0; --g-kw: #f3cf7a; --g-sa1: #23408f; --g-sa2",
+                                      "childTags":  [
+                                                        "DIV",
+                                                        "DIV",
+                                                        "svg",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "IMG",
+                                                        "VIDEO",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV"
+                                                    ]
+                                  },
+                                  {
+                                      "tag":  "DIV",
+                                      "cls":  "lu-ranch-splash",
+                                      "text":  "\n      【GT测试】春春丸开发 · v0.38.2版\n      【GT测试】阳光牧场标题\n      \n        【GT测试】感谢游玩\n        【GT测试】Sunmeadow Ranch 由独立开发者制作。每一次更新、每一个场景、每一项新功能，都是我在业余时间完成的。\n      \n      【GT测试】在 【测试】赞助平台 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。【GT测试】赞助开发者【GT测试】继续游戏www.patreon.com/c/ChunchunmaruDev",
+                                      "html":  "\u003cdiv class=\"lu-ranch-splash\" data-input-ignore=\"\" style=\"position: absolute; inset: 0px; z-index: 40; display: flex; align-items: center; justify-content: center; background: radial-gradient(at 50% 40%, rgb(42, 34, 56) 0%, rgb(18, 14, 24) 70%); font-family: \u0026quot;Jersey 15\u0026quot;, \u0026quot;Lu G Body\u0026quot;, DotGothic16, system-ui, sans-serif; color: rgb(244, 234, 216); opacity: 1; transition: opacity 0.6s; pointer-events: auto;\"\u003e\u003cdiv style=\"width: min(640px, 86vw); padding: 34px 40px 30px; box-sizing: border-box; text-a",
+                                      "childTags":  [
+                                                        "DIV"
+                                                    ]
+                                  },
+                                  {
+                                      "tag":  "DIV",
+                                      "cls":  "",
+                                      "text":  "\n      【GT测试】春春丸开发 · v0.38.2版\n      【GT测试】阳光牧场标题\n      \n        【GT测试】感谢游玩\n        【GT测试】Sunmeadow Ranch 由独立开发者制作。每一次更新、每一个场景、每一项新功能，都是我在业余时间完成的。\n      \n      【GT测试】在 【测试】赞助平台 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。【GT测试】赞助开发者【GT测试】继续游戏www.patreon.com/c/ChunchunmaruDev",
+                                      "html":  "\u003cdiv style=\"width: min(640px, 86vw); padding: 34px 40px 30px; box-sizing: border-box; text-align: center; background: linear-gradient(rgb(44, 36, 54), rgb(29, 24, 38)); border: 3px solid rgb(201, 162, 74); border-radius: 6px; box-shadow: rgb(26, 20, 32) 0px 0px 0px 3px, rgb(106, 84, 40) 0px 0px 0px 5px, rgba(0, 0, 0, 0.6) 0px 20px 60px; image-rendering: pixelated;\"\u003e\n      \u003cdiv style=\"font-size:15px;letter-spacing:4px;color:#c9a24a;margin-bottom:6px\"\u003e【GT测试】春春丸开发 · v0.38.2版\u003c/div\u003e\n      \u003cdiv style=\"font-size:40px;lett",
+                                      "childTags":  [
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV",
+                                                        "DIV"
+                                                    ]
+                                  },
+                                  {
+                                      "tag":  "DIV",
+                                      "cls":  "",
+                                      "text":  "【GT测试】在 【测试】赞助平台 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。",
+                                      "html":  "\u003cdiv style=\"font-size:19px;line-height:1.45;color:#c8bca8;margin-bottom:24px\"\u003e【GT测试】在 \u003cb style=\"color:#ff7a5c\"\u003e【测试】赞助平台\u003c/b\u003e 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。\u003c/div\u003e",
+                                      "childTags":  [
+                                                        "B"
+                                                    ]
+                                  }
+                              ],
+                   "stats":  {
+                                 "installed":  true,
+                                 "enabled":  true,
+                                 "enginePatchRequested":  false,
+                                 "scriptVersion":  "p0-3",
+                                 "hits":  20,
+                                 "sentenceHits":  0,
+                                 "subHits":  0,
+                                 "attrHits":  0,
+                                 "enNodes":  117,
+                                 "enHits":  15,
+                                 "uiHits":  9,
+                                 "looked":  2024,
+                                 "misses":  1959,
+                                 "nodes":  970,
+                                 "enginePatched":  false,
+                                 "windowBasePatched":  false,
+                                 "bitmapPatched":  false,
+                                 "messageWrapped":  false,
+                                 "messageHits":  0,
+                                 "engineHits":  0,
+                                 "typewriterHits":  0,
+                                 "typewriterOverlay":  false,
+                                 "cheatInstalled":  false,
+                                 "cheatPanelOpened":  false
+                             }
+               },
+    "off":  {
+                "title":  "Sunmeadow Ranch",
+                "url":  "app://game/game.html?campaign=sunmeadow-ranch",
+                "body":  "Sunmeadow Ranch\nYour farm\n08:00\n清晨\nN\nA GAME BY CHUNCHUNMARU DEV · v0.38.2\nSUNMEADOW RANCH\nThank you for playing!\nSunmeadow Ranch is made by a solo developer. Every update, every scene and every new feature is built in my spare time.\nFollow the development on Patreon to see the newest updates first, and to help fund better hardware for making this game — and the ones after it.\nSupport on Patreon\nContinue\nwww.patreon.com/c/ChunchunmaruDev",
+                "bolds":  [
+                              {
+                                  "text":  "Patreon",
+                                  "html":  "\u003cb style=\"color:#ff7a5c\"\u003ePatreon\u003c/b\u003e",
+                                  "parentText":  "\n        Follow the development on Patreon to see the newest updates first,\n        and to help fund better hardware for making this game — and the ones after it.\n      "
+                              }
+                          ],
+                "hitEls":  [
+
+                           ],
+                "stats":  {
+                              "installed":  true,
+                              "enabled":  false,
+                              "enginePatchRequested":  false,
+                              "scriptVersion":  "p0-3",
+                              "hits":  20,
+                              "sentenceHits":  0,
+                              "subHits":  0,
+                              "attrHits":  0,
+                              "enNodes":  121,
+                              "enHits":  15,
+                              "uiHits":  11,
+                              "looked":  2659,
+                              "misses":  2358,
+                              "nodes":  962,
+                              "enginePatched":  false,
+                              "windowBasePatched":  false,
+                              "bitmapPatched":  false,
+                              "messageWrapped":  false,
+                              "messageHits":  0,
+                              "engineHits":  0,
+                              "typewriterHits":  0,
+                              "typewriterOverlay":  false,
+                              "cheatInstalled":  false,
+                              "cheatPanelOpened":  false
+                          }
+            },
+    "on":  {
+               "title":  "Sunmeadow Ranch",
+               "url":  "app://game/game.html?campaign=sunmeadow-ranch",
+               "body":  "【GT测试】阳光牧场\n【GT测试】你的农场\n08:00\n清晨\nN\n【GT测试】春春丸开发 · v0.38.2版\n【GT测试】阳光牧场标题\n【GT测试】感谢游玩\n【GT测试】Sunmeadow Ranch 由独立开发者制作。每一次更新、每一个场景、每一项新功能，都是我在业余时间完成的。\n【GT测试】在 【测试】赞助平台 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。\n【GT测试】赞助开发者\n【GT测试】继续游戏\nwww.patreon.com/c/ChunchunmaruDev",
+               "bolds":  [
+                             {
+                                 "text":  "【测试】赞助平台",
+                                 "html":  "\u003cb style=\"color:#ff7a5c\"\u003e【测试】赞助平台\u003c/b\u003e",
+                                 "parentText":  "【GT测试】在 【测试】赞助平台 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。"
+                             }
+                         ],
+               "hitEls":  [
+                              {
+                                  "tag":  "DIV",
+                                  "cls":  "lu-root lu-root--story",
+                                  "text":  "\n  \n    \n  \n  \n    \n  \n  \n    \n  \n\n      \n        \n          \n          \n        \n      \n      \n      长按Esc跳过【GT测试】阳光牧场【GT测试】你的农场08:00清晨操作WASD移动Shift (tap)奔跑Space交谈／查看FEnter选择回答QE旋转镜头ZX缩放（或滚轮）NTab世界地图B日志I背包O存档 / 读档C日历K狩猎图鉴P拍照模式M音乐调试面板H隐藏操作说明H显示操作说明NF\n      \n      \n      \n      \n      \n      \n      \n      \n      \n      \n        --FPS\n        -- ms\n      \n    ",
+                                  "html":  "\u003cdiv id=\"luminati-ui\" class=\"lu-root lu-root--story\" data-lu-scale=\"crisp\" style=\"--g-ink0: #07080f; --g-ink1: #0c1022; --g-ink2: #141a36; --g-ink3: #1a2242; --g-ink4: #2a3462; --g-ink5: #6f7aa6; --g-g0: #3e2a10; --g-g1: #6e4f1e; --g-g2: #8c6a32; --g-g3: #c9a45c; --g-g4: #e8cf8a; --g-g5: #f4e3b3; --g-gs0: #3e2a10; --g-gs1: #6e4f1e; --g-gs2: #b8904a; --g-dm1: #6a5a3c; --g-dm2: #4c4231; --g-dm3: #332d26; --g-tx1: #f3ead7; --g-tx2: #c6bda9; --g-tx3: #8f897d; --g-sel: #fff6e0; --g-kw: #f3cf7a; --g-sa1: #23408f; --g-sa2",
+                                  "childTags":  [
+                                                    "DIV",
+                                                    "DIV",
+                                                    "svg",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "IMG",
+                                                    "VIDEO",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV"
+                                                ]
+                              },
+                              {
+                                  "tag":  "DIV",
+                                  "cls":  "lu-ranch-splash",
+                                  "text":  "\n      【GT测试】春春丸开发 · v0.38.2版\n      【GT测试】阳光牧场标题\n      \n        【GT测试】感谢游玩\n        【GT测试】Sunmeadow Ranch 由独立开发者制作。每一次更新、每一个场景、每一项新功能，都是我在业余时间完成的。\n      \n      【GT测试】在 【测试】赞助平台 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。【GT测试】赞助开发者【GT测试】继续游戏www.patreon.com/c/ChunchunmaruDev",
+                                  "html":  "\u003cdiv class=\"lu-ranch-splash\" data-input-ignore=\"\" style=\"position: absolute; inset: 0px; z-index: 40; display: flex; align-items: center; justify-content: center; background: radial-gradient(at 50% 40%, rgb(42, 34, 56) 0%, rgb(18, 14, 24) 70%); font-family: \u0026quot;Jersey 15\u0026quot;, \u0026quot;Lu G Body\u0026quot;, DotGothic16, system-ui, sans-serif; color: rgb(244, 234, 216); opacity: 1; transition: opacity 0.6s; pointer-events: auto;\"\u003e\u003cdiv style=\"width: min(640px, 86vw); padding: 34px 40px 30px; box-sizing: border-box; text-a",
+                                  "childTags":  [
+                                                    "DIV"
+                                                ]
+                              },
+                              {
+                                  "tag":  "DIV",
+                                  "cls":  "",
+                                  "text":  "\n      【GT测试】春春丸开发 · v0.38.2版\n      【GT测试】阳光牧场标题\n      \n        【GT测试】感谢游玩\n        【GT测试】Sunmeadow Ranch 由独立开发者制作。每一次更新、每一个场景、每一项新功能，都是我在业余时间完成的。\n      \n      【GT测试】在 【测试】赞助平台 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。【GT测试】赞助开发者【GT测试】继续游戏www.patreon.com/c/ChunchunmaruDev",
+                                  "html":  "\u003cdiv style=\"width: min(640px, 86vw); padding: 34px 40px 30px; box-sizing: border-box; text-align: center; background: linear-gradient(rgb(44, 36, 54), rgb(29, 24, 38)); border: 3px solid rgb(201, 162, 74); border-radius: 6px; box-shadow: rgb(26, 20, 32) 0px 0px 0px 3px, rgb(106, 84, 40) 0px 0px 0px 5px, rgba(0, 0, 0, 0.6) 0px 20px 60px; image-rendering: pixelated;\"\u003e\n      \u003cdiv style=\"font-size:15px;letter-spacing:4px;color:#c9a24a;margin-bottom:6px\"\u003e【GT测试】春春丸开发 · v0.38.2版\u003c/div\u003e\n      \u003cdiv style=\"font-size:40px;lett",
+                                  "childTags":  [
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV",
+                                                    "DIV"
+                                                ]
+                              },
+                              {
+                                  "tag":  "DIV",
+                                  "cls":  "",
+                                  "text":  "【GT测试】在 【测试】赞助平台 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。",
+                                  "html":  "\u003cdiv style=\"font-size:19px;line-height:1.45;color:#c8bca8;margin-bottom:24px\"\u003e【GT测试】在 \u003cb style=\"color:#ff7a5c\"\u003e【测试】赞助平台\u003c/b\u003e 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。\u003c/div\u003e",
+                                  "childTags":  [
+                                                    "B"
+                                                ]
+                              }
+                          ],
+               "stats":  {
+                             "installed":  true,
+                             "enabled":  true,
+                             "enginePatchRequested":  false,
+                             "scriptVersion":  "p0-3",
+                             "hits":  20,
+                             "sentenceHits":  0,
+                             "subHits":  0,
+                             "attrHits":  0,
+                             "enNodes":  123,
+                             "enHits":  15,
+                             "uiHits":  13,
+                             "looked":  2882,
+                             "misses":  2557,
+                             "nodes":  962,
+                             "enginePatched":  false,
+                             "windowBasePatched":  false,
+                             "bitmapPatched":  false,
+                             "messageWrapped":  false,
+                             "messageHits":  0,
+                             "engineHits":  0,
+                             "typewriterHits":  0,
+                             "typewriterOverlay":  false,
+                             "cheatInstalled":  false,
+                             "cheatPanelOpened":  false
+                         }
+           },
+    "shot":  {
+                 "stats":  {
+                               "width":  1600,
+                               "height":  900,
+                               "meanLuma":  14.75,
+                               "stdLuma":  10.52,
+                               "darkRatio":  0,
+                               "nearWhiteRatio":  0,
+                               "distinctColors":  47,
+                               "aspect":  1.7778
+                           },
+                 "ocrZh":  "TEXT=0 Sunmeadow Ranch 0 〖 测 试 〗 阳 光 牧 场 准 备 就 绪"
+             },
+    "errors":  [
+
+               ],
+    "toggleReturn":  {
+                         "off":  "False",
+                         "on":  "True"
+                     },
+    "finishedAt":  "2026-12-22T05:44:44.4758744+08:00"
+}

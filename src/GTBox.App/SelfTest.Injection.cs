@@ -46,6 +46,22 @@ public static partial class SelfTest
             withoutEngine.Contains("h.indexOf(token)") &&
             withoutEngine.Contains("INLINE_TAGS.test(only.tagName)"),
             "");
+        Check("注入脚本：内联拆译归属标记防同步 applyNode 覆盖，锚点词可走自身词典翻译",
+            withoutEngine.Contains("const inlineOwned = new WeakSet();") &&
+            withoutEngine.Contains("if (inlineOwned.has(n)) {") &&
+            withoutEngine.Contains("inlineOwned.add(n);") &&
+            withoutEngine.Contains("const th = dict[norm(token)];") &&
+            withoutEngine.Contains("setNodes(Array.from(inside), tokenOut);"),
+            "");
+        Check("注入脚本：Luminati 逐字对话只读字幕层（整句 innerText 查词典、Shadow DOM 覆盖、不改原 span/可关闭）",
+            withoutEngine.Contains("const updateTypeOverlay = () =>") &&
+            withoutEngine.Contains("#luminati-ui .lu-dialog.is-open .lu-dialog__text") &&
+            withoutEngine.Contains("attachShadow({ mode: 'open' })") &&
+            withoutEngine.Contains("el.innerText || el.textContent") &&
+            withoutEngine.Contains("typewriterHits: stats.typewriterHits || 0") &&
+            withoutEngine.Contains("typewriterOverlay: !!(typeBox") &&
+            withoutEngine.Contains("try { updateTypeOverlay(); } catch (e) { }"),
+            "");
 
         // —— 作弊模块（同一条注入通道）——
         var cheat = GTBox.Core.Engines.MvMzCheats.BuildInlineScript();

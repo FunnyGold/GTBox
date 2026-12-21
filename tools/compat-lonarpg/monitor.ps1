@@ -3,6 +3,7 @@
 # 每 2 秒把 GTBox 与本次游戏副本进程的 CPU/内存/IO/响应/窗口几何写入 monitor.csv。
 param(
     [Parameter(Mandatory = $true)][string]$Tag,
+    [string]$GameRoot = '',
     [double]$DurationSec = 380,
     [double]$Interval = 2.0
 )
@@ -27,9 +28,14 @@ namespace LonaProbe {
 [void][CompatTriage.WinProbe]::SetProcessDPIAware()
 $runnerRoot = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\lonarpg\'
 $evDir = Join-Path $runnerRoot "evidence\host-$Tag"
-$csv = Join-Path $evDir 'monitor.csv'
-$gameRoot = [IO.Path]::GetFullPath((Join-Path $runnerRoot "games\$Tag")).TrimEnd('\') + '\'
+if (-not $GameRoot) { $gameRoot = Join-Path $runnerRoot "games\$Tag" } else { $gameRoot = [IO.Path]::GetFullPath($GameRoot) }
+$gameRoot = $gameRoot.TrimEnd('\') + '\'
 $sw = [Diagnostics.Stopwatch]::StartNew()
+# 等 run-host 写出 app PID 再建 CSV（避免在 evDir 被清理前创建文件而丢失）
+$waitRt = [Diagnostics.Stopwatch]::StartNew()
+while (-not (Test-Path -LiteralPath (Join-Path $evDir '00-runtime-process.json')) -and $waitRt.Elapsed.TotalSeconds -lt 30) { Start-Sleep -Milliseconds 200 }
+$sw.Restart()
+$csv = Join-Path $evDir 'monitor.csv'
 "at,t,role,pid,parent,cpuSec,cpuPct1Core,wsMb,privMb,thr,pingOk,hung,cls,title,rect,client,cmd" | Set-Content -LiteralPath $csv -Encoding UTF8
 $prev = @{}
 function Add-Row([string]$role, $p, [int]$parent, [string]$cls, [string]$title, [string]$rect, [string]$client, [string]$cmd, [bool]$noPing = $false) {

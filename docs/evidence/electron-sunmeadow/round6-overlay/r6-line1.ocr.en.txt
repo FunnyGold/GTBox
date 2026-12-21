@@ -1,0 +1,4 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch (GTilJEtl
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	775	199	53	13	(GTilJEtl
