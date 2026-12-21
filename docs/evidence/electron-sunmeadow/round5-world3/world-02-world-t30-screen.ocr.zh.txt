@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=sunmeadow Ranch 《 0 才 one uisit a month.
+BOX	7	62	102	17	sunmeadow Ranch
+BOX	1091	362	106	37	《 0 才
+BOX	106	849	177	27	one uisit a month.

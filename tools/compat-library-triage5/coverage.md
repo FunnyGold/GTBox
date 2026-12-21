@@ -1,0 +1,102 @@
+# H 安装版 library 80 条覆盖清单（只读盘点）
+
+- 来源：`H:\Game\Other\GTBox\data\library.json`（只读；80 条，ExePath 均存在）；未修改库、原件或 H 数据。
+- 判定口径：**已测**=既有 `docs/evidence/*2026-12-21/22*.md` 或本轮有真实启动/注入证据；**部分**=仅裸启、仅静态提取/安全副本诊断、或本轮受并发污染待复测（均不等于通过）；**未测**=未见运行证据（引擎分类来自库内 EngineId/EngineName，不代表已实测验证）。
+- 统计：已测 **49** / 部分 **11** / 未测 **20**（合计 80）。
+
+## 未测（20）
+
+| # | 引擎 | 标题 | 说明 |
+|---|---|---|---|
+| 2 | mv | [RPG.AI汉化.NTR] 亨特里亚编年史3 v20 part 1 Henteria Chronicles 3 | MV 亨特里亚编年史3 v20 part1（0.955GB；仅目录盘点，未见运行证据） |
+| 3 | mz | [RPG.AI汉化.NTR] 樱子被夺走的故事 - 桜子寝取られ譚 Ver2.0 | MZ 樱子被夺走的故事 Ver2.0（1.618GB；game-compat-triage 明列未测） |
+| 4 | mz | [RPG.AI汉化] 不洁圣女 アンホーリーメイデン - Unholy maiden v1.08 | MZ 不洁圣女 Unholy maiden（2.227GB；game-compat-triage 明列未测） |
+| 5 | mv | [RPG.官中] 全員寝取2-NTRエージェント Ver26.08.21 | MV 全員寝取2-NTRエージェント（1.634GB；game-compat-triage 明列未测） |
+| 7 | unity | [SLG.官中] IVAV -2nd Girl-_Ver1.2.0 | Unity IVAV -2nd Girl 12.062GB：other-engines 仅隔离复制未运行/未验收；>5GB 本轮排除 |
+| 12 | unity | Adelaide_Inn_v1.0 | Unity Adelaide_Inn_v1.0（带 ReiPatcher/AutoTranslator 目录；未见运行证据） |
+| 13 | unity | Adelaide_Remake_v1.01 | Unity Adelaide_Remake_v1.01（带 ReiPatcher/AutoTranslator 目录；未见运行证据） |
+| 14 | unity | Arrival of the Goddess v1.05 | Unity Arrival of the Goddess v1.05（3.281GB；未见运行证据） |
+| 16 | unity | CampWithMomExtend | Unity Mono CampWithMomExtend（0.578GB；未见运行证据） |
+| 17 | unity | Chona | Unity Mono Chona（0.810GB；未见运行证据） |
+| 18 | unity | ChristaAndTonyo | Unity Mono ChristaAndTonyo（0.342GB；未见运行证据） |
+| 19 | godot | Corrupting_your_Guild_Demo_0.3 | Godot Corrupting_your_Guild_Demo_0.3 14.435GB：>5GB 本轮排除，未见运行证据 |
+| 30 | unity | RH2-Win64-Release | Unity Mono RH2-Win64-Release（0.359GB；未见运行证据） |
+| 33 | unity | Seasons of Loss | Unity Mono Seasons of Loss（2.872GB；未见运行证据） |
+| 34 | unity | Seed My Wife | Unity Mono Seed My Wife（0.505GB；未见运行证据） |
+| 37 | unity | Tenants_of_the_Dead_v1.08 | Unity Mono Tenants_of_the_Dead_v1.08（2.434GB；未见运行证据） |
+| 39 | unity | The_Queen_v1.1 | Unity Mono The_Queen_v1.1（0.403GB；未见运行证据） |
+| 40 | unity | The_Rural_Homecoming_v1.0 | Unity Mono The_Rural_Homecoming_v1.0（0.418GB；未见运行证据） |
+| 43 | mv | 無知っ娘マオと堕落の街 | MV 無知っ娘マオと堕落の街（1.494GB；game-compat-triage 明列未测） |
+| 73 | mv | My_Girlfriend_Advanced_to_the_Dancer_Class_and_She_Buffs_Everybody | MV My_Girlfriend_Advanced...（Sana v1.2，0.504GB；证据仅 library-paths 扫描，未见运行证据） |
+
+## 部分（11）
+
+| # | 引擎 | 标题 | 判定依据 / 备注 |
+|---|---|---|---|
+| 6 | mv | [RPG.官中] 种付勇者传2 種付け勇者伝2 官方中文版demo | MV 种付勇者传2 demo：仅裸启通过（new-games-unity-rpg/game-compat-triage），H 注入未验 |
+| 22 | renpy | HeroPartyMustFall | RenPy HeroPartyMustFall：仅裸启失败（样本自带 traceback: could not find label start）；H 未验 |
+| 23 | godot | InterdimensionalTFRogueWIN | Godot InterdimensionalTFRogueWIN：new-games-godot 仅静态（文本全在二进制资源，无可用安全副本），未真机 |
+| 26 | unity | Mother's_Lessons_v1.0（杂兵七夜汉化版本） | Unity Mono+Naninovel+预装ReiPatcher/AutoTranslator Mother's Lessons：本轮裸启通过；H 首轮 t24 被并发另一 H 窗口覆盖污染，待无并发复测 |
+| 28 | unity | Portals Of Phereon | Unity Mono+BepInEx Portals Of Phereon：本轮裸启通过；H 嵌入后近黑静止（P0候选，待延长/对照复现） |
+| 29 | godot | Project Hadal V0.2.5 | Godot Project Hadal：godot-real-compat 仅安全副本历史实测被闸拦（4.5+ 重压缩 p_buffer 失败），H 注入未验 |
+| 31 | godot | Sachiko's Theory of Happiness | Godot Sachiko：godot-safe-copy-visual 仅安全副本裸启到副本窗口（OCR 仅标题栏中文），H 注入未验 |
+| 38 | unity | The Lust Voyage v1.04 | Unity Mono The Lust Voyage：本轮裸启通过（菜单 OCR）；H 注入两次因其它 H 进程占用未执行，待验 |
+| 42 | godot | ZombieSurvivalGame-v0.2-windows | Godot ZombieSurvivalGame：godot-real-compat 仅静态（PCK 文件表加密提取 0 条），未真机 |
+| 44 | bsscript | 鬼父～愛娘強制発情～ | BSScript 鬼父：game-compat-triage 仅裸启，样本自身保护认证失败；H 未测（不是产品黑屏证据） |
+| 45 | godot | 魅魔庄园 - SUCCUBUS MANORV0.97 | Godot 魅魔庄园 Succubus Manor：仅静态（v1/Godot 3 安全副本被闸拦，未真机 H） |
+
+## 已测（49）
+
+| # | 引擎 | 标题 | 判定依据 / 备注 |
+|---|---|---|---|
+| 1 | kirikiri | [Gal.官中] 对魔忍风雪-対魔忍ユキカゼ | Kirikiri 对魔忍风雪：game-compat-triage + kiri-aspect-fix（裸启/嵌入/比例修复/关闭） |
+| 8 | kirikiri | [汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～） | Kirikiri 被侵犯的勇者IV：game-compat-triage（裸启/旧版 P0）+ launcher-embed-fix |
+| 9 | mv | A Nursery Tale Story | MV A Nursery Tale Story：game-compat-triage（裸启/H 内置宿主/关闭） |
+| 10 | unity | A Small Village_v0.7 | Unity A Small Village：other-engines-compat / unity-compat（真实注入与提取） |
+| 11 | unity | Above The Immortality Realm | Unity IL2CPP Above The Immortality Realm：本轮 library5 裸启+H 注入通过（仅到标题页） |
+| 15 | twine | Ashfall RPG v0.6.4 | Twine Ashfall：game-compat-triage（WebFile 宿主/OCR/关闭通过） |
+| 20 | unity | GALs_Naughty_Room_v1.1.0 | Unity IL2CPP GALs_Naughty_Room：new-games-unity-rpg + new-unity-xunity（嵌入/标题语言页/关闭） |
+| 21 | godot | Going Flat | Godot Going Flat：godot-i18n-goingflat* / godot-safe-copy-visual（i18n 汉化画面验证） |
+| 24 | vxace | LonaRPG | VX Ace LonaRPG：game-compat-triage（裸启/H 嵌入/关闭通过） |
+| 25 | mz | Mogitate Bearing Fruit v1.01 | MZ Mogitate：mz-host-blackscreen / mz-recheck（黑屏根因修复+回归） |
+| 27 | godot | ponedec-pinkie | Godot ponedec-pinkie：godot-real-compat / godot-safe-copy-visual / native桥回归 |
+| 32 | vxace | sayoko | VX Ace sayoko：game-compat-triage（裸启/嵌入比例/关闭通过） |
+| 35 | renpy | seeds-of-chaos-0.4.16-pc | RenPy seeds-of-chaos：game-compat-triage（裸启/嵌入/关闭通过；正文未验） |
+| 36 | electron | Sunmeadow Ranch-win32-x64 | Electron Sunmeadow Ranch：electron-sunmeadow*（真机启动/翻译注入/DOM/关闭） |
+| 41 | renpy | TheHeroine-0.1.6.5-pc | RenPy TheHeroine：renpy-brokensky-theheroine（旧中文游戏回归） |
+| 46 | godot | agent_feminine_0.5.0 | Godot 4.4.1 agent_feminine：new-games-godot / safe-copy-visual（已有真机/静态覆盖） |
+| 47 | mz | [RPG.AI汉化] 连公主大人也能做到 | MZ 连公主大人也能做到：new-games-unity-rpg / mz-nw-compat（既有覆盖） |
+| 48 | generic | [RPG.AI汉化] 黄泉归来的索瓦蕾 黄泉下りのソワレ | Bakin/generic 黄泉归来的索瓦蕾：new-games-vn-custom + generic-capability（真机+WOLF识别） |
+| 49 | mz | [RPG.官中] Abyssal_Erosion_v0.2.4 | MZ Abyssal_Erosion：mz-nw-compat / mz-recheck（nw 兼容修复回归） |
+| 50 | vxace | [RPG.汉化] 鲁克斯利亚遗迹 | VX Ace 鲁克斯利亚遗迹：new-engines2 + vxace-blackscreen-fix（P0 修复+回归） |
+| 51 | mv | [RPG] Elf of Hypnolust ver2.0 | MV Elf of Hypnolust：new-games-unity-rpg（既有真机覆盖） |
+| 52 | vxace | [RPG] HeNTeRia Chronicles Chap.1 | VX Ace HeNTeRia Chronicles Chap.1：new-engines2（既有覆盖） |
+| 53 | mv | [RPG] Naughty Tales of Rabbits - A cuckold RPG | MV Naughty Tales of Rabbits：new-games-unity-rpg（既有真机覆盖） |
+| 54 | generic | [RPG] The Ruins of Mist and a Lone Swordsman | generic/WOLF The Ruins of Mist：new-games-vn-custom + generic-capability（既有覆盖） |
+| 55 | renpy | [VN] BrokenSky-V0.7.1-win | RenPy BrokenSky：renpy-newgames-fix / body-verify2 / brokensky-theheroine（正文中文正证） |
+| 56 | renpy | [VN] FromWifetoWench-Ch.9.2-pc | RenPy FromWifetoWench：renpy-newgames-fix / body-verify2（正文中文正证） |
+| 57 | kirikiri | [VN] Kagachi-Sama, I Will Comfort You - Remaster | Kirikiri Kagachi：new-engines2（裸启/H 注入覆盖） |
+| 58 | generic | Millhaven-v0.10.23-windows | generic/pygame Millhaven：new-games-vn-custom / generic-capability（既有覆盖；>5GB 本轮排除） |
+| 59 | unity | Bastion v6d - Win | Unity Mono Bastion：new-unity-xunity / bastion-*（XUnity 正文/警告页/回归，最深入样本） |
+| 60 | godot | Broken_Dreams_CorrectionalC-v0.4.2-windows | Godot 3.6.2 BDCC：godot-runcopy-bdcc-warnings（启动根因修复+回归） |
+| 61 | generic | Genes_of_Glory_v0.6.0.3_WINDOWS | generic/Construct3 WebView2 Genes_of_Glory：本轮裸启+H 注入通过（菜单 OCR/关闭回主窗/残留0） |
+| 62 | generic | HoleDweller44 | GameMaker/generic HoleDweller44：new-games-vn-custom（既有覆盖） |
+| 63 | godot | JustanNPC0.2 | Godot JustanNPC：既有报告/task-114 列为已覆盖（Godot 桥/新游戏报告出现；本轮未重测） |
+| 64 | srpg | Netoria Tactics Revolution Femboy Carwyn Patch 2 | SRPG Studio Netoria：new-engines2（裸启/H 注入/关闭） |
+| 65 | generic | wifes_bedroom_v1.5_win | GameMaker/generic wifes_bedroom：new-engines2 + wifes-json-tolerance（尾逗号修复+隔离验收） |
+| 66 | generic | Club Bifrost | generic Club Bifrost：new-games-vn-custom / generic-capability（既有覆盖） |
+| 67 | mz | [RPG.官中] NTR_Hunter-1.4.0 | MZ NTR Hunter：new-games-unity-rpg（P0 process is not defined 修复）+ mz-nw-compat |
+| 68 | mv | [RPG] Family_Legacy_DLC | MV Family Legacy DLC：new-games-unity-rpg（既有真机覆盖） |
+| 69 | mz | [RPG] lioras-price-of-dignity-windows-0-9-0-public | MZ lioras：new-games-unity-rpg / mz-nw-compat（既有覆盖） |
+| 70 | mz | [RPG] The_MilkmaidV0.9.1.6 | MZ The Milkmaid：new-games-unity-rpg（既有真机覆盖） |
+| 71 | mz | [RPG] This goddess corrupted our horny world 0.3 | MZ This goddess corrupted...：new-games-unity-rpg（既有真机覆盖） |
+| 72 | mz | [VN] The Garden of Glass v1.02 | MZ The Garden of Glass：new-games-unity-rpg（既有真机覆盖；4.964GB 本次未重测） |
+| 74 | mz | NTR_fates_Anamnesis_v0.5.5_v3 | MZ NTR_fates_Anamnesis：new-games-unity-rpg（既有真机覆盖） |
+| 75 | godot | Byte - Desktop Pet | Godot 4.7.1 Mono Byte - Desktop Pet：godot-run-copy-sidecar + new-games-godot（Mono 旁置修复/真机） |
+| 76 | godot | Mobhent-0.2.4-pc | Godot 4.7.2 Mobhent：godot-native-bridge-m4 + new-games-godot（真机/原生回填） |
+| 77 | mz | pokebreeder-update1-windows | MZ PokeBreeder：new-games-unity-rpg（既有真机覆盖） |
+| 78 | mz | RJ01534777-An_NTR_Plan_Even_a_Princess_Can_Pull_Off | MZ RJ01534777：new-games-unity-rpg（既有真机覆盖） |
+| 79 | godot | The Perfect Pair Shall Rise! | Godot The Perfect Pair Shall Rise：既有报告/task-114 列为已覆盖（本轮未重测） |
+| 80 | mz | [RPG] Whispers of the Dark Elf | MZ Whispers of the Dark Elf：new-games-unity-rpg（既有真机覆盖） |
+
+> 备注：本清单只做证据对照；`部分` 项与未测项均不应在发布说明中写成已测通过。

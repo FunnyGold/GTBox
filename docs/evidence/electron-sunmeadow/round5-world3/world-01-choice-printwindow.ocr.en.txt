@@ -1,0 +1,7 @@
+ENGINE=en-US
+TEXT=Sun meadow Ranch Sunhlé"oi.u Ranch • 01:3S • patreoncom/ctChunchunmaruDev RANCH -H-E%XR
+BOX	38	11	101	9	Sun meadow Ranch
+BOX	711	585	174	18	Sunhlé"oi.u Ranch • 01:3S
+BOX	725	852	232	12	• patreoncom/ctChunchunmaruDev
+BOX	962	303	318	64	RANCH
+BOX	1468	808	89	16	-H-E%XR

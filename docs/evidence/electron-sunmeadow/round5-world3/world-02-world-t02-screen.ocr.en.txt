@@ -1,0 +1,5 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch •b GTBox. LonaRPG n worked in the city far from home, far from Claire, his wife.
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	104	790	122	12	•b GTBox. LonaRPG
+BOX	270	792	630	18	n worked in the city far from home, far from Claire, his wife.

@@ -25,6 +25,14 @@ public sealed class RenpyAdapter : IEngineAdapter
         "(?<![A-Za-z0-9_])_{1,2}\\(\\s*(?<q>[\"'])(?<text>(?:\\\\.|(?!\\k<q>)[^\\\\])*)\\k<q>\\s*\\)",
         RegexOptions.Compiled | RegexOptions.Singleline);
 
+    // 非 say 的自定义 screen/名称屏：screen 里直接 text/textbutton/label "..."（没有 _() 包装，Ren'Py 不会自动走 strings），
+    // 以及 renpy.input("提示") 的静态字面量。只认行首关键字+字符串，跳过拼接表达式。
+    // shortcut: 仅双引号静态字面量；f-string/变量/动态拼接/纯图片仍不提取，出现需求再扩。
+    private static readonly Regex ScreenTextLine = new(
+        "^\\s*(?:text|textbutton|label)\\s+\"(?<text>(?:[^\"\\\\]|\\\\.)*)\"(?<after>.*)$", RegexOptions.Compiled);
+    private static readonly Regex InputCallLine = new(
+        "renpy\\.input\\(\\s*\"(?<text>(?:[^\"\\\\]|\\\\.)*)\"", RegexOptions.Compiled);
+
     // RpycScanner 偶有 Python 表达式尾巴被当成人话（如 "who is not None" / "d.who is not None"），
     // 这类不是显示文案，进项目只会浪费翻译量和撑大覆盖层。
     private static readonly Regex PythonNoneExpr = new(@"\bis\s+(?:not\s+)?None\b", RegexOptions.Compiled);
@@ -194,6 +202,40 @@ public sealed class RenpyAdapter : IEngineAdapter
                 Kind = "ui"
             });
             added++;
+        }
+        // 运行时屏幕/输入常量：去重后标 Kind=runtime，由覆盖层字典 + Text/renpy.input 钩子生效。
+        var runtimeSeen = new HashSet<string>(StringComparer.Ordinal);
+        for (int i = 0; i < lines.Length; i++)
+        {
+            var trimmedLine = lines[i].Trim();
+            if (trimmedLine.Length == 0 || trimmedLine.StartsWith("#", StringComparison.Ordinal)) continue;
+            var candidates = new List<string>();
+            var sm = ScreenTextLine.Match(lines[i]);
+            if (sm.Success)
+            {
+                var after = sm.Groups["after"].Value.TrimStart();
+                if (!after.StartsWith("+", StringComparison.Ordinal) && !after.StartsWith("%", StringComparison.Ordinal) &&
+                    !after.StartsWith(".format", StringComparison.Ordinal) && !after.StartsWith(".replace", StringComparison.Ordinal))
+                    candidates.Add(sm.Groups["text"].Value);
+            }
+            foreach (Match im in InputCallLine.Matches(lines[i])) candidates.Add(im.Groups["text"].Value);
+            foreach (var literal in candidates)
+            {
+                var runtime = DecodePyLiteral(literal);
+                if (!runtimeSeen.Add(runtime)) continue;
+                if (System.Text.RegularExpressions.Regex.IsMatch(runtime, @"\s(?:==|=|!=)\s")) continue; // 调试/赋值样式的 HUD 不是人类文案
+                if (!IsSafeOverlayText(runtime, markedUi: false)) continue;
+                if (!TextFilter.ShouldTranslate(runtime, options)) continue;
+                result.Segments.Add(new Segment
+                {
+                    Id = $"{rel}|rt{i + 1}",
+                    File = rel,
+                    Locator = (i + 1).ToString(),
+                    Original = literal,
+                    Kind = "runtime"
+                });
+                added++;
+            }
         }
         return added;
     }

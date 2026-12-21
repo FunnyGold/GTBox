@@ -1,0 +1,6 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch 0 〖 测 试 〗 阳 光 牧 场 正 在 建 造 村 庄
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	791	401	18	18	0
+BOX	701	433	214	26	〖 测 试 〗 阳 光 牧 场
+BOX	758	505	84	13	正 在 建 造 村 庄

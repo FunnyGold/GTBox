@@ -1,0 +1,7 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch —Sunme@dow.RanGh'• 0:00:33 • patreoncom/c/ChunchunmaruDev RANCH -H-E%XR
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	696	591	191	13	—Sunme@dow.RanGh'• 0:00:33
+BOX	725	852	231	12	• patreoncom/c/ChunchunmaruDev
+BOX	962	303	318	66	RANCH
+BOX	1468	808	89	16	-H-E%XR

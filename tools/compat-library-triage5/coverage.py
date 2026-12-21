@@ -1,0 +1,137 @@
+# -*- coding: utf-8 -*-
+"""只读 H 库并输出覆盖清单 coverage.md（只写本脚本同目录；不写 H）。
+用法：python -X utf8 coverage.py [--lib H:\\...\\library.json] [--json <外部根/coverage.json>]
+覆盖判定来自 docs/evidence 2026-12-21/22 既有报告 + 本轮 library5 真机实测；未知/仅静态一律不写成通过。
+"""
+import argparse, json, os, sys
+
+DEFAULT_LIB = r"H:\Game\Other\GTBox\data\library.json"
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# 状态：已测=既有报告或本轮有真实启动/注入证据；部分=仅裸启/仅静态提取/受并发污染待复测；未测=未见运行证据。
+# 下标按 H library.json 顺序（1 起）。T=既有完全覆盖；N=本轮新增；P=部分/边界。
+STATUS = {}
+def S(n, st, note): STATUS[n] = (st, note)
+
+S(1, '已测', 'Kirikiri 对魔忍风雪：game-compat-triage + kiri-aspect-fix（裸启/嵌入/比例修复/关闭）')
+S(2, '未测', 'MV 亨特里亚编年史3 v20 part1（0.955GB；仅目录盘点，未见运行证据）')
+S(3, '未测', 'MZ 樱子被夺走的故事 Ver2.0（1.618GB；game-compat-triage 明列未测）')
+S(4, '未测', 'MZ 不洁圣女 Unholy maiden（2.227GB；game-compat-triage 明列未测）')
+S(5, '未测', 'MV 全員寝取2-NTRエージェント（1.634GB；game-compat-triage 明列未测）')
+S(6, '部分', 'MV 种付勇者传2 demo：仅裸启通过（new-games-unity-rpg/game-compat-triage），H 注入未验')
+S(7, '未测', 'Unity IVAV -2nd Girl 12.062GB：other-engines 仅隔离复制未运行/未验收；>5GB 本轮排除')
+S(8, '已测', 'Kirikiri 被侵犯的勇者IV：game-compat-triage（裸启/旧版 P0）+ launcher-embed-fix')
+S(9, '已测', 'MV A Nursery Tale Story：game-compat-triage（裸启/H 内置宿主/关闭）')
+S(10, '已测', 'Unity A Small Village：other-engines-compat / unity-compat（真实注入与提取）')
+S(11, '已测', 'Unity IL2CPP Above The Immortality Realm：本轮 library5 裸启+H 注入通过（仅到标题页）')
+S(12, '未测', 'Unity Adelaide_Inn_v1.0（带 ReiPatcher/AutoTranslator 目录；未见运行证据）')
+S(13, '未测', 'Unity Adelaide_Remake_v1.01（带 ReiPatcher/AutoTranslator 目录；未见运行证据）')
+S(14, '未测', 'Unity Arrival of the Goddess v1.05（3.281GB；未见运行证据）')
+S(15, '已测', 'Twine Ashfall：game-compat-triage（WebFile 宿主/OCR/关闭通过）')
+S(16, '未测', 'Unity Mono CampWithMomExtend（0.578GB；未见运行证据）')
+S(17, '未测', 'Unity Mono Chona（0.810GB；未见运行证据）')
+S(18, '未测', 'Unity Mono ChristaAndTonyo（0.342GB；未见运行证据）')
+S(19, '未测', 'Godot Corrupting_your_Guild_Demo_0.3 14.435GB：>5GB 本轮排除，未见运行证据')
+S(20, '已测', 'Unity IL2CPP GALs_Naughty_Room：new-games-unity-rpg + new-unity-xunity（嵌入/标题语言页/关闭）')
+S(21, '已测', 'Godot Going Flat：godot-i18n-goingflat* / godot-safe-copy-visual（i18n 汉化画面验证）')
+S(22, '部分', 'RenPy HeroPartyMustFall：仅裸启失败（样本自带 traceback: could not find label start）；H 未验')
+S(23, '部分', 'Godot InterdimensionalTFRogueWIN：new-games-godot 仅静态（文本全在二进制资源，无可用安全副本），未真机')
+S(24, '已测', 'VX Ace LonaRPG：game-compat-triage（裸启/H 嵌入/关闭通过）')
+S(25, '已测', 'MZ Mogitate：mz-host-blackscreen / mz-recheck（黑屏根因修复+回归）')
+S(26, '部分', 'Unity Mono+Naninovel+预装ReiPatcher/AutoTranslator Mother\'s Lessons：本轮裸启通过；H 首轮 t24 被并发另一 H 窗口覆盖污染，待无并发复测')
+S(27, '已测', 'Godot ponedec-pinkie：godot-real-compat / godot-safe-copy-visual / native桥回归')
+S(28, '部分', 'Unity Mono+BepInEx Portals Of Phereon：本轮裸启通过；H 嵌入后近黑静止（P0候选，待延长/对照复现）')
+S(29, '部分', 'Godot Project Hadal：godot-real-compat 仅安全副本历史实测被闸拦（4.5+ 重压缩 p_buffer 失败），H 注入未验')
+S(30, '未测', 'Unity Mono RH2-Win64-Release（0.359GB；未见运行证据）')
+S(31, '部分', 'Godot Sachiko：godot-safe-copy-visual 仅安全副本裸启到副本窗口（OCR 仅标题栏中文），H 注入未验')
+S(32, '已测', 'VX Ace sayoko：game-compat-triage（裸启/嵌入比例/关闭通过）')
+S(33, '未测', 'Unity Mono Seasons of Loss（2.872GB；未见运行证据）')
+S(34, '未测', 'Unity Mono Seed My Wife（0.505GB；未见运行证据）')
+S(35, '已测', 'RenPy seeds-of-chaos：game-compat-triage（裸启/嵌入/关闭通过；正文未验）')
+S(36, '已测', 'Electron Sunmeadow Ranch：electron-sunmeadow*（真机启动/翻译注入/DOM/关闭）')
+S(37, '未测', 'Unity Mono Tenants_of_the_Dead_v1.08（2.434GB；未见运行证据）')
+S(38, '部分', 'Unity Mono The Lust Voyage：本轮裸启通过（菜单 OCR）；H 注入两次因其它 H 进程占用未执行，待验')
+S(39, '未测', 'Unity Mono The_Queen_v1.1（0.403GB；未见运行证据）')
+S(40, '未测', 'Unity Mono The_Rural_Homecoming_v1.0（0.418GB；未见运行证据）')
+S(41, '已测', 'RenPy TheHeroine：renpy-brokensky-theheroine（旧中文游戏回归）')
+S(42, '部分', 'Godot ZombieSurvivalGame：godot-real-compat 仅静态（PCK 文件表加密提取 0 条），未真机')
+S(43, '未测', 'MV 無知っ娘マオと堕落の街（1.494GB；game-compat-triage 明列未测）')
+S(44, '部分', 'BSScript 鬼父：game-compat-triage 仅裸启，样本自身保护认证失败；H 未测（不是产品黑屏证据）')
+S(45, '部分', 'Godot 魅魔庄园 Succubus Manor：仅静态（v1/Godot 3 安全副本被闸拦，未真机 H）')
+S(46, '已测', 'Godot 4.4.1 agent_feminine：new-games-godot / safe-copy-visual（已有真机/静态覆盖）')
+S(47, '已测', 'MZ 连公主大人也能做到：new-games-unity-rpg / mz-nw-compat（既有覆盖）')
+S(48, '已测', 'Bakin/generic 黄泉归来的索瓦蕾：new-games-vn-custom + generic-capability（真机+WOLF识别）')
+S(49, '已测', 'MZ Abyssal_Erosion：mz-nw-compat / mz-recheck（nw 兼容修复回归）')
+S(50, '已测', 'VX Ace 鲁克斯利亚遗迹：new-engines2 + vxace-blackscreen-fix（P0 修复+回归）')
+S(51, '已测', 'MV Elf of Hypnolust：new-games-unity-rpg（既有真机覆盖）')
+S(52, '已测', 'VX Ace HeNTeRia Chronicles Chap.1：new-engines2（既有覆盖）')
+S(53, '已测', 'MV Naughty Tales of Rabbits：new-games-unity-rpg（既有真机覆盖）')
+S(54, '已测', 'generic/WOLF The Ruins of Mist：new-games-vn-custom + generic-capability（既有覆盖）')
+S(55, '已测', 'RenPy BrokenSky：renpy-newgames-fix / body-verify2 / brokensky-theheroine（正文中文正证）')
+S(56, '已测', 'RenPy FromWifetoWench：renpy-newgames-fix / body-verify2（正文中文正证）')
+S(57, '已测', 'Kirikiri Kagachi：new-engines2（裸启/H 注入覆盖）')
+S(58, '已测', 'generic/pygame Millhaven：new-games-vn-custom / generic-capability（既有覆盖；>5GB 本轮排除）')
+S(59, '已测', 'Unity Mono Bastion：new-unity-xunity / bastion-*（XUnity 正文/警告页/回归，最深入样本）')
+S(60, '已测', 'Godot 3.6.2 BDCC：godot-runcopy-bdcc-warnings（启动根因修复+回归）')
+S(61, '已测', 'generic/Construct3 WebView2 Genes_of_Glory：本轮裸启+H 注入通过（菜单 OCR/关闭回主窗/残留0）')
+S(62, '已测', 'GameMaker/generic HoleDweller44：new-games-vn-custom（既有覆盖）')
+S(63, '已测', 'Godot JustanNPC：既有报告/task-114 列为已覆盖（Godot 桥/新游戏报告出现；本轮未重测）')
+S(64, '已测', 'SRPG Studio Netoria：new-engines2（裸启/H 注入/关闭）')
+S(65, '已测', 'GameMaker/generic wifes_bedroom：new-engines2 + wifes-json-tolerance（尾逗号修复+隔离验收）')
+S(66, '已测', 'generic Club Bifrost：new-games-vn-custom / generic-capability（既有覆盖）')
+S(67, '已测', 'MZ NTR Hunter：new-games-unity-rpg（P0 process is not defined 修复）+ mz-nw-compat')
+S(68, '已测', 'MV Family Legacy DLC：new-games-unity-rpg（既有真机覆盖）')
+S(69, '已测', 'MZ lioras：new-games-unity-rpg / mz-nw-compat（既有覆盖）')
+S(70, '已测', 'MZ The Milkmaid：new-games-unity-rpg（既有真机覆盖）')
+S(71, '已测', 'MZ This goddess corrupted...：new-games-unity-rpg（既有真机覆盖）')
+S(72, '已测', 'MZ The Garden of Glass：new-games-unity-rpg（既有真机覆盖；4.964GB 本次未重测）')
+S(73, '未测', 'MV My_Girlfriend_Advanced...（Sana v1.2，0.504GB；证据仅 library-paths 扫描，未见运行证据）')
+S(74, '已测', 'MZ NTR_fates_Anamnesis：new-games-unity-rpg（既有真机覆盖）')
+S(75, '已测', 'Godot 4.7.1 Mono Byte - Desktop Pet：godot-run-copy-sidecar + new-games-godot（Mono 旁置修复/真机）')
+S(76, '已测', 'Godot 4.7.2 Mobhent：godot-native-bridge-m4 + new-games-godot（真机/原生回填）')
+S(77, '已测', 'MZ PokeBreeder：new-games-unity-rpg（既有真机覆盖）')
+S(78, '已测', 'MZ RJ01534777：new-games-unity-rpg（既有真机覆盖）')
+S(79, '已测', 'Godot The Perfect Pair Shall Rise：既有报告/task-114 列为已覆盖（本轮未重测）')
+S(80, '已测', 'MZ Whispers of the Dark Elf：new-games-unity-rpg（既有真机覆盖）')
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--lib', default=DEFAULT_LIB)
+    ap.add_argument('--json', default='')
+    a = ap.parse_args()
+    with open(a.lib, 'r', encoding='utf-8') as f:
+        lib = json.load(f)
+    assert len(lib) == 80, f'H 库应为 80 条，实际 {len(lib)}'
+    assert len(STATUS) == 80 and all(i in STATUS for i in range(1, 81)), '状态映射必须覆盖 1..80'
+    rows = []
+    for i, g in enumerate(lib, 1):
+        st, note = STATUS[i]
+        rows.append({'n': i, 'title': g.get('Title', ''), 'engineId': g.get('EngineId', ''), 'engineName': g.get('EngineName', ''),
+                     'status': st, 'note': note, 'exePath': g.get('ExePath', '')})
+    counts = {s: sum(1 for r in rows if r['status'] == s) for s in ('已测', '部分', '未测')}
+    assert sum(counts.values()) == 80
+    md = ['# H 安装版 library 80 条覆盖清单（只读盘点）', '',
+          '- 来源：`H:\\Game\\Other\\GTBox\\data\\library.json`（只读；80 条，ExePath 均存在）；未修改库、原件或 H 数据。',
+          '- 判定口径：**已测**=既有 `docs/evidence/*2026-12-21/22*.md` 或本轮有真实启动/注入证据；**部分**=仅裸启、仅静态提取/安全副本诊断、或本轮受并发污染待复测（均不等于通过）；**未测**=未见运行证据（引擎分类来自库内 EngineId/EngineName，不代表已实测验证）。',
+          '- 统计：已测 **%d** / 部分 **%d** / 未测 **%d**（合计 80）。' % (counts['已测'], counts['部分'], counts['未测']), '',
+          '## 未测（%d）' % counts['未测'], '', '| # | 引擎 | 标题 | 说明 |', '|---|---|---|---|']
+    for st in ('未测', '部分', '已测'):
+        if st != '未测':
+            md += ['', '## %s（%d）' % (st, counts[st]), '', '| # | 引擎 | 标题 | 判定依据 / 备注 |', '|---|---|---|---|']
+        for r in rows:
+            if r['status'] == st:
+                title = r['title'].replace('|', '\\|')
+                note = r['note'].replace('|', '\\|')
+                md.append('| %d | %s | %s | %s |' % (r['n'], r['engineId'], title, note))
+    md += ['', '> 备注：本清单只做证据对照；`部分` 项与未测项均不应在发布说明中写成已测通过。']
+    out_md = os.path.join(HERE, 'coverage.md')
+    with open(out_md, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(md) + '\n')
+    if a.json:
+        os.makedirs(os.path.dirname(os.path.abspath(a.json)), exist_ok=True)
+        with open(a.json, 'w', encoding='utf-8') as f:
+            json.dump({'source': a.lib, 'counts': counts, 'games': rows}, f, ensure_ascii=False, indent=2)
+    print('coverage.md written; counts=%s' % counts)
+
+if __name__ == '__main__':
+    main()

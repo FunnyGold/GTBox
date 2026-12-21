@@ -4,7 +4,8 @@ param(
     [Parameter(Mandatory = $true)][string]$Key,
     [int]$TimeoutSec = 150,
     [double]$ObserveUntilSec = -1,
-    [int]$ScanOnly = 0
+    [int]$ScanOnly = 0,
+    [string]$HostExePath = ''
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
@@ -110,7 +111,9 @@ function Ocr([string]$png, [string]$lang) {
 }
 function Get-GameWindow {
     # 只按 PID 枚举 GTBox 顶层窗（不遍历全部桌面窗口读取标题，避免被其它无响应窗口阻塞）
-    $gt = Get-Process -Name GTBox -ErrorAction SilentlyContinue | Sort-Object StartTime -Descending | Select-Object -First 1
+    $gt = Get-Process -Name GTBox -ErrorAction SilentlyContinue
+    if ($HostExePath) { $gt = @($gt | Where-Object { $_.Path -and ($_.Path -ieq $HostExePath) }) }
+    $gt = @($gt) | Sort-Object StartTime -Descending | Select-Object -First 1
     if (-not $gt) { return $null }
     $hLong = [DriveNative]::FindHost([int]$gt.Id)
     if ($hLong -eq 0) { return $null }
@@ -249,7 +252,7 @@ try {
             Start-Sleep -Milliseconds 1000
         }
     } elseif ($Key -eq 'wife2wench') {
-        $phase = 0; $clickAfter = 0; $successAt = -1.0; $lastClick = -100.0
+        $phase = 0; $clickAfter = 0; $successAt = -1.0; $lastClick = -100.0; $nameHit = -1.0
         while ($script:sw.Elapsed.TotalSeconds -lt $TimeoutSec) {
             $st = Get-GameWindow
             if (-not $st) { Start-Sleep -Milliseconds 250; continue }
@@ -310,10 +313,21 @@ try {
                 continue
             }
             if ($phase -eq 3) {
+                $txt = $zh + ' ' + $en
+                if ($txt -match '翡翠少女|请输入你的名字|请输入那位') {
+                    if ($nameHit -lt 0) { $nameHit = $t; Note ("  判定：此前漏翻的名称屏已显示中文 OCR（t+{0:0.00}s）：{1}" -f $t, $zh) }
+                    if ($ObserveUntilSec -gt 0 -and $t -lt $ObserveUntilSec) { Start-Sleep -Milliseconds 2500; continue }
+                    break
+                }
                 # 命中第一句后继续真实点击 10 秒，捕捉带角色名的后续 say 中文帧，然后冻结在最后一句供宿主 observed 截图
                 if ($t -lt ($successAt + 10.0)) {
                     if (($t - $lastClick) -gt 1.7) { ClickRel $shot 0.25 0.35; $lastClick = $t }
                     Start-Sleep -Milliseconds 800; continue
+                }
+                # 名称屏回归：继续点击到角色创建结束（约 7 句），命中名称屏中文即冻结
+                if ($t -lt ($successAt + 55.0)) {
+                    if (($t - $lastClick) -gt 1.9) { ClickRel $shot 0.25 0.35; $lastClick = $t }
+                    Start-Sleep -Milliseconds 900; continue
                 }
                 if ($ObserveUntilSec -gt 0 -and $t -lt $ObserveUntilSec) { Start-Sleep -Milliseconds 2500; continue }
                 break

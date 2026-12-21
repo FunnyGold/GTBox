@@ -1,0 +1,7 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch RANCH Graphics Dev Tools A game by Chunchunmaru Dev • patreoncom/ctChunchunmaruDev
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	962	303	318	64	RANCH
+BOX	1495	770	62	13	Graphics
+BOX	1490	812	67	10	Dev Tools
+BOX	580	852	431	12	A game by Chunchunmaru Dev • patreoncom/ctChunchunmaruDev

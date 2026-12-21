@@ -1,0 +1,7 @@
+ENGINE=en-US
+TEXT=Sun meadow Ranch SUNMEADO\NT RANCHO •unmeadow Ranch • • patreoncom/ctChunchunmaruDev -H-E%XR
+BOX	38	11	101	9	Sun meadow Ranch
+BOX	320	299	982	70	SUNMEADO\NT RANCHO
+BOX	706	581	134	20	•unmeadow Ranch •
+BOX	725	852	232	12	• patreoncom/ctChunchunmaruDev
+BOX	1468	808	89	16	-H-E%XR

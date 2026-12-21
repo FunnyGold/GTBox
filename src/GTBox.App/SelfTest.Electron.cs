@@ -81,10 +81,12 @@ public static partial class SelfTest
             var tpl = ElectronAdapter.ExtractTemplateUiTexts(sampleJs, new ExtractionOptions());
             Check("Electron模板UI：提取innerHTML块文本与短按钮标签（Continue/Support）",
                 tpl.Contains("Thank you for playing!") && tpl.Contains("Continue") && tpl.Contains("Support on Patreon") &&
-                tpl.Any(t => t.StartsWith("Follow the development on Patreon to see")),
+                tpl.Any(t => t.StartsWith("Follow the development on Patreon to see")) &&
+                tpl.Contains("A GAME BY DEV · v0.38.2"),
                 string.Join(" | ", tpl));
-            Check("Electron模板UI：跳插值行/样式、内联标签并入整句",
-                !tpl.Any(t => t.Contains("${xn}") || t.Contains("display:flex") || t.Contains("<b")),
+            var dynTpl = ElectronAdapter.ExtractTemplateUiTexts("const s=`Hello ${who}, welcome home!`;const h=`<div>Hi ${who}</div>`;", new ExtractionOptions());
+            Check("Electron模板UI：跳未解析插值/样式、内联标签并入整句",
+                !tpl.Any(t => t.Contains("${xn}") || t.Contains("display:flex") || t.Contains("<b")) && dynTpl.Count == 0,
                 $"{tpl.Count} 条");
 
             // ── 写回：备份 + 重打包 + 原子替换 ──

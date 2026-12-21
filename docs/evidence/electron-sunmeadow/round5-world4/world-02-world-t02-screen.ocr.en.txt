@@ -1,0 +1,8 @@
+ENGINE=en-US
+TEXT=Sun meadow Ranch SUNMEADOW = Ranch.' Okd2:34 • patreoncom/ctChunchunmaruDev RANCH -H-E%XR
+BOX	38	11	101	9	Sun meadow Ranch
+BOX	320	303	600	66	SUNMEADOW
+BOX	603	579	284	22	= Ranch.' Okd2:34
+BOX	725	852	232	12	• patreoncom/ctChunchunmaruDev
+BOX	962	303	318	64	RANCH
+BOX	1468	808	89	16	-H-E%XR

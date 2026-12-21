@@ -1,0 +1,8 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch SUNMEADO\IV H-åå (GTnlJEtl • patreoncom/ctChunchunmaruDev RANCH -H-E%XR
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	320	303	600	88	SUNMEADO\IV
+BOX	870	656	30	14	H-åå
+BOX	589	850	368	14	(GTnlJEtl • patreoncom/ctChunchunmaruDev
+BOX	962	303	318	64	RANCH
+BOX	1468	808	89	16	-H-E%XR

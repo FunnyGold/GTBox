@@ -1,4 +1,4 @@
-# GTBox Godot Native Bridge POC M6（实验，不接入默认构建）
+# GTBox Godot Native Bridge POC M7（实验，不接入默认构建）
 
 本目录只存放 clean-room 自研的可验证原型，不复制任何商业或 GPL 组件。**实验代码，未接入主产品/默认构建/发布流程。**
 
@@ -15,6 +15,7 @@
   - CLI：`python controller.py --game <隔离game.exe> --map-file <utf8.map> --state-dir <freshdir> --game-args "--windowed --resolution 1024x576" --run-ms 9000`。输出 state_dir/report 路径/摘要；成功0失败1。
   - 状态目录由调用方提供时须不含旧 receipt/capture/report/control；默认 `tempfile.mkdtemp(prefix="gtbox-godot-bridge-")`。所有文件留在调用方目录，不写注册表/主产品目录。
   - **自检**：`python -m unittest -v test_controller`（4 tests：未知桶拒绝、缺失map拒绝、start→running→stop clean+控制/参数校验、hooks_skipped拒绝并停进程；使用 FakePopen，不启动真实游戏）。真实自检证据见 `tools/compat-godot-native/evidence/m6/pone-controller`（pone4.6 + m4-460-auto-zh.map）。
+  - **M7 真实回归（controller.py/二进制未改动）**：同一最终 controller 依次跑通三个精确桶——pone4.6（M6：181捕获/1应用）、Mobhent4.7.2（`m4-472-clock-zh.map`，run16s：78捕获/34应用：`08:00 上午`23次+`9月1日 星期一 上午`11次，stop clean）、GoingFlat4.4.1（`m5-441-onboard-zh.map`，run20s：32捕获/1应用 `[GTBOX-441] 你是否已年满18周岁？`，stop clean）。两轮M7均 `hooks_installed=true,target_alive=true`→写stop.control→exit0→`module_unloaded/alive_after_unload/unload_worker_clean=true`。证据 `tools/compat-godot-native/evidence/m7`；报告 `docs/evidence/godot-native-bridge-m7-2026-12-22.md`。
   - **局限/shortcut**：仅Windows；只包装固定三桶；控制文件50ms轮询而非内核事件；控制器若被强杀不会代替 injector安全卸载；无服务守护/HTTP/RPC/真实Provider；仍未解决产品级主线程安装与签名。未来GTBox接入建议由宿主管理会话对象与状态目录，仅显式实验开关启用，非默认路径。
 
 - `src/shm_ring.h`：自有共享内存布局（magic `GTB3`，1024×576B 有界无锁环，header4096B，8 条 UTF-8 映射配置，总映射1MiB），注入器与 DLL 共用，`static_assert` 锁布局。

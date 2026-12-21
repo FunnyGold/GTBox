@@ -1,0 +1,9 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch SUNMEADOW L RANCH Ranet' • H-åå -H-E%XR (GTj!lJEtl • patreon.com/c/ChunchunmaruDev
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	320	303	666	64	SUNMEADOW L
+BOX	962	303	318	64	RANCH
+BOX	796	588	46	13	Ranet' •
+BOX	870	657	30	14	H-åå
+BOX	1468	808	89	16	-H-E%XR
+BOX	589	850	367	14	(GTj!lJEtl • patreon.com/c/ChunchunmaruDev

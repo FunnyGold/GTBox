@@ -1,0 +1,7 @@
+ENGINE=en-US
+TEXT=Sun meadow Ranch SUNMEADO\iV RANCH Sunmeåd6üJ Ranch • 0:02:34 • patreoncom/c/ChunchunmaruDev -H-E%XR
+BOX	38	11	101	9	Sun meadow Ranch
+BOX	320	294	960	75	SUNMEADO\iV RANCH
+BOX	712	586	175	15	Sunmeåd6üJ Ranch • 0:02:34
+BOX	725	852	232	12	• patreoncom/c/ChunchunmaruDev
+BOX	1468	808	89	16	-H-E%XR

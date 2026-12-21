@@ -1,0 +1,14 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch SUNMEADOW RANCH 、 羞过巛@过0 继 续 游 戏 试 ] 阳 光 牧 新 的 旅 程 Space 开 始 会 game Chunchunmaru Dev 。 patreon.com/ctChunchunmaruDev Graphics Dev Toals 日 不 詒 中 文
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	320	303	960	64	SUNMEADOW RANCH
+BOX	447	545	405	56	、 羞过巛@过0 继 续 游 戏
+BOX	783	589	70	13	试 ] 阳 光 牧
+BOX	749	615	102	25	新 的 旅 程
+BOX	814	657	40	12	Space
+BOX	870	657	28	13	开 始
+BOX	580	852	431	12	会 game Chunchunmaru Dev 。 patreon.com/ctChunchunmaruDev
+BOX	1495	770	62	13	Graphics
+BOX	1490	812	67	10	Dev Toals
+BOX	1425	851	39	12	日 不 詒
+BOX	1527	851	26	12	中 文

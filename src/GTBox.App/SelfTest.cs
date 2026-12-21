@@ -594,9 +594,40 @@ public static partial class SelfTest
             }
         };
         var legacyPlan = RenpyTranslationOverlay.PlanForProject(noiseEntry, legacy);
-        Check("Ren'Py 旧项目防污染：历史颜色/路径条目在回写阶段也被拒绝",
+        Check("Ren'Py 旧项目防污染：历史颜色/路径条目在回写阶段也被拒绝", 
             legacyPlan.SayEntries == 0 && legacyPlan.StringEntries == 0 && legacyPlan.SkippedInvalid == 2 && legacyPlan.Content.Length == 0,
             $"invalid={legacyPlan.SkippedInvalid}");
+
+        // 非 say 自定义 screen/名称屏：直接 text 常量与 renpy.input 提示进入 runtime 字典；拼接表达式/普通 say 不混入。
+        var rtg = Path.Combine(root, "RenpyRuntimeGame");
+        var rtDir = Path.Combine(rtg, "game");
+        Directory.CreateDirectory(rtDir);
+        var rtScript = string.Join("\n", new[]
+        {
+            "screen demo():",
+            "    text \"Enabled!\" color \"#fff\"",
+            "    text \"[x] \" + suffix",
+            "label start:",
+            "    $ n = renpy.input(\"Enter your name:\")",
+            "    e \"Hello\"",
+            ""
+        });
+        File.WriteAllText(Path.Combine(rtDir, "script.rpy"), rtScript, new UTF8Encoding(false));
+        File.WriteAllText(Path.Combine(rtg, "game.exe"), "MZ");
+        var rtEntry = new GameEntry { Id = "test-renpy-rt", ExePath = Path.Combine(rtg, "game.exe"), RootDir = rtg, EngineId = "renpy", EngineName = "Ren'Py", Title = "RenpyRuntime" };
+        var rtExtract = adapter.Extract(rtEntry, new ExtractionOptions(), null, CancellationToken.None);
+        var rtOriginals = rtExtract.Segments.Where(s => s.Kind == "runtime").Select(s => s.Original).ToList();
+        Check("Ren'Py screen/input：直接 text 常量与 renpy.input 提示进 runtime，拼接不收",
+            rtOriginals.Count == 2 && rtOriginals.Contains("Enabled!") && rtOriginals.Contains("Enter your name:"),
+            "runtime=" + string.Join(" | ", rtOriginals));
+        var rtProject = new TranslationProject { GameId = rtEntry.Id, GameTitle = "RenpyRuntime", EngineId = "renpy", Segments = rtExtract.Segments };
+        foreach (var s in rtProject.Segments) s.Translated = "译:" + s.Original;
+        var rtPlan = RenpyTranslationOverlay.PlanForProject(rtEntry, rtProject);
+        Check("Ren'Py screen/input：runtime 进独立字典 + Text/renpy.input 钩子，不混入 say/strings",
+            rtPlan.RuntimeEntries == 2 && rtPlan.SayEntries == 1 && rtPlan.StringEntries == 0 &&
+            rtPlan.Content.Contains("_gtbox_rt_translations") && rtPlan.Content.Contains("_gtbox_text_init_rt") && rtPlan.Content.Contains("_gtbox_input_rt") &&
+            !rtPlan.Content.Contains("[x] "),
+            $"say={rtPlan.SayEntries} strings={rtPlan.StringEntries} runtime={rtPlan.RuntimeEntries}");
 
         // 游戏自带 tl/None 已注册的字符串不能重复声明（FromWifetoWench P0：Quit already exists）。
         var tlNone = Path.Combine(noiseGameDir, "tl", "None");

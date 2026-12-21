@@ -1,0 +1,6 @@
+ENGINE=en-US
+TEXT=GT Sun meadow Ranch They just before he left. Since then, their marriage lived on phone screens and one visit a month.
+BOX	1505	45	26	14	GT
+BOX	7	62	102	17	Sun meadow Ranch
+BOX	103	764	871	81	They just before he left. Since then, their marriage lived on phone screens and
+BOX	106	849	177	27	one visit a month.

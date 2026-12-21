@@ -1,0 +1,4 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch For five years, Ethan worked in the city far from home, far from Claire, his wife.
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	76	792	824	18	For five years, Ethan worked in the city far from home, far from Claire, his wife.

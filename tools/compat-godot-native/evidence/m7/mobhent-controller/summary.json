@@ -1,0 +1,572 @@
+{
+  "schema": 1,
+  "capture_file": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m7\\mobhent-controller\\capture.jsonl",
+  "total_events": 78,
+  "text_applied_events": 34,
+  "bad_or_other_events": 0,
+  "readable_true": 78,
+  "readable_false": 0,
+  "nonempty_events": 55,
+  "empty_string_events": 23,
+  "unique_nonempty_texts": 22,
+  "by_hook": {
+    "Label::set_text": 78
+  },
+  "by_thread": {
+    "42672": 78
+  },
+  "unique_texts": [
+    {
+      "text": "08:00",
+      "count": 23,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 103548828,
+      "this": "0x2BD5EA949C0"
+    },
+    {
+      "text": "Monday, 1 September · morning",
+      "count": 11,
+      "length": 30,
+      "first_call_index": null,
+      "first_tick_ms": 103548843,
+      "this": "0x2BD5EB572F0"
+    },
+    {
+      "text": "Tap anywhere or pull the bar up",
+      "count": 2,
+      "length": 31,
+      "first_call_index": null,
+      "first_tick_ms": 103548843,
+      "this": "0x2BD59253060"
+    },
+    {
+      "text": "Drag icons around. Drop one on another to make a folder.",
+      "count": 1,
+      "length": 56,
+      "first_call_index": null,
+      "first_tick_ms": 103548359,
+      "this": "0x2BD5F31D100"
+    },
+    {
+      "text": "CHAT",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 103548375,
+      "this": "0x2BD5E99F050"
+    },
+    {
+      "text": "GALLERY",
+      "count": 1,
+      "length": 7,
+      "first_call_index": null,
+      "first_tick_ms": 103548406,
+      "this": "0x2BD5EE01570"
+    },
+    {
+      "text": "FEED",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 103548406,
+      "this": "0x2BD5E97D5F0"
+    },
+    {
+      "text": "CHAPTERS",
+      "count": 1,
+      "length": 8,
+      "first_call_index": null,
+      "first_tick_ms": 103548406,
+      "this": "0x2BD5EC58C00"
+    },
+    {
+      "text": "SAVES",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 103548406,
+      "this": "0x2BD5FEAD430"
+    },
+    {
+      "text": "COMMUNITY",
+      "count": 1,
+      "length": 9,
+      "first_call_index": null,
+      "first_tick_ms": 103548406,
+      "this": "0x2BD5E936350"
+    },
+    {
+      "text": "SHOPPING",
+      "count": 1,
+      "length": 8,
+      "first_call_index": null,
+      "first_tick_ms": 103548406,
+      "this": "0x2BD60731370"
+    },
+    {
+      "text": "SYSTEM",
+      "count": 1,
+      "length": 6,
+      "first_call_index": null,
+      "first_tick_ms": 103548406,
+      "this": "0x2BD5F91C860"
+    },
+    {
+      "text": "GAMES",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 103548406,
+      "this": "0x2BD5F91E2E0"
+    },
+    {
+      "text": "RELATIONS",
+      "count": 1,
+      "length": 9,
+      "first_call_index": null,
+      "first_tick_ms": 103548406,
+      "this": "0x2BD604589E0"
+    },
+    {
+      "text": "1",
+      "count": 1,
+      "length": 1,
+      "first_call_index": null,
+      "first_tick_ms": 103548812,
+      "this": "0x2BD6045F520"
+    },
+    {
+      "text": "OPEN APPS",
+      "count": 1,
+      "length": 9,
+      "first_call_index": null,
+      "first_tick_ms": 103548828,
+      "this": "0x2BD60436E30"
+    },
+    {
+      "text": "Nothing opened yet",
+      "count": 1,
+      "length": 18,
+      "first_call_index": null,
+      "first_tick_ms": 103548828,
+      "this": "0x2BD5E7A2100"
+    },
+    {
+      "text": "4G",
+      "count": 1,
+      "length": 2,
+      "first_call_index": null,
+      "first_tick_ms": 103548828,
+      "this": "0x2BD5EA94040"
+    },
+    {
+      "text": "18+",
+      "count": 1,
+      "length": 3,
+      "first_call_index": null,
+      "first_tick_ms": 103548843,
+      "this": "0x2BD592539F0"
+    },
+    {
+      "text": "This game contains sexual content, explicit images and adult themes, including infidelity and NTR. It is intended for adults only. Infidelity and NTR are optional — your choices decide whether they happen.",
+      "count": 1,
+      "length": 207,
+      "first_call_index": null,
+      "first_tick_ms": 103548843,
+      "this": "0x2BD59254380"
+    },
+    {
+      "text": "All characters are fictional and 18 years of age or older. Any resemblance to real people is coincidental.",
+      "count": 1,
+      "length": 106,
+      "first_call_index": null,
+      "first_tick_ms": 103548843,
+      "this": "0x2BD59254D10"
+    },
+    {
+      "text": "By continuing, you confirm that you are at least 18 years old (or the age of majority where you live) and that viewing such content is legal for you.",
+      "count": 1,
+      "length": 149,
+      "first_call_index": null,
+      "first_tick_ms": 103548843,
+      "this": "0x2BD592526D0"
+    }
+  ],
+  "applied_events": [
+    {
+      "seq": 32,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103548828,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EA949C0",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 34,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103548828,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EA949C0",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 41,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103548843,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB56970",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 43,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103548843,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB572F0",
+      "map_index": 1,
+      "length": 25,
+      "text": "9月1日 星期一 上午"
+    },
+    {
+      "seq": 53,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103549953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EA949C0",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 55,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103549953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB56970",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 57,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103549953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB572F0",
+      "map_index": 1,
+      "length": 25,
+      "text": "9月1日 星期一 上午"
+    },
+    {
+      "seq": 59,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103550953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EA949C0",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 61,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103550953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB56970",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 63,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103550953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB572F0",
+      "map_index": 1,
+      "length": 25,
+      "text": "9月1日 星期一 上午"
+    },
+    {
+      "seq": 65,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103551953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EA949C0",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 67,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103551953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB56970",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 69,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103551953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB572F0",
+      "map_index": 1,
+      "length": 25,
+      "text": "9月1日 星期一 上午"
+    },
+    {
+      "seq": 71,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103552953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EA949C0",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 73,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103552953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB56970",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 75,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103552953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB572F0",
+      "map_index": 1,
+      "length": 25,
+      "text": "9月1日 星期一 上午"
+    },
+    {
+      "seq": 77,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103553953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EA949C0",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 79,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103553953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB56970",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 81,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103553953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB572F0",
+      "map_index": 1,
+      "length": 25,
+      "text": "9月1日 星期一 上午"
+    },
+    {
+      "seq": 83,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103554953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EA949C0",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 85,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103554953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB56970",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 87,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103554953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB572F0",
+      "map_index": 1,
+      "length": 25,
+      "text": "9月1日 星期一 上午"
+    },
+    {
+      "seq": 89,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103555953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EA949C0",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 91,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103555953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB56970",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 93,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103555953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB572F0",
+      "map_index": 1,
+      "length": 25,
+      "text": "9月1日 星期一 上午"
+    },
+    {
+      "seq": 95,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103556953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EA949C0",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 97,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103556953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB56970",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 99,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103556953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB572F0",
+      "map_index": 1,
+      "length": 25,
+      "text": "9月1日 星期一 上午"
+    },
+    {
+      "seq": 101,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103557953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EA949C0",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 103,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103557953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB56970",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 105,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103557953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB572F0",
+      "map_index": 1,
+      "length": 25,
+      "text": "9月1日 星期一 上午"
+    },
+    {
+      "seq": 107,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103558953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EA949C0",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 109,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103558953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB56970",
+      "map_index": 0,
+      "length": 12,
+      "text": "08:00 上午"
+    },
+    {
+      "seq": 111,
+      "pid": 44936,
+      "tid": 42672,
+      "tick_ms": 103558953,
+      "hook": "Label::set_text",
+      "this": "0x2BD5EB572F0",
+      "map_index": 1,
+      "length": 25,
+      "text": "9月1日 星期一 上午"
+    }
+  ]
+}

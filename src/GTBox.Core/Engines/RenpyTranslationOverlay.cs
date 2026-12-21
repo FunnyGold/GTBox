@@ -10,10 +10,11 @@ public sealed class RenpyOverlayPlan
     public string Content { get; init; } = "";
     public int SayEntries { get; init; }
     public int StringEntries { get; init; }
+    public int RuntimeEntries { get; init; }
     public int SkippedExisting { get; init; }
     public int SkippedInvalid { get; init; }
     public int SkippedSame { get; init; }
-    public int TotalEntries => SayEntries + StringEntries;
+    public int TotalEntries => SayEntries + StringEntries + RuntimeEntries;
     public bool NeedsWrite => Content.Length > 0;
 }
 
@@ -142,6 +143,7 @@ public static class RenpyTranslationOverlay
         var say = new Dictionary<string, string>(StringComparer.Ordinal);
         var strings = new List<(string Old, string New)>();
         var seenStrings = new HashSet<string>(StringComparer.Ordinal);
+        var runtimeTexts = new Dictionary<string, string>(StringComparer.Ordinal);
         int skippedExisting = 0, skippedInvalid = 0, skippedSame = 0;
 
         foreach (var s in project.Segments)
@@ -155,6 +157,7 @@ public static class RenpyTranslationOverlay
                 continue;
             }
             bool isUi = string.Equals(s.Kind, "ui", StringComparison.OrdinalIgnoreCase);
+            bool isRuntime = string.Equals(s.Kind, "runtime", StringComparison.OrdinalIgnoreCase);
             bool isCompiledOrigin = s.File.StartsWith("rpyc|", StringComparison.OrdinalIgnoreCase);
             if (isUi)
             {
@@ -172,6 +175,17 @@ public static class RenpyTranslationOverlay
                 }
                 strings.Add((original, translated));
             }
+            else if (isRuntime)
+            {
+                // 屏幕/输入常量：源码字面量需还原为运行时 Python 字符串。
+                var runtimeOriginal = RenpyAdapter.DecodePyLiteral(original);
+                if (!RenpyAdapter.IsSafeOverlayText(runtimeOriginal, markedUi: false))
+                {
+                    skippedInvalid++;
+                    continue;
+                }
+                if (!runtimeTexts.ContainsKey(runtimeOriginal)) runtimeTexts[runtimeOriginal] = translated;
+            }
             else
             {
                 // 松散/归档 .rpy 的 say/menu 文本是源码字面量，要还原成 Ren'Py 运行时 what；
@@ -187,13 +201,15 @@ public static class RenpyTranslationOverlay
         }
 
         var sb = new StringBuilder();
-        if (say.Count > 0 || strings.Count > 0)
+        if (say.Count > 0 || strings.Count > 0 || runtimeTexts.Count > 0)
         {
             sb.Append(Header).Append('\n');
             sb.Append("# 对白/选项译文 = ").Append(say.Count).Append(" 条（config.say_menu_text_filter，启动后生效）; ");
             sb.Append("界面字符串 = ").Append(strings.Count).Append(" 条（translate ").Append(lang).Append(" strings）\n");
+            if (runtimeTexts.Count > 0) sb.Append("# 屏幕/输入运行时常量 = ").Append(runtimeTexts.Count).Append(" 条（Text/renpy.input 钩子）\n");
             AppendLanguageSwitch(sb, lang);
             if (say.Count > 0) AppendSayFilter(sb, say);
+            if (runtimeTexts.Count > 0) AppendRuntimeTexts(sb, runtimeTexts);
             if (strings.Count > 0)
             {
                 sb.Append("translate ").Append(lang).Append(" strings:\n");
@@ -206,6 +222,7 @@ public static class RenpyTranslationOverlay
             Content = sb.ToString(),
             SayEntries = say.Count,
             StringEntries = strings.Count,
+            RuntimeEntries = runtimeTexts.Count,
             SkippedExisting = skippedExisting,
             SkippedInvalid = skippedInvalid,
             SkippedSame = skippedSame,
@@ -234,6 +251,42 @@ public static class RenpyTranslationOverlay
         sb.Append("    new \"").Append(Escape(newText)).Append("\"\n");
     }
 
+    private static void AppendRuntimeTexts(StringBuilder sb, Dictionary<string, string> map)
+    {
+        sb.Append("init 999 python:\n");
+        sb.Append("    _gtbox_rt_translations = {\n");
+        foreach (var (k, v) in map)
+            sb.Append("        \"").Append(Escape(k)).Append("\": \"").Append(Escape(v)).Append("\",\n");
+        sb.Append("    }\n");
+        // 非 say 文本（screen text/textbutton/label、renpy.input 提示）不走 say_menu_text_filter，也不在 _() 自动翻译里。
+        // 最小钩子：只对精确命中字典的 Text 文本与 renpy.input prompt 做替换；不命中保持原值。
+        sb.Append("    try:\n");
+        sb.Append("        import renpy.text.text as _gtbox_tm\n");
+        sb.Append("        _gtbox_text_cls = _gtbox_tm.Text\n");
+        sb.Append("        if not getattr(_gtbox_text_cls, \"_gtbox_rt_patched\", False):\n");
+        sb.Append("            _gtbox_text_init = _gtbox_text_cls.__init__\n");
+        sb.Append("            def _gtbox_text_init_rt(self, text, *args, **kwargs):\n");
+        sb.Append("                if isinstance(text, str):\n");
+        sb.Append("                    text = _gtbox_rt_translations.get(text, text)\n");
+        sb.Append("                _gtbox_wf = globals().get(\"_gtbox_wrap_font\")\n");
+        sb.Append("                if _gtbox_wf is not None and kwargs.get(\"font\"):\n");
+        sb.Append("                    kwargs[\"font\"] = _gtbox_wf(kwargs[\"font\"])\n");
+        sb.Append("                _gtbox_text_init(self, text, *args, **kwargs)\n");
+        sb.Append("            _gtbox_text_cls.__init__ = _gtbox_text_init_rt\n");
+        sb.Append("            _gtbox_text_cls._gtbox_rt_patched = True\n");
+        sb.Append("    except Exception:\n");
+        sb.Append("        pass\n");
+        sb.Append("    try:\n");
+        sb.Append("        _gtbox_orig_renpy_input = renpy.input\n");
+        sb.Append("        def _gtbox_input_rt(prompt=\"\", *args, **kwargs):\n");
+        sb.Append("            if isinstance(prompt, str):\n");
+        sb.Append("                prompt = _gtbox_rt_translations.get(prompt, prompt)\n");
+        sb.Append("            return _gtbox_orig_renpy_input(prompt, *args, **kwargs)\n");
+        sb.Append("        renpy.input = _gtbox_input_rt\n");
+        sb.Append("    except Exception:\n");
+        sb.Append("        pass\n\n");
+    }
+
     private static void AppendSayFilter(StringBuilder sb, Dictionary<string, string> map)
     {
         // init 999：晚于游戏自己的 init python（通常 priority 0）赋值，包装游戏已有 filter 而不是覆盖丢失。
@@ -256,21 +309,27 @@ public static class RenpyTranslationOverlay
         // 非 CJK 仍用游戏原字体，CJK 区间改用中文字体；不改游戏任何原脚本/字体文件。
         sb.Append("    import os as _gtbox_os\n");
         sb.Append("    _gtbox_cjk = \"gtbox_cjk_font.ttf\"\n");
+        sb.Append("    _gtbox_font_cache = {}\n");
+        sb.Append("    def _gtbox_wrap_font(_gtbox_of):\n");
+        sb.Append("        try:\n");
+        sb.Append("            if not isinstance(_gtbox_of, str) or not _gtbox_of: return _gtbox_of\n");
+        sb.Append("            if not _gtbox_os.path.exists(_gtbox_os.path.join(config.gamedir, _gtbox_cjk)): return _gtbox_of\n");
+        sb.Append("            if _gtbox_of not in _gtbox_font_cache:\n");
+        sb.Append("                _gtbox_fg = FontGroup()\n");
+        sb.Append("                _gtbox_fg.add(_gtbox_cjk, 0x2E80, 0x9FFF)\n");
+        sb.Append("                _gtbox_fg.add(_gtbox_cjk, 0xF900, 0xFAFF)\n");
+        sb.Append("                _gtbox_fg.add(_gtbox_cjk, 0xFF00, 0xFFEF)\n");
+        sb.Append("                _gtbox_fg.add(_gtbox_of, None, None)\n");
+        sb.Append("                _gtbox_font_cache[_gtbox_of] = _gtbox_fg\n");
+        sb.Append("            return _gtbox_font_cache[_gtbox_of]\n");
+        sb.Append("        except Exception:\n");
+        sb.Append("            return _gtbox_of\n");
         sb.Append("    if _gtbox_os.path.exists(_gtbox_os.path.join(config.gamedir, _gtbox_cjk)):\n");
-        sb.Append("        _gtbox_font_cache = {}\n");
-        sb.Append("        for _gtbox_sn in (\"default\", \"say_dialogue\", \"say_label\", \"say_thought\", \"namebox\", \"namebox_label\", \"input\", \"button_text\", \"choice_button_text\", \"choice_label\", \"nvl_dialogue\", \"notify_text\", \"menu_text\"):\n");
+        sb.Append("        for _gtbox_sn in (\"default\", \"say_dialogue\", \"say_label\", \"say_thought\", \"namebox\", \"namebox_label\", \"input\", \"input_prompt\", \"button_text\", \"choice_button_text\", \"choice_label\", \"nvl_dialogue\", \"notify_text\", \"menu_text\"):\n");
         sb.Append("            try:\n");
         sb.Append("                _gtbox_st = getattr(style, _gtbox_sn)\n");
         sb.Append("                _gtbox_of = getattr(_gtbox_st, \"font\", None)\n");
-        sb.Append("                if _gtbox_of and isinstance(_gtbox_of, str):\n");
-        sb.Append("                    if _gtbox_of not in _gtbox_font_cache:\n");
-        sb.Append("                        _gtbox_fg = FontGroup()\n");
-        sb.Append("                        _gtbox_fg.add(_gtbox_cjk, 0x2E80, 0x9FFF)\n");
-        sb.Append("                        _gtbox_fg.add(_gtbox_cjk, 0xF900, 0xFAFF)\n");
-        sb.Append("                        _gtbox_fg.add(_gtbox_cjk, 0xFF00, 0xFFEF)\n");
-        sb.Append("                        _gtbox_fg.add(_gtbox_of, None, None)\n");
-        sb.Append("                        _gtbox_font_cache[_gtbox_of] = _gtbox_fg\n");
-        sb.Append("                    _gtbox_st.font = _gtbox_font_cache[_gtbox_of]\n");
+        sb.Append("                _gtbox_st.font = _gtbox_wrap_font(_gtbox_of)\n");
         sb.Append("            except Exception:\n");
         sb.Append("                pass\n\n");
     }
@@ -360,6 +419,7 @@ public static class RenpyTranslationOverlay
         var parts = new List<string>();
         if (plan.SayEntries > 0) parts.Add($"对白/选项 {plan.SayEntries} 条（运行时生效）");
         if (plan.StringEntries > 0) parts.Add($"界面字符串 {plan.StringEntries} 条");
+        if (plan.RuntimeEntries > 0) parts.Add($"屏幕/输入常量 {plan.RuntimeEntries} 条（运行时）");
         if (parts.Count == 0) parts.Add("0 条可写入");
         var skew = new List<string>();
         if (plan.SkippedExisting > 0) skew.Add($"游戏自带 tl 已定义 {plan.SkippedExisting} 条（已跳过，避免重复）");

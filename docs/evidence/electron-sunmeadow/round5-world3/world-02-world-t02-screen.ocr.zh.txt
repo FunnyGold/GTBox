@@ -1,0 +1,6 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch GTBox ． LonaRPG 们 worked in the city far 什 om home, far 什 om Clai ， his wife.
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	125	791	101	9	GTBox ． LonaRPG
+BOX	270	792	200	18	们 worked in the city
+BOX	506	792	394	17	far 什 om home, far 什 om Clai ， his wife.

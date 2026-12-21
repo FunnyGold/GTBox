@@ -1,0 +1,8 @@
+ENGINE=en-US
+TEXT=Sun meadow Ranch SUNMEADOW Supineadow Ranch (GTj!lJEtl • patreoncom/c/ChunchunmaruDev RANCH -H-E%XR
+BOX	38	11	101	9	Sun meadow Ranch
+BOX	320	303	600	66	SUNMEADOW
+BOX	712	590	121	15	Supineadow Ranch
+BOX	589	850	367	14	(GTj!lJEtl • patreoncom/c/ChunchunmaruDev
+BOX	962	303	318	66	RANCH
+BOX	1468	808	89	16	-H-E%XR

@@ -1,0 +1,15 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch SUNMEADOW RANCH 的 。 ． - 试 ] 回 到 农 场 ， 回 到 她 的 身 边 继 续 游 戏 sunmeådow Ranch 。 0 ： 02 ： 34 ' 新 的 旅 程 Space 开 始 [ 测 试 ] 春 春 丸 开 发 。 patreon.com/ctChunchunmaruDev （ 釘 测 试 ] 画 面 设 （ 釘 测 试 ] 开 发 者 工 具 日 不 詒 中 文
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	320	303	960	64	SUNMEADOW RANCH
+BOX	646	436	259	17	的 。 ． - 试 ] 回 到 农 场 ， 回 到 她 的 身 边
+BOX	748	549	104	25	继 续 游 戏
+BOX	712	589	175	12	sunmeådow Ranch 。 0 ： 02 ： 34
+BOX	714	615	137	25	' 新 的 旅 程
+BOX	814	657	40	12	Space
+BOX	870	657	28	13	开 始
+BOX	589	850	368	14	[ 测 试 ] 春 春 丸 开 发 。 patreon.com/ctChunchunmaruDev
+BOX	1407	766	132	16	（ 釘 测 试 ] 画 面 设
+BOX	1389	808	168	16	（ 釘 测 试 ] 开 发 者 工 具
+BOX	1425	851	39	12	日 不 詒
+BOX	1527	851	26	12	中 文

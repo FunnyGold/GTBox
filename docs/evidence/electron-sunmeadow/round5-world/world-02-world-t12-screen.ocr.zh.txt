@@ -1,0 +1,6 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch For fiue years, Ethan worked in the city 軸 孬 ． 0 far 什 om home, far 什 om Clai ， his wife.
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	76	792	394	18	For fiue years, Ethan worked in the city
+BOX	1355	443	80	21	軸 孬 ． 0
+BOX	506	792	394	17	far 什 om home, far 什 om Clai ， his wife.

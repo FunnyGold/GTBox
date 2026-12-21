@@ -1,0 +1,5 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch RANCH*_ -H-E%XR
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	962	303	357	66	RANCH*_
+BOX	1467	808	90	16	-H-E%XR

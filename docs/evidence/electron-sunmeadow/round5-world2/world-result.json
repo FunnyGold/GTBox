@@ -1,0 +1,718 @@
+﻿{
+    "startedAt":  "2026-12-22T04:06:50.1229828+08:00",
+    "gamePid":  48028,
+    "port":  61012,
+    "hwnd":  "0xF50C16",
+    "samples":  [
+                    {
+                        "label":  "01-choice",
+                        "at":  "2026-12-22T04:06:56.0944298+08:00",
+                        "eval":  {
+                                     "readyState":  "complete",
+                                     "url":  "app://game/game.html?campaign=sunmeadow-ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "body":  "【GT测试】阳光牧场标题\n【GT测试】回到农场，回到她的身边\n继续游戏\nSunmeadow Ranch · 0:00:33\n新的旅程\n选择\nSpace\n开始\n【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev\nL\n【GT测试】开发者工具\n【GT测试】画面设置",
+                                     "buttons":  [
+                                                     {
+                                                         "t":  "【GT测试】开发者工具",
+                                                         "x":  1356,
+                                                         "y":  766,
+                                                         "w":  210,
+                                                         "h":  37,
+                                                         "vis":  true
+                                                     },
+                                                     {
+                                                         "t":  "【GT测试】画面设置",
+                                                         "x":  1374,
+                                                         "y":  724,
+                                                         "w":  192,
+                                                         "h":  37,
+                                                         "vis":  true
+                                                     }
+                                                 ]
+                                 },
+                        "statsRaw":  "{\"installed\":true,\"enabled\":true,\"enginePatchRequested\":false,\"scriptVersion\":\"p0-3\",\"hits\":28,\"sentenceHits\":0,\"subHits\":0,\"attrHits\":0,\"enNodes\":163,\"enHits\":21,\"uiHits\":11,\"looked\":2539,\"misses\":2421,\"nodes\":994,\"enginePatched\":false,\"windowBasePatched\":false,\"bitmapPatched\":false,\"messageWrapped\":false,\"messageHits\":0,\"engineHits\":0,\"cheatInstalled\":false,\"cheatPanelOpened\":false}",
+                        "deepSummary":  {
+                                            "atSec":  null,
+                                            "summary":  {
+                                                            "totalElements":  994,
+                                                            "textNodeCountCaptured":  214,
+                                                            "visibleTextNodes":  12,
+                                                            "markedTextNodes":  [
+                                                                                    "【GT测试】阳光牧场",
+                                                                                    "【GT测试】你的农场",
+                                                                                    "【GT测试】阳光牧场标题",
+                                                                                    "【GT测试】回到农场，回到她的身边",
+                                                                                    "【GT测试】按任意键",
+                                                                                    "【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev",
+                                                                                    "【GT测试】开发者工具",
+                                                                                    "【GT测试】画面设置"
+                                                                                ],
+                                                            "canvases":  48,
+                                                            "visibleCanvases":  46,
+                                                            "hasReact":  false,
+                                                            "reactOnRoot":  [
+
+                                                                            ],
+                                                            "reactOnBody":  [
+
+                                                                            ],
+                                                            "bodyKeys":  [
+
+                                                                         ],
+                                                            "roots":  [
+                                                                          {
+                                                                              "tag":  "DIV",
+                                                                              "id":  "app",
+                                                                              "cls":  "",
+                                                                              "rk":  [
+
+                                                                                     ],
+                                                                              "kids":  1
+                                                                          }
+                                                                      ],
+                                                            "scripts":  [
+                                                                            {
+                                                                                "src":  "app://game/assets/game-DadOw2v6.js",
+                                                                                "type":  "module",
+                                                                                "inline":  0
+                                                                            },
+                                                                            {
+                                                                                "src":  "",
+                                                                                "type":  "",
+                                                                                "inline":  6122
+                                                                            }
+                                                                        ],
+                                                            "resources":  [
+                                                                              "https://fonts.googleapis.com/css2?family=Jersey+10\u0026family=Jersey+15\u0026family=Tiny5\u0026display=block",
+                                                                              "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900\u0026display=block",
+                                                                              "https://fonts.gstatic.com/s/jersey10/v4/GftH7vZKsggXMf9n_J5n_5jh.woff2",
+                                                                              "https://fonts.gstatic.com/s/jersey15/v4/_6_9EDzuROGsUuk2TWjiZYAg.woff2",
+                                                                              "https://fonts.gstatic.com/s/tiny5/v4/KFPmCnmCvdGT7gY17YjFsqU5P8HylYh0cHNgqfzNZyHYWuYMFEKbbJNjBFkz328200F85S8o1EvtViA7-Im-3J_pQp09C2aSrrZT8wI5Bw.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.57.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.57.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.57.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.108.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.115.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.116.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.116.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.107.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.114.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.110.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.111.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.112.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.108.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.115.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.106.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.114.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.113.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.105.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.106.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.108.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.110.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.111.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.112.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.115.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.116.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.106.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.110.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.111.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.114.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.112.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.105.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.113.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.105.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.113.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.27.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.30.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.47.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.51.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.79.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.87.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.101.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.104.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.109.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALRLoKI.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.27.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.30.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.47.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.51.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.79.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.87.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.101.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.104.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.109.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.107.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALRLoKI.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.27.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.30.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.51.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.47.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.79.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.87.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.101.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.104.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.107.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.109.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALRLoKI.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.42.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.48.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.54.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.68.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.78.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.83.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.100.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.102.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.103.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.42.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.54.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.48.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.68.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.78.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.83.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.100.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.102.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.103.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.42.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.54.woff2"
+                                                                          ],
+                                                            "gtboxKeys":  [
+                                                                              "__gtbox",
+                                                                              "__gtboxDispose",
+                                                                              "__gtboxSetEnabled",
+                                                                              "__gtboxStats",
+                                                                              "__gtboxDict",
+                                                                              "__gtboxNorm"
+                                                                          ],
+                                                            "gtboxInstalled":  true,
+                                                            "gtboxDictKeys":  18,
+                                                            "gtboxStatsType":  "function",
+                                                            "stats":  {
+                                                                          "installed":  true,
+                                                                          "enabled":  true,
+                                                                          "enginePatchRequested":  false,
+                                                                          "scriptVersion":  "p0-3",
+                                                                          "hits":  28,
+                                                                          "sentenceHits":  0,
+                                                                          "subHits":  0,
+                                                                          "attrHits":  0,
+                                                                          "enNodes":  163,
+                                                                          "enHits":  21,
+                                                                          "uiHits":  11,
+                                                                          "looked":  2539,
+                                                                          "misses":  2421,
+                                                                          "nodes":  994,
+                                                                          "enginePatched":  false,
+                                                                          "windowBasePatched":  false,
+                                                                          "bitmapPatched":  false,
+                                                                          "messageWrapped":  false,
+                                                                          "messageHits":  0,
+                                                                          "engineHits":  0,
+                                                                          "cheatInstalled":  false,
+                                                                          "cheatPanelOpened":  false
+                                                                      },
+                                                            "consoleEventCount":  2,
+                                                            "exceptionEventCount":  0,
+                                                            "logEventCount":  0,
+                                                            "markedInBodyText":  true
+                                                        },
+                                            "errors":  [
+
+                                                       ],
+                                            "eventCounts":  {
+                                                                "Runtime.consoleAPICalled":  2,
+                                                                "Runtime.executionContextCreated":  2
+                                                            },
+                                            "events":  [
+                                                           {
+                                                               "method":  "Runtime.consoleAPICalled",
+                                                               "type":  "info",
+                                                               "text":  "[Luminati] content text: zh/campaigns/sunmeadow-ranch: not in the index — stays English"
+                                                           },
+                                                           {
+                                                               "method":  "Runtime.consoleAPICalled",
+                                                               "type":  "warning",
+                                                               "text":  "THREE.WebGLProgram: Program Info Log: C:\\fakepath(513,3-49): warning X3557: loop only executes for 1 iteration(s), forcing loop to unroll\nC:\\fakepath(518,3-49): warning X3557: loop only executes for 1 iteration(s), forcing loop to unroll\nC:\\fakepath(513,3-49): warning X3557: loop only executes for 1 iteration(s), forcing loop to unroll\nC:\\fakepath(518,3-49): warning X3557: loop only executes for 1 iteration(s), forcing loop to unroll\n\n\n\u0000"
+                                                           }
+                                                       ]
+                                        },
+                        "shots":  {
+                                      "printWindow":  {
+                                                          "ok":  true,
+                                                          "file":  "world-01-choice-printwindow.png",
+                                                          "stats":  {
+                                                                        "width":  1600,
+                                                                        "height":  900,
+                                                                        "meanLuma":  47.97,
+                                                                        "stdLuma":  33.48,
+                                                                        "darkRatio":  0.0244,
+                                                                        "nearWhiteRatio":  0,
+                                                                        "distinctColors":  709,
+                                                                        "aspect":  1.7778
+                                                                    },
+                                                          "ocr":  {
+                                                                      "en-US":  "Sunmeadow Ranch —Sunme@dow.RanGh\u0027• 0:00:33 • patreoncom/c/ChunchunmaruDev RANCH -H-E%XR",
+                                                                      "zh-Hans-CN":  "Sunmeadow Ranch SUNMEADOW RANCH 。 继 续 游 戏 S 凵 师 “ do 递 田 引 0 ： 33 肀 新 的 旅 程 Space T 测 试 ] 春 春 丸 开 发 。 patreon.com/ctChunchunmaruDev （ 釘 测 试 ] 画 面 设 （ 釘 测 试 ] 开 发 者 工 具 日 不 詒 中 文"
+                                                                  }
+                                                      },
+                                      "screen":  {
+                                                     "ok":  true,
+                                                     "file":  "world-01-choice-screen.png",
+                                                     "stats":  {
+                                                                   "width":  1600,
+                                                                   "height":  900,
+                                                                   "meanLuma":  48.43,
+                                                                   "stdLuma":  33.67,
+                                                                   "darkRatio":  0.0231,
+                                                                   "nearWhiteRatio":  0,
+                                                                   "distinctColors":  720,
+                                                                   "aspect":  1.7778
+                                                               },
+                                                     "ocr":  {
+                                                                 "en-US":  "Sunmeadow Ranch SUNMEADO\\IV H-åå (GTnlJEtl • patreoncom/ctChunchunmaruDev RANCH -H-E%XR",
+                                                                 "zh-Hans-CN":  "Sunmeadow Ranch SUNMEADOW \u0027RANCH 继 续 游 戏 新 的 旅 程 Space [ 测 试 ] 春 春 丸 开 发 。 patreon.com/ctChunchunmaruDev （ 测 试 ] 画 面 设 （ 釘 测 试 ] 开 发 者 工 具 日 不 詒 中 文"
+                                                             }
+                                                 }
+                                  },
+                        "deepStats":  "{\"installed\":true,\"enabled\":true,\"enginePatchRequested\":false,\"scriptVersion\":\"p0-3\",\"hits\":28,\"sentenceHits\":0,\"subHits\":0,\"attrHits\":0,\"enNodes\":163,\"enHits\":21,\"uiHits\":11,\"looked\":2539,\"misses\":2421,\"nodes\":994,\"enginePatched\":false,\"windowBasePatched\":false,\"bitmapPatched\":false,\"messageWrapped\":false,\"messageHits\":0,\"engineHits\":0,\"cheatInstalled\":false,\"cheatPanelOpened\":false}"
+                    },
+                    {
+                        "label":  "02-world-t02",
+                        "at":  "2026-12-22T04:07:08.7883721+08:00",
+                        "eval":  {
+                                     "readyState":  "complete",
+                                     "url":  "app://game/game.html?campaign=sunmeadow-ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "body":  "【GT测试】阳光牧场\n【GT测试】你的农场\nFor five years, Ethan worked in the city — far from home, far from Claire, his wife.",
+                                     "buttons":  [
+
+                                                 ]
+                                 },
+                        "statsRaw":  "{\"installed\":true,\"enabled\":true,\"enginePatchRequested\":false,\"scriptVersion\":\"p0-3\",\"hits\":30,\"sentenceHits\":0,\"subHits\":0,\"attrHits\":0,\"enNodes\":170,\"enHits\":23,\"uiHits\":11,\"looked\":2618,\"misses\":2494,\"nodes\":1097,\"enginePatched\":false,\"windowBasePatched\":false,\"bitmapPatched\":false,\"messageWrapped\":false,\"messageHits\":0,\"engineHits\":0,\"cheatInstalled\":false,\"cheatPanelOpened\":false}",
+                        "deepSummary":  null,
+                        "shots":  {
+                                      "printWindow":  {
+                                                          "ok":  true,
+                                                          "file":  "world-02-world-t02-printwindow.png",
+                                                          "stats":  {
+                                                                        "width":  1600,
+                                                                        "height":  900,
+                                                                        "meanLuma":  100.27,
+                                                                        "stdLuma":  52.66,
+                                                                        "darkRatio":  0,
+                                                                        "nearWhiteRatio":  0.0001,
+                                                                        "distinctColors":  2702,
+                                                                        "aspect":  1.7778
+                                                                    },
+                                                          "ocr":  {
+                                                                      "en-US":  "Sunmeadow Ranch For five years, Ethan worked in the city far from home, far from Claire, his wife.",
+                                                                      "zh-Hans-CN":  "Sunmeadow Ranch For fiue years, Ethan worked in the city 〖 测 试 〗 阳 光 牧 场 [ 试 ] 你 的 农 场 ， far 什 om home, far 什 om Clai ， his wife."
+                                                                  }
+                                                      },
+                                      "screen":  {
+                                                     "ok":  true,
+                                                     "file":  "world-02-world-t02-screen.png",
+                                                     "stats":  {
+                                                                   "width":  1600,
+                                                                   "height":  900,
+                                                                   "meanLuma":  101.11,
+                                                                   "stdLuma":  52.81,
+                                                                   "darkRatio":  0,
+                                                                   "nearWhiteRatio":  0.0001,
+                                                                   "distinctColors":  2705,
+                                                                   "aspect":  1.7778
+                                                               },
+                                                     "ocr":  {
+                                                                 "en-US":  "Sunmeadow Ranch For five years, Ethan worked in the city far from home, far from Claire, his wife.",
+                                                                 "zh-Hans-CN":  "Sunmeadow Ranch For fiue years, Ethan worked in the city far 什 om home, far 什 om Clai ， his wife."
+                                                             }
+                                                 }
+                                  }
+                    },
+                    {
+                        "label":  "02-world-t06",
+                        "at":  "2026-12-22T04:07:16.9545301+08:00",
+                        "eval":  {
+                                     "readyState":  "complete",
+                                     "url":  "app://game/game.html?campaign=sunmeadow-ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "body":  "For five years, Ethan worked in the city — far from home, far from Claire, his wife.",
+                                     "buttons":  [
+
+                                                 ]
+                                 },
+                        "statsRaw":  "{\"installed\":true,\"enabled\":true,\"enginePatchRequested\":false,\"scriptVersion\":\"p0-3\",\"hits\":30,\"sentenceHits\":0,\"subHits\":0,\"attrHits\":0,\"enNodes\":170,\"enHits\":23,\"uiHits\":11,\"looked\":2618,\"misses\":2494,\"nodes\":1097,\"enginePatched\":false,\"windowBasePatched\":false,\"bitmapPatched\":false,\"messageWrapped\":false,\"messageHits\":0,\"engineHits\":0,\"cheatInstalled\":false,\"cheatPanelOpened\":false}",
+                        "deepSummary":  null,
+                        "shots":  null
+                    },
+                    {
+                        "label":  "02-world-t12",
+                        "at":  "2026-12-22T04:07:19.9778193+08:00",
+                        "eval":  {
+                                     "readyState":  "complete",
+                                     "url":  "app://game/game.html?campaign=sunmeadow-ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "body":  "For five years, Ethan worked in the city — far from home, far from Claire, his wife.",
+                                     "buttons":  [
+
+                                                 ]
+                                 },
+                        "statsRaw":  "{\"installed\":true,\"enabled\":true,\"enginePatchRequested\":false,\"scriptVersion\":\"p0-3\",\"hits\":30,\"sentenceHits\":0,\"subHits\":0,\"attrHits\":0,\"enNodes\":170,\"enHits\":23,\"uiHits\":11,\"looked\":2618,\"misses\":2494,\"nodes\":1097,\"enginePatched\":false,\"windowBasePatched\":false,\"bitmapPatched\":false,\"messageWrapped\":false,\"messageHits\":0,\"engineHits\":0,\"cheatInstalled\":false,\"cheatPanelOpened\":false}",
+                        "deepSummary":  {
+                                            "atSec":  null,
+                                            "summary":  {
+                                                            "totalElements":  1097,
+                                                            "textNodeCountCaptured":  260,
+                                                            "visibleTextNodes":  68,
+                                                            "markedTextNodes":  [
+                                                                                    "【GT测试】阳光牧场",
+                                                                                    "【GT测试】你的农场",
+                                                                                    "【GT测试】阳光牧场",
+                                                                                    "【GT测试】你的农场",
+                                                                                    "【GT测试】阳光牧场标题",
+                                                                                    "【GT测试】回到农场，回到她的身边",
+                                                                                    "【GT测试】按任意键",
+                                                                                    "【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev"
+                                                                                ],
+                                                            "canvases":  61,
+                                                            "visibleCanvases":  37,
+                                                            "hasReact":  false,
+                                                            "reactOnRoot":  [
+
+                                                                            ],
+                                                            "reactOnBody":  [
+
+                                                                            ],
+                                                            "bodyKeys":  [
+
+                                                                         ],
+                                                            "roots":  [
+                                                                          {
+                                                                              "tag":  "DIV",
+                                                                              "id":  "app",
+                                                                              "cls":  "",
+                                                                              "rk":  [
+
+                                                                                     ],
+                                                                              "kids":  1
+                                                                          }
+                                                                      ],
+                                                            "scripts":  [
+                                                                            {
+                                                                                "src":  "app://game/assets/game-DadOw2v6.js",
+                                                                                "type":  "module",
+                                                                                "inline":  0
+                                                                            },
+                                                                            {
+                                                                                "src":  "",
+                                                                                "type":  "",
+                                                                                "inline":  6122
+                                                                            }
+                                                                        ],
+                                                            "resources":  [
+                                                                              "https://fonts.googleapis.com/css2?family=Jersey+10\u0026family=Jersey+15\u0026family=Tiny5\u0026display=block",
+                                                                              "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900\u0026display=block",
+                                                                              "https://fonts.gstatic.com/s/jersey10/v4/GftH7vZKsggXMf9n_J5n_5jh.woff2",
+                                                                              "https://fonts.gstatic.com/s/jersey15/v4/_6_9EDzuROGsUuk2TWjiZYAg.woff2",
+                                                                              "https://fonts.gstatic.com/s/tiny5/v4/KFPmCnmCvdGT7gY17YjFsqU5P8HylYh0cHNgqfzNZyHYWuYMFEKbbJNjBFkz328200F85S8o1EvtViA7-Im-3J_pQp09C2aSrrZT8wI5Bw.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.57.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.57.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.57.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.118.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.108.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.115.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.116.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.116.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.107.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.114.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.110.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.111.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.112.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.108.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.115.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.106.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.114.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.113.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.105.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.106.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.108.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.110.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.111.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.112.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.115.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.116.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.117.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.106.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.110.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.111.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.114.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.112.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.105.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.113.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.105.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.113.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.27.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.30.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.47.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.51.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.79.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.87.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.101.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.104.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.109.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALRLoKI.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.27.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.30.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.47.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.51.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.79.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.87.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.101.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.104.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.109.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.107.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALRLoKI.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.27.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.30.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.51.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.47.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.79.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.87.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.101.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.104.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.107.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.109.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.119.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALRLoKI.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.42.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.48.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.54.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.68.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.78.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.83.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.100.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.102.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.103.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.42.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.54.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.48.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.68.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.78.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.83.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.100.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.102.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.103.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.42.woff2",
+                                                                              "https://fonts.gstatic.com/s/notosanssc/v41/k3kXo84MPvpLmixcA63oeALhLOCT-xWNm8Hqd37g1OkDRZe7lR4sg1IzSy-MNbE9VH8V.54.woff2"
+                                                                          ],
+                                                            "gtboxKeys":  [
+                                                                              "__gtbox",
+                                                                              "__gtboxDispose",
+                                                                              "__gtboxSetEnabled",
+                                                                              "__gtboxStats",
+                                                                              "__gtboxDict",
+                                                                              "__gtboxNorm"
+                                                                          ],
+                                                            "gtboxInstalled":  true,
+                                                            "gtboxDictKeys":  18,
+                                                            "gtboxStatsType":  "function",
+                                                            "stats":  {
+                                                                          "installed":  true,
+                                                                          "enabled":  true,
+                                                                          "enginePatchRequested":  false,
+                                                                          "scriptVersion":  "p0-3",
+                                                                          "hits":  30,
+                                                                          "sentenceHits":  0,
+                                                                          "subHits":  0,
+                                                                          "attrHits":  0,
+                                                                          "enNodes":  170,
+                                                                          "enHits":  23,
+                                                                          "uiHits":  11,
+                                                                          "looked":  2618,
+                                                                          "misses":  2494,
+                                                                          "nodes":  1097,
+                                                                          "enginePatched":  false,
+                                                                          "windowBasePatched":  false,
+                                                                          "bitmapPatched":  false,
+                                                                          "messageWrapped":  false,
+                                                                          "messageHits":  0,
+                                                                          "engineHits":  0,
+                                                                          "cheatInstalled":  false,
+                                                                          "cheatPanelOpened":  false
+                                                                      },
+                                                            "consoleEventCount":  2,
+                                                            "exceptionEventCount":  0,
+                                                            "logEventCount":  0,
+                                                            "markedInBodyText":  false
+                                                        },
+                                            "errors":  [
+
+                                                       ],
+                                            "eventCounts":  {
+                                                                "Runtime.consoleAPICalled":  2,
+                                                                "Runtime.executionContextCreated":  2
+                                                            },
+                                            "events":  [
+                                                           {
+                                                               "method":  "Runtime.consoleAPICalled",
+                                                               "type":  "info",
+                                                               "text":  "[Luminati] content text: zh/campaigns/sunmeadow-ranch: not in the index — stays English"
+                                                           },
+                                                           {
+                                                               "method":  "Runtime.consoleAPICalled",
+                                                               "type":  "warning",
+                                                               "text":  "THREE.WebGLProgram: Program Info Log: C:\\fakepath(513,3-49): warning X3557: loop only executes for 1 iteration(s), forcing loop to unroll\nC:\\fakepath(518,3-49): warning X3557: loop only executes for 1 iteration(s), forcing loop to unroll\nC:\\fakepath(513,3-49): warning X3557: loop only executes for 1 iteration(s), forcing loop to unroll\nC:\\fakepath(518,3-49): warning X3557: loop only executes for 1 iteration(s), forcing loop to unroll\n\n\n\u0000"
+                                                           }
+                                                       ]
+                                        },
+                        "shots":  {
+                                      "printWindow":  {
+                                                          "ok":  true,
+                                                          "file":  "world-02-world-t12-printwindow.png",
+                                                          "stats":  {
+                                                                        "width":  1600,
+                                                                        "height":  900,
+                                                                        "meanLuma":  101,
+                                                                        "stdLuma":  52.68,
+                                                                        "darkRatio":  0,
+                                                                        "nearWhiteRatio":  0,
+                                                                        "distinctColors":  2697,
+                                                                        "aspect":  1.7778
+                                                                    },
+                                                          "ocr":  {
+                                                                      "en-US":  "Sunmeadow Ranch For five years, Ethan worked in the city far from home, far from Claire, his wife.",
+                                                                      "zh-Hans-CN":  "Sunmeadow Ranch For fiue years, Ethan worked in the city far 什 om home, far 什 om Clai ， his wife."
+                                                                  }
+                                                      },
+                                      "screen":  {
+                                                     "ok":  true,
+                                                     "file":  "world-02-world-t12-screen.png",
+                                                     "stats":  {
+                                                                   "width":  1600,
+                                                                   "height":  900,
+                                                                   "meanLuma":  101.18,
+                                                                   "stdLuma":  52.6,
+                                                                   "darkRatio":  0,
+                                                                   "nearWhiteRatio":  0.0001,
+                                                                   "distinctColors":  2711,
+                                                                   "aspect":  1.7778
+                                                               },
+                                                     "ocr":  {
+                                                                 "en-US":  "Sunmeadow Ranch For five years, Ethan worked in the city far from home, far from Claire, his wife.",
+                                                                 "zh-Hans-CN":  "Sunmeadow Ranch For fiue years, Ethan worked in the city far 什 om home, far 什 om Clai ， his wife."
+                                                             }
+                                                 }
+                                  },
+                        "deepStats":  "{\"installed\":true,\"enabled\":true,\"enginePatchRequested\":false,\"scriptVersion\":\"p0-3\",\"hits\":30,\"sentenceHits\":0,\"subHits\":0,\"attrHits\":0,\"enNodes\":170,\"enHits\":23,\"uiHits\":11,\"looked\":2618,\"misses\":2494,\"nodes\":1097,\"enginePatched\":false,\"windowBasePatched\":false,\"bitmapPatched\":false,\"messageWrapped\":false,\"messageHits\":0,\"engineHits\":0,\"cheatInstalled\":false,\"cheatPanelOpened\":false}"
+                    },
+                    {
+                        "label":  "02-world-t16",
+                        "at":  "2026-12-22T04:07:30.1716358+08:00",
+                        "eval":  {
+                                     "readyState":  "complete",
+                                     "url":  "app://game/game.html?campaign=sunmeadow-ranch",
+                                     "title":  "Sunmeadow Ranch",
+                                     "body":  "They married just before he left. Since then, their marriage lived on phone screens and one visit a month.",
+                                     "buttons":  [
+
+                                                 ]
+                                 },
+                        "statsRaw":  "{\"installed\":true,\"enabled\":true,\"enginePatchRequested\":false,\"scriptVersion\":\"p0-3\",\"hits\":30,\"sentenceHits\":0,\"subHits\":0,\"attrHits\":0,\"enNodes\":170,\"enHits\":23,\"uiHits\":11,\"looked\":2706,\"misses\":2582,\"nodes\":1119,\"enginePatched\":false,\"windowBasePatched\":false,\"bitmapPatched\":false,\"messageWrapped\":false,\"messageHits\":0,\"engineHits\":0,\"cheatInstalled\":false,\"cheatPanelOpened\":false}",
+                        "deepSummary":  null,
+                        "shots":  {
+                                      "printWindow":  {
+                                                          "ok":  true,
+                                                          "file":  "world-02-world-t16-printwindow.png",
+                                                          "stats":  {
+                                                                        "width":  1600,
+                                                                        "height":  900,
+                                                                        "meanLuma":  101.2,
+                                                                        "stdLuma":  53.09,
+                                                                        "darkRatio":  0,
+                                                                        "nearWhiteRatio":  0.0001,
+                                                                        "distinctColors":  2721,
+                                                                        "aspect":  1.7778
+                                                                    },
+                                                          "ocr":  {
+                                                                      "en-US":  "Sunmeadow Ranch They married just before he left. Since then, their marriage lived on phone screens and one visit a month.",
+                                                                      "zh-Hans-CN":  "Sunmeadow Ranch They married just before he 代 ． Since then ， their marriage liued on phone screens and one ViSit a month."
+                                                                  }
+                                                      },
+                                      "screen":  null
+                                  }
+                    }
+                ],
+    "consoleRawFile":  "E:\\Downloads\\DeepSeek\\GTBox\\docs\\evidence\\electron-sunmeadow\\round5-world2\\console-raw.log",
+    "consoleEvents":  [
+
+                      ],
+    "consoleEventCounts":  {
+
+                           },
+    "consoleExceptions":  [
+
+                          ],
+    "errors":  [
+
+               ],
+    "titleBeforeContinue":  {
+                                "readyState":  "complete",
+                                "url":  "app://game/game.html?campaign=sunmeadow-ranch",
+                                "title":  "Sunmeadow Ranch",
+                                "body":  "【GT测试】阳光牧场\n【GT测试】你的农场\n08:00\n清晨\nN\n【GT测试】春春丸开发 · v0.38.2版\n【GT测试】阳光牧场标题\n【GT测试】感谢游玩\n【GT测试】Sunmeadow Ranch 由独立开发者制作。每一次更新、每一个场景、每一项新功能，都是我在业余时间完成的。\n【GT测试】在 Patreon 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。\n【GT测试】赞助开发者\n【GT测试】继续游戏\nwww.patreon.com/c/ChunchunmaruDev",
+                                "buttons":  [
+                                                {
+                                                    "t":  "【GT测试】赞助开发者",
+                                                    "x":  650,
+                                                    "y":  510,
+                                                    "w":  284,
+                                                    "h":  52,
+                                                    "vis":  true
+                                                },
+                                                {
+                                                    "t":  "【GT测试】继续游戏",
+                                                    "x":  662,
+                                                    "y":  576,
+                                                    "w":  261,
+                                                    "h":  52,
+                                                    "vis":  true
+                                                }
+                                            ]
+                            },
+    "continueButton":  {
+                           "t":  "【GT测试】继续游戏",
+                           "x":  662,
+                           "y":  576,
+                           "w":  261,
+                           "h":  52,
+                           "vis":  true
+                       },
+    "fgBeforeSpace":  {
+                          "hwnd":  "0xF50C16",
+                          "title":  "Sunmeadow Ranch",
+                          "pid":  48028
+                      },
+    "advanceAtSec":  12,
+    "fgBeforeAdvance":  {
+                            "hwnd":  "0xF50C16",
+                            "title":  "Sunmeadow Ranch",
+                            "pid":  48028,
+                            "isOurGame":  true
+                        },
+    "error":  "System.Management.Automation.MethodInvocationException: 使用“3”个参数调用“Exchange”时发生异常:“此操作的 WebSocket 处于无效状态(“Aborted”)。有效状态是:\u0027Open, CloseSent\u0027” ---\u003e System.Net.WebSockets.WebSocketException: 此操作的 WebSocket 处于无效状态(“Aborted”)。有效状态是:\u0027Open, CloseSent\u0027\r\n   在 System.Net.WebSockets.WebSocket.ThrowOnInvalidState(WebSocketState state, WebSocketState[] validStates)\r\n   在 System.Net.WebSockets.WebSocketBase.\u003cReceiveAsyncCore\u003ed__45.MoveNext()\r\n--- 引发异常的上一位置中堆栈跟踪的末尾 ---\r\n   在 System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()\r\n   在 ElectronProbe.Cdp2.Exchange(String wsUrl, String[] messages, Int32 listenMs)\r\n   在 CallSite.Target(Closure , CallSite , Type , String , Object[] , Int32 )\r\n   --- 内部异常堆栈跟踪的结尾 ---\r\n   在 System.Management.Automation.ExceptionHandlingOps.CheckActionPreference(FunctionContext funcContext, Exception exception)\r\n   在 System.Management.Automation.Interpreter.ActionCallInstruction`2.Run(InterpretedFrame frame)\r\n   在 System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)\r\n   在 System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)"
+}
