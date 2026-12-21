@@ -35,9 +35,9 @@ public static class LibraryCommand
             var broken = games.Where(LibraryOps.IsBroken).ToList();
             var onlyBroken = o.ContainsKey("check");
             Console.WriteLine($"游戏库：{games.Count} 个，路径失效 {broken.Count} 个（{AppPaths.LibraryFile}）");
-            var rows = new List<string[]> { new[] { "标题", "引擎", "状态", "路径" } };
+            var rows = new List<string[]> { new[] { "标题", "引擎", "能力", "状态", "路径" } };
             foreach (var g in (onlyBroken ? broken : games))
-                rows.Add(new[] { g.Title, g.EngineId, LibraryOps.IsBroken(g) ? "失效" : "正常", g.ExePath });
+                rows.Add(new[] { g.Title, g.EngineId, EngineCatalog.CapabilityText(g.EngineId), LibraryOps.IsBroken(g) ? "失效" : "正常", g.ExePath });
             PrintTable(rows);
             if (broken.Count > 0 && !onlyBroken)
                 Console.WriteLine("提示：library --relink <新根目录> 按标题把失效条目重新指过去（保留翻译项目与备份）");

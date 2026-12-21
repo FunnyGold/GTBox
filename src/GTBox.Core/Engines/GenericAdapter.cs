@@ -1,30 +1,21 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using GTBox.Core.Models;
 using GTBox.Core.Storage;
 
 namespace GTBox.Core.Engines;
 
-/// <summary>通用兜底：扫描 JSON / TXT / CSV / KS 里的可读文本。JSON 与 TXT 支持回写。</summary>
+/// <summary>
+/// 通用兜底：只扫描“可能是游戏正文/UI”的散装 JSON / TXT / CSV / KS / MD 文本，并支持把这些明文文件回写。
+/// 这是有限/非完整支持：日志、说明/许可/教程/模板、第三方库、DataTL/MTool dump、主题颜色、路径、纯数字、代码标识符等一律不提取；
+/// 即使提取到若干条目，也可能不是游戏正文，改写后不一定被游戏读取。
+/// </summary>
 public sealed class GenericAdapter : IEngineAdapter
 {
     private const long MaxFileBytes = 24L * 1024 * 1024;
-    private static readonly string[] Extensions = { ".json", ".txt", ".csv", ".ks", ".md" };
-    private static readonly string[] SkipDirs =
-    {
-        "node_modules", ".git", "cache", "__pycache__", "plugins",
-        // 引擎自带/文档/存档：这些不是剧情文本，扫进来只会让人以为"提取到了"
-        "licenses", "license", "renpy", "saves", "save", "_data", "d3d12", "streamingassets",
-        "crashlogs", "logs", "replay"
-    };
 
-    private static readonly string[] SkipFilePrefixes =
-    {
-        "readme", "read_me", "changelog", "changes", "license", "licence", "copying", "credits",
-        "notice", "version", "third_party", "thirdparty", "save", "slot", "说明", "注意"
-    };
-
-    /// <summary>被当成"非游戏文本"跳过的文件数（说明/存档/引擎目录）。</summary>
+    /// <summary>被当成“非游戏正文”跳过的文件数（日志/说明/模板/第三方库/主题配置等）。</summary>
     public int SkippedNoise { get; private set; }
 
     public string Id => "generic";
@@ -34,6 +25,7 @@ public sealed class GenericAdapter : IEngineAdapter
 
     public ExtractionResult Extract(GameEntry game, ExtractionOptions options, IProgress<string>? progress, CancellationToken ct)
     {
+        SkippedNoise = 0;
         var result = new ExtractionResult();
         foreach (var file in EnumerateFiles(game))
         {
@@ -54,12 +46,17 @@ public sealed class GenericAdapter : IEngineAdapter
                 else
                 {
                     var (text, _) = EncodingHelper.ReadText(file);
+                    if (GenericTextFilter.LooksLikeDocumentFile(rel, text))
+                    {
+                        SkippedNoise++;
+                        continue;
+                    }
                     var lines = text.Replace("\r\n", "\n").Split('\n');
                     for (int i = 0; i < lines.Length; i++)
                     {
                         var t = lines[i].Trim();
-                        if (!TextFilter.ShouldTranslate(t, options)) continue;
-                        if (ext == ".csv" && t.StartsWith("#")) continue;
+                        if (!GenericTextFilter.IsLikelyGameText(t, options)) continue;
+                        if (ext == ".csv" && t.StartsWith('#')) continue;
                         result.Segments.Add(new Segment
                         {
                             Id = $"{rel}|L{i + 1}", File = rel, Locator = (i + 1).ToString(),
@@ -74,19 +71,26 @@ public sealed class GenericAdapter : IEngineAdapter
             catch (Exception ex) { result.Warnings.Add($"{rel}：{ex.Message}"); }
         }
         result.Summary = $"扫描 {result.FilesScanned} 个文本文件，提取 {result.Segments.Count} 条" +
-                         (SkippedNoise > 0 ? $"（已跳过 {SkippedNoise} 个说明/存档类文件）" : "");
-        // 打包文件检查要放在"0 条"提示之前：即使提到了散装文本，也可能 99% 内容还在包里
+                         (SkippedNoise > 0 ? $"（已跳过 {SkippedNoise} 个日志/说明/模板/第三方库/配置等非正文文件）" : "");
+        // 打包文件检查要放在“0 条”提示之前：即使提到了散装文本，也可能 99% 内容还在包里
         WarnAboutPackedData(game, result);
-        if (result.Segments.Count == 0 && SkippedNoise > 0)
-            result.Warnings.Add("这个引擎的正文可能在打包文件里（Unity 的 assets、Godot 的 .pck、Ren'Py 的 .rpa），" +
-                                "GTBox 目前只认 MV/MZ、Ren'Py 散装 .rpy、Tyrano、Kirikiri、RGSS 和通用文本/JSON。" +
-                                "可以用「外部文件」功能：先用对应工具导出文本，再用 GTBox 翻译。");
+        if (result.Segments.Count == 0)
+        {
+            result.Warnings.Add("未提取到可确认的游戏正文/UI 文本。" + EngineCatalog.LimitedGenericNote +
+                                (SkippedNoise > 0 ? $"（已跳过 {SkippedNoise} 个日志/说明/模板/第三方库/配置等非正文文件）" : "") +
+                                "核心文本可能在打包/加密/二进制文件或专用引擎格式里；这不代表游戏可被通用文本翻译。");
+        }
+        else
+        {
+            result.Warnings.Add("通用文本仅有限/非完整支持：只兜底扫描疑似正文/UI 的散装 JSON/CSV/TXT/KS/MD（已过滤日志、说明、模板、第三方库、颜色/路径/代码标识符等）；" +
+                                $"当前 {result.Segments.Count} 条可能不是完整正文，改写后不一定被游戏读取。");
+        }
         Log.Info(result.Summary);
         return result;
     }
 
     /// <summary>
-    /// 提示"主要内容在打包文件里"。
+    /// 提示“主要内容在打包文件里”。
     /// 典型例子：鬼父2 的 GameData\data0..4.pack 合计 462 MB，散装文本只有 145 条——
     /// 不解释的话用户会以为提取成功了。
     /// </summary>
@@ -148,7 +152,7 @@ public sealed class GenericAdapter : IEngineAdapter
                     WalkJson(arr[i], $"{path}[{i}]", rel, options, result);
                 break;
             case JsonValue v:
-                if (v.TryGetValue<string>(out var s) && TextFilter.ShouldTranslate(s, options))
+                if (v.TryGetValue<string>(out var s) && GenericTextFilter.IsLikelyGameText(s, options))
                 {
                     result.Segments.Add(new Segment
                     {
@@ -168,12 +172,18 @@ public sealed class GenericAdapter : IEngineAdapter
         if (groups.Count == 0) { result.Warnings.Add("没有需要回写的译文"); return result; }
 
         if (!options.PreviewOnly && options.CreateBackup)
-            result.BackupId = new BackupService().Create(game, groups.Select(g => g.Key), "patch", "通用文本回写前备份").Id;
+            result.BackupId = new BackupService().Create(game,
+                groups.Select(g => g.Key).Where(GenericTextFilter.IsAllowedFile), "patch", "通用文本回写前备份").Id;
 
         foreach (var group in groups)
         {
             if (!options.Allows(group.Key)) continue;
             ct.ThrowIfCancellationRequested();
+            if (!GenericTextFilter.IsAllowedFile(group.Key))
+            {
+                result.Warnings.Add($"{group.Key}：日志/说明/模板/第三方库/配置等非正文文件，通用文本不会回写，已跳过");
+                continue;
+            }
             var path = BackupService.SafeCombine(game.RootDir, group.Key);
             if (path is null) { result.Warnings.Add("路径不在游戏目录内，已跳过：" + group.Key); continue; }
             if (!File.Exists(path)) { result.Warnings.Add("文件不存在：" + group.Key); continue; }
@@ -189,6 +199,11 @@ public sealed class GenericAdapter : IEngineAdapter
                     var root = JsonNode.Parse(text);
                     foreach (var seg in group)
                     {
+                        if (!GenericTextFilter.IsLikelyGameText(seg.Original, new ExtractionOptions()))
+                        {
+                            result.Warnings.Add($"{seg.File}::{seg.Locator} 疑似日志/颜色/路径/代码等非正文内容，已跳过回写");
+                            continue;
+                        }
                         var cur = JsonPath.AsString(JsonPath.Resolve(root, seg.Locator));
                         if (cur != seg.Original) { result.Warnings.Add($"{seg.File}::{seg.Locator} 原文不匹配，跳过"); continue; }
                         if (!EncodingHelper.CanEncode(enc, seg.Translated))
@@ -210,6 +225,11 @@ public sealed class GenericAdapter : IEngineAdapter
                     foreach (var seg in group)
                     {
                         if (!int.TryParse(seg.Locator, out var ln) || ln < 1 || ln > lines.Length) { result.Warnings.Add($"{seg.File} · {seg.Locator} 定位无效，已跳过"); continue; }
+                        if (!GenericTextFilter.IsLikelyGameText(seg.Original, new ExtractionOptions()))
+                        {
+                            result.Warnings.Add($"{seg.File}:{ln} 疑似日志/颜色/路径/代码等非正文内容，已跳过回写");
+                            continue;
+                        }
                         if (lines[ln - 1] != seg.Original) { result.Warnings.Add($"{seg.File}:{ln} 原文不匹配，跳过"); continue; }
                         if (!EncodingHelper.CanEncode(enc, seg.Translated))
                         {
@@ -248,7 +268,7 @@ public sealed class GenericAdapter : IEngineAdapter
     private IEnumerable<string> EnumerateFiles(GameEntry game)
     {
         var seen = 0;
-        foreach (var ext in Extensions)
+        foreach (var ext in GenericTextFilter.Extensions)
         {
             IEnumerable<string> files;
             try
@@ -259,17 +279,7 @@ public sealed class GenericAdapter : IEngineAdapter
             foreach (var f in files)
             {
                 var rel = Path.GetRelativePath(game.RootDir, f);
-                var lower = rel.ToLowerInvariant();
-                var segments = lower.Split(new[] { '\\', '/' }, StringSplitOptions.RemoveEmptyEntries);
-                var dirSegments = segments.Length > 0 ? segments[..^1] : Array.Empty<string>();
-                if (dirSegments.Any(seg => SkipDirs.Contains(seg)) ||
-                    dirSegments.Any(seg => seg.EndsWith("_data", StringComparison.Ordinal)))   // Unity 的 xxx_Data
-                {
-                    SkippedNoise++;
-                    continue;
-                }
-                var name = Path.GetFileName(lower);
-                if (SkipFilePrefixes.Any(p => name.StartsWith(p, StringComparison.Ordinal)))
+                if (!GenericTextFilter.IsAllowedFile(rel))
                 {
                     SkippedNoise++;
                     continue;
@@ -280,4 +290,184 @@ public sealed class GenericAdapter : IEngineAdapter
             }
         }
     }
+}
+
+/// <summary>
+/// 通用文本安全过滤：区分“可能是游戏正文/UI 的散装文本”和日志/说明/模板/第三方库/主题配置/代码常量。
+/// 规则一律保守：宁可少提，也不把颜色、路径、标识符或说明文字当译文送去翻译/回写。
+/// </summary>
+public static class GenericTextFilter
+{
+    public static readonly string[] Extensions = { ".json", ".txt", ".csv", ".ks", ".md" };
+
+    private static Regex Rx(string pattern, bool ignoreCase = true) => new(pattern,
+        RegexOptions.Compiled | RegexOptions.CultureInvariant | (ignoreCase ? RegexOptions.IgnoreCase : RegexOptions.None));
+
+    // —— 文件/目录级：说明文档、模板、第三方库、日志、主题/配置、现成 MTool 翻译 ——
+    private static readonly HashSet<string> SkipDirExact = new(StringComparer.Ordinal)
+    {
+        "node_modules", ".git", "cache", "__pycache__", "plugins",
+        // 引擎自带/文档/存档：这些不是剧情文本，扫进来只会让人以为“提取到了”
+        "licenses", "license", "renpy", "saves", "save", "_data", "d3d12", "streamingassets",
+        "crashlogs", "logs", "replay",
+        // 本次补强：第三方 Python/pygame 库与翻译、语言运行时、DataTL/MTool 翻译工作 dump、模板/说明目录
+        "pygame_gui", "pygame_menu", "pygame", "lib", "libs", "lib64", "python", "python3", "include",
+        "mtool", "datatl", "datatl_dump", "vendor", "packages", "site-packages", "dist-packages",
+        "bower_components", "third_party", "thirdparty", "third-party",
+        "templates", "template", "docs", "doc", "documentation", "manuals", "manual", "tutorials", "tutorial"
+    };
+    private static readonly string[] SkipDirContains = { "starterpack", "third_party", "thirdparty", "site-packages", "dist-packages" };
+
+    // 归一化后的文件名关键词（去掉空白/标点/下划线/连字符后的小写字母数字与 CJK）。
+    private static readonly string[] NoiseNamePrefixes =
+    {
+        "readme", "changelog", "changes", "license", "licence", "copying", "credits", "notice", "version",
+        "thirdparty", "thirdpartynotices", "save", "slot", "manual", "tutorial", "guide", "instructions", "controls",
+        "disclaimer", "disclamer", "releasenotes", "patchnotes", "howto", "install", "installation", "copyright",
+        "eula", "about", "help", "说明", "注意", "教程", "许可", "协议", "必读", "攻略", "安装",
+        "マニュアル", "ライセンス", "利用規約", "取扱説明", "説明書", "ヘルプ", "クレジット"
+    };
+    private static readonly string[] NoiseNameContains =
+    {
+        "starterpack", "modding", "moding", "howtomod", "how2mod", "mtool", "翻译文件", "tutorial", "manual",
+        "マニュアル", "ライセンス", "license", "licence", "disclaimer", "disclamer", "cheatcode", "controls",
+        "credits", "changelog", "readme", "releasenotes", "patchnotes", "acknowledg", "thirdparty", "eula",
+        "教程", "攻略", "许可", "协议", "说明"
+    };
+    // 这些文件名是主题/配置/名单/启动器元数据，不是正文或 UI 文案。
+    private static readonly HashSet<string> NoiseStemsExact = new(StringComparer.Ordinal)
+    {
+        "theme", "default_theme", "config", "settings", "options", "preferences", "manifest", "package",
+        "package-lock", "tsconfig", "steam_appid", "steamappid", "app", "appsettings", "project",
+        "names", "versions", "changelog", "license", "licenses"
+    };
+
+    public static bool IsAllowedFile(string relativePath)
+    {
+        var lower = relativePath.Replace('\\', '/').ToLowerInvariant();
+        var segments = lower.Split('/', StringSplitOptions.RemoveEmptyEntries);
+        if (segments.Length == 0) return false;
+        var dirSegments = segments[..^1];
+        var name = segments[^1];
+        if (dirSegments.Any(seg => SkipDirExact.Contains(seg) ||
+                                   seg.EndsWith("_data", StringComparison.Ordinal) ||
+                                   SkipDirContains.Any(c => seg.Contains(c, StringComparison.Ordinal))))
+            return false;
+
+        var ext = Path.GetExtension(lower);
+        if (!Extensions.Contains(ext)) return false;
+        var stem = Path.GetFileNameWithoutExtension(lower);
+        // 日志：bakinplayer_log.txt、xxx.log（不在扩展名表内）、player_log_2026.txt、log.txt 等
+        if (stem == "log" || stem == "error" || stem == "output" || stem.EndsWith("_log", StringComparison.Ordinal) ||
+            stem.EndsWith("-log", StringComparison.Ordinal) || stem.EndsWith(" log", StringComparison.Ordinal) ||
+            stem.Contains("_log_", StringComparison.Ordinal) || stem.Contains("-log-", StringComparison.Ordinal) ||
+            stem.StartsWith("log_", StringComparison.Ordinal) || stem.StartsWith("log-", StringComparison.Ordinal))
+            return false;
+
+        var norm = NormalizeName(stem);
+        if (norm.Length == 0) return false;
+        if (NoiseStemsExact.Contains(stem) || NoiseStemsExact.Contains(norm)) return false;
+        if (norm.EndsWith("defaulttheme", StringComparison.Ordinal) || stem.EndsWith("_theme", StringComparison.Ordinal)) return false;
+        if (norm.Contains("playerlog", StringComparison.Ordinal) || norm.Contains("errorlog", StringComparison.Ordinal) ||
+            norm.Contains("crashlog", StringComparison.Ordinal) || norm.Contains("debuglog", StringComparison.Ordinal) ||
+            norm.Contains("gamelog", StringComparison.Ordinal) || norm.Contains("outputlog", StringComparison.Ordinal))
+            return false;
+        if (NoiseNamePrefixes.Any(p => norm.StartsWith(p, StringComparison.Ordinal))) return false;
+        if (NoiseNameContains.Any(k => norm.Contains(k, StringComparison.Ordinal))) return false;
+        return true;
+    }
+
+    private static string NormalizeName(string stem)
+    {
+        var chars = stem.Where(char.IsLetterOrDigit).ToArray();
+        return new string(chars).ToLowerInvariant();
+    }
+
+    /// <summary>
+    /// 内容级文档判定：整份文件看起来是许可证/Markdown 文档/教程时整文件跳过（txt/md 才查）。
+    /// 只认强特征，不按普通句子/标题猜。
+    /// </summary>
+    public static bool LooksLikeDocumentFile(string relativePath, string text)
+    {
+        var ext = Path.GetExtension(relativePath).ToLowerInvariant();
+        if (string.IsNullOrWhiteSpace(text)) return false;
+        var head = text.TrimStart('\uFEFF', '\r', '\n', ' ', '\t');
+        if (ext == ".md")
+        {
+            // Markdown 基本是说明/文档；只有明确像对话脚本的特殊 dt 才保留（保守：一律不作为通用正文）
+            return true;
+        }
+        if (LicenseHead.IsMatch(head)) return true;
+        return false;
+    }
+
+    private static readonly Regex LicenseHead = Rx(
+        @"^(?:#+\s*)?(?:MIT License|Apache License|GNU (?:Lesser |Affero )?General Public License|Mozilla Public License|BSD [23]-Clause License|The MIT License|Copyright\s*(?:\(c\)|©)?\s*\d{4}|Permission is hereby granted|SPDX-License-Identifier:)",
+        ignoreCase: true);
+
+    // —— 行/值级：颜色、数值、URL/路径、日志行、许可证/说明行、代码标识符/占位符 ——
+    private static readonly Regex HexColor = Rx(@"^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$");
+    private static readonly Regex ColorFunction = Rx(@"^(?:rgba?|hsla?|hsv|hwb)\s*\([^)]*\)$");
+    private static readonly Regex NumericOnly = Rx(@"^[+\-]?(?:\d+(?:[.,:/\-]\d+)*|[.,]?\d+)(?:\s*(?:px|pt|em|rem|%|ms|s|fps|kb|mb|gb|hz|khz|x))?$");
+    private static readonly Regex VersionTag = Rx(@"^v\d+(?:\.\d+)+$");
+    private static readonly Regex SizeTag = Rx(@"^\d+\s*[x×]\s*\d+$");
+    private static readonly Regex HexLiteral = Rx(@"^0x[0-9a-f]+$");
+    private static readonly Regex UrlLike = Rx(@"^(?:(?:https?|ftp|file|steam|discord|mailto):|www\.|(?:discord\.gg|t\.me)/)");
+    private static readonly Regex DomainOnly = Rx(@"^[\w.-]+\.(?:com|net|org|io|gg|dev|jp|cn|ru|co|tv|me|xyz|info|app)(?:/\S*)?$");
+    private static readonly Regex WindowsPath = Rx(@"^(?:[a-z]:[\\/]|\\\\[^\\])");
+    private static readonly Regex AssetExt = Rx(@"\.(?:png|jpe?g|gif|webp|bmp|svg|ico|ogg|mp3|wav|flac|m4a|opus|mp4|webm|mkv|ttf|otf|woff2?|json|txt|csv|ks|md|dat|bak|dll|exe|py|pyc|cs|js|ts|tsx|css|html?|pck|pak|arc|enc|rpyc?|rpym|bat|sh|ini|cfg|xml|yaml|yml|toml|aseprite|psd|unity3d|bundle|assets)(?:[?#].*)?$");
+    private static readonly Regex PathPrefix = Rx(@"^(?:\.{1,2}[\\/]|[\\/])");
+    private static readonly Regex DottedIdentifier = Rx(@"^[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)+$", ignoreCase: false);
+    private static readonly Regex SnakeIdentifier = Rx(@"^(?:[A-Za-z][A-Za-z0-9]*_)+[A-Za-z0-9_]+$", ignoreCase: false);
+    private static readonly Regex CamelIdentifier = Rx(@"^[a-z][a-z0-9]*(?:[A-Z][a-z0-9]+)+$", ignoreCase: false);
+    private static readonly Regex KebabIdentifier = Rx(@"^[a-z0-9]+(?:-[a-z0-9]+)+$", ignoreCase: false);
+    private static readonly Regex LetterDigitIdentifier = Rx(@"^(?:[a-z]+\d+|\d+[a-z]+)$", ignoreCase: false);
+    private static readonly Regex PlaceholderOnly = Rx(@"^(?:%[0-9$.+\-]*[sdifrxX]|\{[A-Za-z0-9_]+\}|\$\{[^}]+\}|<[^<>\s]+>|\[[A-Za-z_][A-Za-z0-9_]*\]|\\[nrt])+$", ignoreCase: false);
+    private static readonly Regex LogTimestampLine = Rx(@"^(?:\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d+)?\s+\S|\[?\d{4}[-/]\d{1,2}[-/]\d{1,2}[ T]\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d+)?\]?\s*[-:|]?\s*\S)");
+    private static readonly Regex LogLevelLine = Rx(@"^\[?(?:TRACE|DEBUG|INFO|WARN|WARNING|ERROR|FATAL|CRITICAL)\]?[\s:：\-|\]]", ignoreCase: false);
+    private static readonly Regex StackLine = Rx(@"^(?:Traceback \(most recent call last\)|Exception\b|\s*File "".*"", line \d+|\s*at\s+[\w.<>]+\s*\(.*\)\s*$|\s+In \S+ line \d+)", ignoreCase: true);
+    private static readonly Regex DocOrLogLine = Rx(
+        @"^(?:Copyright\s*(?:\(c\)|©)?\s*\d{4}|Permission is hereby granted|Licensed under the|SPDX-License-Identifier:|GNU (?:Lesser |Affero )?General Public License|This (?:program|software|game|file) is (?:free software|licensed|provided ”?as is)|THE SOFTWARE IS PROVIDED|All rights reserved\.?$|Disclaimer:|Créditos?\s*:?\s*$|Credits?\s*:?\s*$|WARNING:\s*This game contains|This game contains (?:explicit|adult|mature|strong) content|This game's content is also intended|Player discretion is advised\.?$|Created by\s+\S|Translated by\s+\[?insert|Sound Effects from\s|Moaning Voice by\s|How to mod\b|How to upload\b|There is a template folder|The template folder also includes|id recommend editing|please include a content warning|If your submission contains content|The folders inside the mods folder|The following (?:files|folders) (?:are|must)|(?:do not|don't) (?:edit|modify|change) (?:this|these|the) (?:file|files|template)|replace (?:the )?text (?:between|inside))",
+        ignoreCase: true);
+    private static readonly Regex CodeishLine = Rx(
+        @"^(?:using\s+[A-Za-z_][\w.]*;|namespace\s+[A-Za-z_][\w.]*|public\s+(?:sealed\s+|static\s+|partial\s+)*(?:class|struct|interface|enum)\s+\w+|(?:var|const|let)\s+[A-Za-z_$][\w$]*\s*=|function\s+[A-Za-z_$][\w$]*\s*\(|import\s+[\w.{},* ]+\s+from\s+['""]|export\s+(?:default\s+)?(?:function|class|const|let|var)\s+|def\s+\w+\s*\(|class\s+\w+\s*[\(:]|<[^>]+>.*</[^>]+>$)");
+
+    public static bool IsLikelyGameText(string? text, ExtractionOptions options)
+    {
+        if (string.IsNullOrWhiteSpace(text)) return false;
+        var t = text.Trim();
+        if (!TextFilter.ShouldTranslate(t, options)) return false;
+        if (t.Length > 4000) return false;
+
+        // 颜色/数值/版本/尺寸/十六进制
+        if (HexColor.IsMatch(t) || ColorFunction.IsMatch(t) || NumericOnly.IsMatch(t) || VersionTag.IsMatch(t) ||
+            SizeTag.IsMatch(t) || HexLiteral.IsMatch(t)) return false;
+        // URL/域名/路径/带扩展名的资源名
+        if (UrlLike.IsMatch(t) || DomainOnly.IsMatch(t) || WindowsPath.IsMatch(t) || PathPrefix.IsMatch(t)) return false;
+        if (!t.Any(char.IsWhiteSpace) && (t.Contains('/') || t.Contains('\\')) && AssetExt.IsMatch(t)) return false;
+        if (AssetExt.IsMatch(t) && !t.Any(char.IsWhiteSpace)) return false;
+        if (!t.Any(char.IsWhiteSpace) && t.Contains('/') && t.Split('/').Length >= 3 && !t.Contains("。")) return false;
+        if (!t.Any(char.IsLetter)) return false;
+        // 运行日志/异常栈/许可证/说明句/代码行
+        if (LogTimestampLine.IsMatch(t) || LogLevelLine.IsMatch(t) || StackLine.IsMatch(t) ||
+            DocOrLogLine.IsMatch(t) || CodeishLine.IsMatch(t)) return false;
+        // 整条只是格式占位符/控制码
+        if (PlaceholderOnly.IsMatch(t)) return false;
+        // 代码标识符：snake_case / camelCase / kebab-case / a.b.c / btn12
+        if (DottedIdentifier.IsMatch(t) || SnakeIdentifier.IsMatch(t) || CamelIdentifier.IsMatch(t) ||
+            KebabIdentifier.IsMatch(t) || LetterDigitIdentifier.IsMatch(t)) return false;
+        return true;
+    }
+
+    // 便于工具/自测引用：集中列出被过滤的类别名（不参与逻辑）。
+    public static readonly string[] FilteredCategories =
+    {
+        "日志 .log / *_log.txt / 日志正文行",
+        "说明/许可/更新记录/教程/攻略/模板 starterpack",
+        "第三方库 pygame_gui/pygame_menu/pygame/lib/python/include/node_modules/plugins/_Data",
+        "DataTL dump / MTool 现成翻译（翻译文件.json）",
+        "主题/配置/名单 steam_appid.json/names.json/theme.json",
+        "颜色值 #hex/rgb()/hsl()、纯数字/版本/尺寸",
+        "URL/域名/路径/带扩展名资源名/代码标识符/占位符"
+    };
 }

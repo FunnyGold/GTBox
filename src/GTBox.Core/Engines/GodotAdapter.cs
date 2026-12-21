@@ -8,6 +8,25 @@ using GTBox.Core.Saves;
 namespace GTBox.Core.Engines;
 
 /// <summary>
+/// 运行时 i18n 读取方式探测结果（只读扫描 PCK 目录 + 解压 .gdc 里出现的加载器/内置英文标记）。
+/// 2026-12-21 Going Flat 实证：PCK 内没有 .translation；游戏自研 core/loc.gdc 直接读
+/// <c>res://i18n/%s.json</c>，且 export_selftest.gdc 标注 <c>English=built-in</c> —— 英文界面
+/// 由编译脚本内置，运行时不会用 i18n/en.json 显示英文；写 en.json 属于“写入成功但不生效”。
+/// </summary>
+public sealed class GodotI18nRuntime
+{
+    public bool HasJsonTables { get; set; }
+    public bool CustomJsonLoader { get; set; }
+    public bool EnglishBuiltin { get; set; }
+    public List<string> CompiledTranslations { get; } = new();
+    public bool HasCompiledTranslations => CompiledTranslations.Count > 0;
+    /// <summary>标准 Godot 编译表存在且未发现自读 JSON 的加载器：纯文本写 JSON 不会生效。</summary>
+    public bool CompiledOnly => HasCompiledTranslations && !CustomJsonLoader;
+    /// <summary>英文是内置文案（不读 i18n/en.json），源表就地替换无效。</summary>
+    public bool EnglishTableIneffective => CustomJsonLoader && EnglishBuiltin;
+}
+
+/// <summary>
 /// Godot 游戏：读 <c>*.pck</c> 或 exe 末尾内嵌的 pck，**可写回**（重打包 pck；内嵌 pck 会整体重写 exe，写前备份）。
 ///
 /// 文本来源：
@@ -52,6 +71,50 @@ public sealed class GodotAdapter : IEngineAdapter
     /// <summary>这个 pck 条目是否属于「只改文本、不重建二进制」的安全集合。</summary>
     public static bool IsSafeTextEntry(string entryPath)
         => SafeTextExt.Contains(Ext(entryPath ?? ""));
+
+    /// <summary>
+    /// 只读探测运行时 i18n：统计 .translation 编译表，解压脚本查找自读 JSON 加载器与
+    /// “English=built-in”标记。用于避免把无效的 en.json 写入当成功（Going Flat 4.4.1 实证）。
+    /// </summary>
+    public static GodotI18nRuntime InspectI18nRuntime(GodotPck pck)
+    {
+        var info = new GodotI18nRuntime();
+        foreach (var e in pck.Entries)
+        {
+            var p = e.Path.Replace('\\', '/').TrimStart('/');
+            if (p.StartsWith("res://", StringComparison.OrdinalIgnoreCase)) p = p[6..];
+            var low = p.ToLowerInvariant();
+            if (low.EndsWith(".translation") || low.EndsWith(".translation.remap"))
+                info.CompiledTranslations.Add(p);
+            if (low.StartsWith("i18n/") && low.EndsWith(".json"))
+                info.HasJsonTables = true;
+        }
+        foreach (var e in pck.Entries)
+        {
+            var p = e.Path.Replace('\\', '/').TrimStart('/');
+            if (p.StartsWith("res://", StringComparison.OrdinalIgnoreCase)) p = p[6..];
+            var ext = Ext(p);
+            if (ext is not (".gdc" or ".gd")) continue;
+            if (e.Size == 0 || e.Size > 4L * 1024 * 1024) continue;   // 脚本不应这么大；跳过异常巨型条目
+            if (p.StartsWith(".godot/", StringComparison.OrdinalIgnoreCase)) continue;
+            try
+            {
+                var raw = e.Data.Length > 0 ? e.Data : pck.ReadData(e);
+                if (ext == ".gdc" && GodotScriptBin.TryUnwrap(raw, out var plain, out _)) raw = plain;
+                var text = Encoding.Latin1.GetString(raw);
+                if (text.Contains("res://i18n/%s.json", StringComparison.OrdinalIgnoreCase) ||
+                    (text.Contains("res://i18n/", StringComparison.OrdinalIgnoreCase) &&
+                     text.Contains("Invalid translation file", StringComparison.OrdinalIgnoreCase)))
+                    info.CustomJsonLoader = true;
+                if (text.Contains("English=built-in", StringComparison.OrdinalIgnoreCase) ||
+                    text.Contains("English=builtin", StringComparison.OrdinalIgnoreCase) ||
+                    text.Contains("English=built in", StringComparison.OrdinalIgnoreCase))
+                    info.EnglishBuiltin = true;
+            }
+            catch { }
+        }
+        return info;
+    }
 
     /// <summary>找 pck：根目录的 *.pck，或者主 exe 里内嵌的。</summary>
     public static (GodotPck pck, string source)? FindPack(GameEntry game, out string? error)
@@ -181,7 +244,24 @@ public sealed class GodotAdapter : IEngineAdapter
 
         // i18n/<locale>.json 是 Godot 官方的译文覆盖层（扁平 {"<原文哈希>": "译文"}）。
         // 以前一律跳过（怕把译文当原文），但对这类游戏它**就是**文案本体，所以单独按"源语言"提取。
-        var i18nCount = ExtractI18nTables(pck, options, result, progress, ct);
+        // 2026-12-21：先探测运行时读取方式。标准 Godot 编译 .translation 时源 JSON 只是导入材料，
+        // 纯文本写回永远不生效 —— 不提取、不假装能翻；只对自读 res://i18n/*.json 的游戏放行。
+        var i18nRuntime = InspectI18nRuntime(pck);
+        int i18nCount = 0;
+        if (i18nRuntime.CompiledOnly)
+        {
+            result.Warnings.Add($"检测到标准 Godot 编译翻译表（{i18nRuntime.CompiledTranslations.Count} 个 .translation/.remap）：" +
+                                "运行时读取编译后的翻译资源，i18n/*.json 源表只用于导入，纯文本回写不会在游戏生效；" +
+                                "标准 Godot 编译 i18n 纯文本安全副本不可用，已跳过 i18n 表提取（需原生桥/重新编译方案）。");
+        }
+        else
+        {
+            i18nCount = ExtractI18nTables(pck, options, result, progress, ct);
+            if (i18nRuntime.EnglishTableIneffective && i18nCount > 0)
+                result.Warnings.Add("检测到该游戏英文为内置文案（脚本含 English=built-in，并自读 res://i18n/*.json）：" +
+                                    "运行时不会用 i18n/en.json 作为英文界面；安全副本会改写入目标语言表（如 i18n/zh_CN.json），" +
+                                    "英文界面保持原文，需在游戏内 Settings → Language 选择目标语言后才会读取该表（不会自动切换；请切换后核对画面）。");
+        }
 
         result.Warnings.Add($"pck 来源：{Path.GetFileName(source)}" + (pck.IsEmbedded ? "（exe 内嵌）" : "") +
                             $"，Godot {pck.GodotVersion}，pck v{pck.FormatVersion}；" +
@@ -482,6 +562,7 @@ public sealed class GodotAdapter : IEngineAdapter
         }
 
         var (pck, source) = found.Value;
+        var i18nRuntime = InspectI18nRuntime(pck);
         // 内嵌 pck 也能写：重写时保留 exe 前缀，追加新 pck 和尾部 12 字节 trailer
         // （[u64 pckSize][u32 "GDPC"]）。见下方写盘段。
         var embedded = pck.IsEmbedded;
@@ -507,35 +588,53 @@ public sealed class GodotAdapter : IEngineAdapter
         if (string.IsNullOrWhiteSpace(targetLocale)) targetLocale = "zh_CN";
         var i18nTarget = $"i18n/{targetLocale}.json";
 
+        // 标准 Godot 编译翻译表（.translation）：纯文本改源 JSON 不会生效，明确跳过并警告，不虚报改动。
+        if (i18nSegs.Count > 0 && i18nRuntime.CompiledOnly)
+        {
+            result.Warnings.Add($"标准 Godot 编译 i18n（.translation，{i18nRuntime.CompiledTranslations.Count} 个）：" +
+                                $"纯文本安全副本不能修改编译翻译表；已跳过 {i18nSegs.Count} 条 i18n 译文，写入 i18n/*.json 源表不会在游戏生效。");
+            i18nSegs.Clear();
+        }
+
         var pending = new Dictionary<string, byte[]>(StringComparer.Ordinal);
         if (i18nSegs.Count > 0 && mergeI18nInPlace)
         {
             // 覆盖包模式：把译文直接写进**游戏实际加载的那张表**（如 i18n/en.json）。
             // 生成 zh_CN.json 对很多游戏没用 —— 它们只加载自己配置的语言，不会自动切换。
+            // 2026-12-21 Going Flat：运行时英文是内置文案，不读 en.json；此时就地替换的目标改成目标语言表，
+            // 并明确警告需在游戏内切换语言（不再把 en.json 的写入说成“游戏实际加载的语言表”）。
+            var wroteTargetForBuiltin = false;
             foreach (var byFile in i18nSegs.GroupBy(s => s.File, StringComparer.OrdinalIgnoreCase))
             {
                 var rel = byFile.Key.Replace('\\', '/');
-                var entry = pck.Find(rel);
+                var builtinSource = i18nRuntime.EnglishTableIneffective &&
+                                    rel.Equals("i18n/en.json", StringComparison.OrdinalIgnoreCase);
+                var writeRel = builtinSource ? i18nTarget : rel;
+                var entry = pck.Find(writeRel);
                 if (entry is null)
                 {
-                    result.Warnings.Add($"{rel}：pck 里没有这张语言表，已跳过");
-                    continue;
+                    if (!builtinSource)
+                    {
+                        result.Warnings.Add($"{rel}：pck 里没有这张语言表，已跳过");
+                        continue;
+                    }
+                    // 自读 JSON 的游戏若目标语言表尚未随包发布：新建整张目标语言表。
                 }
                 JsonObject table;
                 try
                 {
-                    var raw = entry.Data.Length > 0 ? entry.Data : pck.ReadData(entry);
+                    var raw = entry is null ? Array.Empty<byte>() : (entry.Data.Length > 0 ? entry.Data : pck.ReadData(entry));
                     table = JsonNode.Parse(raw) as JsonObject ?? new JsonObject();
                 }
                 catch (Exception ex)
                 {
-                    result.Warnings.Add($"{rel}：语言表解析失败（{ex.Message}），已跳过");
+                    result.Warnings.Add($"{writeRel}：语言表解析失败（{ex.Message}），已跳过");
                     continue;
                 }
                 int n = 0;
                 foreach (var seg in byFile)
                 {
-                    if (table[seg.Locator] is null) continue;
+                    if (!builtinSource && table[seg.Locator] is null) continue;
                     table[seg.Locator] = seg.Translated;
                     n++;
                 }
@@ -544,11 +643,19 @@ public sealed class GodotAdapter : IEngineAdapter
                     WriteIndented = false,
                     Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
                 });
-                pending[rel] = Encoding.UTF8.GetBytes(json);
+                pending[writeRel] = Encoding.UTF8.GetBytes(json);
                 result.FilesChanged++;
                 result.ValuesChanged += n;
-                progress?.Report($"{rel}：就地替换 {n} 条译文（游戏实际加载的语言表）");
+                if (builtinSource)
+                {
+                    progress?.Report($"{writeRel}：写入 {n} 条译文（英文内置、不读 en.json，改为合并目标语言表；需在游戏内切换语言）");
+                    wroteTargetForBuiltin = true;
+                }
+                else progress?.Report($"{rel}：就地替换 {n} 条译文（游戏实际加载的语言表）");
             }
+            if (wroteTargetForBuiltin)
+                result.Warnings.Add($"检测到英文为内置文案（English=built-in）：写 i18n/en.json 不会改变英文界面，已跳过 en.json、" +
+                                    $"改为写入目标语言表 {i18nTarget}；需在游戏内 Settings → Language 选择目标语言后才会读取该表（不会自动切换；英文界面保持原文，请切换后核对画面）。");
         }
         else if (i18nSegs.Count > 0)
         {

@@ -300,7 +300,34 @@ public static class Cli
         var (game, adapter) = r.Value;
         Console.WriteLine($"游戏：{game.Title}");
         Console.WriteLine($"目录：{game.RootDir}");
-        Console.WriteLine($"引擎：{game.EngineName}（{game.EngineId}）  可提取={adapter.CanExtract}  可回写={adapter.CanPatch}");
+        if (EngineCatalog.IsLimitedSupport(game.EngineId))
+        {
+            // generic 是兜底适配器，不代表这个游戏被支持：只读探测一次（不写项目/不碰游戏文件），
+            // 有疑似正文/UI 才显示可提取/可回写（且只限这些散装文本文件）；提取不到就明确说不支持。
+            var probe = adapter.CanExtract
+                ? adapter.Extract(game, new ExtractionOptions(), null, CancellationToken.None)
+                : null;
+            if (probe is { Segments.Count: > 0 })
+            {
+                Console.WriteLine($"引擎：{game.EngineName}（{game.EngineId}）  可提取=True（仅限散装文本兜底）  可回写=True（仅限这些散装文本文件）");
+                Console.WriteLine($"能力：{EngineCatalog.CapabilityText(game.EngineId)}；只读探测到 {probe.Segments.Count} 条疑似正文/UI（{probe.FilesScanned} 个文件）。" +
+                                  "不是完整支持：可能不是游戏正文，改写后不一定被游戏读取。");
+            }
+            else
+            {
+                Console.WriteLine($"引擎：{game.EngineName}（{game.EngineId}）  可提取=False  可回写=False");
+                Console.WriteLine("能力：不支持——通用文本兜底未发现可确认的游戏正文/UI 文本（已过滤日志/说明/模板/第三方库/颜色配置等）；" +
+                                  "该引擎未被适配，核心文本可能在打包/加密/二进制文件或专用格式里，不能提取/回写。");
+                if (probe is not null) Console.WriteLine("探测：" + probe.Summary);
+            }
+        }
+        else
+        {
+            Console.WriteLine($"引擎：{game.EngineName}（{game.EngineId}）  可提取={adapter.CanExtract}  可回写={adapter.CanPatch}");
+            Console.WriteLine($"能力：{EngineCatalog.CapabilityText(game.EngineId)}");
+            if (!string.IsNullOrWhiteSpace(EngineCatalog.Get(game.EngineId).Note))
+                Console.WriteLine("说明：" + EngineCatalog.Get(game.EngineId).Note);
+        }
         var project = ProjectStore.Load(game.Id);
         if (project != null)
             Console.WriteLine($"项目：{project.Total} 条，已翻译 {project.DoneCount}，待翻译 {project.PendingCount}");

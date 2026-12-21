@@ -202,6 +202,7 @@ public static partial class SelfTest
             TestMvSaveBridge();
             TestScanFolderRecursion();
             TestRenpyCheats(root);
+            TestGenericTextFilter(root);
             TestPackedDataWarning(root);
             TestFilePackProbe(root);
             TestGodotEncryptedPack(root);
@@ -713,6 +714,33 @@ public static partial class SelfTest
         var det3 = EngineDetector.DetectInDirectory(wolf);
         Check("WOLF 识别", det3.EngineId == "wolf", det3.Reason);
 
+        // WOLF 补强（Ruins of Mist 结构）：Data\BasicData\ 下 WOLF 专有 .dat 组合；普通 Data 目录/单个孤证不误判。
+        var wolfDat = Path.Combine(root, "WolfDatBasic");
+        Directory.CreateDirectory(Path.Combine(wolfDat, "Data", "BasicData"));
+        foreach (var n in new[] { "CDataBase.dat", "CommonEvent.dat", "DataBase.dat", "Game.dat" })
+            File.WriteAllText(Path.Combine(wolfDat, "Data", "BasicData", n), "WOLF");
+        var detWolfDat = EngineDetector.DetectInDirectory(wolfDat);
+        Check("WOLF 识别：Data\\BasicData 下 WOLF 专有 .dat 组合（Ruins of Mist 结构）",
+            detWolfDat.EngineId == "wolf" && detWolfDat.Reason.Contains("Data/BasicData") && detWolfDat.Reason.Contains("CDataBase.dat"),
+            detWolfDat.Reason);
+
+        var plainDataDir = Path.Combine(root, "PlainDataDir");
+        Directory.CreateDirectory(Path.Combine(plainDataDir, "Data", "BasicData"));
+        File.WriteAllText(Path.Combine(plainDataDir, "Data", "BasicData", "custom.dat"), "x");
+        File.WriteAllText(Path.Combine(plainDataDir, "Data", "Actor.dat"), "x");
+        File.WriteAllText(Path.Combine(plainDataDir, "Game.exe"), "EXE");
+        var detPlainData = EngineDetector.DetectInDirectory(plainDataDir);
+        Check("WOLF 不误判：普通 Data\\ 或非专有 .dat 仍归 generic/低置信",
+            detPlainData.EngineId != "wolf" && detPlainData.EngineId == "generic", detPlainData.EngineId + "｜" + detPlainData.Reason);
+
+        var oneWolfDat = Path.Combine(root, "OneWolfFile");
+        Directory.CreateDirectory(Path.Combine(oneWolfDat, "Data", "BasicData"));
+        File.WriteAllText(Path.Combine(oneWolfDat, "Data", "BasicData", "Game.dat"), "x");
+        File.WriteAllText(Path.Combine(oneWolfDat, "Data", "BasicData", "custom.dat"), "x");
+        var detOneWolf = EngineDetector.DetectInDirectory(oneWolfDat);
+        Check("WOLF 不误判：Data\\BasicData 仅单个专有 .dat 孤证不认 WOLF",
+            detOneWolf.EngineId != "wolf", detOneWolf.EngineId + "｜" + detOneWolf.Reason);
+
         // 认得出但暂不支持的引擎：要明确报名字，别静默落进「通用文本」让用户以为提取坏了
         var bishop = Path.Combine(root, "Bishop");
         Directory.CreateDirectory(Path.Combine(bishop, "GameData"));
@@ -728,6 +756,104 @@ public static partial class SelfTest
         File.WriteAllText(Path.Combine(pg, "python313.dll"), "DLL");
         var det5 = EngineDetector.DetectInDirectory(pg);
         Check("pygame 引擎被点名", det5.EngineName.Contains("pygame"), det5.EngineName);
+    }
+
+    private static void TestGenericTextFilter(string root)
+    {
+        var dir = Path.Combine(root, "GenericGuard");
+        if (Directory.Exists(dir)) Directory.Delete(dir, true);
+        void W(string rel, string content)
+        {
+            var p = Path.Combine(dir, rel.Replace('/', Path.DirectorySeparatorChar));
+            Directory.CreateDirectory(Path.GetDirectoryName(p)!);
+            File.WriteAllText(p, content, new UTF8Encoding(false));
+        }
+        // —— 噪声：日志/说明/许可/教程/模板/第三方库/DataTL/MTool/主题/名单/启动器元数据 ——
+        W("data/bakinplayer_log.txt", "20:34:19 Find localization: ja / Supported languages: zh\n12:00:01 ERROR missing texture\n");
+        W("data/翻译文件.json", "{\"ボス用_1\":\"头目用_1\"}");
+        W("README.md", "# Read me\nHow to mod dialogue in\n");
+        W("マニュアル.txt", "ゲームの遊び方\n...");
+        W("ライセンス情報.txt", "ライセンス情報\n...");
+        W("MTool挂载翻译文件&使用教程.txt", "MTool挂载说明\n");
+        W("modingstarterpack/howto.txt", "How to mod dialogue in\n");
+        W("pygame_gui/data/translations/fr.json", "{\"hello_world\":\"Bonjour le monde\"}");
+        W("assets/ui/theme.json", "{\"background_color\":\"#FFFFFF\",\"accent\":\"#00CED1\",\"font_size\":24}");
+        W("DataTL/dump/common/a.json", "{\"command\":\"アイテムを増減させます。\"}");
+        W("dialogue/names.json", "{\"names\":[\"Olivia\",\"Charlotte\",\"Emma\"]}");
+        W("templates/dialogue.json", "{\"intro\":[\"intro 1\",\"intro 2\"]}");
+        W("steam_appid.txt", "464335");
+        // —— 应保留：真正的对白 JSON、语言/UI 文本；混合文件里夹带颜色/数字/URL/路径/标识符/日志行 ——
+        W("dialogue/scene.json", "{\"lines\":[\"Greetings, human! I cum in peace!\",\"Where are you going?\",\"こんにちは、冒険者！\"]}");
+        W("language/lang_english.txt", "English (US)\nCREDITS\nThis game contains explicit content intended for adults only.\nFullscreen\nBGM\nVolume\nNEW LOVER\nX-Ray View\nAre you sure you want to quit?");
+        W("ui/menu.txt", "Start Game\nContinue\nSettings");
+        W("ui/mixed.txt", "#FFFFFF\n#00CED1\n#fff\n12345\n1.2.3\n1920x1080\nhttps://example.com/a\nC:\\Games\\foo\\bar.png\nassets/ui/background.png\nsnake_case_identifier\ncamelCaseIdentifier\nsome.namespace.value\npygame_gui\n[INFO] loading texture\nException: NullReferenceException\nCopyright (c) 2026 Example\nbgm_volume\nbtn12\n%s\nWelcome back, traveler!\nPress any key to continue.");
+
+        var game = new GameEntry { Id = "test-generic-guard", RootDir = dir, ExePath = Path.Combine(dir, "Game.exe"), EngineId = "generic", EngineName = "通用文本", Title = "GenericGuard" };
+        var res = new GenericAdapter().Extract(game, new ExtractionOptions(), null, CancellationToken.None);
+        var files = res.Segments.Select(s => s.File).Distinct().OrderBy(x => x).ToArray();
+        Check("通用过滤：只保留 dialogue/scene.json、language、ui/menu、ui/mixed 共 4 个文件",
+            files.SequenceEqual(new[] { "dialogue/scene.json", "language/lang_english.txt", "ui/menu.txt", "ui/mixed.txt" }),
+            $"{res.Segments.Count} 条 / {res.Summary}｜{string.Join(",", files)}");
+        Check("通用过滤：夹具提取 3+7+3+2=15 条且保留真实对白/UI（Greetings/Fullscreen/BGM/Welcome back）",
+            res.Segments.Count == 15 && res.Segments.Any(s => s.Original == "Greetings, human! I cum in peace!") &&
+            res.Segments.Any(s => s.Original == "Fullscreen") && res.Segments.Any(s => s.Original == "BGM") &&
+            res.Segments.Any(s => s.Original == "Welcome back, traveler!"),
+            $"{res.Segments.Count} 条：{string.Join(" | ", res.Segments.Select(s => s.Original).Take(20))}");
+        var noiseLeaked = res.Segments.FirstOrDefault(s =>
+            s.File.Contains("bakinplayer_log") || s.File.Contains("翻译文件") || s.File.Contains("names.json") ||
+            s.File.Contains("theme.json") || s.File.Contains("pygame_gui") || s.File.Contains("templates/") ||
+            s.Original.StartsWith("#") || s.Original.Contains("snake_case") || s.Original.Contains("camelCase") ||
+            s.Original.Contains("example.com") || s.Original.Contains("bgm_volume") || s.Original == "12345" || s.Original == "1.2.3");
+        Check("通用过滤：日志/说明/模板/第三方库/DataTL/MTool/颜色/纯数字/路径/标识符 全部未泄漏且给出有限支持提示",
+            noiseLeaked is null && string.Join(" | ", res.Warnings).Contains("有限/非完整支持") && res.Summary.Contains("已跳过"),
+            noiseLeaked?.Original ?? res.Summary);
+
+        var noiseDir = Path.Combine(root, "GenericNoiseOnly");
+        if (Directory.Exists(noiseDir)) Directory.Delete(noiseDir, true);
+        Directory.CreateDirectory(Path.Combine(noiseDir, "pygame_gui", "data"));
+        Directory.CreateDirectory(Path.Combine(noiseDir, "data"));
+        File.WriteAllText(Path.Combine(noiseDir, "data", "bakinplayer_log.txt"), "20:34:19 Find localization: ja\n");
+        File.WriteAllText(Path.Combine(noiseDir, "README.txt"), "Read this manual before playing.\n");
+        File.WriteAllText(Path.Combine(noiseDir, "pygame_gui", "data", "fr.json"), "{\"hello_world\":\"Bonjour le monde\"}");
+        File.WriteAllText(Path.Combine(noiseDir, "theme.json"), "{\"color\":\"#FFFFFF\"}");
+        var noiseGame = new GameEntry { Id = "test-generic-noise", RootDir = noiseDir, ExePath = Path.Combine(noiseDir, "Game.exe"), EngineId = "generic", EngineName = "通用文本", Title = "GenericNoiseOnly" };
+        var noiseAdapter = new GenericAdapter();
+        var noiseRes = noiseAdapter.Extract(noiseGame, new ExtractionOptions(), null, CancellationToken.None);
+        var noiseWarn = string.Join(" | ", noiseRes.Warnings);
+        Check("通用过滤：纯噪声夹具 0 条且提示未提取到正文/有限兜底不支持",
+            noiseRes.Segments.Count == 0 && noiseWarn.Contains("未提取到可确认的游戏正文/UI 文本") && noiseWarn.Contains("有限/非完整支持") &&
+            noiseAdapter.SkippedNoise >= 4, $"{noiseRes.Summary}｜跳过 {noiseAdapter.SkippedNoise}");
+
+        // Apply：旧项目里混入日志/颜色条目不回写；真实对白 JSON 仍可写回。
+        var target = Path.Combine(dir, "dialogue", "scene.json");
+        var logPath = Path.Combine(dir, "data", "bakinplayer_log.txt");
+        var logBefore = File.ReadAllText(logPath, new UTF8Encoding(false));
+        var greet = res.Segments.First(s => s.Original == "Greetings, human! I cum in peace!");
+        greet.Translated = "你好，人类！";
+        var project = new TranslationProject
+        {
+            GameId = game.Id, GameTitle = game.Title, EngineId = "generic",
+            Segments = new List<Segment>
+            {
+                greet,
+                new Segment { Id = "old-log", File = "data/bakinplayer_log.txt", Locator = "1", Original = "20:34:19 Find localization: ja / Supported languages: zh", Translated = "译:日志" },
+                new Segment { Id = "old-color", File = "dialogue/scene.json", Locator = "lines[1]", Original = "#FFFFFF", Translated = "白色" }
+            }
+        };
+        var patch = new GenericAdapter().Apply(game, project, new PatchOptions { CreateBackup = false }, null, CancellationToken.None);
+        var patchWarn = string.Join(" | ", patch.Warnings);
+        var afterScene = File.ReadAllText(target, new UTF8Encoding(false));
+        Check("通用回写：只回写真实对白 JSON；日志文件与颜色/非匹配条目被跳过并告警",
+            patch.ValuesChanged == 1 && afterScene.Contains("你好，人类！") && File.ReadAllText(logPath, new UTF8Encoding(false)) == logBefore &&
+            patchWarn.Contains("不会回写") && patchWarn.Contains("非正文内容"),
+            $"{patch.Summary}｜{patchWarn}");
+
+        var info = EngineCatalog.Get("generic");
+        Check("能力展示：generic 标注有限/非完整支持，不再等同完整适配；wolf 只读标注正确",
+            EngineCatalog.IsLimitedSupport("generic") && !EngineCatalog.IsLimitedSupport("wolf") &&
+            info.Note.Contains("有限/非完整支持") && EngineCatalog.CapabilityText("generic").Contains("非已适配引擎") &&
+            EngineCatalog.CapabilityText("wolf").Contains("只读") && EngineCatalog.CapabilityText("wolf").Contains("不支持回写"),
+            info.Note);
     }
 
     private static void WriteJson(string path, string json)

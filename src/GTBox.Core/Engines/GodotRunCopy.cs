@@ -97,6 +97,36 @@ public static class GodotRunCopy
         if (GodotOverlay.IsGeneratedOverlayPath(source))
             return (false, "源包是 GTBox 覆盖包，拒绝从覆盖包复制（请先移除 gtbox_overlay.pck 再重建）");
 
+        // 2026-12-21 Going Flat 实证：标准 Godot 编译 i18n（.translation）不能靠纯文本 JSON 修改；
+        // 英文内置的自读 JSON 游戏写 i18n/en.json 也无效。先只读探测，避免复制 600MB+ 后才发现写了个寂寞。
+        var i18nRuntime = GodotAdapter.InspectI18nRuntime(pck);
+        var targetLocale = (project.TargetLang ?? "zh_CN").Replace('-', '_');
+        if (string.IsNullOrWhiteSpace(targetLocale)) targetLocale = "zh_CN";
+        var targetLangName = targetLocale switch
+        {
+            "zh_CN" or "zh_cn" => "简体中文",
+            "zh_TW" or "zh_tw" => "繁體中文",
+            "ja" => "日本語",
+            "ko" => "한국어",
+            _ => targetLocale
+        };
+        if (i18nRuntime.CompiledOnly)
+        {
+            var hasNonI18nSafe = project.Segments.Any(s =>
+            {
+                if (!s.HasTranslation || s.Original == s.Translated) return false;
+                var f = s.File ?? "";
+                return f.StartsWith("pck|", StringComparison.OrdinalIgnoreCase) &&
+                       GodotAdapter.IsSafeTextEntry(f["pck|".Length..]);
+            });
+            if (!hasNonI18nSafe)
+                return (false, $"标准 Godot 编译 i18n（{i18nRuntime.CompiledTranslations.Count} 个 .translation/.remap）：" +
+                               "纯文本安全副本不能修改编译翻译表，写入 i18n/*.json 源表不会在游戏生效；未创建副本（需原生桥/重新编译方案）。");
+        }
+        var redirectsEnToTarget = i18nRuntime.EnglishTableIneffective &&
+            project.Segments.Any(s => s.HasTranslation && s.Original != s.Translated &&
+                (s.File ?? "").StartsWith("i18n/", StringComparison.OrdinalIgnoreCase));
+
         // 只允许删除/重建 data\godot-run 下的目录
         var dir = Path.GetFullPath(RunDir(game));
         if (!dir.StartsWith(RunRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
@@ -257,6 +287,12 @@ public static class GodotRunCopy
                     Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
                 }), new UTF8Encoding(false));
 
+            if (redirectsEnToTarget)
+                return (true, $"已生成安全运行副本（原游戏不改）：{dir}；改了 {patch.FilesChanged} 个纯文本文件、{patch.ValuesChanged} 处译文；" +
+                              "未改动 .gdc/.scn/.res 二进制。" +
+                              $"注意：该游戏英文为内置文案（脚本含 English=built-in，不读取 i18n/en.json），i18n 译文已改写入目标语言表 " +
+                              $"i18n/{targetLocale}.json（en.json 不会写入）；英文界面保持原文，不会自动变中文。" +
+                              $"需在游戏内 Settings → Language 选择 {targetLangName} 后才会读取该语言表（不会自动切换；中文画面请切换后确认）。");
             return (true, $"已生成安全运行副本（原游戏不改）：{dir}；改了 {patch.FilesChanged} 个纯文本文件、{patch.ValuesChanged} 处译文；" +
                           "未改动 .gdc/.scn/.res 二进制。启动运行副本 exe 即可生效。");
         }

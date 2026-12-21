@@ -35,6 +35,12 @@ public interface IRuntimeOverlay
 
 public static class EngineCatalog
 {
+    /// <summary>generic 的有限能力说明：提取、info、库/警告文案共用，避免把兜底扫描说成“支持”。</summary>
+    public const string LimitedGenericNote =
+        "通用文本仅有限/非完整支持：只能兜底扫描疑似正文/UI 的散装 JSON/CSV/TXT/KS/MD" +
+        "（已过滤日志、说明、模板、第三方库、DataTL/MTool dump、颜色/路径/纯数字/代码标识符等）；" +
+        "可能不是游戏正文，改写后不一定生效。";
+
     public static readonly EngineInfo[] All =
     {
         new() { Id = "mv", Name = "RPG Maker MV", Family = "RPG Maker", CanExtract = true, CanPatch = true, Note = "www/data/*.json，完整支持提取与回写" },
@@ -53,8 +59,21 @@ public static class EngineCatalog
         new() { Id = "twine", Name = "Twine / SugarCube（HTML）", Family = "视觉小说", CanExtract = true, CanPatch = true, Note = "单文件 .html：passage 文案 + story JS 字符串，读写" },
         new() { Id = "bsscript", Name = "BISHOP（BSScript）", Family = "视觉小说", CanExtract = true, CanPatch = true, Note = "bsx.dat：NUL 结尾的 SJIS/GBK 字符串，回写只允许等长或更短" },
         new() { Id = "srpg", Name = "SRPG Studio", Family = "其它", CanExtract = false, CanPatch = false, ReadOnly = true, Note = "暂不支持" },
-        new() { Id = "generic", Name = "通用文本", Family = "通用", CanExtract = true, CanPatch = true, Note = "扫描 JSON/CSV/TXT/KS 中的可读文本" },
+        new() { Id = "generic", Name = "通用文本", Family = "通用", CanExtract = true, CanPatch = true,
+            Note = "有限/非完整支持：仅兜底扫描疑似正文/UI 的散装 JSON/CSV/TXT/KS/MD（过滤日志/说明/模板/第三方库/颜色/路径/代码标识符），可能非游戏正文，改写后不一定生效" },
     };
 
     public static EngineInfo Get(string id) => All.FirstOrDefault(e => e.Id == id) ?? All[^1];
+
+    /// <summary>generic（含未识别/明确暂不支持而落到 generic 的引擎）不是完整适配，UI/CLI 必须显式标注。</summary>
+    public static bool IsLimitedSupport(string id) => string.Equals(Get(id).Id, "generic", StringComparison.OrdinalIgnoreCase);
+
+    public static string CapabilityText(string id)
+    {
+        var info = Get(id);
+        if (IsLimitedSupport(id)) return "有限/非完整支持（通用文本兜底，非已适配引擎）";
+        if (!info.CanExtract) return "不支持提取/回写";
+        if (info.CanPatch) return "支持提取与回写";
+        return "只读提取（不支持回写）";
+    }
 }

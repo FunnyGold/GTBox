@@ -123,11 +123,28 @@ public static class EngineDetector
             return Make("bsscript", 92, "检测到 bsx.dat（BISHOP BSScript 脚本）", root);
 
         // —— WOLF RPG ——
-        if (File.Exists(R("Data.wolf")) || Directory.Exists(R("BasicData")) || Directory.Exists(R("Data")))
+        if (File.Exists(R("Data.wolf")))
+            return Make("wolf", 95, "检测到 Data.wolf", root);
+        if (Directory.Exists(R("BasicData")))
+            return Make("wolf", 90, "检测到 WOLF 的 BasicData/Data 目录", root);
+        // 新结构/解包结构（如 The Ruins of Mist）：根 Data\BasicData\ 下同时出现 WOLF 专有数据文件
+        // （CDataBase.dat / CommonEvent.dat / DataBase.dat / Game.dat 等）。只认专有文件名的组合（至少 2 个），
+        // 不把任意 Data\ 或仅有 Data\BasicData\ 的其它游戏误认成 WOLF。
+        var wolfBasic = R(Path.Combine("Data", "BasicData"));
+        if (Directory.Exists(wolfBasic))
         {
-            if (File.Exists(R("Data.wolf"))) return Make("wolf", 95, "检测到 Data.wolf", root);
-            if (Directory.Exists(R("BasicData")))
-                return Make("wolf", 90, "检测到 WOLF 的 BasicData/Data 目录", root);
+            var wolfFiles = WolfSignatureDats(wolfBasic);
+            if (wolfFiles.Count >= 2)
+                return Make("wolf", 90,
+                    $"检测到 Data/BasicData 下 WOLF 特征数据文件（{string.Join("、", wolfFiles.Take(4))}{(wolfFiles.Count > 4 ? " 等" : "")}）", root);
+        }
+        if (Directory.Exists(R("Data")))
+        {
+            // 旧式散装：Data\ 顶层直接有 Game.dat + 至少一个其它 WOLF 专有 .dat；普通 RPG Maker 的 Data\ 不会命中。
+            var wolfFiles = WolfSignatureDats(R("Data"));
+            if (wolfFiles.Count >= 2 && wolfFiles.Contains("Game.dat", StringComparer.OrdinalIgnoreCase))
+                return Make("wolf", 86,
+                    $"检测到 Data/ 下 WOLF 特征数据文件（{string.Join("、", wolfFiles.Take(4))}）", root);
         }
 
         // —— RPG Maker XP/VX/Ace ——
@@ -268,6 +285,32 @@ public static class EngineDetector
         ExePath = exePath ?? "",
         Title = BuildTitle(root, exePath)
     };
+
+    /// <summary>WOLF RPG Editor 的专有数据文件名（Data\BasicData 或旧式 Data\ 顶层）。</summary>
+    private static readonly string[] WolfSignatureDatsArray =
+    {
+        "Game.dat", "CommonEvent.dat", "CDataBase.dat", "DataBase.dat", "MapTree.dat",
+        "SysDatabase.dat", "SysDataBaseBasic.dat", "TileSetData.dat"
+    };
+
+    /// <summary>只读列出目录顶层的 WOLF 专有 .dat；用于保守的引擎特征组合判定。</summary>
+    private static List<string> WolfSignatureDats(string dir)
+    {
+        var found = new List<string>();
+        try
+        {
+            foreach (var f in Directory.EnumerateFiles(dir, "*.dat", SearchOption.TopDirectoryOnly))
+            {
+                if (!string.Equals(Path.GetExtension(f), ".dat", StringComparison.OrdinalIgnoreCase)) continue;
+                var n = Path.GetFileName(f);
+                if (WolfSignatureDatsArray.Any(s => string.Equals(s, n, StringComparison.OrdinalIgnoreCase)) &&
+                    !found.Contains(n, StringComparer.OrdinalIgnoreCase))
+                    found.Add(n);
+            }
+        }
+        catch { }
+        return found;
+    }
 
     /// <summary>
     /// 与 Detect(exePath) 的标题规则一致：优先用游戏根目录名；根目录取不到名字（如盘符根）时退回 exe/HTML 文件名。
