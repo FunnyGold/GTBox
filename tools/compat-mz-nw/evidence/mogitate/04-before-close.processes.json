@@ -1,0 +1,9 @@
+[
+    {
+        "ProcessId":  43788,
+        "ParentProcessId":  28576,
+        "Name":  "GTBox.exe",
+        "ExecutablePath":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\work-mz-nw-finish\\artifacts\\bin\\GTBox.App\\debug\\GTBox.exe",
+        "CommandLine":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\work-mz-nw-finish\\artifacts\\bin\\GTBox.App\\debug\\GTBox.exe\""
+    }
+]

@@ -1,0 +1,26 @@
+[
+    {
+        "ProcessId":  34120,
+        "ParentProcessId":  39456,
+        "Name":  "GTBox.exe",
+        "ExecutablePath":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+        "CommandLine":  "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+        "CreationDate":  "\/Date(1797843705907)\/"
+    },
+    {
+        "ProcessId":  41256,
+        "ParentProcessId":  34120,
+        "Name":  "GALs Naughty Room.exe",
+        "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\GALs Naughty Room.exe",
+        "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\GALs Naughty Room.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+        "CreationDate":  "\/Date(1797843714650)\/"
+    },
+    {
+        "ProcessId":  42024,
+        "ParentProcessId":  41256,
+        "Name":  "UnityCrashHandler64.exe",
+        "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\UnityCrashHandler64.exe",
+        "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\UnityCrashHandler64.exe\" --attach 41256 2292723093504",
+        "CreationDate":  "\/Date(1797843714769)\/"
+    }
+]

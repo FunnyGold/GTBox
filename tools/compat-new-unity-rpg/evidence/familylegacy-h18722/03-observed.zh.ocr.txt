@@ -1,0 +1,7 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Family Legacy Fami•lry Legacy New Game Continue 0ptions
+BOX	10	5	119	16	0 Family Legacy
+BOX	420	255	471	72	Fami•lry Legacy
+BOX	553	586	110	22	New Game
+BOX	553	622	110	21	Continue
+BOX	553	657	96	29	0ptions

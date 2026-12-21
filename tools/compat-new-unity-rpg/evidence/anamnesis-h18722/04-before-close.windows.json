@@ -1,0 +1,112 @@
+{
+    "gtTop":  [
+                  {
+                      "hwnd":  "0x14C0B38",
+                      "hwndValue":  21760824,
+                      "pid":  24820,
+                      "process":  "GTBox",
+                      "title":  "GTBox 覆盖层",
+                      "cls":  "HwndWrapper[GTBox;;5392e4b3-5c7b-4ede-8c54-d3c9bdd62708]",
+                      "visible":  true,
+                      "enabled":  true,
+                      "iconic":  false,
+                      "zoomed":  false,
+                      "isTopLevel":  true,
+                      "parent":  "0x0",
+                      "owner":  "0x20DDE",
+                      "style":  "0x16080000",
+                      "exStyle":  "0x00080000",
+                      "rect":  [
+                                   1514,
+                                   194,
+                                   64,
+                                   44
+                               ],
+                      "client":  [
+                                     0,
+                                     0,
+                                     64,
+                                     44
+                                 ],
+                      "clientScreen":  [
+                                           1514,
+                                           194,
+                                           64,
+                                           44
+                                       ]
+                  },
+                  {
+                      "hwnd":  "0x20DDE",
+                      "hwndValue":  134622,
+                      "pid":  24820,
+                      "process":  "GTBox",
+                      "title":  "GTBox · Anamnesis",
+                      "cls":  "HwndWrapper[GTBox;;cbc11fe4-e45c-407a-9cf3-3d79504d6867]",
+                      "visible":  true,
+                      "enabled":  true,
+                      "iconic":  false,
+                      "zoomed":  false,
+                      "isTopLevel":  true,
+                      "parent":  "0x0",
+                      "owner":  "0x410C3E",
+                      "style":  "0x160F0000",
+                      "exStyle":  "0x00040100",
+                      "rect":  [
+                                   320,
+                                   110,
+                                   1280,
+                                   860
+                               ],
+                      "client":  [
+                                     0,
+                                     0,
+                                     1280,
+                                     860
+                                 ],
+                      "clientScreen":  [
+                                           320,
+                                           110,
+                                           1280,
+                                           860
+                                       ]
+                  },
+                  {
+                      "hwnd":  "0x410C3E",
+                      "hwndValue":  4262974,
+                      "pid":  24820,
+                      "process":  "GTBox",
+                      "title":  "GTBox — 游戏翻译工作台",
+                      "cls":  "HwndWrapper[GTBox;;49397fae-cacf-4d86-846f-4a2804459869]",
+                      "visible":  true,
+                      "enabled":  true,
+                      "iconic":  false,
+                      "zoomed":  false,
+                      "isTopLevel":  true,
+                      "parent":  "0x0",
+                      "owner":  "0x0",
+                      "style":  "0x160F0000",
+                      "exStyle":  "0x00040100",
+                      "rect":  [
+                                   320,
+                                   110,
+                                   1280,
+                                   860
+                               ],
+                      "client":  [
+                                     0,
+                                     0,
+                                     1280,
+                                     860
+                                 ],
+                      "clientScreen":  [
+                                           320,
+                                           110,
+                                           1280,
+                                           860
+                                       ]
+                  }
+              ],
+    "gamePids":  [
+
+                 ]
+}

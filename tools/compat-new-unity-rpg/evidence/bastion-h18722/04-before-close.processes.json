@@ -1,0 +1,26 @@
+[
+    {
+        "ProcessId":  38544,
+        "ParentProcessId":  41016,
+        "Name":  "GTBox.exe",
+        "ExecutablePath":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+        "CommandLine":  "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+        "CreationDate":  "\/Date(1797843648867)\/"
+    },
+    {
+        "ProcessId":  40008,
+        "ParentProcessId":  38544,
+        "Name":  "Bastion.exe",
+        "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\Bastion.exe",
+        "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\Bastion.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+        "CreationDate":  "\/Date(1797843657049)\/"
+    },
+    {
+        "ProcessId":  40680,
+        "ParentProcessId":  40008,
+        "Name":  "UnityCrashHandler64.exe",
+        "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\UnityCrashHandler64.exe",
+        "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\UnityCrashHandler64.exe\" --attach 40008 3046490312704",
+        "CreationDate":  "\/Date(1797843657166)\/"
+    }
+]

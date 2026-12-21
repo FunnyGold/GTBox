@@ -123,19 +123,37 @@ public static class Cli
     private static (GameEntry game, IEngineAdapter adapter)? Resolve(Dictionary<string, string> o)
     {
         if (!o.TryGetValue("game", out var path)) { Console.WriteLine("缺少 --game 参数"); return null; }
+        DetectedEngine? scanned = null;
         if (Directory.Exists(path))
         {
             var exes = EngineDetector.FindCandidateExes(path);
-            if (exes.Count == 0) { Console.WriteLine("目录里没有找到 exe：" + path); return null; }
-            path = exes[0];
+            if (exes.Count == 0)
+            {
+                // 外层游戏目录常常只是包装层（如 The Garden of Glass v1.02\The Garden of Glass\Game.exe）：
+                // 顶层没有 exe 时递归定位，仅当恰好发现一个可启动游戏时采用，多个则要求用户指定具体目录。
+                var found = EngineDetector.ScanFolder(path, 6);
+                if (found.Count == 0) { Console.WriteLine("目录里没有找到 exe：" + path); return null; }
+                if (found.Count > 1)
+                {
+                    Console.WriteLine($"目录里找到 {found.Count} 个游戏，请指定具体的游戏目录（如：{found[0].RootDir}）：{path}");
+                    return null;
+                }
+                scanned = found[0];
+                path = scanned.ExePath;
+            }
+            else
+            {
+                path = exes[0];
+            }
         }
         if (!File.Exists(path)) { Console.WriteLine("找不到文件：" + path); return null; }
 
-        var det = EngineDetector.Detect(path);
+        // 递归定位到的结果保留 ScanFolder 选出的外层标题/主程序；直接指定 exe 或顶层目录仍按 Detect 原规则。
+        var det = scanned ?? EngineDetector.Detect(path);
         var engineId = o.TryGetValue("engine", out var e) ? e : det.EngineId;
         var game = new GameEntry
         {
-            Id = LibraryStore.ComputeId(path),
+            Id = LibraryStore.ComputeId(det.ExePath),
             ExePath = det.ExePath,
             RootDir = det.RootDir,
             EngineId = engineId,
@@ -477,7 +495,9 @@ public static class Cli
         var result = adapter.Apply(game, project, new PatchOptions { CreateBackup = !o.ContainsKey("no-backup") },
             new Progress<string>(m => Console.WriteLine("  " + m)), CancellationToken.None);
         Console.WriteLine(result.Summary);
-        foreach (var w in result.Warnings.Take(10)) Console.WriteLine("  ! " + w);
+        foreach (var w in result.Warnings.Take(20)) Console.WriteLine("  ! " + w);
+        // Ren'Py：覆盖层没写成/未获允许/部分失败时不能再用 rc=0 假装成功。
+        if (adapter is GTBox.Core.Engines.RenpyAdapter renpy && renpy.LastPatchFailed) return 2;
         return 0;
     }
 

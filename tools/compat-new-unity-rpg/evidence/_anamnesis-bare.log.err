@@ -1,0 +1,5 @@
+[42924:34800:1221/163646.405:ERROR:image_png_rep.cc(33)] Unable to decode PNG.
+[42924:34800:1221/163646.525:ERROR:image_generic.cc(78)] Unable to decode PNG for 1.
+[42924:34800:1221/163647.993:ERROR:image_png_rep.cc(33)] Unable to decode PNG.
+[42924:34800:1221/163648.119:ERROR:image_generic.cc(78)] Unable to decode PNG for 1.
+[42924:42480:1221/163651.565:ERROR:device_event_log_impl.cc(196)] [16:36:51.565] USB: usb_service_win.cc:105 SetupDiGetDeviceProperty({{A45C254E-DF1C-4EFD-8020-67D146A850E0}, 6}) failed: 找不到元素。 (0x490)

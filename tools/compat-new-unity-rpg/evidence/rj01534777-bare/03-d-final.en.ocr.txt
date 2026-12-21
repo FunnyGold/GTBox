@@ -1,0 +1,9 @@
+ENGINE=en-US
+TEXT=An NTR Plan Even a Princess Can Pull Off vl .O I TL' DazedAnon I Cheats: FB uncess Labyrinth) ogl)esilliej New Game Continue Options e)
+BOX	33	10	427	13	An NTR Plan Even a Princess Can Pull Off vl .O I TL' DazedAnon I Cheats: FB
+BOX	579	185	296	105	uncess
+BOX	300	360	372	37	Labyrinth) ogl)esilliej
+BOX	235	708	106	20	New Game
+BOX	235	751	106	21	Continue
+BOX	241	795	93	27	Options
+BOX	462	823	14	15	e)

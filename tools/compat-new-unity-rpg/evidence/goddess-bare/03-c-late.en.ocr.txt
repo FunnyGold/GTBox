@@ -1,0 +1,10 @@
+ENGINE=en-US
+TEXT=rmmz-game WARNING! This game contains adult material of an adult nature with sexually explicit content. It is intended for viewers over the age of 18. If it is illegal for you to view sexually explicit material, or if you find this content offensive, please do not continue. This game is a parody of a work of fiction and is for adult entertainment purposes only. It shows no real people or live events.
+BOX	34	14	69	9	rmmz-game
+BOX	414	107	461	60	WARNING!
+BOX	66	267	1165	32	This game contains adult material of an adult nature with sexually explicit content.
+BOX	342	307	612	32	It is intended for viewers over the age of 18.
+BOX	84	347	1131	32	If it is illegal for you to view sexually explicit material, or if you find this content
+BOX	415	387	467	32	offensive, please do not continue.
+BOX	143	467	1013	32	This game is a parody of a work of fiction and is for adult entertainment
+BOX	278	507	740	32	purposes only. It shows no real people or live events.

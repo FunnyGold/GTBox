@@ -1,0 +1,24 @@
+17:01:45.783 验收 H 安装版：H:\Game\Other\GTBox\GTBox.exe | ProductVersion=1.87.22+b6991bd6d949c358149ad663421358d80890a123 | FileVersion=1.87.22.0 | SHA256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF
+17:01:47.802 实际启动进程 PID=34120 path='H:\Game\Other\GTBox\GTBox.exe' sha256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF pathIsHInstall=True data=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\data\gals-h18722 APPDATA=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\home\gals-h18722\AppData\Roaming TEMP=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\home\gals-h18722\Temp
+17:01:49.498 主窗出现 t+1.6s：hwnd=0x1CE0C42 pid=34120(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;c19dd303-8692-46e1-943e-57bebe6167a5]' title='GTBox — 游戏翻译工作台' parent=0x0
+17:01:53.103 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+17:01:53.933 UIA 点击「注入运行」=True
+17:01:54.757 t+0.00s GTBox 宿主顶层窗口：hwnd=0x180DB0 pid=34120(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;2a6d274d-a024-4c38-989a-325f857d8698]' title='GTBox · GALs_Naughty_Room_v1.1.0' parent=0x0
+17:01:54.763 宿主窗口出现 t+0.00s hwnd=0x180DB0
+17:01:55.338 t+1.01s 游戏/启动器进程出现：PID=41256 parent=34120 name='GALs Naughty Room.exe' path='E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\games\gals\GALs Naughty Room.exe' cmd='"E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\games\gals\GALs Naughty Room.exe" -screen-fullscreen 0 -screen-width 1264 -screen-height 711'
+17:01:55.342 t+1.01s 游戏/启动器进程出现：PID=42024 parent=41256 name='UnityCrashHandler64.exe' path='E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\games\gals\UnityCrashHandler64.exe' cmd='"E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\games\gals\UnityCrashHandler64.exe" --attach 41256 2292723093504'
+17:01:55.751 t+1.01s 覆盖层：hwnd=0xA10952 pid=34120(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;46c33ba4-187c-4336-aa02-0388ab0dc2ec]' title='GTBox 覆盖层' parent=0x0
+17:01:57.014 t+1.96s 宿主内出现游戏子窗口：    SUB hwnd=0x13F0606 pid=41256 tid=33396 cls='UnityWndClass' title='GALs Naughty Room' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x170CB2 owner=0x0 rootOwner=0x180DB0 style=0x56000000 ex=0x00000000 rect=328,195,1264,711 client=1264x711 clientOrigin=328,195
+17:02:36.484 [observed] t+42.53s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=229.86 stdLuma=36.06 darkRatio=0 nearWhite=0.3837 colors=185
+17:02:36.514 [observed] OCR-zh(len=72)=0 GALS_Naughty_Room VI. 1 刀 Rabkit CI 詣 已 酐 丿 ： 父 二 0x17 日 0 2 〕 简 体 中 文
+17:02:36.521 [observed] OCR-en(len=24)=GALs_Naughty_Room_v1.1.O
+17:02:36.528   [observed] hostdesc   SUB hwnd=0x170CB2 pid=34120 tid=41812 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x180DB0 owner=0x0 rootOwner=0x180DB0 style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+17:02:36.696 GTBox 日志关键行（关闭前）：
+[17:01:54] INFO  [接管检查] 扫描 272 个进程，可读路径 254，同名 0，未命中 GALs Naughty Room.exe
+[17:01:54] INFO  [启动器追踪] 启动前快照：可见进程 272 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）
+[17:01:54] INFO  [启动器追踪] 发现本次新出现的同根进程 PID=42024 parent=41256 路径=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\games\gals\UnityCrashHandler64.exe → 计入本次启动归属（用于接管/清理）
+[17:01:55] INFO  嵌入宽高比：客户区 1.778，窗口 1.707，启动 1.778 → 按设计比例等比处理
+17:02:37.896 关闭测试：host-UIA-关闭 0x180DB0 sent=True；隔离游戏进程=41256,42024
+17:02:42.237 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=34120
+17:02:42.242 关闭观察毫秒：gameGoneMs=403 hostGoneMs=1247 mainForegroundMs=1247
+17:02:42.637 finally 清理本次验收 GTBox PID=34120

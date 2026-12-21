@@ -1,0 +1,9 @@
+ENGINE=zh-Hans-CN
+TEXT=corrupted 。 “ wor e•tinueC'Ä ` 0ptions ' Lapguäge. EngliSh LI 〖 巛 TO SUPPORT cho om 灰
+BOX	396	58	231	73	corrupted
+BOX	127	152	330	28	。 “ wor
+BOX	542	452	172	20	e•tinueC'Ä `
+BOX	548	487	118	21	0ptions '
+BOX	549	521	135	23	Lapguäge. EngliSh
+BOX	62	643	357	29	LI 〖 巛 TO SUPPORT
+BOX	213	692	162	28	cho om 灰

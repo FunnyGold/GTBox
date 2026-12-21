@@ -1,0 +1,229 @@
+{
+    "stage":  "observed",
+    "at":  "2026-12-21T16:46:48.3161947+08:00",
+    "elapsedSec":  58.25,
+    "host":  {
+                 "hwnd":  "0x210C8C",
+                 "hwndValue":  2165900,
+                 "pid":  39364,
+                 "process":  "GTBox",
+                 "title":  "GTBox · [RPG.AI汉化] 连公主大人也能做到",
+                 "cls":  "HwndWrapper[GTBox;;56fb3949-f550-40b3-be38-b0073b6240a5]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x700992",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "hostDescendants":  [
+                            {
+                                "hwndValue":  1182866,
+                                "hwnd":  "0x120C92",
+                                "pid":  39364,
+                                "tid":  20672,
+                                "cls":  "Static",
+                                "title":  "",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  1,
+                                "parent":  "0x210C8C",
+                                "owner":  "0x0",
+                                "rootOwner":  "0x210C8C",
+                                "style":  "0x52000000",
+                                "exStyle":  "0x00000020",
+                                "rect":  [
+                                             328,
+                                             140,
+                                             1264,
+                                             822
+                                         ],
+                                "client":  [
+                                               1264,
+                                               822
+                                           ],
+                                "clientOrigin":  [
+                                                     328,
+                                                     140
+                                                 ],
+                                "aspect":  1.5377128953771289,
+                                "clientAspect":  1.5377128953771289
+                            },
+                            {
+                                "hwndValue":  265472,
+                                "hwnd":  "0x40D00",
+                                "pid":  39364,
+                                "tid":  20672,
+                                "cls":  "Chrome_WidgetWin_0",
+                                "title":  "",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  2,
+                                "parent":  "0x120C92",
+                                "owner":  "0x0",
+                                "rootOwner":  "0x210C8C",
+                                "style":  "0x56010000",
+                                "exStyle":  "0x00000000",
+                                "rect":  [
+                                             328,
+                                             140,
+                                             1264,
+                                             822
+                                         ],
+                                "client":  [
+                                               1264,
+                                               822
+                                           ],
+                                "clientOrigin":  [
+                                                     328,
+                                                     140
+                                                 ],
+                                "aspect":  1.5377128953771289,
+                                "clientAspect":  1.5377128953771289
+                            },
+                            {
+                                "hwndValue":  9373948,
+                                "hwnd":  "0x8F08FC",
+                                "pid":  34632,
+                                "tid":  36548,
+                                "cls":  "Chrome_WidgetWin_1",
+                                "title":  "お姫さまにもできるNTR計画ver.1.0",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  3,
+                                "parent":  "0x40D00",
+                                "owner":  "0x0",
+                                "rootOwner":  "0x210C8C",
+                                "style":  "0x56000000",
+                                "exStyle":  "0x00200000",
+                                "rect":  [
+                                             328,
+                                             140,
+                                             1264,
+                                             822
+                                         ],
+                                "client":  [
+                                               1264,
+                                               822
+                                           ],
+                                "clientOrigin":  [
+                                                     328,
+                                                     140
+                                                 ],
+                                "aspect":  1.5377128953771289,
+                                "clientAspect":  1.5377128953771289
+                            },
+                            {
+                                "hwndValue":  199844,
+                                "hwnd":  "0x30CA4",
+                                "pid":  34632,
+                                "tid":  36548,
+                                "cls":  "Chrome_RenderWidgetHostHWND",
+                                "title":  "Chrome Legacy Window",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  4,
+                                "parent":  "0x8F08FC",
+                                "owner":  "0x0",
+                                "rootOwner":  "0x210C8C",
+                                "style":  "0x56300000",
+                                "exStyle":  "0x00000020",
+                                "rect":  [
+                                             328,
+                                             140,
+                                             1264,
+                                             822
+                                         ],
+                                "client":  [
+                                               1264,
+                                               822
+                                           ],
+                                "clientOrigin":  [
+                                                     328,
+                                                     140
+                                                 ],
+                                "aspect":  1.5377128953771289,
+                                "clientAspect":  1.5377128953771289
+                            },
+                            {
+                                "hwndValue":  265436,
+                                "hwnd":  "0x40CDC",
+                                "pid":  39124,
+                                "tid":  38920,
+                                "cls":  "Intermediate D3D Window",
+                                "title":  "",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  false,
+                                "topLevel":  false,
+                                "depth":  4,
+                                "parent":  "0x8F08FC",
+                                "owner":  "0x0",
+                                "rootOwner":  "0x210C8C",
+                                "style":  "0x5C000000",
+                                "exStyle":  "0x00280024",
+                                "rect":  [
+                                             328,
+                                             140,
+                                             1264,
+                                             822
+                                         ],
+                                "client":  [
+                                               1264,
+                                               822
+                                           ],
+                                "clientOrigin":  [
+                                                     328,
+                                                     140
+                                                 ],
+                                "aspect":  1.5377128953771289,
+                                "clientAspect":  1.5377128953771289
+                            }
+                        ],
+    "liveGamePids":  [
+
+                     ],
+    "gameWindows":  [
+
+                    ],
+    "foreground":  "0x210C8C",
+    "screenshot":  "",
+    "pixels":  null,
+    "ocr":  {
+
+            }
+}

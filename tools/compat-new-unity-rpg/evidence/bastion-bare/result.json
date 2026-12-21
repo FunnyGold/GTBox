@@ -1,0 +1,912 @@
+{
+    "key":  "bastion",
+    "tag":  "bare",
+    "at":  "2026-12-21T16:40:50.2635162+08:00",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\Bastion.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\bastion-bare",
+    "observeSec":  38,
+    "screen":  {
+                   "bounds":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                   "workingArea":  [
+                                       0,
+                                       0,
+                                       1920,
+                                       1080
+                                   ],
+                   "primary":  true,
+                   "deviceName":  "\\\\.\\DISPLAY1"
+               },
+    "launcher":  {
+                     "pid":  41780,
+                     "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\Bastion.exe",
+                     "fileVersion":  "2021.3.13.10386776",
+                     "productVersion":  "2021.3.13f1 (9e7d58001ecf)",
+                     "fileDescription":  ""
+                 },
+    "processes":  [
+                      {
+                          "pid":  36980,
+                          "ppid":  41780,
+                          "name":  "UnityCrashHandler64.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\UnityCrashHandler64.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\UnityCrashHandler64.exe\" --attach 41780 2012220428288",
+                          "created":  "12/21/2026 16:40:52",
+                          "firstSeenSec":  2.41,
+                          "lastSeenSec":  37.55,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  41780,
+                          "ppid":  42220,
+                          "name":  "Bastion.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\Bastion.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\Bastion.exe\"",
+                          "created":  "12/21/2026 16:40:50",
+                          "firstSeenSec":  0,
+                          "lastSeenSec":  37.55,
+                          "alive":  true,
+                          "exitCode":  null
+                      }
+                  ],
+    "windowsSeen":  [
+                        {
+                            "t":  4.97,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x90DC0",
+                                           "pid":  41780,
+                                           "process":  "Bastion",
+                                           "cls":  "UnityWndClass",
+                                           "title":  "Bastion",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04CA0000",
+                                           "rect":  [
+                                                        26,
+                                                        26,
+                                                        320,
+                                                        240
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          304,
+                                                          201
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  4.97,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xD20718",
+                                           "pid":  41780,
+                                           "process":  "Bastion",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x90DC0",
+                                           "owner":  "0x90DC0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  6.76,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x90DC0",
+                                           "pid":  41780,
+                                           "process":  "Bastion",
+                                           "cls":  "UnityWndClass",
+                                           "title":  "Bastion",
+                                           "visible":  true,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x94000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        1920,
+                                                        1080
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1920,
+                                                          1080
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  6.76,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x540C56",
+                                           "pid":  41780,
+                                           "process":  "Bastion",
+                                           "cls":  "MSCTFIME UI",
+                                           "title":  "MSCTFIME UI",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0xD20718",
+                                           "owner":  "0xD20718",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        }
+                    ],
+    "captures":  [
+                     {
+                         "stage":  "a-early",
+                         "t":  6.76,
+                         "hwnd":  "0x90DC0",
+                         "pid":  41780,
+                         "title":  "Bastion",
+                         "cls":  "UnityWndClass",
+                         "rect":  [
+                                      0,
+                                      0,
+                                      1920,
+                                      1080
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1920,
+                                        1080
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1920,
+                                        "height":  1080,
+                                        "meanLuma":  32.48,
+                                        "stdLuma":  7.43,
+                                        "darkRatio":  0.0003,
+                                        "nearWhiteRatio":  0.0002,
+                                        "distinctColors":  31,
+                                        "aspect":  1.7778
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "FunnyGold GTA HHHHHH M A D E W | T H UnitY@",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  52,
+                                                                  "y":  351,
+                                                                  "w":  93,
+                                                                  "h":  20,
+                                                                  "text":  "FunnyGold"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  392,
+                                                                  "w":  122,
+                                                                  "h":  15,
+                                                                  "text":  "GTA HHHHHH"
+                                                              },
+                                                              {
+                                                                  "x":  735,
+                                                                  "y":  512,
+                                                                  "w":  104,
+                                                                  "h":  20,
+                                                                  "text":  "M A D E"
+                                                              },
+                                                              {
+                                                                  "x":  742,
+                                                                  "y":  542,
+                                                                  "w":  97,
+                                                                  "h":  21,
+                                                                  "text":  "W | T H"
+                                                              },
+                                                              {
+                                                                  "x":  999,
+                                                                  "y":  512,
+                                                                  "w":  186,
+                                                                  "h":  63,
+                                                                  "text":  "UnitY@"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "FunnyGoId GTA HHHHHH MADE WITH Unityo",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  52,
+                                                                  "y":  351,
+                                                                  "w":  93,
+                                                                  "h":  20,
+                                                                  "text":  "FunnyGoId"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  392,
+                                                                  "w":  122,
+                                                                  "h":  15,
+                                                                  "text":  "GTA HHHHHH"
+                                                              },
+                                                              {
+                                                                  "x":  735,
+                                                                  "y":  512,
+                                                                  "w":  104,
+                                                                  "h":  20,
+                                                                  "text":  "MADE"
+                                                              },
+                                                              {
+                                                                  "x":  742,
+                                                                  "y":  542,
+                                                                  "w":  97,
+                                                                  "h":  21,
+                                                                  "text":  "WITH"
+                                                              },
+                                                              {
+                                                                  "x":  999,
+                                                                  "y":  512,
+                                                                  "w":  186,
+                                                                  "h":  63,
+                                                                  "text":  "Unityo"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          41780,
+                                          36980
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\bastion-bare\\03-a-early.png"
+                     },
+                     {
+                         "stage":  "b-mid",
+                         "t":  10.24,
+                         "hwnd":  "0x90DC0",
+                         "pid":  41780,
+                         "title":  "Bastion",
+                         "cls":  "UnityWndClass",
+                         "rect":  [
+                                      0,
+                                      0,
+                                      1920,
+                                      1080
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1920,
+                                        1080
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1920,
+                                        "height":  1080,
+                                        "meanLuma":  33.66,
+                                        "stdLuma":  19.88,
+                                        "darkRatio":  0.0003,
+                                        "nearWhiteRatio":  0.0002,
+                                        "distinctColors":  61,
+                                        "aspect":  1.7778
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "FunnyGold GTA HHHHHH Attention. This game is intended FOR ADULTS ONLY! You must be over the age Of 18 tO continue past this point. lt contains a broad range Of sexual scenarios, but is primarily focused on voyeurism and The sexual encounter scenes are avoidable and can be skipped. All characters are fictional and are over 18 years of age. @uit Continue",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  52,
+                                                                  "y":  351,
+                                                                  "w":  93,
+                                                                  "h":  20,
+                                                                  "text":  "FunnyGold"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  392,
+                                                                  "w":  122,
+                                                                  "h":  15,
+                                                                  "text":  "GTA HHHHHH"
+                                                              },
+                                                              {
+                                                                  "x":  842,
+                                                                  "y":  192,
+                                                                  "w":  238,
+                                                                  "h":  46,
+                                                                  "text":  "Attention."
+                                                              },
+                                                              {
+                                                                  "x":  544,
+                                                                  "y":  387,
+                                                                  "w":  834,
+                                                                  "h":  40,
+                                                                  "text":  "This game is intended FOR ADULTS ONLY!"
+                                                              },
+                                                              {
+                                                                  "x":  442,
+                                                                  "y":  446,
+                                                                  "w":  1037,
+                                                                  "h":  40,
+                                                                  "text":  "You must be over the age Of 18 tO continue past this point."
+                                                              },
+                                                              {
+                                                                  "x":  139,
+                                                                  "y":  505,
+                                                                  "w":  1525,
+                                                                  "h":  40,
+                                                                  "text":  "lt contains a broad range Of sexual scenarios, but is primarily focused on voyeurism and"
+                                                              },
+                                                              {
+                                                                  "x":  417,
+                                                                  "y":  564,
+                                                                  "w":  1088,
+                                                                  "h":  40,
+                                                                  "text":  "The sexual encounter scenes are avoidable and can be skipped."
+                                                              },
+                                                              {
+                                                                  "x":  471,
+                                                                  "y":  623,
+                                                                  "w":  980,
+                                                                  "h":  40,
+                                                                  "text":  "All characters are fictional and are over 18 years of age."
+                                                              },
+                                                              {
+                                                                  "x":  749,
+                                                                  "y":  773,
+                                                                  "w":  54,
+                                                                  "h":  26,
+                                                                  "text":  "@uit"
+                                                              },
+                                                              {
+                                                                  "x":  1090,
+                                                                  "y":  773,
+                                                                  "w":  108,
+                                                                  "h":  21,
+                                                                  "text":  "Continue"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "FunnyGoId GTA HHHHHH Attention! This game is intended FOR ADULTS ONLY! You must be over the age of 18 to continue past this point. It contains a broad range of sexual scenarios, but is primarily focused on voyeurism and N TR. The sexual encounter scenes are avoidable and can be skipped. All characters are fictional and are over 18 years of age. Quit Continue",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  52,
+                                                                  "y":  351,
+                                                                  "w":  93,
+                                                                  "h":  20,
+                                                                  "text":  "FunnyGoId"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  392,
+                                                                  "w":  122,
+                                                                  "h":  15,
+                                                                  "text":  "GTA HHHHHH"
+                                                              },
+                                                              {
+                                                                  "x":  842,
+                                                                  "y":  192,
+                                                                  "w":  238,
+                                                                  "h":  46,
+                                                                  "text":  "Attention!"
+                                                              },
+                                                              {
+                                                                  "x":  544,
+                                                                  "y":  387,
+                                                                  "w":  834,
+                                                                  "h":  40,
+                                                                  "text":  "This game is intended FOR ADULTS ONLY!"
+                                                              },
+                                                              {
+                                                                  "x":  442,
+                                                                  "y":  446,
+                                                                  "w":  1037,
+                                                                  "h":  40,
+                                                                  "text":  "You must be over the age of 18 to continue past this point."
+                                                              },
+                                                              {
+                                                                  "x":  139,
+                                                                  "y":  505,
+                                                                  "w":  1643,
+                                                                  "h":  40,
+                                                                  "text":  "It contains a broad range of sexual scenarios, but is primarily focused on voyeurism and N TR."
+                                                              },
+                                                              {
+                                                                  "x":  417,
+                                                                  "y":  564,
+                                                                  "w":  1088,
+                                                                  "h":  40,
+                                                                  "text":  "The sexual encounter scenes are avoidable and can be skipped."
+                                                              },
+                                                              {
+                                                                  "x":  471,
+                                                                  "y":  623,
+                                                                  "w":  980,
+                                                                  "h":  40,
+                                                                  "text":  "All characters are fictional and are over 18 years of age."
+                                                              },
+                                                              {
+                                                                  "x":  749,
+                                                                  "y":  773,
+                                                                  "w":  54,
+                                                                  "h":  26,
+                                                                  "text":  "Quit"
+                                                              },
+                                                              {
+                                                                  "x":  1090,
+                                                                  "y":  773,
+                                                                  "w":  108,
+                                                                  "h":  21,
+                                                                  "text":  "Continue"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          41780,
+                                          36980
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\bastion-bare\\03-b-mid.png"
+                     },
+                     {
+                         "stage":  "c-late",
+                         "t":  18.03,
+                         "hwnd":  "0x90DC0",
+                         "pid":  41780,
+                         "title":  "Bastion",
+                         "cls":  "UnityWndClass",
+                         "rect":  [
+                                      0,
+                                      0,
+                                      1920,
+                                      1080
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1920,
+                                        1080
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1920,
+                                        "height":  1080,
+                                        "meanLuma":  33.66,
+                                        "stdLuma":  19.88,
+                                        "darkRatio":  0.0003,
+                                        "nearWhiteRatio":  0.0002,
+                                        "distinctColors":  61,
+                                        "aspect":  1.7778
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "FunnyGold GTA HHHHHH Attention. This game is intended FOR ADULTS ONLY! You must be over the age Of 18 tO continue past this point. lt contains a broad range Of sexual scenarios, but is primarily focused on voyeurism and The sexual encounter scenes are avoidable and can be skipped. All characters are fictional and are over 18 years of age. @uit Continue",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  52,
+                                                                  "y":  351,
+                                                                  "w":  93,
+                                                                  "h":  20,
+                                                                  "text":  "FunnyGold"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  392,
+                                                                  "w":  122,
+                                                                  "h":  15,
+                                                                  "text":  "GTA HHHHHH"
+                                                              },
+                                                              {
+                                                                  "x":  842,
+                                                                  "y":  192,
+                                                                  "w":  238,
+                                                                  "h":  46,
+                                                                  "text":  "Attention."
+                                                              },
+                                                              {
+                                                                  "x":  544,
+                                                                  "y":  387,
+                                                                  "w":  834,
+                                                                  "h":  40,
+                                                                  "text":  "This game is intended FOR ADULTS ONLY!"
+                                                              },
+                                                              {
+                                                                  "x":  442,
+                                                                  "y":  446,
+                                                                  "w":  1037,
+                                                                  "h":  40,
+                                                                  "text":  "You must be over the age Of 18 tO continue past this point."
+                                                              },
+                                                              {
+                                                                  "x":  139,
+                                                                  "y":  505,
+                                                                  "w":  1525,
+                                                                  "h":  40,
+                                                                  "text":  "lt contains a broad range Of sexual scenarios, but is primarily focused on voyeurism and"
+                                                              },
+                                                              {
+                                                                  "x":  417,
+                                                                  "y":  564,
+                                                                  "w":  1088,
+                                                                  "h":  40,
+                                                                  "text":  "The sexual encounter scenes are avoidable and can be skipped."
+                                                              },
+                                                              {
+                                                                  "x":  471,
+                                                                  "y":  623,
+                                                                  "w":  980,
+                                                                  "h":  40,
+                                                                  "text":  "All characters are fictional and are over 18 years of age."
+                                                              },
+                                                              {
+                                                                  "x":  749,
+                                                                  "y":  773,
+                                                                  "w":  54,
+                                                                  "h":  26,
+                                                                  "text":  "@uit"
+                                                              },
+                                                              {
+                                                                  "x":  1090,
+                                                                  "y":  773,
+                                                                  "w":  108,
+                                                                  "h":  21,
+                                                                  "text":  "Continue"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "FunnyGoId GTA HHHHHH Attention! This game is intended FOR ADULTS ONLY! You must be over the age of 18 to continue past this point. It contains a broad range of sexual scenarios, but is primarily focused on voyeurism and N TR. The sexual encounter scenes are avoidable and can be skipped. All characters are fictional and are over 18 years of age. Quit Continue",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  52,
+                                                                  "y":  351,
+                                                                  "w":  93,
+                                                                  "h":  20,
+                                                                  "text":  "FunnyGoId"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  392,
+                                                                  "w":  122,
+                                                                  "h":  15,
+                                                                  "text":  "GTA HHHHHH"
+                                                              },
+                                                              {
+                                                                  "x":  842,
+                                                                  "y":  192,
+                                                                  "w":  238,
+                                                                  "h":  46,
+                                                                  "text":  "Attention!"
+                                                              },
+                                                              {
+                                                                  "x":  544,
+                                                                  "y":  387,
+                                                                  "w":  834,
+                                                                  "h":  40,
+                                                                  "text":  "This game is intended FOR ADULTS ONLY!"
+                                                              },
+                                                              {
+                                                                  "x":  442,
+                                                                  "y":  446,
+                                                                  "w":  1037,
+                                                                  "h":  40,
+                                                                  "text":  "You must be over the age of 18 to continue past this point."
+                                                              },
+                                                              {
+                                                                  "x":  139,
+                                                                  "y":  505,
+                                                                  "w":  1643,
+                                                                  "h":  40,
+                                                                  "text":  "It contains a broad range of sexual scenarios, but is primarily focused on voyeurism and N TR."
+                                                              },
+                                                              {
+                                                                  "x":  417,
+                                                                  "y":  564,
+                                                                  "w":  1088,
+                                                                  "h":  40,
+                                                                  "text":  "The sexual encounter scenes are avoidable and can be skipped."
+                                                              },
+                                                              {
+                                                                  "x":  471,
+                                                                  "y":  623,
+                                                                  "w":  980,
+                                                                  "h":  40,
+                                                                  "text":  "All characters are fictional and are over 18 years of age."
+                                                              },
+                                                              {
+                                                                  "x":  749,
+                                                                  "y":  773,
+                                                                  "w":  54,
+                                                                  "h":  26,
+                                                                  "text":  "Quit"
+                                                              },
+                                                              {
+                                                                  "x":  1090,
+                                                                  "y":  773,
+                                                                  "w":  108,
+                                                                  "h":  21,
+                                                                  "text":  "Continue"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          41780,
+                                          36980
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\bastion-bare\\03-c-late.png"
+                     },
+                     {
+                         "stage":  "d-final",
+                         "t":  30.12,
+                         "hwnd":  "0x90DC0",
+                         "pid":  41780,
+                         "title":  "Bastion",
+                         "cls":  "UnityWndClass",
+                         "rect":  [
+                                      0,
+                                      0,
+                                      1920,
+                                      1080
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1920,
+                                        1080
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1920,
+                                        "height":  1080,
+                                        "meanLuma":  33.66,
+                                        "stdLuma":  19.88,
+                                        "darkRatio":  0.0003,
+                                        "nearWhiteRatio":  0.0002,
+                                        "distinctColors":  61,
+                                        "aspect":  1.7778
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "FunnyGold GTA HHHHHH Attention. This game is intended FOR ADULTS ONLY! You must be over the age Of 18 tO continue past this point. lt contains a broad range Of sexual scenarios, but is primarily focused on voyeurism and The sexual encounter scenes are avoidable and can be skipped. All characters are fictional and are over 18 years of age. @uit Continue",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  52,
+                                                                  "y":  351,
+                                                                  "w":  93,
+                                                                  "h":  20,
+                                                                  "text":  "FunnyGold"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  392,
+                                                                  "w":  122,
+                                                                  "h":  15,
+                                                                  "text":  "GTA HHHHHH"
+                                                              },
+                                                              {
+                                                                  "x":  842,
+                                                                  "y":  192,
+                                                                  "w":  238,
+                                                                  "h":  46,
+                                                                  "text":  "Attention."
+                                                              },
+                                                              {
+                                                                  "x":  544,
+                                                                  "y":  387,
+                                                                  "w":  834,
+                                                                  "h":  40,
+                                                                  "text":  "This game is intended FOR ADULTS ONLY!"
+                                                              },
+                                                              {
+                                                                  "x":  442,
+                                                                  "y":  446,
+                                                                  "w":  1037,
+                                                                  "h":  40,
+                                                                  "text":  "You must be over the age Of 18 tO continue past this point."
+                                                              },
+                                                              {
+                                                                  "x":  139,
+                                                                  "y":  505,
+                                                                  "w":  1525,
+                                                                  "h":  40,
+                                                                  "text":  "lt contains a broad range Of sexual scenarios, but is primarily focused on voyeurism and"
+                                                              },
+                                                              {
+                                                                  "x":  417,
+                                                                  "y":  564,
+                                                                  "w":  1088,
+                                                                  "h":  40,
+                                                                  "text":  "The sexual encounter scenes are avoidable and can be skipped."
+                                                              },
+                                                              {
+                                                                  "x":  471,
+                                                                  "y":  623,
+                                                                  "w":  980,
+                                                                  "h":  40,
+                                                                  "text":  "All characters are fictional and are over 18 years of age."
+                                                              },
+                                                              {
+                                                                  "x":  749,
+                                                                  "y":  773,
+                                                                  "w":  54,
+                                                                  "h":  26,
+                                                                  "text":  "@uit"
+                                                              },
+                                                              {
+                                                                  "x":  1090,
+                                                                  "y":  773,
+                                                                  "w":  108,
+                                                                  "h":  21,
+                                                                  "text":  "Continue"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "FunnyGoId GTA HHHHHH Attention! This game is intended FOR ADULTS ONLY! You must be over the age of 18 to continue past this point. It contains a broad range of sexual scenarios, but is primarily focused on voyeurism and N TR. The sexual encounter scenes are avoidable and can be skipped. All characters are fictional and are over 18 years of age. Quit Continue",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  52,
+                                                                  "y":  351,
+                                                                  "w":  93,
+                                                                  "h":  20,
+                                                                  "text":  "FunnyGoId"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  392,
+                                                                  "w":  122,
+                                                                  "h":  15,
+                                                                  "text":  "GTA HHHHHH"
+                                                              },
+                                                              {
+                                                                  "x":  842,
+                                                                  "y":  192,
+                                                                  "w":  238,
+                                                                  "h":  46,
+                                                                  "text":  "Attention!"
+                                                              },
+                                                              {
+                                                                  "x":  544,
+                                                                  "y":  387,
+                                                                  "w":  834,
+                                                                  "h":  40,
+                                                                  "text":  "This game is intended FOR ADULTS ONLY!"
+                                                              },
+                                                              {
+                                                                  "x":  442,
+                                                                  "y":  446,
+                                                                  "w":  1037,
+                                                                  "h":  40,
+                                                                  "text":  "You must be over the age of 18 to continue past this point."
+                                                              },
+                                                              {
+                                                                  "x":  139,
+                                                                  "y":  505,
+                                                                  "w":  1643,
+                                                                  "h":  40,
+                                                                  "text":  "It contains a broad range of sexual scenarios, but is primarily focused on voyeurism and N TR."
+                                                              },
+                                                              {
+                                                                  "x":  417,
+                                                                  "y":  564,
+                                                                  "w":  1088,
+                                                                  "h":  40,
+                                                                  "text":  "The sexual encounter scenes are avoidable and can be skipped."
+                                                              },
+                                                              {
+                                                                  "x":  471,
+                                                                  "y":  623,
+                                                                  "w":  980,
+                                                                  "h":  40,
+                                                                  "text":  "All characters are fictional and are over 18 years of age."
+                                                              },
+                                                              {
+                                                                  "x":  749,
+                                                                  "y":  773,
+                                                                  "w":  54,
+                                                                  "h":  26,
+                                                                  "text":  "Quit"
+                                                              },
+                                                              {
+                                                                  "x":  1090,
+                                                                  "y":  773,
+                                                                  "w":  108,
+                                                                  "h":  21,
+                                                                  "text":  "Continue"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          41780,
+                                          36980
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\bastion-bare\\03-d-final.png"
+                     }
+                 ],
+    "timeline":  [
+
+                 ],
+    "finalProcesses":  [
+                           {
+                               "ProcessId":  41780,
+                               "ParentProcessId":  42220,
+                               "Name":  "Bastion.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\Bastion.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\Bastion.exe\""
+                           },
+                           {
+                               "ProcessId":  36980,
+                               "ParentProcessId":  41780,
+                               "Name":  "UnityCrashHandler64.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\UnityCrashHandler64.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\UnityCrashHandler64.exe\" --attach 41780 2012220428288"
+                           }
+                       ],
+    "error":  "",
+    "observeActualSec":  38.14,
+    "rootExitAtSec":  -1,
+    "rootExitCode":  null,
+    "cleanupKilled":  [
+                          41780,
+                          36980
+                      ],
+    "finishedAt":  "2026-12-21T16:41:29.2929095+08:00"
+}

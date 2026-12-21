@@ -1,0 +1,112 @@
+{
+    "gtTop":  [
+                  {
+                      "hwnd":  "0xD00946",
+                      "hwndValue":  13633862,
+                      "pid":  29360,
+                      "process":  "GTBox",
+                      "title":  "GTBox 覆盖层",
+                      "cls":  "HwndWrapper[GTBox;;e17e4d61-90f3-49ec-a822-01cb3f864c8f]",
+                      "visible":  true,
+                      "enabled":  true,
+                      "iconic":  false,
+                      "zoomed":  false,
+                      "isTopLevel":  true,
+                      "parent":  "0x0",
+                      "owner":  "0xF0CE6",
+                      "style":  "0x16080000",
+                      "exStyle":  "0x00080000",
+                      "rect":  [
+                                   1514,
+                                   194,
+                                   64,
+                                   44
+                               ],
+                      "client":  [
+                                     0,
+                                     0,
+                                     64,
+                                     44
+                                 ],
+                      "clientScreen":  [
+                                           1514,
+                                           194,
+                                           64,
+                                           44
+                                       ]
+                  },
+                  {
+                      "hwnd":  "0xF0CE6",
+                      "hwndValue":  986342,
+                      "pid":  29360,
+                      "process":  "GTBox",
+                      "title":  "GTBox · [RPG] Elf of Hypnolust ver2.0",
+                      "cls":  "HwndWrapper[GTBox;;19f688ac-e94b-466c-b6f0-f14a4edc98e3]",
+                      "visible":  true,
+                      "enabled":  true,
+                      "iconic":  false,
+                      "zoomed":  false,
+                      "isTopLevel":  true,
+                      "parent":  "0x0",
+                      "owner":  "0x83083C",
+                      "style":  "0x160F0000",
+                      "exStyle":  "0x00040100",
+                      "rect":  [
+                                   320,
+                                   110,
+                                   1280,
+                                   860
+                               ],
+                      "client":  [
+                                     0,
+                                     0,
+                                     1280,
+                                     860
+                                 ],
+                      "clientScreen":  [
+                                           320,
+                                           110,
+                                           1280,
+                                           860
+                                       ]
+                  },
+                  {
+                      "hwnd":  "0x83083C",
+                      "hwndValue":  8587324,
+                      "pid":  29360,
+                      "process":  "GTBox",
+                      "title":  "GTBox — 游戏翻译工作台",
+                      "cls":  "HwndWrapper[GTBox;;bf47eb51-0977-4b02-9f26-763ca5d270d3]",
+                      "visible":  true,
+                      "enabled":  true,
+                      "iconic":  false,
+                      "zoomed":  false,
+                      "isTopLevel":  true,
+                      "parent":  "0x0",
+                      "owner":  "0x0",
+                      "style":  "0x160F0000",
+                      "exStyle":  "0x00040100",
+                      "rect":  [
+                                   320,
+                                   110,
+                                   1280,
+                                   860
+                               ],
+                      "client":  [
+                                     0,
+                                     0,
+                                     1280,
+                                     860
+                                 ],
+                      "clientScreen":  [
+                                           320,
+                                           110,
+                                           1280,
+                                           860
+                                       ]
+                  }
+              ],
+    "gamePids":  [
+
+                 ]
+}

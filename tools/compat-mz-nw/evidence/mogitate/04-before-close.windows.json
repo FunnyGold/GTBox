@@ -1,0 +1,112 @@
+{
+    "gtTop":  [
+                  {
+                      "hwnd":  "0xC809D6",
+                      "hwndValue":  13109718,
+                      "pid":  43788,
+                      "process":  "GTBox",
+                      "title":  "GTBox 覆盖层",
+                      "cls":  "HwndWrapper[GTBox;;620aa5ea-5033-439b-aeea-4b0e2fa13514]",
+                      "visible":  true,
+                      "enabled":  true,
+                      "iconic":  false,
+                      "zoomed":  false,
+                      "isTopLevel":  true,
+                      "parent":  "0x0",
+                      "owner":  "0x690C52",
+                      "style":  "0x16080000",
+                      "exStyle":  "0x00080000",
+                      "rect":  [
+                                   1514,
+                                   194,
+                                   64,
+                                   44
+                               ],
+                      "client":  [
+                                     0,
+                                     0,
+                                     64,
+                                     44
+                                 ],
+                      "clientScreen":  [
+                                           1514,
+                                           194,
+                                           64,
+                                           44
+                                       ]
+                  },
+                  {
+                      "hwnd":  "0x690C52",
+                      "hwndValue":  6884434,
+                      "pid":  43788,
+                      "process":  "GTBox",
+                      "title":  "GTBox · Mogitate Bearing Fruit v1.01",
+                      "cls":  "HwndWrapper[GTBox;;9af09280-e464-42d2-96ae-baa9fcf99dad]",
+                      "visible":  true,
+                      "enabled":  true,
+                      "iconic":  false,
+                      "zoomed":  false,
+                      "isTopLevel":  true,
+                      "parent":  "0x0",
+                      "owner":  "0xAA0988",
+                      "style":  "0x160F0000",
+                      "exStyle":  "0x00040100",
+                      "rect":  [
+                                   320,
+                                   110,
+                                   1280,
+                                   860
+                               ],
+                      "client":  [
+                                     0,
+                                     0,
+                                     1280,
+                                     860
+                                 ],
+                      "clientScreen":  [
+                                           320,
+                                           110,
+                                           1280,
+                                           860
+                                       ]
+                  },
+                  {
+                      "hwnd":  "0xAA0988",
+                      "hwndValue":  11143560,
+                      "pid":  43788,
+                      "process":  "GTBox",
+                      "title":  "GTBox — 游戏翻译工作台",
+                      "cls":  "HwndWrapper[GTBox;;b595d4cc-a981-4bf8-9b36-e9983ee5ea28]",
+                      "visible":  true,
+                      "enabled":  true,
+                      "iconic":  false,
+                      "zoomed":  false,
+                      "isTopLevel":  true,
+                      "parent":  "0x0",
+                      "owner":  "0x0",
+                      "style":  "0x160F0000",
+                      "exStyle":  "0x00040100",
+                      "rect":  [
+                                   320,
+                                   110,
+                                   1280,
+                                   860
+                               ],
+                      "client":  [
+                                     0,
+                                     0,
+                                     1280,
+                                     860
+                                 ],
+                      "clientScreen":  [
+                                           320,
+                                           110,
+                                           1280,
+                                           860
+                                       ]
+                  }
+              ],
+    "others":  [
+
+               ]
+}

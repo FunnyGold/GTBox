@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=rmmz-game FunnyGold GTA HHHHHH
+BOX	34	14	69	9	rmmz-game
+BOX	52	351	93	20	FunnyGold
+BOX	51	392	122	15	GTA HHHHHH

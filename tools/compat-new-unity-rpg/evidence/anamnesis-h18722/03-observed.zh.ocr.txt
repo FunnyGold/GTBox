@@ -1,0 +1,6 @@
+ENGINE=zh-Hans-CN
+TEXT=Anamnesis NTR Fates New Game >Continue 0püons
+BOX	726	307	235	64	Anamnesis
+BOX	329	307	218	64	NTR Fates
+BOX	352	630	270	27	New Game >Continue
+BOX	684	633	95	30	0püons

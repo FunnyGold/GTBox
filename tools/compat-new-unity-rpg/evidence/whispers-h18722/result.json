@@ -1,0 +1,867 @@
+{
+    "verifier":  "release-18722-verifier",
+    "key":  "whispers",
+    "title":  "Whispers of the Dark Elf Ch.1",
+    "engine":  "mz",
+    "at":  "2026-12-21T16:49:02.6815953+08:00",
+    "requestedExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "appExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\data\\whispers-h18722",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-h18722",
+    "observeAfterHostSec":  35,
+    "hBefore":  {
+                    "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                    "length":  72060323,
+                    "lastWriteTime":  "2026-12-21T10:57:26.0000000+08:00",
+                    "fileVersion":  "1.87.22.0",
+                    "productVersion":  "1.87.22+b6991bd6d949c358149ad663421358d80890a123",
+                    "sha256":  "C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF"
+                },
+    "runtimeProcess":  {
+                           "pid":  37672,
+                           "ppid":  23932,
+                           "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                           "cmd":  "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+                           "sha256":  "C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF",
+                           "pathIsHInstall":  true,
+                           "hashMatchesH":  true
+                       },
+    "appPid":  37672,
+    "preexistingGtbox":  [
+
+                         ],
+    "main":  {
+                 "hwnd":  "0x5E08E4",
+                 "hwndValue":  6162660,
+                 "pid":  37672,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;75d78520-4d38-4576-ad0e-b4cae69a72e3]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "clickedInjectRun":  true,
+    "stages":  {
+                   "observed":  {
+                                    "atSec":  36.8,
+                                    "record":  {
+                                                   "stage":  "observed",
+                                                   "at":  "2026-12-21T16:49:52.5582744+08:00",
+                                                   "elapsedSec":  39.71,
+                                                   "host":  {
+                                                                "hwnd":  "0x4508EC",
+                                                                "hwndValue":  4524268,
+                                                                "pid":  37672,
+                                                                "process":  "GTBox",
+                                                                "title":  "GTBox · Whispers of the Dark Elf Ch.1",
+                                                                "cls":  "HwndWrapper[GTBox;;a4b1a045-2f0b-4a31-bc8e-8dd187af3010]",
+                                                                "visible":  true,
+                                                                "enabled":  true,
+                                                                "iconic":  false,
+                                                                "zoomed":  false,
+                                                                "isTopLevel":  true,
+                                                                "parent":  "0x0",
+                                                                "owner":  "0x5E08E4",
+                                                                "style":  "0x160F0000",
+                                                                "exStyle":  "0x00040100",
+                                                                "rect":  [
+                                                                             320,
+                                                                             110,
+                                                                             1280,
+                                                                             860
+                                                                         ],
+                                                                "client":  [
+                                                                               0,
+                                                                               0,
+                                                                               1280,
+                                                                               860
+                                                                           ],
+                                                                "clientScreen":  [
+                                                                                     320,
+                                                                                     110,
+                                                                                     1280,
+                                                                                     860
+                                                                                 ]
+                                                            },
+                                                   "hostDescendants":  [
+                                                                           {
+                                                                               "hwndValue":  11078254,
+                                                                               "hwnd":  "0xA90A6E",
+                                                                               "pid":  37672,
+                                                                               "tid":  40416,
+                                                                               "cls":  "Static",
+                                                                               "title":  "",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  true,
+                                                                               "topLevel":  false,
+                                                                               "depth":  1,
+                                                                               "parent":  "0x4508EC",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0x4508EC",
+                                                                               "style":  "0x52000000",
+                                                                               "exStyle":  "0x00000020",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           },
+                                                                           {
+                                                                               "hwndValue":  10815166,
+                                                                               "hwnd":  "0xA506BE",
+                                                                               "pid":  37672,
+                                                                               "tid":  40416,
+                                                                               "cls":  "Chrome_WidgetWin_0",
+                                                                               "title":  "",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  true,
+                                                                               "topLevel":  false,
+                                                                               "depth":  2,
+                                                                               "parent":  "0xA90A6E",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0x4508EC",
+                                                                               "style":  "0x56010000",
+                                                                               "exStyle":  "0x00000000",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           },
+                                                                           {
+                                                                               "hwndValue":  8981348,
+                                                                               "hwnd":  "0x890B64",
+                                                                               "pid":  41524,
+                                                                               "tid":  42048,
+                                                                               "cls":  "Chrome_WidgetWin_1",
+                                                                               "title":  "127.0.0.1:49087",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  true,
+                                                                               "topLevel":  false,
+                                                                               "depth":  3,
+                                                                               "parent":  "0xA506BE",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0x4508EC",
+                                                                               "style":  "0x56000000",
+                                                                               "exStyle":  "0x00200000",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           },
+                                                                           {
+                                                                               "hwndValue":  2231648,
+                                                                               "hwnd":  "0x220D60",
+                                                                               "pid":  41524,
+                                                                               "tid":  42048,
+                                                                               "cls":  "Chrome_RenderWidgetHostHWND",
+                                                                               "title":  "Chrome Legacy Window",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  true,
+                                                                               "topLevel":  false,
+                                                                               "depth":  4,
+                                                                               "parent":  "0x890B64",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0x4508EC",
+                                                                               "style":  "0x56300000",
+                                                                               "exStyle":  "0x00000020",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           },
+                                                                           {
+                                                                               "hwndValue":  789860,
+                                                                               "hwnd":  "0xC0D64",
+                                                                               "pid":  24964,
+                                                                               "tid":  33668,
+                                                                               "cls":  "Intermediate D3D Window",
+                                                                               "title":  "",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  false,
+                                                                               "topLevel":  false,
+                                                                               "depth":  4,
+                                                                               "parent":  "0x890B64",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0x4508EC",
+                                                                               "style":  "0x5C000000",
+                                                                               "exStyle":  "0x00280024",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           }
+                                                                       ],
+                                                   "liveGamePids":  [
+
+                                                                    ],
+                                                   "gameWindows":  [
+
+                                                                   ],
+                                                   "foreground":  "0x4508EC",
+                                                   "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\whispers-h18722\\03-observed.png",
+                                                   "pixels":  {
+                                                                  "width":  1280,
+                                                                  "height":  860,
+                                                                  "meanLuma":  83.7,
+                                                                  "stdLuma":  96.85,
+                                                                  "darkRatio":  0.4825,
+                                                                  "nearWhiteRatio":  0.0449,
+                                                                  "distinctColors":  936,
+                                                                  "aspect":  1.4884
+                                                              },
+                                                   "ocr":  {
+                                                               "zh":  {
+                                                                          "lang":  "zh-Hans-CN",
+                                                                          "rc":  0,
+                                                                          "text":  "0 Whispers Of the Dark EIf C h 。 1 æhisper 、 s 0 he Da1 、 IC E 《 ） New Game Continue Options",
+                                                                          "boxes":  [
+                                                                                        {
+                                                                                            "x":  10,
+                                                                                            "y":  5,
+                                                                                            "w":  216,
+                                                                                            "h":  16,
+                                                                                            "text":  "0 Whispers Of the Dark EIf C h 。 1"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  236,
+                                                                                            "y":  140,
+                                                                                            "w":  799,
+                                                                                            "h":  85,
+                                                                                            "text":  "æhisper 、 s 0 he Da1 、 IC E 《 ）"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  589,
+                                                                                            "y":  520,
+                                                                                            "w":  102,
+                                                                                            "h":  21,
+                                                                                            "text":  "New Game"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  589,
+                                                                                            "y":  564,
+                                                                                            "w":  102,
+                                                                                            "h":  21,
+                                                                                            "text":  "Continue"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  595,
+                                                                                            "y":  608,
+                                                                                            "w":  89,
+                                                                                            "h":  26,
+                                                                                            "text":  "Options"
+                                                                                        }
+                                                                                    ]
+                                                                      },
+                                                               "en":  {
+                                                                          "lang":  "en-US",
+                                                                          "rc":  0,
+                                                                          "text":  "Whispers ot the Dark Elf Ch.l æhispers of the Dark* ÉIV New Game Continue Options",
+                                                                          "boxes":  [
+                                                                                        {
+                                                                                            "x":  34,
+                                                                                            "y":  8,
+                                                                                            "w":  192,
+                                                                                            "h":  11,
+                                                                                            "text":  "Whispers ot the Dark Elf Ch.l"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  236,
+                                                                                            "y":  132,
+                                                                                            "w":  799,
+                                                                                            "h":  97,
+                                                                                            "text":  "æhispers of the Dark* ÉIV"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  589,
+                                                                                            "y":  520,
+                                                                                            "w":  102,
+                                                                                            "h":  21,
+                                                                                            "text":  "New Game"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  589,
+                                                                                            "y":  564,
+                                                                                            "w":  102,
+                                                                                            "h":  21,
+                                                                                            "text":  "Continue"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  595,
+                                                                                            "y":  608,
+                                                                                            "w":  89,
+                                                                                            "h":  26,
+                                                                                            "text":  "Options"
+                                                                                        }
+                                                                                    ]
+                                                                      }
+                                                           }
+                                               }
+                                }
+               },
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  0.89,
+                                "window":  {
+                                               "hwnd":  "0x4508EC",
+                                               "hwndValue":  4524268,
+                                               "pid":  37672,
+                                               "process":  "GTBox",
+                                               "title":  "GTBox · Whispers of the Dark Elf Ch.1",
+                                               "cls":  "HwndWrapper[GTBox;;a4b1a045-2f0b-4a31-bc8e-8dd187af3010]",
+                                               "visible":  true,
+                                               "enabled":  true,
+                                               "iconic":  false,
+                                               "zoomed":  false,
+                                               "isTopLevel":  true,
+                                               "parent":  "0x0",
+                                               "owner":  "0x5E08E4",
+                                               "style":  "0x160F0000",
+                                               "exStyle":  "0x00040100",
+                                               "rect":  [
+                                                            320,
+                                                            110,
+                                                            1280,
+                                                            860
+                                                        ],
+                                               "client":  [
+                                                              0,
+                                                              0,
+                                                              1280,
+                                                              860
+                                                          ],
+                                               "clientScreen":  [
+                                                                    320,
+                                                                    110,
+                                                                    1280,
+                                                                    860
+                                                                ]
+                                           }
+                            }
+                        ],
+    "hiddenTopWindows":  [
+                             {
+                                 "t":  0.89,
+                                 "kind":  "overlay",
+                                 "window":  {
+                                                "hwnd":  "0xC0CCE",
+                                                "hwndValue":  789710,
+                                                "pid":  37672,
+                                                "process":  "GTBox",
+                                                "title":  "GTBox 覆盖层",
+                                                "cls":  "HwndWrapper[GTBox;;601a0a6f-dcbe-4a90-aacc-ca288b87cdc5]",
+                                                "visible":  true,
+                                                "enabled":  true,
+                                                "iconic":  false,
+                                                "zoomed":  false,
+                                                "isTopLevel":  true,
+                                                "parent":  "0x0",
+                                                "owner":  "0x4508EC",
+                                                "style":  "0x16080000",
+                                                "exStyle":  "0x00080000",
+                                                "rect":  [
+                                                             1514,
+                                                             194,
+                                                             64,
+                                                             44
+                                                         ],
+                                                "client":  [
+                                                               0,
+                                                               0,
+                                                               64,
+                                                               44
+                                                           ],
+                                                "clientScreen":  [
+                                                                     1514,
+                                                                     194,
+                                                                     64,
+                                                                     44
+                                                                 ]
+                                            }
+                             }
+                         ],
+    "processes":  [
+
+                  ],
+    "gameProcessCounts":  [
+                              {
+                                  "t":  0,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  0.89,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  3.05,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  4.08,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  5.14,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  6.17,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  7.1,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  8.08,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  9.07,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  9.95,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  10.98,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  11.88,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  12.78,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  13.7,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  14.61,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  15.55,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  16.45,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  17.39,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  18.32,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  19.25,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  20.16,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  21.1,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  22.08,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  23.05,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  23.95,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  24.89,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  25.8,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  26.64,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  27.48,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  28.32,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  29.16,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  30.01,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  30.85,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  31.71,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  32.55,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  33.38,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  34.2,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  35.05,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  35.88,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  36.8,
+                                  "pids":  [
+
+                                           ]
+                              }
+                          ],
+    "embedded":  null,
+    "timeline":  [
+                     "16:49:04.449 验收 H 安装版：H:\\Game\\Other\\GTBox\\GTBox.exe | ProductVersion=1.87.22+b6991bd6d949c358149ad663421358d80890a123 | FileVersion=1.87.22.0 | SHA256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF",
+                     "16:49:06.788 实际启动进程 PID=37672 path=\u0027H:\\Game\\Other\\GTBox\\GTBox.exe\u0027 sha256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF pathIsHInstall=True data=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\data\\whispers-h18722 APPDATA=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-h18722\\AppData\\Roaming TEMP=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-h18722\\Temp",
+                     "16:49:08.575 主窗出现 t+1.4s：hwnd=0x5E08E4 pid=37672(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;75d78520-4d38-4576-ad0e-b4cae69a72e3]\u0027 title=\u0027GTBox — 游戏翻译工作台\u0027 parent=0x0",
+                     "16:49:12.012 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译",
+                     "16:49:12.845 UIA 点击「注入运行」=True",
+                     "16:49:14.856 t+0.89s 覆盖层：hwnd=0xC0CCE pid=37672(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class=\u0027HwndWrapper[GTBox;;601a0a6f-dcbe-4a90-aacc-ca288b87cdc5]\u0027 title=\u0027GTBox 覆盖层\u0027 parent=0x0",
+                     "16:49:15.269 t+0.89s GTBox 宿主顶层窗口：hwnd=0x4508EC pid=37672(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;a4b1a045-2f0b-4a31-bc8e-8dd187af3010]\u0027 title=\u0027GTBox · Whispers of the Dark Elf Ch.1\u0027 parent=0x0",
+                     "16:49:15.640 宿主窗口出现 t+0.89s hwnd=0x4508EC",
+                     "16:49:55.705 [observed] t+42.83s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=83.7 stdLuma=96.85 darkRatio=0.4825 nearWhite=0.0449 colors=936",
+                     "16:49:55.723 [observed] OCR-zh(len=92)=0 Whispers Of the Dark EIf C h 。 1 æhisper 、 s 0 he Da1 、 IC E 《 ） New Game Continue Options",
+                     "16:49:55.739 [observed] OCR-en(len=81)=Whispers ot the Dark Elf Ch.l æhispers of the Dark* ÉIV New Game Continue Options",
+                     "16:49:55.765   [observed] hostdesc   SUB hwnd=0xA90A6E pid=37672 tid=40416 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x4508EC owner=0x0 rootOwner=0x4508EC style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:49:55.774   [observed] hostdesc     SUB hwnd=0xA506BE pid=37672 tid=40416 cls=\u0027Chrome_WidgetWin_0\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0xA90A6E owner=0x0 rootOwner=0x4508EC style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:49:55.784   [observed] hostdesc         SUB hwnd=0x220D60 pid=41524 tid=42048 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x890B64 owner=0x0 rootOwner=0x4508EC style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:49:59.325 关闭测试：host-UIA-关闭 0x4508EC sent=True；隔离游戏进程=",
+                     "16:50:04.205 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=False fg=\u0027Loading Byte\u0027 pid=38092",
+                     "16:50:04.209 关闭观察毫秒：gameGoneMs=738 hostGoneMs=741 mainForegroundMs=741",
+                     "16:50:04.718 finally 清理本次验收 GTBox PID=37672"
+                 ],
+    "close":  {
+                  "hostHwnd":  "0x4508EC",
+                  "hostHwnds":  [
+                                    4524268
+                                ],
+                  "gamePidsBeforeClose":  [
+
+                                          ],
+                  "appStillAliveBeforeClose":  true,
+                  "action":  "host-UIA-关闭 0x4508EC",
+                  "sent":  true,
+                  "actionAt":  "2026-12-21T16:49:59.3237564+08:00",
+                  "observeMs":  1868,
+                  "gameGoneMs":  738,
+                  "hostGoneMs":  741,
+                  "mainForegroundMs":  741,
+                  "samples":  [
+                                  {
+                                      "ms":  741,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0x5E08E4"
+                                  }
+                              ],
+                  "returnedToMain":  false,
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  false,
+                                    "rect":  [
+                                                 320,
+                                                 110,
+                                                 1280,
+                                                 860
+                                             ]
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x70CFC",
+                                          "pid":  38092,
+                                          "process":  "Byte",
+                                          "title":  "Loading Byte"
+                                      },
+                  "mainButtonsAfterCount":  18
+              },
+    "after":  {
+                  "observedAt":  "2026-12-21T16:50:01.8817390+08:00",
+                  "appAlive":  true,
+                  "appPid":  37672,
+                  "appPath":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                  "oldHostWindowsAlive":  [
+
+                                          ],
+                  "hostVisibleTitles":  [
+
+                                        ],
+                  "residualGameProcesses":  [
+
+                                            ]
+              },
+    "finally":  {
+                    "at":  "2026-12-21T16:50:04.2123301+08:00",
+                    "killedGamePids":  [
+
+                                       ],
+                    "killedAppPid":  37672
+                },
+    "error":  "",
+    "status":  "observed",
+    "host":  {
+                 "hwnd":  "0x4508EC",
+                 "hwndValue":  4524268,
+                 "pid":  37672,
+                 "process":  "GTBox",
+                 "title":  "GTBox · Whispers of the Dark Elf Ch.1",
+                 "cls":  "HwndWrapper[GTBox;;a4b1a045-2f0b-4a31-bc8e-8dd187af3010]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x5E08E4",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "observedAtSec":  36.8,
+    "wait":  {
+                 "elapsedSec":  43.1,
+                 "hostAtSec":  0.89,
+                 "observedAtSec":  36.8,
+                 "observed":  true
+             },
+    "finalResidual":  [
+
+                      ],
+    "finishedAt":  "2026-12-21T16:50:05.2960571+08:00"
+}

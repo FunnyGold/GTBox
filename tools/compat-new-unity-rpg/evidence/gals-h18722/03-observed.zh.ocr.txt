@@ -1,0 +1,6 @@
+ENGINE=zh-Hans-CN
+TEXT=0 GALS_Naughty_Room VI. 1 刀 Rabkit CI 詣 已 酐 丿 ： 父 二 0x17 日 0 2 〕 简 体 中 文
+BOX	10	5	207	16	0 GALS_Naughty_Room VI. 1 刀
+BOX	544	526	191	35	Rabkit CI 詣
+BOX	1002	8	135	11	已 酐 丿 ： 父 二 0x17 日 0 2 〕
+BOX	1034	730	74	19	简 体 中 文

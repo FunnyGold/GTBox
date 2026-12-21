@@ -1,0 +1,1094 @@
+{
+    "key":  "rabbits",
+    "tag":  "bare",
+    "at":  "2026-12-21T16:39:26.4762316+08:00",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-bare",
+    "observeSec":  38,
+    "screen":  {
+                   "bounds":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                   "workingArea":  [
+                                       0,
+                                       0,
+                                       1920,
+                                       1080
+                                   ],
+                   "primary":  true,
+                   "deviceName":  "\\\\.\\DISPLAY1"
+               },
+    "launcher":  {
+                     "pid":  2420,
+                     "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe",
+                     "fileVersion":  "",
+                     "productVersion":  "",
+                     "fileDescription":  ""
+                 },
+    "processes":  [
+                      {
+                          "pid":  38600,
+                          "ppid":  2420,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe\" --type=gpu-process --field-trial-handle=1836,16384215989792120270,4092348011007676457,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-bare\\AppData\\Local\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\" --gpu-preferences=KAAAAAAAAAAABwCAAQAAAAAAAAAAAGAAAQAAAAAAAAAIAAAAAAAAACgAAAAEAAAAIAAAAAAAAAAoAAAAAAAAADAAAAAAAAAAOAAAAAAAAAAQAAAAAAAAAAAAAAAKAAAAEAAAAAAAAAAAAAAACwAAABAAAAAAAAAAAQAAAAoAAAAQAAAAAAAAAAEAAAALAAAA --gpu-vendor-id=0x8086 --gpu-device-id=0x3e9b --gpu-driver-vendor=\"Intel Corporation\" --gpu-driver-version=31.0.101.2140 --gpu-driver-date=11-5-2025 --gpu-secondary-vendor-ids=0x0000;0x10de;0x17e9;0x17e9 --gpu-secondary-device-ids=0x0000;0x1bb3;0x433f;0x433f --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-bare\\AppData\\Local\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\" --service-request-channel-token=DC1B8948DCFA26C6E8FCEA488ADF6F1C --mojo-platform-channel-handle=1872 /prefetch:2",
+                          "created":  "12/21/2026 16:39:28",
+                          "firstSeenSec":  5.56,
+                          "lastSeenSec":  37.02,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  33920,
+                          "ppid":  2420,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe\" --type=renderer --js-flags=--expose-gc --no-sandbox --no-zygote --field-trial-handle=1836,16384215989792120270,4092348011007676457,131072 --service-pipe-token=E4BC44A6191FFF260618EA9F310894E7 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-bare\\AppData\\Local\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\" --nwjs --extension-process --disable-client-side-phishing-detection --enable-offline-auto-reload --enable-offline-auto-reload-visible-only --blink-settings=disallowFetchForDocWrittenScriptsInMainFrame=false,disallowFetchForDocWrittenScriptsInMainFrameOnSlowConnections=true,cssExternalScannerNoPreload=false,cssExternalScannerPreload=true --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --enable-checker-imaging --enable-compositor-image-animations --service-request-channel-token=E4BC44A6191FFF260618EA9F310894E7 --renderer-client-id=3 --mojo-platform-channel-handle=2712 /prefetch:1",
+                          "created":  "12/21/2026 16:39:29",
+                          "firstSeenSec":  5.56,
+                          "lastSeenSec":  37.02,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  39588,
+                          "ppid":  40060,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe",
+                          "cmd":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-bare\\AppData\\Local\\nwjs\\User Data\" /prefetch:7 --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-bare\\AppData\\Local\\nwjs\\User Data\\Crashpad\" --annotation=plat=Win32 --annotation=prod= --annotation=ver= --initial-client-data=0x270,0x274,0x278,0x26c,0x27c,0x114d820,0x114d830,0x114d83c",
+                          "created":  "12/21/2026 16:39:28",
+                          "firstSeenSec":  1.63,
+                          "lastSeenSec":  37.02,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  40060,
+                          "ppid":  2420,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe",
+                          "cmd":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-bare\\AppData\\Local\\nwjs\\User Data\" /prefetch:7 --monitor-self --monitor-self-argument=--type=crashpad-handler \"--monitor-self-argument=--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-bare\\AppData\\Local\\nwjs\\User Data\" --monitor-self-argument=/prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-bare\\AppData\\Local\\nwjs\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-bare\\AppData\\Local\\nwjs\\User Data\" --annotation=plat=Win32 --annotation=prod= --annotation=ver= --initial-client-data=0x31c,0x320,0x324,0x318,0x328,0x5b39d0e0,0x5b39d0f0,0x5b39d0fc",
+                          "created":  "12/21/2026 16:39:28",
+                          "firstSeenSec":  1.63,
+                          "lastSeenSec":  37.02,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  2420,
+                          "ppid":  41100,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe\"",
+                          "created":  "12/21/2026 16:39:26",
+                          "firstSeenSec":  0.01,
+                          "lastSeenSec":  37.02,
+                          "alive":  true,
+                          "exitCode":  null
+                      }
+                  ],
+    "windowsSeen":  [
+                        {
+                            "t":  1.63,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x9C08D6",
+                                           "pid":  2420,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.63,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x520C56",
+                                           "pid":  2420,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_SystemMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.63,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x800C1E",
+                                           "pid":  2420,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x06CF0000",
+                                           "rect":  [
+                                                        104,
+                                                        104,
+                                                        1440,
+                                                        789
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1424,
+                                                          750
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.63,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xC0DB0",
+                                           "pid":  2420,
+                                           "process":  "Game",
+                                           "cls":  "Base_PowerMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.63,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xCA0946",
+                                           "pid":  2420,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0xC0DB0",
+                                           "owner":  "0xC0DB0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.63,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x540BB0",
+                                           "pid":  40060,
+                                           "process":  "Game",
+                                           "cls":  "crashpad_SessionEndWatcher",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.63,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xC0D2E",
+                                           "pid":  40060,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x540BB0",
+                                           "owner":  "0x540BB0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.63,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x4F0886",
+                                           "pid":  39588,
+                                           "process":  "Game",
+                                           "cls":  "crashpad_SessionEndWatcher",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.63,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x720A42",
+                                           "pid":  39588,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x4F0886",
+                                           "owner":  "0x4F0886",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  6.77,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x9D0B6A",
+                                           "pid":  2420,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "title":  "ntrbunnies",
+                                           "visible":  true,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x16CF0000",
+                                           "rect":  [
+                                                        544,
+                                                        208,
+                                                        832,
+                                                        663
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          816,
+                                                          624
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  6.77,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x540AEC",
+                                           "pid":  2420,
+                                           "process":  "Game",
+                                           "cls":  "Static",
+                                           "title":  "GroupyListen2420",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000001",
+                                           "rect":  [
+                                                        -16000,
+                                                        -16000,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  6.77,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x80C96",
+                                           "pid":  2420,
+                                           "process":  "Game",
+                                           "cls":  "MSCTFIME UI",
+                                           "title":  "MSCTFIME UI",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0xCA0946",
+                                           "owner":  "0xCA0946",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  6.77,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xBF0B08",
+                                           "pid":  2420,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x540AEC",
+                                           "owner":  "0x540AEC",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  6.77,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x1C0CE8",
+                                           "pid":  38600,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  6.77,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xB0D7A",
+                                           "pid":  38600,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x1C0CE8",
+                                           "owner":  "0x1C0CE8",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        }
+                    ],
+    "captures":  [
+                     {
+                         "stage":  "a-early",
+                         "t":  6.77,
+                         "hwnd":  "0x9D0B6A",
+                         "pid":  2420,
+                         "title":  "ntrbunnies",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      544,
+                                      208,
+                                      832,
+                                      663
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        816,
+                                        624
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  832,
+                                        "height":  663,
+                                        "meanLuma":  2.52,
+                                        "stdLuma":  10.34,
+                                        "darkRatio":  0.9144,
+                                        "nearWhiteRatio":  0.0002,
+                                        "distinctColors":  30,
+                                        "aspect":  1.2549
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "ntrbunnies",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  39,
+                                                                  "y":  11,
+                                                                  "w":  56,
+                                                                  "h":  9,
+                                                                  "text":  "ntrbunnies"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          2420,
+                                          40060,
+                                          39588,
+                                          38600,
+                                          33920
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\rabbits-bare\\03-a-early.png"
+                     },
+                     {
+                         "stage":  "b-mid",
+                         "t":  11.01,
+                         "hwnd":  "0x9D0B6A",
+                         "pid":  2420,
+                         "title":  "ntrbunnies",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      544,
+                                      208,
+                                      832,
+                                      663
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        816,
+                                        624
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  832,
+                                        "height":  663,
+                                        "meanLuma":  107.62,
+                                        "stdLuma":  65.08,
+                                        "darkRatio":  0.0505,
+                                        "nearWhiteRatio":  0.0054,
+                                        "distinctColors":  2120,
+                                        "aspect":  1.2549
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "qabbitö a cuckold RPG New Gåme Continue Options",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  219,
+                                                                  "y":  253,
+                                                                  "w":  399,
+                                                                  "h":  97,
+                                                                  "text":  "qabbitö"
+                                                              },
+                                                              {
+                                                                  "x":  299,
+                                                                  "y":  362,
+                                                                  "w":  236,
+                                                                  "h":  26,
+                                                                  "text":  "a cuckold RPG"
+                                                              },
+                                                              {
+                                                                  "x":  321,
+                                                                  "y":  440,
+                                                                  "w":  110,
+                                                                  "h":  21,
+                                                                  "text":  "New Gåme"
+                                                              },
+                                                              {
+                                                                  "x":  321,
+                                                                  "y":  476,
+                                                                  "w":  109,
+                                                                  "h":  21,
+                                                                  "text":  "Continue"
+                                                              },
+                                                              {
+                                                                  "x":  321,
+                                                                  "y":  512,
+                                                                  "w":  95,
+                                                                  "h":  27,
+                                                                  "text":  "Options"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "ntrbunnies Rabbits a cuckold RPG New Game Continue Options",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  39,
+                                                                  "y":  11,
+                                                                  "w":  56,
+                                                                  "h":  9,
+                                                                  "text":  "ntrbunnies"
+                                                              },
+                                                              {
+                                                                  "x":  219,
+                                                                  "y":  259,
+                                                                  "w":  391,
+                                                                  "h":  91,
+                                                                  "text":  "Rabbits"
+                                                              },
+                                                              {
+                                                                  "x":  299,
+                                                                  "y":  362,
+                                                                  "w":  236,
+                                                                  "h":  26,
+                                                                  "text":  "a cuckold RPG"
+                                                              },
+                                                              {
+                                                                  "x":  321,
+                                                                  "y":  440,
+                                                                  "w":  110,
+                                                                  "h":  21,
+                                                                  "text":  "New Game"
+                                                              },
+                                                              {
+                                                                  "x":  321,
+                                                                  "y":  476,
+                                                                  "w":  109,
+                                                                  "h":  21,
+                                                                  "text":  "Continue"
+                                                              },
+                                                              {
+                                                                  "x":  321,
+                                                                  "y":  512,
+                                                                  "w":  95,
+                                                                  "h":  27,
+                                                                  "text":  "Options"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          2420,
+                                          40060,
+                                          39588,
+                                          38600,
+                                          33920
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\rabbits-bare\\03-b-mid.png"
+                     },
+                     {
+                         "stage":  "c-late",
+                         "t":  18.81,
+                         "hwnd":  "0x9D0B6A",
+                         "pid":  2420,
+                         "title":  "ntrbunnies",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      544,
+                                      208,
+                                      832,
+                                      663
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        816,
+                                        624
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  832,
+                                        "height":  663,
+                                        "meanLuma":  107.56,
+                                        "stdLuma":  65.05,
+                                        "darkRatio":  0.0505,
+                                        "nearWhiteRatio":  0.0054,
+                                        "distinctColors":  2121,
+                                        "aspect":  1.2549
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "qabbitö a cuckold RPG New Game Continue Options",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  219,
+                                                                  "y":  253,
+                                                                  "w":  399,
+                                                                  "h":  97,
+                                                                  "text":  "qabbitö"
+                                                              },
+                                                              {
+                                                                  "x":  299,
+                                                                  "y":  362,
+                                                                  "w":  236,
+                                                                  "h":  26,
+                                                                  "text":  "a cuckold RPG"
+                                                              },
+                                                              {
+                                                                  "x":  321,
+                                                                  "y":  440,
+                                                                  "w":  110,
+                                                                  "h":  21,
+                                                                  "text":  "New Game"
+                                                              },
+                                                              {
+                                                                  "x":  321,
+                                                                  "y":  476,
+                                                                  "w":  109,
+                                                                  "h":  21,
+                                                                  "text":  "Continue"
+                                                              },
+                                                              {
+                                                                  "x":  321,
+                                                                  "y":  512,
+                                                                  "w":  95,
+                                                                  "h":  27,
+                                                                  "text":  "Options"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "ntrbunnies Rabbits a cuckold RPG jNew Game Continue Options",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  39,
+                                                                  "y":  11,
+                                                                  "w":  56,
+                                                                  "h":  9,
+                                                                  "text":  "ntrbunnies"
+                                                              },
+                                                              {
+                                                                  "x":  219,
+                                                                  "y":  259,
+                                                                  "w":  391,
+                                                                  "h":  91,
+                                                                  "text":  "Rabbits"
+                                                              },
+                                                              {
+                                                                  "x":  299,
+                                                                  "y":  362,
+                                                                  "w":  236,
+                                                                  "h":  26,
+                                                                  "text":  "a cuckold RPG"
+                                                              },
+                                                              {
+                                                                  "x":  314,
+                                                                  "y":  440,
+                                                                  "w":  117,
+                                                                  "h":  28,
+                                                                  "text":  "jNew Game"
+                                                              },
+                                                              {
+                                                                  "x":  321,
+                                                                  "y":  476,
+                                                                  "w":  109,
+                                                                  "h":  21,
+                                                                  "text":  "Continue"
+                                                              },
+                                                              {
+                                                                  "x":  321,
+                                                                  "y":  512,
+                                                                  "w":  95,
+                                                                  "h":  27,
+                                                                  "text":  "Options"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          2420,
+                                          40060,
+                                          39588,
+                                          38600,
+                                          33920
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\rabbits-bare\\03-c-late.png"
+                     },
+                     {
+                         "stage":  "d-final",
+                         "t":  30.12,
+                         "hwnd":  "0x9D0B6A",
+                         "pid":  2420,
+                         "title":  "ntrbunnies",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      544,
+                                      208,
+                                      832,
+                                      663
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        816,
+                                        624
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  832,
+                                        "height":  663,
+                                        "meanLuma":  107.56,
+                                        "stdLuma":  65.07,
+                                        "darkRatio":  0.0505,
+                                        "nearWhiteRatio":  0.0054,
+                                        "distinctColors":  2115,
+                                        "aspect":  1.2549
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "qabbitö a cuckold RPG New Gåme Continue Options",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  219,
+                                                                  "y":  253,
+                                                                  "w":  399,
+                                                                  "h":  97,
+                                                                  "text":  "qabbitö"
+                                                              },
+                                                              {
+                                                                  "x":  299,
+                                                                  "y":  362,
+                                                                  "w":  236,
+                                                                  "h":  26,
+                                                                  "text":  "a cuckold RPG"
+                                                              },
+                                                              {
+                                                                  "x":  321,
+                                                                  "y":  440,
+                                                                  "w":  110,
+                                                                  "h":  21,
+                                                                  "text":  "New Gåme"
+                                                              },
+                                                              {
+                                                                  "x":  321,
+                                                                  "y":  476,
+                                                                  "w":  109,
+                                                                  "h":  21,
+                                                                  "text":  "Continue"
+                                                              },
+                                                              {
+                                                                  "x":  321,
+                                                                  "y":  512,
+                                                                  "w":  95,
+                                                                  "h":  27,
+                                                                  "text":  "Options"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "ntrbunnies Rabbits a cuckold RPG New Game Continue Options",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  39,
+                                                                  "y":  11,
+                                                                  "w":  56,
+                                                                  "h":  9,
+                                                                  "text":  "ntrbunnies"
+                                                              },
+                                                              {
+                                                                  "x":  219,
+                                                                  "y":  259,
+                                                                  "w":  391,
+                                                                  "h":  91,
+                                                                  "text":  "Rabbits"
+                                                              },
+                                                              {
+                                                                  "x":  299,
+                                                                  "y":  362,
+                                                                  "w":  236,
+                                                                  "h":  26,
+                                                                  "text":  "a cuckold RPG"
+                                                              },
+                                                              {
+                                                                  "x":  321,
+                                                                  "y":  440,
+                                                                  "w":  110,
+                                                                  "h":  21,
+                                                                  "text":  "New Game"
+                                                              },
+                                                              {
+                                                                  "x":  321,
+                                                                  "y":  476,
+                                                                  "w":  109,
+                                                                  "h":  21,
+                                                                  "text":  "Continue"
+                                                              },
+                                                              {
+                                                                  "x":  321,
+                                                                  "y":  512,
+                                                                  "w":  95,
+                                                                  "h":  27,
+                                                                  "text":  "Options"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          2420,
+                                          40060,
+                                          39588,
+                                          38600,
+                                          33920
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\rabbits-bare\\03-d-final.png"
+                     }
+                 ],
+    "timeline":  [
+
+                 ],
+    "finalProcesses":  [
+                           {
+                               "ProcessId":  2420,
+                               "ParentProcessId":  41100,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe\""
+                           },
+                           {
+                               "ProcessId":  40060,
+                               "ParentProcessId":  2420,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe",
+                               "CommandLine":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-bare\\AppData\\Local\\nwjs\\User Data\" /prefetch:7 --monitor-self --monitor-self-argument=--type=crashpad-handler \"--monitor-self-argument=--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-bare\\AppData\\Local\\nwjs\\User Data\" --monitor-self-argument=/prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-bare\\AppData\\Local\\nwjs\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-bare\\AppData\\Local\\nwjs\\User Data\" --annotation=plat=Win32 --annotation=prod= --annotation=ver= --initial-client-data=0x31c,0x320,0x324,0x318,0x328,0x5b39d0e0,0x5b39d0f0,0x5b39d0fc"
+                           },
+                           {
+                               "ProcessId":  39588,
+                               "ParentProcessId":  40060,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe",
+                               "CommandLine":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-bare\\AppData\\Local\\nwjs\\User Data\" /prefetch:7 --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-bare\\AppData\\Local\\nwjs\\User Data\\Crashpad\" --annotation=plat=Win32 --annotation=prod= --annotation=ver= --initial-client-data=0x270,0x274,0x278,0x26c,0x27c,0x114d820,0x114d830,0x114d83c"
+                           },
+                           {
+                               "ProcessId":  38600,
+                               "ParentProcessId":  2420,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe\" --type=gpu-process --field-trial-handle=1836,16384215989792120270,4092348011007676457,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-bare\\AppData\\Local\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\" --gpu-preferences=KAAAAAAAAAAABwCAAQAAAAAAAAAAAGAAAQAAAAAAAAAIAAAAAAAAACgAAAAEAAAAIAAAAAAAAAAoAAAAAAAAADAAAAAAAAAAOAAAAAAAAAAQAAAAAAAAAAAAAAAKAAAAEAAAAAAAAAAAAAAACwAAABAAAAAAAAAAAQAAAAoAAAAQAAAAAAAAAAEAAAALAAAA --gpu-vendor-id=0x8086 --gpu-device-id=0x3e9b --gpu-driver-vendor=\"Intel Corporation\" --gpu-driver-version=31.0.101.2140 --gpu-driver-date=11-5-2025 --gpu-secondary-vendor-ids=0x0000;0x10de;0x17e9;0x17e9 --gpu-secondary-device-ids=0x0000;0x1bb3;0x433f;0x433f --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-bare\\AppData\\Local\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\" --service-request-channel-token=DC1B8948DCFA26C6E8FCEA488ADF6F1C --mojo-platform-channel-handle=1872 /prefetch:2"
+                           },
+                           {
+                               "ProcessId":  33920,
+                               "ParentProcessId":  2420,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe\" --type=renderer --js-flags=--expose-gc --no-sandbox --no-zygote --field-trial-handle=1836,16384215989792120270,4092348011007676457,131072 --service-pipe-token=E4BC44A6191FFF260618EA9F310894E7 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-bare\\AppData\\Local\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\" --nwjs --extension-process --disable-client-side-phishing-detection --enable-offline-auto-reload --enable-offline-auto-reload-visible-only --blink-settings=disallowFetchForDocWrittenScriptsInMainFrame=false,disallowFetchForDocWrittenScriptsInMainFrameOnSlowConnections=true,cssExternalScannerNoPreload=false,cssExternalScannerPreload=true --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --enable-checker-imaging --enable-compositor-image-animations --service-request-channel-token=E4BC44A6191FFF260618EA9F310894E7 --renderer-client-id=3 --mojo-platform-channel-handle=2712 /prefetch:1"
+                           }
+                       ],
+    "error":  "",
+    "observeActualSec":  38.02,
+    "rootExitAtSec":  -1,
+    "rootExitCode":  null,
+    "cleanupKilled":  [
+                          2420,
+                          40060,
+                          39588
+                      ],
+    "finishedAt":  "2026-12-21T16:40:05.6471418+08:00"
+}

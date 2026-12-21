@@ -1,0 +1,4 @@
+ENGINE=zh-Hans-CN
+TEXT=GALs Naughty Room 乩 仕 C 、
+BOX	38	11	109	12	GALs Naughty Room
+BOX	447	366	112	26	乩 仕 C 、

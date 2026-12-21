@@ -1,0 +1,7 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Whispers Of the Dark EIf C h 。 1 æhisper 、 s 0 he Da1 、 IC E 《 ） New Game Continue Options
+BOX	10	5	216	16	0 Whispers Of the Dark EIf C h 。 1
+BOX	236	140	799	85	æhisper 、 s 0 he Da1 、 IC E 《 ）
+BOX	589	520	102	21	New Game
+BOX	589	564	102	21	Continue
+BOX	595	608	89	26	Options

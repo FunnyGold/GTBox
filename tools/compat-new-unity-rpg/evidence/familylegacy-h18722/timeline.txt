@@ -1,0 +1,18 @@
+16:59:57.028 验收 H 安装版：H:\Game\Other\GTBox\GTBox.exe | ProductVersion=1.87.22+b6991bd6d949c358149ad663421358d80890a123 | FileVersion=1.87.22.0 | SHA256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF
+16:59:59.006 实际启动进程 PID=34800 path='H:\Game\Other\GTBox\GTBox.exe' sha256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF pathIsHInstall=True data=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\data\familylegacy-h18722 APPDATA=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\home\familylegacy-h18722\AppData\Roaming TEMP=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\home\familylegacy-h18722\Temp
+17:00:00.548 主窗出现 t+1.2s：hwnd=0xD60686 pid=34800(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;814d4861-3e84-4f3a-ae1d-d020f4f0745d]' title='GTBox — 游戏翻译工作台' parent=0x0
+17:00:04.103 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+17:00:04.934 UIA 点击「注入运行」=True
+17:00:06.786 t+0.87s 覆盖层：hwnd=0x110C94 pid=34800(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;ea9fc14b-d68a-492c-a31d-0a9bc7f357a9]' title='GTBox 覆盖层' parent=0x0
+17:00:06.969 t+0.87s GTBox 宿主顶层窗口：hwnd=0x180D04 pid=34800(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;5bc8ab76-6a98-454c-9524-4a1b046a1dd8]' title='GTBox · Family Legacy' parent=0x0
+17:00:07.280 宿主窗口出现 t+0.87s hwnd=0x180D04
+17:00:37.861 [observed] t+32.88s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=56.15 stdLuma=57.34 darkRatio=0.2785 nearWhite=0.0044 colors=300
+17:00:37.873 [observed] OCR-zh(len=57)=0 Family Legacy Fami•lry Legacy New Game Continue 0ptions
+17:00:37.881 [observed] OCR-en(len=46)=Family Legacy Legacy New Game Continue Options
+17:00:37.894   [observed] hostdesc   SUB hwnd=0x70DE4 pid=34800 tid=43468 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x180D04 owner=0x0 rootOwner=0x180D04 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+17:00:37.900   [observed] hostdesc     SUB hwnd=0xCE0B12 pid=34800 tid=43468 cls='Chrome_WidgetWin_0' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x70DE4 owner=0x0 rootOwner=0x180D04 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+17:00:37.904   [observed] hostdesc         SUB hwnd=0x80DDC pid=43948 tid=24516 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x800A9E owner=0x0 rootOwner=0x180D04 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+17:00:39.275 关闭测试：host-UIA-关闭 0x180D04 sent=True；隔离游戏进程=
+17:00:42.720 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=34800
+17:00:42.723 关闭观察毫秒：gameGoneMs=424 hostGoneMs=426 mainForegroundMs=426
+17:00:43.093 finally 清理本次验收 GTBox PID=34800

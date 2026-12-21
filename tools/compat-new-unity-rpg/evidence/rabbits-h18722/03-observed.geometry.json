@@ -1,0 +1,229 @@
+{
+    "stage":  "observed",
+    "at":  "2026-12-21T16:59:43.8786285+08:00",
+    "elapsedSec":  31.14,
+    "host":  {
+                 "hwnd":  "0x7E027A",
+                 "hwndValue":  8258170,
+                 "pid":  37916,
+                 "process":  "GTBox",
+                 "title":  "GTBox · [RPG] Naughty Tales of Rabbits - A cuckold RPG",
+                 "cls":  "HwndWrapper[GTBox;;6d67475b-2d35-4d06-b3c6-1e12a05e810e]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0xD50686",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "hostDescendants":  [
+                            {
+                                "hwndValue":  2297194,
+                                "hwnd":  "0x230D6A",
+                                "pid":  37916,
+                                "tid":  34220,
+                                "cls":  "Static",
+                                "title":  "",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  1,
+                                "parent":  "0x7E027A",
+                                "owner":  "0x0",
+                                "rootOwner":  "0x7E027A",
+                                "style":  "0x52000000",
+                                "exStyle":  "0x00000020",
+                                "rect":  [
+                                             328,
+                                             140,
+                                             1264,
+                                             822
+                                         ],
+                                "client":  [
+                                               1264,
+                                               822
+                                           ],
+                                "clientOrigin":  [
+                                                     328,
+                                                     140
+                                                 ],
+                                "aspect":  1.5377128953771289,
+                                "clientAspect":  1.5377128953771289
+                            },
+                            {
+                                "hwndValue":  8260570,
+                                "hwnd":  "0x7E0BDA",
+                                "pid":  37916,
+                                "tid":  34220,
+                                "cls":  "Chrome_WidgetWin_0",
+                                "title":  "",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  2,
+                                "parent":  "0x230D6A",
+                                "owner":  "0x0",
+                                "rootOwner":  "0x7E027A",
+                                "style":  "0x56010000",
+                                "exStyle":  "0x00000000",
+                                "rect":  [
+                                             328,
+                                             140,
+                                             1264,
+                                             822
+                                         ],
+                                "client":  [
+                                               1264,
+                                               822
+                                           ],
+                                "clientOrigin":  [
+                                                     328,
+                                                     140
+                                                 ],
+                                "aspect":  1.5377128953771289,
+                                "clientAspect":  1.5377128953771289
+                            },
+                            {
+                                "hwndValue":  1445228,
+                                "hwnd":  "0x160D6C",
+                                "pid":  42144,
+                                "tid":  30108,
+                                "cls":  "Chrome_WidgetWin_1",
+                                "title":  "ntrbunnies",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  3,
+                                "parent":  "0x7E0BDA",
+                                "owner":  "0x0",
+                                "rootOwner":  "0x7E027A",
+                                "style":  "0x56000000",
+                                "exStyle":  "0x00200000",
+                                "rect":  [
+                                             328,
+                                             140,
+                                             1264,
+                                             822
+                                         ],
+                                "client":  [
+                                               1264,
+                                               822
+                                           ],
+                                "clientOrigin":  [
+                                                     328,
+                                                     140
+                                                 ],
+                                "aspect":  1.5377128953771289,
+                                "clientAspect":  1.5377128953771289
+                            },
+                            {
+                                "hwndValue":  1051878,
+                                "hwnd":  "0x100CE6",
+                                "pid":  42144,
+                                "tid":  30108,
+                                "cls":  "Chrome_RenderWidgetHostHWND",
+                                "title":  "Chrome Legacy Window",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  4,
+                                "parent":  "0x160D6C",
+                                "owner":  "0x0",
+                                "rootOwner":  "0x7E027A",
+                                "style":  "0x56300000",
+                                "exStyle":  "0x00000020",
+                                "rect":  [
+                                             328,
+                                             140,
+                                             1264,
+                                             822
+                                         ],
+                                "client":  [
+                                               1264,
+                                               822
+                                           ],
+                                "clientOrigin":  [
+                                                     328,
+                                                     140
+                                                 ],
+                                "aspect":  1.5377128953771289,
+                                "clientAspect":  1.5377128953771289
+                            },
+                            {
+                                "hwndValue":  1314186,
+                                "hwnd":  "0x140D8A",
+                                "pid":  34072,
+                                "tid":  42944,
+                                "cls":  "Intermediate D3D Window",
+                                "title":  "",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  false,
+                                "topLevel":  false,
+                                "depth":  4,
+                                "parent":  "0x160D6C",
+                                "owner":  "0x0",
+                                "rootOwner":  "0x7E027A",
+                                "style":  "0x5C000000",
+                                "exStyle":  "0x00280024",
+                                "rect":  [
+                                             328,
+                                             140,
+                                             1264,
+                                             822
+                                         ],
+                                "client":  [
+                                               1264,
+                                               822
+                                           ],
+                                "clientOrigin":  [
+                                                     328,
+                                                     140
+                                                 ],
+                                "aspect":  1.5377128953771289,
+                                "clientAspect":  1.5377128953771289
+                            }
+                        ],
+    "liveGamePids":  [
+
+                     ],
+    "gameWindows":  [
+
+                    ],
+    "foreground":  "0x7E027A",
+    "screenshot":  "",
+    "pixels":  null,
+    "ocr":  {
+
+            }
+}

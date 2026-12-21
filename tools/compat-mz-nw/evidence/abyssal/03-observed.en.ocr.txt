@@ -1,0 +1,5 @@
+ENGINE=en-US
+TEXT=[RPG.EcP] Patreon Vero.. GT
+BOX	35	7	64	12	[RPG.EcP]
+BOX	77	605	96	16	Patreon
+BOX	1157	96	82	16	Vero.. GT

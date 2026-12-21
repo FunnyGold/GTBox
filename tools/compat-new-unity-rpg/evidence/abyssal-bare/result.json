@@ -1,0 +1,888 @@
+{
+    "key":  "abyssal",
+    "tag":  "bare",
+    "at":  "2026-12-21T16:23:32.8051559+08:00",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\abyssal-bare",
+    "observeSec":  34,
+    "screen":  {
+                   "bounds":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                   "workingArea":  [
+                                       0,
+                                       0,
+                                       1920,
+                                       1080
+                                   ],
+                   "primary":  true,
+                   "deviceName":  "\\\\.\\DISPLAY1"
+               },
+    "launcher":  {
+                     "pid":  40108,
+                     "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe",
+                     "fileVersion":  "0.48.4",
+                     "productVersion":  "0.48.4",
+                     "fileDescription":  "nwjs"
+                 },
+    "processes":  [
+                      {
+                          "pid":  5836,
+                          "ppid":  40108,
+                          "name":  "nw.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe\" --type=gpu-process --field-trial-handle=1740,15062168878773404268,13026789451864630710,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\abyssal-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\" --start-stack-profiler --gpu-preferences=MAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAQAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAA= --mojo-platform-channel-handle=1776 /prefetch:2",
+                          "created":  "12/21/2026 16:23:36",
+                          "firstSeenSec":  5.13,
+                          "lastSeenSec":  33.92,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  40108,
+                          "ppid":  38872,
+                          "name":  "nw.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe\"",
+                          "created":  "12/21/2026 16:23:33",
+                          "firstSeenSec":  0.01,
+                          "lastSeenSec":  33.92,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  27200,
+                          "ppid":  40108,
+                          "name":  "nw.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\gen\" --force-device-scale-factor=1 --force-color-profile=srgb --no-zygote --field-trial-handle=1740,15062168878773404268,13026789451864630710,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\abyssal-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --mojo-platform-channel-handle=2876 /prefetch:1",
+                          "created":  "12/21/2026 16:23:38",
+                          "firstSeenSec":  5.13,
+                          "lastSeenSec":  33.92,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  34992,
+                          "ppid":  40108,
+                          "name":  "nw.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe",
+                          "cmd":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\abyssal-bare\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\abyssal-bare\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\abyssal-bare\\AppData\\Local\\rmmz-game\\User Data\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x288,0x28c,0x290,0x124,0x294,0x7ffdd2ad6ec8,0x7ffdd2ad6ed8,0x7ffdd2ad6ee8",
+                          "created":  "12/21/2026 16:23:33",
+                          "firstSeenSec":  0.01,
+                          "lastSeenSec":  33.92,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  26824,
+                          "ppid":  40108,
+                          "name":  "nw.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1740,15062168878773404268,13026789451864630710,131072 --lang=zh-CN --service-sandbox-type=network --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\abyssal-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\" --mojo-platform-channel-handle=2020 /prefetch:8",
+                          "created":  "12/21/2026 16:23:36",
+                          "firstSeenSec":  5.13,
+                          "lastSeenSec":  33.92,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  38332,
+                          "ppid":  40108,
+                          "name":  "nw.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\gen\" --force-device-scale-factor=1 --force-color-profile=srgb --no-zygote --field-trial-handle=1740,15062168878773404268,13026789451864630710,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\abyssal-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --mojo-platform-channel-handle=2800 /prefetch:1",
+                          "created":  "12/21/2026 16:23:38",
+                          "firstSeenSec":  5.13,
+                          "lastSeenSec":  33.92,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  38004,
+                          "ppid":  40108,
+                          "name":  "nw.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --field-trial-handle=1740,15062168878773404268,13026789451864630710,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\abyssal-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\" --mojo-platform-channel-handle=2360 /prefetch:8",
+                          "created":  "12/21/2026 16:23:38",
+                          "firstSeenSec":  5.13,
+                          "lastSeenSec":  33.92,
+                          "alive":  true,
+                          "exitCode":  null
+                      }
+                  ],
+    "windowsSeen":  [
+                        {
+                            "t":  0.01,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x8B0C5E",
+                                           "pid":  34992,
+                                           "process":  "nw",
+                                           "cls":  "crashpad_SessionEndWatcher",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  0.01,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x510C48",
+                                           "pid":  34992,
+                                           "process":  "nw",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x8B0C5E",
+                                           "owner":  "0x8B0C5E",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.13,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x1F0C5A",
+                                           "pid":  40108,
+                                           "process":  "nw",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "title":  "深渊侵蚀",
+                                           "visible":  true,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x16CF0000",
+                                           "rect":  [
+                                                        152,
+                                                        70,
+                                                        1616,
+                                                        939
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1600,
+                                                          931
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.13,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x610BB4",
+                                           "pid":  40108,
+                                           "process":  "nw",
+                                           "cls":  "Static",
+                                           "title":  "GroupyListen40108",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000001",
+                                           "rect":  [
+                                                        -16000,
+                                                        -16000,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.13,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xC409D4",
+                                           "pid":  40108,
+                                           "process":  "nw",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.13,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x9F08F4",
+                                           "pid":  40108,
+                                           "process":  "nw",
+                                           "cls":  "NWJS_StatusTrayWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.13,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x710BDA",
+                                           "pid":  40108,
+                                           "process":  "nw",
+                                           "cls":  "Chrome_SystemMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.13,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x780C58",
+                                           "pid":  40108,
+                                           "process":  "nw",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x06CF0000",
+                                           "rect":  [
+                                                        182,
+                                                        182,
+                                                        1440,
+                                                        789
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1424,
+                                                          750
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.13,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x9609C8",
+                                           "pid":  40108,
+                                           "process":  "nw",
+                                           "cls":  "Base_PowerMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.13,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x8C0A22",
+                                           "pid":  40108,
+                                           "process":  "nw",
+                                           "cls":  "MSCTFIME UI",
+                                           "title":  "MSCTFIME UI",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x70027A",
+                                           "owner":  "0x70027A",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.13,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x70027A",
+                                           "pid":  40108,
+                                           "process":  "nw",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x1F0C5A",
+                                           "owner":  "0x1F0C5A",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.13,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x430B24",
+                                           "pid":  40108,
+                                           "process":  "nw",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x610BB4",
+                                           "owner":  "0x610BB4",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.13,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x2309E4",
+                                           "pid":  5836,
+                                           "process":  "nw",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.13,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x400A48",
+                                           "pid":  5836,
+                                           "process":  "nw",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x2309E4",
+                                           "owner":  "0x2309E4",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        }
+                    ],
+    "captures":  [
+                     {
+                         "stage":  "a-early",
+                         "t":  5.13,
+                         "hwnd":  "0x1F0C5A",
+                         "pid":  40108,
+                         "title":  "深渊侵蚀",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      152,
+                                      70,
+                                      1616,
+                                      939
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1600,
+                                        931
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1616,
+                                        "height":  939,
+                                        "meanLuma":  2.1,
+                                        "stdLuma":  10.24,
+                                        "darkRatio":  0.9404,
+                                        "nearWhiteRatio":  0.0003,
+                                        "distinctColors":  26,
+                                        "aspect":  1.721
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          40108,
+                                          34992,
+                                          5836,
+                                          26824,
+                                          38004,
+                                          38332,
+                                          27200
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\abyssal-bare\\03-a-early.png"
+                     },
+                     {
+                         "stage":  "b-mid",
+                         "t":  25.13,
+                         "hwnd":  "0x1F0C5A",
+                         "pid":  40108,
+                         "title":  "深渊侵蚀",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      152,
+                                      70,
+                                      1616,
+                                      939
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1600,
+                                        931
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1616,
+                                        "height":  939,
+                                        "meanLuma":  2.38,
+                                        "stdLuma":  12.07,
+                                        "darkRatio":  0.9373,
+                                        "nearWhiteRatio":  0.0008,
+                                        "distinctColors":  30,
+                                        "aspect":  1.721
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          40108,
+                                          34992,
+                                          5836,
+                                          26824,
+                                          38004,
+                                          38332,
+                                          27200
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\abyssal-bare\\03-b-mid.png"
+                     },
+                     {
+                         "stage":  "c-late",
+                         "t":  30.4,
+                         "hwnd":  "0x1F0C5A",
+                         "pid":  40108,
+                         "title":  "深渊侵蚀",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      152,
+                                      70,
+                                      1616,
+                                      939
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1600,
+                                        931
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1616,
+                                        "height":  939,
+                                        "meanLuma":  2.43,
+                                        "stdLuma":  12.61,
+                                        "darkRatio":  0.9373,
+                                        "nearWhiteRatio":  0.0009,
+                                        "distinctColors":  30,
+                                        "aspect":  1.721
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          40108,
+                                          34992,
+                                          5836,
+                                          26824,
+                                          38004,
+                                          38332,
+                                          27200
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\abyssal-bare\\03-c-late.png"
+                     },
+                     {
+                         "stage":  "d-final",
+                         "t":  33.92,
+                         "hwnd":  "0x1F0C5A",
+                         "pid":  40108,
+                         "title":  "深渊侵蚀",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      152,
+                                      70,
+                                      1616,
+                                      939
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1600,
+                                        931
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1616,
+                                        "height":  939,
+                                        "meanLuma":  2.42,
+                                        "stdLuma":  12.44,
+                                        "darkRatio":  0.9373,
+                                        "nearWhiteRatio":  0.0008,
+                                        "distinctColors":  31,
+                                        "aspect":  1.721
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          40108,
+                                          34992,
+                                          5836,
+                                          26824,
+                                          38004,
+                                          38332,
+                                          27200
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\abyssal-bare\\03-d-final.png"
+                     }
+                 ],
+    "timeline":  [
+
+                 ],
+    "finalProcesses":  [
+                           {
+                               "ProcessId":  40108,
+                               "ParentProcessId":  38872,
+                               "Name":  "nw.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe\""
+                           },
+                           {
+                               "ProcessId":  34992,
+                               "ParentProcessId":  40108,
+                               "Name":  "nw.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe",
+                               "CommandLine":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\abyssal-bare\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\abyssal-bare\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\abyssal-bare\\AppData\\Local\\rmmz-game\\User Data\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x288,0x28c,0x290,0x124,0x294,0x7ffdd2ad6ec8,0x7ffdd2ad6ed8,0x7ffdd2ad6ee8"
+                           },
+                           {
+                               "ProcessId":  5836,
+                               "ParentProcessId":  40108,
+                               "Name":  "nw.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe\" --type=gpu-process --field-trial-handle=1740,15062168878773404268,13026789451864630710,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\abyssal-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\" --start-stack-profiler --gpu-preferences=MAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAQAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAA= --mojo-platform-channel-handle=1776 /prefetch:2"
+                           },
+                           {
+                               "ProcessId":  26824,
+                               "ParentProcessId":  40108,
+                               "Name":  "nw.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1740,15062168878773404268,13026789451864630710,131072 --lang=zh-CN --service-sandbox-type=network --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\abyssal-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\" --mojo-platform-channel-handle=2020 /prefetch:8"
+                           },
+                           {
+                               "ProcessId":  38004,
+                               "ParentProcessId":  40108,
+                               "Name":  "nw.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --field-trial-handle=1740,15062168878773404268,13026789451864630710,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\abyssal-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\" --mojo-platform-channel-handle=2360 /prefetch:8"
+                           },
+                           {
+                               "ProcessId":  38332,
+                               "ParentProcessId":  40108,
+                               "Name":  "nw.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\gen\" --force-device-scale-factor=1 --force-color-profile=srgb --no-zygote --field-trial-handle=1740,15062168878773404268,13026789451864630710,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\abyssal-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --mojo-platform-channel-handle=2800 /prefetch:1"
+                           },
+                           {
+                               "ProcessId":  27200,
+                               "ParentProcessId":  40108,
+                               "Name":  "nw.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\gen\" --force-device-scale-factor=1 --force-color-profile=srgb --no-zygote --field-trial-handle=1740,15062168878773404268,13026789451864630710,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\abyssal-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --mojo-platform-channel-handle=2876 /prefetch:1"
+                           },
+                           {
+                               "ProcessId":  41476,
+                               "ParentProcessId":  40108,
+                               "Name":  "nw.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\\nw.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --field-trial-handle=1740,15062168878773404268,13026789451864630710,131072 --lang=zh-CN --service-sandbox-type=audio --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\abyssal-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\abyssal\" --mojo-platform-channel-handle=4816 /prefetch:8"
+                           }
+                       ],
+    "error":  "",
+    "observeActualSec":  38.22,
+    "rootExitAtSec":  -1,
+    "rootExitCode":  null,
+    "cleanupKilled":  [
+                          40108,
+                          34992,
+                          5836,
+                          26824,
+                          38004,
+                          38332,
+                          27200,
+                          41476
+                      ],
+    "finishedAt":  "2026-12-21T16:24:12.7264443+08:00"
+}

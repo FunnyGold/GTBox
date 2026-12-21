@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=PokeBreeder
+BOX	34	10	72	10	PokeBreeder

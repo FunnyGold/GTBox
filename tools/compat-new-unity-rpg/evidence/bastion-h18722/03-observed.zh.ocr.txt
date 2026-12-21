@@ -1,0 +1,12 @@
+ENGINE=zh-Hans-CN
+TEXT=Bastion v6d - Win 已 酐 丿 ： 父 二 0x15 日 0 2 〕 Attention. This game is intended FOR ADLILTS ONLY! You must be over the age of 18 to continue past this point. lt contains a broad range Of sexual scenarios ， but is primarily focused on voyeurism and The sexual encounter scenes are avoidable and can be skipped. AII characters are fictional and are over 18 years 0f age. @uit Continue
+BOX	35	8	112	9	Bastion v6d - Win
+BOX	1002	8	135	11	已 酐 丿 ： 父 二 0x15 日 0 2 〕
+BOX	581	264	119	24	Attention.
+BOX	435	363	411	20	This game is intended FOR ADLILTS ONLY!
+BOX	386	393	509	20	You must be over the age of 18 to continue past this point.
+BOX	240	423	742	20	lt contains a broad range Of sexual scenarios ， but is primarily focused on voyeurism and
+BOX	375	453	530	20	The sexual encounter scenes are avoidable and can be skipped.
+BOX	402	483	476	20	AII characters are fictional and are over 18 years 0f age.
+BOX	534	557	28	13	@uit
+BOX	705	557	53	10	Continue

@@ -1,0 +1,3 @@
+ENGINE=en-US
+TEXT=Family Legacy
+BOX	26	30	73	13	Family Legacy

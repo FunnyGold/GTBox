@@ -1,0 +1,18 @@
+18:13:43.818 验收 H 安装版：E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\work-mz-nw-finish\artifacts\bin\GTBox.App\debug\GTBox.exe | ProductVersion=1.87.22+d2a2ea92fa920039184a042d07e966de5aab5650 | FileVersion=1.87.22.0 | SHA256=056EEF40DC78E01281C355D50FD2F8D31C30FA36F0C104E4CD58859794FF90CB
+18:13:44.725 实际启动进程 PID=38020 path='E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\work-mz-nw-finish\artifacts\bin\GTBox.App\debug\GTBox.exe' sha256=056EEF40DC78E01281C355D50FD2F8D31C30FA36F0C104E4CD58859794FF90CB pathIsHInstall=True data=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\mznw-finish\data\ntrhunter-f-mznwfinish APPDATA=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\mznw-finish\home\ntrhunter-f-mznwfinish\AppData\Roaming TEMP=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\mznw-finish\home\ntrhunter-f-mznwfinish\Temp
+18:13:47.353 主窗出现 t+2.6s：hwnd=0xA60988 pid=38020(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;7b1902e3-7351-4024-ac40-3f47af12aa38]' title='GTBox — 游戏翻译工作台' parent=0x0
+18:13:50.844 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+18:13:51.685 UIA 点击「注入运行」=True
+18:13:53.320 t+0.83s GTBox 宿主顶层窗口：hwnd=0x280CC2 pid=38020(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;905b2ee3-596e-43e2-a7cf-9959752f5a63]' title='GTBox · NTR Hunter-1.4.0' parent=0x0
+18:13:53.323 宿主窗口出现 t+0.83s hwnd=0x280CC2
+18:13:54.500 t+1.80s 覆盖层：hwnd=0x4708E2 pid=38020(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;30f39805-4336-49d9-b506-85574ae6b3a8]' title='GTBox 覆盖层' parent=0x0
+18:14:54.031 [observed] t+62.33s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=100.21 stdLuma=61.83 darkRatio=0.1271 nearWhite=0.0153 colors=924
+18:14:54.041 [observed] OCR-zh(len=44)=NTR Hunter•I.4.O New Game [Confinuei Options
+18:14:54.046 [observed] OCR-en(len=44)=NTR Hunter-1.4.0 New Game [Confinue) Options
+18:14:54.058   [observed] hostdesc   SUB hwnd=0x8F0C1A pid=38020 tid=22980 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x280CC2 owner=0x0 rootOwner=0x280CC2 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+18:14:54.062   [observed] hostdesc     SUB hwnd=0x7C06D2 pid=38020 tid=22980 cls='Chrome_WidgetWin_0' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x8F0C1A owner=0x0 rootOwner=0x280CC2 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+18:14:54.063   [observed] hostdesc         SUB hwnd=0xC409D6 pid=40200 tid=41612 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x700AD8 owner=0x0 rootOwner=0x280CC2 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+18:14:55.449 关闭测试：host-UIA-关闭 0x280CC2 sent=True；隔离游戏进程=
+18:14:58.929 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=38020
+18:14:58.931 关闭观察毫秒：gameGoneMs=406 hostGoneMs=408 mainForegroundMs=408
+18:14:59.303 finally 清理本次验收 GTBox PID=38020

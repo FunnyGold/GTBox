@@ -1,0 +1,4 @@
+ENGINE=zh-Hans-CN
+TEXT=Family Legacy Fami•13/ Legacy
+BOX	38	11	72	12	Family Legacy
+BOX	420	204	460	73	Fami•13/ Legacy

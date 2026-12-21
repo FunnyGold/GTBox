@@ -1,0 +1,11 @@
+ENGINE=en-US
+TEXT=Bastion v6d • Win Attention! This game is intended FOR ADULTS ONLY! You must be over the age of 18 to continue past this point. It contains a broad range of sexual scenarios, but is primarily focused on voyeurism and N TR. The sexual encounter scenes are avoidable and can be skipped. All characters are fictional and are over 18 years of age. Quit Continue
+BOX	35	8	112	9	Bastion v6d • Win
+BOX	581	264	119	24	Attention!
+BOX	435	363	411	20	This game is intended FOR ADULTS ONLY!
+BOX	386	393	509	20	You must be over the age of 18 to continue past this point.
+BOX	240	423	801	20	It contains a broad range of sexual scenarios, but is primarily focused on voyeurism and N TR.
+BOX	375	453	530	20	The sexual encounter scenes are avoidable and can be skipped.
+BOX	402	483	476	20	All characters are fictional and are over 18 years of age.
+BOX	534	557	28	13	Quit
+BOX	705	557	53	10	Continue

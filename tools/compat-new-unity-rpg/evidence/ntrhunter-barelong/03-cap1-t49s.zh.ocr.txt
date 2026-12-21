@@ -1,0 +1,7 @@
+ENGINE=zh-Hans-CN
+TEXT=NTR Hunter: Hisako's Secret 〔 v · 0 〕 (Steam Version) New Game lltontihü@ Options Quit Game
+BOX	34	10	300	12	NTR Hunter: Hisako's Secret 〔 v · 0 〕 (Steam Version)
+BOX	83	419	159	25	New Game
+BOX	68	476	160	40	lltontihü@
+BOX	83	549	115	32	Options
+BOX	83	614	153	30	Quit Game

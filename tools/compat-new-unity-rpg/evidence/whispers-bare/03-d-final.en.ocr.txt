@@ -1,0 +1,7 @@
+ENGINE=en-US
+TEXT=rmmz-game (QWhispers of tlGe DarK Elf New Game Continue Options
+BOX	42	5	69	10	rmmz-game
+BOX	17	36	757	80	(QWhispers of tlGe DarK Elf
+BOX	362	422	103	22	New Game
+BOX	356	465	107	29	Continue
+BOX	366	509	89	26	Options

@@ -1,0 +1,1220 @@
+{
+    "key":  "goddess",
+    "tag":  "bare",
+    "at":  "2026-12-21T16:29:12.9276623+08:00",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare",
+    "observeSec":  34,
+    "screen":  {
+                   "bounds":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                   "workingArea":  [
+                                       0,
+                                       0,
+                                       1920,
+                                       1080
+                                   ],
+                   "primary":  true,
+                   "deviceName":  "\\\\.\\DISPLAY1"
+               },
+    "launcher":  {
+                     "pid":  37952,
+                     "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+                     "fileVersion":  "0.48.4",
+                     "productVersion":  "0.48.4",
+                     "fileDescription":  "nwjs"
+                 },
+    "processes":  [
+                      {
+                          "pid":  1560,
+                          "ppid":  37952,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --field-trial-handle=1736,8150059901589933681,1791666188968142642,131072 --lang=zh-CN --service-sandbox-type=audio --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\" --mojo-platform-channel-handle=4052 /prefetch:8",
+                          "created":  "12/21/2026 16:29:23",
+                          "firstSeenSec":  9.94,
+                          "lastSeenSec":  33.78,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  40688,
+                          "ppid":  37952,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1736,8150059901589933681,1791666188968142642,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --mojo-platform-channel-handle=2800 /prefetch:1",
+                          "created":  "12/21/2026 16:29:15",
+                          "firstSeenSec":  4.45,
+                          "lastSeenSec":  33.78,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  41280,
+                          "ppid":  37952,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --field-trial-handle=1736,8150059901589933681,1791666188968142642,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\" --mojo-platform-channel-handle=2384 /prefetch:8",
+                          "created":  "12/21/2026 16:29:15",
+                          "firstSeenSec":  4.45,
+                          "lastSeenSec":  33.78,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  36584,
+                          "ppid":  37952,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe\" --type=utility --utility-sub-type=chrome.mojom.UtilWin --field-trial-handle=1736,8150059901589933681,1791666188968142642,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\" --mojo-platform-channel-handle=4928 /prefetch:8",
+                          "created":  "12/21/2026 16:29:26",
+                          "firstSeenSec":  14.07,
+                          "lastSeenSec":  26.56,
+                          "alive":  false,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  36588,
+                          "ppid":  37952,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1736,8150059901589933681,1791666188968142642,131072 --lang=zh-CN --service-sandbox-type=network --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\" --mojo-platform-channel-handle=2064 /prefetch:8",
+                          "created":  "12/21/2026 16:29:15",
+                          "firstSeenSec":  4.45,
+                          "lastSeenSec":  33.78,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  7204,
+                          "ppid":  37952,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1736,8150059901589933681,1791666188968142642,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --mojo-platform-channel-handle=2820 /prefetch:1",
+                          "created":  "12/21/2026 16:29:15",
+                          "firstSeenSec":  4.45,
+                          "lastSeenSec":  33.78,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  39352,
+                          "ppid":  26224,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+                          "cmd":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:7 --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x22c,0x230,0x234,0x200,0x238,0x7ff739d21f30,0x7ff739d21f40,0x7ff739d21f50",
+                          "created":  "12/21/2026 16:29:15",
+                          "firstSeenSec":  1.78,
+                          "lastSeenSec":  33.78,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  39860,
+                          "ppid":  37952,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe\" --type=gpu-process --field-trial-handle=1736,8150059901589933681,1791666188968142642,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\" --start-stack-profiler --gpu-preferences=MAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAQAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAA= --mojo-platform-channel-handle=1764 /prefetch:2",
+                          "created":  "12/21/2026 16:29:15",
+                          "firstSeenSec":  4.45,
+                          "lastSeenSec":  33.78,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  37952,
+                          "ppid":  41424,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe\"",
+                          "created":  "12/21/2026 16:29:13",
+                          "firstSeenSec":  0,
+                          "lastSeenSec":  33.78,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  26224,
+                          "ppid":  37952,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+                          "cmd":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:7 --monitor-self --monitor-self-argument=--type=crashpad-handler \"--monitor-self-argument=--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" --monitor-self-argument=/prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x288,0x28c,0x290,0x264,0x294,0x7ffdd2ad6ec8,0x7ffdd2ad6ed8,0x7ffdd2ad6ee8",
+                          "created":  "12/21/2026 16:29:14",
+                          "firstSeenSec":  1.78,
+                          "lastSeenSec":  33.78,
+                          "alive":  true,
+                          "exitCode":  null
+                      }
+                  ],
+    "windowsSeen":  [
+                        {
+                            "t":  1.78,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x560916",
+                                           "pid":  37952,
+                                           "process":  "Game",
+                                           "cls":  "NWJS_StatusTrayWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.78,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x250C20",
+                                           "pid":  37952,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_SystemMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.78,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x660C1A",
+                                           "pid":  37952,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x06CF0000",
+                                           "rect":  [
+                                                        260,
+                                                        260,
+                                                        1440,
+                                                        789
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1424,
+                                                          750
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.78,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x20CDA",
+                                           "pid":  37952,
+                                           "process":  "Game",
+                                           "cls":  "Base_PowerMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.78,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x54097C",
+                                           "pid":  37952,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x20CDA",
+                                           "owner":  "0x20CDA",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.78,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x550890",
+                                           "pid":  26224,
+                                           "process":  "Game",
+                                           "cls":  "crashpad_SessionEndWatcher",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.78,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x20CB4",
+                                           "pid":  26224,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x550890",
+                                           "owner":  "0x550890",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.78,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x20CBA",
+                                           "pid":  39352,
+                                           "process":  "Game",
+                                           "cls":  "crashpad_SessionEndWatcher",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.78,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x20CD2",
+                                           "pid":  39352,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x20CBA",
+                                           "owner":  "0x20CBA",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  4.45,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xAE0B08",
+                                           "pid":  37952,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.8,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x40D06",
+                                           "pid":  37952,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "title":  "rmmz-game",
+                                           "visible":  true,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x16CF0000",
+                                           "rect":  [
+                                                        312,
+                                                        160,
+                                                        1296,
+                                                        759
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1280,
+                                                          751
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.8,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x30D0A",
+                                           "pid":  37952,
+                                           "process":  "Game",
+                                           "cls":  "Static",
+                                           "title":  "GroupyListen37952",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000001",
+                                           "rect":  [
+                                                        -16000,
+                                                        -16000,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.8,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x530BC2",
+                                           "pid":  37952,
+                                           "process":  "Game",
+                                           "cls":  "MSCTFIME UI",
+                                           "title":  "MSCTFIME UI",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x54097C",
+                                           "owner":  "0x54097C",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.8,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x3F091A",
+                                           "pid":  37952,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x30D0A",
+                                           "owner":  "0x30D0A",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.8,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x1908C4",
+                                           "pid":  39860,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.8,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x90D68",
+                                           "pid":  39860,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x1908C4",
+                                           "owner":  "0x1908C4",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        }
+                    ],
+    "captures":  [
+                     {
+                         "stage":  "a-early",
+                         "t":  5.8,
+                         "hwnd":  "0x40D06",
+                         "pid":  37952,
+                         "title":  "rmmz-game",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      312,
+                                      160,
+                                      1296,
+                                      759
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1280,
+                                        751
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1296,
+                                        "height":  759,
+                                        "meanLuma":  248.33,
+                                        "stdLuma":  37.73,
+                                        "darkRatio":  0,
+                                        "nearWhiteRatio":  0.9694,
+                                        "distinctColors":  15,
+                                        "aspect":  1.7075
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          37952,
+                                          26224,
+                                          39352,
+                                          39860,
+                                          36588,
+                                          41280,
+                                          40688,
+                                          7204
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\goddess-bare\\03-a-early.png"
+                     },
+                     {
+                         "stage":  "b-mid",
+                         "t":  9.94,
+                         "hwnd":  "0x40D06",
+                         "pid":  37952,
+                         "title":  "rmmz-game",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      312,
+                                      160,
+                                      1296,
+                                      759
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1280,
+                                        751
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1296,
+                                        "height":  759,
+                                        "meanLuma":  2.41,
+                                        "stdLuma":  10.62,
+                                        "darkRatio":  0.9332,
+                                        "nearWhiteRatio":  0.0002,
+                                        "distinctColors":  23,
+                                        "aspect":  1.7075
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "rmmz-game",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  14,
+                                                                  "w":  69,
+                                                                  "h":  9,
+                                                                  "text":  "rmmz-game"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          37952,
+                                          26224,
+                                          39352,
+                                          39860,
+                                          36588,
+                                          41280,
+                                          40688,
+                                          7204,
+                                          1560
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\goddess-bare\\03-b-mid.png"
+                     },
+                     {
+                         "stage":  "c-late",
+                         "t":  18.06,
+                         "hwnd":  "0x40D06",
+                         "pid":  37952,
+                         "title":  "rmmz-game",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      312,
+                                      160,
+                                      1296,
+                                      759
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1280,
+                                        751
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1296,
+                                        "height":  759,
+                                        "meanLuma":  11.53,
+                                        "stdLuma":  40.51,
+                                        "darkRatio":  0.8645,
+                                        "nearWhiteRatio":  0.0121,
+                                        "distinctColors":  167,
+                                        "aspect":  1.7075
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "WARNING ！ This game contains adult materlal Of an adult nature with sexually expliclt content. lt is intended for viewers over the age 0f 18 ． If it is illegal for you t0 view sexually explicit material, or if you find this content offensive ， please dO not continue ． This game is a parody of a work of fiction and is for adult entertainment purposes only. lt shows no real people or live events ． 0 0",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  414,
+                                                                  "y":  107,
+                                                                  "w":  461,
+                                                                  "h":  60,
+                                                                  "text":  "WARNING ！"
+                                                              },
+                                                              {
+                                                                  "x":  66,
+                                                                  "y":  267,
+                                                                  "w":  1165,
+                                                                  "h":  32,
+                                                                  "text":  "This game contains adult materlal Of an adult nature with sexually expliclt content."
+                                                              },
+                                                              {
+                                                                  "x":  342,
+                                                                  "y":  307,
+                                                                  "w":  612,
+                                                                  "h":  32,
+                                                                  "text":  "lt is intended for viewers over the age 0f 18 ．"
+                                                              },
+                                                              {
+                                                                  "x":  84,
+                                                                  "y":  347,
+                                                                  "w":  1131,
+                                                                  "h":  32,
+                                                                  "text":  "If it is illegal for you t0 view sexually explicit material, or if you find this content"
+                                                              },
+                                                              {
+                                                                  "x":  415,
+                                                                  "y":  387,
+                                                                  "w":  467,
+                                                                  "h":  32,
+                                                                  "text":  "offensive ， please dO not continue ．"
+                                                              },
+                                                              {
+                                                                  "x":  143,
+                                                                  "y":  467,
+                                                                  "w":  1013,
+                                                                  "h":  32,
+                                                                  "text":  "This game is a parody of a work of fiction and is for adult entertainment"
+                                                              },
+                                                              {
+                                                                  "x":  278,
+                                                                  "y":  507,
+                                                                  "w":  740,
+                                                                  "h":  32,
+                                                                  "text":  "purposes only. lt shows no real people or live events ．"
+                                                              },
+                                                              {
+                                                                  "x":  189,
+                                                                  "y":  523,
+                                                                  "w":  78,
+                                                                  "h":  74,
+                                                                  "text":  "0"
+                                                              },
+                                                              {
+                                                                  "x":  1029,
+                                                                  "y":  523,
+                                                                  "w":  78,
+                                                                  "h":  74,
+                                                                  "text":  "0"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "rmmz-game WARNING! This game contains adult material of an adult nature with sexually explicit content. It is intended for viewers over the age of 18. If it is illegal for you to view sexually explicit material, or if you find this content offensive, please do not continue. This game is a parody of a work of fiction and is for adult entertainment purposes only. It shows no real people or live events.",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  14,
+                                                                  "w":  69,
+                                                                  "h":  9,
+                                                                  "text":  "rmmz-game"
+                                                              },
+                                                              {
+                                                                  "x":  414,
+                                                                  "y":  107,
+                                                                  "w":  461,
+                                                                  "h":  60,
+                                                                  "text":  "WARNING!"
+                                                              },
+                                                              {
+                                                                  "x":  66,
+                                                                  "y":  267,
+                                                                  "w":  1165,
+                                                                  "h":  32,
+                                                                  "text":  "This game contains adult material of an adult nature with sexually explicit content."
+                                                              },
+                                                              {
+                                                                  "x":  342,
+                                                                  "y":  307,
+                                                                  "w":  612,
+                                                                  "h":  32,
+                                                                  "text":  "It is intended for viewers over the age of 18."
+                                                              },
+                                                              {
+                                                                  "x":  84,
+                                                                  "y":  347,
+                                                                  "w":  1131,
+                                                                  "h":  32,
+                                                                  "text":  "If it is illegal for you to view sexually explicit material, or if you find this content"
+                                                              },
+                                                              {
+                                                                  "x":  415,
+                                                                  "y":  387,
+                                                                  "w":  467,
+                                                                  "h":  32,
+                                                                  "text":  "offensive, please do not continue."
+                                                              },
+                                                              {
+                                                                  "x":  143,
+                                                                  "y":  467,
+                                                                  "w":  1013,
+                                                                  "h":  32,
+                                                                  "text":  "This game is a parody of a work of fiction and is for adult entertainment"
+                                                              },
+                                                              {
+                                                                  "x":  278,
+                                                                  "y":  507,
+                                                                  "w":  740,
+                                                                  "h":  32,
+                                                                  "text":  "purposes only. It shows no real people or live events."
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          37952,
+                                          26224,
+                                          39352,
+                                          39860,
+                                          36588,
+                                          41280,
+                                          40688,
+                                          7204,
+                                          1560,
+                                          36584
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\goddess-bare\\03-c-late.png"
+                     },
+                     {
+                         "stage":  "d-final",
+                         "t":  30.45,
+                         "hwnd":  "0x40D06",
+                         "pid":  37952,
+                         "title":  "rmmz-game",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      312,
+                                      160,
+                                      1296,
+                                      759
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1280,
+                                        751
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1296,
+                                        "height":  759,
+                                        "meanLuma":  174.73,
+                                        "stdLuma":  65.25,
+                                        "darkRatio":  0,
+                                        "nearWhiteRatio":  0.0782,
+                                        "distinctColors":  1828,
+                                        "aspect":  1.7075
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "corrupted 。 “ wor e•tinueC\u0027Ä ` 0ptions \u0027 Lapguäge. EngliSh LI 〖 巛 TO SUPPORT cho om 灰",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  396,
+                                                                  "y":  58,
+                                                                  "w":  231,
+                                                                  "h":  73,
+                                                                  "text":  "corrupted"
+                                                              },
+                                                              {
+                                                                  "x":  127,
+                                                                  "y":  152,
+                                                                  "w":  330,
+                                                                  "h":  28,
+                                                                  "text":  "。 “ wor"
+                                                              },
+                                                              {
+                                                                  "x":  542,
+                                                                  "y":  452,
+                                                                  "w":  172,
+                                                                  "h":  20,
+                                                                  "text":  "e•tinueC\u0027Ä `"
+                                                              },
+                                                              {
+                                                                  "x":  548,
+                                                                  "y":  487,
+                                                                  "w":  118,
+                                                                  "h":  21,
+                                                                  "text":  "0ptions \u0027"
+                                                              },
+                                                              {
+                                                                  "x":  549,
+                                                                  "y":  521,
+                                                                  "w":  135,
+                                                                  "h":  23,
+                                                                  "text":  "Lapguäge. EngliSh"
+                                                              },
+                                                              {
+                                                                  "x":  62,
+                                                                  "y":  643,
+                                                                  "w":  357,
+                                                                  "h":  29,
+                                                                  "text":  "LI 〖 巛 TO SUPPORT"
+                                                              },
+                                                              {
+                                                                  "x":  213,
+                                                                  "y":  692,
+                                                                  "w":  162,
+                                                                  "h":  28,
+                                                                  "text":  "cho om 灰"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "rmmz-game Ts goddess corrupted our horny wor Options Lapguäge. English CLICK TO SUPPORT 13 choÉtomaÉte",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  14,
+                                                                  "w":  69,
+                                                                  "h":  9,
+                                                                  "text":  "rmmz-game"
+                                                              },
+                                                              {
+                                                                  "x":  64,
+                                                                  "y":  56,
+                                                                  "w":  563,
+                                                                  "h":  75,
+                                                                  "text":  "Ts goddess corrupted"
+                                                              },
+                                                              {
+                                                                  "x":  127,
+                                                                  "y":  123,
+                                                                  "w":  330,
+                                                                  "h":  75,
+                                                                  "text":  "our horny wor"
+                                                              },
+                                                              {
+                                                                  "x":  548,
+                                                                  "y":  487,
+                                                                  "w":  59,
+                                                                  "h":  21,
+                                                                  "text":  "Options"
+                                                              },
+                                                              {
+                                                                  "x":  549,
+                                                                  "y":  521,
+                                                                  "w":  135,
+                                                                  "h":  23,
+                                                                  "text":  "Lapguäge. English"
+                                                              },
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  643,
+                                                                  "w":  385,
+                                                                  "h":  29,
+                                                                  "text":  "CLICK TO SUPPORT"
+                                                              },
+                                                              {
+                                                                  "x":  171,
+                                                                  "y":  692,
+                                                                  "w":  254,
+                                                                  "h":  28,
+                                                                  "text":  "13 choÉtomaÉte"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          37952,
+                                          26224,
+                                          39352,
+                                          39860,
+                                          36588,
+                                          41280,
+                                          40688,
+                                          7204,
+                                          1560
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\goddess-bare\\03-d-final.png"
+                     }
+                 ],
+    "timeline":  [
+
+                 ],
+    "finalProcesses":  [
+                           {
+                               "ProcessId":  37952,
+                               "ParentProcessId":  41424,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe\""
+                           },
+                           {
+                               "ProcessId":  26224,
+                               "ParentProcessId":  37952,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+                               "CommandLine":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:7 --monitor-self --monitor-self-argument=--type=crashpad-handler \"--monitor-self-argument=--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" --monitor-self-argument=/prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x288,0x28c,0x290,0x264,0x294,0x7ffdd2ad6ec8,0x7ffdd2ad6ed8,0x7ffdd2ad6ee8"
+                           },
+                           {
+                               "ProcessId":  39352,
+                               "ParentProcessId":  26224,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+                               "CommandLine":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:7 --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x22c,0x230,0x234,0x200,0x238,0x7ff739d21f30,0x7ff739d21f40,0x7ff739d21f50"
+                           },
+                           {
+                               "ProcessId":  39860,
+                               "ParentProcessId":  37952,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe\" --type=gpu-process --field-trial-handle=1736,8150059901589933681,1791666188968142642,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\" --start-stack-profiler --gpu-preferences=MAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAQAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAA= --mojo-platform-channel-handle=1764 /prefetch:2"
+                           },
+                           {
+                               "ProcessId":  36588,
+                               "ParentProcessId":  37952,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1736,8150059901589933681,1791666188968142642,131072 --lang=zh-CN --service-sandbox-type=network --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\" --mojo-platform-channel-handle=2064 /prefetch:8"
+                           },
+                           {
+                               "ProcessId":  41280,
+                               "ParentProcessId":  37952,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --field-trial-handle=1736,8150059901589933681,1791666188968142642,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\" --mojo-platform-channel-handle=2384 /prefetch:8"
+                           },
+                           {
+                               "ProcessId":  40688,
+                               "ParentProcessId":  37952,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1736,8150059901589933681,1791666188968142642,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --mojo-platform-channel-handle=2800 /prefetch:1"
+                           },
+                           {
+                               "ProcessId":  7204,
+                               "ParentProcessId":  37952,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1736,8150059901589933681,1791666188968142642,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --mojo-platform-channel-handle=2820 /prefetch:1"
+                           },
+                           {
+                               "ProcessId":  1560,
+                               "ParentProcessId":  37952,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\\Game.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --field-trial-handle=1736,8150059901589933681,1791666188968142642,131072 --lang=zh-CN --service-sandbox-type=audio --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\goddess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\goddess\" --mojo-platform-channel-handle=4052 /prefetch:8"
+                           }
+                       ],
+    "error":  "",
+    "observeActualSec":  34.74,
+    "rootExitAtSec":  -1,
+    "rootExitCode":  null,
+    "cleanupKilled":  [
+                          37952,
+                          26224,
+                          39352,
+                          39860
+                      ],
+    "finishedAt":  "2026-12-21T16:29:48.7084251+08:00"
+}

@@ -1,0 +1,8 @@
+ENGINE=en-US
+TEXT=ntrbunnies Rabbits a cuckold RPG jNew Game Continue Options
+BOX	39	11	56	9	ntrbunnies
+BOX	219	259	391	91	Rabbits
+BOX	299	362	236	26	a cuckold RPG
+BOX	314	440	117	28	jNew Game
+BOX	321	476	109	21	Continue
+BOX	321	512	95	27	Options

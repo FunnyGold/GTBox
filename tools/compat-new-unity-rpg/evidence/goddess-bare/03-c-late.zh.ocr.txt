@@ -1,0 +1,11 @@
+ENGINE=zh-Hans-CN
+TEXT=WARNING ！ This game contains adult materlal Of an adult nature with sexually expliclt content. lt is intended for viewers over the age 0f 18 ． If it is illegal for you t0 view sexually explicit material, or if you find this content offensive ， please dO not continue ． This game is a parody of a work of fiction and is for adult entertainment purposes only. lt shows no real people or live events ． 0 0
+BOX	414	107	461	60	WARNING ！
+BOX	66	267	1165	32	This game contains adult materlal Of an adult nature with sexually expliclt content.
+BOX	342	307	612	32	lt is intended for viewers over the age 0f 18 ．
+BOX	84	347	1131	32	If it is illegal for you t0 view sexually explicit material, or if you find this content
+BOX	415	387	467	32	offensive ， please dO not continue ．
+BOX	143	467	1013	32	This game is a parody of a work of fiction and is for adult entertainment
+BOX	278	507	740	32	purposes only. lt shows no real people or live events ．
+BOX	189	523	78	74	0
+BOX	1029	523	78	74	0

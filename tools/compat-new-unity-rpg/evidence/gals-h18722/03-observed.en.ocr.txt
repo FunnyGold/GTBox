@@ -1,0 +1,3 @@
+ENGINE=en-US
+TEXT=GALs_Naughty_Room_v1.1.O
+BOX	34	8	183	11	GALs_Naughty_Room_v1.1.O

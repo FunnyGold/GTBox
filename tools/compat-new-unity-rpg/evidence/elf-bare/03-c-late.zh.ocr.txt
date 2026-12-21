@@ -1,0 +1,6 @@
+ENGINE=zh-Hans-CN
+TEXT=Elf 耐 Hypnolust New Game Continue 0ptions
+BOX	38	11	83	12	Elf 耐 Hypnolust
+BOX	529	486	110	21	New Game
+BOX	529	522	110	21	Continue
+BOX	536	557	96	29	0ptions

@@ -1,0 +1,8 @@
+ENGINE=zh-Hans-CN
+TEXT=lioras•price-of•dignity•windows 。 以 L 丨 0 ' 5@刍 的 0 00 蘭 E 000 《 00 的 0 0 町 ℃ NS 0 ． 9 ． 0 一 de 仃
+BOX	35	8	200	11	lioras•price-of•dignity•windows
+BOX	8	242	1138	217	。 以 L 丨 0 ' 5@刍
+BOX	310	727	155	25	的 0 00 蘭 E
+BOX	577	727	143	17	000 《 00 的 0
+BOX	849	727	120	25	0 町 ℃ NS
+BOX	1197	782	75	12	0 ． 9 ． 0 一 de 仃

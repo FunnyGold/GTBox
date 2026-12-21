@@ -1,0 +1,7 @@
+ENGINE=en-US
+TEXT=NTR fates: Anamnesis NIR Fates New Game >Continue Options Anamnesis
+BOX	34	10	123	10	NTR fates: Anamnesis
+BOX	23	176	273	77	NIR Fates
+BOX	108	532	255	27	New Game >Continue
+BOX	410	533	95	32	Options
+BOX	526	176	296	76	Anamnesis

@@ -1,0 +1,8 @@
+ENGINE=en-US
+TEXT=NTR fates: Anamnesis Anamnesis Fates New Game > Continue Options Exit
+BOX	34	10	123	10	NTR fates: Anamnesis
+BOX	502	209	235	64	Anamnesis
+BOX	212	209	111	64	Fates
+BOX	128	532	270	27	New Game > Continue
+BOX	460	533	95	32	Options
+BOX	616	533	53	27	Exit

@@ -1,0 +1,912 @@
+{
+    "key":  "lioras",
+    "tag":  "bare",
+    "at":  "2026-12-21T16:35:54.3286055+08:00",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\lioras-bare",
+    "observeSec":  38,
+    "screen":  {
+                   "bounds":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                   "workingArea":  [
+                                       0,
+                                       0,
+                                       1920,
+                                       1080
+                                   ],
+                   "primary":  true,
+                   "deviceName":  "\\\\.\\DISPLAY1"
+               },
+    "launcher":  {
+                     "pid":  31628,
+                     "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe",
+                     "fileVersion":  "0.48.4",
+                     "productVersion":  "0.48.4",
+                     "fileDescription":  "nwjs"
+                 },
+    "processes":  [
+                      {
+                          "pid":  41128,
+                          "ppid":  31628,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe",
+                          "cmd":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\lioras-bare\\AppData\\Local\\com.aura.gamedev.auramz.template.game\\User Data\" /prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\lioras-bare\\AppData\\Local\\com.aura.gamedev.auramz.template.game\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\lioras-bare\\AppData\\Local\\com.aura.gamedev.auramz.template.game\\User Data\" --annotation=plat=Win64 --annotation=prod=com.aura.gamedev.auramz.template.game --annotation=ver=0.9.0 --initial-client-data=0x288,0x28c,0x290,0x264,0x294,0x7ffda3dd6ec8,0x7ffda3dd6ed8,0x7ffda3dd6ee8",
+                          "created":  "12/21/2026 16:35:56",
+                          "firstSeenSec":  2.76,
+                          "lastSeenSec":  37.53,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  39548,
+                          "ppid":  31628,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1736,14293586250902892683,13252308580331094490,131072 --lang=zh-CN --service-sandbox-type=network --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\lioras-bare\\AppData\\Local\\com.aura.gamedev.auramz.template.game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\" --mojo-platform-channel-handle=2084 /prefetch:8",
+                          "created":  "12/21/2026 16:35:57",
+                          "firstSeenSec":  5.47,
+                          "lastSeenSec":  37.53,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  22320,
+                          "ppid":  31628,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe\" --type=gpu-process --field-trial-handle=1736,14293586250902892683,13252308580331094490,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\lioras-bare\\AppData\\Local\\com.aura.gamedev.auramz.template.game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\" --start-stack-profiler --gpu-preferences=MAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAQAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAA= --mojo-platform-channel-handle=1776 /prefetch:2",
+                          "created":  "12/21/2026 16:35:57",
+                          "firstSeenSec":  5.47,
+                          "lastSeenSec":  37.53,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  40600,
+                          "ppid":  31628,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1736,14293586250902892683,13252308580331094490,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\lioras-bare\\AppData\\Local\\com.aura.gamedev.auramz.template.game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --mojo-platform-channel-handle=2756 /prefetch:1",
+                          "created":  "12/21/2026 16:35:58",
+                          "firstSeenSec":  5.47,
+                          "lastSeenSec":  37.53,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  42488,
+                          "ppid":  31628,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --field-trial-handle=1736,14293586250902892683,13252308580331094490,131072 --lang=zh-CN --service-sandbox-type=audio --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\lioras-bare\\AppData\\Local\\com.aura.gamedev.auramz.template.game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\" --mojo-platform-channel-handle=4148 /prefetch:8",
+                          "created":  "12/21/2026 16:36:06",
+                          "firstSeenSec":  14.97,
+                          "lastSeenSec":  37.53,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  32792,
+                          "ppid":  31628,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --field-trial-handle=1736,14293586250902892683,13252308580331094490,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\lioras-bare\\AppData\\Local\\com.aura.gamedev.auramz.template.game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\" --mojo-platform-channel-handle=2328 /prefetch:8",
+                          "created":  "12/21/2026 16:35:57",
+                          "firstSeenSec":  5.47,
+                          "lastSeenSec":  37.53,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  31628,
+                          "ppid":  37988,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe\"",
+                          "created":  "12/21/2026 16:35:54",
+                          "firstSeenSec":  0.01,
+                          "lastSeenSec":  37.53,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  40948,
+                          "ppid":  31628,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe\" --type=utility --utility-sub-type=chrome.mojom.UtilWin --field-trial-handle=1736,14293586250902892683,13252308580331094490,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\lioras-bare\\AppData\\Local\\com.aura.gamedev.auramz.template.game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\" --mojo-platform-channel-handle=4288 /prefetch:8",
+                          "created":  "12/21/2026 16:36:11",
+                          "firstSeenSec":  17.25,
+                          "lastSeenSec":  30.68,
+                          "alive":  false,
+                          "exitCode":  null
+                      }
+                  ],
+    "windowsSeen":  [
+                        {
+                            "t":  2.76,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x50D2E",
+                                           "pid":  31628,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.76,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xB0D52",
+                                           "pid":  31628,
+                                           "process":  "Game",
+                                           "cls":  "NWJS_StatusTrayWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.76,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x70D38",
+                                           "pid":  31628,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_SystemMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.76,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x2C0C5A",
+                                           "pid":  31628,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x06CF0000",
+                                           "rect":  [
+                                                        234,
+                                                        234,
+                                                        1440,
+                                                        789
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1424,
+                                                          750
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.76,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x770A9E",
+                                           "pid":  31628,
+                                           "process":  "Game",
+                                           "cls":  "Base_PowerMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.76,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x840ABE",
+                                           "pid":  31628,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x770A9E",
+                                           "owner":  "0x770A9E",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.76,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x80C9A",
+                                           "pid":  41128,
+                                           "process":  "Game",
+                                           "cls":  "crashpad_SessionEndWatcher",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.76,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x50CE0",
+                                           "pid":  41128,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x80C9A",
+                                           "owner":  "0x80C9A",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  7.85,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x9A0B9A",
+                                           "pid":  31628,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "title":  "Liora\u0027s Price of Dignity",
+                                           "visible":  true,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x16CF0000",
+                                           "rect":  [
+                                                        312,
+                                                        160,
+                                                        1296,
+                                                        759
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1280,
+                                                          751
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  7.85,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x60D5E",
+                                           "pid":  31628,
+                                           "process":  "Game",
+                                           "cls":  "Static",
+                                           "title":  "GroupyListen31628",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000001",
+                                           "rect":  [
+                                                        -16000,
+                                                        -16000,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  7.85,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xA0D06",
+                                           "pid":  31628,
+                                           "process":  "Game",
+                                           "cls":  "MSCTFIME UI",
+                                           "title":  "MSCTFIME UI",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x840ABE",
+                                           "owner":  "0x840ABE",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  7.85,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xD20B3A",
+                                           "pid":  31628,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x60D5E",
+                                           "owner":  "0x60D5E",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  7.85,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x90CB4",
+                                           "pid":  22320,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  7.85,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xD0D46",
+                                           "pid":  22320,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x90CB4",
+                                           "owner":  "0x90CB4",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        }
+                    ],
+    "captures":  [
+                     {
+                         "stage":  "a-early",
+                         "t":  7.85,
+                         "hwnd":  "0x9A0B9A",
+                         "pid":  31628,
+                         "title":  "Liora\u0027s Price of Dignity",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      312,
+                                      160,
+                                      1296,
+                                      759
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1280,
+                                        751
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1296,
+                                        "height":  759,
+                                        "meanLuma":  11.93,
+                                        "stdLuma":  50.03,
+                                        "darkRatio":  0.9333,
+                                        "nearWhiteRatio":  0.0362,
+                                        "distinctColors":  156,
+                                        "aspect":  1.7075
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          31628,
+                                          41128,
+                                          22320,
+                                          39548,
+                                          32792,
+                                          40600
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\lioras-bare\\03-a-early.png"
+                     },
+                     {
+                         "stage":  "b-mid",
+                         "t":  11.7,
+                         "hwnd":  "0x9A0B9A",
+                         "pid":  31628,
+                         "title":  "Liora\u0027s Price of Dignity",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      312,
+                                      160,
+                                      1296,
+                                      759
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1280,
+                                        751
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1296,
+                                        "height":  759,
+                                        "meanLuma":  54.49,
+                                        "stdLuma":  11.1,
+                                        "darkRatio":  0.0001,
+                                        "nearWhiteRatio":  0.0002,
+                                        "distinctColors":  168,
+                                        "aspect":  1.7075
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "Liora\u0027s Price of Dignity",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  128,
+                                                                  "h":  13,
+                                                                  "text":  "Liora\u0027s Price of Dignity"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "Liora\u0027s Price of Dignity",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  128,
+                                                                  "h":  13,
+                                                                  "text":  "Liora\u0027s Price of Dignity"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          31628,
+                                          41128,
+                                          22320,
+                                          39548,
+                                          32792,
+                                          40600
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\lioras-bare\\03-b-mid.png"
+                     },
+                     {
+                         "stage":  "c-late",
+                         "t":  18.37,
+                         "hwnd":  "0x9A0B9A",
+                         "pid":  31628,
+                         "title":  "Liora\u0027s Price of Dignity",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      312,
+                                      160,
+                                      1296,
+                                      759
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1280,
+                                        751
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1296,
+                                        "height":  759,
+                                        "meanLuma":  54.49,
+                                        "stdLuma":  11.1,
+                                        "darkRatio":  0.0001,
+                                        "nearWhiteRatio":  0.0002,
+                                        "distinctColors":  168,
+                                        "aspect":  1.7075
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "Liora\u0027s Price of Dignity",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  128,
+                                                                  "h":  13,
+                                                                  "text":  "Liora\u0027s Price of Dignity"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "Liora\u0027s Price of Dignity",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  128,
+                                                                  "h":  13,
+                                                                  "text":  "Liora\u0027s Price of Dignity"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          31628,
+                                          41128,
+                                          22320,
+                                          39548,
+                                          32792,
+                                          40600,
+                                          42488,
+                                          40948
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\lioras-bare\\03-c-late.png"
+                     },
+                     {
+                         "stage":  "d-final",
+                         "t":  30.68,
+                         "hwnd":  "0x9A0B9A",
+                         "pid":  31628,
+                         "title":  "Liora\u0027s Price of Dignity",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      312,
+                                      160,
+                                      1296,
+                                      759
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1280,
+                                        751
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1296,
+                                        "height":  759,
+                                        "meanLuma":  75.62,
+                                        "stdLuma":  61.51,
+                                        "darkRatio":  0.0211,
+                                        "nearWhiteRatio":  0.0099,
+                                        "distinctColors":  1689,
+                                        "aspect":  1.7075
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          31628,
+                                          41128,
+                                          22320,
+                                          39548,
+                                          32792,
+                                          40600,
+                                          42488,
+                                          40948
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\lioras-bare\\03-d-final.png"
+                     }
+                 ],
+    "timeline":  [
+
+                 ],
+    "finalProcesses":  [
+                           {
+                               "ProcessId":  31628,
+                               "ParentProcessId":  37988,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe\""
+                           },
+                           {
+                               "ProcessId":  41128,
+                               "ParentProcessId":  31628,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe",
+                               "CommandLine":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\lioras-bare\\AppData\\Local\\com.aura.gamedev.auramz.template.game\\User Data\" /prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\lioras-bare\\AppData\\Local\\com.aura.gamedev.auramz.template.game\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\lioras-bare\\AppData\\Local\\com.aura.gamedev.auramz.template.game\\User Data\" --annotation=plat=Win64 --annotation=prod=com.aura.gamedev.auramz.template.game --annotation=ver=0.9.0 --initial-client-data=0x288,0x28c,0x290,0x264,0x294,0x7ffda3dd6ec8,0x7ffda3dd6ed8,0x7ffda3dd6ee8"
+                           },
+                           {
+                               "ProcessId":  22320,
+                               "ParentProcessId":  31628,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe\" --type=gpu-process --field-trial-handle=1736,14293586250902892683,13252308580331094490,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\lioras-bare\\AppData\\Local\\com.aura.gamedev.auramz.template.game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\" --start-stack-profiler --gpu-preferences=MAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAQAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAA= --mojo-platform-channel-handle=1776 /prefetch:2"
+                           },
+                           {
+                               "ProcessId":  39548,
+                               "ParentProcessId":  31628,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1736,14293586250902892683,13252308580331094490,131072 --lang=zh-CN --service-sandbox-type=network --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\lioras-bare\\AppData\\Local\\com.aura.gamedev.auramz.template.game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\" --mojo-platform-channel-handle=2084 /prefetch:8"
+                           },
+                           {
+                               "ProcessId":  32792,
+                               "ParentProcessId":  31628,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --field-trial-handle=1736,14293586250902892683,13252308580331094490,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\lioras-bare\\AppData\\Local\\com.aura.gamedev.auramz.template.game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\" --mojo-platform-channel-handle=2328 /prefetch:8"
+                           },
+                           {
+                               "ProcessId":  40600,
+                               "ParentProcessId":  31628,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1736,14293586250902892683,13252308580331094490,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\lioras-bare\\AppData\\Local\\com.aura.gamedev.auramz.template.game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --mojo-platform-channel-handle=2756 /prefetch:1"
+                           },
+                           {
+                               "ProcessId":  42488,
+                               "ParentProcessId":  31628,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\\Game.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --field-trial-handle=1736,14293586250902892683,13252308580331094490,131072 --lang=zh-CN --service-sandbox-type=audio --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\lioras-bare\\AppData\\Local\\com.aura.gamedev.auramz.template.game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\lioras\" --mojo-platform-channel-handle=4148 /prefetch:8"
+                           }
+                       ],
+    "error":  "",
+    "observeActualSec":  38.48,
+    "rootExitAtSec":  -1,
+    "rootExitCode":  null,
+    "cleanupKilled":  [
+                          31628,
+                          41128,
+                          22320
+                      ],
+    "finishedAt":  "2026-12-21T16:36:33.7790248+08:00"
+}

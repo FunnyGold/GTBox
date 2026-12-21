@@ -220,9 +220,11 @@ public static class EngineDetector
 
         // —— 兜底 ——
         var scannable = countScannable is null ? CountScannable(root) : countScannable(root);
+        // 未识别的引擎（多为开发工具/自研引擎的小游戏）：仍以 generic 入库，让用户在库里看得见、可启动/嵌入；
+        // 引擎名明确写出“未识别/自定义”，避免误以为是已适配引擎的提取不完整。文本提取能力仍走通用文本适配器。
         if (scannable > 0)
-            return new DetectedEngine { EngineId = "generic", EngineName = "通用文本", Confidence = 30, Reason = $"未识别引擎，发现 {scannable} 个可扫描文本文件", RootDir = root, ExePath = exePath ?? "", Title = BuildTitle(root, exePath) };
-        return new DetectedEngine { EngineId = "generic", EngineName = "通用文本", Confidence = 10, Reason = "未识别引擎，且没有可扫描的文本文件", RootDir = root, ExePath = exePath ?? "", Title = BuildTitle(root, exePath) };
+            return new DetectedEngine { EngineId = "generic", EngineName = "自定义/未识别引擎（通用文本）", Confidence = 30, Reason = $"未识别引擎，发现 {scannable} 个可扫描文本文件", RootDir = root, ExePath = exePath ?? "", Title = BuildTitle(root, exePath) };
+        return new DetectedEngine { EngineId = "generic", EngineName = "自定义/未识别引擎（通用文本）", Confidence = 10, Reason = "未识别引擎，且没有可扫描的文本文件", RootDir = root, ExePath = exePath ?? "", Title = BuildTitle(root, exePath) };
     }
 
     /// <summary>
@@ -289,6 +291,18 @@ public static class EngineDetector
         Title = string.IsNullOrWhiteSpace(det.Title) ? BuildTitle(det.RootDir, exePath) : det.Title
     };
 
+    /// <summary>替换扫描结果的标题（用于把嵌套安装包的标题提到外层真实游戏文件夹名）。</summary>
+    private static DetectedEngine WithTitle(DetectedEngine det, string title) => new()
+    {
+        EngineId = det.EngineId,
+        EngineName = det.EngineName,
+        Confidence = det.Confidence,
+        Reason = det.Reason,
+        RootDir = det.RootDir,
+        ExePath = det.ExePath,
+        Title = title
+    };
+
     private static int CountScannable(string root)
     {
         try
@@ -327,7 +341,14 @@ public static class EngineDetector
 
     private static List<string> FindCandidateExesCore(string dir, List<string>? fileSnapshot)
     {
-        var bad = new[] { "unins", "setup", "config", "tool", "维持", "updater", "crash", "vcredist", "dxsetup", "redist" };
+        // 运行时/安装器/配套工具不是游戏主程序：不进入候选，避免 Abyssal 选到 nw.exe/notification_helper、
+        // NTR Hunter 选到 chromedriver/nwjc，或 Project Hadal 选到 *.console.exe。
+        var bad = new[]
+        {
+            "unins", "setup", "config", "tool", "维持", "updater", "crash", "vcredist", "dxsetup", "redist",
+            "helper", "notification", "chromedriver", "nwjc", "createdump", "console", "python", "inject", "link",
+            "elevate", "subprocess", "ffmpeg", "ffplay", "ffprobe", "dotnet"
+        };
         var selfExe = CurrentProcessExecutable();
         var result = new List<string>();
         try
@@ -355,16 +376,162 @@ public static class EngineDetector
             result.AddRange(exes);
         }
         catch { }
+        // 主程序选择（保守的启发式）：
+        //   1) 非通用宿主名（不是 nw.exe/Game.exe/start.exe/launch.exe 等）优先——Abyssal 的“深淵の侵蝕.exe”
+        //      是游戏真实主程序，nw.exe 只是运行时；旧评分给 nw.exe/Game.exe +50 会把真实主程序压掉。
+        //   2) 同层多个具体名 exe 时，优先与所在目录/父目录名相近的（Project Hadal V0.2.5 选 V0.2.5 而非 V0.3141），
+        //      再按文件大小。
+        //   3) 只有通用宿主名（纯 RPG Maker 的 Game.exe 等）时才用它们兜底；Game.exe/Game_x64.exe 优先于 nw.exe。
         return result
-            .OrderByDescending(f =>
-            {
-                var n = Path.GetFileName(f).ToLowerInvariant();
-                int score = 0;
-                if (n is "game.exe" or "game_x64.exe" or "nw.exe" or "start.exe" or "launch.exe") score += 50;
-                try { score += (int)(new FileInfo(f).Length / 1024 / 1024); } catch { }
-                return score;
-            })
+            .OrderByDescending(f => ExeScore(f, dir))
             .ToList();
+    }
+
+    private static readonly HashSet<string> HostExecutableNames = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "game", "game_x64", "game64", "game_x86", "nw", "start", "launch", "launcher"
+    };
+
+    private static readonly string[] GameCategoryDirectoryNames =
+    {
+        "RPG", "VN", "GoDot", "Godot", "SLG", "ACT", "ADV", "GAL", "合集", "完结", "未玩", "玩一半"
+    };
+
+    /// <summary>候选 exe 的排序分数：具体名优先，其次目录名相近度/大小；通用宿主名只作兜底。</summary>
+    private static long ExeScore(string exePath, string dir)
+    {
+        var stem = Path.GetFileNameWithoutExtension(exePath);
+        var lower = stem.ToLowerInvariant();
+        long size = 0;
+        try { size = new FileInfo(exePath).Length; } catch { }
+        if (!HostExecutableNames.Contains(lower))
+        {
+            // 具体名：1e12 档，保证永远排在通用宿主名前；档内按名称相近度（0..100）再按大小。
+            var sim = NameSimilarity(stem, dir);
+            return 1_000_000_000_000L + sim * 1_000_000_000L + Math.Min(size, 999_999_999L);
+        }
+        // 通用宿主名：Game.exe/Game_x64.exe 优先于 nw.exe，再优先于 start/launch；同分按大小。
+        long rank = lower is "game" or "game_x64" or "game64" or "game_x86" ? 3_000_000_000L
+            : lower is "nw" ? 2_000_000_000L : 1_000_000_000L;
+        return rank + Math.Min(size, 999_999_999L);
+    }
+
+    /// <summary>exe 名与所在目录/父目录名的相近度（0..100）：去符号小写后的最长公共前缀占比 + 包含关系。</summary>
+    private static int NameSimilarity(string stem, string dir)
+    {
+        static string Norm(string s) => new string((s ?? "").Where(char.IsLetterOrDigit).Select(char.ToLowerInvariant).ToArray());
+        var a = Norm(stem);
+        if (a.Length == 0) return 0;
+        var best = 0;
+        var names = new List<string>();
+        try
+        {
+            var full = Path.GetFullPath(dir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            var d = Path.GetFileName(full);
+            if (!string.IsNullOrEmpty(d)) names.Add(d);
+            var p = Path.GetDirectoryName(full);
+            if (!string.IsNullOrEmpty(p)) names.Add(Path.GetFileName(p));
+        }
+        catch { }
+        foreach (var raw in names)
+        {
+            var b = Norm(raw);
+            if (b.Length == 0) continue;
+            if (b == a) { best = Math.Max(best, 100); continue; }
+            if (a.Length >= 4 && b.Contains(a, StringComparison.Ordinal)) { best = Math.Max(best, 70 + Math.Min(20, a.Length * 20 / b.Length)); continue; }
+            if (b.Length >= 4 && a.Contains(b, StringComparison.Ordinal)) { best = Math.Max(best, 60 + Math.Min(20, b.Length * 20 / a.Length)); continue; }
+            int lcp = 0;
+            while (lcp < a.Length && lcp < b.Length && a[lcp] == b[lcp]) lcp++;
+            var ratio = (int)(100.0 * lcp / Math.Max(a.Length, b.Length));
+            best = Math.Max(best, ratio);
+        }
+        return Math.Min(100, best);
+    }
+
+    private static bool IsCategoryDirectoryName(string name)
+        => !string.IsNullOrEmpty(name) && GameCategoryDirectoryNames.Any(c => c.Equals(name, StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>规范化并去掉尾分隔符；失败时退回原串的简单修剪。</summary>
+    private static string TrimFull(string path, bool fullPath = true)
+    {
+        try
+        {
+            var p = fullPath ? Path.GetFullPath(path) : path;
+            var trimmed = p.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            return trimmed.Length == 0 ? p : trimmed;
+        }
+        catch { return (path ?? "").TrimEnd('\\', '/'); }
+    }
+
+    private static bool IsSameOrInside(string child, string parent)
+    {
+        var c = TrimFull(child);
+        var p = TrimFull(parent);
+        if (string.Equals(c, p, StringComparison.OrdinalIgnoreCase)) return true;
+        return c.StartsWith(p + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
+            || c.StartsWith(p + Path.AltDirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool IsStrictDescendant(string child, string ancestor)
+        => !string.Equals(TrimFull(child), TrimFull(ancestor), StringComparison.OrdinalIgnoreCase) && IsSameOrInside(child, ancestor);
+
+    /// <summary>
+    /// 判断 parent 是否只是 currentChild 的一层“安装包/版本”包装目录：顶层没有候选主程序（exe/html），
+    /// 且只有 currentChild 这一个非隐藏子目录。分类目录（RPG/VN/未玩/…）由调用方单独停止。
+    /// </summary>
+    private static bool IsWrapperDirectory(string parent, string currentChild)
+    {
+        try
+        {
+            foreach (var f in Directory.EnumerateFiles(parent, "*", SearchOption.TopDirectoryOnly))
+            {
+                if (f.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) || IsHtmlFile(f)) return false;
+            }
+            var currentName = Path.GetFileName(TrimFull(currentChild, false));
+            var count = 0;
+            foreach (var sub in Directory.EnumerateDirectories(parent, "*", SearchOption.TopDirectoryOnly))
+            {
+                var name = Path.GetFileName(TrimFull(sub, false));
+                if (name.StartsWith('.')) continue;
+                if (name.Equals("node_modules", StringComparison.OrdinalIgnoreCase) ||
+                    name.Equals("__pycache__", StringComparison.OrdinalIgnoreCase) ||
+                    name.Equals("webview2", StringComparison.OrdinalIgnoreCase)) continue;
+                count++;
+                if (!name.Equals(currentName, StringComparison.OrdinalIgnoreCase)) return false;
+            }
+            return count == 1;
+        }
+        catch { return false; }
+    }
+
+    /// <summary>
+    /// 扫描结果标题：从 exe 所在目录向上穿过“单一子目录的包装层”（build/Game/版本目录/外层解压目录），
+    /// 遇到分类目录（RPG/VN/未玩/玩一半/完结/GoDot/…）、多子目录的容器、含主程序的目录或扫描根即停。
+    /// 不穿过分类层；仅用于 ScanFolder 的新识别结果，detect(exe) 的标题规则保持不变。
+    /// </summary>
+    private static string ChooseScanTitle(string exeDir, string scanRoot, string fallback)
+    {
+        try
+        {
+            var root = TrimFull(scanRoot);
+            var cur = TrimFull(exeDir);
+            if (!IsSameOrInside(cur, root)) return fallback;
+            var guard = 0;
+            while (guard++ < 64)
+            {
+                var parent = Path.GetDirectoryName(cur);
+                if (string.IsNullOrEmpty(parent)) break;
+                parent = TrimFull(parent, false);
+                if (!IsSameOrInside(parent, root)) break;
+                if (string.Equals(parent, root, StringComparison.OrdinalIgnoreCase)) break;
+                if (IsCategoryDirectoryName(Path.GetFileName(parent))) break;
+                if (!IsWrapperDirectory(parent, cur)) break;
+                cur = parent;
+            }
+            var name = Path.GetFileName(cur);
+            return string.IsNullOrWhiteSpace(name) ? fallback : name;
+        }
+        catch { return fallback; }
     }
 
     /// <summary>当前进程的可执行文件（App 宿主下即正在运行的 GTBox），避免扫描到自身。</summary>
@@ -405,6 +572,8 @@ public static class EngineDetector
     public static List<DetectedEngine> ScanFolder(string dir, int maxDepth, IProgress<ScanProgress>? progress, CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();
+        // 统一绝对路径：相对/带尾斜杠的扫描根也能得到稳定的 RootDir 与标题层级判断。
+        dir = TrimFull(dir);
         var found = new List<DetectedEngine>();
         var queue = new Queue<(string Path, int Depth)>();
         if (maxDepth >= 0) queue.Enqueue((dir, 0));
@@ -413,6 +582,9 @@ public static class EngineDetector
         var lastPercent = 0.0;
         var reportWatch = System.Diagnostics.Stopwatch.StartNew();
         var firstReport = true;
+        // 已识别/已收下的游戏根目录。generic 目录若只是某个游戏内部的运行时/工具子目录（MTool、python、createdump 等），
+        // 不再作为独立游戏收进来；支持引擎的结果保持旧行为（照常收录）。不停 BFS：进度计数与限深语义保持不变。
+        var acceptedRoots = new List<string>();
 
         while (queue.Count > 0)
         {
@@ -427,8 +599,26 @@ public static class EngineDetector
                     var det = DetectInDirectoryCore(path, exes[0], counter.Count, files);
                     // 双保险：无论 DetectInDirectoryCore 的哪个分支返回，扫描结果都带上候选主程序与标题。
                     det = WithExecutable(det, exes[0]);
-                    if (det.Confidence >= 60 || det.EngineId != "generic")
+                    // 新语义：嵌套在包装目录里的游戏，标题取外层真实游戏文件夹名（不穿过分类层/扫描根）。
+                    var scanTitle = ChooseScanTitle(path, dir, det.Title);
+                    if (!string.IsNullOrWhiteSpace(scanTitle) && !string.Equals(scanTitle, det.Title, StringComparison.Ordinal))
+                        det = WithTitle(det, scanTitle);
+
+                    var supported = det.Confidence >= 60 || det.EngineId != "generic";
+                    if (supported)
+                    {
                         found.Add(det);
+                        // 分类目录（如 完结\Corrupting_your_Guild_Demo_0.3.exe 这种直接放在分类下的单文件游戏）
+                        // 本身可能被识别成一条游戏，但它不是“游戏根”，不能拿它挡住同分类下的其它自定义游戏。
+                        if (!IsCategoryDirectoryName(Path.GetFileName(TrimFull(path, false)))) acceptedRoots.Add(path);
+                    }
+                    else if (IsPlausibleGenericGame(path, exes[0], acceptedRoots))
+                    {
+                        // 未识别/自定义引擎（fallback/明确暂不支持）也入库：让用户在库里看得见、可启动/嵌入，
+                        // 而不是扫描后被静默漏掉；引擎名/原因已明确标出“自定义/未识别（通用文本）”或具体不支持引擎。
+                        found.Add(det);
+                        if (!IsCategoryDirectoryName(Path.GetFileName(TrimFull(path, false)))) acceptedRoots.Add(path);
+                    }
                 }
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
@@ -478,6 +668,43 @@ public static class EngineDetector
             "", scanned, result.Count, 0, 100,
             $"扫描完成 · 共扫描 {scanned} 个目录 · 找到 {result.Count} 个游戏"));
         return result;
+    }
+
+    /// <summary>
+    /// generic 结果是否值得作为独立游戏收下：
+    ///   1) 候选主程序必须是非空 exe（排除空文件占位/测试桩）；
+    ///   2) 目录不能位于已经收下的游戏根内部（已识别游戏的 MTool/nw.exe、python 运行时、createdump、
+    ///      Ruins 的 Data/bow 小工具等都不是新游戏）；
+    ///   3) 目录自身必须是顶层（候选 exe 直接位于该目录）——FindCandidateExes 已是顶层枚举。
+    /// 不再要求 confidence>=60：未识别引擎的 real game 正是 confidence 10/20/30。
+    /// </summary>
+    private static bool IsPlausibleGenericGame(string path, string candidateExe, List<string> acceptedRoots)
+    {
+        try
+        {
+            var fi = new FileInfo(candidateExe);
+            if (!fi.Exists || fi.Length == 0) return false;
+        }
+        catch { return false; }
+        foreach (var root in acceptedRoots)
+        {
+            if (IsStrictDescendant(path, root) || IsStrictDescendant(root, path)) return false;
+        }
+        // 目录里只有候选 exe 本身、没有任何其它内容（除系统隐藏文件外）且 exe 是通用宿主/工具名时，不像完整游戏；
+        // 但保留了“单个独立 exe 的自研游戏”（如 GoingFlat.exe 这类）——具体名 exe 直接收下。
+        var name = Path.GetFileNameWithoutExtension(candidateExe);
+        if (HostExecutableNames.Contains(name))
+        {
+            try
+            {
+                var others = Directory.EnumerateFileSystemEntries(path, "*", SearchOption.TopDirectoryOnly)
+                    .Count(x => !string.Equals(TrimFull(x), TrimFull(candidateExe), StringComparison.OrdinalIgnoreCase)
+                                && !Path.GetFileName(x).StartsWith('.'));
+                if (others == 0) return false; // 只有一个通用名 exe 的目录多半是运行时/空壳，不当作独立游戏
+            }
+            catch { return false; }
+        }
+        return true;
     }
 
     private static bool ShouldSkipDirectoryName(string name)

@@ -1,0 +1,838 @@
+{
+    "key":  "ntrhunter",
+    "tag":  "barelong",
+    "at":  "2026-12-21T17:08:14.0254868+08:00",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong",
+    "observeSec":  80,
+    "screen":  {
+                   "bounds":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                   "workingArea":  [
+                                       0,
+                                       0,
+                                       1920,
+                                       1080
+                                   ],
+                   "primary":  true,
+                   "deviceName":  "\\\\.\\DISPLAY1"
+               },
+    "launcher":  {
+                     "pid":  42316,
+                     "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe",
+                     "fileVersion":  "0.89.0",
+                     "productVersion":  "0.89.0",
+                     "fileDescription":  "nwjs"
+                 },
+    "processes":  [
+                      {
+                          "pid":  37876,
+                          "ppid":  42316,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe\" --type=gpu-process --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\" --start-stack-profiler --gpu-preferences=WAAAAAAAAADgAAAMAAAAAAAAAAAAAAAAAABgAAEAAAA4AAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAYAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --field-trial-handle=1948,i,3789292491113085037,15843970821459868652,262144 --variations-seed-version --mojo-platform-channel-handle=1944 /prefetch:2",
+                          "created":  "12/21/2026 17:08:14",
+                          "firstSeenSec":  2.59,
+                          "lastSeenSec":  79.29,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  43884,
+                          "ppid":  42316,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --lang=zh-CN --service-sandbox-type=audio --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\" --field-trial-handle=4352,i,3789292491113085037,15843970821459868652,262144 --variations-seed-version --mojo-platform-channel-handle=4288 /prefetch:12",
+                          "created":  "12/21/2026 17:08:19",
+                          "firstSeenSec":  5.03,
+                          "lastSeenSec":  79.29,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  42024,
+                          "ppid":  42316,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe",
+                          "cmd":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:4 --monitor-self --monitor-self-argument=--type=crashpad-handler \"--monitor-self-argument=--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\" --monitor-self-argument=/prefetch:4 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x2c0,0x2c4,0x2c8,0x2bc,0x2cc,0x7ffdb4c2e820,0x7ffdb4c2e830,0x7ffdb4c2e840",
+                          "created":  "12/21/2026 17:08:14",
+                          "firstSeenSec":  0.02,
+                          "lastSeenSec":  79.29,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  42316,
+                          "ppid":  40368,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe\"",
+                          "created":  "12/21/2026 17:08:14",
+                          "firstSeenSec":  0.02,
+                          "lastSeenSec":  79.29,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  31120,
+                          "ppid":  42024,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe",
+                          "cmd":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:4 --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x224,0x228,0x22c,0x1fc,0x230,0x7ff758fc9798,0x7ff758fc97a8,0x7ff758fc97b8",
+                          "created":  "12/21/2026 17:08:14",
+                          "firstSeenSec":  0.02,
+                          "lastSeenSec":  79.29,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  41424,
+                          "ppid":  42316,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe\" --type=renderer --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\" --nwjs --extension-process --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\gen\" --force-color-profile=srgb --no-zygote --lang=zh-CN --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --time-ticks-at-unix-epoch=-1797778887128704 --launch-time-ticks=65208004365 --field-trial-handle=3300,i,3789292491113085037,15843970821459868652,262144 --variations-seed-version --mojo-platform-channel-handle=3220 /prefetch:9",
+                          "created":  "12/21/2026 17:08:15",
+                          "firstSeenSec":  2.59,
+                          "lastSeenSec":  79.29,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  37356,
+                          "ppid":  42316,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe\" --type=utility --utility-sub-type=chrome.mojom.ProcessorMetrics --lang=zh-CN --service-sandbox-type=none --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\" --field-trial-handle=5004,i,3789292491113085037,15843970821459868652,262144 --variations-seed-version --mojo-platform-channel-handle=4908 /prefetch:14",
+                          "created":  "12/21/2026 17:08:24",
+                          "firstSeenSec":  10.72,
+                          "lastSeenSec":  11.8,
+                          "alive":  false,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  35644,
+                          "ppid":  42316,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=zh-CN --service-sandbox-type=none --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\" --start-stack-profiler --field-trial-handle=2132,i,3789292491113085037,15843970821459868652,262144 --variations-seed-version --mojo-platform-channel-handle=2172 /prefetch:11",
+                          "created":  "12/21/2026 17:08:14",
+                          "firstSeenSec":  2.59,
+                          "lastSeenSec":  79.29,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  10536,
+                          "ppid":  42316,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=zh-CN --service-sandbox-type=service --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\" --field-trial-handle=2232,i,3789292491113085037,15843970821459868652,262144 --variations-seed-version --mojo-platform-channel-handle=2472 /prefetch:13",
+                          "created":  "12/21/2026 17:08:14",
+                          "firstSeenSec":  2.59,
+                          "lastSeenSec":  79.29,
+                          "alive":  true,
+                          "exitCode":  null
+                      }
+                  ],
+    "windowsSeen":  [
+                        {
+                            "t":  0.02,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x70086E",
+                                           "pid":  42316,
+                                           "process":  "Game",
+                                           "cls":  "NWJS_StatusTrayWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  0.02,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x4C0C3E",
+                                           "pid":  42316,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x06CF0000",
+                                           "rect":  [
+                                                        234,
+                                                        234,
+                                                        1440,
+                                                        789
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1424,
+                                                          750
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  0.02,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x690A08",
+                                           "pid":  42316,
+                                           "process":  "Game",
+                                           "cls":  "Base_PowerMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  0.02,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x4F0B80",
+                                           "pid":  42316,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x690A08",
+                                           "owner":  "0x690A08",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  0.02,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x650C48",
+                                           "pid":  42024,
+                                           "process":  "Game",
+                                           "cls":  "crashpad_SessionEndWatcher",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          120,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  0.02,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x58089A",
+                                           "pid":  42024,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x650C48",
+                                           "owner":  "0x650C48",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  0.02,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x1B0D44",
+                                           "pid":  31120,
+                                           "process":  "Game",
+                                           "cls":  "crashpad_SessionEndWatcher",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          120,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  0.02,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x570856",
+                                           "pid":  31120,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x1B0D44",
+                                           "owner":  "0x1B0D44",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.59,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x5B0BC0",
+                                           "pid":  42316,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "title":  "NTR Hunter: Hisako\u0027s Secret (v.1.4.0) (Steam Version)",
+                                           "visible":  true,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x16CF0000",
+                                           "rect":  [
+                                                        312,
+                                                        160,
+                                                        1296,
+                                                        759
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1280,
+                                                          751
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.59,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x8B083C",
+                                           "pid":  42316,
+                                           "process":  "Game",
+                                           "cls":  "Static",
+                                           "title":  "GroupyListen42316",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000001",
+                                           "rect":  [
+                                                        -16000,
+                                                        -16000,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.59,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x610B84",
+                                           "pid":  42316,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.59,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x5C0884",
+                                           "pid":  42316,
+                                           "process":  "Game",
+                                           "cls":  "MSCTFIME UI",
+                                           "title":  "MSCTFIME UI",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x4F0B80",
+                                           "owner":  "0x4F0B80",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.59,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x700870",
+                                           "pid":  42316,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x8B083C",
+                                           "owner":  "0x8B083C",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.59,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x6F0BB0",
+                                           "pid":  37876,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.59,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x490C3C",
+                                           "pid":  37876,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x6F0BB0",
+                                           "owner":  "0x6F0BB0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        }
+                    ],
+    "captures":  [
+                     {
+                         "stage":  "cap1-t49s",
+                         "t":  49.14,
+                         "hwnd":  "0x5B0BC0",
+                         "pid":  42316,
+                         "title":  "NTR Hunter: Hisako\u0027s Secret (v.1.4.0) (Steam Version)",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      312,
+                                      160,
+                                      1296,
+                                      759
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1280,
+                                        751
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1296,
+                                        "height":  759,
+                                        "meanLuma":  105.84,
+                                        "stdLuma":  50.83,
+                                        "darkRatio":  0.01,
+                                        "nearWhiteRatio":  0.0186,
+                                        "distinctColors":  967,
+                                        "aspect":  1.7075
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "NTR Hunter: Hisako\u0027s Secret 〔 v · 0 〕 (Steam Version) New Game lltontihü@ Options Quit Game",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  300,
+                                                                  "h":  12,
+                                                                  "text":  "NTR Hunter: Hisako\u0027s Secret 〔 v · 0 〕 (Steam Version)"
+                                                              },
+                                                              {
+                                                                  "x":  83,
+                                                                  "y":  419,
+                                                                  "w":  159,
+                                                                  "h":  25,
+                                                                  "text":  "New Game"
+                                                              },
+                                                              {
+                                                                  "x":  68,
+                                                                  "y":  476,
+                                                                  "w":  160,
+                                                                  "h":  40,
+                                                                  "text":  "lltontihü@"
+                                                              },
+                                                              {
+                                                                  "x":  83,
+                                                                  "y":  549,
+                                                                  "w":  115,
+                                                                  "h":  32,
+                                                                  "text":  "Options"
+                                                              },
+                                                              {
+                                                                  "x":  83,
+                                                                  "y":  614,
+                                                                  "w":  153,
+                                                                  "h":  30,
+                                                                  "text":  "Quit Game"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "NTR Hunter: Hisako\u0027s Secret (V.I .4.0) (Steam Version) New Game Itontihü@ Options Quit Game,",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  300,
+                                                                  "h":  12,
+                                                                  "text":  "NTR Hunter: Hisako\u0027s Secret (V.I .4.0) (Steam Version)"
+                                                              },
+                                                              {
+                                                                  "x":  83,
+                                                                  "y":  419,
+                                                                  "w":  159,
+                                                                  "h":  25,
+                                                                  "text":  "New Game"
+                                                              },
+                                                              {
+                                                                  "x":  76,
+                                                                  "y":  476,
+                                                                  "w":  152,
+                                                                  "h":  40,
+                                                                  "text":  "Itontihü@"
+                                                              },
+                                                              {
+                                                                  "x":  83,
+                                                                  "y":  549,
+                                                                  "w":  115,
+                                                                  "h":  32,
+                                                                  "text":  "Options"
+                                                              },
+                                                              {
+                                                                  "x":  83,
+                                                                  "y":  614,
+                                                                  "w":  161,
+                                                                  "h":  30,
+                                                                  "text":  "Quit Game,"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          42316,
+                                          42024,
+                                          31120,
+                                          37876,
+                                          35644,
+                                          10536,
+                                          41424,
+                                          43884
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\ntrhunter-barelong\\03-cap1-t49s.png"
+                     }
+                 ],
+    "timeline":  [
+
+                 ],
+    "finalProcesses":  [
+                           {
+                               "ProcessId":  42316,
+                               "ParentProcessId":  40368,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe\""
+                           },
+                           {
+                               "ProcessId":  42024,
+                               "ParentProcessId":  42316,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe",
+                               "CommandLine":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:4 --monitor-self --monitor-self-argument=--type=crashpad-handler \"--monitor-self-argument=--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\" --monitor-self-argument=/prefetch:4 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x2c0,0x2c4,0x2c8,0x2bc,0x2cc,0x7ffdb4c2e820,0x7ffdb4c2e830,0x7ffdb4c2e840"
+                           },
+                           {
+                               "ProcessId":  31120,
+                               "ParentProcessId":  42024,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe",
+                               "CommandLine":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:4 --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x224,0x228,0x22c,0x1fc,0x230,0x7ff758fc9798,0x7ff758fc97a8,0x7ff758fc97b8"
+                           },
+                           {
+                               "ProcessId":  37876,
+                               "ParentProcessId":  42316,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe\" --type=gpu-process --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\" --start-stack-profiler --gpu-preferences=WAAAAAAAAADgAAAMAAAAAAAAAAAAAAAAAABgAAEAAAA4AAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAYAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --field-trial-handle=1948,i,3789292491113085037,15843970821459868652,262144 --variations-seed-version --mojo-platform-channel-handle=1944 /prefetch:2"
+                           },
+                           {
+                               "ProcessId":  35644,
+                               "ParentProcessId":  42316,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=zh-CN --service-sandbox-type=none --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\" --start-stack-profiler --field-trial-handle=2132,i,3789292491113085037,15843970821459868652,262144 --variations-seed-version --mojo-platform-channel-handle=2172 /prefetch:11"
+                           },
+                           {
+                               "ProcessId":  10536,
+                               "ParentProcessId":  42316,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=zh-CN --service-sandbox-type=service --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\" --field-trial-handle=2232,i,3789292491113085037,15843970821459868652,262144 --variations-seed-version --mojo-platform-channel-handle=2472 /prefetch:13"
+                           },
+                           {
+                               "ProcessId":  41424,
+                               "ParentProcessId":  42316,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe\" --type=renderer --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\" --nwjs --extension-process --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\gen\" --force-color-profile=srgb --no-zygote --lang=zh-CN --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --time-ticks-at-unix-epoch=-1797778887128704 --launch-time-ticks=65208004365 --field-trial-handle=3300,i,3789292491113085037,15843970821459868652,262144 --variations-seed-version --mojo-platform-channel-handle=3220 /prefetch:9"
+                           },
+                           {
+                               "ProcessId":  43884,
+                               "ParentProcessId":  42316,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\\Game.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --lang=zh-CN --service-sandbox-type=audio --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\ntrhunter-barelong\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\ntrhunter\" --field-trial-handle=4352,i,3789292491113085037,15843970821459868652,262144 --variations-seed-version --mojo-platform-channel-handle=4288 /prefetch:12"
+                           }
+                       ],
+    "error":  "",
+    "observeActualSec":  80.22,
+    "rootExitAtSec":  -1,
+    "rootExitCode":  null,
+    "cleanupKilled":  [
+                          42316,
+                          42024,
+                          31120
+                      ],
+    "finishedAt":  "2026-12-21T17:09:35.3137349+08:00"
+}

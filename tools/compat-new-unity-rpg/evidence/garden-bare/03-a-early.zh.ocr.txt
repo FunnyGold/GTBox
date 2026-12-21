@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=The Garden of s
+BOX	23	24	116	12	The Garden of s

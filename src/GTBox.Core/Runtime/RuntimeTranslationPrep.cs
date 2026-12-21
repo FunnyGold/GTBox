@@ -189,27 +189,25 @@ public static class RuntimeTranslationPrep
                 Hint = "先跑 extract + translate，再回来运行会自动写覆盖层"
             };
 
-        var pairs = project.Segments
-            .Where(s => !s.Excluded && !string.IsNullOrWhiteSpace(s.Translated))
-            .Select(s => (Original: s.Original ?? "", Translated: s.Translated!))
-            .ToList();
-        // 多语言游戏：按目标语言猜语言块；猜不到就用默认 None
+        // 多语言游戏：按目标语言猜语言块；猜不到就用默认 None。
+        // 统一走项目级覆盖层：对白/选项进运行时 say_menu_text_filter 字典，界面进 translate strings，
+        // 并自动扣除游戏已有 tl/<lang> 已注册的 old（避免重复翻译键崩溃）。
         var langBlock = GTBox.Core.Engines.RenpyTranslationOverlay.MatchLanguage(
             GTBox.Core.Engines.RenpyTranslationOverlay.DetectLanguages(game),
             project.TargetLang ?? "zh");
-        var (ok, message, entries) = GTBox.Core.Engines.RenpyTranslationOverlay.Write(game, pairs, langBlock);
+        var (ok, message, entries, _) = GTBox.Core.Engines.RenpyTranslationOverlay.WriteForProject(game, project, langBlock);
         if (!ok)
             return new Result
             {
                 NeedsFileWriteback = true,
                 Summary = "Ren'Py：覆盖层写入失败 —— " + message,
-                Hint = "改用完整写回（把译文写进游戏文件）"
+                Hint = "覆盖层没有写入任何原始脚本；请检查 game 目录写权限后重试（卸载用 renpyoverlay --remove）"
             };
 
         return new Result
         {
-            Summary = $"Ren'Py：已写覆盖层 game\\{GTBox.Core.Engines.RenpyTranslationOverlay.FileName}（{entries} 条，重启游戏生效）",
-            Hint = "卸载：删 game\\" + GTBox.Core.Engines.RenpyTranslationOverlay.FileName + "，或 renpyoverlay --game <游戏> --remove"
+            Summary = $"Ren'Py：{message}",
+            Hint = "卸载：删 game\\" + GTBox.Core.Engines.RenpyTranslationOverlay.FileName + " 及同名 .rpyc，或 renpyoverlay --game <游戏> --remove"
         };
     }
 

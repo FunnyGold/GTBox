@@ -1,0 +1,6 @@
+ENGINE=zh-Hans-CN
+TEXT=NTR Hunter•I.4.O New Game [Confinuei Options
+BOX	35	8	111	9	NTR Hunter•I.4.O
+BOX	83	502	159	25	New Game
+BOX	76	564	152	32	[Confinuei
+BOX	83	632	115	32	Options

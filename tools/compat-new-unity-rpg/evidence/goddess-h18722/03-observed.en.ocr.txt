@@ -1,0 +1,8 @@
+ENGINE=en-US
+TEXT=This goddess corrupted our horny world 0.3 Ts goddess corrupted our horny wor , Optio CLICK TO SUPPORT choÉtomaÉte
+BOX	34	8	287	11	This goddess corrupted our horny world 0.3
+BOX	63	111	556	74	Ts goddess corrupted
+BOX	126	177	383	74	our horny wor ,
+BOX	542	536	39	22	Optio
+BOX	34	690	380	29	CLICK TO SUPPORT
+BOX	210	740	210	26	choÉtomaÉte

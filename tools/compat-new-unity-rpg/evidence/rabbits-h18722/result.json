@@ -1,0 +1,840 @@
+{
+    "verifier":  "release-18722-verifier",
+    "key":  "rabbits",
+    "title":  "[RPG] Naughty Tales of Rabbits - A cuckold RPG",
+    "engine":  "mv",
+    "at":  "2026-12-21T16:59:03.4669311+08:00",
+    "requestedExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "appExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits\\Game.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\rabbits",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\data\\rabbits-h18722",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-h18722",
+    "observeAfterHostSec":  28,
+    "hBefore":  {
+                    "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                    "length":  72060323,
+                    "lastWriteTime":  "2026-12-21T10:57:26.0000000+08:00",
+                    "fileVersion":  "1.87.22.0",
+                    "productVersion":  "1.87.22+b6991bd6d949c358149ad663421358d80890a123",
+                    "sha256":  "C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF"
+                },
+    "runtimeProcess":  {
+                           "pid":  37916,
+                           "ppid":  24744,
+                           "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                           "cmd":  "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+                           "sha256":  "C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF",
+                           "pathIsHInstall":  true,
+                           "hashMatchesH":  true
+                       },
+    "appPid":  37916,
+    "preexistingGtbox":  [
+
+                         ],
+    "main":  {
+                 "hwnd":  "0xD50686",
+                 "hwndValue":  13960838,
+                 "pid":  37916,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;791cb65f-5513-4435-8996-e344af512e0e]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "clickedInjectRun":  true,
+    "stages":  {
+                   "observed":  {
+                                    "atSec":  29.34,
+                                    "record":  {
+                                                   "stage":  "observed",
+                                                   "at":  "2026-12-21T16:59:43.8786285+08:00",
+                                                   "elapsedSec":  31.14,
+                                                   "host":  {
+                                                                "hwnd":  "0x7E027A",
+                                                                "hwndValue":  8258170,
+                                                                "pid":  37916,
+                                                                "process":  "GTBox",
+                                                                "title":  "GTBox · [RPG] Naughty Tales of Rabbits - A cuckold RPG",
+                                                                "cls":  "HwndWrapper[GTBox;;6d67475b-2d35-4d06-b3c6-1e12a05e810e]",
+                                                                "visible":  true,
+                                                                "enabled":  true,
+                                                                "iconic":  false,
+                                                                "zoomed":  false,
+                                                                "isTopLevel":  true,
+                                                                "parent":  "0x0",
+                                                                "owner":  "0xD50686",
+                                                                "style":  "0x160F0000",
+                                                                "exStyle":  "0x00040100",
+                                                                "rect":  [
+                                                                             320,
+                                                                             110,
+                                                                             1280,
+                                                                             860
+                                                                         ],
+                                                                "client":  [
+                                                                               0,
+                                                                               0,
+                                                                               1280,
+                                                                               860
+                                                                           ],
+                                                                "clientScreen":  [
+                                                                                     320,
+                                                                                     110,
+                                                                                     1280,
+                                                                                     860
+                                                                                 ]
+                                                            },
+                                                   "hostDescendants":  [
+                                                                           {
+                                                                               "hwndValue":  2297194,
+                                                                               "hwnd":  "0x230D6A",
+                                                                               "pid":  37916,
+                                                                               "tid":  34220,
+                                                                               "cls":  "Static",
+                                                                               "title":  "",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  true,
+                                                                               "topLevel":  false,
+                                                                               "depth":  1,
+                                                                               "parent":  "0x7E027A",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0x7E027A",
+                                                                               "style":  "0x52000000",
+                                                                               "exStyle":  "0x00000020",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           },
+                                                                           {
+                                                                               "hwndValue":  8260570,
+                                                                               "hwnd":  "0x7E0BDA",
+                                                                               "pid":  37916,
+                                                                               "tid":  34220,
+                                                                               "cls":  "Chrome_WidgetWin_0",
+                                                                               "title":  "",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  true,
+                                                                               "topLevel":  false,
+                                                                               "depth":  2,
+                                                                               "parent":  "0x230D6A",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0x7E027A",
+                                                                               "style":  "0x56010000",
+                                                                               "exStyle":  "0x00000000",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           },
+                                                                           {
+                                                                               "hwndValue":  1445228,
+                                                                               "hwnd":  "0x160D6C",
+                                                                               "pid":  42144,
+                                                                               "tid":  30108,
+                                                                               "cls":  "Chrome_WidgetWin_1",
+                                                                               "title":  "ntrbunnies",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  true,
+                                                                               "topLevel":  false,
+                                                                               "depth":  3,
+                                                                               "parent":  "0x7E0BDA",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0x7E027A",
+                                                                               "style":  "0x56000000",
+                                                                               "exStyle":  "0x00200000",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           },
+                                                                           {
+                                                                               "hwndValue":  1051878,
+                                                                               "hwnd":  "0x100CE6",
+                                                                               "pid":  42144,
+                                                                               "tid":  30108,
+                                                                               "cls":  "Chrome_RenderWidgetHostHWND",
+                                                                               "title":  "Chrome Legacy Window",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  true,
+                                                                               "topLevel":  false,
+                                                                               "depth":  4,
+                                                                               "parent":  "0x160D6C",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0x7E027A",
+                                                                               "style":  "0x56300000",
+                                                                               "exStyle":  "0x00000020",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           },
+                                                                           {
+                                                                               "hwndValue":  1314186,
+                                                                               "hwnd":  "0x140D8A",
+                                                                               "pid":  34072,
+                                                                               "tid":  42944,
+                                                                               "cls":  "Intermediate D3D Window",
+                                                                               "title":  "",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  false,
+                                                                               "topLevel":  false,
+                                                                               "depth":  4,
+                                                                               "parent":  "0x160D6C",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0x7E027A",
+                                                                               "style":  "0x5C000000",
+                                                                               "exStyle":  "0x00280024",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           }
+                                                                       ],
+                                                   "liveGamePids":  [
+
+                                                                    ],
+                                                   "gameWindows":  [
+
+                                                                   ],
+                                                   "foreground":  "0x7E027A",
+                                                   "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\rabbits-h18722\\03-observed.png",
+                                                   "pixels":  {
+                                                                  "width":  1280,
+                                                                  "height":  860,
+                                                                  "meanLuma":  62.22,
+                                                                  "stdLuma":  77.29,
+                                                                  "darkRatio":  0.5059,
+                                                                  "nearWhiteRatio":  0.0024,
+                                                                  "distinctColors":  1534,
+                                                                  "aspect":  1.4884
+                                                              },
+                                                   "ocr":  {
+                                                               "zh":  {
+                                                                          "lang":  "zh-Hans-CN",
+                                                                          "rc":  0,
+                                                                          "text":  "0 [RPG] Naughty TaIes Ot RabbitS - 厶 0u0 0 《 d RPG 000 qabbitö a cuckold RPG New Game Continue Options",
+                                                                          "boxes":  [
+                                                                                        {
+                                                                                            "x":  10,
+                                                                                            "y":  5,
+                                                                                            "w":  339,
+                                                                                            "h":  16,
+                                                                                            "text":  "0 [RPG] Naughty TaIes Ot RabbitS - 厶 0u0 0 《 d RPG"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  471,
+                                                                                            "y":  283,
+                                                                                            "w":  292,
+                                                                                            "h":  93,
+                                                                                            "text":  "000"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  443,
+                                                                                            "y":  351,
+                                                                                            "w":  399,
+                                                                                            "h":  96,
+                                                                                            "text":  "qabbitö"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  523,
+                                                                                            "y":  460,
+                                                                                            "w":  236,
+                                                                                            "h":  26,
+                                                                                            "text":  "a cuckold RPG"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  545,
+                                                                                            "y":  538,
+                                                                                            "w":  109,
+                                                                                            "h":  21,
+                                                                                            "text":  "New Game"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  545,
+                                                                                            "y":  574,
+                                                                                            "w":  109,
+                                                                                            "h":  21,
+                                                                                            "text":  "Continue"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  545,
+                                                                                            "y":  610,
+                                                                                            "w":  95,
+                                                                                            "h":  27,
+                                                                                            "text":  "Options"
+                                                                                        }
+                                                                                    ]
+                                                                      },
+                                                               "en":  {
+                                                                          "lang":  "en-US",
+                                                                          "rc":  0,
+                                                                          "text":  "[RPG] Naughty Tales ot Rabbits A cuckold RPG Rabbits a cuckold RPG New Game Continue Options",
+                                                                          "boxes":  [
+                                                                                        {
+                                                                                            "x":  35,
+                                                                                            "y":  8,
+                                                                                            "w":  314,
+                                                                                            "h":  11,
+                                                                                            "text":  "[RPG] Naughty Tales ot Rabbits A cuckold RPG"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  443,
+                                                                                            "y":  357,
+                                                                                            "w":  391,
+                                                                                            "h":  90,
+                                                                                            "text":  "Rabbits"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  523,
+                                                                                            "y":  460,
+                                                                                            "w":  236,
+                                                                                            "h":  26,
+                                                                                            "text":  "a cuckold RPG"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  545,
+                                                                                            "y":  538,
+                                                                                            "w":  109,
+                                                                                            "h":  21,
+                                                                                            "text":  "New Game"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  545,
+                                                                                            "y":  574,
+                                                                                            "w":  109,
+                                                                                            "h":  21,
+                                                                                            "text":  "Continue"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  545,
+                                                                                            "y":  610,
+                                                                                            "w":  95,
+                                                                                            "h":  27,
+                                                                                            "text":  "Options"
+                                                                                        }
+                                                                                    ]
+                                                                      }
+                                                           }
+                                               }
+                                }
+               },
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  0.93,
+                                "window":  {
+                                               "hwnd":  "0x7E027A",
+                                               "hwndValue":  8258170,
+                                               "pid":  37916,
+                                               "process":  "GTBox",
+                                               "title":  "GTBox · [RPG] Naughty Tales of Rabbits - A cuckold RPG",
+                                               "cls":  "HwndWrapper[GTBox;;6d67475b-2d35-4d06-b3c6-1e12a05e810e]",
+                                               "visible":  true,
+                                               "enabled":  true,
+                                               "iconic":  false,
+                                               "zoomed":  false,
+                                               "isTopLevel":  true,
+                                               "parent":  "0x0",
+                                               "owner":  "0xD50686",
+                                               "style":  "0x160F0000",
+                                               "exStyle":  "0x00040100",
+                                               "rect":  [
+                                                            320,
+                                                            110,
+                                                            1280,
+                                                            860
+                                                        ],
+                                               "client":  [
+                                                              0,
+                                                              0,
+                                                              1280,
+                                                              860
+                                                          ],
+                                               "clientScreen":  [
+                                                                    320,
+                                                                    110,
+                                                                    1280,
+                                                                    860
+                                                                ]
+                                           }
+                            }
+                        ],
+    "hiddenTopWindows":  [
+                             {
+                                 "t":  0.93,
+                                 "kind":  "overlay",
+                                 "window":  {
+                                                "hwnd":  "0x770852",
+                                                "hwndValue":  7800914,
+                                                "pid":  37916,
+                                                "process":  "GTBox",
+                                                "title":  "GTBox 覆盖层",
+                                                "cls":  "HwndWrapper[GTBox;;797b1078-c7fa-4441-8732-96ad2fbb77c5]",
+                                                "visible":  true,
+                                                "enabled":  true,
+                                                "iconic":  false,
+                                                "zoomed":  false,
+                                                "isTopLevel":  true,
+                                                "parent":  "0x0",
+                                                "owner":  "0x7E027A",
+                                                "style":  "0x16080000",
+                                                "exStyle":  "0x00080000",
+                                                "rect":  [
+                                                             1514,
+                                                             194,
+                                                             64,
+                                                             44
+                                                         ],
+                                                "client":  [
+                                                               0,
+                                                               0,
+                                                               64,
+                                                               44
+                                                           ],
+                                                "clientScreen":  [
+                                                                     1514,
+                                                                     194,
+                                                                     64,
+                                                                     44
+                                                                 ]
+                                            }
+                             }
+                         ],
+    "processes":  [
+
+                  ],
+    "gameProcessCounts":  [
+                              {
+                                  "t":  0,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  0.93,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  4.25,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  5.21,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  6.08,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  6.99,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  7.93,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  8.77,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  9.61,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  10.49,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  11.34,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  12.19,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  13.01,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  13.86,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  14.7,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  15.71,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  16.56,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  17.44,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  18.28,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  19.11,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  19.96,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  20.79,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  21.67,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  22.55,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  23.39,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  24.25,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  25.08,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  25.94,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  26.84,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  27.67,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  28.5,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  29.34,
+                                  "pids":  [
+
+                                           ]
+                              }
+                          ],
+    "embedded":  null,
+    "timeline":  [
+                     "16:59:05.080 验收 H 安装版：H:\\Game\\Other\\GTBox\\GTBox.exe | ProductVersion=1.87.22+b6991bd6d949c358149ad663421358d80890a123 | FileVersion=1.87.22.0 | SHA256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF",
+                     "16:59:07.028 实际启动进程 PID=37916 path=\u0027H:\\Game\\Other\\GTBox\\GTBox.exe\u0027 sha256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF pathIsHInstall=True data=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\data\\rabbits-h18722 APPDATA=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-h18722\\AppData\\Roaming TEMP=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\rabbits-h18722\\Temp",
+                     "16:59:08.441 主窗出现 t+1.2s：hwnd=0xD50686 pid=37916(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;791cb65f-5513-4435-8996-e344af512e0e]\u0027 title=\u0027GTBox — 游戏翻译工作台\u0027 parent=0x0",
+                     "16:59:11.923 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译",
+                     "16:59:12.733 UIA 点击「注入运行」=True",
+                     "16:59:14.626 t+0.93s 覆盖层：hwnd=0x770852 pid=37916(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class=\u0027HwndWrapper[GTBox;;797b1078-c7fa-4441-8732-96ad2fbb77c5]\u0027 title=\u0027GTBox 覆盖层\u0027 parent=0x0",
+                     "16:59:14.813 t+0.93s GTBox 宿主顶层窗口：hwnd=0x7E027A pid=37916(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;6d67475b-2d35-4d06-b3c6-1e12a05e810e]\u0027 title=\u0027GTBox · [RPG] Naughty Tales of Rabbits - A cuckold RPG\u0027 parent=0x0",
+                     "16:59:15.405 宿主窗口出现 t+0.93s hwnd=0x7E027A",
+                     "16:59:45.908 [observed] t+33.15s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=62.22 stdLuma=77.29 darkRatio=0.5059 nearWhite=0.0024 colors=1534",
+                     "16:59:45.921 [observed] OCR-zh(len=102)=0 [RPG] Naughty TaIes Ot RabbitS - 厶 0u0 0 《 d RPG 000 qabbitö a cuckold RPG New Game Continue Options",
+                     "16:59:45.927 [observed] OCR-en(len=92)=[RPG] Naughty Tales ot Rabbits A cuckold RPG Rabbits a cuckold RPG New Game Continue Options",
+                     "16:59:45.943   [observed] hostdesc   SUB hwnd=0x230D6A pid=37916 tid=34220 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x7E027A owner=0x0 rootOwner=0x7E027A style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:59:45.949   [observed] hostdesc     SUB hwnd=0x7E0BDA pid=37916 tid=34220 cls=\u0027Chrome_WidgetWin_0\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x230D6A owner=0x0 rootOwner=0x7E027A style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:59:45.953   [observed] hostdesc         SUB hwnd=0x100CE6 pid=42144 tid=30108 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x160D6C owner=0x0 rootOwner=0x7E027A style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:59:47.320 关闭测试：host-UIA-关闭 0x7E027A sent=True；隔离游戏进程=",
+                     "16:59:50.913 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg=\u0027GTBox — 游戏翻译工作台\u0027 pid=37916",
+                     "16:59:50.917 关闭观察毫秒：gameGoneMs=445 hostGoneMs=447 mainForegroundMs=447",
+                     "16:59:51.447 finally 清理本次验收 GTBox PID=37916"
+                 ],
+    "close":  {
+                  "hostHwnd":  "0x7E027A",
+                  "hostHwnds":  [
+                                    8258170
+                                ],
+                  "gamePidsBeforeClose":  [
+
+                                          ],
+                  "appStillAliveBeforeClose":  true,
+                  "action":  "host-UIA-关闭 0x7E027A",
+                  "sent":  true,
+                  "actionAt":  "2026-12-21T16:59:47.3196223+08:00",
+                  "observeMs":  1460,
+                  "gameGoneMs":  445,
+                  "hostGoneMs":  447,
+                  "mainForegroundMs":  447,
+                  "samples":  [
+                                  {
+                                      "ms":  447,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xD50686"
+                                  }
+                              ],
+                  "returnedToMain":  true,
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true,
+                                    "rect":  [
+                                                 320,
+                                                 110,
+                                                 1280,
+                                                 860
+                                             ]
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0xD50686",
+                                          "pid":  37916,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "mainButtonsAfterCount":  18
+              },
+    "after":  {
+                  "observedAt":  "2026-12-21T16:59:49.2595378+08:00",
+                  "appAlive":  true,
+                  "appPid":  37916,
+                  "appPath":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                  "oldHostWindowsAlive":  [
+
+                                          ],
+                  "hostVisibleTitles":  [
+
+                                        ],
+                  "residualGameProcesses":  [
+
+                                            ]
+              },
+    "finally":  {
+                    "at":  "2026-12-21T16:59:50.9199213+08:00",
+                    "killedGamePids":  [
+
+                                       ],
+                    "killedAppPid":  37916
+                },
+    "error":  "",
+    "status":  "observed",
+    "host":  {
+                 "hwnd":  "0x7E027A",
+                 "hwndValue":  8258170,
+                 "pid":  37916,
+                 "process":  "GTBox",
+                 "title":  "GTBox · [RPG] Naughty Tales of Rabbits - A cuckold RPG",
+                 "cls":  "HwndWrapper[GTBox;;6d67475b-2d35-4d06-b3c6-1e12a05e810e]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0xD50686",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "observedAtSec":  29.34,
+    "wait":  {
+                 "elapsedSec":  33.36,
+                 "hostAtSec":  0.93,
+                 "observedAtSec":  29.34,
+                 "observed":  true
+             },
+    "finalResidual":  [
+
+                      ],
+    "finishedAt":  "2026-12-21T16:59:51.8470523+08:00"
+}

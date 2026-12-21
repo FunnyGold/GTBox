@@ -1,0 +1,18 @@
+16:47:02.300 验收 H 安装版：H:\Game\Other\GTBox\GTBox.exe | ProductVersion=1.87.22+b6991bd6d949c358149ad663421358d80890a123 | FileVersion=1.87.22.0 | SHA256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF
+16:47:04.095 实际启动进程 PID=39492 path='H:\Game\Other\GTBox\GTBox.exe' sha256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF pathIsHInstall=True data=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\data\goddess-h18722 APPDATA=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\home\goddess-h18722\AppData\Roaming TEMP=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\home\goddess-h18722\Temp
+16:47:05.654 主窗出现 t+1.5s：hwnd=0x710992 pid=39492(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;0749cab3-bc2e-4bc9-9d33-a195c46438a3]' title='GTBox — 游戏翻译工作台' parent=0x0
+16:47:09.161 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+16:47:09.982 UIA 点击「注入运行」=True
+16:47:11.770 t+0.78s 覆盖层：hwnd=0x40CF8 pid=39492(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;4f2bf246-2559-4b6d-b177-15cd36920a94]' title='GTBox 覆盖层' parent=0x0
+16:47:11.893 t+0.78s GTBox 宿主顶层窗口：hwnd=0x40CE4 pid=39492(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;6988170c-e5ea-4e4b-96b8-aa10ea098503]' title='GTBox · This goddess corrupted our horny world 0.3' parent=0x0
+16:47:12.160 宿主窗口出现 t+0.78s hwnd=0x40CE4
+16:47:51.962 [observed] t+41.94s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=158.25 stdLuma=81.52 darkRatio=0.128 nearWhite=0.0638 colors=1757
+16:47:51.976 [observed] OCR-zh(len=109)=T h i s goddess corrupted our horny world 0 生 3 睏 “ corrupted 0pti0 •anguage: EngIish CLICK TO SUPPORT cho om
+16:47:51.982 [observed] OCR-en(len=114)=This goddess corrupted our horny world 0.3 Ts goddess corrupted our horny wor , Optio CLICK TO SUPPORT choÉtomaÉte
+16:47:52.001   [observed] hostdesc   SUB hwnd=0x370840 pid=39492 tid=22516 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x40CE4 owner=0x0 rootOwner=0x40CE4 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+16:47:52.008   [observed] hostdesc     SUB hwnd=0x100D42 pid=39492 tid=22516 cls='Chrome_WidgetWin_0' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x370840 owner=0x0 rootOwner=0x40CE4 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+16:47:52.012   [observed] hostdesc         SUB hwnd=0x60CDE pid=25964 tid=38536 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x60D84 owner=0x0 rootOwner=0x40CE4 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+16:47:53.962 关闭测试：host-UIA-关闭 0x40CE4 sent=True；隔离游戏进程=
+16:47:57.932 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=39492
+16:47:57.935 关闭观察毫秒：gameGoneMs=613 hostGoneMs=615 mainForegroundMs=615
+16:47:58.369 finally 清理本次验收 GTBox PID=39492

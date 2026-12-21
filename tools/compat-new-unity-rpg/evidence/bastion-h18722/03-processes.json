@@ -1,0 +1,22 @@
+[
+    {
+        "pid":  40008,
+        "ppid":  38544,
+        "name":  "Bastion.exe",
+        "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\Bastion.exe",
+        "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\Bastion.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+        "created":  "12/21/2026 17:00:57",
+        "firstSeenSec":  1.12,
+        "lastSeenSec":  32.6
+    },
+    {
+        "pid":  40680,
+        "ppid":  40008,
+        "name":  "UnityCrashHandler64.exe",
+        "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\UnityCrashHandler64.exe",
+        "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\UnityCrashHandler64.exe\" --attach 40008 3046490312704",
+        "created":  "12/21/2026 17:00:57",
+        "firstSeenSec":  1.12,
+        "lastSeenSec":  32.6
+    }
+]

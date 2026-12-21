@@ -1,0 +1,7 @@
+ENGINE=en-US
+TEXT=Whispers ot the Dark Elf Ch.l æhispers of the Dark* ÉIV New Game Continue Options
+BOX	34	8	192	11	Whispers ot the Dark Elf Ch.l
+BOX	236	132	799	97	æhispers of the Dark* ÉIV
+BOX	589	520	102	21	New Game
+BOX	589	564	102	21	Continue
+BOX	595	608	89	26	Options

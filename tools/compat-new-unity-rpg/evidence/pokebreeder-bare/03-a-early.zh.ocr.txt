@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=PokeBreeder FunnyGold GTA HHHHHH
+BOX	34	10	72	10	PokeBreeder
+BOX	51	351	94	20	FunnyGold
+BOX	51	392	122	15	GTA HHHHHH

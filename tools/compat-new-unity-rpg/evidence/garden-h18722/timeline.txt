@@ -1,0 +1,18 @@
+16:50:12.475 验收 H 安装版：H:\Game\Other\GTBox\GTBox.exe | ProductVersion=1.87.22+b6991bd6d949c358149ad663421358d80890a123 | FileVersion=1.87.22.0 | SHA256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF
+16:50:15.003 实际启动进程 PID=40580 path='H:\Game\Other\GTBox\GTBox.exe' sha256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF pathIsHInstall=True data=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\data\garden-h18722 APPDATA=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\home\garden-h18722\AppData\Roaming TEMP=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\home\garden-h18722\Temp
+16:50:16.353 主窗出现 t+1.2s：hwnd=0x6D0876 pid=40580(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;2aff0024-1d7f-47f6-a17c-e8f79935165f]' title='GTBox — 游戏翻译工作台' parent=0x0
+16:50:19.862 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+16:50:22.093 UIA 点击「注入运行」=True
+16:50:23.940 t+0.86s 覆盖层：hwnd=0x5A0C68 pid=40580(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;7f070344-7fc5-4179-af60-7d63c92c6221]' title='GTBox 覆盖层' parent=0x0
+16:50:24.089 t+0.86s GTBox 宿主顶层窗口：hwnd=0x90CA0 pid=40580(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;b39d548f-8f51-4429-8c62-20d1ba32230f]' title='GTBox · The Garden of Glass' parent=0x0
+16:50:24.474 宿主窗口出现 t+0.86s hwnd=0x90CA0
+16:51:42.754 [observed] t+80.63s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=101.92 stdLuma=80.33 darkRatio=0.1189 nearWhite=0.0537 colors=1383
+16:51:42.766 [observed] OCR-zh(len=141)=T h e Garden Of GIass T H E G A R D E N 0 F G L A S S T R A N L A T E D BY: L I N A N D I N 0 N E W G A M E C O N T 《 N U E LOA.D 0 P T 《 0 N
+16:51:42.793 [observed] OCR-en(len=107)=The Garden of Glass DLnte THE GARDEN OF G LASS TRAN LA TED BY: LINA NDI NO NEW GAME CONTINUE L o PVD OPTION
+16:51:42.807   [observed] hostdesc   SUB hwnd=0x80CA2 pid=40580 tid=37196 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x90CA0 owner=0x0 rootOwner=0x90CA0 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+16:51:42.812   [observed] hostdesc     SUB hwnd=0x290D68 pid=40580 tid=37196 cls='Chrome_WidgetWin_0' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x80CA2 owner=0x0 rootOwner=0x90CA0 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+16:51:42.816   [observed] hostdesc         SUB hwnd=0x130D32 pid=33124 tid=43680 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x520996 owner=0x0 rootOwner=0x90CA0 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+16:51:44.507 关闭测试：host-UIA-关闭 0x90CA0 sent=True；隔离游戏进程=
+16:51:48.321 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=40580
+16:51:48.331 关闭观察毫秒：gameGoneMs=554 hostGoneMs=556 mainForegroundMs=556
+16:51:48.803 finally 清理本次验收 GTBox PID=40580

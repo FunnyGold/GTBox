@@ -1,0 +1,9 @@
+ENGINE=zh-Hans-CN
+TEXT=0 [RPG] Naughty TaIes Ot RabbitS - 厶 0u0 0 《 d RPG 000 qabbitö a cuckold RPG New Game Continue Options
+BOX	10	5	339	16	0 [RPG] Naughty TaIes Ot RabbitS - 厶 0u0 0 《 d RPG
+BOX	471	283	292	93	000
+BOX	443	351	399	96	qabbitö
+BOX	523	460	236	26	a cuckold RPG
+BOX	545	538	109	21	New Game
+BOX	545	574	109	21	Continue
+BOX	545	610	95	27	Options

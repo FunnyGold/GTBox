@@ -1,0 +1,5 @@
+ENGINE=en-US
+TEXT=horas-price-of-dignity-windows OPTIONS 0.9.O-derr
+BOX	35	8	200	11	horas-price-of-dignity-windows
+BOX	849	727	120	25	OPTIONS
+BOX	1197	782	75	12	0.9.O-derr

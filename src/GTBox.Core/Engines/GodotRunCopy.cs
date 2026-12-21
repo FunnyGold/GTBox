@@ -143,6 +143,77 @@ public static class GodotRunCopy
                 }
             }
 
+            // 2.5) 复制旁置运行文件：有些 Godot 导出把渲染/平台 DLL、data_* 目录、mods、资源目录放在 exe 旁，
+            // 只复制 exe+pck 的运行副本会缺 DLL/数据而打不开（实测 Byte 4.7.1：geqo.windows...dll + data_DesktopPets...）。
+            // 只读原目录；跳过 .pck（上面已处理）、覆盖层、快捷方式、GTBox 自身运行产物、日志/临时文件。
+            // 保存/账户等用户数据也随副本隔离（不改原目录）；这样副本的存档不会污染原件。
+            var srcGameDir = Path.GetDirectoryName(Path.GetFullPath(game.ExePath))!;
+            var copiedSet = new HashSet<string>(copied, StringComparer.OrdinalIgnoreCase);
+            void CopyCompanionDir(string from, string toRel)
+            {
+                var toDir = Path.Combine(dir, toRel);
+                Directory.CreateDirectory(toDir);
+                var info = new DirectoryInfo(from);
+                foreach (var f in info.EnumerateFiles())
+                {
+                    if ((f.Attributes & FileAttributes.ReparsePoint) != 0) continue;
+                    if (f.Name.Equals(MetaName, StringComparison.OrdinalIgnoreCase)) continue;
+                    if (f.Name.EndsWith(".pck", StringComparison.OrdinalIgnoreCase) ||
+                        f.Name.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase) ||
+                        f.Name.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase) ||
+                        f.Name.StartsWith("gtbox_overlay", StringComparison.OrdinalIgnoreCase)) continue;
+                    var rel = Path.Combine(toRel, f.Name);
+                    if (toRel.Length == 0 && copiedSet.Contains(f.Name)) continue;
+                    ct.ThrowIfCancellationRequested();
+                    File.Copy(f.FullName, Path.Combine(toDir, f.Name), overwrite: true);
+                    if (!copied.Contains(rel)) copied.Add(rel);
+                }
+                foreach (var d in info.EnumerateDirectories())
+                {
+                    if ((d.Attributes & FileAttributes.ReparsePoint) != 0) continue;
+                    if (d.Name.Equals(".git", StringComparison.OrdinalIgnoreCase) ||
+                        d.Name.StartsWith("gtbox-run", StringComparison.OrdinalIgnoreCase)) continue;
+                    var rel = Path.Combine(toRel, d.Name);
+                    ct.ThrowIfCancellationRequested();
+                    CopyCompanionDir(d.FullName, rel);
+                }
+            }
+            try
+            {
+                if (!string.Equals(Path.GetFullPath(srcGameDir), dir, StringComparison.OrdinalIgnoreCase))
+                {
+                    // 顶层文件：exe 已复制、pck 已单独复制；其余非 pck/临时文件全部保留（如 DLL、json、txt、ini）。
+                    foreach (var f in new DirectoryInfo(srcGameDir).EnumerateFiles())
+                    {
+                        if ((f.Attributes & FileAttributes.ReparsePoint) != 0) continue;
+                        if (f.Name.Equals(Path.GetFileName(game.ExePath), StringComparison.OrdinalIgnoreCase)) continue;
+                        if (f.Name.Equals(MetaName, StringComparison.OrdinalIgnoreCase)) continue;
+                        if (f.Name.EndsWith(".pck", StringComparison.OrdinalIgnoreCase) ||
+                            f.Name.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase) ||
+                            f.Name.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase) ||
+                            f.Name.StartsWith("gtbox_overlay", StringComparison.OrdinalIgnoreCase)) continue;
+                        if (copiedSet.Contains(f.Name)) continue;
+                        ct.ThrowIfCancellationRequested();
+                        File.Copy(f.FullName, Path.Combine(dir, f.Name), overwrite: true);
+                        copied.Add(f.Name);
+                    }
+                    foreach (var d in new DirectoryInfo(srcGameDir).EnumerateDirectories())
+                    {
+                        if ((d.Attributes & FileAttributes.ReparsePoint) != 0) continue;
+                        if (d.Name.Equals(".git", StringComparison.OrdinalIgnoreCase) ||
+                            d.Name.StartsWith("gtbox-run", StringComparison.OrdinalIgnoreCase)) continue;
+                        ct.ThrowIfCancellationRequested();
+                        CopyCompanionDir(d.FullName, d.Name);
+                    }
+                }
+            }
+            catch (OperationCanceledException) { CleanupFailedDir(); throw; }
+            catch (Exception ex)
+            {
+                CleanupFailedDir();
+                return (false, "复制 Godot 旁置运行文件失败：" + ex.Message);
+            }
+
             // 3) 只写安全文本：safeTextOnly=true，二进制 .gdc/.scn/.res 整组跳过、不动
             var runGame = new GameEntry
             {

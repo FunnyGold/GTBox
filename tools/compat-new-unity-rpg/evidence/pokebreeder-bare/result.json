@@ -1,0 +1,1244 @@
+{
+    "key":  "pokebreeder",
+    "tag":  "bare",
+    "at":  "2026-12-21T16:37:18.4305138+08:00",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare",
+    "observeSec":  38,
+    "screen":  {
+                   "bounds":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                   "workingArea":  [
+                                       0,
+                                       0,
+                                       1920,
+                                       1080
+                                   ],
+                   "primary":  true,
+                   "deviceName":  "\\\\.\\DISPLAY1"
+               },
+    "launcher":  {
+                     "pid":  26136,
+                     "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+                     "fileVersion":  "0.48.4",
+                     "productVersion":  "0.48.4",
+                     "fileDescription":  "nwjs"
+                 },
+    "processes":  [
+                      {
+                          "pid":  26136,
+                          "ppid":  41576,
+                          "name":  "PokeBreeder.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe\"",
+                          "created":  "12/21/2026 16:37:18",
+                          "firstSeenSec":  0.01,
+                          "lastSeenSec":  37.92,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  38496,
+                          "ppid":  42136,
+                          "name":  "PokeBreeder.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+                          "cmd":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" /prefetch:7 --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\\Crashpad\" --annotation=plat=Win64 --annotation=prod=pokebreeder --annotation=ver=0.1.26 --initial-client-data=0x22c,0x230,0x234,0x214,0x228,0x7ff6edce1f30,0x7ff6edce1f40,0x7ff6edce1f50",
+                          "created":  "12/21/2026 16:37:21",
+                          "firstSeenSec":  2.52,
+                          "lastSeenSec":  37.92,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  42336,
+                          "ppid":  26136,
+                          "name":  "PokeBreeder.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --field-trial-handle=1780,8886842239055522270,9857786050426101885,131072 --lang=zh-CN --service-sandbox-type=audio --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\" --mojo-platform-channel-handle=4028 /prefetch:8",
+                          "created":  "12/21/2026 16:37:28",
+                          "firstSeenSec":  10.28,
+                          "lastSeenSec":  37.92,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  34120,
+                          "ppid":  26136,
+                          "name":  "PokeBreeder.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe\" --type=gpu-process --field-trial-handle=1780,8886842239055522270,9857786050426101885,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\" --start-stack-profiler --gpu-preferences=MAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAQAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAA= --mojo-platform-channel-handle=1800 /prefetch:2",
+                          "created":  "12/21/2026 16:37:21",
+                          "firstSeenSec":  2.52,
+                          "lastSeenSec":  37.92,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  38844,
+                          "ppid":  26136,
+                          "name":  "PokeBreeder.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\gen\" --js-flags=--expose-gc --no-zygote --field-trial-handle=1780,8886842239055522270,9857786050426101885,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --mojo-platform-channel-handle=2772 /prefetch:1",
+                          "created":  "12/21/2026 16:37:21",
+                          "firstSeenSec":  5.09,
+                          "lastSeenSec":  37.92,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  39336,
+                          "ppid":  26136,
+                          "name":  "PokeBreeder.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe\" --type=utility --utility-sub-type=chrome.mojom.UtilWin --field-trial-handle=1780,8886842239055522270,9857786050426101885,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\" --mojo-platform-channel-handle=4928 /prefetch:8",
+                          "created":  "12/21/2026 16:37:32",
+                          "firstSeenSec":  14.93,
+                          "lastSeenSec":  28.37,
+                          "alive":  false,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  42992,
+                          "ppid":  26136,
+                          "name":  "PokeBreeder.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1780,8886842239055522270,9857786050426101885,131072 --lang=zh-CN --service-sandbox-type=network --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\" --mojo-platform-channel-handle=2100 /prefetch:8",
+                          "created":  "12/21/2026 16:37:21",
+                          "firstSeenSec":  5.09,
+                          "lastSeenSec":  37.92,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  41256,
+                          "ppid":  26136,
+                          "name":  "PokeBreeder.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\gen\" --js-flags=--expose-gc --no-zygote --field-trial-handle=1780,8886842239055522270,9857786050426101885,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --mojo-platform-channel-handle=1836 /prefetch:1",
+                          "created":  "12/21/2026 16:37:21",
+                          "firstSeenSec":  5.09,
+                          "lastSeenSec":  37.92,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  42136,
+                          "ppid":  26136,
+                          "name":  "PokeBreeder.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+                          "cmd":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" /prefetch:7 --monitor-self --monitor-self-argument=--type=crashpad-handler \"--monitor-self-argument=--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" --monitor-self-argument=/prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" --annotation=plat=Win64 --annotation=prod=pokebreeder --annotation=ver=0.1.26 --initial-client-data=0x290,0x294,0x298,0x26c,0x29c,0x7ffda4326ec8,0x7ffda4326ed8,0x7ffda4326ee8",
+                          "created":  "12/21/2026 16:37:20",
+                          "firstSeenSec":  2.52,
+                          "lastSeenSec":  37.92,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  37492,
+                          "ppid":  26136,
+                          "name":  "PokeBreeder.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --field-trial-handle=1780,8886842239055522270,9857786050426101885,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\" --mojo-platform-channel-handle=2396 /prefetch:8",
+                          "created":  "12/21/2026 16:37:21",
+                          "firstSeenSec":  5.09,
+                          "lastSeenSec":  37.92,
+                          "alive":  true,
+                          "exitCode":  null
+                      }
+                  ],
+    "windowsSeen":  [
+                        {
+                            "t":  2.52,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x43089A",
+                                           "pid":  26136,
+                                           "process":  "PokeBreeder",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.52,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x80D7A",
+                                           "pid":  26136,
+                                           "process":  "PokeBreeder",
+                                           "cls":  "NWJS_StatusTrayWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.52,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x350C0E",
+                                           "pid":  26136,
+                                           "process":  "PokeBreeder",
+                                           "cls":  "Chrome_SystemMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.52,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xCB0686",
+                                           "pid":  26136,
+                                           "process":  "PokeBreeder",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x06CF0000",
+                                           "rect":  [
+                                                        234,
+                                                        234,
+                                                        1440,
+                                                        789
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1424,
+                                                          750
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.52,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x1410920",
+                                           "pid":  26136,
+                                           "process":  "PokeBreeder",
+                                           "cls":  "Base_PowerMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.52,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x6E0A42",
+                                           "pid":  26136,
+                                           "process":  "PokeBreeder",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x1410920",
+                                           "owner":  "0x1410920",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.52,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x3D0B80",
+                                           "pid":  42136,
+                                           "process":  "PokeBreeder",
+                                           "cls":  "crashpad_SessionEndWatcher",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.52,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x3808EA",
+                                           "pid":  42136,
+                                           "process":  "PokeBreeder",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x3D0B80",
+                                           "owner":  "0x3D0B80",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.52,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x6D08E8",
+                                           "pid":  38496,
+                                           "process":  "PokeBreeder",
+                                           "cls":  "crashpad_SessionEndWatcher",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.52,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xC0CD2",
+                                           "pid":  38496,
+                                           "process":  "PokeBreeder",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x6D08E8",
+                                           "owner":  "0x6D08E8",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.09,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x70D56",
+                                           "pid":  26136,
+                                           "process":  "PokeBreeder",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "title":  "PokeBreeder",
+                                           "visible":  true,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x16CF0000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        1216,
+                                                        663
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1200,
+                                                          655
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.09,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x9A0BB2",
+                                           "pid":  34120,
+                                           "process":  "PokeBreeder",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.09,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xA90B76",
+                                           "pid":  34120,
+                                           "process":  "PokeBreeder",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x9A0BB2",
+                                           "owner":  "0x9A0BB2",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  8.89,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x60D88",
+                                           "pid":  26136,
+                                           "process":  "PokeBreeder",
+                                           "cls":  "Static",
+                                           "title":  "GroupyListen26136",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000001",
+                                           "rect":  [
+                                                        -16000,
+                                                        -16000,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  8.89,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x70D5A",
+                                           "pid":  26136,
+                                           "process":  "PokeBreeder",
+                                           "cls":  "MSCTFIME UI",
+                                           "title":  "MSCTFIME UI",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x6E0A42",
+                                           "owner":  "0x6E0A42",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  8.89,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x60D4A",
+                                           "pid":  26136,
+                                           "process":  "PokeBreeder",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x60D88",
+                                           "owner":  "0x60D88",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        }
+                    ],
+    "captures":  [
+                     {
+                         "stage":  "a-early",
+                         "t":  5.09,
+                         "hwnd":  "0x70D56",
+                         "pid":  26136,
+                         "title":  "PokeBreeder",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      0,
+                                      0,
+                                      1216,
+                                      663
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1200,
+                                        655
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1216,
+                                        "height":  663,
+                                        "meanLuma":  52.83,
+                                        "stdLuma":  10.84,
+                                        "darkRatio":  0.001,
+                                        "nearWhiteRatio":  0.0008,
+                                        "distinctColors":  43,
+                                        "aspect":  1.8341
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "PokeBreeder FunnyGold GTA HHHHHH",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  72,
+                                                                  "h":  10,
+                                                                  "text":  "PokeBreeder"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  351,
+                                                                  "w":  94,
+                                                                  "h":  20,
+                                                                  "text":  "FunnyGold"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  392,
+                                                                  "w":  122,
+                                                                  "h":  15,
+                                                                  "text":  "GTA HHHHHH"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "C PokeBreeder FunnyGoId GTA HHHHHH",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  13,
+                                                                  "y":  8,
+                                                                  "w":  93,
+                                                                  "h":  14,
+                                                                  "text":  "C PokeBreeder"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  351,
+                                                                  "w":  94,
+                                                                  "h":  20,
+                                                                  "text":  "FunnyGoId"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  392,
+                                                                  "w":  122,
+                                                                  "h":  15,
+                                                                  "text":  "GTA HHHHHH"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          26136,
+                                          42136,
+                                          38496,
+                                          34120,
+                                          42992,
+                                          37492,
+                                          38844,
+                                          41256
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\pokebreeder-bare\\03-a-early.png"
+                     },
+                     {
+                         "stage":  "b-mid",
+                         "t":  10.28,
+                         "hwnd":  "0x70D56",
+                         "pid":  26136,
+                         "title":  "PokeBreeder",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      0,
+                                      0,
+                                      1216,
+                                      663
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1200,
+                                        655
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1216,
+                                        "height":  663,
+                                        "meanLuma":  46.92,
+                                        "stdLuma":  10.65,
+                                        "darkRatio":  0.001,
+                                        "nearWhiteRatio":  0.0007,
+                                        "distinctColors":  56,
+                                        "aspect":  1.8341
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "PokeBreeder FunnyGold GTA HHHHHH",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  72,
+                                                                  "h":  10,
+                                                                  "text":  "PokeBreeder"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  351,
+                                                                  "w":  94,
+                                                                  "h":  20,
+                                                                  "text":  "FunnyGold"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  392,
+                                                                  "w":  122,
+                                                                  "h":  15,
+                                                                  "text":  "GTA HHHHHH"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "PokeBreeder FunnyGoId GTA HHHHHH",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  72,
+                                                                  "h":  10,
+                                                                  "text":  "PokeBreeder"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  351,
+                                                                  "w":  94,
+                                                                  "h":  20,
+                                                                  "text":  "FunnyGoId"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  392,
+                                                                  "w":  122,
+                                                                  "h":  15,
+                                                                  "text":  "GTA HHHHHH"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          26136,
+                                          42136,
+                                          38496,
+                                          34120,
+                                          42992,
+                                          37492,
+                                          38844,
+                                          41256,
+                                          42336
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\pokebreeder-bare\\03-b-mid.png"
+                     },
+                     {
+                         "stage":  "c-late",
+                         "t":  18.55,
+                         "hwnd":  "0x70D56",
+                         "pid":  26136,
+                         "title":  "PokeBreeder",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      0,
+                                      0,
+                                      1216,
+                                      663
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1200,
+                                        655
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1216,
+                                        "height":  663,
+                                        "meanLuma":  193.52,
+                                        "stdLuma":  95.83,
+                                        "darkRatio":  0.1313,
+                                        "nearWhiteRatio":  0.0011,
+                                        "distinctColors":  100,
+                                        "aspect":  1.8341
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "PokeBreeder",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  72,
+                                                                  "h":  10,
+                                                                  "text":  "PokeBreeder"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "PokeBreeder",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  72,
+                                                                  "h":  10,
+                                                                  "text":  "PokeBreeder"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          26136,
+                                          42136,
+                                          38496,
+                                          34120,
+                                          42992,
+                                          37492,
+                                          38844,
+                                          41256,
+                                          42336,
+                                          39336
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\pokebreeder-bare\\03-c-late.png"
+                     },
+                     {
+                         "stage":  "d-final",
+                         "t":  30.76,
+                         "hwnd":  "0x70D56",
+                         "pid":  26136,
+                         "title":  "PokeBreeder",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      0,
+                                      0,
+                                      1216,
+                                      663
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1200,
+                                        655
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1216,
+                                        "height":  663,
+                                        "meanLuma":  93.02,
+                                        "stdLuma":  69.76,
+                                        "darkRatio":  0.0108,
+                                        "nearWhiteRatio":  0.0592,
+                                        "distinctColors":  2552,
+                                        "aspect":  1.8341
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "PokeBreeder PO E 《 BREEDERe ftÆyGold GTA HHHHHH 卩 已 tr 已 on Tech m 囗 Update I PRESS START 剛 《 characters in this 9 已 m 已 已 r 已 旧 + ． Üiscord",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  72,
+                                                                  "h":  10,
+                                                                  "text":  "PokeBreeder"
+                                                              },
+                                                              {
+                                                                  "x":  160,
+                                                                  "y":  127,
+                                                                  "w":  319,
+                                                                  "h":  85,
+                                                                  "text":  "PO E 《"
+                                                              },
+                                                              {
+                                                                  "x":  172,
+                                                                  "y":  213,
+                                                                  "w":  313,
+                                                                  "h":  48,
+                                                                  "text":  "BREEDERe"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  336,
+                                                                  "w":  94,
+                                                                  "h":  35,
+                                                                  "text":  "ftÆyGold"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  392,
+                                                                  "w":  122,
+                                                                  "h":  15,
+                                                                  "text":  "GTA HHHHHH"
+                                                              },
+                                                              {
+                                                                  "x":  83,
+                                                                  "y":  614,
+                                                                  "w":  80,
+                                                                  "h":  18,
+                                                                  "text":  "卩 已 tr 已 on"
+                                                              },
+                                                              {
+                                                                  "x":  263,
+                                                                  "y":  291,
+                                                                  "w":  100,
+                                                                  "h":  18,
+                                                                  "text":  "Tech m 囗"
+                                                              },
+                                                              {
+                                                                  "x":  281,
+                                                                  "y":  324,
+                                                                  "w":  65,
+                                                                  "h":  17,
+                                                                  "text":  "Update I"
+                                                              },
+                                                              {
+                                                                  "x":  251,
+                                                                  "y":  483,
+                                                                  "w":  124,
+                                                                  "h":  18,
+                                                                  "text":  "PRESS START"
+                                                              },
+                                                              {
+                                                                  "x":  429,
+                                                                  "y":  614,
+                                                                  "w":  356,
+                                                                  "h":  22,
+                                                                  "text":  "剛 《 characters in this 9 已 m 已 已 r 已 旧 + ．"
+                                                              },
+                                                              {
+                                                                  "x":  1069,
+                                                                  "y":  614,
+                                                                  "w":  74,
+                                                                  "h":  18,
+                                                                  "text":  "Üiscord"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "PokeBreeder POkE BREEDER. FL\"yGoId GTA HHHHHH Patreon Tech Clemo Update I PRESS START All characters in this game are IB+. Discord",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  72,
+                                                                  "h":  10,
+                                                                  "text":  "PokeBreeder"
+                                                              },
+                                                              {
+                                                                  "x":  160,
+                                                                  "y":  104,
+                                                                  "w":  310,
+                                                                  "h":  103,
+                                                                  "text":  "POkE"
+                                                              },
+                                                              {
+                                                                  "x":  172,
+                                                                  "y":  213,
+                                                                  "w":  313,
+                                                                  "h":  48,
+                                                                  "text":  "BREEDER."
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  336,
+                                                                  "w":  94,
+                                                                  "h":  35,
+                                                                  "text":  "FL\"yGoId"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  392,
+                                                                  "w":  122,
+                                                                  "h":  15,
+                                                                  "text":  "GTA HHHHHH"
+                                                              },
+                                                              {
+                                                                  "x":  83,
+                                                                  "y":  614,
+                                                                  "w":  80,
+                                                                  "h":  18,
+                                                                  "text":  "Patreon"
+                                                              },
+                                                              {
+                                                                  "x":  263,
+                                                                  "y":  291,
+                                                                  "w":  100,
+                                                                  "h":  18,
+                                                                  "text":  "Tech Clemo"
+                                                              },
+                                                              {
+                                                                  "x":  281,
+                                                                  "y":  324,
+                                                                  "w":  65,
+                                                                  "h":  17,
+                                                                  "text":  "Update I"
+                                                              },
+                                                              {
+                                                                  "x":  251,
+                                                                  "y":  483,
+                                                                  "w":  124,
+                                                                  "h":  18,
+                                                                  "text":  "PRESS START"
+                                                              },
+                                                              {
+                                                                  "x":  429,
+                                                                  "y":  614,
+                                                                  "w":  356,
+                                                                  "h":  22,
+                                                                  "text":  "All characters in this game are IB+."
+                                                              },
+                                                              {
+                                                                  "x":  1069,
+                                                                  "y":  614,
+                                                                  "w":  74,
+                                                                  "h":  18,
+                                                                  "text":  "Discord"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          26136,
+                                          42136,
+                                          38496,
+                                          34120,
+                                          42992,
+                                          37492,
+                                          38844,
+                                          41256,
+                                          42336
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\pokebreeder-bare\\03-d-final.png"
+                     }
+                 ],
+    "timeline":  [
+
+                 ],
+    "finalProcesses":  [
+                           {
+                               "ProcessId":  26136,
+                               "ParentProcessId":  41576,
+                               "Name":  "PokeBreeder.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe\""
+                           },
+                           {
+                               "ProcessId":  42136,
+                               "ParentProcessId":  26136,
+                               "Name":  "PokeBreeder.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+                               "CommandLine":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" /prefetch:7 --monitor-self --monitor-self-argument=--type=crashpad-handler \"--monitor-self-argument=--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" --monitor-self-argument=/prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" --annotation=plat=Win64 --annotation=prod=pokebreeder --annotation=ver=0.1.26 --initial-client-data=0x290,0x294,0x298,0x26c,0x29c,0x7ffda4326ec8,0x7ffda4326ed8,0x7ffda4326ee8"
+                           },
+                           {
+                               "ProcessId":  38496,
+                               "ParentProcessId":  42136,
+                               "Name":  "PokeBreeder.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+                               "CommandLine":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" /prefetch:7 --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\\Crashpad\" --annotation=plat=Win64 --annotation=prod=pokebreeder --annotation=ver=0.1.26 --initial-client-data=0x22c,0x230,0x234,0x214,0x228,0x7ff6edce1f30,0x7ff6edce1f40,0x7ff6edce1f50"
+                           },
+                           {
+                               "ProcessId":  34120,
+                               "ParentProcessId":  26136,
+                               "Name":  "PokeBreeder.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe\" --type=gpu-process --field-trial-handle=1780,8886842239055522270,9857786050426101885,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\" --start-stack-profiler --gpu-preferences=MAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAQAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAA= --mojo-platform-channel-handle=1800 /prefetch:2"
+                           },
+                           {
+                               "ProcessId":  42992,
+                               "ParentProcessId":  26136,
+                               "Name":  "PokeBreeder.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1780,8886842239055522270,9857786050426101885,131072 --lang=zh-CN --service-sandbox-type=network --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\" --mojo-platform-channel-handle=2100 /prefetch:8"
+                           },
+                           {
+                               "ProcessId":  37492,
+                               "ParentProcessId":  26136,
+                               "Name":  "PokeBreeder.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --field-trial-handle=1780,8886842239055522270,9857786050426101885,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\" --mojo-platform-channel-handle=2396 /prefetch:8"
+                           },
+                           {
+                               "ProcessId":  38844,
+                               "ParentProcessId":  26136,
+                               "Name":  "PokeBreeder.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\gen\" --js-flags=--expose-gc --no-zygote --field-trial-handle=1780,8886842239055522270,9857786050426101885,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --mojo-platform-channel-handle=2772 /prefetch:1"
+                           },
+                           {
+                               "ProcessId":  41256,
+                               "ParentProcessId":  26136,
+                               "Name":  "PokeBreeder.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\gen\" --js-flags=--expose-gc --no-zygote --field-trial-handle=1780,8886842239055522270,9857786050426101885,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --mojo-platform-channel-handle=1836 /prefetch:1"
+                           },
+                           {
+                               "ProcessId":  42336,
+                               "ParentProcessId":  26136,
+                               "Name":  "PokeBreeder.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\\PokeBreeder.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --field-trial-handle=1780,8886842239055522270,9857786050426101885,131072 --lang=zh-CN --service-sandbox-type=audio --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\pokebreeder-bare\\AppData\\Local\\pokebreeder\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\pokebreeder\" --mojo-platform-channel-handle=4028 /prefetch:8"
+                           }
+                       ],
+    "error":  "",
+    "observeActualSec":  39.03,
+    "rootExitAtSec":  -1,
+    "rootExitCode":  null,
+    "cleanupKilled":  [
+                          26136,
+                          42136,
+                          38496
+                      ],
+    "finishedAt":  "2026-12-21T16:37:58.7330909+08:00"
+}

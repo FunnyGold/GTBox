@@ -1,0 +1,1003 @@
+{
+    "key":  "garden",
+    "tag":  "bare",
+    "at":  "2026-12-21T16:31:35.7874469+08:00",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\garden-bare",
+    "observeSec":  34,
+    "screen":  {
+                   "bounds":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                   "workingArea":  [
+                                       0,
+                                       0,
+                                       1920,
+                                       1080
+                                   ],
+                   "primary":  true,
+                   "deviceName":  "\\\\.\\DISPLAY1"
+               },
+    "launcher":  {
+                     "pid":  7540,
+                     "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe",
+                     "fileVersion":  "0.48.4",
+                     "productVersion":  "0.48.4",
+                     "fileDescription":  "nwjs"
+                 },
+    "processes":  [
+                      {
+                          "pid":  35040,
+                          "ppid":  7540,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1720,3604735576502115895,622447210437749417,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\garden-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --mojo-platform-channel-handle=2880 /prefetch:1",
+                          "created":  "12/21/2026 16:31:38",
+                          "firstSeenSec":  3.16,
+                          "lastSeenSec":  33.8,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  39224,
+                          "ppid":  7540,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --field-trial-handle=1720,3604735576502115895,622447210437749417,131072 --lang=zh-CN --service-sandbox-type=audio --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\garden-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\" --mojo-platform-channel-handle=4756 /prefetch:8",
+                          "created":  "12/21/2026 16:31:45",
+                          "firstSeenSec":  10.38,
+                          "lastSeenSec":  33.8,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  38888,
+                          "ppid":  7540,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --field-trial-handle=1720,3604735576502115895,622447210437749417,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\garden-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\" --mojo-platform-channel-handle=2384 /prefetch:8",
+                          "created":  "12/21/2026 16:31:38",
+                          "firstSeenSec":  3.16,
+                          "lastSeenSec":  33.8,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  40636,
+                          "ppid":  7540,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe",
+                          "cmd":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\garden-bare\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\garden-bare\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\garden-bare\\AppData\\Local\\rmmz-game\\User Data\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x29c,0x2a0,0x2a4,0x278,0x2a8,0x7ffdd2ad6ec8,0x7ffdd2ad6ed8,0x7ffdd2ad6ee8",
+                          "created":  "12/21/2026 16:31:37",
+                          "firstSeenSec":  1.88,
+                          "lastSeenSec":  33.8,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  36352,
+                          "ppid":  7540,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1720,3604735576502115895,622447210437749417,131072 --lang=zh-CN --service-sandbox-type=network --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\garden-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\" --mojo-platform-channel-handle=2076 /prefetch:8",
+                          "created":  "12/21/2026 16:31:38",
+                          "firstSeenSec":  3.16,
+                          "lastSeenSec":  33.8,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  35080,
+                          "ppid":  7540,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1720,3604735576502115895,622447210437749417,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\garden-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --mojo-platform-channel-handle=2820 /prefetch:1",
+                          "created":  "12/21/2026 16:31:38",
+                          "firstSeenSec":  3.16,
+                          "lastSeenSec":  33.8,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  40344,
+                          "ppid":  7540,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe\" --type=utility --utility-sub-type=chrome.mojom.UtilWin --field-trial-handle=1720,3604735576502115895,622447210437749417,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\garden-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\" --mojo-platform-channel-handle=4356 /prefetch:8",
+                          "created":  "12/21/2026 16:31:44",
+                          "firstSeenSec":  10.38,
+                          "lastSeenSec":  22.86,
+                          "alive":  false,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  7540,
+                          "ppid":  40208,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe\"",
+                          "created":  "12/21/2026 16:31:35",
+                          "firstSeenSec":  0,
+                          "lastSeenSec":  33.8,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  41728,
+                          "ppid":  7540,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe\" --type=gpu-process --field-trial-handle=1720,3604735576502115895,622447210437749417,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\garden-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\" --start-stack-profiler --gpu-preferences=MAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAQAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAA= --mojo-platform-channel-handle=1768 /prefetch:2",
+                          "created":  "12/21/2026 16:31:38",
+                          "firstSeenSec":  3.16,
+                          "lastSeenSec":  33.8,
+                          "alive":  true,
+                          "exitCode":  null
+                      }
+                  ],
+    "windowsSeen":  [
+                        {
+                            "t":  1.88,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x670C66",
+                                           "pid":  7540,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x06CF0000",
+                                           "rect":  [
+                                                        182,
+                                                        182,
+                                                        1440,
+                                                        789
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1424,
+                                                          750
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.88,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x3C086C",
+                                           "pid":  7540,
+                                           "process":  "Game",
+                                           "cls":  "Base_PowerMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.88,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x50CDA",
+                                           "pid":  7540,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x3C086C",
+                                           "owner":  "0x3C086C",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.88,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x8C08D6",
+                                           "pid":  40636,
+                                           "process":  "Game",
+                                           "cls":  "crashpad_SessionEndWatcher",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.88,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xB0D26",
+                                           "pid":  40636,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x8C08D6",
+                                           "owner":  "0x8C08D6",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.16,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x6409DA",
+                                           "pid":  7540,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.16,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x350856",
+                                           "pid":  7540,
+                                           "process":  "Game",
+                                           "cls":  "NWJS_StatusTrayWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.16,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x6002DC",
+                                           "pid":  7540,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_SystemMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.36,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x60CD2",
+                                           "pid":  7540,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "title":  "The Garden of Glass",
+                                           "visible":  true,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x16CF0000",
+                                           "rect":  [
+                                                        312,
+                                                        160,
+                                                        1296,
+                                                        759
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1280,
+                                                          751
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.36,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x820C58",
+                                           "pid":  7540,
+                                           "process":  "Game",
+                                           "cls":  "Static",
+                                           "title":  "GroupyListen7540",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000001",
+                                           "rect":  [
+                                                        -16000,
+                                                        -16000,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.36,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xBA0946",
+                                           "pid":  7540,
+                                           "process":  "Game",
+                                           "cls":  "MSCTFIME UI",
+                                           "title":  "MSCTFIME UI",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x50CDA",
+                                           "owner":  "0x50CDA",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.36,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x58097C",
+                                           "pid":  7540,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x820C58",
+                                           "owner":  "0x820C58",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.36,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x4906D2",
+                                           "pid":  41728,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.36,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x1670932",
+                                           "pid":  41728,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x4906D2",
+                                           "owner":  "0x4906D2",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        }
+                    ],
+    "captures":  [
+                     {
+                         "stage":  "a-early",
+                         "t":  5.36,
+                         "hwnd":  "0x60CD2",
+                         "pid":  7540,
+                         "title":  "The Garden of Glass",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      312,
+                                      160,
+                                      1296,
+                                      759
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1280,
+                                        751
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1296,
+                                        "height":  759,
+                                        "meanLuma":  2.41,
+                                        "stdLuma":  10.63,
+                                        "darkRatio":  0.9332,
+                                        "nearWhiteRatio":  0.0003,
+                                        "distinctColors":  19,
+                                        "aspect":  1.7075
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "The Garden of s",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  23,
+                                                                  "y":  24,
+                                                                  "w":  116,
+                                                                  "h":  12,
+                                                                  "text":  "The Garden of s"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "Garden of Glass",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  48,
+                                                                  "y":  23,
+                                                                  "w":  91,
+                                                                  "h":  13,
+                                                                  "text":  "Garden of Glass"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          7540,
+                                          40636,
+                                          41728,
+                                          36352,
+                                          38888,
+                                          35080,
+                                          35040
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\garden-bare\\03-a-early.png"
+                     },
+                     {
+                         "stage":  "b-mid",
+                         "t":  10.38,
+                         "hwnd":  "0x60CD2",
+                         "pid":  7540,
+                         "title":  "The Garden of Glass",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      312,
+                                      160,
+                                      1296,
+                                      759
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1280,
+                                        751
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1296,
+                                        "height":  759,
+                                        "meanLuma":  2.87,
+                                        "stdLuma":  11.83,
+                                        "darkRatio":  0.9259,
+                                        "nearWhiteRatio":  0.0003,
+                                        "distinctColors":  24,
+                                        "aspect":  1.7075
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "The Garden Glass LOADING ．",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  33,
+                                                                  "y":  10,
+                                                                  "w":  115,
+                                                                  "h":  10,
+                                                                  "text":  "The Garden Glass"
+                                                              },
+                                                              {
+                                                                  "x":  948,
+                                                                  "y":  700,
+                                                                  "w":  108,
+                                                                  "h":  18,
+                                                                  "text":  "LOADING ．"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "The Garden of Glass LOADING ...",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  33,
+                                                                  "y":  10,
+                                                                  "w":  115,
+                                                                  "h":  10,
+                                                                  "text":  "The Garden of Glass"
+                                                              },
+                                                              {
+                                                                  "x":  948,
+                                                                  "y":  700,
+                                                                  "w":  132,
+                                                                  "h":  18,
+                                                                  "text":  "LOADING ..."
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          7540,
+                                          40636,
+                                          41728,
+                                          36352,
+                                          38888,
+                                          35080,
+                                          35040,
+                                          40344,
+                                          39224
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\garden-bare\\03-b-mid.png"
+                     },
+                     {
+                         "stage":  "c-late",
+                         "t":  18.33,
+                         "hwnd":  "0x60CD2",
+                         "pid":  7540,
+                         "title":  "The Garden of Glass",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      312,
+                                      160,
+                                      1296,
+                                      759
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1280,
+                                        751
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1296,
+                                        "height":  759,
+                                        "meanLuma":  4.27,
+                                        "stdLuma":  23.83,
+                                        "darkRatio":  0.9259,
+                                        "nearWhiteRatio":  0.0071,
+                                        "distinctColors":  30,
+                                        "aspect":  1.7075
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "The Garden Glass LOADING",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  33,
+                                                                  "y":  10,
+                                                                  "w":  115,
+                                                                  "h":  10,
+                                                                  "text":  "The Garden Glass"
+                                                              },
+                                                              {
+                                                                  "x":  948,
+                                                                  "y":  700,
+                                                                  "w":  96,
+                                                                  "h":  18,
+                                                                  "text":  "LOADING"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "The Garden of Glass LOADING",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  33,
+                                                                  "y":  10,
+                                                                  "w":  115,
+                                                                  "h":  10,
+                                                                  "text":  "The Garden of Glass"
+                                                              },
+                                                              {
+                                                                  "x":  948,
+                                                                  "y":  700,
+                                                                  "w":  96,
+                                                                  "h":  18,
+                                                                  "text":  "LOADING"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          7540,
+                                          40636,
+                                          41728,
+                                          36352,
+                                          38888,
+                                          35080,
+                                          35040,
+                                          40344,
+                                          39224
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\garden-bare\\03-c-late.png"
+                     },
+                     {
+                         "stage":  "d-final",
+                         "t":  30.22,
+                         "hwnd":  "0x60CD2",
+                         "pid":  7540,
+                         "title":  "The Garden of Glass",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      312,
+                                      160,
+                                      1296,
+                                      759
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1280,
+                                        751
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1296,
+                                        "height":  759,
+                                        "meanLuma":  4.27,
+                                        "stdLuma":  23.83,
+                                        "darkRatio":  0.9259,
+                                        "nearWhiteRatio":  0.0071,
+                                        "distinctColors":  30,
+                                        "aspect":  1.7075
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "The Garden Glass LOADING",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  33,
+                                                                  "y":  10,
+                                                                  "w":  115,
+                                                                  "h":  10,
+                                                                  "text":  "The Garden Glass"
+                                                              },
+                                                              {
+                                                                  "x":  948,
+                                                                  "y":  700,
+                                                                  "w":  96,
+                                                                  "h":  18,
+                                                                  "text":  "LOADING"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "The Garden of Glass LOADING",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  33,
+                                                                  "y":  10,
+                                                                  "w":  115,
+                                                                  "h":  10,
+                                                                  "text":  "The Garden of Glass"
+                                                              },
+                                                              {
+                                                                  "x":  948,
+                                                                  "y":  700,
+                                                                  "w":  96,
+                                                                  "h":  18,
+                                                                  "text":  "LOADING"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          7540,
+                                          40636,
+                                          41728,
+                                          36352,
+                                          38888,
+                                          35080,
+                                          35040,
+                                          39224
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\garden-bare\\03-d-final.png"
+                     }
+                 ],
+    "timeline":  [
+
+                 ],
+    "finalProcesses":  [
+                           {
+                               "ProcessId":  7540,
+                               "ParentProcessId":  40208,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe\""
+                           },
+                           {
+                               "ProcessId":  40636,
+                               "ParentProcessId":  7540,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe",
+                               "CommandLine":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\garden-bare\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\garden-bare\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\garden-bare\\AppData\\Local\\rmmz-game\\User Data\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x29c,0x2a0,0x2a4,0x278,0x2a8,0x7ffdd2ad6ec8,0x7ffdd2ad6ed8,0x7ffdd2ad6ee8"
+                           },
+                           {
+                               "ProcessId":  41728,
+                               "ParentProcessId":  7540,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe\" --type=gpu-process --field-trial-handle=1720,3604735576502115895,622447210437749417,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\garden-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\" --start-stack-profiler --gpu-preferences=MAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAQAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAA= --mojo-platform-channel-handle=1768 /prefetch:2"
+                           },
+                           {
+                               "ProcessId":  36352,
+                               "ParentProcessId":  7540,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1720,3604735576502115895,622447210437749417,131072 --lang=zh-CN --service-sandbox-type=network --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\garden-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\" --mojo-platform-channel-handle=2076 /prefetch:8"
+                           },
+                           {
+                               "ProcessId":  38888,
+                               "ParentProcessId":  7540,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --field-trial-handle=1720,3604735576502115895,622447210437749417,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\garden-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\" --mojo-platform-channel-handle=2384 /prefetch:8"
+                           },
+                           {
+                               "ProcessId":  35080,
+                               "ParentProcessId":  7540,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1720,3604735576502115895,622447210437749417,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\garden-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --mojo-platform-channel-handle=2820 /prefetch:1"
+                           },
+                           {
+                               "ProcessId":  35040,
+                               "ParentProcessId":  7540,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1720,3604735576502115895,622447210437749417,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\garden-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --mojo-platform-channel-handle=2880 /prefetch:1"
+                           },
+                           {
+                               "ProcessId":  39224,
+                               "ParentProcessId":  7540,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\\Game.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --field-trial-handle=1720,3604735576502115895,622447210437749417,131072 --lang=zh-CN --service-sandbox-type=audio --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\garden-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\garden\" --mojo-platform-channel-handle=4756 /prefetch:8"
+                           }
+                       ],
+    "error":  "",
+    "observeActualSec":  34.71,
+    "rootExitAtSec":  -1,
+    "rootExitCode":  null,
+    "cleanupKilled":  [
+                          7540,
+                          40636,
+                          41728,
+                          35040
+                      ],
+    "finishedAt":  "2026-12-21T16:32:11.5752394+08:00"
+}

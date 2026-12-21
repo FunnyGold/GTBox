@@ -1,0 +1,948 @@
+{
+    "key":  "familylegacy",
+    "tag":  "bare",
+    "at":  "2026-12-21T16:40:08.3437343+08:00",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\familylegacy-bare",
+    "observeSec":  38,
+    "screen":  {
+                   "bounds":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                   "workingArea":  [
+                                       0,
+                                       0,
+                                       1920,
+                                       1080
+                                   ],
+                   "primary":  true,
+                   "deviceName":  "\\\\.\\DISPLAY1"
+               },
+    "launcher":  {
+                     "pid":  33848,
+                     "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe",
+                     "fileVersion":  "",
+                     "productVersion":  "",
+                     "fileDescription":  ""
+                 },
+    "processes":  [
+                      {
+                          "pid":  42624,
+                          "ppid":  33848,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe\" --type=gpu-process --field-trial-handle=1884,2595864690597896518,17322929985814715766,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\familylegacy-bare\\AppData\\Local\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\" --gpu-preferences=KAAAAAAAAAAABwCAAQAAAAAAAAAAAGAAAQAAAAAAAAAIAAAAAAAAACgAAAAEAAAAIAAAAAAAAAAoAAAAAAAAADAAAAAAAAAAOAAAAAAAAAAQAAAAAAAAAAAAAAAKAAAAEAAAAAAAAAAAAAAACwAAABAAAAAAAAAAAQAAAAoAAAAQAAAAAAAAAAEAAAALAAAA --gpu-vendor-id=0x8086 --gpu-device-id=0x3e9b --gpu-driver-vendor=\"Intel Corporation\" --gpu-driver-version=31.0.101.2140 --gpu-driver-date=11-5-2025 --gpu-secondary-vendor-ids=0x0000;0x10de;0x17e9;0x17e9 --gpu-secondary-device-ids=0x0000;0x1bb3;0x433f;0x433f --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\familylegacy-bare\\AppData\\Local\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\" --service-request-channel-token=590FABD00493B6894B8EB3123133857E --mojo-platform-channel-handle=1916 /prefetch:2",
+                          "created":  "12/21/2026 16:40:10",
+                          "firstSeenSec":  3.9,
+                          "lastSeenSec":  37.15,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  33848,
+                          "ppid":  37128,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe\"",
+                          "created":  "12/21/2026 16:40:08",
+                          "firstSeenSec":  0.01,
+                          "lastSeenSec":  37.15,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  40848,
+                          "ppid":  33848,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe",
+                          "cmd":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\familylegacy-bare\\AppData\\Local\\nwjs\\User Data\" /prefetch:7 --monitor-self --monitor-self-argument=--type=crashpad-handler \"--monitor-self-argument=--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\familylegacy-bare\\AppData\\Local\\nwjs\\User Data\" --monitor-self-argument=/prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\familylegacy-bare\\AppData\\Local\\nwjs\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\familylegacy-bare\\AppData\\Local\\nwjs\\User Data\" --annotation=plat=Win32 --annotation=prod= --annotation=ver= --initial-client-data=0x314,0x318,0x31c,0x310,0x320,0x5b39d0e0,0x5b39d0f0,0x5b39d0fc",
+                          "created":  "12/21/2026 16:40:09",
+                          "firstSeenSec":  1.65,
+                          "lastSeenSec":  37.15,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  42580,
+                          "ppid":  40848,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe",
+                          "cmd":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\familylegacy-bare\\AppData\\Local\\nwjs\\User Data\" /prefetch:7 --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\familylegacy-bare\\AppData\\Local\\nwjs\\User Data\\Crashpad\" --annotation=plat=Win32 --annotation=prod= --annotation=ver= --initial-client-data=0x268,0x26c,0x270,0x264,0x274,0x75d820,0x75d830,0x75d83c",
+                          "created":  "12/21/2026 16:40:10",
+                          "firstSeenSec":  1.65,
+                          "lastSeenSec":  37.15,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  38760,
+                          "ppid":  33848,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe\" --type=renderer --js-flags=--expose-gc --no-sandbox --no-zygote --field-trial-handle=1884,2595864690597896518,17322929985814715766,131072 --service-pipe-token=6B73D7052CF703450B380EE2CC6DE6D4 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\familylegacy-bare\\AppData\\Local\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\" --nwjs --extension-process --disable-client-side-phishing-detection --enable-offline-auto-reload --enable-offline-auto-reload-visible-only --blink-settings=disallowFetchForDocWrittenScriptsInMainFrame=false,disallowFetchForDocWrittenScriptsInMainFrameOnSlowConnections=true,cssExternalScannerNoPreload=false,cssExternalScannerPreload=true --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --enable-checker-imaging --enable-compositor-image-animations --service-request-channel-token=6B73D7052CF703450B380EE2CC6DE6D4 --renderer-client-id=3 --mojo-platform-channel-handle=2692 /prefetch:1",
+                          "created":  "12/21/2026 16:40:10",
+                          "firstSeenSec":  3.9,
+                          "lastSeenSec":  37.15,
+                          "alive":  true,
+                          "exitCode":  null
+                      }
+                  ],
+    "windowsSeen":  [
+                        {
+                            "t":  1.65,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x700852",
+                                           "pid":  33848,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.65,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x550AEC",
+                                           "pid":  33848,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_SystemMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.65,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x9E0B6A",
+                                           "pid":  33848,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x06CF0000",
+                                           "rect":  [
+                                                        52,
+                                                        52,
+                                                        1440,
+                                                        789
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1424,
+                                                          750
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.65,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xC0D7A",
+                                           "pid":  33848,
+                                           "process":  "Game",
+                                           "cls":  "Base_PowerMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.65,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xC0DB2",
+                                           "pid":  33848,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0xC0D7A",
+                                           "owner":  "0xC0D7A",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.65,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xF0D14",
+                                           "pid":  40848,
+                                           "process":  "Game",
+                                           "cls":  "crashpad_SessionEndWatcher",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.65,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x3A0806",
+                                           "pid":  40848,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0xF0D14",
+                                           "owner":  "0xF0D14",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.65,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x730A42",
+                                           "pid":  42580,
+                                           "process":  "Game",
+                                           "cls":  "crashpad_SessionEndWatcher",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.65,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x550BB0",
+                                           "pid":  42580,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x730A42",
+                                           "owner":  "0x730A42",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.9,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x580C1C",
+                                           "pid":  33848,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "title":  "Family Legacy",
+                                           "visible":  true,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x16CF0000",
+                                           "rect":  [
+                                                        544,
+                                                        208,
+                                                        832,
+                                                        663
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          816,
+                                                          624
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.9,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x2F0804",
+                                           "pid":  33848,
+                                           "process":  "Game",
+                                           "cls":  "Static",
+                                           "title":  "GroupyListen33848",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000001",
+                                           "rect":  [
+                                                        -16000,
+                                                        -16000,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.9,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x5C0BEA",
+                                           "pid":  33848,
+                                           "process":  "Game",
+                                           "cls":  "MSCTFIME UI",
+                                           "title":  "MSCTFIME UI",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0xC0DB2",
+                                           "owner":  "0xC0DB2",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.9,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x9D08D6",
+                                           "pid":  33848,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x2F0804",
+                                           "owner":  "0x2F0804",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.9,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x530C56",
+                                           "pid":  42624,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.9,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x90C96",
+                                           "pid":  42624,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x530C56",
+                                           "owner":  "0x530C56",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  7.53,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x580C1C",
+                                           "pid":  33848,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "title":  "Family Legacy",
+                                           "visible":  true,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x16CF0000",
+                                           "rect":  [
+                                                        312,
+                                                        160,
+                                                        1296,
+                                                        759
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1280,
+                                                          720
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        }
+                    ],
+    "captures":  [
+                     {
+                         "stage":  "a-early",
+                         "t":  3.9,
+                         "hwnd":  "0x580C1C",
+                         "pid":  33848,
+                         "title":  "Family Legacy",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      544,
+                                      208,
+                                      832,
+                                      663
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        816,
+                                        624
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1296,
+                                        "height":  759,
+                                        "meanLuma":  2.33,
+                                        "stdLuma":  10.11,
+                                        "darkRatio":  0.9332,
+                                        "nearWhiteRatio":  0.0002,
+                                        "distinctColors":  19,
+                                        "aspect":  1.7075
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "FamilyLegacy",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  26,
+                                                                  "y":  30,
+                                                                  "w":  73,
+                                                                  "h":  13,
+                                                                  "text":  "FamilyLegacy"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "Family Legacy",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  26,
+                                                                  "y":  30,
+                                                                  "w":  73,
+                                                                  "h":  13,
+                                                                  "text":  "Family Legacy"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          33848,
+                                          40848,
+                                          42580,
+                                          42624,
+                                          38760
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\familylegacy-bare\\03-a-early.png"
+                     },
+                     {
+                         "stage":  "b-mid",
+                         "t":  9.4,
+                         "hwnd":  "0x580C1C",
+                         "pid":  33848,
+                         "title":  "Family Legacy",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      312,
+                                      160,
+                                      1296,
+                                      759
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1280,
+                                        720
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1296,
+                                        "height":  759,
+                                        "meanLuma":  33.53,
+                                        "stdLuma":  27.65,
+                                        "darkRatio":  0.2013,
+                                        "nearWhiteRatio":  0.0002,
+                                        "distinctColors":  128,
+                                        "aspect":  1.7075
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "Family Legacy Fami•13/ Legacy",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  38,
+                                                                  "y":  11,
+                                                                  "w":  72,
+                                                                  "h":  12,
+                                                                  "text":  "Family Legacy"
+                                                              },
+                                                              {
+                                                                  "x":  420,
+                                                                  "y":  204,
+                                                                  "w":  460,
+                                                                  "h":  73,
+                                                                  "text":  "Fami•13/ Legacy"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "Family Legacy Famii19 Legacy",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  38,
+                                                                  "y":  11,
+                                                                  "w":  72,
+                                                                  "h":  12,
+                                                                  "text":  "Family Legacy"
+                                                              },
+                                                              {
+                                                                  "x":  420,
+                                                                  "y":  204,
+                                                                  "w":  460,
+                                                                  "h":  73,
+                                                                  "text":  "Famii19 Legacy"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          33848,
+                                          40848,
+                                          42580,
+                                          42624,
+                                          38760
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\familylegacy-bare\\03-b-mid.png"
+                     },
+                     {
+                         "stage":  "c-late",
+                         "t":  18.74,
+                         "hwnd":  "0x580C1C",
+                         "pid":  33848,
+                         "title":  "Family Legacy",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      312,
+                                      160,
+                                      1296,
+                                      759
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1280,
+                                        720
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1296,
+                                        "height":  759,
+                                        "meanLuma":  55.43,
+                                        "stdLuma":  47.82,
+                                        "darkRatio":  0.1886,
+                                        "nearWhiteRatio":  0.0086,
+                                        "distinctColors":  274,
+                                        "aspect":  1.7075
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "Ptioos",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  459,
+                                                                  "y":  551,
+                                                                  "w":  81,
+                                                                  "h":  50,
+                                                                  "text":  "Ptioos"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          33848,
+                                          40848,
+                                          42580,
+                                          42624,
+                                          38760
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\familylegacy-bare\\03-c-late.png"
+                     },
+                     {
+                         "stage":  "d-final",
+                         "t":  30.92,
+                         "hwnd":  "0x580C1C",
+                         "pid":  33848,
+                         "title":  "Family Legacy",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      312,
+                                      160,
+                                      1296,
+                                      759
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1280,
+                                        720
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1296,
+                                        "height":  759,
+                                        "meanLuma":  55.28,
+                                        "stdLuma":  47.68,
+                                        "darkRatio":  0.1886,
+                                        "nearWhiteRatio":  0.0086,
+                                        "distinctColors":  269,
+                                        "aspect":  1.7075
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "Ptioos",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  459,
+                                                                  "y":  551,
+                                                                  "w":  81,
+                                                                  "h":  50,
+                                                                  "text":  "Ptioos"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          33848,
+                                          40848,
+                                          42580,
+                                          42624,
+                                          38760
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\familylegacy-bare\\03-d-final.png"
+                     }
+                 ],
+    "timeline":  [
+
+                 ],
+    "finalProcesses":  [
+                           {
+                               "ProcessId":  33848,
+                               "ParentProcessId":  37128,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe\""
+                           },
+                           {
+                               "ProcessId":  40848,
+                               "ParentProcessId":  33848,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe",
+                               "CommandLine":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\familylegacy-bare\\AppData\\Local\\nwjs\\User Data\" /prefetch:7 --monitor-self --monitor-self-argument=--type=crashpad-handler \"--monitor-self-argument=--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\familylegacy-bare\\AppData\\Local\\nwjs\\User Data\" --monitor-self-argument=/prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\familylegacy-bare\\AppData\\Local\\nwjs\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\familylegacy-bare\\AppData\\Local\\nwjs\\User Data\" --annotation=plat=Win32 --annotation=prod= --annotation=ver= --initial-client-data=0x314,0x318,0x31c,0x310,0x320,0x5b39d0e0,0x5b39d0f0,0x5b39d0fc"
+                           },
+                           {
+                               "ProcessId":  42580,
+                               "ParentProcessId":  40848,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe",
+                               "CommandLine":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\familylegacy-bare\\AppData\\Local\\nwjs\\User Data\" /prefetch:7 --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\familylegacy-bare\\AppData\\Local\\nwjs\\User Data\\Crashpad\" --annotation=plat=Win32 --annotation=prod= --annotation=ver= --initial-client-data=0x268,0x26c,0x270,0x264,0x274,0x75d820,0x75d830,0x75d83c"
+                           },
+                           {
+                               "ProcessId":  42624,
+                               "ParentProcessId":  33848,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe\" --type=gpu-process --field-trial-handle=1884,2595864690597896518,17322929985814715766,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\familylegacy-bare\\AppData\\Local\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\" --gpu-preferences=KAAAAAAAAAAABwCAAQAAAAAAAAAAAGAAAQAAAAAAAAAIAAAAAAAAACgAAAAEAAAAIAAAAAAAAAAoAAAAAAAAADAAAAAAAAAAOAAAAAAAAAAQAAAAAAAAAAAAAAAKAAAAEAAAAAAAAAAAAAAACwAAABAAAAAAAAAAAQAAAAoAAAAQAAAAAAAAAAEAAAALAAAA --gpu-vendor-id=0x8086 --gpu-device-id=0x3e9b --gpu-driver-vendor=\"Intel Corporation\" --gpu-driver-version=31.0.101.2140 --gpu-driver-date=11-5-2025 --gpu-secondary-vendor-ids=0x0000;0x10de;0x17e9;0x17e9 --gpu-secondary-device-ids=0x0000;0x1bb3;0x433f;0x433f --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\familylegacy-bare\\AppData\\Local\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\" --service-request-channel-token=590FABD00493B6894B8EB3123133857E --mojo-platform-channel-handle=1916 /prefetch:2"
+                           },
+                           {
+                               "ProcessId":  38760,
+                               "ParentProcessId":  33848,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\\Game.exe\" --type=renderer --js-flags=--expose-gc --no-sandbox --no-zygote --field-trial-handle=1884,2595864690597896518,17322929985814715766,131072 --service-pipe-token=6B73D7052CF703450B380EE2CC6DE6D4 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\familylegacy-bare\\AppData\\Local\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\familylegacy\" --nwjs --extension-process --disable-client-side-phishing-detection --enable-offline-auto-reload --enable-offline-auto-reload-visible-only --blink-settings=disallowFetchForDocWrittenScriptsInMainFrame=false,disallowFetchForDocWrittenScriptsInMainFrameOnSlowConnections=true,cssExternalScannerNoPreload=false,cssExternalScannerPreload=true --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --enable-checker-imaging --enable-compositor-image-animations --service-request-channel-token=6B73D7052CF703450B380EE2CC6DE6D4 --renderer-client-id=3 --mojo-platform-channel-handle=2692 /prefetch:1"
+                           }
+                       ],
+    "error":  "",
+    "observeActualSec":  38.28,
+    "rootExitAtSec":  -1,
+    "rootExitCode":  null,
+    "cleanupKilled":  [
+                          33848,
+                          40848,
+                          42580,
+                          42624,
+                          38760
+                      ],
+    "finishedAt":  "2026-12-21T16:40:47.6413781+08:00"
+}

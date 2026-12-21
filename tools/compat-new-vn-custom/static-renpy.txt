@@ -1,0 +1,132 @@
+﻿{
+ "brokensky": {
+  "rpy": [
+   "Ai_screens2.rpy",
+   "Mission 1 script.rpy",
+   "Mission 2 script.rpy",
+   "combat_tutorial.rpy",
+   "corrupted_shader.rpy",
+   "dream_sequences.rpy",
+   "event_notifs.rpy",
+   "extreme_gallery.rpy",
+   "fl_events.rpy",
+   "gallery_screen.rpy",
+   "gui.rpy",
+   "images.rpy",
+   "l_pentup_events.rpy",
+   "main_city_events.rpy",
+   "maps.rpy",
+   "nadir_events.rpy",
+   "notification.rpy",
+   "options.rpy",
+   "phone_calls.rpy",
+   "pinups.rpy",
+   "popup_screens.rpy",
+   "safeword.rpy",
+   "screens.rpy",
+   "script.rpy",
+   "skill_screens.rpy",
+   "startup.rpy",
+   "tutorials.rpy",
+   "world map tutorial.rpy",
+   "world_map_events.rpy"
+  ],
+  "rpyc_count": 31,
+  "rpyc_dirs": [
+   ""
+  ],
+  "non_script_files": [
+   "GlitchGoblin-2O87v.ttf",
+   "archive.rpa",
+   "cache\\build_info.json",
+   "cache\\bytecode-312.rpyb",
+   "cache\\py3analysis.rpyb",
+   "cache\\screens.rpyb",
+   "cache\\shaders.txt",
+   "glitch_ren.py",
+   "images\\l_sprites\\l_sprites.moc3",
+   "images\\sd_er_voy1\\sd_er_voy1.moc3",
+   "images\\w_sprites\\w_sprites.moc3",
+   "presplash.png",
+   "script_version.txt",
+   "tl\\None\\common.rpym",
+   "tl\\None\\common.rpymc"
+  ],
+  "hits": [
+   "gui.rpy: gui.init(1920, 1080)",
+   "options.rpy: define config.name = _(\"Broken Sky\")",
+   "options.rpy: build.name = \"BrokenSky\""
+  ],
+  "tl_dirs": [
+   "None"
+  ]
+ },
+ "wife2wench": {
+  "rpy": [],
+  "rpyc_count": 0,
+  "rpyc_dirs": [],
+  "non_script_files": [
+   "audio.rpa",
+   "blackchancery.regular.ttf",
+   "cache\\build_info.json",
+   "cache\\bytecode-39.rpyb",
+   "cache\\py3analysis.rpyb",
+   "cache\\screens.rpyb",
+   "cache\\shaders.txt",
+   "gentium-book-basic.regular.ttf",
+   "images.rpa",
+   "philosopher.ttf",
+   "presplash_background.png",
+   "presplash_foreground.png",
+   "script_version.txt",
+   "scripts.rpa",
+   "tl\\None\\common.rpym",
+   "tl\\None\\common.rpymc"
+  ],
+  "hits": [],
+  "tl_dirs": [
+   "None"
+  ]
+ },
+ "heroine": {
+  "rpy": [],
+  "rpyc_count": 0,
+  "rpyc_dirs": [],
+  "non_script_files": [
+   "SourceHanSansLite.ttf",
+   "archive.rpa",
+   "cache\\build_info.json",
+   "cache\\bytecode-312.rpyb",
+   "cache\\py3analysis.rpyb",
+   "cache\\screens.rpyb",
+   "cache\\shaders.txt",
+   "images\\P1\\longyuanbiaoju11.webp",
+   "images\\P1\\longyuanbiaoju14.webp",
+   "images\\P1\\longyuanbiaoju16.webp",
+   "saves\\1-1-LT1.save",
+   "saves\\auto-1-LT1.save",
+   "saves\\auto-10-LT1.save",
+   "saves\\auto-2-LT1.save",
+   "saves\\auto-3-LT1.save",
+   "saves\\auto-4-LT1.save",
+   "saves\\auto-5-LT1.save",
+   "saves\\auto-6-LT1.save",
+   "saves\\auto-7-LT1.save",
+   "saves\\auto-8-LT1.save",
+   "saves\\auto-9-LT1.save",
+   "saves\\persistent",
+   "script_version.txt",
+   "tl\\None\\common.rpym",
+   "tl\\None\\common.rpymc",
+   "videos\\Chronicle_Part_1\\memory_movie1.png",
+   "videos\\Chronicle_Part_1\\memory_movie10.png",
+   "videos\\Chronicle_Part_1\\memory_movie11.png",
+   "videos\\Chronicle_Part_1\\memory_movie12.png",
+   "videos\\Chronicle_Part_1\\memory_movie13.png"
+  ],
+  "hits": [],
+  "tl_dirs": [
+   "None"
+  ]
+ }
+}

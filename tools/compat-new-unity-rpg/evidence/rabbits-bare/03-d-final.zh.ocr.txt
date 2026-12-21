@@ -1,0 +1,7 @@
+ENGINE=zh-Hans-CN
+TEXT=qabbitö a cuckold RPG New Gåme Continue Options
+BOX	219	253	399	97	qabbitö
+BOX	299	362	236	26	a cuckold RPG
+BOX	321	440	110	21	New Gåme
+BOX	321	476	109	21	Continue
+BOX	321	512	95	27	Options

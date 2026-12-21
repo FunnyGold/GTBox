@@ -1,0 +1,9 @@
+ENGINE=en-US
+TEXT=rmmz-game Ts goddess corrupted our horny wor Options Lapguäge. English CLICK TO SUPPORT 13 choÉtomaÉte
+BOX	34	14	69	9	rmmz-game
+BOX	64	56	563	75	Ts goddess corrupted
+BOX	127	123	330	75	our horny wor
+BOX	548	487	59	21	Options
+BOX	549	521	135	23	Lapguäge. English
+BOX	34	643	385	29	CLICK TO SUPPORT
+BOX	171	692	254	28	13 choÉtomaÉte

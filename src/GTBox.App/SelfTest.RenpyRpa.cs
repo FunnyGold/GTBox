@@ -35,11 +35,11 @@ public static partial class SelfTest
             Check("Ren'Py：散装 .rpy 没有时从 .rpa 里提取",
                 result.Segments.Count >= 2 && msgs.Count >= 1,
                 $"{result.Segments.Count} 条，含「魔王」{msgs.Count} 条");
-            Check("Ren'Py：归档来的条目路径带 |（回写会被跳过，不会写坏 .rpa）",
+            Check("Ren'Py：归档来的条目路径带 |（归档只读，不改写 .rpa）",
                 result.Segments.All(s => s.File.Contains('|')),
                 result.Segments.FirstOrDefault()?.File ?? "(空)");
-            Check("Ren'Py：明确提示归档只读",
-                result.Warnings.Any(w => w.Contains("不会写回归档")),
+            Check("Ren'Py：提示归档只读、译文走 GTBox 覆盖层",
+                result.Warnings.Any(w => w.Contains("归档") && w.Contains("覆盖层")),
                 result.Warnings.FirstOrDefault() ?? "(无)");
 
             // 只有 .rpyc 的情况

@@ -1,0 +1,958 @@
+{
+    "verifier":  "release-18722-verifier",
+    "key":  "princess",
+    "title":  "[RPG.AI汉化] 连公主大人也能做到",
+    "engine":  "mz",
+    "at":  "2026-12-21T16:45:40.4605814+08:00",
+    "requestedExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "appExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\data\\princess-h18722",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-h18722",
+    "observeAfterHostSec":  55,
+    "hBefore":  {
+                    "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                    "length":  72060323,
+                    "lastWriteTime":  "2026-12-21T10:57:26.0000000+08:00",
+                    "fileVersion":  "1.87.22.0",
+                    "productVersion":  "1.87.22+b6991bd6d949c358149ad663421358d80890a123",
+                    "sha256":  "C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF"
+                },
+    "runtimeProcess":  {
+                           "pid":  39364,
+                           "ppid":  40260,
+                           "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                           "cmd":  "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+                           "sha256":  "C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF",
+                           "pathIsHInstall":  true,
+                           "hashMatchesH":  true
+                       },
+    "appPid":  39364,
+    "preexistingGtbox":  [
+
+                         ],
+    "main":  {
+                 "hwnd":  "0x700992",
+                 "hwndValue":  7342482,
+                 "pid":  39364,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;c18e31f8-dc70-4f9f-9355-e362839112d1]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "clickedInjectRun":  true,
+    "stages":  {
+                   "observed":  {
+                                    "atSec":  56.17,
+                                    "record":  {
+                                                   "stage":  "observed",
+                                                   "at":  "2026-12-21T16:46:48.3161947+08:00",
+                                                   "elapsedSec":  58.25,
+                                                   "host":  {
+                                                                "hwnd":  "0x210C8C",
+                                                                "hwndValue":  2165900,
+                                                                "pid":  39364,
+                                                                "process":  "GTBox",
+                                                                "title":  "GTBox · [RPG.AI汉化] 连公主大人也能做到",
+                                                                "cls":  "HwndWrapper[GTBox;;56fb3949-f550-40b3-be38-b0073b6240a5]",
+                                                                "visible":  true,
+                                                                "enabled":  true,
+                                                                "iconic":  false,
+                                                                "zoomed":  false,
+                                                                "isTopLevel":  true,
+                                                                "parent":  "0x0",
+                                                                "owner":  "0x700992",
+                                                                "style":  "0x160F0000",
+                                                                "exStyle":  "0x00040100",
+                                                                "rect":  [
+                                                                             320,
+                                                                             110,
+                                                                             1280,
+                                                                             860
+                                                                         ],
+                                                                "client":  [
+                                                                               0,
+                                                                               0,
+                                                                               1280,
+                                                                               860
+                                                                           ],
+                                                                "clientScreen":  [
+                                                                                     320,
+                                                                                     110,
+                                                                                     1280,
+                                                                                     860
+                                                                                 ]
+                                                            },
+                                                   "hostDescendants":  [
+                                                                           {
+                                                                               "hwndValue":  1182866,
+                                                                               "hwnd":  "0x120C92",
+                                                                               "pid":  39364,
+                                                                               "tid":  20672,
+                                                                               "cls":  "Static",
+                                                                               "title":  "",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  true,
+                                                                               "topLevel":  false,
+                                                                               "depth":  1,
+                                                                               "parent":  "0x210C8C",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0x210C8C",
+                                                                               "style":  "0x52000000",
+                                                                               "exStyle":  "0x00000020",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           },
+                                                                           {
+                                                                               "hwndValue":  265472,
+                                                                               "hwnd":  "0x40D00",
+                                                                               "pid":  39364,
+                                                                               "tid":  20672,
+                                                                               "cls":  "Chrome_WidgetWin_0",
+                                                                               "title":  "",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  true,
+                                                                               "topLevel":  false,
+                                                                               "depth":  2,
+                                                                               "parent":  "0x120C92",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0x210C8C",
+                                                                               "style":  "0x56010000",
+                                                                               "exStyle":  "0x00000000",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           },
+                                                                           {
+                                                                               "hwndValue":  9373948,
+                                                                               "hwnd":  "0x8F08FC",
+                                                                               "pid":  34632,
+                                                                               "tid":  36548,
+                                                                               "cls":  "Chrome_WidgetWin_1",
+                                                                               "title":  "お姫さまにもできるNTR計画ver.1.0",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  true,
+                                                                               "topLevel":  false,
+                                                                               "depth":  3,
+                                                                               "parent":  "0x40D00",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0x210C8C",
+                                                                               "style":  "0x56000000",
+                                                                               "exStyle":  "0x00200000",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           },
+                                                                           {
+                                                                               "hwndValue":  199844,
+                                                                               "hwnd":  "0x30CA4",
+                                                                               "pid":  34632,
+                                                                               "tid":  36548,
+                                                                               "cls":  "Chrome_RenderWidgetHostHWND",
+                                                                               "title":  "Chrome Legacy Window",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  true,
+                                                                               "topLevel":  false,
+                                                                               "depth":  4,
+                                                                               "parent":  "0x8F08FC",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0x210C8C",
+                                                                               "style":  "0x56300000",
+                                                                               "exStyle":  "0x00000020",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           },
+                                                                           {
+                                                                               "hwndValue":  265436,
+                                                                               "hwnd":  "0x40CDC",
+                                                                               "pid":  39124,
+                                                                               "tid":  38920,
+                                                                               "cls":  "Intermediate D3D Window",
+                                                                               "title":  "",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  false,
+                                                                               "topLevel":  false,
+                                                                               "depth":  4,
+                                                                               "parent":  "0x8F08FC",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0x210C8C",
+                                                                               "style":  "0x5C000000",
+                                                                               "exStyle":  "0x00280024",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           }
+                                                                       ],
+                                                   "liveGamePids":  [
+
+                                                                    ],
+                                                   "gameWindows":  [
+
+                                                                   ],
+                                                   "foreground":  "0x210C8C",
+                                                   "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\princess-h18722\\03-observed.png",
+                                                   "pixels":  {
+                                                                  "width":  1280,
+                                                                  "height":  860,
+                                                                  "meanLuma":  168.71,
+                                                                  "stdLuma":  75.86,
+                                                                  "darkRatio":  0.0556,
+                                                                  "nearWhiteRatio":  0.1535,
+                                                                  "distinctColors":  1652,
+                                                                  "aspect":  1.4884
+                                                              },
+                                                   "ocr":  {
+                                                               "zh":  {
+                                                                          "lang":  "zh-Hans-CN",
+                                                                          "rc":  0,
+                                                                          "text":  "0 [RPG.AI}R 化 ] 连 公 主 大 人 也 能 到 二 彐 一 一 厶 囗 冫 、 丆 亻 二 彐 一 才 丿 丿 彐 冫",
+                                                                          "boxes":  [
+                                                                                        {
+                                                                                            "x":  10,
+                                                                                            "y":  5,
+                                                                                            "w":  215,
+                                                                                            "h":  16,
+                                                                                            "text":  "0 [RPG.AI}R 化 ] 连 公 主 大 人 也 能 到"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  241,
+                                                                                            "y":  637,
+                                                                                            "w":  159,
+                                                                                            "h":  22,
+                                                                                            "text":  "二 彐 一 一 厶"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  229,
+                                                                                            "y":  682,
+                                                                                            "w":  183,
+                                                                                            "h":  21,
+                                                                                            "text":  "囗 冫 、 丆 亻 二 彐 一"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  255,
+                                                                                            "y":  723,
+                                                                                            "w":  131,
+                                                                                            "h":  24,
+                                                                                            "text":  "才 丿 丿 彐 冫"
+                                                                                        }
+                                                                                    ]
+                                                                      },
+                                                               "en":  {
+                                                                          "lang":  "en-US",
+                                                                          "rc":  0,
+                                                                          "text":  "",
+                                                                          "boxes":  [
+
+                                                                                    ]
+                                                                      }
+                                                           }
+                                               }
+                                }
+               },
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  0.82,
+                                "window":  {
+                                               "hwnd":  "0x210C8C",
+                                               "hwndValue":  2165900,
+                                               "pid":  39364,
+                                               "process":  "GTBox",
+                                               "title":  "GTBox · [RPG.AI汉化] 连公主大人也能做到",
+                                               "cls":  "HwndWrapper[GTBox;;56fb3949-f550-40b3-be38-b0073b6240a5]",
+                                               "visible":  true,
+                                               "enabled":  true,
+                                               "iconic":  false,
+                                               "zoomed":  false,
+                                               "isTopLevel":  true,
+                                               "parent":  "0x0",
+                                               "owner":  "0x700992",
+                                               "style":  "0x160F0000",
+                                               "exStyle":  "0x00040100",
+                                               "rect":  [
+                                                            320,
+                                                            110,
+                                                            1280,
+                                                            860
+                                                        ],
+                                               "client":  [
+                                                              0,
+                                                              0,
+                                                              1280,
+                                                              860
+                                                          ],
+                                               "clientScreen":  [
+                                                                    320,
+                                                                    110,
+                                                                    1280,
+                                                                    860
+                                                                ]
+                                           }
+                            }
+                        ],
+    "hiddenTopWindows":  [
+                             {
+                                 "t":  0.82,
+                                 "kind":  "overlay",
+                                 "window":  {
+                                                "hwnd":  "0x30CB8",
+                                                "hwndValue":  199864,
+                                                "pid":  39364,
+                                                "process":  "GTBox",
+                                                "title":  "GTBox 覆盖层",
+                                                "cls":  "HwndWrapper[GTBox;;7e19296d-e31f-49c3-be08-9bb31b8c236f]",
+                                                "visible":  true,
+                                                "enabled":  true,
+                                                "iconic":  false,
+                                                "zoomed":  false,
+                                                "isTopLevel":  true,
+                                                "parent":  "0x0",
+                                                "owner":  "0x210C8C",
+                                                "style":  "0x16080000",
+                                                "exStyle":  "0x00080000",
+                                                "rect":  [
+                                                             1514,
+                                                             194,
+                                                             64,
+                                                             44
+                                                         ],
+                                                "client":  [
+                                                               0,
+                                                               0,
+                                                               64,
+                                                               44
+                                                           ],
+                                                "clientScreen":  [
+                                                                     1514,
+                                                                     194,
+                                                                     64,
+                                                                     44
+                                                                 ]
+                                            }
+                             }
+                         ],
+    "processes":  [
+
+                  ],
+    "gameProcessCounts":  [
+                              {
+                                  "t":  0,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  0.82,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  2.73,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  3.66,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  4.48,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  5.31,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  6.13,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  6.97,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  7.83,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  8.77,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  9.65,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  10.57,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  11.49,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  12.43,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  13.33,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  14.3,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  15.31,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  16.44,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  17.6,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  18.58,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  19.64,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  20.52,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  21.46,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  22.34,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  23.23,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  24.16,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  25.05,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  25.93,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  26.82,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  27.7,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  28.68,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  29.61,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  30.51,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  31.41,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  32.32,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  33.24,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  34.11,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  34.97,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  35.79,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  36.61,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  37.45,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  38.3,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  39.11,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  39.94,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  40.77,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  41.6,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  42.43,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  43.41,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  44.27,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  45.16,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  46.04,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  46.94,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  47.83,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  48.71,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  49.59,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  50.49,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  51.4,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  52.41,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  53.33,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  54.31,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  55.24,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  56.17,
+                                  "pids":  [
+
+                                           ]
+                              }
+                          ],
+    "embedded":  null,
+    "timeline":  [
+                     "16:45:42.195 验收 H 安装版：H:\\Game\\Other\\GTBox\\GTBox.exe | ProductVersion=1.87.22+b6991bd6d949c358149ad663421358d80890a123 | FileVersion=1.87.22.0 | SHA256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF",
+                     "16:45:44.161 实际启动进程 PID=39364 path=\u0027H:\\Game\\Other\\GTBox\\GTBox.exe\u0027 sha256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF pathIsHInstall=True data=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\data\\princess-h18722 APPDATA=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-h18722\\AppData\\Roaming TEMP=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-h18722\\Temp",
+                     "16:45:45.710 主窗出现 t+1.5s：hwnd=0x700992 pid=39364(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;c18e31f8-dc70-4f9f-9355-e362839112d1]\u0027 title=\u0027GTBox — 游戏翻译工作台\u0027 parent=0x0",
+                     "16:45:49.228 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译",
+                     "16:45:50.058 UIA 点击「注入运行」=True",
+                     "16:45:51.902 t+0.82s 覆盖层：hwnd=0x30CB8 pid=39364(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class=\u0027HwndWrapper[GTBox;;7e19296d-e31f-49c3-be08-9bb31b8c236f]\u0027 title=\u0027GTBox 覆盖层\u0027 parent=0x0",
+                     "16:45:52.110 t+0.82s GTBox 宿主顶层窗口：hwnd=0x210C8C pid=39364(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;56fb3949-f550-40b3-be38-b0073b6240a5]\u0027 title=\u0027GTBox · [RPG.AI汉化] 连公主大人也能做到\u0027 parent=0x0",
+                     "16:45:52.366 宿主窗口出现 t+0.82s hwnd=0x210C8C",
+                     "16:46:50.966 [observed] t+60.89s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=168.71 stdLuma=75.86 darkRatio=0.0556 nearWhite=0.1535 colors=1652",
+                     "16:46:50.978 [observed] OCR-zh(len=67)=0 [RPG.AI}R 化 ] 连 公 主 大 人 也 能 到 二 彐 一 一 厶 囗 冫 、 丆 亻 二 彐 一 才 丿 丿 彐 冫",
+                     "16:46:50.984 [observed] OCR-en(len=0)=",
+                     "16:46:51.001   [observed] hostdesc   SUB hwnd=0x120C92 pid=39364 tid=20672 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x210C8C owner=0x0 rootOwner=0x210C8C style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:46:51.009   [observed] hostdesc     SUB hwnd=0x40D00 pid=39364 tid=20672 cls=\u0027Chrome_WidgetWin_0\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x120C92 owner=0x0 rootOwner=0x210C8C style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:46:51.014   [observed] hostdesc         SUB hwnd=0x30CA4 pid=34632 tid=36548 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x8F08FC owner=0x0 rootOwner=0x210C8C style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:46:52.559 关闭测试：host-UIA-关闭 0x210C8C sent=True；隔离游戏进程=",
+                     "16:46:56.111 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg=\u0027GTBox — 游戏翻译工作台\u0027 pid=39364",
+                     "16:46:56.116 关闭观察毫秒：gameGoneMs=447 hostGoneMs=448 mainForegroundMs=448",
+                     "16:46:56.493 finally 清理本次验收 GTBox PID=39364"
+                 ],
+    "close":  {
+                  "hostHwnd":  "0x210C8C",
+                  "hostHwnds":  [
+                                    2165900
+                                ],
+                  "gamePidsBeforeClose":  [
+
+                                          ],
+                  "appStillAliveBeforeClose":  true,
+                  "action":  "host-UIA-关闭 0x210C8C",
+                  "sent":  true,
+                  "actionAt":  "2026-12-21T16:46:52.5583876+08:00",
+                  "observeMs":  1462,
+                  "gameGoneMs":  447,
+                  "hostGoneMs":  448,
+                  "mainForegroundMs":  448,
+                  "samples":  [
+                                  {
+                                      "ms":  448,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0x700992"
+                                  }
+                              ],
+                  "returnedToMain":  true,
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true,
+                                    "rect":  [
+                                                 320,
+                                                 110,
+                                                 1280,
+                                                 860
+                                             ]
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x700992",
+                                          "pid":  39364,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "mainButtonsAfterCount":  18
+              },
+    "after":  {
+                  "observedAt":  "2026-12-21T16:46:54.4583594+08:00",
+                  "appAlive":  true,
+                  "appPid":  39364,
+                  "appPath":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                  "oldHostWindowsAlive":  [
+
+                                          ],
+                  "hostVisibleTitles":  [
+
+                                        ],
+                  "residualGameProcesses":  [
+
+                                            ]
+              },
+    "finally":  {
+                    "at":  "2026-12-21T16:46:56.1191933+08:00",
+                    "killedGamePids":  [
+
+                                       ],
+                    "killedAppPid":  39364
+                },
+    "error":  "",
+    "status":  "observed",
+    "host":  {
+                 "hwnd":  "0x210C8C",
+                 "hwndValue":  2165900,
+                 "pid":  39364,
+                 "process":  "GTBox",
+                 "title":  "GTBox · [RPG.AI汉化] 连公主大人也能做到",
+                 "cls":  "HwndWrapper[GTBox;;56fb3949-f550-40b3-be38-b0073b6240a5]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x700992",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "observedAtSec":  56.17,
+    "wait":  {
+                 "elapsedSec":  61.09,
+                 "hostAtSec":  0.82,
+                 "observedAtSec":  56.17,
+                 "observed":  true
+             },
+    "finalResidual":  [
+
+                      ],
+    "finishedAt":  "2026-12-21T16:46:56.8545929+08:00"
+}

@@ -1,0 +1,4 @@
+ENGINE=zh-Hans-CN
+TEXT=The Garden Glass LOADING
+BOX	33	10	115	10	The Garden Glass
+BOX	948	700	96	18	LOADING

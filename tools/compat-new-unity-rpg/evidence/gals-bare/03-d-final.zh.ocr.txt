@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=GALs Naughty Room 后 CluK 简 体 中 文
+BOX	38	11	109	12	GALs Naughty Room
+BOX	462	366	98	26	后 CluK
+BOX	788	521	55	15	简 体 中 文

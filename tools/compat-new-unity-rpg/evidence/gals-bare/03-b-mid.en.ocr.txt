@@ -1,0 +1,4 @@
+ENGINE=en-US
+TEXT=GALs Naughty Room club
+BOX	38	11	109	12	GALs Naughty Room
+BOX	504	368	55	24	club

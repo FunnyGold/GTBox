@@ -1,0 +1,1048 @@
+{
+    "key":  "princess",
+    "tag":  "bare",
+    "at":  "2026-12-21T16:26:00.6459555+08:00",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare",
+    "observeSec":  34,
+    "screen":  {
+                   "bounds":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                   "workingArea":  [
+                                       0,
+                                       0,
+                                       1920,
+                                       1080
+                                   ],
+                   "primary":  true,
+                   "deviceName":  "\\\\.\\DISPLAY1"
+               },
+    "launcher":  {
+                     "pid":  40472,
+                     "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe",
+                     "fileVersion":  "0.48.4",
+                     "productVersion":  "0.48.4",
+                     "fileDescription":  "nwjs"
+                 },
+    "processes":  [
+                      {
+                          "pid":  32248,
+                          "ppid":  40472,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --field-trial-handle=1736,1078796420088036968,5888292061529109241,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\" --mojo-platform-channel-handle=2352 /prefetch:8",
+                          "created":  "12/21/2026 16:26:06",
+                          "firstSeenSec":  7.73,
+                          "lastSeenSec":  30.45,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  41404,
+                          "ppid":  40472,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1736,1078796420088036968,5888292061529109241,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --mojo-platform-channel-handle=2036 /prefetch:1",
+                          "created":  "12/21/2026 16:26:06",
+                          "firstSeenSec":  7.73,
+                          "lastSeenSec":  30.45,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  41464,
+                          "ppid":  40472,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe\" --type=gpu-process --field-trial-handle=1736,1078796420088036968,5888292061529109241,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\" --start-stack-profiler --gpu-preferences=MAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAQAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAA= --mojo-platform-channel-handle=1780 /prefetch:2",
+                          "created":  "12/21/2026 16:26:05",
+                          "firstSeenSec":  7.73,
+                          "lastSeenSec":  30.45,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  40784,
+                          "ppid":  40472,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1736,1078796420088036968,5888292061529109241,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --mojo-platform-channel-handle=2796 /prefetch:1",
+                          "created":  "12/21/2026 16:26:06",
+                          "firstSeenSec":  7.73,
+                          "lastSeenSec":  30.45,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  35220,
+                          "ppid":  40472,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe",
+                          "cmd":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:7 --monitor-self --monitor-self-argument=--type=crashpad-handler \"--monitor-self-argument=--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\" --monitor-self-argument=/prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x298,0x29c,0x2a0,0x274,0x2a4,0x7ffdaf4d6ec8,0x7ffdaf4d6ed8,0x7ffdaf4d6ee8",
+                          "created":  "12/21/2026 16:26:04",
+                          "firstSeenSec":  3.2,
+                          "lastSeenSec":  30.45,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  35240,
+                          "ppid":  40472,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1736,1078796420088036968,5888292061529109241,131072 --lang=zh-CN --service-sandbox-type=network --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\" --mojo-platform-channel-handle=2040 /prefetch:8",
+                          "created":  "12/21/2026 16:26:05",
+                          "firstSeenSec":  7.73,
+                          "lastSeenSec":  30.45,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  36000,
+                          "ppid":  35220,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe",
+                          "cmd":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:7 --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x230,0x234,0x238,0x200,0x23c,0x7ff77e9c1f30,0x7ff77e9c1f40,0x7ff77e9c1f50",
+                          "created":  "12/21/2026 16:26:04",
+                          "firstSeenSec":  3.2,
+                          "lastSeenSec":  30.45,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  40472,
+                          "ppid":  39368,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe\"",
+                          "created":  "12/21/2026 16:26:01",
+                          "firstSeenSec":  0,
+                          "lastSeenSec":  30.45,
+                          "alive":  true,
+                          "exitCode":  null
+                      }
+                  ],
+    "windowsSeen":  [
+                        {
+                            "t":  3.2,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x7E0B64",
+                                           "pid":  40472,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.2,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x300806",
+                                           "pid":  40472,
+                                           "process":  "Game",
+                                           "cls":  "NWJS_StatusTrayWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.2,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x3408CE",
+                                           "pid":  40472,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_SystemMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.2,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x4E0BEA",
+                                           "pid":  40472,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x06CF0000",
+                                           "rect":  [
+                                                        260,
+                                                        260,
+                                                        1440,
+                                                        789
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1424,
+                                                          750
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.2,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x3D0B44",
+                                           "pid":  40472,
+                                           "process":  "Game",
+                                           "cls":  "Base_PowerMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.2,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x77092E",
+                                           "pid":  40472,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x3D0B44",
+                                           "owner":  "0x3D0B44",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.2,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x7A08C0",
+                                           "pid":  35220,
+                                           "process":  "Game",
+                                           "cls":  "crashpad_SessionEndWatcher",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.2,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x5F0962",
+                                           "pid":  35220,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x7A08C0",
+                                           "owner":  "0x7A08C0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.2,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x690C16",
+                                           "pid":  36000,
+                                           "process":  "Game",
+                                           "cls":  "crashpad_SessionEndWatcher",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.2,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x2C0A2C",
+                                           "pid":  36000,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x690C16",
+                                           "owner":  "0x690C16",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  11.4,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x580A76",
+                                           "pid":  40472,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x06CF0000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        1200,
+                                                        960
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1184,
+                                                          952
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  11.4,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x120C7C",
+                                           "pid":  41464,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  11.4,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xB20946",
+                                           "pid":  41464,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x120C7C",
+                                           "owner":  "0x120C7C",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  12.71,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x580A76",
+                                           "pid":  40472,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "title":  " お姫さまにもできるNTR計画ver.1.0",
+                                           "visible":  true,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x16CF0000",
+                                           "rect":  [
+                                                        352,
+                                                        40,
+                                                        1216,
+                                                        999
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1200,
+                                                          991
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  12.71,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xC70C5C",
+                                           "pid":  40472,
+                                           "process":  "Game",
+                                           "cls":  "Static",
+                                           "title":  "GroupyListen40472",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000001",
+                                           "rect":  [
+                                                        -16000,
+                                                        -16000,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  12.71,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x440B24",
+                                           "pid":  40472,
+                                           "process":  "Game",
+                                           "cls":  "MSCTFIME UI",
+                                           "title":  "MSCTFIME UI",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x77092E",
+                                           "owner":  "0x77092E",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  12.71,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x790ABE",
+                                           "pid":  40472,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0xC70C5C",
+                                           "owner":  "0xC70C5C",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  18.38,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x580A76",
+                                           "pid":  40472,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "title":  "お姫さまにもできるNTR計画ver.1.0",
+                                           "visible":  true,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x16CF0000",
+                                           "rect":  [
+                                                        352,
+                                                        40,
+                                                        1216,
+                                                        999
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1200,
+                                                          991
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        }
+                    ],
+    "captures":  [
+                     {
+                         "stage":  "a-early",
+                         "t":  12.71,
+                         "hwnd":  "0x580A76",
+                         "pid":  40472,
+                         "title":  " お姫さまにもできるNTR計画ver.1.0",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      352,
+                                      40,
+                                      1216,
+                                      999
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1200,
+                                        991
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1216,
+                                        "height":  999,
+                                        "meanLuma":  249.38,
+                                        "stdLuma":  34.48,
+                                        "darkRatio":  0,
+                                        "nearWhiteRatio":  0.9738,
+                                        "distinctColors":  14,
+                                        "aspect":  1.2172
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          40472,
+                                          35220,
+                                          36000,
+                                          41464,
+                                          35240,
+                                          32248,
+                                          40784,
+                                          41404
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\princess-bare\\03-a-early.png"
+                     },
+                     {
+                         "stage":  "b-mid",
+                         "t":  18.38,
+                         "hwnd":  "0x580A76",
+                         "pid":  40472,
+                         "title":  "お姫さまにもできるNTR計画ver.1.0",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      352,
+                                      40,
+                                      1216,
+                                      999
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1200,
+                                        991
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1216,
+                                        "height":  999,
+                                        "meanLuma":  249.38,
+                                        "stdLuma":  34.48,
+                                        "darkRatio":  0,
+                                        "nearWhiteRatio":  0.9738,
+                                        "distinctColors":  14,
+                                        "aspect":  1.2172
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          40472,
+                                          35220,
+                                          36000,
+                                          41464,
+                                          35240,
+                                          32248,
+                                          40784,
+                                          41404
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\princess-bare\\03-b-mid.png"
+                     },
+                     {
+                         "stage":  "c-late",
+                         "t":  22.2,
+                         "hwnd":  "0x580A76",
+                         "pid":  40472,
+                         "title":  "お姫さまにもできるNTR計画ver.1.0",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      352,
+                                      40,
+                                      1216,
+                                      999
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1200,
+                                        991
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1216,
+                                        "height":  999,
+                                        "meanLuma":  2.06,
+                                        "stdLuma":  10.58,
+                                        "darkRatio":  0.9473,
+                                        "nearWhiteRatio":  0.0002,
+                                        "distinctColors":  23,
+                                        "aspect":  1.2172
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "姬 《 二 ℃ 者 NTR 訁 些 ver.l ． 0",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  45,
+                                                                  "y":  10,
+                                                                  "w":  182,
+                                                                  "h":  11,
+                                                                  "text":  "姬 《 二 ℃ 者 NTR 訁 些 ver.l ． 0"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          40472,
+                                          35220,
+                                          36000,
+                                          41464,
+                                          35240,
+                                          32248,
+                                          40784,
+                                          41404
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\princess-bare\\03-c-late.png"
+                     },
+                     {
+                         "stage":  "d-final",
+                         "t":  30.45,
+                         "hwnd":  "0x580A76",
+                         "pid":  40472,
+                         "title":  "お姫さまにもできるNTR計画ver.1.0",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      352,
+                                      40,
+                                      1216,
+                                      999
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1200,
+                                        991
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1216,
+                                        "height":  999,
+                                        "meanLuma":  2.05,
+                                        "stdLuma":  10.43,
+                                        "darkRatio":  0.9473,
+                                        "nearWhiteRatio":  0.0001,
+                                        "distinctColors":  22,
+                                        "aspect":  1.2172
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "姬 《 二 ℃ 者 NTR 訁 些 ver.l ． 0",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  45,
+                                                                  "y":  10,
+                                                                  "w":  182,
+                                                                  "h":  11,
+                                                                  "text":  "姬 《 二 ℃ 者 NTR 訁 些 ver.l ． 0"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          40472,
+                                          35220,
+                                          36000,
+                                          41464,
+                                          35240,
+                                          32248,
+                                          40784,
+                                          41404
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\princess-bare\\03-d-final.png"
+                     }
+                 ],
+    "timeline":  [
+
+                 ],
+    "finalProcesses":  [
+                           {
+                               "ProcessId":  40472,
+                               "ParentProcessId":  39368,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe\""
+                           },
+                           {
+                               "ProcessId":  35220,
+                               "ParentProcessId":  40472,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe",
+                               "CommandLine":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:7 --monitor-self --monitor-self-argument=--type=crashpad-handler \"--monitor-self-argument=--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\" --monitor-self-argument=/prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x298,0x29c,0x2a0,0x274,0x2a4,0x7ffdaf4d6ec8,0x7ffdaf4d6ed8,0x7ffdaf4d6ee8"
+                           },
+                           {
+                               "ProcessId":  36000,
+                               "ParentProcessId":  35220,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe",
+                               "CommandLine":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:7 --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x230,0x234,0x238,0x200,0x23c,0x7ff77e9c1f30,0x7ff77e9c1f40,0x7ff77e9c1f50"
+                           },
+                           {
+                               "ProcessId":  41464,
+                               "ParentProcessId":  40472,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe\" --type=gpu-process --field-trial-handle=1736,1078796420088036968,5888292061529109241,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\" --start-stack-profiler --gpu-preferences=MAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAQAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAA= --mojo-platform-channel-handle=1780 /prefetch:2"
+                           },
+                           {
+                               "ProcessId":  35240,
+                               "ParentProcessId":  40472,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1736,1078796420088036968,5888292061529109241,131072 --lang=zh-CN --service-sandbox-type=network --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\" --mojo-platform-channel-handle=2040 /prefetch:8"
+                           },
+                           {
+                               "ProcessId":  32248,
+                               "ParentProcessId":  40472,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --field-trial-handle=1736,1078796420088036968,5888292061529109241,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\" --mojo-platform-channel-handle=2352 /prefetch:8"
+                           },
+                           {
+                               "ProcessId":  40784,
+                               "ParentProcessId":  40472,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1736,1078796420088036968,5888292061529109241,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --mojo-platform-channel-handle=2796 /prefetch:1"
+                           },
+                           {
+                               "ProcessId":  41404,
+                               "ParentProcessId":  40472,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1736,1078796420088036968,5888292061529109241,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\princess-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\princess\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --mojo-platform-channel-handle=2036 /prefetch:1"
+                           }
+                       ],
+    "error":  "",
+    "observeActualSec":  35.32,
+    "rootExitAtSec":  -1,
+    "rootExitCode":  null,
+    "cleanupKilled":  [
+                          40472,
+                          35220,
+                          36000,
+                          41464,
+                          35240,
+                          32248,
+                          40784,
+                          41404
+                      ],
+    "finishedAt":  "2026-12-21T16:26:37.6621767+08:00"
+}

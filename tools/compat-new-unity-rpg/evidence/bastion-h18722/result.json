@@ -1,0 +1,1013 @@
+{
+    "verifier":  "release-18722-verifier",
+    "key":  "bastion",
+    "title":  "Bastion v6d - Win",
+    "engine":  "unity",
+    "at":  "2026-12-21T17:00:47.1735746+08:00",
+    "requestedExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "appExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\Bastion.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\data\\bastion-h18722",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\bastion-h18722",
+    "observeAfterHostSec":  32,
+    "hBefore":  {
+                    "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                    "length":  72060323,
+                    "lastWriteTime":  "2026-12-21T10:57:26.0000000+08:00",
+                    "fileVersion":  "1.87.22.0",
+                    "productVersion":  "1.87.22+b6991bd6d949c358149ad663421358d80890a123",
+                    "sha256":  "C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF"
+                },
+    "runtimeProcess":  {
+                           "pid":  38544,
+                           "ppid":  41016,
+                           "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                           "cmd":  "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+                           "sha256":  "C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF",
+                           "pathIsHInstall":  true,
+                           "hashMatchesH":  true
+                       },
+    "appPid":  38544,
+    "preexistingGtbox":  [
+
+                         ],
+    "main":  {
+                 "hwnd":  "0x6A08E4",
+                 "hwndValue":  6949092,
+                 "pid":  38544,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;531d8f8d-904e-4838-8da4-8167bfff26db]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "clickedInjectRun":  true,
+    "stages":  {
+                   "observed":  {
+                                    "atSec":  32.6,
+                                    "record":  {
+                                                   "stage":  "observed",
+                                                   "at":  "2026-12-21T17:01:30.7590602+08:00",
+                                                   "elapsedSec":  34.46,
+                                                   "host":  {
+                                                                "hwnd":  "0x1590B38",
+                                                                "hwndValue":  22612792,
+                                                                "pid":  38544,
+                                                                "process":  "GTBox",
+                                                                "title":  "GTBox · Bastion v6d - Win",
+                                                                "cls":  "HwndWrapper[GTBox;;741cf37d-de6e-4bd3-8080-1ba4676e2275]",
+                                                                "visible":  true,
+                                                                "enabled":  true,
+                                                                "iconic":  false,
+                                                                "zoomed":  false,
+                                                                "isTopLevel":  true,
+                                                                "parent":  "0x0",
+                                                                "owner":  "0x6A08E4",
+                                                                "style":  "0x160F0000",
+                                                                "exStyle":  "0x00040100",
+                                                                "rect":  [
+                                                                             320,
+                                                                             110,
+                                                                             1280,
+                                                                             860
+                                                                         ],
+                                                                "client":  [
+                                                                               0,
+                                                                               0,
+                                                                               1280,
+                                                                               860
+                                                                           ],
+                                                                "clientScreen":  [
+                                                                                     320,
+                                                                                     110,
+                                                                                     1280,
+                                                                                     860
+                                                                                 ]
+                                                            },
+                                                   "hostDescendants":  [
+                                                                           {
+                                                                               "hwndValue":  1445042,
+                                                                               "hwnd":  "0x160CB2",
+                                                                               "pid":  38544,
+                                                                               "tid":  40020,
+                                                                               "cls":  "Static",
+                                                                               "title":  "",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  true,
+                                                                               "topLevel":  false,
+                                                                               "depth":  1,
+                                                                               "parent":  "0x1590B38",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0x1590B38",
+                                                                               "style":  "0x56000000",
+                                                                               "exStyle":  "0x00000000",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           },
+                                                                           {
+                                                                               "hwndValue":  1379466,
+                                                                               "hwnd":  "0x150C8A",
+                                                                               "pid":  40008,
+                                                                               "tid":  42884,
+                                                                               "cls":  "UnityWndClass",
+                                                                               "title":  "Bastion",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  true,
+                                                                               "topLevel":  false,
+                                                                               "depth":  2,
+                                                                               "parent":  "0x160CB2",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0x1590B38",
+                                                                               "style":  "0x56000000",
+                                                                               "exStyle":  "0x00000000",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            195,
+                                                                                            1264,
+                                                                                            711
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              711
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    195
+                                                                                                ],
+                                                                               "aspect":  1.7777777777777777,
+                                                                               "clientAspect":  1.7777777777777777
+                                                                           }
+                                                                       ],
+                                                   "liveGamePids":  [
+                                                                        40008,
+                                                                        40680
+                                                                    ],
+                                                   "gameWindows":  [
+                                                                       {
+                                                                           "pid":  40008,
+                                                                           "tree":  [
+                                                                                        {
+                                                                                            "hwnd":  "0xE0D1C",
+                                                                                            "hwndValue":  920860,
+                                                                                            "pid":  40008,
+                                                                                            "cls":  "Static",
+                                                                                            "title":  "GroupyListen40008",
+                                                                                            "visible":  false,
+                                                                                            "topLevel":  true,
+                                                                                            "depth":  0,
+                                                                                            "parent":  "0x0",
+                                                                                            "owner":  "0x0",
+                                                                                            "style":  "0x84000001",
+                                                                                            "rect":  [
+                                                                                                         -16000,
+                                                                                                         -16000,
+                                                                                                         0,
+                                                                                                         0
+                                                                                                     ],
+                                                                                            "client":  [
+                                                                                                           0,
+                                                                                                           0
+                                                                                                       ],
+                                                                                            "clientOrigin":  [
+                                                                                                                 -16000,
+                                                                                                                 -16000
+                                                                                                             ]
+                                                                                        },
+                                                                                        {
+                                                                                            "hwnd":  "0x1A0D2E",
+                                                                                            "hwndValue":  1707310,
+                                                                                            "pid":  40008,
+                                                                                            "cls":  "MSCTFIME UI",
+                                                                                            "title":  "MSCTFIME UI",
+                                                                                            "visible":  false,
+                                                                                            "topLevel":  true,
+                                                                                            "depth":  0,
+                                                                                            "parent":  "0x260CE8",
+                                                                                            "owner":  "0x260CE8",
+                                                                                            "style":  "0x8C000000",
+                                                                                            "rect":  [
+                                                                                                         0,
+                                                                                                         0,
+                                                                                                         0,
+                                                                                                         0
+                                                                                                     ],
+                                                                                            "client":  [
+                                                                                                           0,
+                                                                                                           0
+                                                                                                       ],
+                                                                                            "clientOrigin":  [
+                                                                                                                 0,
+                                                                                                                 0
+                                                                                                             ]
+                                                                                        },
+                                                                                        {
+                                                                                            "hwnd":  "0x260CE8",
+                                                                                            "hwndValue":  2493672,
+                                                                                            "pid":  40008,
+                                                                                            "cls":  "IME",
+                                                                                            "title":  "Default IME",
+                                                                                            "visible":  false,
+                                                                                            "topLevel":  true,
+                                                                                            "depth":  0,
+                                                                                            "parent":  "0x150C8A",
+                                                                                            "owner":  "0x150C8A",
+                                                                                            "style":  "0x8C000000",
+                                                                                            "rect":  [
+                                                                                                         0,
+                                                                                                         0,
+                                                                                                         0,
+                                                                                                         0
+                                                                                                     ],
+                                                                                            "client":  [
+                                                                                                           0,
+                                                                                                           0
+                                                                                                       ],
+                                                                                            "clientOrigin":  [
+                                                                                                                 0,
+                                                                                                                 0
+                                                                                                             ]
+                                                                                        },
+                                                                                        {
+                                                                                            "hwnd":  "0x810BDA",
+                                                                                            "hwndValue":  8457178,
+                                                                                            "pid":  40008,
+                                                                                            "cls":  "IME",
+                                                                                            "title":  "Default IME",
+                                                                                            "visible":  false,
+                                                                                            "topLevel":  true,
+                                                                                            "depth":  0,
+                                                                                            "parent":  "0xE0D1C",
+                                                                                            "owner":  "0xE0D1C",
+                                                                                            "style":  "0x8C000000",
+                                                                                            "rect":  [
+                                                                                                         0,
+                                                                                                         0,
+                                                                                                         0,
+                                                                                                         0
+                                                                                                     ],
+                                                                                            "client":  [
+                                                                                                           0,
+                                                                                                           0
+                                                                                                       ],
+                                                                                            "clientOrigin":  [
+                                                                                                                 0,
+                                                                                                                 0
+                                                                                                             ]
+                                                                                        }
+                                                                                    ]
+                                                                       },
+                                                                       {
+                                                                           "pid":  40680,
+                                                                           "tree":  [
+
+                                                                                    ]
+                                                                       }
+                                                                   ],
+                                                   "foreground":  "0x150C8A",
+                                                   "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\bastion-h18722\\03-observed.png",
+                                                   "pixels":  {
+                                                                  "width":  1280,
+                                                                  "height":  860,
+                                                                  "meanLuma":  66.39,
+                                                                  "stdLuma":  76.98,
+                                                                  "darkRatio":  0,
+                                                                  "nearWhiteRatio":  0,
+                                                                  "distinctColors":  91,
+                                                                  "aspect":  1.4884
+                                                              },
+                                                   "ocr":  {
+                                                               "zh":  {
+                                                                          "lang":  "zh-Hans-CN",
+                                                                          "rc":  0,
+                                                                          "text":  "Bastion v6d - Win 已 酐 丿 ： 父 二 0x15 日 0 2 〕 Attention. This game is intended FOR ADLILTS ONLY! You must be over the age of 18 to continue past this point. lt contains a broad range Of sexual scenarios ， but is primarily focused on voyeurism and The sexual encounter scenes are avoidable and can be skipped. AII characters are fictional and are over 18 years 0f age. @uit Continue",
+                                                                          "boxes":  [
+                                                                                        {
+                                                                                            "x":  35,
+                                                                                            "y":  8,
+                                                                                            "w":  112,
+                                                                                            "h":  9,
+                                                                                            "text":  "Bastion v6d - Win"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  1002,
+                                                                                            "y":  8,
+                                                                                            "w":  135,
+                                                                                            "h":  11,
+                                                                                            "text":  "已 酐 丿 ： 父 二 0x15 日 0 2 〕"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  581,
+                                                                                            "y":  264,
+                                                                                            "w":  119,
+                                                                                            "h":  24,
+                                                                                            "text":  "Attention."
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  435,
+                                                                                            "y":  363,
+                                                                                            "w":  411,
+                                                                                            "h":  20,
+                                                                                            "text":  "This game is intended FOR ADLILTS ONLY!"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  386,
+                                                                                            "y":  393,
+                                                                                            "w":  509,
+                                                                                            "h":  20,
+                                                                                            "text":  "You must be over the age of 18 to continue past this point."
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  240,
+                                                                                            "y":  423,
+                                                                                            "w":  742,
+                                                                                            "h":  20,
+                                                                                            "text":  "lt contains a broad range Of sexual scenarios ， but is primarily focused on voyeurism and"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  375,
+                                                                                            "y":  453,
+                                                                                            "w":  530,
+                                                                                            "h":  20,
+                                                                                            "text":  "The sexual encounter scenes are avoidable and can be skipped."
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  402,
+                                                                                            "y":  483,
+                                                                                            "w":  476,
+                                                                                            "h":  20,
+                                                                                            "text":  "AII characters are fictional and are over 18 years 0f age."
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  534,
+                                                                                            "y":  557,
+                                                                                            "w":  28,
+                                                                                            "h":  13,
+                                                                                            "text":  "@uit"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  705,
+                                                                                            "y":  557,
+                                                                                            "w":  53,
+                                                                                            "h":  10,
+                                                                                            "text":  "Continue"
+                                                                                        }
+                                                                                    ]
+                                                                      },
+                                                               "en":  {
+                                                                          "lang":  "en-US",
+                                                                          "rc":  0,
+                                                                          "text":  "Bastion v6d • Win Attention! This game is intended FOR ADULTS ONLY! You must be over the age of 18 to continue past this point. It contains a broad range of sexual scenarios, but is primarily focused on voyeurism and N TR. The sexual encounter scenes are avoidable and can be skipped. All characters are fictional and are over 18 years of age. Quit Continue",
+                                                                          "boxes":  [
+                                                                                        {
+                                                                                            "x":  35,
+                                                                                            "y":  8,
+                                                                                            "w":  112,
+                                                                                            "h":  9,
+                                                                                            "text":  "Bastion v6d • Win"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  581,
+                                                                                            "y":  264,
+                                                                                            "w":  119,
+                                                                                            "h":  24,
+                                                                                            "text":  "Attention!"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  435,
+                                                                                            "y":  363,
+                                                                                            "w":  411,
+                                                                                            "h":  20,
+                                                                                            "text":  "This game is intended FOR ADULTS ONLY!"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  386,
+                                                                                            "y":  393,
+                                                                                            "w":  509,
+                                                                                            "h":  20,
+                                                                                            "text":  "You must be over the age of 18 to continue past this point."
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  240,
+                                                                                            "y":  423,
+                                                                                            "w":  801,
+                                                                                            "h":  20,
+                                                                                            "text":  "It contains a broad range of sexual scenarios, but is primarily focused on voyeurism and N TR."
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  375,
+                                                                                            "y":  453,
+                                                                                            "w":  530,
+                                                                                            "h":  20,
+                                                                                            "text":  "The sexual encounter scenes are avoidable and can be skipped."
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  402,
+                                                                                            "y":  483,
+                                                                                            "w":  476,
+                                                                                            "h":  20,
+                                                                                            "text":  "All characters are fictional and are over 18 years of age."
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  534,
+                                                                                            "y":  557,
+                                                                                            "w":  28,
+                                                                                            "h":  13,
+                                                                                            "text":  "Quit"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  705,
+                                                                                            "y":  557,
+                                                                                            "w":  53,
+                                                                                            "h":  10,
+                                                                                            "text":  "Continue"
+                                                                                        }
+                                                                                    ]
+                                                                      }
+                                                           }
+                                               }
+                                }
+               },
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  0,
+                                "window":  {
+                                               "hwnd":  "0x1590B38",
+                                               "hwndValue":  22612792,
+                                               "pid":  38544,
+                                               "process":  "GTBox",
+                                               "title":  "GTBox · Bastion v6d - Win",
+                                               "cls":  "HwndWrapper[GTBox;;741cf37d-de6e-4bd3-8080-1ba4676e2275]",
+                                               "visible":  true,
+                                               "enabled":  true,
+                                               "iconic":  false,
+                                               "zoomed":  false,
+                                               "isTopLevel":  true,
+                                               "parent":  "0x0",
+                                               "owner":  "0x6A08E4",
+                                               "style":  "0x160F0000",
+                                               "exStyle":  "0x00040100",
+                                               "rect":  [
+                                                            320,
+                                                            110,
+                                                            1280,
+                                                            860
+                                                        ],
+                                               "client":  [
+                                                              0,
+                                                              0,
+                                                              1280,
+                                                              860
+                                                          ],
+                                               "clientScreen":  [
+                                                                    320,
+                                                                    110,
+                                                                    1280,
+                                                                    860
+                                                                ]
+                                           }
+                            }
+                        ],
+    "hiddenTopWindows":  [
+                             {
+                                 "t":  1.12,
+                                 "kind":  "overlay",
+                                 "window":  {
+                                                "hwnd":  "0xEA0198",
+                                                "hwndValue":  15335832,
+                                                "pid":  38544,
+                                                "process":  "GTBox",
+                                                "title":  "GTBox 覆盖层",
+                                                "cls":  "HwndWrapper[GTBox;;ef60d054-4d35-4968-8d86-2c31904688cc]",
+                                                "visible":  true,
+                                                "enabled":  true,
+                                                "iconic":  false,
+                                                "zoomed":  false,
+                                                "isTopLevel":  true,
+                                                "parent":  "0x0",
+                                                "owner":  "0x1590B38",
+                                                "style":  "0x16080000",
+                                                "exStyle":  "0x00080000",
+                                                "rect":  [
+                                                             1514,
+                                                             194,
+                                                             64,
+                                                             44
+                                                         ],
+                                                "client":  [
+                                                               0,
+                                                               0,
+                                                               64,
+                                                               44
+                                                           ],
+                                                "clientScreen":  [
+                                                                     1514,
+                                                                     194,
+                                                                     64,
+                                                                     44
+                                                                 ]
+                                            }
+                             }
+                         ],
+    "processes":  [
+                      {
+                          "pid":  40008,
+                          "ppid":  38544,
+                          "name":  "Bastion.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\Bastion.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\Bastion.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+                          "created":  "12/21/2026 17:00:57",
+                          "firstSeenSec":  1.12,
+                          "lastSeenSec":  32.6
+                      },
+                      {
+                          "pid":  40680,
+                          "ppid":  40008,
+                          "name":  "UnityCrashHandler64.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\UnityCrashHandler64.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\UnityCrashHandler64.exe\" --attach 40008 3046490312704",
+                          "created":  "12/21/2026 17:00:57",
+                          "firstSeenSec":  1.12,
+                          "lastSeenSec":  32.6
+                      }
+                  ],
+    "gameProcessCounts":  [
+                              {
+                                  "t":  0,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  1.12,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  2.08,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  3.52,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  5.73,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  7.29,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  8.29,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  9.25,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  10.24,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  11.18,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  12.12,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  13.05,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  13.97,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  14.95,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  15.88,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  16.81,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  17.78,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  18.75,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  19.7,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  20.63,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  21.66,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  22.73,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  23.74,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  24.62,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  25.48,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  26.41,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  27.32,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  28.21,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  29.1,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  29.95,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  30.86,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  31.74,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              },
+                              {
+                                  "t":  32.6,
+                                  "pids":  [
+                                               40008,
+                                               40680
+                                           ]
+                              }
+                          ],
+    "embedded":  {
+                     "atSec":  2.08,
+                     "window":  {
+                                    "hwndValue":  1379466,
+                                    "hwnd":  "0x150C8A",
+                                    "pid":  40008,
+                                    "tid":  42884,
+                                    "cls":  "UnityWndClass",
+                                    "title":  "Bastion",
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "zoomed":  false,
+                                    "enabled":  true,
+                                    "topLevel":  false,
+                                    "depth":  2,
+                                    "parent":  "0x160CB2",
+                                    "owner":  "0x0",
+                                    "rootOwner":  "0x1590B38",
+                                    "style":  "0x56000000",
+                                    "exStyle":  "0x00000000",
+                                    "rect":  [
+                                                 321,
+                                                 140,
+                                                 1280,
+                                                 750
+                                             ],
+                                    "client":  [
+                                                   1280,
+                                                   750
+                                               ],
+                                    "clientOrigin":  [
+                                                         321,
+                                                         140
+                                                     ],
+                                    "aspect":  1.7066666666666668,
+                                    "clientAspect":  1.7066666666666668
+                                }
+                 },
+    "timeline":  [
+                     "17:00:48.729 验收 H 安装版：H:\\Game\\Other\\GTBox\\GTBox.exe | ProductVersion=1.87.22+b6991bd6d949c358149ad663421358d80890a123 | FileVersion=1.87.22.0 | SHA256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF",
+                     "17:00:50.600 实际启动进程 PID=38544 path=\u0027H:\\Game\\Other\\GTBox\\GTBox.exe\u0027 sha256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF pathIsHInstall=True data=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\data\\bastion-h18722 APPDATA=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\bastion-h18722\\AppData\\Roaming TEMP=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\bastion-h18722\\Temp",
+                     "17:00:52.081 主窗出现 t+1.4s：hwnd=0x6A08E4 pid=38544(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;531d8f8d-904e-4838-8da4-8167bfff26db]\u0027 title=\u0027GTBox — 游戏翻译工作台\u0027 parent=0x0",
+                     "17:00:55.471 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译",
+                     "17:00:56.292 UIA 点击「注入运行」=True",
+                     "17:00:57.130 t+0.00s GTBox 宿主顶层窗口：hwnd=0x1590B38 pid=38544(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;741cf37d-de6e-4bd3-8080-1ba4676e2275]\u0027 title=\u0027GTBox · Bastion v6d - Win\u0027 parent=0x0",
+                     "17:00:57.182 宿主窗口出现 t+0.00s hwnd=0x1590B38",
+                     "17:00:57.795 t+1.12s 游戏/启动器进程出现：PID=40008 parent=38544 name=\u0027Bastion.exe\u0027 path=\u0027E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\Bastion.exe\u0027 cmd=\u0027\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\Bastion.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711\u0027",
+                     "17:00:57.800 t+1.12s 游戏/启动器进程出现：PID=40680 parent=40008 name=\u0027UnityCrashHandler64.exe\u0027 path=\u0027E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\UnityCrashHandler64.exe\u0027 cmd=\u0027\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\UnityCrashHandler64.exe\" --attach 40008 3046490312704\u0027",
+                     "17:00:58.224 t+1.12s 覆盖层：hwnd=0xEA0198 pid=38544(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class=\u0027HwndWrapper[GTBox;;ef60d054-4d35-4968-8d86-2c31904688cc]\u0027 title=\u0027GTBox 覆盖层\u0027 parent=0x0",
+                     "17:00:59.690 t+2.08s 宿主内出现游戏子窗口：    SUB hwnd=0x150C8A pid=40008 tid=42884 cls=\u0027UnityWndClass\u0027 title=\u0027Bastion\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x160CB2 owner=0x0 rootOwner=0x1590B38 style=0x56000000 ex=0x00000000 rect=321,140,1280,750 client=1280x750 clientOrigin=321,140",
+                     "17:01:32.889 [observed] t+36.58s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=66.39 stdLuma=76.98 darkRatio=0 nearWhite=0 colors=91",
+                     "17:01:32.899 [observed] OCR-zh(len=378)=Bastion v6d - Win 已 酐 丿 ： 父 二 0x15 日 0 2 〕 Attention. This game is intended FOR ADLILTS ONLY! You must be over the age of 18 to continue past this point. lt contains a broad range Of sexual scenarios ， but is primarily focused on voyeurism and The sexual encounter scenes are avoidable and can be skipped. AII characters are fictional and are over 18 years 0f age. @uit Continue",
+                     "17:01:32.908 [observed] OCR-en(len=357)=Bastion v6d • Win Attention! This game is intended FOR ADULTS ONLY! You must be over the age of 18 to continue past this point. It contains a broad range of sexual scenarios, but is primarily focused on voyeurism and N TR. The sexual encounter scenes are avoidable and can be skipped. All characters are fictional and are over 18 years of age. Quit Continue",
+                     "17:01:32.915   [observed] hostdesc   SUB hwnd=0x160CB2 pid=38544 tid=40020 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x1590B38 owner=0x0 rootOwner=0x1590B38 style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "17:01:33.080 GTBox 日志关键行（关闭前）：\n[17:00:56] INFO  [接管检查] 扫描 263 个进程，可读路径 247，同名 0，未命中 Bastion.exe\n[17:00:56] INFO  [启动器追踪] 启动前快照：可见进程 263 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）\n[17:00:57] INFO  [启动器追踪] 发现本次新出现的同根进程 PID=40680 parent=40008 路径=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\UnityCrashHandler64.exe → 计入本次启动归属（用于接管/清理）\n[17:00:58] INFO  嵌入宽高比：客户区 1.778，窗口 1.707，启动 1.778 → 按设计比例等比处理",
+                     "17:01:34.276 关闭测试：host-UIA-关闭 0x1590B38 sent=True；隔离游戏进程=40008,40680",
+                     "17:01:38.876 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg=\u0027GTBox — 游戏翻译工作台\u0027 pid=38544",
+                     "17:01:38.880 关闭观察毫秒：gameGoneMs=1308 hostGoneMs=1308 mainForegroundMs=1308",
+                     "17:01:39.282 finally 清理本次验收 GTBox PID=38544"
+                 ],
+    "close":  {
+                  "hostHwnd":  "0x1590B38",
+                  "hostHwnds":  [
+                                    22612792
+                                ],
+                  "gamePidsBeforeClose":  [
+                                              40008,
+                                              40680
+                                          ],
+                  "appStillAliveBeforeClose":  true,
+                  "action":  "host-UIA-关闭 0x1590B38",
+                  "sent":  true,
+                  "actionAt":  "2026-12-21T17:01:34.2756545+08:00",
+                  "observeMs":  2337,
+                  "gameGoneMs":  1308,
+                  "hostGoneMs":  1308,
+                  "mainForegroundMs":  1308,
+                  "samples":  [
+                                  {
+                                      "ms":  410,
+                                      "liveGamePids":  [
+                                                           40680
+                                                       ],
+                                      "hostAlive":  true,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  false,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0x18081A"
+                                  },
+                                  {
+                                      "ms":  1313,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0x6A08E4"
+                                  }
+                              ],
+                  "returnedToMain":  true,
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true,
+                                    "rect":  [
+                                                 320,
+                                                 110,
+                                                 1280,
+                                                 860
+                                             ]
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x6A08E4",
+                                          "pid":  38544,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "mainButtonsAfterCount":  18
+              },
+    "after":  {
+                  "observedAt":  "2026-12-21T17:01:37.1305079+08:00",
+                  "appAlive":  true,
+                  "appPid":  38544,
+                  "appPath":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                  "oldHostWindowsAlive":  [
+
+                                          ],
+                  "hostVisibleTitles":  [
+
+                                        ],
+                  "residualGameProcesses":  [
+
+                                            ]
+              },
+    "finally":  {
+                    "at":  "2026-12-21T17:01:38.8830373+08:00",
+                    "killedGamePids":  [
+
+                                       ],
+                    "killedAppPid":  38544
+                },
+    "error":  "",
+    "status":  "observed",
+    "host":  {
+                 "hwnd":  "0x1590B38",
+                 "hwndValue":  22612792,
+                 "pid":  38544,
+                 "process":  "GTBox",
+                 "title":  "GTBox · Bastion v6d - Win",
+                 "cls":  "HwndWrapper[GTBox;;741cf37d-de6e-4bd3-8080-1ba4676e2275]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x6A08E4",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "observedAtSec":  32.6,
+    "wait":  {
+                 "elapsedSec":  36.76,
+                 "hostAtSec":  0,
+                 "observedAtSec":  32.6,
+                 "observed":  true
+             },
+    "logKeyLines":  [
+                        "[17:00:56] INFO  [接管检查] 扫描 263 个进程，可读路径 247，同名 0，未命中 Bastion.exe",
+                        "[17:00:56] INFO  [启动器追踪] 启动前快照：可见进程 263 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）",
+                        "[17:00:57] INFO  [启动器追踪] 发现本次新出现的同根进程 PID=40680 parent=40008 路径=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\bastion\\UnityCrashHandler64.exe → 计入本次启动归属（用于接管/清理）",
+                        "[17:00:58] INFO  嵌入宽高比：客户区 1.778，窗口 1.707，启动 1.778 → 按设计比例等比处理"
+                    ],
+    "finalResidual":  [
+
+                      ],
+    "finishedAt":  "2026-12-21T17:01:39.6807735+08:00"
+}

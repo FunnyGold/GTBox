@@ -644,6 +644,31 @@ public partial class RuntimeHostWindow : Window
                 }
                 catch (Exception ex) { Log("MV 存档桥挂接失败（继续运行）：" + ex.Message); }
             }
+            if (_plan.Mode == RuntimeHostMode.StaticHttp && !string.IsNullOrWhiteSpace(_plan.ServeRoot))
+            {
+                var nwShim = MvMzInjector.BuildWebViewNwProcessShim(_plan.ServeRoot!);
+                if (nwShim is not null)
+                {
+                    try
+                    {
+                        await web.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(nwShim);
+                        if (!ReferenceEquals(_web, web)) return;
+                        Log("MZ NW 兼容垫片已挂接：process.env（不伪造 require/greenworks）");
+                    }
+                    catch (Exception ex) { Log("MZ NW 兼容垫片挂接失败（继续运行）：" + ex.Message); }
+                }
+            }
+            if (_plan.Mode == RuntimeHostMode.StaticHttp &&
+                string.Equals(_game.EngineId, "mz", StringComparison.OrdinalIgnoreCase))
+            {
+                try
+                {
+                    await web.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(MvMzInjector.WebViewMzStretchShim);
+                    if (!ReferenceEquals(_web, web)) return;
+                    Log("MZ 自适应缩放垫片已挂接：宿主视口内等比 fit");
+                }
+                catch (Exception ex) { Log("MZ 自适应缩放垫片挂接失败（继续运行）：" + ex.Message); }
+            }
             web.Visibility = Visibility.Visible;
             Log("WebView2 " + env.BrowserVersionString);
 

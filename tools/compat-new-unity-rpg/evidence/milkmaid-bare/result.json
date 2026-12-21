@@ -1,0 +1,1004 @@
+{
+    "key":  "milkmaid",
+    "tag":  "bare",
+    "at":  "2026-12-21T16:29:51.7919115+08:00",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\milkmaid-bare",
+    "observeSec":  34,
+    "screen":  {
+                   "bounds":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                   "workingArea":  [
+                                       0,
+                                       0,
+                                       1920,
+                                       1080
+                                   ],
+                   "primary":  true,
+                   "deviceName":  "\\\\.\\DISPLAY1"
+               },
+    "launcher":  {
+                     "pid":  40028,
+                     "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe",
+                     "fileVersion":  "0.48.4",
+                     "productVersion":  "0.48.4",
+                     "fileDescription":  "nwjs"
+                 },
+    "processes":  [
+                      {
+                          "pid":  41652,
+                          "ppid":  40028,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1728,6342629577707056043,9820345720275974081,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\milkmaid-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --mojo-platform-channel-handle=2872 /prefetch:1",
+                          "created":  "12/21/2026 16:29:54",
+                          "firstSeenSec":  4.03,
+                          "lastSeenSec":  33.26,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  38628,
+                          "ppid":  40028,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --field-trial-handle=1728,6342629577707056043,9820345720275974081,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\milkmaid-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\" --mojo-platform-channel-handle=2376 /prefetch:8",
+                          "created":  "12/21/2026 16:29:54",
+                          "firstSeenSec":  4.03,
+                          "lastSeenSec":  33.26,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  35904,
+                          "ppid":  40028,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1728,6342629577707056043,9820345720275974081,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\milkmaid-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --mojo-platform-channel-handle=2812 /prefetch:1",
+                          "created":  "12/21/2026 16:29:54",
+                          "firstSeenSec":  4.03,
+                          "lastSeenSec":  33.26,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  30448,
+                          "ppid":  40028,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe",
+                          "cmd":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\milkmaid-bare\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\milkmaid-bare\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\milkmaid-bare\\AppData\\Local\\rmmz-game\\User Data\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x288,0x28c,0x290,0x264,0x294,0x7ffdd2ad6ec8,0x7ffdd2ad6ed8,0x7ffdd2ad6ee8",
+                          "created":  "12/21/2026 16:29:53",
+                          "firstSeenSec":  1.74,
+                          "lastSeenSec":  33.26,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  40876,
+                          "ppid":  40028,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe\" --type=gpu-process --field-trial-handle=1728,6342629577707056043,9820345720275974081,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\milkmaid-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\" --start-stack-profiler --gpu-preferences=MAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAQAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAA= --mojo-platform-channel-handle=1772 /prefetch:2",
+                          "created":  "12/21/2026 16:29:54",
+                          "firstSeenSec":  4.03,
+                          "lastSeenSec":  33.26,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  30256,
+                          "ppid":  40028,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe\" --type=utility --utility-sub-type=chrome.mojom.UtilWin --field-trial-handle=1728,6342629577707056043,9820345720275974081,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\milkmaid-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\" --mojo-platform-channel-handle=4124 /prefetch:8",
+                          "created":  "12/21/2026 16:30:06",
+                          "firstSeenSec":  15.39,
+                          "lastSeenSec":  27.56,
+                          "alive":  false,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  30852,
+                          "ppid":  40028,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1728,6342629577707056043,9820345720275974081,131072 --lang=zh-CN --service-sandbox-type=network --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\milkmaid-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\" --mojo-platform-channel-handle=2072 /prefetch:8",
+                          "created":  "12/21/2026 16:29:54",
+                          "firstSeenSec":  4.03,
+                          "lastSeenSec":  33.26,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  40028,
+                          "ppid":  39596,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe\"",
+                          "created":  "12/21/2026 16:29:51",
+                          "firstSeenSec":  0,
+                          "lastSeenSec":  33.26,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  39536,
+                          "ppid":  40028,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --field-trial-handle=1728,6342629577707056043,9820345720275974081,131072 --lang=zh-CN --service-sandbox-type=audio --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\milkmaid-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\" --mojo-platform-channel-handle=3952 /prefetch:8",
+                          "created":  "12/21/2026 16:29:59",
+                          "firstSeenSec":  8.46,
+                          "lastSeenSec":  33.26,
+                          "alive":  true,
+                          "exitCode":  null
+                      }
+                  ],
+    "windowsSeen":  [
+                        {
+                            "t":  1.74,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x30CB4",
+                                           "pid":  40028,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.74,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x560890",
+                                           "pid":  40028,
+                                           "process":  "Game",
+                                           "cls":  "NWJS_StatusTrayWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.74,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xA0D68",
+                                           "pid":  40028,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_SystemMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.74,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x1A08C4",
+                                           "pid":  40028,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x06CF0000",
+                                           "rect":  [
+                                                        104,
+                                                        104,
+                                                        1440,
+                                                        789
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1424,
+                                                          750
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.74,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x910892",
+                                           "pid":  40028,
+                                           "process":  "Game",
+                                           "cls":  "Base_PowerMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.74,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x240B18",
+                                           "pid":  40028,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x910892",
+                                           "owner":  "0x910892",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.74,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x3A0BF2",
+                                           "pid":  30448,
+                                           "process":  "Game",
+                                           "cls":  "crashpad_SessionEndWatcher",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.74,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x540BAA",
+                                           "pid":  30448,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x3A0BF2",
+                                           "owner":  "0x3A0BF2",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.11,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x6109DA",
+                                           "pid":  40028,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "title":  "rmmz-game",
+                                           "visible":  true,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x16CF0000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        1920,
+                                                        1080
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1904,
+                                                          1072
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.11,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x1A0C80",
+                                           "pid":  40028,
+                                           "process":  "Game",
+                                           "cls":  "Static",
+                                           "title":  "GroupyListen40028",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000001",
+                                           "rect":  [
+                                                        -16000,
+                                                        -16000,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.11,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x9908F6",
+                                           "pid":  40028,
+                                           "process":  "Game",
+                                           "cls":  "MSCTFIME UI",
+                                           "title":  "MSCTFIME UI",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x240B18",
+                                           "owner":  "0x240B18",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.11,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x11D0810",
+                                           "pid":  40028,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x1A0C80",
+                                           "owner":  "0x1A0C80",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.11,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x330856",
+                                           "pid":  40876,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.11,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x15D0C7A",
+                                           "pid":  40876,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x330856",
+                                           "owner":  "0x330856",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        }
+                    ],
+    "captures":  [
+                     {
+                         "stage":  "a-early",
+                         "t":  5.11,
+                         "hwnd":  "0x6109DA",
+                         "pid":  40028,
+                         "title":  "rmmz-game",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      0,
+                                      0,
+                                      1920,
+                                      1080
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1904,
+                                        1072
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1920,
+                                        "height":  1080,
+                                        "meanLuma":  1.83,
+                                        "stdLuma":  10.38,
+                                        "darkRatio":  0.9557,
+                                        "nearWhiteRatio":  0.0003,
+                                        "distinctColors":  19,
+                                        "aspect":  1.7778
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "rmmz-game FunnyGold GTA HHHHHH",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  14,
+                                                                  "w":  69,
+                                                                  "h":  9,
+                                                                  "text":  "rmmz-game"
+                                                              },
+                                                              {
+                                                                  "x":  52,
+                                                                  "y":  351,
+                                                                  "w":  93,
+                                                                  "h":  20,
+                                                                  "text":  "FunnyGold"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  392,
+                                                                  "w":  122,
+                                                                  "h":  15,
+                                                                  "text":  "GTA HHHHHH"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "rmmz-game FunnyGoId GTA HHHHHH",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  14,
+                                                                  "w":  69,
+                                                                  "h":  9,
+                                                                  "text":  "rmmz-game"
+                                                              },
+                                                              {
+                                                                  "x":  52,
+                                                                  "y":  351,
+                                                                  "w":  93,
+                                                                  "h":  20,
+                                                                  "text":  "FunnyGoId"
+                                                              },
+                                                              {
+                                                                  "x":  51,
+                                                                  "y":  392,
+                                                                  "w":  122,
+                                                                  "h":  15,
+                                                                  "text":  "GTA HHHHHH"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          40028,
+                                          30448,
+                                          40876,
+                                          30852,
+                                          38628,
+                                          35904,
+                                          41652
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\milkmaid-bare\\03-a-early.png"
+                     },
+                     {
+                         "stage":  "b-mid",
+                         "t":  9.36,
+                         "hwnd":  "0x6109DA",
+                         "pid":  40028,
+                         "title":  "rmmz-game",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      0,
+                                      0,
+                                      1920,
+                                      1080
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1904,
+                                        1072
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1920,
+                                        "height":  1080,
+                                        "meanLuma":  122.8,
+                                        "stdLuma":  47.03,
+                                        "darkRatio":  0.0477,
+                                        "nearWhiteRatio":  0.0005,
+                                        "distinctColors":  555,
+                                        "aspect":  1.7778
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "0 · q 土 6V nnYGold A HHHHHH",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  679,
+                                                                  "y":  48,
+                                                                  "w":  458,
+                                                                  "h":  118,
+                                                                  "text":  "0 · q 土 6V"
+                                                              },
+                                                              {
+                                                                  "x":  73,
+                                                                  "y":  351,
+                                                                  "w":  72,
+                                                                  "h":  20,
+                                                                  "text":  "nnYGold"
+                                                              },
+                                                              {
+                                                                  "x":  72,
+                                                                  "y":  392,
+                                                                  "w":  101,
+                                                                  "h":  15,
+                                                                  "text":  "A HHHHHH"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "rmmz-game o.q.1.6v nnyGold A HHHHHH",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  14,
+                                                                  "w":  69,
+                                                                  "h":  9,
+                                                                  "text":  "rmmz-game"
+                                                              },
+                                                              {
+                                                                  "x":  679,
+                                                                  "y":  48,
+                                                                  "w":  458,
+                                                                  "h":  118,
+                                                                  "text":  "o.q.1.6v"
+                                                              },
+                                                              {
+                                                                  "x":  73,
+                                                                  "y":  351,
+                                                                  "w":  72,
+                                                                  "h":  20,
+                                                                  "text":  "nnyGold"
+                                                              },
+                                                              {
+                                                                  "x":  72,
+                                                                  "y":  392,
+                                                                  "w":  101,
+                                                                  "h":  15,
+                                                                  "text":  "A HHHHHH"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          40028,
+                                          30448,
+                                          40876,
+                                          30852,
+                                          38628,
+                                          35904,
+                                          41652,
+                                          39536
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\milkmaid-bare\\03-b-mid.png"
+                     },
+                     {
+                         "stage":  "c-late",
+                         "t":  18.46,
+                         "hwnd":  "0x6109DA",
+                         "pid":  40028,
+                         "title":  "rmmz-game",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      0,
+                                      0,
+                                      1920,
+                                      1080
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1904,
+                                        1072
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1920,
+                                        "height":  1080,
+                                        "meanLuma":  161.62,
+                                        "stdLuma":  65.97,
+                                        "darkRatio":  0.0477,
+                                        "nearWhiteRatio":  0.0777,
+                                        "distinctColors":  975,
+                                        "aspect":  1.7778
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          40028,
+                                          30448,
+                                          40876,
+                                          30852,
+                                          38628,
+                                          35904,
+                                          41652,
+                                          39536,
+                                          30256
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\milkmaid-bare\\03-c-late.png"
+                     },
+                     {
+                         "stage":  "d-final",
+                         "t":  30.19,
+                         "hwnd":  "0x6109DA",
+                         "pid":  40028,
+                         "title":  "rmmz-game",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      0,
+                                      0,
+                                      1920,
+                                      1080
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1904,
+                                        1072
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1920,
+                                        "height":  1080,
+                                        "meanLuma":  161.47,
+                                        "stdLuma":  66.15,
+                                        "darkRatio":  0.0477,
+                                        "nearWhiteRatio":  0.078,
+                                        "distinctColors":  973,
+                                        "aspect":  1.7778
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "COO",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  1024,
+                                                                  "y":  785,
+                                                                  "w":  61,
+                                                                  "h":  43,
+                                                                  "text":  "COO"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          40028,
+                                          30448,
+                                          40876,
+                                          30852,
+                                          38628,
+                                          35904,
+                                          41652,
+                                          39536
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\milkmaid-bare\\03-d-final.png"
+                     }
+                 ],
+    "timeline":  [
+
+                 ],
+    "finalProcesses":  [
+                           {
+                               "ProcessId":  40028,
+                               "ParentProcessId":  39596,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe\""
+                           },
+                           {
+                               "ProcessId":  30448,
+                               "ParentProcessId":  40028,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe",
+                               "CommandLine":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\milkmaid-bare\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\milkmaid-bare\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\milkmaid-bare\\AppData\\Local\\rmmz-game\\User Data\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x288,0x28c,0x290,0x264,0x294,0x7ffdd2ad6ec8,0x7ffdd2ad6ed8,0x7ffdd2ad6ee8"
+                           },
+                           {
+                               "ProcessId":  40876,
+                               "ParentProcessId":  40028,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe\" --type=gpu-process --field-trial-handle=1728,6342629577707056043,9820345720275974081,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\milkmaid-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\" --start-stack-profiler --gpu-preferences=MAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAQAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAA= --mojo-platform-channel-handle=1772 /prefetch:2"
+                           },
+                           {
+                               "ProcessId":  30852,
+                               "ParentProcessId":  40028,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1728,6342629577707056043,9820345720275974081,131072 --lang=zh-CN --service-sandbox-type=network --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\milkmaid-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\" --mojo-platform-channel-handle=2072 /prefetch:8"
+                           },
+                           {
+                               "ProcessId":  38628,
+                               "ParentProcessId":  40028,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --field-trial-handle=1728,6342629577707056043,9820345720275974081,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\milkmaid-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\" --mojo-platform-channel-handle=2376 /prefetch:8"
+                           },
+                           {
+                               "ProcessId":  35904,
+                               "ParentProcessId":  40028,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1728,6342629577707056043,9820345720275974081,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\milkmaid-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --mojo-platform-channel-handle=2812 /prefetch:1"
+                           },
+                           {
+                               "ProcessId":  41652,
+                               "ParentProcessId":  40028,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1728,6342629577707056043,9820345720275974081,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\milkmaid-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --mojo-platform-channel-handle=2872 /prefetch:1"
+                           },
+                           {
+                               "ProcessId":  39536,
+                               "ParentProcessId":  40028,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\\Game.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --field-trial-handle=1728,6342629577707056043,9820345720275974081,131072 --lang=zh-CN --service-sandbox-type=audio --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\milkmaid-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\milkmaid\" --mojo-platform-channel-handle=3952 /prefetch:8"
+                           }
+                       ],
+    "error":  "",
+    "observeActualSec":  34.13,
+    "rootExitAtSec":  -1,
+    "rootExitCode":  null,
+    "cleanupKilled":  [
+                          40028,
+                          30448,
+                          40876
+                      ],
+    "finishedAt":  "2026-12-21T16:30:26.8718285+08:00"
+}

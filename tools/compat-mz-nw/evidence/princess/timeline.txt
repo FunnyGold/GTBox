@@ -1,0 +1,18 @@
+18:15:01.853 验收 H 安装版：E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\work-mz-nw-finish\artifacts\bin\GTBox.App\debug\GTBox.exe | ProductVersion=1.87.22+d2a2ea92fa920039184a042d07e966de5aab5650 | FileVersion=1.87.22.0 | SHA256=056EEF40DC78E01281C355D50FD2F8D31C30FA36F0C104E4CD58859794FF90CB
+18:15:02.596 实际启动进程 PID=39636 path='E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\work-mz-nw-finish\artifacts\bin\GTBox.App\debug\GTBox.exe' sha256=056EEF40DC78E01281C355D50FD2F8D31C30FA36F0C104E4CD58859794FF90CB pathIsHInstall=True data=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\mznw-finish\data\princess-f-mznwfinish APPDATA=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\mznw-finish\home\princess-f-mznwfinish\AppData\Roaming TEMP=E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\mznw-finish\home\princess-f-mznwfinish\Temp
+18:15:04.480 主窗出现 t+1.9s：hwnd=0x15D0AB0 pid=39636(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;2fd831f2-d3c1-4cf0-9c6f-e3385c1e54c7]' title='GTBox — 游戏翻译工作台' parent=0x0
+18:15:07.964 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+18:15:08.783 UIA 点击「注入运行」=True
+18:15:10.722 t+0.89s 覆盖层：hwnd=0x650D32 pid=39636(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;4a788a48-be8a-4747-9eeb-f48d8a5fe3be]' title='GTBox 覆盖层' parent=0x0
+18:15:10.729 t+0.89s GTBox 宿主顶层窗口：hwnd=0x7C0BC2 pid=39636(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;5336a3e1-5472-4da2-95e4-174315636f12]' title='GTBox · [RPG.AI汉化] 连公主大人也能做到' parent=0x0
+18:15:10.731 宿主窗口出现 t+0.89s hwnd=0x7C0BC2
+18:15:54.897 [observed] t+46.09s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=144.3 stdLuma=90.48 darkRatio=0.176 nearWhite=0.1347 colors=1761
+18:15:54.919 [observed] OCR-zh(len=77)=0 [RPG.AI}R 化 ] 连 公 主 大 人 也 能 到 ， 百 ， 了 一 亟 也 二 彐 一 一 厶 囗 丿 丆 亻 二 彐 一 才 丿 彐 冫
+18:15:54.924 [observed] OCR-en(len=8)=iJ-n eff
+18:15:54.936   [observed] hostdesc   SUB hwnd=0x770C48 pid=39636 tid=37552 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x7C0BC2 owner=0x0 rootOwner=0x7C0BC2 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+18:15:54.940   [observed] hostdesc     SUB hwnd=0xA509DA pid=39636 tid=37552 cls='Chrome_WidgetWin_0' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x770C48 owner=0x0 rootOwner=0x7C0BC2 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+18:15:54.943   [observed] hostdesc         SUB hwnd=0x290CC2 pid=19788 tid=43972 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x170CB6 owner=0x0 rootOwner=0x7C0BC2 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+18:15:56.364 关闭测试：host-UIA-关闭 0x7C0BC2 sent=True；隔离游戏进程=
+18:15:59.950 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=39636
+18:15:59.952 关闭观察毫秒：gameGoneMs=443 hostGoneMs=445 mainForegroundMs=445
+18:16:00.332 finally 清理本次验收 GTBox PID=39636

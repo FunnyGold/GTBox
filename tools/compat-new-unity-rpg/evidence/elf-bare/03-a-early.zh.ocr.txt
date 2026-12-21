@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=催 工 步 丿 品 版
+BOX	38	9	108	11	催 工 步 丿 品 版

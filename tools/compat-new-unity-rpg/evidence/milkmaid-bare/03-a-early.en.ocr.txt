@@ -1,0 +1,5 @@
+ENGINE=en-US
+TEXT=rmmz-game FunnyGoId GTA HHHHHH
+BOX	34	14	69	9	rmmz-game
+BOX	52	351	93	20	FunnyGoId
+BOX	51	392	122	15	GTA HHHHHH

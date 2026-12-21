@@ -1,0 +1,6 @@
+ENGINE=zh-Hans-CN
+TEXT=0 [RPG] EIf Of HypnOlust ver2.O NeW Game Continue 0ptions
+BOX	10	5	215	16	0 [RPG] EIf Of HypnOlust ver2.O
+BOX	585	536	110	22	NeW Game
+BOX	585	572	110	21	Continue
+BOX	592	607	96	29	0ptions

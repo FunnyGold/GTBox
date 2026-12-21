@@ -1,0 +1,8 @@
+ENGINE=zh-Hans-CN
+TEXT=rmmz—game 囗 × q Whispe1 、 s ofthe Da1 、 K Elf New Game Continue Options
+BOX	42	5	69	10	rmmz—game
+BOX	757	18	57	12	囗 ×
+BOX	23	47	751	69	q Whispe1 、 s ofthe Da1 、 K Elf
+BOX	362	422	103	22	New Game
+BOX	361	465	102	23	Continue
+BOX	366	509	89	26	Options

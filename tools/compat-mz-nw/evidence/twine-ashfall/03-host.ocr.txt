@@ -1,0 +1,12 @@
+ENGINE=zh-Hans-CN
+TEXT=0 AshtaII RPG VO 生 6 生 4 ASHFALL - - 》 ． Ashfall RPG iS a survival hO or game for adults. lt contains graphic violence and gore, body “ or death ， disease, captivity ， sexual content between ul ， and references tO sexual violenæ and pregnancy resulting from it. Nothing explicit drawn, but t 》 祀 切 t matter iS ou 引 y and without flinching. ThiS is a work Of fiction_ Nothing here is advice and nothing here real- 《 AM OLDER, AND 丨 u DE 嗎 涨 0 里 立 # 亘 开
+BOX	10	5	144	16	0 AshtaII RPG VO 生 6 生 4
+BOX	116	128	641	81	ASHFALL -
+BOX	212	319	448	15	- 》 ． Ashfall RPG iS a survival hO or game for adults. lt contains
+BOX	135	344	541	14	graphic violence and gore, body “ or death ， disease, captivity ， sexual content
+BOX	135	369	510	14	between ul ， and references tO sexual violenæ and pregnancy resulting
+BOX	135	394	543	14	from it. Nothing explicit drawn, but t 》 祀 切 t matter iS ou 引 y and
+BOX	135	418	117	14	without flinching.
+BOX	135	459	440	11	ThiS is a work Of fiction_ Nothing here is advice and nothing here real-
+BOX	153	500	243	15	《 AM OLDER, AND 丨 u DE 嗎 涨 0
+BOX	1089	8	55	10	里 立 # 亘 开

@@ -1,0 +1,8 @@
+ENGINE=zh-Hans-CN
+TEXT=[RPG.E 中 ] Abyssal_ErOSion_vO.2.4 深 渊 侵 蚀 今 诅 咒 与 少 女 的 安 魂 曲 夺 Patreon 开 始 游 戏 按 任 意 键 继 续
+BOX	35	7	221	12	[RPG.E 中 ] Abyssal_ErOSion_vO.2.4
+BOX	355	195	561	150	深 渊 侵 蚀
+BOX	408	362	463	37	今 诅 咒 与 少 女 的 安 魂 曲 夺
+BOX	77	605	96	16	Patreon
+BOX	587	655	104	24	开 始 游 戏
+BOX	599	772	82	14	按 任 意 键 继 续

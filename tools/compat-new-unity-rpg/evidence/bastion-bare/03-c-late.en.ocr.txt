@@ -1,0 +1,12 @@
+ENGINE=en-US
+TEXT=FunnyGoId GTA HHHHHH Attention! This game is intended FOR ADULTS ONLY! You must be over the age of 18 to continue past this point. It contains a broad range of sexual scenarios, but is primarily focused on voyeurism and N TR. The sexual encounter scenes are avoidable and can be skipped. All characters are fictional and are over 18 years of age. Quit Continue
+BOX	52	351	93	20	FunnyGoId
+BOX	51	392	122	15	GTA HHHHHH
+BOX	842	192	238	46	Attention!
+BOX	544	387	834	40	This game is intended FOR ADULTS ONLY!
+BOX	442	446	1037	40	You must be over the age of 18 to continue past this point.
+BOX	139	505	1643	40	It contains a broad range of sexual scenarios, but is primarily focused on voyeurism and N TR.
+BOX	417	564	1088	40	The sexual encounter scenes are avoidable and can be skipped.
+BOX	471	623	980	40	All characters are fictional and are over 18 years of age.
+BOX	749	773	54	26	Quit
+BOX	1090	773	108	21	Continue

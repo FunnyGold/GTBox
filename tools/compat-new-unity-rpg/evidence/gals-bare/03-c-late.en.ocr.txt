@@ -1,0 +1,4 @@
+ENGINE=en-US
+TEXT=GALs Naughty Room Rabbit
+BOX	38	11	109	12	GALs Naughty Room
+BOX	415	366	81	27	Rabbit

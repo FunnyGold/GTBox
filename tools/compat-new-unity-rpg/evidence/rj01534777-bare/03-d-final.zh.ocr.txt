@@ -1,0 +1,8 @@
+ENGINE=zh-Hans-CN
+TEXT=0 An NTR Plan Even a Princess Can Pull 0 矸 vl ℃ 《 TL: DazedAnon 《 Cheats: F8 ncess Labyrint•h) 9 D,es 0 N ew 6ame Continue Options
+BOX	13	8	447	15	0 An NTR Plan Even a Princess Can Pull 0 矸 vl ℃ 《 TL: DazedAnon 《 Cheats: F8
+BOX	621	209	254	81	ncess
+BOX	300	361	372	36	Labyrint•h) 9 D,es 0
+BOX	235	708	106	20	N ew 6ame
+BOX	235	751	106	21	Continue
+BOX	241	795	93	27	Options

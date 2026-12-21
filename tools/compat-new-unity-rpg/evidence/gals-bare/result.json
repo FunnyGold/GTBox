@@ -1,0 +1,661 @@
+{
+    "key":  "gals",
+    "tag":  "bare",
+    "at":  "2026-12-21T16:41:32.0631591+08:00",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\GALs Naughty Room.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\gals-bare",
+    "observeSec":  38,
+    "screen":  {
+                   "bounds":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                   "workingArea":  [
+                                       0,
+                                       0,
+                                       1920,
+                                       1080
+                                   ],
+                   "primary":  true,
+                   "deviceName":  "\\\\.\\DISPLAY1"
+               },
+    "launcher":  {
+                     "pid":  40348,
+                     "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\GALs Naughty Room.exe",
+                     "fileVersion":  "6000.0.71.9468866",
+                     "productVersion":  "6000.0.71f1 (907bc2d768b5)",
+                     "fileDescription":  ""
+                 },
+    "processes":  [
+                      {
+                          "pid":  41988,
+                          "ppid":  40348,
+                          "name":  "UnityCrashHandler64.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\UnityCrashHandler64.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\UnityCrashHandler64.exe\" --attach 40348 2770062938112",
+                          "created":  "12/21/2026 16:41:34",
+                          "firstSeenSec":  2.53,
+                          "lastSeenSec":  37.34,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  40348,
+                          "ppid":  11940,
+                          "name":  "GALs Naughty Room.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\GALs Naughty Room.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\GALs Naughty Room.exe\"",
+                          "created":  "12/21/2026 16:41:32",
+                          "firstSeenSec":  0.01,
+                          "lastSeenSec":  37.34,
+                          "alive":  true,
+                          "exitCode":  null
+                      }
+                  ],
+    "windowsSeen":  [
+                        {
+                            "t":  5.02,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x740C30",
+                                           "pid":  40348,
+                                           "process":  "GALs Naughty Room",
+                                           "cls":  "UnityWndClass",
+                                           "title":  "GALs Naughty Room",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04CF0000",
+                                           "rect":  [
+                                                        208,
+                                                        208,
+                                                        320,
+                                                        240
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          304,
+                                                          201
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.02,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xA0DC0",
+                                           "pid":  40348,
+                                           "process":  "GALs Naughty Room",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x740C30",
+                                           "owner":  "0x740C30",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.65,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x740C30",
+                                           "pid":  40348,
+                                           "process":  "GALs Naughty Room",
+                                           "cls":  "UnityWndClass",
+                                           "title":  "GALs Naughty Room",
+                                           "visible":  true,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x14CF0000",
+                                           "rect":  [
+                                                        330,
+                                                        172,
+                                                        818,
+                                                        788
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          802,
+                                                          749
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.65,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xD30718",
+                                           "pid":  40348,
+                                           "process":  "GALs Naughty Room",
+                                           "cls":  "Static",
+                                           "title":  "GroupyListen40348",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000001",
+                                           "rect":  [
+                                                        -16000,
+                                                        -16000,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.65,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x110D14",
+                                           "pid":  40348,
+                                           "process":  "GALs Naughty Room",
+                                           "cls":  "MSCTFIME UI",
+                                           "title":  "MSCTFIME UI",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0xA0DC0",
+                                           "owner":  "0xA0DC0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.65,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x550C56",
+                                           "pid":  40348,
+                                           "process":  "GALs Naughty Room",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0xD30718",
+                                           "owner":  "0xD30718",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  12.66,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x740C30",
+                                           "pid":  40348,
+                                           "process":  "GALs Naughty Room",
+                                           "cls":  "UnityWndClass",
+                                           "title":  "GALs Naughty Room",
+                                           "visible":  true,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x14CF0000",
+                                           "rect":  [
+                                                        472,
+                                                        250,
+                                                        976,
+                                                        579
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          960,
+                                                          540
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        }
+                    ],
+    "captures":  [
+                     {
+                         "stage":  "a-early",
+                         "t":  5.65,
+                         "hwnd":  "0x740C30",
+                         "pid":  40348,
+                         "title":  "GALs Naughty Room",
+                         "cls":  "UnityWndClass",
+                         "rect":  [
+                                      330,
+                                      172,
+                                      818,
+                                      788
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        802,
+                                        749
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  818,
+                                        "height":  788,
+                                        "meanLuma":  35.73,
+                                        "stdLuma":  27.03,
+                                        "darkRatio":  0,
+                                        "nearWhiteRatio":  0.0103,
+                                        "distinctColors":  58,
+                                        "aspect":  1.0381
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "GALs № 些 Room M A D E W 丨 T H Unity",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  27,
+                                                                  "y":  19,
+                                                                  "w":  110,
+                                                                  "h":  13,
+                                                                  "text":  "GALs № 些 Room"
+                                                              },
+                                                              {
+                                                                  "x":  177,
+                                                                  "y":  379,
+                                                                  "w":  108,
+                                                                  "h":  26,
+                                                                  "text":  "M A D E"
+                                                              },
+                                                              {
+                                                                  "x":  185,
+                                                                  "y":  411,
+                                                                  "w":  101,
+                                                                  "h":  24,
+                                                                  "text":  "W 丨 T H"
+                                                              },
+                                                              {
+                                                                  "x":  449,
+                                                                  "y":  372,
+                                                                  "w":  174,
+                                                                  "h":  64,
+                                                                  "text":  "Unity"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "GALS Naughty Room MADE WITH Unity",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  27,
+                                                                  "y":  19,
+                                                                  "w":  110,
+                                                                  "h":  13,
+                                                                  "text":  "GALS Naughty Room"
+                                                              },
+                                                              {
+                                                                  "x":  177,
+                                                                  "y":  379,
+                                                                  "w":  108,
+                                                                  "h":  26,
+                                                                  "text":  "MADE"
+                                                              },
+                                                              {
+                                                                  "x":  185,
+                                                                  "y":  411,
+                                                                  "w":  101,
+                                                                  "h":  24,
+                                                                  "text":  "WITH"
+                                                              },
+                                                              {
+                                                                  "x":  449,
+                                                                  "y":  372,
+                                                                  "w":  174,
+                                                                  "h":  64,
+                                                                  "text":  "Unity"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          40348,
+                                          41988
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\gals-bare\\03-a-early.png"
+                     },
+                     {
+                         "stage":  "b-mid",
+                         "t":  9.66,
+                         "hwnd":  "0x740C30",
+                         "pid":  40348,
+                         "title":  "GALs Naughty Room",
+                         "cls":  "UnityWndClass",
+                         "rect":  [
+                                      330,
+                                      172,
+                                      818,
+                                      788
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        802,
+                                        749
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  976,
+                                        "height":  579,
+                                        "meanLuma":  190.26,
+                                        "stdLuma":  52.54,
+                                        "darkRatio":  0,
+                                        "nearWhiteRatio":  0.0004,
+                                        "distinctColors":  179,
+                                        "aspect":  1.6857
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "GALs Naughty Room 乩 仕 C 、",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  38,
+                                                                  "y":  11,
+                                                                  "w":  109,
+                                                                  "h":  12,
+                                                                  "text":  "GALs Naughty Room"
+                                                              },
+                                                              {
+                                                                  "x":  447,
+                                                                  "y":  366,
+                                                                  "w":  112,
+                                                                  "h":  26,
+                                                                  "text":  "乩 仕 C 、"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "GALs Naughty Room club",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  38,
+                                                                  "y":  11,
+                                                                  "w":  109,
+                                                                  "h":  12,
+                                                                  "text":  "GALs Naughty Room"
+                                                              },
+                                                              {
+                                                                  "x":  504,
+                                                                  "y":  368,
+                                                                  "w":  55,
+                                                                  "h":  24,
+                                                                  "text":  "club"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          40348,
+                                          41988
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\gals-bare\\03-b-mid.png"
+                     },
+                     {
+                         "stage":  "c-late",
+                         "t":  18.46,
+                         "hwnd":  "0x740C30",
+                         "pid":  40348,
+                         "title":  "GALs Naughty Room",
+                         "cls":  "UnityWndClass",
+                         "rect":  [
+                                      472,
+                                      250,
+                                      976,
+                                      579
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        960,
+                                        540
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  976,
+                                        "height":  579,
+                                        "meanLuma":  216.75,
+                                        "stdLuma":  61.18,
+                                        "darkRatio":  0,
+                                        "nearWhiteRatio":  0.4239,
+                                        "distinctColors":  193,
+                                        "aspect":  1.6857
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "GALs Naughty Room Äabkit CluK",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  38,
+                                                                  "y":  11,
+                                                                  "w":  109,
+                                                                  "h":  12,
+                                                                  "text":  "GALs Naughty Room"
+                                                              },
+                                                              {
+                                                                  "x":  415,
+                                                                  "y":  366,
+                                                                  "w":  145,
+                                                                  "h":  26,
+                                                                  "text":  "Äabkit CluK"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "GALs Naughty Room Rabbit",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  38,
+                                                                  "y":  11,
+                                                                  "w":  109,
+                                                                  "h":  12,
+                                                                  "text":  "GALs Naughty Room"
+                                                              },
+                                                              {
+                                                                  "x":  415,
+                                                                  "y":  366,
+                                                                  "w":  81,
+                                                                  "h":  27,
+                                                                  "text":  "Rabbit"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          40348,
+                                          41988
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\gals-bare\\03-c-late.png"
+                     },
+                     {
+                         "stage":  "d-final",
+                         "t":  30.28,
+                         "hwnd":  "0x740C30",
+                         "pid":  40348,
+                         "title":  "GALs Naughty Room",
+                         "cls":  "UnityWndClass",
+                         "rect":  [
+                                      472,
+                                      250,
+                                      976,
+                                      579
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        960,
+                                        540
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  976,
+                                        "height":  579,
+                                        "meanLuma":  216.79,
+                                        "stdLuma":  61.22,
+                                        "darkRatio":  0,
+                                        "nearWhiteRatio":  0.4266,
+                                        "distinctColors":  208,
+                                        "aspect":  1.6857
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "GALs Naughty Room 后 CluK 简 体 中 文",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  38,
+                                                                  "y":  11,
+                                                                  "w":  109,
+                                                                  "h":  12,
+                                                                  "text":  "GALs Naughty Room"
+                                                              },
+                                                              {
+                                                                  "x":  462,
+                                                                  "y":  366,
+                                                                  "w":  98,
+                                                                  "h":  26,
+                                                                  "text":  "后 CluK"
+                                                              },
+                                                              {
+                                                                  "x":  788,
+                                                                  "y":  521,
+                                                                  "w":  55,
+                                                                  "h":  15,
+                                                                  "text":  "简 体 中 文"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "GALs Naughty Room",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  38,
+                                                                  "y":  11,
+                                                                  "w":  109,
+                                                                  "h":  12,
+                                                                  "text":  "GALs Naughty Room"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          40348,
+                                          41988
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\gals-bare\\03-d-final.png"
+                     }
+                 ],
+    "timeline":  [
+
+                 ],
+    "finalProcesses":  [
+                           {
+                               "ProcessId":  40348,
+                               "ParentProcessId":  11940,
+                               "Name":  "GALs Naughty Room.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\GALs Naughty Room.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\GALs Naughty Room.exe\""
+                           },
+                           {
+                               "ProcessId":  41988,
+                               "ParentProcessId":  40348,
+                               "Name":  "UnityCrashHandler64.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\UnityCrashHandler64.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\UnityCrashHandler64.exe\" --attach 40348 2770062938112"
+                           }
+                       ],
+    "error":  "",
+    "observeActualSec":  38.16,
+    "rootExitAtSec":  -1,
+    "rootExitCode":  null,
+    "cleanupKilled":  [
+                          40348,
+                          41988
+                      ],
+    "finishedAt":  "2026-12-21T16:42:11.2990403+08:00"
+}

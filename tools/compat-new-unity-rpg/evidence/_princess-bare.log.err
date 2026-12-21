@@ -1,0 +1,4 @@
+[40472:41016:1221/162606.117:ERROR:image_png_rep.cc(34)] Unable to decode PNG.
+[40472:41016:1221/162606.353:ERROR:image_generic.cc(72)] Unable to decode PNG for 1.
+[40472:41016:1221/162607.849:ERROR:image_png_rep.cc(34)] Unable to decode PNG.
+[40472:41016:1221/162608.066:ERROR:image_generic.cc(72)] Unable to decode PNG for 1.

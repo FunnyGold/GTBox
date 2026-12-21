@@ -1,0 +1,7 @@
+ENGINE=en-US
+TEXT=ncesS Labyrinth) ogl)esilliej New Game Continue Options
+BOX	653	139	254	81	ncesS
+BOX	332	290	372	37	Labyrinth) ogl)esilliej
+BOX	267	638	106	21	New Game
+BOX	267	681	106	21	Continue
+BOX	273	725	93	27	Options

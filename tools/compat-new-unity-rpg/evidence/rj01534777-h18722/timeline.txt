@@ -1,0 +1,18 @@
+16:57:15.279 验收 H 安装版：H:\Game\Other\GTBox\GTBox.exe | ProductVersion=1.87.22+b6991bd6d949c358149ad663421358d80890a123 | FileVersion=1.87.22.0 | SHA256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF
+16:57:17.279 实际启动进程 PID=39964 path='H:\Game\Other\GTBox\GTBox.exe' sha256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF pathIsHInstall=True data=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\data\rj01534777-h18722 APPDATA=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\home\rj01534777-h18722\AppData\Roaming TEMP=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\home\rj01534777-h18722\Temp
+16:57:19.031 主窗出现 t+0.9s：hwnd=0x6608E4 pid=39964(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;18dffcba-5d45-4db4-835a-df45285775ef]' title='GTBox — 游戏翻译工作台' parent=0x0
+16:57:22.470 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+16:57:23.323 UIA 点击「注入运行」=True
+16:57:25.055 t+0.78s 覆盖层：hwnd=0x7A027A pid=39964(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;57a2b5a6-7f9e-4801-8307-ebbaf11e41c2]' title='GTBox 覆盖层' parent=0x0
+16:57:25.133 t+0.78s GTBox 宿主顶层窗口：hwnd=0x40DDC pid=39964(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;37088855-0271-49b1-a8a0-c124eaedb3c7]' title='GTBox · Game' parent=0x0
+16:57:25.355 宿主窗口出现 t+0.78s hwnd=0x40DDC
+16:58:00.588 [observed] t+37.24s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=137.28 stdLuma=92.16 darkRatio=0.1139 nearWhite=0.1083 colors=1490
+16:58:00.600 [observed] OCR-zh(len=59)=麒甲@亚9瞒 ncess L@yrint•h) 9 D,es 0 N ew 6ame Continue Options
+16:58:00.616 [observed] OCR-en(len=55)=ncesS Labyrinth) ogl)esilliej New Game Continue Options
+16:58:00.630   [observed] hostdesc   SUB hwnd=0x7D0A9E pid=39964 tid=36420 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x40DDC owner=0x0 rootOwner=0x40DDC style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+16:58:00.636   [observed] hostdesc     SUB hwnd=0x440B80 pid=39964 tid=36420 cls='Chrome_WidgetWin_0' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x7D0A9E owner=0x0 rootOwner=0x40DDC style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+16:58:00.641   [observed] hostdesc         SUB hwnd=0x40DE2 pid=14504 tid=43400 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x90D1C owner=0x0 rootOwner=0x40DDC style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+16:58:02.152 关闭测试：host-UIA-关闭 0x40DDC sent=True；隔离游戏进程=
+16:58:05.618 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=39964
+16:58:05.639 关闭观察毫秒：gameGoneMs=438 hostGoneMs=439 mainForegroundMs=439
+16:58:06.016 finally 清理本次验收 GTBox PID=39964

@@ -1,0 +1,7 @@
+ENGINE=en-US
+TEXT=Elf of Hypnolust gfypaaioGzst —- New tame Continue Options
+BOX	38	11	83	12	Elf of Hypnolust
+BOX	192	225	784	168	gfypaaioGzst
+BOX	477	486	162	21	—- New tame
+BOX	529	522	110	21	Continue
+BOX	536	557	96	29	Options

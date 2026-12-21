@@ -1,0 +1,18 @@
+16:56:19.346 验收 H 安装版：H:\Game\Other\GTBox\GTBox.exe | ProductVersion=1.87.22+b6991bd6d949c358149ad663421358d80890a123 | FileVersion=1.87.22.0 | SHA256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF
+16:56:21.085 实际启动进程 PID=41912 path='H:\Game\Other\GTBox\GTBox.exe' sha256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF pathIsHInstall=True data=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\data\pokebreeder-h18722 APPDATA=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\home\pokebreeder-h18722\AppData\Roaming TEMP=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\home\pokebreeder-h18722\Temp
+16:56:22.659 主窗出现 t+1.5s：hwnd=0x620978 pid=41912(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;7a6cc787-1cfe-47d7-bb5a-551f59d7d8f8]' title='GTBox — 游戏翻译工作台' parent=0x0
+16:56:26.183 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+16:56:26.997 UIA 点击「注入运行」=True
+16:56:28.816 t+0.82s 覆盖层：hwnd=0x580BFA pid=41912(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;05d5e9a5-b7ba-48ea-801c-cd9b42f400dd]' title='GTBox 覆盖层' parent=0x0
+16:56:28.923 t+0.82s GTBox 宿主顶层窗口：hwnd=0x40E02 pid=41912(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;16a5cc82-6e09-41e1-b022-919145b1f509]' title='GTBox · PokeBreeder' parent=0x0
+16:56:29.165 宿主窗口出现 t+0.82s hwnd=0x40E02
+16:57:04.524 [observed] t+37.51s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=93.33 stdLuma=69.4 darkRatio=0.0033 nearWhite=0.0462 colors=2192
+16:57:04.535 [observed] OCR-zh(len=106)=PokeBreeder POKE BREEDERO T 已 Oemo d@铌 I PRESS STRRT Patreon 目 日 characters in this game 已 r 已 + ． Üiscord
+16:57:04.542 [observed] OCR-en(len=104)=PokeBreeder BREEDER. Tech Demo Update I PRESS START Patreon All characters in this game are 18+. Discord
+16:57:04.555   [observed] hostdesc   SUB hwnd=0xF0C88 pid=41912 tid=7144 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x40E02 owner=0x0 rootOwner=0x40E02 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+16:57:04.561   [observed] hostdesc     SUB hwnd=0x730852 pid=41912 tid=7144 cls='Chrome_WidgetWin_0' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0xF0C88 owner=0x0 rootOwner=0x40E02 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+16:57:04.566   [observed] hostdesc         SUB hwnd=0x80DA0 pid=39172 tid=41196 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x120D6C owner=0x0 rootOwner=0x40E02 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+16:57:05.982 关闭测试：host-UIA-关闭 0x40E02 sent=True；隔离游戏进程=
+16:57:09.417 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=41912
+16:57:09.421 关闭观察毫秒：gameGoneMs=457 hostGoneMs=458 mainForegroundMs=458
+16:57:09.816 finally 清理本次验收 GTBox PID=41912

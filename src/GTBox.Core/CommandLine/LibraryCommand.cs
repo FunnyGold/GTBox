@@ -50,9 +50,11 @@ public static class LibraryCommand
             if (!Directory.Exists(addDir)) { Console.WriteLine("目录不存在：" + addDir); return 1; }
             var depth = int.TryParse(o.GetValueOrDefault("depth", "3"), out var d) && d > 0 ? d : 3;
             var found = FindGames(addDir, depth);
-            var added = LibraryOps.AddFound(games, found);
-            store.Save();
-            Console.WriteLine($"扫描到 {found.Count} 个游戏，新加入 {added} 个（库里共 {games.Count} 个）");
+            var report = new AddFoundReport();
+            var added = LibraryOps.AddFound(games, found, report, m => Console.WriteLine(m));
+            if (report.Added + report.Relinked > 0) store.Save();
+            var relinkText = report.Relinked > 0 ? $"，重连失效旧条目 {report.Relinked} 个（保留原 Id）" : "";
+            Console.WriteLine($"扫描到 {found.Count} 个游戏，新加入 {added} 个{relinkText}（库里共 {games.Count} 个）");
             return 0;
         }
 
@@ -73,18 +75,25 @@ public static class LibraryCommand
         return 1;
     }
 
-    /// <summary>扫描目录里的游戏（ScanFolder 只给 RootDir，这里补出 ExePath/Title）。</summary>
+    /// <summary>
+    /// 扫描目录里的游戏。直接复用 ScanFolder 的结果（含 generic/自定义引擎与外层标题），
+    /// 不再对 exe 重新 Detect（那会把嵌套游戏的标题打回 build/Game/版本目录）；仅当缺 ExePath 时兜底找候选。
+    /// </summary>
     private static List<DetectedEngine> FindGames(string dir, int depth)
     {
         var list = new List<DetectedEngine>();
+        var seenRoots = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var det in EngineDetector.ScanFolder(dir, depth))
         {
             var exe = !string.IsNullOrEmpty(det.ExePath) && File.Exists(det.ExePath)
                 ? det.ExePath
                 : EngineDetector.FindCandidateExes(det.RootDir).FirstOrDefault();
             if (exe is null) continue;
-            var full = EngineDetector.Detect(exe);
-            if (list.Any(x => string.Equals(x.RootDir, full.RootDir, StringComparison.OrdinalIgnoreCase))) continue;
+            var full = string.Equals(exe, det.ExePath, StringComparison.OrdinalIgnoreCase)
+                ? det
+                : EngineDetector.Detect(exe);
+            var rootKey = LibraryOps.NormalizePath(string.IsNullOrWhiteSpace(full.RootDir) ? Path.GetDirectoryName(exe) ?? exe : full.RootDir);
+            if (!seenRoots.Add(rootKey)) continue;
             list.Add(full);
         }
         return list;

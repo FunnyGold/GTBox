@@ -1,0 +1,3 @@
+ENGINE=en-US
+TEXT=NTR fates: Anamnesis
+BOX	34	10	123	10	NTR fates: Anamnesis

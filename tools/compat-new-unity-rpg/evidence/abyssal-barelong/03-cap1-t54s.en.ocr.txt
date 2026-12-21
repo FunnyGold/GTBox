@@ -1,0 +1,5 @@
+ENGINE=en-US
+TEXT=vo.2.4 - Alpha Patreon Ver 0.24 - Alpha
+BOX	84	10	79	13	vo.2.4 - Alpha
+BOX	96	688	121	21	Patreon
+BOX	1432	46	159	21	Ver 0.24 - Alpha

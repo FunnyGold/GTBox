@@ -1,0 +1,7 @@
+ENGINE=zh-Hans-CN
+TEXT=NTR fates: Anamnesis Anamnesis NTR Fates & 巛 Game >Continue 0ptions
+BOX	34	10	123	10	NTR fates: Anamnesis
+BOX	502	209	235	64	Anamnesis
+BOX	105	209	218	64	NTR Fates
+BOX	128	532	270	27	& 巛 Game >Continue
+BOX	460	533	95	32	0ptions

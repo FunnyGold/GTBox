@@ -1,0 +1,825 @@
+{
+    "verifier":  "release-18722-verifier",
+    "key":  "elf",
+    "title":  "[RPG] Elf of Hypnolust ver2.0",
+    "engine":  "mv",
+    "at":  "2026-12-21T16:58:10.6408589+08:00",
+    "requestedExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "appExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\\Game.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\data\\elf-h18722",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\elf-h18722",
+    "observeAfterHostSec":  28,
+    "hBefore":  {
+                    "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                    "length":  72060323,
+                    "lastWriteTime":  "2026-12-21T10:57:26.0000000+08:00",
+                    "fileVersion":  "1.87.22.0",
+                    "productVersion":  "1.87.22+b6991bd6d949c358149ad663421358d80890a123",
+                    "sha256":  "C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF"
+                },
+    "runtimeProcess":  {
+                           "pid":  29360,
+                           "ppid":  38496,
+                           "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                           "cmd":  "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+                           "sha256":  "C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF",
+                           "pathIsHInstall":  true,
+                           "hashMatchesH":  true
+                       },
+    "appPid":  29360,
+    "preexistingGtbox":  [
+
+                         ],
+    "main":  {
+                 "hwnd":  "0x83083C",
+                 "hwndValue":  8587324,
+                 "pid":  29360,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;bf47eb51-0977-4b02-9f26-763ca5d270d3]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "clickedInjectRun":  true,
+    "stages":  {
+                   "observed":  {
+                                    "atSec":  29.16,
+                                    "record":  {
+                                                   "stage":  "observed",
+                                                   "at":  "2026-12-21T16:58:51.3023981+08:00",
+                                                   "elapsedSec":  31.2,
+                                                   "host":  {
+                                                                "hwnd":  "0xF0CE6",
+                                                                "hwndValue":  986342,
+                                                                "pid":  29360,
+                                                                "process":  "GTBox",
+                                                                "title":  "GTBox · [RPG] Elf of Hypnolust ver2.0",
+                                                                "cls":  "HwndWrapper[GTBox;;19f688ac-e94b-466c-b6f0-f14a4edc98e3]",
+                                                                "visible":  true,
+                                                                "enabled":  true,
+                                                                "iconic":  false,
+                                                                "zoomed":  false,
+                                                                "isTopLevel":  true,
+                                                                "parent":  "0x0",
+                                                                "owner":  "0x83083C",
+                                                                "style":  "0x160F0000",
+                                                                "exStyle":  "0x00040100",
+                                                                "rect":  [
+                                                                             320,
+                                                                             110,
+                                                                             1280,
+                                                                             860
+                                                                         ],
+                                                                "client":  [
+                                                                               0,
+                                                                               0,
+                                                                               1280,
+                                                                               860
+                                                                           ],
+                                                                "clientScreen":  [
+                                                                                     320,
+                                                                                     110,
+                                                                                     1280,
+                                                                                     860
+                                                                                 ]
+                                                            },
+                                                   "hostDescendants":  [
+                                                                           {
+                                                                               "hwndValue":  2297064,
+                                                                               "hwnd":  "0x230CE8",
+                                                                               "pid":  29360,
+                                                                               "tid":  40804,
+                                                                               "cls":  "Static",
+                                                                               "title":  "",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  true,
+                                                                               "topLevel":  false,
+                                                                               "depth":  1,
+                                                                               "parent":  "0xF0CE6",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0xF0CE6",
+                                                                               "style":  "0x52000000",
+                                                                               "exStyle":  "0x00000020",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           },
+                                                                           {
+                                                                               "hwndValue":  1248650,
+                                                                               "hwnd":  "0x130D8A",
+                                                                               "pid":  29360,
+                                                                               "tid":  40804,
+                                                                               "cls":  "Chrome_WidgetWin_0",
+                                                                               "title":  "",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  true,
+                                                                               "topLevel":  false,
+                                                                               "depth":  2,
+                                                                               "parent":  "0x230CE8",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0xF0CE6",
+                                                                               "style":  "0x56010000",
+                                                                               "exStyle":  "0x00000000",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           },
+                                                                           {
+                                                                               "hwndValue":  10816362,
+                                                                               "hwnd":  "0xA50B6A",
+                                                                               "pid":  13476,
+                                                                               "tid":  43448,
+                                                                               "cls":  "Chrome_WidgetWin_1",
+                                                                               "title":  "Elf of Hypnolust",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  true,
+                                                                               "topLevel":  false,
+                                                                               "depth":  3,
+                                                                               "parent":  "0x130D8A",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0xF0CE6",
+                                                                               "style":  "0x56000000",
+                                                                               "exStyle":  "0x00200000",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           },
+                                                                           {
+                                                                               "hwndValue":  1051804,
+                                                                               "hwnd":  "0x100C9C",
+                                                                               "pid":  13476,
+                                                                               "tid":  43448,
+                                                                               "cls":  "Chrome_RenderWidgetHostHWND",
+                                                                               "title":  "Chrome Legacy Window",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  true,
+                                                                               "topLevel":  false,
+                                                                               "depth":  4,
+                                                                               "parent":  "0xA50B6A",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0xF0CE6",
+                                                                               "style":  "0x56300000",
+                                                                               "exStyle":  "0x00000020",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           },
+                                                                           {
+                                                                               "hwndValue":  1117320,
+                                                                               "hwnd":  "0x110C88",
+                                                                               "pid":  43396,
+                                                                               "tid":  41500,
+                                                                               "cls":  "Intermediate D3D Window",
+                                                                               "title":  "",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  false,
+                                                                               "topLevel":  false,
+                                                                               "depth":  4,
+                                                                               "parent":  "0xA50B6A",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0xF0CE6",
+                                                                               "style":  "0x5C000000",
+                                                                               "exStyle":  "0x00280024",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           }
+                                                                       ],
+                                                   "liveGamePids":  [
+
+                                                                    ],
+                                                   "gameWindows":  [
+
+                                                                   ],
+                                                   "foreground":  "0xF0CE6",
+                                                   "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\elf-h18722\\03-observed.png",
+                                                   "pixels":  {
+                                                                  "width":  1280,
+                                                                  "height":  860,
+                                                                  "meanLuma":  55.38,
+                                                                  "stdLuma":  77.48,
+                                                                  "darkRatio":  0.4571,
+                                                                  "nearWhiteRatio":  0.0188,
+                                                                  "distinctColors":  1864,
+                                                                  "aspect":  1.4884
+                                                              },
+                                                   "ocr":  {
+                                                               "zh":  {
+                                                                          "lang":  "zh-Hans-CN",
+                                                                          "rc":  0,
+                                                                          "text":  "0 [RPG] EIf Of HypnOlust ver2.O NeW Game Continue 0ptions",
+                                                                          "boxes":  [
+                                                                                        {
+                                                                                            "x":  10,
+                                                                                            "y":  5,
+                                                                                            "w":  215,
+                                                                                            "h":  16,
+                                                                                            "text":  "0 [RPG] EIf Of HypnOlust ver2.O"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  585,
+                                                                                            "y":  536,
+                                                                                            "w":  110,
+                                                                                            "h":  22,
+                                                                                            "text":  "NeW Game"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  585,
+                                                                                            "y":  572,
+                                                                                            "w":  110,
+                                                                                            "h":  21,
+                                                                                            "text":  "Continue"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  592,
+                                                                                            "y":  607,
+                                                                                            "w":  96,
+                                                                                            "h":  29,
+                                                                                            "text":  "0ptions"
+                                                                                        }
+                                                                                    ]
+                                                                      },
+                                                               "en":  {
+                                                                          "lang":  "en-US",
+                                                                          "rc":  0,
+                                                                          "text":  "[RPG] Elf of Hypnolust ver2.o Effof ±6ypaaioGÅst New Game Continue Options",
+                                                                          "boxes":  [
+                                                                                        {
+                                                                                            "x":  35,
+                                                                                            "y":  8,
+                                                                                            "w":  190,
+                                                                                            "h":  11,
+                                                                                            "text":  "[RPG] Elf of Hypnolust ver2.o"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  457,
+                                                                                            "y":  150,
+                                                                                            "w":  364,
+                                                                                            "h":  151,
+                                                                                            "text":  "Effof"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  252,
+                                                                                            "y":  259,
+                                                                                            "w":  780,
+                                                                                            "h":  184,
+                                                                                            "text":  "±6ypaaioGÅst"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  585,
+                                                                                            "y":  536,
+                                                                                            "w":  110,
+                                                                                            "h":  22,
+                                                                                            "text":  "New Game"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  585,
+                                                                                            "y":  572,
+                                                                                            "w":  110,
+                                                                                            "h":  21,
+                                                                                            "text":  "Continue"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  592,
+                                                                                            "y":  607,
+                                                                                            "w":  96,
+                                                                                            "h":  29,
+                                                                                            "text":  "Options"
+                                                                                        }
+                                                                                    ]
+                                                                      }
+                                                           }
+                                               }
+                                }
+               },
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  0.9,
+                                "window":  {
+                                               "hwnd":  "0xF0CE6",
+                                               "hwndValue":  986342,
+                                               "pid":  29360,
+                                               "process":  "GTBox",
+                                               "title":  "GTBox · [RPG] Elf of Hypnolust ver2.0",
+                                               "cls":  "HwndWrapper[GTBox;;19f688ac-e94b-466c-b6f0-f14a4edc98e3]",
+                                               "visible":  true,
+                                               "enabled":  true,
+                                               "iconic":  false,
+                                               "zoomed":  false,
+                                               "isTopLevel":  true,
+                                               "parent":  "0x0",
+                                               "owner":  "0x83083C",
+                                               "style":  "0x160F0000",
+                                               "exStyle":  "0x00040100",
+                                               "rect":  [
+                                                            320,
+                                                            110,
+                                                            1280,
+                                                            860
+                                                        ],
+                                               "client":  [
+                                                              0,
+                                                              0,
+                                                              1280,
+                                                              860
+                                                          ],
+                                               "clientScreen":  [
+                                                                    320,
+                                                                    110,
+                                                                    1280,
+                                                                    860
+                                                                ]
+                                           }
+                            }
+                        ],
+    "hiddenTopWindows":  [
+                             {
+                                 "t":  0.9,
+                                 "kind":  "overlay",
+                                 "window":  {
+                                                "hwnd":  "0xD00946",
+                                                "hwndValue":  13633862,
+                                                "pid":  29360,
+                                                "process":  "GTBox",
+                                                "title":  "GTBox 覆盖层",
+                                                "cls":  "HwndWrapper[GTBox;;e17e4d61-90f3-49ec-a822-01cb3f864c8f]",
+                                                "visible":  true,
+                                                "enabled":  true,
+                                                "iconic":  false,
+                                                "zoomed":  false,
+                                                "isTopLevel":  true,
+                                                "parent":  "0x0",
+                                                "owner":  "0xF0CE6",
+                                                "style":  "0x16080000",
+                                                "exStyle":  "0x00080000",
+                                                "rect":  [
+                                                             1514,
+                                                             194,
+                                                             64,
+                                                             44
+                                                         ],
+                                                "client":  [
+                                                               0,
+                                                               0,
+                                                               64,
+                                                               44
+                                                           ],
+                                                "clientScreen":  [
+                                                                     1514,
+                                                                     194,
+                                                                     64,
+                                                                     44
+                                                                 ]
+                                            }
+                             }
+                         ],
+    "processes":  [
+
+                  ],
+    "gameProcessCounts":  [
+                              {
+                                  "t":  0,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  0.9,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  2.52,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  3.61,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  4.5,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  5.34,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  6.22,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  7.08,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  7.95,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  8.79,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  9.62,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  10.5,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  11.38,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  12.28,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  13.12,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  13.97,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  14.8,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  15.66,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  16.54,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  17.42,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  18.31,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  19.26,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  20.17,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  21.05,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  21.97,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  22.89,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  23.77,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  24.65,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  25.51,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  26.42,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  27.34,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  28.25,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  29.16,
+                                  "pids":  [
+
+                                           ]
+                              }
+                          ],
+    "embedded":  null,
+    "timeline":  [
+                     "16:58:12.292 验收 H 安装版：H:\\Game\\Other\\GTBox\\GTBox.exe | ProductVersion=1.87.22+b6991bd6d949c358149ad663421358d80890a123 | FileVersion=1.87.22.0 | SHA256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF",
+                     "16:58:14.175 实际启动进程 PID=29360 path=\u0027H:\\Game\\Other\\GTBox\\GTBox.exe\u0027 sha256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF pathIsHInstall=True data=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\data\\elf-h18722 APPDATA=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\elf-h18722\\AppData\\Roaming TEMP=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\elf-h18722\\Temp",
+                     "16:58:15.752 主窗出现 t+1.5s：hwnd=0x83083C pid=29360(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;bf47eb51-0977-4b02-9f26-763ca5d270d3]\u0027 title=\u0027GTBox — 游戏翻译工作台\u0027 parent=0x0",
+                     "16:58:19.261 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译",
+                     "16:58:20.097 UIA 点击「注入运行」=True",
+                     "16:58:21.988 t+0.90s 覆盖层：hwnd=0xD00946 pid=29360(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class=\u0027HwndWrapper[GTBox;;e17e4d61-90f3-49ec-a822-01cb3f864c8f]\u0027 title=\u0027GTBox 覆盖层\u0027 parent=0x0",
+                     "16:58:22.112 t+0.90s GTBox 宿主顶层窗口：hwnd=0xF0CE6 pid=29360(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;19f688ac-e94b-466c-b6f0-f14a4edc98e3]\u0027 title=\u0027GTBox · [RPG] Elf of Hypnolust ver2.0\u0027 parent=0x0",
+                     "16:58:22.280 宿主窗口出现 t+0.90s hwnd=0xF0CE6",
+                     "16:58:53.367 [observed] t+33.25s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=55.38 stdLuma=77.48 darkRatio=0.4571 nearWhite=0.0188 colors=1864",
+                     "16:58:53.379 [observed] OCR-zh(len=57)=0 [RPG] EIf Of HypnOlust ver2.O NeW Game Continue 0ptions",
+                     "16:58:53.394 [observed] OCR-en(len=74)=[RPG] Elf of Hypnolust ver2.o Effof ±6ypaaioGÅst New Game Continue Options",
+                     "16:58:53.406   [observed] hostdesc   SUB hwnd=0x230CE8 pid=29360 tid=40804 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xF0CE6 owner=0x0 rootOwner=0xF0CE6 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:58:53.413   [observed] hostdesc     SUB hwnd=0x130D8A pid=29360 tid=40804 cls=\u0027Chrome_WidgetWin_0\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x230CE8 owner=0x0 rootOwner=0xF0CE6 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:58:53.417   [observed] hostdesc         SUB hwnd=0x100C9C pid=13476 tid=43448 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0xA50B6A owner=0x0 rootOwner=0xF0CE6 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:58:54.752 关闭测试：host-UIA-关闭 0xF0CE6 sent=True；隔离游戏进程=",
+                     "16:58:58.321 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg=\u0027GTBox — 游戏翻译工作台\u0027 pid=29360",
+                     "16:58:58.325 关闭观察毫秒：gameGoneMs=413 hostGoneMs=415 mainForegroundMs=415",
+                     "16:58:58.797 finally 清理本次验收 GTBox PID=29360"
+                 ],
+    "close":  {
+                  "hostHwnd":  "0xF0CE6",
+                  "hostHwnds":  [
+                                    986342
+                                ],
+                  "gamePidsBeforeClose":  [
+
+                                          ],
+                  "appStillAliveBeforeClose":  true,
+                  "action":  "host-UIA-关闭 0xF0CE6",
+                  "sent":  true,
+                  "actionAt":  "2026-12-21T16:58:54.7521023+08:00",
+                  "observeMs":  1409,
+                  "gameGoneMs":  413,
+                  "hostGoneMs":  415,
+                  "mainForegroundMs":  415,
+                  "samples":  [
+                                  {
+                                      "ms":  415,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0x83083C"
+                                  }
+                              ],
+                  "returnedToMain":  true,
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true,
+                                    "rect":  [
+                                                 320,
+                                                 110,
+                                                 1280,
+                                                 860
+                                             ]
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x83083C",
+                                          "pid":  29360,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "mainButtonsAfterCount":  18
+              },
+    "after":  {
+                  "observedAt":  "2026-12-21T16:58:56.6119536+08:00",
+                  "appAlive":  true,
+                  "appPid":  29360,
+                  "appPath":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                  "oldHostWindowsAlive":  [
+
+                                          ],
+                  "hostVisibleTitles":  [
+
+                                        ],
+                  "residualGameProcesses":  [
+
+                                            ]
+              },
+    "finally":  {
+                    "at":  "2026-12-21T16:58:58.3282604+08:00",
+                    "killedGamePids":  [
+
+                                       ],
+                    "killedAppPid":  29360
+                },
+    "error":  "",
+    "status":  "observed",
+    "host":  {
+                 "hwnd":  "0xF0CE6",
+                 "hwndValue":  986342,
+                 "pid":  29360,
+                 "process":  "GTBox",
+                 "title":  "GTBox · [RPG] Elf of Hypnolust ver2.0",
+                 "cls":  "HwndWrapper[GTBox;;19f688ac-e94b-466c-b6f0-f14a4edc98e3]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x83083C",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "observedAtSec":  29.16,
+    "wait":  {
+                 "elapsedSec":  33.46,
+                 "hostAtSec":  0.9,
+                 "observedAtSec":  29.16,
+                 "observed":  true
+             },
+    "finalResidual":  [
+
+                      ],
+    "finishedAt":  "2026-12-21T16:58:59.1593520+08:00"
+}

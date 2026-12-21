@@ -518,11 +518,110 @@ public static partial class SelfTest
         foreach (var s in project.Segments) s.Translated = "译:" + s.Original;
         var patch = adapter.Apply(game, project, new PatchOptions { CreateBackup = true }, null, CancellationToken.None);
         var patched = File.ReadAllText(script);
-        Check("Ren'Py 回写", patch.ValuesChanged == 5 && patched.Contains("e \"译:こんにちは、よく来たね。\""), patch.Summary);
-        Check("Ren'Py 回写保留语法", patched.Contains("\"はい\":") || patched.Contains("译:はい"), "菜单项保留");
+        var overlayPath = Path.Combine(gameDir, "gtbox_translations.rpy");
+        var overlayText = File.Exists(overlayPath) ? File.ReadAllText(overlayPath) : "";
+        Check("Ren'Py 回写：不改原始松散 .rpy（颜色/资源/语法零污染）", patched == original && File.Exists(overlayPath) && patch.FilesChanged == 1, patch.Summary);
+        Check("Ren'Py 回写：生成 say_menu_text_filter 对白字典覆盖层", patch.ValuesChanged == 5 &&
+            overlayText.Contains("config.say_menu_text_filter") &&
+            overlayText.Contains("译:こんにちは、よく来たね。"), patch.Summary);
+        Check("Ren'Py 回写：菜单选项保留在覆盖层（原文/译文成对）",
+            overlayText.Contains("\"はい\": \"译:はい\"") && overlayText.Contains("\"いいえ\": \"译:いいえ\""), "菜单项进入字典");
+        var (removedOk, removedMsg) = RenpyTranslationOverlay.Remove(game);
+        Check("Ren'Py 还原：删除覆盖层后释放（原始脚本始终未改）",
+            removedOk && !File.Exists(overlayPath) && File.ReadAllText(script) == original, removedMsg);
 
-        new BackupService().Restore(game, patch.BackupId!);
-        Check("Ren'Py 还原", File.ReadAllText(script) == original);
+        // 新增回归：松散脚本里的颜色、资源路径、样式/transform/屏幕属性不得进项目或覆盖层；
+        // 真实 say/menu 与 _()/__() 人类标签保留；对白走运行时字典、UI 走 translate strings。
+        var ng = Path.Combine(root, "RenpyNoiseGame");
+        var noiseGameDir = Path.Combine(ng, "game");
+        Directory.CreateDirectory(noiseGameDir);
+        var noiseScript = string.Join("\n", new[]
+        {
+            "screen demo():",
+            "    vbox:",
+            "        color \"#78ebff\"",
+            "        add \"gui/logo.png\"",
+            "        idle \"gui/button/idle_[prefix_]thumb.png\"",
+            "        textbutton _(\"Back\") action Return()",
+            "        text _(\"Save [slot]\") style \"button_text\"",
+            "transform glow:",
+            "    color \"#78ebff\"",
+            "    xalign 0.5",
+            "label start:",
+            "    e \"Hello \\\"world\\\".\\nSecond line.\"",
+            "    menu:",
+            "        \"Yes\" if flag:",
+            "            jump next",
+            "label next:",
+            "    return",
+            ""
+        });
+        File.WriteAllText(Path.Combine(noiseGameDir, "script.rpy"), noiseScript, new UTF8Encoding(false));
+        File.WriteAllText(Path.Combine(ng, "game.exe"), "MZ");
+        var noiseEntry = new GameEntry { Id = "test-renpy-noise", ExePath = Path.Combine(ng, "game.exe"), RootDir = ng, EngineId = "renpy", EngineName = "Ren'Py", Title = "RenpyNoise" };
+        var noiseExtract = adapter.Extract(noiseEntry, new ExtractionOptions(), null, CancellationToken.None);
+        var noiseOriginals = noiseExtract.Segments.Select(s => s.Original).ToList();
+        Check("Ren'Py 新过滤：只收 say/menu 与 _() UI，不收颜色/资源/样式属性",
+            noiseExtract.Segments.Count == 4 &&
+            noiseOriginals.Contains("Back") && noiseOriginals.Contains("Save [slot]") && noiseOriginals.Contains("Yes") &&
+            noiseOriginals.Any(o => o.StartsWith("Hello ")) &&
+            !noiseOriginals.Any(o => o.Contains("#78ebff") || o.Contains("gui/") || o.Contains("[prefix_]")),
+            $"提取 {noiseExtract.Segments.Count} 条：" + string.Join(" | ", noiseOriginals));
+        var noiseProject = new TranslationProject { GameId = noiseEntry.Id, GameTitle = "RenpyNoise", EngineId = "renpy", Segments = noiseExtract.Segments };
+        foreach (var s in noiseProject.Segments) s.Translated = "译:" + s.Original;
+        var noisePatch = adapter.Apply(noiseEntry, noiseProject, new PatchOptions { CreateBackup = false }, null, CancellationToken.None);
+        var noiseOverlay = Path.Combine(noiseGameDir, "gtbox_translations.rpy");
+        var noiseOverlayText = File.Exists(noiseOverlay) ? File.ReadAllText(noiseOverlay) : "";
+        Check("Ren'Py 新回写：松散脚本原样保留、只写覆盖层",
+            File.ReadAllText(Path.Combine(noiseGameDir, "script.rpy")) == noiseScript && noisePatch.FilesChanged == 1 && noiseOverlayText.Length > 0,
+            noisePatch.Summary);
+        var noisePlan = RenpyTranslationOverlay.PlanForProject(noiseEntry, noiseProject);
+        Check("Ren'Py 新覆盖层：对白/选项走 say_menu_text_filter、UI 走 strings，无噪声",
+            noisePlan.SayEntries == 2 && noisePlan.StringEntries == 2 && noisePlan.SkippedInvalid == 0 &&
+            noiseOverlayText.Contains("config.say_menu_text_filter") && noiseOverlayText.Contains("translate None strings:") &&
+            !noiseOverlayText.Contains("#78ebff") && !noiseOverlayText.Contains("gui/logo.png") && !noiseOverlayText.Contains("[prefix_]"),
+            $"say={noisePlan.SayEntries} strings={noisePlan.StringEntries}");
+        // 旧项目里历史遗留的颜色/路径条目：回写阶段也要拒绝，不能靠重新提取才安全。
+        var legacy = new TranslationProject
+        {
+            GameId = noiseEntry.Id, GameTitle = "Legacy", EngineId = "renpy",
+            Segments = new List<Segment>
+            {
+                new() { Id = "legacy-color", File = "game/screens.rpy", Locator = "25", Original = "#78ebff", Translated = "【译】#78ebff", Kind = "message" },
+                new() { Id = "legacy-path", File = "game/screens.rpy", Locator = "70", Original = "gui/slider/horizontal_[prefix_]thumb.png", Translated = "坏图", Kind = "message" },
+            }
+        };
+        var legacyPlan = RenpyTranslationOverlay.PlanForProject(noiseEntry, legacy);
+        Check("Ren'Py 旧项目防污染：历史颜色/路径条目在回写阶段也被拒绝",
+            legacyPlan.SayEntries == 0 && legacyPlan.StringEntries == 0 && legacyPlan.SkippedInvalid == 2 && legacyPlan.Content.Length == 0,
+            $"invalid={legacyPlan.SkippedInvalid}");
+
+        // 游戏自带 tl/None 已注册的字符串不能重复声明（FromWifetoWench P0：Quit already exists）。
+        var tlNone = Path.Combine(noiseGameDir, "tl", "None");
+        Directory.CreateDirectory(tlNone);
+        File.WriteAllText(Path.Combine(tlNone, "common.rpym"),
+            "translate None strings:\n\n    old \"Back\"\n    new \"Back\"\n\n    old \"Save [slot]\"\n    new \"Save [slot]\"\n", new UTF8Encoding(false));
+        var dupPlan = RenpyTranslationOverlay.PlanForProject(noiseEntry, noiseProject);
+        Check("Ren'Py 覆盖层去重：游戏自带 tl\\None 已定义的 old 跳过，不重复注册",
+            dupPlan.StringEntries == 0 && dupPlan.SkippedExisting == 2 && dupPlan.SayEntries == 2 && !dupPlan.Content.Contains("translate None strings:"),
+            $"existing={dupPlan.SkippedExisting} strings={dupPlan.StringEntries} say={dupPlan.SayEntries}");
+        // 归档 .rpa 内 .rpy 的对白：源码字面量先解码再进运行时字典（归档/翻译 ID 都不动）。
+        var arcGame = new GameEntry { Id = "test-renpy-arc", RootDir = Path.Combine(root, "RenpyArcPlanGame"), ExePath = Path.Combine(root, "RenpyArcPlanGame", "g.exe") };
+        var arcPlan = RenpyTranslationOverlay.PlanForProject(arcGame, new TranslationProject
+        {
+            GameId = arcGame.Id, GameTitle = "Arc", EngineId = "renpy",
+            Segments = new List<Segment>
+            {
+                new() { Id = "a1", File = "scripts.rpa|script.rpy", Locator = "12", Original = "Hello \\\"world\\\".\\nSecond line.", Translated = "你好“世界”。\n第二行。", Kind = "message" },
+                new() { Id = "a2", File = "scripts.rpa|script.rpy", Locator = "13", Original = "Quit\\nNow", Translated = "立即退出\n现在", Kind = "choice" },
+            }
+        });
+        Check("Ren'Py 归档对白：归档内对白/选项写入运行时字典（不改 rpa、不依赖翻译 ID）",
+            arcPlan.SayEntries == 2 && arcPlan.StringEntries == 0 &&
+            arcPlan.Content.Contains("config.say_menu_text_filter") &&
+            arcPlan.Content.Contains("你好“世界”。\\n第二行。") &&
+            arcPlan.Content.Contains("\"Quit\\nNow\": \"立即退出\\n现在\""),
+            $"say={arcPlan.SayEntries}");
     }
 
     // ───────────────────────── Tyrano ─────────────────────────

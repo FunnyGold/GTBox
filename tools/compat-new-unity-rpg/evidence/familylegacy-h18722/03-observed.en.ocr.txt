@@ -1,0 +1,7 @@
+ENGINE=en-US
+TEXT=Family Legacy Legacy New Game Continue Options
+BOX	35	8	94	11	Family Legacy
+BOX	673	257	207	70	Legacy
+BOX	553	586	110	22	New Game
+BOX	553	622	110	21	Continue
+BOX	553	657	96	29	Options

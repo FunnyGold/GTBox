@@ -1,0 +1,985 @@
+{
+    "verifier":  "release-18722-verifier",
+    "key":  "gals",
+    "title":  "GALs_Naughty_Room_v1.1.0",
+    "engine":  "unity",
+    "at":  "2026-12-21T17:01:44.0510563+08:00",
+    "requestedExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "appExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\GALs Naughty Room.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\data\\gals-h18722",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\gals-h18722",
+    "observeAfterHostSec":  38,
+    "hBefore":  {
+                    "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                    "length":  72060323,
+                    "lastWriteTime":  "2026-12-21T10:57:26.0000000+08:00",
+                    "fileVersion":  "1.87.22.0",
+                    "productVersion":  "1.87.22+b6991bd6d949c358149ad663421358d80890a123",
+                    "sha256":  "C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF"
+                },
+    "runtimeProcess":  {
+                           "pid":  34120,
+                           "ppid":  39456,
+                           "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                           "cmd":  "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+                           "sha256":  "C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF",
+                           "pathIsHInstall":  true,
+                           "hashMatchesH":  true
+                       },
+    "appPid":  34120,
+    "preexistingGtbox":  [
+
+                         ],
+    "main":  {
+                 "hwnd":  "0x1CE0C42",
+                 "hwndValue":  30280770,
+                 "pid":  34120,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;c19dd303-8692-46e1-943e-57bebe6167a5]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "clickedInjectRun":  true,
+    "stages":  {
+                   "observed":  {
+                                    "atSec":  38.47,
+                                    "record":  {
+                                                   "stage":  "observed",
+                                                   "at":  "2026-12-21T17:02:34.2218655+08:00",
+                                                   "elapsedSec":  40.28,
+                                                   "host":  {
+                                                                "hwnd":  "0x180DB0",
+                                                                "hwndValue":  1576368,
+                                                                "pid":  34120,
+                                                                "process":  "GTBox",
+                                                                "title":  "GTBox · GALs_Naughty_Room_v1.1.0",
+                                                                "cls":  "HwndWrapper[GTBox;;2a6d274d-a024-4c38-989a-325f857d8698]",
+                                                                "visible":  true,
+                                                                "enabled":  true,
+                                                                "iconic":  false,
+                                                                "zoomed":  false,
+                                                                "isTopLevel":  true,
+                                                                "parent":  "0x0",
+                                                                "owner":  "0x1CE0C42",
+                                                                "style":  "0x160F0000",
+                                                                "exStyle":  "0x00040100",
+                                                                "rect":  [
+                                                                             320,
+                                                                             110,
+                                                                             1280,
+                                                                             860
+                                                                         ],
+                                                                "client":  [
+                                                                               0,
+                                                                               0,
+                                                                               1280,
+                                                                               860
+                                                                           ],
+                                                                "clientScreen":  [
+                                                                                     320,
+                                                                                     110,
+                                                                                     1280,
+                                                                                     860
+                                                                                 ]
+                                                            },
+                                                   "hostDescendants":  [
+                                                                           {
+                                                                               "hwndValue":  1510578,
+                                                                               "hwnd":  "0x170CB2",
+                                                                               "pid":  34120,
+                                                                               "tid":  41812,
+                                                                               "cls":  "Static",
+                                                                               "title":  "",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  true,
+                                                                               "topLevel":  false,
+                                                                               "depth":  1,
+                                                                               "parent":  "0x180DB0",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0x180DB0",
+                                                                               "style":  "0x56000000",
+                                                                               "exStyle":  "0x00000000",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            140,
+                                                                                            1264,
+                                                                                            822
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              822
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    140
+                                                                                                ],
+                                                                               "aspect":  1.5377128953771289,
+                                                                               "clientAspect":  1.5377128953771289
+                                                                           },
+                                                                           {
+                                                                               "hwndValue":  20907526,
+                                                                               "hwnd":  "0x13F0606",
+                                                                               "pid":  41256,
+                                                                               "tid":  33396,
+                                                                               "cls":  "UnityWndClass",
+                                                                               "title":  "GALs Naughty Room",
+                                                                               "visible":  true,
+                                                                               "iconic":  false,
+                                                                               "zoomed":  false,
+                                                                               "enabled":  true,
+                                                                               "topLevel":  false,
+                                                                               "depth":  2,
+                                                                               "parent":  "0x170CB2",
+                                                                               "owner":  "0x0",
+                                                                               "rootOwner":  "0x180DB0",
+                                                                               "style":  "0x56000000",
+                                                                               "exStyle":  "0x00000000",
+                                                                               "rect":  [
+                                                                                            328,
+                                                                                            195,
+                                                                                            1264,
+                                                                                            711
+                                                                                        ],
+                                                                               "client":  [
+                                                                                              1264,
+                                                                                              711
+                                                                                          ],
+                                                                               "clientOrigin":  [
+                                                                                                    328,
+                                                                                                    195
+                                                                                                ],
+                                                                               "aspect":  1.7777777777777777,
+                                                                               "clientAspect":  1.7777777777777777
+                                                                           }
+                                                                       ],
+                                                   "liveGamePids":  [
+                                                                        41256,
+                                                                        42024
+                                                                    ],
+                                                   "gameWindows":  [
+                                                                       {
+                                                                           "pid":  41256,
+                                                                           "tree":  [
+                                                                                        {
+                                                                                            "hwnd":  "0x15A0B38",
+                                                                                            "hwndValue":  22678328,
+                                                                                            "pid":  41256,
+                                                                                            "cls":  "Static",
+                                                                                            "title":  "GroupyListen41256",
+                                                                                            "visible":  false,
+                                                                                            "topLevel":  true,
+                                                                                            "depth":  0,
+                                                                                            "parent":  "0x0",
+                                                                                            "owner":  "0x0",
+                                                                                            "style":  "0x84000001",
+                                                                                            "rect":  [
+                                                                                                         -16000,
+                                                                                                         -16000,
+                                                                                                         0,
+                                                                                                         0
+                                                                                                     ],
+                                                                                            "client":  [
+                                                                                                           0,
+                                                                                                           0
+                                                                                                       ],
+                                                                                            "clientOrigin":  [
+                                                                                                                 -16000,
+                                                                                                                 -16000
+                                                                                                             ]
+                                                                                        },
+                                                                                        {
+                                                                                            "hwnd":  "0x8E0B42",
+                                                                                            "hwndValue":  9308994,
+                                                                                            "pid":  41256,
+                                                                                            "cls":  "MSCTFIME UI",
+                                                                                            "title":  "MSCTFIME UI",
+                                                                                            "visible":  false,
+                                                                                            "topLevel":  true,
+                                                                                            "depth":  0,
+                                                                                            "parent":  "0xA608D6",
+                                                                                            "owner":  "0xA608D6",
+                                                                                            "style":  "0x8C000000",
+                                                                                            "rect":  [
+                                                                                                         0,
+                                                                                                         0,
+                                                                                                         0,
+                                                                                                         0
+                                                                                                     ],
+                                                                                            "client":  [
+                                                                                                           0,
+                                                                                                           0
+                                                                                                       ],
+                                                                                            "clientOrigin":  [
+                                                                                                                 0,
+                                                                                                                 0
+                                                                                                             ]
+                                                                                        },
+                                                                                        {
+                                                                                            "hwnd":  "0xA608D6",
+                                                                                            "hwndValue":  10881238,
+                                                                                            "pid":  41256,
+                                                                                            "cls":  "IME",
+                                                                                            "title":  "Default IME",
+                                                                                            "visible":  false,
+                                                                                            "topLevel":  true,
+                                                                                            "depth":  0,
+                                                                                            "parent":  "0x13F0606",
+                                                                                            "owner":  "0x13F0606",
+                                                                                            "style":  "0x8C000000",
+                                                                                            "rect":  [
+                                                                                                         0,
+                                                                                                         0,
+                                                                                                         0,
+                                                                                                         0
+                                                                                                     ],
+                                                                                            "client":  [
+                                                                                                           0,
+                                                                                                           0
+                                                                                                       ],
+                                                                                            "clientOrigin":  [
+                                                                                                                 0,
+                                                                                                                 0
+                                                                                                             ]
+                                                                                        },
+                                                                                        {
+                                                                                            "hwnd":  "0xEB0198",
+                                                                                            "hwndValue":  15401368,
+                                                                                            "pid":  41256,
+                                                                                            "cls":  "IME",
+                                                                                            "title":  "Default IME",
+                                                                                            "visible":  false,
+                                                                                            "topLevel":  true,
+                                                                                            "depth":  0,
+                                                                                            "parent":  "0x15A0B38",
+                                                                                            "owner":  "0x15A0B38",
+                                                                                            "style":  "0x8C000000",
+                                                                                            "rect":  [
+                                                                                                         0,
+                                                                                                         0,
+                                                                                                         0,
+                                                                                                         0
+                                                                                                     ],
+                                                                                            "client":  [
+                                                                                                           0,
+                                                                                                           0
+                                                                                                       ],
+                                                                                            "clientOrigin":  [
+                                                                                                                 0,
+                                                                                                                 0
+                                                                                                             ]
+                                                                                        }
+                                                                                    ]
+                                                                       },
+                                                                       {
+                                                                           "pid":  42024,
+                                                                           "tree":  [
+
+                                                                                    ]
+                                                                       }
+                                                                   ],
+                                                   "foreground":  "0x13F0606",
+                                                   "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\gals-h18722\\03-observed.png",
+                                                   "pixels":  {
+                                                                  "width":  1280,
+                                                                  "height":  860,
+                                                                  "meanLuma":  229.86,
+                                                                  "stdLuma":  36.06,
+                                                                  "darkRatio":  0,
+                                                                  "nearWhiteRatio":  0.3837,
+                                                                  "distinctColors":  185,
+                                                                  "aspect":  1.4884
+                                                              },
+                                                   "ocr":  {
+                                                               "zh":  {
+                                                                          "lang":  "zh-Hans-CN",
+                                                                          "rc":  0,
+                                                                          "text":  "0 GALS_Naughty_Room VI. 1 刀 Rabkit CI 詣 已 酐 丿 ： 父 二 0x17 日 0 2 〕 简 体 中 文",
+                                                                          "boxes":  [
+                                                                                        {
+                                                                                            "x":  10,
+                                                                                            "y":  5,
+                                                                                            "w":  207,
+                                                                                            "h":  16,
+                                                                                            "text":  "0 GALS_Naughty_Room VI. 1 刀"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  544,
+                                                                                            "y":  526,
+                                                                                            "w":  191,
+                                                                                            "h":  35,
+                                                                                            "text":  "Rabkit CI 詣"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  1002,
+                                                                                            "y":  8,
+                                                                                            "w":  135,
+                                                                                            "h":  11,
+                                                                                            "text":  "已 酐 丿 ： 父 二 0x17 日 0 2 〕"
+                                                                                        },
+                                                                                        {
+                                                                                            "x":  1034,
+                                                                                            "y":  730,
+                                                                                            "w":  74,
+                                                                                            "h":  19,
+                                                                                            "text":  "简 体 中 文"
+                                                                                        }
+                                                                                    ]
+                                                                      },
+                                                               "en":  {
+                                                                          "lang":  "en-US",
+                                                                          "rc":  0,
+                                                                          "text":  "GALs_Naughty_Room_v1.1.O",
+                                                                          "boxes":  [
+                                                                                        {
+                                                                                            "x":  34,
+                                                                                            "y":  8,
+                                                                                            "w":  183,
+                                                                                            "h":  11,
+                                                                                            "text":  "GALs_Naughty_Room_v1.1.O"
+                                                                                        }
+                                                                                    ]
+                                                                      }
+                                                           }
+                                               }
+                                }
+               },
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  0,
+                                "window":  {
+                                               "hwnd":  "0x180DB0",
+                                               "hwndValue":  1576368,
+                                               "pid":  34120,
+                                               "process":  "GTBox",
+                                               "title":  "GTBox · GALs_Naughty_Room_v1.1.0",
+                                               "cls":  "HwndWrapper[GTBox;;2a6d274d-a024-4c38-989a-325f857d8698]",
+                                               "visible":  true,
+                                               "enabled":  true,
+                                               "iconic":  false,
+                                               "zoomed":  false,
+                                               "isTopLevel":  true,
+                                               "parent":  "0x0",
+                                               "owner":  "0x1CE0C42",
+                                               "style":  "0x160F0000",
+                                               "exStyle":  "0x00040100",
+                                               "rect":  [
+                                                            320,
+                                                            110,
+                                                            1280,
+                                                            860
+                                                        ],
+                                               "client":  [
+                                                              0,
+                                                              0,
+                                                              1280,
+                                                              860
+                                                          ],
+                                               "clientScreen":  [
+                                                                    320,
+                                                                    110,
+                                                                    1280,
+                                                                    860
+                                                                ]
+                                           }
+                            }
+                        ],
+    "hiddenTopWindows":  [
+                             {
+                                 "t":  1.01,
+                                 "kind":  "overlay",
+                                 "window":  {
+                                                "hwnd":  "0xA10952",
+                                                "hwndValue":  10553682,
+                                                "pid":  34120,
+                                                "process":  "GTBox",
+                                                "title":  "GTBox 覆盖层",
+                                                "cls":  "HwndWrapper[GTBox;;46c33ba4-187c-4336-aa02-0388ab0dc2ec]",
+                                                "visible":  true,
+                                                "enabled":  true,
+                                                "iconic":  false,
+                                                "zoomed":  false,
+                                                "isTopLevel":  true,
+                                                "parent":  "0x0",
+                                                "owner":  "0x180DB0",
+                                                "style":  "0x16080000",
+                                                "exStyle":  "0x00080000",
+                                                "rect":  [
+                                                             1514,
+                                                             194,
+                                                             64,
+                                                             44
+                                                         ],
+                                                "client":  [
+                                                               0,
+                                                               0,
+                                                               64,
+                                                               44
+                                                           ],
+                                                "clientScreen":  [
+                                                                     1514,
+                                                                     194,
+                                                                     64,
+                                                                     44
+                                                                 ]
+                                            }
+                             }
+                         ],
+    "processes":  [
+                      {
+                          "pid":  41256,
+                          "ppid":  34120,
+                          "name":  "GALs Naughty Room.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\GALs Naughty Room.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\GALs Naughty Room.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+                          "created":  "12/21/2026 17:01:54",
+                          "firstSeenSec":  1.01,
+                          "lastSeenSec":  38.47
+                      },
+                      {
+                          "pid":  42024,
+                          "ppid":  41256,
+                          "name":  "UnityCrashHandler64.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\UnityCrashHandler64.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\UnityCrashHandler64.exe\" --attach 41256 2292723093504",
+                          "created":  "12/21/2026 17:01:54",
+                          "firstSeenSec":  1.01,
+                          "lastSeenSec":  38.47
+                      }
+                  ],
+    "gameProcessCounts":  [
+                              {
+                                  "t":  0,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  1.01,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  1.96,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  3.21,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  4.27,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  5.33,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  6.22,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  7.1,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  7.94,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  8.8,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  9.65,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  10.51,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  11.46,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  12.52,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  13.85,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  14.86,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  15.79,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  16.77,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  17.71,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  18.6,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  19.48,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  20.36,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  21.25,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  22.15,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  23.04,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  23.92,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  24.94,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  25.82,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  26.7,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  27.53,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  28.36,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  29.21,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  30.04,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  30.88,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  31.71,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  32.55,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  33.38,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  34.27,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  35.1,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  35.95,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  36.82,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  37.64,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              },
+                              {
+                                  "t":  38.47,
+                                  "pids":  [
+                                               41256,
+                                               42024
+                                           ]
+                              }
+                          ],
+    "embedded":  {
+                     "atSec":  1.96,
+                     "window":  {
+                                    "hwndValue":  20907526,
+                                    "hwnd":  "0x13F0606",
+                                    "pid":  41256,
+                                    "tid":  33396,
+                                    "cls":  "UnityWndClass",
+                                    "title":  "GALs Naughty Room",
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "zoomed":  false,
+                                    "enabled":  true,
+                                    "topLevel":  false,
+                                    "depth":  2,
+                                    "parent":  "0x170CB2",
+                                    "owner":  "0x0",
+                                    "rootOwner":  "0x180DB0",
+                                    "style":  "0x56000000",
+                                    "exStyle":  "0x00000000",
+                                    "rect":  [
+                                                 328,
+                                                 195,
+                                                 1264,
+                                                 711
+                                             ],
+                                    "client":  [
+                                                   1264,
+                                                   711
+                                               ],
+                                    "clientOrigin":  [
+                                                         328,
+                                                         195
+                                                     ],
+                                    "aspect":  1.7777777777777777,
+                                    "clientAspect":  1.7777777777777777
+                                }
+                 },
+    "timeline":  [
+                     "17:01:45.783 验收 H 安装版：H:\\Game\\Other\\GTBox\\GTBox.exe | ProductVersion=1.87.22+b6991bd6d949c358149ad663421358d80890a123 | FileVersion=1.87.22.0 | SHA256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF",
+                     "17:01:47.802 实际启动进程 PID=34120 path=\u0027H:\\Game\\Other\\GTBox\\GTBox.exe\u0027 sha256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF pathIsHInstall=True data=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\data\\gals-h18722 APPDATA=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\gals-h18722\\AppData\\Roaming TEMP=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\gals-h18722\\Temp",
+                     "17:01:49.498 主窗出现 t+1.6s：hwnd=0x1CE0C42 pid=34120(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;c19dd303-8692-46e1-943e-57bebe6167a5]\u0027 title=\u0027GTBox — 游戏翻译工作台\u0027 parent=0x0",
+                     "17:01:53.103 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译",
+                     "17:01:53.933 UIA 点击「注入运行」=True",
+                     "17:01:54.757 t+0.00s GTBox 宿主顶层窗口：hwnd=0x180DB0 pid=34120(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;2a6d274d-a024-4c38-989a-325f857d8698]\u0027 title=\u0027GTBox · GALs_Naughty_Room_v1.1.0\u0027 parent=0x0",
+                     "17:01:54.763 宿主窗口出现 t+0.00s hwnd=0x180DB0",
+                     "17:01:55.338 t+1.01s 游戏/启动器进程出现：PID=41256 parent=34120 name=\u0027GALs Naughty Room.exe\u0027 path=\u0027E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\GALs Naughty Room.exe\u0027 cmd=\u0027\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\GALs Naughty Room.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711\u0027",
+                     "17:01:55.342 t+1.01s 游戏/启动器进程出现：PID=42024 parent=41256 name=\u0027UnityCrashHandler64.exe\u0027 path=\u0027E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\UnityCrashHandler64.exe\u0027 cmd=\u0027\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\UnityCrashHandler64.exe\" --attach 41256 2292723093504\u0027",
+                     "17:01:55.751 t+1.01s 覆盖层：hwnd=0xA10952 pid=34120(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class=\u0027HwndWrapper[GTBox;;46c33ba4-187c-4336-aa02-0388ab0dc2ec]\u0027 title=\u0027GTBox 覆盖层\u0027 parent=0x0",
+                     "17:01:57.014 t+1.96s 宿主内出现游戏子窗口：    SUB hwnd=0x13F0606 pid=41256 tid=33396 cls=\u0027UnityWndClass\u0027 title=\u0027GALs Naughty Room\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x170CB2 owner=0x0 rootOwner=0x180DB0 style=0x56000000 ex=0x00000000 rect=328,195,1264,711 client=1264x711 clientOrigin=328,195",
+                     "17:02:36.484 [observed] t+42.53s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=229.86 stdLuma=36.06 darkRatio=0 nearWhite=0.3837 colors=185",
+                     "17:02:36.514 [observed] OCR-zh(len=72)=0 GALS_Naughty_Room VI. 1 刀 Rabkit CI 詣 已 酐 丿 ： 父 二 0x17 日 0 2 〕 简 体 中 文",
+                     "17:02:36.521 [observed] OCR-en(len=24)=GALs_Naughty_Room_v1.1.O",
+                     "17:02:36.528   [observed] hostdesc   SUB hwnd=0x170CB2 pid=34120 tid=41812 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x180DB0 owner=0x0 rootOwner=0x180DB0 style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "17:02:36.696 GTBox 日志关键行（关闭前）：\n[17:01:54] INFO  [接管检查] 扫描 272 个进程，可读路径 254，同名 0，未命中 GALs Naughty Room.exe\n[17:01:54] INFO  [启动器追踪] 启动前快照：可见进程 272 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）\n[17:01:54] INFO  [启动器追踪] 发现本次新出现的同根进程 PID=42024 parent=41256 路径=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\UnityCrashHandler64.exe → 计入本次启动归属（用于接管/清理）\n[17:01:55] INFO  嵌入宽高比：客户区 1.778，窗口 1.707，启动 1.778 → 按设计比例等比处理",
+                     "17:02:37.896 关闭测试：host-UIA-关闭 0x180DB0 sent=True；隔离游戏进程=41256,42024",
+                     "17:02:42.237 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg=\u0027GTBox — 游戏翻译工作台\u0027 pid=34120",
+                     "17:02:42.242 关闭观察毫秒：gameGoneMs=403 hostGoneMs=1247 mainForegroundMs=1247",
+                     "17:02:42.637 finally 清理本次验收 GTBox PID=34120"
+                 ],
+    "close":  {
+                  "hostHwnd":  "0x180DB0",
+                  "hostHwnds":  [
+                                    1576368
+                                ],
+                  "gamePidsBeforeClose":  [
+                                              41256,
+                                              42024
+                                          ],
+                  "appStillAliveBeforeClose":  true,
+                  "action":  "host-UIA-关闭 0x180DB0",
+                  "sent":  true,
+                  "actionAt":  "2026-12-21T17:02:37.8956122+08:00",
+                  "observeMs":  2236,
+                  "gameGoneMs":  403,
+                  "hostGoneMs":  1247,
+                  "mainForegroundMs":  1247,
+                  "samples":  [
+                                  {
+                                      "ms":  405,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  true,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  false,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0x18081A"
+                                  },
+                                  {
+                                      "ms":  1252,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0x1CE0C42"
+                                  }
+                              ],
+                  "returnedToMain":  true,
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true,
+                                    "rect":  [
+                                                 320,
+                                                 110,
+                                                 1280,
+                                                 860
+                                             ]
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x1CE0C42",
+                                          "pid":  34120,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "mainButtonsAfterCount":  18
+              },
+    "after":  {
+                  "observedAt":  "2026-12-21T17:02:40.5400232+08:00",
+                  "appAlive":  true,
+                  "appPid":  34120,
+                  "appPath":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                  "oldHostWindowsAlive":  [
+
+                                          ],
+                  "hostVisibleTitles":  [
+
+                                        ],
+                  "residualGameProcesses":  [
+
+                                            ]
+              },
+    "finally":  {
+                    "at":  "2026-12-21T17:02:42.2482476+08:00",
+                    "killedGamePids":  [
+
+                                       ],
+                    "killedAppPid":  34120
+                },
+    "error":  "",
+    "status":  "observed",
+    "host":  {
+                 "hwnd":  "0x180DB0",
+                 "hwndValue":  1576368,
+                 "pid":  34120,
+                 "process":  "GTBox",
+                 "title":  "GTBox · GALs_Naughty_Room_v1.1.0",
+                 "cls":  "HwndWrapper[GTBox;;2a6d274d-a024-4c38-989a-325f857d8698]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x1CE0C42",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "observedAtSec":  38.47,
+    "wait":  {
+                 "elapsedSec":  42.73,
+                 "hostAtSec":  0,
+                 "observedAtSec":  38.47,
+                 "observed":  true
+             },
+    "logKeyLines":  [
+                        "[17:01:54] INFO  [接管检查] 扫描 272 个进程，可读路径 254，同名 0，未命中 GALs Naughty Room.exe",
+                        "[17:01:54] INFO  [启动器追踪] 启动前快照：可见进程 272 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）",
+                        "[17:01:54] INFO  [启动器追踪] 发现本次新出现的同根进程 PID=42024 parent=41256 路径=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\gals\\UnityCrashHandler64.exe → 计入本次启动归属（用于接管/清理）",
+                        "[17:01:55] INFO  嵌入宽高比：客户区 1.778，窗口 1.707，启动 1.778 → 按设计比例等比处理"
+                    ],
+    "finalResidual":  [
+
+                      ],
+    "finishedAt":  "2026-12-21T17:02:42.9950788+08:00"
+}

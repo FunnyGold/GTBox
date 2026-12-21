@@ -1,0 +1,8 @@
+ENGINE=zh-Hans-CN
+TEXT=0 厶 Nursery Tale Story ¯KNurscny 了 昆 St 。 新 游 戏 继 续 游 戏 回 想 乇 一 ： 《 艹 的 000 《 ： 神
+BOX	10	5	161	16	0 厶 Nursery Tale Story
+BOX	11	236	1094	141	¯KNurscny 了 昆 St 。
+BOX	552	547	84	28	新 游 戏
+BOX	552	583	112	28	继 续 游 戏
+BOX	554	620	108	26	回 想 乇 一
+BOX	229	657	178	26	： 《 艹 的 000 《 ： 神

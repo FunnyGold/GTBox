@@ -1,0 +1,1117 @@
+{
+    "key":  "anamnesis",
+    "tag":  "bare",
+    "at":  "2026-12-21T16:36:36.4197473+08:00",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\anamnesis-bare",
+    "observeSec":  38,
+    "screen":  {
+                   "bounds":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                   "workingArea":  [
+                                       0,
+                                       0,
+                                       1920,
+                                       1080
+                                   ],
+                   "primary":  true,
+                   "deviceName":  "\\\\.\\DISPLAY1"
+               },
+    "launcher":  {
+                     "pid":  42924,
+                     "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe",
+                     "fileVersion":  "0.90.0",
+                     "productVersion":  "0.90.0",
+                     "fileDescription":  "nwjs"
+                 },
+    "processes":  [
+                      {
+                          "pid":  40208,
+                          "ppid":  42924,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe\" --type=gpu-process --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\anamnesis-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\" --start-stack-profiler --gpu-preferences=WAAAAAAAAADgAAAMAAAAAAAAAAAAAAAAAABgAAEAAAA4AAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAYAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --field-trial-handle=1960,i,8027299098367902454,4289930612953274248,262144 --variations-seed-version --mojo-platform-channel-handle=1944 /prefetch:2",
+                          "created":  "12/21/2026 16:36:45",
+                          "firstSeenSec":  11.37,
+                          "lastSeenSec":  37.39,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  42856,
+                          "ppid":  42924,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe",
+                          "cmd":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\anamnesis-bare\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:4 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\anamnesis-bare\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\anamnesis-bare\\AppData\\Local\\rmmz-game\\User Data\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x2c8,0x2cc,0x2d0,0x2c4,0x2d4,0x7ffd9d0fb880,0x7ffd9d0fb890,0x7ffd9d0fb8a0",
+                          "created":  "12/21/2026 16:36:45",
+                          "firstSeenSec":  8.92,
+                          "lastSeenSec":  37.39,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  42992,
+                          "ppid":  42924,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe\" --type=utility --utility-sub-type=chrome.mojom.ProcessorMetrics --lang=zh-CN --service-sandbox-type=none --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\anamnesis-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\" --field-trial-handle=3300,i,8027299098367902454,4289930612953274248,262144 --variations-seed-version --mojo-platform-channel-handle=3844 /prefetch:14",
+                          "created":  "12/21/2026 16:36:52",
+                          "firstSeenSec":  15.88,
+                          "lastSeenSec":  15.88,
+                          "alive":  false,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  29396,
+                          "ppid":  42924,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=zh-CN --service-sandbox-type=none --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\anamnesis-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\" --start-stack-profiler --field-trial-handle=2164,i,8027299098367902454,4289930612953274248,262144 --variations-seed-version --mojo-platform-channel-handle=2108 /prefetch:11",
+                          "created":  "12/21/2026 16:36:45",
+                          "firstSeenSec":  11.37,
+                          "lastSeenSec":  37.39,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  34220,
+                          "ppid":  42924,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=zh-CN --service-sandbox-type=service --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\anamnesis-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\" --field-trial-handle=2292,i,8027299098367902454,4289930612953274248,262144 --variations-seed-version --mojo-platform-channel-handle=2440 /prefetch:13",
+                          "created":  "12/21/2026 16:36:45",
+                          "firstSeenSec":  11.37,
+                          "lastSeenSec":  37.39,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  42924,
+                          "ppid":  41028,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe\"",
+                          "created":  "12/21/2026 16:36:36",
+                          "firstSeenSec":  0.01,
+                          "lastSeenSec":  37.39,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  42084,
+                          "ppid":  42924,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe\" --type=renderer --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\anamnesis-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\" --nwjs --extension-process --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\gen\" --force-color-profile=srgb --no-zygote --video-capture-use-gpu-memory-buffer --lang=zh-CN --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --time-ticks-at-unix-epoch=-1797778887128342 --launch-time-ticks=63319425008 --field-trial-handle=3240,i,8027299098367902454,4289930612953274248,262144 --variations-seed-version --mojo-platform-channel-handle=3252 /prefetch:9",
+                          "created":  "12/21/2026 16:36:46",
+                          "firstSeenSec":  11.37,
+                          "lastSeenSec":  37.39,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  23248,
+                          "ppid":  42924,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --lang=zh-CN --service-sandbox-type=audio --no-sandbox --video-capture-use-gpu-memory-buffer --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\anamnesis-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\" --field-trial-handle=4656,i,8027299098367902454,4289930612953274248,262144 --variations-seed-version --mojo-platform-channel-handle=4496 /prefetch:12",
+                          "created":  "12/21/2026 16:36:57",
+                          "firstSeenSec":  22.28,
+                          "lastSeenSec":  37.39,
+                          "alive":  true,
+                          "exitCode":  null
+                      }
+                  ],
+    "windowsSeen":  [
+                        {
+                            "t":  8.92,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x3A0C28",
+                                           "pid":  42924,
+                                           "process":  "Game",
+                                           "cls":  "NWJS_StatusTrayWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  8.92,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x620852",
+                                           "pid":  42924,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x06CF0000",
+                                           "rect":  [
+                                                        52,
+                                                        52,
+                                                        1440,
+                                                        789
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1424,
+                                                          750
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  8.92,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x970BB2",
+                                           "pid":  42924,
+                                           "process":  "Game",
+                                           "cls":  "Base_PowerMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  8.92,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x1BE0C42",
+                                           "pid":  42924,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x970BB2",
+                                           "owner":  "0x970BB2",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  8.92,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x700C16",
+                                           "pid":  42856,
+                                           "process":  "Game",
+                                           "cls":  "crashpad_SessionEndWatcher",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          120,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  8.92,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x1400920",
+                                           "pid":  42856,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x700C16",
+                                           "owner":  "0x700C16",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  17.28,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xB0CB0",
+                                           "pid":  42924,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x06CF0000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        816,
+                                                        624
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          800,
+                                                          616
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  17.28,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x9A0C5E",
+                                           "pid":  40208,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  17.28,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x500BFA",
+                                           "pid":  40208,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x9A0C5E",
+                                           "owner":  "0x9A0C5E",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  18.51,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x50D56",
+                                           "pid":  42924,
+                                           "process":  "Game",
+                                           "cls":  "Static",
+                                           "title":  "GroupyListen42924",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000001",
+                                           "rect":  [
+                                                        -16000,
+                                                        -16000,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  18.51,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xAF0B12",
+                                           "pid":  42924,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  18.51,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xB0CB0",
+                                           "pid":  42924,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "title":  "NTR fates: Anamnesis",
+                                           "visible":  true,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x16CF0000",
+                                           "rect":  [
+                                                        544,
+                                                        208,
+                                                        832,
+                                                        663
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          816,
+                                                          655
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  18.51,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x90D9A",
+                                           "pid":  42924,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x50D56",
+                                           "owner":  "0x50D56",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  18.51,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x57084E",
+                                           "pid":  42924,
+                                           "process":  "Game",
+                                           "cls":  "MSCTFIME UI",
+                                           "title":  "MSCTFIME UI",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x1BE0C42",
+                                           "owner":  "0x1BE0C42",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        }
+                    ],
+    "captures":  [
+                     {
+                         "stage":  "a-early",
+                         "t":  18.51,
+                         "hwnd":  "0xB0CB0",
+                         "pid":  42924,
+                         "title":  "NTR fates: Anamnesis",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      544,
+                                      208,
+                                      832,
+                                      663
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        816,
+                                        655
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  832,
+                                        "height":  663,
+                                        "meanLuma":  57.55,
+                                        "stdLuma":  11.44,
+                                        "darkRatio":  0,
+                                        "nearWhiteRatio":  0.0003,
+                                        "distinctColors":  37,
+                                        "aspect":  1.2549
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "NTR fates: Anamnesis",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  123,
+                                                                  "h":  10,
+                                                                  "text":  "NTR fates: Anamnesis"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "NTR fates: Anamnesis",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  123,
+                                                                  "h":  10,
+                                                                  "text":  "NTR fates: Anamnesis"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          42924,
+                                          42856,
+                                          40208,
+                                          29396,
+                                          34220,
+                                          42084
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\anamnesis-bare\\03-a-early.png"
+                     },
+                     {
+                         "stage":  "b-mid",
+                         "t":  22.28,
+                         "hwnd":  "0xB0CB0",
+                         "pid":  42924,
+                         "title":  "NTR fates: Anamnesis",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      544,
+                                      208,
+                                      832,
+                                      663
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        816,
+                                        655
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  832,
+                                        "height":  663,
+                                        "meanLuma":  9.5,
+                                        "stdLuma":  31.31,
+                                        "darkRatio":  0.8257,
+                                        "nearWhiteRatio":  0.0056,
+                                        "distinctColors":  363,
+                                        "aspect":  1.2549
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "NTR fates: Anamnesis NIR Fates \u0026 巛 Game \u003eContinue 0ptions ÅllålIllleSiS",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  123,
+                                                                  "h":  10,
+                                                                  "text":  "NTR fates: Anamnesis"
+                                                              },
+                                                              {
+                                                                  "x":  23,
+                                                                  "y":  176,
+                                                                  "w":  273,
+                                                                  "h":  77,
+                                                                  "text":  "NIR Fates"
+                                                              },
+                                                              {
+                                                                  "x":  108,
+                                                                  "y":  532,
+                                                                  "w":  255,
+                                                                  "h":  27,
+                                                                  "text":  "\u0026 巛 Game \u003eContinue"
+                                                              },
+                                                              {
+                                                                  "x":  410,
+                                                                  "y":  533,
+                                                                  "w":  95,
+                                                                  "h":  32,
+                                                                  "text":  "0ptions"
+                                                              },
+                                                              {
+                                                                  "x":  526,
+                                                                  "y":  176,
+                                                                  "w":  296,
+                                                                  "h":  76,
+                                                                  "text":  "ÅllålIllleSiS"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "NTR fates: Anamnesis NIR Fates New Game \u003eContinue Options Anamnesis",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  123,
+                                                                  "h":  10,
+                                                                  "text":  "NTR fates: Anamnesis"
+                                                              },
+                                                              {
+                                                                  "x":  23,
+                                                                  "y":  176,
+                                                                  "w":  273,
+                                                                  "h":  77,
+                                                                  "text":  "NIR Fates"
+                                                              },
+                                                              {
+                                                                  "x":  108,
+                                                                  "y":  532,
+                                                                  "w":  255,
+                                                                  "h":  27,
+                                                                  "text":  "New Game \u003eContinue"
+                                                              },
+                                                              {
+                                                                  "x":  410,
+                                                                  "y":  533,
+                                                                  "w":  95,
+                                                                  "h":  32,
+                                                                  "text":  "Options"
+                                                              },
+                                                              {
+                                                                  "x":  526,
+                                                                  "y":  176,
+                                                                  "w":  296,
+                                                                  "h":  76,
+                                                                  "text":  "Anamnesis"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          42924,
+                                          42856,
+                                          40208,
+                                          29396,
+                                          34220,
+                                          42084,
+                                          23248
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\anamnesis-bare\\03-b-mid.png"
+                     },
+                     {
+                         "stage":  "c-late",
+                         "t":  25.95,
+                         "hwnd":  "0xB0CB0",
+                         "pid":  42924,
+                         "title":  "NTR fates: Anamnesis",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      544,
+                                      208,
+                                      832,
+                                      663
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        816,
+                                        655
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  832,
+                                        "height":  663,
+                                        "meanLuma":  11.06,
+                                        "stdLuma":  35.87,
+                                        "darkRatio":  0.8322,
+                                        "nearWhiteRatio":  0.0056,
+                                        "distinctColors":  424,
+                                        "aspect":  1.2549
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "NTR fates: Anamnesis Anamnesis NTR Fates \u0026 巛 Game \u003eContinue 0ptions",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  123,
+                                                                  "h":  10,
+                                                                  "text":  "NTR fates: Anamnesis"
+                                                              },
+                                                              {
+                                                                  "x":  502,
+                                                                  "y":  209,
+                                                                  "w":  235,
+                                                                  "h":  64,
+                                                                  "text":  "Anamnesis"
+                                                              },
+                                                              {
+                                                                  "x":  105,
+                                                                  "y":  209,
+                                                                  "w":  218,
+                                                                  "h":  64,
+                                                                  "text":  "NTR Fates"
+                                                              },
+                                                              {
+                                                                  "x":  128,
+                                                                  "y":  532,
+                                                                  "w":  270,
+                                                                  "h":  27,
+                                                                  "text":  "\u0026 巛 Game \u003eContinue"
+                                                              },
+                                                              {
+                                                                  "x":  460,
+                                                                  "y":  533,
+                                                                  "w":  95,
+                                                                  "h":  32,
+                                                                  "text":  "0ptions"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "NTR fates: Anamnesis Anamnesis Fates New Game \u003e Continue Options Exit",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  123,
+                                                                  "h":  10,
+                                                                  "text":  "NTR fates: Anamnesis"
+                                                              },
+                                                              {
+                                                                  "x":  502,
+                                                                  "y":  209,
+                                                                  "w":  235,
+                                                                  "h":  64,
+                                                                  "text":  "Anamnesis"
+                                                              },
+                                                              {
+                                                                  "x":  212,
+                                                                  "y":  209,
+                                                                  "w":  111,
+                                                                  "h":  64,
+                                                                  "text":  "Fates"
+                                                              },
+                                                              {
+                                                                  "x":  128,
+                                                                  "y":  532,
+                                                                  "w":  270,
+                                                                  "h":  27,
+                                                                  "text":  "New Game \u003e Continue"
+                                                              },
+                                                              {
+                                                                  "x":  460,
+                                                                  "y":  533,
+                                                                  "w":  95,
+                                                                  "h":  32,
+                                                                  "text":  "Options"
+                                                              },
+                                                              {
+                                                                  "x":  616,
+                                                                  "y":  533,
+                                                                  "w":  53,
+                                                                  "h":  27,
+                                                                  "text":  "Exit"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          42924,
+                                          42856,
+                                          40208,
+                                          29396,
+                                          34220,
+                                          42084,
+                                          23248
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\anamnesis-bare\\03-c-late.png"
+                     },
+                     {
+                         "stage":  "d-final",
+                         "t":  30.65,
+                         "hwnd":  "0xB0CB0",
+                         "pid":  42924,
+                         "title":  "NTR fates: Anamnesis",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      544,
+                                      208,
+                                      832,
+                                      663
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        816,
+                                        655
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  832,
+                                        "height":  663,
+                                        "meanLuma":  11.06,
+                                        "stdLuma":  35.87,
+                                        "darkRatio":  0.8322,
+                                        "nearWhiteRatio":  0.0056,
+                                        "distinctColors":  424,
+                                        "aspect":  1.2549
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "NTR fates: Anamnesis Anamnesis NTR Fates \u0026 巛 Game \u003eContinue 0ptions",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  123,
+                                                                  "h":  10,
+                                                                  "text":  "NTR fates: Anamnesis"
+                                                              },
+                                                              {
+                                                                  "x":  502,
+                                                                  "y":  209,
+                                                                  "w":  235,
+                                                                  "h":  64,
+                                                                  "text":  "Anamnesis"
+                                                              },
+                                                              {
+                                                                  "x":  105,
+                                                                  "y":  209,
+                                                                  "w":  218,
+                                                                  "h":  64,
+                                                                  "text":  "NTR Fates"
+                                                              },
+                                                              {
+                                                                  "x":  128,
+                                                                  "y":  532,
+                                                                  "w":  270,
+                                                                  "h":  27,
+                                                                  "text":  "\u0026 巛 Game \u003eContinue"
+                                                              },
+                                                              {
+                                                                  "x":  460,
+                                                                  "y":  533,
+                                                                  "w":  95,
+                                                                  "h":  32,
+                                                                  "text":  "0ptions"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "NTR fates: Anamnesis Anamnesis Fates New Game \u003e Continue Options Exit",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  10,
+                                                                  "w":  123,
+                                                                  "h":  10,
+                                                                  "text":  "NTR fates: Anamnesis"
+                                                              },
+                                                              {
+                                                                  "x":  502,
+                                                                  "y":  209,
+                                                                  "w":  235,
+                                                                  "h":  64,
+                                                                  "text":  "Anamnesis"
+                                                              },
+                                                              {
+                                                                  "x":  212,
+                                                                  "y":  209,
+                                                                  "w":  111,
+                                                                  "h":  64,
+                                                                  "text":  "Fates"
+                                                              },
+                                                              {
+                                                                  "x":  128,
+                                                                  "y":  532,
+                                                                  "w":  270,
+                                                                  "h":  27,
+                                                                  "text":  "New Game \u003e Continue"
+                                                              },
+                                                              {
+                                                                  "x":  460,
+                                                                  "y":  533,
+                                                                  "w":  95,
+                                                                  "h":  32,
+                                                                  "text":  "Options"
+                                                              },
+                                                              {
+                                                                  "x":  616,
+                                                                  "y":  533,
+                                                                  "w":  53,
+                                                                  "h":  27,
+                                                                  "text":  "Exit"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          42924,
+                                          42856,
+                                          40208,
+                                          29396,
+                                          34220,
+                                          42084,
+                                          23248
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\anamnesis-bare\\03-d-final.png"
+                     }
+                 ],
+    "timeline":  [
+
+                 ],
+    "finalProcesses":  [
+                           {
+                               "ProcessId":  42924,
+                               "ParentProcessId":  41028,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe\""
+                           },
+                           {
+                               "ProcessId":  42856,
+                               "ParentProcessId":  42924,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe",
+                               "CommandLine":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\anamnesis-bare\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:4 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\anamnesis-bare\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\anamnesis-bare\\AppData\\Local\\rmmz-game\\User Data\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x2c8,0x2cc,0x2d0,0x2c4,0x2d4,0x7ffd9d0fb880,0x7ffd9d0fb890,0x7ffd9d0fb8a0"
+                           },
+                           {
+                               "ProcessId":  40208,
+                               "ParentProcessId":  42924,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe\" --type=gpu-process --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\anamnesis-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\" --start-stack-profiler --gpu-preferences=WAAAAAAAAADgAAAMAAAAAAAAAAAAAAAAAABgAAEAAAA4AAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAYAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --field-trial-handle=1960,i,8027299098367902454,4289930612953274248,262144 --variations-seed-version --mojo-platform-channel-handle=1944 /prefetch:2"
+                           },
+                           {
+                               "ProcessId":  29396,
+                               "ParentProcessId":  42924,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=zh-CN --service-sandbox-type=none --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\anamnesis-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\" --start-stack-profiler --field-trial-handle=2164,i,8027299098367902454,4289930612953274248,262144 --variations-seed-version --mojo-platform-channel-handle=2108 /prefetch:11"
+                           },
+                           {
+                               "ProcessId":  34220,
+                               "ParentProcessId":  42924,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=zh-CN --service-sandbox-type=service --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\anamnesis-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\" --field-trial-handle=2292,i,8027299098367902454,4289930612953274248,262144 --variations-seed-version --mojo-platform-channel-handle=2440 /prefetch:13"
+                           },
+                           {
+                               "ProcessId":  42084,
+                               "ParentProcessId":  42924,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe\" --type=renderer --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\anamnesis-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\" --nwjs --extension-process --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\gen\" --force-color-profile=srgb --no-zygote --video-capture-use-gpu-memory-buffer --lang=zh-CN --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --time-ticks-at-unix-epoch=-1797778887128342 --launch-time-ticks=63319425008 --field-trial-handle=3240,i,8027299098367902454,4289930612953274248,262144 --variations-seed-version --mojo-platform-channel-handle=3252 /prefetch:9"
+                           },
+                           {
+                               "ProcessId":  23248,
+                               "ParentProcessId":  42924,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\\Game.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --lang=zh-CN --service-sandbox-type=audio --no-sandbox --video-capture-use-gpu-memory-buffer --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\anamnesis-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\anamnesis\" --field-trial-handle=4656,i,8027299098367902454,4289930612953274248,262144 --variations-seed-version --mojo-platform-channel-handle=4496 /prefetch:12"
+                           }
+                       ],
+    "error":  "",
+    "observeActualSec":  38.35,
+    "rootExitAtSec":  -1,
+    "rootExitCode":  null,
+    "cleanupKilled":  [
+                          42924,
+                          42856,
+                          40208
+                      ],
+    "finishedAt":  "2026-12-21T16:37:15.8284404+08:00"
+}

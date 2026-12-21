@@ -1,0 +1,5 @@
+ENGINE=en-US
+TEXT=NTR Hunter-1.4.0 ReferenceError process is not defined
+BOX	35	8	111	9	NTR Hunter-1.4.0
+BOX	567	395	148	18	ReferenceError
+BOX	536	422	208	21	process is not defined

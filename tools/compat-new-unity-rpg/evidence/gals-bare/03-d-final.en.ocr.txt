@@ -1,0 +1,3 @@
+ENGINE=en-US
+TEXT=GALs Naughty Room
+BOX	38	11	109	12	GALs Naughty Room

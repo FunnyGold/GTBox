@@ -1,0 +1,6 @@
+[31628:38136:1221/163557.791:ERROR:component_loader.cc(183)] Failed to parse extension manifest.
+[31628:39008:1221/163557.987:ERROR:image_png_rep.cc(34)] Unable to decode PNG.
+[31628:39008:1221/163558.139:ERROR:image_generic.cc(72)] Unable to decode PNG for 1.
+[31628:39008:1221/163559.051:ERROR:image_png_rep.cc(34)] Unable to decode PNG.
+[31628:39008:1221/163559.164:ERROR:image_generic.cc(72)] Unable to decode PNG for 1.
+[31628:38136:1221/163611.011:ERROR:device_event_log_impl.cc(208)] [16:36:11.011] Bluetooth: bluetooth_adapter_winrt.cc:1074 Getting Default Adapter failed.

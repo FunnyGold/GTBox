@@ -1,0 +1,13 @@
+ENGINE=en-US
+TEXT=PokeBreeder POkE BREEDER. FL"yGoId GTA HHHHHH Patreon Tech Clemo Update I PRESS START All characters in this game are IB+. Discord
+BOX	34	10	72	10	PokeBreeder
+BOX	160	104	310	103	POkE
+BOX	172	213	313	48	BREEDER.
+BOX	51	336	94	35	FL"yGoId
+BOX	51	392	122	15	GTA HHHHHH
+BOX	83	614	80	18	Patreon
+BOX	263	291	100	18	Tech Clemo
+BOX	281	324	65	17	Update I
+BOX	251	483	124	18	PRESS START
+BOX	429	614	356	22	All characters in this game are IB+.
+BOX	1069	614	74	18	Discord

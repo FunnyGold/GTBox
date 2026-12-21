@@ -145,6 +145,33 @@ public partial class RuntimeHostView : UserControl
                 catch (Exception) when (!IsAttemptCurrent(attempt)) { return; }
                 catch (Exception ex) { Log("MV 存档桥挂接失败（继续运行）：" + ex.Message); }
             }
+            if (plan.Mode == RuntimeHostMode.StaticHttp && !string.IsNullOrWhiteSpace(plan.ServeRoot))
+            {
+                var nwShim = MvMzInjector.BuildWebViewNwProcessShim(plan.ServeRoot!);
+                if (nwShim is not null)
+                {
+                    try
+                    {
+                        await core.AddScriptToExecuteOnDocumentCreatedAsync(nwShim);
+                        if (!IsAttemptCurrent(attempt)) return;
+                        Log("MZ NW 兼容垫片已挂接：process.env（不伪造 require/greenworks）");
+                    }
+                    catch (Exception) when (!IsAttemptCurrent(attempt)) { return; }
+                    catch (Exception ex) { Log("MZ NW 兼容垫片挂接失败（继续运行）：" + ex.Message); }
+                }
+            }
+            if (plan.Mode == RuntimeHostMode.StaticHttp &&
+                string.Equals(game.EngineId, "mz", StringComparison.OrdinalIgnoreCase))
+            {
+                try
+                {
+                    await core.AddScriptToExecuteOnDocumentCreatedAsync(MvMzInjector.WebViewMzStretchShim);
+                    if (!IsAttemptCurrent(attempt)) return;
+                    Log("MZ 自适应缩放垫片已挂接：宿主视口内等比 fit");
+                }
+                catch (Exception) when (!IsAttemptCurrent(attempt)) { return; }
+                catch (Exception ex) { Log("MZ 自适应缩放垫片挂接失败（继续运行）：" + ex.Message); }
+            }
             if (!IsAttemptCurrent(attempt)) return;
 
             Log("WebView2 " + env.BrowserVersionString);

@@ -1641,12 +1641,13 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             {
                 completionText = "扫描完成，未发现可识别的游戏";
                 StatusText = completionText;
-                Ui.Info("没有在这个目录里识别到支持的游戏。可以试试直接拖入 Game.exe。");
+                Ui.Info("没有在这个目录里识别到可启动的游戏（已适配引擎与未识别/自定义引擎都会列出）。可以试试直接拖入 Game.exe。");
             }
             else
             {
                 var count = 0;
                 var skipped = 0;
+                var customCount = 0;
                 var processed = 0;
                 // 只为合并前没有封面记录的条目排后台补图；已有封面（含用户手动设置的）一律不排、不覆盖。
                 var pendingCoverIds = new List<string>();
@@ -1678,6 +1679,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                         var added = Library.AddOrUpdate(entry, save: false);
                         if (needsCover) pendingCoverIds.Add(added.Id);
                         if (!Games.Any(g => g.Id == added.Id)) Games.Add(added);
+                        // generic = 通用文本/自定义/未识别或明确暂不支持的引擎：可启动/嵌入，文本提取可能不支持或较少。
+                        if (string.Equals(entry.EngineId, "generic", StringComparison.OrdinalIgnoreCase)) customCount++;
                         count++;
                         // 分批让出 UI：大量结果时 Library/Games 的集合通知不会连续霸占调度队列。
                         if (processed % 20 == 0) await Task.Yield();
@@ -1718,7 +1721,11 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 RebuildFilteredGames();
                 OnPropertyChanged(nameof(GameCountText));
                 var suffix = skipped > 0 ? $"，跳过 {skipped} 条无效结果" : "";
-                StatusText = $"扫描完成，新增/更新 {count} 个游戏{suffix}";
+                // 未识别/自定义引擎也入库（可见、可启动/嵌入）；明确提示其文本提取可能不支持，不静默漏掉也不夸大支持。
+                var customSuffix = customCount > 0
+                    ? $"（其中 {customCount} 个为未识别/自定义或暂不支持引擎：支持启动/嵌入，文本提取可能不支持）"
+                    : "";
+                StatusText = $"扫描完成，新增/更新 {count} 个游戏{suffix}{customSuffix}";
                 completionText = StatusText;
             }
             completed = true;

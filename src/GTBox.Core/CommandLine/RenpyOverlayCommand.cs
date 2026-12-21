@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
 using GTBox.Core.Storage;
@@ -88,11 +88,7 @@ public static class RenpyOverlayCommand
             Console.WriteLine("还没有项目：先跑一次 extract。");
             return 1;
         }
-        var pairs = project.Segments
-            .Where(s => !s.Excluded && !string.IsNullOrWhiteSpace(s.Translated))
-            .Select(s => (Original: s.Original ?? "", Translated: s.Translated!))
-            .ToList();
-        if (pairs.Count == 0) { Console.WriteLine("项目里还没有已翻译的条目。"); return 1; }
+        if (project.Segments.All(s => s.Excluded || !s.HasTranslation)) { Console.WriteLine("项目里还没有已翻译的条目。"); return 1; }
 
         // --lang：None（默认语言）/ auto（按目标语言猜）/ 具体语言块名
         var langArg = o.GetValueOrDefault("lang");
@@ -110,7 +106,7 @@ public static class RenpyOverlayCommand
             else lang = langArg;
         }
 
-        var (ok, message, entries) = RenpyTranslationOverlay.Write(game, pairs, lang);
+        var (ok, message, entries, _) = RenpyTranslationOverlay.WriteForProject(game, project, lang);
         Console.WriteLine((ok ? "✓ " : "✗ ") + message);
         if (ok)
             Console.WriteLine("  卸载：renpyoverlay --game \"" + game.RootDir + "\" --remove");

@@ -1,0 +1,8 @@
+ENGINE=en-US
+TEXT=[RPG] Naughty Tales ot Rabbits A cuckold RPG Rabbits a cuckold RPG New Game Continue Options
+BOX	35	8	314	11	[RPG] Naughty Tales ot Rabbits A cuckold RPG
+BOX	443	357	391	90	Rabbits
+BOX	523	460	236	26	a cuckold RPG
+BOX	545	538	109	21	New Game
+BOX	545	574	109	21	Continue
+BOX	545	610	95	27	Options

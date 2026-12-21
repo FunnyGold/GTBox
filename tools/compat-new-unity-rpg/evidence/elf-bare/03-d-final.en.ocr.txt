@@ -1,0 +1,7 @@
+ENGINE=en-US
+TEXT=Elf of Hypnolust gfypaaioGzst New Game Continue Options
+BOX	38	11	83	12	Elf of Hypnolust
+BOX	192	225	784	168	gfypaaioGzst
+BOX	529	486	110	22	New Game
+BOX	529	522	110	21	Continue
+BOX	536	557	96	29	Options

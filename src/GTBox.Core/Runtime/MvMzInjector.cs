@@ -24,6 +24,106 @@ public static class MvMzInjector
     /// 后者才是 MV/MZ 消息窗/选项窗真正画字的地方。
     /// </summary>
     public static string BuildScript(RuntimeDictionary dict) => RuntimeInjection.BuildScript(dict, enginePatch: true);
+
+    /// <summary>
+    /// NekoGakuen_SteamworksAPI 在 MZ 的 SceneManager.initialize/updateScene 里直接读 process.env.USERNAME；
+    /// WebView2 没有 NW.js 的 Node 全局，会抛 ReferenceError 并卡在黑屏。仅在启用该插件的 MZ 页面最早补最小只读垫片。
+    /// </summary>
+    public static bool NeedsWebViewNwProcessShim(string serveRoot)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(serveRoot)) return false;
+            var pluginsJs = Path.Combine(serveRoot, "js", "plugins.js");
+            var pluginFile = Path.Combine(serveRoot, "js", "plugins", "NekoGakuen_SteamworksAPI.js");
+            if (!File.Exists(pluginsJs) || !File.Exists(pluginFile)) return false;
+            var text = File.ReadAllText(pluginsJs);
+            return Regex.IsMatch(text,
+                "\"name\"\\s*:\\s*\"NekoGakuen_SteamworksAPI\"\\s*,\\s*\"status\"\\s*:\\s*true",
+                RegexOptions.IgnoreCase);
+        }
+        catch { return false; }
+    }
+
+    /// <summary>
+    /// 最小 WebView2 ← NW.js 进程垫片：只供上述插件的只读分支使用。
+    /// 故意不定义 require：插件初始化自带 typeof require === 'function' 守卫，无 require 时跳过 greenworks/Steamworks，
+    /// 其余 API 由 isSteamClientRun() 安全返回 false；不加载 Node 原生模块、不伪造 Steam 联机/成就功能。
+    /// mainModule.filename 供 RMMZ main.js 的 isPathRandomized() 读取，避免 typeof process === 'object' 分支抛错。
+    /// </summary>
+    public const string WebViewNwProcessShim = """
+(function () {
+    "use strict";
+    if (window.top !== window) return;
+    if (typeof window.process !== "undefined") return;
+    try {
+        var proc = {
+            env: { USERNAME: "gtbox", OS: "Windows_NT" },
+            platform: "win32",
+            arch: "x64",
+            versions: {},
+            argv: [],
+            execPath: "",
+            mainModule: { filename: "" },
+            cwd: function () { return ""; }
+        };
+        Object.defineProperty(window, "process", { value: proc, configurable: true, enumerable: false, writable: false });
+    } catch (e) { }
+})();
+""";
+
+    public static string? BuildWebViewNwProcessShim(string serveRoot) =>
+        NeedsWebViewNwProcessShim(serveRoot) ? WebViewNwProcessShim : null;
+
+    /// <summary>
+    /// RMMZ 默认只在 NW.js/移动端开启内建拉伸（Graphics._defaultStretchMode）；WebView2 中被判为普通桌面浏览器，
+    /// _realScale 恒为 1，1200×960 等大画布会被 1264×822 宿主裁切，小画布又不满屏。
+    /// 仅对**未自定义拉伸**的 MZ：rmmz_core 加载时记住原始 _defaultStretchMode，在 SceneManager.run 真正开始前核对
+    /// 函数身份——游戏/插件已改写（PokeBreeder、VisuMZ 的 Abyssal/goddess 等）就原样尊重；仍是原始实现且返回 false 时
+    /// 才让 RMMZ 内建等比拉伸生效（min(视口宽/设计宽, 视口高/设计高)，_realScale 同步用于触摸/鼠标坐标换算）。
+    /// 不做强制 CSS transform，也不二次缩放已自带 stretch 的游戏。
+    /// </summary>
+    public const string WebViewMzStretchShim = """
+(function () {
+    "use strict";
+    if (window.top !== window) return;
+    var vanillaDefault = null;
+    var vanillaRun = null;
+    var done = false;
+    function apply() {
+        if (done) return;
+        done = true;
+        try {
+            if (!Graphics || typeof Graphics._defaultStretchMode !== "function") return;
+            // 任何游戏/插件已自定义拉伸（函数身份变化）：完全不碰，避免拉伸或二次缩放。
+            if (vanillaDefault && Graphics._defaultStretchMode !== vanillaDefault) return;
+            // 原始实现已返回 true（游戏改了核心默认值）：无需处理。
+            if (vanillaDefault && vanillaDefault.call(Graphics) === true) return;
+            Graphics._defaultStretchMode = function () { return true; };
+        } catch (e) { }
+    }
+    function hook() {
+        if (!vanillaDefault && typeof Graphics !== "undefined" && Graphics &&
+            typeof Graphics._defaultStretchMode === "function") {
+            vanillaDefault = Graphics._defaultStretchMode;
+        }
+        if (!vanillaRun && typeof SceneManager !== "undefined" && SceneManager &&
+            typeof SceneManager.run === "function") {
+            vanillaRun = SceneManager.run;
+            SceneManager.run = function () {
+                apply();
+                return vanillaRun.apply(this, arguments);
+            };
+            return true;
+        }
+        return false;
+    }
+    if (hook()) return;
+    var timer = setInterval(function () { if (hook()) clearInterval(timer); }, 10);
+    setTimeout(function () { clearInterval(timer); }, 30000);
+})();
+""";
+
     /// <summary>读注入状态（CDP evaluate 用的表达式）。带 try/catch，出错时返回可读原因。</summary>
     public const string StatsExpression =
         "(() => { try { return window.__gtboxStats ? window.__gtboxStats() : '(no stats)'; } catch (e) { return 'STATS_ERR: ' + e.message; } })()";

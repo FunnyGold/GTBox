@@ -1,0 +1,5 @@
+[35320:42812:1221/170520.153:ERROR:image_png_rep.cc(34)] Unable to decode PNG.
+[35320:42812:1221/170520.268:ERROR:image_generic.cc(72)] Unable to decode PNG for 1.
+[35320:42812:1221/170521.266:ERROR:image_png_rep.cc(34)] Unable to decode PNG.
+[35320:42812:1221/170521.448:ERROR:image_generic.cc(72)] Unable to decode PNG for 1.
+[35320:41284:1221/170526.433:ERROR:device_event_log_impl.cc(208)] [17:05:26.433] Bluetooth: bluetooth_adapter_winrt.cc:1074 Getting Default Adapter failed.

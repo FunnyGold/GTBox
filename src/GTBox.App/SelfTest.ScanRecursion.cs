@@ -68,12 +68,14 @@ public static partial class SelfTest
                 string.Join("；", found.Select(e => $"{e.EngineId}|{e.ExePath}|{e.Title}")));
             var mvDirect = EngineDetector.Detect(Path.Combine(nested, "Game.exe"));
             var mvScan = found.FirstOrDefault(e => string.Equals(e.RootDir, nested, StringComparison.OrdinalIgnoreCase));
-            Check("扫描结果字段：深层 MV 的 EngineId/ExePath/Title/RootDir 与 Detect(主程序) 一致",
+            // 新语义：ScanFolder 的标题取“扫描根之下最外层的真实游戏文件夹”（这里一路穿过层4..层2，停在扫描根的下一层“层1”）；
+            // 单独的 Detect(exe) 仍以 exe 所在目录名作标题（“深层MV游戏”），EngineId/ExePath/RootDir 三者保持一致。
+            Check("扫描结果字段：深层 MV 的 EngineId/ExePath/RootDir 与 Detect(主程序) 一致，ScanFolder 标题取外层游戏文件夹",
                 mvScan is not null && mvScan.EngineId == mvDirect.EngineId &&
                 string.Equals(mvScan.ExePath, mvDirect.ExePath, StringComparison.OrdinalIgnoreCase) &&
-                string.Equals(mvScan.Title, mvDirect.Title, StringComparison.Ordinal) &&
-                string.Equals(mvScan.RootDir, mvDirect.RootDir, StringComparison.OrdinalIgnoreCase),
-                mvScan is null ? "missing" : $"{mvScan.EngineId}|{mvScan.ExePath}|{mvScan.Title}|{mvScan.RootDir}");
+                string.Equals(mvScan.RootDir, mvDirect.RootDir, StringComparison.OrdinalIgnoreCase) &&
+                mvDirect.Title == "深层MV游戏" && mvScan.Title == "层1",
+                mvScan is null ? "missing" : $"{mvScan.EngineId}|{mvScan.ExePath}|{mvScan.Title}|{mvScan.RootDir}|direct={mvDirect.Title}");
             var exes = EngineDetector.FindCandidateExes(nested);
             Check("递归扫描：FindCandidateExes 仍按评分把 Game.exe 排在前面且返回两个候选",
                 exes.Count == 2 && Path.GetFileName(exes[0]).Equals("Game.exe", StringComparison.OrdinalIgnoreCase),
@@ -209,6 +211,7 @@ public static partial class SelfTest
                 vm2.AddFolderCommand.CanExecute(null) && vm2.StatusText == "已取消扫描" &&
                 vm2.ScanProgressText == "已取消扫描" && vm2.ScanProgressPercent == 0 && vm2.Games.Count == gamesBefore2,
                 $"status={vm2.StatusText} text={vm2.ScanProgressText} pct={vm2.ScanProgressPercent} games={vm2.Games.Count}");
+            TestScanGenericCustomAndExeSelection();
         }
         catch (Exception ex)
         {
@@ -221,6 +224,95 @@ public static partial class SelfTest
             try { if (Directory.Exists(cancelRoot)) Directory.Delete(cancelRoot, true); } catch { }
             try { if (Directory.Exists(chainRoot)) Directory.Delete(chainRoot, true); } catch { }
             try { if (Directory.Exists(twineRoot)) Directory.Delete(twineRoot, true); } catch { }
+        }
+    }
+
+    /// <summary>
+    /// 新语义：未识别/自定义引擎与明确暂不支持的引擎也要被扫描到（不再静默漏掉）；
+    /// 标题穿过 build/版本等包装层取外层真实游戏文件夹；已收下的游戏内部的运行时/工具不当独立游戏；
+    /// 候选主程序优先具体名 exe，不选 nw.exe/notification_helper 等宿主/配套程序。
+    /// </summary>
+    private static void TestScanGenericCustomAndExeSelection()
+    {
+        var genericRoot = Path.Combine(Path.GetTempPath(), "gtbox-scan-generic-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var customDir = Path.Combine(genericRoot, "未玩", "Custom Quest");
+            Directory.CreateDirectory(customDir);
+            File.WriteAllBytes(Path.Combine(customDir, "CustomQuest.exe"), new byte[64]);
+            File.WriteAllText(Path.Combine(customDir, "dialogue.json"), "{}");
+            // 已收下的自定义游戏内部的运行时/工具：不应成为新的顶级条目。
+            Directory.CreateDirectory(Path.Combine(customDir, "MTool", "Tool"));
+            File.WriteAllBytes(Path.Combine(customDir, "MTool", "Tool", "nw.exe"), new byte[1024]);
+            File.WriteAllText(Path.Combine(customDir, "MTool", "Tool", "tool.json"), "{}");
+            Directory.CreateDirectory(Path.Combine(customDir, "data"));
+            File.WriteAllBytes(Path.Combine(customDir, "data", "bakinplayer.exe"), new byte[512]);
+            File.WriteAllText(Path.Combine(customDir, "data", "a.json"), "{}");
+            Directory.CreateDirectory(Path.Combine(customDir, "python312"));
+            File.WriteAllBytes(Path.Combine(customDir, "python312", "python.exe"), new byte[512]);
+
+            // 包装层 build：标题应取外层“Wrapped Game”，不是 build。
+            var wrappedDir = Path.Combine(genericRoot, "未玩", "Wrapped Game", "build");
+            Directory.CreateDirectory(wrappedDir);
+            File.WriteAllBytes(Path.Combine(wrappedDir, "Wrapped Game.exe"), new byte[64]);
+            File.WriteAllText(Path.Combine(wrappedDir, "notes.txt"), "x");
+
+            // 支持引擎 + NW 宿主：具体名真实主程序比更大的 nw.exe 优先；notification_helper 被过滤。
+            var abyssDir = Path.Combine(genericRoot, "未玩", "Abyss Test", "Abyss Test");
+            Directory.CreateDirectory(Path.Combine(abyssDir, "data"));
+            File.WriteAllBytes(Path.Combine(abyssDir, "nw.exe"), new byte[100000]);
+            File.WriteAllBytes(Path.Combine(abyssDir, "深淵の侵蝕.exe"), new byte[64]);
+            File.WriteAllBytes(Path.Combine(abyssDir, "notification_helper.exe"), new byte[9000]);
+            File.WriteAllText(Path.Combine(abyssDir, "data", "System.json"), "{}");
+
+            // 明确暂不支持的引擎（pygame）：仍应可见，且带具体引擎名。
+            var pyDir = Path.Combine(genericRoot, "完结", "PyGame Custom");
+            Directory.CreateDirectory(Path.Combine(pyDir, "pygame"));
+            File.WriteAllBytes(Path.Combine(pyDir, "PyGameCustom.exe"), new byte[128]);
+            File.WriteAllText(Path.Combine(pyDir, "pygame", "a.txt"), "x");
+            File.WriteAllBytes(Path.Combine(pyDir, "python313.dll"), new byte[16]);
+
+            // 空 exe 占位（与既有链/宽目录自测相同的桩）不能被当作 generic 游戏收下。
+            var emptyDir = Path.Combine(genericRoot, "未玩", "Empty Placeholder");
+            Directory.CreateDirectory(emptyDir);
+            File.WriteAllBytes(Path.Combine(emptyDir, "Game.exe"), Array.Empty<byte>());
+            File.WriteAllText(Path.Combine(emptyDir, "note.txt"), "text");
+
+            var gf = EngineDetector.ScanFolder(genericRoot);
+            var custom = gf.FirstOrDefault(e => string.Equals(e.RootDir, customDir, StringComparison.OrdinalIgnoreCase));
+            Check("扫描新语义：未识别/自定义引擎游戏可见（不再静默丢弃）",
+                custom is not null && custom.EngineId == "generic" && custom.EngineName.Contains("未识别"),
+                custom is null ? "missing" : $"{custom.EngineId}|{custom.EngineName}|{custom.Reason}");
+            var py = gf.FirstOrDefault(e => string.Equals(e.RootDir, pyDir, StringComparison.OrdinalIgnoreCase));
+            Check("扫描新语义：明确暂不支持的引擎也可见且引擎名具体（pygame）",
+                py is not null && py.EngineId == "generic" && py.EngineName.Contains("pygame"),
+                py is null ? "missing" : $"{py.EngineId}|{py.EngineName}");
+            var wrapped = gf.FirstOrDefault(e => string.Equals(e.RootDir, wrappedDir, StringComparison.OrdinalIgnoreCase));
+            Check("扫描新语义：标题穿过 build 包装层取外层真实游戏文件夹名",
+                wrapped is not null && wrapped.Title == "Wrapped Game",
+                wrapped is null ? "missing" : $"Title={wrapped.Title}|RootDir={wrapped.RootDir}");
+            var abyss = gf.FirstOrDefault(e => string.Equals(e.RootDir, abyssDir, StringComparison.OrdinalIgnoreCase));
+            Check("扫描新语义：版本/同名嵌套目录的标题取外层游戏文件夹（不取内层目录名）",
+                abyss is not null && abyss.Title == "Abyss Test", abyss is null ? "missing" : abyss.Title);
+            Check("主程序选择：具体名真实主程序优先于更大的 nw.exe，notification_helper 被过滤",
+                abyss is not null && Path.GetFileName(abyss.ExePath) == "深淵の侵蝕.exe",
+                abyss is null ? "missing" : abyss.ExePath);
+            Check("扫描新语义：游戏内部运行时/工具（MTool/nw.exe、bakinplayer.exe、python.exe）不被当作独立游戏",
+                !gf.Any(e => e.ExePath.Contains("MTool", StringComparison.OrdinalIgnoreCase) ||
+                             e.ExePath.Contains("bakinplayer", StringComparison.OrdinalIgnoreCase) ||
+                             Path.GetFileName(e.ExePath).Equals("python.exe", StringComparison.OrdinalIgnoreCase)),
+                string.Join("；", gf.Select(e => e.ExePath)));
+            Check("扫描新语义：空 exe 占位不当作 generic 游戏；结果恰为 4 个真实游戏（无内部工具）",
+                gf.Count == 4 && !gf.Any(e => string.Equals(e.RootDir, emptyDir, StringComparison.OrdinalIgnoreCase)),
+                $"count={gf.Count}：" + string.Join("；", gf.Select(e => e.Title + "|" + e.EngineId)));
+        }
+        catch (Exception ex)
+        {
+            Check("扫描 generic/标题/主程序选择自测不崩", false, ex.GetType().Name + ": " + ex.Message);
+        }
+        finally
+        {
+            try { if (Directory.Exists(genericRoot)) Directory.Delete(genericRoot, true); } catch { }
         }
     }
 }

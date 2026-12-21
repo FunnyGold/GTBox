@@ -12,6 +12,7 @@ param(
 )
 $customAppExe = $AppExe
 . (Join-Path $PSScriptRoot '..\compat-triage\common.ps1')
+if ($script:OcrExe -and -not (Test-Path -LiteralPath $script:OcrExe) -and (Test-Path -LiteralPath 'E:\Downloads\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe')) { $script:OcrExe = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe' }
 if ($customAppExe) {
     if (-not (Test-Path -LiteralPath $customAppExe)) { throw "AppExe 不存在：$customAppExe" }
     $script:AppExe = [IO.Path]::GetFullPath($customAppExe)

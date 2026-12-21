@@ -1,0 +1,996 @@
+{
+    "key":  "elf",
+    "tag":  "bare",
+    "at":  "2026-12-21T16:38:43.4909817+08:00",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\\Game.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\elf-bare",
+    "observeSec":  38,
+    "screen":  {
+                   "bounds":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                   "workingArea":  [
+                                       0,
+                                       0,
+                                       1920,
+                                       1080
+                                   ],
+                   "primary":  true,
+                   "deviceName":  "\\\\.\\DISPLAY1"
+               },
+    "launcher":  {
+                     "pid":  38188,
+                     "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\\Game.exe",
+                     "fileVersion":  "",
+                     "productVersion":  "",
+                     "fileDescription":  ""
+                 },
+    "processes":  [
+                      {
+                          "pid":  38488,
+                          "ppid":  38188,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\\Game.exe\" --type=gpu-process --field-trial-handle=1940,17195502023129918348,3004456934395049167,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\elf-bare\\AppData\\Local\\drillsakiika\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\" --gpu-preferences=KAAAAAAAAAAABwCAAQAAAAAAAAAAAGAAAQAAAAAAAAAIAAAAAAAAACgAAAAEAAAAIAAAAAAAAAAoAAAAAAAAADAAAAAAAAAAOAAAAAAAAAAQAAAAAAAAAAAAAAAKAAAAEAAAAAAAAAAAAAAACwAAABAAAAAAAAAAAQAAAAoAAAAQAAAAAAAAAAEAAAALAAAA --gpu-vendor-id=0x8086 --gpu-device-id=0x3e9b --gpu-driver-vendor=\"Intel Corporation\" --gpu-driver-version=31.0.101.2140 --gpu-driver-date=11-5-2025 --gpu-secondary-vendor-ids=0x0000;0x10de;0x17e9;0x17e9 --gpu-secondary-device-ids=0x0000;0x1bb3;0x433f;0x433f --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\elf-bare\\AppData\\Local\\drillsakiika\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\" --service-request-channel-token=F36EA07215591899EE2F72EDB1000298 --mojo-platform-channel-handle=1960 /prefetch:2",
+                          "created":  "12/21/2026 16:38:45",
+                          "firstSeenSec":  2.28,
+                          "lastSeenSec":  37.69,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  41132,
+                          "ppid":  38188,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\\Game.exe",
+                          "cmd":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\elf-bare\\AppData\\Local\\drillsakiika\\User Data\" /prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\elf-bare\\AppData\\Local\\drillsakiika\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\elf-bare\\AppData\\Local\\drillsakiika\\User Data\" --annotation=plat=Win32 --annotation=prod=drillsakiika --annotation=ver= --initial-client-data=0x31c,0x320,0x324,0x318,0x328,0x5b39d0e0,0x5b39d0f0,0x5b39d0fc",
+                          "created":  "12/21/2026 16:38:44",
+                          "firstSeenSec":  2.28,
+                          "lastSeenSec":  37.69,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  37600,
+                          "ppid":  38188,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\\Game.exe\" --type=renderer --js-flags=--expose-gc --no-sandbox --no-zygote --field-trial-handle=1940,17195502023129918348,3004456934395049167,131072 --service-pipe-token=E70D02463B0FABD68791BBD0640741EE --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\elf-bare\\AppData\\Local\\drillsakiika\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\" --nwjs --extension-process --disable-client-side-phishing-detection --enable-offline-auto-reload --enable-offline-auto-reload-visible-only --blink-settings=disallowFetchForDocWrittenScriptsInMainFrame=false,disallowFetchForDocWrittenScriptsInMainFrameOnSlowConnections=true,cssExternalScannerNoPreload=false,cssExternalScannerPreload=true --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --enable-checker-imaging --enable-compositor-image-animations --service-request-channel-token=E70D02463B0FABD68791BBD0640741EE --renderer-client-id=3 --mojo-platform-channel-handle=2692 /prefetch:1",
+                          "created":  "12/21/2026 16:38:45",
+                          "firstSeenSec":  2.28,
+                          "lastSeenSec":  37.69,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  38188,
+                          "ppid":  21556,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\\Game.exe\"",
+                          "created":  "12/21/2026 16:38:43",
+                          "firstSeenSec":  0.01,
+                          "lastSeenSec":  37.69,
+                          "alive":  true,
+                          "exitCode":  null
+                      }
+                  ],
+    "windowsSeen":  [
+                        {
+                            "t":  1.01,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x70C96",
+                                           "pid":  38188,
+                                           "process":  "Game",
+                                           "cls":  "Base_PowerMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  1.01,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x1B0CE8",
+                                           "pid":  38188,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x70C96",
+                                           "owner":  "0x70C96",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.28,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x5A0BEA",
+                                           "pid":  38188,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.28,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xBD0B08",
+                                           "pid":  38188,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_SystemMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.28,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xA0DB2",
+                                           "pid":  38188,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x06CF0000",
+                                           "rect":  [
+                                                        104,
+                                                        104,
+                                                        1440,
+                                                        789
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1424,
+                                                          750
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.28,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xD0CB4",
+                                           "pid":  41132,
+                                           "process":  "Game",
+                                           "cls":  "crashpad_SessionEndWatcher",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  2.28,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x9B0B6A",
+                                           "pid":  41132,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0xD0CB4",
+                                           "owner":  "0xD0CB4",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.71,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xB0DB0",
+                                           "pid":  38188,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "title":  "催堕のエルフ製品版",
+                                           "visible":  true,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x16CF0000",
+                                           "rect":  [
+                                                        544,
+                                                        208,
+                                                        832,
+                                                        663
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          816,
+                                                          624
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.71,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x510C56",
+                                           "pid":  38188,
+                                           "process":  "Game",
+                                           "cls":  "Static",
+                                           "title":  "GroupyListen38188",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000001",
+                                           "rect":  [
+                                                        -16000,
+                                                        -16000,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.71,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xA0D7A",
+                                           "pid":  38188,
+                                           "process":  "Game",
+                                           "cls":  "MSCTFIME UI",
+                                           "title":  "MSCTFIME UI",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x1B0CE8",
+                                           "owner":  "0x1B0CE8",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.71,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x560C1C",
+                                           "pid":  38188,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x510C56",
+                                           "owner":  "0x510C56",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.71,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x710A42",
+                                           "pid":  38488,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.71,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x2D0804",
+                                           "pid":  38488,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x710A42",
+                                           "owner":  "0x710A42",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  6.91,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xB0DB0",
+                                           "pid":  38188,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "title":  "Elf of Hypnolust",
+                                           "visible":  true,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x16CF0000",
+                                           "rect":  [
+                                                        376,
+                                                        160,
+                                                        1168,
+                                                        759
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1152,
+                                                          720
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        }
+                    ],
+    "captures":  [
+                     {
+                         "stage":  "a-early",
+                         "t":  3.71,
+                         "hwnd":  "0xB0DB0",
+                         "pid":  38188,
+                         "title":  "催堕のエルフ製品版",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      544,
+                                      208,
+                                      832,
+                                      663
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        816,
+                                        624
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1168,
+                                        "height":  759,
+                                        "meanLuma":  2.44,
+                                        "stdLuma":  10.49,
+                                        "darkRatio":  0.928,
+                                        "nearWhiteRatio":  0.0002,
+                                        "distinctColors":  25,
+                                        "aspect":  1.5389
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "催 工 步 丿 品 版",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  38,
+                                                                  "y":  9,
+                                                                  "w":  108,
+                                                                  "h":  11,
+                                                                  "text":  "催 工 步 丿 品 版"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          38188,
+                                          41132,
+                                          38488,
+                                          37600
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\elf-bare\\03-a-early.png"
+                     },
+                     {
+                         "stage":  "b-mid",
+                         "t":  9.69,
+                         "hwnd":  "0xB0DB0",
+                         "pid":  38188,
+                         "title":  "Elf of Hypnolust",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      376,
+                                      160,
+                                      1168,
+                                      759
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1152,
+                                        720
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1168,
+                                        "height":  759,
+                                        "meanLuma":  60.15,
+                                        "stdLuma":  72.16,
+                                        "darkRatio":  0.3226,
+                                        "nearWhiteRatio":  0.0239,
+                                        "distinctColors":  2042,
+                                        "aspect":  1.5389
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "Elf 耐 Hypnolust New Game Continue 0ptions",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  38,
+                                                                  "y":  11,
+                                                                  "w":  83,
+                                                                  "h":  12,
+                                                                  "text":  "Elf 耐 Hypnolust"
+                                                              },
+                                                              {
+                                                                  "x":  529,
+                                                                  "y":  486,
+                                                                  "w":  110,
+                                                                  "h":  22,
+                                                                  "text":  "New Game"
+                                                              },
+                                                              {
+                                                                  "x":  529,
+                                                                  "y":  522,
+                                                                  "w":  110,
+                                                                  "h":  21,
+                                                                  "text":  "Continue"
+                                                              },
+                                                              {
+                                                                  "x":  536,
+                                                                  "y":  557,
+                                                                  "w":  96,
+                                                                  "h":  29,
+                                                                  "text":  "0ptions"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "Elf of Hypnolust gfypaaioGzst New -Game Continue Options",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  38,
+                                                                  "y":  11,
+                                                                  "w":  83,
+                                                                  "h":  12,
+                                                                  "text":  "Elf of Hypnolust"
+                                                              },
+                                                              {
+                                                                  "x":  192,
+                                                                  "y":  225,
+                                                                  "w":  784,
+                                                                  "h":  168,
+                                                                  "text":  "gfypaaioGzst"
+                                                              },
+                                                              {
+                                                                  "x":  529,
+                                                                  "y":  486,
+                                                                  "w":  110,
+                                                                  "h":  22,
+                                                                  "text":  "New -Game"
+                                                              },
+                                                              {
+                                                                  "x":  529,
+                                                                  "y":  522,
+                                                                  "w":  110,
+                                                                  "h":  21,
+                                                                  "text":  "Continue"
+                                                              },
+                                                              {
+                                                                  "x":  536,
+                                                                  "y":  557,
+                                                                  "w":  96,
+                                                                  "h":  29,
+                                                                  "text":  "Options"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          38188,
+                                          41132,
+                                          38488,
+                                          37600
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\elf-bare\\03-b-mid.png"
+                     },
+                     {
+                         "stage":  "c-late",
+                         "t":  18.27,
+                         "hwnd":  "0xB0DB0",
+                         "pid":  38188,
+                         "title":  "Elf of Hypnolust",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      376,
+                                      160,
+                                      1168,
+                                      759
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1152,
+                                        720
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1168,
+                                        "height":  759,
+                                        "meanLuma":  60.24,
+                                        "stdLuma":  72.25,
+                                        "darkRatio":  0.3226,
+                                        "nearWhiteRatio":  0.024,
+                                        "distinctColors":  2040,
+                                        "aspect":  1.5389
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "Elf 耐 Hypnolust New Game Continue 0ptions",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  38,
+                                                                  "y":  11,
+                                                                  "w":  83,
+                                                                  "h":  12,
+                                                                  "text":  "Elf 耐 Hypnolust"
+                                                              },
+                                                              {
+                                                                  "x":  529,
+                                                                  "y":  486,
+                                                                  "w":  110,
+                                                                  "h":  21,
+                                                                  "text":  "New Game"
+                                                              },
+                                                              {
+                                                                  "x":  529,
+                                                                  "y":  522,
+                                                                  "w":  110,
+                                                                  "h":  21,
+                                                                  "text":  "Continue"
+                                                              },
+                                                              {
+                                                                  "x":  536,
+                                                                  "y":  557,
+                                                                  "w":  96,
+                                                                  "h":  29,
+                                                                  "text":  "0ptions"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "Elf of Hypnolust gfypaaioGzst —- New tame Continue Options",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  38,
+                                                                  "y":  11,
+                                                                  "w":  83,
+                                                                  "h":  12,
+                                                                  "text":  "Elf of Hypnolust"
+                                                              },
+                                                              {
+                                                                  "x":  192,
+                                                                  "y":  225,
+                                                                  "w":  784,
+                                                                  "h":  168,
+                                                                  "text":  "gfypaaioGzst"
+                                                              },
+                                                              {
+                                                                  "x":  477,
+                                                                  "y":  486,
+                                                                  "w":  162,
+                                                                  "h":  21,
+                                                                  "text":  "—- New tame"
+                                                              },
+                                                              {
+                                                                  "x":  529,
+                                                                  "y":  522,
+                                                                  "w":  110,
+                                                                  "h":  21,
+                                                                  "text":  "Continue"
+                                                              },
+                                                              {
+                                                                  "x":  536,
+                                                                  "y":  557,
+                                                                  "w":  96,
+                                                                  "h":  29,
+                                                                  "text":  "Options"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          38188,
+                                          41132,
+                                          38488,
+                                          37600
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\elf-bare\\03-c-late.png"
+                     },
+                     {
+                         "stage":  "d-final",
+                         "t":  30.49,
+                         "hwnd":  "0xB0DB0",
+                         "pid":  38188,
+                         "title":  "Elf of Hypnolust",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      376,
+                                      160,
+                                      1168,
+                                      759
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        1152,
+                                        720
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  1168,
+                                        "height":  759,
+                                        "meanLuma":  59.96,
+                                        "stdLuma":  72.03,
+                                        "darkRatio":  0.3226,
+                                        "nearWhiteRatio":  0.0238,
+                                        "distinctColors":  2033,
+                                        "aspect":  1.5389
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "Elf 耐 Hypnolust New Game Continue 0ptions",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  38,
+                                                                  "y":  11,
+                                                                  "w":  83,
+                                                                  "h":  12,
+                                                                  "text":  "Elf 耐 Hypnolust"
+                                                              },
+                                                              {
+                                                                  "x":  529,
+                                                                  "y":  486,
+                                                                  "w":  110,
+                                                                  "h":  22,
+                                                                  "text":  "New Game"
+                                                              },
+                                                              {
+                                                                  "x":  529,
+                                                                  "y":  522,
+                                                                  "w":  110,
+                                                                  "h":  21,
+                                                                  "text":  "Continue"
+                                                              },
+                                                              {
+                                                                  "x":  536,
+                                                                  "y":  557,
+                                                                  "w":  96,
+                                                                  "h":  29,
+                                                                  "text":  "0ptions"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "Elf of Hypnolust gfypaaioGzst New Game Continue Options",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  38,
+                                                                  "y":  11,
+                                                                  "w":  83,
+                                                                  "h":  12,
+                                                                  "text":  "Elf of Hypnolust"
+                                                              },
+                                                              {
+                                                                  "x":  192,
+                                                                  "y":  225,
+                                                                  "w":  784,
+                                                                  "h":  168,
+                                                                  "text":  "gfypaaioGzst"
+                                                              },
+                                                              {
+                                                                  "x":  529,
+                                                                  "y":  486,
+                                                                  "w":  110,
+                                                                  "h":  22,
+                                                                  "text":  "New Game"
+                                                              },
+                                                              {
+                                                                  "x":  529,
+                                                                  "y":  522,
+                                                                  "w":  110,
+                                                                  "h":  21,
+                                                                  "text":  "Continue"
+                                                              },
+                                                              {
+                                                                  "x":  536,
+                                                                  "y":  557,
+                                                                  "w":  96,
+                                                                  "h":  29,
+                                                                  "text":  "Options"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          38188,
+                                          41132,
+                                          38488,
+                                          37600
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\elf-bare\\03-d-final.png"
+                     }
+                 ],
+    "timeline":  [
+
+                 ],
+    "finalProcesses":  [
+                           {
+                               "ProcessId":  38188,
+                               "ParentProcessId":  21556,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\\Game.exe\""
+                           },
+                           {
+                               "ProcessId":  41132,
+                               "ParentProcessId":  38188,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\\Game.exe",
+                               "CommandLine":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\elf-bare\\AppData\\Local\\drillsakiika\\User Data\" /prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\elf-bare\\AppData\\Local\\drillsakiika\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\elf-bare\\AppData\\Local\\drillsakiika\\User Data\" --annotation=plat=Win32 --annotation=prod=drillsakiika --annotation=ver= --initial-client-data=0x31c,0x320,0x324,0x318,0x328,0x5b39d0e0,0x5b39d0f0,0x5b39d0fc"
+                           },
+                           {
+                               "ProcessId":  38488,
+                               "ParentProcessId":  38188,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\\Game.exe\" --type=gpu-process --field-trial-handle=1940,17195502023129918348,3004456934395049167,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\elf-bare\\AppData\\Local\\drillsakiika\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\" --gpu-preferences=KAAAAAAAAAAABwCAAQAAAAAAAAAAAGAAAQAAAAAAAAAIAAAAAAAAACgAAAAEAAAAIAAAAAAAAAAoAAAAAAAAADAAAAAAAAAAOAAAAAAAAAAQAAAAAAAAAAAAAAAKAAAAEAAAAAAAAAAAAAAACwAAABAAAAAAAAAAAQAAAAoAAAAQAAAAAAAAAAEAAAALAAAA --gpu-vendor-id=0x8086 --gpu-device-id=0x3e9b --gpu-driver-vendor=\"Intel Corporation\" --gpu-driver-version=31.0.101.2140 --gpu-driver-date=11-5-2025 --gpu-secondary-vendor-ids=0x0000;0x10de;0x17e9;0x17e9 --gpu-secondary-device-ids=0x0000;0x1bb3;0x433f;0x433f --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\elf-bare\\AppData\\Local\\drillsakiika\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\" --service-request-channel-token=F36EA07215591899EE2F72EDB1000298 --mojo-platform-channel-handle=1960 /prefetch:2"
+                           },
+                           {
+                               "ProcessId":  37600,
+                               "ParentProcessId":  38188,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\\Game.exe\" --type=renderer --js-flags=--expose-gc --no-sandbox --no-zygote --field-trial-handle=1940,17195502023129918348,3004456934395049167,131072 --service-pipe-token=E70D02463B0FABD68791BBD0640741EE --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\elf-bare\\AppData\\Local\\drillsakiika\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\elf\" --nwjs --extension-process --disable-client-side-phishing-detection --enable-offline-auto-reload --enable-offline-auto-reload-visible-only --blink-settings=disallowFetchForDocWrittenScriptsInMainFrame=false,disallowFetchForDocWrittenScriptsInMainFrameOnSlowConnections=true,cssExternalScannerNoPreload=false,cssExternalScannerPreload=true --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --enable-checker-imaging --enable-compositor-image-animations --service-request-channel-token=E70D02463B0FABD68791BBD0640741EE --renderer-client-id=3 --mojo-platform-channel-handle=2692 /prefetch:1"
+                           }
+                       ],
+    "error":  "",
+    "observeActualSec":  38.77,
+    "rootExitAtSec":  -1,
+    "rootExitCode":  null,
+    "cleanupKilled":  [
+                          38188,
+                          41132,
+                          38488
+                      ],
+    "finishedAt":  "2026-12-21T16:39:23.3135917+08:00"
+}

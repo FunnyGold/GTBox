@@ -1,0 +1,1066 @@
+{
+    "key":  "whispers",
+    "tag":  "bare",
+    "at":  "2026-12-21T16:30:57.5409192+08:00",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-bare",
+    "observeSec":  34,
+    "screen":  {
+                   "bounds":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                   "workingArea":  [
+                                       0,
+                                       0,
+                                       1920,
+                                       1080
+                                   ],
+                   "primary":  true,
+                   "deviceName":  "\\\\.\\DISPLAY1"
+               },
+    "launcher":  {
+                     "pid":  32244,
+                     "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe",
+                     "fileVersion":  "0.48.4",
+                     "productVersion":  "0.48.4",
+                     "fileDescription":  "nwjs"
+                 },
+    "processes":  [
+                      {
+                          "pid":  37848,
+                          "ppid":  32244,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1736,4949643349886292478,10019553154409058851,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --mojo-platform-channel-handle=2752 /prefetch:1",
+                          "created":  "12/21/2026 16:31:02",
+                          "firstSeenSec":  5.28,
+                          "lastSeenSec":  33.21,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  7488,
+                          "ppid":  32244,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe\" --type=utility --utility-sub-type=chrome.mojom.UtilWin --field-trial-handle=1736,4949643349886292478,10019553154409058851,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\" --mojo-platform-channel-handle=4172 /prefetch:8",
+                          "created":  "12/21/2026 16:31:09",
+                          "firstSeenSec":  14.53,
+                          "lastSeenSec":  24.97,
+                          "alive":  false,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  41668,
+                          "ppid":  32244,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe",
+                          "cmd":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-bare\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-bare\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-bare\\AppData\\Local\\rmmz-game\\User Data\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x288,0x28c,0x290,0x264,0x294,0x7ffdd2ad6ec8,0x7ffdd2ad6ed8,0x7ffdd2ad6ee8",
+                          "created":  "12/21/2026 16:31:01",
+                          "firstSeenSec":  3.31,
+                          "lastSeenSec":  33.21,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  12432,
+                          "ppid":  32244,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe\" --type=gpu-process --field-trial-handle=1736,4949643349886292478,10019553154409058851,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\" --start-stack-profiler --gpu-preferences=MAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAQAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAA= --mojo-platform-channel-handle=1780 /prefetch:2",
+                          "created":  "12/21/2026 16:31:01",
+                          "firstSeenSec":  5.28,
+                          "lastSeenSec":  33.21,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  40572,
+                          "ppid":  32244,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1736,4949643349886292478,10019553154409058851,131072 --lang=zh-CN --service-sandbox-type=network --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\" --mojo-platform-channel-handle=2036 /prefetch:8",
+                          "created":  "12/21/2026 16:31:01",
+                          "firstSeenSec":  5.28,
+                          "lastSeenSec":  33.21,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  41804,
+                          "ppid":  32244,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --field-trial-handle=1736,4949643349886292478,10019553154409058851,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\" --mojo-platform-channel-handle=2364 /prefetch:8",
+                          "created":  "12/21/2026 16:31:02",
+                          "firstSeenSec":  5.28,
+                          "lastSeenSec":  33.21,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  40340,
+                          "ppid":  32244,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --field-trial-handle=1736,4949643349886292478,10019553154409058851,131072 --lang=zh-CN --service-sandbox-type=audio --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\" --mojo-platform-channel-handle=4216 /prefetch:8",
+                          "created":  "12/21/2026 16:31:10",
+                          "firstSeenSec":  14.53,
+                          "lastSeenSec":  33.21,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  32464,
+                          "ppid":  32244,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1736,4949643349886292478,10019553154409058851,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --mojo-platform-channel-handle=2740 /prefetch:1",
+                          "created":  "12/21/2026 16:31:02",
+                          "firstSeenSec":  5.28,
+                          "lastSeenSec":  33.21,
+                          "alive":  true,
+                          "exitCode":  null
+                      },
+                      {
+                          "pid":  32244,
+                          "ppid":  40344,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe",
+                          "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe\"",
+                          "created":  "12/21/2026 16:30:57",
+                          "firstSeenSec":  0.01,
+                          "lastSeenSec":  33.21,
+                          "alive":  true,
+                          "exitCode":  null
+                      }
+                  ],
+    "windowsSeen":  [
+                        {
+                            "t":  3.31,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x70D30",
+                                           "pid":  32244,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x06CF0000",
+                                           "rect":  [
+                                                        104,
+                                                        104,
+                                                        1440,
+                                                        789
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          1424,
+                                                          750
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.31,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x80D28",
+                                           "pid":  32244,
+                                           "process":  "Game",
+                                           "cls":  "Base_PowerMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.31,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xD0D6A",
+                                           "pid":  32244,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x80D28",
+                                           "owner":  "0x80D28",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.31,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xC80B10",
+                                           "pid":  41668,
+                                           "process":  "Game",
+                                           "cls":  "crashpad_SessionEndWatcher",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  3.31,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x690C1A",
+                                           "pid":  41668,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0xC80B10",
+                                           "owner":  "0xC80B10",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.28,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x390B80",
+                                           "pid":  32244,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.28,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x4806D2",
+                                           "pid":  32244,
+                                           "process":  "Game",
+                                           "cls":  "NWJS_StatusTrayWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  5.28,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x4A0A48",
+                                           "pid":  32244,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_SystemMessageWindow",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x04C00000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        136,
+                                                        39
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          130,
+                                                          10
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  8.33,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x7F0B6A",
+                                           "pid":  32244,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_1",
+                                           "title":  "rmmz-game",
+                                           "visible":  true,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x16CF0000",
+                                           "rect":  [
+                                                        544,
+                                                        208,
+                                                        832,
+                                                        663
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          816,
+                                                          655
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  8.33,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x320A12",
+                                           "pid":  32244,
+                                           "process":  "Game",
+                                           "cls":  "Static",
+                                           "title":  "GroupyListen32244",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x84000001",
+                                           "rect":  [
+                                                        -16000,
+                                                        -16000,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  8.33,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x1C0C8C",
+                                           "pid":  32244,
+                                           "process":  "Game",
+                                           "cls":  "MSCTFIME UI",
+                                           "title":  "MSCTFIME UI",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0xD0D6A",
+                                           "owner":  "0xD0D6A",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  8.33,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x660A76",
+                                           "pid":  32244,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x320A12",
+                                           "owner":  "0x320A12",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  8.33,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0x660C66",
+                                           "pid":  12432,
+                                           "process":  "Game",
+                                           "cls":  "Chrome_WidgetWin_0",
+                                           "title":  "",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x0",
+                                           "owner":  "0x0",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        },
+                        {
+                            "t":  8.33,
+                            "event":  "changed",
+                            "window":  {
+                                           "hwnd":  "0xC80716",
+                                           "pid":  12432,
+                                           "process":  "Game",
+                                           "cls":  "IME",
+                                           "title":  "Default IME",
+                                           "visible":  false,
+                                           "iconic":  false,
+                                           "topLevel":  true,
+                                           "depth":  null,
+                                           "parent":  "0x660C66",
+                                           "owner":  "0x660C66",
+                                           "style":  "0x8C000000",
+                                           "rect":  [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                    ],
+                                           "client":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                           "clientOrigin":  [
+                                                                null
+                                                            ]
+                                       }
+                        }
+                    ],
+    "captures":  [
+                     {
+                         "stage":  "a-early",
+                         "t":  8.33,
+                         "hwnd":  "0x7F0B6A",
+                         "pid":  32244,
+                         "title":  "rmmz-game",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      544,
+                                      208,
+                                      832,
+                                      663
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        816,
+                                        655
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  832,
+                                        "height":  663,
+                                        "meanLuma":  245.4,
+                                        "stdLuma":  46.25,
+                                        "darkRatio":  0,
+                                        "nearWhiteRatio":  0.9584,
+                                        "distinctColors":  18,
+                                        "aspect":  1.2549
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          32244,
+                                          41668,
+                                          12432,
+                                          40572,
+                                          41804,
+                                          32464,
+                                          37848
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\whispers-bare\\03-a-early.png"
+                     },
+                     {
+                         "stage":  "b-mid",
+                         "t":  11.81,
+                         "hwnd":  "0x7F0B6A",
+                         "pid":  32244,
+                         "title":  "rmmz-game",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      544,
+                                      208,
+                                      832,
+                                      663
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        816,
+                                        655
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  832,
+                                        "height":  663,
+                                        "meanLuma":  3.41,
+                                        "stdLuma":  15.62,
+                                        "darkRatio":  0.9065,
+                                        "nearWhiteRatio":  0.0017,
+                                        "distinctColors":  40,
+                                        "aspect":  1.2549
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "",
+                                                "boxes":  [
+
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "rmmz-game",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  34,
+                                                                  "y":  14,
+                                                                  "w":  69,
+                                                                  "h":  9,
+                                                                  "text":  "rmmz-game"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          32244,
+                                          41668,
+                                          12432,
+                                          40572,
+                                          41804,
+                                          32464,
+                                          37848
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\whispers-bare\\03-b-mid.png"
+                     },
+                     {
+                         "stage":  "c-late",
+                         "t":  18.46,
+                         "hwnd":  "0x7F0B6A",
+                         "pid":  32244,
+                         "title":  "rmmz-game",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      544,
+                                      208,
+                                      832,
+                                      663
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        816,
+                                        655
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  832,
+                                        "height":  663,
+                                        "meanLuma":  149.83,
+                                        "stdLuma":  79.35,
+                                        "darkRatio":  0.0082,
+                                        "nearWhiteRatio":  0.0846,
+                                        "distinctColors":  1198,
+                                        "aspect":  1.2549
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "rmmz—game 囗 × q Whispe1 、 s ofthe Da1 、 K Elf New Game Continue Options",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  42,
+                                                                  "y":  5,
+                                                                  "w":  69,
+                                                                  "h":  10,
+                                                                  "text":  "rmmz—game"
+                                                              },
+                                                              {
+                                                                  "x":  757,
+                                                                  "y":  18,
+                                                                  "w":  57,
+                                                                  "h":  12,
+                                                                  "text":  "囗 ×"
+                                                              },
+                                                              {
+                                                                  "x":  23,
+                                                                  "y":  47,
+                                                                  "w":  751,
+                                                                  "h":  69,
+                                                                  "text":  "q Whispe1 、 s ofthe Da1 、 K Elf"
+                                                              },
+                                                              {
+                                                                  "x":  362,
+                                                                  "y":  422,
+                                                                  "w":  103,
+                                                                  "h":  22,
+                                                                  "text":  "New Game"
+                                                              },
+                                                              {
+                                                                  "x":  361,
+                                                                  "y":  465,
+                                                                  "w":  102,
+                                                                  "h":  23,
+                                                                  "text":  "Continue"
+                                                              },
+                                                              {
+                                                                  "x":  366,
+                                                                  "y":  509,
+                                                                  "w":  89,
+                                                                  "h":  26,
+                                                                  "text":  "Options"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "rmmz-game (QWhispers of tlGe DarK Elf New Game Continue Options",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  42,
+                                                                  "y":  5,
+                                                                  "w":  69,
+                                                                  "h":  10,
+                                                                  "text":  "rmmz-game"
+                                                              },
+                                                              {
+                                                                  "x":  17,
+                                                                  "y":  36,
+                                                                  "w":  757,
+                                                                  "h":  80,
+                                                                  "text":  "(QWhispers of tlGe DarK Elf"
+                                                              },
+                                                              {
+                                                                  "x":  362,
+                                                                  "y":  422,
+                                                                  "w":  103,
+                                                                  "h":  22,
+                                                                  "text":  "New Game"
+                                                              },
+                                                              {
+                                                                  "x":  356,
+                                                                  "y":  465,
+                                                                  "w":  107,
+                                                                  "h":  29,
+                                                                  "text":  "Continue"
+                                                              },
+                                                              {
+                                                                  "x":  366,
+                                                                  "y":  509,
+                                                                  "w":  89,
+                                                                  "h":  26,
+                                                                  "text":  "Options"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          32244,
+                                          41668,
+                                          12432,
+                                          40572,
+                                          41804,
+                                          32464,
+                                          37848,
+                                          7488,
+                                          40340
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\whispers-bare\\03-c-late.png"
+                     },
+                     {
+                         "stage":  "d-final",
+                         "t":  30.47,
+                         "hwnd":  "0x7F0B6A",
+                         "pid":  32244,
+                         "title":  "rmmz-game",
+                         "cls":  "Chrome_WidgetWin_1",
+                         "rect":  [
+                                      544,
+                                      208,
+                                      832,
+                                      663
+                                  ],
+                         "client":  [
+                                        0,
+                                        0,
+                                        816,
+                                        655
+                                    ],
+                         "ok":  true,
+                         "pixels":  {
+                                        "width":  832,
+                                        "height":  663,
+                                        "meanLuma":  149.83,
+                                        "stdLuma":  79.35,
+                                        "darkRatio":  0.0082,
+                                        "nearWhiteRatio":  0.0846,
+                                        "distinctColors":  1198,
+                                        "aspect":  1.2549
+                                    },
+                         "ocr":  {
+                                     "zh":  {
+                                                "rc":  0,
+                                                "text":  "rmmz—game 囗 × q Whispe1 、 s ofthe Da1 、 K Elf New Game Continue Options",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  42,
+                                                                  "y":  5,
+                                                                  "w":  69,
+                                                                  "h":  10,
+                                                                  "text":  "rmmz—game"
+                                                              },
+                                                              {
+                                                                  "x":  757,
+                                                                  "y":  18,
+                                                                  "w":  57,
+                                                                  "h":  12,
+                                                                  "text":  "囗 ×"
+                                                              },
+                                                              {
+                                                                  "x":  23,
+                                                                  "y":  47,
+                                                                  "w":  751,
+                                                                  "h":  69,
+                                                                  "text":  "q Whispe1 、 s ofthe Da1 、 K Elf"
+                                                              },
+                                                              {
+                                                                  "x":  362,
+                                                                  "y":  422,
+                                                                  "w":  103,
+                                                                  "h":  22,
+                                                                  "text":  "New Game"
+                                                              },
+                                                              {
+                                                                  "x":  361,
+                                                                  "y":  465,
+                                                                  "w":  102,
+                                                                  "h":  23,
+                                                                  "text":  "Continue"
+                                                              },
+                                                              {
+                                                                  "x":  366,
+                                                                  "y":  509,
+                                                                  "w":  89,
+                                                                  "h":  26,
+                                                                  "text":  "Options"
+                                                              }
+                                                          ]
+                                            },
+                                     "en":  {
+                                                "rc":  0,
+                                                "text":  "rmmz-game (QWhispers of tlGe DarK Elf New Game Continue Options",
+                                                "boxes":  [
+                                                              {
+                                                                  "x":  42,
+                                                                  "y":  5,
+                                                                  "w":  69,
+                                                                  "h":  10,
+                                                                  "text":  "rmmz-game"
+                                                              },
+                                                              {
+                                                                  "x":  17,
+                                                                  "y":  36,
+                                                                  "w":  757,
+                                                                  "h":  80,
+                                                                  "text":  "(QWhispers of tlGe DarK Elf"
+                                                              },
+                                                              {
+                                                                  "x":  362,
+                                                                  "y":  422,
+                                                                  "w":  103,
+                                                                  "h":  22,
+                                                                  "text":  "New Game"
+                                                              },
+                                                              {
+                                                                  "x":  356,
+                                                                  "y":  465,
+                                                                  "w":  107,
+                                                                  "h":  29,
+                                                                  "text":  "Continue"
+                                                              },
+                                                              {
+                                                                  "x":  366,
+                                                                  "y":  509,
+                                                                  "w":  89,
+                                                                  "h":  26,
+                                                                  "text":  "Options"
+                                                              }
+                                                          ]
+                                            }
+                                 },
+                         "livePids":  [
+                                          32244,
+                                          41668,
+                                          12432,
+                                          40572,
+                                          41804,
+                                          32464,
+                                          37848,
+                                          40340
+                                      ],
+                         "screenshot":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\evidence\\whispers-bare\\03-d-final.png"
+                     }
+                 ],
+    "timeline":  [
+
+                 ],
+    "finalProcesses":  [
+                           {
+                               "ProcessId":  32244,
+                               "ParentProcessId":  40344,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe\""
+                           },
+                           {
+                               "ProcessId":  41668,
+                               "ParentProcessId":  32244,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe",
+                               "CommandLine":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe --type=crashpad-handler \"--user-data-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-bare\\AppData\\Local\\rmmz-game\\User Data\" /prefetch:7 --monitor-self-annotation=ptype=crashpad-handler \"--database=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-bare\\AppData\\Local\\rmmz-game\\User Data\\Crashpad\" \"--metrics-dir=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-bare\\AppData\\Local\\rmmz-game\\User Data\" --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x288,0x28c,0x290,0x264,0x294,0x7ffdd2ad6ec8,0x7ffdd2ad6ed8,0x7ffdd2ad6ee8"
+                           },
+                           {
+                               "ProcessId":  12432,
+                               "ParentProcessId":  32244,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe\" --type=gpu-process --field-trial-handle=1736,4949643349886292478,10019553154409058851,131072 --no-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\" --start-stack-profiler --gpu-preferences=MAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAQAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAA= --mojo-platform-channel-handle=1780 /prefetch:2"
+                           },
+                           {
+                               "ProcessId":  40572,
+                               "ParentProcessId":  32244,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1736,4949643349886292478,10019553154409058851,131072 --lang=zh-CN --service-sandbox-type=network --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\" --mojo-platform-channel-handle=2036 /prefetch:8"
+                           },
+                           {
+                               "ProcessId":  41804,
+                               "ParentProcessId":  32244,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --field-trial-handle=1736,4949643349886292478,10019553154409058851,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\" --mojo-platform-channel-handle=2364 /prefetch:8"
+                           },
+                           {
+                               "ProcessId":  32464,
+                               "ParentProcessId":  32244,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1736,4949643349886292478,10019553154409058851,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --mojo-platform-channel-handle=2740 /prefetch:1"
+                           },
+                           {
+                               "ProcessId":  37848,
+                               "ParentProcessId":  32244,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe\" --type=renderer --no-sandbox --file-url-path-alias=\"/gen=E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\gen\" --force-color-profile=srgb --no-zygote --field-trial-handle=1736,4949643349886292478,10019553154409058851,131072 --lang=zh-CN --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --mojo-platform-channel-handle=2752 /prefetch:1"
+                           },
+                           {
+                               "ProcessId":  40340,
+                               "ParentProcessId":  32244,
+                               "Name":  "Game.exe",
+                               "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe",
+                               "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\\Game.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --field-trial-handle=1736,4949643349886292478,10019553154409058851,131072 --lang=zh-CN --service-sandbox-type=audio --no-sandbox --enable-audio-service-sandbox --user-data-dir=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\home\\whispers-bare\\AppData\\Local\\rmmz-game\\User Data\" --nwapp-path=\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-new-unity-rpg\\games\\whispers\" --mojo-platform-channel-handle=4216 /prefetch:8"
+                           }
+                       ],
+    "error":  "",
+    "observeActualSec":  34.14,
+    "rootExitAtSec":  -1,
+    "rootExitCode":  null,
+    "cleanupKilled":  [
+                          32244,
+                          41668,
+                          12432
+                      ],
+    "finishedAt":  "2026-12-21T16:31:32.9185416+08:00"
+}

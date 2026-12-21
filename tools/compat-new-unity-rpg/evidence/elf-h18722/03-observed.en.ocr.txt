@@ -1,0 +1,8 @@
+ENGINE=en-US
+TEXT=[RPG] Elf of Hypnolust ver2.o Effof ±6ypaaioGÅst New Game Continue Options
+BOX	35	8	190	11	[RPG] Elf of Hypnolust ver2.o
+BOX	457	150	364	151	Effof
+BOX	252	259	780	184	±6ypaaioGÅst
+BOX	585	536	110	22	New Game
+BOX	585	572	110	21	Continue
+BOX	592	607	96	29	Options

@@ -1,21 +1,34 @@
-﻿using System.IO;
+using System.IO;
 using System.Text;
 using GTBox.Core.Models;
 
 namespace GTBox.Core.Engines;
 
+/// <summary>Ren'Py 覆盖层计划：生成内容与统计（不写盘即可预览）。</summary>
+public sealed class RenpyOverlayPlan
+{
+    public string Content { get; init; } = "";
+    public int SayEntries { get; init; }
+    public int StringEntries { get; init; }
+    public int SkippedExisting { get; init; }
+    public int SkippedInvalid { get; init; }
+    public int SkippedSame { get; init; }
+    public int TotalEntries => SayEntries + StringEntries;
+    public bool NeedsWrite => Content.Length > 0;
+}
+
 /// <summary>
-/// Ren'Py 发布版（只有 <c>.rpyc</c>）的"回写"：不改编译产物，而是按官方机制生成一个
-/// <c>game\gtbox_translations.rpy</c> 覆盖层：
-/// <code>
-/// translate None strings:
-///     old "原文"
-///     new "译文"
-/// </code>
-/// Ren'Py 启动时会加载 game\ 下所有 .rpy（这一点已在作弊面板上实测验证过），
-/// 所以不需要重新编译原脚本，也不碰游戏原有文件；卸载 = 删掉这个文件（连同它编译出的 .rpyc）。
-///
-/// <para>"None" 语言就是默认语言：大多数游戏没开多语言切换，走这一条即可覆盖原文。</para>
+/// Ren'Py 发布版（只有 <c>.rpyc</c>）和松散/归档脚本的"回写"：不改游戏原有脚本或归档，
+/// 只往 <c>game\gtbox_translations.rpy</c> 写 GTBox 自己的覆盖层：
+/// <list type="bullet">
+/// <item><c>init 999 python:</c> 安装 <c>config.say_menu_text_filter</c> 查表（对白/菜单选项）——
+/// Ren'Py 8.3.4/8.4.1 的 <c>renpy/ast.py</c> 在 Say.execute 与 Menu.execute 都会调用它，
+/// 因此归档 <c>.rpa</c> 里的对白也能生效，无需改归档或重新编译。</item>
+/// <item><c>translate &lt;lang&gt; strings:</c> 官方字符串翻译（界面 <c>_()/__()</c>）。生成前
+/// 扫描游戏已有 <c>tl\&lt;lang&gt;</c>（含 .rpym 和编译产物），跳过其已注册的 old，避免 Ren'Py
+/// 抛 <c>A translation for "..." already exists</c>。</item>
+/// </list>
+/// 卸载 = 删掉这个文件（连同它编译出的 .rpyc）。
 /// </summary>
 public static class RenpyTranslationOverlay
 {
@@ -45,6 +58,8 @@ public static class RenpyTranslationOverlay
         return p is not null && File.Exists(p);
     }
 
+    // ───────────────────────── 兼容旧 API：纯字符串翻译（translate <lang> strings） ─────────────────────────
+
     /// <summary>
     /// 生成覆盖层内容。<paramref name="pairs"/> 里的原文会去重（同一句只出一条），
     /// 原文 == 译文的跳过。
@@ -61,69 +76,285 @@ public static class RenpyTranslationOverlay
     public static string Build(IEnumerable<(string Original, string Translated)> pairs,
         string? language, int maxEntries = 200000)
     {
-        var seen = new HashSet<string>(StringComparer.Ordinal);
+        var lang = NormalizeLanguage(language);
         var sb = new StringBuilder();
         sb.Append(Header).Append('\n');
-        var lang = string.IsNullOrWhiteSpace(language) ? "None" : language.Trim();
-        if (!lang.Equals("None", StringComparison.OrdinalIgnoreCase))
-        {
-            // 自建语言块必须同时把游戏切过去，否则 Ren'Py 不会选它
-            sb.Append("init -999 python:\n");
-            sb.Append("    config.language = \"").Append(lang.Replace("\"", "")).Append("\"\n\n");
-        }
-        sb.Append("translate ").Append(lang).Append(" strings:\n");
+        AppendLanguageSwitch(sb, lang);
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        var body = new StringBuilder();
         int n = 0;
         foreach (var (original, translated) in pairs)
         {
             if (string.IsNullOrEmpty(original) || string.IsNullOrEmpty(translated)) continue;
             if (string.Equals(original, translated, StringComparison.Ordinal)) continue;
             if (!seen.Add(original)) continue;
-            sb.Append("    old \"").Append(Escape(original)).Append("\"\n");
-            sb.Append("    new \"").Append(Escape(translated)).Append("\"\n");
+            AppendStringEntry(body, original, translated);
             if (++n >= maxEntries) break;
         }
         if (n == 0) return "";
+        sb.Append("translate ").Append(lang).Append(" strings:\n").Append(body);
         return sb.ToString();
     }
 
+    // ───────────────────────── 新 API：按项目统一生成（对白/选项 + 界面字符串 + 去重） ─────────────────────────
+
     /// <summary>
-    /// 猜这个游戏有哪些语言块：看 <c>game\tl\</c> 下的子目录。
-    /// 返回目录名列表（Ren'Py 的语言块名就是目录名）。没有 tl 目录时返回空。
+    /// 从项目生成覆盖层计划：不改磁盘。每条的归属：
+    /// <list type="bullet">
+    /// <item>Kind=ui（rpyc| 前缀）→ <c>translate &lt;lang&gt; strings</c>；游戏已有 tl 已注册的 old 跳过。</item>
+    /// <item>其余（message/choice，含散装 .rpy、.rpa 内 .rpy、.rpyc 文本）→ <c>say_menu_text_filter</c> 字典；
+    /// 松散/归档源码的 Original 是源码字面量，先按 Python 转义还原成运行时文本再作 key。</item>
+    /// </list>
     /// </summary>
-    public static List<string> DetectLanguages(GameEntry game)
+    public static RenpyOverlayPlan PlanForProject(GameEntry game, TranslationProject project, string? language = null)
     {
-        var list = new List<string>();
-        var dir = GameDir(game);
-        if (dir is null) return list;
+        var lang = NormalizeLanguage(language);
+        var existing = CollectExistingStringTranslations(game, lang);
+        var say = new Dictionary<string, string>(StringComparer.Ordinal);
+        var strings = new List<(string Old, string New)>();
+        var seenStrings = new HashSet<string>(StringComparer.Ordinal);
+        int skippedExisting = 0, skippedInvalid = 0, skippedSame = 0;
+
+        foreach (var s in project.Segments)
+        {
+            if (s.Excluded || !s.HasTranslation) continue;
+            var translated = s.Translated!;
+            var original = s.Original ?? "";
+            if (string.IsNullOrEmpty(original) || string.Equals(original, translated, StringComparison.Ordinal))
+            {
+                skippedSame++;
+                continue;
+            }
+            bool isUi = string.Equals(s.Kind, "ui", StringComparison.OrdinalIgnoreCase);
+            bool isCompiledOrigin = s.File.StartsWith("rpyc|", StringComparison.OrdinalIgnoreCase);
+            if (isUi)
+            {
+                // UI 字符串在提取时已经还原成运行时文本（_()/__() 字面量或 rpyc pickle 字符串）。
+                if (!RenpyAdapter.IsSafeOverlayText(original, markedUi: true))
+                {
+                    skippedInvalid++;
+                    continue;
+                }
+                if (!seenStrings.Add(original)) continue;
+                if (existing.Contains(original))
+                {
+                    skippedExisting++;
+                    continue;
+                }
+                strings.Add((original, translated));
+            }
+            else
+            {
+                // 松散/归档 .rpy 的 say/menu 文本是源码字面量，要还原成 Ren'Py 运行时 what；
+                // .rpyc 的文本来自 pickle，已是运行时字符串，不能再反转义。
+                var runtimeOriginal = isCompiledOrigin ? original : RenpyAdapter.DecodePyLiteral(original);
+                if (!RenpyAdapter.IsSafeOverlayText(runtimeOriginal, markedUi: false))
+                {
+                    skippedInvalid++;
+                    continue;
+                }
+                if (!say.ContainsKey(runtimeOriginal)) say[runtimeOriginal] = translated;
+            }
+        }
+
+        var sb = new StringBuilder();
+        if (say.Count > 0 || strings.Count > 0)
+        {
+            sb.Append(Header).Append('\n');
+            sb.Append("# 对白/选项译文 = ").Append(say.Count).Append(" 条（config.say_menu_text_filter，启动后生效）; ");
+            sb.Append("界面字符串 = ").Append(strings.Count).Append(" 条（translate ").Append(lang).Append(" strings）\n");
+            AppendLanguageSwitch(sb, lang);
+            if (say.Count > 0) AppendSayFilter(sb, say);
+            if (strings.Count > 0)
+            {
+                sb.Append("translate ").Append(lang).Append(" strings:\n");
+                foreach (var (old, @new) in strings) AppendStringEntry(sb, old, @new);
+            }
+        }
+
+        return new RenpyOverlayPlan
+        {
+            Content = sb.ToString(),
+            SayEntries = say.Count,
+            StringEntries = strings.Count,
+            SkippedExisting = skippedExisting,
+            SkippedInvalid = skippedInvalid,
+            SkippedSame = skippedSame,
+        };
+    }
+
+    private static string NormalizeLanguage(string? language)
+    {
+        var lang = string.IsNullOrWhiteSpace(language) ? "None" : language.Trim();
+        // 语言块名只能是标识符，避免把换行/引号写进脚本头部。
+        if (!System.Text.RegularExpressions.Regex.IsMatch(lang, "^[A-Za-z_][A-Za-z0-9_]*$")) lang = "None";
+        return lang;
+    }
+
+    private static void AppendLanguageSwitch(StringBuilder sb, string lang)
+    {
+        if (lang.Equals("None", StringComparison.OrdinalIgnoreCase)) return;
+        // 自建语言块必须同时把游戏切过去，否则 Ren'Py 不会选它
+        sb.Append("init -999 python:\n");
+        sb.Append("    config.language = \"").Append(lang).Append("\"\n\n");
+    }
+
+    private static void AppendStringEntry(StringBuilder sb, string oldText, string newText)
+    {
+        sb.Append("    old \"").Append(Escape(oldText)).Append("\"\n");
+        sb.Append("    new \"").Append(Escape(newText)).Append("\"\n");
+    }
+
+    private static void AppendSayFilter(StringBuilder sb, Dictionary<string, string> map)
+    {
+        // init 999：晚于游戏自己的 init python（通常 priority 0）赋值，包装游戏已有 filter 而不是覆盖丢失。
+        sb.Append("init 999 python:\n");
+        sb.Append("    _gtbox_say_translations = {\n");
+        foreach (var (k, v) in map)
+            sb.Append("        \"").Append(Escape(k)).Append("\": \"").Append(Escape(v)).Append("\",\n");
+        sb.Append("    }\n");
+        sb.Append("    _gtbox_prev_say_filter = getattr(config, \"say_menu_text_filter\", None)\n");
+        sb.Append("    def _gtbox_say_filter(_gtbox_s):\n");
+        sb.Append("        if _gtbox_prev_say_filter is not None:\n");
+        sb.Append("            try:\n");
+        sb.Append("                _gtbox_s = _gtbox_prev_say_filter(_gtbox_s)\n");
+        sb.Append("            except Exception:\n");
+        sb.Append("                pass\n");
+        sb.Append("        return _gtbox_say_translations.get(_gtbox_s, _gtbox_s)\n");
+        sb.Append("    config.say_menu_text_filter = _gtbox_say_filter\n\n");
+    }
+
+    /// <summary>
+    /// 扫描游戏已有的目标语言块字符串翻译 old：先读 <c>game\tl\&lt;lang&gt;</c> 下 .rpy/.rpym 源码；
+    /// 编译产物（.rpyc/.rpymc）用 pickle 字符串保守地全部当作已占用（宁可少覆盖一条，也不能重复注册崩溃）；
+    /// 另外扫描 game 下松散 .rpy/.rpym 里直接写的 <c>translate &lt;lang&gt; strings:</c> 块。
+    /// </summary>
+    public static HashSet<string> CollectExistingStringTranslations(GameEntry game, string lang)
+    {
+        var set = new HashSet<string>(StringComparer.Ordinal);
+        var gameDir = GameDir(game);
+        if (gameDir is null) return set;
         try
         {
-            var tl = Path.Combine(dir, "tl");
-            if (!Directory.Exists(tl)) return list;
-            foreach (var d in Directory.GetDirectories(tl))
+            foreach (var f in Directory.EnumerateFiles(gameDir, "*.rpy", SearchOption.AllDirectories)
+                         .Concat(Directory.EnumerateFiles(gameDir, "*.rpym", SearchOption.AllDirectories)))
             {
-                var name = Path.GetFileName(d);
-                if (!string.IsNullOrWhiteSpace(name)) list.Add(name);
+                var name = Path.GetFileName(f);
+                if (name.Equals(FileName, StringComparison.OrdinalIgnoreCase)) continue;
+                try { CollectOldStringsFromSource(File.ReadAllText(f, Encoding.UTF8), lang, set); }
+                catch { /* 单个脚本读不了不影响其它 */ }
             }
         }
         catch { }
-        return list;
+        try
+        {
+            var tl = Path.Combine(gameDir, "tl");
+            if (Directory.Exists(tl))
+            {
+                foreach (var d in Directory.GetDirectories(tl))
+                {
+                    if (!Path.GetFileName(d).Equals(lang, StringComparison.OrdinalIgnoreCase)) continue;
+                    foreach (var f in Directory.EnumerateFiles(d, "*.*", SearchOption.AllDirectories))
+                    {
+                        var ext = Path.GetExtension(f);
+                        if (!ext.Equals(".rpyc", StringComparison.OrdinalIgnoreCase) &&
+                            !ext.Equals(".rpymc", StringComparison.OrdinalIgnoreCase)) continue;
+                        try
+                        {
+                            foreach (var slot in RpycScanner.ReadSlots(File.ReadAllBytes(f)))
+                                foreach (var raw in PickleStrings.Extract(slot.Data, out _))
+                                    if (raw.Length > 0) set.Add(raw);
+                        }
+                        catch { }
+                    }
+                }
+            }
+        }
+        catch { }
+        return set;
     }
 
-    /// <summary>目标语言（zh/zh-CN 之类）→ 游戏里可能叫的语言块名。</summary>
-    public static string? MatchLanguage(IEnumerable<string> gameLanguages, string? targetLang)
+    internal static void CollectOldStringsFromSource(string text, string lang, HashSet<string> set)
     {
-        if (string.IsNullOrWhiteSpace(targetLang)) return null;
-        var t = targetLang.Trim().ToLowerInvariant();
-        var zh = t.StartsWith("zh");
-        foreach (var name in gameLanguages)
+        var lines = text.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n');
+        bool active = false;
+        int blockIndent = -1;
+        foreach (var line in lines)
         {
-            var n = name.ToLowerInvariant();
-            if (zh && (n.Contains("schinese") || n.Contains("simp") || n == "zh" || n.StartsWith("zh_") ||
-                       n == "chinese" || n.Contains("cn")))
-                return name;
-            if (!zh && (n == t || n.StartsWith(t + "_") || n.StartsWith(t + "-"))) return name;
+            var trimmed = line.Trim();
+            var indent = line.Length - line.TrimStart().Length;
+            if (active && trimmed.Length > 0 && indent <= blockIndent) active = false;
+            if (!active)
+            {
+                var m = System.Text.RegularExpressions.Regex.Match(trimmed,
+                    "^translate\\s+([A-Za-z_][A-Za-z0-9_]*)\\s+strings\\s*:");
+                if (m.Success && m.Groups[1].Value.Equals(lang, StringComparison.OrdinalIgnoreCase))
+                {
+                    active = true;
+                    blockIndent = indent;
+                }
+                continue;
+            }
+            var om = System.Text.RegularExpressions.Regex.Match(trimmed, "^old\\s+(.+?)\\s*$");
+            if (!om.Success) continue;
+            var lit = om.Groups[1].Value;
+            var decoded = RenpyAdapter.DecodePythonLiteralToken(lit);
+            if (decoded is not null && decoded.Length > 0) set.Add(decoded);
         }
-        return null;
+    }
+
+    /// <summary>把统计写进一句给 CLI/GUI 的说明（成功数、生效数、跳过数都说清楚）。</summary>
+    public static string Describe(RenpyOverlayPlan plan)
+    {
+        var parts = new List<string>();
+        if (plan.SayEntries > 0) parts.Add($"对白/选项 {plan.SayEntries} 条（运行时生效）");
+        if (plan.StringEntries > 0) parts.Add($"界面字符串 {plan.StringEntries} 条");
+        if (parts.Count == 0) parts.Add("0 条可写入");
+        var skew = new List<string>();
+        if (plan.SkippedExisting > 0) skew.Add($"游戏自带 tl 已定义 {plan.SkippedExisting} 条（已跳过，避免重复）");
+        if (plan.SkippedInvalid > 0) skew.Add($"非文本/不安全 {plan.SkippedInvalid} 条（已拒绝）");
+        if (plan.SkippedSame > 0) skew.Add($"原文==译文 {plan.SkippedSame} 条（已跳过）");
+        return string.Join("、", parts) + (skew.Count > 0 ? "；" + string.Join("、", skew) : "");
+    }
+
+    // ───────────────────────── 写入 / 卸载 ─────────────────────────
+
+    /// <summary>按项目生成并写入覆盖层（不改任何原始脚本/归档）。</summary>
+    public static (bool ok, string message, int entries, RenpyOverlayPlan plan) WriteForProject(
+        GameEntry game, TranslationProject project, string? language = null)
+    {
+        var plan = PlanForProject(game, project, language);
+        var (ok, msg, n) = WritePlan(game, plan);
+        return (ok, msg, n, plan);
+    }
+
+    /// <summary>把已生成的计划写入覆盖层（先删旧的编译产物，让 Ren'Py 重新编译新内容）。</summary>
+    public static (bool ok, string message, int entries) WritePlan(GameEntry game, RenpyOverlayPlan plan)
+    {
+        var dir = GameDir(game);
+        if (dir is null) return (false, "没找到 Ren'Py 的 game 文件夹", 0);
+        var path = Path.Combine(dir, FileName);
+        try
+        {
+            if (!plan.NeedsWrite)
+            {
+                // 没有任何需要写的条目：清理旧覆盖层（若存在），避免遗留过期译文/旧编译产物。
+                var had = File.Exists(path) || File.Exists(Path.ChangeExtension(path, ".rpyc"));
+                if (File.Exists(path)) File.Delete(path);
+                DeleteCompiled(path);
+                return (true, had
+                    ? "没有新的可写入条目（" + Describe(plan) + "）；已移除旧的 GTBox 覆盖层"
+                    : "没有需要写入的覆盖层条目（" + Describe(plan) + "）", 0);
+            }
+            var tmp = path + ".tmp";
+            File.WriteAllText(tmp, plan.Content, new UTF8Encoding(false));
+            File.Move(tmp, path, true);
+            // 旧 .rpyc 若比新 .rpy 新，Ren'Py 可能仍用旧编译结果 → 直接删掉让它重编
+            DeleteCompiled(path);
+            int entries = plan.TotalEntries;
+            return (true, $"已生成 {FileName}（{Describe(plan)}；重启游戏生效；删除 {FileName} 与 .rpyc 即可卸载）", entries);
+        }
+        catch (Exception ex) { return (false, "写入失败：" + ex.Message, 0); }
     }
 
     /// <summary>写入覆盖层（先删旧的编译产物，让 Ren'Py 重新编译新内容）。</summary>
@@ -180,11 +411,60 @@ public static class RenpyTranslationOverlay
         catch { }
     }
 
-    /// <summary>Ren'Py 的字符串字面量：转义反斜杠、双引号，换行写成 \n。</summary>
+    /// <summary>Ren'Py 的字符串字面量：转义反斜杠、双引号、换行/制表/控制字符。</summary>
     internal static string Escape(string s) => s
         .Replace("\\", "\\\\")
         .Replace("\"", "\\\"")
         .Replace("\r\n", "\\n")
         .Replace("\n", "\\n")
-        .Replace("\r", "\\n");
+        .Replace("\r", "\\n")
+        .Replace("\t", "\\t")
+        .Replace("\a", "\\a")
+        .Replace("\b", "\\b")
+        .Replace("\f", "\\f")
+        .Replace("\v", "\\v");
+
+    // ───────────────────────── 保持兼容的辅助 API ─────────────────────────
+
+    /// <summary>
+    /// 猜这个游戏有哪些语言块：看 <c>game\tl\</c> 下的子目录。
+    /// 返回目录名列表（Ren'Py 的语言块名就是目录名）。没有 tl 目录时返回空。
+    /// </summary>
+    public static List<string> DetectLanguages(GameEntry game)
+    {
+        var list = new List<string>();
+        var dir = GameDir(game);
+        if (dir is null) return list;
+        try
+        {
+            var tl = Path.Combine(dir, "tl");
+            if (!Directory.Exists(tl)) return list;
+            foreach (var d in Directory.GetDirectories(tl))
+            {
+                var name = Path.GetFileName(d);
+                if (!string.IsNullOrWhiteSpace(name)) list.Add(name);
+            }
+        }
+        catch { }
+        return list;
+    }
+
+    /// <summary>目标语言（zh/zh-CN 之类）→ 游戏里可能叫的语言块名。</summary>
+    public static string? MatchLanguage(IEnumerable<string> gameLanguages, string? targetLang)
+    {
+        if (string.IsNullOrWhiteSpace(targetLang)) return null;
+        var t = targetLang.Trim().ToLowerInvariant();
+        var zh = t.StartsWith("zh");
+        foreach (var name in gameLanguages)
+        {
+            // "None" 是默认语言块，不是可选的目标语言
+            if (name.Equals("None", StringComparison.OrdinalIgnoreCase)) continue;
+            var n = name.ToLowerInvariant();
+            if (zh && (n.Contains("schinese") || n.Contains("simp") || n == "zh" || n.StartsWith("zh_") ||
+                       n == "chinese" || n.Contains("cn")))
+                return name;
+            if (!zh && (n == t || n.StartsWith(t + "_") || n.StartsWith(t + "-"))) return name;
+        }
+        return null;
+    }
 }

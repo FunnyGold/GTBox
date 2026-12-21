@@ -1,0 +1,9 @@
+{
+    "pid":  39636,
+    "ppid":  39436,
+    "path":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\work-mz-nw-finish\\artifacts\\bin\\GTBox.App\\debug\\GTBox.exe",
+    "cmd":  "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\triage\\work-mz-nw-finish\\artifacts\\bin\\GTBox.App\\debug\\GTBox.exe\"",
+    "sha256":  "056EEF40DC78E01281C355D50FD2F8D31C30FA36F0C104E4CD58859794FF90CB",
+    "pathIsHInstall":  true,
+    "hashMatchesH":  true
+}

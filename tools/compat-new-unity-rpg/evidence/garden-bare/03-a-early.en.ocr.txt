@@ -1,0 +1,3 @@
+ENGINE=en-US
+TEXT=Garden of Glass
+BOX	48	23	91	13	Garden of Glass

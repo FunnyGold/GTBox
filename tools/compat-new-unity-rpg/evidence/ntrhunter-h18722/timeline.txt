@@ -1,0 +1,18 @@
+16:52:03.023 验收 H 安装版：H:\Game\Other\GTBox\GTBox.exe | ProductVersion=1.87.22+b6991bd6d949c358149ad663421358d80890a123 | FileVersion=1.87.22.0 | SHA256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF
+16:52:05.152 实际启动进程 PID=41308 path='H:\Game\Other\GTBox\GTBox.exe' sha256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF pathIsHInstall=True data=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\data\ntrhunter-h18722 APPDATA=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\home\ntrhunter-h18722\AppData\Roaming TEMP=E:\Downloads\DeepSeek\GTBox\tools\compat-new-unity-rpg\home\ntrhunter-h18722\Temp
+16:52:06.787 主窗出现 t+1.6s：hwnd=0x2F0D3E pid=41308(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;bd51a895-20e8-4e61-94be-174136e1e0cc]' title='GTBox — 游戏翻译工作台' parent=0x0
+16:52:10.378 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+16:52:11.205 UIA 点击「注入运行」=True
+16:52:13.442 t+0.90s 覆盖层：hwnd=0x910BB4 pid=41308(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;42b94fe7-f623-4589-9466-e83471246615]' title='GTBox 覆盖层' parent=0x0
+16:52:13.744 t+0.90s GTBox 宿主顶层窗口：hwnd=0xF0D7A pid=41308(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;95d01a22-a483-4f87-a2f6-4e59ba8571aa]' title='GTBox · NTR Hunter-1.4.0' parent=0x0
+16:52:14.083 宿主窗口出现 t+0.90s hwnd=0xF0D7A
+16:53:25.971 [observed] t+74.75s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=9.85 stdLuma=43.84 darkRatio=0.9378 nearWhite=0.0004 colors=46
+16:53:25.982 [observed] OCR-zh(len=56)=0 NTR Hunter•I.4.O ReferenceError process is not defined
+16:53:25.989 [observed] OCR-en(len=54)=NTR Hunter-1.4.0 ReferenceError process is not defined
+16:53:26.015   [observed] hostdesc   SUB hwnd=0x3E08EA pid=41308 tid=43052 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xF0D7A owner=0x0 rootOwner=0xF0D7A style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+16:53:26.020   [observed] hostdesc     SUB hwnd=0x220BBA pid=41308 tid=43052 cls='Chrome_WidgetWin_0' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x3E08EA owner=0x0 rootOwner=0xF0D7A style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+16:53:26.026   [observed] hostdesc         SUB hwnd=0x540BF2 pid=33244 tid=42804 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x9D0A22 owner=0x0 rootOwner=0xF0D7A style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+16:53:27.324 关闭测试：host-UIA-关闭 0xF0D7A sent=True；隔离游戏进程=
+16:53:30.992 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=41308
+16:53:30.997 关闭观察毫秒：gameGoneMs=530 hostGoneMs=531 mainForegroundMs=531
+16:53:31.408 finally 清理本次验收 GTBox PID=41308

@@ -1,0 +1,4 @@
+ENGINE=zh-Hans-CN
+TEXT=GALs Naughty Room Äabkit CluK
+BOX	38	11	109	12	GALs Naughty Room
+BOX	415	366	145	26	Äabkit CluK

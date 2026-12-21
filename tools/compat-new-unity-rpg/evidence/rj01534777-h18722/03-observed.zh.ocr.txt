@@ -1,0 +1,8 @@
+ENGINE=zh-Hans-CN
+TEXT=麒甲@亚9瞒 ncess L@yrint•h) 9 D,es 0 N ew 6ame Continue Options
+BOX	276	30	647	164	麒甲@亚9瞒
+BOX	653	139	254	81	ncess
+BOX	332	291	372	36	L@yrint•h) 9 D,es 0
+BOX	267	638	106	21	N ew 6ame
+BOX	267	681	106	21	Continue
+BOX	273	725	93	27	Options
