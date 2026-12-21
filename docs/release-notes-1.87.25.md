@@ -45,3 +45,11 @@
 
 ## 7. 最终交付（待构建补齐）
 - 版本1.87.25；Debug构建0错误；主代理仓库根全新隔离数据 selftest **1440/1440 PASS**（round29-selftest-debug/logs selftest-20261221-231757.log）；待Release/Setup/H安装/H selftest/UIA冒烟/commit/dist补记。
+
+
+## 8. 最终交付记录（2026-12-21 23:39）
+- 代码提交 `3fd6718958a42558900e394ea0557c55c2180599`（1.87.25，干净树构建），docs收尾提交后续补记。
+- Debug 1.87.25+源码构建0错误；仓库根+全新隔离数据 selftest **1440/1440 PASS**（selftest-20261221-232325.log，round29-selftest-final）。
+- H 安装版（Setup来自干净3fd6718）GUI/CLI **1.87.25+3fd67189…**；H selftest **1439/1439 PASS**（selftest-20261221-233630.log）；H发布UIA冒烟 **95/95 PASS、6/6页、5/5设置节、exit0**（round29-uia-smoke-H18725）；H库仍 **80条/失效0**。
+- 产物：GTBox-1.87.25-Setup.exe 250,869,896B；zip 278,774,919B；两处dist保留 **1.87.24/1.87.25**；dev/main+主仓库clean。**1.87.19–1.87.25均未push GitHub/未Release**（公开最新仍v1.87.18）；未签名。
+- 本轮真机验证均为隔离Debug/隔离副本/独立数据；最终H只做H selftest+发布UIA冒烟，未逐款在最终H重放Ren'Py/Electron/Bastion/GoingFlat等。未验项见§1–6与各报告。
