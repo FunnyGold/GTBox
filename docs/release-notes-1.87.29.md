@@ -45,3 +45,11 @@
 
 ## 6. 最终交付（待构建补齐）
 - 版本1.87.29；主代理集成Rebuild Debug0错误、仓库根+全新隔离数据 selftest **1468/1468 PASS**（round33-selftest-debug/logs selftest-20261222-055724.log）；待Release/Setup/H安装/H selftest/UIA冒烟/commit/dist补记。
+
+
+## 7. 最终交付记录（2026-12-22 06:16）
+- 代码提交 `fc08fd96c67415f356e8e1133943cad10d38ef0e`（1.87.29，干净树构建）；docs收尾提交后续补记。
+- Debug 1.87.29+源码构建0错误；仓库根+全新隔离数据 selftest **1468/1468 PASS**（selftest-20261222-060226.log，round33-selftest-final）。
+- H 安装版（Setup来自干净fc08fd9）GUI/CLI **1.87.29+fc08fd96…**；H selftest **1467/1467 PASS**（selftest-20261222-061316.log）；H库 **80条/失效0**；H发布UIA冒烟 **95/95 PASS、6/6页、5/5设置节、exit0**（round33-uia-smoke-H18729，一次通过）。
+- 产物：GTBox-1.87.29-Setup.exe **436,563,425B**；zip **476,900,967B**。安装包继续增大（上版384.8MB），原因是publish把`docs/evidence`全部原始PNG证据打包，本轮新增Electron round6/7、M7/最近库证据等共约51MB；功能二进制正常。已连续两轮记录该膨胀；建议下轮把开发证据从发布包排除或压缩（尚未改publish，以免超范围）。两处dist保留 **1.87.28/1.87.29**；dev/main+主仓库clean。**1.87.19–1.87.29均未push GitHub/未Release**（公开最新仍v1.87.18）；未签名。
+- 本轮真机均在隔离Debug/隔离副本/独立数据/H1.87.28上完成；最终H1.87.29只做H selftest+UIA冒烟。Electron typewriter overlay真实会话/patch后inline真实DOM与RenPy runtime-only真机均为隔离Debug（含最新源码），非H1.87.29安装版；Lona候选已回退未进本版；P0间歇停滞未关闭。清点仅剩外部隔离Mobhent pid31476的已退出壳（HasExited=True/Threads0），无GTBox/Game/注入器活动窗口。
