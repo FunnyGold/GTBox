@@ -1,0 +1,3 @@
+ENGINE=en-US
+TEXT=Mogitate Bearing Fruit vl.01
+BOX	35	8	184	11	Mogitate Bearing Fruit vl.01

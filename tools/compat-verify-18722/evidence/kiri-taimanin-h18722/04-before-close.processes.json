@@ -1,0 +1,18 @@
+[
+    {
+        "ProcessId":  33172,
+        "ParentProcessId":  29008,
+        "Name":  "GTBox.exe",
+        "ExecutablePath":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+        "CommandLine":  "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+        "CreationDate":  "\/Date(1797824212212)\/"
+    },
+    {
+        "ProcessId":  33092,
+        "ParentProcessId":  33172,
+        "Name":  "Taimanin_Yukikaze.exe",
+        "ExecutablePath":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-verify-18722\\games\\kiri-taimanin\\Taimanin_Yukikaze.exe",
+        "CommandLine":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-verify-18722\\games\\kiri-taimanin\\Taimanin_Yukikaze.exe\"",
+        "CreationDate":  "\/Date(1797824220387)\/"
+    }
+]

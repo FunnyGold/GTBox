@@ -1,0 +1,52 @@
+11:36:52.142 验收 H 安装版：H:\Game\Other\GTBox\GTBox.exe | ProductVersion=1.87.22+b6991bd6d949c358149ad663421358d80890a123 | FileVersion=1.87.22.0 | SHA256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF
+11:36:53.891 实际启动进程 PID=33172 path='H:\Game\Other\GTBox\GTBox.exe' sha256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF pathIsHInstall=True data=E:\Downloads\DeepSeek\GTBox\tools\compat-verify-18722\data\kiri-taimanin-h18722 APPDATA=E:\Downloads\DeepSeek\GTBox\tools\compat-verify-18722\home\kiri-taimanin-h18722\AppData\Roaming TEMP=E:\Downloads\DeepSeek\GTBox\tools\compat-verify-18722\home\kiri-taimanin-h18722\Temp
+11:36:55.337 主窗出现 t+1.4s：hwnd=0x15083E pid=33172(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;faef062c-93c3-400b-87fb-02a9ea2e33e9]' title='GTBox — 游戏翻译工作台' parent=0x0
+11:36:58.846 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+11:36:59.659 UIA 点击「注入运行」=True
+11:37:00.328 t+0.00s GTBox 宿主顶层窗口：hwnd=0x1809D2 pid=33172(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;f7b88696-fe1c-4635-ae3a-1cb4f6fbe622]' title='GTBox · 对魔忍雪风' parent=0x0
+11:37:00.332 宿主窗口出现 t+0.00s hwnd=0x1809D2
+11:37:00.842 t+0.85s 游戏/启动器进程出现：PID=33092 parent=33172 name='Taimanin_Yukikaze.exe' path='E:\Downloads\DeepSeek\GTBox\tools\compat-verify-18722\games\kiri-taimanin\Taimanin_Yukikaze.exe' cmd='"E:\Downloads\DeepSeek\GTBox\tools\compat-verify-18722\games\kiri-taimanin\Taimanin_Yukikaze.exe"'
+11:37:01.168 t+0.85s 覆盖层：hwnd=0x140A2C pid=33172(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;dd33cf73-56c8-4a50-a143-d28d03d5eeca]' title='GTBox 覆盖层' parent=0x0
+11:37:01.236 t+0.85s 游戏 PID=33092 窗口树变化：
+11:37:01.238     TOP hwnd=0x4B097C pid=33092 tid=33096 cls='TTVPWindowForm' title='Taimanin Yukikaze' vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x480A3E rootOwner=0x4B097C style=0x06CA0000 ex=0x00010100 rect=182,182,1034,834 client=1028x772 clientOrigin=185,241
+11:37:01.241       SUB hwnd=0x4C0A76 pid=33092 tid=33096 cls='TScrollBox' title='' vis=False iconic=False zoomed=False enabled=True top=False depth=1 parent=0x4B097C owner=0x0 rootOwner=0x4B097C style=0x46000000 ex=0x00010200 rect=185,241,1028,772 client=1024x768 clientOrigin=187,243
+11:37:01.243     TOP hwnd=0x6B0ABE pid=33092 tid=33096 cls='TTVPMainForm' title='媑棦媑棦 Control' vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x480A3E rootOwner=0x6B0ABE style=0x06C80000 ex=0x00000180 rect=182,182,137,51 client=131x22 clientOrigin=185,208
+11:37:01.244     TOP hwnd=0x480A3E pid=33092 tid=33096 cls='TApplication' title='Taimanin Yukikaze' vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x480A3E style=0x84CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566
+11:37:02.024 t+1.70s 游戏 PID=33092 窗口树变化：
+11:37:02.026     TOP hwnd=0x4B097C pid=33092 tid=33096 cls='TTVPWindowForm' title='Taimanin Yukikaze' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x480A3E rootOwner=0x4B097C style=0x16CA0000 ex=0x00010110 rect=443,123,1034,834 client=1028x772 clientOrigin=446,182
+11:37:02.027       SUB hwnd=0x4C0A76 pid=33092 tid=33096 cls='TScrollBox' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x4B097C owner=0x0 rootOwner=0x4B097C style=0x56000000 ex=0x00010200 rect=446,182,1028,772 client=1024x768 clientOrigin=448,184
+11:37:02.028     TOP hwnd=0x6B0ABE pid=33092 tid=33096 cls='TTVPMainForm' title='媑棦媑棦 Control' vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x480A3E rootOwner=0x6B0ABE style=0x06C80000 ex=0x00000180 rect=182,182,137,51 client=131x22 clientOrigin=185,208
+11:37:02.030     TOP hwnd=0x480A3E pid=33092 tid=33096 cls='TApplication' title='对魔忍雪风' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x480A3E style=0x94CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566
+11:37:02.853 t+2.50s 游戏 PID=33092 窗口树变化：
+11:37:02.855     TOP hwnd=0x6B0ABE pid=33092 tid=33096 cls='TTVPMainForm' title='媑棦媑棦 Control' vis=False iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x480A3E rootOwner=0x6B0ABE style=0x06C80000 ex=0x00000180 rect=182,182,137,51 client=131x22 clientOrigin=185,208
+11:37:02.857     TOP hwnd=0x480A3E pid=33092 tid=33096 cls='TApplication' title='对魔忍雪风' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x480A3E style=0x94CA0000 ex=0x00000100 rect=960,540,0,0 client=0x0 clientOrigin=963,566
+11:37:03.615 t+3.33s 宿主内出现游戏子窗口：    SUB hwnd=0x4B097C pid=33092 tid=33096 cls='TTVPWindowForm' title='对魔忍雪风' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x5709D4 owner=0x480A3E rootOwner=0x1809D2 style=0x56000000 ex=0x00010010 rect=446,165,1028,772 client=1028x772 clientOrigin=446,165
+11:37:11.441 [observed] t+11.76s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=68.27 stdLuma=100.83 darkRatio=0.5244 nearWhite=0.0008 colors=100
+11:37:11.450 [observed] OCR-zh(len=93)=0 灯 0 忍 雪 风 ENG 凵 SH PLEASE SELECT A LANGUAGE 体 中 ALWAYS AS K 已 酐 丿 ： 父 二 0 巧 7 日 g04 〕 體 中 文
+11:37:11.456 [observed] OCR-en(len=43)=ENGLISH PLEASE SELECT A LANGUAGE ALWAYS ASK
+11:37:11.461   [observed] hostdesc   SUB hwnd=0x5709D4 pid=33172 tid=33032 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x1809D2 owner=0x0 rootOwner=0x1809D2 style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+11:37:11.465   [observed] hostdesc     SUB hwnd=0x4B097C pid=33092 tid=33096 cls='TTVPWindowForm' title='对魔忍雪风' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x5709D4 owner=0x480A3E rootOwner=0x1809D2 style=0x56000000 ex=0x00010010 rect=446,165,1028,772 client=1028x772 clientOrigin=446,165
+11:37:11.467   [observed] hostdesc       SUB hwnd=0x4C0A76 pid=33092 tid=33096 cls='TScrollBox' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=3 parent=0x4B097C owner=0x0 rootOwner=0x1809D2 style=0x56000000 ex=0x00010200 rect=446,165,1028,772 client=1024x768 clientOrigin=448,167
+11:37:11.781 已对宿主 ShowWindow(SW_MAXIMIZE) hwnd=0x1809D2 原rect=320,110,1280,860
+11:37:12.446 t+12.24s GTBox 宿主顶层窗口：hwnd=0x1809D2 pid=33172(GTBox) vis=True icon=False zoomed=True rect=0,0,1920,1080 client=1920x1080 clientScreen=0,0,1920,1080 class='HwndWrapper[GTBox;;f7b88696-fe1c-4635-ae3a-1cb4f6fbe622]' title='GTBox · 对魔忍雪风' parent=0x0
+11:37:16.714 [maximized] t+17.05s host rect=0,0,1920,1080 client=0x0x1920x1080 px=1920x1080 meanLuma=150.84 stdLuma=112.99 darkRatio=0.2804 nearWhite=0.0014 colors=79
+11:37:16.716 [maximized] OCR-zh(len=90)=0 灯 忍 雪 风 NG 凵 SH 已 酐 丿 ： 父 二 0 巧 7 日 g04 〕 PLEASE SELECT A LANGUAGE 体 中 ALWAYS AS K 繁 體 中
+11:37:16.717 [maximized] OCR-en(len=42)=NGLISH PLEASE SELECT A LANGUAGE ALWAYS ASK
+11:37:16.719   [maximized] hostdesc   SUB hwnd=0x5709D4 pid=33172 tid=33032 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x1809D2 owner=0x0 rootOwner=0x1809D2 style=0x56000000 ex=0x00000000 rect=8,30,1904,1042 client=1904x1042 clientOrigin=8,30
+11:37:16.720   [maximized] hostdesc     SUB hwnd=0x4B097C pid=33092 tid=33096 cls='TTVPWindowForm' title='对魔忍雪风' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x5709D4 owner=0x480A3E rootOwner=0x1809D2 style=0x56000000 ex=0x00010010 rect=446,165,1028,772 client=1028x772 clientOrigin=446,165
+11:37:16.721   [maximized] hostdesc       SUB hwnd=0x4C0A76 pid=33092 tid=33096 cls='TScrollBox' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=3 parent=0x4B097C owner=0x0 rootOwner=0x1809D2 style=0x56000000 ex=0x00010200 rect=446,165,1028,772 client=1024x768 clientOrigin=448,167
+11:37:16.756 已对宿主 ShowWindow(SW_RESTORE) hwnd=1575378
+11:37:21.330 [restored] t+21.67s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=68.27 stdLuma=100.83 darkRatio=0.5244 nearWhite=0.0008 colors=100
+11:37:21.331 [restored] OCR-zh(len=93)=0 灯 0 忍 雪 风 ENG 凵 SH PLEASE SELECT A LANGUAGE 体 中 ALWAYS AS K 已 酐 丿 ： 父 二 0 巧 7 日 g04 〕 體 中 文
+11:37:21.334 [restored] OCR-en(len=43)=ENGLISH PLEASE SELECT A LANGUAGE ALWAYS ASK
+11:37:21.336   [restored] hostdesc   SUB hwnd=0x5709D4 pid=33172 tid=33032 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x1809D2 owner=0x0 rootOwner=0x1809D2 style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+11:37:21.337   [restored] hostdesc     SUB hwnd=0x4B097C pid=33092 tid=33096 cls='TTVPWindowForm' title='对魔忍雪风' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x5709D4 owner=0x480A3E rootOwner=0x1809D2 style=0x56000000 ex=0x00010010 rect=446,165,1028,772 client=1028x772 clientOrigin=446,165
+11:37:21.338   [restored] hostdesc       SUB hwnd=0x4C0A76 pid=33092 tid=33096 cls='TScrollBox' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=3 parent=0x4B097C owner=0x0 rootOwner=0x1809D2 style=0x56000000 ex=0x00010200 rect=446,165,1028,772 client=1024x768 clientOrigin=448,167
+11:37:21.493 GTBox 日志关键行（关闭前）：
+[11:37:00] INFO  [接管检查] 扫描 261 个进程，可读路径 245，同名 0，未命中 Taimanin_Yukikaze.exe
+[11:37:00] INFO  [启动器追踪] 启动前快照：可见进程 261 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）
+[11:37:01] INFO  嵌入宽高比：客户区 1.332，窗口 1.240，启动 1.778 → 按原生比例等比
+11:37:22.518 关闭测试：host-UIA-关闭 0x1809D2 sent=True；隔离游戏进程=33092
+11:37:28.900 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=33172
+11:37:28.902 关闭观察毫秒：gameGoneMs=3379 hostGoneMs=3379 mainForegroundMs=3379
+11:37:29.255 finally 清理本次验收 GTBox PID=33172

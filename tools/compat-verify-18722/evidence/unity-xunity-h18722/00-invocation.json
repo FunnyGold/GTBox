@@ -1,0 +1,20 @@
+{
+    "at":  "2026-12-21T11:43:19.5854263+08:00",
+    "cli":  "H:\\Game\\Other\\GTBox\\gtbox-cli.exe",
+    "cliVersion":  "1.87.22+b6991bd6d949c358149ad663421358d80890a123",
+    "cliSha256":  "2E450245A10093B9D50121AA5ED613BBCCE42293DF33FED20AB26B415FE9472D",
+    "game":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-verify-18722\\games\\unity-asmallvillage",
+    "offline":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\other\\offline\\xunity-bepinex5",
+    "port":  18731,
+    "argv":  [
+                 "--cli",
+                 "xunity",
+                 "--install",
+                 "--game",
+                 "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-verify-18722\\games\\unity-asmallvillage",
+                 "--from",
+                 "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\other\\offline\\xunity-bepinex5",
+                 "--port",
+                 "18731"
+             ]
+}

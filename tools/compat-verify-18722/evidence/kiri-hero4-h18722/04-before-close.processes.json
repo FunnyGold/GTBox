@@ -1,0 +1,18 @@
+[
+    {
+        "ProcessId":  33300,
+        "ParentProcessId":  21964,
+        "Name":  "GTBox.exe",
+        "ExecutablePath":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+        "CommandLine":  "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+        "CreationDate":  "\/Date(1797824290638)\/"
+    },
+    {
+        "ProcessId":  29684,
+        "ParentProcessId":  29632,
+        "Name":  "犯され勇者Ⅳ～ANOTHER STORY～.exe",
+        "ExecutablePath":  "E:\\Downloads\\deepseek\\gtbox\\tools\\compat-verify-18722\\games\\kiri-hero4\\犯され勇者Ⅳ～another story～.exe",
+        "CommandLine":  "\"E:\\Downloads\\deepseek\\gtbox\\tools\\compat-verify-18722\\games\\kiri-hero4\\犯され勇者Ⅳ～another story～.exe\" -debugwin=no",
+        "CreationDate":  "\/Date(1797824299433)\/"
+    }
+]

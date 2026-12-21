@@ -1,0 +1,22 @@
+[
+    {
+        "pid":  29632,
+        "ppid":  33300,
+        "name":  "犯され勇者Ⅳ～ANOTHER STORY～.exe",
+        "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-verify-18722\\games\\kiri-hero4\\犯され勇者Ⅳ～ANOTHER STORY～.exe",
+        "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-verify-18722\\games\\kiri-hero4\\犯され勇者Ⅳ～ANOTHER STORY～.exe\"",
+        "created":  "12/21/2026 11:38:18",
+        "firstSeenSec":  0.81,
+        "lastSeenSec":  0.81
+    },
+    {
+        "pid":  29684,
+        "ppid":  29632,
+        "name":  "犯され勇者Ⅳ～ANOTHER STORY～.exe",
+        "path":  "E:\\Downloads\\deepseek\\gtbox\\tools\\compat-verify-18722\\games\\kiri-hero4\\犯され勇者Ⅳ～another story～.exe",
+        "cmd":  "\"E:\\Downloads\\deepseek\\gtbox\\tools\\compat-verify-18722\\games\\kiri-hero4\\犯され勇者Ⅳ～another story～.exe\" -debugwin=no",
+        "created":  "12/21/2026 11:38:19",
+        "firstSeenSec":  1.73,
+        "lastSeenSec":  12.15
+    }
+]

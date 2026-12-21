@@ -95,3 +95,14 @@
 - 关闭：嵌入态关宿主 `Stop(true)` 发 WM_CLOSE 给真窗→约2.6–2.8s 强杀→宿主自动关→主窗回前台、无残留；游戏自身「确认」框仍需用户交互（未验证点“是/否”）。
 - 回归：**kiri-hero4 fix2 PASS**（launcher子进程接管仍成功，无重试/单子进程，TTVPWindowForm client1024×768居中，OCR START/OPT/GAME END，gameGone2694/hostGone2885/mainFg2726ms无残留）；**VX Ace sayoko fix2 PASS**（继续按原生1.308等比，317/321/324ms无残留）。LonaRPG/MV/Twine 未在本轮 kiri 快照重跑（代码分支只命中 EngineId=kirikiri 且 class=TTVPWindowForm；triage 已证 MV/Twine 正常）。
 - 报告 `docs\evidence\kiri-aspect-fix-2026-12-21.md`，工具/证据 `tools\compat-aspect\`。未验/限制：只在 Kirikiri 对魔忍雪风样本验证 TTVPWindowForm 1:1 固定居中；其他 Kirikiri 版本/窗口类名/可缩放型游戏可能走通用 FitAspect 路径；极小窗会裁边不缩小；stretch/fixed 组合未全面穷举；未全量跑真实库。
+
+
+## 8. 最终构建与交付状态（2026-12-21 11:11）
+- 1.87.22 由干净提交 `b6991bd6d949c358149ad663421358d80890a123` 构建；Debug 1.87.22 构建0错误、selftest **1401/1401**（round26-selftest-iso，selftest-20261221-105104.log）。
+- H 盘安装版 GUI/CLI **1.87.22+b6991bd6…**；H 安装版 selftest **1400/1400**（selftest-20261221-110655.log）；发布 UIA 门禁对最终 H 安装版 **95/95 PASS、6/6页、5/5设置节、exit0**（round26-uia-smoke-H18722）。
+- 产物：GTBox-1.87.22-Setup.exe 238,387,204 B、zip 261,927,831 B；两处 dist 保留 **1.87.21/1.87.22**，本地 manifest 指1.87.22；dev/main+主仓库 clean。**1.87.19–1.87.22 均未 push GitHub / 未 Release**（公开最新仍 v1.87.18）；未签名。
+- 独立最终 H1.87.22 复核（task85）另见 `docs/evidence/release-1.87.22-integration-verify-2026-12-21.md`（进行中/完成后补记）。
+
+
+## 9. 最终 H1.87.22 独立复核结果（4/4 PASS）
+- 最终 H `GTBox.exe` ProductVersion1.87.22+b6991bd6…（SHA256 C1F7AB8F…DF）；4/4 PASS，无阻断缺陷：①MZ Mogitate PASS（34.55s、meanLuma92.97/std100.93/dark0.4796/colors1112、OCR标题+重新开始/继续游戏/选项/回想模式/阅读我；关宿主492ms主窗回前无残留）；②被侵犯的勇者IV PASS（launcher PID29632→唯一子PID29684接管，日志“已锁定启动器子进程…接管为会话真正游戏进程”，嵌入TTVPWindowForm/TScrollBox 1024×768，OCR START/LOAD/OPTION/CG MODE/GAME END/EXTRA，关宿主3285ms子进程清空主窗回前）；③对魔忍雪风 PASS（真TTVPWindowForm/TScrollBox 1028×772=4:3；容器1264×822内L/R118/118 T/B25/25；最大化容器1904×1042内L/R438/438 T/B135/135；OCR ENGLISH/PLEASE SELECT A LANGUAGE/ALWAYS ASK；裸/嵌入相对客户区框均363,329,303,15与481,469,103,12，Δ=0；关宿主3379ms无残留回前）；④H CLI XUnity仅配置 PASS（全新安装Endpoint=CustomTranslate、Language=zh、Custom Url/Google ServiceUrl=http://127.0.0.1:18731/、Microsoft YaHei；未启动游戏/未测import或serve）。证据 `docs\evidence\release-1.87.22-integration-verify-2026-12-21.md`、`tools\compat-verify-18722\evidence\`（67文件/6.2MB；已清大游戏副本/data/home）。

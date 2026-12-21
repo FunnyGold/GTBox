@@ -1,0 +1,18 @@
+11:34:47.594 验收 H 安装版：H:\Game\Other\GTBox\GTBox.exe | ProductVersion=1.87.22+b6991bd6d949c358149ad663421358d80890a123 | FileVersion=1.87.22.0 | SHA256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF
+11:34:49.258 实际启动进程 PID=31228 path='H:\Game\Other\GTBox\GTBox.exe' sha256=C1F7AB8FD79CF983AE9ADF43D1445FAABE19C643D1A34BEDC2E33C7A04F64DDF pathIsHInstall=True data=E:\Downloads\DeepSeek\GTBox\tools\compat-verify-18722\data\mz-mogitate-h18722 APPDATA=E:\Downloads\DeepSeek\GTBox\tools\compat-verify-18722\home\mz-mogitate-h18722\AppData\Roaming TEMP=E:\Downloads\DeepSeek\GTBox\tools\compat-verify-18722\home\mz-mogitate-h18722\Temp
+11:34:50.599 主窗出现 t+1.3s：hwnd=0x2F0BDA pid=31228(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;a7cfacb4-a314-497b-b16c-6beb3d0459d1]' title='GTBox — 游戏翻译工作台' parent=0x0
+11:34:53.990 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+11:34:54.796 UIA 点击「注入运行」=True
+11:34:56.253 t+0.69s 覆盖层：hwnd=0x100800 pid=31228(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;43761b5c-0dc3-4453-92b6-3c24f73a295a]' title='GTBox 覆盖层' parent=0x0
+11:34:56.259 t+0.69s GTBox 宿主顶层窗口：hwnd=0x1709E4 pid=31228(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;155a1573-ca33-45f8-b86a-98cc97cc7630]' title='GTBox · Mogitate Bearing Fruit v1.01' parent=0x0
+11:34:56.261 宿主窗口出现 t+0.69s hwnd=0x1709E4
+11:35:29.375 [observed] t+34.55s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=92.97 stdLuma=100.93 darkRatio=0.4796 nearWhite=0.0851 colors=1112
+11:35:29.384 [observed] OCR-zh(len=64)=Mogitate Bearing Fruit v 1 刀 1 重 新 开 始 继 续 游 戏 选 项 回 想 模 式 阅 读 我
+11:35:29.391 [observed] OCR-en(len=28)=Mogitate Bearing Fruit vl.01
+11:35:29.402   [observed] hostdesc   SUB hwnd=0x310C28 pid=31228 tid=25864 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x1709E4 owner=0x0 rootOwner=0x1709E4 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+11:35:29.407   [observed] hostdesc     SUB hwnd=0x1408CE pid=31228 tid=25864 cls='Chrome_WidgetWin_0' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x310C28 owner=0x0 rootOwner=0x1709E4 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+11:35:29.408   [observed] hostdesc         SUB hwnd=0xD0824 pid=29020 tid=30996 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0xF0856 owner=0x0 rootOwner=0x1709E4 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+11:35:30.817 关闭测试：host-UIA-关闭 0x1709E4 sent=True；隔离游戏进程=
+11:35:34.303 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=31228
+11:35:34.305 关闭观察毫秒：gameGoneMs=490 hostGoneMs=492 mainForegroundMs=492
+11:35:34.679 finally 清理本次验收 GTBox PID=31228

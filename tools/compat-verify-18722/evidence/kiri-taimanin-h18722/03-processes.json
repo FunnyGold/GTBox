@@ -1,0 +1,12 @@
+[
+    {
+        "pid":  33092,
+        "ppid":  33172,
+        "name":  "Taimanin_Yukikaze.exe",
+        "path":  "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-verify-18722\\games\\kiri-taimanin\\Taimanin_Yukikaze.exe",
+        "cmd":  "\"E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-verify-18722\\games\\kiri-taimanin\\Taimanin_Yukikaze.exe\"",
+        "created":  "12/21/2026 11:37:00",
+        "firstSeenSec":  0.85,
+        "lastSeenSec":  18.72
+    }
+]

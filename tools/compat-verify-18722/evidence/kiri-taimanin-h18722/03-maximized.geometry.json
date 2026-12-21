@@ -1,0 +1,460 @@
+{
+    "stage":  "maximized",
+    "at":  "2026-12-21T11:37:14.9455156+08:00",
+    "elapsedSec":  15.28,
+    "host":  {
+                 "hwnd":  "0x1809D2",
+                 "hwndValue":  1575378,
+                 "pid":  33172,
+                 "process":  "GTBox",
+                 "title":  "GTBox · 对魔忍雪风",
+                 "cls":  "HwndWrapper[GTBox;;f7b88696-fe1c-4635-ae3a-1cb4f6fbe622]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  true,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x15083E",
+                 "style":  "0x170F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              0,
+                              0,
+                              1920,
+                              1080
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1920,
+                                1080
+                            ],
+                 "clientScreen":  [
+                                      0,
+                                      0,
+                                      1920,
+                                      1080
+                                  ]
+             },
+    "hostDescendants":  [
+                            {
+                                "hwndValue":  5704148,
+                                "hwnd":  "0x5709D4",
+                                "pid":  33172,
+                                "tid":  33032,
+                                "cls":  "Static",
+                                "title":  "",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  1,
+                                "parent":  "0x1809D2",
+                                "owner":  "0x0",
+                                "rootOwner":  "0x1809D2",
+                                "style":  "0x56000000",
+                                "exStyle":  "0x00000000",
+                                "rect":  [
+                                             8,
+                                             30,
+                                             1904,
+                                             1042
+                                         ],
+                                "client":  [
+                                               1904,
+                                               1042
+                                           ],
+                                "clientOrigin":  [
+                                                     8,
+                                                     30
+                                                 ],
+                                "aspect":  1.8272552783109406,
+                                "clientAspect":  1.8272552783109406
+                            },
+                            {
+                                "hwndValue":  4917628,
+                                "hwnd":  "0x4B097C",
+                                "pid":  33092,
+                                "tid":  33096,
+                                "cls":  "TTVPWindowForm",
+                                "title":  "对魔忍雪风",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  2,
+                                "parent":  "0x5709D4",
+                                "owner":  "0x480A3E",
+                                "rootOwner":  "0x1809D2",
+                                "style":  "0x56000000",
+                                "exStyle":  "0x00010010",
+                                "rect":  [
+                                             446,
+                                             165,
+                                             1028,
+                                             772
+                                         ],
+                                "client":  [
+                                               1028,
+                                               772
+                                           ],
+                                "clientOrigin":  [
+                                                     446,
+                                                     165
+                                                 ],
+                                "aspect":  1.3316062176165804,
+                                "clientAspect":  1.3316062176165804
+                            },
+                            {
+                                "hwndValue":  4983414,
+                                "hwnd":  "0x4C0A76",
+                                "pid":  33092,
+                                "tid":  33096,
+                                "cls":  "TScrollBox",
+                                "title":  "",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  3,
+                                "parent":  "0x4B097C",
+                                "owner":  "0x0",
+                                "rootOwner":  "0x1809D2",
+                                "style":  "0x56000000",
+                                "exStyle":  "0x00010200",
+                                "rect":  [
+                                             446,
+                                             165,
+                                             1028,
+                                             772
+                                         ],
+                                "client":  [
+                                               1024,
+                                               768
+                                           ],
+                                "clientOrigin":  [
+                                                     448,
+                                                     167
+                                                 ],
+                                "aspect":  1.3316062176165804,
+                                "clientAspect":  1.3333333333333333
+                            }
+                        ],
+    "liveGamePids":  [
+                         33092
+                     ],
+    "gameWindows":  [
+                        {
+                            "pid":  33092,
+                            "tree":  [
+                                         {
+                                             "hwnd":  "0x6B0ABE",
+                                             "hwndValue":  7015102,
+                                             "pid":  33092,
+                                             "cls":  "TTVPMainForm",
+                                             "title":  "媑棦媑棦 Control",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x0",
+                                             "owner":  "0x480A3E",
+                                             "style":  "0x06C80000",
+                                             "rect":  [
+                                                          182,
+                                                          182,
+                                                          137,
+                                                          51
+                                                      ],
+                                             "client":  [
+                                                            131,
+                                                            22
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  185,
+                                                                  208
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x480A3E",
+                                             "hwndValue":  4721214,
+                                             "pid":  33092,
+                                             "cls":  "TApplication",
+                                             "title":  "对魔忍雪风",
+                                             "visible":  true,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x0",
+                                             "owner":  "0x0",
+                                             "style":  "0x94CA0000",
+                                             "rect":  [
+                                                          960,
+                                                          540,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  963,
+                                                                  566
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x1608E2",
+                                             "hwndValue":  1444066,
+                                             "pid":  33092,
+                                             "cls":  "Static",
+                                             "title":  "GroupyListen33092",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x0",
+                                             "owner":  "0x0",
+                                             "style":  "0x84000001",
+                                             "rect":  [
+                                                          -16000,
+                                                          -16000,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  -16000,
+                                                                  -16000
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x770892",
+                                             "hwndValue":  7800978,
+                                             "pid":  33092,
+                                             "cls":  "TPUtilWindow",
+                                             "title":  "",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x0",
+                                             "owner":  "0x0",
+                                             "style":  "0x84000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x5D083C",
+                                             "hwndValue":  6096956,
+                                             "pid":  33092,
+                                             "cls":  "TPUtilWindow",
+                                             "title":  "",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x0",
+                                             "owner":  "0x0",
+                                             "style":  "0x84000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x6B08F4",
+                                             "hwndValue":  7014644,
+                                             "pid":  33092,
+                                             "cls":  "TPUtilWindow",
+                                             "title":  "",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x0",
+                                             "owner":  "0x0",
+                                             "style":  "0x84000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x550870",
+                                             "hwndValue":  5572720,
+                                             "pid":  33092,
+                                             "cls":  "TPUtilWindow",
+                                             "title":  "",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x0",
+                                             "owner":  "0x0",
+                                             "style":  "0x84000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x220C4E",
+                                             "hwndValue":  2231374,
+                                             "pid":  33092,
+                                             "cls":  "TPUtilWindow",
+                                             "title":  "",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x0",
+                                             "owner":  "0x0",
+                                             "style":  "0x84000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x520962",
+                                             "hwndValue":  5376354,
+                                             "pid":  33092,
+                                             "cls":  "MSCTFIME UI",
+                                             "title":  "MSCTFIME UI",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x110A48",
+                                             "owner":  "0x110A48",
+                                             "style":  "0x8C000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x110A48",
+                                             "hwndValue":  1116744,
+                                             "pid":  33092,
+                                             "cls":  "IME",
+                                             "title":  "Default IME",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x4B097C",
+                                             "owner":  "0x4B097C",
+                                             "style":  "0x8C000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0xA90AB0",
+                                             "hwndValue":  11078320,
+                                             "pid":  33092,
+                                             "cls":  "IME",
+                                             "title":  "Default IME",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x1608E2",
+                                             "owner":  "0x1608E2",
+                                             "style":  "0x8C000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         }
+                                     ]
+                        }
+                    ],
+    "foreground":  "0x1809D2",
+    "screenshot":  "",
+    "pixels":  null,
+    "ocr":  {
+
+            }
+}
