@@ -75,3 +75,12 @@
 
 ## 7. 最终交付（待构建补齐）
 - 待构建后记录Debug/H版本、selftest、UIA冒烟、H库最终刷新（80条/0失效）、commit、dist。
+
+
+## 8. 最终交付记录（2026-12-21 19:34）
+- 代码提交 `cab61be83ef17a1e71f3fa336eddb0a3eb4b5a64`（1.87.23，干净工作树构建）；docs收尾提交后续补记。
+- Debug 1.87.23+源码构建0错误；仓库根+全新隔离数据 selftest **1421/1421 PASS**（另一次旧数据目录遇 glossary.json 瞬时占用中止为362/363，换全新数据后全过）。
+- H 安装版（Setup 来自干净 commit cab61be）GUI/CLI **1.87.23+cab61be8…**；H 安装版 selftest **1420/1420 PASS**（selftest-20261221-193100.log）；发布UIA门禁 **95/95 PASS、6/6页、5/5设置节、exit0**（round27-uia-smoke-H18723）；H真实data top-level metadata smoke未变。
+- **H真实游戏库已用新CLI从原备份重建**：保留 `.bak-20261221-1551` 原始45条；`library --add E:\Other\Game\F95Zon --depth6` → **扫描48/新加入35/重连旧条目1/最终80条/失效0**；新条目正确外层标题/ExePath（Byte - Desktop Pet、The Perfect Pair Shall Rise!、RJ01534777-…、Abyssal→深淵の侵蝕.exe、Garden of Glass、Whispers等）；6个自定义引擎以generic可见；旧45 Id保留（seeds旧Id保留/Title旧值不改）；临时73条状态备份 `.bak-20261221-1551-expanded73`。H真实游戏文件未改（仅library.json更新+备份）。
+- 产物：GTBox-1.87.23-Setup.exe 238,485,924B；zip 262,048,271B；两处dist保留 **1.87.22/1.87.23**；主仓库与dev/main clean。**1.87.19–1.87.23 均未 push GitHub / 未 Release**（公开最新仍v1.87.18）；未签名。
+- 最终H1.87.23仅做了H selftest+发布UIA冒烟；NTR Hunter/连公主/BrokenSky/FromWifetoWench等修复的真机回归是在隔离Debug快照/隔离H1.87.22+新源码验证的（见各报告）；最终H安装版对每个新游戏的逐一真机复跑未单独执行，如实列未验。
