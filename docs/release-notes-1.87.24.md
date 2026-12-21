@@ -47,3 +47,11 @@
 
 ## 5. 最终交付（待构建补齐）
 - 版本1.87.24；原task-94 generic代理与task-95 Unity代理等报告/工具已纳入；待最终构建/安装/H selftest/UIA冒烟/commit/dist结果补齐。
+
+
+## 6. 最终交付记录（2026-12-21 21:38）
+- 代码提交 `6de8e2ea126e2d695fd43af3ceb495f4066c4f31`（1.87.24，干净树构建），docs收尾提交后续补记。
+- Debug 1.87.24 构建0错误；仓库根+全新隔离数据 selftest **1430/1430 PASS**（selftest-20261221-212503.log；round28-selftest-finaldebug）。
+- H 安装版（Setup来自干净6de8e2e）GUI/CLI **1.87.24+6de8e2ea…**；H selftest **1429/1429 PASS**（selftest-20261221-213508.log）；H发布UIA冒烟 **95/95 PASS、6/6页、5/5设置节、exit0**（round28-uia-smoke-H18724）；H库仍 **80条/失效0**（1.87.23新库保留）。
+- 产物：GTBox-1.87.24-Setup.exe 238,529,908B；zip 262,109,586B；两处dist保留 **1.87.23/1.87.24**；dev/main+主仓库clean。**1.87.19–1.87.24均未push GitHub/未Release**（公开最新仍v1.87.18）；未签名。
+- 本轮真机验证在隔离Debug/隔离副本/独立数据上完成，最终H仅H selftest+发布UIA冒烟；未逐款在最终H重放Bastion/GoingFlat/Wife等。未验项见各报告。
