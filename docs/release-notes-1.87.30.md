@@ -45,3 +45,12 @@
 
 ## 6. 最终交付（待构建补齐）
 - 版本1.87.30；主代理集成Rebuild Debug0错误、仓库根+全新隔离数据 selftest **1475/1475 PASS**（round34-selftest-debug/logs selftest-20261222-070842.log）；待Release/Setup/H安装/H selftest/UIA冒烟/commit/dist与瘦身后Setup体积补记。
+
+
+## 7. 最终交付记录（2026-12-22 07:22）
+- 代码提交 `fd2f8f203479552c24b5bdd13ddfa08e0f8482f6`（1.87.30，干净树构建）；docs收尾提交后续补记。
+- **瘦身效果实测**：1.87.30发布目录247文件/154.6MB；`dist\GTBox-1.87.30-win-x64\docs\evidence` **不存在**，其余docs（release-notes、P0验收、设计等）照旧保留；GTBox.exe72,119,386B、gtbox-cli.exe75,853,225B正常。Setup **95,696,590B（91.3MB）**、zip **104,849,434B（100MB）**；对比1.87.29 Setup436,563,425B/zip476,900,967B，安装包减少约340.9MB（-78%），恢复至原始功能包量级。
+- Debug 1.87.30+源码构建0错误；仓库根+全新隔离数据 selftest **1475/1475 PASS**（selftest-20261222-071310.log，round34-selftest-final）。
+- H 安装版（Setup来自干净fd2f8f2）GUI/CLI **1.87.30+fd2f8f20…**；H selftest **1474/1474 PASS**（selftest-20261222-072011.log）；H库 **80条/失效0**；H发布UIA冒烟 **95/95 PASS、6/6页、5/5设置节、exit0**（round34-uia-smoke-H18730一次通过）。
+- 两处dist保留 **1.87.29/1.87.30**；dev/main+主仓库clean。**1.87.19–1.87.30均未push GitHub/未Release**（公开最新仍v1.87.18）；未签名。
+- 本轮修复为规则/单元/harness/只读样本/实验控制器真机回归；最终H1.87.30只做H selftest+UIA冒烟，未逐款重放；Lona两产品文件已回退未进本版，其P0未关闭；清点仅剩外部隔离Mobhent pid31476已退出壳（HasExited=True/Threads0），无活动GTBox/Game/注入器窗口。
