@@ -53,3 +53,12 @@
 
 ## 6. 最终交付（待构建补齐）
 - 版本1.87.28；主代理集成Debug构建0错误、仓库根+全新隔离数据 selftest **1452/1452 PASS**（round32-selftest-debug/logs selftest-20261222-043206.log）；待Release/Setup/H安装/H selftest/UIA冒烟/commit/dist补记。
+
+
+## 7. 最终交付记录（2026-12-22 04:50）
+- 代码提交 `c29058252e3548ef65d8be89671ed64e8eaf56af`（1.87.28，干净树构建）；docs收尾提交后续补记。
+- Debug 1.87.28+源码构建0错误；仓库根+全新隔离数据 selftest **1452/1452 PASS**（selftest-20261222-043648.log，round32-selftest-final）。
+- H 安装版（Setup来自干净c290582）GUI/CLI **1.87.28+c2905825…**；H selftest **1451/1451 PASS**（selftest-20261222-044742.log）；H库 **80条/失效0**；H发布UIA冒烟 **95/95 PASS、6/6页、5/5设置节、exit0**（round32-uia-smoke-H18728，一次通过，ToolTip过滤修复保持）。
+- 产物：GTBox-1.87.28-Setup.exe 384,846,497B；zip 419,969,501B。**安装包比1.87.27增大**，原因是publish会打包`docs/evidence`，本轮Electron世界真机证据新增约114MB原始PNG（round5-world*/world2/3/4，已入库）；功能二进制未相应增大。两处dist保留 **1.87.27/1.87.28**；dev/main+主仓库clean。**1.87.19–1.87.28均未push GitHub/未Release**（公开最新仍v1.87.18）；未签名。
+- 本轮真机为H1.87.27隔离验收/H1.87.28最终H仅selftest+UIA冒烟；Ren'Py screen正证为同源码隔离Debug宿主，非H安装版；Bastion无新真机；LonaRPG间歇停滞P0未关闭（候选待下轮5–10次A/B）；Portals Of Phereon P0候选/Mother's Lessons并发作废/The Lust Voyage未跑需下轮无并发复测。
+- 清点残留：已尝试终止外部隔离`gtbox-compat-20261221\godot-native\m4-mobhent\Mobhent.exe` pid31476（Stop-Process后对象显示HasExited=True/Threads0，但进程表仍见壳）；无GTBox/injector/其它游戏窗口残留。
