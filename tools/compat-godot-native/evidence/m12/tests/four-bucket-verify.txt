@@ -1,0 +1,14 @@
+﻿bucket=godot_4_6_0_x64 known_bucket=True header_matches=True exit=0
+RichTextLabel::add_text: rva=0x17c1070 raw=0x17c0470 stolen=19 bytes=4157415641554154555756534881ecc8000000 matches_bucket=True
+RichTextLabel::append_text: rva=0x17d88d0 raw=0x17d7cd0 stolen=19 bytes=4157415641554154555756534881ecf8020000 matches_bucket=True
+RichTextLabel::set_text: rva=0x17e1ed0 raw=0x17e12d0 stolen=14 bytes=534883ec304989d0488b124889cb matches_bucket=True
+Label::set_text: rva=0x170be30 raw=0x170b230 stolen=19 bytes=41565756534883ec484889cb488d89d8070000 matches_bucket=True
+bucket=godot_4_7_2_mobhent_x64 known_bucket=True header_matches=True exit=0
+Label::set_text: rva=0x18911d0 raw=0x18905d0 stolen=14 bytes=415741565756534883ec404889cb matches_bucket=True
+bucket=godot_4_4_1_goingflat_x64 known_bucket=True header_matches=True exit=0
+RichTextLabel::add_text: rva=0x16b6a60 raw=0x16b5e60 stolen=19 bytes=4157415641554154555756534881ec88000000 matches_bucket=True
+RichTextLabel::append_text: rva=0x16c53d0 raw=0x16c47d0 stolen=19 bytes=4157415641554154555756534881ecf8020000 matches_bucket=True
+RichTextLabel::set_text: rva=0x16cd600 raw=0x16cca00 stolen=19 bytes=5756534883ec204889d6488b124889cb4885d2 matches_bucket=True
+Label::set_text: rva=0x1621f90 raw=0x1621390 stolen=17 bytes=4154555756534883ec40488db968090000 matches_bucket=True
+bucket=godot_4_7_0_justan_x64 known_bucket=True header_matches=True exit=0
+Label::set_text: rva=0x188d1c0 raw=0x188c5c0 stolen=14 bytes=415741565756534883ec404889cb matches_bucket=True

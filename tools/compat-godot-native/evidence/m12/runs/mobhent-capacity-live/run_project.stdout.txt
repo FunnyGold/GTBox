@@ -1,0 +1,1 @@
+{"ok": true, "status": "ok", "exit_code": 0, "baseline_source": "reused", "map_entries": 20, "live_applied": 58, "live_stopped_clean": true, "errors": []}

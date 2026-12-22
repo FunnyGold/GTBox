@@ -44,14 +44,14 @@ class ProjectToMapTests(unittest.TestCase):
             seg("E", "戊"), seg("F", "己"), seg("G", "庚"), seg("H", "辛"), seg("I", "壬"),
         ])
         text, stats = p2m.generate(self.project)
-        self.assertEqual(text, "Start=>开始\n[b]Hi[/b]=>[b]你好[/b]\nA=>甲\nB=>乙\nC=>丙\nD=>丁\nE=>戊\nF=>己\n")
-        self.assertEqual(len(text.splitlines()), 8)
+        self.assertEqual(text, "Start=>开始\n[b]Hi[/b]=>[b]你好[/b]\nA=>甲\nB=>乙\nC=>丙\nD=>丁\nE=>戊\nF=>己\nG=>庚\nH=>辛\nI=>壬\n")
+        self.assertEqual(len(text.splitlines()), 11)
         for forbidden in ("Load=>", "Same=>", "Line", "Two  Spaces=>", "FullＡ=>", "A=>B", "ArrowTarget=>",
-                          "#Tag=>", "XXXX", "LongT=>", "LeadSpace=>", "TrailTab=>", "Conflict=>", "G=>", "SkipMe=>"):
+                          "#Tag=>", "XXXX", "LongT=>", "LeadSpace=>", "TrailTab=>", "Conflict=>", "SkipMe=>"):
             self.assertNotIn(forbidden, text)
-        self.assertEqual(stats["map_entries"], 8)
+        self.assertEqual(stats["map_entries"], 11)
         self.assertEqual(stats["eligible_unique_keys"], 11)
-        self.assertEqual(stats["omitted_due_to_8_entry_bridge_cap"], 3)
+        self.assertEqual(stats["omitted_due_to_bridge_cap"], 0)
         self.assertEqual(stats["selected"][0]["occurrences_in_project"], 2)
         self.assertEqual(stats["duplicate_keys_same_translation"], 1)
         self.assertEqual(stats["duplicate_occurrences_same_translation"], 1)
@@ -73,6 +73,50 @@ class ProjectToMapTests(unittest.TestCase):
         self.assertEqual(skip["to_edge_ascii_whitespace"], 1)   # leading space; trailing tab is control_char_or_newline
         self.assertEqual(skip["control_char_or_newline"], 1)
         self.assertEqual(skip["conflicting_translation_key"], 2)
+
+    def test_capacity_64_read_from_header_full_overflow_and_long_edges(self):
+        self.assertEqual(p2m.MAX_MAP_ENTRIES, 64)
+        self.assertEqual((p2m.MAX_FROM_BYTES, p2m.MAX_TO_BYTES), (127, 255))
+        entries = [seg(f"Key{i:02d}", f"译文{i:02d}") for i in range(64)]
+        # Exactly-at-limit byte lengths are accepted; one byte over are rejected.
+        a127, b255 = "A" * 127, "B" * 255
+        entries += [seg(a127, b255), seg("C" * 128, "太长原文"), seg("TooLongTarget", "D" * 256)]
+        self.write_project(entries)
+        text, stats = p2m.generate(self.project)
+        lines = text.splitlines()
+        self.assertEqual(len(lines), 64)
+        self.assertEqual(lines[0], "Key00=>译文00")
+        self.assertEqual(lines[63], "Key63=>译文63")
+        self.assertNotIn("TooLongTarget=>", text)
+        self.assertEqual(stats["map_entries"], 64)
+        self.assertEqual(stats["eligible_unique_keys"], 65)
+        self.assertEqual(stats["omitted_due_to_bridge_cap"], 1)
+        self.assertEqual(stats["skipped_reason_counts"], {"from_too_long": 1, "to_too_long": 1})
+        self.assertEqual(stats["wire_limits"], {"max_entries": 64, "max_from_utf8_bytes": 127, "max_to_utf8_bytes": 255})
+        self.write_project([seg(a127, b255), seg("C" * 128, "太长原文"), seg("TooLongTarget", "D" * 256)])
+        boundary_text, boundary_stats = p2m.generate(self.project)
+        self.assertEqual(boundary_text, a127 + "=>" + b255 + "\n")
+        self.assertEqual(boundary_stats["map_entries"], 1)
+        # One more eligible project-order key is omitted beyond the 64-entry cap.
+        self.write_project([seg(f"Key{i:02d}", f"译文{i:02d}") for i in range(65)])
+        text65, stats65 = p2m.generate(self.project)
+        self.assertEqual(len(text65.splitlines()), 64)
+        self.assertNotIn("Key64=>", text65)
+        self.assertEqual((stats65["eligible_unique_keys"], stats65["map_entries"], stats65["omitted_due_to_bridge_cap"]), (65, 64, 1))
+        # 70 observed keys ranked by real capture frequency, only best 64 selected.
+        self.write_project([seg(f"Key{i:02d}", f"译文{i:02d}") for i in range(70)])
+        keys = [f"Key{i:02d}" for i in range(70)]
+        capture = self.root / "rank70.jsonl"
+        rows = [{"event": "text_captured", "text": k} for i, k in enumerate(keys) for _ in range(70 - i)]
+        capture.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+        text70, stats70 = p2m.generate(self.project, capture)
+        selected = [x["key"] for x in stats70["selected"]]
+        self.assertEqual(len(selected), 64)
+        self.assertEqual(selected[:3], ["Key00", "Key01", "Key02"])
+        self.assertEqual(selected[-1], "Key63")
+        self.assertNotIn("Key64", selected)
+        self.assertEqual(stats70["omitted_due_to_bridge_cap"], 6)
+        self.assertEqual(len(text70.splitlines()), 64)
 
     def test_excluded_and_failed_skipped_even_with_nonempty_stale_translations(self):
         self.write_project([

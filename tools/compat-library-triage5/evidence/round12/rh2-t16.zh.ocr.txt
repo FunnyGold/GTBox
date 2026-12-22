@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=0 RH2•Win64-Release 已 酐 丿 ： 父 二 0x10 日 032 〕 Loading..
+BOX	10	5	152	16	0 RH2•Win64-Release
+BOX	1002	8	135	11	已 酐 丿 ： 父 二 0x10 日 032 〕
+BOX	1130	737	94	26	Loading..

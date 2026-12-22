@@ -1,0 +1,11 @@
+ENGINE=zh-Hans-CN
+TEXT=爿 Your House T 试 ] 阳 光 牧 场 @ St 引 《 Feed StO Bag O/IO Water 0 2 上 bag ． & j 。 Taking a break, loue? 〖 测 试 〗 聊 天 〖 测 试 〗 送 个 礼 〖 测 试 〗 算 了
+BOX	30	34	148	26	爿 Your House
+BOX	88	57	105	13	T 试 ] 阳 光 牧 场
+BOX	34	106	124	16	@ St 引 《
+BOX	32	126	111	12	Feed StO Bag O/IO
+BOX	32	146	136	12	Water 0 2 上 bag ． & j
+BOX	166	761	218	19	。 Taking a break, loue?
+BOX	806	562	140	21	〖 测 试 〗 聊 天
+BOX	806	602	162	21	〖 测 试 〗 送 个 礼
+BOX	806	642	139	21	〖 测 试 〗 算 了

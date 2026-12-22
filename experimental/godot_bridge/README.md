@@ -1,4 +1,4 @@
-# GTBox Godot Native Bridge POC M11（实验，不接入默认构建）
+# GTBox Godot Native Bridge POC M12（实验，不接入默认构建）
 
 本目录只存放 clean-room 自研的可验证原型，不复制任何商业或 GPL 组件。**实验代码，未接入主产品/默认构建/发布流程。**
 
@@ -26,11 +26,11 @@
 
 > M10已重新加载并遵循`ponytail`：只新增一个标准库Python工具+自检，不改DLL/injector/controller/主产品；没有把完整项目JSON或外部游戏二进制复制进仓库。**M10b P1修复**（再次加载遵循`ponytail`，仅改工具/测试）：`Excluded=True`或`Failed=True`的条目即使`Translated`非空（旧译文残留）也在语义筛选处直接跳过并分别计`skipped_reason_counts.excluded/failed`，不再进入分组合键、不会让禁用旧译文进map，也不会和同键正常译文冲突而误删正常译文。同时置两flag时两flag总计数都+1、skip原因按`excluded`优先；`excluded_segments/failed_segments`仍是各flag总数。
 
-- **[project_to_map.py](E:/Downloads/DeepSeek/GTBox/experimental/godot_bridge/project_to_map.py)**：读取真实`*.project.json`（只读，schema来自`src/GTBox.Core/Models.cs`：`Segments[].Original/Translated/Excluded/Failed/File/Locator`），输出UTF-8无BOM、LF、`原文=>译文`每行一条的map；可选`--capture baseline.jsonl`按真实基线`text_captured`原文频次排序，只输出项目中真实观察到的键（最多8条）。默认无capture时按项目顺序取前8条，仅作确定性fallback；实测对Mobhent盲选前8条applied=0，不推荐产品直接使用。
+- **[project_to_map.py](E:/Downloads/DeepSeek/GTBox/experimental/godot_bridge/project_to_map.py)**：读取真实`*.project.json`（只读，schema来自`src/GTBox.Core/Models.cs`：`Segments[].Original/Translated/Excluded/Failed/File/Locator`），输出UTF-8无BOM、LF、`原文=>译文`每行一条的map；可选`--capture baseline.jsonl`按真实基线`text_captured`原文频次排序，只输出项目中真实观察到的键。**M12起上限64条，由`src/shm_ring.h`的`GTBOX_MAP_MAX`单一真值解析，不再散落硬编码8**；历史M10/M11为8条。默认无capture时按项目顺序取前N条，仅作确定性fallback；实测M10对Mobhent旧cap前8条applied=0，不推荐产品直接使用。
   - CLI：`python project_to_map.py --project <id>.project.json --out <file.map> [--capture <baseline capture.jsonl>] [--report <stats.json>]`；成功0、输入/IO错误2；报告只含统计/选中条目，不含完整项目。输出先写`.tmp`再`os.replace`原子发布，避免运行中热重载读到半文件。
   - **规范化与有效条目筛选**：键采用与`GTBox.Core.Runtime.RuntimeDictionary.Normalize`一致的NFKC+Unicode空白折叠为单空格+trim；先跳过`Excluded=True`/`Failed=True`（无论旧译文是否非空），再跳过原文/译文空白或去边后相等；相同规范化键同译文去重保留首次并计duplicate；同键不同译文**整键排除**（fail-closed，真实样本0冲突，自检覆盖）。译文本身保留原字符（不NFKC改写）。
   - **原生wire约束（与GTBox规范化差异边界）**：只输出规范化键与原始`Original`逐字节相同的条目（真实样本180条规范化后才命中的条目被跳过，因为native桥目前精确比较raw `Label::set_text`，不规范化输入，不虚报命中）。再拒绝UTF-8原文>127B/译文>255B（真实from_too_long476条、无to_too_long）、控制字符/换行、原文或译文含`=>`、原文以`#`开头、译文首尾ASCII空格/tab（injector trim会改义，真实543条）。富文本`[b]…`原样保留不解析/不剥离（真实项目78条含方括号原文只作为普通Label文本）。无法在不改文字前提下转义换行，故跳过并计数，不使用`\n`替换冒充原文。
-  - **容量**：当前共享内存表固定8条（`GTBOX_MAP_MAX=8`），即使通过wire过滤仍有6890个唯一可用键，整项目无法直接装载；默认前8只示例。`--capture`模式只选实际观察到的项目键，未观察到不凑数；>8个命中按捕获频次取前8并报告omitted。自检：`python -m unittest -v test_project_to_map`（**5 tests**：原规范化/换行/控制字符/长度/`=>`/`#`/边缘空白/重复/冲突/富文本/8上限、capture排序、CLI无BOM原子写/错误返回 + M10b `Excluded/Failed`非空旧译文排除、同键正常译文不被误冲突删除、空/空白译文计数；M10b全套15 tests OK含controller10）。
+  - **容量**：M12起共享内存表 `GTBOX_MAP_MAX=64`（历史M10/M11为8）；真实项目即使通过wire过滤仍有6890个唯一可用键，整项目仍不能直接装载；`--capture`只选实际观察到项目键，未观察到不凑数；>64个命中按捕获频次取前64并在统计键`omitted_due_to_bridge_cap`报告截断（M12重命名，旧`omitted_due_to_8_entry_bridge_cap`为M10/M10b/M11历史证据字段）。自检`python -m unittest -v test_project_to_map` **6 tests**：规范化/换行/控制字符/长度/`=>`/`#`/边缘空白/重复/冲突/富文本、**64满/65超限/70捕获排序/127与255恰好边界**、capture排序、CLI无BOM原子写/错误返回、Excluded/Failed非空旧译排除/同键正常保留/空译计数。
 - **真实M10验证（Mobhent4.7.2，真实GTBox项目`7449be18…project.json`，测试译文带`【中】汉化测试文本：`前缀）**：8849项目条目→8693语义有效→wire候选6890唯一键→observed-ranked map **1条** `SYSTEM=>【中】汉化测试文本：SYSTEM`（45B UTF-8无BOM LF，SHA-256 `1A8648…075BC`）。真实controller运行：126捕获/103非空/22唯一→**applied1/1**（SYSTEM）、drop0/bad0/clean；真实UI点击Continue/tap/Skip后PrintWindow+RapidOCR：基线底栏`SYSTEM`0.85→映射同位置`【中】汉化测试.`0.85（4×裁剪读`【中】汉化测试`0.81，长译文被Label宽度截断）。默认first8真实运行58捕获/39非空/applied0，证明不能盲装整项目前8。
 - **最小产品接线建议（本轮不写产品代码）**：
   1. 默认关闭的显式实验开关；仅`EngineId=godot`且`verify_bucket`识别四精确桶之一（Justan需相邻pck原样副本）时尝试，不支持的哈希/版本直接回退普通GTBox/不启动native桥，不改exe/pck。
@@ -52,7 +52,18 @@
 - **自检**：`python -m unittest -v test_run_project`（9 tests：两阶段成功且实例/目录/映射/摘要正确、坏JSON/schema不启动、Excluded/Failed-only不启动、0命中停止基线且不启动live、复用baseline仅启live、baseline/live start/stop BridgeError不冒充成功、start失败仍清理存活子进程、live Applied0=exit4、非空输出目录不覆盖及非法秒数/缺文件）；全套`test_run_project+test_project_to_map+test_controller`=**24 tests OK**。
 - **M11真实Mobhent验证**：真实只读Mobhent项目8849条→eligible6890→自动phase1基线捕获39非空事件/18唯一→生成observed map仍1条`SYSTEM=>【中】汉化测试文本：SYSTEM`45B/SHA `1A8648…075BC`→新实例live捕获64/64、applied1/1、drop0、clean，exit0（pid15316基线/pid22768 live）。另一路复用M10真实UI基线并新实例live+外部Continue/tap/Skip：捕获90/90、applied1（完整中文回执）、drop0、clean；新M11 PrintWindow截图RapidOCR底栏同位置`【中】汉化测试..`0.77、4×裁剪`【中】汉化测试`0.838（长译文被控件宽度截断）；基线M10同位置SYSTEM0.85。首次自动尝试遇到一次瞬时suspended远程LoadLibrary超时（remote exit259/module_loaded=false），工具如实exit1 `baseline_failed`未启动live/未冒充成功；随后重试自动两阶段成功；该失败也促成上述异常清理加固（真实失败原报告归档）。详见`docs/evidence/godot-native-bridge-m11-2026-12-22.md`。
 
-- `src/shm_ring.h`：自有共享内存布局（magic `GTB3`，1024×576B 有界无锁环，header4096B，8 条 UTF-8 映射配置，总映射1MiB），注入器与 DLL 共用，`static_assert` 锁布局。
+## M12 map容量8→64（共享头布局version3）
+
+> 已重新加载并遵循`ponytail`：改少量真实边界/静态缓冲并同步单一真值与测试，不改主产品/不扩协议框架。
+
+- `src/shm_ring.h`：**`GTBOX_SHM_VERSION=3`**（旧version2/8槽/4KiB配对fail-closed，不混用）；`GTBOX_SHM_HEADER_SIZE=32768`；**`GTBOX_MAP_MAX=64`**；`GtMapping`仍400B（from128+to256+16头部），表64×400=25,600B；`GtRingHeader`固定104+table25,600+reserved7,064=32,768B；ring slots1024×576=589,824B从header之后开始，总计32768+589824=622,592B <1MiB总映射，余425,984B。新增`static_assert(header+slots<=SHM_SIZE)`与原有sizeof/mapping断言编译通过。magic仍`GTB3`，version3防旧新混用。
+- `src/bridge.cpp`：`g_pinned_data/g_pinned_hash`本已按`GTBOX_MAP_MAX`参数化，自动64槽；`kRetiredMax=GTBOX_MAP_MAX*16=1024`（原64在64槽多次整表热替换可能溢出；1024为有界16次整表替换指针BSS8KiB，仍有限，超限计原overflow且不错误free）；`maps_copy[GTBOX_MAP_MAX]`去掉无效`{}`零初始化，仅snapshot复制`count`条且循环只用前count条；最坏栈上25.6KiB（仅数组调整，实测20/35槽正常；Windows线程默认栈通常1MiB仍为实验风险边界）。pinned引用/retired归还逻辑/热重载seqlock算法未改。
+- `src/injector.cpp`：两处map文件/CLI限制已用`GTBOX_MAP_MAX`宏，无需写死改；`memset(g_ring->maps,sizeof)`自动新表；report `shm_layout_version=3`；热重载同20条已验证。
+- `project_to_map.py`：`MAX_MAP_ENTRIES/MAX_FROM_BYTES/MAX_TO_BYTES`从`src/shm_ring.h`正则解析单一真值（64/127/255），统计`omitted_due_to_bridge_cap`；run_project/controller读取统计不硬编码容量，未改controller/run_project代码。
+- **验证摘要**：25项Python测试OK；四桶verify exit0；真实injector加载65条map文件**exit64、无report/capture、不启动游戏**；真实Mobhent+20条合成映射（来自真实观察标签，另2条原文>127B按规则跳过）`run_project`新实例：83捕获/非空61/唯一21，**applied58/58、distinct18目标、map_index0..17**，drop0/bad0/write0，pinned allocations18/reuses40/release_decremented18/zero_freed2/left_to_engine16，clean；新截图OCR识别 `[M12]` **聊天/画廊/动态/章节/存档/社区/商城/系统/游戏/关系** + 时钟`上午`、`4G`等10+中文标签。真实Justan+35条合成map（early）：100捕获/47非空全部命中**applied47/47、35唯一键全中、map_index0..34**，drop0/bad0、pinned alloc35/reuses12/release35/left_engine35、QPC均值10.106µs/最大48.3µs、clean；OCR主菜单 **`[M12] 开始/读取/画廊/设置/退出`五项中文**。真实Mobhent20条热重载：旧译11事件→改20条新译→新译10事件、generation2/attempts1/success1/errors0、index0..17、alloc18/release18/clean。详见`docs/evidence/godot-native-bridge-m12-2026-12-22.md`。
+- **边界**：容量64仍不是全项目；from≤127B/to≤255B长度限制、raw精确/规范化差异、仅Label、长译文控件截断仍存在；64槽满载真实游戏未逐槽全部命中，合成map64/65与70排序测试覆盖边界；全64槽热替换多代未压测（1024 retired上限）。真实Mobhent全程性能均值31.73µs/最大160.8µs（20条map；仍为远低于毫秒级实验值，非产品SLA）。Justan一次run_project默认ready_timeout20s在慢启动30s时fail-closed `live_failed`（未冒充成功），重试直接controller ready_timeout60s成功；未改controller默认超时。
+
+- `src/shm_ring.h`：自有共享内存布局（magic `GTB3`，1024×576B 有界无锁环，**M12 header32768B/64条UTF-8映射配置/version3**，总映射1MiB），注入器与 DLL 共用，`static_assert` 锁布局。
 - `src/bridge.cpp`：x64 DLL。`DllMain` 只创建工作线程；生命周期/环境/模块/`hook_stats` 仍写 receipt JSONL，**文本事件不再写文件**。注入器提供自有共享内存 `GTBOX_GODOT_SHM` 时按 **exe名 + 运行时映像大小** 分桶（未知组合 fail-closed）：
   - **Godot 4.6.0 x64 / `pone.exe`（映像 105,877,504 B）** 安装以下 4 个入口（与 M3 相同）：
   - `RichTextLabel::add_text` RVA `0x17c1070`（搬迁 19 B）
@@ -67,7 +78,7 @@
 - **M4 回填（默认关闭，缓存/释放优化）**：仅当注入器 `--map` 或 `--map-file` 预装映射且原文 UTF-8 完全匹配时，构造独立 Godot `String`（`CowData<char32_t>`：32B头 refcount=1/capacity/size含NUL，后接UTF-32数据），把栈上指向它的临时 String 指针作为 `rdx` 传给原跳板；原参数对象不改，未命中原样转发。
   - **每个映射槽只分配1个缓冲区并复用**（M4 压力：315 次调用/271次应用，`pinned_allocations=2, pinned_reuses=269`），修复 M3 每次命中都 pinned 泄漏。
   - 卸载停止世界阶段（其他线程挂起、入口已恢复）**归还本桥持有的那份初始引用**：原子减 `CowData` refcount；若减后仍>0（Label仍持有）由引擎最后引用释放，若减到0由本桥 `free(base)`。实测 Mobhent 两缓冲区 `release_decremented=2,left_to_engine=2,zero_freed=0`；pone回归 `1/1/0`。**未调用引擎内部 String 构造/析构符号**（二进制无导出符号；手动布局仍属 POC 风险边界），未做>315次长稳/多文本并发。
-- **M4 本地映射文件**：`--map-file <utf8.txt>` 每行 `原文=>译文`，`#`注释，BOM支持，最多8条；注入器读入后写入自有共享内存配置表。M4仅启动加载，M5已升级运行中热重载（见下）；仍无真实 Provider/网络。
+- **M4 本地映射文件**：`--map-file <utf8.txt>` 每行 `原文=>译文`，`#`注释，BOM支持，最多`GTBOX_MAP_MAX`条（M12起64，历史8）；注入器读入后写入自有共享内存配置表。M4仅启动加载，M5已升级运行中热重载（见下）；仍无真实 Provider/网络。
 - **M5 运行中热重载**：共享头升级 version2，映射表加偶数稳定/奇数写入中的 `map_generation` seqlock；注入器消费者线程每约100ms检查被监视 `--map-file` 的 size+LastWriteTime，变化即重建/校验整表并经共享内存发布（无效文件保留旧表）。DLL 无锁快照，按目标译文 FNV-1a 校验缓存，改译文时旧缓冲区移入 retired、新缓冲区生效；卸载时统一归还桥引用（先释放已无引擎引用的旧缓冲）。仅 `--map-file` 监视，纯 `--map` 命令行不热改。
 - **M9四桶**：`verify_bucket.py`现支持pone4.6、Mobhent4.7.2、GoingFlat4.4.1、JustanNPC4.7.0四个精确哈希桶；`bridge.cpp` `kHookCount=10`和injector`hook_names[10]`，DLL hook_stats新增`justan_label_set_text_calls`，旧桶按原桶只安装原钩子。最终pone4.6真实回归（suspended）182捕获/applied1/clean，未破坏旧桶；Mobhent/GoingFlat实现路径未改，仅四桶verify全部exit0，本次未重跑其原生运行/OCR。
 - **M3 安装/卸载安全**：推荐注入器 `--suspended-inject`（`CREATE_SUSPENDED`→LoadLibrary→等 `hooks_installed`→ResumeThread）；卸载先等 `g_in_hook`（覆盖整个 detour 含原函数执行期）归零，再挂起同进程其它线程复核、恢复原入口字节并 Flush、恢复线程，之后 `FreeLibrary`。仍为实验级停止世界，不是产品级主线程消息派发。
@@ -77,6 +88,6 @@
 - `out/`：M3 编译产物（可复现重建；不属于主产品发布物）。
 
 边界：只针对用户本机的单机离线样本副本；不改 exe/pck；不联网；不涉及保护进程。报告见
-`docs/evidence/godot-native-bridge-m11-2026-12-22.md`（M11两阶段编排/真实验证）；`docs/evidence/godot-native-bridge-m10b-2026-12-22.md`（M10b P1修复/重算，权威更正）；`docs/evidence/godot-native-bridge-m10-2026-12-22.md`（M10初版真实项目→map验证，其中Excluded/Failed旧语义以M10b为准）；历史 M3–M9 报告在 `docs/evidence/godot-native-bridge-*.md`。辅助脚本/证据在 `tools/compat-godot-native/`（M11证据在`evidence/m11`）。
+`docs/evidence/godot-native-bridge-m12-2026-12-22.md`（M12容量64/真实验证）；`docs/evidence/godot-native-bridge-m11-2026-12-22.md`（M11两阶段编排）；`docs/evidence/godot-native-bridge-m10b-2026-12-22.md`（M10b P1修复）；`docs/evidence/godot-native-bridge-m10-2026-12-22.md`（M10初版，旧cap8/旧Excluded语义以M12/M10b为准）；历史 M3–M9 报告在 `docs/evidence/godot-native-bridge-*.md`。辅助脚本/证据在 `tools/compat-godot-native/`（M12证据在`evidence/m12`）。
 
 已知限制（详见 M3 报告）：仍只验证该 4.6.0 x64 样本的 `Label::set_text` 路径；映射是启动前硬编码假翻译，不是真实 Provider；自建 String 的 pinned 分配/释放只做了每轮1次命中，未做高频/多标签压力；卸载采用全进程挂起，无 FPS/长稳数据；未实现 127.0.0.1 回环网络（用的是仅本地内存共享环），未接入主产品。

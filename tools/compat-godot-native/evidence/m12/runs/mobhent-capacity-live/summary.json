@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "tool": "experimental/godot_bridge/run_project.py",
+  "ok": true,
+  "status": "ok",
+  "exit_code": 0,
+  "project": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m12\\synthetic-observed.project.json",
+  "game": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\m4-mobhent\\Mobhent.exe",
+  "output_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m12-mobhent-ui",
+  "observe_seconds": 38.0,
+  "baseline": {
+    "source": "reused",
+    "capture": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m10\\runs\\mobhent-observed\\capture.jsonl",
+    "controller_started": false,
+    "stopped_clean": null
+  },
+  "map": {
+    "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m12-mobhent-ui\\generated.map",
+    "report": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m12-mobhent-ui\\map-report.json",
+    "entries": 20,
+    "eligible_unique_keys": 20,
+    "selected": [
+      {
+        "key": "08:00",
+        "observed_captured_count": 55
+      },
+      {
+        "key": "Monday, 1 September · morning",
+        "observed_captured_count": 27
+      },
+      {
+        "key": "Tap anywhere or pull the bar up",
+        "observed_captured_count": 2
+      },
+      {
+        "key": "Drag icons around. Drop one on another to make a folder.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "CHAT",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "GALLERY",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "FEED",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "CHAPTERS",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "SAVES",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "COMMUNITY",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "SHOPPING",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "SYSTEM",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "GAMES",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "RELATIONS",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "1",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "OPEN APPS",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "Nothing opened yet",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "4G",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "18+",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "All characters are fictional and 18 years of age or older. Any resemblance to real people is coincidental.",
+        "observed_captured_count": 1
+      }
+    ],
+    "capture": {
+      "file": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m10\\runs\\mobhent-observed\\capture.jsonl",
+      "distinct_nonempty_captured_texts": 22,
+      "captured_event_count": 103,
+      "matched_project_distinct_keys": 20,
+      "matched_project_captured_events_before_cap": 101,
+      "selected_keys_observed_events": 101,
+      "selected_unique_event_coverage": 0.9805825242718447
+    }
+  },
+  "live": {
+    "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m12-mobhent-ui\\live",
+    "controller_started": true,
+    "stopped_clean": true,
+    "map_entries": 20,
+    "start_health": {
+      "state": "running",
+      "bucket": "godot_4_7_2_mobhent_x64",
+      "pid": 11548,
+      "hooks_installed": true,
+      "skipped_reason": null,
+      "injector_exit_code": null,
+      "target_alive": true,
+      "report_ready": false,
+      "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m12-mobhent-ui\\live"
+    },
+    "report": {
+      "target_pid": 11548,
+      "requested_suspended_injection": true,
+      "hooks_bootstrap_seen_before_resume": true,
+      "primary_thread_resumed": true,
+      "translation_maps_configured": [
+        {
+          "from": "08:00",
+          "to": "[M12] 08:00 上午"
+        },
+        {
+          "from": "Monday, 1 September · morning",
+          "to": "[M12] 9月1日 星期一 上午"
+        },
+        {
+          "from": "Tap anywhere or pull the bar up",
+          "to": "[M12] 点击任意处或上滑"
+        },
+        {
+          "from": "Drag icons around. Drop one on another to make a folder.",
+          "to": "[M12] 拖动图标叠放可创建文件夹"
+        },
+        {
+          "from": "CHAT",
+          "to": "[M12] 聊天"
+        },
+        {
+          "from": "GALLERY",
+          "to": "[M12] 画廊"
+        },
+        {
+          "from": "FEED",
+          "to": "[M12] 动态"
+        },
+        {
+          "from": "CHAPTERS",
+          "to": "[M12] 章节"
+        },
+        {
+          "from": "SAVES",
+          "to": "[M12] 存档"
+        },
+        {
+          "from": "COMMUNITY",
+          "to": "[M12] 社区"
+        },
+        {
+          "from": "SHOPPING",
+          "to": "[M12] 商城"
+        },
+        {
+          "from": "SYSTEM",
+          "to": "[M12] 系统"
+        },
+        {
+          "from": "GAMES",
+          "to": "[M12] 游戏"
+        },
+        {
+          "from": "RELATIONS",
+          "to": "[M12] 关系"
+        },
+        {
+          "from": "1",
+          "to": "[M12] 一"
+        },
+        {
+          "from": "OPEN APPS",
+          "to": "[M12] 打开应用"
+        },
+        {
+          "from": "Nothing opened yet",
+          "to": "[M12] 尚未打开任何应用"
+        },
+        {
+          "from": "4G",
+          "to": "[M12] 4G"
+        },
+        {
+          "from": "18+",
+          "to": "[M12] 18+"
+        },
+        {
+          "from": "All characters are fictional and 18 years of age or older. Any resemblance to real people is coincidental.",
+          "to": "[M12] 所有角色均为虚构且已满18岁，如有雷同纯属巧合。"
+        }
+      ],
+      "ring_produced_captured": 83,
+      "ring_consumed_captured": 83,
+      "ring_produced_applied": 58,
+      "ring_consumed_applied": 58,
+      "ring_dropped_full": 0,
+      "ring_unconsumed": 0,
+      "ring_consumer_bad_events": 0,
+      "ring_consumer_write_errors": 0,
+      "map_reload_attempts": 0,
+      "map_reload_success": 0,
+      "map_reload_errors": 0,
+      "alive_after_observe": true,
+      "unload_worker_clean": true,
+      "module_unloaded": true,
+      "alive_after_unload": true,
+      "terminated_by_test_harness": true
+    },
+    "report_file": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m12-mobhent-ui\\live\\injection.json",
+    "applied": 58
+  },
+  "errors": [],
+  "project_info": {
+    "file": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m12\\synthetic-observed.project.json",
+    "game_title": "M12 synthetic observed-label stress project (not H/real user data)",
+    "engine_id": "godot",
+    "revision": 1,
+    "source_lang": "en",
+    "target_lang": "zh-CN",
+    "segments": 22,
+    "semantic_valid_segments": 22,
+    "eligible_unique_keys": 20
+  },
+  "totals": {
+    "project_segments": 22,
+    "eligible_unique_keys": 20,
+    "map_entries": 20,
+    "captured": 83,
+    "consumed": 83,
+    "applied": 58,
+    "dropped_full": 0
+  }
+}

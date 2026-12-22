@@ -1,0 +1,4 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch R:.tz_
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	909	509	47	27	R:.tz_

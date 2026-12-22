@@ -1,0 +1,17 @@
+ENGINE=zh-Hans-CN
+TEXT=0 RH2•Win64-Release Language: English ßural Hom Start Continue GaIIery Config Credits Quit OI ln Copyright 0 ． 2021 NTRMAN 已 酐 丿 ： 父 二 0x10 日 032 〕 NTR IO( 2021 门
+BOX	10	5	152	16	0 RH2•Win64-Release
+BOX	34	110	68	16	Language:
+BOX	123	110	45	16	English
+BOX	211	322	242	51	ßural Hom
+BOX	304	434	39	15	Start
+BOX	304	473	77	15	Continue
+BOX	304	512	61	22	GaIIery
+BOX	304	551	55	22	Config
+BOX	304	591	59	16	Credits
+BOX	304	631	39	19	Quit
+BOX	506	335	113	26	OI ln
+BOX	32	757	178	16	Copyright 0 ． 2021 NTRMAN
+BOX	1002	8	135	11	已 酐 丿 ： 父 二 0x10 日 032 〕
+BOX	1122	108	62	20	NTR
+BOX	1185	762	64	10	IO( 2021 门

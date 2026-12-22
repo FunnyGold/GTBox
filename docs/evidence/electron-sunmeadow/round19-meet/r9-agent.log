@@ -1,0 +1,90 @@
+2026-12-22T12:18:41.555Z target app://game/game.html?campaign=sunmeadow-ranch Sunmeadow Ranch
+2026-12-22T12:18:41.613Z connected
+2026-12-22T12:18:41.617Z title body: 【GT测试】阳光牧场 准备就绪 【GT测试】阳光牧场 【GT测试】你的农场 08:00 清晨 N 【GT测试】春春丸开发 · v0.38.2版 【GT测试】阳光牧场标题 【GT测试】感谢游玩 【GT测试】Sunmeadow Ranch 由独立开发者制作。每一次更新、每一个场景、每一项新功能，都是我在业余时间完成的。 【GT测试】在 Patreon 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。 【GT测试】赞助开发者 【GT测试】继续游戏 www.patr
+2026-12-22T12:18:43.108Z SHOT r9-title ocr=
+2026-12-22T12:18:43.174Z continue buttons [{"t":"【GT测试】继续游戏","x":792,"y":602.25,"w":260.75,"h":52}]
+2026-12-22T12:18:43.348Z CLICK {"at":"2026-12-22T12:18:43.347Z","x":792,"y":602,"label":"continue-title"}
+2026-12-22T12:18:44.061Z choiceReady true body: 【GT测试】阳光牧场 【GT测试】你的农场 08:00 清晨 N 【GT测试】阳光牧场标题 【GT测试】回到农场，回到她的身边 继续游戏 Sunmeadow Ranch · 0:00:44 新的旅程 选择 Space 开始 【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev L 【GT测试】开发者工具 【GT测试】画面设置
+2026-12-22T12:18:46.339Z SHOT r9-choice ocr=
+2026-12-22T12:18:46.346Z choiceCandidates [{"tag":"DIV","cls":"lu-title__part lu-title__part--menu","t":"继续游戏\nSunmeadow Ranch · 0:00:44\n新的旅程\n选择\nSpace\n开始","rect":[0,0,1584,861]},{"tag":"DIV","cls":"g grp","t":"继续游戏\nSunmeadow Ranch · 0:00:44\n新的旅程\n选择\nSpace\n开始","rect":[232,170,1120,600]},{"tag":"DIV","cls":"g lu-title__dest is-menu","t":"继续游戏\nSunmeadow Ranch · 0:00:44\n新的旅程\n选择\nSpace\n开始","rect":[662,508,260,160]},{"tag":"DIV","cls":"g tx fx-soft cjk lu-title__dest-label","t":"继续游戏","rect":[740,519,104,28]},{"tag":"DIV","cls":"g lu-title__menu-item","t":"新的旅程","rect":[682,574,220,44]},{"tag":"DIV","cls":"g tx fx-soft cjk lu-title__menu-label","t":"新的旅程","rect":[740,585,104,28]},{"tag":"DIV","cls":"g tx fx-aa cjk","t":"选择","rect":[752,623,28,20]},{"tag":"DIV","cls":"g tx fx-aa cjk","t":"开始","rect":[862,623,28,20]}]
+2026-12-22T12:18:47.676Z worldReady false introDialogSeen true elapsed 0.7s
+2026-12-22T12:18:47.678Z intro dialog auto-playing; advancing without choice clicks
+2026-12-22T12:18:47.802Z [intro] SNAP speaker="" nameCls=g lu-dialog__name is-empty text="For five years, Ethan worked in the city — far from home, far from Claire, his wife." textOn=17/68 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=["box:block:【GT测试】五年来，伊森在城市工作——远离家乡，远离妻子克莱尔。"]
+2026-12-22T12:18:51.400Z [intro] SNAP speaker="" nameCls=g lu-dialog__name is-empty text="They married just before he left. Since then, their marriage lived on phone screens and on" textOn=28/88 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=["box:block:【GT测试】他们在他离开前不久结了婚。从那以后，他们的婚姻只存在于电话屏幕和每月一次的探望"]
+2026-12-22T12:18:54.922Z [intro] SNAP speaker="" nameCls=g lu-dialog__name is-empty text="Claire stayed behind and ran Sunmeadow Ranch — the little farm his late father left them —" textOn=39/86 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=["box:block:【GT测试】克莱尔留了下来，独自经营阳光牧场——他已故父亲留给他们的小农场。"]
+2026-12-22T12:18:58.446Z [intro] SNAP speaker="" nameCls=g lu-dialog__name is-empty text="Then yesterday, the company Ethan worked for announced layoffs. His name was on the list." textOn=40/75 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=["box:block:【GT测试】就在昨天，伊森所在的公司宣布裁员，他的名字在名单上。"]
+2026-12-22T12:19:01.992Z [intro] SNAP speaker="" nameCls=g lu-dialog__name is-empty text="With one bag and his severance pay, Ethan rode the night bus home. It's morning now. He ha" textOn=34/91 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=["box:block:【GT测试】带着一个包和遣散费，伊森坐上夜班车回家。现在是早晨，他还没告诉克莱尔。"]
+2026-12-22T12:19:05.511Z [intro] SNAP speaker="【测试】伊森" nameCls=g lu-dialog__name text="...The farm looks just like I remember." textOn=28/33 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=["box:none:【GT测试】带着一个包和遣散费，伊森坐上夜班车回家。现在是早晨，他还没告诉克莱尔。"]
+2026-12-22T12:19:06.819Z SHOT intro-speaker-1 ocr=
+2026-12-22T12:19:07.883Z [intro] SNAP speaker="【测试】伊森" nameCls=g lu-dialog__name text="Maybe losing that job isn't the end. Maybe it's the way home." textOn=37/50 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=["box:block:【GT测试】也许失去那份工作并不是终点，也许这正是回家的路。"]
+2026-12-22T12:19:09.642Z [intro] dialog closed
+2026-12-22T12:19:09.644Z [intro] END presses=12 clicks=0 askSeen=false speakers=["【测试】伊森"] choices=[]
+2026-12-22T12:19:10.648Z HUD state {"ready":true,"x":22.5,"z":35.2,"flags":["intro"],"day":1,"hour":8,"mode":"play","busy":false,"region":"Sunmeadow Ranch"}
+2026-12-22T12:19:11.934Z SHOT r9-hud-start ocr=
+2026-12-22T12:19:13.205Z calib W dx=0.000 dz=-1.014 pos=22.50,34.19
+2026-12-22T12:19:13.781Z calib S dx=0.000 dz=1.067 pos=22.50,35.25
+2026-12-22T12:19:14.339Z calib A dx=-1.013 dz=0.000 pos=21.49,35.25
+2026-12-22T12:19:14.896Z calib D dx=1.066 dz=0.000 pos=22.55,35.25
+2026-12-22T12:19:14.897Z calibFinal W:0.00,-1.01 S:0.00,1.07 A:-1.01,0.00 D:1.07,0.00
+2026-12-22T12:19:14.900Z route → 0 south-of-lamppost 11.8 14 from 22.55 35.25
+2026-12-22T12:19:16.764Z walk 3 wp0:south-of-lamppost W 420ms pos 22.55 31.15 dist 20.24 moved 1.39
+2026-12-22T12:19:18.668Z walk 6 wp0:south-of-lamppost W 420ms pos 22.55 26.88 dist 16.78 moved 1.44
+2026-12-22T12:19:20.508Z walk 9 wp0:south-of-lamppost A 420ms pos 21.17 24.06 dist 13.74 moved 1.39
+2026-12-22T12:19:22.336Z walk 12 wp0:south-of-lamppost A 420ms pos 20.80 22.51 dist 12.39 moved 0.00
+2026-12-22T12:19:22.935Z walk 13 wp0:south-of-lamppost A 420ms pos 20.80 22.51 dist 12.39 moved 0.00
+2026-12-22T12:19:22.936Z stuck at south-of-lamppost; perpendicular nudge W
+2026-12-22T12:19:24.584Z walk 15 wp0:south-of-lamppost A 420ms pos 18.19 21.66 dist 9.98 moved 1.33
+2026-12-22T12:19:26.424Z walk 18 wp0:south-of-lamppost W 420ms pos 16.81 18.94 dist 7.03 moved 1.39
+2026-12-22T12:19:28.300Z walk 21 wp0:south-of-lamppost A 420ms pos 14.09 17.55 dist 4.23 moved 1.33
+2026-12-22T12:19:30.099Z walk 24 wp0:south-of-lamppost W 420ms pos 12.81 14.94 dist 1.38 moved 1.33
+2026-12-22T12:19:31.384Z walk 27 wp0:south-of-lamppost A 171ms pos 12.01 14.03 dist 0.22 moved 0.59
+2026-12-22T12:19:31.388Z waypoint reached 0 south-of-lamppost pos 12.01 14.03
+2026-12-22T12:19:31.389Z route → 1 stairs-foot 14 14.15 from 12.01 14.03
+2026-12-22T12:19:32.327Z walk 30 wp1:stairs-foot D 124ms pos 13.88 14.03 dist 0.17 moved 0.48
+2026-12-22T12:19:32.332Z waypoint reached 1 stairs-foot pos 13.88 14.03
+2026-12-22T12:19:32.332Z route → 2 terrace-top 14 11.4 from 13.88 14.03
+2026-12-22T12:19:33.403Z walk 33 wp2:terrace-top W 267ms pos 13.88 11.74 dist 0.36 moved 0.91
+2026-12-22T12:19:33.701Z waypoint reached 2 terrace-top pos 13.88 11.42
+2026-12-22T12:19:33.702Z route → 3 house-door-front 10 10.2 from 13.88 11.42
+2026-12-22T12:19:34.314Z walk 36 wp3:house-door-front A 420ms pos 12.55 11.42 dist 2.82 moved 1.33
+2026-12-22T12:19:35.894Z walk 39 wp3:house-door-front A 247ms pos 10.41 10.20 dist 0.41 moved 0.75
+2026-12-22T12:19:36.201Z waypoint reached 3 house-door-front pos 10.09 10.20
+2026-12-22T12:19:36.204Z route end {"routeDone":true,"pos":[10.093,10.195],"dialogDetected":false,"waypoints":[{"x":11.8,"z":14,"name":"south-of-lamppost"},{"x":14,"z":14.15,"name":"stairs-foot"},{"x":14,"z":11.4,"name":"terrace-top"},{"x":10,"z":10.2,"name":"house-door-front"}]}
+2026-12-22T12:19:36.208Z arrival {"pos":[10.093,10.195],"routeDone":true,"flags":["intro"],"dialogDetected":false}
+2026-12-22T12:19:37.211Z door target after face north: null
+2026-12-22T12:19:37.230Z press real Enter at door (prompt Space 进入; _target=null)
+2026-12-22T12:19:39.422Z teleported after Enter to 11.00 10.70
+2026-12-22T12:19:39.732Z SHOT r10-after-enter ocr=
+2026-12-22T12:19:41.125Z [session1] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="Ethan?! Is that really you? Why didn't you tell me you were coming home?" textOn=7/59 ask="" askRect=20,709,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=["box:block:【GT测试】伊森？！真的是你吗？你怎么没告诉我你要回来了？"]
+2026-12-22T12:19:42.442Z SHOT session1-speaker-1 ocr=
+2026-12-22T12:19:45.260Z [session1] SNAP speaker="【测试】伊森" nameCls=g lu-dialog__name text="I... lost my job, Claire. The company let half of us go." textOn=11/45 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=["box:block:【GT测试】我……丢了工作，克莱尔。公司裁掉了我们一半的人。"]
+2026-12-22T12:19:46.601Z SHOT session1-speaker-2 ocr=
+2026-12-22T12:19:47.667Z [session1] SNAP speaker="【测试】伊森" nameCls=g lu-dialog__name text="I'm sorry. I couldn't bring myself to tell you over the phone." textOn=35/51 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=["box:block:【GT测试】对不起。我实在没法在电话里告诉你。"]
+2026-12-22T12:19:49.389Z [session1] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="Oh, Ethan..." textOn=11/11 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=["box:block:【GT测试】哦，伊森……"]
+2026-12-22T12:19:51.138Z [session1] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="You don't have to be ashamed. I waited five years for you to come home. If this is how it " textOn=35/96 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=["box:block:【GT测试】你不必觉得羞愧。我等了你五年，等你回家。如果是以这样的方式回来，我不会抱怨。"]
+2026-12-22T12:19:54.608Z [session1] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="So... what will you do now?" textOn=10/22 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=["box:block:【GT测试】那么……你现在打算怎么办？"]
+2026-12-22T12:19:55.075Z [session1] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="So... what will you do now?" textOn=22/22 ask="" askRect=20,705,992,0 askOn=0/0 choices=[【GT测试】留在这里。和你在一起。 | 【GT测试】我还不知道……] choicesCls=g lu-dialog__choices is-on overlay=["box:block:【GT测试】那么……你现在打算怎么办？"]
+2026-12-22T12:19:56.922Z SHOT session1-choices-1 ocr=
+2026-12-22T12:19:57.902Z CLICK {"at":"2026-12-22T12:19:57.902Z","x":913,"y":614,"label":"choice:【GT测试】留在这里。和你在一起。"}
+2026-12-22T12:19:59.012Z [session1] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="Really? ...Then let's run Sunmeadow together. No more distance between us." textOn=24/64 ask="" askRect=20,705,992,0 askOn=0/0 choices=[【GT测试】留在这里。和你在一起。 | 【GT测试】我还不知道……] choicesCls=g lu-dialog__choices is-armed overlay=["box:block:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:20:02.497Z [session1] SNAP speaker="【测试】伊森" nameCls=g lu-dialog__name text="Thank you, Claire. From today on, I'm home for good." textOn=16/43 ask="" askRect=20,705,992,0 askOn=0/0 choices=[【GT测试】留在这里。和你在一起。 | 【GT测试】我还不知道……] choicesCls=g lu-dialog__choices is-armed overlay=["box:none:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:20:06.006Z [session1] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="Alright, farmer! Our two hens, Pip and Daisy, live in the open coop to the west." textOn=15/65 ask="" askRect=20,705,992,0 askOn=0/0 choices=[【GT测试】留在这里。和你在一起。 | 【GT测试】我还不知道……] choicesCls=g lu-dialog__choices is-armed overlay=["box:none:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:20:09.505Z [session1] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="The pasture to the east is empty, I'm afraid. I had to sell our cow and our sheep last win" textOn=37/95 ask="" askRect=20,705,992,0 askOn=0/0 choices=[【GT测试】留在这里。和你在一起。 | 【GT测试】我还不知道……] choicesCls=g lu-dialog__choices is-armed overlay=["box:none:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:20:13.021Z [session1] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="Fill the feeders every day and give the animals a pat. Happy, well-fed animals give the be" textOn=44/93 ask="" askRect=20,705,992,0 askOn=0/0 choices=[【GT测试】留在这里。和你在一起。 | 【GT测试】我还不知道……] choicesCls=g lu-dialog__choices is-armed overlay=["box:none:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:20:16.522Z [session1] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="The fields by the lane are yours — but I couldn't keep up with them alone. They're all wee" textOn=36/87 ask="" askRect=20,705,992,0 askOn=0/0 choices=[【GT测试】留在这里。和你在一起。 | 【GT测试】我还不知道……] choicesCls=g lu-dialog__choices is-armed overlay=["box:none:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:20:20.025Z [session1] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="Once you have tools, cut the weeds with the sickle, till the ground with the hoe, then sow" textOn=38/150 ask="" askRect=20,693,992,0 askOn=0/0 choices=[【GT测试】留在这里。和你在一起。 | 【GT测试】我还不知道……] choicesCls=g lu-dialog__choices is-armed overlay=["box:none:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:20:23.528Z [session1] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="Bram the blacksmith in the village forges better tools — and an axe, if you want wood from" textOn=46/83 ask="" askRect=20,705,992,0 askOn=0/0 choices=[【GT测试】留在这里。和你在一起。 | 【GT测试】我还不知道……] choicesCls=g lu-dialog__choices is-armed overlay=["box:none:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:20:27.046Z [session1] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="Leave goods in the stash by the house: the courier picks them up at five and pays us. Or s" textOn=38/120 ask="" askRect=20,705,992,0 askOn=0/0 choices=[【GT测试】留在这里。和你在一起。 | 【GT测试】我还不知道……] choicesCls=g lu-dialog__choices is-armed overlay=["box:none:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:20:30.553Z [session1] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="This is our kitchen. Bring home eggs and milk, buy a few staples from Rosa, and we can coo" textOn=35/90 ask="" askRect=20,705,992,0 askOn=0/0 choices=[【GT测试】留在这里。和你在一起。 | 【GT测试】我还不知道……] choicesCls=g lu-dialog__choices is-armed overlay=["box:none:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:20:34.054Z [session1] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="Press I to check your bag. The storage shelf is right there by the door." textOn=34/58 ask="" askRect=20,705,992,0 askOn=0/0 choices=[【GT测试】留在这里。和你在一起。 | 【GT测试】我还不知道……] choicesCls=g lu-dialog__choices is-armed overlay=["box:none:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:20:35.816Z [session1] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="I'll be up early cooking breakfast. And when it gets late, I'm off to bed — don't stay out" textOn=37/80 ask="" askRect=20,705,992,0 askOn=0/0 choices=[【GT测试】留在这里。和你在一起。 | 【GT测试】我还不知道……] choicesCls=g lu-dialog__choices is-armed overlay=["box:none:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:20:39.299Z [session1] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="Welcome home, Ethan." textOn=18/18 ask="" askRect=20,705,992,0 askOn=0/0 choices=[【GT测试】留在这里。和你在一起。 | 【GT测试】我还不知道……] choicesCls=g lu-dialog__choices is-armed overlay=["box:none:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:20:41.066Z [session1] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="But before any of that — go and say hello! The whole village should know my husband is hom" textOn=23/74 ask="" askRect=20,705,992,0 askOn=0/0 choices=[【GT测试】留在这里。和你在一起。 | 【GT测试】我还不知道……] choicesCls=g lu-dialog__choices is-armed overlay=["box:none:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:20:44.582Z [session1] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="Every shopkeeper in Willowbrook, Mayor Walter, and Dr. Hale at the hospital in Riverside T" textOn=41/142 ask="" askRect=20,693,992,0 askOn=0/0 choices=[【GT测试】留在这里。和你在一起。 | 【GT测试】我还不知道……] choicesCls=g lu-dialog__choices is-armed overlay=["box:none:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:20:48.089Z [session1] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="Come and tell me all about it when you're done. I'll have something for you." textOn=38/62 ask="" askRect=20,705,992,0 askOn=0/0 choices=[【GT测试】留在这里。和你在一起。 | 【GT测试】我还不知道……] choicesCls=g lu-dialog__choices is-armed overlay=["box:none:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:20:49.842Z [session1] dialog closed
+2026-12-22T12:20:49.848Z [session1] END presses=36 clicks=1 askSeen=false speakers=["【测试】克莱尔","【测试】伊森"] choices=["【GT测试】留在这里。和你在一起。|【GT测试】我还不知道……"]
+2026-12-22T12:20:50.858Z after session1 flags ["intro","met-claire"] pos 11.00 10.70
+2026-12-22T12:20:52.227Z SHOT r10-after-session1 ocr=
+2026-12-22T12:20:59.020Z no second dialog after Space
+2026-12-22T12:21:04.319Z done flags ["intro","met-claire"] errors 0

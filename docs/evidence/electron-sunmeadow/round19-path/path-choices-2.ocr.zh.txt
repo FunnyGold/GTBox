@@ -1,0 +1,10 @@
+ENGINE=zh-Hans-CN
+TEXT=爿 Your House 佑 T 试 ] 阳 光 牧 场 @ St 引 《 Feed StO Bag O/IO Water 0 2 上 bag ． & j 。 Anything. The coffee was terrible. 0 《 was 《 one euery night.
+BOX	30	34	148	26	爿 Your House
+BOX	75	57	118	13	佑 T 试 ] 阳 光 牧 场
+BOX	34	106	124	16	@ St 引 《
+BOX	32	126	111	12	Feed StO Bag O/IO
+BOX	32	146	136	12	Water 0 2 上 bag ． & j
+BOX	166	761	106	19	。 Anything.
+BOX	697	605	269	16	The coffee was terrible. 0
+BOX	697	646	240	19	《 was 《 one euery night.

@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=0 ArrivaI Of the GOddess VI.OS 已 酐 丿 ： 父 二 0x11 日 032 〕
+BOX	10	5	16	16	0
+BOX	34	8	186	9	ArrivaI Of the GOddess VI.OS
+BOX	1002	8	135	11	已 酐 丿 ： 父 二 0x11 日 032 〕

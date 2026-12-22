@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "tool": "experimental/godot_bridge/run_project.py",
+  "ok": false,
+  "status": "live_failed",
+  "exit_code": 1,
+  "project": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m12\\synthetic-justan.project.json",
+  "game": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\m9-justan\\JustanNPC_0.2.exe",
+  "output_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m12-justan-ui",
+  "observe_seconds": 24.0,
+  "baseline": {
+    "source": "reused",
+    "capture": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m9\\raw-early-inject-check\\capture.jsonl",
+    "controller_started": false,
+    "stopped_clean": null
+  },
+  "map": {
+    "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m12-justan-ui\\generated.map",
+    "report": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m12-justan-ui\\map-report.json",
+    "entries": 35,
+    "eligible_unique_keys": 35,
+    "selected": [
+      {
+        "key": "???",
+        "observed_captured_count": 11
+      },
+      {
+        "key": "Gallery",
+        "observed_captured_count": 2
+      },
+      {
+        "key": "Options",
+        "observed_captured_count": 2
+      },
+      {
+        "key": "Start",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "Load",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "Exit",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "Full screen:",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "SFX:",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "Music:",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "Controls:",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "Changelog",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "Report bugs:",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "Unlock all:",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "0.08",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "- Initial release",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "0.1",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-Added gallery to the main menu.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-Adjusted head positioning on the arousal bar.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-Fixed fullscreen aspect ratio scaling.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-Updated Violet’s character sprite.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-Fixed minor bugs.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "0.15",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-Main story expanded with a new NTR scene featuring Violet.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-New NPC story content, including a scene with Vivian.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-Chapter One story changes.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-New area: The Town.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-New quest.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-QoL improvements",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "0.2",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-4 new scenes (Violet, Helen ×2, Mika) with 7 animations",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-Building in the VR world (player home + Helen’s bakery)",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-NPC home invitations (Helen only for now)",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-Background NPC dialogues",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-Mouse controls",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-Bug fixes and improvements",
+        "observed_captured_count": 1
+      }
+    ],
+    "capture": {
+      "file": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m9\\raw-early-inject-check\\capture.jsonl",
+      "distinct_nonempty_captured_texts": 35,
+      "captured_event_count": 47,
+      "matched_project_distinct_keys": 35,
+      "matched_project_captured_events_before_cap": 47,
+      "selected_keys_observed_events": 47,
+      "selected_unique_event_coverage": 1.0
+    }
+  },
+  "live": {
+    "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m12-justan-ui\\live",
+    "controller_started": true,
+    "stopped_clean": false,
+    "map_entries": 35,
+    "report": null,
+    "health_after_error": {
+      "state": "stopped_clean",
+      "bucket": "godot_4_7_0_justan_x64",
+      "pid": 23256,
+      "hooks_installed": true,
+      "skipped_reason": null,
+      "injector_exit_code": 0,
+      "target_alive": null,
+      "report_ready": true,
+      "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m12-justan-ui\\live"
+    }
+  },
+  "errors": [
+    "live BridgeError: bridge not ready within 20.0s: "
+  ],
+  "project_info": {
+    "file": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m12\\synthetic-justan.project.json",
+    "game_title": "M12 synthetic observed Justan labels (not H data)",
+    "engine_id": "godot",
+    "revision": 1,
+    "source_lang": "en",
+    "target_lang": "zh-CN",
+    "segments": 35,
+    "semantic_valid_segments": 35,
+    "eligible_unique_keys": 35
+  }
+}

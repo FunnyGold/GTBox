@@ -1,0 +1,14 @@
+ENGINE=en-US
+TEXT=RH2.Win64-Re1ease Language: English Rural Homee Start Continue Gallery Config Credits Quit Copyright 02021 NTRMAN 10082021r1
+BOX	35	8	127	9	RH2.Win64-Re1ease
+BOX	34	110	68	16	Language:
+BOX	123	110	45	16	English
+BOX	211	322	324	66	Rural Homee
+BOX	304	434	39	15	Start
+BOX	304	473	77	15	Continue
+BOX	304	512	61	22	Gallery
+BOX	304	551	55	22	Config
+BOX	304	591	61	16	Credits
+BOX	304	631	39	19	Quit
+BOX	32	757	178	16	Copyright 02021 NTRMAN
+BOX	1185	762	64	10	10082021r1

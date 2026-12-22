@@ -32,6 +32,88 @@ public static class GodotRunCopy
     public const string DirName = "godot-run";
     public const string MetaName = "gtbox-run-copy.json";
 
+    /// <summary>旁置运行文件安全上限（不含 exe/pck/已跳过项）。Byte 4.7.1 必需旁置约 84 MB / 196 文件。</summary>
+    public const long MaxCompanionBytes = 2L * 1024 * 1024 * 1024;
+    public const int MaxCompanionFiles = 20_000;
+
+    // shortcut: 白名单只跳过顶层明确非运行目录与任意层 .log/.dmp/.mdmp/Monosnap*；
+    // Mods/saves/Wallpapers 等可能参与运行或属用户内容不按名猜删，由上限兜底明确失败；遇到合法超大旁置游戏再考虑用户可选复制清单。
+    private static readonly HashSet<string> TopLevelNonRuntimeDirs = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "screenshots", "screenshot", "logs", "log", "crashes", "crashdumps", "crash_dumps", "crash", "temp", "tmp", "cache", ".cache", ".godot"
+    };
+
+    private static bool IsNonRuntimeFileName(string name)
+        => name.EndsWith(".log", StringComparison.OrdinalIgnoreCase) ||
+           name.EndsWith(".dmp", StringComparison.OrdinalIgnoreCase) ||
+           name.EndsWith(".mdmp", StringComparison.OrdinalIgnoreCase) ||
+           name.StartsWith("Monosnap", StringComparison.OrdinalIgnoreCase);
+
+    private static bool IsAlwaysExcludedName(string name)
+        => name.Equals(MetaName, StringComparison.OrdinalIgnoreCase) ||
+           name.EndsWith(".pck", StringComparison.OrdinalIgnoreCase) ||
+           name.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase) ||
+           name.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase) ||
+           name.StartsWith("gtbox_overlay", StringComparison.OrdinalIgnoreCase);
+
+    private sealed class CompanionPlan
+    {
+        public long Files;
+        public long Bytes;
+        public List<string> Skipped { get; } = new();
+        public List<(string Rel, long Bytes)> Largest { get; } = new();
+        public void Consider(string rel, long bytes)
+        {
+            Files++;
+            Bytes += bytes;
+            if (Largest.Count < 5 || bytes > Largest[^1].Bytes)
+            {
+                Largest.Add((rel, bytes));
+                Largest.Sort((a, b) => b.Bytes.CompareTo(a.Bytes));
+                if (Largest.Count > 5) Largest.RemoveAt(5);
+            }
+        }
+    }
+
+    /// <summary>
+    /// 删除旧副本前只读预扫描旁置文件：只统计将被复制的文件；跳过 reparse/.git/gtbox-run* 与顶层非运行目录及 .log/.dmp/.mdmp/Monosnap*。
+    /// </summary>
+    private static CompanionPlan ScanCompanions(string srcGameDir, string exeName, CancellationToken ct)
+    {
+        var plan = new CompanionPlan();
+        void Walk(string from, string rel, bool top)
+        {
+            ct.ThrowIfCancellationRequested();
+            foreach (var f in new DirectoryInfo(from).EnumerateFiles())
+            {
+                if ((f.Attributes & FileAttributes.ReparsePoint) != 0) continue;
+                if (top && f.Name.Equals(exeName, StringComparison.OrdinalIgnoreCase)) continue;
+                if (IsAlwaysExcludedName(f.Name)) continue;
+                var fileRel = rel.Length == 0 ? f.Name : Path.Combine(rel, f.Name);
+                if (IsNonRuntimeFileName(f.Name))
+                {
+                    plan.Skipped.Add(fileRel.Replace('\\', '/'));
+                    continue;
+                }
+                plan.Consider(fileRel.Replace('\\', '/'), f.Length);
+            }
+            foreach (var d in new DirectoryInfo(from).EnumerateDirectories())
+            {
+                if ((d.Attributes & FileAttributes.ReparsePoint) != 0) continue;
+                if (d.Name.Equals(".git", StringComparison.OrdinalIgnoreCase) ||
+                    d.Name.StartsWith("gtbox-run", StringComparison.OrdinalIgnoreCase)) continue;
+                if (top && (TopLevelNonRuntimeDirs.Contains(d.Name) || d.Name.StartsWith("Monosnap", StringComparison.OrdinalIgnoreCase)))
+                {
+                    plan.Skipped.Add(d.Name + "/");
+                    continue;
+                }
+                Walk(d.FullName, rel.Length == 0 ? d.Name : Path.Combine(rel, d.Name), false);
+            }
+        }
+        Walk(srcGameDir, "", true);
+        return plan;
+    }
+
     /// <summary>运行副本目录：data\godot-run\&lt;gameId&gt;。</summary>
     public static string RunDir(GameEntry game) => Path.Combine(AppPaths.DataDir, DirName, game.Id);
 
@@ -80,7 +162,8 @@ public static class GodotRunCopy
     /// 原游戏目录只读、不写任何字节。重复调用会覆盖旧副本并重新打补丁（可反复更新译文）。
     /// </summary>
     public static (bool ok, string message) Build(GameEntry game, TranslationProject? project,
-        IProgress<string>? progress = null, CancellationToken ct = default)
+        IProgress<string>? progress = null, CancellationToken ct = default,
+        long maxCompanionBytes = MaxCompanionBytes, int maxCompanionFiles = MaxCompanionFiles)
     {
         if (project is null || project.Segments.All(s => string.IsNullOrWhiteSpace(s.Translated)))
             return (false, "还没有译文：先 extract + translate（至少要有 JSON/CSV/TXT 等纯文本条目的译文）。");
@@ -135,6 +218,29 @@ public static class GodotRunCopy
         if (!dir.StartsWith(RunRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
             return (false, "运行副本目录异常，已中止：" + dir);
 
+        // 旁置预扫描：在删除旧副本/写任何文件之前发现超限就明确失败（旧副本保留；不静默跳过必要文件）。
+        var srcGameDir = Path.GetDirectoryName(Path.GetFullPath(game.ExePath))!;
+        var exeName = Path.GetFileName(game.ExePath);
+        var plan = new CompanionPlan();
+        if (!string.Equals(Path.GetFullPath(srcGameDir), dir, StringComparison.OrdinalIgnoreCase))
+        {
+            try { plan = ScanCompanions(srcGameDir, exeName, ct); }
+            catch (OperationCanceledException) { throw; }
+            catch (Exception ex) { return (false, "扫描 Godot 旁置运行文件失败（原目录与旧运行副本均未改动）：" + ex.Message); }
+            if (plan.Files > maxCompanionFiles || plan.Bytes > maxCompanionBytes)
+            {
+                var top = string.Join("、", plan.Largest.Select(t => $"{t.Rel} {t.Bytes / 1048576.0:0.0} MB"));
+                return (false, $"Godot 旁置运行文件超出安全上限：待复制 {plan.Files:N0} 个文件 / {plan.Bytes / 1048576.0:0.0} MB，" +
+                               $"上限 {maxCompanionFiles:N0} 个 / {maxCompanionBytes / 1048576.0:0.0} MB（只计旁置文件，不含 exe/pck）。" +
+                               "为避免占满磁盘或整份复制截图/日志/存档/Mods 等大目录，已中止：原目录与旧运行副本均未改动；" +
+                               (top.Length > 0 ? "最大待复制文件：" + top + "。" : "") +
+                               "请先清理/移走非运行大目录后重试（不会静默跳过必要旁置文件）。");
+            }
+            if (plan.Skipped.Count > 0)
+                progress?.Report($"  · 已跳过非运行旁置（截图/日志/崩溃转储/临时缓存，不复制、不改原目录）：" +
+                                 string.Join("、", plan.Skipped.Take(10)) + (plan.Skipped.Count > 10 ? $" 等 {plan.Skipped.Count} 项" : ""));
+        }
+
         // 失败时清掉本次写到一半的目录，避免留下没有元数据/无法启动的半成品副本。
         void CleanupFailedDir()
         {
@@ -180,8 +286,16 @@ public static class GodotRunCopy
             // 只复制 exe+pck 的运行副本会缺 DLL/数据而打不开（实测 Byte 4.7.1：geqo.windows...dll + data_DesktopPets...）。
             // 只读原目录；跳过 .pck（上面已处理）、覆盖层、快捷方式、GTBox 自身运行产物、日志/临时文件。
             // 保存/账户等用户数据也随副本隔离（不改原目录）；这样副本的存档不会污染原件。
-            var srcGameDir = Path.GetDirectoryName(Path.GetFullPath(game.ExePath))!;
             var copiedSet = new HashSet<string>(copied, StringComparer.OrdinalIgnoreCase);
+            long companionFiles = 0, companionBytes = 0;
+            void CountCopiedCompanion(string destPath)
+            {
+                companionFiles++;
+                companionBytes += new FileInfo(destPath).Length;
+                if (companionFiles > maxCompanionFiles || companionBytes > maxCompanionBytes)
+                    throw new InvalidOperationException($"旁置运行文件复制中超出安全上限（已复制 {companionFiles:N0} 个 / {companionBytes / 1048576.0:0.0} MB；" +
+                                                        $"上限 {maxCompanionFiles:N0} 个 / {maxCompanionBytes / 1048576.0:0.0} MB），已中止并清理半成品副本；原目录未改动。");
+            }
             void CopyCompanionDir(string from, string toRel)
             {
                 var toDir = Path.Combine(dir, toRel);
@@ -190,15 +304,14 @@ public static class GodotRunCopy
                 foreach (var f in info.EnumerateFiles())
                 {
                     if ((f.Attributes & FileAttributes.ReparsePoint) != 0) continue;
-                    if (f.Name.Equals(MetaName, StringComparison.OrdinalIgnoreCase)) continue;
-                    if (f.Name.EndsWith(".pck", StringComparison.OrdinalIgnoreCase) ||
-                        f.Name.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase) ||
-                        f.Name.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase) ||
-                        f.Name.StartsWith("gtbox_overlay", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (IsAlwaysExcludedName(f.Name)) continue;
+                    if (IsNonRuntimeFileName(f.Name)) continue;
                     var rel = Path.Combine(toRel, f.Name);
                     if (toRel.Length == 0 && copiedSet.Contains(f.Name)) continue;
                     ct.ThrowIfCancellationRequested();
-                    File.Copy(f.FullName, Path.Combine(toDir, f.Name), overwrite: true);
+                    var dest = Path.Combine(toDir, f.Name);
+                    File.Copy(f.FullName, dest, overwrite: true);
+                    CountCopiedCompanion(dest);
                     if (!copied.Contains(rel)) copied.Add(rel);
                 }
                 foreach (var d in info.EnumerateDirectories())
@@ -220,14 +333,13 @@ public static class GodotRunCopy
                     {
                         if ((f.Attributes & FileAttributes.ReparsePoint) != 0) continue;
                         if (f.Name.Equals(Path.GetFileName(game.ExePath), StringComparison.OrdinalIgnoreCase)) continue;
-                        if (f.Name.Equals(MetaName, StringComparison.OrdinalIgnoreCase)) continue;
-                        if (f.Name.EndsWith(".pck", StringComparison.OrdinalIgnoreCase) ||
-                            f.Name.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase) ||
-                            f.Name.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase) ||
-                            f.Name.StartsWith("gtbox_overlay", StringComparison.OrdinalIgnoreCase)) continue;
+                        if (IsAlwaysExcludedName(f.Name)) continue;
+                        if (IsNonRuntimeFileName(f.Name)) continue;
                         if (copiedSet.Contains(f.Name)) continue;
                         ct.ThrowIfCancellationRequested();
-                        File.Copy(f.FullName, Path.Combine(dir, f.Name), overwrite: true);
+                        var dest = Path.Combine(dir, f.Name);
+                        File.Copy(f.FullName, dest, overwrite: true);
+                        CountCopiedCompanion(dest);
                         copied.Add(f.Name);
                     }
                     foreach (var d in new DirectoryInfo(srcGameDir).EnumerateDirectories())
@@ -235,6 +347,7 @@ public static class GodotRunCopy
                         if ((d.Attributes & FileAttributes.ReparsePoint) != 0) continue;
                         if (d.Name.Equals(".git", StringComparison.OrdinalIgnoreCase) ||
                             d.Name.StartsWith("gtbox-run", StringComparison.OrdinalIgnoreCase)) continue;
+                        if (TopLevelNonRuntimeDirs.Contains(d.Name) || d.Name.StartsWith("Monosnap", StringComparison.OrdinalIgnoreCase)) continue;
                         ct.ThrowIfCancellationRequested();
                         CopyCompanionDir(d.FullName, d.Name);
                     }
@@ -291,6 +404,9 @@ public static class GodotRunCopy
                 ProjectEntriesTotal = stats.AllByExt.Values.Sum(),
                 ProjectEntriesByExt = new Dictionary<string, int>(stats.AllByExt, StringComparer.OrdinalIgnoreCase),
                 UnwrittenByReason = new Dictionary<string, int>(stats.UnwrittenByReason, StringComparer.Ordinal),
+                SkippedCompanions = plan.Skipped.ToList(),
+                CompanionFiles = companionFiles,
+                CompanionBytes = companionBytes,
                 BuiltAt = DateTimeOffset.Now.ToString("yyyy-MM-ddTHH:mm:ssK")
             };
             File.WriteAllText(Path.Combine(dir, MetaName),
@@ -368,6 +484,9 @@ public static class GodotRunCopy
         public int ProjectEntriesTotal { get; set; }
         public Dictionary<string, int> ProjectEntriesByExt { get; set; } = new();
         public Dictionary<string, int> UnwrittenByReason { get; set; } = new();
+        public List<string> SkippedCompanions { get; set; } = new();
+        public long CompanionFiles { get; set; }
+        public long CompanionBytes { get; set; }
         public string BuiltAt { get; set; } = "";
     }
 }

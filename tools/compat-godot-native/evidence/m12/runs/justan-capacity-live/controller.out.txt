@@ -1,0 +1,2 @@
+ready {'state': 'running', 'bucket': 'godot_4_7_0_justan_x64', 'pid': 25320, 'hooks_installed': True, 'skipped_reason': None, 'injector_exit_code': None, 'target_alive': True, 'report_ready': False, 'state_dir': 'E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m12-justan-ui2\\session'}
+clean applied 47

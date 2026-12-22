@@ -1,0 +1,29 @@
+2026-12-22T12:23:05.857Z attached state {"ready":true,"x":11,"z":10.7,"y":0.5,"flags":["intro","met-claire","helped:1"],"region":"Your House","busy":false,"npcs":[{"id":"claire","name":"Claire","x":7.643902051797973,"z":5.747936452771084}],"target":{"kind":"npc","npc":"claire","it":null,"label":null}} dialog= false
+2026-12-22T12:23:05.882Z grid 89 53
+2026-12-22T12:23:05.884Z Claire present at 7.643902051797973 5.747936452771084
+2026-12-22T12:23:05.888Z start cell [44,43] pos 11 10.75 goal cell [32,21] pos 8 5.25 gd 0.6121653859145775
+2026-12-22T12:23:05.895Z path cells 35
+2026-12-22T12:23:05.897Z waypoints [[10.75,10.75],[9.5,10.5],[9.25,10.5],[9,10.25],[8.75,5.5],[8.75,5.25],[8.5,5.25],[8,5.25]]
+2026-12-22T12:23:06.080Z waypoint 0 reached region pos 10.79 10.70
+2026-12-22T12:23:07.441Z waypoint 3 reached region pos 9.08 10.27
+2026-12-22T12:23:09.673Z stuck at waypoint 4 pos 8.94 6.03
+2026-12-22T12:23:09.861Z stuck at waypoint 5 pos 8.94 6.03
+2026-12-22T12:23:10.095Z stuck at waypoint 6 pos 8.94 6.03
+2026-12-22T12:23:10.096Z waypoint 6 reached region pos 8.94 6.03
+2026-12-22T12:23:10.414Z stuck at waypoint 7 pos 8.94 6.03
+2026-12-22T12:23:10.416Z walk done pos 8.94 6.03 distClaire 1.33 target {"kind":"npc","npc":"claire","it":null,"label":null}
+2026-12-22T12:23:12.597Z SHOT path-at-claire ． 平 Your House （ 釘 试 ] 阳 光 牧 场 @ St 引 《 Feed StO Bag O/IO Water 0 2 上 bag ． & j WRSO ShlR ap 〕 Space F Enter 昼 旋 转 头 缩 放 （ 或 滚 轮 ） N Tab 0 日 志 存 档 / 读 档 日 历 狩 猎 图 鉴 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明 正 午 Space
+2026-12-22T12:23:13.123Z after face 8.94 6.03 distClaire 1.33 target {"kind":"npc","npc":"claire","it":null,"label":null}
+2026-12-22T12:23:14.443Z dialog open= true
+2026-12-22T12:23:14.472Z SNAP speaker="【测试】克莱尔" title="【GT测试】你的妻子" text="Taking a break, love?" textOn=18/18 ask="" askRect=20,705,992,0 askOn=0/0 choices=[【GT测试】聊天 | 【GT测试】送个礼物 | 【GT测试】算了] choicesCls=g lu-dialog__choices is-on is-armed overlay=["box:none:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:23:16.806Z SHOT path-speaker-1 爿 Your House T 试 ] 阳 光 牧 场 @ St 引 《 Feed StO Bag O/IO Water 0 2 上 bag ． & j 。 Taking a break, loue? 〖 测 试 〗 聊 天 〖 测 试 〗 送 个 礼 〖 测 试 〗 算 了
+2026-12-22T12:23:19.609Z SHOT path-choices-1 爿 Your House 佑 T 试 ] 阳 光 牧 场 @ St 引 《 Feed StO Bag O/IO Water 0 2 上 bag ． & j 。 Taking a break, loue? 〖 测 试 〗 聊 天 〖 测 试 〗 送 个 礼 〖 测 试 〗 算 了
+2026-12-22T12:23:20.465Z CLICK choice:【GT测试】聊天 869.5 574
+2026-12-22T12:23:21.506Z SNAP speaker="【测试】克莱尔" title="【GT测试】你的妻子" text="Tell me something about the city. Something you never told me on the phone." textOn=28/62 ask="" askRect=20,705,992,0 askOn=0/0 choices=[【GT测试】聊天 | 【GT测试】送个礼物 | 【GT测试】算了] choicesCls=g lu-dialog__choices is-armed overlay=["box:none:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:23:24.776Z SNAP speaker="【测试】克莱尔" title="【GT测试】你的妻子" text="Anything." textOn=9/9 ask="" askRect=20,705,992,0 askOn=0/0 choices=[The coffee was terrible. | I was lonely every night.] choicesCls=g lu-dialog__choices is-on overlay=["box:none:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:23:27.561Z SHOT path-choices-2 爿 Your House 佑 T 试 ] 阳 光 牧 场 @ St 引 《 Feed StO Bag O/IO Water 0 2 上 bag ． & j 。 Anything. The coffee was terrible. 0 《 was 《 one euery night.
+2026-12-22T12:23:28.393Z CLICK choice:The coffee was terrible. 816.5 614
+2026-12-22T12:23:29.401Z SNAP speaker="" title="【GT测试】你的妻子" text="She laughs." textOn=10/10 ask="" askRect=20,705,992,0 askOn=0/0 choices=[The coffee was terrible. | I was lonely every night.] choicesCls=g lu-dialog__choices is-armed overlay=["box:none:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:23:31.008Z SNAP speaker="【测试】克莱尔" title="【GT测试】你的妻子" text="Five years, and that's your big secret?" textOn=22/33 ask="" askRect=20,705,992,0 askOn=0/0 choices=[The coffee was terrible. | I was lonely every night.] choicesCls=g lu-dialog__choices is-armed overlay=["box:none:【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。"]
+2026-12-22T12:23:32.652Z dialog closed -> Space to reopen menu
+2026-12-22T12:23:33.690Z done snapshots 5 shots 4 clicks 2 errors 0

@@ -6,12 +6,12 @@
 #include <stdint.h>
 
 static constexpr uint32_t GTBOX_SHM_MAGIC = 0x33425447u; // 'GTB3'
-static constexpr uint32_t GTBOX_SHM_VERSION = 2u; // M5: 增加映射表 seqlock generation（运行时热重载）
+static constexpr uint32_t GTBOX_SHM_VERSION = 3u; // M12: map64+header32KiB；version2(8槽/4KiB)不兼容，fail-closed
 static constexpr uint32_t GTBOX_SHM_SIZE = 1024u * 1024u;
-static constexpr uint32_t GTBOX_SHM_HEADER_SIZE = 4096u;
+static constexpr uint32_t GTBOX_SHM_HEADER_SIZE = 32768u;
 static constexpr uint32_t GTBOX_RING_SLOTS = 1024u;
 static constexpr uint32_t GTBOX_SLOT_TEXT_MAX = 512u;
-static constexpr uint32_t GTBOX_MAP_MAX = 8u;
+static constexpr uint32_t GTBOX_MAP_MAX = 64u; // 64*400B=25600B fits in32KiB header; project_to_map.py reads this as single source
 static constexpr uint32_t GTBOX_MAP_FROM_MAX = 128u;
 static constexpr uint32_t GTBOX_MAP_TO_MAX = 256u;
 
@@ -67,6 +67,7 @@ struct alignas(64) GtRingHeader {
     uint8_t reserved[GTBOX_SHM_HEADER_SIZE - 104 - GTBOX_MAP_MAX * sizeof(GtMapping)];
 };
 static_assert(sizeof(GtRingHeader) <= GTBOX_SHM_HEADER_SIZE, "GtRingHeader too large");
+static_assert(uint64_t(GTBOX_SHM_HEADER_SIZE) + uint64_t(GTBOX_RING_SLOTS) * sizeof(GtSlot) <= GTBOX_SHM_SIZE, "slots exceed shm");
 
 static inline GtSlot* gtbox_slots(GtRingHeader* h) {
     return reinterpret_cast<GtSlot*>(reinterpret_cast<uint8_t*>(h) + GTBOX_SHM_HEADER_SIZE);

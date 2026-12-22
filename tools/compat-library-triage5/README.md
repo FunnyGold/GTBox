@@ -1,3 +1,5 @@
+Round12（task-155，H1.87.34 `h18734`）：新增样本 `rh2/arrival`；**RH2(#30) 无并发干净轮通过到英文主菜单**（t24/32 luma71.45/71.35、colors514/520，OCR Start/Continue/Gallery/Config/Credits/Quit/©2021 NTRMAN；关闭1069ms/ownPid/残留0）。**Arrival(#14) 部分/未验**：H干净轮r3 t10~80恒暗luma7.16/8色、CPU1.55→3.58s缓升；同副本裸启同参数t10~108亦恒暗luma9.42/23色、OCR仅标题→双方均未到菜单，非H独有，不判H P0；r1/r2受Electron污染作废；H关闭999ms/ownPid/残留0。轻量证据 `evidence\round12\`（165KB文本）；详见 `docs\evidence\library-coverage-triage12-2026-12-22.md`；`coverage.md` **已测69/部分9/未测2**（未测仅#7 IVAV12GB、#19 CKGuild14GB超大）。
+
 Round11（task-153，H1.87.33 `h18733`）：新增样本 `muichi/campmom/christa/queen`；campmom干净通过到英文菜单(luma88.1/755色,关闭1066ms)、queen r2干净通过到中文菜单(luma147.44/1177色,关闭1018ms)、muichi内置MV宿主到标题线索(luma55/约1870色,OCR乱码,关闭430ms)；**christa确认P0：H嵌入黑屏停滞≥约92s(luma0.19/7色,CPU3.84s冻结)而裸启同参数约14s到英文菜单(luma78.56/443色)**，关闭1123ms/ownPid/残留0。轻量证据 `evidence\round11\`（246KB文本）；详见 `docs\evidence\library-coverage-triage11-2026-12-22.md`；`coverage.md` 已测68/部分8/未测4。
 
 # compat-library-triage5：H 库 80 条覆盖盘点 + 未测游戏隔离 triage

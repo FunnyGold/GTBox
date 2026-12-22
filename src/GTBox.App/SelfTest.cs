@@ -211,6 +211,7 @@ public static partial class SelfTest
             TestGodotOverlay(root);
             TestGodotOverlayGate();
             TestGodotPatchStats(root);
+            TestGodotRunCopyGuard(root);
             TestOcr();
             TestXUnityExport();
             TestUnitySettings();

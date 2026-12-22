@@ -1,0 +1,3 @@
+ENGINE=en-US
+TEXT=Arrival of the Goddess vl.OS
+BOX	34	8	186	9	Arrival of the Goddess vl.OS

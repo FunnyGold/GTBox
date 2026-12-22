@@ -1,0 +1,53 @@
+{
+  "startedAt": "2026-12-22T12:15:35.160Z",
+  "titleButtons": [
+    {
+      "t": "【GT测试】继续游戏",
+      "x": 792,
+      "y": 602.25,
+      "w": 260.75,
+      "h": 52
+    }
+  ],
+  "choiceBody": "【GT测试】阳光牧场\n【GT测试】你的农场\n08:00\n清晨\nN\n【GT测试】阳光牧场标题\n【GT测试】回到农场，回到她的身边\n继续游戏\n【GT测试】阳光牧场\n新的旅程\n选择\nSpace\n开始\n【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev\nL\n【GT测试】开发者工具\n【GT测试】画面设置",
+  "menu": [
+    {
+      "idx": "0",
+      "text": "继续游戏\n【GT测试】阳光牧场",
+      "ariaCurrent": "true",
+      "rect": [
+        682,
+        508,
+        220,
+        68
+      ],
+      "html": "<div class=\"g lu-title__menu-item\" data-index=\"0\" role=\"menuitem\" aria-current=\"true\" style=\"left: calc(var(--px) * 10); top: calc(var(--px) * 0); width: calc(var(--px) * 110); height: calc(var(--px) * 34);\"><canvas width=\"110\" height=\"22\" class=\"px g\" style=\"left: calc(var(--px) * 0); top: calc(var(--px) * 0); width: calc(var(--px) * 110); height: calc(var(--px) * 22);\"></canvas><canvas width=\"12\" height=\"9\" class=\"px g nudge\" style=\"left: calc(var(--px) * -6); top: calc(var(--px) * 7); width: "
+    },
+    {
+      "idx": "1",
+      "text": "新的旅程",
+      "ariaCurrent": "",
+      "rect": [
+        682,
+        574,
+        220,
+        44
+      ],
+      "html": "<div class=\"g lu-title__menu-item\" data-index=\"1\" role=\"menuitem\" style=\"left: calc(var(--px) * 10); top: calc(var(--px) * 33); width: calc(var(--px) * 110); height: calc(var(--px) * 22);\"><div class=\"g tx fx-soft cjk lu-title__menu-label\" style=\"font-family: &quot;Lu J Name&quot;, &quot;Lu G Name&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 700; font-size: calc(var(--px) * 13); line-height: calc(var(--px) * 14); text-shadow: calc(var(--px) * 1) 0 0 var(--g-ink0), calc(var(--px) * -"
+    }
+  ],
+  "after": {
+    "state": {
+      "ready": true,
+      "x": 22.5,
+      "z": 35.2,
+      "flags": [],
+      "region": "Sunmeadow Ranch",
+      "busy": true,
+      "npcs": []
+    },
+    "dlgOpen": true,
+    "hud": false,
+    "body": "Sunmeadow Ranch\n准备就绪\nSunmeadow Ranch\nYour farm\n08:00\n清晨\nN\nSunmeadow Ranch\nYour farm\nFor five years, Ethan worked in the city — far from home, far from Claire, his wife."
+  }
+}

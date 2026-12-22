@@ -48,7 +48,7 @@ static volatile LONG g_pinned_release_decremented = 0;
 static volatile LONG g_pinned_release_zero_freed = 0;
 static volatile LONG g_pinned_release_left_to_engine = 0;
 static volatile LONG64 g_pinned_hash[GTBOX_MAP_MAX]{};
-static const int kRetiredMax = 64;
+static const int kRetiredMax = GTBOX_MAP_MAX * 16; // bounded hot-reload churn: 16 full-table replacements (1024 pointers)
 static volatile LONG64 g_retired_data[kRetiredMax]{};
 static volatile LONG g_retired_count = 0;
 static volatile LONG g_map_snapshot_retries = 0;
@@ -342,7 +342,7 @@ static const void* capture_prepare(HookSlot& h, void* self, const void* str_obj,
         uint64_t self_addr = (uint64_t)(ULONG_PTR)self;
         uint64_t arg_addr = (uint64_t)(ULONG_PTR)str_obj;
         publish_slot(GTBOX_EV_CAPTURED, hidx, GTBOX_NO_MAP, self_addr, arg_addr, orig_utf8, orig_len, tick);
-        GtMapping maps_copy[GTBOX_MAP_MAX]{};
+        GtMapping maps_copy[GTBOX_MAP_MAX]; // only first maps(count) entries are read; avoid zeroing ~25KiB per hook call
         uint32_t maps = 0; bool maps_enabled = false;
         if (snapshot_maps(maps_copy, maps, maps_enabled) && maps_enabled) {
             for (uint32_t i = 0; i < maps; ++i) {

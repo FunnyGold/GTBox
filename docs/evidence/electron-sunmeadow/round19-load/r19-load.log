@@ -1,0 +1,10 @@
+2026-12-22T12:15:35.343Z title ready true
+2026-12-22T12:15:35.542Z CLICK title-continue 792 602.25
+2026-12-22T12:15:36.243Z choice body 【GT测试】阳光牧场 【GT测试】你的农场 08:00 清晨 N 【GT测试】阳光牧场标题 【GT测试】回到农场，回到她的身边 继续游戏 【GT测试】阳光牧场 新的旅程 选择 Space 开始 【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev L 【GT测试】开发者工具 【GT测试】画面设置
+2026-12-22T12:15:36.244Z menu items 0|继续游戏
+【GT测试】阳光牧场|cur=true|682,508,220,68 ;; 1|新的旅程|cur=|682,574,220,44
+2026-12-22T12:15:36.393Z CLICK menu-continue-game 792 542
+2026-12-22T12:15:39.568Z still choice after click; trying keyboard ArrowUp+Space
+2026-12-22T12:15:50.572Z after click state {"ready":true,"x":22.5,"z":35.2,"flags":[],"region":"Sunmeadow Ranch","busy":true,"npcs":[]} dlgOpen= true hud= false
+2026-12-22T12:15:50.574Z body Sunmeadow Ranch 准备就绪 Sunmeadow Ranch Your farm 08:00 清晨 N Sunmeadow Ranch Your farm For five years, Ethan worked in the city — far from home, far from Claire, his wife.
+2026-12-22T12:15:50.574Z DONE

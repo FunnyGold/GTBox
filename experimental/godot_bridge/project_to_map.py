@@ -6,7 +6,8 @@ Usage:
 Rules mirror GTBox.Core.Runtime.RuntimeDictionary for keys (NFKC + whitespace collapse + trim,
 skip whitespace-only / trimmed-identical entries), exclude Excluded/Failed entries before any
 grouping even if stale Translated is non-empty, plus fail-closed validation for the bridge's
-strict UTF-8 line map: max 8 entries, from < 128 bytes, to < 256 bytes, no line breaks/control
+strict UTF-8 line map: bridge table capacity GTBOX_MAP_MAX (currently 64), from < 128 bytes,
+to < 256 bytes, no line breaks/control
 characters, no "=>" ambiguity, no leading "#", no lossy ASCII edge whitespace in target, and
 only keys that are already byte-identical to the normalized GTBox key. The native bridge compares
 the raw Label string exactly; entries GTBox would only hit after normalization are skipped and counted.
@@ -18,12 +19,23 @@ from collections import Counter, defaultdict
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import unicodedata
 
-MAX_MAP_ENTRIES = 8       # keep in sync with GTBOX_MAP_MAX (shared memory table)
-MAX_FROM_BYTES = 127      # GTBOX_MAP_FROM_MAX=128 includes terminating NUL
-MAX_TO_BYTES = 255        # GTBOX_MAP_TO_MAX=256 includes terminating NUL
+
+def _header_uint(name: str) -> int:
+    """Read one u32 limit from the single shared-memory layout header (no duplicate Python magic)."""
+    header = Path(__file__).resolve().parent / "src" / "shm_ring.h"
+    m = re.search(rf"\b{re.escape(name)}\s*=\s*(\d+)u?\s*;", header.read_text(encoding="utf-8"))
+    if not m:
+        raise RuntimeError(f"missing {name} in {header}")
+    return int(m.group(1))
+
+
+MAX_MAP_ENTRIES = _header_uint("GTBOX_MAP_MAX")
+MAX_FROM_BYTES = _header_uint("GTBOX_MAP_FROM_MAX") - 1   # C buffer includes terminating NUL
+MAX_TO_BYTES = _header_uint("GTBOX_MAP_TO_MAX") - 1
 
 
 def normalize_key(text: str) -> str:
@@ -197,7 +209,7 @@ def generate(project_path: str | os.PathLike, capture_path: str | os.PathLike | 
         "conflicting_translation_segments": sum(g["count"] for g in conflicts.values()),
         "eligible_unique_keys": len(safe),
         "map_entries": len(chosen),
-        "omitted_due_to_8_entry_bridge_cap": len(safe) - len(chosen) if capture_path is None else len(matched) - len(selected),
+        "omitted_due_to_bridge_cap": len(safe) - len(chosen) if capture_path is None else len(matched) - len(selected),
         "skipped_reason_counts": dict(sorted(skip.items())),
         "capture": {"file": str(capture_path) if capture_path is not None else None,
                     "distinct_nonempty_captured_texts": observed_distinct, "captured_event_count": observed_events,

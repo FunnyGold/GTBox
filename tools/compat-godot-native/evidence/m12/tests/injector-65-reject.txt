@@ -1,0 +1,3 @@
+﻿injector exit code: 64
+stdout bytes captured by redirect: 0 (wide native output not captured); no report/capture files created; game was not launched.
+

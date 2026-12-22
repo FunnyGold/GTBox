@@ -2,22 +2,21 @@
 
 - 来源：`H:\Game\Other\GTBox\data\library.json`（只读；80 条，ExePath 均存在）；未修改库、原件或 H 数据。
 - 判定口径：**已测**=既有 `docs/evidence/*2026-12-21/22*.md` 或本轮有真实启动/注入证据；**部分**=仅裸启、仅静态提取/安全副本诊断、或本轮受并发污染待复测（均不等于通过）；**未测**=未见运行证据（引擎分类来自库内 EngineId/EngineName，不代表已实测验证）。
-- 统计：已测 **68** / 部分 **8** / 未测 **4**（合计 80）。
+- 统计：已测 **69** / 部分 **9** / 未测 **2**（合计 80）。
 
-## 未测（4）
+## 未测（2）
 
 | # | 引擎 | 标题 | 说明 |
 |---|---|---|---|
 | 7 | unity | [SLG.官中] IVAV -2nd Girl-_Ver1.2.0 | Unity IVAV -2nd Girl 12.062GB：other-engines 仅隔离复制未运行/未验收；>5GB 本轮排除 |
-| 14 | unity | Arrival of the Goddess v1.05 | Unity Arrival of the Goddess v1.05（3.281GB；未见运行证据） |
 | 19 | godot | Corrupting_your_Guild_Demo_0.3 | Godot Corrupting_your_Guild_Demo_0.3 14.435GB：>5GB 本轮排除，未见运行证据 |
-| 30 | unity | RH2-Win64-Release | Unity Mono RH2-Win64-Release（0.359GB；未见运行证据） |
 
-## 部分（8）
+## 部分（9）
 
 | # | 引擎 | 标题 | 判定依据 / 备注 |
 |---|---|---|---|
 | 6 | mv | [RPG.官中] 种付勇者传2 種付け勇者伝2 官方中文版demo | MV 种付勇者传2 demo：仅裸启通过（new-games-unity-rpg/game-compat-triage），H 注入未验 |
+| 14 | unity | Arrival of the Goddess v1.05 | Unity Mono Arrival of the Goddess v1.05（3.281GB）：round12 H1.87.34干净轮r3 t10~80（7时点foreign0/own fg、游戏Responding=True）嵌入UnityWndClass 1264×711/1.7778，子窗恒暗luma7.16/std3.17/dark0.9966/8色、整窗OCR仅标题，CPU1.55→3.58s缓慢上升/WS150.8→158.1MB，未到菜单；**同副本裸启同参数**窗口1280×750/client1264×711，t10~108s亦恒暗luma9.42/dark0.9234/23色、OCR仅标题，未到菜单→**非H独有，不判H P0**；H关闭999ms回原/ownPid/残留0；样本自身暗屏/超慢加载原因待定，可玩性未验；r1/r2 H轮受Electron/Sunmeadow foreignGtbox=1污染作废 |
 | 22 | renpy | HeroPartyMustFall | RenPy HeroPartyMustFall：仅裸启失败（样本自带 traceback: could not find label start）；H 未验 |
 | 23 | godot | InterdimensionalTFRogueWIN | Godot InterdimensionalTFRogueWIN：new-games-godot 仅静态（文本全在二进制资源，无可用安全副本），未真机 |
 | 29 | godot | Project Hadal V0.2.5 | Godot Project Hadal：godot-real-compat 仅安全副本历史实测被闸拦（4.5+ 重压缩 p_buffer 失败），H 注入未验 |
@@ -26,7 +25,7 @@
 | 44 | bsscript | 鬼父～愛娘強制発情～ | BSScript 鬼父：game-compat-triage 仅裸启，样本自身保护认证失败；H 未测（不是产品黑屏证据） |
 | 45 | godot | 魅魔庄园 - SUCCUBUS MANORV0.97 | Godot 魅魔庄园 Succubus Manor：仅静态（v1/Godot 3 安全副本被闸拦，未真机 H） |
 
-## 已测（68）
+## 已测（69）
 
 | # | 引擎 | 标题 | 判定依据 / 备注 |
 |---|---|---|---|
@@ -52,6 +51,7 @@
 | 26 | unity | Mother's_Lessons_v1.0（杂兵七夜汉化版本） | Unity Mono+Naninovel+预装ReiPatcher/AutoTranslator Mother's Lessons：round6 H1.87.28 无并发重测 pass（嵌入1264×711，t24~50菜单OCR稳定，关闭983ms回主窗、残留0）；首轮污染作废 |
 | 27 | godot | ponedec-pinkie | Godot ponedec-pinkie：godot-real-compat / godot-safe-copy-visual / native桥回归 |
 | 28 | unity | Portals Of Phereon | Unity Mono+BepInEx Portals Of Phereon：round6 H1.87.28 无并发长采样t10~110 pass（中文免责声明OCR/455色，关闭1473ms回主窗、残留0；H1.87.27近黑未复现）；禁Doorstop副本clean r2亦pass |
+| 30 | unity | RH2-Win64-Release | Unity Mono RH2-Win64-Release（RuralHomecoming2）：round12 H1.87.34无并发干净通过（嵌入UnityWndClass 最终client1264×711/1.7778；t8暗底启动图luma18.33/27色→t16 Loading luma0.25/12色→t24/32英文主菜单luma71.45/71.35、std45.8、dark≈0.0004、colors514/520，OCR Language English/Rural Homecoming 2/Start/Continue/Gallery/Config/Credits/Quit/©2021 NTRMAN；foreign0/own fg、游戏Responding=True CPU0.55→3.53s WS117.7→194.5MB；关闭1069ms回原/ownPid/残留0）；仅到菜单/未点/翻译未验 |
 | 32 | vxace | sayoko | VX Ace sayoko：game-compat-triage（裸启/嵌入比例/关闭通过） |
 | 33 | unity | Seasons of Loss | Unity Mono Seasons of Loss v1.03：round9 H1.87.31无并发轮干净通过（嵌入UnityWndClass 1264×711/1.7778；t10/20/30加载暗屏luma0.25/12色、OCR仅Loading，t45/60到英文主菜单luma25.74/25.75、colors446/428，OCR Language English/Start/Continue/Gallery/Config/Credits/Quit/©2022-2025 NTRMAN；foreign0/own fg、游戏Responding=True CPU0.95→5.91s WS118.6→323.4MB；关闭866ms回原/ownPid/残留0）；慢加载约30-45s确认到菜单，仅到菜单/未点/翻译未验 |
 | 34 | unity | Seed My Wife | Unity Mono Seed My Wife：round10 H1.87.32无并发r3干净通过（t10/20/30/45，foreign0/own fg；嵌入UnityWndClass 1264×711/1.7778；暗色菜单luma8.72/std10.84/dark0.5627/colors59恒定，host/child OCR language English/START/Seed/EXTRA/CONFIG/CREDITS/QUIT；游戏Responding=True CPU2.81→2.92s WS214→213.8MB；关闭1134ms回原/ownPid/残留0）；r1/r2被Sunmeadow foreignGtbox=1污染作废；仅到菜单/未点/翻译未验 |
