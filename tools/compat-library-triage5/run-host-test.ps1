@@ -1,5 +1,5 @@
 ﻿#requires -Version 5.1
-# H1.87.30 库未测样本 triage：真实 H 安装版 + library5 隔离副本/data/home。
+# H1.87.31 ntragent 复核：真实 H 安装版 + library5 隔离副本/data/home。
 # 支持多时点采样、子窗裁切 OCR、真实点击/按键/滚轮；只读 H 安装 exe，数据全部隔离。
 param(
     [Parameter(Mandatory = $true)][string]$Key,
@@ -63,9 +63,9 @@ $gameExe = Join-Path $gameRoot $s.relExe
 if (-not (Test-Path -LiteralPath $gameExe)) { throw "隔离副本不存在：$gameExe" }
 $gameRootSlash = [IO.Path]::GetFullPath($gameRoot).TrimEnd('\') + '\'
 $tagSuffix = if ($Tag) { "-$Tag" } else { '' }
-$dataDir = Join-Path $runnerRoot "data\$Key-h18730$tagSuffix"
-$homeDir = Join-Path $runnerRoot "home\$Key-h18730$tagSuffix"
-$evDir = Join-Path $runnerRoot "evidence\$Key-h18730$tagSuffix"
+$dataDir = Join-Path $runnerRoot "data\$Key-h18731$tagSuffix"
+$homeDir = Join-Path $runnerRoot "home\$Key-h18731$tagSuffix"
+$evDir = Join-Path $runnerRoot "evidence\$Key-h18731$tagSuffix"
 
 function Assert-OurPath([string]$p) {
     $full = [IO.Path]::GetFullPath($p)

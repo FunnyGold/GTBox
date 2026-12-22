@@ -1,0 +1,11 @@
+ENGINE=en-US
+TEXT=Unholy maiden vl.08 Version 1 .018 New game Continue Load ()pti n DLnte Un oly Mana n
+BOX	87	8	135	11	Unholy maiden vl.08
+BOX	60	106	135	14	Version 1 .018
+BOX	76	200	113	27	New game
+BOX	76	248	103	22	Continue
+BOX	76	297	53	23	Load
+BOX	76	347	79	28	()pti n
+BOX	72	397	88	26	DLnte
+BOX	788	196	411	91	Un oly
+BOX	779	268	424	90	Mana n

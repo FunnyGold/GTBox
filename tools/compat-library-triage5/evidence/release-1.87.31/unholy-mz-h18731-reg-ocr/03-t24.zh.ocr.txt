@@ -1,0 +1,11 @@
+ENGINE=zh-Hans-CN
+TEXT=0 不 洁 圣 女 UnhoIy maiden vI.08 Version 1 ． 0 ． 8 N ew game Continue Load Opti n DLn te Un oly MaÄå n
+BOX	10	5	212	16	0 不 洁 圣 女 UnhoIy maiden vI.08
+BOX	60	106	135	14	Version 1 ． 0 ． 8
+BOX	76	200	113	27	N ew game
+BOX	76	248	103	22	Continue
+BOX	76	297	53	23	Load
+BOX	76	347	79	28	Opti n
+BOX	72	397	88	26	DLn te
+BOX	788	196	411	91	Un oly
+BOX	779	268	424	90	MaÄå n

@@ -1,0 +1,3 @@
+ENGINE=en-US
+TEXT=ver26.08.21
+BOX	198	8	76	9	ver26.08.21

@@ -17,7 +17,7 @@ S(1, '已测', 'Kirikiri 对魔忍风雪：game-compat-triage + kiri-aspect-fix�
 S(2, '未测', 'MV 亨特里亚编年史3 v20 part1（0.955GB；仅目录盘点，未见运行证据）')
 S(3, '未测', 'MZ 樱子被夺走的故事 Ver2.0（1.618GB；game-compat-triage 明列未测）')
 S(4, '已测', 'MZ 不洁圣女 Unholy maiden v1.08：round8 H1.87.30无并发内置WebView2宿主到主菜单（t8~28，OCR New game/Continue/Load/Options），关闭490ms回原/ownPid/残留0；round8b像素行列分析确认容器1264×822仅为上下黑边(顶56+底55行纯黑)，实际画布1264×711=1.7778与原生1280×720一致，**P1撤回**；裸启未跑/未点New game/翻译未验')
-S(5, '已测', 'MV 全員寝取2-NTRエージェント：round8确认P0——H1.87.30内置WebView2宿主不启动Game.exe，子窗1264×822近黑luma1.07/20色，OCR稳定报 Error Uncaught TypeError: Cannot read properties of null (reading \'gameTitle\')；同副本裸启NW.js正常到主菜单(816×624,luma74/约1215色,OCR 全員寝取2/开始游戏/继续游戏/设置)')
+S(5, '已测', 'MV 全員寝取2-NTRエージェント：H1.87.30确认P0（内置WebView2宿主近黑luma1.07/20色，OCR Error Uncaught TypeError reading gameTitle；裸启NW.js正常主菜单）；**H1.87.31+81ec004最终版复核通过**——内置宿主t8~t40五帧稳定中文主菜单OCR 开始游戏/继续游戏/设置（子窗luma59.71~59.96/1097~1108色，无gameTitle/Hakabox错误、foreign0/own fg），关闭339ms回原/ownPid/残留0；裸启正常，未点菜单/翻译未验')
 S(6, '部分', 'MV 种付勇者传2 demo：仅裸启通过（new-games-unity-rpg/game-compat-triage），H 注入未验')
 S(7, '未测', 'Unity IVAV -2nd Girl 12.062GB：other-engines 仅隔离复制未运行/未验收；>5GB 本轮排除')
 S(8, '已测', 'Kirikiri 被侵犯的勇者IV：game-compat-triage（裸启/旧版 P0）+ launcher-embed-fix')

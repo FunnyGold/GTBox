@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=0 不 洁 圣 女 UnhoIy maiden vI.08 Version 1 ． 0 ． 8 New game
+BOX	10	5	212	16	0 不 洁 圣 女 UnhoIy maiden vI.08
+BOX	59	105	137	16	Version 1 ． 0 ． 8
+BOX	76	199	113	29	New game

@@ -1,0 +1,470 @@
+{
+  "ntragent": {
+    "source_evidence_dir_external": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\ntragent-h18731",
+    "status": "observed",
+    "appPid": 30060,
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72120315,
+      "lastWriteTime": "2026-12-22T09:26:00.0000000+08:00",
+      "fileVersion": "1.87.31.0",
+      "productVersion": "1.87.31+81ec00411a95c81672171c60ffa27ecf028355ae",
+      "sha256": "D05B60941FFDA46EB4166D3D8D46A77E5144055C5F63E662C148F62FE83CD2D0"
+    },
+    "runtimeProcess": {
+      "pid": 30060,
+      "ppid": 36892,
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "cmd": "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+      "sha256": "D05B60941FFDA46EB4166D3D8D46A77E5144055C5F63E662C148F62FE83CD2D0",
+      "pathIsHInstall": true,
+      "hashMatchesH": true
+    },
+    "gameProcesses": [],
+    "stages": {
+      "t8": {
+        "atSec": 8.08,
+        "foregroundAtStage": {
+          "pid": 30060,
+          "process": "GTBox",
+          "title": "GTBox · 全員寝取2-NTRエージェント Ver26.08.21"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 30060,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 7.52,
+            "workingSetMB": 298.4,
+            "privateMB": 171.9,
+            "threads": 30,
+            "handles": 723
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 64.87,
+          "stdLuma": 84.97,
+          "darkRatio": 0.4317,
+          "nearWhiteRatio": 0.0234,
+          "distinctColors": 1013
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 59.9,
+          "stdLuma": 81.86,
+          "darkRatio": 0.4577,
+          "nearWhiteRatio": 0.0265,
+          "distinctColors": 1108
+        },
+        "hostOCR_zh_excerpt": "全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21 开 始 游 戏 继 续 游 戏 设 置",
+        "hostOCR_en_excerpt": "ver26.08.21",
+        "childOCR_excerpt": ""
+      },
+      "t16": {
+        "atSec": 16.59,
+        "foregroundAtStage": {
+          "pid": 30060,
+          "process": "GTBox",
+          "title": "GTBox · 全員寝取2-NTRエージェント Ver26.08.21"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 30060,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 7.52,
+            "workingSetMB": 294.4,
+            "privateMB": 169.2,
+            "threads": 30,
+            "handles": 723
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 65.15,
+          "stdLuma": 85,
+          "darkRatio": 0.4317,
+          "nearWhiteRatio": 0.0234,
+          "distinctColors": 1023
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 59.96,
+          "stdLuma": 81.88,
+          "darkRatio": 0.4577,
+          "nearWhiteRatio": 0.0265,
+          "distinctColors": 1107
+        },
+        "hostOCR_zh_excerpt": "全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21 开 始 游 戏 续 游 戏 设 置",
+        "hostOCR_en_excerpt": "ver26.08.21",
+        "childOCR_excerpt": ""
+      },
+      "t24": {
+        "atSec": 24.11,
+        "foregroundAtStage": {
+          "pid": 30060,
+          "process": "GTBox",
+          "title": "GTBox · 全員寝取2-NTRエージェント Ver26.08.21"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 30060,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 7.52,
+            "workingSetMB": 294.9,
+            "privateMB": 169.7,
+            "threads": 29,
+            "handles": 720
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 64.97,
+          "stdLuma": 84.97,
+          "darkRatio": 0.4317,
+          "nearWhiteRatio": 0.0234,
+          "distinctColors": 1016
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 59.72,
+          "stdLuma": 81.83,
+          "darkRatio": 0.4577,
+          "nearWhiteRatio": 0.0265,
+          "distinctColors": 1098
+        },
+        "hostOCR_zh_excerpt": "全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21 开 始 游 戏 继 续 游 戏 设 置",
+        "hostOCR_en_excerpt": "ver26.08.21",
+        "childOCR_excerpt": ""
+      },
+      "t32": {
+        "atSec": 32.38,
+        "foregroundAtStage": {
+          "pid": 30060,
+          "process": "GTBox",
+          "title": "GTBox · 全員寝取2-NTRエージェント Ver26.08.21"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 30060,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 7.53,
+            "workingSetMB": 294.6,
+            "privateMB": 169.4,
+            "threads": 22,
+            "handles": 705
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 65.09,
+          "stdLuma": 84.98,
+          "darkRatio": 0.4317,
+          "nearWhiteRatio": 0.0234,
+          "distinctColors": 1022
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 59.96,
+          "stdLuma": 81.88,
+          "darkRatio": 0.4577,
+          "nearWhiteRatio": 0.0265,
+          "distinctColors": 1107
+        },
+        "hostOCR_zh_excerpt": "全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21 开 始 游 戏 继 续 游 戏 设 置",
+        "hostOCR_en_excerpt": "ver26.08.21",
+        "childOCR_excerpt": ""
+      },
+      "t40": {
+        "atSec": 40.16,
+        "foregroundAtStage": {
+          "pid": 30060,
+          "process": "GTBox",
+          "title": "GTBox · 全員寝取2-NTRエージェント Ver26.08.21"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 30060,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 7.53,
+            "workingSetMB": 294.7,
+            "privateMB": 169.4,
+            "threads": 23,
+            "handles": 708
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 64.86,
+          "stdLuma": 84.98,
+          "darkRatio": 0.4317,
+          "nearWhiteRatio": 0.0234,
+          "distinctColors": 1014
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 59.71,
+          "stdLuma": 81.83,
+          "darkRatio": 0.4577,
+          "nearWhiteRatio": 0.0265,
+          "distinctColors": 1097
+        },
+        "hostOCR_zh_excerpt": "全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21 开 始 游 戏 继 续 游 戏 设 置",
+        "hostOCR_en_excerpt": "ver26.08.21",
+        "childOCR_excerpt": ""
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 339,
+      "hostGoneMs": 340,
+      "mainForegroundMs": 340,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0xDA0792",
+        "pid": 30060,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T09:36:10.1715554+08:00",
+      "appAlive": true,
+      "appPid": 30060,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T09:36:11.5802036+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 30060
+    },
+    "error_pattern_hits_in_ocr": []
+  },
+  "unholy_mz_reg": {
+    "source_evidence_dir_external": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\unholy-h18731-reg",
+    "status": "observed",
+    "appPid": 8620,
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72120315,
+      "lastWriteTime": "2026-12-22T09:26:00.0000000+08:00",
+      "fileVersion": "1.87.31.0",
+      "productVersion": "1.87.31+81ec00411a95c81672171c60ffa27ecf028355ae",
+      "sha256": "D05B60941FFDA46EB4166D3D8D46A77E5144055C5F63E662C148F62FE83CD2D0"
+    },
+    "runtimeProcess": {
+      "pid": 8620,
+      "ppid": 34772,
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "cmd": "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+      "sha256": "D05B60941FFDA46EB4166D3D8D46A77E5144055C5F63E662C148F62FE83CD2D0",
+      "pathIsHInstall": true,
+      "hashMatchesH": true
+    },
+    "gameProcesses": [],
+    "stages": {
+      "t8": {
+        "atSec": 8.33,
+        "foregroundAtStage": {
+          "pid": 8620,
+          "process": "GTBox",
+          "title": "GTBox · 不洁圣女 Unholy maiden v1.08"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 8620,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 7.17,
+            "workingSetMB": 406.8,
+            "privateMB": 280.9,
+            "threads": 29,
+            "handles": 717
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 22.7,
+          "stdLuma": 42.33,
+          "darkRatio": 0.282,
+          "nearWhiteRatio": 0,
+          "distinctColors": 147
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 117.76,
+          "stdLuma": 70.6,
+          "darkRatio": 0.1448,
+          "nearWhiteRatio": 0.0013,
+          "distinctColors": 1207
+        },
+        "hostOCR_zh_excerpt": "0 不 洁 圣 女 UnhoIy maiden vI.08 Version 1 ． 0 ． 8 New game",
+        "hostOCR_en_excerpt": "Unholy maiden vl.08 Version 1.0.8 New game",
+        "childOCR_excerpt": "Version 1 ． 0 ． 8 N ew game Contin e Load ()pti n DLf1 te"
+      },
+      "t16": {
+        "atSec": 16.05,
+        "foregroundAtStage": {
+          "pid": 8620,
+          "process": "GTBox",
+          "title": "GTBox · 不洁圣女 Unholy maiden v1.08"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 8620,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 7.23,
+            "workingSetMB": 403.8,
+            "privateMB": 279.1,
+            "threads": 28,
+            "handles": 714
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 159.81,
+          "stdLuma": 99.36,
+          "darkRatio": 0.1361,
+          "nearWhiteRatio": 0.2779,
+          "distinctColors": 1810
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 160.24,
+          "stdLuma": 99.98,
+          "darkRatio": 0.144,
+          "nearWhiteRatio": 0.2966,
+          "distinctColors": 1956
+        },
+        "hostOCR_zh_excerpt": "0 不 洁 圣 女 UnhoIy maiden vI.08 Version 1 ． 0 ． 8 N ew game Continue Load Opti n DLn te Un oly MaÄå n",
+        "hostOCR_en_excerpt": "Unholy maiden vl.08 Version 1 .018 New game Continue Load ()pti n DLnte Un oly Mana n",
+        "childOCR_excerpt": "， Version 1 ． 0 ． 8 《 N ew game Continue Load Opti n DLf1 te"
+      },
+      "t24": {
+        "atSec": 24.55,
+        "foregroundAtStage": {
+          "pid": 8620,
+          "process": "GTBox",
+          "title": "GTBox · 不洁圣女 Unholy maiden v1.08"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 8620,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 7.25,
+            "workingSetMB": 403,
+            "privateMB": 277.7,
+            "threads": 29,
+            "handles": 717
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 159.85,
+          "stdLuma": 99.36,
+          "darkRatio": 0.1362,
+          "nearWhiteRatio": 0.2797,
+          "distinctColors": 1817
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 160.23,
+          "stdLuma": 100.04,
+          "darkRatio": 0.1439,
+          "nearWhiteRatio": 0.2975,
+          "distinctColors": 1954
+        },
+        "hostOCR_zh_excerpt": "0 不 洁 圣 女 UnhoIy maiden vI.08 Version 1 ． 0 ． 8 N ew game Continue Load Opti n DLn te Un oly MaÄå n",
+        "hostOCR_en_excerpt": "Unholy maiden vl.08 Version 1 .018 New game Continue Load ()pti n DLnte Un oly Mana n",
+        "childOCR_excerpt": "， Version 1 ． 0 ． 8 《 N ew game Continue Load Opti n DLf1 te"
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 404,
+      "hostGoneMs": 405,
+      "mainForegroundMs": 405,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0xDB0792",
+        "pid": 8620,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T09:37:27.5367281+08:00",
+      "appAlive": true,
+      "appPid": 8620,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T09:37:28.9515703+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 8620
+    },
+    "error_pattern_hits_in_ocr": []
+  }
+}

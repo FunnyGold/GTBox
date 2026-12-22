@@ -1,0 +1,5 @@
+ENGINE=en-US
+TEXT=Unholy maiden vl.08 Version 1.0.8 New game
+BOX	87	8	135	11	Unholy maiden vl.08
+BOX	59	105	137	16	Version 1.0.8
+BOX	76	199	113	29	New game

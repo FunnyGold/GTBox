@@ -45,3 +45,12 @@
 
 ## 6. 最终交付（待构建补齐）
 - 版本1.87.31；主代理集成Rebuild Debug0错误、仓库根+全新隔离数据 selftest **1476/1476 PASS**（round35-selftest-debug/logs selftest-20261222-091144.log）；待Release/Setup/H安装/H selftest/UIA冒烟/commit/dist与体积补记。
+
+
+## 7. 最终交付记录（2026-12-22 09:45）
+- 代码提交 `f19c6dc`；清理误纳入的ntragent运行缓存（WebView2 data/home/bin共约424MB，工具目录441.5→17.3MB，仅留脚本与轻量证据）提交 `81ec00411a95c81672171c60ffa27ecf028355ae`；以该干净提交构建1.87.31；docs收尾提交后续补记。
+- Debug 1.87.31+源码构建0错误；仓库根+全新隔离数据 selftest **1476/1476 PASS**（selftest-20261222-091753.log，round35-selftest-final）。
+- H 安装版（Setup来自干净81ec004）GUI/CLI **1.87.31+81ec0041…**；H selftest **1475/1475 PASS**（selftest-20261222-092923.log）；H库 **80条/失效0**；H发布UIA冒烟 **95/95 PASS、6/6页、5/5设置节、exit0**（round35-uia-smoke-H18731一次通过）。
+- **最终H1.87.31真机复核 ntragent（关键P0修复）通过**（报告`docs\evidence\release-1.87.31-ntragent-verify-2026-12-22.md`，小证据`tools\compat-library-triage5\evidence\release-1.87.31\`=53KB小文本，无大图/data/缓存进仓库）：H PID30060，SHA256 D05B6094…83CD2D0，无并发foreignGtbox=[]/foregroundAtStage 5/5本H，Responding=True CPU7.52→7.53s WS298→295MB；内置WebView2子窗1264×822，t8/16/24/32/40 **luma59.90/59.96/59.72/59.96/59.71、colors1108/1107/1098/1107/1097、std≈81.86**；整窗中文OCR每帧均见`开始游戏/继续游戏/设置`及标题`全員寝取2…Ver26.08.21`；OCR正则查`gameTitle|Hakabox|Uncaught|TypeError|Error`全为0（对照H1.87.30恒Error/luma1.07/20色）；关闭 **gameGone339/hostGone340/mainForeground340ms**、returnedToMain True、foregroundAfterIsOwnPid True、residual0、oldHostWindowsAlive=[]。顺带MZ回归unholy内置WebView2未回归：t8/16/24 luma117.76→160.24/160.23 colors1207/1956/1954、OCR菜单正常无error、关gameGone404/host405/mainFg405ms residual0。未点开始/继续/设置、未验正文/存档/H翻译（菜单中文为官方中文）。其余旧MZ/MV回归见前Dev证据。
+- 产物：GTBox-1.87.31-Setup.exe **95,713,050B（91.3MB）**；zip **104,864,071B（100MB）**；保持排除docs/evidence瘦身（1.87.30 95.7MB/104.8MB同量级，对比1.87.29 436.6MB/476.9MB -78%）。两处dist保留 **1.87.30/1.87.31**；dev/main+主仓库clean。**1.87.19–1.87.31均未push GitHub/未Release**（公开最新仍v1.87.18）；未签名。
+- 本轮真机：ntragent A/B隔离Debug3/3+最终H1.87.31真机通过；M9四桶实验真机；库tenants/adelaide/unholy无并发H1.87.30（unholy1.87.31复测）通过；Lona候选已回退未进版P0未关；Electron无源码改动。最终H只做H selftest/UIA冒烟+ntragent/unholy定点复核，未逐款重放其余游戏。清点无活动GTBox/Game/注入器窗口。
