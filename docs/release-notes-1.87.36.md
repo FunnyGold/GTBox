@@ -36,5 +36,9 @@
 - **原因/边界**：TMP1.4.0有`TMP_FontAsset.CreateFontAsset(Font)`/fallback/ForceMeshUpdate API，但`CreateFontAsset(Font)` IL开头调用`FontEngine.LoadFontFace(Font,90)`；`Font.CreateDynamicFontFromOSFont`产生的OS动态Font不走嵌入数据（要求Include Font Data）→加载返回false→null。**结论：API具备但按系统字体运行时创建TMP dynamic FontAsset这条路在本机TMP1.4.0失败；纯配置无效；本轮没有成功中文渲染方案**，不记“POC可修”。后续：优先提供Unity2021.3/TMP1.4.0匹配的合法CJK TMP FontAsset bundle（OFL Noto等）用现有`--tmp-font`；或更深POC用`FontEngine.LoadFontFace(String path/Byte[],Int32)`+反射构造TMP资产/Harmony替换（未做未验，不保证）。
 - **事实澄清**：警告正文一直是英文未进入翻译替换（非tofu；task-110）；tofu在New Game剧情TMP；字体POC也不自动翻正文。
 
-## 5. 最终交付（待构建补齐）
-- 版本1.87.36；产品源码改动仅selftest glossary I/O重试助手/15测试文件调用/1断言；experimental Godot M13不在主产品；待主代理集成Rebuild Debug/selftest、Release/Setup/H安装/H selftest/UIA/commit/dist与最终记录。
+## 5. 最终交付记录（2026-12-22 22:24）
+- 代码提交 `19e874ff6c431bd787db58e9a7a2c609a7923d6a`（1.87.36，干净树构建；docs收尾提交后续补记）。产品源码改动仅测试设施：新增`SelfTest.GlossaryIoRetry.cs`+15个SelfTest文件调用+SelfTest.cs1断言；experimental M13/Bastion TMP POC均不在主产品；主产品运行逻辑零改动。
+- Debug 1.87.36+源码构建0错误；仓库根+全新隔离数据 **首次selftest 1491/1491 PASS exit0**（round40-selftest-debug/logs selftest-20261222-220820.log；glossary短锁重试修复后不再需重试整轮）。
+- H 安装版（Setup来自干净19e874ff）GUI/CLI **1.87.36+19e874ff6c431bd787db58e9a7a2c609a7923d6a**；**H selftest 首次 1490/1490 PASS、exit0**（`h18736-selftest\logs\selftest-20261222-222049.log`；1.87.33/35 H首跑glossary.json锁异常未再复现，H比Debug少1项为既有差异）；H库 **80条/失效0**；H发布UIA冒烟 **95/95 PASS、6/6页、5/5设置节、exit0**（round40-uia-smoke-H18736一次通过）。
+- 产物：GTBox-1.87.36-Setup.exe **95,768,800B（91.3MB）**；zip **104,958,542B（100MB）**；保持排除docs/evidence瘦身。两处dist保留 **1.87.35/1.87.36**；dev/main+主仓库clean。**1.87.19–1.87.36均未push GitHub/未Release**（公开最新仍v1.87.18）；未签名。
+- 本轮真机：selftest锁重试harness持锁+3新目录首跑+Debug/H集成首跑；Godot M13实验真实Justan/Mobhent 64条map长跑/694热更新/10类畸形（实验DLL/injector重编）；Arrival调查裸启坏Settings复现+移除坏Settings后24.6s标题对照并还原LocalLow/注册表校验；Bastion TMP隔离纯配置+POC真机到New Game剧情仍tofu。最终H1.87.36仅H selftest首跑/UIA冒烟+版本确认，未重跑游戏真机；无活动GTBox/Game/注入器窗口。
