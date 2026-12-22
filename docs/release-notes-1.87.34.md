@@ -57,3 +57,14 @@
 
 ## 7. 最终交付（待构建补齐）
 - 版本1.87.34；主代理集成Rebuild Debug0错误、仓库根+全新隔离数据 selftest **1484/1484 PASS**（round38-selftest-debug/logs selftest-20261222-191335.log）；待Release/Setup/H安装/H selftest/UIA/最终H Chona+Christa快复核/commit/dist。
+
+
+## 8. 最终交付记录（2026-12-22 19:52）
+- 代码提交 `f4ef9e97193685f1239cccc1c0c5d7d74455ddd3`（1.87.34，干净树构建；docs收尾提交后续补记）；两仓库已sync。
+- Debug 1.87.34+源码构建0错误；仓库根+全新隔离数据 selftest **1484/1484 PASS**（selftest-20261222-191335.log，round38-selftest-debug）。
+- H 安装版（Setup来自干净f4ef9e97）GUI/CLI **1.87.34+f4ef9e97193685f1239cccc1c0c5d7d74455ddd3**；H selftest **1483/1483 PASS**（`gtbox-audit-20261218\h18734-selftest\logs\selftest-20261222-194339.log`，一次通过）；H库 **80条/失效0**；H发布UIA冒烟 **95/95 PASS、6/6页、5/5设置节、exit0**（round38-uia-smoke-H18734一次通过）。
+- **最终 H1.87.34 实际安装版 Chona+Christa 快复核通过**（主代理直跑 `tools\compat-chona\run-host-chona.ps1 -HostExe H:\Game\Other\GTBox\GTBox.exe`；日志归档`tools\compat-chona\evidence\release18734-chona.log`/`release18734-christa.log`；完整外部evidence `library5\evidence\{chona,christa}-h18732-release18734`）：
+  - **Chona**：H PID16492；日志`Unity 启动门控：Player.log 已出现 “TITLE_CG created”（17.1s，归还前台0次），600ms后转入嵌入`；t24/32/38 子窗 **luma118.77/std61.02/colors741（恒定）**，子窗OCR含 `Click Anywhere to Start`，游戏CPU3.59s/WS231.2MB（旧停滞1.33s/135.6MB/luma0.28/15色）；关gameGone1014/hostGone1014/mainForeground1014ms、oldHostsAlive=[]、residualGamePids=[]、主窗回前。未点正文/未验H翻译；仅到标题。
+  - **ChristaAndTonyo**：H PID7376；日志`Player.log 已出现 “unused Assets to reduce memory usage”（11.5s，归还前台0次），1500ms后转入嵌入`；t24/32/38 子窗 **luma81.38/std43.22/colors452（恒定）**，子窗OCR `Language … Start … Continue Extra Config … Exit … NTRMAN`，游戏CPU4.44→4.45s/WS262.5MB（旧停滞3.84s/250MB/7色 Loading）；关gameGone1036/hostGone1036/mainForeground1036ms、无残留、主窗回前。未点正文/未验H翻译；仅到主菜单。
+- 产物：GTBox-1.87.34-Setup.exe **95,744,149B（91.3MB）**；zip **104,919,049B（100MB）**；保持排除docs/evidence瘦身（与1.87.33同量级）。两处dist保留 **1.87.33/1.87.34**；dev/main+主仓库clean。**1.87.19–1.87.34均未push GitHub/未Release**（公开最新仍v1.87.18）；未签名。
+- 本轮其余真机：Electron隔离Debug真实标题/Continue/choice回归；Unity只读提取diff0/XUnity旧缓存回归；M11真实Mobhent自动两阶段/UI运行；H库Round11在H1.87.33实际版（Christa P0确认后本版修复并在最终H复核）；无活动GTBox/Game/注入器窗口。
